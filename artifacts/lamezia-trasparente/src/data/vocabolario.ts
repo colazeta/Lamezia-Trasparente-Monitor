@@ -12,6 +12,10 @@ export type Area = Locality | "lametino";
 
 const newspaper = "https://www.lameziaterme.it/";
 export const sources = {
+  mercuriPoeta: {"author": "Cesare Teodoro Mercuri", "title": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta", "publication": "Corriere di Lamezia", "url": "https://www.corrieredilamezia.it/ilpunto/2025_08_29/il-punto-di-marco-foti-la-poesia-incontra-il-territorio-il-dialettofono-e-lingegnere-lamezia-termi-bbona-pinzata-mala-ndirizzata_55196/"},
+  agatone: {"author": "Antonio Agatone", "title": "Poesie di Antonio Agatone", "publication": "Sambiase.com", "url": "https://www.sambiase.com/index.php?Itemid=24&catid=57%3Al-angolo-della-poesia&id=98%3Aantonio-agatone&option=com_content&view=article"},
+  ippolito: {"author": "Aurelio d’Ippolito", "title": "‘A vita è ‘na passata", "publication": "Sambiase.com", "url": "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=99%3Adippolito-aurelio&option=com_content&view=article"},
+
   viaMiceli: {
     author: "Dora Coscarelli",
     title: "Lamezia, quella via Salvatore Miceli che in realtà non esiste",
@@ -651,14 +655,9 @@ export const entries: Entry[] = [
     definition:
       "Il giorno dopo quello in cui si parla. Per mastro Pasquale è il giorno, sempre rinviato, del digiuno.",
     forms: [
-      work(
-        "dumàni",
-        "lametino",
-        "pasquale",
-        "Prima esclamazione, il digiuno",
-        "digiuno",
-      ),
-      { spelling: "dumani", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 16, formula 2 nella trascrizione", kind: "Testo", readingId: "oggi-domani" },
+      {"spelling": "dumàni", "area": "lametino", "source": "pasquale", "locator": "Prima esclamazione, il digiuno", "kind": "Testo", "readingId": "digiuno"},
+      {"spelling": "dumani", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 16, formula 2 nella trascrizione", "kind": "Testo", "readingId": "oggi-domani"},
+      {"spelling": "dumani", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, detto 33 contando dall’alto", "kind": "Testo", "readingId": "uovo-oggi", "page": 4},
     ],
   },
   {
@@ -811,7 +810,8 @@ export const entries: Entry[] = [
     definition:
       "Nel proverbio tramandato dalla famiglia di Luisa De Fazio è il dottore che riflette così a lungo da arrivare tardi.",
     forms: [
-      attested("miadicu", "nicastro", "proverbi", "Proverbio di apertura"),
+      {"spelling": "miadicu", "area": "nicastro", "source": "proverbi", "locator": "Proverbio di apertura", "kind": "Testo"},
+      {"spelling": "miadicu", "area": "sambiase", "source": "scene", "locator": "Salute, p. 6, voce 10 dall’alto", "kind": "Testo", "readingId": "sapere-esperienza", "page": 6},
     ],
   },
   {
@@ -1171,18 +1171,11 @@ export const entries: Entry[] = [
     definition:
       "Recipiente per la cottura dei cibi. Ritorna in un proverbio dove il cucchiaio, che gira dentro la pentola, è il solo a conoscerne i guai.",
     forms: [
-      work("pignàti", "sambiase", "boreSaveru", "v. 48", "saveru-borelli", "Plurale"),
-      attested("pignata", "lametino", "pigna", "Proverbio del cucchiaio"),
-      listed("pignata", "spagnola"),
-      {
-        ...attested(
-          "pignata",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 16 dall’alto",
-        ),
-        page: 1,
-      },
+      {"spelling": "pignàti", "area": "sambiase", "source": "boreSaveru", "locator": "v. 48", "kind": "Testo", "detail": "Plurale", "readingId": "saveru-borelli"},
+      {"spelling": "pignata", "area": "lametino", "source": "pigna", "locator": "Proverbio del cucchiaio", "kind": "Testo"},
+      {"spelling": "pignata", "area": "lametino", "source": "termini", "locator": "Sezione spagnola, voce «pignata»", "kind": "Repertorio"},
+      {"spelling": "pignata", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 16 dall’alto", "kind": "Testo", "page": 1, "readingId": "pentola-fredda"},
+      {"spelling": "pignata", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, detto 10 contando dall’alto", "kind": "Testo", "readingId": "pioggia-marina", "page": 4},
     ],
     origins: [
       hypothesis(
@@ -1342,15 +1335,11 @@ export const entries: Entry[] = [
     definition:
       "Si ripete all’inizio della cantilena che i bambini recitavano quando cadeva la pioggia con il sole.",
     forms: [
-      attested("Chjòvi", "lametino", "rime", "Terza filastrocca"),
-      attested(
-        "chjovi",
-        "lametino",
-        "pigna",
-        "Proverbio sulla pioggia",
-        "Grafia senza accento",
-      ),
-      { spelling: "chjovi", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 10 contando dall’alto", page: 4, kind: "Testo", readingId: "pioggia-marina" },
+      {"spelling": "Chjòvi", "area": "lametino", "source": "rime", "locator": "Terza filastrocca", "kind": "Testo"},
+      {"spelling": "chjovi", "area": "lametino", "source": "pigna", "locator": "Proverbio sulla pioggia", "kind": "Testo", "detail": "Grafia senza accento"},
+      {"spelling": "chjovi", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, detto 10 contando dall’alto", "page": 4, "kind": "Testo", "readingId": "pioggia-marina"},
+      {"spelling": "chiovi", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, detto 25 contando dall’alto", "kind": "Testo", "readingId": "candelora-inverno", "page": 4},
+      {"spelling": "chjiovi", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, incipit «Quandu chjiovi dda»", "kind": "Testo", "readingId": "pioggia-montagna", "page": 4},
     ],
   },
   {
@@ -1361,25 +1350,11 @@ export const entries: Entry[] = [
     definition:
       "Nella cantilena è ancora in cielo quando comincia a piovere. Fa rima con la parola che indica i fiori.",
     forms: [
-      attested("suli", "lametino", "rime", "Terza filastrocca"),
-      {
-        ...attested(
-          "suli",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 38 dall’alto",
-        ),
-        readingId: "calore",
-        page: 1,
-      },
-      work(
-        "shuli",
-        "sambiase",
-        "lascala",
-        "Prima scena serale",
-        "carrualu-lascala",
-        "Altra grafia",
-      ),
+      {"spelling": "suli", "area": "lametino", "source": "rime", "locator": "Terza filastrocca", "kind": "Testo"},
+      {"spelling": "suli", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 38 dall’alto", "kind": "Testo", "readingId": "calore", "page": 1},
+      {"spelling": "shuli", "area": "sambiase", "source": "lascala", "locator": "Prima scena serale", "kind": "Testo", "detail": "Altra grafia", "readingId": "carrualu-lascala"},
+      {"spelling": "suli", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 37 contando dall’alto", "kind": "Testo", "readingId": "sole-tutti", "page": 1},
+      {"spelling": "Suli", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 9, formula 1 nella trascrizione", "kind": "Testo", "readingId": "sole-finestrelle"},
     ],
   },
   {
@@ -1505,42 +1480,15 @@ export const entries: Entry[] = [
     definition:
       "Tira il carro nella memoria delle gite al mare. Nella storia di Cola è l’animale che il servitore dovrebbe nutrire con la sua paga.",
     forms: [
-      attested("ciucciu", "lametino", "praja", "Arrivo al mare"),
-      attested(
-        "ciucciu",
-        "lametino",
-        "cola",
-        "Patto fra il vescovo e il servitore",
-      ),
-      attested("ciucciu", "lametino", "vindigna", "Arrivo dei parenti"),
-      {
-        ...attested(
-          "ciucciu",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 9 dall’alto",
-        ),
-        page: 1,
-      },
-      {
-        ...attested(
-          "ciucci",
-          "lametino",
-          "anim",
-          "Modi di dire · la lite degli asini",
-          "Plurale",
-        ),
-        readingId: "barili",
-      },
-      work(
-        "ciùcci",
-        "sambiase",
-        "boreSaveru",
-        "v. 26",
-        "saveru-borelli",
-        "Plurale",
-      ),
-      { spelling: "ciucciu", area: "lametino", source: "vola", locator: "Chiusura · la frase sull’asino", kind: "Testo", readingId: "asino-vola" },
+      {"spelling": "ciucciu", "area": "lametino", "source": "praja", "locator": "Arrivo al mare", "kind": "Testo"},
+      {"spelling": "ciucciu", "area": "lametino", "source": "cola", "locator": "Patto fra il vescovo e il servitore", "kind": "Testo"},
+      {"spelling": "ciucciu", "area": "lametino", "source": "vindigna", "locator": "Arrivo dei parenti", "kind": "Testo"},
+      {"spelling": "ciucciu", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 9 dall’alto", "kind": "Testo", "page": 1, "readingId": "turno-asino"},
+      {"spelling": "ciucci", "area": "lametino", "source": "anim", "locator": "Modi di dire · la lite degli asini", "kind": "Testo", "detail": "Plurale", "readingId": "barili"},
+      {"spelling": "ciùcci", "area": "sambiase", "source": "boreSaveru", "locator": "v. 26", "kind": "Testo", "detail": "Plurale", "readingId": "saveru-borelli"},
+      {"spelling": "ciucciu", "area": "lametino", "source": "vola", "locator": "Chiusura · la frase sull’asino", "kind": "Testo", "readingId": "asino-vola"},
+      {"spelling": "ciucciu", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 14 dall’alto", "kind": "Testo", "readingId": "erba-maggio", "page": 5},
+      {"spelling": "ciucciu", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 15 dall’alto", "kind": "Testo", "readingId": "bue-asino", "page": 5},
     ],
   },
   {
@@ -1551,35 +1499,13 @@ export const entries: Entry[] = [
     definition:
       "La bevanda che la filastrocca dei mestieri associa a Sambiase. Compare anche fra le provviste del pranzo in vigna.",
     forms: [
-      { spelling: "vinu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, incipit «Ppi llu pani»", page: 1, kind: "Testo", readingId: "pane-vino-vicino" },
-      attested(
-        "vinu",
-        "lametino",
-        "pigna",
-        "Ultimo segmento della filastrocca",
-      ),
-      attested("vinu", "lametino", "vindigna", "Pausa per il pranzo"),
-      attested("vinu", "lametino", "praja", "Bevande tenute al fresco"),
-      {
-        ...attested(
-          "vinu",
-          "nicastro",
-          "festa",
-          "Cianflone, 1923 · p. 68, la cantiniera",
-        ),
-        readingId: "santo",
-        page: 68,
-      },
-      {
-        ...attested(
-          "Vinu",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 32 dall’alto",
-        ),
-        readingId: "olio-vino",
-        page: 1,
-      },
+      {"spelling": "vinu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, incipit «Ppi llu pani»", "page": 1, "kind": "Testo", "readingId": "pane-vino-vicino"},
+      {"spelling": "vinu", "area": "lametino", "source": "pigna", "locator": "Ultimo segmento della filastrocca", "kind": "Testo"},
+      {"spelling": "vinu", "area": "lametino", "source": "vindigna", "locator": "Pausa per il pranzo", "kind": "Testo"},
+      {"spelling": "vinu", "area": "lametino", "source": "praja", "locator": "Bevande tenute al fresco", "kind": "Testo"},
+      {"spelling": "vinu", "area": "nicastro", "source": "festa", "locator": "Cianflone, 1923 · p. 68, la cantiniera", "kind": "Testo", "readingId": "santo", "page": 68},
+      {"spelling": "Vinu", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 32 dall’alto", "kind": "Testo", "readingId": "olio-vino", "page": 1},
+      {"spelling": "vinu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 18 contando dall’alto", "kind": "Testo", "readingId": "vino-pompiere", "page": 1},
     ],
   },
   {
@@ -1790,20 +1716,11 @@ export const entries: Entry[] = [
     definition:
       "Il marinaio chiede un pagamento per il passaggio in barca. La parola ritorna senza accento scritto quando il santo suggerisce di comprare candele.",
     forms: [
-      { spelling: "dinari", area: "sambiase", source: "scene", locator: "Varie, p. 5, incipit «Paci e beni»", page: 5, kind: "Testo", readingId: "pace-salute" },
-      attested(
-        "dinàri",
-        "sambiase",
-        "canti",
-        "Canto biografico, risposta del marinaio",
-      ),
-      attested(
-        "dinari",
-        "sambiase",
-        "canti",
-        "Canto biografico, acquisto delle candele",
-        "Grafia senza accento",
-      ),
+      {"spelling": "dinari", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, incipit «Paci e beni»", "page": 5, "kind": "Testo", "readingId": "pace-salute"},
+      {"spelling": "dinàri", "area": "sambiase", "source": "canti", "locator": "Canto biografico, risposta del marinaio", "kind": "Testo"},
+      {"spelling": "dinari", "area": "sambiase", "source": "canti", "locator": "Canto biografico, acquisto delle candele", "kind": "Testo", "detail": "Grafia senza accento"},
+      {"spelling": "dinàri", "area": "lametino", "source": "sesto", "locator": "Prestiti e vizi, proverbio e spiegazione", "kind": "Testo", "readingId": "prestiti-vizi"},
+      {"spelling": "dinari", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, incipit «Veni Natali e»", "kind": "Testo", "readingId": "natale-pipa", "page": 4},
     ],
   },
   {
@@ -1897,30 +1814,11 @@ export const entries: Entry[] = [
     definition:
       "Nel canto di Davoli sono i ragazzi partiti per emigrare, che la loro terra vorrebbe riabbracciare ormai anziani.",
     forms: [
-      attested(
-        "guagliùni",
-        "lametino",
-        "davoli",
-        "Saluti, strofa sui capelli bianchi",
-      ),
-      attested(
-        "guagghjiuni",
-        "lametino",
-        "bella",
-        "Fazzolettoni e abiti del ballo",
-        "Altra grafia",
-      ),
-      work("guagliùni", "sambiase", "boreSaveru", "v. 15", "saveru-borelli"),
-      {
-        ...attested(
-          "guagghiuni",
-          "nicastro",
-          "festa",
-          "U Ceriu · p. 70, prima strofa",
-        ),
-        readingId: "cerio",
-        page: 70,
-      },
+      {"spelling": "guagliùni", "area": "lametino", "source": "davoli", "locator": "Saluti, strofa sui capelli bianchi", "kind": "Testo"},
+      {"spelling": "guagghjiuni", "area": "lametino", "source": "bella", "locator": "Fazzolettoni e abiti del ballo", "kind": "Testo", "detail": "Altra grafia"},
+      {"spelling": "guagliùni", "area": "sambiase", "source": "boreSaveru", "locator": "v. 15", "kind": "Testo", "readingId": "saveru-borelli"},
+      {"spelling": "guagghiuni", "area": "nicastro", "source": "festa", "locator": "U Ceriu · p. 70, prima strofa", "kind": "Testo", "readingId": "cerio", "page": 70},
+      {"spelling": "guagliuni", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 26 contando dall’alto", "kind": "Testo", "readingId": "compagnia-pulci", "page": 2},
     ],
   },
   {
@@ -2000,8 +1898,10 @@ export const entries: Entry[] = [
     definition:
       "Nella seconda strofa tornano alla memoria gli occhi chiari della persona amata e le mani che si stringevano.",
     forms: [
-      attested("ùacchji", "nicastro", "galli", "Seconda strofa, secondo verso"),
-      { spelling: "uacchji", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 7 dall’alto", page: 5, kind: "Testo", readingId: "quattro-occhi" },
+      {"spelling": "ùacchji", "area": "nicastro", "source": "galli", "locator": "Seconda strofa, secondo verso", "kind": "Testo"},
+      {"spelling": "uacchji", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 7 dall’alto", "page": 5, "kind": "Testo", "readingId": "quattro-occhi"},
+      {"spelling": "Uacchju", "area": "nicastro", "source": "proverbi", "locator": "Cumu dicia Mammama!, p. 14, proverbio 6 dall’alto · fotografia nella recensione", "kind": "Testo", "readingId": "occhio-cuore"},
+      {"spelling": "uacchji", "area": "sambiase", "source": "scene", "locator": "Salute, p. 6, incipit «L'uacchji se toccanu»", "kind": "Testo", "readingId": "occhi-gomiti", "page": 6},
     ],
   },
   {
@@ -2066,13 +1966,12 @@ export const entries: Entry[] = [
     definition:
       "Indica ciò che avviene in un secondo momento. Segna il turno degli amici nel detto e l’arrivo al chiosco nel ricordo della festa.",
     forms: [
-      attested(
-        "ppùa",
-        "sambiase",
-        "costa",
-        "Detto di Giovanni Costa, secondo verso",
-      ),
-      attested("pua", "lametino", "bella", "Arrivo al chiosco", "Altra grafia"),
+      {"spelling": "ppùa", "area": "sambiase", "source": "costa", "locator": "Detto di Giovanni Costa, secondo verso", "kind": "Testo"},
+      {"spelling": "pua", "area": "lametino", "source": "bella", "locator": "Arrivo al chiosco", "kind": "Testo", "detail": "Altra grafia"},
+      {"spelling": "ppua", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 35 contando dall’alto", "kind": "Testo", "readingId": "serpe-pietra", "page": 1},
+      {"spelling": "pua", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 1 contando dall’alto", "kind": "Testo", "readingId": "pentimento-tardi", "page": 2},
+      {"spelling": "pua", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 3 contando dall’alto", "kind": "Testo", "readingId": "prima-pensa", "page": 2},
+      {"spelling": "pua", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 14 dall’alto", "kind": "Testo", "readingId": "erba-maggio", "page": 5},
     ],
   },
   {
@@ -2120,7 +2019,10 @@ export const entries: Entry[] = [
     placeNamed: "sambiase",
     definition:
       "Nome di Sambiase nella filastrocca che passa in rassegna i mestieri e i prodotti delle città. Il luogo è citato per il suo vino.",
-    forms: [attested("Sambiasi", "lametino", "pigna", "Filastrocca iniziale")],
+    forms: [
+      {"spelling": "Sambiasi", "area": "lametino", "source": "pigna", "locator": "Filastrocca iniziale", "kind": "Testo"},
+      {"spelling": "Sambiàsi", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi, dalla prima all’ultima strofa", "kind": "Testo", "readingId": "patrono-davoli"},
+    ],
   },
   {
     id: "santafhemia",
@@ -2568,15 +2470,10 @@ export const entries: Entry[] = [
     definition:
       "La festa della Natività. Nelle poesie di Borelli e Muraca l’attesa si misura con i suoni delle strade e con la preparazione della cena.",
     forms: [
-      { spelling: "natali", area: "sambiase", source: "scene", locator: "Tempo, p. 4, incipit «Veni Natali e»", page: 4, kind: "Testo", readingId: "natale-pipa" },
-      attested("Natàli", "sambiase", "bore", "Quandu vinia Natali · v. 4"),
-      attested(
-        "Natali",
-        "lametino",
-        "vij",
-        "A Vijilia i Natali · titolo e v. 24",
-        "Grafia senza accento",
-      ),
+      {"spelling": "natali", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, incipit «Veni Natali e»", "page": 4, "kind": "Testo", "readingId": "natale-pipa"},
+      {"spelling": "Natàli", "area": "sambiase", "source": "bore", "locator": "Quandu vinia Natali · v. 4", "kind": "Testo"},
+      {"spelling": "Natali", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · titolo e v. 24", "kind": "Testo", "detail": "Grafia senza accento"},
+      {"spelling": "Natali", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 4, formula 1 nella trascrizione", "kind": "Testo", "readingId": "natale-freddo"},
     ],
   },
   {
@@ -2813,8 +2710,9 @@ export const entries: Entry[] = [
     definition:
       "L’odore che si spande per la casa. Nel ricordo della Vigilia si riconosce quello dei cibi che friggono.",
     forms: [
-      work("addùru", "sambiase", "boreSaveru", "v. 47", "saveru-borelli"),
-      attested("adduru", "lametino", "vij", "A Vijilia i Natali · v. 5"),
+      {"spelling": "addùru", "area": "sambiase", "source": "boreSaveru", "locator": "v. 47", "kind": "Testo", "readingId": "saveru-borelli"},
+      {"spelling": "adduru", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · v. 5", "kind": "Testo"},
+      {"spelling": "addùru", "area": "lametino", "source": "sesto", "locator": "Vicinato, terzo proverbio e spiegazione", "kind": "Testo", "readingId": "vicino-prospero"},
     ],
   },
   {
@@ -3317,25 +3215,9 @@ export const entries: Entry[] = [
     definition:
       "Nel proverbio sul comparatico indica la morte del figlioccio da cui era nato il legame tra le due famiglie.",
     forms: [
-      {
-        ...attested(
-          "mùartu",
-          "lametino",
-          "sesto",
-          "Sesto · comparatico, primo proverbio",
-        ),
-        readingId: "figlioccio",
-      },
-      {
-        ...attested(
-          "muartu",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 23 dall’alto",
-          "Grafia senza accento",
-        ),
-        page: 1,
-      },
+      {"spelling": "mùartu", "area": "lametino", "source": "sesto", "locator": "Sesto · comparatico, primo proverbio", "kind": "Testo", "readingId": "figlioccio"},
+      {"spelling": "muartu", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 23 dall’alto", "kind": "Testo", "detail": "Grafia senza accento", "page": 1, "readingId": "conti-mercante"},
+      {"spelling": "muartu", "area": "sambiase", "source": "scene", "locator": "Filosofia, p. 3, incipit «U cani d'a»", "kind": "Testo", "readingId": "cane-macelleria", "page": 3},
     ],
   },
   {
@@ -3521,25 +3403,9 @@ export const entries: Entry[] = [
     definition:
       "La parte del corpo che il sarto si gratta per la perplessità. Nel detto sul pesce rappresenta chi guida un gruppo.",
     forms: [
-      {
-        ...attested(
-          "capu",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 1 dall’alto",
-        ),
-        readingId: "sarto",
-        page: 1,
-      },
-      {
-        ...attested(
-          "capu",
-          "lametino",
-          "anim",
-          "Modi di dire · la testa del pesce",
-        ),
-        readingId: "pesce",
-      },
+      {"spelling": "capu", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 1 dall’alto", "kind": "Testo", "readingId": "sarto", "page": 1},
+      {"spelling": "capu", "area": "lametino", "source": "anim", "locator": "Modi di dire · la testa del pesce", "kind": "Testo", "readingId": "pesce"},
+      {"spelling": "capu", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 31 contando dall’alto", "kind": "Testo", "readingId": "consiglio-testa", "page": 2},
     ],
   },
   {
@@ -3550,16 +3416,9 @@ export const entries: Entry[] = [
     definition:
       "L’animale da cortile che mangia al truogolo e poi lo capovolge.",
     forms: [
-      {
-        ...attested(
-          "puarcu",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 10 dall’alto",
-        ),
-        readingId: "truogolo",
-        page: 1,
-      },
+      {"spelling": "puarcu", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 10 dall’alto", "kind": "Testo", "readingId": "truogolo", "page": 1},
+      {"spelling": "puarcu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 23 contando dall’alto", "kind": "Testo", "readingId": "conti-mercante", "page": 1},
+      {"spelling": "puarcu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 47 contando dall’alto", "kind": "Testo", "readingId": "mondo-frittuli", "page": 1},
     ],
   },
   {
@@ -3599,16 +3458,8 @@ export const entries: Entry[] = [
     definition:
       "Nel consiglio su cosa portare in tavola si dice del vino maturato col tempo.",
     forms: [
-      {
-        ...attested(
-          "viacchju",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 32 dall’alto",
-        ),
-        readingId: "olio-vino",
-        page: 1,
-      },
+      {"spelling": "viacchju", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 32 dall’alto", "kind": "Testo", "readingId": "olio-vino", "page": 1},
+      {"spelling": "vìacchiu", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 23, formula 1 nella trascrizione", "kind": "Testo", "readingId": "affari-propri"},
     ],
   },
   {
@@ -3619,16 +3470,8 @@ export const entries: Entry[] = [
     definition:
       "Il condimento ricavato dalle olive. A differenza del vino, nel proverbio si preferisce quello nuovo.",
     forms: [
-      {
-        ...attested(
-          "uagliu",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 32 dall’alto",
-        ),
-        readingId: "olio-vino",
-        page: 1,
-      },
+      {"spelling": "uagliu", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 32 dall’alto", "kind": "Testo", "readingId": "olio-vino", "page": 1},
+      {"spelling": "ùagliu", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, detto 17 contando dall’alto", "kind": "Testo", "readingId": "agosto-mosto", "page": 4},
     ],
   },
   {
@@ -3760,31 +3603,13 @@ export const entries: Entry[] = [
     definition:
       "Il cibo quotidiano offerto a chi ne ha bisogno. Nella poesia sulla vendemmia è quello fatto in casa e portato tra le vigne.",
     forms: [
-      {
-        ...attested(
-          "pani",
-          "sambiase",
-          "scene",
-          "Scene di vita · p. 1, detto 45 dall’alto",
-        ),
-        readingId: "ospitalita",
-        page: 1,
-      },
-      attested(
-        "pani",
-        "lametino",
-        "vindigna",
-        "A vindigna · pranzo, pane di casa",
-      ),
-      work(
-        "pàni",
-        "sambiase",
-        "boreSaveru",
-        "v. 20",
-        "saveru-borelli",
-        "Grafia con accento",
-      ),
-      { spelling: "pani", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 5 contando dall’alto", page: 4, kind: "Testo", readingId: "giugno-pane" },
+      {"spelling": "pani", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 45 dall’alto", "kind": "Testo", "readingId": "ospitalita", "page": 1},
+      {"spelling": "pani", "area": "lametino", "source": "vindigna", "locator": "A vindigna · pranzo, pane di casa", "kind": "Testo"},
+      {"spelling": "pàni", "area": "sambiase", "source": "boreSaveru", "locator": "v. 20", "kind": "Testo", "detail": "Grafia con accento", "readingId": "saveru-borelli"},
+      {"spelling": "pani", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, detto 5 contando dall’alto", "page": 4, "kind": "Testo", "readingId": "giugno-pane"},
+      {"spelling": "Pani", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 41 contando dall’alto", "kind": "Testo", "readingId": "pane-mantello", "page": 2},
+      {"spelling": "pani", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 39, formula 2 nella trascrizione", "kind": "Testo", "readingId": "zuppa-pane"},
+      {"spelling": "pani", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, incipit «Ppi llu pani»", "kind": "Testo", "readingId": "pane-vino-vicino", "page": 1},
     ],
   },
   {
@@ -4096,16 +3921,9 @@ export const entries: Entry[] = [
     definition:
       "Predatore della pecora nel detto. Nella favola della gru è lui ad avere bisogno di aiuto quando gli si ferma un osso in gola.",
     forms: [
-      {
-        ...attested(
-          "lupu",
-          "lametino",
-          "anim",
-          "Modi di dire · la pecora e il lupo",
-        ),
-        readingId: "pecora",
-      },
-      attested("lupu", "lametino", "lupo", "Riscrittura · osso inghiottito"),
+      {"spelling": "lupu", "area": "lametino", "source": "anim", "locator": "Modi di dire · la pecora e il lupo", "kind": "Testo", "readingId": "pecora"},
+      {"spelling": "lupu", "area": "lametino", "source": "lupo", "locator": "Riscrittura · osso inghiottito", "kind": "Testo"},
+      {"spelling": "lupu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 46 contando dall’alto", "kind": "Testo", "readingId": "fame-bosco", "page": 1},
     ],
   },
   {
@@ -4116,15 +3934,8 @@ export const entries: Entry[] = [
     definition:
       "L’animale di cui il detto invita a riconoscere il cattivo odore a partire dalla testa.",
     forms: [
-      {
-        ...attested(
-          "pisci",
-          "lametino",
-          "anim",
-          "Modi di dire · la testa del pesce",
-        ),
-        readingId: "pesce",
-      },
+      {"spelling": "pisci", "area": "lametino", "source": "anim", "locator": "Modi di dire · la testa del pesce", "kind": "Testo", "readingId": "pesce"},
+      {"spelling": "pisci", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 30 contando dall’alto", "kind": "Testo", "readingId": "pesce-anticipo", "page": 2},
     ],
   },
   {
@@ -4427,7 +4238,9 @@ export const entries: Entry[] = [
     definition:
       "Il grande animale che pascola e che la rana prende a modello per misurare la propria grandezza.",
     forms: [
-      attested("vòi", "lametino", "rana", "Riscrittura · incontro al pascolo"),
+      {"spelling": "vòi", "area": "lametino", "source": "rana", "locator": "Riscrittura · incontro al pascolo", "kind": "Testo"},
+      {"spelling": "voi", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 15 dall’alto", "kind": "Testo", "readingId": "bue-asino", "page": 5},
+      {"spelling": "voi", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, incipit «U friddu i»", "kind": "Testo", "readingId": "freddo-corno", "page": 4},
     ],
   },
   {
@@ -4733,14 +4546,9 @@ export const entries: Entry[] = [
     definition:
       "La madre a cui Antonietta Muraca rivolge un ricordo familiare. La grafia accentata compare anche nel titolo della poesia.",
     forms: [
-      work(
-        "Mammà",
-        "lametino",
-        "mamma",
-        "Titolo e invocazione",
-        "mamma-muraca",
-      ),
-      { spelling: "mamma", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 8 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "bene-madre" },
+      {"spelling": "Mammà", "area": "lametino", "source": "mamma", "locator": "Titolo e invocazione", "kind": "Testo", "readingId": "mamma-muraca"},
+      {"spelling": "mamma", "area": "nicastro", "source": "proverbi", "locator": "Cumu dicia Mammama!, p. 15, proverbio 8 dall’alto · fotografia nella recensione", "kind": "Testo", "readingId": "bene-madre"},
+      {"spelling": "mamma", "area": "nicastro", "source": "proverbi", "locator": "Cumu dicia Mammama!, p. 15, proverbio 9 dall’alto · fotografia nella recensione", "kind": "Testo", "readingId": "madre-cento"},
     ],
   },
   {
@@ -4840,7 +4648,10 @@ export const entries: Entry[] = [
     italian: "dolore",
     definition:
       "Il dolore custodito nella mente e non pienamente compreso, all’epoca, dalla figlia.",
-    forms: [work("duluri", "lametino", "mamma", "v. 16", "mamma-muraca")],
+    forms: [
+      {"spelling": "duluri", "area": "lametino", "source": "mamma", "locator": "v. 16", "kind": "Testo", "readingId": "mamma-muraca"},
+      {"spelling": "duluri", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 32 contando dall’alto", "kind": "Testo", "readingId": "prezzo-bellezza", "page": 2},
+    ],
   },
   {
     id: "niputi",
@@ -4867,7 +4678,10 @@ export const entries: Entry[] = [
     italian: "tempo",
     definition:
       "Il tempo che, secondo un detto richiamato dalla poesia, dovrebbe curare il dolore della perdita.",
-    forms: [work("tiampu", "lametino", "mamma", "v. 24", "mamma-muraca")],
+    forms: [
+      {"spelling": "tiampu", "area": "lametino", "source": "mamma", "locator": "v. 24", "kind": "Testo", "readingId": "mamma-muraca"},
+      {"spelling": "tiampu", "area": "sambiase", "source": "scene", "locator": "Filosofia, p. 3, detto 20 contando dall’alto", "kind": "Testo", "readingId": "asino-bucato", "page": 3},
+    ],
   },
   {
     id: "criatura",
@@ -4904,7 +4718,8 @@ export const entries: Entry[] = [
     definition:
       "Il narratore ricorda i giochi che faceva da ragazzo con i compagni nell’orto.",
     forms: [
-      work("jucàvamu", "sambiase", "boreSaveru", "v. 16", "saveru-borelli"),
+      {"spelling": "jucàvamu", "area": "sambiase", "source": "boreSaveru", "locator": "v. 16", "kind": "Testo", "readingId": "saveru-borelli"},
+      {"spelling": "jucavamu", "area": "sambiase", "source": "agatone", "locator": "Sambiase.com · Antonio Agatone, seconda poesia · I juachi \"i\" 'na vota", "kind": "Testo", "readingId": "juachi"},
     ],
   },
   {
@@ -4915,7 +4730,8 @@ export const entries: Entry[] = [
     definition:
       "Il bisogno di mangiare con cui Saveru spiega le incursioni nell’orto.",
     forms: [
-      work("fhàmi", "sambiase", "boreSaveru", "v. 19", "saveru-borelli"),
+      {"spelling": "fhàmi", "area": "sambiase", "source": "boreSaveru", "locator": "v. 19", "kind": "Testo", "readingId": "saveru-borelli"},
+      {"spelling": "fhami", "area": "sambiase", "source": "scene", "locator": "Filosofia, p. 3, incipit «U cani d'a»", "kind": "Testo", "readingId": "cane-macelleria", "page": 3},
     ],
   },
   {
@@ -4981,7 +4797,9 @@ export const entries: Entry[] = [
     definition:
       "Nel ricordo di Saveru le cime degli alberi sembravano toccarlo.",
     forms: [
-      work("cìalu", "sambiase", "boreSaveru", "v. 28", "saveru-borelli"),
+      {"spelling": "cìalu", "area": "sambiase", "source": "boreSaveru", "locator": "v. 28", "kind": "Testo", "readingId": "saveru-borelli"},
+      {"spelling": "cialu", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 9, formula 1 nella trascrizione", "kind": "Testo", "readingId": "sole-finestrelle"},
+      {"spelling": "cialu", "area": "sambiase", "source": "ninnaScala", "locator": "Versi natalizi sambiasini, prima poesia", "kind": "Testo", "readingId": "ninna-bambiniallu"},
     ],
   },
   {
@@ -5369,13 +5187,8 @@ export const entries: Entry[] = [
     definition:
       "Le stelle chiamate a scrivere nel cielo mentre le nuvole si diradano.",
     forms: [
-      work(
-        "stilli",
-        "sambiase",
-        "lascala",
-        "Secondo capoverso",
-        "carrualu-lascala",
-      ),
+      {"spelling": "stilli", "area": "sambiase", "source": "lascala", "locator": "Secondo capoverso", "kind": "Testo", "readingId": "carrualu-lascala"},
+      {"spelling": "stilli", "area": "sambiase", "source": "ninnaScala", "locator": "Versi natalizi sambiasini, prima poesia", "kind": "Testo", "readingId": "ninna-bambiniallu"},
     ],
   },
   {
@@ -5386,14 +5199,9 @@ export const entries: Entry[] = [
     definition:
       "Il vicino prospero dal cui benessere, secondo il proverbio, trae vantaggio anche chi gli vive accanto.",
     forms: [
-      { spelling: "Vicinu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, incipit «Vicinu mia, spicchjiali»", page: 1, kind: "Testo", readingId: "vicino-specchio" },
-      work(
-        "vicìnu",
-        "lametino",
-        "sesto",
-        "Vicinato, terzo proverbio",
-        "vicino-prospero",
-      ),
+      {"spelling": "Vicinu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, incipit «Vicinu mia, spicchjiali»", "page": 1, "kind": "Testo", "readingId": "vicino-specchio"},
+      {"spelling": "vicìnu", "area": "lametino", "source": "sesto", "locator": "Vicinato, terzo proverbio", "kind": "Testo", "readingId": "vicino-prospero"},
+      {"spelling": "vicinu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, incipit «Ppi llu pani»", "kind": "Testo", "readingId": "pane-vino-vicino", "page": 1},
     ],
   },
   {
@@ -6443,7 +6251,8 @@ export const entries: Entry[] = [
     italian: "settimana",
     definition: "Un periodo di sette giorni.",
     forms: [
-      { ...listed("simana", "spagnola"), page: 7 },
+      {"spelling": "simana", "area": "lametino", "source": "termini", "locator": "Sezione spagnola, voce «simana»", "kind": "Repertorio", "page": 7},
+      {"spelling": "simana", "area": "sambiase", "source": "scene", "locator": "Filosofia, p. 3, detto 53 contando dall’alto", "kind": "Testo", "readingId": "fretta-rana", "page": 3},
     ],
   },
   {
@@ -6972,7 +6781,9 @@ export const entries: Entry[] = [
     italian: "maestro artigiano",
     definition: "Davanti al nome di battesimo indicava il grado di maestro nella bottega.",
     forms: [
-      work("mastru", "sambiase", "ieri", "Gerarchia fra artigiani", "botteghe-sambiase"),
+      {"spelling": "mastru", "area": "sambiase", "source": "ieri", "locator": "Gerarchia fra artigiani", "kind": "Testo", "readingId": "botteghe-sambiase"},
+      {"spelling": "Mastru", "area": "lametino", "source": "pasquale", "locator": "Prima esclamazione, il digiuno", "kind": "Testo", "readingId": "digiuno"},
+      {"spelling": "mastru", "area": "sambiase", "source": "scene", "locator": "Titolo redazionale · Scene di vita, p. 1, detto 1 contando dall’alto", "kind": "Testo", "readingId": "sarto", "page": 1},
     ],
   },
   {
@@ -7045,10 +6856,1819 @@ export const entries: Entry[] = [
       { spelling: "livantinu", area: "sambiase", source: "scene", locator: "Varie, p. 5, incipit «Ariu picurinu o»", page: 5, kind: "Testo", readingId: "cielo-levante" },
     ],
   },
+  {
+    "id": "vozza-gozzo",
+    "lemma": "vozza",
+    "category": "nome",
+    "italian": "gozzo",
+    "definition": "La sacca in cui la gallina raccoglie il cibo. Qui la parola non indica la brocca.",
+    "forms": [
+      {
+        "spelling": "vozza",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Scene di vita, p. 1, detto 3 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "gallina-cammina",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "acqua",
+    "lemma": "acqua",
+    "category": "nome",
+    "italian": "acqua",
+    "definition": "Il liquido che muove il mulino. Nei detti sulle stagioni indica anche la pioggia.",
+    "forms": [
+      {
+        "spelling": "acqua",
+        "area": "lametino",
+        "source": "sesto",
+        "locator": "Titolo redazionale · egoismo, primo proverbio",
+        "kind": "Testo",
+        "readingId": "acqua-mulino"
+      },
+      {
+        "spelling": "Acqua",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Titolo redazionale · Scene di vita, p. 1, detto 26 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "acqua-passata",
+        "page": 1
+      },
+      {
+        "spelling": "Acqua",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Titolo redazionale · Scene di vita, p. 1, detto 45 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "ospitalita",
+        "page": 1
+      },
+      {
+        "spelling": "Acqua",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Scene di vita, p. 1, detto 18 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "vino-pompiere",
+        "page": 1
+      },
+      {
+        "spelling": "acqua",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 5 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "giugno-pane",
+        "page": 4
+      },
+      {
+        "spelling": "acqua",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 17 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "agosto-mosto",
+        "page": 4
+      },
+      {
+        "spelling": "acqua",
+        "area": "lametino",
+        "source": "einaudi",
+        "locator": "Scuola e territorio, diapositiva 9, formula 1 nella trascrizione",
+        "kind": "Testo",
+        "readingId": "sole-finestrelle"
+      },
+      {
+        "spelling": "acqua",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, voce 19 dall’alto",
+        "kind": "Testo",
+        "readingId": "amore-paniere",
+        "page": 5
+      },
+      {
+        "spelling": "acqua",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, incipit «Ariu picurinu o»",
+        "kind": "Testo",
+        "readingId": "cielo-levante",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "cani",
+    "lemma": "cani",
+    "category": "nome",
+    "italian": "cane, cani",
+    "definition": "Il cane domestico. La stessa forma compare al singolare e al plurale.",
+    "forms": [
+      {
+        "spelling": "cani",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Titolo redazionale · Scene di vita, p. 1, detto 45 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "ospitalita",
+        "page": 1
+      },
+      {
+        "spelling": "cani",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Scene di vita, p. 1, detto 39 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "cane-stracci",
+        "page": 1
+      },
+      {
+        "spelling": "cani",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Consigli, p. 2, detto 51 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "barba-coda",
+        "page": 2
+      },
+      {
+        "spelling": "Cani",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Scene di vita, p. 1, detto 7 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "porta-aperta",
+        "page": 1
+      },
+      {
+        "spelling": "cani",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, incipit «U cani d'a»",
+        "kind": "Testo",
+        "readingId": "cane-macelleria",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "amicu",
+    "lemma": "amicu",
+    "category": "nome",
+    "italian": "amico",
+    "definition": "La persona a cui si è legati da un rapporto di amicizia.",
+    "forms": [
+      {
+        "spelling": "amici",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Scene di vita, p. 1, detto 19 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "amici-prova",
+        "page": 1
+      },
+      {
+        "spelling": "amicu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Amicizia, p. 4, detto 7 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "amico-canto",
+        "page": 4
+      },
+      {
+        "spelling": "amicu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Amicizia, p. 4, detto 5 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "amico-difetto",
+        "page": 4
+      },
+      {
+        "spelling": "amicu",
+        "area": "sambiase",
+        "source": "ippolito",
+        "locator": "‘A vita è ‘na passata · Sambiase.com, poesia della foto di classe · U tiampu passa e puru a vanità",
+        "kind": "Testo",
+        "readingId": "ritrattu"
+      }
+    ]
+  },
+  {
+    "id": "casa",
+    "lemma": "casa",
+    "category": "nome",
+    "italian": "casa",
+    "definition": "Il luogo in cui si abita e si ricevono le persone care.",
+    "forms": [
+      {
+        "spelling": "ccasa",
+        "area": "lametino",
+        "source": "sesto",
+        "locator": "Titolo redazionale · ospitalità, secondo proverbio",
+        "kind": "Testo",
+        "readingId": "tozzi"
+      },
+      {
+        "spelling": "casa",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Amicizia, p. 4, detto 15 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "visita-affetto",
+        "page": 4
+      },
+      {
+        "spelling": "Casa",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, voce 50 dall’alto",
+        "kind": "Testo",
+        "readingId": "casa-stretta",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "gattu",
+    "lemma": "gattu",
+    "category": "nome",
+    "italian": "gatto",
+    "definition": "Il felino domestico la cui assenza lascia via libera ai topi.",
+    "forms": [
+      {
+        "spelling": "gattu",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 14, proverbio 10 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "gatto-topi"
+      }
+    ]
+  },
+  {
+    "id": "muntagna",
+    "lemma": "muntagna",
+    "category": "nome",
+    "italian": "montagna",
+    "definition": "Il rilievo da cui, nel proverbio, si vede arrivare la pioggia.",
+    "forms": [
+      {
+        "spelling": "muntagna",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, incipit «Quandu chjiovi dda»",
+        "kind": "Testo",
+        "readingId": "pioggia-montagna",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "via",
+    "lemma": "via",
+    "category": "nome",
+    "italian": "via",
+    "definition": "La strada lungo cui il poeta torna a osservare le case di Sambiase.",
+    "forms": [
+      {
+        "spelling": "via",
+        "area": "sambiase",
+        "source": "agatone",
+        "locator": "Sambiase.com · Antonio Agatone, prima poesia · I vii e lli casi ancora i Sambiasii",
+        "kind": "Testo",
+        "readingId": "vii-sambiasii"
+      }
+    ]
+  },
+  {
+    "id": "ritrattu",
+    "lemma": "ritrattu",
+    "category": "nome",
+    "italian": "ritratto, fotografia",
+    "definition": "La fotografia della classe che riporta alla memoria i compagni di scuola.",
+    "forms": [
+      {
+        "spelling": "ritrattu",
+        "area": "sambiase",
+        "source": "ippolito",
+        "locator": "‘A vita è ‘na passata · Sambiase.com, poesia della foto di classe · U tiampu passa e puru a vanità",
+        "kind": "Testo",
+        "readingId": "ritrattu"
+      }
+    ]
+  },
+  {
+    "id": "marti",
+    "lemma": "marti",
+    "category": "nome",
+    "italian": "martedì",
+    "definition": "Il giorno della settimana che nel proverbio segue il lunedì.",
+    "forms": [
+      {
+        "spelling": "marti",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, incipit «Di luni e»",
+        "kind": "Testo",
+        "readingId": "lunedi-martedi",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "pippa",
+    "lemma": "pippa",
+    "category": "nome",
+    "italian": "pipa",
+    "definition": "L’oggetto che il protagonista della rima natalizia prende per fumare.",
+    "forms": [
+      {
+        "spelling": "pippa",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, incipit «Veni Natali e»",
+        "kind": "Testo",
+        "readingId": "natale-pipa",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "paci",
+    "lemma": "paci",
+    "category": "nome",
+    "italian": "pace",
+    "definition": "La serenità che si augura insieme alla salute e al denaro.",
+    "forms": [
+      {
+        "spelling": "Paci",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, incipit «Paci e beni»",
+        "kind": "Testo",
+        "readingId": "pace-salute",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "suaru",
+    "lemma": "Suaru",
+    "category": "nome",
+    "italian": "sorelle",
+    "definition": "Nel detto sui rapporti di famiglia sono nominate insieme ai fratelli.",
+    "forms": [
+      {
+        "spelling": "Suaru",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Scene di vita, p. 1, incipit «Suaru e frati»",
+        "kind": "Testo",
+        "readingId": "sorelle-fratelli",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "sangu",
+    "lemma": "sangu",
+    "category": "nome",
+    "italian": "sangue",
+    "definition": "Il sangue che ricopre il cane della macelleria senza saziarlo.",
+    "forms": [
+      {
+        "spelling": "sangu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, incipit «U cani d'a»",
+        "kind": "Testo",
+        "readingId": "cane-macelleria",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "chjirica",
+    "lemma": "chjirica",
+    "category": "nome",
+    "italian": "tonsura",
+    "definition": "La rasatura sul capo che nel proverbio distingue il prete.",
+    "forms": [
+      {
+        "spelling": "chjirica",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, incipit «Abitu un fa»",
+        "kind": "Testo",
+        "readingId": "abito-chierica",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "muglierima",
+    "lemma": "muglierima",
+    "category": "nome",
+    "italian": "mia moglie",
+    "definition": "La moglie di chi parla, chiamata a confermare il suo racconto.",
+    "forms": [
+      {
+        "spelling": "muglierima",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, incipit «Si un cridi»",
+        "kind": "Testo",
+        "readingId": "testimone-moglie",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "corna",
+    "lemma": "corna",
+    "category": "nome",
+    "italian": "corna",
+    "definition": "Nella battuta sulle bastonate indicano il tradimento subito.",
+    "forms": [
+      {
+        "spelling": "corna",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, incipit «Supra corna vastunati.»",
+        "kind": "Testo",
+        "readingId": "corna-bastonate",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "mura",
+    "lemma": "mura",
+    "category": "nome",
+    "italian": "muri",
+    "definition": "Le pareti del cimitero su cui il poeta riconosce i volti dei defunti.",
+    "forms": [
+      {
+        "spelling": "mura",
+        "area": "sambiase",
+        "source": "ippolito",
+        "locator": "‘A vita è ‘na passata · Sambiase.com, poesia di apertura · ‘A vita è ‘na passata",
+        "kind": "Testo",
+        "readingId": "passata"
+      }
+    ]
+  },
+  {
+    "id": "vita",
+    "lemma": "vita",
+    "category": "nome",
+    "italian": "vita",
+    "definition": "Il corso dell’esistenza, con ciò che porta giorno per giorno.",
+    "forms": [
+      {
+        "spelling": "vita",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Consigli, p. 2, detto 9 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "vita-come-viene",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "misi",
+    "lemma": "misi",
+    "category": "nome",
+    "italian": "mese",
+    "definition": "Nella poesia sul patrono di Sambiase indica il mese di giugno.",
+    "forms": [
+      {
+        "spelling": "misi",
+        "area": "lametino",
+        "source": "davoli",
+        "locator": "U patruni ‘i Sambiasi, dalla prima all’ultima strofa",
+        "kind": "Testo",
+        "readingId": "patrono-davoli"
+      }
+    ]
+  },
+  {
+    "id": "campana",
+    "lemma": "campana",
+    "category": "nome",
+    "italian": "campana",
+    "definition": "Lo strumento che scandisce l’attesa nella sera della vigilia.",
+    "forms": [
+      {
+        "spelling": "campana",
+        "area": "lametino",
+        "source": "vij",
+        "locator": "Firma in calce alla poesia · numerazione dal primo verso dopo il titolo",
+        "kind": "Testo",
+        "readingId": "vigilia"
+      }
+    ]
+  },
+  {
+    "id": "fissa",
+    "lemma": "fissa",
+    "category": "nome",
+    "italian": "sciocco",
+    "definition": "Epiteto scherzoso o offensivo per chi viene preso per uno stupido.",
+    "forms": [
+      {
+        "spelling": "fissa",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, incipit «E' miagliu fissa»",
+        "kind": "Testo",
+        "readingId": "sciocco-sindaco",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "scurina",
+    "lemma": "scurìna",
+    "category": "verbo",
+    "italian": "taglia i germogli",
+    "definition": "Imperativo rivolto a chi si manda a spuntare le piante di cetriolo.",
+    "forms": [
+      {
+        "spelling": "scurìna",
+        "area": "lametino",
+        "source": "congedi",
+        "locator": "Primo capoverso, cetrioli",
+        "kind": "Testo",
+        "readingId": "cetrioli"
+      }
+    ]
+  },
+  {
+    "id": "joca",
+    "lemma": "jòca",
+    "category": "verbo",
+    "italian": "gioca",
+    "definition": "Invito a tornare al gioco infantile delle piastrelle.",
+    "forms": [
+      {
+        "spelling": "jòca",
+        "area": "lametino",
+        "source": "congedi",
+        "locator": "Secondo capoverso, gioco delle piastrelle",
+        "kind": "Testo",
+        "readingId": "piastrelle"
+      }
+    ]
+  },
+  {
+    "id": "nchjacca",
+    "lemma": "nchjàcca",
+    "category": "verbo",
+    "italian": "cattura",
+    "definition": "Nel congedo scherzoso si invita qualcuno ad andare a prendere lucertole.",
+    "forms": [
+      {
+        "spelling": "nchjàcca",
+        "area": "lametino",
+        "source": "congedi",
+        "locator": "Terzo capoverso, lucertole",
+        "kind": "Testo",
+        "readingId": "lucertole"
+      }
+    ]
+  },
+  {
+    "id": "tira",
+    "lemma": "Tira",
+    "category": "verbo",
+    "italian": "tira",
+    "definition": "Ordine dato a Pasquale mentre Maria spinge dalla parte opposta.",
+    "forms": [
+      {
+        "spelling": "Tira",
+        "area": "lametino",
+        "source": "pasquale",
+        "locator": "Seconda esclamazione, trasporto di un peso",
+        "kind": "Testo",
+        "readingId": "tira-spingi"
+      }
+    ]
+  },
+  {
+    "id": "ncinu",
+    "lemma": "ncinu",
+    "category": "nome",
+    "italian": "uncino",
+    "definition": "Il gancio di cui la battuta nomina il manico.",
+    "forms": [
+      {
+        "spelling": "ncinu",
+        "area": "lametino",
+        "source": "trii",
+        "locator": "Il trio e il manico dell’uncino",
+        "kind": "Testo",
+        "readingId": "trio-guai"
+      }
+    ]
+  },
+  {
+    "id": "malatu",
+    "lemma": "malatu",
+    "category": "nome",
+    "italian": "malato",
+    "definition": "La persona che attende le decisioni del medico.",
+    "forms": [
+      {
+        "spelling": "malatu",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Detto di apertura riportato nella recensione, titolo redazionale",
+        "kind": "Testo",
+        "readingId": "medico"
+      }
+    ]
+  },
+  {
+    "id": "sparti",
+    "lemma": "sparti",
+    "category": "verbo",
+    "italian": "dividi",
+    "definition": "Invito a distribuire le parti in modo equo.",
+    "forms": [
+      {
+        "spelling": "sparti",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Consigli, p. 2, detto 7 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "spartitore",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "ama",
+    "lemma": "Ama",
+    "category": "verbo",
+    "italian": "ama",
+    "definition": "Invito a ricambiare l’affetto di chi ci vuole bene.",
+    "forms": [
+      {
+        "spelling": "Ama",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Consigli, p. 2, detto 44 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "ricambiare",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "comitu",
+    "lemma": "comitu",
+    "category": "nome",
+    "italian": "comodità",
+    "definition": "La possibilità di rendersi la vita più facile, lasciata inutilizzata nel detto.",
+    "forms": [
+      {
+        "spelling": "comitu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Scene di vita, p. 1, detto 8 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "comodita-confessore",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "pasta",
+    "lemma": "pasta",
+    "category": "nome",
+    "italian": "impasto",
+    "definition": "La massa di farina e acqua che si lavora il venerdì.",
+    "forms": [
+      {
+        "spelling": "pasta",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Scene di vita, p. 1, detto 25 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "pasta-venerdi",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "ncatturari",
+    "lemma": "ncatturari",
+    "category": "verbo",
+    "italian": "imprigionare",
+    "definition": "Nel detto chi è libero farebbe bene a evitare di farsi prendere.",
+    "forms": [
+      {
+        "spelling": "ncatturari",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Consigli, p. 2, detto 2 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "liberta-vincoli",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "parti",
+    "lemma": "parti",
+    "category": "nome",
+    "italian": "parte, quota",
+    "definition": "La porzione di beni contrapposta al possesso di un mestiere.",
+    "forms": [
+      {
+        "spelling": "parti",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Consigli, p. 2, detto 29 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "arte-parte",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "abbastanza",
+    "lemma": "abbastanza",
+    "category": "avverbio",
+    "italian": "a sufficienza",
+    "definition": "Nel detto sul sapere indica una misura che non si raggiunge mai.",
+    "forms": [
+      {
+        "spelling": "abbastanza",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 1 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "sapere-abbastanza",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "vizzu",
+    "lemma": "Vizzu",
+    "category": "nome",
+    "italian": "vizio",
+    "definition": "Abitudine radicata che si conserva fino alla morte.",
+    "forms": [
+      {
+        "spelling": "Vizzu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 2 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "vizio-natura",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "vviantu",
+    "lemma": "vvìantu",
+    "category": "nome",
+    "italian": "vento",
+    "definition": "Nella battuta volgare rappresenta l’inconsistenza delle troppe parole.",
+    "forms": [
+      {
+        "spelling": "vvìantu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 4 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "parole-vento",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "gamba",
+    "lemma": "gamba",
+    "category": "nome",
+    "italian": "gamba",
+    "definition": "La parte del corpo che permette di camminare, qui immagine del lavoro.",
+    "forms": [
+      {
+        "spelling": "gamba",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 8 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "gamba-guancia",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "cillaru",
+    "lemma": "cillaru",
+    "category": "nome",
+    "italian": "cantina",
+    "definition": "Il luogo in cui si conserva il vino ricavato dalla vigna.",
+    "forms": [
+      {
+        "spelling": "cillaru",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 29 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "luna-gennaio",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "pagaturi",
+    "lemma": "pagaturi",
+    "category": "nome",
+    "italian": "pagatore",
+    "definition": "Chi salda i debiti e per questo ottiene credito.",
+    "forms": [
+      {
+        "spelling": "pagaturi",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 14 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "buon-pagatore",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "piaci",
+    "lemma": "piaci",
+    "category": "verbo",
+    "italian": "piace",
+    "definition": "Esprime il gusto personale da cui dipende il giudizio sulla bellezza.",
+    "forms": [
+      {
+        "spelling": "piaci",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 19 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "bello-piace",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "vistiri",
+    "lemma": "vistiri",
+    "category": "verbo",
+    "italian": "vestirsi",
+    "definition": "Scegliere come abbigliarsi, qui secondo il gusto degli altri.",
+    "forms": [
+      {
+        "spelling": "vistiri",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 21 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "tavola-vestito",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "cumpidenza",
+    "lemma": "cumpidenza",
+    "category": "nome",
+    "italian": "confidenza",
+    "definition": "La familiarità che, se eccessiva, rischia di far perdere le buone maniere.",
+    "forms": [
+      {
+        "spelling": "cumpidenza",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 23 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "confidenza-educazione",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "sucu",
+    "lemma": "sucu",
+    "category": "nome",
+    "italian": "succo",
+    "definition": "Il liquido che sarebbe vano cercare di estrarre da una pietra.",
+    "forms": [
+      {
+        "spelling": "sucu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 24 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "succo-pietra",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "salatu",
+    "lemma": "salatu",
+    "category": "nome",
+    "italian": "cibo sotto sale",
+    "definition": "La provvista conservata sotto sale che la gatta non riesce a raggiungere.",
+    "forms": [
+      {
+        "spelling": "salatu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 35 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "gatta-salato",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "ammucciatu",
+    "lemma": "ammucciatu",
+    "category": "aggettivo",
+    "italian": "nascosto",
+    "definition": "Si dice di una colpa tenuta segreta.",
+    "forms": [
+      {
+        "spelling": "ammucciatu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 52 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "peccato-nascosto",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "amicizza",
+    "lemma": "amicizza",
+    "category": "nome",
+    "italian": "amicizia",
+    "definition": "Legame che il proverbio invita a coltivare con gesti reciproci.",
+    "forms": [
+      {
+        "spelling": "amicizza",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Amicizia, p. 4, detto 1 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "mani-amicizia",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "sali",
+    "lemma": "sali",
+    "category": "nome",
+    "italian": "sale",
+    "definition": "Nel proverbio il sale consumato insieme misura il tempo della conoscenza.",
+    "forms": [
+      {
+        "spelling": "sali",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Amicizia, p. 4, detto 3 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "quintale-sale",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "candilora",
+    "lemma": "candilora",
+    "category": "nome",
+    "italian": "Candelora",
+    "definition": "Festa di febbraio a cui il detto lega il conto dei giorni d’inverno.",
+    "forms": [
+      {
+        "spelling": "candilora",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 25 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "candelora-inverno",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "santi",
+    "lemma": "Santi",
+    "category": "nome",
+    "italian": "santi",
+    "definition": "Nella formula di calendario indica la festa di Ognissanti.",
+    "forms": [
+      {
+        "spelling": "Santi",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 6 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "neve-santi",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "maju",
+    "lemma": "maju",
+    "category": "nome",
+    "italian": "maggio",
+    "definition": "Il mese primaverile associato al sonno e alla cautela nel cambiare abiti.",
+    "forms": [
+      {
+        "spelling": "Maju",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 12 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "sonno-maggio",
+        "page": 4
+      },
+      {
+        "spelling": "maju",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 14 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "saio-maggio",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "jinnaru",
+    "lemma": "jinnaru",
+    "category": "nome",
+    "italian": "gennaio",
+    "definition": "Il mese invernale richiamato nei consigli di potatura e nei pronostici agricoli.",
+    "forms": [
+      {
+        "spelling": "jinnaru",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 29 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "luna-gennaio",
+        "page": 4
+      },
+      {
+        "spelling": "Jinnaru",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 16 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "gennaio-massaro",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "massaru",
+    "lemma": "massaru",
+    "category": "nome",
+    "italian": "massaro",
+    "definition": "Chi conduce la masseria e spera in un gennaio asciutto.",
+    "forms": [
+      {
+        "spelling": "massaru",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Tempo, p. 4, detto 16 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "gennaio-massaro",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "surdu",
+    "lemma": "surdu",
+    "category": "aggettivo",
+    "italian": "sordo",
+    "definition": "Chi non sente o, nell’immagine proverbiale, rifiuta di ascoltare.",
+    "forms": [
+      {
+        "spelling": "surdu",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 14, proverbio 1 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "sordo-cieco"
+      }
+    ]
+  },
+  {
+    "id": "lustru",
+    "lemma": "lustru",
+    "category": "nome",
+    "italian": "luce",
+    "definition": "La luce diffusa dalla lucerna a olio.",
+    "forms": [
+      {
+        "spelling": "lustru",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 14, proverbio 9 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "lume-uguali"
+      }
+    ]
+  },
+  {
+    "id": "guai",
+    "lemma": "Guai",
+    "category": "nome",
+    "italian": "guai",
+    "definition": "Le disgrazie accumulate a palate nell’immagine del detto.",
+    "forms": [
+      {
+        "spelling": "Guai",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 15, proverbio 1 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "guai-pala"
+      }
+    ]
+  },
+  {
+    "id": "viviri",
+    "lemma": "viviri",
+    "category": "verbo",
+    "italian": "bere",
+    "definition": "Qui indica il bere, accostato al mangiare tra le necessità quotidiane.",
+    "forms": [
+      {
+        "spelling": "viviri",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 15, proverbio 3 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "mangiare-bere"
+      }
+    ]
+  },
+  {
+    "id": "bisugnusu",
+    "lemma": "bisugnusu",
+    "category": "nome",
+    "italian": "bisognoso",
+    "definition": "Chi si trova nella necessità di ricevere aiuto.",
+    "forms": [
+      {
+        "spelling": "bisugnusu",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 15, proverbio 6 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "bisogno-pretese"
+      }
+    ]
+  },
+  {
+    "id": "tradisci",
+    "lemma": "tradisci",
+    "category": "verbo",
+    "italian": "tradisce",
+    "definition": "Viene meno alla fiducia di chi crede alle sue promesse.",
+    "forms": [
+      {
+        "spelling": "tradisci",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 15, proverbio 8 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "bene-madre"
+      }
+    ]
+  },
+  {
+    "id": "tundu",
+    "lemma": "tundu",
+    "category": "aggettivo",
+    "italian": "tondo",
+    "definition": "Di forma rotonda, in opposizione al quadrato nella stessa frase.",
+    "forms": [
+      {
+        "spelling": "tundu",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 15, proverbio 10 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "tondo-quadrato"
+      }
+    ]
+  },
+  {
+    "id": "quatratu",
+    "lemma": "quatratu",
+    "category": "aggettivo",
+    "italian": "quadrato",
+    "definition": "La forma che chi nasce tondo non può assumere, secondo il detto.",
+    "forms": [
+      {
+        "spelling": "quatratu",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 15, proverbio 10 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "tondo-quadrato"
+      }
+    ]
+  },
+  {
+    "id": "santu",
+    "lemma": "santu",
+    "category": "nome",
+    "italian": "santo",
+    "definition": "Figura venerata a cui si dedica una candela o si rivolge una supplica.",
+    "forms": [
+      {
+        "spelling": "santu",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 15, proverbio 13 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "candela-santi"
+      },
+      {
+        "spelling": "santu",
+        "area": "nicastro",
+        "source": "festa",
+        "locator": "Titolo redazionale · Materazzo, pp. 69–70, nota 124, n. 7 del giornale",
+        "kind": "Testo",
+        "readingId": "tasse",
+        "page": 69
+      }
+    ]
+  },
+  {
+    "id": "ponente",
+    "lemma": "Ponente",
+    "category": "nome",
+    "italian": "ponente",
+    "definition": "Il vento che viene da ovest, contrapposto al levante.",
+    "forms": [
+      {
+        "spelling": "Ponente",
+        "area": "lametino",
+        "source": "einaudi",
+        "locator": "Scuola e territorio, diapositiva 8, formula 2 nella trascrizione",
+        "kind": "Testo",
+        "readingId": "due-venti"
+      }
+    ]
+  },
+  {
+    "id": "campagna",
+    "lemma": "campagna",
+    "category": "nome",
+    "italian": "campagna",
+    "definition": "La terra coltivata da cui si ricava l’abbondanza del raccolto.",
+    "forms": [
+      {
+        "spelling": "campagna",
+        "area": "lametino",
+        "source": "einaudi",
+        "locator": "Scuola e territorio, diapositiva 15, formula 1 nella trascrizione",
+        "kind": "Testo",
+        "readingId": "ricchezza-campi"
+      }
+    ]
+  },
+  {
+    "id": "viarnu",
+    "lemma": "viarnu",
+    "category": "nome",
+    "italian": "inverno",
+    "definition": "La stagione fredda paragonata all’inferno nella rima.",
+    "forms": [
+      {
+        "spelling": "viarnu",
+        "area": "lametino",
+        "source": "einaudi",
+        "locator": "Scuola e territorio, diapositiva 17, formula 2 nella trascrizione",
+        "kind": "Testo",
+        "readingId": "inverno-inferno"
+      }
+    ]
+  },
+  {
+    "id": "guardau",
+    "lemma": "guardau",
+    "category": "verbo",
+    "italian": "si guardò",
+    "definition": "Con il pronome indica che qualcuno si tenne al riparo dal pericolo.",
+    "forms": [
+      {
+        "spelling": "guardau",
+        "area": "lametino",
+        "source": "einaudi",
+        "locator": "Scuola e territorio, diapositiva 23, formula 3 nella trascrizione",
+        "kind": "Testo",
+        "readingId": "prudenza-salvezza"
+      }
+    ]
+  },
+  {
+    "id": "oro",
+    "lemma": "oro",
+    "category": "nome",
+    "italian": "oro",
+    "definition": "Il metallo prezioso di cui il luccichio può imitare l’apparenza.",
+    "forms": [
+      {
+        "spelling": "oro",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, voce 5 dall’alto",
+        "kind": "Testo",
+        "readingId": "oro-luce",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "vista",
+    "lemma": "vista",
+    "category": "nome",
+    "italian": "vista",
+    "definition": "La capacità di vedere, accresciuta nel detto da un altro paio di occhi.",
+    "forms": [
+      {
+        "spelling": "vista",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, voce 7 dall’alto",
+        "kind": "Testo",
+        "readingId": "quattro-occhi",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "sanu-detto",
+    "lemma": "sanu",
+    "category": "aggettivo",
+    "italian": "sano",
+    "definition": "Chi gode di buona salute, qui in senso ironico.",
+    "forms": [
+      {
+        "spelling": "sanu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, voce 12 dall’alto",
+        "kind": "Testo",
+        "readingId": "sano-ernia",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "tesseri",
+    "lemma": "tesseri",
+    "category": "verbo",
+    "italian": "tessere",
+    "definition": "Intrecciare i fili per produrre il tessuto, dopo la filatura.",
+    "forms": [
+      {
+        "spelling": "tesseri",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, voce 41 dall’alto",
+        "kind": "Testo",
+        "readingId": "tessere-filare",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "abballu",
+    "lemma": "abballu",
+    "category": "nome",
+    "italian": "ballo",
+    "definition": "La danza a cui chi giudica da fuori non prende parte.",
+    "forms": [
+      {
+        "spelling": "abballu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, voce 43 dall’alto",
+        "kind": "Testo",
+        "readingId": "fuori-dal-ballo",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "disprezza",
+    "lemma": "disprezza",
+    "category": "verbo",
+    "italian": "disprezza",
+    "definition": "Nella forma riflessiva chi si loda finisce per sminuire se stesso.",
+    "forms": [
+      {
+        "spelling": "disprezza",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 28 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "lode-solo",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "pocu",
+    "lemma": "pocu",
+    "category": "pronome",
+    "italian": "poco",
+    "definition": "Una quantità limitata di beni, tanto più preziosi per chi li possiede.",
+    "forms": [
+      {
+        "spelling": "pocu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 47 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "poco-caro",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "cavallu",
+    "lemma": "cavàllu",
+    "category": "nome",
+    "italian": "cavallo",
+    "definition": "L’animale a cui viene paragonata una mosca per rendere evidente un’esagerazione.",
+    "forms": [
+      {
+        "spelling": "cavàllu",
+        "area": "lametino",
+        "source": "mosca",
+        "locator": "Seconda espressione · la permalosità",
+        "kind": "Testo",
+        "readingId": "mosca-cavallo"
+      }
+    ]
+  },
+  {
+    "id": "mali-detto",
+    "lemma": "mali",
+    "category": "nome",
+    "italian": "male",
+    "definition": "Il danno che si può arrecare a qualcuno, perfino a un piccolo insetto.",
+    "forms": [
+      {
+        "spelling": "Mali",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 14, proverbio 4 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "male-paura"
+      },
+      {
+        "spelling": "mali",
+        "area": "lametino",
+        "source": "mosca",
+        "locator": "Terza espressione · la mitezza",
+        "kind": "Testo",
+        "readingId": "mosca-mite"
+      }
+    ]
+  },
+  {
+    "id": "nghjiorna",
+    "lemma": "nghjiorna",
+    "category": "verbo",
+    "italian": "si fa giorno",
+    "definition": "Indica il passaggio dal buio alla luce del giorno.",
+    "forms": [
+      {
+        "spelling": "nghjiorna",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, incipit «Oji mi nghjiorna»",
+        "kind": "Testo",
+        "readingId": "giorno-oscuro",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "passu",
+    "lemma": "passu",
+    "category": "verbo",
+    "italian": "passo",
+    "definition": "Il poeta descrive in prima persona il suo passaggio per una via.",
+    "forms": [
+      {
+        "spelling": "passu",
+        "area": "sambiase",
+        "source": "agatone",
+        "locator": "Sambiase.com · Antonio Agatone, prima poesia · I vii e lli casi ancora i Sambiasii",
+        "kind": "Testo",
+        "readingId": "vii-sambiasii"
+      }
+    ]
+  },
+  {
+    "id": "ncurvatura",
+    "lemma": "ncurvatùra",
+    "category": "nome",
+    "italian": "curvatura",
+    "definition": "La linea curva del mare che il poeta osserva da Sambiase.",
+    "forms": [
+      {
+        "spelling": "ncurvatùra",
+        "area": "sambiase",
+        "source": "agatone",
+        "locator": "Sambiase.com · Antonio Agatone, sotto il titolo «Misteru» · Misteru",
+        "kind": "Testo",
+        "readingId": "misteru"
+      }
+    ]
+  },
+  {
+    "id": "antoni",
+    "lemma": "Antoni",
+    "category": "nome proprio",
+    "italian": "Antonio",
+    "definition": "Il nome del santo invocato nella preghiera satirica nicastrese.",
+    "forms": [
+      {
+        "spelling": "Antoni",
+        "area": "nicastro",
+        "source": "festa",
+        "locator": "’A Sbumba · 13 giugno 1950 · Trascrizione di Gaia Materazzo, pp. 74–76 · ‘A prighiera d’u Sindicu a Sant’Antoni",
+        "kind": "Testo",
+        "readingId": "africano",
+        "page": 74
+      }
+    ]
+  },
+  {
+    "id": "fattu",
+    "lemma": "fattu",
+    "category": "verbo",
+    "italian": "fatto",
+    "definition": "Participio di fare, qui riferito al trattamento ricevuto da un’altra persona.",
+    "forms": [
+      {
+        "spelling": "fattu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Consigli, p. 2, detto 27 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "ricambio-gesto",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "pigliat",
+    "lemma": "pigliàt",
+    "category": "verbo",
+    "italian": "preso",
+    "definition": "Participio con la vocale finale elisa prima dell’articolo. Fa parte del modo di dire sulla mosca.",
+    "forms": [
+      {
+        "spelling": "pigliàt",
+        "area": "lametino",
+        "source": "mosca",
+        "locator": "Prima espressione · l’asino infastidito",
+        "kind": "Testo",
+        "readingId": "mosca-scatti"
+      }
+    ]
+  },
+  {
+    "id": "guarda",
+    "lemma": "guarda",
+    "category": "verbo",
+    "italian": "guardi",
+    "definition": "Nell’esortazione invita ciascuno a osservare la propria gobba.",
+    "forms": [
+      {
+        "spelling": "guarda",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Consigli, p. 2, detto 34 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "gobba-propria",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "scura",
+    "lemma": "scura",
+    "category": "aggettivo",
+    "italian": "buia",
+    "definition": "Riferito a un’ora che non può essere più buia della mezzanotte.",
+    "forms": [
+      {
+        "spelling": "scura",
+        "area": "nicastro",
+        "source": "proverbi",
+        "locator": "Cumu dicia Mammama!, p. 15, proverbio 2 dall’alto · fotografia nella recensione",
+        "kind": "Testo",
+        "readingId": "buio-mezzanotte"
+      }
+    ]
+  },
+  {
+    "id": "va",
+    "lemma": "va",
+    "category": "verbo",
+    "italian": "va’",
+    "definition": "Imperativo di andare che apre una serie di congedi scherzosi.",
+    "forms": [
+      {
+        "spelling": "Va",
+        "area": "lametino",
+        "source": "congedi",
+        "locator": "Primo capoverso, cetrioli",
+        "kind": "Testo",
+        "readingId": "cetrioli"
+      },
+      {
+        "spelling": "va",
+        "area": "lametino",
+        "source": "congedi",
+        "locator": "Primo capoverso, asparagi",
+        "kind": "Testo",
+        "readingId": "asparagi"
+      },
+      {
+        "spelling": "va",
+        "area": "lametino",
+        "source": "congedi",
+        "locator": "Secondo capoverso, gioco delle piastrelle",
+        "kind": "Testo",
+        "readingId": "piastrelle"
+      },
+      {
+        "spelling": "va",
+        "area": "lametino",
+        "source": "congedi",
+        "locator": "Terzo capoverso, lucertole",
+        "kind": "Testo",
+        "readingId": "lucertole"
+      }
+    ]
+  },
   ...spoglio,
 ];
 
 export const readings: Reading[] = [
+  {
+    "id": "tre-paesi",
+    "genre": "Poesia",
+    "title": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta",
+    "area": "sambiase",
+    "byline": "Cesare Teodoro Mercuri",
+    "excerpt": "Tri ppaisi hanù jungiùtu,\nma ccu’ ccòlla assài ‘mbalùsa…",
+    "meaning": "Quale colla tiene insieme tre paesi? Mercuri, in arte mecete, torna sulla nascita di Lamezia e misura la distanza che ancora separa Nicastro, Sambiase e Sant’Eufemia.",
+    "source": "mercuriPoeta",
+    "locator": "Intervista di Marco Foti · Corriere di Lamezia, 29 agosto 2025 · Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta",
+    "words": [
+      "tri",
+      "paisi"
+    ]
+  },
+  {
+    "id": "vii-sambiasii",
+    "genre": "Poesia",
+    "title": "I vii e lli casi ancora i Sambiasii",
+    "area": "sambiase",
+    "byline": "Antonio Agatone",
+    "excerpt": "quandu passu 'i 'na via",
+    "meaning": "Dal Bracciu alla Craparizza, la passeggiata si ferma davanti alle porte. Una tina lavata in strada e il grano steso ad asciugare bastano a riconoscere un paese che cambia.",
+    "source": "agatone",
+    "locator": "Sambiase.com · Antonio Agatone, prima poesia · I vii e lli casi ancora i Sambiasii",
+    "words": [
+      "via",
+      "passu"
+    ]
+  },
+  {
+    "id": "juachi",
+    "genre": "Poesia",
+    "title": "I juachi \"i\" 'na vota",
+    "area": "sambiase",
+    "byline": "Antonio Agatone",
+    "excerpt": "jucavamu assai all'ammucciatella;",
+    "meaning": "Agatone fa l’inventario dei giochi di strada. Tra trottole e nascondino spunta una camicia persa giocando e, sulla soglia di casa, la madre infuriata.",
+    "source": "agatone",
+    "locator": "Sambiase.com · Antonio Agatone, seconda poesia · I juachi \"i\" 'na vota",
+    "words": [
+      "jucavamu",
+      "ammucciatella"
+    ]
+  },
+  {
+    "id": "misteru",
+    "genre": "Poesia",
+    "title": "Misteru",
+    "area": "sambiase",
+    "byline": "Antonio Agatone",
+    "excerpt": "guardu du' mari 'a 'ncurvatùra,",
+    "meaning": "Dall’altura di Sambiase lo sguardo segue la curva del mare. Quando scende il buio, sono le rane e la musica che sale dal paese a disegnare il paesaggio.",
+    "source": "agatone",
+    "locator": "Sambiase.com · Antonio Agatone, sotto il titolo «Misteru» · Misteru",
+    "words": [
+      "mari",
+      "ncurvatura"
+    ]
+  },
+  {
+    "id": "passata",
+    "genre": "Poesia",
+    "title": "‘A vita è ‘na passata",
+    "area": "sambiase",
+    "byline": "Aurelio d’Ippolito",
+    "excerpt": "Madonna quantu fhacci a chilli mura!",
+    "meaning": "Al cimitero i volti sulle lapidi si mettono a parlare. Le conversazioni immaginate fra vecchi amici fanno riaffiorare le rivalità e le vanità di quando erano vivi.",
+    "source": "ippolito",
+    "locator": "‘A vita è ‘na passata · Sambiase.com, poesia di apertura · ‘A vita è ‘na passata",
+    "words": [
+      "facci",
+      "mura"
+    ]
+  },
+  {
+    "id": "ritrattu",
+    "genre": "Poesia",
+    "title": "U tiampu passa e puru a vanità",
+    "area": "sambiase",
+    "byline": "Aurelio d’Ippolito",
+    "excerpt": "N'amicu m'ha mandatu nu ritrattu,",
+    "meaning": "Una fotografia di quinta elementare restituisce i bambini disposti a gradinata e il maestro accanto alla bandiera. Da un volto all’altro il poeta ricostruisce le strade prese dai compagni.",
+    "source": "ippolito",
+    "locator": "‘A vita è ‘na passata · Sambiase.com, poesia della foto di classe · U tiampu passa e puru a vanità",
+    "words": [
+      "amicu",
+      "ritrattu"
+    ]
+  },
+  {
+    "id": "ligea",
+    "genre": "Poesia",
+    "title": "A ninna a Ligea",
+    "area": "lametino",
+    "byline": "Francesco Gaspare La Scala",
+    "excerpt": "Amara fhu lla morti E duci u cantu.",
+    "meaning": "Sulla spiaggia i cavallucci marini depongono Ligea. Il canto della sirena passa a chi è rimasto sulla riva, dove un giorno saranno gli uomini a cantarle la ninna nanna.",
+    "source": "lascala",
+    "locator": "Sambiase.com · Francesco La Scala, dopo i versi natalizi · A ninna a Ligea",
+    "words": [
+      "morti",
+      "cantu-voce"
+    ]
+  },
+  {
+    "id": "africano",
+    "genre": "Poesia",
+    "title": "‘A prighiera d’u Sindicu a Sant’Antoni",
+    "area": "nicastro",
+    "byline": "L’Africano",
+    "excerpt": "S. Antoni biallu biallu",
+    "meaning": "Il sindaco chiede al santo di tornare in Comune dopo le elezioni. Il poeta alterna latino e dialetto per dare alla campagna elettorale il ritmo di una preghiera.",
+    "source": "festa",
+    "locator": "’A Sbumba · 13 giugno 1950 · Trascrizione di Gaia Materazzo, pp. 74–76 · ‘A prighiera d’u Sindicu a Sant’Antoni",
+    "words": [
+      "biallu",
+      "antoni"
+    ],
+    "page": 74
+  },
   {
     id: "cetrioli",
     genre: "Modo di dire",
@@ -7066,7 +8686,7 @@ export const readings: Reading[] = [
       "L’invito a tagliare i germogli dei cetrioli è un modo brusco per mandare via qualcuno.",
     source: "congedi",
     locator: "Primo capoverso, cetrioli",
-    words: ["citrola"],
+    words: ["citrola", "scurina", "va"],
   },
   {
     id: "asparagi",
@@ -7085,7 +8705,7 @@ export const readings: Reading[] = [
       "Si manda qualcuno a raccogliere asparagi per fargli capire che è ora di togliersi di mezzo.",
     source: "congedi",
     locator: "Primo capoverso, asparagi",
-    words: ["sparaci"],
+    words: ["sparaci", "va"],
   },
   {
     id: "piastrelle",
@@ -7104,7 +8724,7 @@ export const readings: Reading[] = [
       "Si rimanda una persona ai giochi dell’infanzia per farle notare che si comporta da bambino.",
     source: "congedi",
     locator: "Secondo capoverso, gioco delle piastrelle",
-    words: ["stacci"],
+    words: ["stacci", "joca", "va"],
   },
   {
     id: "lucertole",
@@ -7123,7 +8743,7 @@ export const readings: Reading[] = [
       "L’invito ad andare a prendere lucertole serve a liquidare con una battuta chi si comporta in modo infantile.",
     source: "congedi",
     locator: "Terzo capoverso, lucertole",
-    words: ["licerti"],
+    words: ["licerti", "nchjacca", "va"],
   },
   {
     id: "digiuno",
@@ -7142,7 +8762,7 @@ export const readings: Reading[] = [
       "Mastro Pasquale digiunerà domani. È la risposta ironica a chi rimanda di giorno in giorno un buon proposito.",
     source: "pasquale",
     locator: "Prima esclamazione, il digiuno",
-    words: ["dumani", "dijuna"],
+    words: ["dumani", "dijuna", "mastru"],
   },
   {
     id: "tira-spingi",
@@ -7160,7 +8780,7 @@ export const readings: Reading[] = [
       "Pasquale tira e Maria spinge. Si scherza su due persone che fanno fatica insieme per un lavoro che una sola sbrigherebbe prima.",
     source: "pasquale",
     locator: "Seconda esclamazione, trasporto di un peso",
-    words: ["mbutta"],
+    words: ["mbutta", "tira"],
   },
   {
     id: "trio-guai",
@@ -7179,7 +8799,7 @@ export const readings: Reading[] = [
       "Due suoni e un manico d’uncino diventano i soprannomi di tre amici che insieme finiscono sempre per combinare qualche guaio.",
     source: "trii",
     locator: "Il trio e il manico dell’uncino",
-    words: ["mmanicu"],
+    words: ["mmanicu", "ncinu"],
   },
   {
     id: "trio-oriente",
@@ -7198,7 +8818,7 @@ export const readings: Reading[] = [
       "Si dà questo nome, con una punta di sarcasmo, a tre persone che si vedono sempre insieme.",
     source: "trii",
     locator: "Il gruppo dei tre dell’Oriente",
-    words: ["arienti"],
+    words: ["arienti", "tri"],
   },
   {
     id: "trio-piazza",
@@ -7217,7 +8837,7 @@ export const readings: Reading[] = [
       "Un soprannome per tre amici che si ritrovano sempre nella stessa piazza a chiacchierare e curiosare.",
     source: "trii",
     locator: "Il gruppo che si incontra in piazza",
-    words: ["chjiazza"],
+    words: ["chjiazza", "tri"],
   },
   {
     id: "mamma-muraca",
@@ -7229,52 +8849,7 @@ export const readings: Reading[] = [
       "Una figlia ricorda la madre, la malattia affrontata in silenzio e l’assenza avvertita nei passaggi della vita familiare.",
     source: "mamma",
     locator: "Poesia completa, versi numerati dal titolo",
-    words: [
-      "mamma",
-      "miagghjiu",
-      "fhigghjia",
-      "pathri",
-      "suprannumi",
-      "fhimmina",
-      "bunta",
-      "scurda",
-      "ngioventu",
-      "laminteli",
-      "paroli",
-      "duluri",
-      "niputi",
-      "pinitianza",
-      "tiampu",
-      "criatura",
-      "ammucciari",
-      "campari",
-      "juarnu",
-      "cori",
-      "carma",
-      "principiu",
-      "longa",
-      "nthramenti",
-      "sarvari",
-      "cunzumari",
-      "chjiusu",
-      "capisciutu",
-      "gudiri",
-      "throppu",
-      "pircio",
-      "porti",
-      "mumentu",
-      "midicina",
-      "urtima",
-      "mathrimmuani",
-      "bbasatu",
-      "mbeci",
-      "aspittari",
-      "allura",
-      "chjiamari",
-      "mparari",
-      "cridimmi",
-      "mammarella",
-    ],
+    words: ["mamma", "miagghjiu", "fhigghjia", "pathri", "suprannumi", "fhimmina", "bunta", "scurda", "ngioventu", "laminteli", "paroli", "duluri", "niputi", "pinitianza", "tiampu", "criatura", "ammucciari", "campari", "juarnu", "cori", "carma", "principiu", "longa", "nthramenti", "sarvari", "cunzumari", "chjiusu", "capisciutu", "gudiri", "throppu", "pircio", "porti", "mumentu", "midicina", "urtima", "mathrimmuani", "bbasatu", "mbeci", "aspittari", "allura", "chjiamari", "mparari", "cridimmi", "mammarella", "nissunu"],
   },
   {
     id: "saveru-borelli",
@@ -7377,7 +8952,7 @@ export const readings: Reading[] = [
       "La prosperità di una famiglia finisce per produrre qualche beneficio anche nel vicinato. Il proverbio invita a non guardarla con invidia.",
     source: "sesto",
     locator: "Vicinato, terzo proverbio e spiegazione",
-    words: ["vicinu"],
+    words: ["vicinu", "adduru"],
   },
   {
     id: "prestiti-vizi",
@@ -7396,7 +8971,7 @@ export const readings: Reading[] = [
       "Prestare denaro e censurare i difetti altrui è presentato come un modo sicuro per guastare i rapporti.",
     source: "sesto",
     locator: "Prestiti e vizi, proverbio e spiegazione",
-    words: ["nimicizzi", "mpresta", "rriprindi", "vizzi"],
+    words: ["nimicizzi", "mpresta", "rriprindi", "vizzi", "dinari"],
   },
   {
     id: "santo",
@@ -7523,7 +9098,7 @@ export const readings: Reading[] = [
       "Tra lumini e fiori, un uomo incontra una donna al cimitero. Il ricordo della madre lascia affiorare l’amarezza per le differenze sociali che si vedono anche sulle tombe.",
     source: "riti",
     locator: "Poesia riportata da Ruberto, nota 9",
-    words: ["ciangia", "juarnu", "juri", "fragune", "candili"],
+    words: ["ciangia", "juarnu", "juri", "fragune", "candili", "rosi"],
   },
   {
     id: "pioggia",
@@ -7594,7 +9169,7 @@ export const readings: Reading[] = [
       "Mentre il medico continua a studiare il caso, il malato muore. Un modo per dire che, a forza di ragionare, si può perdere il momento di agire.",
     source: "proverbi",
     locator: "Detto di apertura riportato nella recensione, titolo redazionale",
-    words: ["miadicu"],
+    words: ["miadicu", "malatu"],
   },
   {
     id: "pentola",
@@ -7789,7 +9364,7 @@ export const readings: Reading[] = [
       "A giugno, fra i fiori, il patrono attraversa Sambiase. Il poeta lo immagina al lavoro giorno e notte per le famiglie che gli chiedono pace.",
     source: "davoli",
     locator: "U patruni ‘i Sambiasi, dalla prima all’ultima strofa",
-    words: ["jiasa", "juri", "fhatigaturi", "juarnu"],
+    words: ["jiasa", "juri", "fhatigaturi", "juarnu", "giugnu", "sambiasi", "misi"],
   },
   {
     id: "saluti-davoli",
@@ -7813,83 +9388,7 @@ export const readings: Reading[] = [
       "L’otto settembre una bambina percorre con la nonna le strade della Bella. Dopo i dolci, la messa e il pranzo in famiglia, il racconto segue la processione fino alla tarantella in piazza.",
     source: "bella",
     locator: "Dalla visita ai parenti al ballo in piazza",
-    words: [
-      "fhesta",
-      "ppua",
-      "chjiazza",
-      "jiasa",
-      "ninnu",
-      "prucissioni",
-      "juarnu",
-      "juri",
-      "guagliuni",
-      "organettu",
-      "menti",
-      "settembri",
-      "manu",
-      "parianti",
-      "purtava",
-      "cuntianti",
-      "rigalari",
-      "caramelli",
-      "manuzzi",
-      "saccarelli",
-      "chjioscariallu",
-      "sistimatu",
-      "birricella",
-      "gazzusella",
-      "fhuntanella",
-      "dumandari",
-      "discurziari",
-      "ntinnu",
-      "campani",
-      "paisani",
-      "cumandata",
-      "lestu",
-      "postu",
-      "capilli",
-      "janchi",
-      "gunnella",
-      "madunnella",
-      "ringrazziava",
-      "nisciuta",
-      "vesta",
-      "vistitura",
-      "spandia",
-      "tavulati",
-      "assiami",
-      "assittati",
-      "rispittari",
-      "thradizzioni",
-      "lluminata",
-      "appriassu",
-      "sunava",
-      "rusaru",
-      "artarini",
-      "passata",
-      "signuri",
-      "barcuni",
-      "tilaru",
-      "dammascati",
-      "fhini",
-      "caminata",
-      "biniditta",
-      "trasuta",
-      "cuminciava",
-      "parcu",
-      "fhorti",
-      "abballari",
-      "mbustini",
-      "suttani",
-      "mantisini",
-      "fhazzulittuni",
-      "tarantella",
-      "suannu",
-      "rispettu",
-      "divuzzioni",
-      "ghjiriti",
-      "ciarbialli",
-    ],
+    words: ["fhesta", "ppua", "chjiazza", "jiasa", "ninnu", "prucissioni", "juarnu", "juri", "guagliuni", "organettu", "menti", "settembri", "manu", "parianti", "purtava", "cuntianti", "rigalari", "caramelli", "manuzzi", "saccarelli", "chjioscariallu", "sistimatu", "birricella", "gazzusella", "fhuntanella", "dumandari", "discurziari", "ntinnu", "campani", "paisani", "cumandata", "lestu", "postu", "capilli", "janchi", "gunnella", "madunnella", "ringrazziava", "nisciuta", "vesta", "vistitura", "spandia", "tavulati", "assiami", "assittati", "rispittari", "thradizzioni", "lluminata", "appriassu", "sunava", "rusaru", "artarini", "passata", "signuri", "barcuni", "tilaru", "dammascati", "fhini", "caminata", "biniditta", "trasuta", "cuminciava", "parcu", "fhorti", "abballari", "mbustini", "suttani", "mantisini", "fhazzulittuni", "tarantella", "suannu", "rispettu", "divuzzioni", "ghjiriti", "ciarbialli"],
   },
   {
     id: "partenza-galli",
@@ -7967,34 +9466,7 @@ export const readings: Reading[] = [
     page: 69,
     locator:
       "Titolo redazionale · Materazzo, pp. 69–70, nota 124, n. 7 del giornale",
-    words: [
-      "cunsigghiu-cumunali",
-      "bilanciu-cumunali",
-      "giunta-cumunali",
-      "sindicu",
-      "assissori",
-      "sciugghiri",
-      "assicutari",
-      "fuijri",
-      "cumbricula",
-      "paisi",
-      "ruina",
-      "dogghia",
-      "stintina",
-      "acciziunali",
-      "partiti",
-      "casa-cumunali",
-      "pisi",
-      "populu",
-      "mmpigati",
-      "sapiri",
-      "virita",
-      "ginirali",
-      "pesta",
-      "qualeru",
-      "spindutu",
-      "cunumia",
-    ],
+    words: ["cunsigghiu-cumunali", "bilanciu-cumunali", "giunta-cumunali", "sindicu", "assissori", "sciugghiri", "assicutari", "fuijri", "cumbricula", "paisi", "ruina", "dogghia", "stintina", "acciziunali", "partiti", "casa-cumunali", "pisi", "populu", "mmpigati", "sapiri", "virita", "ginirali", "pesta", "qualeru", "spindutu", "cunumia", "santu"],
   },
   {
     id: "cerio",
@@ -8090,27 +9562,7 @@ export const readings: Reading[] = [
     source: "vij",
     locator:
       "Firma in calce alla poesia · numerazione dal primo verso dopo il titolo",
-    words: [
-      "vijilia",
-      "natali",
-      "fhesta",
-      "adduru",
-      "grispelli",
-      "mullica",
-      "fhrissura",
-      "angilli",
-      "alivi",
-      "fhinuacchj",
-      "arangi",
-      "ciciaru",
-      "ariganu",
-      "cuallu",
-      "crucetti",
-      "pignulata",
-      "missa",
-      "menzannotti",
-      "mbambiniallu",
-    ],
+    words: ["vijilia", "natali", "fhesta", "adduru", "grispelli", "mullica", "fhrissura", "angilli", "alivi", "fhinuacchj", "arangi", "ciciaru", "ariganu", "cuallu", "crucetti", "pignulata", "missa", "menzannotti", "mbambiniallu", "sunava", "campana"],
   },
   {
     id: "tozzi",
@@ -8128,7 +9580,7 @@ export const readings: Reading[] = [
       "Anche chi ha pochissimo trova un boccone da offrire al vicino. La scena è quella di una visita inaspettata all’ora di pranzo.",
     source: "sesto",
     locator: "Titolo redazionale · ospitalità, secondo proverbio",
-    words: ["pizzenti", "strozza"],
+    words: ["pizzenti", "strozza", "casa"],
   },
   {
     id: "figlioccio",
@@ -8185,7 +9637,7 @@ export const readings: Reading[] = [
       "Chi devia l’acqua per far girare la propria macina può lasciare gli altri all’asciutto. È l’immagine di chi guarda soltanto al proprio interesse.",
     source: "sesto",
     locator: "Titolo redazionale · egoismo, primo proverbio",
-    words: ["mulinu"],
+    words: ["mulinu", "acqua"],
   },
   {
     id: "soccorso",
@@ -8225,13 +9677,7 @@ export const readings: Reading[] = [
     page: 1,
     locator:
       "Titolo redazionale · Scene di vita, p. 1, detto 1 contando dall’alto",
-    words: [
-      "mastru-custuliri",
-      "acu",
-      "capu",
-      "perdi",
-      "gratta",
-    ],
+    words: ["mastru-custuliri", "acu", "capu", "perdi", "gratta", "mastru"],
   },
   {
     id: "truogolo",
@@ -8301,10 +9747,7 @@ export const readings: Reading[] = [
     page: 1,
     locator:
       "Titolo redazionale · Scene di vita, p. 1, detto 26 contando dall’alto",
-    words: [
-      "mulinu",
-      "macina",
-    ],
+    words: ["mulinu", "macina", "acqua"],
   },
   {
     id: "olio-vino",
@@ -8393,11 +9836,7 @@ export const readings: Reading[] = [
     page: 1,
     locator:
       "Titolo redazionale · Scene di vita, p. 1, detto 45 contando dall’alto",
-    words: [
-      "fuacu",
-      "pani",
-      "neganu",
-    ],
+    words: ["fuacu", "pani", "neganu", "acqua", "cani"],
   },
   {
     id: "barili",
@@ -8708,39 +10147,7 @@ export const readings: Reading[] = [
     meaning: "Il cielo setaccia le stelle sui cortili. Nella casa senza luce la luna si riflette in uno specchio rotto e chi un tempo cantava per tanti bambini cerca le parole per farne addormentare uno solo.",
     source: "ninnaScala",
     locator: "Versi natalizi sambiasini, prima poesia",
-    words: [
-      "cerni",
-      "paru-paru",
-      "cadinu",
-      "nivi",
-      "fhriddu",
-      "ali",
-      "capuzzi",
-      "luna",
-      "argiantu",
-      "vinutu",
-      "ninni",
-      "girarota",
-      "riasciu",
-      "ntuarnu",
-      "mbrazza",
-      "risu",
-      "notti",
-      "allergu",
-      "dobotti",
-      "sula",
-      "quadia",
-      "truvari",
-      "mangiatura",
-      "stritta",
-      "bulletti",
-      "specchjiu",
-      "ruttu",
-      "ricamu",
-      "fhigghjiciallu",
-      "duarmi",
-      "cantari",
-    ],
+    words: ["cerni", "paru-paru", "cadinu", "nivi", "fhriddu", "ali", "capuzzi", "luna", "argiantu", "vinutu", "ninni", "girarota", "riasciu", "ntuarnu", "mbrazza", "risu", "notti", "allergu", "dobotti", "sula", "quadia", "truvari", "mangiatura", "stritta", "bulletti", "specchjiu", "ruttu", "ricamu", "fhigghjiciallu", "duarmi", "cantari", "cialu", "stilli"],
   },
   {
     id: "povero-ricco",
@@ -8758,7 +10165,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 2 contando dall’alto",
-    words: ["povaru", "duna", "diavulu", "ridi"],
+    words: ["povaru", "duna", "diavulu", "ridi", "riccu"],
   },
   {
     id: "gallina-cammina",
@@ -8776,7 +10183,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 3 contando dall’alto",
-    words: ["gallina"],
+    words: ["gallina", "vozza-gozzo"],
   },
   {
     id: "semina-uccelli",
@@ -8794,7 +10201,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 5 contando dall’alto",
-    words: ["pagura"],
+    words: ["pagura", "granu"],
   },
   {
     id: "rugiada-pozzo",
@@ -8848,7 +10255,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 19 contando dall’alto",
-    words: ["cori", "carciru", "malatia", "nicissita"],
+    words: ["cori", "carciru", "malatia", "nicissita", "amicu"],
   },
   {
     id: "serpe-pietra",
@@ -8866,7 +10273,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 35 contando dall’alto",
-    words: ["serpa", "sutta", "petra", "muzzica"],
+    words: ["serpa", "sutta", "petra", "muzzica", "ppua"],
   },
   {
     id: "sole-tutti",
@@ -8884,7 +10291,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 37 contando dall’alto",
-    words: ["nesci"],
+    words: ["nesci", "suli"],
   },
   {
     id: "cane-stracci",
@@ -8902,7 +10309,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 39 contando dall’alto",
-    words: ["strazzatu"],
+    words: ["strazzatu", "muzzica", "sempri", "cani"],
   },
   {
     id: "due-manici",
@@ -8938,7 +10345,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 43 contando dall’alto",
-    words: ["uavu", "gallu", "vrusa", "culu"],
+    words: ["uavu", "gallu", "vrusa", "culu", "gallina"],
   },
   {
     id: "giorno-gallo",
@@ -8956,7 +10363,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 44 contando dall’alto",
-    words: ["juarnu", "diu"],
+    words: ["juarnu", "diu", "gallu"],
   },
   {
     id: "fame-bosco",
@@ -8974,7 +10381,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 46 contando dall’alto",
-    words: ["vuascu"],
+    words: ["vuascu", "lupu"],
   },
   {
     id: "pentimento-tardi",
@@ -8992,7 +10399,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 1 contando dall’alto",
-    words: ["pentari", "nenti", "aggiuva"],
+    words: ["pentari", "nenti", "aggiuva", "ppua"],
   },
   {
     id: "prima-pensa",
@@ -9010,7 +10417,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 3 contando dall’alto",
-    words: ["penza", "curriri"],
+    words: ["penza", "curriri", "ppua"],
   },
   {
     id: "spartitore",
@@ -9028,7 +10435,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 7 contando dall’alto",
-    words: ["spartituri"],
+    words: ["spartituri", "sparti"],
   },
   {
     id: "vita-come-viene",
@@ -9046,7 +10453,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 9 contando dall’alto",
-    words: ["jiri"],
+    words: ["jiri", "vita"],
   },
   {
     id: "silenzio-nemico",
@@ -9064,7 +10471,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 10 contando dall’alto",
-    words: ["parra", "citu"],
+    words: ["parra", "citu", "nimicu"],
   },
   {
     id: "togliere-rimettere",
@@ -9082,7 +10489,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 11 contando dall’alto",
-    words: ["vacandi"],
+    words: ["vacandi", "mintiri"],
   },
   {
     id: "pelle-tesa",
@@ -9118,7 +10525,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 18 contando dall’alto",
-    words: ["spini"],
+    words: ["spini", "simina", "jiri"],
   },
   {
     id: "ferro-caldo",
@@ -9172,7 +10579,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 30 contando dall’alto",
-    words: ["fhitusu"],
+    words: ["fhitusu", "pisci"],
   },
   {
     id: "prezzo-bellezza",
@@ -9190,7 +10597,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 32 contando dall’alto",
-    words: ["pariri"],
+    words: ["pariri", "biallu", "duluri"],
   },
   {
     id: "piatto-ingratitudine",
@@ -9226,7 +10633,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 34 contando dall’alto",
-    words: ["jimbu"],
+    words: ["jimbu", "guarda"],
   },
   {
     id: "marinaio-rischio",
@@ -9262,7 +10669,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 44 contando dall’alto",
-    words: ["rispundi"],
+    words: ["rispundi", "ama"],
   },
   {
     id: "barba-coda",
@@ -9280,7 +10687,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 51 contando dall’alto",
-    words: ["tuccari", "varva", "cuda"],
+    words: ["tuccari", "varva", "cuda", "cani"],
   },
   {
     id: "gatta-carezze",
@@ -9316,7 +10723,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 7 contando dall’alto",
-    words: ["dassanu"],
+    words: ["dassanu", "cani"],
   },
   {
     id: "comodita-confessore",
@@ -9334,7 +10741,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 8 contando dall’alto",
-    words: ["cumpissuri"],
+    words: ["cumpissuri", "comitu"],
   },
   {
     id: "turno-asino",
@@ -9370,7 +10777,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 14 contando dall’alto",
-    words: ["cavuli"],
+    words: ["cavuli", "mintiri"],
   },
   {
     id: "vino-pompiere",
@@ -9388,7 +10795,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 18 contando dall’alto",
-    words: ["pumpiari"],
+    words: ["pumpiari", "vinu", "acqua"],
   },
   {
     id: "conti-mercante",
@@ -9406,7 +10813,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 23 contando dall’alto",
-    words: ["muartu", "mircanti", "tandu"],
+    words: ["muartu", "mircanti", "tandu", "puarcu"],
   },
   {
     id: "pasta-venerdi",
@@ -9424,7 +10831,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 25 contando dall’alto",
-    words: ["vennari"],
+    words: ["vennari", "pasta"],
   },
   {
     id: "lite-sposi",
@@ -9442,7 +10849,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 40 contando dall’alto",
-    words: ["muglieri", "ammianzu", "piritau"],
+    words: ["muglieri", "ammianzu", "piritau", "maritu"],
   },
   {
     id: "fama-mietitura",
@@ -9478,7 +10885,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, detto 47 contando dall’alto",
-    words: ["frittuli"],
+    words: ["frittuli", "puarcu", "mundu"],
   },
   {
     id: "pochi-tavola",
@@ -9514,7 +10921,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 2 contando dall’alto",
-    words: ["libiru"],
+    words: ["libiru", "ncatturari"],
   },
   {
     id: "rossore-unico",
@@ -9532,7 +10939,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 20 contando dall’alto",
-    words: ["arrussicari"],
+    words: ["arrussicari", "vota", "ciantu"],
   },
   {
     id: "occhio-fortunato",
@@ -9550,7 +10957,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 21 contando dall’alto",
-    words: ["cicati"],
+    words: ["cicati", "mundu"],
   },
   {
     id: "compagnia-pulci",
@@ -9568,7 +10975,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 26 contando dall’alto",
-    words: ["mbisca", "pulici"],
+    words: ["mbisca", "pulici", "guagliuni"],
   },
   {
     id: "ricambio-gesto",
@@ -9586,7 +10993,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 27 contando dall’alto",
-    words: ["piccatu"],
+    words: ["piccatu", "fattu"],
   },
   {
     id: "arte-parte",
@@ -9604,7 +11011,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 29 contando dall’alto",
-    words: ["arti"],
+    words: ["arti", "parti"],
   },
   {
     id: "consiglio-testa",
@@ -9622,7 +11029,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 31 contando dall’alto",
-    words: ["cunsigli"],
+    words: ["cunsigli", "capu"],
   },
   {
     id: "beni-comuni",
@@ -9658,7 +11065,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 41 contando dall’alto",
-    words: ["mantu"],
+    words: ["mantu", "pani"],
   },
   {
     id: "risparmio-fatica",
@@ -9694,7 +11101,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 48 contando dall’alto",
-    words: ["acchiappa"],
+    words: ["acchiappa", "ciantu"],
   },
   {
     id: "passo-compagno",
@@ -9712,7 +11119,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, detto 49 contando dall’alto",
-    words: ["zuappu", "zuppia"],
+    words: ["zuappu", "zuppia", "annu"],
   },
   {
     id: "sapere-abbastanza",
@@ -9730,7 +11137,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 1 contando dall’alto",
-    words: ["sapiri"],
+    words: ["sapiri", "abbastanza"],
   },
   {
     id: "vizio-natura",
@@ -9748,7 +11155,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 2 contando dall’alto",
-    words: ["morti"],
+    words: ["morti", "vizzu"],
   },
   {
     id: "parole-vento",
@@ -9766,7 +11173,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 4 contando dall’alto",
-    words: ["parra"],
+    words: ["parra", "vviantu"],
   },
   {
     id: "serpe-paolo",
@@ -9784,7 +11191,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 5 contando dall’alto",
-    words: ["serpa"],
+    words: ["serpa", "vidiri"],
   },
   {
     id: "gamba-guancia",
@@ -9802,7 +11209,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 8 contando dall’alto",
-    words: ["ganga"],
+    words: ["ganga", "gamba"],
   },
   {
     id: "luna-gennaio",
@@ -9820,7 +11227,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 29 contando dall’alto",
-    words: ["luna"],
+    words: ["luna", "cillaru", "jinnaru"],
   },
   {
     id: "buon-pagatore",
@@ -9838,7 +11245,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 14 contando dall’alto",
-    words: ["buanu"],
+    words: ["buanu", "pagaturi"],
   },
   {
     id: "bello-piace",
@@ -9856,7 +11263,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 19 contando dall’alto",
-    words: ["biallu"],
+    words: ["biallu", "piaci"],
   },
   {
     id: "asino-bucato",
@@ -9874,7 +11281,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 20 contando dall’alto",
-    words: ["lissia"],
+    words: ["lissia", "tiampu"],
   },
   {
     id: "tavola-vestito",
@@ -9892,7 +11299,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 21 contando dall’alto",
-    words: ["mangiari"],
+    words: ["mangiari", "vistiri"],
   },
   {
     id: "confidenza-educazione",
@@ -9910,7 +11317,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 23 contando dall’alto",
-    words: ["crianza"],
+    words: ["crianza", "cumpidenza"],
   },
   {
     id: "succo-pietra",
@@ -9928,7 +11335,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 24 contando dall’alto",
-    words: ["petra"],
+    words: ["petra", "sucu"],
   },
   {
     id: "gatta-salato",
@@ -9946,7 +11353,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 35 contando dall’alto",
-    words: ["gatta"],
+    words: ["gatta", "salatu"],
   },
   {
     id: "fortuna-mare",
@@ -9964,7 +11371,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 44 contando dall’alto",
-    words: ["mari"],
+    words: ["mari", "dammi"],
   },
   {
     id: "peccato-nascosto",
@@ -9982,7 +11389,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 52 contando dall’alto",
-    words: ["piccatu"],
+    words: ["piccatu", "ammucciatu"],
   },
   {
     id: "fretta-rana",
@@ -10000,7 +11407,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 53 contando dall’alto",
-    words: ["rana"],
+    words: ["rana", "dopu", "simana"],
   },
   {
     id: "mani-amicizia",
@@ -10018,7 +11425,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Amicizia, p. 4, detto 1 contando dall’alto",
-    words: ["manu"],
+    words: ["manu", "amicizza"],
   },
   {
     id: "quintale-sale",
@@ -10036,7 +11443,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Amicizia, p. 4, detto 3 contando dall’alto",
-    words: ["mangiari"],
+    words: ["mangiari", "sali"],
   },
   {
     id: "candelora-inverno",
@@ -10054,7 +11461,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 25 contando dall’alto",
-    words: ["juarnu"],
+    words: ["juarnu", "chjovi", "candilora"],
   },
   {
     id: "amico-canto",
@@ -10072,7 +11479,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Amicizia, p. 4, detto 7 contando dall’alto",
-    words: ["vuci"],
+    words: ["vuci", "signu", "amicu"],
   },
   {
     id: "visita-affetto",
@@ -10090,7 +11497,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Amicizia, p. 4, detto 15 contando dall’alto",
-    words: ["beni"],
+    words: ["beni", "casa"],
   },
   {
     id: "giugno-pane",
@@ -10108,7 +11515,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 5 contando dall’alto",
-    words: ["pani", "giugnu"],
+    words: ["pani", "giugnu", "furnu", "acqua"],
   },
   {
     id: "neve-santi",
@@ -10126,7 +11533,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 6 contando dall’alto",
-    words: ["nivi"],
+    words: ["nivi", "santi"],
   },
   {
     id: "pioggia-marina",
@@ -10144,7 +11551,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 10 contando dall’alto",
-    words: ["chjovi"],
+    words: ["chjovi", "pignata"],
   },
   {
     id: "sonno-maggio",
@@ -10162,7 +11569,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 12 contando dall’alto",
-    words: ["suannu"],
+    words: ["suannu", "maju"],
   },
   {
     id: "saio-maggio",
@@ -10180,7 +11587,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 14 contando dall’alto",
-    words: ["mutari"],
+    words: ["mutari", "maju"],
   },
   {
     id: "gennaio-massaro",
@@ -10198,7 +11605,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 16 contando dall’alto",
-    words: ["riccu"],
+    words: ["riccu", "jinnaru", "massaru"],
   },
   {
     id: "agosto-mosto",
@@ -10216,7 +11623,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 17 contando dall’alto",
-    words: ["mustu"],
+    words: ["mustu", "uagliu", "acqua"],
   },
   {
     id: "uovo-oggi",
@@ -10234,7 +11641,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, detto 33 contando dall’alto",
-    words: ["uavu"],
+    words: ["uavu", "gallina", "oji", "dumani"],
   },
   {
     id: "sordo-cieco",
@@ -10251,7 +11658,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 1 dall’alto · fotografia nella recensione",
-    words: ["vidiri"],
+    words: ["vidiri", "surdu"],
   },
   {
     id: "gatta-fretta",
@@ -10268,7 +11675,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 2 dall’alto · fotografia nella recensione",
-    words: ["gatta"],
+    words: ["gatta", "cicati"],
   },
   {
     id: "soldi-vista",
@@ -10285,7 +11692,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 3 dall’alto · fotografia nella recensione",
-    words: ["sordi"],
+    words: ["sordi", "cicati"],
   },
   {
     id: "male-paura",
@@ -10302,7 +11709,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 4 dall’alto · fotografia nella recensione",
-    words: ["pagura"],
+    words: ["pagura", "aviri", "mali-detto"],
   },
   {
     id: "occhio-cuore",
@@ -10319,7 +11726,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 6 dall’alto · fotografia nella recensione",
-    words: ["cori"],
+    words: ["cori", "uacchji"],
   },
   {
     id: "lume-uguali",
@@ -10336,7 +11743,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 9 dall’alto · fotografia nella recensione",
-    words: ["lumera"],
+    words: ["lumera", "lustru"],
   },
   {
     id: "gatto-topi",
@@ -10353,7 +11760,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 10 dall’alto · fotografia nella recensione",
-    words: ["surici"],
+    words: ["surici", "gattu"],
   },
   {
     id: "soldi-messa",
@@ -10370,7 +11777,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 12 dall’alto · fotografia nella recensione",
-    words: ["missa"],
+    words: ["missa", "sordi"],
   },
   {
     id: "mani-discrete",
@@ -10387,7 +11794,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 14, proverbio 14 dall’alto · fotografia nella recensione",
-    words: ["manu"],
+    words: ["manu", "sapiri"],
   },
   {
     id: "guai-pala",
@@ -10404,7 +11811,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 15, proverbio 1 dall’alto · fotografia nella recensione",
-    words: ["pala"],
+    words: ["pala", "guai"],
   },
   {
     id: "buio-mezzanotte",
@@ -10421,7 +11828,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 15, proverbio 2 dall’alto · fotografia nella recensione",
-    words: ["menzannotti"],
+    words: ["menzannotti", "scura"],
   },
   {
     id: "mangiare-bere",
@@ -10438,7 +11845,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 15, proverbio 3 dall’alto · fotografia nella recensione",
-    words: ["mangiari"],
+    words: ["mangiari", "viviri"],
   },
   {
     id: "bisogno-pretese",
@@ -10455,7 +11862,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 15, proverbio 6 dall’alto · fotografia nella recensione",
-    words: ["prisuntusu"],
+    words: ["prisuntusu", "bisugnusu"],
   },
   {
     id: "bene-madre",
@@ -10472,7 +11879,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 15, proverbio 8 dall’alto · fotografia nella recensione",
-    words: ["mamma"],
+    words: ["mamma", "tradisci"],
   },
   {
     id: "madre-cento",
@@ -10489,7 +11896,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 15, proverbio 9 dall’alto · fotografia nella recensione",
-    words: ["ciantu"],
+    words: ["ciantu", "mamma", "figlji"],
   },
   {
     id: "tondo-quadrato",
@@ -10506,7 +11913,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 15, proverbio 10 dall’alto · fotografia nella recensione",
-    words: ["muriri"],
+    words: ["muriri", "tundu", "quatratu"],
   },
   {
     id: "candela-santi",
@@ -10523,7 +11930,7 @@ export const readings: Reading[] = [
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
     source: "proverbi",
     locator: "Cumu dicia Mammama!, p. 15, proverbio 13 dall’alto · fotografia nella recensione",
-    words: ["candila"],
+    words: ["candila", "santu"],
   },
   {
     id: "natale-freddo",
@@ -10540,7 +11947,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 4, formula 1 nella trascrizione",
-    words: ["fhriddu"],
+    words: ["fhriddu", "dopu", "natali"],
   },
   {
     id: "scherzo-aprile",
@@ -10557,7 +11964,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 7, formula 3 nella trascrizione",
-    words: ["aprili"],
+    words: ["aprili", "jiri"],
   },
   {
     id: "due-venti",
@@ -10574,7 +11981,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 8, formula 2 nella trascrizione",
-    words: ["levante"],
+    words: ["levante", "ponente"],
   },
   {
     id: "sole-finestrelle",
@@ -10591,7 +11998,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 9, formula 1 nella trascrizione",
-    words: ["picurelli"],
+    words: ["picurelli", "suli", "cialu", "acqua"],
   },
   {
     id: "ricchezza-campi",
@@ -10608,7 +12015,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 15, formula 1 nella trascrizione",
-    words: ["cuccagna"],
+    words: ["cuccagna", "campagna"],
   },
   {
     id: "olivo-fico",
@@ -10625,7 +12032,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 15, formula 2 nella trascrizione",
-    words: ["ficu"],
+    words: ["ficu", "nimicu"],
   },
   {
     id: "oggi-domani",
@@ -10642,7 +12049,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 16, formula 2 nella trascrizione",
-    words: ["dumani"],
+    words: ["dumani", "oji"],
   },
   {
     id: "inverno-inferno",
@@ -10659,7 +12066,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 17, formula 2 nella trascrizione",
-    words: ["mpiarnu"],
+    words: ["mpiarnu", "viarnu"],
   },
   {
     id: "affari-propri",
@@ -10676,7 +12083,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 23, formula 1 nella trascrizione",
-    words: ["fhatti"],
+    words: ["fhatti", "viacchju"],
   },
   {
     id: "mosca-vespa",
@@ -10693,7 +12100,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 23, formula 2 nella trascrizione",
-    words: ["musca", "bbespa"],
+    words: ["musca", "bbespa", "parra"],
   },
   {
     id: "prudenza-salvezza",
@@ -10710,7 +12117,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 23, formula 3 nella trascrizione",
-    words: ["sarvari"],
+    words: ["sarvari", "guardau"],
   },
   {
     id: "fiume-grande",
@@ -10727,7 +12134,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 29, formula 2 nella trascrizione",
-    words: ["jiummi"],
+    words: ["jiummi", "annigari", "randi"],
   },
   {
     id: "zuppa-pane",
@@ -10744,7 +12151,7 @@ export const readings: Reading[] = [
     byline: "Alberghiero Einaudi · classi IC e IIC eno, prof.ssa Carmela Grillo",
     source: "einaudi",
     locator: "Scuola e territorio, diapositiva 39, formula 2 nella trascrizione",
-    words: ["suppa"],
+    words: ["suppa", "pani"],
   },
   {
     id: "ritmo-scarparo",
@@ -10762,7 +12169,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 2 dall’alto",
-    words: ["scarparu"],
+    words: ["scarparu", "riccu", "sempri"],
   },
   {
     id: "oro-luce",
@@ -10780,7 +12187,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 5 dall’alto",
-    words: ["luci"],
+    words: ["luci", "oro"],
   },
   {
     id: "quattro-occhi",
@@ -10798,7 +12205,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 7 dall’alto",
-    words: ["uacchji"],
+    words: ["uacchji", "vista"],
   },
   {
     id: "cadere-rialzarsi",
@@ -10816,7 +12223,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 11 dall’alto",
-    words: ["caduta"],
+    words: ["caduta", "cadiri"],
   },
   {
     id: "sano-ernia",
@@ -10834,7 +12241,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 12 dall’alto",
-    words: ["guallara"],
+    words: ["guallara", "sanu-detto"],
   },
   {
     id: "lana-da-cardare",
@@ -10852,7 +12259,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 13 dall’alto",
-    words: ["lana"],
+    words: ["lana", "jiri", "nenti"],
   },
   {
     id: "erba-maggio",
@@ -10870,7 +12277,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 14 dall’alto",
-    words: ["erva"],
+    words: ["erva", "ppua", "mangiari", "ciucciu"],
   },
   {
     id: "bue-asino",
@@ -10888,7 +12295,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 15 dall’alto",
-    words: ["curnutu-corna"],
+    words: ["curnutu-corna", "ciucciu", "voi"],
   },
   {
     id: "sacco-vuoto",
@@ -10906,7 +12313,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 16 dall’alto",
-    words: ["saccu"],
+    words: ["saccu", "vacandi"],
   },
   {
     id: "maiale-annata",
@@ -10924,7 +12331,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 18 dall’alto",
-    words: ["mussu"],
+    words: ["mussu", "annata"],
   },
   {
     id: "amore-paniere",
@@ -10942,7 +12349,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 19 dall’alto",
-    words: ["panaru"],
+    words: ["panaru", "acqua"],
   },
   {
     id: "paradiso-vestiti",
@@ -10960,7 +12367,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 21 dall’alto",
-    words: ["panni"],
+    words: ["panni", "jiri"],
   },
   {
     id: "tosse-pulci",
@@ -10978,7 +12385,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 24 dall’alto",
-    words: ["tussa"],
+    words: ["tussa", "pulici"],
   },
   {
     id: "corde-lunghe",
@@ -10996,7 +12403,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 33 dall’alto",
-    words: ["cordi"],
+    words: ["cordi", "serpi"],
   },
   {
     id: "tessere-filare",
@@ -11014,7 +12421,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 41 dall’alto",
-    words: ["filari"],
+    words: ["filari", "tesseri"],
   },
   {
     id: "fuori-dal-ballo",
@@ -11032,7 +12439,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 43 dall’alto",
-    words: ["abballari"],
+    words: ["abballari", "abballu"],
   },
   {
     id: "casa-stretta",
@@ -11050,7 +12457,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 50 dall’alto",
-    words: ["stritta"],
+    words: ["stritta", "casa"],
   },
   {
     id: "monti-incontri",
@@ -11068,7 +12475,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, voce 51 dall’alto",
-    words: ["munti"],
+    words: ["munti", "sempri"],
   },
   {
     id: "sapere-esperienza",
@@ -11086,7 +12493,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 6,
     locator: "Salute, p. 6, voce 10 dall’alto",
-    words: ["patutu"],
+    words: ["patutu", "miadicu"],
   },
   {
     id: "ricaduta",
@@ -11104,7 +12511,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 6,
     locator: "Salute, p. 6, voce 14 dall’alto",
-    words: ["ricadia"],
+    words: ["ricadia", "malatia"],
   },
   {
     id: "piazza-vendemmia",
@@ -11323,7 +12730,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 12 contando dall’alto",
-    words: ["salutu", "doveri"],
+    words: ["salutu", "doveri", "risposta"],
   },
   {
     id: "lode-solo",
@@ -11341,7 +12748,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 28 contando dall’alto",
-    words: ["savanta"],
+    words: ["savanta", "disprezza"],
   },
   {
     id: "poco-caro",
@@ -11359,7 +12766,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, detto 47 contando dall’alto",
-    words: ["caru"],
+    words: ["caru", "pocu"],
   },
   {
     id: "mosca-scatti",
@@ -11376,7 +12783,7 @@ export const readings: Reading[] = [
     byline: "Francesco Polopoli · Dialettando",
     source: "mosca",
     locator: "Prima espressione · l’asino infastidito",
-    words: ["musca"],
+    words: ["musca", "pigliat"],
   },
   {
     id: "mosca-cavallo",
@@ -11393,7 +12800,7 @@ export const readings: Reading[] = [
     byline: "Francesco Polopoli · Dialettando",
     source: "mosca",
     locator: "Seconda espressione · la permalosità",
-    words: ["musca"],
+    words: ["musca", "cavallu"],
   },
   {
     id: "mosca-mite",
@@ -11410,7 +12817,7 @@ export const readings: Reading[] = [
     byline: "Francesco Polopoli · Dialettando",
     source: "mosca",
     locator: "Terza espressione · la mitezza",
-    words: ["musca"],
+    words: ["musca", "mali-detto"],
   },
   {
     id: "fiera-trottole",
@@ -11571,7 +12978,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Amicizia, p. 4, detto 5 contando dall’alto",
-    words: ["difhiattu"],
+    words: ["difhiattu", "amicu"],
   },
   {
     id: "pane-vino-vicino",
@@ -11589,7 +12996,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, incipit «Ppi llu pani»",
-    words: ["vinu"],
+    words: ["vinu", "pani", "vicinu"],
   },
   {
     id: "sorelle-fratelli",
@@ -11607,7 +13014,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, incipit «Suaru e frati»",
-    words: ["frati"],
+    words: ["frati", "nimicu", "suaru"],
   },
   {
     id: "vicino-specchio",
@@ -11625,7 +13032,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 1,
     locator: "Scene di vita, p. 1, incipit «Vicinu mia, spicchjiali»",
-    words: ["vicinu"],
+    words: ["vicinu", "specchjiu"],
   },
   {
     id: "pazzi-funghi",
@@ -11643,7 +13050,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, incipit «I pazzi mangianu»",
-    words: ["pazzi"],
+    words: ["pazzi", "fungi"],
   },
   {
     id: "gelosia-corna",
@@ -11661,7 +13068,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 2,
     locator: "Consigli, p. 2, incipit «L'omu gilusu mori»",
-    words: ["gilusu"],
+    words: ["gilusu", "curnutu"],
   },
   {
     id: "abito-chierica",
@@ -11679,7 +13086,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, incipit «Abitu un fa»",
-    words: ["monacu"],
+    words: ["monacu", "chjirica"],
   },
   {
     id: "cane-macelleria",
@@ -11697,7 +13104,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, incipit «U cani d'a»",
-    words: ["vucciria"],
+    words: ["vucciria", "muartu", "fhami", "cani", "sangu"],
   },
   {
     id: "debiti-peccati",
@@ -11715,7 +13122,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, incipit «I debita si»",
-    words: ["debita"],
+    words: ["debita", "piccatu"],
   },
   {
     id: "testimone-moglie",
@@ -11733,7 +13140,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 3,
     locator: "Filosofia, p. 3, incipit «Si un cridi»",
-    words: ["cridi"],
+    words: ["cridi", "muglierima"],
   },
   {
     id: "pioggia-montagna",
@@ -11751,7 +13158,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, incipit «Quandu chjiovi dda»",
-    words: ["zappa"],
+    words: ["zappa", "chjovi", "muntagna"],
   },
   {
     id: "freddo-corno",
@@ -11769,7 +13176,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, incipit «U friddu i»",
-    words: ["cuarnu"],
+    words: ["cuarnu", "voi", "fhriddu", "marzu"],
   },
   {
     id: "marzo-focolare",
@@ -11787,7 +13194,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, incipit «U veru marzu»",
-    words: ["fuacu"],
+    words: ["fuacu", "marzu"],
   },
   {
     id: "lunedi-martedi",
@@ -11805,7 +13212,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, incipit «Di luni e»",
-    words: ["luni"],
+    words: ["luni", "marti"],
   },
   {
     id: "natale-pipa",
@@ -11823,7 +13230,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 4,
     locator: "Tempo, p. 4, incipit «Veni Natali e»",
-    words: ["natali"],
+    words: ["natali", "dinari", "pippa"],
   },
   {
     id: "pace-salute",
@@ -11841,7 +13248,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, incipit «Paci e beni»",
-    words: ["dinari"],
+    words: ["dinari", "paci"],
   },
   {
     id: "sciocco-sindaco",
@@ -11859,7 +13266,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, incipit «E' miagliu fissa»",
-    words: ["sindicu"],
+    words: ["sindicu", "fissa"],
   },
   {
     id: "corna-bastonate",
@@ -11877,7 +13284,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, incipit «Supra corna vastunati.»",
-    words: ["vastunati"],
+    words: ["vastunati", "supra", "corna"],
   },
   {
     id: "cielo-levante",
@@ -11895,7 +13302,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, incipit «Ariu picurinu o»",
-    words: ["livantinu"],
+    words: ["livantinu", "acqua"],
   },
   {
     id: "giorno-oscuro",
@@ -11913,7 +13320,7 @@ export const readings: Reading[] = [
     source: "scene",
     page: 5,
     locator: "Varie, p. 5, incipit «Oji mi nghjiorna»",
-    words: ["oji"],
+    words: ["oji", "nghjiorna"],
   },
   {
     id: "occhi-gomiti",
@@ -11931,6 +13338,6 @@ export const readings: Reading[] = [
     source: "scene",
     page: 6,
     locator: "Salute, p. 6, incipit «L'uacchji se toccanu»",
-    words: ["guvitu"],
+    words: ["guvitu", "uacchji"],
   },
 ];
