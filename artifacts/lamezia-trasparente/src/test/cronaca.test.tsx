@@ -161,20 +161,21 @@ describe("Cronaca di Lamezia", () => {
 
   it("sfoglia tutte le tipologie e passa dal catalogo alle relative schede", () => {
     const { container } = render(<Cronaca />);
-    const campo = screen.getByRole("searchbox");
-    fireEvent.change(campo, { target: { value: "non-corrisponde" } });
+    fireEvent.change(screen.getByLabelText("Periodo del fatto"), { target: { value: "2026" } });
     const pannello = container.querySelector(".cr-catalogue")!;
     fireEvent.click(pannello.querySelector("summary")!);
-    expect(pannello.querySelectorAll("button")).toHaveLength(voci.length);
+    expect(pannello.querySelectorAll("button[data-tipo]")).toHaveLength(voci.length);
+    fireEvent.change(screen.getByLabelText("Cerca una categoria"), { target: { value: "T05" } });
+    expect(pannello.querySelectorAll("button[data-tipo]")).toHaveLength(1);
     const codice = within(pannello as HTMLElement).getByText("T05");
-    fireEvent.click(codice.closest("details")!.querySelector("summary")!);
+
     fireEvent.click(codice);
     expect(pannello.hasAttribute("open")).toBe(false);
     expect(document.activeElement).toBe(container.querySelector(".cr-filters"));
     expect(screen.getAllByRole("article").length).toBe(
-      filtra(archivio!, { ...vuoti, tipo: "T05" }).slice(0, 15).length,
+      filtra(archivio!, { ...vuoti, mese: "2026", tipo: "T05" }).slice(0, 15).length,
     );
-    fireEvent.click(screen.getByRole("button", { name: /Rimuovi filtro/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
     expect(screen.getAllByRole("article").length).toBe(
       Math.min(archivio!.length, 15),
     );
@@ -214,6 +215,25 @@ describe("Cronaca di Lamezia", () => {
     expect(first.querySelector("details")!.open).toBe(false);
     fireEvent.change(screen.getByLabelText("Ordina per"), { target: { value: "fatti" } });
     expect(container.querySelector("article")).toHaveAttribute("id", "fatto-" + archivio![0].event_id);
+  });
+
+  it("mantiene data e famiglia passando dalle notizie alle statistiche", () => {
+    const { container } = render(<Cronaca />);
+    const episodio = archivio!.find(e => !e.temporal.end)!;
+    const riga = container.querySelector("#fatto-" + episodio.event_id)!;
+    expect(riga.textContent).not.toContain("Ultimo articolo");
+    fireEvent.click(riga.querySelector(".cr-date button")!);
+    const giorno = episodio.temporal.start;
+    const famiglia = episodio.tipi[0].famiglia;
+    fireEvent.click(riga.querySelector(".cr-topics button")!);
+    const filtro = { ...vuoti, giorno, famiglia };
+    expect(leggiFiltri(scriviFiltri(filtro))).toEqual(filtro);
+    expect(leggiFiltri("?giorno=2026-02-31")).toEqual(vuoti);
+    fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
+    expect(container.querySelector(".cr-panel dd")?.textContent).toBe(String(filtra(archivio!, filtro).length));
+    fireEvent.click(container.querySelector('[data-month="' + giorno.slice(0, 7) + '"]')!);
+    expect(screen.getByLabelText("Periodo del fatto")).toHaveValue(giorno.slice(0, 7));
+    expect(screen.getByLabelText("Famiglia")).toHaveValue(famiglia);
   });
 
   it("filtra dagli istogrammi e conserva gli intervalli fuori dalle barre", () => {
@@ -356,11 +376,13 @@ describe("Serie temporali della rassegna", () => {
   it("aggiorna i grafici e mantiene separato lo spoglio", () => {
     render(<Cronaca />);
     fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
+    fireEvent.click(screen.getByText("Serie e confronti"));
     const intervallo = screen.getByRole("combobox", { name: "Intervallo" });
     fireEvent.change(intervallo, { target: { value: "1" } });
     fireEvent.change(screen.getByLabelText("Periodo del fatto"), { target: { value: "2025" } });
     const scelta = screen.getByLabelText("Periodo · Episodi nel tempo");
     expect(scelta.querySelectorAll("option")).toHaveLength(12);
+    fireEvent.click(screen.getByText("Copertura delle fonti"));
     expect(screen.getByText("Spoglio degli archivi")).toBeTruthy();
     fireEvent.change(screen.getByRole("combobox", { name: "Archivio da esplorare" }), { target: { value: "cityonelamezia.it" } });
     expect(screen.getByText(/Articoli di City One per mese/)).toBeTruthy();
@@ -457,7 +479,7 @@ describe("Confronto con l’anno precedente", () => {
     };
     const righe = [...container.querySelectorAll(".cr-families summary")];
     expect(righe.map(cifre)).toEqual(famiglie.map((famiglia) => attese({ famiglia })));
-    const tipi = [...container.querySelectorAll(".cr-families button")];
+    const tipi = [...container.querySelectorAll(".cr-families button[data-tipo]")];
     expect(tipi.map(cifre)).toEqual(voci.map((v) => attese({ tipo: v.codice })));
   });
 
