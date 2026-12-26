@@ -135,6 +135,7 @@ export function Tracce() {
               Per luogo
             </Link>
           </nav>
+          <Link className="inline-block py-3 underline" href="/lamezia-nel-tempo">Atlante storico · Lamezia nel tempo →</Link>
           <p>
             {onMap
               ? "Scegli un luogo e leggi gli strati che conserva."
