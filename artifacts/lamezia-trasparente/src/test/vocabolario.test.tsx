@@ -516,6 +516,25 @@ describe("Vocabolario lametino", () => {
     expect(place).toHaveTextContent("Sant’Eufemia Lamezia · centro ferroviario");
     expect(form.querySelector('select[name="Tipo di testimonianza"]')).toBeRequired();
   });
+  it("distingue la trottola di riserva dal modo di dire sambiasino", () => {
+    expect(view("q=servu+d'i+piconi").selected?.id).toBe("sarvu-piconi");
+    expect(view("area=sambiase&q=servu+d'i+piconi").results).toHaveLength(0);
+    expect(view("area=sambiase&vista=proverbi&q=sarvu+di+piconi").selected?.id)
+      .toBe("pagare-per-tutti");
+    expect(view("area=nicastro&vista=proverbi&q=sarvu").results).toHaveLength(0);
+    expect(textsFor("sarvu-piconi").map((t) => t.id).sort()).toEqual([
+      "fiera-trottole", "pagare-per-tutti", "trottole",
+    ]);
+  });
+
+  it("conserva il singolare e il plurale nelle rispettive frasi sulle cicale", () => {
+    const word = wordById.get("cicali")!;
+    const spelling = (id: string) =>
+      formsIn(readings.find((t) => t.id === id)!, word).map((f) => f.spelling);
+    expect(spelling("cicala-fico")).toEqual(["cicala"]);
+    expect(spelling("cicale-grano")).toEqual(["cicali"]);
+  });
+
   it("confronta le forme di una locuzione senza scambiare le aree", () => {
     expect(view("area=confronti&q=barriquestra").selected?.id).toBe("barriquerta");
     expect(view("area=nicastro&q=barriquestra").selected?.id).toBe("barriquerta");
