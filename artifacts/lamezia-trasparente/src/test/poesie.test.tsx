@@ -9,7 +9,7 @@ import {
 import axe from "axe-core";
 import { poems, searchPoems, signatures } from "@/data/poesie";
 import { readings } from "@/data/vocabolario";
-import { wordById } from "@/lib/vocabolario";
+import { formsIn, textsFor, wordById } from "@/lib/vocabolario";
 import { Poesie } from "@/pages/Poesie";
 import { Vocabolario } from "@/pages/Vocabolario";
 
@@ -22,7 +22,7 @@ afterEach(cleanup);
 
 describe("Le poesie del Lametino", () => {
   it("uses only dialect poetry from the dictionary and keeps every source traceable", () => {
-    expect(poems.filter((p) => p.dictionary).map((p) => p.id)).toEqual(
+    expect(poems.map((p) => p.id)).toEqual(
       readings.filter((r) => r.genre === "Poesia").map((r) => r.id),
     );
     expect(new Set(poems.map((p) => p.id)).size).toBe(poems.length);
@@ -32,7 +32,13 @@ describe("Le poesie del Lametino", () => {
       expect(poem.credit.trim()).not.toBe("");
       expect(poem.note.length).toBeGreaterThan(30);
       if (!poem.author) expect(poem.caution).toBeTruthy();
-      for (const id of poem.words) expect(wordById.has(id)).toBe(true);
+      expect(poem.words.length).toBeGreaterThan(0);
+      for (const id of poem.words) {
+        const reading = textsFor(id).find((t) => t.id === poem.id)!;
+        expect(reading?.genre).toBe("Poesia");
+        expect(formsIn(reading, wordById.get(id)!).length).toBeGreaterThan(0);
+        expect(poem.comparisons ?? []).not.toContain(id);
+      }
     }
     expect(poems.find((p) => p.id === "africano")?.url).toMatch(/#page=74$/);
     expect(signatures).not.toContain("La Nuova Stampa");
@@ -59,8 +65,13 @@ describe("Le poesie del Lametino", () => {
     show("?testo=vendemmia");
     expect(screen.queryByRole("link", { name: /nell’Atlante/ })).toBeNull();
   });
+  it("links the stars in the lullaby to the actual spelling in the verse", () => {
+    const reading = textsFor("stilli").find((t) => t.id === "ninna-bambiniallu")!;
+    expect(formsIn(reading, wordById.get("stilli")!).map((f) => f.spelling))
+      .toContain("stilli");
+  });
   it("distinguishes a lexical comparison from an attestation", () => {
-    window.history.replaceState(null, "", "/vocabolario/?voce=stilli");
+    window.history.replaceState(null, "", "/vocabolario/?voce=vinella");
     render(<Vocabolario />);
     expect(screen.getByRole("link", { name: /Per confronto.*Ninna allu Bambiniallu/ }))
       .toHaveAttribute("href", "/poesie/?testo=ninna-bambiniallu");
