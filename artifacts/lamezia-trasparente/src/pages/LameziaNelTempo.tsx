@@ -30,6 +30,9 @@ export function LameziaNelTempo() {
         <h1 className="mt-6 font-serif text-4xl sm:text-6xl">Lamezia <em>nel tempo</em></h1>
         <p className="my-4">Dove abitavano le persone prima che esistesse Lamezia Terme?</p>
         <Link className="underline" href="/tracce/">Tracce del Lametino · Periodi e fonti</Link>
+        <p className="my-3 text-sm text-muted-foreground">
+          Selezione parziale · Controllo tecnico del <time dateTime="2026-12-26">26 dicembre 2026</time>. Le fonti documentano singole testimonianze, non la continuità degli insediamenti.
+        </p>
         <AtlanteStorico />
         <h2 className="my-4 font-serif text-3xl">Undici tappe nella piana</h2>
         <div role="group" aria-label="Segui un territorio" className="flex flex-wrap gap-2">
