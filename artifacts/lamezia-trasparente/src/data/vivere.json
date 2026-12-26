@@ -1369,6 +1369,23 @@
       "note": "Incontro con produttori e degustazioni; musica e intrattenimento dalle 22:00."
     },
     {
+      "id": "supernova-finale-lamezia",
+      "title": "Supernova · finale di Lamezia Terme",
+      "category": "Musica",
+      "place": "santo-bevitore",
+      "start": "2026-12-27T18:30",
+      "cost": "free",
+      "sources": [
+        "https://colorfest.it/supernova-finale-lamezia-terme-27-dicembre/",
+        "https://colorfest.it/supernova/",
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/18/lamezia-terme-natale-insieme-2026-2027-altre-5-proposte-entrano-in-calendario/70950/"
+      ],
+      "checked": "2026-12-26",
+      "series": "Color Fest",
+      "status": "changed",
+      "note": "Il programma del Color Fest indica l’inizio alle 18:30."
+    },
+    {
       "id": "sav-dj",
       "title": "Festa di Natale con DJ set",
       "category": "Musica",
@@ -1382,18 +1399,16 @@
       "series": "Insieme per Savutano"
     },
     {
-      "id": "supernova-finale-lamezia",
-      "title": "Supernova · finale di Lamezia Terme",
-      "category": "Musica",
-      "place": "santo-bevitore",
+      "id": "tip-bi-u-2026-12-27",
+      "title": "BI-U",
+      "category": "Teatro",
+      "place": "tip",
       "start": "2026-12-27T19:00",
-      "cost": "free",
+      "cost": "paid",
       "sources": [
-        "https://colorfest.it/supernova/",
-        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/18/lamezia-terme-natale-insieme-2026-2027-altre-5-proposte-entrano-in-calendario/70950/"
+        "https://www.diyticket.it/events/teatro/36238/bi-u"
       ],
-      "checked": "2026-12-19",
-      "series": "Color Fest"
+      "checked": "2026-12-26"
     },
     {
       "id": "50cbd4a24cf320e1",
@@ -1401,11 +1416,12 @@
       "category": "Cinema",
       "place": "chiostro",
       "start": "2026-12-27T21:00",
-      "cost": "unknown",
+      "cost": "paid",
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/l-anno-nuovo-che-non-arriva"
       ],
-      "checked": "2026-12-23"
+      "checked": "2026-12-26",
+      "note": "Per la rassegna serve una tessera associativa da 10 euro."
     },
     {
       "id": "f61df5e50b41477b",
@@ -1709,11 +1725,12 @@
       "category": "Cinema",
       "place": "chiostro",
       "start": "2026-12-30T21:00",
-      "cost": "unknown",
+      "cost": "paid",
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/era-meglio-domani"
       ],
-      "checked": "2026-12-23"
+      "checked": "2026-12-26",
+      "note": "Per la rassegna serve una tessera associativa da 10 euro."
     },
     {
       "id": "spiritual-front-30",
@@ -1962,11 +1979,12 @@
       "category": "Cinema",
       "place": "chiostro",
       "start": "2027-01-03T21:00",
-      "cost": "unknown",
+      "cost": "paid",
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/bugonia"
       ],
-      "checked": "2026-12-23"
+      "checked": "2026-12-26",
+      "note": "Per la rassegna serve una tessera associativa da 10 euro."
     },
     {
       "id": "mulino-bosco4",
