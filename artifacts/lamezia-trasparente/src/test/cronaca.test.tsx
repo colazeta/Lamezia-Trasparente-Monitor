@@ -256,12 +256,15 @@ describe("Cronaca di Lamezia", () => {
   });
 
   it("apre il mese scelto dalla copertura e azzera la ricerca", () => {
+    window.history.replaceState(null, "", "/cronaca/?mappa=ipotesi");
     render(<Cronaca />);
+    expect(screen.getByRole("button", { name: "Ipotesi di reato" })).toBeTruthy();
     fireEvent.change(screen.getByRole("searchbox"), {
       target: { value: "nessunriscontro" },
     });
     fireEvent.click(screen.getByText("Copertura mensile e qualità delle date"));
     fireEvent.click(screen.getByRole("button", { name: /luglio 2026/i }));
+    expect(screen.queryByRole("button", { name: "Ipotesi di reato" })).toBeNull();
     expect(screen.getByText("Coltivazioni su un’area del demanio marittimo")).toBeTruthy();
     expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
     expect(screen.getAllByRole("article").length).toBe(

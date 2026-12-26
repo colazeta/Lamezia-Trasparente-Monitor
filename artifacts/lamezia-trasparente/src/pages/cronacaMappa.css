@@ -83,7 +83,7 @@
 }
 .cr-map-status button { min-height: 44px; }
 .cr-map-status span { overflow-wrap: anywhere; }
-.cr-panel .cr-map-note { font-size: .86rem; }
+.cr-panel .cr-map-note { width: 100%; margin: .2rem 0; font-size: .81rem; line-height: 1.4; }
 .cr-geo:has(.cr-cartografia) { margin: .85rem 0 0; gap: .45rem 1.1rem; }
 .cr-cartografia { min-width: 0; }
 .cr-map-dialog {

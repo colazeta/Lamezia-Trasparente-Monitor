@@ -224,6 +224,9 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
       </span>
       {attivo && <button type="button" onClick={() => scegli("")}>Rimuovi luogo</button>}
       {lettura}
+      <p id="cr-map-note" className="cr-map-note">
+        La mappa mostra la copertura giornalistica. Non misura il rischio e non attesta reati.
+      </p>
     </div>
   );
   return (
@@ -238,7 +241,7 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
       <div className="cr-geo">
         <div className="cr-cartografia">
           {estesa ? (
-            <dialog ref={dialogo} aria-label="Mappa degli episodi" className="cr-map-dialog" onCancel={chiudi}>
+            <dialog aria-describedby="cr-map-note" ref={dialogo} aria-label="Mappa degli episodi" className="cr-map-dialog" onCancel={chiudi}>
               {carte}
               {conteggio}
             </dialog>
@@ -254,7 +257,6 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
           ))}
         </div>
       </div>
-      <p className="cr-map-note">La mappa mostra la copertura giornalistica. Non misura il rischio e non attesta reati.</p>
       <details>
         <summary>Come leggere la mappa</summary>
         <p>Il giallo indica la maggiore concentrazione di episodi riportati dalla stampa.</p>

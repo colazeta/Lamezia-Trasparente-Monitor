@@ -412,7 +412,7 @@ export function Cronaca() {
                 type="search"
                 maxLength={120}
                 value={f.q}
-                placeholder="Cerca fatti o luoghi"
+                placeholder="Fatti o luoghi"
                 onChange={(e) => modifica({ q: e.target.value })}
               />
             </span>
@@ -676,6 +676,7 @@ export function Cronaca() {
                 disabled={!schede}
                 onClick={() => {
                   if (quadro.current) quadro.current.open = false;
+                  setTutta(true);
                   modifica({ ...vuoti, mese: chiave });
                   filtri.current?.focus({ preventScroll: true });
                   filtri.current?.scrollIntoView?.({ block: "start" });

@@ -1769,6 +1769,10 @@ try {
   await tap(".cr-map-expand");
   await until("Expanded heatmap", () => has(".cr-map-dialog[open] .cr-density"));
   await checkLayout(".cr-map-close");
+  assert.ok(await run(`
+    const note = document.querySelector(".cr-map-dialog[open] .cr-map-note");
+    return note?.getBoundingClientRect().height > 0 && note.textContent.includes("Non misura il rischio");
+  `), "The coverage caveat must remain in the fullscreen map");
   await tap(".cr-map-close");
   await until("Back to map", () => has(".cr-map-expand"));
   await tap('.cr-views [data-mode="Statistiche"]');
