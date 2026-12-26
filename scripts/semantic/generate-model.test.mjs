@@ -93,10 +93,14 @@ test("the public atlas export uses only declared lt terms", async () => {
   const declared = new Set(
     (
       (await read(`${assets}/ontology.ttl`)) +
-      (await read(`${assets}/territory.ttl`))
+      (await read(`${assets}/territory.ttl`)) +
+      (await read(`${assets}/universal.ttl`))
     ).match(/^lt:\w+(?= a )/gm),
   );
-  const source = await read("lib/civic-atlas/src/jsonld.ts");
+  const source =
+    (await read("lib/civic-atlas/src/jsonld.ts")) +
+    (await read("lib/civic-atlas/src/connections.ts")) +
+    (await read("lib/civic-atlas/src/universal.mjs"));
   const kinds = source.match(/const types[^{]*\{([^}]*)\}/)[1];
   const used = new Set([
     ...source.match(/(?<=")lt:[A-Za-z]\w*(?=")/g),

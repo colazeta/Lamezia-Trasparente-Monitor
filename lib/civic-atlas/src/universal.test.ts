@@ -15,6 +15,12 @@ test("federation reuses the established place, preserves base records and report
   assert.equal(nodes[0],base["@graph"][0]);
   const m=nodes.find(x=>x["@type"]==="lt:CivicMemory");
   assert.deepEqual(m["dct:spatial"],[{"@id":placeId}]);
+  assert.deepEqual(m["lt:isMemoryOfPlace"],[{"@id":placeId}]);
+  assert.deepEqual(m["lt:hasMemoryTheme"],m["dct:subject"]);
+  assert.deepEqual(m["lt:hasLocationEvidence"][0]["lt:indicatesPlace"],{"@id":placeId});
+  assert.ok(m["lt:hasLocationEvidence"][0]["dct:identifier"]);
+  const control=nodes.find(x=>x["@type"]==="lt:ControlRequirement");
+  assert.deepEqual(control["lt:hasControlFunction"],control["dct:subject"]);
   assert.equal(m["lt:hasLocationEvidence"][0]["dct:type"],"calendar-crosswalk");
   assert.deepEqual(result.coverage.unresolvedCalendarPlaces,[{memory:"stable",place:"missing"}]);
   assert.equal(result.coverage.counts.civicReferences,1);

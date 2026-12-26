@@ -85,6 +85,7 @@ describe("Atlante dei temi", () => {
     const entries = screen.getAllByRole("article");
     expect(entries).toHaveLength(2);
     expect(entries[0]).toHaveTextContent("Approvazione del progetto");
+    expect(entries[1]).toHaveTextContent("Citata nella scheda selezionata");
     expect(
       within(entries[0]).getByRole("link", { name: /Atto comunale/ }),
     ).toHaveAttribute("href", sources[0].url);
