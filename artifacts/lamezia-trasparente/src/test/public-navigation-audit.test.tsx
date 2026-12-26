@@ -1,0 +1,252 @@
+import { fireEvent, render, renderHook } from "@testing-library/react";
+import ts from "typescript";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { matchRoute, Router, useRouter } from "wouter";
+import routerSource from "../Router.tsx?raw";
+import { BranchStrip } from "../components/layout/BranchStrip";
+import {
+  ARCHIVE,
+  BRANCHES,
+  OFF_MENU,
+  PARTICIPATION,
+} from "../components/layout/branches";
+import {
+  currentTab,
+  destinations,
+  findPlace,
+  normalizePath,
+} from "../components/layout/navState";
+import {
+  findSections,
+  searchSections,
+} from "../components/search/sectionSearch";
+import {
+  COUNCIL_SESSION_V0_DEMO_PATH,
+  PERSONAL_PATHS,
+  PUBLIC_INDEXABLE_PATHS,
+} from "../data/publicRoutes";
+import sessions from "../pages/Convocazioni.tsx?raw";
+import { Esplora } from "../pages/Esplora";
+import { SITE_SECTIONS } from "../pages/Guida";
+import checks from "../pages/Monitoraggio.tsx?raw";
+
+// Start from the router, independently of the sitemap and menu registries.
+// Read JSX nodes so that comments, string examples and PageMeta do not count.
+function tags(source: string, names: string[], inside?: string) {
+  const tree = ts.createSourceFile("input.tsx", source, ts.ScriptTarget.Latest);
+  const items: Record<string, string>[] = [];
+  function visit(node: ts.Node, active = !inside) {
+    if (
+      ts.isJsxElement(node) &&
+      node.openingElement.tagName.getText(tree) === inside
+    )
+      active = true;
+    if (
+      active &&
+      (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) &&
+      names.includes(node.tagName.getText(tree))
+    ) {
+      const fields: Record<string, string> = {};
+      for (const prop of node.attributes.properties) {
+        if (!ts.isJsxAttribute(prop) || !prop.initializer) continue;
+        const value = prop.initializer;
+        fields[prop.name.getText(tree)] = ts.isStringLiteral(value)
+          ? value.text
+          : value.getText(tree);
+      }
+      items.push(fields);
+    }
+    node.forEachChild((child) => visit(child, active));
+  }
+  visit(tree);
+  return items;
+}
+
+const routes = tags(
+  routerSource,
+  ["Route", "PublicRouteWithMeta"],
+  "MainLayout",
+)
+  .filter(({ path }) => path !== undefined)
+  .map(({ path, component }) => ({
+    path,
+    redirect: /Redirect\s*\}$/.test(component ?? ""),
+  }));
+const pages = routes
+  .filter(({ path, redirect }) => !redirect && !path.includes(":"))
+  .map(({ path }) => path);
+const contextual = [
+  { path: "/archivio-sedute", parent: "/convocazioni", source: sessions },
+  { path: "/monitoraggio/nuovo", parent: "/monitoraggio", source: checks },
+];
+const guide = SITE_SECTIONS.flatMap(({ items }) => items);
+function uniqueLinks(hrefs: string[]) {
+  // A slash or a reordered query does not create a second destination.
+  const seen = new Set<string>();
+  for (const href of hrefs) {
+    const url = new URL(href, window.location.origin);
+    expect(url.origin).toBe(window.location.origin);
+    url.searchParams.sort();
+    const key = normalizePath(url.pathname) + url.search + url.hash;
+    expect(seen.has(key), "Duplicate " + href).toBe(false);
+    seen.add(key);
+  }
+}
+
+const links = (scope: HTMLElement) =>
+  Array.from(
+    scope.querySelectorAll("a[href]"),
+    (link) => link.getAttribute("href")!,
+  );
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  window.history.replaceState(null, "", "/");
+});
+
+describe("public navigation audit", () => {
+  it("accounts for every public page, including contextual pages and the demo fixture", () => {
+    const paths = [...PUBLIC_INDEXABLE_PATHS, ...PERSONAL_PATHS]
+      .filter((path) => path !== COUNCIL_SESSION_V0_DEMO_PATH)
+      .map(normalizePath);
+    expect(pages.slice().sort()).toEqual(
+      [...paths, ...contextual.map(({ path }) => path)].sort(),
+    );
+    for (const { path, source } of contextual)
+      expect(tags(source, ["Link", "a"]).map((item) => item.href)).toContain(
+        path,
+      );
+    const { result } = renderHook(() => useRouter());
+    const resolve = (path: string) =>
+      routes.find(
+        (entry) => matchRoute(result.current.parser, entry.path, path)[0],
+      );
+    expect(resolve(COUNCIL_SESSION_V0_DEMO_PATH)?.path).toBe(
+      "/convocazioni/:id",
+    );
+    for (const { href } of BRANCHES) {
+      if (href !== "/")
+        expect(resolve(href)?.path, href).toBe("/esplora/:ramo");
+    }
+    const tabs = [...destinations.map(({ tab }) => tab), PARTICIPATION.slug];
+    for (const route of routes) {
+      // Switch uses first match. A path such as /monitoraggio/nuovo must
+      // resolve before /monitoraggio/:id, even when both exist in the file.
+      const sample = route.path
+        .replace(":ramo", "mappe")
+        .replace(/:\w+/g, "example");
+      expect(resolve(sample), route.path).toBe(route);
+      if (!route.redirect) expect(tabs, sample).toContain(currentTab(sample));
+    }
+  });
+
+  it("finds a single owner for each view and keeps hidden pages discoverable by name", () => {
+    uniqueLinks(destinations.map(({ href }) => href));
+    for (const { tab, href } of destinations)
+      expect(currentTab(href), href).toBe(tab);
+    uniqueLinks(guide.map(({ href }) => href));
+    uniqueLinks(searchSections.map(({ href }) => href));
+    for (const branch of BRANCHES) {
+      for (const { href } of branch.items) {
+        const { pathname, search } = new URL(href, window.location.origin);
+        const place = findPlace(pathname, search);
+        expect(place?.branch.slug, href).toBe(branch.slug);
+        expect(place?.item?.href, href).toBe(href);
+      }
+    }
+    for (const href of Object.keys(OFF_MENU)) {
+      const entry = guide.find((item) => item.href === href);
+      expect(entry?.listed, href).toBe(false);
+      const results = findSections(entry!.title);
+      expect(
+        [results?.shortcut, ...(results?.related ?? [])].map(
+          (item) => item?.href,
+        ),
+        href,
+      ).toContain(href);
+    }
+  });
+
+  it.each([false, true])(
+    "connects the public routes to the main destinations, archive and search (wide=%s)",
+    (wide) => {
+      const original = window.matchMedia;
+      vi.stubGlobal("matchMedia", (query: string) => ({
+        ...original(query),
+        matches: wide && query.includes("64rem"),
+      }));
+      window.history.replaceState(null, "", "/esplora");
+      const archive = render(
+        <Router>
+          <Esplora />
+        </Router>,
+      );
+      const archiveLinks = new Set<string>();
+      const controls = archive.container.querySelectorAll(
+        "button[aria-expanded]",
+      );
+      for (const [index, branch] of ARCHIVE.entries()) {
+        if (wide) fireEvent.click(controls[index]);
+        else if (index)
+          fireEvent.click(
+            archive.getByRole("button", { name: "Raccolta successiva" }),
+          );
+        const frame = links(archive.container);
+        uniqueLinks(frame);
+        expect(frame).toContain(branch.href);
+        for (const { href } of branch.items) expect(frame).toContain(href);
+        for (const href of frame) archiveLinks.add(href);
+      }
+      archive.unmount();
+
+      window.history.replaceState(null, "", "/opendata");
+      const data = render(
+        <Router>
+          <BranchStrip />
+        </Router>,
+      );
+      const start = [
+        ...destinations.map(({ href }) => href),
+        PARTICIPATION.href,
+      ];
+      const collections = BRANCHES.filter(({ href }) => href !== "/").map(
+        ({ href }) => href,
+      );
+      const targets = new Set([...pages, ...collections]);
+      const reached = new Set<string>();
+      function follow(href: string) {
+        const path = normalizePath(href);
+        expect(targets.has(path), "Unknown or legacy link " + href).toBe(true);
+        reached.add(path);
+      }
+      for (const href of start) follow(href);
+      expect(reached.has("/esplora")).toBe(true);
+      expect(reached.has("/opendata")).toBe(true);
+      for (const href of archiveLinks) follow(href);
+      const dataLinks = links(data.container);
+      uniqueLinks(dataLinks);
+      for (const href of dataLinks) follow(href);
+      data.unmount();
+      expect(reached.has("/guida")).toBe(true);
+      expect(collections.filter((href) => !reached.has(href))).toEqual([]);
+      // Guida.test and Esplora.test check that these inventories are rendered.
+      // Only expand a collection after a matching entry was actually found.
+      for (const branch of BRANCHES) {
+        expect(reached.has(branch.href), branch.href).toBe(true);
+        for (const item of branch.items) follow(item.href);
+      }
+      for (const entry of guide) if (entry.listed) follow(entry.href);
+      const exceptions = [
+        ...Object.keys(OFF_MENU),
+        ...contextual.map(({ path }) => path),
+      ];
+      expect(pages.filter((path) => !reached.has(path)).sort()).toEqual(
+        exceptions.sort(),
+      );
+      for (const entry of searchSections) follow(entry.href);
+      for (const { path, parent } of contextual)
+        if (reached.has(parent)) follow(path);
+      expect(pages.filter((path) => !reached.has(path))).toEqual([]);
+    },
+  );
+});

@@ -2,7 +2,7 @@ import axe from "axe-core";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Route, Router } from "wouter";
-import { BRANCHES, SHELF } from "@/components/layout/branches";
+import { ARCHIVE, BRANCHES, DATA, PROJECT } from "@/components/layout/branches";
 import { Esplora, Raccolta } from "./Esplora";
 
 function visit(path: string, wide = false) {
@@ -31,22 +31,24 @@ afterEach(() => {
 });
 
 describe("Esplora", () => {
-  it("shows seven covers and the sections of the current one", async () => {
+  it("shows the five archive covers and the sections of the current one", async () => {
     const { container } = visit("/esplora");
     expect(screen.getByRole("heading", { name: "Archivio", level: 1 })).toBeVisible();
     const covers = container.querySelectorAll<HTMLAnchorElement>(".cover");
     expect(Array.from(covers, (cover) => cover.getAttribute("href"))).toEqual(
-      SHELF.map(({ href }) => href),
+      ARCHIVE.map(({ href }) => href),
     );
     const list = () => screen.getByRole("region");
     expect(list()).toHaveAccessibleName("Decisioni");
-    expect(hrefs(list())).toEqual(SHELF[0].items.map(({ href }) => href));
+    expect(hrefs(list())).toEqual(ARCHIVE[0].items.map(({ href }) => href));
     expect(
       screen.getByRole("button", { name: "Raccolta precedente" }),
     ).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Raccolta successiva" }));
     expect(list()).toHaveAccessibleName("Spesa");
-    expect(hrefs(list())).toEqual(SHELF[1].items.map(({ href }) => href));
+    expect(screen.getByRole("link", { current: true })).toHaveAttribute("href", "/esplora/spesa");
+    expect(list()).toHaveTextContent("Progetti, finanziamenti e pagamenti");
+    expect(hrefs(list())).toEqual(ARCHIVE[1].items.map(({ href }) => href));
     expect(window.location.search).toBe("?raccolta=spesa");
     expect(
       (
@@ -57,18 +59,36 @@ describe("Esplora", () => {
     ).toEqual([]);
   });
 
+  it.each([
+    ["mappe", "/esplora/mappe"],
+    ["dati", "/opendata"],
+    ["osservatorio", "/esplora/osservatorio"],
+  ])("keeps old bookmarks for %s and their filters", async (slug, destination) => {
+    visit(`/esplora?raccolta=${slug}&anno=2025#ricerca`);
+    await expect.poll(() => window.location.pathname).toBe(destination);
+    expect(window.location.search).toBe("?anno=2025");
+    expect(window.location.hash).toBe("#ricerca");
+  });
+
+  it("shows a single shortcut to the saved entries", () => {
+    visit("/esplora?raccolta=tradizioni");
+    const links = hrefs(document.body);
+    expect(links).toContain("/preferiti");
+    expect(new Set(links).size).toBe(links.length);
+  });
+
   it("reopens the collection written in the address", () => {
-    visit("/esplora?raccolta=dati");
-    expect(screen.getByRole("region")).toHaveAccessibleName("Dati");
+    visit("/esplora?raccolta=legalita");
+    expect(screen.getByRole("region")).toHaveAccessibleName("Legalità");
     expect(
       screen.getByRole("button", { name: "Raccolta successiva" }),
     ).toBeDisabled();
   });
 
   it("opens one collection at a time on a wide screen", () => {
-    visit("/esplora?raccolta=mappe", true);
+    visit("/esplora?raccolta=spesa", true);
     const open = screen.getByRole("button", { expanded: true });
-    expect(open).toHaveTextContent("Mappe");
+    expect(open).toHaveTextContent("Spesa");
     const tradition = screen.getByRole("button", { name: "Tradizioni" });
     expect(tradition).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(tradition);
@@ -92,12 +112,14 @@ describe("pages of the collections", () => {
       const { href, label, items } = branch;
       visit(href);
       expect(
-        screen.getByRole("heading", { level: 1, name: slug === "mappe" ? "Atlante" : label }),
+        screen.getByRole("heading", { level: 1, name: branch === DATA ? "Guida ai dati" : label }),
       ).toBeVisible();
       const links = hrefs(document.body);
       for (const item of items) expect(links).toContain(item.href);
-      const back = SHELF.includes(branch) ? "/esplora?raccolta=" + slug : "/esplora";
-      expect(screen.getByRole("link", { name: "Archivio" })).toHaveAttribute("href", back);
+      const back = screen.queryByRole("link", { name: "Archivio" });
+      if (ARCHIVE.includes(branch)) expect(back).toHaveAttribute("href", "/esplora?raccolta=" + slug);
+      else if (branch === PROJECT) expect(back).toHaveAttribute("href", "/esplora");
+      else expect(back).toBeNull();
     },
   );
 

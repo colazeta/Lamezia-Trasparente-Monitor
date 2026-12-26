@@ -24,6 +24,9 @@
 [data-ramo="legalita"] {
   --ramo: hsl(22 43% 16%);
 }
+[data-ramo="osservatorio"] {
+  --ramo: hsl(196 57% 19%);
+}
 [data-ramo="dati"] {
   --ramo: hsl(156 52% 24%);
 }

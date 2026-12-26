@@ -75,8 +75,8 @@ describe("OpenData canonical dataset registry", () => {
       ]),
     );
 
-    expect(census?.distributions).toHaveLength(1);
-    expect(getOpenDataDatasetFormats(census!)).toEqual(["GeoJSON"]);
+    expect(census?.distributions).toHaveLength(4);
+    expect(getOpenDataDatasetFormats(census!)).toEqual(["GeoJSON", "CSV", "XLSX", "ZIP"]);
     expect(pnrr?.distributions?.[0]?.url).toBe(
       "/data/curated/pnrr/lamezia-pnrr-projects.json",
     );
@@ -91,7 +91,10 @@ describe("OpenData canonical dataset registry", () => {
     expect(stats.totalFamilies).toBe(10);
     expect(stats.publishedThemes).toBe(6);
     expect(stats.totalSources).toBe(7);
-    expect(stats.totalFormats).toBe(4);
+    expect(stats.totalFormats).toBe(6);
+    for (const id of ["csv", "xlsx", "zip"]) {
+      expect(stats.byFormat.find((entry) => entry.id === id)?.count).toBe(4);
+    }
     expect(stats.documentedStatusDatasets).toBe(6);
     expect(stats.automatedDatasets).toBe(4);
     expect(stats.temporalCoverage).toMatchObject({

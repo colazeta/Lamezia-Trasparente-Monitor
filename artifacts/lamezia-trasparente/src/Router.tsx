@@ -576,8 +576,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/esplora"
                 component={Esplora}
-                title="Esplora"
-                description="Decisioni, spesa, chi governa, mappe, tradizioni, legalità e dati di Lamezia Terme."
+                title="Archivio"
+                description="Atti e decisioni, spesa pubblica, amministratori, tradizioni e legalità a Lamezia Terme."
               />
               <Route path="/esplora/:ramo" component={Raccolta} />
               <Route path="/preferiti" component={Preferiti} />

@@ -13,7 +13,7 @@ import {
   Info,
   Map as MapIcon,
 } from "lucide-react";
-import { Link, useParams, useSearch } from "wouter";
+import { Link, Redirect, useParams, useSearch } from "wouter";
 import chiGoverna from "@/assets/raccolte/chi-governa.webp";
 import dati from "@/assets/raccolte/dati.webp";
 import decisioni from "@/assets/raccolte/decisioni.webp";
@@ -25,12 +25,15 @@ import tradizioni from "@/assets/raccolte/tradizioni.webp";
 import { HomeAtlases } from "@/components/home/HomeAtlases";
 import { usePaused } from "@/components/home/motion/clock";
 import {
+  ARCHIVE,
+  ATLAS,
+  DATA,
+  DATA_CATALOG,
   findBranch,
+  OBSERVATORY,
   PROJECT,
-  SHELF,
   type Branch,
 } from "@/components/layout/branches";
-import { OBSERVATORY } from "@/components/layout/navState";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { useFavorites } from "@/lib/favorites";
@@ -94,18 +97,32 @@ function Sections({ branch }: { branch: Branch }) {
   );
 }
 
-/** `/esplora`: the seven collections, with the open one kept in the address. */
+// Preferiti is already available in the header of the archive.
+const collections = ARCHIVE.map((branch) => ({
+  ...branch,
+  items: branch.items.filter(({ href }) => href !== "/preferiti"),
+}));
+
+/** Keep existing bookmarks when a collection gets its own destination. */
 export function Esplora() {
   const wide = useWide();
   const favorites = useFavorites().length;
-  const asked = new URLSearchParams(useSearch()).get("raccolta");
+  const params = new URLSearchParams(useSearch());
+  const asked = params.get("raccolta");
+  const standalone = [ATLAS, DATA, OBSERVATORY].find(({ slug }) => slug === asked);
+  if (standalone) {
+    params.delete("raccolta");
+    const query = params.toString();
+    const target = standalone === DATA ? DATA_CATALOG : standalone.href;
+    return <Redirect to={target + (query ? "?" + query : "") + window.location.hash} replace />;
+  }
   const index = Math.max(
     0,
-    SHELF.findIndex(({ slug }) => slug === asked),
+    ARCHIVE.findIndex(({ slug }) => slug === asked),
   );
   function open(next: number) {
     const url = new URL(window.location.href);
-    if (next) url.searchParams.set("raccolta", SHELF[next].slug);
+    if (next) url.searchParams.set("raccolta", ARCHIVE[next].slug);
     else url.searchParams.delete("raccolta");
     window.history.replaceState(window.history.state, "", url);
   }
@@ -114,7 +131,7 @@ export function Esplora() {
       <div className="civic-wrap">
         <PageMeta
           title="Archivio — a Lumera"
-          description="Decisioni, spesa, chi governa, mappe, tradizioni, legalità e dati di Lamezia Terme: sette raccolte con tutte le sezioni del sito."
+          description="Atti e decisioni, spesa pubblica, amministratori, tradizioni e legalità a Lamezia Terme."
           path="/esplora"
         />
         <div className="explore-top">
@@ -154,7 +171,7 @@ interface Choice {
 function Carousel({ index, open }: Choice) {
   const row = useRef<HTMLUListElement>(null);
   const start = useRef(index);
-  const branch = SHELF[index];
+  const branch = collections[index];
 
   function bring(next: number, behavior: ScrollBehavior) {
     const list = row.current;
@@ -186,12 +203,13 @@ function Carousel({ index, open }: Choice) {
   }
   return (
     <>
-      <ul ref={row} className="covers" onScroll={settle}>
-        {SHELF.map(({ slug, href, label, items }, position) => (
+      <ul ref={row} className="covers" aria-label="Raccolte dell’archivio" onScroll={settle}>
+        {collections.map(({ slug, href, label, items }, position) => (
           <li key={slug}>
             <Link
               href={href}
               className="cover"
+              aria-current={position === index ? "true" : undefined}
               data-ramo={slug}
               data-current={position === index || undefined}
             >
@@ -220,14 +238,14 @@ function Carousel({ index, open }: Choice) {
           <ChevronLeft size={20} aria-hidden="true" />
         </button>
         <span aria-hidden="true">
-          {SHELF.map(({ slug }, position) => (
+          {collections.map(({ slug }, position) => (
             <i key={slug} data-current={position === index || undefined} />
           ))}
         </span>
         <button
           type="button"
           aria-label="Raccolta successiva"
-          disabled={index === SHELF.length - 1}
+          disabled={index === ARCHIVE.length - 1}
           onClick={() => move(1)}
         >
           <ChevronRight size={20} aria-hidden="true" />
@@ -238,11 +256,12 @@ function Carousel({ index, open }: Choice) {
           {branch.label}
         </h2>
         <ul>
-          {branch.items.map(({ href, label }) => (
+          {branch.items.map(({ href, label, description }) => (
             <li key={href}>
               <Link href={href} className="civic-row">
                 <span>
                   <strong>{label}</strong>
+                  <small>{description}</small>
                 </span>
                 <ChevronRight size={19} aria-hidden="true" />
               </Link>
@@ -258,7 +277,7 @@ function Carousel({ index, open }: Choice) {
 function Shelf({ index, open }: Choice) {
   return (
     <div className="shelf">
-      {SHELF.map(({ slug, href, label, items }, position) => {
+      {collections.map(({ slug, href, label, items }, position) => {
         const current = position === index;
         return (
           <section
@@ -338,11 +357,11 @@ function Extra({ slug }: { slug: string }) {
 /** `/esplora/:ramo`: the page of one collection. */
 export function Raccolta() {
   const { ramo = "" } = useParams<{ ramo: string }>();
-  const branch = ramo === OBSERVATORY.slug ? OBSERVATORY : findBranch(ramo);
+  const branch = findBranch(ramo);
   const moving = !usePaused();
   if (!branch || branch.href === "/") return <NotFound />;
   const { slug, href, items } = branch;
-  const label = slug === "mappe" ? "Atlante" : branch.label;
+  const label = branch === DATA ? "Guida ai dati" : branch.label;
   const picture = pictures[slug];
   const names = items.map((item) => item.label).join(", ");
   return (
@@ -355,13 +374,15 @@ export function Raccolta() {
       <header className="branch-head" data-ramo={slug}>
         <div className="civic-wrap">
           <div>
-            <Link
-              href={SHELF.includes(branch) ? "/esplora?raccolta=" + slug : "/esplora"}
-              className="branch-back"
-            >
-              <ChevronLeft size={19} aria-hidden="true" />
-              Archivio
-            </Link>
+            {(ARCHIVE.includes(branch) || branch === PROJECT) && (
+              <Link
+                href={branch === PROJECT ? "/esplora" : "/esplora?raccolta=" + slug}
+                className="branch-back"
+              >
+                <ChevronLeft size={19} aria-hidden="true" />
+                Archivio
+              </Link>
+            )}
             <h1>{label}</h1>
             {slug === OBSERVATORY.slug && (
               <p>Ricerche e verifiche su Lamezia Terme, con dati, fonti e metodi.</p>
@@ -377,7 +398,16 @@ export function Raccolta() {
         </div>
       </header>
       <div className="civic-wrap branch-body">
-        {slug === "mappe" ? <HomeAtlases /> : <Sections branch={branch} />}
+        {branch === OBSERVATORY && (
+          <Link href="/opendata#ricerca" className="civic-row">
+            <span>
+              <strong>Turismo a Lamezia</strong>
+              <small>Arrivi e pernottamenti mese per mese, con i dati da scaricare</small>
+            </span>
+            <ChevronRight size={19} aria-hidden="true" />
+          </Link>
+        )}
+        {branch === ATLAS ? <HomeAtlases /> : <Sections branch={branch} />}
         <Extra slug={slug} />
       </div>
     </div>

@@ -4,6 +4,7 @@ import { Route, Router as WouterRouter } from "wouter";
 import { BottomBar } from "@/components/layout/BottomBar";
 import { BranchStrip } from "@/components/layout/BranchStrip";
 import { Navbar } from "@/components/layout/Navbar";
+import { findSections } from "@/components/search/sectionSearch";
 import { Raccolta } from "@/pages/Esplora";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
@@ -69,6 +70,12 @@ describe("public navigation", () => {
       ).toEqual([name]);
   });
 
+  it("finds the observatory without hiding the environmental atlas", () => {
+    expect(findSections("osservatorio")?.shortcut?.href).toBe("/esplora/osservatorio");
+    expect(findSections("osservatorio ambientale")?.shortcut?.href)
+      .toBe("/atlante-territoriale?tema=ambiente");
+  });
+
   it("links to the research data and keeps the civic checks in the observatory", () => {
     window.history.pushState({}, "", "/esplora/osservatorio");
     render(
@@ -114,10 +121,27 @@ describe("sections of the same collection", () => {
     );
     expect(
       strip.getAllByRole("link").map((link) => link.getAttribute("href")),
-    ).toEqual(["/esplora/spesa", "/programmazione", "/contratti", "/pnrr", "/incarichimetro"]);
+    ).toEqual(["/esplora/spesa", "/programmazione", "/contratti", "/pnrr"]);
     expect(strip.getByRole("link", { current: "page" })).toHaveTextContent(
       "PNRR",
     );
+  });
+
+  it("uses the observatory sections on a study without duplicating its main link", () => {
+    visit("/incarichimetro");
+    const strip = within(screen.getByRole("navigation", { name: "Sezioni di Osservatorio" }));
+    expect(strip.getByRole("link", { current: "page" })).toHaveAttribute("href", "/incarichimetro");
+    expect(strip.queryByRole("link", { name: "Osservatorio" })).toBeNull();
+    expect(strip.getByRole("link", { name: "Monitor civico" })).toHaveAttribute("href", "/monitoraggio");
+  });
+
+  it("offers a guide and a single catalogue from the data section", () => {
+    visit("/opendata");
+    const strip = within(screen.getByRole("navigation", { name: "Sezioni di Dati" }));
+    expect(strip.getByRole("link", { name: "Guida ai dati" })).toHaveAttribute("href", "/esplora/dati");
+    expect(strip.getByText("Catalogo")).toHaveAttribute("aria-current", "page");
+    expect(strip.getAllByRole("link").map((link) => link.getAttribute("href"))).not.toContain("/opendata");
+    expect(strip.queryByRole("link", { name: /^(Open data|Dati)$/i })).toBeNull();
   });
 
   it.each(["/", "/esplora", "/esplora/spesa", "/contratti/42", "/pareri"])(

@@ -58,12 +58,12 @@ const SPECIALIST_DOWNLOADS: Record<string, OpenDataPrimaryDownload> = {
 // Paths in the repository registry are relative to the public site root.
 // Vite asset imports and external URLs already include their own base.
 export function resolveOpenDataDistributionUrl(url: string) {
-  return url.startsWith("/data/")
+  return url.startsWith("/data/") || url.startsWith("/ricerca/")
     ? withPublicBasePath(url as `/${string}`)
     : url;
 }
 
-export function researchFile(id: string, format: "csv" | "zip") {
+export function researchFile(id: string, format: "csv" | "zip" | "xlsx") {
   return withPublicBasePath(`/ricerca/${id}/${id}.${format}`);
 }
 
@@ -83,13 +83,12 @@ export function getOpenDataDownloads(
   }
 
   const download = SPECIALIST_DOWNLOADS[dataset.id];
-  if (download && dataset.id === "lamezia-demographic-trend") {
-    return [download, {
-      url: researchFile(dataset.id, "csv"),
-      downloadName: dataset.id + ".csv",
-      format: "CSV",
-      scope: download.scope,
-    }];
+  if (download && dataset.formats.includes("ZIP")) {
+    return [download, ...(["CSV", "XLSX", "ZIP"] as const).map((format) => {
+      const ext = format.toLowerCase() as "csv" | "xlsx" | "zip";
+      return { url: researchFile(dataset.id, ext), downloadName: dataset.id + "." + ext,
+        format, scope: download.scope };
+    })];
   }
   return download ? [download] : [];
 }
