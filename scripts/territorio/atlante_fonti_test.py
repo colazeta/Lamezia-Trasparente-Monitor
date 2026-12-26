@@ -165,7 +165,9 @@ class AtlasTest(unittest.TestCase):
     def test_unchanged_aggregate_keeps_date_and_real_provenance(self):
         with TemporaryDirectory() as folder, patch.object(atlas, "OUT", Path(folder)):
             path = Path(folder) / "barriere.json"
-            original = json.dumps(dict(data=mim.EXPECTED, acquired="2026-12-26"))
+            original = json.dumps(
+                dict(data=mim.EXPECTED, acquired="2026-12-26", method=mim.provenance())
+            )
             path.write_text(original)
             with patch.dict(atlas.BUILD, barriere=lambda get: mim.EXPECTED):
                 atlas.refresh("barriere")

@@ -43,8 +43,8 @@ bash "$script"
 [[ $(git ls-remote --heads origin 'refs/heads/data/*' | wc -l) == 1 ]]
 [[ "$(git ls-remote --heads origin main | cut -f1)" == "$base" ]]
 [[ "$(git diff --name-only HEAD FETCH_HEAD)" == "$dir/scuole.json" ]]
-[[ $(grep -c '^workflow run ' "$LOG") == 3 ]]
-grep -q 'pr merge 42 .*--match-head-commit .*--auto --squash' "$LOG"
+[[ $(grep -c '^workflow run ' "$LOG") == 1 ]]
+grep -q 'workflow run atlante-fonti.yml .*--ref main -f pr_number=42 -f pr_head=' "$LOG"
 
 # Recupero di una PR del bot, senza duplicare la proposta né forzare il merge.
 branch=$(git ls-remote --heads origin 'refs/heads/data/*' | cut -f2 | sed 's|^refs/heads/||')
@@ -56,5 +56,5 @@ git reset -q HEAD
 : > "$LOG"
 PENDING="$branch" ELIGIBLE=42 bash "$script"
 ! grep -q '^pr create ' "$LOG"
-[[ $(grep -c '^workflow run ' "$LOG") == 3 ]]
-grep -q 'pr merge 42 .*--match-head-commit .*--auto --squash' "$LOG"
+[[ $(grep -c '^workflow run ' "$LOG") == 1 ]]
+grep -q 'workflow run atlante-fonti.yml .*--ref main -f pr_number=42 -f pr_head=' "$LOG"

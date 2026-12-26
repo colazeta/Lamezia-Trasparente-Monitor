@@ -89,6 +89,11 @@ jobs:
             fi
           done < <(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --jq '.[].filename')
 
+          if [[ "$HEAD_REF" == data/refresh-atlante-* ]]; then
+            echo "Atlas data PRs use the dedicated checks on main."
+            exit 0
+          fi
+
           if gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash; then
             echo "Auto-merge armed for trusted PR #$PR_NUMBER ($HEAD_REF)."
           else
@@ -245,6 +250,22 @@ jobs:
               fi
 
               old_head_sha="$(gh api -H "Cache-Control: no-cache" "repos/$REPO/git/ref/heads/$branch" --jq '.object.sha')"
+
+              if [[ "$branch" == data/refresh-atlante-* ]]; then
+                # Never reuse the previous approval after the PR head changes.
+                behind=$(gh api "repos/$REPO/compare/main...$old_head_sha" --jq '.behind_by') || continue
+                [[ "$behind" =~ ^[1-9][0-9]*$ ]] || continue
+                armed=$(gh pr view "$pr" --repo "$REPO" --json autoMergeRequest --jq '.autoMergeRequest != null') || continue
+                if [[ "$armed" == true ]]; then
+                  gh pr merge "$pr" --repo "$REPO" --disable-auto || continue
+                fi
+                if gh pr update-branch "$pr" --repo "$REPO" && head_sha="$(wait_for_ref_change "$branch" "$old_head_sha")"; then
+                  gh workflow run atlante-fonti.yml --repo "$REPO" --ref main -f "pr_number=$pr" -f "pr_head=$head_sha" || echo "::warning::Could not dispatch Atlas checks for #$pr"
+                else
+                  echo "::warning::No updated Atlas head for #$pr. Leaving the PR open."
+                fi
+                continue
+              fi
 
               if ! gh pr update-branch "$pr" --repo "$REPO"; then
                 echo "::warning::PR #$pr could not be updated from main; leaving it open for conflict resolution."
