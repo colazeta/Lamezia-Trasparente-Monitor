@@ -1,3 +1,4 @@
+import donationSnapshotUrl from "./donazioneMidollo2025.json?url&no-inline";
 import touristStaysCsv from "@/data/lamezia-arrivi-pernottamenti-2025.csv?url&no-inline";
 import assetLayer from "../../../../data/processed/territorio/beni_confiscati_lamezia.geojson?raw";
 import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
@@ -23,7 +24,8 @@ export type OpenDataDetailKind =
   | "demographic-trend"
   | "families-children"
   | "household-composition-2023"
-  | "foreign-residents-age-sex";
+  | "foreign-residents-age-sex"
+  | "bone-marrow-donation";
 
 export interface OpenDataDistribution {
   id: string;
@@ -89,6 +91,7 @@ export const OPEN_DATA_SOURCE_REGISTRY: readonly OpenDataSourceDefinition[] = [
   { id: "open-meteo", label: "Open-Meteo" },
   { id: "assaeroporti", label: "Assaeroporti" },
   { id: "istat", label: "ISTAT" },
+  { id: "ibmdr", label: "IBMDR" },
   { id: "comune-opendata", label: "Comune di Lamezia Terme · Open Data" },
   {
     id: "confiscated-assets-public-evidence",
@@ -101,6 +104,35 @@ export const OPEN_DATA_SOURCE_REGISTRY: readonly OpenDataSourceDefinition[] = [
 ];
 
 export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
+  {
+    id: "ibmdr-donazione-midollo-2025",
+    label: "Donazione di midollo osseo",
+    statusLabel: "Contesto regionale · dati comunali mancanti",
+    dataType: "Indicatori annuali aggregati",
+    description: "Il reclutamento e le donazioni effettive nei registri regionali IBMDR, con confronto Calabria/Italia e il polo di Lamezia Terme.",
+    updateCadence: "Verifica editoriale annuale; aggiornamento non automatico.",
+    sourceLabel: "IBMDR · Annual Report 2025",
+    sourceUrl: "https://ibmdr.galliera.it/dati-attivita",
+    detailKind: "bone-marrow-donation",
+    themeId: "population-society",
+    subtheme: "Salute e partecipazione civica",
+    familyId: "bone-marrow-donation",
+    familyLabel: "Donazione di midollo osseo",
+    sourceId: "ibmdr",
+    formats: ["JSON"],
+    distributions: [{
+      id: "ibmdr-donazione-midollo-2025-json",
+      label: "Scarica indicatori e metadati",
+      format: "JSON",
+      url: donationSnapshotUrl,
+      downloadName: "donazione-midollo-2025.json",
+    }],
+    geographicCoverage: "Italia e registri regionali; Lamezia Terme: solo polo di reclutamento",
+    temporalCoverage: { from: "2025-01-01", to: "2025-12-31", label: "2025" },
+    licence: null,
+    methodNote: "Soli valori aggregati attribuiti a IBMDR; licenza aperta non verificata. Dati comunali per residenza non disponibili.",
+    layer: "canonical",
+  },
   {
     id: "lamezia-tourist-stays-2025",
     label: "Arrivi e pernottamenti",

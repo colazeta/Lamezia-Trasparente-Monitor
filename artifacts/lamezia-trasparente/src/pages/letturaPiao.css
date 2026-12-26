@@ -1,0 +1,167 @@
+.pi-views,
+.pi-review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.4rem;
+}
+.pi-views {
+  border-bottom: 1px solid var(--pi-rule);
+  margin-block: 0.4rem 1.3rem;
+}
+.pi-page .pi-views a,
+.pi-page .pi-review-filters button {
+  padding: 0.35rem 0;
+  color: var(--pi-dim);
+  border-bottom: 3px solid transparent;
+}
+.pi-page .pi-views a[aria-current],
+.pi-page .pi-review-filters button[aria-pressed="true"] {
+  color: var(--pi-blue);
+  border-bottom-color: currentColor;
+}
+.pi-review header {
+  padding: clamp(1.2rem, 4vw, 3rem);
+  background: var(--pi-tint);
+  border-radius: 1rem;
+}
+.pi-review header span,
+.pi-review h3 {
+  color: var(--pi-blue);
+}
+.pi-page .pi-review h1 {
+  font-size: clamp(2rem, 4.4vw, 4.4rem);
+  line-height: 1.04;
+  font-weight: 670;
+  letter-spacing: -0.05em;
+  margin: 0.65rem 0 0.85rem;
+  color: var(--pi-ink);
+  text-wrap: balance;
+}
+.pi-review header p {
+  max-width: 65ch;
+  font-size: clamp(1rem, 1.5vw, 1.14rem);
+}
+.pi-review-filters {
+  margin-top: 1rem;
+}
+.pi-review-filters b {
+  font-variant-numeric: tabular-nums;
+}
+.pi-review-note {
+  font-size: 0.875rem;
+  color: var(--pi-dim);
+  margin: 0.7rem 0 1.15rem;
+}
+.pi-review article {
+  border-top: 1px solid var(--pi-rule);
+}
+.pi-page .pi-question {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(9rem, 22%) 1fr auto;
+  gap: 1rem;
+  text-align: left;
+  scroll-margin-top: 7rem;
+  padding: 1.15rem 0.3rem;
+  color: var(--pi-ink);
+}
+.pi-question strong {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.32;
+  font-weight: 640;
+  letter-spacing: -0.022em;
+}
+.pi-question span {
+  color: var(--pi-dim);
+  font-size: 0.85rem;
+}
+.pi-question[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.pi-page .pi-question:is([aria-expanded="true"], :hover) {
+  color: var(--pi-blue);
+}
+.pi-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: 0.5rem 0.3rem 1.8rem;
+  max-width: 74rem;
+  line-height: 1.62;
+}
+.pi-evidence h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  margin-bottom: 0.3rem;
+}
+.pi-evidence p + h3 {
+  margin-top: 1rem;
+}
+.pi-evidence a {
+  width: 100%;
+  border-bottom: 1px solid var(--pi-rule);
+  justify-content: space-between;
+}
+.pi-review .pi-read-all {
+  margin-block: 1rem;
+}
+@media (max-width: 680px) {
+  .pi-review-filters {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.25rem 0.75rem;
+  }
+  .pi-page .pi-review-filters button {
+    font-size: 0.82rem;
+    gap: 0.32rem;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .pi-page .pi-question {
+    grid-template-columns: 1fr auto;
+    gap: 0.36rem 0.7rem;
+  }
+  .pi-question svg {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  .pi-evidence {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 0.965rem;
+  }
+  .pi-views {
+    gap: 0.9rem;
+  }
+  .pi-page .pi-views a {
+    font-size: 0.85rem;
+  }
+}
+.pi-evidence-values {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0.5rem 0 1rem;
+}
+.pi-evidence-values div {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  background: var(--pi-tint);
+  border-radius: 0.7rem;
+  padding: 0.7rem;
+  min-width: 0;
+}
+.pi-evidence-values dt {
+  font-size: 0.8rem;
+  line-height: 1.28;
+  color: var(--pi-dim);
+}
+.pi-evidence-values dd {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 660;
+  letter-spacing: -0.04em;
+  margin: 0 0 0.4rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}

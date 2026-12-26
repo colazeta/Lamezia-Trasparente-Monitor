@@ -210,6 +210,11 @@ export function Leggende() {
         <div className="lt-foot">
           <div>
             {atlas(selected.zone)}
+            {selected.word && (
+              <Link className="lt-atlas" href={"/vocabolario/?voce=" + selected.word.id}>
+                Vocabolario · {selected.word.label} <ArrowRight size={16} />
+              </Link>
+            )}
             {tracesLinkedTo("/leggende/?storia=" + selected.id).map(
               ({ sight }) => (
                 <Link

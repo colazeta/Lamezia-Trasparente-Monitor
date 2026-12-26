@@ -371,7 +371,73 @@
         .resource code { grid-column: 1 / -1; grid-row: 2; }
         .back { display: none; }
       }
+      #relazioni { scroll-margin-top: 6rem; }
+      #relazioni .section-head { margin-bottom: 20px; }
+      .explorer {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        padding: clamp(14px, 3vw, 28px);
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        height: clamp(26rem, 67vh, 37rem);
+        overflow: auto;
+      }
+      #graph-summary { margin: 0 0 16px; }
+      #graph-data:not([hidden]) { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+      #entity-links { flex: 1; overflow: auto; min-height: 7rem; scrollbar-gutter: stable; }
+      #graph-placeholder {
+        flex: 1;
+        border-radius: 10px;
+        background:
+          linear-gradient(var(--line), var(--line)) 0 0 / 46% 40px no-repeat,
+          repeating-linear-gradient(transparent 0 44px, var(--line) 44px 58px, transparent 58px 68px);
+      }
+      .graph-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .graph-controls label { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+      .graph-controls input { accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+      .graph-controls select {
+        color: var(--text);
+        font: inherit;
+        font-weight: 650;
+        padding: 10px 12px;
+        border: 1px solid var(--muted);
+        border-radius: 10px;
+        background: var(--panel-strong);
+        max-width: 100%;
+        min-width: 0;
+      }
+      #entity-summary { color: var(--muted); font-size: 15px; }
+      #entity-links button {
+        display: grid;
+        width: 100%;
+        text-align: left;
+        align-items: center;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) 6rem;
+        gap: 10px;
+        padding: 16px 4px;
+        color: var(--text);
+        background: transparent;
+        font: inherit;
+        border: none;
+        border-top: 1px solid var(--line);
+        cursor: pointer;
+        overflow-wrap: anywhere;
+      }
+      #entity-links button:hover { background: var(--accent-soft); }
+      #entity-links strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      #entity-links small { font-size: 14px; color: var(--muted); }
+      #entity-links b { text-align: right; font-variant-numeric: tabular-nums; }
+      #entity-links .show-all { display: block; text-decoration: underline; color: var(--accent); }
+      @media (max-width: 740px) {
+        #entity-links button { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+        #entity-links b { grid-column: 2; grid-row: 1 / 4; }
+        #entity-links button > :not(b) { grid-column: 1; }
+        .graph-controls select { width: 100%; }
+      }
     </style>
+    <noscript><style>.explorer { display: none; }</style></noscript>
+    <script defer src="/semantic/relazioni.js"></script>
   </head>
   <body>
     <header>
@@ -387,29 +453,43 @@
     <main class="wrap">
       <section class="hero" aria-labelledby="semantic-title">
         <p class="eyebrow">Semantic interoperability · public-safe</p>
-        <h1 id="semantic-title">Una semantica pubblica che non finge di sapere più dei dati.</h1>
+        <h1 id="semantic-title">Come si collegano i dati di a Lumera</h1>
         <p class="lead">
-          Il livello semantico di Lumera assegna significati stabili a
-          fonti, identità, atti, documenti, appalti, persone, luoghi, eventi, osservazioni, memorie e parole del dialetto. Riusa standard W3C,
-          europei e italiani e distingue in modo esplicito ciò che è conforme,
-          ciò che è allineato e ciò che è soltanto un riferimento ontologico.
+          Segui i legami fra atti, sedute, proposte e luoghi. Nel grafo puoi risalire alle fonti.
         </p>
         <div class="badges" aria-label="Stato del profilo semantico">
-          <span class="badge good">● Profilo 1.5.0</span>
+          <span class="badge good">● Profilo 1.6.0</span>
           <span class="badge">Read-only</span>
           <span class="badge">JSON-LD + Turtle</span>
           <span class="badge">URI stabili</span>
           <span class="badge">Public-safe</span>
         </div>
         <p class="lead">
-          Questo profilo RDF definisce tutti i concetti civici censiti nel modello e li unisce in
-          un solo grafo: da ogni concetto si può raggiungere ogni altro. La presenza di
-          una classe non certifica che tutti i record siano importati o esportati.
-          Il <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/architecture/conceptual-schema.md">disegno concettuale</a>
-          distingue entità, record di fonte e contenuti redazionali;
-          il <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/architecture/conceptual-catalog.md">catalogo di copertura</a>
-          documenta le sezioni ancora in file e i collegamenti da completare.
+          Consulta il <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/architecture/conceptual-schema.md">disegno concettuale</a>
+          e il <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/architecture/conceptual-catalog.md">catalogo di copertura</a>.
+          L’Atlante contiene solo una parte delle relazioni previste.
         </p>
+      </section>
+
+      <section id="relazioni" aria-labelledby="graph-title">
+        <div class="section-head">
+          <p class="eyebrow">Atlante civico</p>
+          <h2 id="graph-title">Esplora i collegamenti</h2>
+        </div>
+        <div class="explorer" aria-busy="true">
+          <p id="graph-summary" role="status">Caricamento dei collegamenti…</p>
+          <div id="graph-placeholder" aria-hidden="true"></div>
+          <div id="graph-data" hidden>
+            <div class="graph-controls">
+              <label for="entity">Entità</label>
+              <select id="entity"></select>
+              <label><input id="include-model" type="checkbox" /> Includi relazioni senza riscontri nell’Atlante</label>
+            </div>
+            <p id="entity-summary" aria-live="polite"></p>
+            <div id="entity-links"></div>
+          </div>
+        </div>
+        <p><a href="/data/atlante-civico.relazioni.json">Scarica la mappa e i riferimenti da verificare</a> · JSON</p>
       </section>
 
       <section aria-labelledby="standards-title">
@@ -577,7 +657,7 @@
             <span>Turtle ↗</span>
           </a>
           <a class="resource" href="/data/atlante-civico.jsonld">
-            <strong>Grafo dell’Atlante civico</strong>
+            <strong>Grafo civico e archivi collegati</strong>
             <code>/data/atlante-civico.jsonld</code>
             <span>JSON-LD ↗</span>
           </a>
@@ -585,6 +665,11 @@
             <strong>Registro dell’Albo</strong>
             <code>/data/albo-registro.jsonld</code>
             <span>JSON-LD ↗</span>
+          </a>
+          <a class="resource" href="/data/atlante-civico.relazioni.json">
+            <strong>Collegamenti e riferimenti da verificare</strong>
+            <code>/data/atlante-civico.relazioni.json</code>
+            <span>JSON ↗</span>
           </a>
           <a class="resource" href="/api/opendata/dcat-ap-it/validation">
             <strong>Stato DCAT-AP_IT</strong>
@@ -604,11 +689,16 @@
           che il fatto non esista.
         </div>
       </section>
+      <section aria-labelledby="knowledge-title">
+        <h2 id="knowledge-title">Grafo universale e copertura</h2>
+        <p>Un’unica proiezione federata, con fonti, luoghi, atti, memorie e definizioni dei presìdi. La copertura concettuale non equivale alla completezza dei dati.</p>
+        <p><a href="/data/atlante-civico.jsonld">Scarica il grafo JSON-LD</a> · <a href="/data/knowledge-coverage.json">Verifica la copertura delle sezioni</a> · <a href="/semantic/universal.ttl">Estensione OWL</a></p>
+      </section>
     </main>
 
     <footer>
       <div class="wrap">
-        a Lumera · profilo semantico 1.5.0 · superficie pubblica in sola lettura.
+        a Lumera · profilo semantico 1.6.0 · superficie pubblica in sola lettura.
       </div>
     </footer>
 

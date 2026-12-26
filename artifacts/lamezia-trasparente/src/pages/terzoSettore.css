@@ -1,0 +1,278 @@
+/* Un quadrato per ente: pieno se riceve il 5 per mille, vuoto se solo ammesso. */
+.ets-page {
+  --ets: hsl(var(--primary));
+  max-width: 920px;
+  margin: auto;
+  padding: 32px 20px 64px;
+  color: hsl(var(--foreground));
+}
+.ets-page h1 {
+  margin: 0;
+  font-size: clamp(36px, 7vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.ets-sintesi {
+  max-width: 34em;
+  margin: 16px 0 0;
+  font-size: clamp(18px, 3vw, 22px);
+  line-height: 1.4;
+}
+.ets-sintesi b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ets-page section,
+.ets-metodo {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 2px solid hsl(var(--foreground));
+}
+.ets-page h2 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.ets-page section > p {
+  margin: 6px 0 0;
+  color: hsl(var(--muted-foreground));
+}
+.ets-page ul,
+.ets-page ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ets-page b {
+  font-variant-numeric: tabular-nums;
+}
+
+.ets-page .ets-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 16px 0 20px;
+}
+.ets-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ets-q {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+.ets-legenda .ets-q {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+.ets-riceve {
+  background: var(--ets);
+}
+.ets-ammesso {
+  background: hsl(var(--primary) / 0.22);
+  box-shadow: inset 0 0 0 1.5px var(--ets);
+}
+.ets-fuori {
+  background: hsl(var(--foreground) / 0.16);
+}
+.ets-tacca {
+  width: 2px;
+  height: 16px;
+  background: hsl(var(--foreground));
+}
+
+.ets-mappa {
+  position: relative;
+}
+.ets-gruppo {
+  padding: 14px 0;
+  border-top: 1px solid hsl(var(--border));
+}
+.ets-gruppo:first-child {
+  border-top: 0;
+}
+.ets-gruppo h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ets-gruppo h3 span {
+  font-variant-numeric: tabular-nums;
+}
+.ets-quadrati {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ets-quadrati .ets-q {
+  cursor: pointer;
+}
+.ets-q[data-aperto] {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 1px;
+}
+.ets-nota {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: 264px;
+  padding: 9px 12px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--card));
+  box-shadow: 0 6px 20px hsl(222 47% 11% / 0.16);
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.ets-nota strong {
+  display: block;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.ets-barre li {
+  padding: 11px 0;
+  border-top: 1px solid hsl(var(--border));
+}
+.ets-barre li:first-child {
+  border-top: 0;
+}
+.ets-riga {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ets-riga span {
+  overflow-wrap: anywhere;
+}
+.ets-riga b,
+.ets-elenco b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ets-barra {
+  position: relative;
+  height: 10px;
+  margin-top: 7px;
+}
+.ets-barra i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 2px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ets);
+}
+.ets-barra em {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: hsl(var(--foreground));
+}
+.ets-barre small {
+  display: block;
+  margin-top: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+}
+.ets-confronto {
+  margin-top: 12px;
+}
+.ets-confronto li:not(:first-child) .ets-barra i {
+  background: hsl(var(--foreground) / 0.32);
+}
+
+.ets-page button,
+.ets-filtri > * {
+  min-height: 44px;
+  border: 1.5px solid hsl(var(--foreground));
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.ets-page button {
+  margin-top: 16px;
+  padding: 0 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ets-page :is(button, input, select, a, summary):focus-visible {
+  outline: 3px solid var(--ets);
+  outline-offset: 2px;
+}
+.ets-filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.ets-filtri > * {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 0 14px;
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  font-size: 16px;
+}
+.ets-elenco {
+  margin-top: 8px;
+}
+.ets-elenco li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.ets-elenco h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.ets-elenco span {
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+}
+
+.ets-metodo {
+  padding-top: 6px;
+}
+.ets-metodo summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ets-metodo p {
+  max-width: 44em;
+  margin: 0 0 12px;
+}
+.ets-metodo a {
+  color: var(--ets);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-width: 760px) {
+  .ets-page {
+    padding-top: 56px;
+  }
+}

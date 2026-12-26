@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 import time
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import build_opener, Request
 from urllib.robotparser import RobotFileParser
@@ -28,13 +28,27 @@ def mesi(oggi):
             for m in range(1, 13) if date(anno, m, 1) <= oggi]
 
 
-def endpoint(host, mese, pagina):
+def endpoint(host, mese, pagina, *, fino=None, progressivo=False):
     primo = date.fromisoformat(mese + "-01")
     dopo = primo - timedelta(days=1)
     prima = (primo + timedelta(days=32)).replace(day=1)
+    if fino is not None:
+        prima = min(prima, fino + timedelta(days=1))
+    ordine = "&orderby=id&order=asc" if progressivo else ""
     ricerca = "&search=lamezia" if host == "www.corrieredellacalabria.it" else ""
     return (f"https://{host}/wp-json/wp/v2/posts?after={dopo}T23:59:59&before={prima}T00:00:00"
-            f"&per_page=100&_fields=id,date,link,title,excerpt&page={pagina}{ricerca}")
+            f"&per_page=100&_fields=id,date,link,title,excerpt&page={pagina}{ricerca}{ordine}")
+
+
+def pagina_archivio(host, mese, pagina, oggi, *, osserva=None, fino=None):
+    # City One ha restituito pagine di età diversa nel mese ancora aperto.
+    # Leggiamo dal primo ID: i nuovi post in coda non spostano i precedenti.
+    # Il limite giornaliero mantiene una sola finestra per tutte le pagine.
+    # Lo spoglio privato deve mantenere il proprio ordine di campionamento.
+    progressivo = (host == "cityonelamezia.it" and osserva is None and fino is None
+                   and mese == oggi.strftime("%Y-%m"))
+    return endpoint(host, mese, pagina, fino=oggi if progressivo else fino,
+                   progressivo=progressivo)
 
 
 def pulisci(testo):
@@ -62,7 +76,7 @@ def valuta(r, host, mese, oggi):
                 titolo_pertinente=any(REGOLE[k].search(titolo) for k in codici))
 
 
-def analizza(host, mese, oggi, leggi):
+def analizza(host, mese, oggi, leggi, *, osserva=None):
     """Verifica totali, pagine e ID distinti. Un errore non cancella le righe valide."""
     info = dict(testata=host, mese=mese, attese=None, pagine=0, lette=0, selezionate=0,
                 stato="parziale", errori=[])
@@ -93,6 +107,10 @@ def analizza(host, mese, oggi, leggi):
                         selezione.append(segnale)
                 except (KeyError, ValueError, TypeError, AttributeError):
                     info["errori"].append("riga")
+                    continue
+                if osserva is not None:
+                    # Anche gli esclusi validi, una volta sola. Mai le righe scartate per errore.
+                    osserva(r, host, mese, pagina, segnale)
         except HTTPError as exc:
             info["errori"].append("HTTP_" + str(exc.code))
             if exc.code in (401, 403, 429):
@@ -126,7 +144,23 @@ def collega(candidati):
     return [{k: v for k, v in r.items() if k != "parole"} for r in ordinati]
 
 
-def acquisisci(host, periodi, oggi):
+def ritenta(leggi, pausa=10):
+    """Un solo nuovo tentativo in caso di timeout o indisponibilità temporanea."""
+    try:
+        return leggi()
+    except HTTPError as exc:
+        if exc.code not in (502, 503, 504) or (exc.headers and "Retry-After" in exc.headers):
+            raise
+    except URLError as exc:
+        if not isinstance(exc.reason, TimeoutError):
+            raise
+    except TimeoutError:
+        pass
+    time.sleep(max(10, pausa))
+    return leggi()
+
+
+def acquisisci(host, periodi, oggi, *, osserva=None, fino=None):
     client = build_opener(SenzaRedirect())
     robots = RobotFileParser()
     def scarica(url, limite):
@@ -144,11 +178,15 @@ def acquisisci(host, periodi, oggi):
         stop = "robots_" + type(exc).__name__
 
     def leggi(host, mese, pagina):
-        url = endpoint(host, mese, pagina)
+        url = pagina_archivio(host, mese, pagina, oggi, osserva=osserva, fino=fino)
         if not robots.can_fetch(AGENTE, url):
             raise PermissionError("robots")
-        time.sleep(max(1.05, robots.crawl_delay(AGENTE) or 0))
-        dati, intestazioni = scarica(url, 3000000)
+        pausa = max(1.05, robots.crawl_delay(AGENTE) or 0)
+        time.sleep(pausa)
+        if osserva is not None:
+            dati, intestazioni = ritenta(lambda: scarica(url, 3000000), pausa)
+        else:
+            dati, intestazioni = scarica(url, 3000000)
         return dict(total=int(intestazioni["X-WP-Total"]), pages=int(intestazioni["X-WP-TotalPages"]),
                     rows=json.loads(dati))
 
@@ -158,7 +196,7 @@ def acquisisci(host, periodi, oggi):
             esiti.append((dict(testata=host, mese=mese, attese=None, pagine=0, lette=0,
                                selezionate=0, stato="parziale", errori=[stop]), []))
             continue
-        info, righe = analizza(host, mese, oggi, leggi)
+        info, righe = analizza(host, mese, oggi, leggi, osserva=osserva)
         esiti.append((info, righe))
         if set(info["errori"]) & {"HTTP_401", "HTTP_403", "HTTP_429", "PermissionError"}:
             stop = "sospesa"

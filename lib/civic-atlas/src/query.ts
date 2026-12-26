@@ -73,15 +73,62 @@ export function identity(row: CivicRecord) {
   return [row.id, ...(row.aliases ?? [])];
 }
 
+// Keep direct references separate from a shared key. In particular two
+// points in the same meeting do not describe the same decision or outcome.
+export function recordLinks(rows: CivicRecord[], ref: string) {
+  const aliases = new Map<string, string>();
+  for (const r of rows) for (const key of identity(r)) aliases.set(key, r.id);
+  const canonical = (key: string) => aliases.get(key) ?? key;
+  const id = canonical(ref);
+  const selected = rows.find((row) => row.id === id);
+  const outgoing = new Set((selected?.relations ?? []).map(canonical));
+  const links = new Map<CivicRecord, string>();
+  for (const r of rows) {
+    if (r === selected) {
+      links.set(r, "");
+      continue;
+    }
+    const related = (r.relations ?? []).map(canonical);
+    const incoming = related.includes(id);
+    if (outgoing.has(r.id) || incoming) {
+      links.set(
+        r,
+        !selected
+          ? ""
+          : outgoing.has(r.id)
+            ? incoming
+              ? "Rimando reciproco"
+              : "Citata nella scheda selezionata"
+            : "Cita la scheda selezionata",
+      );
+      continue;
+    }
+    const common = related.filter((key) => outgoing.has(key));
+    if (!common.length) continue;
+    const find = (prefix: string) =>
+      common
+        .find((key) => key.startsWith(prefix + ":"))
+        ?.slice(prefix.length + 1);
+    const cig = find("contratto"),
+      cup = find("progetto"),
+      protocol = find("protocollo");
+    let reason = "Riferimento in comune";
+    if (cig && /^[A-Z0-9]{10}$/.test(cig)) reason = "Stesso CIG · " + cig;
+    else if (cup && /^[A-Z]\d{2}[A-Z]\d{11}$/.test(cup))
+      reason = "Stesso CUP · " + cup;
+    else if (protocol)
+      reason =
+        "Stesso protocollo citato · " + protocol.split(":").reverse().join("/");
+    else if (find("seduta")) reason = "Stessa scheda di seduta";
+    else if (find("filone")) reason = "Stesso filone di proposte";
+    else if (find("albo")) reason = "Stesso riferimento all’Albo";
+    links.set(r, reason);
+  }
+  return links;
+}
+
 export function linkedRecords(rows: CivicRecord[], ref: string) {
-  const subjects = rows.filter((row) => identity(row).includes(ref));
-  const keys = new Set([
-    ref,
-    ...subjects.flatMap((r) => [...identity(r), ...(r.relations ?? [])]),
-  ]);
-  return rows.filter((r) =>
-    [...identity(r), ...(r.relations ?? [])].some((id) => keys.has(id)),
-  );
+  return [...recordLinks(rows, ref).keys()];
 }
 
 const fold = (s: string) =>

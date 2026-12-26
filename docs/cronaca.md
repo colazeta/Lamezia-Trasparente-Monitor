@@ -39,6 +39,14 @@ Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a un
 
 Per la rappresentazione si riusano il livello comunale dell’Atlante con attribuzione dai metadati, il fondo locale e i tracciati di `components/atlas/roads` (© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL). Finestre WGS84 in ordine latitudine e longitudine tratte da `lib/civic-atlas/src/geo-data.generated.ts`, `geo-frames.generated.ts` e riferimenti di `geo-frames.ts`. Per Sambiase e Nicastro sono viste ampie attorno ai riferimenti di quartiere, per San Teodoro si usa il riferimento della zona di via Santissimo Salvatore. Per la zona industriale si combinano le due finestre ISTAT dell’Atlante. Per via D’Ippolito il rione citato nelle due cronache disambigua il nome ([riscontro toponomastico](https://www.waze.com/live-map/directions/it/calabria/lamezia-terme/rione-ciampa-di-cavallo?to=place.ChIJGTKoGfzlPxMRdL8rebGaBuw), solo per il nome, inquadratura dall’Atlante). Per le strade presenti nello stradario cartografico l’inquadratura comprende i segmenti rappresentati. I riquadri servono per orientarsi e non delimitano quartieri o superfici di rischio. Verificare nuovamente identificatori e inquadrature quando cambiano le basi territoriali. La selezione per luogo è esatta, senza aggregazione spaziale tra livelli sovrapposti.
 
+### Mappa di calore
+
+La scheda Mappa si apre anche da `/cronaca/#mappa`. La vista iniziale considera gli episodi della rassegna che suggeriscono una possibile fattispecie di reato. Per ogni nuova scheda e a ogni rettifica, leggere le fonti e aggiornare `src/data/cronacaIpotesi.json` con l’identificativo e il motivo sintetico di inclusione. Occorre un atto descritto dalle fonti (per esempio un furto), una specifica ipotesi o un riscontro investigativo pertinente. Il solo verificarsi di un incendio o di un incidente non basta. In caso di dubbio lasciare la scheda nella sola vista «Tutta la cronaca». La selezione editoriale è distinta dalla classificazione giudiziaria e non modifica il catalogo o le schede.
+
+Ogni evento distinto contribuisce con peso uno, indipendentemente da articoli, testate e tipologie. I casi noti solo a livello comunale contano in elenco, senza posizione sulla mappa. Il peso viene distribuito lungo il tracciato disponibile in proporzione alla lunghezza oppure, in assenza del tracciato, uniformemente nella finestra indicativa del luogo. Le finestre approssimano l’incertezza del riferimento geografico e non sono confini reali. Riferimenti ampi diluiscono il colore, quelli sovrapposti sommano i contributi e la sfumatura può superare i confini. Non si può dedurre la posizione del singolo fatto.
+
+La griglia locale di 100 m usa Mercatore con scala calibrata a 38,93° N. Il filtro gaussiano normalizzato ha deviazione standard di 500 m e troncamento a 1.500 m per asse. La legenda indica una densità stimata di episodi per km² nel periodo selezionato, con colore saturo da 3 in su. Scala e raggio restano invariati a ogni zoom e con i filtri. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità.
+
 ## Fonti e aggiornamenti
 
 | Fonte | Uso | Limite |
@@ -131,3 +139,38 @@ Il comando `python3 scripts/cronaca/lametino.py --out /tmp/lametino.json` legge 
 La cronologia iniziale mostra l’intero archivio con una scala comune ai due anni. Ogni barra attiva o rimuove il filtro mensile rispettando gli altri filtri. Il tratteggio evidenzia il mese dell’ultimo aggiornamento. Le barre comprendono soltanto le schede assegnabili a un mese. Quelle a cavallo di più mesi hanno un filtro separato. Le statistiche seguono la selezione, i volumi degli archivi giornalistici restano indipendenti.
 
 Nella revisione di ottobre 2025 si separano gli spari con feriti del 23 e l’omicidio sul lungomare della notte tra il 23 e il 24. Gli sviluppi sullo stesso fatto non aggiungono episodi. Per le strade discordanti si conserva il comune. Marinella usa la finestra della località dell’Atlante. Gli incendi I02 con origine incerta rimangono descrittivi e non attestano dolo.
+
+## Verificare anche gli scarti · #2391 e #2393
+
+Per ripetere l’audit della [PR #2392](https://github.com/colazeta/Lamezia-Trasparente-Monitor/pull/2392), usare una nuova directory privata esterna al progetto. Il comando esegue un solo spoglio degli stessi quattro indici e include tutto il 20 dicembre, ora locale della testata. Gli indici restano modificabili. Sul Corriere della Calabria rimane il prefiltro della testata su «Lamezia», quindi le omissioni a monte restano fuori dal confronto. Le sitemap e gli RSS non entrano nel campione.
+
+```sh
+python3 scripts/cronaca/campione.py --al 2026-12-20 --out /tmp/cronaca-audit-2392
+python3 -m unittest discover -s scripts/cronaca
+```
+
+- `copertura.json` riporta finestre, lacune, versioni, quote e seme. Un timeout o un errore 502, 503 o 504 senza istruzioni di attesa consente un solo nuovo tentativo dopo almeno dieci secondi. Valgono sempre robots e la sospensione per 401, 403 e 429. Una finestra mancante, parziale o duplicata, un’identità ripetuta o quote insufficienti bloccano il sorteggio. Un indice vuoto riconciliato indica zero documenti restituiti.
+- `manifesto.csv` conserva le chiavi e gli esiti di selezione di tutte le righe valide. `integrazioni.csv`, se presente, contiene le sole piste aggiuntive, comprese le fonti già citate. I file possono ricondurre agli articoli. Conservarli soltanto per la verifica editoriale, senza inserirli nel repository, negli artefatti di CI o nelle statistiche del sito.
+- `canale=base` riproduce il filtro originario. Il lessico di ricerca aggiunge, per esempio, «in fiamme», «lite» insieme a un intervento e cadute da impalcature. Le varianti geografiche costituiscono una selezione di `geo-landmarks.ts` e `cronacaLuoghi.ts` con grafie giornalistiche. Via Piave, piazza Mazzini o San Teodoro possono indicare più comuni. Il campo `supplemento` registra regole esplorative successive su occupazioni, demanio, reflui, munizioni e sequestri di prodotti. Verificare anche la natura esclusivamente amministrativa di un possibile illecito. Queste regole non entrano nel sorteggio e richiedono un test su dati nuovi.
+- `coda` indica la lettura da fare, `avvisi` raccoglie più cautele per articolo. Il riferimento a un tribunale, a un arresto o a una residenza non basta per localizzare il fatto. Distinguere il luogo e la data della condotta da quelli del riscontro. Per un esito favorevole cercare la scheda da aggiornare. Per un incendio verificare l’origine senza presumere dolo. Nessuna regola modifica il catalogo comune con Caivano, crea schede o sostituisce la revisione di riservatezza.
+
+### Disegno e lettura
+
+In ciascuno degli otto strati testata × anno si ordinano gli ID per impronta di seme, fase, dominio e ID WordPress. L’ordine delle pagine non influisce. P ed E sono estrazioni pseudocasuali senza reinserimento. Gli indici che non riportano il comune o il tema nel titolo o nell’estratto possono richiedere la lettura del testo originale.
+
+| Gruppo | Per strato | Totale | Utilizzo |
+| --- | ---: | ---: | --- |
+| P | 30 | 240 | Selezioni del filtro iniziale |
+| E | 100 | 800 | Esclusioni iniziali, senza priorità tematica |
+| D | 30 | 240 | Diagnosi sugli esclusi rimasti dopo E, esclusa da ogni stima |
+
+D cerca 15 recuperi, 8 indizi senza luogo e 7 senza tema. I posti liberi passano ai gruppi con riserve nello stesso ordine. Il file `campione.csv` contiene le informazioni per il coordinamento, inclusi popolazione N e peso N/n per P ed E. Tenere separati i due fascicoli di lettura. B comprende un quinto di ogni gruppo in ciascuno strato, con ordine distinto. Non mostrare al secondo revisore le selezioni, i giudizi di A o le schede di coordinamento.
+
+Registrare in `esito` Y per un rinvio utile a verificare un episodio locale compatibile con il periodo, N in assenza di elementi pertinenti, U quando le informazioni restano insufficienti. Annotare in `motivo` la ragione e in `lettura` il livello di consultazione. Non sostituire i casi irrisolti. La stessa fonte può documentare più episodi, mentre più fonti possono riprendere la stessa nota. Prima di proporre una scheda verificare sul testo data, comune, dinamica, fonti, eventuali esiti e possibili duplicazioni. Separare le classificazioni automatiche dalle valutazioni umane.
+
+```sh
+cd /tmp/cronaca-audit-2392
+python3 "$OLDPWD/scripts/cronaca/indicatori.py" campione.csv lettura_A.csv --seconda lettura_B.csv
+```
+
+Omettere `--seconda` finché B non è completa. Il rapporto distingue conteggi grezzi, quota ponderata Y, quota U e sensibilità all’inclusione di tutti gli U. Per ciascuno dei due gruppi P ed E, l’intervallo al 95% combina i limiti ipergeometrici esatti degli strati con correzione di Bonferroni, assumendo equiprobabilità del sorteggio. Misura l’incertezza del campionamento delle etichette Y. Non copre errori di lettura, variazioni degli indici o notizie mancanti. Su B si calcolano accordo osservato, matrice A × B e kappa di Cohen non ponderato, lasciato nullo se indefinito. Risolvere a parte i disaccordi. Per confronti con Caivano usare la stessa unità documentale e distinguere sempre testate, periodo e protocollo. Le quote non stimano l’incidenza dei reati o la quota di tutti i fatti intercettati.

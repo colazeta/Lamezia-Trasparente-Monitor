@@ -323,6 +323,8 @@ export function downloadRows(rows: Row[], v: View) {
       "metodo",
       "nota",
       "fonte",
+      "verifica_trascrizione",
+      "verifica_url",
     ],
     ...rows.map((r) => [
       v.layer,
@@ -350,6 +352,8 @@ export function downloadRows(rows: Row[], v: View) {
         : "stima a civici costanti",
       r.reason || (r.included != null && r.included < 10 ? "Pochi civici" : ""),
       "Elaborazione Lumera su Agenzia Entrate - OMI, ANNCSU, ISTAT e AgID",
+      "Dati elaborati da Zornade (riscontro campionario della trascrizione OMI; non fonte dei valori esportati)",
+      "https://zornade.com",
     ]),
   ]);
 }

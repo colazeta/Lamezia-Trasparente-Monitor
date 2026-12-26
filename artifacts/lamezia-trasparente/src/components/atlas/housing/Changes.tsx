@@ -1048,6 +1048,9 @@ export default function Changes() {
             ? "Punti medi OMI a confini costanti."
             : "Stime dai punti medi OMI sugli stessi civici."}{" "}
           I dati non misurano i prezzi dei singoli immobili o dei rogiti.{" "}
+          Verifica campionaria della trascrizione OMI:{" "}
+          <a href="https://zornade.com">Dati elaborati da Zornade</a>.{" "}
+          Le quotazioni e i calcoli dell’Atlante provengono da fonti autonome.{" "}
           <a
             href="#fonti-casa"
             onClick={() => {
@@ -1111,6 +1114,8 @@ export default function Changes() {
           serie a partire dal 2015 ha confermato 69 combinazioni distinte di
           zona e semestre. Intervalli di vendita e locazione coerenti con i dati
           OMI. Le serie per particella rinviano ai valori della rispettiva zona.
+          Il riscontro non alimenta i calcoli e non implica una validazione
+          indipendente dei valori immobiliari.
         </p>
         <p>
           <a href="https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/index.htm">
@@ -1121,9 +1126,8 @@ export default function Changes() {
             CC BY 4.0
           </a>{" "}
           ·{" "}
-          <a href="https://app.zornade.com/api/quotazioni-omi/">
-            Dati elaborati da Zornade
-          </a>{" "}
+          <a href="https://zornade.com">Dati elaborati da Zornade</a> (solo
+          riscontro campionario){" "}
           ·{" "}
           <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/geo/casa/VARIAZIONI.md">
             Metodo, fonti e limiti

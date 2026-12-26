@@ -67,9 +67,13 @@ describe("OpenData thematic category library", () => {
       dataType: "Serie temporale mensile",
       detailKind: "air-traffic-monthly",
     });
-    expect(populationTheme?.datasets).toHaveLength(5);
+    expect(populationTheme?.datasets).toHaveLength(6);
     expect(populationTheme?.datasets).toEqual(
       expect.arrayContaining([
+        expect.objectContaining({
+          id: "ibmdr-donazione-midollo-2025",
+          formats: ["JSON"],
+        }),
         expect.objectContaining({
           id: "lamezia-demographic-trend",
           detailKind: "demographic-trend",

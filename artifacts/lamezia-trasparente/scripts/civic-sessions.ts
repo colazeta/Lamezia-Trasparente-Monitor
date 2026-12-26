@@ -1,5 +1,6 @@
 import type {
   CivicInput,
+  CivicRecord,
   CivicSource,
   GeoHint,
 } from "../../../lib/civic-atlas/src/types";
@@ -7,6 +8,7 @@ import {
   ALBO_DELIBERE_URL,
   delibereRecenti,
 } from "../src/data/delibereRecenti";
+import { reviewedActCig } from "../src/lib/contractActEvidence";
 import type { CouncilSessionV0 } from "../src/data/councilSessionV0";
 import { councilSessionV0ReviewedRecords } from "../src/data/councilSessionV0Reviewed";
 import {
@@ -501,4 +503,40 @@ export function civicSessions(): CivicInput[] {
     }
   }
   return [...inputs, ...discussions.values()].map(stableSources);
+}
+
+// Only the descriptors used in the public graph. The atlas already filters
+// eligible proposals, verified agenda points and editorial reconstructions.
+export function institutionalSources(records: CivicRecord[]) {
+  // reviewedActCig rechecks both the publication decision and the PDF digest.
+  const acts = records.flatMap((row) => {
+    const match = /^albo:albo-(\d{4})-(\d+)$/.exec(row.id);
+    if (!match || row.geoScope === "limitato" || row.kind !== "determina")
+      return [];
+    const proof = reviewedActCig(match[1] + "/" + match[2]);
+    return proof?.cup
+      ? [{ id: row.id, cig: proof.cig, cup: proof.cup, page: proof.page }]
+      : [];
+  });
+  return {
+    acts,
+    sessions: sessions.map((s) => ({
+      id: s.id,
+      kind: s.kind,
+      title:
+        s.title.value ??
+        (s.kind === "commission" ? "Commissione" : "Consiglio comunale"),
+      evidence: s.provenance && {
+        noticeId: s.provenance.noticeId,
+        publicationNumber: s.provenance.publicationNumber,
+        source: s.provenance.sourceUrl.includes("/papca/display/")
+          ? ALBO_DELIBERE_URL
+          : s.provenance.sourceUrl,
+        review: s.provenance.sourceReviewStatus,
+      },
+    })),
+    threads: PUBLIC_PROPOSALS.filter(
+      (p) => p.sourceUrl && p.evidenceLevel !== "fonte_interna_documentale",
+    ).map((p) => ({ proposal: p.id, id: p.threadId, label: p.threadLabel })),
+  };
 }

@@ -289,6 +289,114 @@
       "start": "2026-12-18",
       "end": "2027-01-02",
       "observedOn": "2026-12-18"
+    },
+    {
+      "organ": "giunta",
+      "number": "311",
+      "actDate": "2026-12-21",
+      "registration": "2026/4226",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "312",
+      "actDate": "2026-12-21",
+      "registration": "2026/4225",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "313",
+      "actDate": "2026-12-21",
+      "registration": "2026/4228",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "314",
+      "actDate": "2026-12-21",
+      "registration": "2026/4229",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "315",
+      "actDate": "2026-12-21",
+      "registration": "2026/4230",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "316",
+      "actDate": "2026-12-21",
+      "registration": "2026/4227",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "317",
+      "actDate": "2026-12-21",
+      "registration": "2026/4231",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "318",
+      "actDate": "2026-12-21",
+      "registration": "2026/4232",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "319",
+      "actDate": "2026-12-21",
+      "registration": "2026/4233",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "320",
+      "actDate": "2026-12-21",
+      "registration": "2026/4234",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "321",
+      "actDate": "2026-12-21",
+      "registration": "2026/4235",
+      "start": "2026-12-21",
+      "end": "2027-01-05",
+      "observedOn": "2026-12-22"
+    },
+    {
+      "organ": "giunta",
+      "number": "322",
+      "actDate": "2026-12-22",
+      "registration": "2026/4259",
+      "start": "2026-12-22",
+      "end": "2027-01-06",
+      "observedOn": "2026-12-22"
     }
   ]
 }
