@@ -134,7 +134,9 @@ function rank(item: Item, q: string, area?: Area) {
         ...item.forms.filter((f) => f.area === area).map((f) => f.spelling),
       ].map(normalise)
     : fields.get(item)!;
-  if (values.includes(q)) return 0;
+  // An exact title takes precedence over a word linked from another work.
+  if (isText(item) && values[0] === q) return 0;
+  if (values.includes(q)) return isText(item) ? 0.5 : 0;
   if (values.some((v) => v.startsWith(q))) return 1;
   if (values.some((v) => v.includes(q))) return 2;
   return !scoped && !isText(item) && definitions.get(item)!.includes(q) ? 3 : -1;
