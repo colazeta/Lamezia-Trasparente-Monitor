@@ -354,6 +354,17 @@
       ],
       "precision": "sede",
       "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/civico-trame"
+    },
+    "palagatti": {
+      "name": "PalaGatti",
+      "area": "Nicastro",
+      "address": "Via dei Bizantini",
+      "point": [
+        38.957587,
+        16.309858
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/338143717"
     }
   },
   "events": [
@@ -2126,6 +2137,20 @@
       ],
       "end": "2027-01-08T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "basket-cestistica-sideco-2027-01-10",
+      "title": "Cestistica Lamezia – Sideco Basketball Lamezia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-10T11:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/sport/basket-la-sideco-lamezia-chiude-il-girone-dandata-con-una-sconfitta.html",
+        "https://www.ilreggino.it/sport/la-sideco-basketball-lamezia-sconfitta-a-bagnara-75-50-f379efwo"
+      ],
+      "checked": "2026-12-26",
+      "series": "Divisione regionale 1"
     },
     {
       "id": "8fbfac3c3420ae66",
