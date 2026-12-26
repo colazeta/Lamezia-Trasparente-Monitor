@@ -85,8 +85,20 @@ export const periods: Period[] = [
   {
     id: "novecento",
     name: "Novecento",
-    years: "La bonifica e la ferrovia nella piana",
+    years: "Dalla chiesa di Vetere alla ferrovia nella piana",
     sights: [
+      {
+        id: "pastelli-malta",
+        title: "Da Sant’Eufemia Vetere a Malta, a pastello",
+        text: "Nel 1900 il vescovo Valensise raccontò come fece confrontare le reliquie attribuite a sant’Eufemia. A Malta mandò i disegni.",
+        place: "san-giovanni",
+        sources: [
+          {
+            label: "Vincenzo Villella · Le reliquie di S. Eufemia",
+            url: "https://www.lameziastorica.it/reliquie.html",
+          },
+        ],
+      },
       {
         id: "otto-strade",
         title: "Un paese a otto strade",
@@ -127,6 +139,22 @@ export const periods: Period[] = [
           {
             label: "Memoria della famiglia La Ferla",
             url: "https://www.agriturismotrigna.it/la-storia/",
+          },
+        ],
+      },
+      {
+        id: "lapide-eufemia",
+        title: "La sera del 13 agosto 1943",
+        text: "A Sant’Eufemia Lamezia una lapide davanti all’ex municipio ricorda le vittime del bombardamento che colpì la stazione e le case.",
+        place: "eufemia-nuova",
+        sources: [
+          {
+            label: "il Lametino · La commemorazione del 25 aprile 2013",
+            url: "https://www.lametino.it/ultimora/lamezia-citta-ricorda-25-aprile-e-dedica-ricordo-a-morti-bombardamento-1943.html",
+          },
+          {
+            label: "il Lametino · Le testimonianze raccolte da Marialisa Palermo",
+            url: "https://www.lametino.it/ultimora/studentessa-lametina-si-laurea-in-lettere-con-una-tesi-dedicata-ai-bombardamenti-di-sant-eufemia.html",
           },
         ],
       },
@@ -192,6 +220,29 @@ export const periods: Period[] = [
     name: "Borbone",
     years: "1734–1860",
     sights: [
+      {
+        id: "contrada-miceli",
+        title: "Santu Miceli",
+        heard: true,
+        text: "Giovanna De Sensi riconosce nei catasti di Nicastro e Sambiase il nome della contrada, legato a san Michele.",
+        related: [
+          {
+            kind: "vocabolario",
+            label: "Santu Miceli",
+            href: "/vocabolario/?voce=santu-miceli",
+          },
+        ],
+        sources: [
+          {
+            label: "Dora Coscarelli · Le diverse ricostruzioni del toponimo",
+            url: "https://www.lametino.it/ultimora/lamezia-quella-via-salvatore-miceli-che-in-realta-non-esiste-ecco-la-vera-storia-della-strada-dedicata-a-una-chiesetta-del-600.html",
+          },
+          {
+            label: "Lamezia Multiservizi · Via Salvatore Miceli nei percorsi degli autobus",
+            url: "https://www.lameziamultiservizi.it/trasporti/orari-e-linee/",
+          },
+        ],
+      },
       {
         id: "pignatari-nicastro",
         title: "I vasai di Nicastro",
