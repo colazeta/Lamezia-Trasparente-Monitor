@@ -269,3 +269,18 @@ it("il grafo scaricabile di Tracce comprende tutte le epoche anche dopo gli aggi
     expect(result.graph.edges.some((edge) => edge.type === type)).toBe(true);
   }
 });
+
+it("permette il ritorno anche su una scheda fuori dal percorso medievale", () => {
+  render(<Tracce />);
+  for (const [from, to] of [
+    ["nicastro-rupe", "mastio"],
+    ["mastio", "nicastro-rupe"],
+    ["sambiase-comune", "san-biagio"],
+    ["san-biagio", "sambiase-comune"],
+  ]) {
+    const card = document.getElementById(from)!;
+    expect(card.querySelector('a[href="#' + to + '"]')?.textContent).toContain(
+      "Confronta",
+    );
+  }
+});

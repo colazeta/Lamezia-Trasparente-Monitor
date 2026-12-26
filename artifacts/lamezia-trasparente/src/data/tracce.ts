@@ -20,6 +20,8 @@ export type PlainTheme = (typeof plainThemes)[number];
 
 /** A place or an object to look at, or a name to listen to when `heard`. */
 export type Sight = {
+  /** Pairs for comparison, declared once. No inference of identity or succession. */
+  compare?: string[];
   /** Editorial grouping across overlapping periods, not a geographical boundary. */
   plain?: PlainTheme;
   /** Classification of this evidence only. A site may be known without coordinates. */
@@ -85,6 +87,18 @@ const viabilita: Source = {
 const orsi: Source = {
   label: "P. Orsi · Alla ricerca di Terina, trascrizione",
   url: "https://www.inviaggioincalabria.it/alla-ricerca-di-terina-di-paolo-orsi/",
+};
+const diocesi: Source = {
+  label: "Diocesi di Lamezia Terme · Storia e cronotassi",
+  url: "https://www.diocesidilameziaterme.it/diocesi-storia-e-cronotassi",
+};
+const scavoCastello: Source = {
+  label: "Comune · Scavi al castello di Nicastro",
+  url: "https://www.comune.lamezia-terme.cz.it/it/page/scavi-castello-normanno",
+};
+const borgoSambiase: Source = {
+  label: "Comune · Sambiase",
+  url: "https://comune.lamezia-terme.cz.it/it/page/sambiase",
 };
 const strano: Source = {
   label: "G. Strano · L’area dell’istmo lametino, pp. 129–133",
@@ -775,7 +789,7 @@ export const periods: Period[] = [
   {
     id: "normanni",
     name: "Normanni",
-    years: "1057–1194",
+    years: "Metà XI secolo – 1194",
     sights: [
       {
         id: "porto-san-senatore",
@@ -831,7 +845,7 @@ export const periods: Period[] = [
           settlement: true,
         },
         title: "Abbazia di Santa Maria",
-        text: "Roberto il Guiscardo la fondò dove sorgeva un monastero bizantino. Nei muri senza intonaco si vedono pietre e mattoni presi da Terina, la città greca.",
+        text: "La fondazione benedettina di Roberto il Guiscardo seguì il monastero greco di Sant’Eufemia. Nei muri senza intonaco si vedono pietre e mattoni presi da Terina, la città greca.",
         place: "abbazia",
         related: [
           {
@@ -904,7 +918,7 @@ export const periods: Period[] = [
       {
         id: "pietro-paolo",
         title: "Santi Pietro e Paolo",
-        text: "Nel 1100 la contessa Eremburga, nipote del Guiscardo, dedicò a loro la cattedrale. L’edificio crollò nel 1638. La dedica è rimasta.",
+        text: "La cattedrale di oggi è dedicata ai santi Pietro e Paolo. La diocesi ricorda per la chiesa medievale di Eremburga il titolo di San Pietro in Vincoli. Il punto indica l’edificio attuale.",
         heard: true,
         place: "cattedrale",
         related: [
@@ -914,7 +928,75 @@ export const periods: Period[] = [
             href: "/calendario-civico/?storia=patroni",
           },
         ],
-        sources: [cathedral],
+        sources: [cathedral, diocesi],
+      },
+      {
+        id: "eufemia-grantmesnil",
+        title: "L’arrivo dei benedettini",
+        text: "Nel 1062 Roberto il Guiscardo affidò Sant’Eufemia a Robert de Grantmesnil. Il passaggio ai benedettini fece dell’abbazia un centro del rito latino. Nella diocesi di Nicastro il cambiamento avvenne più tardi.",
+        site: {
+          id: "abbazia",
+          name: "Sant’Eufemia",
+          kind: "Passaggio ai benedettini",
+          dating: "1062",
+          confidence: "attestato",
+          settlement: false,
+        },
+        place: "abbazia",
+        sources: [diocesi],
+        compare: [
+          "eufemia-greca",
+          "abbazia-santa-maria",
+          "porto-fico",
+          "porto-san-senatore",
+        ],
+      },
+      {
+        id: "nicastro-enrico",
+        title: "Il tempo del vescovo Enrico",
+        text: "La diocesi colloca il passaggio al rito latino durante l’episcopato di Enrico. La contessa Eremburga fece costruire la nuova cattedrale di San Pietro in Vincoli, dove fu sepolta nel 1101.",
+        site: {
+          id: "neokastron",
+          name: "Neókastron, territorio diocesano",
+          kind: "Storia della diocesi",
+          dating: "1094–1124",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [diocesi],
+        compare: ["neokastron-diocesi", "pietro-paolo", "eufemia-grantmesnil"],
+      },
+      {
+        id: "nicastro-rupe",
+        title: "Il torrione appoggiato sulla roccia",
+        text: "Gli scavi sui due versanti del torrione hanno riportato alla luce il banco di roccia su cui si appoggia la fortificazione. Le fasi costruttive documentate partono dall’età normanna. Resta da dimostrare la presenza di una struttura bizantina precedente.",
+        site: {
+          id: "castello",
+          name: "Castello di Nicastro",
+          kind: "Arroccamento",
+          dating: "Fase normanna",
+          confidence: "attestato",
+          settlement: false,
+        },
+        place: "castello",
+        sources: [scavoCastello],
+        compare: ["castello-nicastro", "san-teodoro", "mastio"],
+      },
+      {
+        id: "nicastro-scala",
+        title: "La scala nascosta nel muro",
+        text: "Una scala di pietra permetteva di salire sulla rupe del castello. In età angioina un grande muro di sostegno coprì l’accesso originario. Lo scavo permette di riconoscere entrambi gli interventi.",
+        site: {
+          id: "castello",
+          name: "Castello di Nicastro",
+          kind: "Accesso alla rupe",
+          dating: "Accesso anteriore alla sistemazione angioina",
+          confidence: "attestato",
+          settlement: false,
+        },
+        place: "castello",
+        sources: [scavoCastello],
+        compare: ["nicastro-rupe", "torri-castello"],
       },
     ],
     words: [],
@@ -1005,8 +1087,9 @@ export const periods: Period[] = [
       },
       {
         id: "san-biagio",
+        compare: ["sambiase-comune"],
         title: "Sambiase, San Biagio",
-        text: "Il nome del paese viene dal santo e dalla chiesa che gli era dedicata.",
+        text: "Il Comune riconduce il nome di Sambiase al cenobio di San Biagio. La derivazione del nome non basta per datare le prime case.",
         heard: true,
         place: "sambiase",
         related: [
@@ -1017,6 +1100,7 @@ export const periods: Period[] = [
           },
         ],
         sources: [
+          borgoSambiase,
           {
             label: "Comune",
             url: "https://www.comune.lamezia-terme.cz.it/it/vivere/753646",
@@ -1085,6 +1169,110 @@ export const periods: Period[] = [
             url: "https://flore.unifi.it/handle/2158/1238238",
           },
         ],
+      },
+      {
+        id: "piana-sedimenti",
+        title: "Quando i sedimenti coprirono le rovine",
+        text: "Nella ricostruzione di Russo Ermolli e colleghi, i sedimenti portati dai corsi d’acqua coprirono sia i resti di Terina sia la villa romana di Acconia. I due depositi non provano che gli abitanti abbiano lasciato questi luoghi nello stesso momento.",
+        site: {
+          id: "costa-piana",
+          name: "Litorale della piana di Sant’Eufemia",
+          kind: "Trasformazione del paesaggio",
+          dating: "Tarda antichità e alto Medioevo",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label:
+              "E. Russo Ermolli e altri · Quaternary International 483, § 5.4",
+            locator: "sezione-5-4",
+            url: "https://www.researchgate.net/publication/328929254_An_8300-yr_record_of_environmental_and_cultural_changes_in_the_Sant%27Eufemia_Plain_Calabria_Italy",
+          },
+        ],
+        compare: ["terina-piene", "terme-acconia", "piana-costa"],
+      },
+      {
+        id: "neokastron-diocesi",
+        title: "Nicastro tra le diocesi di Reggio",
+        text: "Le disposizioni di Leone VI elencano Neókastron fra le diocesi dipendenti da Reggio. È una traccia dell’organizzazione ecclesiastica del territorio. Non ci dice quando sorse il primo abitato né dove si trovasse la sua cinta.",
+        site: {
+          id: "neokastron",
+          name: "Neókastron, territorio diocesano",
+          kind: "Diocesi",
+          dating: "Regno di Leone VI, 886–912",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [diocesi],
+        compare: [
+          "neocastron",
+          "san-costantino",
+          "quaranta-inventario",
+          "eufemia-greca",
+        ],
+      },
+      {
+        id: "torri-diocesi",
+        title: "Che cosa sappiamo di Torri?",
+        text: "Documenti ecclesiastici del VII secolo menzionano una diocesi latina di Torri. La diocesi di Lamezia considera incerto il passaggio da Torri a Nicastro. Anche l’identificazione con la stazione romana di Ad Turres resta da provare.",
+        site: {
+          id: "torri-diocesi",
+          name: "Torri, sede diocesana",
+          kind: "Sede ecclesiastica",
+          dating: "VII secolo",
+          confidence: "discusso",
+          settlement: false,
+        },
+        sources: [diocesi, borgoSambiase],
+        compare: ["neokastron-diocesi", "ad-turres"],
+      },
+      {
+        id: "terre-costantino",
+        title: "Le terre affidate al monastero",
+        text: "L’inventario di Reggio attribuisce al metropolita Leone la donazione di San Costantino. Con il monastero elenca una vigna, un campo, prati, pascoli, alberi e terre incolte. Non descrive confini che permettano di disegnare le singole proprietà.",
+        site: {
+          id: "san-costantino",
+          name: "San Costantino",
+          kind: "Patrimonio fondiario",
+          dating: "Inventario della prima metà dell’XI secolo",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [strano],
+        compare: ["san-costantino"],
+      },
+      {
+        id: "quaranta-sebaste",
+        title: "Da Sebaste alle terme di Caronte",
+        text: "Il nome del monastero presso le terme conserva il culto orientale dei quaranta martiri di Sebaste. Strano distingue questa tradizione dal racconto dei santi Senatore, Viatore, Cassiodoro e Dominata, che vi si intreccia.",
+        site: {
+          id: "quaranta",
+          name: "Santi Quaranta",
+          kind: "Culto monastico",
+          dating: "Monastero attestato nell’XI secolo",
+          confidence: "attestato",
+          settlement: false,
+        },
+        place: "quaranta",
+        sources: [strano],
+        compare: ["quaranta-inventario", "caronte", "quaranta-monete"],
+      },
+      {
+        id: "sambiase-prime-case",
+        title: "Le case attorno a San Biagio",
+        text: "La storia comunale colloca le prime abitazioni di Sambiase presso un piccolo monastero. Cita anche la visita del vescovo Pace alla chiesa nel 1769. Fra l’origine proposta e quella testimonianza rimane un intervallo da documentare.",
+        site: {
+          id: "sambiase",
+          name: "Sambiase",
+          kind: "Ipotesi sul nucleo abitato",
+          dating: "Origine medievale proposta, secolo incerto",
+          confidence: "ipotizzato",
+          settlement: true,
+        },
+        place: "sambiase",
+        sources: [borgoSambiase],
+        compare: ["san-biagio"],
       },
     ],
     note: "I nomi e le parole greche possono essere bizantini o più antichi.",

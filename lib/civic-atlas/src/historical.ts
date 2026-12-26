@@ -22,6 +22,7 @@ type Period = {
     place?: string;
     site?: Site;
     plain?: string;
+    compare?: string[];
     sources: Source[];
   }[];
   names?: {
@@ -189,6 +190,18 @@ export function projectHistory(
       append(entry, "prov:wasDerivedFrom", period["@id"]);
     }
   }
+  // Resolve only after all periods are indexed. A comparison is not identity.
+  const sightIds = new Set(periods.flatMap((p) => p.sights.map((s) => s.id)));
+  for (const p of periods)
+    for (const s of p.sights)
+      for (const target of s.compare ?? []) {
+        if (target === s.id || !sightIds.has(target))
+          throw Error("Invalid historical comparison " + s.id + " / " + target);
+        const a = nodes.get(trace(s.id))!,
+          b = nodes.get(trace(target))!;
+        append(a, "dct:relation", b["@id"]);
+        append(b, "dct:relation", a["@id"]);
+      }
   return {
     historical_period: periods.length,
     historical_trace: testimonies,

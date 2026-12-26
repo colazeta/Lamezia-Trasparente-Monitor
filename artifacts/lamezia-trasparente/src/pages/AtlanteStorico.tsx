@@ -19,6 +19,8 @@ import {
 
 import {
   historyCsv,
+  comparisons,
+  medievalPeriods,
   historyGeoJson,
   selectHistory,
   type HistoryRow,
@@ -91,22 +93,50 @@ function Trace({ row, inline }: { row: HistoryRow; inline: boolean }) {
             {source.label} ↗
           </a>
         ))}
+        {row.place?.atlas && (
+          <Link
+            className="py-3 underline"
+            href={"/temi/?luogo=" + encodeURIComponent(row.place.atlas)}
+          >
+            Atlante territoriale →
+          </Link>
+        )}
         <Link href={href} className="py-3 underline">
           Scheda completa →
         </Link>
       </div>
+      {comparisons(sight.id).map((other) => (
+        <Link
+          className="block border-t py-3 text-sm underline"
+          key={other.sight.id}
+          href={other.href}
+        >
+          Confronta · {other.period.name} · {other.sight.title} →
+        </Link>
+      ))}
     </details>
   );
 }
 
 export function AtlanteStorico() {
-  const plain = new URLSearchParams(useSearch()).get("percorso") === "piana";
-  return <Inventory key={String(plain)} plain={plain} />;
+  const route = new URLSearchParams(useSearch()).get("percorso");
+  return (
+    <Inventory
+      key={route}
+      plain={route === "piana"}
+      medieval={route === "medioevo"}
+    />
+  );
 }
 
-function Inventory({ plain }: { plain: boolean }) {
+function Inventory({ plain, medieval }: { plain: boolean; medieval: boolean }) {
+  const inline = plain || medieval;
   const [theme, setTheme] = useState<PlainTheme | "Tutti">("Tutti");
-  const phases = plain ? ancient : chronology;
+  const phases = plain
+    ? ancient
+    : medieval
+      ? chronology.filter((p) => medievalPeriods.includes(p.id))
+      : chronology;
   const [index, setIndex] = useState(0);
   const [only, setOnly] = useState(false);
   const [query, setQuery] = useState("");
@@ -116,7 +146,7 @@ function Inventory({ plain }: { plain: boolean }) {
     phase?.id ?? "",
     only,
     query,
-    plain ? theme : undefined,
+    plain ? theme : medieval ? "medioevo" : undefined,
   );
   const featured =
     phase && selected.find((r) => r.sight.id === focus[phase.id]);
@@ -142,7 +172,46 @@ function Inventory({ plain }: { plain: boolean }) {
   }
   return (
     <section aria-label="Atlante storico" className="my-6">
-      {plain ? (
+      {medieval ? (
+        <div className="mb-5">
+          <Link
+            className="inline-block py-3 text-sm underline"
+            href="/tracce/?vista=tempo"
+          >
+            ← Tutto l’atlante
+          </Link>
+          <h2 className="font-serif text-3xl">
+            Dalla piana alla rupe di Nicastro
+          </h2>
+          <p className="my-3 max-w-prose">
+            Tra Bizantini e Normanni, segui le terre dei monasteri, le prime
+            case di Sambiase e le difese di Nicastro.
+          </p>
+          <div
+            role="group"
+            aria-label="Esplora il Medioevo"
+            className="flex flex-wrap gap-2"
+          >
+            {[
+              "Nicastro",
+              "Sambiase",
+              "Sant’Eufemia",
+              "San Costantino",
+              "Quaranta",
+            ].map((term) => (
+              <button
+                type="button"
+                key={term}
+                aria-pressed={query === term}
+                className="min-h-11 rounded-full border px-3 text-sm aria-pressed:bg-foreground aria-pressed:text-background"
+                onClick={() => setQuery(query === term ? "" : term)}
+              >
+                {term}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : plain ? (
         <div className="mb-5">
           <Link
             className="inline-block py-3 text-sm underline"
@@ -172,12 +241,20 @@ function Inventory({ plain }: { plain: boolean }) {
           <p className="max-w-prose text-sm">{leads[theme]}</p>
         </div>
       ) : (
-        <Link
-          className="mb-4 flex min-h-11 items-center justify-between gap-2 rounded-lg border p-3 font-semibold hover:underline"
-          href="/tracce/?vista=tempo&percorso=piana"
-        >
-          La piana greca e romana <span aria-hidden="true">→</span>
-        </Link>
+        <>
+          <Link
+            className="mb-4 flex min-h-11 items-center justify-between gap-2 rounded-lg border p-3 font-semibold hover:underline"
+            href="/tracce/?vista=tempo&percorso=piana"
+          >
+            La piana greca e romana <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            className="mb-4 flex min-h-11 items-center justify-between gap-2 rounded-lg border p-3 font-semibold hover:underline"
+            href="/tracce/?vista=tempo&percorso=medioevo"
+          >
+            Da Bisanzio ai Normanni <span aria-hidden="true">→</span>
+          </Link>
+        </>
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <select
@@ -243,9 +320,11 @@ function Inventory({ plain }: { plain: boolean }) {
           type="search"
           aria-label="Cerca luoghi, titoli o tipi"
           placeholder={
-            plain
-              ? "Cerca nelle schede della piana"
-              : "Luogo, titolo o tipo di traccia"
+            medieval
+              ? "Cerca nelle schede medievali"
+              : plain
+                ? "Cerca nelle schede della piana"
+                : "Luogo, titolo o tipo di traccia"
           }
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -271,7 +350,7 @@ function Inventory({ plain }: { plain: boolean }) {
         {rows.length} {rows.length === 1 ? "luogo" : "luoghi"} in mappa ·{" "}
         {unplaced.length} senza punto
       </p>
-      {plain && !selected.length && (
+      {inline && !selected.length && (
         <p className="my-3">
           Nessuna scheda per questi filtri. Prova un’altra epoca o azzera la
           selezione.
@@ -330,7 +409,7 @@ function Inventory({ plain }: { plain: boolean }) {
               <details
                 key={id}
                 className="border-t"
-                open={plain && (rows.length === 1 || !!query)}
+                open={inline && (rows.length === 1 || !!query)}
                 data-atlas-id={place.atlas}
               >
                 <summary id={"tempo-" + id} className="cursor-pointer py-3">
@@ -338,7 +417,7 @@ function Inventory({ plain }: { plain: boolean }) {
                   {place.approximate && "· zona indicativa"}
                 </summary>
                 {evidence.map((e) => (
-                  <Trace key={e.sight.id} row={e} inline={plain} />
+                  <Trace key={e.sight.id} row={e} inline={inline} />
                 ))}
                 <Link className="block py-3 font-semibold" href={placeHref(id)}>
                   Tutte le epoche del luogo →
@@ -351,14 +430,14 @@ function Inventory({ plain }: { plain: boolean }) {
       {unplaced.length > 0 && (
         <details
           key={"unplaced-" + selection}
-          open={plain || !rows.length || !!query || only}
+          open={inline || !rows.length || !!query || only}
           className="border-t"
         >
           <summary className="cursor-pointer py-3">
             Testimonianze senza punto in mappa ({unplaced.length})
           </summary>
           {unplaced.map((e) => (
-            <Trace key={e.sight.id} row={e} inline={plain} />
+            <Trace key={e.sight.id} row={e} inline={inline} />
           ))}
         </details>
       )}

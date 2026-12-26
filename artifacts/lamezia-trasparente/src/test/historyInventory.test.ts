@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   historyGeoJson,
+  comparisons,
   historyCsv,
   historyRows,
   selectHistory,
@@ -197,4 +198,55 @@ it("distingue la città emittente dall'ipotesi sui rapporti fra popolazioni", ()
   expect(
     selectHistory("greci", false, "damiurgo", "Città")[0].sight.sources.length,
   ).toBeGreaterThan(1);
+});
+
+it("separa la trasformazione della piana dalle fasi romane", () => {
+  const medieval = selectHistory("", false, "", "medioevo");
+  expect(new Set(medieval.map((r) => r.period.id))).toEqual(
+    new Set(["normanni", "bizantini"]),
+  );
+  expect(
+    selectHistory("bizantini", false, "Acconia", "medioevo")[0].sight.id,
+  ).toBe("piana-sedimenti");
+  expect(selectHistory("romani", false, "", "medioevo")).toHaveLength(0);
+  const diocese = medieval.find((r) => r.sight.id === "neokastron-diocesi")!;
+  expect(diocese.place).toBeUndefined();
+  expect(
+    historyGeoJson([diocese]).features[0].properties.id_confronti,
+  ).toContain("eufemia-greca");
+  expect(historyCsv([diocese])).toContain("quaranta-inventario");
+});
+
+it("rende ogni confronto percorribile nei due sensi, anche tra epoche diverse", () => {
+  const { nodes, edges } = buildHistoryGraph().graph;
+  const id = (key: string) =>
+    nodes.find(
+      (n) => n.metadata?.href === "/tracce/#" + key && n.type === "memory",
+    )?.id;
+  const pairs = new Set<string>();
+  for (const { sight } of traces)
+    for (const target of sight.compare ?? []) {
+      expect(sight.id).not.toBe(target);
+      const pair = [sight.id, target].sort().join("|");
+      expect(pairs.has(pair)).toBe(false);
+      pairs.add(pair);
+      for (const [a, b] of [
+        [sight.id, target],
+        [target, sight.id],
+      ]) {
+        expect(comparisons(a).some((row) => row.sight.id === b)).toBe(true);
+        expect(
+          edges.some(
+            (e) =>
+              e.type === "memory_related_to_memory" &&
+              e.sourceId === id(a) &&
+              e.targetId === id(b),
+          ),
+        ).toBe(true);
+      }
+    }
+  expect(pairs.has("eufemia-grantmesnil|eufemia-greca")).toBe(true);
+  expect(
+    edges.filter((e) => e.type === "memory_related_to_memory"),
+  ).toHaveLength(pairs.size * 2);
 });

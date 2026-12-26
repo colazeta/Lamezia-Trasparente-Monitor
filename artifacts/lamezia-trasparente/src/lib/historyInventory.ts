@@ -31,6 +31,15 @@ export const historyRows = periods.flatMap((p) => [
 ]);
 export type HistoryRow = (typeof historyRows)[number];
 
+export const medievalPeriods = ["bizantini", "normanni"];
+
+export function comparisons(id: string) {
+  const links = historyRows.find((r) => r.sight.id === id)?.sight.compare;
+  return historyRows.filter(
+    ({ sight }) => sight.compare?.includes(id) || links?.includes(sight.id),
+  );
+}
+
 const fold = (s: string) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/['’]/g, " ");
 
@@ -38,12 +47,17 @@ export function selectHistory(
   phase: string,
   settlements: boolean,
   query: string,
-  plain?: PlainTheme | "Tutti",
+  plain?: PlainTheme | "Tutti" | "medioevo",
 ) {
   const words = fold(query.trim()).split(/\s+/).filter(Boolean);
   return historyRows.filter(({ period, sight, place }) => {
     if (phase && phase !== period.id) return false;
-    if (plain && (!sight.plain || (plain !== "Tutti" && sight.plain !== plain)))
+    if (plain === "medioevo") {
+      if (!medievalPeriods.includes(period.id)) return false;
+    } else if (
+      plain &&
+      (!sight.plain || (plain !== "Tutti" && sight.plain !== plain))
+    )
       return false;
     if (settlements && !sight.site?.settlement) return false;
     if (!words.length) return true;
@@ -95,6 +109,7 @@ export function historyCsv(rows: HistoryRow[]) {
     "fonti",
     "url_fonti",
     "tema_piana",
+    "id_confronti",
   ];
   return (
     "\uFEFF" +
@@ -117,6 +132,9 @@ export function historyCsv(rows: HistoryRow[]) {
         s.sources.map((x) => x.label).join(" | "),
         s.sources.map((x) => x.url).join(" | "),
         s.plain ?? "",
+        comparisons(s.id)
+          .map((r) => r.sight.id)
+          .join(" | "),
       ]),
     ]
       .map((row) => row.map(field).join(";"))
@@ -144,6 +162,9 @@ export function historyGeoJson(rows: HistoryRow[]) {
         testo: s.text,
         periodo: period.name,
         tema_piana: s.plain ?? null,
+        id_confronti: comparisons(s.id)
+          .map((r) => r.sight.id)
+          .join(" | "),
         datazione: s.site?.dating ?? null,
         tipo: s.site?.kind ?? null,
         interpretazione: s.site?.confidence ?? null,
