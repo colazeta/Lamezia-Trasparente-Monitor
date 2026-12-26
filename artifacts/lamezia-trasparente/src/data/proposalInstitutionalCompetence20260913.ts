@@ -80,6 +80,28 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+"cimiteri-ampliamento-riqualificazione-lamezia-domani-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Servizi Manutentivi",
+    "level": "municipal",
+    "sourceLabel": "Comune — scheda istituzionale Settore Servizi Manutentivi",
+    "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/settore-servizi-manutentivi"
+  },
+  "note": "La scheda ufficiale include servizi cimiteriali e lavori tra gli ambiti del settore. Riscontro limitato all’ambito operativo comunale, non prova del potere di approvare lo studio, il finanziamento o l’ampliamento né della ripartizione con il gestore. Destinatario separato."
+},
+"sanita-organici-specialistica-fdi-lamezia-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "asp-catanzaro",
+    "label": "ASP di Catanzaro",
+    "level": "health_authority",
+    "sourceLabel": "ASP — U.O. Assistenza Specialistica, Distretto del Lametino",
+    "sourceUrl": "https://www.asp.cz.it/distretti-sanitari/distretto-socio-sanitario-di-lamezia-terme/assistenza-specialistica/"
+  },
+  "note": "La scheda ufficiale dell’U.O. documenta la gestione dei rapporti con specialisti e infermieri e il controllo delle prestazioni, a sostegno del ruolo operativo dell’ASP per la specialistica. Non accerta il potere di disporre l’aumento delle ore, le specifiche assegnazioni o le risorse necessarie. Assessment parziale, fondato sulla fonte amministrativa e non sul destinatario. La convocazione per l’incarico di direttore di Urologia del 25 novembre precede la proposta e non ne rappresenta una risposta."
+},
 "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
   "status": "partially_verified",
   "primaryAuthority": {

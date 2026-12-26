@@ -75,6 +75,7 @@ describe("proposte civiche", () => {
       "scordovillo-consiglio-aperto-pd-azione-per-vivere-bene-2026",
       "centro-fibrosi-cistica-lamezia-tutela-spazi-lifc-2026",
       "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
+      "viabilita-manutenzione-vie-vescio-2026",
     ].sort());
   });
 
