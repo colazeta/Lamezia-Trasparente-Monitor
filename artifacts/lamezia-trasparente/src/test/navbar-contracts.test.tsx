@@ -1,9 +1,10 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { Router as WouterRouter } from "wouter";
+import { Route, Router as WouterRouter } from "wouter";
 import { BottomBar } from "@/components/layout/BottomBar";
 import { BranchStrip } from "@/components/layout/BranchStrip";
 import { Navbar } from "@/components/layout/Navbar";
+import { Raccolta } from "@/pages/Esplora";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 function visit(path: string) {
@@ -27,23 +28,23 @@ const bar = () =>
 afterEach(() => window.history.replaceState({}, "", "/"));
 
 describe("public navigation", () => {
-  it("offers the same three entries on a wide screen and on a phone", () => {
+  it("offers the same five destinations on a wide screen and on a phone", () => {
     visit("/");
-    expect(
-      header()
-        .getAllByRole("link")
-        .map((link) => [link.textContent, link.getAttribute("href")]),
-    ).toEqual([
-      ["Oggi", "/"],
-      ["Esplora", "/esplora"],
-      ["Partecipa", "/esplora/partecipa"],
-    ]);
-    expect(
-      bar()
-        .getAllByRole("link")
-        .map((link) => link.getAttribute("href")),
-    ).toEqual(["/", "/esplora"]);
-    expect(bar().getByRole("button", { name: "Partecipa" })).toBeVisible();
+    for (const nav of [header(), bar()]) {
+      expect(
+        nav.getAllByRole("link").map((link) => [
+          link.textContent,
+          link.getAttribute("href"),
+        ]),
+      ).toEqual([
+        ["Oggi", "/"],
+        ["Atlante", "/esplora/mappe"],
+        ["Archivio", "/esplora"],
+        ["Osservatorio", "/esplora/osservatorio"],
+        ["Dati", "/opendata"],
+      ]);
+    }
+    expect(screen.getByRole("button", { name: "Partecipa" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Cerca nel sito" })).toHaveAttribute(
       "aria-haspopup",
       "dialog",
@@ -54,8 +55,10 @@ describe("public navigation", () => {
   it.each([
     ["/", "Oggi"],
     ["/vivere-lamezia", "Oggi"],
-    ["/contratti/42", "Esplora"],
-    ["/opendata", "Esplora"],
+    ["/contratti/42", "Archivio"],
+    ["/atlante-mobilita", "Atlante"],
+    ["/piao", "Osservatorio"],
+    ["/opendata", "Dati"],
   ])("marks one entry at %s", (path, name) => {
     visit(path);
     for (const nav of [header(), bar()])
@@ -66,9 +69,25 @@ describe("public navigation", () => {
       ).toEqual([name]);
   });
 
-  it("opens the three actions from the round button and closes on a choice", async () => {
+  it("links to the research data and keeps the civic checks in the observatory", () => {
+    window.history.pushState({}, "", "/esplora/osservatorio");
+    render(
+      <WouterRouter>
+        <Route path="/esplora/:ramo" component={Raccolta} />
+      </WouterRouter>,
+    );
+    expect(screen.getByRole("heading", { name: "Osservatorio" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /Turismo a Lamezia/ }))
+      .toHaveAttribute("href", "/opendata#ricerca");
+    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href")))
+      .toEqual(expect.arrayContaining([
+        "/monitoraggio", "/performance", "/promessometro", "/incarichimetro", "/piao",
+      ]));
+  });
+
+  it("opens the three actions from the header button and closes on a choice", async () => {
     visit("/accesso-civico");
-    const plus = bar().getByRole("button", { name: "Partecipa" });
+    const plus = screen.getByRole("button", { name: "Partecipa" });
     expect(plus).toHaveAttribute("data-current", "true");
     fireEvent.click(plus);
     const sheet = within(await screen.findByRole("dialog", { name: "Partecipa" }));

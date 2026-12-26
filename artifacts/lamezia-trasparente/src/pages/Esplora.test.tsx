@@ -33,6 +33,7 @@ afterEach(() => {
 describe("Esplora", () => {
   it("shows seven covers and the sections of the current one", async () => {
     const { container } = visit("/esplora");
+    expect(screen.getByRole("heading", { name: "Archivio", level: 1 })).toBeVisible();
     const covers = container.querySelectorAll<HTMLAnchorElement>(".cover");
     expect(Array.from(covers, (cover) => cover.getAttribute("href"))).toEqual(
       SHELF.map(({ href }) => href),
@@ -91,12 +92,12 @@ describe("pages of the collections", () => {
       const { href, label, items } = branch;
       visit(href);
       expect(
-        screen.getByRole("heading", { level: 1, name: label }),
+        screen.getByRole("heading", { level: 1, name: slug === "mappe" ? "Atlante" : label }),
       ).toBeVisible();
       const links = hrefs(document.body);
       for (const item of items) expect(links).toContain(item.href);
       const back = SHELF.includes(branch) ? "/esplora?raccolta=" + slug : "/esplora";
-      expect(screen.getByRole("link", { name: "Esplora" })).toHaveAttribute("href", back);
+      expect(screen.getByRole("link", { name: "Archivio" })).toHaveAttribute("href", back);
     },
   );
 
