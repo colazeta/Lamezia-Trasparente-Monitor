@@ -122,7 +122,11 @@ describe("Vocabolario lametino", () => {
       expect(sub.trim()).not.toBe("");
       expect(sub).toBe(item.saying?.translation);
     }
-    expect(subset.length).toBeGreaterThanOrEqual(163);
+    expect(subset.length).toBeGreaterThanOrEqual(202);
+    // Two fixed expressions are documented as whole dictionary entries.
+    expect(subset.filter((t) => readingKeys(t).length < 2)
+      .map((t) => readingKeys(t)[0]).sort())
+      .toEqual(["papanella-coppia", "sarvu-piconi"]);
     expect(view("vista=proverbi&area=nicastro&genere=Proverbio").results.length).toBeGreaterThanOrEqual(18);
     expect(view("vista=proverbi&area=nicastro&q=abballanu").selected?.id).toBe("gatto-topi");
     expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(150);
