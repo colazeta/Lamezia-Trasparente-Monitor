@@ -41,6 +41,14 @@ const label = (r: Observation) =>
     : zonesOf(r).length
       ? "Più zone OMI"
       : "Via da verificare";
+const surface = (r: Observation) =>
+  r.area +
+  " m² " +
+  (r.basis === "calpestabile"
+    ? "calpestabili"
+    : r.basis === "dichiarata"
+      ? "dichiarati"
+      : "di abitazione");
 const byArea = (area: number) =>
   area < 80 ? "small" : area < 130 ? "mid" : "large";
 
@@ -67,8 +75,8 @@ function Dynamics({
               {fmt(a.median, market === "sale" ? 0 : 2)} {unit(market)}
             </strong>
             <p>
-              {a.n} annunci su {rows.length} dichiarano la superficie
-              commerciale e concorrono alla mediana.
+              Mediana di {a.n} annunci su {rows.length} con prezzo e superficie
+              commerciale confrontabili.
             </p>
           </>
         ) : (
@@ -77,7 +85,9 @@ function Dynamics({
           </p>
         )}
         <small>
-          Il campione dipende dalle agenzie osservate e dai filtri scelti.
+          {a.sources.length === 1
+            ? "Unica fonte dei prezzi confrontabili · " + a.sources[0] + "."
+            : "Il campione dipende dalle fonti osservate e dai filtri scelti."}
         </small>
       </div>
       <div>
@@ -158,14 +168,23 @@ function Details({
         {label(row)} · {date(row.date)} · Rif. {row.ref}
       </small>
       <div className="of-amount">
-        {money(row)} {row.commercial && <b>{rate(row)}</b>}
+        {money(row)} {perMetre(row) !== null && <b>{rate(row)}</b>}
       </div>
       <p>
-        {row.area} m² di abitazione ·{" "}
-        {row.rooms === 1 ? "1 locale" : row.rooms + " locali"} ·{" "}
-        {row.floor === 0 ? "piano terra" : "piano " + row.floor}
+        {surface(row)}
+        {row.rooms !== null &&
+          (row.rooms === 1
+            ? " · 1 locale"
+            : " · " + row.rooms.toLocaleString("it-IT") + " locali")}{" "}
+        · {row.floor === 0 ? "piano terra" : "piano " + row.floor}
         {row.condition && " · " + row.condition}
       </p>
+      {row.priceReview && (
+        <p>
+          Il catalogo riporta un importo diverso. Mostriamo la richiesta della
+          singola scheda, esclusa dai confronti.
+        </p>
+      )}
       {row.commercial ? (
         <p>
           {row.commercial} m² commerciali{row.extra && " · " + row.extra}
@@ -229,7 +248,10 @@ function Details({
         </>
       ) : (
         <p>
-          La via non è localizzata con certezza. Non calcoliamo le distanze.
+          {street.accesses
+            ? "La via è nello stradario, ma mancano tratti pubblicabili."
+            : "La via non è localizzata con certezza."}{" "}
+          Non calcoliamo le distanze.
         </p>
       )}
     </section>
@@ -373,13 +395,14 @@ export default function Offers({ url }: { url: URLSearchParams }) {
               <option value="">Tutta Lamezia</option>
               {zones.map((z) => (
                 <option key={z} value={z}>
-                  {z === "other" ? "Zona non univoca" : title(z)}
+                  {z === "other" ? "Zona non univoca" : title(z)} ·{" "}
+                  {all.filter((r) => zoneOf(r) === z).length}
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Abitazione
+            Superficie indicata
             <select value={area} onChange={(e) => setArea(e.target.value)}>
               <option value="">Ogni superficie</option>
               <option value="small">Meno di 80 m²</option>
@@ -464,12 +487,17 @@ export default function Offers({ url }: { url: URLSearchParams }) {
                     {r.street}
                     <small>
                       {label(r)} · {r.area} m²
+                      {r.basis === "calpestabile" && " calp."}
                     </small>
                   </span>
                   <b>
                     {money(r)}
                     <small>
-                      {r.commercial ? rate(r) : "Superficie da verificare"}
+                      {r.priceReview
+                        ? "Prezzo da verificare"
+                        : r.commercial
+                          ? rate(r)
+                          : "Base da verificare"}
                     </small>
                   </b>
                 </button>
@@ -556,7 +584,12 @@ export default function Offers({ url }: { url: URLSearchParams }) {
           </p>
           <p>
             Prezzo diviso per la superficie commerciale totale indicata dalla
-            fonte. Affitti al mese, spese condominiali escluse.
+            fonte. Affitti al mese, spese condominiali escluse. Le richieste
+            discordanti restano fuori dai calcoli.
+          </p>
+          <p>
+            Il filtro usa i metri quadri indicati in scheda. La superficie
+            calpestabile può essere inferiore a quella abitativa lorda.
           </p>
           <p>
             I servizi possono cambiare lungo la via. Mostriamo il minimo e il
@@ -565,10 +598,10 @@ export default function Offers({ url }: { url: URLSearchParams }) {
           </p>
           <p>
             Il confronto per servizio riparte dal mese e dal contratto della
-            scheda. Richiede una sola zona, stato e pertinenze uguali,
-            superficie abitativa entro il 10% e almeno cinque annunci per
-            gruppo. Si escludono vie con copertura inferiore al 70% o distanze a
-            cavallo dei 500 m.
+            scheda. Richiede una sola zona, stato e pertinenze uguali, superfici
+            omogenee entro il 10% e almeno cinque annunci per gruppo. Si
+            escludono vie con copertura inferiore al 70% o distanze a cavallo
+            dei 500 m.
           </p>
           <p>
             ANNCSU · Agenzia delle Entrate e ISTAT · {date(archive.streetsDate)}

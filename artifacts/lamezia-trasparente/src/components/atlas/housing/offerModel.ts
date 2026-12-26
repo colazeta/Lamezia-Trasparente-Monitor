@@ -31,7 +31,9 @@ export type Observation = {
   price: number;
   area: number;
   commercial: number | null;
-  rooms: number;
+  basis?: "abitazione" | "calpestabile" | "dichiarata";
+  priceReview?: boolean;
+  rooms: number | null;
   floor: number;
   condition: string | null;
   extra: string | null;
@@ -51,7 +53,7 @@ export const months = [
   .sort()
   .reverse();
 export const perMetre = (r: Observation) =>
-  r.commercial ? r.price / r.commercial : null;
+  r.commercial && !r.priceReview ? r.price / r.commercial : null;
 export const mapped = (r: Observation) =>
   archive.streets[r.street].cells.length > 0;
 export const zonesOf = (r: Observation) => archive.streets[r.street].zones;
@@ -79,8 +81,9 @@ export const previousMonth = (month: string) => {
 };
 export const minimum = 5;
 export function analyse(current: Observation[], before: Observation[]) {
-  const valid = current.filter((row) => row.commercial !== null);
-  const old = before.filter((row) => row.commercial !== null);
+  const valid = current.filter((row) => perMetre(row) !== null);
+  const sources = [...new Set(valid.map((row) => row.source))];
+  const old = before.filter((row) => perMetre(row) !== null);
   const prior = new Map(old.map((r) => [r.id, r]));
   const pairs = valid.flatMap((r) => {
     const p = prior.get(r.id);
@@ -88,6 +91,7 @@ export function analyse(current: Observation[], before: Observation[]) {
       p.market === r.market &&
       p.commercial === r.commercial &&
       p.area === r.area &&
+      (p.basis ?? "abitazione") === (r.basis ?? "abitazione") &&
       p.condition === r.condition &&
       p.extra === r.extra
       ? [100 * (r.price / p.price - 1)]
@@ -97,6 +101,7 @@ export function analyse(current: Observation[], before: Observation[]) {
     rows.length >= minimum ? median(rows.map((r) => perMetre(r)!)) : null;
   return {
     n: valid.length,
+    sources,
     median: centre(valid),
     previous: old.length,
     change: ratio(centre(valid), centre(old)),
@@ -111,7 +116,12 @@ export function analyse(current: Observation[], before: Observation[]) {
 export function areaExample(rows: Observation[]) {
   const seen = new Map<string, Observation>();
   for (const r of rows) {
-    if (!r.commercial || zoneOf(r) === "other") continue;
+    if (
+      perMetre(r) === null ||
+      (r.basis ?? "abitazione") !== "abitazione" ||
+      zoneOf(r) === "other"
+    )
+      continue;
     const k = [zoneOf(r), r.market, r.area, r.price].join("/");
     const first = seen.get(k);
     if (first && first.street !== r.street && first.commercial !== r.commercial)
@@ -138,7 +148,14 @@ export function serviceComparison(
   key: Service,
 ) {
   const z = zoneOf(selected);
-  if (z === "other" || !selected.condition || !selected.commercial) return null;
+  if (
+    z === "other" ||
+    !selected.condition ||
+    !selected.extra ||
+    perMetre(selected) === null ||
+    selected.basis === "dichiarata"
+  )
+    return null;
   const near: number[] = [],
     far: number[] = [];
   for (const row of rows) {
@@ -148,6 +165,7 @@ export function serviceComparison(
       zoneOf(row) !== z ||
       row.condition !== selected.condition ||
       row.extra !== selected.extra ||
+      (row.basis ?? "abitazione") !== (selected.basis ?? "abitazione") ||
       Math.abs(row.area - selected.area) * 10 > selected.area
     )
       continue;

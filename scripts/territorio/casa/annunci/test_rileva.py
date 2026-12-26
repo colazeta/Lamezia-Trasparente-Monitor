@@ -54,3 +54,41 @@ class Offers(unittest.TestCase):
             r.scout(path, self.rows)
             self.assertEqual([json.loads(r)["review"] for r in out.getvalue().splitlines()],
                              ["ricontrolla", "nuovo"])
+
+    def test_domain_specific_paths_and_source_fields(self):
+        for row in self.rows:
+            r.validate(row)
+        consimm = next(row for row in self.rows if row["source"] == "Consimm")
+        for patch in ({"market": "rent" if consimm["market"] == "sale" else "sale"},
+                      {"url": consimm["url"] + "?viewerID=1"}, {"ref": "wrong"},
+                      {"street": "Via dei Patrioti Nicastresi 1848 4"}, {"rooms": 1.25},
+                      {"basis": "lorda?"}, {"priceReview": 1}):
+            with self.assertRaises(ValueError):
+                r.validate(dict(consimm, **patch))
+        with self.assertRaises(ValueError):
+            r.link("https://crm.frimm.com/it/vendite/other")
+        self.assertTrue(r.validate(dict(self.row, rooms=None)))
+        self.assertTrue(r.validate(dict(self.row, street="Via dei Patrioti Nicastresi 1848")))
+
+    def test_report_counts_latest_and_holds_disputed_prices(self):
+        first = dict(self.row, date="2026-12-01")
+        later = dict(first, date="2026-12-02", priceReview=True)
+        report, empty = r.coverage(r.build([later, first]))
+        self.assertEqual(report["listings"], 1)
+        self.assertEqual(report["mapped"], 1)
+        self.assertEqual(report["priceChecks"], [self.row["ref"]])
+        self.assertEqual(report["comparable"], {})
+        self.assertEqual(empty["listings"], 0)
+
+    def test_dedup_without_room_count_and_changed_basis(self):
+        with self.assertRaises(ValueError):
+            r.observations([self.row, dict(self.row, rooms=None, street="VIA ADDA", ref="other",
+                                           url=self.row["url"].replace("/12/", "/23/"))])
+        with self.assertRaises(ValueError):
+            r.observations([self.row, dict(self.row, date="2026-10-12", basis="calpestabile")])
+
+    def test_distance_threshold_rounds_outward(self):
+        micro = {"roads":{"VIA A":[["a", "D1", 3]]}, "dots":{"VIA A":[[16.2,38.94,3]]}}
+        pois = {"bus":[("A",[38.944498,16.2])]}
+        d = r.locate("Via A",micro,pois)["nearby"]["bus"]
+        self.assertEqual((d["min"],d["max"]), (500,501))

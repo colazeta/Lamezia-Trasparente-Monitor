@@ -99,4 +99,33 @@ describe("offerte residenziali", () => {
     const unknown = offers.find((r) => !mapped(r))!;
     expect(closeTo(unknown, "bus")).toBe(false);
   });
+  it("keeps price conflicts out of levels, trends and service comparisons", () => {
+    const current = batch("2026-12-01", 100000);
+    const prior = batch("2026-11-01", 150000);
+    current[0].priceReview = true;
+    expect(perMetre(current[0])).toBeNull();
+    expect(analyse(current, prior)).toMatchObject({
+      n: 4,
+      paired: 4,
+      median: null,
+      change: null,
+      revision: null,
+      sources: ["FRIMM"],
+    });
+    const [a, b] = areaExample(offers)!;
+    expect(areaExample([a, { ...b, priceReview: true }])).toBeNull();
+    expect(areaExample([a, { ...b, basis: "calpestabile" }])).toBeNull();
+  });
+  it("checks floor-area basis and known amenities before comparing groups", () => {
+    const near = batch("2026-12-01", 180000);
+    const far = batch("2026-12-01", 150000).map((r) => ({
+      ...r,
+      street: "Viale dei Mille",
+      id: "v" + r.id,
+    }));
+    far[0].basis = "calpestabile";
+    expect(serviceComparison([...near, ...far], example, "station")).toBeNull();
+    const unknown = [...near, ...far].map((r) => ({ ...r, extra: null }));
+    expect(serviceComparison(unknown, unknown[0], "station")).toBeNull();
+  });
 });

@@ -110,6 +110,10 @@ export function OfferMap({ rows, selected, select, service, focus }: Props) {
       const { cells, nearby } = archive.streets[street];
       if (!cells.length || (local && !on)) continue;
       const target = on ? selected : items[0];
+      // A repeated tap on a grouped marker cycles through the offers on the street.
+      const next = on
+        ? items[(items.indexOf(selected) + 1) % items.length]
+        : target;
       for (const p of cells) {
         bounds.extend(p);
         L.circleMarker(p, {
@@ -119,7 +123,7 @@ export function OfferMap({ rows, selected, select, service, focus }: Props) {
           fillColor: on ? colors.selected : colors.symbol,
           fillOpacity: 0.94,
         })
-          .on("click", () => select(target.id))
+          .on("click", () => select(next.id))
           .addTo(layer);
       }
       const text = document.createElement("span");
@@ -128,12 +132,15 @@ export function OfferMap({ rows, selected, select, service, focus }: Props) {
       const label =
         items.length > 1
           ? items.length + " annunci"
-          : target.price.toLocaleString("it-IT") +
-            " €" +
-            (target.market === "rent" ? "/mese" : "");
+          : target.priceReview
+            ? "Da verificare"
+            : target.price.toLocaleString("it-IT") +
+              " €" +
+              (target.market === "rent" ? "/mese" : "");
       if (!local) {
         const pin = L.marker(middle, {
-          title: street + " · " + label,
+          title:
+            street + " · " + label + (items.length > 1 ? " · Sfoglia" : ""),
           zIndexOffset: on ? 1000 : 50,
           icon: L.divIcon({
             className: "of-marker" + (on ? " is-current" : ""),
@@ -143,7 +150,7 @@ export function OfferMap({ rows, selected, select, service, focus }: Props) {
           }),
         })
           .bindTooltip(text)
-          .on("click", () => select(target.id))
+          .on("click", () => select(next.id))
           .addTo(layer);
         tags.push({ pin, current: on });
       }
