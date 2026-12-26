@@ -604,3 +604,15 @@ describe("archivio pubblico delle delibere", () => {
   });
 
 });
+
+it("distingue il visto regionale di Aglioca dall’originale comunale", () => {
+  const atto = delibereRecenti.find(d => d.publicId === "citazione-giunta-2026-232");
+  expect(atto).toMatchObject({
+    origin: "citation",
+    actDate: "2026-08-31",
+    actNumber: "232",
+    publicationStart: null,
+    publicationNumber: null,
+    sourceUrl: "https://www.regione.calabria.it/wp-content/uploads/2026/12/Atto_Numero_21101_del_04-12-2026-1.pdf",
+  });
+});

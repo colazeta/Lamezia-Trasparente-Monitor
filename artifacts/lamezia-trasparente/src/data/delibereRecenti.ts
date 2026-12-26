@@ -320,12 +320,20 @@ const provisions = [
   ],
 ] as const;
 
-// An explicit citation in a municipal document is not a publication at the Albo.
+// A citation in another institutional act is not a publication at the Albo.
 const avviso =
   "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso_signed-funzionarioamm.pdf";
 const determina =
   "https://comune.lamezia-terme.cz.it/s3/3458/allegati/dorota/natale-2026-2027-in-fieri/copia_attoesecutivo_n_1566_prop_2026_2764_1.pdf";
 const citations = [
+  {
+    organ: "giunta",
+    number: "232",
+    date: "2026-08-31",
+    title: "Usi civici ad Aglioca, accertamento su tre particelle di Sant’Eufemia",
+    theme: null,
+    url: "https://www.regione.calabria.it/wp-content/uploads/2026/12/Atto_Numero_21101_del_04-12-2026-1.pdf",
+  },
   {
     organ: "giunta",
     number: "233",

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { usePaused } from "@/components/home/motion/clock";
+import cronaca from "@/assets/sezioni/cronaca.webp";
 import albo from "@/assets/sezioni/albo.webp";
 import contratti from "@/assets/sezioni/contratti.webp";
 import legalita from "@/assets/sezioni/legalita.webp";
@@ -14,6 +15,7 @@ import "./sectionCover.css";
 
 // Scene di fantasia. Una sola immagine per pagina, nessun dato disegnato.
 const editions = {
+  cronaca: ["legalita", cronaca],
   albo: ["decisioni", albo],
   contratti: ["spesa", contratti],
   legalita: ["legalita", legalita],
