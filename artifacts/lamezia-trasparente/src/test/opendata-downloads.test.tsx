@@ -48,6 +48,14 @@ describe("Open Data catalogue and files", () => {
     expect(fetchPreview).not.toHaveBeenCalled();
   });
 
+  it("keeps theme filters above the packages and provides a direct shortcut", () => {
+    render(<Opendata />);
+    const tourism = screen.getByRole("button", { name: /Turismo: 1 dataset/i });
+    const section = screen.getByRole("region", { name: "Dati per la ricerca" });
+    expect(screen.getByRole("link", { name: "Pacchetti di ricerca" })).toHaveAttribute("href", "#" + section.id);
+    expect(tourism.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("offers a file for each advertised file format without loading the municipal feed", () => {
     render(<Opendata />);
     for (const dataset of OPEN_DATA_DATASET_REGISTRY) {

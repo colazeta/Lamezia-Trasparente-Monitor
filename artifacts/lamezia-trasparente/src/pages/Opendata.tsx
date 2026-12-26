@@ -525,7 +525,6 @@ export function Opendata() {
             </div>
           </div>
 
-          {!resultsFirst && <ResearchDownloads />}
           <div className="od-browser">
             {resultsFirst && (
               <div className="od-list">
@@ -556,6 +555,8 @@ export function Opendata() {
 
             {!resultsFirst && <div className="od-list">{datasetList}</div>}
           </div>
+
+          {!resultsFirst && <ResearchDownloads />}
 
           {isMobilityTheme && (
             <Suspense fallback={null}>
