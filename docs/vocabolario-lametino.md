@@ -214,7 +214,7 @@ Per i prossimi spogli verificare le grafie contro il passo indicato e ricontroll
 
 ## Spoglio delle poesie del 26 dicembre 2026
 
-Le 23 poesie sono state esaminate sulle trascrizioni pubbliche associate alle schede. Ogni coppia opera–lemma conta una volta, anche quando ricorre più volte o ha più grafie. I collegamenti diretti passano da 552 a 1.102, con 637 lemmi distinti. Lo spoglio aggiunge 38 lemmi al vocabolario e 553 attestazioni. I conteggi descrivono questa revisione, non la percentuale di parole lemmatizzate.
+Le 23 poesie sono state esaminate sulle trascrizioni pubbliche associate alle schede. Ogni coppia opera–lemma conta una volta, anche quando ricorre più volte o ha più grafie. I collegamenti diretti passano da 553 a 1.103, con 638 lemmi distinti. Lo spoglio aggiunge 38 lemmi al vocabolario e 553 attestazioni. I conteggi descrivono questa revisione, non la percentuale di parole lemmatizzate.
 
 | Opera | Lemmi prima | Lemmi dopo | Righe esaminate |
 |---|---:|---:|---:|
@@ -237,7 +237,7 @@ Le 23 poesie sono state esaminate sulle trascrizioni pubbliche associate alle sc
 | Una preghiera sulle tasse comunali | 27 | 35 | 32 |
 | U Ceriu a Sant’Antoni | 20 | 48 | 65 |
 | Quandu vinia Natali | 35 | 43 | 28 |
-| A Vijilia i Natali | 21 | 42 | 30 |
+| A Vijilia i Natali | 22 | 43 | 30 |
 | Un marito in segreto | 31 | 38 | 30 |
 | Una preghiera per le vigne | 19 | 26 | 12 |
 | Ninna allu Bambiniallu | 33 | 65 | 65 |
