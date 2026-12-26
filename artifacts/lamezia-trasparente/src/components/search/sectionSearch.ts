@@ -62,6 +62,13 @@ export const searchSections = COMMAND_PALETTE_GROUPS.flatMap((group) =>
       { ...entry, keywords: [item.label, item.keywords].join(" ") },
       {
         ...entry,
+        label: atlases.environment.title,
+        href: atlases.environment.href,
+        icon: atlases.environment.Icon,
+        keywords: "incendi ex sir roghi fumo innesco epicentro origine satelliti inquinamento qualità aria vento anomalie termiche arpacal pm10",
+      },
+      {
+        ...entry,
         label: atlases.roads.title,
         href: atlases.roads.href,
         icon: atlases.roads.Icon,

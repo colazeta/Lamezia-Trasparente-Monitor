@@ -1283,6 +1283,9 @@ function MapExplorer({
                 <Link href="/atlante-territoriale?tema=casa">
                   <House /> Abitazioni e affitti <ArrowUpRight />
                 </Link>
+                <Link href="/atlante-territoriale?tema=ambiente">
+                  <Trees /> Osservatorio ambientale <ArrowUpRight />
+                </Link>
                 <Link href="/atlante-territoriale?tema=incidenti">
                   <CarFront /> Sicurezza stradale <ArrowUpRight />
                 </Link>

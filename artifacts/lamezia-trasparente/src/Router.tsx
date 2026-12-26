@@ -45,6 +45,7 @@ const Regolamento = lazyNamed(() => import("./pages/Regolamento"), "Regolamento"
 const BeniConfiscati = lazyNamed(() => import("./pages/BeniConfiscati"), "BeniConfiscati");
 const BeneConfiscatoDetail = lazyNamed(() => import("./pages/BeneConfiscatoDetail"), "BeneConfiscatoDetail");
 const AccessoCivico = lazyNamed(() => import("./pages/AccessoCivico"), "AccessoCivico");
+const Piao = lazyNamed(() => import("./pages/Piao"), "Piao");
 const Presidi = lazyNamed(() => import("./pages/Presidi"), "Presidi");
 const Monitoraggio = lazyNamed(() => import("./pages/Monitoraggio"), "Monitoraggio");
 const MonitoraggioDetail = lazyNamed(() => import("./pages/MonitoraggioDetail"), "MonitoraggioDetail");
@@ -68,6 +69,8 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const TerzoSettore = lazyNamed(() => import("./pages/TerzoSettore"), "TerzoSettore");
+const Programmazione = lazyNamed(() => import("./pages/Programmazione"), "Programmazione");
 const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
 const Stagioni = lazyNamed(() => import("./pages/Stagioni"), "Stagioni");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
@@ -235,6 +238,12 @@ export function Router() {
                 description="I controlli del Comune di Lamezia Terme, gli atti disponibili e le domande ancora aperte su appalti, territorio, servizi e organizzazione."
               />
               <PublicRouteWithMeta
+                path="/piao"
+                component={Piao}
+                title="PIAO 2026–2028 · Presìdi e controlli"
+                description="Le misure anticorruzione e i presìdi antiriciclaggio del Comune di Lamezia Terme, con responsabilità, scadenze, obiettivi e riferimenti agli allegati."
+              />
+              <PublicRouteWithMeta
                 path="/monitoraggio"
                 component={Monitoraggio}
                 title="Monitor civico"
@@ -335,6 +344,12 @@ export function Router() {
                 path="/amministratori/:id"
                 component={AmministratoreDetail}
               />
+              <PublicRouteWithMeta
+                path="/programmazione"
+                component={Programmazione}
+                title="Che cosa prevede il Comune · Programma 2026-2028"
+                description="I lavori e gli acquisti previsti dal Comune di Lamezia Terme per il 2026-2028, con importi, gare collegate e affidamenti del 2026 fuori programma."
+              />
               <Route path="/pnrr/:cup" component={Pnrr} />
               <PublicRouteWithMeta
                 path="/pnrr"
@@ -428,6 +443,12 @@ export function Router() {
                 component={VivereLamezia}
                 title="Vivere Lamezia · Cosa fare in città"
                 description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
+              />
+              <PublicRouteWithMeta
+                path="/terzo-settore"
+                component={TerzoSettore}
+                title="Terzo settore a Lamezia · Enti e 5 per mille"
+                description="Associazioni, volontariato e imprese sociali con sede a Lamezia Terme, con gli importi del 5 per mille 2025 e 2024. Ricerca per nome, fonti e dati da scaricare."
               />
               <PublicRouteWithMeta
                 path="/natale"

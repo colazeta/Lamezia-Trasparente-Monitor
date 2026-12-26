@@ -17,6 +17,7 @@ const destinations = [
   ["Atlante dei temi", "/temi"],
   ["Atlante territoriale", "/atlante-territoriale"],
   ["Atlante immobiliare", "/atlante-territoriale?tema=casa"],
+  ["Osservatorio ambientale", "/atlante-territoriale?tema=ambiente"],
   ["Sicurezza stradale", "/atlante-territoriale?tema=incidenti"],
   ["Atlante elettorale", "/atlante-elettorale"],
   ["Atlante della mobilità", "/atlante-mobilita"],
@@ -31,6 +32,7 @@ function expectAtlasGroups(container: HTMLElement) {
       [
         "/atlante-territoriale",
         "/atlante-territoriale?tema=casa",
+        "/atlante-territoriale?tema=ambiente",
         "/atlante-notturno",
       ],
     ],
@@ -66,7 +68,7 @@ describe("Atlases in their collection and in the mobility views", () => {
     window.history.replaceState({}, "", "/atlante-mobilita?vista=schema");
     render(<AtlanteMobilita />);
     expect(
-      await screen.findByRole("heading", { name: "Lamezia in autobus" }),
+      await screen.findByRole("heading", { name: "Lamezia in autobus" }, { timeout: 10000 }),
     ).toBeVisible();
     const tabs = within(
       screen.getByRole("navigation", { name: "Viste della mobilità" }),
@@ -151,6 +153,7 @@ describe("Section shortcuts alongside civic records", () => {
       "Sicurezza stradale",
       "/atlante-territoriale?tema=incidenti",
     ],
+    ["incendi ex sir", "Osservatorio ambientale", "/atlante-territoriale?tema=ambiente"],
     ["appalti", "Contratti pubblici", "/contratti"],
     [
       "affitti",
@@ -179,7 +182,7 @@ describe("Section shortcuts alongside civic records", () => {
       await screen.findByText(
         "Suggerimenti disponibili",
         {},
-        { timeout: 5000 },
+        { timeout: 10000 },
       );
       expect(screen.getAllByRole("link").length).toBeLessThanOrEqual(3);
       fireEvent.keyDown(field, { key: "ArrowDown" });

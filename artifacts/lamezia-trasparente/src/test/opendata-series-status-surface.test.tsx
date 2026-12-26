@@ -14,10 +14,10 @@ describe("Open Data discovery surface", () => {
       screen.getByRole("heading", { name: "Esplora i dati" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Tutti i dataset: 10 dataset/i }),
+      screen.getByRole("button", { name: /Tutti i dataset: 11 dataset/i }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(
-      screen.getByRole("button", { name: /popolazione e societa: 5 dataset/i }),
+      screen.getByRole("button", { name: /popolazione e societa: 6 dataset/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /clima e territorio: 1 dataset/i }),
@@ -62,7 +62,7 @@ describe("Open Data discovery surface", () => {
       name: "Una vista unica sui dataset pubblicati",
     });
     expect(
-      within(overview).getByText(/6\/10 con stato documentato/i),
+      within(overview).getByText(/6\/11 con stato documentato/i),
     ).toBeInTheDocument();
     expect(
       within(overview).getByText("Vedi distribuzione per tema, fonte e formato"),
