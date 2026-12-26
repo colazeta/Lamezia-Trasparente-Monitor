@@ -218,7 +218,7 @@ function normalizza(s: string) {
     .replace(/\p{M}/gu, "")
     .replace(/[’']/g, " ");
 }
-export const vuoti = { q: "", mese: "", famiglia: "", tipo: "", fonte: "", luogo: "", sviluppi: "" };
+export const vuoti = { q: "", giorno: "", mese: "", famiglia: "", tipo: "", fonte: "", luogo: "", sviluppi: "" };
 // "noti" and "nessuno" sit beside the single phases in the same filter.
 function sviluppo(e: Episodio, scelta: string) {
   if (scelta === "noti") return !!e.procedural_summary;
@@ -228,6 +228,7 @@ function sviluppo(e: Episodio, scelta: string) {
 export function filtra(items: Episodio[], f: typeof vuoti) {
   const query = normalizza(f.q).trim().split(/\s+/);
   return items.filter((e) => {
+    if (f.giorno && (e.temporal.end || e.temporal.start !== f.giorno)) return false;
     if (f.luogo && f.luogo !== e.luogo.id) return false;
     if (f.sviluppi && !sviluppo(e, f.sviluppi)) return false;
     if (f.mese && (f.mese.length === 4 ? annoDelFatto(e) : periodo(e)) !== f.mese)

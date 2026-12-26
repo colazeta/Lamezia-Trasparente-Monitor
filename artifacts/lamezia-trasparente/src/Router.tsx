@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { Switch, Route, useLocation } from "wouter";
+import { Switch, Route, useLocation, useSearch } from "wouter";
 import { MainLayout } from "./components/layout/MainLayout";
 import { PageSkeleton } from "./components/layout/LoadingSkeleton";
 
@@ -88,6 +88,7 @@ const AtlanteMobilita = lazyNamed(() => import("./pages/mobilita/Views"), "Atlan
 const StatoMonitoraggio = lazyNamed(() => import("./pages/StatoMonitoraggio"), "StatoMonitoraggio");
 const Metodologia = lazyNamed(() => import("./pages/Metodologia"), "Metodologia");
 const Roadmap = lazyNamed(() => import("./pages/Roadmap"), "Roadmap");
+const Novita = lazyNamed(() => import("./pages/Novita"), "Novita");
 const NoteLegali = lazyNamed(() => import("./pages/NoteLegali"), "NoteLegali");
 const ChiSiamo = lazyNamed(() => import("./pages/ChiSiamo"), "ChiSiamo");
 const Contatti = lazyNamed(() => import("./pages/Contatti"), "Contatti");
@@ -129,6 +130,16 @@ function BandiRedirect() {
 
 function ProposteLegacyRedirect() {
   return <Redirect to="/proposte-civiche" />;
+}
+
+function RoadmapLegacyRedirect() {
+  const search = useSearch();
+  return <Redirect to={search ? "/novita?" + search : "/novita"} />;
+}
+
+function NewsRoute() {
+  const params = new URLSearchParams(useSearch());
+  return params.get("vista") === "sezioni" || params.has("stato") ? <Roadmap /> : <Novita />;
 }
 
 function LegalitaTimelineRedirect() {
@@ -528,7 +539,10 @@ export function Router() {
                 title="Metodologia"
                 description="Criteri, cautele e limiti per leggere dati, indicatori, ricorrenze e assenze informative come segnali documentali da verificare."
               />
-              <Route path="/roadmap" component={Roadmap} />
+              <Route path="/novita">
+                <NewsRoute />
+              </Route>
+              <Route path="/roadmap" component={RoadmapLegacyRedirect} />
               <PublicRouteWithMeta
                 path="/note-legali"
                 component={NoteLegali}

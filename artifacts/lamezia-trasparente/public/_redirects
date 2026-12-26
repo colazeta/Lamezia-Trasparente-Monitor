@@ -8,6 +8,8 @@
 /archivio-proposte    /proposte-civiche/    301
 /legalita/timeline    /legalita/    301
 /legalita/timeline/*    /legalita/    301
+/roadmap    /novita/    301
+/roadmap/*    /novita/    301
 /performance/confronta    /performance/    301
 /performance/confronta/*    /performance/    301
 
@@ -122,8 +124,8 @@
 /stato-monitoraggio/*    /index.html    200
 /metodologia    /metodologia/    301
 /metodologia/*    /index.html    200
-/roadmap    /roadmap/    301
-/roadmap/*    /index.html    200
+/novita    /novita/    301
+/novita/*    /index.html    200
 /note-legali    /note-legali/    301
 /note-legali/*    /index.html    200
 /chi-siamo    /chi-siamo/    301
