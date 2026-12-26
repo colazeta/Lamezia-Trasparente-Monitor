@@ -60,9 +60,7 @@ else
   url="https://github.com/$GITHUB_REPOSITORY/pull/$number"
 fi
 [[ "$number" =~ ^[0-9]+$ ]]
-# Le PR create dal token di Actions richiedono l'avvio esplicito dei controlli.
-gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
-gh workflow run hook-guard.yml --repo "$GITHUB_REPOSITORY" --ref "$branch" -f "pr_number=$number"
-gh workflow run v0-static-fallback-smoke.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
-gh pr merge "$number" --repo "$GITHUB_REPOSITORY" --match-head-commit "$head" --auto --squash
+# La verifica delle PR usa solo il codice di main, mai quello del ramo proposto.
+gh workflow run atlante-fonti.yml --repo "$GITHUB_REPOSITORY" --ref main \
+  -f "pr_number=$number" -f "pr_head=$head"
 echo "$url"

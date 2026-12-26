@@ -12,6 +12,13 @@ on:
       - "scripts/territorio/atlante_fonti.py"
       - "scripts/territorio/proponi-atlante.sh"
   workflow_dispatch:
+    inputs:
+      pr_number:
+        type: string
+        description: PR dati già creata dal bot (vuoto per aggiornare le fonti)
+      pr_head:
+        type: string
+        description: Commit esatto della PR dati
   pull_request:
     paths:
       - ".github/workflows/atlante-fonti.yml"
@@ -26,11 +33,31 @@ permissions:
   contents: read
 
 concurrency:
-  group: atlas-sources-${{ github.ref }}
+  group: atlas-sources-${{ github.ref }}-${{ inputs.pr_number }}
   cancel-in-progress: false
 
 jobs:
+  verify-data-pr:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.pr_number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/territorio
+      - name: Verifica le cinque esecuzioni del bot e attendi i controlli dell’Atlante
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          PR_HEAD: ${{ inputs.pr_head }}
+        run: python3 scripts/territorio/atlante_fonti_gate.py
   verify:
+    if: github.event_name != 'workflow_dispatch' || inputs.pr_number == ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +70,7 @@ jobs:
       - run: |
           python -m unittest discover -s scripts/territorio -p 'atlante_fonti_test.py'
           python -m unittest discover -s scripts/territorio -p 'suolo_snpa_test.py'
+          python -m unittest discover -s scripts/territorio -p 'atlante_fonti_gate_test.py'
           bash -n scripts/territorio/proponi-atlante.sh
           bash scripts/territorio/proponi-atlante.test.sh
       - name: Verifica dal vivo gli edifici MIM e il suolo SNPA senza pubblicare

@@ -36,7 +36,7 @@ Il ciclo periodico segnala anche gli ostacoli di accesso. Gli estratti invariati
 
 Il workflow `atlante-fonti.yml` controlla gli estratti ogni lunedì alle 05:15 UTC. Parte anche su richiesta da main e al rilascio del workflow. Nelle PR esegue soltanto le verifiche e prova la disponibilità MIM senza credenziali di scrittura. Le fonti storiche sono confrontate con le edizioni fissate nello script. Occorre controllare separatamente i cataloghi per nuove edizioni.
 
-Il ramo `data/refresh-atlante-*` può proporre solo rifiuti, scuole, barriere e archeologia. Il controllo dei percorsi nel sistema di consegna è separato dagli altri aggiornamenti Open Data. Il sistema evita nuove PR se la serie è invariata o una proposta è aperta. Avvia CI, hook guard e prova statica sul ramo e richiede il merge automatico con le regole del repository. Una fonte respinta resta visibile nel resoconto come errore dopo la proposta delle altre.
+Il ramo `data/refresh-atlante-*` può proporre solo rifiuti, scuole, barriere e archeologia. Il controllo dei percorsi nel sistema di consegna è separato dagli altri aggiornamenti Open Data. Il sistema evita nuove PR se la serie è invariata o una proposta è aperta. Il ciclo attende le verifiche di fonti e Atlante e affida il merge ai tre controlli obbligatori del repository. Una fonte respinta resta visibile nel resoconto come errore dopo la proposta delle altre.
 
 ## Riscontro delle edizioni e continuità del servizio
 
@@ -56,3 +56,11 @@ Ministero dell’Istruzione e del Merito, anagrafe dell’edilizia scolastica. L
 Il visualizzatore di [dati.gov.it](https://view.dati.gov.it/) può fornire lo stesso foglio SNPA descritto in [Atlante suolo](atlante-suolo.md). Il digest binario deve coincidere con l'originale prima di aprire il foglio e confrontare tutte le 38 misure comunali. Non vengono sostituiti i valori 2025 con la cartografia riferita al 2024.
 
 Nelle PR si eseguono i due controlli dal vivo in sola lettura rispetto al repository. Su main il ciclo settimanale propone i soli estratti variati. Se un invio si interrompe dopo la creazione della PR, può riprenderlo solo per lo stesso ramo e contenuto del bot, senza modificare proposte in revisione o già affidate al merge automatico. I controlli obbligatori di GitHub restano attivi. Una variazione di main durante l'attesa resta soggetta alla procedura di riallineamento del repository.
+
+### Verifiche prima del merge
+
+La PR automatica #2530 ha rivelato due verifiche dell’Atlante rimaste in attesa di autorizzazione. Il flusso ora richiama `atlante-fonti.yml` su main con numero e commit della proposta. Il codice di verifica proviene da main. Solo le cinque esecuzioni conosciute del bot sul commit indicato sono autorizzabili. La proposta deve essere interna al repository e limitata alla modifica di uno o più dei quattro JSON ammessi. Etichette di revisione, bozze, origine inattesa e file estranei escludono l'automazione.
+
+Le verifiche di fonti e Atlante devono riuscire prima della richiesta di merge. GitHub attende inoltre compilazione e test, verifica della PR e prova della versione statica. Un riallineamento a main richiede la nuova verifica sul commit risultante. Per riprendere una verifica interrotta usare il medesimo workflow su main con `pr_number` e `pr_head`. Lasciarli vuoti per un aggiornamento ordinario.
+
+L'estratto degli edifici include nel campo `method` l'unità, l'edizione, il riferimento alla seconda distribuzione e i limiti di lettura. Una modifica documentata al metodo viene rilevata anche se il conteggio non cambia.
