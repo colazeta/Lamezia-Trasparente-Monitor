@@ -61,10 +61,10 @@ export function ResearchDownloads() {
             {id === stays ? (
               <>
                 <p className="text-sm">Da giugno ad agosto il <strong>{summerShare}</strong> delle notti registrate nel {tourism.year}.</p>
+                <p className="mt-1 text-muted-foreground">Nel 2025 rientrano anche gli affitti privati non imprenditoriali. Il confronto con gli anni precedenti è limitato.</p>
                 <details className="text-sm">
                   <summary className="min-h-11 cursor-pointer py-3 font-medium text-primary">Come si calcola</summary>
                   <p>{number.format(summer)} pernottamenti estivi divisi per {number.format(tourism.totals.nights)} pernottamenti annui, in percentuale.</p>
-                  <p className="mt-1 text-muted-foreground">Nel 2025 rientrano anche gli affitti privati non imprenditoriali. Il confronto con gli anni precedenti è limitato.</p>
                 </details>
               </>
             ) : (

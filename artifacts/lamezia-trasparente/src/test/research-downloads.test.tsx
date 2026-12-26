@@ -34,6 +34,7 @@ it("reconciles all twelve monthly observations with the download and explains th
   expect(observations.reduce((sum, row) => sum + row.nights, 0)).toEqual(stays.totals.nights);
   render(<ResearchDownloads />);
   expect(screen.getByText("39,3%")).toBeVisible();
+  expect(screen.getByText(/Nel 2025 rientrano anche gli affitti privati/)).toBeVisible();
   expect(screen.getByText(/30.786 pernottamenti estivi divisi per 78.320/)).toBeInTheDocument();
 });
 

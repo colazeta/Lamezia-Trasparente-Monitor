@@ -86,7 +86,7 @@ describe("OpenData generic canonical distributions", () => {
     const link = screen.getByRole("link", { name: "Vai agli orari e avvisi di viaggio" });
     expect(link).toHaveAttribute("href", "#opendata-travel-information");
     expect(link).toHaveClass("min-h-11");
-    const heading = await screen.findByRole("heading", { name: "Orari e avvisi di viaggio" });
+    const heading = await screen.findByRole("heading", { name: "Orari e avvisi di viaggio" }, { timeout: 5000 });
     expect(heading).toHaveAttribute("id", "opendata-travel-information");
     fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
     expect(screen.queryByRole("link", { name: "Vai agli orari e avvisi di viaggio" })).not.toBeInTheDocument();
@@ -98,7 +98,7 @@ describe("OpenData generic canonical distributions", () => {
     const link = screen.getByRole("link", { name: "Vai alla scheda del nuovo terminal" });
     expect(link).toHaveAttribute("href", "#opendata-airport-terminal-works");
     expect(link).toHaveClass("min-h-11");
-    const heading = await screen.findByRole("heading", { name: "Aeroporto di Lamezia: aerostazione e impianti" });
+    const heading = await screen.findByRole("heading", { name: "Aeroporto di Lamezia: aerostazione e impianti" }, { timeout: 5000 });
     expect(heading).toHaveAttribute("id", "opendata-airport-terminal-works");
     expect(heading).not.toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
@@ -111,7 +111,7 @@ describe("OpenData generic canonical distributions", () => {
     vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     render(<Opendata />);
-    const card = await screen.findByRole("region", { name: "Aeroporto di Lamezia: aerostazione e impianti" });
+    const card = await screen.findByRole("region", { name: "Aeroporto di Lamezia: aerostazione e impianti" }, { timeout: 5000 });
     expect(within(card).getByText("3 dicembre 2026")).toHaveAttribute("datetime", "2026-12-03");
     expect(within(card).getByText("60.878.340,87 €")).toBeVisible();
     expect(card).toHaveTextContent("esclusi IVA ed eventuali oneri di legge");

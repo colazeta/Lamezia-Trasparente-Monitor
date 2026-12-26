@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { PUBLIC_SITE_ORIGIN } from "../src/data/publicRoutes.ts";
 import { checkBuild, generate } from "./generate-research-exports.mjs";
 
 const app = fileURLToPath(new URL("../", import.meta.url));
@@ -50,6 +51,9 @@ with zipfile.ZipFile(sys.argv[1]) as z:
     assert.equal(members["dictionary.csv"], read(local(entry.dictionary)));
     assert.ok(members["README.md"].includes(entry.caveat));
     assert.ok(members["citation.bib"].includes(entry.version));
+    const site = (process.env.VITE_PUBLIC_SITE_URL ?? PUBLIC_SITE_ORIGIN).trim().replace(/\/+$/, "");
+    assert.equal(entry.citationUrl, site + "/opendata/?dataset=" + entry.id);
+    assert.ok(members["citation.bib"].includes("howpublished = {" + entry.citationUrl + "}"));
     const rows = JSON.parse(members["data.json"]);
     assert.equal(rows.length, entry.rows);
     assert.ok(rows.every((row) => row.comune_istat === "079160"));

@@ -1,5 +1,6 @@
 // Publish only validated, redistributable extracts. No network or API dependency.
 import assert from "node:assert/strict";
+import { PUBLIC_SITE_ORIGIN } from "../src/data/publicRoutes.ts";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -124,7 +125,13 @@ function extract(directory, inputPath, parse) {
     periodsContiguous: true, // both parsers require the complete ordered sequence
     dataSha256: hash(table),
   };
+  const site = (process.env.VITE_PUBLIC_SITE_URL ?? PUBLIC_SITE_ORIGIN).trim().replace(/\/+$/, "");
+  const url = new URL(site);
+  assert.ok(["https:", "http:"].includes(url.protocol) && !url.username && !url.password && !url.search && !url.hash);
+  const citationUrl = new URL("opendata/", site + "/");
+  citationUrl.searchParams.set("dataset", summary.id);
   const description = {
+    citationUrl: citationUrl.href,
     ...summary, licence, licenceUrl, rows: quality.rows,
     primaryKey: names.slice(0, 2), inputPath, inputSha256LF: hash(raw),
     territory: { code, name: "Lamezia Terme" },
@@ -144,7 +151,7 @@ function extract(directory, inputPath, parse) {
     "quality.json": json(quality),
     "sources.csv": csv([["fonte", "url", "licenza", "url_licenza"], [source, sourceUrl, licence, licenceUrl]]),
     "license.txt": `${source}\n${licence} · ${licenceUrl}\nElaborazione ’a Lumera. Indicare fonte, licenza e modifiche.\n`,
-    "citation.bib": `@misc{lumera-${id}-${version},\n  author = {{’a Lumera}},\n  title = {{${title}, Lamezia Terme, ${period}}},\n  note = {Fonte ${source}. Versione ${version}. ${licence}},\n  howpublished = {https://lameziatrasparente.it/opendata}\n}\n`,
+    "citation.bib": `@misc{lumera-${id}-${version},\n  author = {{’a Lumera}},\n  title = {{${title}, Lamezia Terme, ${period}}},\n  note = {Fonte ${source}. Versione ${version}. ${licence}},\n  howpublished = {${description.citationUrl}}\n}\n`,
     "README.md": `# ${title} · Lamezia Terme · ${period}\n\n${method}\n\n${caveat}\n\nCSV UTF-8 con separatore punto e virgola. Importare comune_istat come testo. Le celle vuote corrispondono a null nel JSON.\n\n${source} · ${sourceUrl}\n\n${licence} · ${licenceUrl}\n\nVersione dell’estratto ${version}. Conservare il pacchetto per riprodurre le analisi.\n`,
   };
   return { entry, files, archive: pack(files) };
