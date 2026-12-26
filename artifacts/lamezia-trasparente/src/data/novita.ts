@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-26",
+    branch: "tradizioni",
+    kind: "addition",
+    title: "La piana greca e romana",
+    text: "Esplora case, sepolture, strade e fattorie da Terina alle ville romane. Scarica le testimonianze in CSV e GeoJSON.",
+    href: "/tracce?vista=tempo&percorso=piana",
+    ref: 2541,
+  },
+  {
+    on: "2026-12-26",
     branch: "dati",
     kind: "addition",
     title: "Famiglie e sezioni di censimento",
