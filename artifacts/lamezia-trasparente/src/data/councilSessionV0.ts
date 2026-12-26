@@ -229,6 +229,10 @@ export interface CouncilSessionV0 {
   id: string;
   kind: CouncilSessionV0Kind;
   isDemoFixture: boolean;
+  /** Populated only from a reviewed institutional notice. */
+  venue?: string;
+  /** An alternative call within the same notice, not a separate sitting. */
+  secondConvocationAt?: string;
   provenance?: CouncilSessionV0Provenance;
   contextResearch: CouncilSessionV0ContextResearch;
   title: CouncilSessionV0Field<string>;

@@ -196,6 +196,16 @@ describe("Convocazioni: citizen entry routes", () => {
     render(<Convocazioni />);
     expect(screen.getByRole("searchbox")).toHaveValue("10 dicembre 2026 arti di strada");
     expect(screen.getByRole("status")).toHaveTextContent("1 scheda trovata");
+    expect(screen.getByRole("link", { name: "Apri scheda" })).toHaveAttribute(
+      "href", "/convocazioni/albo-2026-289929-commissione-iv-2026-12-10",
+    );
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "30 dicembre 2026 stadi" },
+    });
+    expect(screen.getByRole("status")).toHaveTextContent("1 scheda trovata");
+    expect(screen.getByRole("link", { name: "Apri scheda" })).toHaveAttribute(
+      "href", "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
+    );
   });
   it("uses the civil day of a sitting and retains the filters when combining it with a topic", () => {
     window.history.replaceState(null, "", "/convocazioni?src=home");
