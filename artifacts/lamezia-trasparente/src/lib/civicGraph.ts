@@ -14,6 +14,7 @@ export const CIVIC_NODE_TYPES = [
 export type CivicNodeType = (typeof CIVIC_NODE_TYPES)[number];
 
 export const CIVIC_EDGE_TYPES = [
+  "memory_related_to_memory",
   "memory_at_place",
   "place_has_memory",
   "memory_on_topic",
@@ -97,6 +98,7 @@ type AllowedRelation = Readonly<{
 export const CIVIC_ALLOWED_RELATIONS: Readonly<
   Record<CivicEdgeType, AllowedRelation>
 > = {
+  memory_related_to_memory: { source: "memory", target: "memory" },
   memory_at_place: { source: "memory", target: "place" },
   place_has_memory: { source: "place", target: "memory" },
   memory_on_topic: { source: "memory", target: "topic" },
@@ -119,6 +121,7 @@ export const CIVIC_ALLOWED_RELATIONS: Readonly<
 
 export const CIVIC_INVERSE_EDGE_TYPES: Readonly<Record<CivicEdgeType, CivicEdgeType>> =
   {
+    memory_related_to_memory: "memory_related_to_memory",
     memory_at_place: "place_has_memory",
     place_has_memory: "memory_at_place",
     memory_on_topic: "topic_has_memory",
