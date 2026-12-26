@@ -29,6 +29,13 @@ import {
   type Rimando,
 } from "../lib/piao/fonti";
 import { GraficoPiao } from "./GraficoPiao";
+import { ConfrontoPiao } from "./ConfrontoPiao";
+import {
+  confronto,
+  confrontoDUP,
+  scadenze,
+  schemaDUP,
+} from "../lib/piao/confronto";
 import "./piao.css";
 
 const inEvidenza = specifiche.find((v) => v.id === "MS10")!;
@@ -57,9 +64,13 @@ function scarica() {
     consultazione,
     nota: "Analisi civica. Domande AML e misure si sovrappongono. Gli obiettivi non attestano l’attuazione. I numeri di pagina si riferiscono ai file PDF.",
     edizioni,
+    confronto,
+    schemaDUP,
+    scadenzeAllegato9: scadenze,
     fonti,
     voci: voci.map((v) => ({
       ...v,
+      schemaDUP: confrontoDUP(v.id),
       rimandi: v.rimandi.map((r) => ({ ...r, ...fonte(r) })),
     })),
   };
@@ -83,6 +94,7 @@ function Riferimento({ r }: { r: Rimando }) {
 }
 
 function Scheda({ voce: v }: { voce: Voce }) {
+  const dup = confrontoDUP(v.id);
   return (
     <div className="pi-body" id={"testo-" + v.id}>
       <div>
@@ -114,6 +126,11 @@ function Scheda({ voce: v }: { voce: Voce }) {
             )}
           </dl>
         )}
+        {dup && (
+          <p className="pi-storia">
+            <strong>Nello schema DUP</strong> {dup.testo}
+          </p>
+        )}
         <div className="pi-check">
           <h3>Cosa verificare</h3>
           <p>{v.verifica}</p>
@@ -124,6 +141,15 @@ function Scheda({ voce: v }: { voce: Voce }) {
         {v.rimandi.map((r) => (
           <Riferimento r={r} key={r.documento + r.punto} />
         ))}
+        {dup && (
+          <>
+            <h3>Programmazione comunale</h3>
+            <a href={dup.url} target="_blank" rel="noopener noreferrer">
+              Schema DUP · {dup.punto} · p. {dup.pagina}
+              <ArrowUpRight size={15} aria-hidden />
+            </a>
+          </>
+        )}
         {v.presidi.length > 0 && (
           <>
             <h3>Presìdi comunali</h3>
@@ -176,12 +202,23 @@ function Metodo() {
             r={{ documento: "variazione", pagina: 5, punto: "p. 5" }}
           />
         </p>
+        <p>
+          Il 26 dicembre 2026 abbiamo confrontato gli allegati 6 e 7 e
+          ricontrollato le scadenze dell’allegato 9. Il confronto esterno usa lo{" "}
+          <a href={schemaDUP.avviso} target="_blank" rel="noopener noreferrer">
+            schema del Documento unico di programmazione
+          </a>{" "}
+          approvato dalla Giunta il 27 febbraio. Eventuali modifiche consiliari
+          richiedono un controllo separato.
+        </p>
         <h2>Da un obiettivo a un riscontro</h2>
         <p>
           Il piano prevede che gli uffici documentino l’attuazione. Il
           responsabile della prevenzione della corruzione e della trasparenza
           (RPCT) o un organo indipendente verifica le evidenze. Il riesame
-          riguarda anche l’idoneità della misura.{" "}
+          riguarda anche l’idoneità della misura. Se la verifica di secondo
+          livello avviene a campione, occorre cercare le ragioni e il metodo
+          della selezione.{" "}
           <Riferimento
             r={{ documento: "piano", pagina: 66, punto: "pp. 66–69" }}
           />
@@ -383,6 +420,7 @@ export function Piao() {
           Leggi la misura <ArrowRight size={17} aria-hidden />
         </button>
       </section>
+      <ConfrontoPiao apri={evidenzia} />
       <div className="pi-reg" id="registro-piao" tabIndex={-1} ref={registro}>
         <div className="pi-controls">
           <div className="pi-switch" role="group" aria-label="Ambito del piano">

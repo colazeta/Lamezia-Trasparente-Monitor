@@ -838,3 +838,75 @@
     grid-template-columns: 1.5fr 1fr 1fr;
   }
 }
+
+.pi-insights .pi-method {
+  border-bottom: 1px solid var(--pi-rule);
+}
+.pi-page .pi-insights summary {
+  min-height: 3.4rem;
+}
+.pi-insights details[open] {
+  padding-bottom: 1rem;
+}
+.pi-insights details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.pi-insights h3,
+.pi-grid caption {
+  margin: 1rem 0 0.45rem;
+  text-align: left;
+  font-weight: 650;
+  color: var(--pi-ink);
+  font-size: 1rem;
+}
+.pi-page .pi-step {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 3.1rem minmax(0, 1fr) auto;
+  text-align: left;
+  border-top: 1px solid var(--pi-rule);
+  padding: 0.7rem 0;
+}
+.pi-step:hover,
+.pi-grid tbody tr:hover {
+  background: var(--pi-tint);
+}
+.pi-step small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--pi-dim);
+}
+.pi-grid {
+  display: grid;
+  gap: 1rem 2rem;
+  align-items: start;
+}
+.pi-grid table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: clamp(0.77rem, 1.3vw, 0.91rem);
+}
+.pi-grid :is(th, td) {
+  border-bottom: 1px solid var(--pi-rule);
+  padding: 0.48rem 0.18rem;
+  white-space: nowrap;
+}
+.pi-grid th:first-child {
+  white-space: normal;
+  text-align: left;
+}
+.pi-grid tbody th {
+  font-weight: 450;
+}
+.pi-grid tfoot {
+  font-weight: 700;
+  background: var(--pi-tint);
+}
+@media (min-width: 900px) {
+  .pi-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
