@@ -352,6 +352,12 @@ export const sources = {
     publication: "LameziaTerme.it, 24 dicembre 2020 · firma in calce",
     url: newspaper + "a-vijilia-i-natali/",
   },
+  mosciarelle: {
+    author: "Michele De Luca",
+    title: "La lavorazione delle mosciarelle",
+    publication: "Tropea e Dintorni.it, n. 58, dicembre 2012",
+    url: "https://www.tropeaedintorni.it/FotoVarie/2012_12.pdf",
+  },
   deblasi: {
     author: "Nicola De Blasi e Francesco Montuori",
     title: "Storia di parole tra la Sicilia e Napoli",
@@ -2810,6 +2816,32 @@ export const entries: Entry[] = [
       "Gli agrumi che compaiono a tavola tra i finocchi e la frutta secca.",
     forms: [
       attested("arangi", "lametino", "vij", "A Vijilia i Natali · v. 11"),
+    ],
+  },
+  {
+    id: "pastilli",
+    lemma: "pastìlli",
+    category: "nome plurale",
+    italian: "castagne secche e sbucciate",
+    definition:
+      "A Serrastretta le castagne si asciugavano sui graticci delle pastillére, piccoli essiccatoi nei castagneti o in paese.",
+    forms: [
+      {
+        ...gloss(
+          "pastìlli",
+          "lametino",
+          "mosciarelle",
+          "Prima colonna, forme locali · Lamezia Terme",
+        ),
+        page: 11,
+      },
+      attested(
+        "pastilli",
+        "lametino",
+        "vij",
+        "A Vijilia i Natali · v. 12",
+        "Grafia senza accento",
+      ),
     ],
   },
   {
@@ -9562,7 +9594,7 @@ export const readings: Reading[] = [
     source: "vij",
     locator:
       "Firma in calce alla poesia · numerazione dal primo verso dopo il titolo",
-    words: ["vijilia", "natali", "fhesta", "adduru", "grispelli", "mullica", "fhrissura", "angilli", "alivi", "fhinuacchj", "arangi", "ciciaru", "ariganu", "cuallu", "crucetti", "pignulata", "missa", "menzannotti", "mbambiniallu", "sunava", "campana"],
+    words: ["vijilia", "natali", "fhesta", "adduru", "grispelli", "mullica", "fhrissura", "angilli", "alivi", "fhinuacchj", "arangi", "pastilli", "ciciaru", "ariganu", "cuallu", "crucetti", "pignulata", "missa", "menzannotti", "mbambiniallu", "sunava", "campana"],
   },
   {
     id: "tozzi",
