@@ -2,7 +2,7 @@
  * not a precise date or an assertion of political control. No coordinates,
  * generated calendar events, or changes to the administrative index. */
 type Node = { "@id": string; [key: string]: unknown };
-type Source = { url: string };
+type Source = { url: string; label?: string; locator?: string };
 type Site = {
   id: string;
   name: string;
@@ -132,6 +132,12 @@ export function projectHistory(
         "dct:title": title,
         "dct:temporal": ref(period["@id"]),
       });
+      // A shared page can contain several catalogue sheets. Preserve the citation
+      // on each work without inventing a fragment on the external website.
+      const citations = sources
+        .filter((s) => s.locator)
+        .map((s) => (s.label ?? s.locator) + " · " + s.url);
+      if (citations.length) node["dct:bibliographicCitation"] = citations;
       for (const { url } of sources) {
         const u = new URL(url);
         if (u.protocol !== "https:" || u.username || u.password)

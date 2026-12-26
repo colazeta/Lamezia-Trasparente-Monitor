@@ -75,13 +75,18 @@ export function buildHistoryGraph() {
         );
       }
       for (const source of sources) {
-        const key = Array.from(source.url, (c) =>
+        // Keep URL-only IDs for whole documents and distinguish sheets on a shared page.
+        const citation = source.locator
+          ? source.url + "\u0000" + source.locator
+          : source.url;
+        const key = Array.from(citation, (c) =>
           c.codePointAt(0)?.toString(16),
         ).join("-");
         relate(
           "memory_from_source",
           node("source_document", "tracce-" + key, source.label, {
             url: source.url,
+            locator: source.locator,
           }),
         );
       }

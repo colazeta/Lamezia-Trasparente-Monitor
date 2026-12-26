@@ -67,3 +67,36 @@ it("ogni scheda ha periodo e fonti nel grafo, anche senza punto", () => {
   expect(port?.metadata?.mapped).toBe(false);
   expect(port?.metadata?.atlasId).toBeUndefined();
 });
+
+it("mantiene ogni citazione e il suo numero di scheda anche a URL condiviso", () => {
+  const {
+    graph: { nodes, edges },
+  } = buildHistoryGraph();
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  const sheets = new Set<string>();
+  for (const { sight } of traces) {
+    const memory = nodes.find(
+      (n) => n.type === "memory" && n.metadata?.href === "/tracce/#" + sight.id,
+    );
+    expect(memory, sight.id).toBeDefined();
+    const refs = edges
+      .filter(
+        (e) => e.sourceId === memory?.id && e.type === "memory_from_source",
+      )
+      .map((e) => byId.get(e.targetId));
+    for (const { url, label, locator } of sight.sources) {
+      expect(
+        refs.some(
+          (n) =>
+            n?.title === label &&
+            n.metadata?.url === url &&
+            n.metadata?.locator === locator,
+        ),
+        sight.id,
+      ).toBe(true);
+      if (locator) sheets.add(locator);
+    }
+  }
+  expect(sheets.has("scheda-32")).toBe(true);
+  expect(sheets.has("scheda-38")).toBe(true);
+});

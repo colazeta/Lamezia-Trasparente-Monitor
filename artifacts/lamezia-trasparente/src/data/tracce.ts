@@ -1,7 +1,7 @@
 // Editorial selection, not a complete census. See docs/tracce-del-lametino.md.
 import type { PlaceId } from "./tracceLuoghi";
 
-export type Source = { label: string; url: string };
+export type Source = { label: string; url: string; locator?: string };
 
 /** A page of this site that tells more about the same subject. */
 export type Related = {
@@ -49,6 +49,7 @@ export type Period = {
 
 const repertorio = (number: number): Source => ({
   label: "Mancuso e Taliano Grasso · scheda " + number,
+  locator: "scheda-" + number,
   url: "https://www.sambiase.com/index.php?Itemid=11&catid=70&id=139%3Asiti-archeologici-nellaria-del-lametino&option=com_content&view=article",
 });
 const mastroianni: Source = {

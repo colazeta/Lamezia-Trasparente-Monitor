@@ -2,7 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { projectHistory } from "./historical";
 
-const sources = [{ url: "https://example.org/study" }];
+const sources = [
+  {
+    url: "https://example.org/study",
+    label: "Studio · scheda 38",
+    locator: "scheda-38",
+  },
+];
 const site = {
   id: "hamlet",
   name: "Casale",
@@ -54,6 +60,9 @@ test("historical projection separates direct, contextual and unlocated evidence"
   assert.deepEqual(get("a")["dct:spatial"], { "@id": atlasId });
   assert.equal(get("a")["schema:temporalCoverage"], site.dating);
   assert.equal(get("a")["dct:date"], undefined);
+  assert.deepEqual(get("a")["dct:bibliographicCitation"], [
+    "Studio · scheda 38 · https://example.org/study",
+  ]);
   assert.deepEqual(get("nearby")["dct:relation"], { "@id": atlasId });
   assert.deepEqual(get("c")["dct:spatial"], { "@id": get("nearby")["@id"] });
   assert.deepEqual(get("d")["dct:spatial"], { "@id": get(site.id)["@id"] });
