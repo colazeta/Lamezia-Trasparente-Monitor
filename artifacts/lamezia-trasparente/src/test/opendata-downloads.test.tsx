@@ -115,10 +115,11 @@ describe("Open Data catalogue and files", () => {
       screen.queryByRole("button", { name: /Apri scheda dataset Sezioni/ }),
     ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "CSV" }));
-    expect(screen.getByText("1 su 11")).toBeVisible();
+    expect(screen.getByText("2 su 11")).toBeVisible();
+    expect(screen.getByRole("link", { name: /Scarica CSV · Famiglie per numero di componenti/ })).toHaveAttribute("href", "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.csv");
     expect(screen.getByRole("link", { name: /Scarica CSV · Osservatorio demografico/ }))
       .toHaveAttribute("href", "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.csv");
-    fireEvent.change(search, { target: { value: "GeoJSON" } });
+    fireEvent.change(search, { target: { value: "PNRR" } });
     fireEvent.click(
       screen.getByRole("button", { name: "Azzera ricerca e formato" }),
     );

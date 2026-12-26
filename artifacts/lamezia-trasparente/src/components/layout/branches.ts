@@ -46,7 +46,45 @@ export const TODAY = branch("oggi", "Oggi", [
   ],
 ]);
 
-/** Le sette raccolte di Esplora, nell’ordine dello scaffale. */
+export const ATLAS = branch("mappe", "Atlante", [
+  [atlases.territory.href, "Territorio", "Popolazione e sezioni ISTAT"],
+  [atlases.housing.href, "Abitare", "Quotazioni e affitti, zona per zona"],
+  [atlases.mobility.href, "Mobilità", "Le 18 linee urbane e i tempi di viaggio"],
+  [atlases.bike.href, "In bici", "Piste, pendenze e servizi vicini"],
+  [atlases.roads.href, "Incidenti", "Sicurezza stradale. Copertura parziale"],
+  [atlases.environment.href, "Ambiente", "Segnali termici e qualità dell’aria. Copertura parziale"],
+  [atlases.night.href, "Notte", "Luce e traffico. 30 tratti da verificare"],
+  [atlases.themes.href, "Temi", "Atti e proposte, quartiere per quartiere"],
+  [atlases.elections.href, "Elezioni", "Comunali 2025 per sezione. Confini stimati"],
+]);
+
+export const DATA_CATALOG = "/opendata";
+export const DATA = branch("dati", "Dati", [
+  [DATA_CATALOG, "Catalogo", "I dati della città, da leggere e scaricare"],
+  ["/fonti-dati", "Fonti", "Da dove arrivano i dati"],
+  ["/stato-monitoraggio", "Stato delle fonti", "Quanto sono aggiornate"],
+  ["/metodologia", "Metodologia", "Come leggere i numeri"],
+  ["/feeds", "Feed", "Per seguire gli aggiornamenti"],
+  ["/sviluppatori", "API", "Per chi sviluppa"],
+]);
+
+export const OBSERVATORY = branch("osservatorio", "Osservatorio", [
+  ["/monitoraggio", "Monitor civico", "Le verifiche in corso"],
+  [
+    "/promessometro",
+    "Programma del sindaco",
+    "Le proposte del 2025 e gli atti che le riguardano",
+  ],
+  ["/performance", "Risultati del Comune", "I primi obiettivi verificati e i documenti che mancano"],
+  [
+    "/incarichimetro",
+    "Fornitori e incarichi",
+    "Chi lavora per il Comune e per quali importi",
+  ],
+  ["/piao", "PIAO", "Misure anticorruzione e presìdi antiriciclaggio del Comune"],
+]);
+
+/** Le raccolte storiche alimentano anche i filtri di Novità. */
 export const SHELF: readonly Branch[] = [
   branch("decisioni", "Decisioni", [
     ["/convocazioni", "Sedute", "Consiglio e commissioni, con gli ordini del giorno"],
@@ -58,38 +96,17 @@ export const SHELF: readonly Branch[] = [
     ["/programmazione", "Programmazione", "Lavori e acquisti previsti per il triennio 2026–2028"],
     ["/contratti", "Contratti", "Gare, affidamenti e importi"],
     ["/pnrr", "PNRR", "Progetti, finanziamenti e pagamenti"],
-    [
-      "/incarichimetro",
-      "Fornitori e incarichi",
-      "Chi lavora per il Comune e per quali importi",
-    ],
   ]),
   branch("chi-governa", "Chi governa", [
     ["/organi", "Organi", "Consiglio, Giunta e commissioni"],
     ["/amministratori", "Amministratori", "Ruoli e profili pubblici"],
     [
-      "/promessometro",
-      "Programma del sindaco",
-      "Le proposte del 2025 e gli atti che le riguardano",
-    ],
-    [
       "/macchina-comunale",
       "Personale e assunzioni",
       "Dipendenti, posti scoperti e concorsi previsti",
     ],
-    ["/performance", "Risultati del Comune", "I primi obiettivi verificati e i documenti che mancano"],
   ]),
-  branch("mappe", "Mappe", [
-    [atlases.territory.href, "Territorio", "Popolazione e sezioni ISTAT"],
-    [atlases.housing.href, "Abitare", "Quotazioni e affitti, zona per zona"],
-    [atlases.mobility.href, "Mobilità", "Le 18 linee urbane e i tempi di viaggio"],
-    [atlases.bike.href, "In bici", "Piste, pendenze e servizi vicini"],
-    [atlases.roads.href, "Incidenti", "Sicurezza stradale. Copertura parziale"],
-    [atlases.environment.href, "Ambiente", "Segnali termici e qualità dell’aria. Copertura parziale"],
-    [atlases.night.href, "Notte", "Luce e traffico. 30 tratti da verificare"],
-    [atlases.themes.href, "Temi", "Atti e proposte, quartiere per quartiere"],
-    [atlases.elections.href, "Elezioni", "Comunali 2025 per sezione. Confini stimati"],
-  ]),
+  ATLAS,
   branch("tradizioni", "Tradizioni", [
     ["/natale", "Natale lametino", "Feste, cibi e canti dall’Immacolata all’Epifania"],
     ["/vocabolario", "Vocabolario", "Le parole del dialetto, con le varianti"],
@@ -109,18 +126,13 @@ export const SHELF: readonly Branch[] = [
       "Beni confiscati",
       "Dove sono e come vengono riutilizzati",
     ],
-    ["/piao", "PIAO", "Misure anticorruzione e presìdi antiriciclaggio del Comune"],
     ["/presidi", "Presìdi comunali", "I controlli che spettano al Comune"],
   ]),
-  branch("dati", "Dati", [
-    ["/opendata", "Open data", "I dati della città, da leggere e scaricare"],
-    ["/fonti-dati", "Fonti", "Da dove arrivano i dati"],
-    ["/stato-monitoraggio", "Stato delle fonti", "Quanto sono aggiornate"],
-    ["/metodologia", "Metodologia", "Come leggere i numeri"],
-    ["/feeds", "Feed", "Per seguire gli aggiornamenti"],
-    ["/sviluppatori", "API", "Per chi sviluppa"],
-  ]),
+  DATA,
 ];
+
+/** Atlante e Dati hanno un ingresso proprio nella navigazione principale. */
+export const ARCHIVE = SHELF.filter((entry) => entry !== ATLAS && entry !== DATA);
 
 export const PARTICIPATION = branch("partecipa", "Partecipa", [
   [
@@ -131,7 +143,6 @@ export const PARTICIPATION = branch("partecipa", "Partecipa", [
   ["/accesso-civico", "Chiedi un documento", "Prepara una richiesta di accesso civico"],
   ["/proposte-civiche", "Leggi le proposte", "Le idee dei cittadini e a che punto sono"],
   ["/terzo-settore", "Terzo settore", "Enti iscritti al RUNTS e beneficiari del 5 per mille"],
-  ["/monitoraggio", "Monitor civico", "Le verifiche in corso"],
   [
     "/interventi-locali",
     "Che cosa funziona altrove",
@@ -150,6 +161,7 @@ export const PROJECT = branch("progetto", "Il progetto", [
 export const BRANCHES: readonly Branch[] = [
   TODAY,
   ...SHELF,
+  OBSERVATORY,
   PARTICIPATION,
   PROJECT,
 ];

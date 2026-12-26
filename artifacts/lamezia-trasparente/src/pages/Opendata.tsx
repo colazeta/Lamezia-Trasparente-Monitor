@@ -29,7 +29,7 @@ import {
   OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
-import { ResearchDownloads, ResearchPackage } from "@/components/opendata/ResearchDownloads";
+import { ResearchDownloads, ResearchPreview } from "@/components/opendata/ResearchDownloads";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
 import "./opendata.css";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
@@ -174,6 +174,7 @@ function searchArchive(items: OpenDataArchiveItem[], query: string) {
       dataset.temporalCoverage?.label,
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id)?.latest_observation_label,
       ...files.map((file) => file.scope),
+      files.some((file) => file.format === "ZIP") ? "ricerca pacchetto excel" : "",
     ].join(" "));
     return terms.every((term) =>
       downloadFormats.some((format) => format.toLowerCase() === term) || term === "api"
@@ -821,7 +822,7 @@ function DatasetDetailView({
   const ownDownload =
     isAirport ||
     item.dataset.detailKind === "families-children" ||
-    item.dataset.detailKind === "household-composition-2023" ||
+    (item.dataset.detailKind === "household-composition-2023" && (!fileFormat || fileFormat === "JSON")) ||
     item.dataset.detailKind === "foreign-residents-age-sex";
   const primaryDownload = ownDownload
     ? null
@@ -840,7 +841,12 @@ function DatasetDetailView({
           <ArrowLeft className="h-4 w-4" />
           Torna ai dataset
         </Button>
-        <ResearchPackage id={item.dataset.id} />
+        {item.files.filter((file) => file !== primaryDownload && file.url !== primaryDownload?.url
+          && ["XLSX", "ZIP"].includes(file.format)).map((file) => (
+          <a key={file.format} className="od-inline-link" href={file.url} download={file.downloadName}>
+            <Download size={16} aria-hidden="true" />{file.format === "ZIP" ? "ZIP ricerca" : "Excel"}
+          </a>
+        ))}
         <DatasetShareLink item={item} key={item.dataset.id} />
       </div>
 
@@ -883,6 +889,7 @@ function DatasetDetailView({
         </header>
       ) : null}
 
+      <ResearchPreview key={item.dataset.id} id={item.dataset.id} />
       <Suspense
         fallback={
           <ListSkeleton label="Caricamento dataset…" />

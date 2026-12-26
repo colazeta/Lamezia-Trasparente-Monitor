@@ -37,7 +37,7 @@ describe("navigation state resolution", () => {
   it("follows old addresses to the section that replaced them", () => {
     expect(place("/bandi")).toEqual(["spesa", "/contratti", false]);
     expect(place("/performance/confronta")).toEqual([
-      "chi-governa",
+      "osservatorio",
       "/performance",
       false,
     ]);

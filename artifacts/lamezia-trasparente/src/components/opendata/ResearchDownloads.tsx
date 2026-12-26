@@ -1,18 +1,29 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Download, MapPinned } from "lucide-react";
 import tourism from "@/data/lameziaTouristStays2025.json";
 import population from "@/data/generated/lameziaIstatResidentsReference.json";
 import { researchFile } from "@/data/openDataPrimaryDownload";
 
+import { PreviewTable, type ResearchKind } from "./ResearchPreview";
+import census from "../../../../../data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json";
+import { LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA as families } from "@/data/lameziaHouseholdComposition2023";
+
 // Same IDs as the catalogue. Links work without a live API or a second request.
 const stays = "lamezia-tourist-stays-2025";
 const residents = "lamezia-demographic-trend";
+const sections = "istat-census-sections-lamezia-2023";
+const households = "lamezia-household-composition-2023";
 const series = [
-  { id: stays, title: "Arrivi e pernottamenti", period: tourism.year, coverage: "12 mesi" },
-  { id: residents, title: "Residenti al 1° gennaio",
-    period: `2019–${population.observations.at(-1)?.year}`, coverage: `${population.observations.length} anni` },
-];
+  { id: stays, title: "Arrivi e pernottamenti", period: tourism.year,
+    kind: "month", count: tourism.months.length, unit: "mesi" },
+  { id: residents, title: "Residenti al 1° gennaio", period: `2019–${population.observations.at(-1)?.year}`,
+    kind: "year", count: population.observations.length, unit: "anni" },
+  { id: sections, title: "Residenti, famiglie e abitazioni per sezione", period: "2021 e 2023",
+    kind: "section", count: census.counts.outputFeatures, unit: "sezioni" },
+  { id: households, title: "Famiglie per numero di componenti", period: families.referenceYear,
+    kind: "household", count: families.byComponents.length, unit: "classi" },
+] satisfies { id: string; title: string; period: string | number; kind: ResearchKind; count: number; unit: string }[];
 const number = new Intl.NumberFormat("it-IT");
 const summer = tourism.months.slice(5, 8).reduce((sum, month) => sum + month.nights, 0);
 const summerShare = new Intl.NumberFormat("it-IT", {
@@ -30,6 +41,24 @@ export function ResearchPackage({ id }: { id: string }) {
   );
 }
 
+export function ResearchPreview({ id }: { id: string }) {
+  const item = series.find((row) => row.id === id);
+  const [open, setOpen] = useState(false);
+  if (!item) return null;
+  return (
+    <div className="min-w-0">
+      <button type="button" className="od-inline-link font-medium" aria-expanded={open}
+        aria-controls={`preview-${id}`} onClick={() => setOpen(!open)}>
+        {open ? "Chiudi anteprima" : "Anteprima e filtri"}
+        <span className="sr-only"> · {item.title}</span>
+      </button>
+      <div id={`preview-${id}`} hidden={!open}>
+        {open && <PreviewTable key={id} {...item} />}
+      </div>
+    </div>
+  );
+}
+
 export function ResearchDownloads() {
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -43,18 +72,21 @@ export function ResearchDownloads() {
       className="my-8 scroll-mt-24 border-y border-border py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h2 id="ricerca-title" className="font-display text-2xl font-bold">Dati per la ricerca</h2>
-        <span className="text-sm text-muted-foreground">Lamezia Terme · ISTAT · CC BY 4.0</span>
+        <span className="text-sm text-muted-foreground">Lamezia Terme · ISTAT · CC BY 4.0 salvo diversa indicazione</span>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">Ogni ZIP contiene dati, dizionario, fonti, metodo, controlli e citazione.</p>
       <div className="mt-3 grid gap-x-8 gap-y-3 md:grid-cols-2">
-        {series.map(({ id, title, period, coverage }) => (
-          <article key={id} className="border-t border-border pt-3">
+        {series.map(({ id, title, period, count, unit }) => (
+          <article key={id} className="min-w-0 border-t border-border pt-3">
             <h3 className="font-semibold">
               <Link className="underline decoration-border underline-offset-4 hover:decoration-current" href={`/opendata?dataset=${id}`}>{title} · {period}</Link>
             </h3>
             <div className="od-links">
               <a href={researchFile(id, "csv")} download aria-label={`CSV · ${title} · ${period}`}>
-                <Download size={16} aria-hidden="true" />CSV · {coverage}
+                <Download size={16} aria-hidden="true" />CSV · {count} {unit}
+              </a>
+              <a href={researchFile(id, "xlsx")} download aria-label={`Excel XLSX · ${title} · ${period}`}>
+                <Download size={16} aria-hidden="true" />Excel
               </a>
               <ResearchPackage id={id} />
             </div>
@@ -67,14 +99,22 @@ export function ResearchDownloads() {
                   <p>{number.format(summer)} pernottamenti estivi divisi per {number.format(tourism.totals.nights)} pernottamenti annui, in percentuale.</p>
                 </details>
               </>
-            ) : (
+            ) : id === residents ? (
               <>
                 <p className="text-sm">Totali comunali. La mappa mostra il censimento 2021 per sezione.</p>
                 <Link className="od-inline-link" href="/atlante-territoriale?vista=1&layers=census-sections&indicatore=residenti-2021">
                   <MapPinned size={16} aria-hidden="true" /> Residenti sulla mappa
                 </Link>
               </>
+            ) : id === sections ? (
+              <>
+                <p className="text-sm">Dati per {census.counts.matched2021} sezioni nel 2021 e {census.counts.matchedVariables} nel 2023. Confini del 2021.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Solo {census.counts.matchedBoth} sezioni hanno dati in entrambi gli anni. La geocodifica è cambiata.</p>
+              </>
+            ) : (
+              <p className="text-sm">{number.format(families.totalHouseholds)} famiglie al 31 dicembre {families.referenceYear}. La classe 6+ comprende sei o più componenti.</p>
             )}
+            <ResearchPreview id={id} />
           </article>
         ))}
       </div>

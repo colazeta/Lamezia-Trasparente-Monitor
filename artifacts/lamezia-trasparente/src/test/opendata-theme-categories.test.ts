@@ -92,7 +92,7 @@ describe("OpenData thematic category library", () => {
         }),
         expect.objectContaining({
           id: "istat-census-sections-lamezia-2023",
-          formats: ["GeoJSON"],
+          formats: ["GeoJSON", "CSV", "XLSX", "ZIP"],
         }),
       ]),
     );

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { ChevronLeft } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
-import { findPlace } from "./navState";
+import { DATA, DATA_CATALOG } from "./branches";
+import { destinations, findPlace } from "./navState";
 
 /** On the page of a section: its collection and the sections beside it. */
 export function BranchStrip() {
@@ -39,12 +40,16 @@ export function BranchStrip() {
   return (
     <nav className="civic-strip" aria-label={`Sezioni di ${branch.label}`}>
       <div className="civic-wrap">
-        <Link href={branch.href} className="civic-strip-back">
-          <ChevronLeft size={18} aria-hidden="true" />
-          {branch.label}
-        </Link>
+        {!destinations.some(({ href }) => href === branch.href) && (
+          <Link href={branch.href} className="civic-strip-back">
+            <ChevronLeft size={18} aria-hidden="true" />
+            {branch === DATA ? "Guida ai dati" : branch.label}
+          </Link>
+        )}
         <div ref={list} className="civic-strip-list">
-          {branch.items.map(({ href, label }) => (
+          {branch.items.map(({ href, label }) => href === DATA_CATALOG && href === current ? (
+            <span key={href} aria-current="page">{label}</span>
+          ) : (
             <Link
               key={href}
               href={href}
