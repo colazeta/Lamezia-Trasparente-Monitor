@@ -18,7 +18,7 @@ Restano escluse:
 
 - le route dinamiche di dettaglio, per esempio `/contratti/:id`, `/monitoraggio/:id`, `/performance/:id` e pattern analoghi;
 - le superfici redazionali o di amministrazione, incluse `/redazione`, `/redazione/*`, `/admin` e `/admin/*`;
-- i percorsi legacy reindirizzati, inclusi `/bandi`, `/archivio-proposte`, `/legalita/timeline` e `/performance/confronta`;
+- i percorsi legacy reindirizzati, inclusi `/bandi`, `/archivio-proposte`, `/roadmap`, `/legalita/timeline` e `/performance/confronta`;
 - route di fallback, pagine 404 e pattern non enumerabili;
 - qualunque route che richieda un lavoro di generazione dinamica della sitemap, fuori dallo scope di #93.
 
@@ -62,7 +62,7 @@ Le route incluse sono mantenute in `PUBLIC_INDEXABLE_ROUTES` e verificate dal te
 - `/fonti-dati`
 - `/stato-monitoraggio`
 - `/metodologia`
-- `/roadmap`
+- `/novita`
 - `/note-legali`
 - `/chi-siamo`
 - `/contatti`

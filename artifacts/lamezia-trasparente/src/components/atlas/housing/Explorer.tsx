@@ -45,6 +45,7 @@ import { HousingMap, features } from "./Map";
 import { Cost, Locality, Cities, Sales, Listings, Timeline } from "./Insights";
 import "./housing.css";
 
+const Offers = lazy(() => import("./Offers"));
 const Changes = lazy(() => import("./Changes"));
 const Micro = lazy(() => import("./Micro"));
 const modes = ["Valori", "Variazione", "Due mappe"] as const;
@@ -81,6 +82,7 @@ export default function Explorer() {
   }, []);
   // Preserve published bookmarks to the earlier street, census and OMI reports.
   const scale = url.get("scala");
+  if (scale === "annunci") return <Offers url={url} />;
   if (
     scale === "vie" ||
     scale === "sezioni" ||

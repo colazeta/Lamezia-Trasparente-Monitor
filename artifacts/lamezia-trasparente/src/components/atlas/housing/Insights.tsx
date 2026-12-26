@@ -537,6 +537,9 @@ export function Listings() {
     <div className="hm-split">
       <div>
         <h2>Quanto chiedono negli annunci?</h2>
+        <a className="hm-link" href="?tema=casa&scala=annunci">
+          Esplora gli annunci per via e i servizi vicini →
+        </a>
         <p>
           A novembre 2026 la mediana a Lamezia è <b>{fmt(a.sale)} €/m²</b> nella
           vendita e <b>{fmt(a.rent, 2)} €/m² al mese</b> nella locazione. Il 50%

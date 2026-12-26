@@ -13,6 +13,7 @@ import {
 type Filtri = typeof vuoti;
 const parametri: [string, keyof Filtri][] = [
   ["q", "q"],
+  ["giorno", "giorno"],
   ["periodo", "mese"],
   ["famiglia", "famiglia"],
   ["tipo", "tipo"],
@@ -24,6 +25,7 @@ export const sviluppiAmmessi = ["noti", ...fasi.map((f) => f.id), "nessuno"];
 
 const ammessi: Record<keyof Filtri, (valore: string) => boolean> = {
   q: (v) => v.length <= 120,
+  giorno: (v) => !!archivio?.some(e => !e.temporal.end && e.temporal.start === v),
   mese: (v) => !!archivio?.some((e) => periodo(e) === v || annoDelFatto(e) === v),
   famiglia: (v) => famiglie.includes(v),
   tipo: (v) => voci.some((t) => t.codice === v),
@@ -40,6 +42,7 @@ export function leggiFiltri(search: string): Filtri {
     const valore = query.get(nome)?.trim();
     if (valore && ammessi[campo](valore)) f[campo] = valore;
   }
+  if (f.giorno) f.mese = "";
   return f;
 }
 

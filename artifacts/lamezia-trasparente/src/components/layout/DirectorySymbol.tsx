@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import "./branches.css";
 
-const symbols: Record<string, LucideIcon> = {
+/** Un segno per ramo, lo stesso in Esplora e nelle Novità. */
+export const branchIcons: Readonly<Record<string, LucideIcon>> = {
   oggi: CalendarDays,
   decisioni: Gavel,
   spesa: Wallet,
@@ -27,7 +28,7 @@ const symbols: Record<string, LucideIcon> = {
 };
 
 export function DirectorySymbol({ branch }: { branch: string }) {
-  const Icon = symbols[branch] ?? Info;
+  const Icon = branchIcons[branch] ?? Info;
   return (
     <span className="directory-symbol" data-ramo={branch} aria-hidden="true">
       <Icon size={18} />

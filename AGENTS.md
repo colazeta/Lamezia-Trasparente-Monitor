@@ -36,6 +36,7 @@ The repository is a monorepo with a public web app, a mobile app, an API server,
 - Public captions follow `docs/leggerezza.md`: at most 20 visible words, one limit beside the number, no internal jargon, no label announcing that a field is empty. Never drop a safeguard to make a text shorter. Review with `node scripts/check-leggerezza.mjs`.
 - New or changed screens follow `docs/interfaccia.md`: no coloured side bars, badges only for exceptions, whole rows clickable, one loading skeleton, no layout shift, no stacked dialogs.
 - Every time-bound notice, forecast or Albo link carries an expiry that matches its content: see `docs/scadenze.md`.
+- A pull request that adds or rethinks a public section adds its line to `/novita`: see `docs/novita.md`. Fixes and data refreshes do not.
 
 ## Pull request requirements
 

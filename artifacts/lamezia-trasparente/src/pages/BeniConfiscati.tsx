@@ -147,11 +147,14 @@ export function BeniConfiscati() {
     return p;
   }, [status, tipologia]);
 
-  const { data: assets, isLoading, isError } = useListConfiscatedAssets(params);
+  const { data, isLoading, isError } = useListConfiscatedAssets(params);
+  const assets = Array.isArray(data) ? data : undefined;
 
   const filtered = status !== "all" || tipologia !== "all";
   const tipologie = useMemo(
-    () => summary?.perTipologia.map((t) => t.tipologia) ?? [],
+    () => Array.isArray(summary?.perTipologia)
+      ? summary.perTipologia.map((t) => t.tipologia)
+      : [],
     [summary],
   );
 
@@ -237,7 +240,7 @@ export function BeniConfiscati() {
       </div>
       )}
 
-      {isError ? (
+      {isError || (!isLoading && !assets) ? (
         <p role="status">Mappa temporaneamente indisponibile. Le schede documentate restano consultabili.</p>
       ) : isLoading ? (
         <div className="grid gap-4 md:grid-cols-2">
