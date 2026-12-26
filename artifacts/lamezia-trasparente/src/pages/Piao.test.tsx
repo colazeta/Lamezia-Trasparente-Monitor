@@ -18,6 +18,15 @@ it("apre il controllo antiriciclaggio e rimanda al foglio ufficiale", () => {
   expect(screen.getByText(/Il denominatore non è esplicitato/)).toBeTruthy();
 });
 
+it("trova la misura dal codice del DUP e conta il risultato al singolare", () => {
+  render(<Piao />);
+  fireEvent.change(screen.getByRole("searchbox"), {
+    target: { value: "OOP_0103" },
+  });
+  expect(screen.getByText("1 risultato in tutti i gruppi")).toBeTruthy();
+  expect(screen.getByRole("button", { name: /MS10/ })).toBeTruthy();
+});
+
 it("mantiene il collegamento alla singola scheda e permette una ricerca trasversale", () => {
   window.history.replaceState(null, "", "/piao?scheda=D1");
   render(<Piao />);
