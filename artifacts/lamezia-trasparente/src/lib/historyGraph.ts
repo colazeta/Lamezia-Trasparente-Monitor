@@ -105,5 +105,15 @@ export function buildHistoryGraph() {
           n.place,
         );
   }
+  for (const p of periods)
+    for (const s of p.sights)
+      for (const target of s.compare ?? []) {
+        const edge = {
+          type: "memory_related_to_memory" as const,
+          sourceId: makeCivicNodeId("memory", "tracce-" + s.id),
+          targetId: makeCivicNodeId("memory", "tracce-" + target),
+        };
+        edges.push(edge, makeInverseEdge(edge));
+      }
   return buildCivicGraph({ nodes: [...nodes.values()], edges });
 }
