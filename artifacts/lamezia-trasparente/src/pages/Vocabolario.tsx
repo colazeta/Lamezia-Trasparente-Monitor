@@ -296,7 +296,7 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
                 <span>
                   <small>{readingLabel(t)}</small>
                   <b>{t.saying ? t.excerpt : t.title}</b>
-                  {t.saying && <small>{t.title}</small>}
+                  {t.saying && <small>{t.saying.translation}</small>}
                 </span>
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
