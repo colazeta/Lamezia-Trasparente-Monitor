@@ -51,6 +51,59 @@ def eligible(pr, repo, sha):
     )
 
 
+def resync(repo, number, sha):
+    """main può avanzare senza un evento push quando il merge è del bot."""
+    path = f"repos/{repo}/pulls/{number}"
+    if api(f"repos/{repo}/compare/main...{sha}")["behind_by"] == 0:
+        return False
+    current = api(path)
+    if not eligible(current, repo, sha):
+        return True
+    if current.get("auto_merge"):
+        subprocess.run(
+            ["gh", "pr", "merge", number, "--repo", repo, "--disable-auto"], check=True
+        )
+    subprocess.run(
+        [
+            "gh",
+            "api",
+            "--method",
+            "PUT",
+            path + "/update-branch",
+            "-f",
+            "expected_head_sha=" + sha,
+        ],
+        check=True,
+    )
+    for _ in range(20):
+        time.sleep(2)
+        pr = api(path)
+        new = pr["head"]["sha"]
+        if not eligible(pr, repo, new):
+            return True
+        if new != sha:
+            subprocess.run(
+                [
+                    "gh",
+                    "workflow",
+                    "run",
+                    "atlante-fonti.yml",
+                    "--repo",
+                    repo,
+                    "--ref",
+                    "main",
+                    "-f",
+                    "pr_number=" + number,
+                    "-f",
+                    "pr_head=" + new,
+                ],
+                check=True,
+            )
+            print("Riallineamento richiesto, nuove verifiche su", new)
+            return True
+    raise TimeoutError("Commit aggiornato non disponibile")
+
+
 def gate(repo, number, sha):
     if not re.fullmatch("[0-9]+", number) or not re.fullmatch("[0-9a-f]{40}", sha):
         raise ValueError("Identificativo PR o commit inatteso")
@@ -66,11 +119,13 @@ def gate(repo, number, sha):
     ):
         raise ValueError("Modifiche estranee agli estratti")
     approved = set()
-    for attempt in range(72):
+    for attempt in range(100):
         if attempt:
-            time.sleep(10)
+            time.sleep(12)
         if not eligible(api(path), repo, sha):
             print("PR cambiata durante le verifiche, nessun merge")
+            return
+        if attempt % 5 == 0 and resync(repo, number, sha):
             return
         runs = api(
             f"{prefix}/actions/runs?event=pull_request&head_sha={sha}&per_page=100"
@@ -98,13 +153,12 @@ def gate(repo, number, sha):
                     approved.add(run["id"])
             elif result not in (None, "success"):
                 raise RuntimeError(f"{workflow} · {result}")
-        # I due controlli dell'Atlante devono già essere verdi. Gli altri tre
-        # sono obbligatori anche per GitHub, che li attende con --auto.
-        if (
-            set(active) == WORKFLOWS
-            and "action_required" not in active.values()
-            and all(active[p] == "success" for p in EXTRA)
+        # Resta in osservazione fino al completamento anche dei tre controlli obbligatori.
+        if set(active) == WORKFLOWS and all(
+            result == "success" for result in active.values()
         ):
+            if resync(repo, number, sha):
+                return
             if eligible(api(path), repo, sha):
                 subprocess.run(
                     [
@@ -122,7 +176,7 @@ def gate(repo, number, sha):
                     check=True,
                 )
                 print(
-                    "Controlli Atlante superati, merge affidato alle protezioni di main"
+                    "Cinque controlli superati, merge richiesto con le protezioni di main"
                 )
             return
     raise TimeoutError("Verifiche assenti o ancora in attesa, nessun merge")
