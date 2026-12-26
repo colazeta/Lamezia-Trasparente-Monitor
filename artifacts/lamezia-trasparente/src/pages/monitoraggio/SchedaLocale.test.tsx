@@ -1,3 +1,5 @@
+import { cronologie } from "./cronologie";
+import { esiti, giorno, revisioni } from "./fascicoli";
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render, screen, fireEvent } from "@testing-library/react";
 import {
@@ -59,6 +61,18 @@ it("mantiene le fonti della cronologia e separa gli appunti dall’esito pubblic
   expect(testo).toContain("fascicolo=cig%3ABCB680D8DC");
   expect(testo.indexOf("Osservazione")).toBeGreaterThan(testo.indexOf("Appunti personali"));
   expect(testo).toContain("Altra ipotesi");
+});
+
+it("conserva esito, criterio, limiti e fonti di ogni cronologia prima degli appunti", () => {
+  for (const { id, verifica: v } of cronologie) {
+    const [pubblico] = testoLocale(id, "", "", "", "").split("Appunti personali da verificare");
+    expect(pubblico).toContain(esiti[v.esito]);
+    expect(pubblico).toContain(giorno(revisioni(id, v).at(-1)!.data));
+    for (const campo of [v.domanda, v.fatto, v.metodo, v.limite, v.prossimo]) {
+      expect(pubblico).toContain(campo);
+    }
+    for (const fonte of v.riferimenti) expect(pubblico).toContain(fonte.url);
+  }
 });
 
 it("prepara una bozza privata anche partendo da un collegamento diretto, senza invii o archiviazione", () => {

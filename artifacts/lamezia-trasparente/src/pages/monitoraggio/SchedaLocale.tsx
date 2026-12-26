@@ -4,6 +4,7 @@ import { Link, useSearch } from "wouter";
 import { configuredApiBaseUrl } from "../../lib/apiBaseUrl";
 import { withPublicBasePath } from "../../lib/publicBasePath";
 import { cronologie } from "./cronologie";
+import { esiti, giorno, revisioni } from "./fascicoli";
 
 export function soloSchedeLocali(origin: string, api: string | null) {
   // The Pages worker explicitly returns source-unavailable for monitoring-reports.
@@ -103,10 +104,17 @@ export function testoLocale(
       ? [
           "",
           r.titolo,
+          ...(v.contesto ? [v.contesto] : []),
+          "Revisione del " + giorno(revisioni(id, v).at(-1)?.data) + " · " + esiti[v.esito],
           v.domanda,
           v.fatto,
+          "Metodo di verifica",
+          v.metodo,
+          "Limiti",
           v.limite,
+          "Prossima verifica",
           v.prossimo,
+          "Fonti della cronologia",
           linkFonte("/monitoraggio?verifica=cronologie&fascicolo=" + encodeURIComponent(id)),
           ...v.riferimenti.map((a) => [a.data, a.titolo, linkFonte(a.url)].join(" · ")),
           "ANAC · elaborazione su dati CC BY-SA 4.0",
@@ -179,7 +187,7 @@ export function SchedaLocale() {
           <div aria-live="polite" className="border-y py-3">
             <strong>{r.verifica.domanda}</strong>
             <p className="mt-1 font-normal">{r.verifica.prossimo}</p>
-            <small>Il file includerà i riferimenti e i limiti della verifica.</small>
+            <small>Il file includerà esito, metodo, limiti e fonti della verifica.</small>
           </div>
         )}
         <label>
