@@ -5,12 +5,35 @@ import io
 import re
 from collections import Counter, defaultdict
 
+import fonti_atlante
+
 YEAR = "202425"
+EXPECTED = dict(
+    year=YEAR, buildings=60, yes=48, no=0, unknown=12, missing=0, conflicting=0
+)
 BASE = "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/"
 URL = {
     name: BASE + code + "2021" + YEAR + "20250806.csv"
     for name, code in (("edifici", "EDIANAGRAFESTA"), ("accesso", "EDISUPBARARCSTA"))
 }
+ARCHIVE = (
+    "https://media.githubusercontent.com/media/Eugenix94/Italienation/"
+    "47b9fed5f9f92cb0f24b1943f0f66af3aa92f110/local_data/MinIstruzione/Edifici/"
+)
+COPIES = {key: ARCHIVE + url.rsplit("/", 1)[1] for key, url in URL.items()}
+# CSV del 6 agosto 2025, normalizzati solo i terminatori di riga.
+DIGEST = {
+    "edifici": "891522e97042a37152b9b0be83d18fd770eeab112d0805303e62938340f421a2",
+    "accesso": "627a7dcd8a25cc7497b551f65f48fed0b09702469d0fa37322414085ad696463",
+}
+
+
+def fetch(key):
+    return fonti_atlante.verified(
+        "MIM " + key, URL[key], COPIES[key], DIGEST[key], csv=True
+    )
+
+
 FIELD = "ACCORGIMENTISUPERAMENTOBARRIEREARCHITETTONICHE"
 
 
@@ -35,11 +58,13 @@ def records(raw, required):
 def join(anag, access):
     keys = set()
     for r in records(anag, ["CODICECOMUNE", "DESCRIZIONECOMUNE"]):
-        if r["CODICECOMUNE"].strip().upper() != "M208":
+        if r["CODICECOMUNE"].strip() != "079160":
+            if r["DESCRIZIONECOMUNE"].strip().upper() == "LAMEZIA TERME":
+                raise ValueError("Codice ISTAT discordante")
             continue
         key = r["CODICEEDIFICIO"].strip()
         if (
-            not re.fullmatch(r"[0-9]+", key)
+            not re.fullmatch(r"079160[0-9]{4}", key)
             or r["DESCRIZIONECOMUNE"].strip().upper() != "LAMEZIA TERME"
         ):
             raise ValueError("Anagrafe MIM incoerente")
@@ -85,4 +110,6 @@ def validate(data):
 def build(get):
     data = join(get("edifici"), get("accesso"))
     validate(data)
+    if data != EXPECTED:
+        raise ValueError("Risultati difformi dal riscontro tra CSV e Parquet")
     return data

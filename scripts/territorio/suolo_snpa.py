@@ -7,15 +7,17 @@ import json
 import math
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.request import urlopen
+from urllib.parse import quote
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
+import fonti_atlante
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "artifacts/lamezia-trasparente/src/data/suolo-snpa.json"
 BASE = "https://www.snpambiente.it/wp-content/uploads/2026/10/"
 DOWNLOAD = BASE + "consumo_suolo_2026_dati_principali-1.xlsx"
+PREVIEW = "https://view.dati.gov.it/files/" + quote(DOWNLOAD, safe="") + "/stream"
 SHA256 = "716e884e4249c6585b0d5d869a2dc76fd1c7bb14205a2e54e8d56e867b8cf3bd"
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 YEARS = [2006, 2012, *range(2015, 2026)]
@@ -98,8 +100,7 @@ def main():
     if args.xlsx:
         content = args.xlsx.read_bytes()
     else:
-        with urlopen(DOWNLOAD, timeout=60) as response:
-            content = response.read(5000000)
+        content, _ = fonti_atlante.verified("SNPA", DOWNLOAD, PREVIEW, SHA256)
     document = build(municipality(content))
     if args.check:
         if document != json.loads(OUTPUT.read_text(encoding="utf-8")):
