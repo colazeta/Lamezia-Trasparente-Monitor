@@ -109,6 +109,28 @@ export const periods: Period[] = [
         sources: [reclamation],
       },
       {
+        id: "trigna-riso",
+        title: "Da Trigna al Vercellese e ritorno",
+        text: "Da Trigna partiva il riso da seme per il Vercellese. In direzione opposta viaggiavano le mondine.",
+        related: [
+          {
+            kind: "vocabolario",
+            label: "papararo",
+            href: "/vocabolario/?voce=papararo",
+          },
+        ],
+        sources: [
+          {
+            label: "Vincenzo Villella · La risicoltura nella piana lametina",
+            url: "https://www.lameziastorica.it/risicoltura.html",
+          },
+          {
+            label: "Memoria della famiglia La Ferla",
+            url: "https://www.agriturismotrigna.it/la-storia/",
+          },
+        ],
+      },
+      {
         id: "vaporiera",
         title: "La locomotiva di via Calleri",
         text: "Dal 1988 la vaporiera 740 287 ricorda il lavoro dei ferrovieri. Al restauro hanno partecipato i volontari del Dopolavoro Ferroviario.",
@@ -170,6 +192,24 @@ export const periods: Period[] = [
     name: "Borbone",
     years: "1734–1860",
     sights: [
+      {
+        id: "pignatari-nicastro",
+        title: "I vasai di Nicastro",
+        text: "Secondo Felicia Villella, il catasto onciario del 1746 registra a Nicastro dieci pignatari e un ceramicaro.",
+        related: [
+          {
+            kind: "vocabolario",
+            label: "vozza",
+            href: "/vocabolario/?voce=vozza",
+          },
+        ],
+        sources: [
+          {
+            label: "Felicia Villella · L’arte dei pignatari di Nicastro",
+            url: "https://www.lameziaterme.it/usi-e-costumi-locali-larte-dei-pignatari-di-nicastro/",
+          },
+        ],
+      },
       {
         id: "boschi-conventi",
         title: "I boschi dei conventi",

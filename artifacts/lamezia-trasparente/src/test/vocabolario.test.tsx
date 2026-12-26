@@ -516,6 +516,33 @@ describe("Vocabolario lametino", () => {
     expect(place).toHaveTextContent("Sant’Eufemia Lamezia · centro ferroviario");
     expect(form.querySelector('select[name="Tipo di testimonianza"]')).toBeRequired();
   });
+  it("confronta le forme di una locuzione senza scambiare le aree", () => {
+    expect(view("area=confronti&q=barriquestra").selected?.id).toBe("barriquerta");
+    expect(view("area=nicastro&q=barriquestra").selected?.id).toBe("barriquerta");
+    expect(view("area=sambiase&q=barriquerta").selected?.id).toBe("barriquerta");
+    expect(view("area=nicastro&q=barriquerta").results).toHaveLength(0);
+    expect(view("area=sambiase&q=barriquestra").results).toHaveLength(0);
+  });
+
+  it("distingue cortile e arco, tuoni e pietre, mattone e impasto", () => {
+    expect(view("q=vagliu").results.map((r) => r.item.id)).toEqual(
+      expect.arrayContaining(["vagliu", "vagliu-arco"]),
+    );
+    expect(textsFor("trona").map((r) => r.id)).toContain("tuoni-marzo");
+    expect(textsFor("trona-pietre").map((r) => r.id)).toEqual(["muro-garzoni"]);
+    expect(view("q=vriesti").selected?.id).toBe("vriastu");
+  });
+
+  it("collega il mestiere alla piana senza assegnarlo al centro ferroviario", () => {
+    expect(view("vista=testi&q=papararo").selected?.id).toBe("scuola-trigna");
+    expect(view("area=eufemia&q=papararo").results).toHaveLength(0);
+    show("voce=papararo");
+    expect(screen.getByRole("link", { name: /Da Trigna/ })).toHaveAttribute(
+      "href",
+      "/tracce/#trigna-riso",
+    );
+  });
+
   it("distingue l’appellativo della stazione da un proverbio di Sant’Eufemia", () => {
     expect(view("area=eufemia&q=zzu").selected?.id).toBe("zzu");
     expect(view("area=eufemia&vista=testi&q=Peppi").selected?.id).toBe("valigie");

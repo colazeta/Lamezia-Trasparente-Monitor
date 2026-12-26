@@ -14,7 +14,7 @@ Le letture illustrate sono scelte dalla redazione tramite gli identificativi `ro
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 153 proverbi, 4 detti e 12 modi di dire hanno tutti la frase dialettale in apertura. Le 169 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 157 proverbi, 4 detti e 15 modi di dire hanno tutti la frase dialettale in apertura. Le 176 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
 Al 26 dicembre 2026 la raccolta comprende 18 schede di Nicastro, 115 di Sambiase e 36 riferite al Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
@@ -187,3 +187,15 @@ pnpm run build
 ```
 
 Dopo una modifica ai percorsi, rigenerare il catalogo con `node scripts/architecture/renderConceptualCatalog.mjs --write`. Verificare in browser la ricerca, i collegamenti di ritorno, il filtro per area, la tastiera e lo scaricamento della scheda.
+
+## 26 dicembre 2026 · Cortili, cantieri e risaie
+
+Secondo spoglio della giornata, 24 nuove voci, 5 memorie e 7 espressioni. Il registro arriva a 1.068 voci, 216 letture e 58 fonti. Le schede contano le accezioni separatamente. Una variante geografica o un plurale non fanno aumentare il numero di voci.
+
+- Polopoli documenta *a barriquerta* a Sambiase e *a barriquestra* a Nicastro. Una sola locuzione nel confronto tra centri. Le proposte sull’origine latina restano aperte. Le tre espressioni sulla mosca sono invece attestate per il Lametino. Si ritrovano sotto *mùsca*, insieme alla rima scolastica già in raccolta.
+- Sesto, *Scene di vita*, Consigli 24 e Filosofia 12, 28 e 47. Numerazione redazionale dal primo punto di ciascuna sezione. Grafie della raccolta, esempi d’uso e traduzioni della redazione.
+- A Sambiase Vescio descrive il passaggio ad arco e distingue due locuzioni di luogo. Si conserva la glossa «cortile» del repertorio, con rinvio alla discussione di Vescio. Accento del lemma dal repertorio, grafia di Vescio nelle forme. Eliminato un trattino facoltativo di sillabazione in *vagliu*. Il ricordo di Lascala documenta *zullu* e tre voci collegate. Le sue etimologie greche non sono assunte come dati.
+- Proto e Cicione studiano Nicastro e Sambiase insieme. Si usa il filtro Lametino. *Vriesto* e *vriesti* si legano al mattone. *Trona* come pietre resta distinto dai tuoni. Il confronto fra la posa dei frammenti e il gesto di alimentare i pulcini è degli autori.
+- Per *papararo* fa fede il racconto familiare in italiano sulla tenuta di Trigna. Non prova un uso specifico di Sant’Eufemia Vetere o del centro ferroviario. I rimandi storici sono in [Tracce](tracce-del-lametino.md).
+
+Le nuove letture sono sintesi redazionali. Ogni aggiornamento deve conservare i rinvii alla fonte e al punto del testo, verificare gli omografi e provare entrambe le direzioni del filtro geografico.
