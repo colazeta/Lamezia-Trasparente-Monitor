@@ -137,3 +137,30 @@ test("il grafo JSON-LD condivide gli identificativi dell’Atlante e conserva le
   assert.equal(missing["dct:relation"], undefined);
   assert.deepEqual(missing["prov:wasDerivedFrom"], [{ "@id": "/albo/albo-2026-3" }]);
 });
+
+test("una lettura verificata integra il CIG solo per l'atto e la copia ammessi", async () => {
+  const { registerGraph } = await import("../albo-registro-grafo.mjs");
+  const number = "2026/2746", sha256 = "7e72675ef147e077273c5c510ba42acd1b57e8b0d908f1cc88af6ad7ddd9ec0c";
+  const act = { number: "1349", date: "2026-08-20" };
+  const doc = { id: "albo-2026-2746", publication_number: number, public_visibility: "publishable",
+    privacy_risk: "low", preservation_status: "archived", content_type: "application/pdf", sha256,
+    storage_path: "data/public/albo/documents/2026/" + sha256 + ".pdf" };
+  const entry = { ...row(2746, null), act, source: "tinnvision" };
+  const albo = register(entry), detail = { cig: "BCBA16AF4C", cups: ["C84H24000630005"], acquiredAt: date };
+  const build = (decisions, records = albo, record = detail) =>
+    buildArchiveLinks(records, anac(record), pnrr, { documents: [doc], decisions });
+  const result = build([doc]);
+  assert.equal(albo.records[0].cig, undefined);
+  assert.equal(result.rows[0].cig, detail.cig);
+  assert.equal(result.rows[0].status, "linked");
+  assert.deepEqual(result.rows[0].document, { sha256, page: 1 });
+  const graph = registerGraph(albo, result)["@graph"];
+  const node = graph.find(n => n["@id"] === "/albo/albo-2026-2746#atto");
+  assert.equal(node["prov:wasDerivedFrom"][1]["@id"], "/" + doc.storage_path + "#page=1");
+  for (const changes of [{ sha256: "0".repeat(64) }, { public_visibility: "excluded" }, { privacy_risk: "high" }]) {
+    assert.equal(build([{ ...doc, ...changes }]).rows.length, 0);
+  }
+  assert.equal(build([doc, doc]).rows.length, 0);
+  assert.equal(build([doc], register({ ...entry, act: { ...act, number: "1300" } })).rows.length, 0);
+  assert.equal(build([doc], albo, { ...detail, cups: [other] }).rows[0].status, "conflict");
+});

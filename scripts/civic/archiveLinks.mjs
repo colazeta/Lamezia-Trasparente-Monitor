@@ -3,6 +3,7 @@
 // argomento, titolo o importo. I CUP si leggono solo nelle schede ANAC.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { reviewedCigs } from "./reviewedCigs.mjs";
 import { requireSafeRegister } from "../albo-registro.mjs";
 
 const paths = {
@@ -59,8 +60,10 @@ function projectsOf(pnrr) {
   return { projects, byNumber };
 }
 
-export function buildArchiveLinks(albo, anac, pnrr) {
-  const { records, observedAt } = requireSafeRegister(albo);
+export function buildArchiveLinks(albo, anac, pnrr, manifest) {
+  const { observedAt } = requireSafeRegister(albo);
+  const proofs = reviewedCigs(albo, manifest);
+  const records = albo.records.map(r => proofs.has(r.number) ? { ...r, cig: proofs.get(r.number).cig } : r);
   const details = anac?.cigDetails;
   if (anac?.schemaVersion !== "anac-bdncp-sync.v1" || details?.source !== endpoint ||
       !Array.isArray(details.records)) throw Error("Schede CIG non riconosciute");
@@ -86,7 +89,9 @@ export function buildArchiveLinks(albo, anac, pnrr) {
   // sospendere l'intero arco CIG → CUP, anche nella navigazione inversa.
   const disputed = new Set();
   for (const { number, cig } of records) {
+    const proof = proofs.get(number);
     const known = byNumber.get(number);
+    if (proof && cards.get(cig)?.cups.length && !cards.get(cig).cups.includes(proof.cup)) disputed.add(cig);
     const cups = cards.get(cig)?.cups;
     if (known && cups?.length &&
         (known.size !== cups.length || cups.some((cup) => !known.has(cup)))) disputed.add(cig);
@@ -107,6 +112,7 @@ export function buildArchiveLinks(albo, anac, pnrr) {
     for (const cup of cups) add(byCup, cup, cig);
     rows.push({
       number, start, end, topic: topic ?? null,
+      ...(proofs.has(number) && { document: { sha256: proofs.get(number).sha256, page: proofs.get(number).page } }),
       act: act ? { number: act.number, date: act.date } : null,
       cig, cups, status, acquiredAt: card?.acquiredAt ?? null,
     });
@@ -136,7 +142,8 @@ export function buildArchiveLinks(albo, anac, pnrr) {
 
 export function readArchiveLinks(register) {
   const read = (path) => JSON.parse(readFileSync(new URL("../../" + path, import.meta.url), "utf8"));
-  return buildArchiveLinks(register ?? read(paths.albo), read(paths.anac), read(paths.pnrr).pnrr);
+  return buildArchiveLinks(register ?? read(paths.albo), read(paths.anac), read(paths.pnrr).pnrr,
+    read("data/public/albo/documents-manifest.json"));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

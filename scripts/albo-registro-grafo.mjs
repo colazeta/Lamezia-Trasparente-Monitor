@@ -115,6 +115,7 @@ function archiveNodes(links) {
 
 export function registerGraph(register, links) {
   const { records, officialUrl, observedAt } = requireSafeRegister(register);
+  const indexed = new Map(links?.rows.map(row => [row.number, row]));
   const source = (r) => ({
     "@id": r.source === "tinnvision" ? TINNVISION : officialUrl,
   });
@@ -145,6 +146,11 @@ export function registerGraph(register, links) {
       ...(links ? archiveNodes(links) : []),
       ...records.flatMap((r) => {
         const path = publicationPath(r.number);
+        const row = indexed.get(r.number);
+        const cig = r.cig ?? row?.cig;
+        const proof = row?.document;
+        const pdf = proof && { "@id": "/data/public/albo/documents/" + r.number.slice(0, 4) + "/" +
+          proof.sha256 + ".pdf#page=" + proof.page };
         const act = r.act && {
           "@id": `${path}#atto`,
           "@type": "lt:AdministrativeDecision",
@@ -163,10 +169,8 @@ export function registerGraph(register, links) {
             "dct:subject": concept("argomento", r.topic),
             "lt:hasActTheme": concept("tema", theme.get(r.topic)),
           }),
-          ...(r.cig && {
-            "dct:relation": { "@id": `/temi?rif=contratto%3A${r.cig}` },
-          }),
-          "prov:wasDerivedFrom": source(r),
+          ...(cig && { "dct:relation": contractRef(cig) }),
+          "prov:wasDerivedFrom": pdf ? [source(r), pdf] : source(r),
         };
         const announced = r.kind.startsWith("convocazione") ? sessionsOf(r) : [];
         return [
@@ -178,7 +182,7 @@ export function registerGraph(register, links) {
             "lt:domainType": "document.publication",
             "dct:isPartOf": { "@id": "/albo/" },
             "dct:issued": r.start,
-            ...(r.cig && { "dct:references": contractRef(r.cig) }),
+            ...(cig && { "dct:references": contractRef(cig) }),
             "lt:hasPublicationType": concept("tipo", r.kind),
             ...(r.topic && { "dct:subject": concept("argomento", r.topic) }),
             ...(act && {
