@@ -50,6 +50,7 @@ import { Link, useLocation, useSearch } from "wouter";
 import { useContractFilters } from "./useContractFilters";
 import { ContractsPublicSnapshot } from "./ContractsPublicSnapshot";
 
+import { SectionCover } from "@/components/layout/SectionCover";
 import { ListSkeleton, MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 import "./contractRegister.css";
@@ -150,6 +151,7 @@ export function Contracts() {
   const [debouncedSearch, setDebouncedSearch] = useState(search);
   const [mapOpen, setMapOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterToggle = useRef<HTMLButtonElement>(null);
   const [, navigate] = useLocation();
   function openContract(contract: Contract) {
     navigate(`/contratti/${contract.id}`, {
@@ -360,7 +362,10 @@ export function Contracts() {
   const byEvent = beforeSignals.filter(matchesFlag);
   const routePool = beforeRoute.filter(
     (c) =>
-      matchesPhase(c) && matchesFlag(c) && matchesCategory(c) && matchesStage(c),
+      matchesPhase(c) &&
+      matchesFlag(c) &&
+      matchesCategory(c) &&
+      matchesStage(c),
   );
   const forStages = byEvent.filter(matchesCategory);
   const forCategories = byEvent.filter(matchesStage);
@@ -488,6 +493,8 @@ export function Contracts() {
   );
 
   const advancedFilterCount = [
+    category,
+    year,
     type,
     procedureType,
     minAmount,
@@ -502,11 +509,10 @@ export function Contracts() {
   ].filter((value) => value && value !== "all").length;
   const hasActiveFilters = Boolean(
     search ||
-    year !== "all" ||
+    route !== "all" ||
     phase !== "all" ||
     advancedFilterCount ||
     requestedOrder !== "recenti" ||
-    category !== "all" ||
     stage !== "all" ||
     signal !== "all",
   );
@@ -518,23 +524,28 @@ export function Contracts() {
     searchInput.current?.focus();
   };
 
+  const unavailableNotice = (
+    <>
+      <SourceAvailabilityNotice
+        description="Al momento non possiamo verificare i dati dei contratti. La pagina non mostra valori sostitutivi. Consulta la fonte ufficiale ANAC."
+        sourceHref={BDNCP_APPALTI_URL}
+        sourceLabel="Verifica su BDNCP ANAC"
+      />
+      {hasActiveFilters && (
+        <Button variant="outline" type="button" className="min-h-11" onClick={resetFilters}>
+          Azzera filtri
+        </Button>
+      )}
+    </>
+  );
+
   return (
     <div className="civic-wrap contract-register">
-      <header className="contract-heading">
-        <div>
-          <h1 className="civic-title">Contratti pubblici</h1>
-          {!observation && (
-            <h2 className="civic-intro-text">
-              Cosa affida il Comune, a chi e per quanto
-              <span aria-hidden="true">?</span>
-            </h2>
-          )}
-          {observation && (
-            <p className="civic-intro-text">
-              Che cosa compra il Comune, a quanto e a che punto è, secondo gli atti pubblici.
-            </p>
-          )}
-        </div>
+      <SectionCover section="contratti" title="Contratti pubblici">
+        <h2 className="contract-question">
+          Cosa affida il Comune, a chi e per quanto
+          <span aria-hidden="true">?</span>
+        </h2>
         <div className="contract-heading-links">
           <Link
             href="/incarichimetro?vista=fornitori"
@@ -546,7 +557,7 @@ export function Contracts() {
             Progetti PNRR <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>
-      </header>
+      </SectionCover>
 
       <div className="contract-notes">
         {register ? (
@@ -633,7 +644,9 @@ export function Contracts() {
         ) : (
           <>
             {feedStatus?.lastUpdatedAt && (
-              <p>Ultimo aggiornamento: {formatDateTime(feedStatus.lastUpdatedAt)}</p>
+              <p>
+                Ultimo aggiornamento: {formatDateTime(feedStatus.lastUpdatedAt)}
+              </p>
             )}
             <p>
               I dati mancanti non sono trattati come zero e non indicano
@@ -643,19 +656,13 @@ export function Contracts() {
         )}
       </div>
       {contractsUnavailable ? (
-        <>
-          <SourceAvailabilityNotice
-            description="Al momento non possiamo verificare i dati dei contratti. La pagina non mostra valori sostitutivi. Puoi consultare la fonte ufficiale di ANAC."
-            sourceHref={BDNCP_APPALTI_URL}
-            sourceLabel="Verifica su BDNCP ANAC"
+        configuredApiBaseUrl ? unavailableNotice : (
+          <ContractsPublicSnapshot
+            fallback={unavailableNotice}
+            inputRef={searchInput}
+            onReset={hasActiveFilters ? resetFilters : undefined}
           />
-          {!configuredApiBaseUrl && <ContractsPublicSnapshot />}
-          {hasActiveFilters && (
-            <Button variant="outline" type="button" onClick={resetFilters}>
-              Azzera filtri
-            </Button>
-          )}
-        </>
+        )
       ) : (
         <section
           id="contratti-elenco"
@@ -695,36 +702,9 @@ export function Contracts() {
                   className="h-12 bg-background pl-12"
                 />
               </div>
-              {observation && (
-                <>
-                  <select
-                    aria-label="Settore di spesa"
-                    value={category}
-                    onChange={(e) => update("categoria", e.target.value)}
-                  >
-                    <option value="all">Tutti i settori</option>
-                    {Object.entries(spendingLabels).map(([key, label]) => (
-                      <option key={key} value={key}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    aria-label="Anno dell’ultimo passaggio"
-                    value={year}
-                    onChange={(e) => update("anno", e.target.value)}
-                  >
-                    <option value="all">Tutti gli anni</option>
-                    {years.map((y) => (
-                      <option key={y} value={y}>
-                        {y === "senza-data" ? "Senza data" : y}
-                      </option>
-                    ))}
-                  </select>
-                </>
-              )}
               <button
                 type="button"
+                ref={filterToggle}
                 aria-expanded={filtersOpen}
                 aria-label={
                   advancedFilterCount
@@ -754,6 +734,34 @@ export function Contracts() {
 
             <div hidden={!filtersOpen} id="contract-criteria">
               <h3 className="sr-only">Filtri avanzati</h3>
+              {observation && (
+                <div className="mb-4 grid grid-cols-2 gap-3">
+                  <select
+                    aria-label="Settore di spesa"
+                    value={category}
+                    onChange={(e) => update("categoria", e.target.value)}
+                  >
+                    <option value="all">Tutti i settori</option>
+                    {Object.entries(spendingLabels).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    aria-label="Anno dell’ultimo passaggio"
+                    value={year}
+                    onChange={(e) => update("anno", e.target.value)}
+                  >
+                    <option value="all">Tutti gli anni</option>
+                    {years.map((y) => (
+                      <option key={y} value={y}>
+                        {y === "senza-data" ? "Senza data" : y}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div className="grid gap-4 md:grid-cols-3">
                 <FilterGroup label="Procedura">
                   <Select
@@ -1005,16 +1013,27 @@ export function Contracts() {
                   </SelectContent>
                 </Select>
               </div>
-              {lifecycleFilter === "missing-evaluation" && (
-                <p
-                  id="contract-final-verification-note"
-                  className="mt-2 text-sm text-muted-foreground"
-                >
-                  Nelle fonti consultabili non risultano collaudo o regolare
-                  esecuzione. Questo non dimostra un inadempimento.
-                </p>
-              )}
+              <button
+                type="button"
+                className="contract-close-filters"
+                onClick={() => {
+                  setFiltersOpen(false);
+                  filterToggle.current?.focus({ preventScroll: true });
+                  filterToggle.current?.scrollIntoView?.({ block: "center" });
+                }}
+              >
+                Chiudi filtri <ChevronDown size={16} aria-hidden="true" />
+              </button>
             </div>
+            {lifecycleFilter === "missing-evaluation" && (
+              <p
+                id="contract-final-verification-note"
+                className="mt-2 text-sm text-muted-foreground"
+              >
+                Nelle fonti consultabili non risultano collaudo o regolare
+                esecuzione. Questo non dimostra un inadempimento.
+              </p>
+            )}
           </div>
 
           {observation && !isLoading && (
@@ -1040,7 +1059,8 @@ export function Contracts() {
                 category={category}
                 stage={stage}
                 selected={phase}
-                signal={view === "elenco" ? "all" : signal}
+                year={year}
+                signal={signal}
                 route={view === "gara" ? "all" : route}
                 update={update}
               />
@@ -1084,6 +1104,7 @@ export function Contracts() {
               total={signalPool.length}
               selected={signal}
               onSelect={(value) => update("segnale", value)}
+              onJump={focusList}
             />
           )}
           {unavailableFilter && (!indexSettled || feedLoading) ? (
@@ -1103,7 +1124,7 @@ export function Contracts() {
           ) : (
             <>
               <div
-                className="contract-toolbar scroll-mt-24"
+                className="contract-toolbar scroll-mt-36"
                 ref={listStart}
                 tabIndex={-1}
               >
@@ -1125,6 +1146,7 @@ export function Contracts() {
                     {isLoading
                       ? "Ricerca in corso…"
                       : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
+                    {pages > 1 && ` · Pagina ${currentPage} di ${pages}`}
                   </p>
                   {visibleContracts.length > 0 && observation && (
                     <button
@@ -1213,9 +1235,19 @@ export function Contracts() {
                   >
                     Indietro
                   </button>
-                  <span aria-live="polite">
-                    Pagina {currentPage} di {pages}
-                  </span>
+                  <label>
+                    <span className="sr-only">Vai alla pagina</span>
+                    <select
+                      value={currentPage}
+                      onChange={(event) => goToPage(Number(event.target.value))}
+                    >
+                      {Array.from({ length: pages }, (_, i) => (
+                        <option key={i} value={i + 1}>
+                          {i + 1} di {pages}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                   <button
                     type="button"
                     disabled={currentPage === pages}
