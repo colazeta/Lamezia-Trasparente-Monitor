@@ -39,6 +39,15 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("collega le due grafie di pastìlli al verso della Vigilia", () => {
+    for (const q of ["pastilli", "pastìlli", "castagne secche"]) {
+      expect(view("q=" + q).selected?.id).toBe("pastilli");
+    }
+    const entry = wordById.get("pastilli")!;
+    const poem = textsFor(entry.id).find((t) => t.id === "vigilia")!;
+    expect(formsIn(poem, entry).map((f) => f.spelling)).toEqual(["pastilli"]);
+  });
+
   it("riconduce le due grafie dei lavoratori alla memoria di Borrello", () => {
     for (const q of ["palmentari", "palmintari"]) {
       expect(view("area=sambiase&q=" + q).selected?.id).toBe("palmintari");
