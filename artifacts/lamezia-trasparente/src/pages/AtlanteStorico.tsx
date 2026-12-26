@@ -69,7 +69,7 @@ export function AtlanteStorico() {
         bounds={rows.map(r => r.place.at)} boundsOptions={{padding:[32,32],maxZoom:14}} scrollWheelZoom={false}>
         <BaseMap />
         {rows.map(({id,place,kind}) => <CircleMarker key={id} center={place.at} radius={9}
-          pathOptions={{color:"#fff",weight:2,fillColor:kind ? "#a33b19" : "#13595b",fillOpacity:1}}
+          pathOptions={{color:"hsl(var(--background))",weight:2,fillColor:kind ? "hsl(var(--chart-2))" : "hsl(var(--primary))",fillOpacity:1}}
           eventHandlers={{click:() => {
             const item = document.getElementById("tempo-"+id);
             item?.parentElement?.setAttribute("open", "");
@@ -78,7 +78,7 @@ export function AtlanteStorico() {
           <Tooltip>{place.name}{place.approximate && " · zona indicativa"}</Tooltip>
         </CircleMarker>)}
       </MapContainer> : <p>Nessun luogo associato a questa selezione.</p>}
-      <p className="my-3 text-sm">Rosso per gli insediamenti, verde per le altre tracce. Posizioni attuali da OpenStreetMap, ISTAT e Catalogo dei beni culturali.</p>
+      <p className="my-3 text-sm">Arancio per gli insediamenti, blu per le altre tracce. Posizioni attuali da OpenStreetMap, ISTAT e Catalogo dei beni culturali.</p>
       <div className="max-h-96 overflow-auto" role="region" aria-label="Luoghi e testimonianze" tabIndex={0}>
         {rows.map(({id,place,kind,evidence}) =>
           <details key={id} className="border-t" data-atlas-id={place.atlas}>
