@@ -1,3 +1,4 @@
+import { CIVIC_CLASSIFICATION_VERSION } from "./classification";
 import { isContainment, type PlaceLink } from "./place-graph";
 import type { CivicIndex, CivicKind } from "./types";
 import { civicPhases } from "./query";
@@ -7,8 +8,8 @@ const types: Record<CivicKind, string> = {
   delibera: "AdministrativeDecision",
   determina: "AdministrativeAct",
   atto: "AdministrativeAct",
-  consiglio: "InstitutionalActivity",
-  commissione: "InstitutionalActivity",
+  consiglio: "SessionItem",
+  commissione: "SessionItem",
   segnalazione: "CivicReport",
   monitoraggio: "MonitoringCase",
   proposta: "CivicProposal",
@@ -18,9 +19,9 @@ const types: Record<CivicKind, string> = {
   programma: "CivicProposal",
   tema: "CivicTheme",
 };
-const iri = (key: string, id: string) =>
+export const iri = (key: string, id: string) =>
   "/temi?" + key + "=" + encodeURIComponent(id);
-const ref = (id: string) => ({ "@id": iri("rif", id) });
+export const ref = (id: string) => ({ "@id": iri("rif", id) });
 
 // Project the same identities onto the existing federated ontology. A mention
 // is a qualified association, never a schema:location of a completed project.
@@ -95,6 +96,7 @@ export function civicGraph(data: CivicIndex) {
       ...[...themes].map(([id, label]) => ({
         "@id": iri("argomento", id),
         "@type": ["skos:Concept", "lt:TaxonomyConcept"],
+        "dct:identifier": "tema:" + id,
         "skos:prefLabel": label,
       })),
       ...Object.entries(civicPhases).map(([id, label]) => ({
@@ -259,9 +261,9 @@ export function civicGraph(data: CivicIndex) {
                 "schema:longitude": p.lon,
               }
             : undefined,
-        "prov:wasDerivedFrom": p.frameSourceUrl
-          ? { "@id": p.frameSourceUrl }
-          : undefined,
+        "prov:wasDerivedFrom": [...new Set([p.sourceUrl, p.frameSourceUrl])]
+          .filter(Boolean)
+          .map((url) => ({ "@id": url })),
       })),
       ...associations.map((a) => ({
         ...relationRef(a.id),
@@ -285,7 +287,23 @@ export function civicGraph(data: CivicIndex) {
       ...data.records.map((r) => ({
         ...ref(r.id),
         "@type": "lt:" + types[r.kind],
-        "dct:identifier": [r.id, ...(r.aliases ?? [])],
+        // The register and atlas share a single qualified node per CUP or CIG.
+        // Keep every lookup key, without assigning several primary identifiers.
+        "dct:identifier":
+          /^(?:contratto:[A-Z0-9]{10}|progetto:[A-Z]\d{2}[A-Z]\d{11})$/.test(
+            r.id,
+          )
+            ? r.id.split(":")[1]
+            : r.id,
+        "schema:identifier": [r.id, ...(r.aliases ?? [])],
+        ...(r.kind === "progetto" && {
+          "lt:subjectKind": "entity",
+          "lt:domainType": "project.project",
+        }),
+        ...(r.kind === "delibera" && {
+          "lt:subjectKind": "entity",
+          "lt:domainType": "document.act",
+        }),
         "dct:title": r.title,
         "dct:date": r.date,
         "lt:sessionEvidence": r.sessionEvidence,
@@ -305,7 +323,9 @@ export function civicGraph(data: CivicIndex) {
         "schema:url": { "@id": r.href },
         "prov:wasDerivedFrom": r.sources.map((s) => ({ "@id": s.url })),
         "dct:relation": r.relations?.map((id) => ref(canonical.get(id) ?? id)),
-        "dct:subject": r.themes.map((t) => ({ "@id": iri("argomento", t.id) })),
+        "dct:subject": r.themes
+          .filter((t) => t.id !== "non_classificato")
+          .map((t) => ({ "@id": iri("argomento", t.id) })),
         "dct:spatial":
           r.geoScope === "comunale"
             ? { "@type": "schema:City", "schema:name": "Lamezia Terme" }
@@ -325,25 +345,39 @@ export function civicGraph(data: CivicIndex) {
         "schema:hasPart": [
           ...r.placeIds.map((id) => ({
             "@type": "lt:LocationEvidence",
+            "dct:identifier": JSON.stringify(["luogo", r.id, id]),
             "schema:about": { "@id": iri("luogo", id) },
+            "lt:indicatesPlace": { "@id": iri("luogo", id) },
             "schema:value": r.placeConfidence[id],
             "dct:type": r.placeEvidence?.[id]?.method,
             "dct:description": r.placeEvidence?.[id]?.source.label,
             "prov:wasDerivedFrom": r.placeEvidence?.[id]
               ? { "@id": r.placeEvidence[id].source.url }
-              : undefined,
+              : r.sources.map((s) => ({ "@id": s.url })),
             "dct:relation": r.placeEvidence?.[id]?.via
               ? ref(r.placeEvidence[id].via!)
               : undefined,
           })),
           ...r.themes.map((t) => ({
             "@type": "lt:ClassificationAssignment",
+            "dct:identifier": JSON.stringify(["tema", r.id, t.id]),
+            "prov:wasDerivedFrom": r.sources.map((s) => ({ "@id": s.url })),
+            "lt:classificationMethod": CIVIC_CLASSIFICATION_VERSION,
+            "lt:classificationFacet": "tema",
+            ...(t.id === "non_classificato"
+              ? { "lt:classificationStatus": "review_required" }
+              : {
+                  "lt:classificationStatus": "classified",
+                  "lt:assignedConcept": { "@id": iri("argomento", t.id) },
+                }),
             "schema:about": { "@id": iri("argomento", t.id) },
             "schema:value": t.confidence,
             "dct:description": t.evidence,
           })),
           {
             "@type": "lt:SourceAssertion",
+            "dct:identifier": JSON.stringify(["fase", r.id]),
+            "prov:wasDerivedFrom": r.sources.map((s) => ({ "@id": s.url })),
             "schema:about": { "@id": iri("fase", r.phase) },
             "dct:description": r.phaseEvidence,
           },
