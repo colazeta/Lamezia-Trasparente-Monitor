@@ -116,6 +116,12 @@ describe("Vocabolario lametino", () => {
       ["Proverbio", "Detto", "Modo di dire"].includes(t.genre),
     );
     expect(new Set(all.results.map((r) => r.item))).toEqual(new Set(subset));
+    for (const { item, label, sub } of all.results) {
+      if (!("genre" in item)) throw new Error(item.id);
+      expect(label).toBe(item.excerpt);
+      expect(sub.trim()).not.toBe("");
+      expect(sub).toBe(item.saying?.translation);
+    }
     expect(subset.length).toBeGreaterThanOrEqual(163);
     expect(view("vista=proverbi&area=nicastro&genere=Proverbio").results.length).toBeGreaterThanOrEqual(18);
     expect(view("vista=proverbi&area=nicastro&q=abballanu").selected?.id).toBe("gatto-topi");
@@ -183,7 +189,7 @@ describe("Vocabolario lametino", () => {
     fireEvent.click(card.getByRole("button", { name: /licèrti/ }));
     expect(window.location.search).toBe("?voce=licerti");
     fireEvent.click(
-      card.getByRole("button", { name: /A caccia di lucertole/ }),
+      card.getByRole("button", { name: /Va’ a catturare lucertole!/ }),
     );
     expect(window.location.search).toBe("?vista=proverbi&testo=lucertole");
     fireEvent.change(screen.getByLabelText("Area di attestazione"), {

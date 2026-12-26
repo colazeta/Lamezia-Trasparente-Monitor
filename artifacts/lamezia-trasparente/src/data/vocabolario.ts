@@ -6986,7 +6986,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "va’jòca alli stacci!",
     saying: {
-      translation: "Va’ a giocare con le piastrelle!",
+      translation: "Va’ a giocare alle piastrelle!",
       topic: "Battute",
       example:
         "Un adulto cambia le regole della partita appena comincia a perdere.",
@@ -7005,7 +7005,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "va’ nchjàcca licèrti!",
     saying: {
-      translation: "Va’ a prendere lucertole!",
+      translation: "Va’ a catturare lucertole!",
       topic: "Battute",
       example:
         "Un amico continua a nasconderti le chiavi per scherzo. Lo mandi a giocare altrove.",
@@ -7255,7 +7255,7 @@ export const readings: Reading[] = [
     id: "vicino-prospero",
     excerpt: "quandu 'u vicìnu teni 'addùru ti ndi veni",
     saying: {
-      translation: "Quando il vicino ha da mangiare, te ne arriva il profumo.",
+      translation: "Quando il vicino sta bene, te ne arriva il profumo.",
       topic: "Relazioni",
       example:
         "Il vicino ha raccolto più fichi del solito. La sera ne trovi un cestino sulla soglia.",
@@ -8658,7 +8658,7 @@ export const readings: Reading[] = [
     excerpt: "A gallina chi camina porta la vozza chjina.",
     saying: {
       topic: "Animali",
-      translation: "La gallina che cammina torna col gozzo pieno.",
+      translation: "La gallina che cammina porta il gozzo pieno.",
       example: "Hai chiesto lavoro in tre botteghe. Nella quarta ti hanno detto di tornare lunedì.",
     },
     meaning: "La gallina becca un po’ qua e un po’ là. Chi si muove trova occasioni che da fermo non vedrebbe.",
@@ -8910,7 +8910,7 @@ export const readings: Reading[] = [
     excerpt: "Spartituri sparti beni ca un sai chillu chi ti veni.",
     saying: {
       topic: "A tavola",
-      translation: "Dividi bene, perché non sai quale parte toccherà a te.",
+      translation: "Tu che dividi, dividi bene, perché non sai quale parte toccherà a te.",
       example: "Uno taglia la torta e gli altri prendono la fetta per primi.",
     },
     meaning: "Chi prepara le porzioni ha un buon motivo per farle uguali se sceglie per ultimo.",
@@ -9414,7 +9414,7 @@ export const readings: Reading[] = [
     excerpt: "E' megliu n'a vota arrussicari e nò ciantu 'ngialiniri.",
     saying: {
       topic: "Relazioni",
-      translation: "Meglio arrossire una volta che impallidire cento.",
+      translation: "Meglio arrossire una volta che ingiallire cento volte.",
       example: "Chi non può sostenere una spesa lo dice subito agli amici.",
     },
     meaning: "Un momento di imbarazzo può risparmiare una lunga serie di timori.",
@@ -9432,7 +9432,7 @@ export const readings: Reading[] = [
     excerpt: "Allu mundu d'ì cicati viàtu chin'à n'uacchiu.",
     saying: {
       topic: "Relazioni",
-      translation: "Nel paese dei ciechi, beato chi ha un occhio.",
+      translation: "Nel mondo dei ciechi, beato chi ha un occhio.",
       example: "Basta conoscere poche parole della lingua locale per fare da interprete a tutti.",
     },
     meaning: "Il valore di una capacità dipende anche dalle risorse del gruppo. La metafora riflette il linguaggio dell’epoca.",
@@ -9468,7 +9468,7 @@ export const readings: Reading[] = [
     excerpt: "Fa cumu t'à fattu ca un è piccatu.",
     saying: {
       topic: "Relazioni",
-      translation: "Fa’ come ti ha fatto, che non è peccato.",
+      translation: "Fa’ a lui come lui ha fatto a te, che non è peccato.",
       example: "Dopo tanti inviti rifiutati, anche l’altro decide di restare a casa.",
     },
     meaning: "La formula offre una giustificazione a chi ricambia un torto.",
@@ -10151,7 +10151,7 @@ export const readings: Reading[] = [
     excerpt: "’A gatta presciarola fhici lli fhigghj cicati.",
     saying: {
       topic: "Animali",
-      translation: "La gatta frettolosa fece i piccoli ciechi.",
+      translation: "La gatta frettolosa partorì gattini ciechi.",
       example: "Per consegnare subito, il falegname taglia le assi senza misurarle.",
     },
     meaning: "La fretta può compromettere il risultato fin dall’inizio.",
@@ -10304,7 +10304,7 @@ export const readings: Reading[] = [
     excerpt: "Cchju scura d’a menzannotti, ’un po’ arrivari.",
     saying: {
       topic: "Tempo",
-      translation: "Più buia della mezzanotte non può arrivare.",
+      translation: "Non può venire un’ora più buia della mezzanotte.",
       example: "Dopo una serie di raccolti andati male si trova la forza di seminare ancora.",
     },
     meaning: "L’ora più buia suggerisce che una situazione difficile abbia ormai toccato il fondo.",
@@ -10491,7 +10491,7 @@ export const readings: Reading[] = [
     excerpt: "Da a campagna vene a cuccagna",
     saying: {
       topic: "Lavoro",
-      translation: "Dalla campagna viene l’abbondanza.",
+      translation: "Dalla campagna viene la cuccagna.",
       example: "Si portano in casa le prime cassette di ortaggi dell’estate.",
     },
     meaning: "La tavola piena rimanda alla fatica di chi coltiva la terra.",
@@ -10508,7 +10508,7 @@ export const readings: Reading[] = [
     excerpt: "Alivu e ficu, trattali e nimicu",
     saying: {
       topic: "Lavoro",
-      translation: "Olivo e fico, trattali da nemico.",
+      translation: "L’olivo e il fico, trattali come nemici.",
       example: "Un bambino vede i rami tagliati e teme che il nonno abbia rovinato l’albero.",
     },
     meaning: "La frase dà un nome bellicoso a una potatura energica secondo la tradizione contadina.",
@@ -10525,7 +10525,7 @@ export const readings: Reading[] = [
     excerpt: "Oji ‘nfigura, dumani ‘nsipurtura",
     saying: {
       topic: "Tempo",
-      translation: "Oggi in carne e ossa, domani nella sepoltura.",
+      translation: "Oggi sei vivo, domani sei nella tomba.",
       example: "Una notizia inattesa fa ricordare l’incontro del giorno prima.",
     },
     meaning: "La vicinanza fra oggi e domani rende improvvisa la fine della vita.",
@@ -10701,7 +10701,7 @@ export const readings: Reading[] = [
       translation: "Quando uno cade e si rialza, la caduta non conta.",
       example: "Una ragazza torna a sostenere un esame andato male.",
     },
-    meaning: "Riprendere il cammino ridimensiona lo smacco subito.",
+    meaning: "Riprendere il cammino ridimensiona lo smacco subito. La raccolta passa da «unu cadi» a «t’auzi» (ti rialzi). La traduzione mantiene la terza persona per rendere il senso in italiano.",
     area: "sambiase",
     byline: "Raccolta di Santo Sesto",
     source: "scene",
@@ -10896,7 +10896,7 @@ export const readings: Reading[] = [
     excerpt: "Duni a tesseri e pigli a filari.",
     saying: {
       topic: "Lavoro",
-      translation: "Dai da tessere e riprendi da filare.",
+      translation: "Dai da tessere e prendi da filare.",
       example: "Dopo una riparazione mal riuscita bisogna ricominciare da capo.",
     },
     meaning: "Il lavoro torna indietro a uno stadio precedente rispetto a quello affidato.",
