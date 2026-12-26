@@ -469,7 +469,7 @@ export function Piao() {
         )}
         <p className="pi-note" role="status">
           {testo.trim()
-            ? risultati.length + " risultati in tutti i gruppi"
+            ? (risultati.length === 1 ? "1 risultato" : risultati.length + " risultati") + " in tutti i gruppi"
             : stato
               ? "Mostrati " +
                 risultati.length +
