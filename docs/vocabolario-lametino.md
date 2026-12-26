@@ -211,3 +211,37 @@ Terzo spoglio della giornata. Aggiunte 26 accezioni, cinque memorie, quattro pro
 - Per *Santu Miceli* si rinvia anche a [Tracce](tracce-del-lametino.md). Nessuna modifica allo stradario. Il racconto di una possibile lettura errata dell’iniziale rimane un’ipotesi.
 
 Per i prossimi spogli verificare le grafie contro il passo indicato e ricontrollare le forme presenti in più letture della stessa fonte. Solo sintesi originali, brevi formule e rinvii pubblici. Non si riproducono immagini né pagine delle opere.
+
+## Spoglio delle poesie del 26 dicembre 2026
+
+Le 23 poesie sono state esaminate sulle trascrizioni pubbliche associate alle schede. Ogni coppia opera–lemma conta una volta, anche quando ricorre più volte o ha più grafie. I collegamenti diretti passano da 552 a 1.102, con 637 lemmi distinti. Lo spoglio aggiunge 38 lemmi al vocabolario e 553 attestazioni. I conteggi descrivono questa revisione, non la percentuale di parole lemmatizzate.
+
+| Opera | Lemmi prima | Lemmi dopo | Righe esaminate |
+|---|---:|---:|---:|
+| Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta | 2 | 34 | 65 |
+| I vii e lli casi ancora i Sambiasii | 2 | 33 | 50 |
+| I juachi "i" 'na vota | 2 | 28 | 38 |
+| Misteru | 2 | 25 | 20 |
+| ‘A vita è ‘na passata | 2 | 33 | 52 |
+| U tiampu passa e puru a vanità | 2 | 43 | 52 |
+| A ninna a Ligea | 2 | 31 | 4 |
+| ‘A prighiera d’u Sindicu a Sant’Antoni | 2 | 30 | 61 |
+| Mammà | 45 | 67 | 38 |
+| Ha turnatu ’u zzu Saveru | 44 | 74 | 63 |
+| Santu miraculusu e giuviniallu | 98 | 123 | 79 |
+| Unn' era ppi lla mamma chi ciangia | 6 | 30 | 54 |
+| ‘A vindigna | 66 | 92 | 56 |
+| U patruni ‘i Sambiasi | 7 | 19 | 14 |
+| M’arricuardu a fhesta da Bella | 75 | 106 | 35 |
+| Il ricordo di una partenza | 9 | 37 | 40 |
+| Una preghiera sulle tasse comunali | 27 | 35 | 32 |
+| U Ceriu a Sant’Antoni | 20 | 48 | 65 |
+| Quandu vinia Natali | 35 | 43 | 28 |
+| A Vijilia i Natali | 21 | 42 | 30 |
+| Un marito in segreto | 31 | 38 | 30 |
+| Una preghiera per le vigne | 19 | 26 | 12 |
+| Ninna allu Bambiniallu | 33 | 65 | 65 |
+
+Le righe partono da 1 per opera e seguono la trascrizione consultata, esclusi titolo, spazi vuoti e note separate. La distribuzione dei versi può cambiare nelle versioni web. In particolare, la pagina della ninna nanna a Ligea raggruppa molti versi in pochi paragrafi. Per ritrovare una forma usare anche titolo, grafia e, per Materazzo, pagina del PDF. Per *Catini* resta da confrontare l’edizione a stampa.
+
+La corrispondenza grafica serve a trovare candidati. Il contesto distingue le trottole in Agatone dagli sgombri e impedisce di leggere come dialetto il latino «cani» nella satira dell’Africano. Restano confronti separati Sant’Eufemia nella poesia di Mercuri, il verbo nascondere nei giochi di Agatone e il sindaco nel titolo della preghiera. Per estendere il lavoro, verificare le altre flessioni e le forme con articolo eliso direttamente nei versi. Registrare la forma con la grafia della fonte e l’identificativo dell’opera prima di aggiungere il rimando inverso.
