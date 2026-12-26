@@ -2031,7 +2031,7 @@
     },
     {
       "id": "sav-befana",
-      "title": "Laboratorio creativo, Befana e magia",
+      "title": "Laboratorio creativo di Savutano",
       "category": "Laboratori",
       "place": "sav",
       "start": "2027-01-05T16:30",
@@ -2039,10 +2039,37 @@
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/programma-eventi-natalizi-insieme-per-savutano-736959-736961-736963-736964-736965-736966"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-26",
       "family": true,
-      "series": "Insieme per Savutano",
-      "end": "2027-01-05T18:30"
+      "series": "Insieme per Savutano"
+    },
+    {
+      "id": "sav-incontro-befana",
+      "title": "Incontro con la Befana",
+      "category": "Tradizioni",
+      "place": "sav",
+      "start": "2027-01-05T17:00",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/programma-eventi-natalizi-insieme-per-savutano-736959-736961-736963-736964-736965-736966"
+      ],
+      "checked": "2026-12-26",
+      "family": true,
+      "series": "Insieme per Savutano"
+    },
+    {
+      "id": "sav-spettacolo-magia",
+      "title": "Spettacolo di magia e bolle",
+      "category": "Teatro",
+      "place": "sav",
+      "start": "2027-01-05T17:30",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/programma-eventi-natalizi-insieme-per-savutano-736959-736961-736963-736964-736965-736966"
+      ],
+      "checked": "2026-12-26",
+      "family": true,
+      "series": "Insieme per Savutano"
     },
     {
       "id": "borgo-6",
