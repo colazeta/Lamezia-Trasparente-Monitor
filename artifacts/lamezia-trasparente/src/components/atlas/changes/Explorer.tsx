@@ -59,11 +59,11 @@ const clc: Record<string, string> = {
   "243": "Colture e spazi naturali",
 };
 const colors: Record<string, string> = {
-  Erosione: "#c53519",
-  Avanzamento: "#087d66",
-  Stabilità: "#2858ab",
-  "Nessuna informazione": "#687080",
-  "Riva 2006": "#35233f",
+  Erosione: "hsl(var(--destructive))",
+  Avanzamento: "hsl(var(--success))",
+  Stabilità: "hsl(var(--primary))",
+  "Nessuna informazione": "hsl(var(--muted-foreground))",
+  "Riva 2006": "hsl(var(--foreground))",
 };
 
 function Chart({
@@ -130,9 +130,9 @@ function DataMap({
           data={municipalArea}
           interactive={false}
           style={{
-            color: "#365a6a",
+            color: "hsl(var(--muted-foreground))",
             weight: 1.2,
-            fillColor: "#bcd8bf",
+            fillColor: "hsl(var(--chart-3))",
             fillOpacity: 0.19,
           }}
         />
@@ -296,11 +296,11 @@ function Olives() {
       </label>
       <div className="tc-keys">
         <span>
-          <i style={{ background: "#b34220" }} />
+          <i style={{ background: "hsl(var(--chart-2))" }} />
           Da oliveto · {total(true)} ha
         </span>
         <span>
-          <i style={{ background: "#087d66" }} />A oliveto · {total(false)} ha
+          <i style={{ background: "hsl(var(--success))" }} />A oliveto · {total(false)} ha
         </span>
       </div>
       <p>
@@ -319,7 +319,7 @@ function Olives() {
             key={r.period + r.ha}
             data={r.geometry as ComponentProps<typeof GeoJSON>["data"]}
             style={{
-              color: r.before === "223" ? "#b34220" : "#087d66",
+              color: r.before === "223" ? "hsl(var(--chart-2))" : "hsl(var(--success))",
               weight: 2,
               fillOpacity: 0.65,
             }}
@@ -596,8 +596,8 @@ function History() {
             center={[r.lat, r.lon]}
             radius={9}
             pathOptions={{
-              color: "#682717",
-              fillColor: "#db602e",
+              color: "hsl(var(--foreground))",
+              fillColor: "hsl(var(--chart-2))",
               fillOpacity: 1,
             }}
           >
