@@ -20,7 +20,7 @@ it("mantiene riferimenti ordinati e distingue i cinque servizi, i due progetti e
     expect(dates).toEqual([...dates].sort());
     expect(v.data).toBe(dates.at(-1));
     expect(dates.length).toBeGreaterThan(1);
-    expect(v.riferimenti.every((r) => /^(?:https:\/\/|\/data\/)/.test(r.url))).toBe(true);
+    expect(v.riferimenti.every((r) => /^(?:https:\/\/|\/(?:data|albo)\/)/.test(r.url))).toBe(true);
     expect(v.limite && v.prossimo).toBeTruthy();
   }
   expect(archivio.filter((f) => corrisponde(f, "Nike B9D855CBB2")).map((f) => f.id)).toEqual([
@@ -62,4 +62,14 @@ it("apre il caso e il documento alla pagina indicata anche se gli indici dinamic
     "/monitoraggio?incrocio=C86F25000170004",
   );
   expect(screen.getByText(/Conteggi parziali/)).toBeTruthy();
+});
+
+it("distingue la ripartizione motivata da un capitolo ancora da chiarire", () => {
+  const archivio = raggruppa(cronologie);
+  const ripartizione = archivio.find((f) => corrisponde(f, "2026/2746 BCBA16AF4C"))!;
+  expect(ripartizione.verifiche[0].esito).toBe("riscontrato");
+  expect(ripartizione.verifiche[0].riferimenti.some((a) => a.url.endsWith(".pdf#page=8"))).toBe(
+    true,
+  );
+  expect(archivio.find((f) => corrisponde(f, "33233/1"))?.verifiche[0].esito).toBe("da_verificare");
 });

@@ -143,3 +143,16 @@ it("mostra solo i rinvii ai fascicoli esistenti, anche con due progetti", async 
   ).toBe("/monitoraggio?fascicolo=cup%3A" + cup);
   expect(within(row).queryByText("Fascicolo del progetto " + second)).toBeNull();
 });
+
+it("lega il rinvio alla pagina verificata senza accettare un indirizzo arbitrario", async () => {
+  const hash = "1".repeat(64);
+  const rows = example.rows.map((r, n) => (n ? r : { ...r, document: { sha256: hash, page: 2 } }));
+  open("?incrocio=2026%2F6", { ...example, rows });
+  const row = (await screen.findByText("Albo 2026/6")).closest("details")!;
+  fireEvent.click(row.querySelector("summary")!);
+  expect(
+    within(row)
+      .getByText(/CIG verificato nell’atto/)
+      .getAttribute("href"),
+  ).toBe("/data/public/albo/documents/2026/" + hash + ".pdf#page=2");
+});

@@ -45,6 +45,9 @@ const edition = z.object({
       cig,
       cups: z.array(cup),
       acquiredAt: instant.nullable(),
+      document: z
+        .object({ sha256: z.string().regex(/^[a-f0-9]{64}$/), page: z.number().int().positive() })
+        .optional(),
       status: z.enum(["linked", "no-cup", "missing", "conflict"]),
     }),
   ),
@@ -146,6 +149,17 @@ function Publication({ row, data, ids }: { row: Row; data: Edition; ids: Set<str
             </span>
           )}
           <Link href={"/albo/albo-" + number.replace("/", "-")}>Apri pubblicazione {number}</Link>
+          {row.document && (
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={withPublicBasePath(
+                `/data/public/albo/documents/${number.slice(0, 4)}/${row.document.sha256}.pdf#page=${row.document.page}`,
+              )}
+            >
+              CIG verificato nell’atto · p. {row.document.page}
+            </a>
+          )}
         </div>
         <div>
           {acquiredAt && <span>Scheda ANAC acquisita il {giorno(acquiredAt)}</span>}
@@ -289,7 +303,8 @@ function Results({
         <p>
           Nell’intero estratto ci sono {c.cigs} CIG distinti e {c.cups} CUP distinti. Le
           pubblicazioni si collegano alla scheda ANAC per CIG esatto. I CUP provengono da quella
-          scheda. Un atto può citare più codici. Qui compare il CIG registrato nell’Albo.
+          scheda. Un atto può citare più codici. Per i CIG aggiunti dalla lettura dell’atto è
+          indicata la pagina.
         </p>
         <p>
           Le schede ambigue, annullate o discordanti restano fuori dai collegamenti ai progetti. Il

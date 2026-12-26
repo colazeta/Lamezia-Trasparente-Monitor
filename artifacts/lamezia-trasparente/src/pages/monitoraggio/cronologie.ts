@@ -12,6 +12,8 @@ const piano =
   "/data/public/albo/documents/2026/b02f6768f54f8a9096b21adc7ce1f434bf69ae455dfce05d7124f0e9568b5908.pdf";
 const strada =
   "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ad-opponendum_signed.pdf#page=1";
+const servizi =
+  "/data/public/albo/documents/2026/7e72675ef147e077273c5c510ba42acd1b57e8b0d908f1cc88af6ad7ddd9ec0c.pdf";
 const percorsi: Percorso[] = [
   {
     id: "cup:C86F25000170004",
@@ -192,6 +194,32 @@ const percorsi: Percorso[] = [
         "Comune · pubblicazione dell’avviso ai creditori",
         "https://www.comune.lamezia-terme.cz.it/it/news/2059188",
       ],
+    ],
+  },
+  {
+    id: "cup:C84H24000630005",
+    titolo: "Direzione lavori e sicurezza · CUP C84H24000630005",
+    contesto: "Determina 343 · registro generale 1349 · CIG BCBA16AF4C",
+    ambito: "Contratti",
+    domanda: "Perché lo stesso atto richiama più capitoli di spesa?",
+    fatto:
+      "Il cofinanziamento delle opere è distinto dai servizi tecnici. Per questi, l’impegno 648 conferma 25.122,24 euro sul capitolo 4604.",
+    esito: "riscontrato",
+    metodo:
+      "Servizi per 19.800 euro, oneri per 792 e IVA per 4.530,24. Confronto con il visto contabile.",
+    limite: "Il visto indica il capitolo base, senza articolo. L’impegno non attesta il pagamento.",
+    prossimo:
+      "Cercare la liquidazione dei servizi e verificare separatamente il mandato di pagamento.",
+    passi: [
+      [
+        "2026-07-27",
+        "Giunta 209 richiamata nella determina · cofinanziamento sui capitoli 3233/1 e 3961/2, p. 2",
+        servizi + "#page=2",
+      ],
+      ["2026-08-20", "Determina 343 · CIG e CUP, p. 1", servizi + "#page=1"],
+      ["2026-08-20", "Servizi tecnici · capitolo 4604/0, pp. 6–7", servizi + "#page=6"],
+      ["2026-08-21", "Visto · impegno 648, progressivo 1, p. 8", servizi + "#page=8"],
+      ["2026-08-21", "Albo · pubblicazione 2026/2746", "/albo/albo-2026-2746"],
     ],
   },
 ];
