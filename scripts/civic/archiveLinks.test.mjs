@@ -130,6 +130,8 @@ test("il grafo JSON-LD condivide gli identificativi dell’Atlante e conserva le
   assert.deepEqual(graph.get(contractId)["dct:relation"], [{ "@id": projectId }]);
   assert.deepEqual(graph.get(projectId)["dct:relation"], [{ "@id": contractId }]);
   assert.ok(graph.get(projectId)["dct:isPartOf"]);
+  assert.equal(graph.get(projectId)["lt:subjectKind"], "entity");
+  assert.equal(graph.get(projectId)["lt:domainType"], "project.project");
   const missing = graph.get("/temi?rif=contratto%3AB774CF96E0");
   assert.equal(missing["@type"], undefined);
   assert.equal(missing["dct:relation"], undefined);

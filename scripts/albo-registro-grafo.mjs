@@ -103,6 +103,8 @@ function archiveNodes(links) {
     ...Object.entries(links.byCup).map(([cup, cigs]) => ({
       ...projectRef(cup),
       "@type": "lt:PublicProject",
+      "lt:subjectKind": "entity",
+      "lt:domainType": "project.project",
       "dct:identifier": cup,
       "dct:relation": cigs.map(contractRef),
       "prov:wasDerivedFrom": cigs.map(contractRef),
