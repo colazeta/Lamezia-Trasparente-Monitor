@@ -40,10 +40,12 @@ export function buildHistoryGraph() {
       sources: Source[],
       place?: PlaceId,
       evidence?: Sight["site"],
+      plain?: Sight["plain"],
     ) {
       const sourceId = node("memory", "tracce-" + key, title, {
         href: traceHref(anchor),
         ...(evidence && { site: evidence }),
+        ...(plain && { plain }),
       });
       function relate(type: CivicEdgeType, targetId: string) {
         const edge = { type, sourceId, targetId };
@@ -92,7 +94,7 @@ export function buildHistoryGraph() {
       }
     }
     for (const s of p.sights)
-      add(s.id, s.title, s.id, s.sources, s.place, s.site);
+      add(s.id, s.title, s.id, s.sources, s.place, s.site, s.plain);
     if (p.names)
       for (const n of p.names.items)
         add(

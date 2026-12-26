@@ -21,6 +21,7 @@ type Period = {
     title: string;
     place?: string;
     site?: Site;
+    plain?: string;
     sources: Source[];
   }[];
   names?: {
@@ -122,6 +123,7 @@ export function projectHistory(
       sources: Source[],
       place?: string,
       site?: Site,
+      plain?: string,
     ) {
       if (!key || !title || !sources.length)
         throw Error("Incomplete historical trace " + key);
@@ -131,6 +133,7 @@ export function projectHistory(
         "dct:identifier": key,
         "dct:title": title,
         "dct:temporal": ref(period["@id"]),
+        ...(plain && { "dct:subject": plain }),
       });
       // A shared page can contain several catalogue sheets. Preserve the citation
       // on each work without inventing a fragment on the external website.
@@ -161,7 +164,7 @@ export function projectHistory(
         append(target, "lt:hasHistoricalTrace", period["@id"]);
     }
     for (const s of p.sights)
-      evidence(trace(s.id), s.id, s.title, s.sources, s.place, s.site);
+      evidence(trace(s.id), s.id, s.title, s.sources, s.place, s.site, s.plain);
     if (p.names)
       for (const n of p.names.items) {
         const key = "nome-" + p.id + "-" + n.place;
