@@ -184,3 +184,17 @@ it("esporta le coordinate in ordine longitudine, latitudine e i collegamenti del
   ).toBe("Città");
   expect(historyCsv(rows)).toContain("tema_piana");
 });
+
+it("distingue la città emittente dall'ipotesi sui rapporti fra popolazioni", () => {
+  const results = selectHistory("greci", false, "Lametinoi", "Città");
+  expect(results).toHaveLength(1);
+  expect(results[0].sight.site).toMatchObject({
+    id: "terina",
+    confidence: "ipotizzato",
+    settlement: false,
+  });
+  expect(selectHistory("greci", true, "Lametinoi", "Città")).toHaveLength(0);
+  expect(
+    selectHistory("greci", false, "damiurgo", "Città")[0].sight.sources.length,
+  ).toBeGreaterThan(1);
+});

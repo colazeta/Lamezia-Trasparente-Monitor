@@ -66,6 +66,10 @@ const mastroianni: Source = {
   label: "D. Mastroianni · Layers 4, pp. 39–57",
   url: "https://www.academia.edu/41009625/Indagini_preliminari_di_aerofotointepretazione_archeologica_nella_piana_settentrionale_di_Lamezia_Terme_CZ_Terina_e_il_suo_territorio_pp_39_57",
 };
+const introduzioneStorica: Source = {
+  label: "G. De Sensi Sestito · Introduzione storica, p. 29",
+  url: "https://www.costajonicaweb.it/wp-content/uploads/2024/04/allegato-alla-Lettera-a-Tito-n.-532-BENI-CULTURALI-IDENTITARI-CZ-KR-VV.pdf#page=20",
+};
 const scavoTerina: Source = {
   label: "Soprintendenza · Iardini di Renda, relazione di scavo",
   url: "https://www.beniculturalicalabria.it/echoweb/echofiles/allegati/25_10_relazionedecrittiva_scavo_B.pdf#page=2",
@@ -1528,15 +1532,15 @@ export const periods: Period[] = [
           id: "terina",
           name: "Terina",
           kind: "Iscrizione su bronzo",
-          dating: "Inizio V sec. a.C.",
+          dating: "V sec. a.C., datazione discussa",
           confidence: "attestato",
           settlement: false,
         },
         plain: "Città",
         title: "Il damiurgo sulla tavoletta",
-        text: "Una tavoletta di bronzo trovata nel 2002 menziona il damiurgo, una carica pubblica presente anche a Crotone. Il frammento risale all’inizio del V secolo a.C.",
+        text: "Una tavoletta di bronzo trovata nel 2002 menziona il damiurgo, una carica pubblica presente anche a Crotone. Mastroianni data il frammento all’inizio del V secolo a.C., la scheda del Museo archeologico lametino alla metà dello stesso secolo.",
         place: "terina",
-        sources: [survey, quartiere],
+        sources: [survey, museoLametino, quartiere],
       },
       {
         id: "monete-amatello",
@@ -1591,6 +1595,22 @@ export const periods: Period[] = [
         heard: true,
         place: "zinnavo",
         sources: [repertoire],
+      },
+      {
+        id: "terina-lametinoi",
+        plain: "Città",
+        title: "I Lametînoi e i due nomi di Terina",
+        text: "Sulle monete compaiono due forme del nome della città, Terína e Téreina. Giovanna De Sensi Sestito vi legge un possibile indizio di convivenza fra i coloni di Crotone e i Lametînoi, la comunità enotria del territorio. Resta aperta la questione di come avvenne l’incontro.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Interpretazione delle legende monetali",
+          dating: "Prima età della colonia",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [introduzioneStorica],
       },
       {
         id: "terina-vicoli",
@@ -1720,12 +1740,7 @@ export const periods: Period[] = [
           confidence: "ipotizzato",
           settlement: false,
         },
-        sources: [
-          {
-            label: "G. De Sensi Sestito · Introduzione storica, p. 29",
-            url: "https://www.costajonicaweb.it/wp-content/uploads/2024/04/allegato-alla-Lettera-a-Tito-n.-532-BENI-CULTURALI-IDENTITARI-CZ-KR-VV.pdf#page=20",
-          },
-        ],
+        sources: [introduzioneStorica],
       },
       {
         id: "palazzo-fattoria",
