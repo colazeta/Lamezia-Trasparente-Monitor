@@ -71,3 +71,29 @@ it("filtra per riscontro, mantiene il filtro sul dettaglio e lo rimuove al cambi
   expect(window.location.search).not.toContain("stato");
   expect(screen.getAllByRole("article")).toHaveLength(12);
 });
+
+it("collega calendario e tabelle alle misure, senza perdere la fonte", () => {
+  render(<Piao />);
+  fireEvent.click(screen.getByText("Scadenze delle misure specifiche"));
+  fireEvent.click(screen.getByRole("button", { name: /MS12 Modelli/ }));
+  expect(document.activeElement?.id).toBe("voce-MS12");
+  fireEvent.click(screen.getByText("Processi e rischi per area"));
+  expect(
+    screen.getByRole("table", { name: "Aree con righe da verificare" }),
+  ).toBeTruthy();
+  fireEvent.click(
+    screen.getByRole("button", { name: /MS3 · La nuova mappatura/ }),
+  );
+  expect(document.activeElement?.id).toBe("voce-MS3");
+  fireEvent.click(screen.getByRole("button", { name: "Leggi la misura" }));
+  expect(
+    screen
+      .getByRole("link", { name: /Schema DUP · OOP_0103/ })
+      .getAttribute("href"),
+  ).toMatch(/#page=124$/);
+  expect(
+    screen
+      .getByRole("link", { name: /All. 1 · Performance · pp. 6–7/ })
+      .getAttribute("href"),
+  ).toMatch(/#page=6$/);
+});

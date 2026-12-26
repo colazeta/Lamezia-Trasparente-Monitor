@@ -1,3 +1,4 @@
+import { confrontoDUP, scadenze } from "./confronto";
 import { fonti, pdf, type Rimando } from "./fonti";
 
 export const sezioni = {
@@ -41,7 +42,7 @@ export const dimensioni: Voce[] = [
     titolo: "Nomina del gestore UIF",
     stato: "Da verificare",
     lettura:
-      "Il piano descrive il ruolo di raccordo con l’Unità di informazione finanziaria per l’Italia (UIF). Fra le pubblicazioni aggiuntive elenca la nomina del gestore, con aggiornamento annuale in caso di variazioni.",
+      "L’allegato 2 descrive il ruolo di raccordo con l’Unità di informazione finanziaria per l’Italia (UIF). L’allegato 10 elenca fra le pubblicazioni aggiuntive la nomina del gestore, con aggiornamento annuale in caso di variazioni.",
     storico:
       "Il PIAO 2023–2025 cita il decreto sindacale n. 15 del 2 maggio 2022. I due piani successivi associano la funzione alla dirigenza del settore economico-finanziario. Questi riferimenti storici non accertano chi ricopra oggi il ruolo.",
     verifica:
@@ -123,11 +124,11 @@ export const dimensioni: Voce[] = [
     titolo: "Formazione del personale",
     stato: "Programmato",
     lettura:
-      "Il responsabile organizza formazione periodica, mirata agli uffici più esposti. La misura generale comprende l’antiriciclaggio insieme ad altre materie. Il piano formativo non consente di isolare i corsi specifici svolti.",
+      "Il responsabile organizza formazione periodica, mirata agli uffici più esposti. Al 1° gennaio 2026 il Comune indica la misura formativa come in corso. Comprende più materie. Il piano formativo non consente di isolare i corsi specifici svolti.",
     chi: "Responsabile antiriciclaggio e RPCT, con compiti distinti",
     tempi: "Durante l’anno",
     indicatore:
-      "Obiettivo del 100% per l’insieme dei corsi obbligatori. Non indica la quota di personale formato in antiriciclaggio.",
+      "Il 100% riguarda i corsi obbligatori programmati e realizzati. Non indica la quota di personale formato in antiriciclaggio.",
     verifica:
       "Quali moduli specifici sono stati tenuti e quali settori hanno raggiunto? Servono programmi e dati aggregati di partecipazione.",
     rimandi: [pdf("a2", 11), corsi, pdf("a22", 19)],
@@ -158,12 +159,12 @@ const elenco: Misura[] = [
     tempi:
       "Contratti entro il 31 dicembre 2026. Altri ambiti entro il 31 dicembre 2028",
     lettura:
-      "Predisporre motivazioni analitiche per affidamenti diretti, proroghe, incarichi fiduciari, revoche e annullamenti in autotutela. Fra i rischi censiti per gli appalti figurano il frazionamento artificioso e gli affidamenti ricorrenti allo stesso operatore.",
+      "Predisporre motivazioni analitiche per affidamenti diretti, proroghe, incarichi fiduciari, revoche e annullamenti in autotutela. Fra i rischi censiti per gli appalti figurano il frazionamento artificioso e gli affidamenti ricorrenti allo stesso operatore. Il RPCT subordina l’integrazione dei rischi economico-finanziari negli appalti alla revisione dei processi (tema 2).",
     indicatore:
       "Inserimento della motivazione rafforzata nel 100% dei casi interessati.",
     verifica:
       "Quali modelli sono stati predisposti? Per affidamenti ravvicinati occorre leggere fabbisogno, stima e ragioni della scelta negli atti. La vicinanza temporale da sola non dimostra un frazionamento.",
-    rimandi: [pdf("a2", 4), pdf("a4", 3)],
+    rimandi: [pdf("a2", 4), pdf("a4", 3), pdf("a2a", 2, 3)],
     presidi: ["APP-05", "APP-08", "APP-19"],
   },
   {
@@ -178,7 +179,7 @@ const elenco: Misura[] = [
       "Il Comune riferisce di aver già usato la doppia sottoscrizione nel 2023–2025. Resta da definire il perimetro della nuova misura.",
     indicatore: "Doppia firma nel 100% dei casi interessati.",
     verifica:
-      "È disponibile la lista dei procedimenti critici con la regola di firma prevista per ciascuno?",
+      "La mappa elenca i procedimenti critici? Le regole di firma costituiscono una seconda fase, prevista per il 2027.",
     rimandi: [pdf("a2", 4), pdf("piano", 62)],
     presidi: ["CTL-02"],
   },
@@ -187,7 +188,7 @@ const elenco: Misura[] = [
     titolo: "Mappa unica dei processi",
     chi: "Gruppo di lavoro PIAO e anticorruzione",
     tempi:
-      "Modello entro il 31 dicembre 2026. Mappatura completa entro il 31 dicembre 2027",
+      "Modello elaborato, applicato e validato entro il 31 dicembre 2026. Mappatura completa entro il 31 dicembre 2027",
     lettura:
       "Definire e validare una scheda comune per attività, responsabile e punti di controllo. La sperimentazione riguarda l’ufficio RPCT. Per gli altri uffici il piano rinvia alla mappatura precedente.",
     indicatore: "Adozione di uno standard unico.",
@@ -272,12 +273,12 @@ const elenco: Misura[] = [
     chi: "Responsabile antiriciclaggio",
     tempi: "2026–2027",
     lettura:
-      "Il Comune programma atti per organizzare il presidio antiriciclaggio. L’indicatore richiede «almeno un controllo entro l’anno». La tabella non specifica oggetto, metodo di selezione o universo dei controlli.",
+      "La misura prevede atti organizzativi e «almeno un controllo entro l’anno». Restano da precisare oggetto e criteri di selezione. L’obiettivo 3 della Segreteria generale valuta il monitoraggio complessivo con un sì o un no. Non documenta il singolo controllo.",
     indicatore:
       "Obiettivo del 100%. Il denominatore non è esplicitato. Un controllo organizzativo non equivale a una comunicazione alla UIF.",
     verifica:
-      "Quali atti organizzativi sono stati adottati? Una relazione aggregata può documentare data, ambito e metodo della verifica senza riferire singole operazioni.",
-    rimandi: [pdf("a2", 10, 11), pdf("piano", 66, 68)],
+      "Il piano annuale di monitoraggio include la misura 10? Cercare l’atto organizzativo, il criterio di selezione e un esito aggregato del controllo, senza informazioni su singole operazioni.",
+    rimandi: [pdf("a2", 10, 11), pdf("piano", 66, 68), pdf("a1", 6, 7)],
     presidi: ["AML-01", "AML-02"],
   },
   {
@@ -359,7 +360,7 @@ export const generali: Voce[] = [
     "Prima dell’aggiornamento e dopo l’approvazione",
     "Consultare il pubblico, aggiornare e pubblicare il piano con gli allegati. La delibera n. 241 recepisce le valutazioni del RPCT sulle osservazioni pervenute.",
     "Consultazione e pubblicazione previste al 100%.",
-    "Quali proposte sono entrate nelle misure? Verificare anche le condizioni indicate nelle risposte del RPCT.",
+    "Quali proposte hanno modificato gli atti? Il RPCT indica un accoglimento parziale per ciascuno degli otto temi. Per gli indicatori di risultato e l’analisi economico-finanziaria degli appalti pone condizioni organizzative.",
     ["GOV-01", "COO-01"],
     [pdf("a2a", 2, 6), pdf("approvazione", 5)],
   ),
@@ -546,9 +547,14 @@ export const normalizza = (testo: string) =>
 export function cerca(testo: string) {
   const termini = normalizza(testo).split(" ");
   return voci.filter((v) => {
+    const dup = confrontoDUP(v.id);
     const contenuto = normalizza(
       [
         v.id,
+        ...scadenze
+          .filter((s) => s.id === v.id)
+          .map((s) => [s.data, s.fase, s.prova].join(" ")),
+        dup && "Schema DUP " + dup.punto + " " + dup.testo,
         sezioni[v.sezione],
         v.titolo,
         v.stato,
