@@ -1,3 +1,4 @@
+import { AtlanteStorico } from "./AtlanteStorico";
 import { useState } from "react";
 import { Link } from "wouter";
 
@@ -28,6 +29,9 @@ export function LameziaNelTempo() {
         <Link className="underline underline-offset-4" href="/calendario-civico">Calendario civico</Link>
         <h1 className="mt-6 font-serif text-4xl sm:text-6xl">Lamezia <em>nel tempo</em></h1>
         <p className="my-4">Dove abitavano le persone prima che esistesse Lamezia Terme?</p>
+        <Link className="underline" href="/tracce/">Tracce del Lametino · Periodi e fonti</Link>
+        <AtlanteStorico />
+        <h2 className="my-4 font-serif text-3xl">Undici tappe nella piana</h2>
         <div role="group" aria-label="Segui un territorio" className="flex flex-wrap gap-2">
           {["Tutti", ...new Set(tappe.map(([, area]) => area))].map(area => (
             <button type="button" key={area} aria-pressed={area === luogo} onClick={() => scegli(area)}
