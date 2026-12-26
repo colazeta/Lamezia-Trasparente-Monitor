@@ -648,6 +648,15 @@ export function CouncilSessionV0Detail({
           <div className="min-w-0">
             <SessionWhen session={session} full />
             <h1 className="civic-title">{displayTitle}</h1>
+            {session.venue && <p>{session.venue}</p>}
+            {session.secondConvocationAt && (
+              <p>
+                Eventuale seconda convocazione ·{" "}
+                <time dateTime={session.secondConvocationAt}>
+                  {formatDate(session.secondConvocationAt)}
+                </time>
+              </p>
+            )}
           </div>
         </div>
 

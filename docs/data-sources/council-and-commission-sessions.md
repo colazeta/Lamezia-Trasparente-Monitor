@@ -558,3 +558,11 @@ Poiché l'ordine del giorno ufficiale non è stato acquisito, la scheda espone i
 - La ricerca contestuale richiede revisione editoriale: articoli e video vengono materializzati soltanto in una PR revisionabile, con relazione, tipo, stato del collegamento e limiti espliciti.
 - La convocazione non dimostra svolgimento, presenze, votazioni o esiti; una fonte istituzionale successiva può verificare solo gli elementi che dichiara esplicitamente.
 - Streaming, registrazioni, verbali e resoconti richiedono monitoraggi distinti.
+
+### Consiglio comunale di fine dicembre 2026
+
+- [Albo 2026/4260, prot. 99627](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297027?p_p_state=pop_up), allegato 764150, tre pagine: 28 dicembre alle 10:00, eventuale seconda convocazione il 29 alle 11:30; 28 punti. SHA-256 `92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1`.
+- [Albo 2026/4276, prot. 99960](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297640?p_p_state=pop_up), allegato 765231, due pagine: 30 dicembre alle 10:00; 16 punti. SHA-256 `7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2`.
+- In entrambi gli avvisi la sede è la sala consiliare Renato Luisi, in via Sen. Arturo Perugini. Copie ufficiali acquisite e verificate il 26 dicembre: l’ordine del giorno sintetizza ogni punto, senza attribuire esiti. Nessuna diretta o registrazione specifica rilevata nel controllo.
+
+**Human Decision Ledger.** La prima pubblicazione è indicizzata come «Commissione consiliare», ma il PDF identifica chiaramente il Consiglio; la seconda convocazione non è una scheda separata. Le pagine editoriali verificate tramite la fonte originale dopo la scoperta con Parallel Search restano contesto. Gli incroci tra l’avviso 2026/4260, la II Commissione e la V Commissione sono soltanto tematici. Le due notizie sul Diccap-Sulpm riprendono la stessa nota e non documentano la seduta della I Commissione. Nessun contenuto editoriale modifica i campi ufficiali.
