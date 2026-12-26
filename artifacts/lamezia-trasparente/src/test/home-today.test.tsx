@@ -120,11 +120,11 @@ describe("the Comune today", () => {
     expect(sessions).toHaveLength(1);
 
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
-    render(<HomeComune now={new Date("2026-12-24T17:00:00Z")} />);
+    render(<HomeComune now={new Date("2026-12-31T17:00:00Z")} />);
     await act(async () => {});
-    expect(screen.getByRole("link", { name: /V Commissione/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Consiglio comunale/ })).toHaveAttribute(
       "href",
-      "/convocazioni/albo-2026-296164-commissione-v-2026-12-22",
+      "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
     );
     expect(
       screen.getByText("Una convocazione non prova che la seduta si sia svolta."),
