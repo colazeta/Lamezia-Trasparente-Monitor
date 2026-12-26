@@ -156,3 +156,19 @@ it("non mostra i nomi dei responsabili di progetto", () => {
   for (const lead of new Set(leads))
     expect(container.textContent).not.toContain(lead);
 });
+
+it("passa alla scheda storica dopo la scadenza italiana della variazione", () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  try {
+    vi.setSystemTime(new Date("2027-01-05T22:59:59Z"));
+    const { container, rerender } = open();
+    const source = programme.sources.find(s => s.id === "lavori")!;
+    expect(container.querySelector(`a[href="${source.url}"]`)).toBeTruthy();
+    vi.setSystemTime(new Date("2027-01-05T23:00:00Z"));
+    rerender(<Programmazione />);
+    expect(container.querySelector(`a[href="${source.url}"]`)).toBeNull();
+    expect(container.querySelector('a[href="/delibere/albo-2026-4227"]')).toBeTruthy();
+  } finally {
+    vi.useRealTimers();
+  }
+});

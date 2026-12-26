@@ -32,10 +32,17 @@ import {
   type Stage,
   type View,
 } from "@/lib/programmazione";
+import { isClosedAlboAct } from "@/lib/scadenze";
 import "./programmazione.css";
 
 const variationUrl =
   "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/296233";
+function VariationLink({ children }: { children: string }) {
+  return isClosedAlboAct(variationUrl)
+    ? <Link href="/delibere/albo-2026-4227">{children} · scheda storica</Link>
+    : <a href={variationUrl}>{children}</a>;
+}
+
 const purchasesUrl =
   "https://trasparenza.tinnvision.cloud/traspamm/documenti/00301390795/2026/987/DOC_2026_987_Piano_degli_acquisti2026_2028.pdf";
 const anacUrl = "https://dati.anticorruzione.it/opendata";
@@ -550,7 +557,7 @@ function Method() {
       </summary>
       <p>
         I lavori vengono dal programma triennale, nella versione adottata dalla
-        Giunta con la <a href={variationUrl}>delibera 316 del 21 dicembre 2026</a>
+        Giunta con la <VariationLink>delibera 316 del 21 dicembre 2026</VariationLink>
         . Gli acquisti dal{" "}
         <a href={purchasesUrl}>piano integrato con la delibera 110 di aprile</a>.
       </p>
@@ -781,7 +788,7 @@ function Sheet({ item, back }: { item: Item; back: string }) {
               Dati aperti ANAC, letti fino al {day(anacReadUntil, longDate)}
             </a>
           ) : item.view === "lavori" ? (
-            <a href={variationUrl}>Giunta 316 del 21 dicembre 2026</a>
+            <VariationLink>Giunta 316 del 21 dicembre 2026</VariationLink>
           ) : (
             <a href={purchasesUrl}>Giunta 110 del 13 aprile 2026</a>
           )}
