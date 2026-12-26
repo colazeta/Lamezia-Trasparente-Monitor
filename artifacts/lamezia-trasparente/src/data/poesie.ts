@@ -26,8 +26,16 @@ export type Poem = {
 // links in the dictionary. A newspaper's name is never a poet's signature.
 const details: Record<
   string,
-  { excerpt?: string; anchor?: string; caution?: string; comparisons?: string[] }
+  { credit?: string; excerpt?: string; anchor?: string; caution?: string; comparisons?: string[] }
 > = {
+  "tre-paesi": {"comparisons": ["nicastru", "sambiasi", "santafhemia"], "credit": "Intervista di Marco Foti · Corriere di Lamezia, 29 agosto 2025", "anchor": "Cchi rricchìzzi hanù smuntàtu"},
+  "vii-sambiasii": {"comparisons": ["strata", "vinella", "vindigna"], "credit": "Sambiase.com · Antonio Agatone, prima poesia", "anchor": "I vii e lli casi ancora i Sambiasii"},
+  "juachi": {"comparisons": ["strumbulu", "vinella", "ammucciari"], "credit": "Sambiase.com · Antonio Agatone, seconda poesia", "anchor": "I JUACHI \"i\" 'NA VOTA"},
+  "misteru": {"comparisons": ["suli", "cori", "sambiasi"], "credit": "Sambiase.com · Antonio Agatone, sotto il titolo «Misteru»", "anchor": "supra 'sta trempa 'i Sambiasi"},
+  "vita-passata": {"comparisons": ["muartu", "guagliuni", "dinari"], "credit": "‘A vita è ‘na passata · Sambiase.com, poesia di apertura", "anchor": "Madonna quantu fhacci a chilli mura"},
+  "ritrattu": {"comparisons": ["tiampu", "ricuardi", "cori"], "credit": "‘A vita è ‘na passata · Sambiase.com, poesia della foto di classe", "anchor": "U tiampu passa e puru a vanità"},
+  "ligea": {"comparisons": ["praja", "negghji", "stilli"], "credit": "Sambiase.com · Francesco La Scala, dopo i versi natalizi", "anchor": "A NINNA A LIGEA"},
+  "africano": {"comparisons": ["sindicu", "cumuni", "fhesta"], "credit": "’A Sbumba · 13 giugno 1950 · Trascrizione di Gaia Materazzo, pp. 74–76", "caution": "La firma è uno pseudonimo."},
   "sposo-nicastro": {
     excerpt: "dammi tu ‘nu maritìallu",
     caution: "Titolo redazionale. Il giornale non è una firma d’autore.",
@@ -39,7 +47,7 @@ const details: Record<
   "ninna-bambiniallu": {
     excerpt: "U cialu cerni stilli\nParu paru.\nCadinu d'intra i vagghji\nCumu a nivi!",
     anchor: "Ninna allu Bambiniallu",
-    comparisons: ["stilli", "vinella", "fhurnesta", "mbambiniallu"],
+    comparisons: ["vinella", "fhurnesta", "mbambiniallu"],
   },
   "mamma-muraca": {
     excerpt:
@@ -111,117 +119,17 @@ const fromDictionary = readings.flatMap<Poem>((r) => {
       url: galli
         ? "https://dialettoconflentese.blogspot.com/2010/03/dario-galli-dialetto-nicastrese.html"
         : at(sourceUrl(r), extra?.anchor),
-      credit: r.page
+      credit: extra?.credit ?? (r.page
         ? [source.author, source.title, r.locator].join(" · ")
         : [
             source.publication,
             ...(r.source === "riti" ? [r.locator] : []),
-          ].join(" · "),
+          ].join(" · ")),
     },
   ];
 });
 
-const agatone =
-  "https://www.sambiase.com/index.php?Itemid=24&catid=57%3Al-angolo-della-poesia&id=98%3Aantonio-agatone&option=com_content&view=article";
-const ippolito =
-  "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=99%3Adippolito-aurelio&option=com_content&view=article";
-const additional: Poem[] = [
-  {
-    id: "tre-paesi",
-    title: "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta",
-    author: "Cesare Teodoro Mercuri",
-    area: "sambiase",
-    excerpt: "Tri ppaisi hanù jungiùtu,\nma ccu’ ccòlla assài ‘mbalùsa…",
-    note: "Quale colla tiene insieme tre paesi? Mercuri, in arte mecete, torna sulla nascita di Lamezia e misura la distanza che ancora separa Nicastro, Sambiase e Sant’Eufemia.",
-    credit: "Intervista di Marco Foti · Corriere di Lamezia, 29 agosto 2025",
-    url: at(
-      "https://www.corrieredilamezia.it/ilpunto/2025_08_29/il-punto-di-marco-foti-la-poesia-incontra-il-territorio-il-dialettofono-e-lingegnere-lamezia-termi-bbona-pinzata-mala-ndirizzata_55196/",
-      "Cchi rricchìzzi hanù smuntàtu",
-    ),
-    words: ["nicastru", "sambiasi", "santafhemia"],
-  },
-  {
-    id: "vii-sambiasii",
-    title: "I vii e lli casi ancora i Sambiasii",
-    author: "Antonio Agatone",
-    area: "sambiase",
-    excerpt: "quandu passu 'i 'na via",
-    note: "Dal Bracciu alla Craparizza, la passeggiata si ferma davanti alle porte. Una tina lavata in strada e il grano steso ad asciugare bastano a riconoscere un paese che cambia.",
-    credit: "Sambiase.com · Antonio Agatone, prima poesia",
-    url: at(agatone, "I vii e lli casi ancora i Sambiasii"),
-    words: ["strata", "vinella", "vindigna"],
-  },
-  {
-    id: "juachi",
-    title: 'I juachi "i" \'na vota',
-    author: "Antonio Agatone",
-    area: "sambiase",
-    excerpt: "jucavamu assai all'ammucciatella;",
-    note: "Agatone fa l’inventario dei giochi di strada. Tra trottole e nascondino spunta una camicia persa giocando e, sulla soglia di casa, la madre infuriata.",
-    credit: "Sambiase.com · Antonio Agatone, seconda poesia",
-    url: at(agatone, 'I JUACHI "i" \'NA VOTA'),
-    words: ["strumbulu", "vinella", "ammucciari"],
-  },
-  {
-    id: "misteru",
-    title: "Misteru",
-    author: "Antonio Agatone",
-    area: "sambiase",
-    excerpt: "guardu du' mari 'a 'ncurvatùra,",
-    note: "Dall’altura di Sambiase lo sguardo segue la curva del mare. Quando scende il buio, sono le rane e la musica che sale dal paese a disegnare il paesaggio.",
-    credit: "Sambiase.com · Antonio Agatone, sotto il titolo «Misteru»",
-    url: at(agatone, "supra 'sta trempa 'i Sambiasi"),
-    words: ["suli", "cori", "sambiasi"],
-  },
-  {
-    id: "passata",
-    title: "‘A vita è ‘na passata",
-    author: "Aurelio d’Ippolito",
-    area: "sambiase",
-    excerpt: "Madonna quantu fhacci a chilli mura!",
-    note: "Al cimitero i volti sulle lapidi si mettono a parlare. Le conversazioni immaginate fra vecchi amici fanno riaffiorare le rivalità e le vanità di quando erano vivi.",
-    credit: "‘A vita è ‘na passata · Sambiase.com, poesia di apertura",
-    url: at(ippolito, "Madonna quantu fhacci a chilli mura"),
-    words: ["muartu", "guagliuni", "dinari"],
-  },
-  {
-    id: "ritrattu",
-    title: "U tiampu passa e puru a vanità",
-    author: "Aurelio d’Ippolito",
-    area: "sambiase",
-    excerpt: "N'amicu m'ha mandatu nu ritrattu,",
-    note: "Una fotografia di quinta elementare restituisce i bambini disposti a gradinata e il maestro accanto alla bandiera. Da un volto all’altro il poeta ricostruisce le strade prese dai compagni.",
-    credit: "‘A vita è ‘na passata · Sambiase.com, poesia della foto di classe",
-    url: at(ippolito, "U tiampu passa e puru a vanità"),
-    words: ["tiampu", "ricuardi", "cori"],
-  },
-  {
-    id: "ligea",
-    title: "A ninna a Ligea",
-    author: "Francesco Gaspare La Scala",
-    area: "lametino",
-    excerpt: "Amara fhu lla morti E duci u cantu.",
-    note: "Sulla spiaggia i cavallucci marini depongono Ligea. Il canto della sirena passa a chi è rimasto sulla riva, dove un giorno saranno gli uomini a cantarle la ninna nanna.",
-    credit: "Sambiase.com · Francesco La Scala, dopo i versi natalizi",
-    url: at(sources.lascala.url, "A NINNA A LIGEA"),
-    words: ["praja", "negghji", "stilli"],
-  },
-  {
-    id: "africano",
-    title: "‘A prighiera d’u Sindicu a Sant’Antoni",
-    author: "L’Africano",
-    area: "nicastro",
-    excerpt: "S. Antoni biallu biallu",
-    note: "Il sindaco chiede al santo di tornare in Comune dopo le elezioni. Il poeta alterna latino e dialetto per dare alla campagna elettorale il ritmo di una preghiera.",
-    credit:
-      "’A Sbumba · 13 giugno 1950 · Trascrizione di Gaia Materazzo, pp. 74–76",
-    caution: "La firma è uno pseudonimo.",
-    url: sourceUrl({ source: "festa", page: 74, locator: "pp. 74–76" }),
-    words: ["sindicu", "cumuni", "fhesta"],
-  },
-];
-
-export const poems = [...additional, ...fromDictionary];
+export const poems = fromDictionary;
 export const signatures = [
   ...new Set(poems.map((p) => p.author).filter((a): a is string => !!a)),
 ].sort((a, b) => a.localeCompare(b, "it"));
