@@ -60,11 +60,23 @@ export default function CronacaMappa({ items, selezione, scegli }: {
     luogo: items.find(e => e.luogo.id === id)!.luogo, n,
   }));
   const attivo = Object.values(luoghi).find(l => l.id === selezione);
+  const selezionate = voci.filter(v => !attivo || v.luogo.id === attivo.id);
+  const localizzate = selezionate.filter(v => v.luogo.livello !== "Comune");
+  const totale = selezionate.reduce((somma, v) => somma + v.n, 0);
+  const inMappa = localizzate.reduce((somma, v) => somma + v.n, 0);
   const finestra = attivo ?? luoghi.comune;
   return (
     <section className="cr-panel" aria-label="Mappa degli episodi">
       <h2>{attivo ? attivo.nome : "Luoghi degli episodi"}</h2>
-      <p>Linee per le strade, riquadri per le zone. Posizioni indicative.</p>
+      <p aria-live="polite">
+        {totale === 0 ? "Nessun episodio per questa selezione." : (
+          <>
+            <strong>In mappa {inMappa} su {totale}.</strong>{" "}
+            {inMappa ? "Linee per le strade, riquadri per le zone. Posizioni indicative."
+              : "Per questi episodi è disponibile solo il comune."}
+          </>
+        )}
+      </p>
       <div className="cr-geo">
         <MapContainer
           key={finestra.id}
@@ -76,7 +88,7 @@ export default function CronacaMappa({ items, selezione, scegli }: {
           maxBounds={context.bounds as LatLngTuple[]}
         >
           <Fondo />
-          {voci.filter(v => v.luogo.livello !== "Comune" && (!attivo || v.luogo === attivo))
+          {localizzate
             .sort((a,b) => (b.luogo.bounds[1][0] - b.luogo.bounds[0][0]) - (a.luogo.bounds[1][0] - a.luogo.bounds[0][0]))
             .map(({ luogo, n }) => {
               const linee = strade.find(s => s.place === luogo.nome)?.lines;
