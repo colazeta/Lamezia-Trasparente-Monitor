@@ -87,6 +87,7 @@ data/.albo-publication-transaction/
 /artifacts/lamezia-trasparente/public/data/atlante-civico.rimandi.json
 /artifacts/lamezia-trasparente/public/data/atlante-civico.jsonld
 /artifacts/lamezia-trasparente/public/data/albo-registro.jsonld
+/artifacts/lamezia-trasparente/public/data/incroci-archivi.json
 
 # Archivio sedute. Work only on a separate, encrypted local volume.
 __pycache__/
