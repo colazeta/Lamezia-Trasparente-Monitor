@@ -1,3 +1,5 @@
+import { SectionCover } from "@/components/layout/SectionCover";
+import { useLocation } from "wouter";
 import { ArrowUp, ChevronDown, List } from "lucide-react";
 import {
   useEffect,
@@ -35,6 +37,7 @@ export function CivicReader({
   intro: ReactNode;
   children: ReactElement<ChapterProps>[];
 }) {
+  const [location] = useLocation();
   const page = useRef<HTMLDivElement>(null);
   const index = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -104,12 +107,9 @@ export function CivicReader({
 
   return (
     <div className="civic-wrap civic-reader" ref={page}>
-      <header>
-        <h1 className="civic-title" id="v0-section-title" tabIndex={-1}>
-          {title}
-        </h1>
-        <p className="civic-intro-text">{intro}</p>
-      </header>
+      <SectionCover title={title} section={location.replace(/\/$/, "") === "/metodologia" ? "dati" : "progetto"} titleId="v0-section-title">
+        <p>{intro}</p>
+      </SectionCover>
       <div className="reader-layout">
         <nav
           ref={index}

@@ -300,8 +300,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/legalita"
                 component={Legalita}
-                title="Legalità e beni confiscati"
-                description="Percorsi informativi su legalità, riuso civico e fonti pubbliche, con linguaggio prudente e non accusatorio."
+                title="Guida alle verifiche"
+                description="Controlli comunali a Lamezia Terme. Esplora i passaggi documentati, le fonti pubbliche e le verifiche ancora aperte."
               />
               <PublicRouteWithMeta
                 path="/delibere"

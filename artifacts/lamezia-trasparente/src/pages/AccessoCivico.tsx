@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -1005,9 +1006,8 @@ export function AccessoCivico() {
         path="/accesso-civico"
       />
       <div className="civic-wrap foia-page">
-        <header data-tour="accesso-civico-intro">
-          <h1 className="civic-title">Accesso civico</h1>
-          <p className="civic-intro-text">
+        <SectionCover section="partecipa" title="Accesso civico" data-tour="accesso-civico-intro">
+          <p>
             Prepara una bozza per chiedere dati o documenti al Comune di Lamezia
             Terme.
           </p>
@@ -1017,7 +1017,7 @@ export function AccessoCivico() {
               Solo su questa pagina. Nessun invio automatico di email o PEC.
             </span>
           </p>
-        </header>
+        </SectionCover>
         <nav aria-label="Accesso civico" className="foia-nav">
           {views.map(({ id, label }) => (
             <a

@@ -229,6 +229,28 @@ describe("Cronaca di Lamezia", () => {
     );
   });
 
+  it("filtra per luogo senza attribuire una posizione ai fatti noti solo a livello comunale", () => {
+    const { container } = render(<Cronaca />);
+    fireEvent.click(screen.getByRole("button", { name: "Filtri" }));
+    const luogo = archivio!.find((item) => item.luogo.livello === "Comune")!.luogo;
+    fireEvent.change(screen.getByLabelText("Luogo indicato"), { target: { value: luogo.id } });
+    expect(screen.getAllByRole("article")).toHaveLength(
+      Math.min(15, filtra(archivio!, { ...vuoti, luogo: luogo.id }).length),
+    );
+    expect(container.querySelector(".cr-show-place")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Vai agli episodi" }));
+    expect(document.activeElement).toBe(container.querySelector("#cr-list"));
+    fireEvent.click(screen.getByRole("button", { name: "Rimuovi filtro Solo comune indicato" }));
+    expect(screen.getByLabelText("Luogo indicato")).toHaveValue("");
+  });
+
+  it("riapre la vista condivisa con i filtri della ricerca", () => {
+    window.history.replaceState(null, "", "/cronaca/?periodo=2025#statistiche");
+    render(<Cronaca />);
+    expect(screen.getByRole("button", { name: "Statistiche" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText("Periodo del fatto")).toHaveValue("2025");
+  });
+
   it("non presenta violazioni di accessibilità rilevabili in jsdom", async () => {
     const { container } = render(<Cronaca />);
     const result = await axe.run(container, {

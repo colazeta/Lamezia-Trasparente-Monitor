@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ExternalLink, FileText } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
+import { useHistoryState } from "wouter/use-browser-location";
 
 import {
   PublicationIcon,
@@ -63,6 +64,7 @@ function useSessions(record: AlboRecord) {
 
 /** Una pubblicazione dell’Albo, con ciò che la collega al resto del sito. */
 export function AlboPublication({ record }: { record: AlboRecord }) {
+  const search = useHistoryState<{ alboSearch?: string } | null>()?.alboSearch;
   const id = publicationId(record.number);
   const edition = ALBO_PUBLIC_RUN_ITEMS.find((item) => item.id === id);
   const subject =
@@ -91,7 +93,17 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
     : kindName(record);
   const facts: [string, ReactNode][] = [
     ["Atto", act !== title && act],
-    ["Pubblicato il", longDate(record.start)],
+    [
+      "Pubblicato il",
+      <Link
+        href={`/albo/?giorno=${record.start}`}
+        aria-label={`Pubblicazioni del ${longDate(record.start)}`}
+        className="inline-flex min-h-11 items-center gap-2"
+      >
+        <time dateTime={record.start}>{longDate(record.start)}</time>
+        <ArrowRight aria-hidden="true" />
+      </Link>,
+    ],
     ["Numero all’Albo", record.number],
     ["Ufficio", officeName(record)],
     [
@@ -110,7 +122,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
         path={publicationHref(record)}
         noIndex
       />
-      <Link className="acts-back" href="/albo/">
+      <Link className="acts-back" href={search ? "/albo/?" + search : "/albo/"}>
         <ArrowLeft aria-hidden="true" /> Albo Pretorio
       </Link>
       <header className="acts-head">
@@ -187,7 +199,12 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
           <h2 id="albo-argomento">Altri atti: {topic.nome.toLowerCase()}</h2>
           <ul>
             {related.map((other) => (
-              <PublicationRow key={other.number} record={other} sameTopic />
+              <PublicationRow
+                key={other.number}
+                record={other}
+                sameTopic
+                returnSearch={search}
+              />
             ))}
           </ul>
           <Link

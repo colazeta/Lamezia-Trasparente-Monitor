@@ -39,16 +39,21 @@ const dayName = new Intl.DateTimeFormat("it-IT", {
 export function PublicationRow({
   record,
   sameTopic = false,
+  returnSearch,
   title = publicationTitle(record),
 }: {
   record: AlboRecord;
   sameTopic?: boolean;
+  returnSearch?: string;
   /** Una sintesi controllata, quando c’è. */
   title?: string;
 }) {
   return (
     <li className="acts-row">
-      <Link href={publicationHref(record)}>
+      <Link
+        href={publicationHref(record)}
+        state={returnSearch ? { alboSearch: returnSearch } : undefined}
+      >
         <PublicationIcon record={record} />
         <span>
           <strong>
