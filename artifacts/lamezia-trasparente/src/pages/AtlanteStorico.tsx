@@ -64,7 +64,7 @@ export function AtlanteStorico() {
       {phase && <p className="mb-3"><Link className="underline" href={traceHref(phase.id)}>{phase.name} · {phase.years} ↗</Link> {phase.note}</p>}
       {featured && <p className="mb-4">{featured.text} <Link className="underline" href={traceHref(featured.id)}>Fonti</Link></p>}
       {phase?.id === "borbone" && <button className="mb-4 underline" onClick={() => setIndex(phases.findIndex(p => p.id === "francesi")+1)}>Vedi le interruzioni del 1799 e del 1806–1815</button>}
-      <p role="status" className="mb-3 text-sm">{rows.length} luoghi · Le epoche indicano testimonianze, non confini politici o durata degli abitati.</p>
+      <p role="status" className="mb-3 text-sm">{rows.length} {rows.length === 1 ? "luogo" : "luoghi"} · Le epoche indicano testimonianze, non confini politici o durata degli abitati.</p>
       {rows.length ? <MapContainer key={index + "-" + only} style={{height:"clamp(280px, 42vh, 480px)",zIndex:0}}
         bounds={rows.map(r => r.place.at)} boundsOptions={{padding:[32,32],maxZoom:14}} scrollWheelZoom={false}>
         <BaseMap />

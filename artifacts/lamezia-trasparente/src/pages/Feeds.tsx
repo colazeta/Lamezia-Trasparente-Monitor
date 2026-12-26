@@ -1,5 +1,6 @@
 import { SectionCover } from "@/components/layout/SectionCover";
-import { useMemo, useState } from "react";
+import { absoluteApiUrl, apiFetch } from "@/lib/apiBaseUrl";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { useListThemes } from "@workspace/api-client-react";
 import {
@@ -18,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
 
 type StaticFeed = {
+  section: string;
   path: string;
   title: string;
   description: string;
@@ -26,6 +28,7 @@ type StaticFeed = {
 
 const STATIC_FEEDS: StaticFeed[] = [
   {
+    section: "/albo",
     path: "/feeds/albo.xml",
     title: "Albo Pretorio",
     description:
@@ -33,6 +36,7 @@ const STATIC_FEEDS: StaticFeed[] = [
     icon: ShieldAlert,
   },
   {
+    section: "/delibere",
     path: "/feeds/delibere.xml",
     title: "Delibere",
     description:
@@ -40,6 +44,7 @@ const STATIC_FEEDS: StaticFeed[] = [
     icon: Gavel,
   },
   {
+    section: "/contratti",
     path: "/feeds/contratti.xml",
     title: "Appalti e contratti",
     description:
@@ -51,8 +56,7 @@ const STATIC_FEEDS: StaticFeed[] = [
 /** URL assoluto di un feed sulla stessa origine del sito. */
 function absoluteFeedUrl(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  if (typeof window === "undefined") return `/api${clean}`;
-  return `${window.location.origin}/api${clean}`;
+  return absoluteApiUrl(`/api${clean}`);
 }
 
 function CopyableUrl({ path }: { path: string }) {
@@ -93,16 +97,33 @@ function CopyableUrl({ path }: { path: string }) {
 }
 
 function FeedRow({
+  section,
   title,
   description,
   path,
   icon: Icon,
-}: {
-  title: string;
-  description: string;
-  path: string;
-  icon: typeof Rss;
-}) {
+}: StaticFeed) {
+  const [available, setAvailable] = useState<boolean | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      controller.abort();
+      setAvailable(false);
+    }, 8000);
+    apiFetch(`/api${path}`, { method: "HEAD", signal: controller.signal })
+      .then((response) => {
+        if (!controller.signal.aborted) {
+          const type = response.headers.get("content-type")?.split(";")[0].trim();
+          setAvailable(response.ok && /^(?:application\/(?:rss\+xml|atom\+xml|xml)|text\/xml)$/i.test(type ?? ""));
+        }
+      })
+      .catch(() => { if (!controller.signal.aborted) setAvailable(false); })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [path]);
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5 shadow-sm">
       <div className="flex items-start gap-3">
@@ -116,20 +137,33 @@ function FeedRow({
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         </div>
       </div>
-      <CopyableUrl path={path} />
-      <div className="flex">
-        <FeedSubscribeButton feedPath={path} title={title} />
-      </div>
+      {available === null ? (
+        <Skeleton className="h-20" />
+      ) : available ? (
+        <>
+          <CopyableUrl path={path} />
+          <div className="flex">
+            <FeedSubscribeButton feedPath={path} title={title} />
+          </div>
+        </>
+      ) : (
+        <p role="status" className="text-sm text-muted-foreground">
+          Feed non disponibile.{" "}
+          <Link className="underline" href={section}>Apri la sezione</Link>
+        </p>
+      )}
     </div>
   );
 }
 
 export function Feeds() {
-  const { data: themes, isLoading } = useListThemes();
+  const { data: themes, isLoading, isError } = useListThemes();
 
   const sortedThemes = useMemo(
     () =>
-      [...(themes ?? [])].sort((a, b) => a.title.localeCompare(b.title, "it")),
+      (Array.isArray(themes) ? themes : [])
+        .filter((theme) => typeof theme?.title === "string" && theme.id != null)
+        .sort((a, b) => a.title.localeCompare(b.title, "it")),
     [themes],
   );
 
@@ -151,6 +185,7 @@ export function Feeds() {
           {STATIC_FEEDS.map((f) => (
             <FeedRow
               key={f.path}
+              section={f.section}
               title={f.title}
               description={f.description}
               path={f.path}
@@ -219,7 +254,9 @@ export function Feeds() {
           </div>
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-muted/20 p-6 text-sm text-muted-foreground">
-            Al momento non ci sono temi di monitoraggio attivi.
+            {isError || !Array.isArray(themes) || themes.length > 0
+              ? "Il servizio dei feed tematici non è disponibile."
+              : "Al momento non ci sono temi di monitoraggio attivi."}
           </p>
         )}
       </section>
