@@ -588,6 +588,7 @@ export const spoglio: Entry[] = [
   },
   {
     id: "ficu",
+    compare: "ficara",
     lemma: "ficu",
     category: "nome",
     italian: "fico",
@@ -2115,6 +2116,7 @@ export const spoglio: Entry[] = [
     forms: [
       { spelling: "uavu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 43", page: 1, kind: "Testo", readingId: "gallo-uovo" },
       { spelling: "uavu", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 33 contando dall’alto", page: 4, kind: "Testo", readingId: "uovo-oggi" },
+      { spelling: "ova", area: "lametino", source: "uova", locator: "Titolo e spiegazione iniziale", kind: "Testo", readingId: "passo-uova", detail: "Plurale" },
     ],
   },
   {
@@ -3653,8 +3655,9 @@ export const spoglio: Entry[] = [
     lemma: "zzu",
     category: "nome",
     italian: "zio",
-    definition: "Appellativo familiare usato prima del nome maschile.",
+    definition: "Appellativo familiare davanti a un nome maschile. A Sant’Eufemia è attestato nel nome con cui era conosciuto il portabagagli della stazione. Non implica parentela.",
     forms: [
+      { spelling: "zzu", area: "eufemia", source: "portabagagli", locator: "Sant’Eufemia Lamezia, stazione · presentazione del ricordo, primo capoverso", kind: "Testo", readingId: "valigie" },
       { spelling: "zzu", area: "lametino", source: "vindigna", locator: "Riga 10", kind: "Testo", readingId: "vendemmia" },
     ],
   },
@@ -6009,6 +6012,191 @@ export const spoglio: Entry[] = [
     definition: "Il ritorno di un disturbo dopo un periodo di miglioramento.",
     forms: [
       { spelling: "ricadìa", area: "sambiase", source: "scene", locator: "Salute, p. 6, voce 14 dall’alto", page: 6, kind: "Testo", readingId: "ricaduta" },
+    ],
+  },
+  {
+    id: "palarchio",
+    lemma: "palarchio",
+    category: "nome",
+    italian: "vasca di raccolta del mosto",
+    definition: "Sta sotto il piano di pigiatura. Da qui si riporta il succo in alto per farlo fermentare con le bucce.",
+    forms: [
+      { spelling: "palarchio", area: "sambiase", source: "vendemmiaBorrello", locator: "La vasca sotto il piano di pigiatura", kind: "Testo", readingId: "piazza-vendemmia" },
+    ],
+  },
+  {
+    id: "palmintari",
+    lemma: "palmintari",
+    category: "nome plurale",
+    italian: "addetti al palmento",
+    definition: "Scaricano l’uva e la pigiano a piedi nudi. Borrello usa due grafie nello stesso passaggio.",
+    forms: [
+      { spelling: "palmintari", area: "sambiase", source: "vendemmiaBorrello", locator: "La pigiatura a piedi nudi", kind: "Testo", readingId: "piazza-vendemmia" },
+      { spelling: "palmentari", area: "sambiase", source: "vendemmiaBorrello", locator: "Lo scarico davanti al finestrino", kind: "Testo", readingId: "piazza-vendemmia", detail: "Altra grafia" },
+    ],
+  },
+  {
+    id: "scieno",
+    lemma: "scieno",
+    category: "nome",
+    italian: "lentisco",
+    definition: "Con i rami di questa pianta si facevano le scope per lavare i palmenti prima della vendemmia.",
+    forms: [
+      { spelling: "scieno", area: "sambiase", source: "vendemmiaBorrello", locator: "I preparativi lungo le vie del paese", kind: "Testo", readingId: "piazza-vendemmia" },
+    ],
+  },
+  {
+    id: "jestima",
+    lemma: "jestima",
+    category: "nome",
+    italian: "maledizione",
+    definition: "Nella leggenda di Zangarona grava su chi tiene l’anello sottratto a una delle fate.",
+    forms: [
+      { spelling: "jestima", area: "lametino", source: "grutte", locator: "Zangarona, spiegazione nel finale", kind: "Glossa" },
+    ],
+  },
+  {
+    id: "cucchiarelle",
+    lemma: "cucchiarelle",
+    category: "nome plurale · uso devozionale",
+    italian: "lamine a forma di cucchiaio",
+    definition: "A Nicastro è il nome popolare delle lamine a forma di cucchiaio che i fedeli toccano a Pasqua alla Veterana.",
+    forms: [
+      { spelling: "cucchiarelle", area: "nicastro", source: "veterana", locator: "La pala della Veterana e il gesto alla porta", kind: "Glossa" },
+    ],
+  },
+  {
+    id: "parica",
+    lemma: "Pàrica",
+    category: "locuzione",
+    italian: "sembra che",
+    definition: "Introduce il paragone fra un passo incerto e quello di chi teme di rompere le uova.",
+    forms: [
+      { spelling: "Pàrica", area: "lametino", source: "uova", locator: "Titolo e spiegazione iniziale", kind: "Testo", readingId: "passo-uova" },
+    ],
+  },
+  {
+    id: "ciampa",
+    lemma: "ciàmpa",
+    category: "verbo",
+    italian: "calpesta",
+    definition: "Mette il piede su qualcosa. Qui il gesto immaginato rende comica l’andatura.",
+    forms: [
+      { spelling: "ciàmpa", area: "lametino", source: "uova", locator: "Titolo e spiegazione iniziale", kind: "Testo", readingId: "passo-uova" },
+    ],
+  },
+  {
+    id: "cardella",
+    lemma: "cardella",
+    category: "nome",
+    italian: "cardo commestibile",
+    definition: "Erba raccolta per la minestra. Nel paragone serve a dire che si stima ben poco qualcuno.",
+    forms: [
+      { spelling: "cardella", area: "lametino", source: "cicca", locator: "Il detto dopo la raccolta delle erbe", kind: "Testo", readingId: "valore-cardella" },
+      { spelling: "cardelli", area: "lametino", source: "cicca", locator: "Elenco delle erbe raccolte lungo la strada", kind: "Testo", detail: "Plurale" },
+    ],
+  },
+  {
+    id: "bbali",
+    lemma: "bbàli",
+    category: "verbo",
+    italian: "valere",
+    definition: "Nel rimprovero si misura il valore di una persona con quello di un’erba di campo.",
+    forms: [
+      { spelling: "bbàli", area: "lametino", source: "cicca", locator: "Il detto dopo la raccolta delle erbe", kind: "Testo", readingId: "valore-cardella" },
+      { spelling: "bbàlinu", area: "lametino", source: "cicca", locator: "Seconda espressione culinaria, prima della chiusa", kind: "Testo", readingId: "carne-due-cotture", detail: "Plurale" },
+    ],
+  },
+  {
+    id: "bbattari",
+    lemma: "bbàttari",
+    category: "verbo",
+    italian: "battere la carne",
+    definition: "Assottigliare la fettina destinata alla cotoletta.",
+    forms: [
+      { spelling: "bbàttari", area: "lametino", source: "cicca", locator: "Seconda espressione culinaria, prima della chiusa", kind: "Testo", readingId: "carne-due-cotture" },
+    ],
+  },
+  {
+    id: "bbullari",
+    lemma: "bbùllari",
+    category: "verbo",
+    italian: "bollire",
+    definition: "Cuocere in acqua la carne destinata al bollito.",
+    forms: [
+      { spelling: "bbùllari", area: "lametino", source: "cicca", locator: "Seconda espressione culinaria, prima della chiusa", kind: "Testo", readingId: "carne-due-cotture" },
+    ],
+  },
+  {
+    id: "ficara",
+    lemma: "ficàra",
+    category: "nome",
+    italian: "albero di fico",
+    definition: "La pianta attorno a cui il proverbio invita a fare un giro al canto della cicala.",
+    forms: [
+      { spelling: "ficàra", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 8 contando dall’alto", page: 4, kind: "Testo", readingId: "cicala-fico" },
+    ],
+    compare: "ficu",
+  },
+  {
+    id: "giugnu",
+    lemma: "giugnu",
+    category: "nome",
+    italian: "giugno",
+    definition: "Il mese della mietitura, ricordato anche per il timore della pioggia sul grano.",
+    forms: [
+      { spelling: "giugnu", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 15 contando dall’alto", page: 4, kind: "Testo", readingId: "falce-giugno" },
+      { spelling: "giugnu", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 5 contando dall’alto", page: 4, kind: "Testo", readingId: "giugno-pane" },
+    ],
+  },
+  {
+    id: "fauci",
+    lemma: "fauci",
+    category: "nome",
+    italian: "falce",
+    definition: "L’attrezzo che il mietitore stringe per tagliare le spighe.",
+    forms: [
+      { spelling: "fauci", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 15 contando dall’alto", page: 4, kind: "Testo", readingId: "falce-giugno" },
+    ],
+  },
+  {
+    id: "trona",
+    lemma: "trona",
+    category: "nome plurale",
+    italian: "tuoni",
+    definition: "I rumori del temporale che nel detto annunciano il ritorno della primavera.",
+    forms: [
+      { spelling: "trona", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 22 contando dall’alto", page: 4, kind: "Testo", readingId: "tuoni-marzo" },
+    ],
+  },
+  {
+    id: "marzu",
+    lemma: "marzu",
+    category: "nome",
+    italian: "marzo",
+    definition: "Il mese dei temporali che annunciano il ritorno delle serpi.",
+    forms: [
+      { spelling: "marzu", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 22 contando dall’alto", page: 4, kind: "Testo", readingId: "tuoni-marzo" },
+    ],
+  },
+  {
+    id: "risbiglianu",
+    lemma: "risbiglianu",
+    category: "verbo",
+    italian: "svegliano",
+    definition: "Fanno uscire dal sonno. Nel detto sono i tuoni a farlo.",
+    forms: [
+      { spelling: "risbiglianu", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 22 contando dall’alto", page: 4, kind: "Testo", readingId: "tuoni-marzo" },
+    ],
+  },
+  {
+    id: "serpi",
+    lemma: "serpi",
+    category: "nome plurale",
+    italian: "serpenti",
+    definition: "Gli animali che la tradizione immagina destati dal primo temporale di marzo.",
+    forms: [
+      { spelling: "serpi", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 22 contando dall’alto", page: 4, kind: "Testo", readingId: "tuoni-marzo" },
     ],
   },
 ];

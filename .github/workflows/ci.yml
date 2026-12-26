@@ -56,6 +56,9 @@ jobs:
       - name: Install semantic validators
         run: python -m pip install --disable-pip-version-check --requirement scripts/semantic/requirements.txt
 
+      - name: Check the news register and sampling rules offline
+        run: python -m unittest discover -s scripts/cronaca
+
       - name: Validate RDF, JSON-LD, SKOS and SHACL contract
         run: python scripts/semantic/validate.py
 

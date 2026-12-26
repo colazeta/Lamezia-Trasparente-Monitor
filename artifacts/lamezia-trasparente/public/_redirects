@@ -38,6 +38,8 @@
 /accesso-civico/*    /index.html    200
 /presidi    /presidi/    301
 /presidi/*    /index.html    200
+/piao    /piao/    301
+/piao/*    /index.html    200
 /monitoraggio    /monitoraggio/    301
 /monitoraggio/*    /index.html    200
 /promessometro    /promessometro/    301
@@ -58,6 +60,8 @@
 /amministratori/*    /index.html    200
 /macchina-comunale    /macchina-comunale/    301
 /macchina-comunale/*    /index.html    200
+/programmazione    /programmazione/    301
+/programmazione/*    /index.html    200
 /pnrr    /pnrr/    301
 /pnrr/*    /index.html    200
 /opendata    /opendata/    301
@@ -85,6 +89,8 @@
 /vivere-lamezia/*    /index.html    200
 /avvisi    /avvisi/    301
 /avvisi/*    /index.html    200
+/terzo-settore    /terzo-settore/    301
+/terzo-settore/*    /index.html    200
 /natale    /natale/    301
 /natale/*    /index.html    200
 /stagioni    /stagioni/    301

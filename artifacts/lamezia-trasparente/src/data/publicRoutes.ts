@@ -196,12 +196,16 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Controlli comunali, obblighi, scelte e relative evidenze.",
   },
   {
+    path: "/piao",
+    rationale: "Presìdi del PIAO comunale con indicatori, scadenze e fonti.",
+  },
+  {
     path: "/monitoraggio",
     rationale: "Indice pubblico del monitoraggio civico.",
   },
   {
     path: "/promessometro",
-    rationale: "Proposte del programma elettorale del sindaco e riscontri da cercare.",
+    rationale: "Proposte del programma elettorale del sindaco e documenti che le riprendono.",
   },
   {
     path: "/proposte-civiche",
@@ -243,6 +247,11 @@ export const PUBLIC_INDEXABLE_ROUTES = [
       "Pagina pubblica su capacità amministrativa, organico e stato delle fonti.",
   },
   {
+    path: "/programmazione",
+    rationale:
+      "Programma triennale 2026-2028 e affidamenti del 2026 senza una voce nel programma. Previsioni e valori dei lotti, non spesa pagata.",
+  },
+  {
     path: "/pnrr",
     rationale: "Pagina pubblica di monitoraggio PNRR.",
   },
@@ -282,6 +291,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   {
     path: "/avvisi",
     rationale: "Avvisi di servizio del Comune con date, moduli e fonti. Selezione parziale, visibile finché vale.",
+  },
+  {
+    path: "/terzo-settore",
+    rationale: "Enti del Terzo settore con sede a Lamezia dal registro nazionale e importi del 5 per mille. Esclusi gli enti non iscritti.",
   },
   {
     path: "/natale",

@@ -3276,6 +3276,35 @@
         "staticPaths": []
       },
       {
+        "id": "/programmazione",
+        "label": "Che cosa prevede il Comune",
+        "domain": "procurement",
+        "concepts": [
+          "public_work",
+          "procurement",
+          "contract",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Appalti",
+        "routes": [
+          "/programmazione"
+        ],
+        "tables": [],
+        "evidence": [
+          "data/curated/programmazione/programmazione-2026-2028.json",
+          "data/curated/programmazione/affidamenti-2026.json",
+          "artifacts/lamezia-trasparente/src/lib/programmazione.ts",
+          "artifacts/lamezia-trasparente/src/pages/Programmazione.tsx",
+          "docs/data-sources/programmazione-triennale.md"
+        ],
+        "note": "Previsioni 2026-2028 e affidamenti del 2026 senza una voce nel programma. L’assenza dal programma non prova un’irregolarità; gli importi non sono spesa pagata.",
+        "staticPaths": []
+      },
+      {
         "id": "/pnrr",
         "label": "Progetti PNRR",
         "domain": "projects",
@@ -3476,7 +3505,9 @@
         "tables": [],
         "evidence": [
           "data/processed/territorio",
-          "artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx"
+          "artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx",
+          "artifacts/lamezia-trasparente/src/components/atlas/environment",
+          "docs/geo/osservatorio-ambientale.md"
         ],
         "note": "Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica.",
         "staticPaths": []
@@ -3529,6 +3560,33 @@
           "docs/vivere-lamezia.md"
         ],
         "note": "Agenda degli eventi locali per giorno, luogo e categoria. Rinvii alle fonti e data di controllo per appuntamento. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
+        "id": "/terzo-settore",
+        "label": "Terzo settore",
+        "domain": "territory",
+        "concepts": [
+          "organisation",
+          "place",
+          "observation",
+          "source",
+          "source_record",
+          "identifier"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/terzo-settore"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/terzoSettore.json",
+          "artifacts/lamezia-trasparente/src/pages/TerzoSettore.tsx",
+          "docs/terzo-settore.md"
+        ],
+        "note": "Enti iscritti al RUNTS con sede a Lamezia e quote del 5 per mille, uniti per codice fiscale. Copertura parziale.",
         "staticPaths": []
       },
       {
@@ -4029,6 +4087,30 @@
           "scripts/presidi/rileva.py"
         ],
         "note": "La raccolta distingue gli indicatori, le fonti pubbliche e le verifiche di singoli requisiti con riesame redazionale.",
+        "staticPaths": []
+      },
+      {
+        "id": "/piao",
+        "label": "PIAO e presìdi",
+        "domain": "monitoring",
+        "concepts": [
+          "indicator",
+          "evidence",
+          "evaluation"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Verifiche civiche",
+        "routes": [
+          "/piao"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/lib/piao/registro.ts",
+          "artifacts/lamezia-trasparente/src/lib/piao/fonti.ts",
+          "artifacts/lamezia-trasparente/src/pages/Piao.tsx"
+        ],
+        "note": "La lettura editoriale distingue le misure previste dal piano, i riscontri storici e le verifiche di attuazione ancora aperte.",
         "staticPaths": []
       },
       {

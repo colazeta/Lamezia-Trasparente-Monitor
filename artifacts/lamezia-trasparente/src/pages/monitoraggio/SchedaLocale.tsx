@@ -105,6 +105,7 @@ export function testoLocale(
           r.titolo,
           v.domanda,
           v.fatto,
+          v.metodo,
           v.limite,
           v.prossimo,
           linkFonte("/monitoraggio?verifica=cronologie&fascicolo=" + encodeURIComponent(id)),

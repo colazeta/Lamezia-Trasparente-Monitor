@@ -1012,6 +1012,7 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
                 </p>
                 <details className="method">
                   <summary>Serie, confini e licenze</summary>
+                  <p>Riscontro campionario della trascrizione OMI · <a className="hm-link" href="https://zornade.com">Dati elaborati da Zornade</a>. Il riscontro resta escluso da calcoli e download.</p>
                   <p>
                     Serie 2009–{short(last)} da{" "}
                     <a
