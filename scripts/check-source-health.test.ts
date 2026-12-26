@@ -1,4 +1,4 @@
-import { feeds, inspect, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
+import { feeds, inspect, openCupCoverage, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -672,4 +672,18 @@ test("manual reports never sync issues and an all-source outage is visible", asy
   });
   assert.equal(result.unavailable, true);
   assert.equal(result.alerts.length, 7);
+});
+
+test("OpenCUP coverage distinguishes stale copies from successful jobs", () => {
+  const valid = {
+    projects_with_cup: 30,
+    projects_with_opencup_fresh: 0,
+    projects_with_opencup_stale: 30,
+    projects_pending_opencup: 0,
+  };
+  assert.match(openCupCoverage(valid), /0\/30 aggiornate, 30 non aggiornate/);
+  assert.match(openCupCoverage({ ...valid, projects_with_opencup_stale: 29, projects_pending_opencup: 1 }), /29 non aggiornate, 1 in attesa/);
+  assert.match(openCupCoverage({ ...valid, projects_with_opencup_fresh: 1 }), /non verificabile/);
+  assert.match(openCupCoverage({ ...valid, projects_with_cup: "30" }), /non verificabile/);
+  assert.match(openCupCoverage(null), /non verificabile/);
 });

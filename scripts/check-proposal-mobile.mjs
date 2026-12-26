@@ -1740,6 +1740,7 @@ try {
   const chronicle = ".cr-entry .cr-sources summary";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
+  await checkSectionCover("cronaca");
   await checkLayout(".cr-toggle");
   await checkLayout(".cr-query input");
   await tap(".cr-toggle");
