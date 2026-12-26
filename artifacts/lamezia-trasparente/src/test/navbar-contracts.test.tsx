@@ -29,32 +29,19 @@ const bar = () =>
 afterEach(() => window.history.replaceState({}, "", "/"));
 
 describe("public navigation", () => {
-  it("offers the same five destinations on a wide screen and on a phone", () => {
+  it("keeps the desktop destinations and three mobile controls", () => {
     visit("/");
-    const data = screen.getByRole("banner").querySelector(".civic-mobile-data")!;
-    expect(bar().getByRole("button", { name: "Partecipa" })).toBe(
-      screen.getByRole("navigation", { name: "Navigazione principale" }).children[2],
-    );
-    for (const links of [header().getAllByRole("link"), [...bar().getAllByRole("link"), data]]) {
-      expect(
-        links.map((link) => [
-          link.textContent,
-          link.getAttribute("href"),
-        ]),
-      ).toEqual([
-        ["Oggi", "/"],
-        ["Atlante", "/esplora/mappe"],
-        ["Archivio", "/esplora"],
-        ["Osservatorio", "/esplora/osservatorio"],
-        ["Dati", "/opendata"],
-      ]);
-    }
-    expect(within(screen.getByRole("banner")).getByRole("button", { name: "Partecipa" })).toBeVisible();
+    expect(header().getAllByRole("link").map((link) => link.textContent))
+      .toEqual(["Oggi", "Atlante", "Archivio", "Osservatorio", "Dati"]);
+    expect(bar().getAllByRole("link")).toEqual([bar().getByRole("link", { name: "Oggi" })]);
+    expect(bar().getByRole("link", { name: "Oggi" })).toHaveAttribute("href", "/");
+    expect(bar().getAllByRole("button")).toEqual([
+      bar().getByRole("button", { name: "Partecipa" }),
+      bar().getByRole("button", { name: "Esplora" }),
+    ]);
     expect(screen.getByRole("button", { name: "Cerca nel sito" })).toHaveAttribute(
-      "aria-haspopup",
-      "dialog",
+      "aria-haspopup", "dialog",
     );
-    expect(screen.queryByRole("button", { name: "Apri menu" })).toBeNull();
   });
 
   it.each([
@@ -64,16 +51,23 @@ describe("public navigation", () => {
     ["/atlante-mobilita", "Atlante"],
     ["/piao", "Osservatorio"],
     ["/opendata", "Dati"],
-  ])("marks one entry at %s", (path, name) => {
+  ])("marks the current section at %s", (path, name) => {
     visit(path);
     expect(header().getByRole("link", { current: "page" })).toHaveTextContent(name);
-    if (name === "Dati") {
-      expect(screen.getByRole("banner").querySelector(".civic-mobile-data"))
-        .toHaveAttribute("aria-current", "page");
-      expect(bar().queryByRole("link", { current: "page" })).toBeNull();
-    } else {
+    if (name === "Oggi")
       expect(bar().getByRole("link", { current: "page" })).toHaveTextContent(name);
-    }
+    else
+      expect(bar().getByRole("button", { name: "Esplora" })).toHaveAttribute("data-current", "true");
+  });
+
+  it("filters sections and closes after navigation", async () => {
+    visit("/");
+    fireEvent.click(bar().getByRole("button", { name: "Esplora" }));
+    const menu = within(await screen.findByRole("dialog", { name: "Esplora" }));
+    fireEvent.change(menu.getByRole("searchbox"), { target: { value: "catalogo" } });
+    fireEvent.click(menu.getByRole("link", { name: "Catalogo" }));
+    expect(window.location.pathname).toBe("/opendata");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("finds the observatory without hiding the environmental atlas", () => {

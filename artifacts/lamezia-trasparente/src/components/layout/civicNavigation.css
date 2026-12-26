@@ -69,21 +69,6 @@
   border-radius: .32rem;
 }
 .civic-nav-tools button:hover { background: hsl(var(--muted)); }
-.civic-mobile-data {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  font-size: .75rem;
-  font-weight: 600;
-  border-radius: 1rem;
-}
-.civic-mobile-data[aria-current] {
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / .09);
-}
 .civic-nav-tools .civic-participate {
   display: none;
   border-radius: 1.375rem;
@@ -96,7 +81,6 @@
 }
 @media (min-width: 64rem) {
   .civic-nav-tools .civic-participate { display: inline-flex; padding-inline: .75rem; }
-  .civic-nav-tools .civic-mobile-data { display: none; }
 }
 @media (min-width: 22.5rem) and (max-width: 26.49rem) {
   .civic-topbar .civic-identity > svg { display: none; }
