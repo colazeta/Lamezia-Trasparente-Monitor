@@ -46,6 +46,9 @@ describe("CommandPalette civic search", () => {
     const input = screen.getByRole("combobox", { name: "Cerca nel sito" });
     expect(input).toHaveFocus();
     expect(input).toHaveValue("Scordovillo");
+    expect(screen.getByText("Ricerca nell'indice civico...")).toBeInTheDocument();
+    // Cold transformation of the real index is independent of the UI response.
+    await import("@/lib/civicSearchIndex");
     const record = await screen.findByRole(
       "option",
       {
@@ -64,6 +67,29 @@ describe("CommandPalette civic search", () => {
     expect(screen.getAllByRole("option")).toHaveLength(3);
     fireEvent.click(screen.getByRole("button", { name: "Chiudi ricerca" }));
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("offers the Observatory first and keeps the environmental atlas distinct", () => {
+    const previousUrl = window.location.href;
+    const storageKey = "lt-command-palette-recents";
+    const previousRecents = window.localStorage.getItem(storageKey);
+    try {
+      render(<SearchHarness />);
+      fireEvent.click(screen.getByRole("button", { name: "Cerca" }));
+      fireEvent.change(screen.getByRole("combobox"), {
+        target: { value: "Osservatorio" },
+      });
+      const result = screen.getByRole("option", { name: "Osservatorio" });
+      expect(result).toHaveAttribute("aria-selected", "true");
+      expect(screen.getByRole("option", { name: /Osservatorio ambientale/ })).toBeVisible();
+      fireEvent.click(result);
+      expect(window.location.pathname).toBe("/esplora/osservatorio");
+      expect(screen.queryByRole("dialog")).toBeNull();
+    } finally {
+      window.history.replaceState({}, "", previousUrl);
+      if (previousRecents === null) window.localStorage.removeItem(storageKey);
+      else window.localStorage.setItem(storageKey, previousRecents);
+    }
   });
 
   it("focuses the destination instead of a persistent search launcher after navigation", async () => {
