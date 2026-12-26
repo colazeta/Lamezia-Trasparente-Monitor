@@ -48,10 +48,10 @@ describe("Open Data catalogue and files", () => {
     expect(fetchPreview).not.toHaveBeenCalled();
   });
 
-  it("keeps theme filters above the packages and provides a direct shortcut", () => {
+  it("keeps theme filters above the packages and provides a direct shortcut", async () => {
     render(<Opendata />);
     const tourism = screen.getByRole("button", { name: /Turismo: 1 dataset/i });
-    const section = screen.getByRole("region", { name: "Dati per la ricerca" });
+    const section = await screen.findByRole("region", { name: "Dati per la ricerca" }, { timeout: 5000 });
     expect(screen.getByRole("link", { name: "Pacchetti di ricerca" })).toHaveAttribute("href", "#" + section.id);
     expect(tourism.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });

@@ -29,7 +29,6 @@ import {
   OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
-import { ResearchDownloads, ResearchPreview } from "@/components/opendata/ResearchDownloads";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
 import "./opendata.css";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
@@ -64,6 +63,10 @@ const MAGGIORE_PERRI_ID = "opendata-maggiore-perri";
 const MAGGIORE_PERRI_VALIDITY = { from: "2026-12-12", until: "2026-12-27" };
 const THEME_LIBRARY_HEADING_ID = "opendata-theme-library-title";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
+
+const research = () => import("@/components/opendata/ResearchDownloads");
+const ResearchDownloads = lazy(async () => ({ default: (await research()).ResearchDownloads }));
+const ResearchPreview = lazy(async () => ({ default: (await research()).ResearchPreview }));
 
 const GenericDatasetDetail = lazy(async () => ({
   default: (await import("@/components/opendata/GenericDatasetDetail")).GenericDatasetDetail,
@@ -557,7 +560,11 @@ export function Opendata() {
             {!resultsFirst && <div className="od-list">{datasetList}</div>}
           </div>
 
-          {!resultsFirst && <ResearchDownloads />}
+          {!resultsFirst && (
+            <Suspense fallback={<ListSkeleton label="Caricamento dei pacchetti di ricerca…" />}>
+              <ResearchDownloads />
+            </Suspense>
+          )}
 
           {isMobilityTheme && (
             <Suspense fallback={null}>
@@ -889,7 +896,11 @@ function DatasetDetailView({
         </header>
       ) : null}
 
-      <ResearchPreview key={item.dataset.id} id={item.dataset.id} />
+      {item.files.some(({ format }) => format === "ZIP") && (
+        <Suspense fallback={null}>
+          <ResearchPreview key={item.dataset.id} id={item.dataset.id} />
+        </Suspense>
+      )}
       <Suspense
         fallback={
           <ListSkeleton label="Caricamento dataset…" />

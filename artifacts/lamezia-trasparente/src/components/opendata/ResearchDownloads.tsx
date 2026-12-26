@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Download, MapPinned } from "lucide-react";
 import tourism from "@/data/lameziaTouristStays2025.json";
 import population from "@/data/generated/lameziaIstatResidentsReference.json";
 import { researchFile } from "@/data/openDataPrimaryDownload";
 
-import { PreviewTable, type ResearchKind } from "./ResearchPreview";
+import type { ResearchKind } from "./ResearchPreview";
 import census from "../../../../../data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json";
 import { LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA as families } from "@/data/lameziaHouseholdComposition2023";
+
+const PreviewTable = lazy(async () => ({ default: (await import("./ResearchPreview")).PreviewTable }));
 
 // Same IDs as the catalogue. Links work without a live API or a second request.
 const stays = "lamezia-tourist-stays-2025";
@@ -53,7 +55,11 @@ export function ResearchPreview({ id }: { id: string }) {
         <span className="sr-only"> · {item.title}</span>
       </button>
       <div id={`preview-${id}`} hidden={!open}>
-        {open && <PreviewTable key={id} {...item} />}
+        {open && (
+          <Suspense fallback={<p role="status">Caricamento della tabella…</p>}>
+            <PreviewTable key={id} {...item} />
+          </Suspense>
+        )}
       </div>
     </div>
   );
