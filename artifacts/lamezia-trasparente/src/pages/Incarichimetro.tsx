@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useRef, useState } from "react";
 import {
   useListContracts,
@@ -164,21 +165,18 @@ export function Incarichimetro() {
             description="Trova i fornitori più ricorrenti del Comune, consulta le aggiudicazioni e verifica incarichi e consulenze."
             path="/incarichimetro"
           />
-          <header className="work-top">
-            <div>
-              <h1 className="civic-title">Incarichi e consulenze</h1>
-              <p className="civic-intro-text">
-                {section === "fornitori"
-                  ? "Confronta le gare e apri un fornitore per verificarne i dati."
-                  : section === "consulenze"
-                    ? "Cerca gli incarichi comunicati dal Comune."
-                    : "Esplora incarichi e affidamenti negli atti del Comune."}
-              </p>
-            </div>
+          <SectionCover section="spesa" title="Incarichi e consulenze">
+            <p>
+              {section === "fornitori"
+                ? "Confronta le gare e apri un fornitore per verificarne i dati."
+                : section === "consulenze"
+                  ? "Cerca gli incarichi comunicati dal Comune."
+                  : "Esplora incarichi e affidamenti negli atti del Comune."}
+            </p>
             <Link href="/contratti">
               Contratti pubblici <ArrowRight size={17} aria-hidden="true" />
             </Link>
-          </header>
+          </SectionCover>
           <nav className="inc-nav" aria-label="Incarichimetro">
             {Object.entries({
               fornitori: "Fornitori",

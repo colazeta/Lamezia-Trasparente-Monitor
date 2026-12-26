@@ -100,6 +100,7 @@ export function SignalPanel({
   total,
   selected,
   onSelect,
+  onJump,
 }: {
   items: SignalItem[];
   flagged: number;
@@ -107,9 +108,11 @@ export function SignalPanel({
   total: number;
   selected: string;
   onSelect: (value: SignalFilter | "all") => void;
+  onJump: () => void;
 }) {
   // Sul telefono i gruppi partono chiusi: prima quanti, poi quali.
   const [closed] = useState(small);
+  const [expanded, setExpanded] = useState(selected !== "all");
   const current = items.find((item) => item.code === selected);
   const toggle = (value: SignalFilter) =>
     onSelect(value === selected ? "all" : value);
@@ -132,65 +135,96 @@ export function SignalPanel({
     .filter((group) => group.items.length > 0);
   return (
     <section className="signal-panel" aria-labelledby="signal-title">
-      <h2 id="signal-title">Segnali da verificare</h2>
-      <p>
-        {flagged
-          ? `${flagged} ${flagged === 1 ? "contratto" : "contratti"} su ${total}. Un segnale non dimostra irregolarità.`
-          : "Nessun segnale in questa selezione. Non equivale a un controllo di regolarità."}
-      </p>
-      {flagged > 0 && (
-        <div className="signal-head">
-          <GroupToggle value="tutti" selected={selected} onToggle={toggle}>
-            {flagged === 1 ? "Mostra il contratto" : `Mostra tutti: ${flagged}`}
-          </GroupToggle>
-          {(multiple > 0 || selected === "multipli") && (
-            <GroupToggle value="multipli" selected={selected} onToggle={toggle}>
-              {`Con più segnali: ${multiple}`}
-            </GroupToggle>
-          )}
-        </div>
-      )}
-      {groups.length > 0 && (
-        <div className="signal-groups">
-          {groups.map((group) => (
-            <details
-              key={group.title}
-              open={
-                !closed || group.items.some(({ code }) => code === selected)
-              }
+      <div className="signal-overview">
+        <h2 id="signal-title">
+          {flagged || groups.length ? (
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls="contract-signal-groups"
+              aria-describedby="contract-signal-count"
+              onClick={() => setExpanded(!expanded)}
             >
-              <summary>
-                <span>{group.title}</span>
-                <span className="signal-total">
-                  {group.contracts}
-                  <span className="sr-only">
-                    {group.contracts === 1 ? " contratto" : " contratti"}
-                  </span>
-                </span>
-                <ChevronDown size={18} aria-hidden="true" />
-              </summary>
-              {group.items.map(({ code, label, hits, count, pool }) => {
-                const Icon = icons[code];
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    aria-pressed={code === selected}
-                    onClick={() => toggle(code)}
-                  >
-                    <Icon size={20} aria-hidden="true" />
-                    <span className="signal-label">{label}</span>{" "}
-                    <strong>{hits}</strong>{" "}
-                    <span className="signal-pool">
-                      su {count} {pool}
+              Segnali da verificare <ChevronDown size={17} aria-hidden="true" />
+            </button>
+          ) : (
+            "Segnali da verificare"
+          )}
+        </h2>
+        <p id="contract-signal-count">
+          {flagged ? (
+            <>
+              <strong>
+                {`${flagged} ${flagged === 1 ? "contratto" : "contratti"} su ${total}.`}
+              </strong>{" "}
+              Un segnale non dimostra irregolarità.
+            </>
+          ) : (
+            "Nessun segnale in questa selezione. Non equivale a un controllo di regolarità."
+          )}
+        </p>
+      </div>
+      <div id="contract-signal-groups" hidden={!expanded}>
+        {flagged > 0 && (
+          <div className="signal-head">
+            <GroupToggle value="tutti" selected={selected} onToggle={toggle}>
+              {flagged === 1
+                ? "Mostra il contratto"
+                : `Mostra tutti: ${flagged}`}
+            </GroupToggle>
+            {(multiple > 0 || selected === "multipli") && (
+              <GroupToggle
+                value="multipli"
+                selected={selected}
+                onToggle={toggle}
+              >
+                {`Con più segnali: ${multiple}`}
+              </GroupToggle>
+            )}
+          </div>
+        )}
+        {groups.length > 0 && (
+          <div className="signal-groups">
+            {groups.map((group) => (
+              <details
+                key={group.title}
+                open={
+                  !closed || group.items.some(({ code }) => code === selected)
+                }
+              >
+                <summary>
+                  <span>{group.title}</span>
+                  <span className="signal-total">
+                    {group.contracts}
+                    <span className="sr-only">
+                      {group.contracts === 1 ? " contratto" : " contratti"}
                     </span>
-                  </button>
-                );
-              })}
-            </details>
-          ))}
-        </div>
-      )}
+                  </span>
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                {group.items.map(({ code, label, hits, count, pool }) => {
+                  const Icon = icons[code];
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      aria-pressed={code === selected}
+                      onClick={() => toggle(code)}
+                    >
+                      <Icon size={20} aria-hidden="true" />
+                      <span className="signal-label">{label}</span>{" "}
+                      <strong>{hits}</strong>{" "}
+                      <span className="signal-pool">
+                        su {count} {pool}
+                      </span>
+                    </button>
+                  );
+                })}
+              </details>
+            ))}
+          </div>
+        )}
+      </div>
       {current && (
         <div className="signal-reading">
           <p role="status">
@@ -210,6 +244,11 @@ export function SignalPanel({
             </Link>
           </details>
         </div>
+      )}
+      {expanded && flagged > 0 && (
+        <button className="signal-results" type="button" onClick={onJump}>
+          Vai ai risultati <ArrowRight size={16} aria-hidden="true" />
+        </button>
       )}
     </section>
   );
@@ -278,7 +317,8 @@ function Peers({
       row: lots[0],
       day: when(lots[0]),
       value: lots.every((lot) => value(lot))
-        ? lots.reduce((sum, lot) => sum + Math.round(value(lot)! * 100), 0) / 100
+        ? lots.reduce((sum, lot) => sum + Math.round(value(lot)! * 100), 0) /
+          100
         : null,
     }))
     .sort(

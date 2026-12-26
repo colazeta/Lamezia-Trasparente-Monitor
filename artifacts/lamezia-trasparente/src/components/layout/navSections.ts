@@ -541,14 +541,14 @@ const RAW_NAV_GROUPS: NavSection[] = [
     items: [
       {
         href: "/legalita",
-        label: "Legalità e memoria",
+        label: "Guida alle verifiche",
         description:
-          "Percorsi documentati su legalità, prevenzione, memoria e fonti pubbliche.",
+          "Dalle domande sui controlli ai documenti del Comune.",
         icon: Scale,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "legalita memoria antimafia trasparenza storia timeline",
+        keywords: "legalita legalità memoria antimafia trasparenza storia timeline controlli presìdi verifiche",
       },
       {
         href: "/beni-confiscati",

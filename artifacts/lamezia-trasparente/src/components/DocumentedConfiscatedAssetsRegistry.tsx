@@ -7,8 +7,6 @@ import {
   MapPinOff,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import {
   DOCUMENTED_CONFISCATED_ASSETS_DATA_PATH,
   documentedConfiscatedAssetsRegistry,
@@ -54,12 +52,6 @@ export function DocumentedConfiscatedAssetsRegistry() {
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="max-w-3xl space-y-2">
-          <div className="flex items-center gap-2 text-brand">
-            <FileCheck2 className="h-4 w-4" aria-hidden="true" />
-            <span className="font-mono text-xs uppercase tracking-wider">
-              Censimento da fonti pubbliche
-            </span>
-          </div>
           <h2
             id="censimento-documentato-title"
             className="font-display text-2xl font-bold tracking-tight"
@@ -67,7 +59,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
             Primi siti di riuso documentati
           </h2>
           <p className="text-sm leading-6 text-muted-foreground">
-            Due siti reali. Non sostituisce l’inventario ANBSC.
+            {registry.records.length} siti da fonti pubbliche. Il censimento non sostituisce l’inventario ANBSC.
           </p>
         </div>
 
@@ -81,14 +73,13 @@ export function DocumentedConfiscatedAssetsRegistry() {
         </a>
       </div>
 
-      <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 text-sm leading-6">
+      <div className="text-sm leading-6">
         <div className="flex items-start gap-3">
           <Database
             className="mt-0.5 h-5 w-5 shrink-0 text-sky-700 dark:text-sky-300"
             aria-hidden="true"
           />
           <div>
-            <p className="font-semibold">Tre livelli di verifica</p>
             <p className="text-muted-foreground">
               L’indirizzo non basta: finché manca la prova del collegamento
               all’inventario ANBSC, il sito non compare sulla mappa.
@@ -100,20 +91,15 @@ export function DocumentedConfiscatedAssetsRegistry() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-x-12 gap-y-7 lg:grid-cols-2">
         {registry.records.map((record) => (
-          <Card
+          <article
             key={record.id}
             id={record.slug}
-            role="article"
-            className="flex h-full scroll-mt-24 flex-col gap-5 p-5 md:p-6"
+            className="flex h-full scroll-mt-24 flex-col gap-4 border-t pt-5 [overflow-wrap:anywhere]"
             data-testid={`documented-asset-${record.slug}`}
           >
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline">Riuso documentato</Badge>
-                <Badge variant="secondary">Scheda pilota</Badge>
-              </div>
               <h3 className="font-display text-xl font-bold leading-tight">
                 {record.name}
               </h3>
@@ -129,7 +115,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
               </p>
             </div>
 
-            <dl className="grid gap-3 rounded-lg border bg-muted/30 p-4 text-sm sm:grid-cols-2">
+            <dl className="grid gap-3 border-y py-4 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   Gestore documentato
@@ -174,7 +160,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
               </ul>
             </div>
 
-            <div className="space-y-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 text-sm">
+            <div className="space-y-2 text-sm">
               <p className="flex items-start gap-2">
                 <FileCheck2
                   className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
@@ -207,6 +193,12 @@ export function DocumentedConfiscatedAssetsRegistry() {
             </div>
 
             <div className="mt-auto border-t pt-4">
+              <a
+                href={withPublicBasePath(`/contratti?q=${encodeURIComponent(record.refunctionalization.cup)}`)}
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                Cerca il CUP nei contratti
+              </a>
               <h4 className="text-sm font-semibold">Fonti della scheda</h4>
               <ul className="mt-3 space-y-3">
                 {record.sources.map((source) => (
@@ -237,7 +229,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
                 {record.refunctionalization.municipal_act_reference}.
               </p>
             </div>
-          </Card>
+          </article>
         ))}
       </div>
     </section>

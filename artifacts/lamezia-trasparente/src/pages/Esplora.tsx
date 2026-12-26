@@ -353,7 +353,10 @@ export function Raccolta() {
       <header className="branch-head" data-ramo={slug}>
         <div className="civic-wrap">
           <div>
-            <Link href="/esplora" className="branch-back">
+            <Link
+              href={SHELF.includes(branch) ? "/esplora?raccolta=" + slug : "/esplora"}
+              className="branch-back"
+            >
               <ChevronLeft size={19} aria-hidden="true" />
               Esplora
             </Link>

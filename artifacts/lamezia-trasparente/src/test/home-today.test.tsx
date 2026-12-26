@@ -41,6 +41,10 @@ describe("the page of the day", () => {
       "href",
       "/vivere-lamezia",
     );
+    const shortcuts = within(screen.getByRole("navigation", { name: "Consultazione diretta" }));
+    for (const [name, path] of [
+      ["Contratti", "/contratti"], ["Albo Pretorio", "/albo/"], ["Legalità", "/legalita"],
+    ]) expect(shortcuts.getByRole("link", { name })).toHaveAttribute("href", path);
     expect(screen.queryByText("Numeri disponibili adesso")).toBeNull();
   });
 

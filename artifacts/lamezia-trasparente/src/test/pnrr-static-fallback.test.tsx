@@ -196,6 +196,8 @@ describe("PNRR page static feed", () => {
   });
 
   it("loads the requested evidence without building every project timeline at entry", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     renderCivic(<Router><Pnrr /></Router>);
     const project = LAMEZIA_PNRR_STATIC_VIEW.projects.find((item) => item.cup === "C81B21003550001")!;
     const timeline = screen.getByTestId(`pnrr-evidence-timeline-${project.id}`);
@@ -586,6 +588,17 @@ describe("PNRR page static feed", () => {
     expect(screen.queryByText("Atti dell’Albo nel censimento PNRR")).toBeNull();
     expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) => project.cup !== cup)
       .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id === "albo-san-pietro-lametino-2026-4043"))).toBe(false);
+  });
+
+  it("keeps the SAL evidence but removes the Albo link after publication closes", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-27T12:00:00Z"));
+    const location = memoryLocation({ path: "/pnrr/C81B21003550001" });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
+    const title = /liquidazione di due stati di avanzamento/i;
+    expect(within(timeline).getByText(title).closest("li")).toHaveTextContent(/pubblicazione conclusa/);
+    expect(within(timeline).queryByRole("link", { name: title })).toBeNull();
   });
 
   it("dates the San Pietro Lametino contract and notice without conflating them with the SAL", () => {

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, FileText, HardHat, Scale } from "lucide-react";
 import { Link, Redirect } from "wouter";
 import { HomeLandscape } from "@/components/home/HomeLandscape";
 import { HomeNatale } from "@/components/home/HomeNatale";
@@ -62,6 +62,12 @@ export function Home() {
           </div>
         </section>
       )}
+
+      <nav className="civic-wrap home-registers" aria-label="Consultazione diretta">
+        <Link href="/contratti"><HardHat aria-hidden="true" />Contratti</Link>
+        <Link href="/albo/"><FileText aria-hidden="true" />Albo Pretorio</Link>
+        <Link href="/legalita"><Scale aria-hidden="true" />Legalità</Link>
+      </nav>
 
       <div className="civic-wrap home-today">
         <section aria-labelledby="home-week" className="home-week">

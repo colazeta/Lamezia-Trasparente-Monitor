@@ -143,19 +143,33 @@ export function ObservationSelection({
   stage,
   selected,
   signal,
+  year,
   route,
   update,
 }: Pick<Props, "category" | "stage" | "selected"> & {
   signal: string;
+  year: string;
   route: string;
   update: (
-    key: "categoria" | "stato" | "fase" | "segnale" | "modalita",
+    key: "categoria" | "stato" | "fase" | "segnale" | "modalita" | "anno",
     value: string,
   ) => void;
 }) {
   const chips = [
     { name: "segnale", label: signalFilterLabel(signal) },
-    { name: "modalita", label: isRoute(route) ? routes[route].label : undefined },
+    {
+      name: "anno",
+      label:
+        year === "all"
+          ? undefined
+          : year === "senza-data"
+            ? "Senza data"
+            : year,
+    },
+    {
+      name: "modalita",
+      label: isRoute(route) ? routes[route].label : undefined,
+    },
     { name: "categoria", label: spendingLabels[category as SpendingKey] },
     { name: "stato", label: stageLabels[stage as Stage] },
     { name: "fase", label: isFilter(selected) ? filters[selected] : undefined },
@@ -430,16 +444,16 @@ export function ContractObserver({
           <details className="method">
             <summary>Come contiamo le fasi</summary>
             <p>
-              La programmazione include gli investimenti collegati tramite CUP. Il
-              confronto sugli affidamenti diretti include adesioni e affidamenti
-              in house tra le procedure note. Per calcolare quante gare aperte
-              hanno avuto un solo offerente consideriamo quelle con un numero di
-              partecipanti noto.
+              La programmazione include gli investimenti collegati tramite CUP.
+              Il confronto sugli affidamenti diretti include adesioni e
+              affidamenti in house tra le procedure note. Per calcolare quante
+              gare aperte hanno avuto un solo offerente consideriamo quelle con
+              un numero di partecipanti noto.
             </p>
           </details>
           <p>
-            Zero: nessun riscontro nei dati consultati. Una proroga prevista può non
-            essere stata usata. Non misura la regolarità del Comune.
+            Zero: nessun riscontro nei dati consultati. Una proroga prevista può
+            non essere stata usata. Non misura la regolarità del Comune.
           </p>
         </div>
       </div>

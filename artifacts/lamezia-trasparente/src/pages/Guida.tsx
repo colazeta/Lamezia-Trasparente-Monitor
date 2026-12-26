@@ -36,7 +36,7 @@ const Markdown = lazy(() => import("react-markdown"));
 const labels: Record<string, string> = {
   "/accesso-civico": "Accesso civico e richieste",
   "/organi": "Consiglio, Giunta e commissioni",
-  "/legalita": "Legalità e trasparenza",
+  "/legalita": "Legalità · Guida alle verifiche",
 };
 const inventory = new Map(
   COMMAND_PALETTE_GROUPS.flatMap(({ items }) =>
