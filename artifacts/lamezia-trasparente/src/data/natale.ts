@@ -225,6 +225,25 @@ export const piatti: Piatto[] = [
     sources: [dolci],
   },
   {
+    id: "pastilli",
+    title: "Pastilli",
+    italian: "castagne secche e sbucciate",
+    text: "Nella poesia di Antonella Muraca i pastilli arrivano in tavola la sera della Vigilia, insieme ai cachi maturi.",
+    image: "pastilli",
+    alt: "Una ciotola di castagne secche con un kaki maturo sullo sfondo",
+    sources: [
+      {
+        label: "Antonella Muraca, LameziaTerme.it, 24 dicembre 2020",
+        url: "https://www.lameziaterme.it/a-vijilia-i-natali/",
+      },
+      {
+        label: "Michele De Luca, Tropea e Dintorni.it, dicembre 2012, p. 11",
+        url: "https://www.tropeaedintorni.it/FotoVarie/2012_12.pdf#page=11",
+      },
+    ],
+    links: [voce("pastilli", "pastìlli"), poesia("vigilia", "A Vijilia i Natali")],
+  },
+  {
     id: "turduni",
     title: "Turduni",
     italian: "castagne a collana",

@@ -8,6 +8,7 @@ Prima selezione del 22 dicembre 2026. La pagina `/sapori/` presenta prodotti a d
 - **Vino Lamezia DOC**: dal [disciplinare riprodotto da AIS Italia](https://aisitalia.it/Disciplinari/Calabria/Lamezia.pdf). Riproduzione di terzi, da confrontare con il testo ministeriale a ogni revisione.
 - **Clementine di Calabria IGP**: dall'[opuscolo ARSAC](https://www.arsacweb.it/wp-content/uploads/2023/09/Opuscolo-DOP-IGP-PAT_web.pdf). La denominazione è regionale.
 - **Piatti di festa**: ogni scheda rinvia a una voce del Vocabolario lametino, che conserva grafie, aree e citazioni. Le definizioni riportano ciò che dicono i testi citati, non la diffusione di una ricetta.
+- **Pastìlli** (26 dicembre 2026). Il verso 12 di [Antonella Muraca](https://www.lameziaterme.it/a-vijilia-i-natali/) li colloca sulla tavola della Vigilia. Ai versi 15–16 la collana è di turduni. [Michele De Luca, p. 11](https://www.tropeaedintorni.it/FotoVarie/2012_12.pdf#page=11) registra la forma accentata per Lamezia Terme e descrive la lavorazione a Serrastretta. Le schede di Sapori, Natale e Vocabolario rimandano alle fonti pubbliche con sintesi originali. Verifica manuale a ogni modifica, senza riprodurre testi o immagini delle fonti.
 
 I prodotti agroalimentari tradizionali (PAT) legati alla zona non sono ancora verificati e non compaiono.
 
