@@ -23,6 +23,23 @@ function date(value) {
   return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === iso ? iso : null;
 }
 
+// One local estimate, with an explicit net unit price and a separate VAT clause.
+// Never use a voucher's face value, a gross commitment or a different page as a fallback.
+function voucherEstimate(text) {
+  if (!/\bbuoni pasto\b/i.test(text)) return null;
+  const count = only([...text.matchAll(/\b(?:n\.?|numero) ?([1-9]\d{0,6}) buoni pasto(?: elettronici)?\b/gi)]);
+  const price = only([...text.matchAll(/\b(?:valore del buono pasto|prezzo unitario(?: del buono pasto)?) (?:al netto dell' ?iva|iva esclusa|netto iva) (?:è di|pari a|di) (?:€|euro) ?(\d{1,5}),(\d{2,3})\b/gi)]);
+  const total = only([...text.matchAll(/\bspesa presuntiva (?:ammonta a|pari a|di) (?:€|euro) ?(\d{1,12}|\d{1,3}(?:\.\d{3}){1,3}),(\d{2}) (?:oltre iva|iva esclusa)\b/gi)]);
+  if (!count || !price || !total || !(count.index < price.index && price.index < total.index)) return null;
+  const between = (a, b) => text.slice(a.index + a[0].length, b.index);
+  if (!/^(?: del valore nominale di (?:€|euro) ?\d{1,5},\d{2})?[\s\p{P}\p{S}]*(?:il )?$/iu.test(between(count, price))
+    || !/^[,; ]*(?:pertanto )?(?:la )?$/i.test(between(price, total))) return null;
+  // Keep the third decimal until after multiplication. Bounds above keep all integers safe.
+  const unitMillis = Number(price[1] + price[2].padEnd(3, '0'));
+  const statedCents = Number(total[1].replaceAll('.', '') + total[2]);
+  return { quantity: Number(count[1]), unitMillis, statedCents };
+}
+
 function extract(pages) {
   const refs = [];
   for (const [index, raw] of pages.entries()) {
@@ -48,6 +65,12 @@ function extract(pages) {
     scan('invoice', /\bfattura(?: elettronica)? n\.?\s*(\d{1,12}(?:\/\d{1,8})?)\b(?![-/])/gi);
     scan('practice', /\bpratica (?:n\.?\s*)?(?:cod\.?\s*)?(IG\d{9})\b/gi, upper);
     scan('sal', /\bS\.?A\.?L\.? n\.?\s*(\d{1,3})\b/gi);
+    const estimate = voucherEstimate(text);
+    if (estimate) {
+      add('voucherQuantity', String(estimate.quantity));
+      add('voucherUnitMillis', String(estimate.unitMillis));
+      add('voucherNetCents', String(estimate.statedCents));
+    }
     if (/\bliquidazioni\b.{0,90}\bimpegno\b/i.test(text)) {
       for (const m of text.matchAll(/\b(20\d\d) (\d{1,7}) \d{1,4} (\d{1,4}-\d{1,7}-\d{1,4})\b/g)) {
         add('liquidation', m[1] + '/' + m[2]);
@@ -91,6 +114,20 @@ function compare(documents) {
   const groups = new Map();
   const checks = [];
   for (const doc of documents) {
+    // Arithmetic is internal to one page of one act. No CUP or inter-act join is needed.
+    if (doc.cig) {
+      for (const { page, value } of doc.references.filter(r => r.kind === 'voucherQuantity')) {
+        const evidence = doc.references.filter(r => r.page === page && r.kind.startsWith('voucher'))
+          .map(r => ({ id: doc.id, ...r }));
+        const quantity = Number(value);
+        const unitMillis = Number(only(values(evidence, 'voucherUnitMillis')));
+        const statedCents = Number(only(values(evidence, 'voucherNetCents')));
+        const expectedCents = Math.floor((quantity * unitMillis + 5) / 10);
+        if (expectedCents === statedCents) continue;
+        checks.push({ kind: 'meal-voucher-total', status: 'review', cup: doc.cup, cig: doc.cig,
+          quantity, unitMillis, statedCents, expectedCents, differenceCents: expectedCents - statedCents, evidence });
+      }
+    }
     if (!doc.cup || !doc.cig) continue;
     const key = doc.cup + ':' + doc.cig;
     if (!groups.has(key)) groups.set(key, []);
@@ -175,13 +212,14 @@ export async function readActs(documents, { directory } = {}) {
       throw new TypeError('Invalid document manifest');
     }
     ids.add(doc.id);
-    const row = { id: doc.id, source: file ? 'pdf' : 'pages', pageCount: 0, references: [] };
+    const row = { id: doc.id, source: file ? 'pdf' : 'pages', pageCount: 0, textPages: 0, references: [] };
     results.push(row);
     const result = file ? await fromPdf(doc, base).catch(() => ({ status: 'unavailable' })) : doc;
     if (file && result.sha256) row.sha256 = result.sha256;
     if (!result.pages) { row.status = result.status; continue; }
     row.pageCount = result.pages.length;
-    row.status = result.pages.some(p => /[a-z]{3}/i.test(p)) ? 'read' : 'needs-ocr';
+    row.textPages = result.pages.filter(p => /[a-z]{3}/i.test(p)).length;
+    row.status = row.textPages ? 'read' : 'needs-ocr';
     if (row.status !== 'read') continue;
     row.references = extract(result.pages);
     Object.assign(row, subject(result.pages, row.references));

@@ -16,6 +16,13 @@ const servizi =
   "/data/public/albo/documents/2026/7e72675ef147e077273c5c510ba42acd1b57e8b0d908f1cc88af6ad7ddd9ec0c.pdf";
 const determina84 =
   "/data/public/albo/documents/2026/f9b4fc7f1ac8968b6de337f2f002fc6eef884da52de3e3420e8a31de0332d5b0.pdf";
+const convocazione =
+  "/data/public/albo/documents/2026/7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2.pdf";
+const contratti =
+  "https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/334c87f694c01ac564e6fd4466300057aeb6d295/data/public/contracts/anac-";
+const schede = contratti + "bdncp/latest.json#L";
+const esiti = contratti + "awards/latest.json#L";
+const comune = contratti + "authority/latest.json#L";
 const percorsi: Percorso[] = [
   {
     id: "cup:C86F25000170004",
@@ -24,13 +31,14 @@ const percorsi: Percorso[] = [
     ambito: "Nidi",
     domanda: "Quale capitolo finanzia il primo stato di avanzamento?",
     fatto:
-      "La determina 8 indica 3233/1 a pagina 2 e 33233/1 a pagina 3. Il secondo stato riporta 3233/1.",
+      "L’impegno 1280/1 è sul capitolo 3233. La determina 8 indica 3233/1 a pagina 2 ma 33233/1 al punto 5. Il secondo stato torna a 3233/1.",
     esito: "da_verificare",
     metodo:
-      "Stesso CUP e CIG. Confronto tra impegno, primo e secondo stato di avanzamento. Le copie contano una volta.",
-    limite: "La differenza può essere un refuso. L’atto di liquidazione non prova il pagamento.",
+      "L’impegno di 155.081,92 euro compare due volte nel prospetto e si conta una volta. Le liquidazioni 144 e 565 sullo stesso impegno ammontano a 61.366,62 + 81.304,66 = 142.671,28 euro.",
+    limite:
+      "Un refuso è plausibile. La differenza di 12.410,64 euro rispetto all’impegno non determina il saldo dovuto. Le liquidazioni non attestano pagamenti.",
     prossimo:
-      "Verificare il capitolo sull’impegno 1280, la liquidazione 144 e le eventuali rettifiche.",
+      "Confrontare la registrazione contabile della liquidazione 144 con il punto 5 e cercare una rettifica.",
     passi: [
       [
         "2025-12-31",
@@ -39,7 +47,7 @@ const percorsi: Percorso[] = [
       ],
       [
         "2025-12-31",
-        "Prospetto impegni · n. 1280, p. 6",
+        "Prospetto impegni · n. 1280/1, pp. 6–7",
         "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/pnrr/realizzazione-asilo-nido-nike/intervento-di-demolizione-di-corpi-di-fabbrica-ed-opere-murarie-in-area-di-pertinenza-atto-n-205-del-31-12-2025.pdf#page=6",
       ],
       [
@@ -81,7 +89,7 @@ const percorsi: Percorso[] = [
     metodo:
       "Confronto tra autorizzazione, richiamo del verbale e avviso ai creditori. L’accordo quadro B280C7CFC7 resta distinto.",
     limite:
-      "La verifica riguarda la sequenza delle date. L’ultimazione dei lavori non certifica l’apertura del nido.",
+      "La verifica riguarda la sequenza delle date. L’avviso sul servizio di settembre cita tre sedi, senza identificare Nike. L’ultimazione dei lavori non certifica l’apertura del nido.",
     prossimo: "Cercare collaudo, data di apertura e numero di posti effettivamente attivati.",
     passi: [
       [
@@ -99,6 +107,16 @@ const percorsi: Percorso[] = [
         "Stipula del contratto specifico · avviso ai creditori, p. 1",
         "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-asilo-nido-nike_signed.pdf#page=1",
       ],
+      [
+        "2026-09-11",
+        "Comune · sedi indicate per l’avvio del servizio del 15 settembre",
+        "https://www.comune.lamezia-terme.cz.it/it/news/115171/avvio-del-servizio-di-asilo-nido-comunale",
+      ],
+      [
+        "2026-12-04",
+        "Comune · avviso ai creditori per l’edificio Nike",
+        "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-realizzazione-asilo-nido-nike-pnrr-m4c1i1-1",
+      ],
     ],
   },
   {
@@ -106,11 +124,13 @@ const percorsi: Percorso[] = [
     titolo: "Acqua · Bosco Amatello e viale San Bruno",
     ambito: "Acqua",
     domanda: "Gli avvisi riguardano lo stesso guasto?",
-    fatto: "Sorical segnala due perdite e un calo di pressione in tre date diverse.",
+    fatto:
+      "A maggio Sorical localizza una perdita sulla rete di distribuzione a Bosco Amatello. A novembre indica la condotta principale che serve la zona. A dicembre segnala un calo di pressione da verificare.",
     esito: "non_osservabile",
     metodo:
       "Avvisi del gestore che citano l’area. La data indica la pubblicazione, non la durata del disservizio.",
-    limite: "La ricorrenza della zona non identifica il tratto di rete o la causa.",
+    limite:
+      "Gli orari di ripristino di maggio e novembre erano previsioni. Non è documentata una causa comune ai tre episodi.",
     prossimo: "Confrontare tratti interessati, interventi eseguiti e orari di ripristino.",
     passi: [
       [
@@ -136,10 +156,12 @@ const percorsi: Percorso[] = [
     ambito: "Illuminazione",
     domanda: "Che seguito ha avuto la richiesta di illuminazione?",
     fatto:
-      "La stampa riferisce della mozione 36726/2026, della discussione in Consiglio e di un successivo sollecito.",
+      "La convocazione per il 30 dicembre include due interrogazioni su Rotoli. Il punto 14 richiama la mozione approvata il 19 maggio e ne chiede lo stato di attuazione.",
     esito: "non_osservabile",
-    metodo: "Resoconti giornalistici distinti dagli atti del Comune. Date degli articoli.",
-    limite: "I resoconti non documentano da soli voto, affidamento o accensione degli impianti.",
+    metodo:
+      "Confronto tra cronaca locale e punti 12 e 14 della convocazione del 23 dicembre, protocolli 90707 e 91174. Le due interrogazioni restano distinte.",
+    limite:
+      "L’inserimento all’ordine del giorno non attesta la discussione, la risposta o l’accensione degli impianti.",
     prossimo: "Verificare verbale, eventuale ordine di intervento e data di attivazione.",
     passi: [
       [
@@ -157,6 +179,12 @@ const percorsi: Percorso[] = [
         "Il Lametino · richiesta sui tempi di intervento",
         "https://www.lametino.it/ultime/lamezia-consigliere-branca-contrada-rotoli-ancora-al-buio-servono-risposte-certe.html",
       ],
+      ["2026-12-23", "Consiglio del 30 dicembre · convocazione, p. 1", convocazione + "#page=1"],
+      [
+        "2026-12-23",
+        "Rotoli · interrogazioni del 20 e del 23 novembre, punti 12 e 14, p. 2",
+        convocazione + "#page=2",
+      ],
     ],
   },
   {
@@ -167,9 +195,12 @@ const percorsi: Percorso[] = [
     fatto:
       "La Giunta approva il piano e lo schema di convenzione. Per gli standard urbanistici sono previsti 990 m².",
     esito: "non_osservabile",
-    metodo: "Lettura della delibera e degli adempimenti richiamati nello schema.",
-    limite: "Dallo schema non si ricavano la stipula effettiva o una scadenza certa.",
-    prossimo: "Cercare convenzione sottoscritta, frazionamento e atto di cessione.",
+    metodo:
+      "A pagina 3 il lotto di 5.755 m² e i 990 m² lungo la SS18 ricompongono i 6.745 m² totali. La capacità edificatoria residua da registrare è una misura distinta, 2.360,75 − 1.220 = 1.140,75 m².",
+    limite:
+      "A pagina 4 restano da integrare frazionamento e planimetria. Non è documentata la stipula.",
+    prossimo:
+      "Cercare convenzione sottoscritta, atto di cessione e annotazione nel Registro dei diritti edificatori per la pratica CalabriaSUE 6.821.",
     passi: [
       ["2025-01-07", "Protocollo 977 richiamato nella delibera · p. 2", piano + "#page=2"],
       ["2026-08-06", "Pareri tecnico e contabile · p. 6", piano + "#page=6"],
@@ -229,18 +260,24 @@ const percorsi: Percorso[] = [
     titolo: "Determina 84 · CIG BCB680D8DC",
     contesto: "Registro generale 1354 · Albo 2026/2783",
     ambito: "Contratti",
-    domanda: "Qual è la sequenza degli stati di questo affidamento?",
+    domanda: "Come si ricava l’imponibile dei buoni pasto e quale ordine è stato eseguito?",
     fatto:
-      "Il Comune impegna 312,17 euro. L’estratto ANAC del 12 dicembre riporta insieme l’aggiudicazione e il contrassegno di cancellazione.",
+      "A pagina 2, 56 buoni a 6,125 euro netti danno 343,00 euro. L’atto e l’aggiudicazione riportano 300,16 euro, con uno scarto di 42,84 euro. ANAC indica sia l’aggiudicazione sia la cancellazione del CIG.",
     esito: "da_verificare",
     metodo:
-      "Stesso CIG. Imponibile di 300,16 euro nell’atto e nella scheda ANAC. Il documento aggiunge 12,01 euro di IVA.",
+      "Il totale indicato equivale a 5,36 euro per buono. Con 12,01 euro di IVA l’impegno di 312,17 euro torna. Il valore nominale di 7 euro è distinto dal prezzo netto.",
     limite:
-      "La scheda non ricostruisce la successione degli stati. L’impegno non prova il pagamento.",
+      "La spesa è presunta. L’ordine a consuntivo dipende dai buoni maturati. Mancano il calcolo del prezzo effettivo e la sequenza degli stati del CIG.",
     prossimo:
-      "Verificare eventuali rettifiche, un CIG sostitutivo e gli atti successivi sull’impegno 654.",
+      "Confrontare ordine Consip 9170844, prospetto dei buoni maturati e liquidazione sull’impegno 654. Cercare rettifiche o un nuovo CIG.",
     passi: [
+      ["2026-08-13", "ANAC · importo di aggiudicazione di 300,16 euro", esiti + "2932-L2941"],
       ["2026-08-17", "Determina 84 · codice della procedura, p. 1", determina84 + "#page=1"],
+      [
+        "2026-08-17",
+        "Quantità, prezzo unitario e ordine a consuntivo · p. 2",
+        determina84 + "#page=2",
+      ],
       ["2026-08-17", "Imponibile e IVA · p. 4", determina84 + "#page=4"],
       [
         "2026-08-25",
@@ -252,10 +289,83 @@ const percorsi: Percorso[] = [
         "Acquisizione della scheda ANAC · verifica lo stato aggiornato",
         "https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=BCB680D8DC",
       ],
+      ["2026-12-12", "Estratto ANAC del progetto · cerca BCB680D8DC", schede + "6229-L6249"],
+    ],
+  },
+  {
+    id: "servizio:strade-bella-via-lazio",
+    titolo: "Viabilità · via Lazio, quartiere Bella",
+    ambito: "Strade",
+    domanda: "Che seguito ha avuto la segnalazione su via Lazio?",
+    fatto:
+      "Il punto 13 della convocazione richiama la diffida del 3 settembre e una richiesta di riscontro del 20 novembre.",
+    esito: "non_osservabile",
+    metodo:
+      "Lettura dei protocolli richiamati nel punto 13. Via degli Enotri e via Guido Dorso, ai punti 10 e 15, sono richieste separate.",
+    limite:
+      "Il mancato riscontro è riferito nell’interrogazione. La convocazione non documenta tutte le comunicazioni del Comune o i lavori svolti.",
+    prossimo:
+      "Cercare la risposta al protocollo 90711, il verbale e l’eventuale ordine di manutenzione con indicazione della via.",
+    passi: [
+      ["2026-09-03", "Diffida 68150 · richiamata al punto 13, p. 2", convocazione + "#page=2"],
+      ["2026-11-20", "Interrogazione 90711 · punto 13, p. 2", convocazione + "#page=2"],
+      [
+        "2026-12-23",
+        "Convocazione del Consiglio per il 30 dicembre · p. 1",
+        convocazione + "#page=1",
+      ],
+    ],
+  },
+  {
+    id: "cig:B705577AC9",
+    titolo: "Manutenzione stradale 2025–2026 · CIG B705577AC9",
+    contesto: "Comune di Lamezia Terme · procedura ristretta · RDO 5391887",
+    ambito: "Strade",
+    domanda: "A quale fase si riferisce la scadenza dell’11 giugno?",
+    fatto:
+      "La scheda ANAC riporta un invito del 23 giugno, 12 giorni dopo la scadenza. Il 26 agosto risultano quattro offerte ammesse e un’aggiudicazione di 256.242 euro.",
+    esito: "da_verificare",
+    metodo:
+      "Stesso CIG nei dati della stazione appaltante, nella scheda di gara e nelle aggiudicazioni. Confronto tra le date riportate nei campi scadenza e invito.",
+    limite:
+      "Nella procedura ristretta la scadenza potrebbe riguardare le candidature e l’invito la successiva offerta. Le date da sole non provano un ritardo.",
+    prossimo: "Confrontare avviso, lettera d’invito e termine per le offerte della RDO 5391887.",
+    passi: [
+      ["2025-05-26", "ANAC · oggetto e stazione appaltante", comune + "2419-L2438"],
+      ["2025-06-11", "Scheda di gara · termine riportato", schede + "3483-L3502"],
+      ["2025-06-23", "Scheda di gara · invito", schede + "3483-L3502"],
+      ["2025-08-26", "ANAC · aggiudicazione e offerte", esiti + "1720-L1730"],
+    ],
+  },
+  {
+    id: "cig:BB5E51AE6B",
+    titolo: "Energia negli edifici · convenzione Consip SIE 4",
+    contesto: "Comune di Lamezia Terme · lotto 15 · convenzione 6478551D66",
+    ambito: "Servizi pubblici",
+    domanda: "Il secondo ordine ha sostituito quello di aprile?",
+    fatto:
+      "Per l’ordine 9057249 la scheda riporta sia l’aggiudicazione sia la cancellazione. Dopo 29 giorni compare l’ordine 9091144 sulla stessa convenzione, per 3 euro in meno.",
+    esito: "da_verificare",
+    metodo:
+      "Stesso Comune, convenzione e codice del servizio 71314200-4. Due CIG distinti, BB5E51AE6B e BBC3298D5D. Importi di aggiudicazione rispettivamente di 2.880.546,96 e 2.880.543,96 euro.",
+    limite:
+      "Una sostituzione è plausibile. Mancano il collegamento esplicito tra gli ordini e la data di cancellazione. Non si sommano gli importi né si desumono pagamenti.",
+    prossimo:
+      "Cercare revoca dell’ordine 9057249, adesione successiva e verbale di avvio con il CIG effettivamente utilizzato.",
+    passi: [
+      ["2026-04-22", "Comune · ordine Consip 9057249", comune + "4377-L4396"],
+      ["2026-04-22", "Aggiudicazione BB5E51AE6B", esiti + "2692-L2701"],
+      ["2026-05-21", "Comune · ordine Consip 9091144", comune + "4465-L4484"],
+      ["2026-05-21", "Aggiudicazione BBC3298D5D", esiti + "2728-L2737"],
       [
         "2026-12-12",
-        "Estratto ANAC del progetto · cerca BCB680D8DC",
-        "https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/7ec94b3eeebbd83599b1fa4176bb6d706f075890/data/public/contracts/anac-bdncp/latest.json",
+        "Estrazione ANAC · primo ordine e indicazione di cancellazione",
+        schede + "5683-L5702",
+      ],
+      [
+        "2026-12-12",
+        "Estrazione ANAC · secondo ordine sulla stessa convenzione",
+        schede + "5772-L5792",
       ],
     ],
   },

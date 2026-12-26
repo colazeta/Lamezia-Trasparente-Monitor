@@ -55,13 +55,17 @@ it("apre il caso e il documento alla pagina indicata anche se gli indici dinamic
   );
   render(<Registro />);
   const scheda = within(await screen.findByRole("article"));
-  expect(scheda.getByRole("link", { name: /Stesso atto · 33233/ }).getAttribute("href")).toMatch(
+  const corrente = within(scheda.getByRole("list", { name: "Riferimenti in ordine cronologico" }));
+  expect(corrente.getByRole("link", { name: /Stesso atto · 33233/ }).getAttribute("href")).toMatch(
     /#page=3$/,
   );
   expect(scheda.getByRole("link", { name: /Cerca atti/ }).getAttribute("href")).toBe(
     "/monitoraggio?incrocio=C86F25000170004",
   );
   expect(screen.getByText(/Conteggi parziali/)).toBeTruthy();
+  expect(scheda.getByText(/Storico degli esiti · [2-9]/)).toBeTruthy();
+  expect(scheda.getByText(/La differenza può essere un refuso/)).toBeTruthy();
+  expect(scheda.getByText(/L’impegno 1280\/1 è sul capitolo/)).toBeTruthy();
 });
 
 it("distingue la ripartizione motivata da un capitolo ancora da chiarire", () => {
@@ -77,6 +81,10 @@ it("distingue la ripartizione motivata da un capitolo ancora da chiarire", () =>
 it("una scheda con più stati apre una verifica sul CIG, senza attribuirla a un progetto", () => {
   const f = raggruppa(cronologie).find((f) => corrisponde(f, "2026/2783"))!;
   expect(f.id).toBe("cig:BCB680D8DC");
+  const testo = schedaTesto(f, "Edizione", (s) => s);
+  expect(testo).toContain("42,84 euro");
+  expect(testo).toContain("Revisione 2 del 26/12/2026");
+  expect(testo).toContain("Revisione 1 del 26/12/2026");
   expect(f.verifiche[0].esito).toBe("da_verificare");
   expect(f.verifiche[0].riferimenti.some((a) => a.url.endsWith(".pdf#page=5"))).toBe(true);
 });

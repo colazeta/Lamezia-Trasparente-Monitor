@@ -15,6 +15,8 @@ import {
   bozza,
   confronti,
   esiti,
+  descriviEsito,
+  revisioni,
   fasi,
   giorno,
   schedaTesto,
@@ -107,6 +109,7 @@ function Lotti({ lotti }: { lotti: NonNullable<Verifica["lotti"]> }) {
 
 function Passaggio({ f, v, aperto }: { f: Fascicolo; v: Verifica; aperto: boolean }) {
   const testo = bozza(f, v);
+  const storia = revisioni(f.id, v);
   const traccia = v.traccia && v.esito !== "riscontrato" && richiestaPresidio(v.traccia);
   const fonti = [...v.riferimenti].sort((a, b) => (a.data ?? "z").localeCompare(b.data ?? "z"));
   return (
@@ -144,6 +147,53 @@ function Passaggio({ f, v, aperto }: { f: Fascicolo; v: Verifica; aperto: boolea
         <summary>Criterio e perimetro</summary>
         <p>{v.metodo}</p>
       </details>
+      {storia.length > 0 && (
+        <details className="mc-method">
+          <summary>
+            Storico degli esiti ·{" "}
+            {storia.length === 1 ? "prima lettura" : storia.length + " revisioni"}
+          </summary>
+          {[...storia].reverse().map(({ data, scheda }, i) => (
+            <div key={storia.length - i}>
+              <p>
+                <b>
+                  {giorno(data)} · {descriviEsito(scheda.esito)}
+                </b>
+                {" · "}
+                {i === 0 ? "Scheda attuale" : "Revisione " + (storia.length - i)}
+              </p>
+              {i > 0 && (
+                <>
+                  <p>
+                    {scheda.domanda} {scheda.fatto}
+                  </p>
+                  <p>{scheda.metodo}</p>
+                  <p>
+                    {scheda.limite} {scheda.prossimo}
+                  </p>
+                  <details>
+                    <summary>Fonti della revisione {storia.length - i}</summary>
+                    <ul>
+                      {scheda.riferimenti.map((a, j) => (
+                        <li key={j}>
+                          {giorno(a.data)} ·{" "}
+                          {url(a.url) ? (
+                            <a href={url(a.url)} target="_blank" rel="noopener noreferrer">
+                              {a.titolo}
+                            </a>
+                          ) : (
+                            a.titolo
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </>
+              )}
+            </div>
+          ))}
+        </details>
+      )}
       <Link className="mc-more" href={v.link}>
         {v.codice === "cronologie"
           ? "Tutte le cronologie"

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reconcile } from './auditLinks.mjs';
+import { reconcile, priorReview, auditContracts } from './auditLinks.mjs';
 
 const cig = 'B000000001', other = 'B000000002', cup = 'C00A00000000001', another = 'C00A00000000002';
 const index = {
@@ -43,4 +43,23 @@ test('multiple publications are references, ambiguous CIGs cannot assign a CUP e
   assert.deepEqual(cases[2].archiveCups, []);
   assert.equal(cases[3].status, 'outside-index');
   assert.equal(cases[4].cup, null);
+});
+
+test('only link an earlier editorial review for matching PDF and procedure, never silence checks', () => {
+  const id = 'a'.repeat(64);
+  const archive = [{ id: 'cup:' + cup, verifica: { contesto: 'CIG ' + cig, esito: 'riscontrato',
+    riferimenti: [{ url: '/data/public/albo/documents/2026/' + id + '.pdf#page=1' }] } }];
+  const item = { cig, cup, kind: 'chapter', status: 'review', evidence: [{ id }] };
+  assert.deepEqual(priorReview(item, archive), { id: 'cup:' + cup, previousOutcome: 'riscontrato' });
+  assert.equal(priorReview({ ...item, cig: other }, archive), null);
+  assert.equal(priorReview({ ...item, evidence: [{ id }, { id: 'b'.repeat(64) }] }, archive), null);
+  assert.equal(priorReview({ ...item, evidence: [] }, archive), null);
+  assert.equal(item.status, 'review');
+});
+
+test('the default contract audit contains counts alone', () => {
+  const aggregate = auditContracts();
+  assert.deepEqual(Object.keys(aggregate), ['coverage']);
+  assert.ok(Object.values(aggregate.coverage).every(Number.isInteger));
+  assert.deepEqual(aggregate.coverage, auditContracts(true).coverage);
 });

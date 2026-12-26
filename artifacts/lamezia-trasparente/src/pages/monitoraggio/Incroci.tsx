@@ -8,6 +8,7 @@ import { ListSkeleton } from "../../components/layout/LoadingSkeleton";
 import { bdncpUrlForCig } from "../../lib/bdncp";
 import { withPublicBasePath } from "../../lib/publicBasePath";
 import { giorno, type Fascicolo } from "./fascicoli";
+import { identita, Identita, relazioni, valido } from "./Identita";
 import "./monitor.css";
 import "./incroci.css";
 
@@ -61,6 +62,7 @@ const edition = z.object({
   byCig: z.record(cig, z.array(publication)),
   byCup: z.record(cup, z.array(cig)),
   pnrrCups: z.array(cup),
+  entities: identita.optional(),
 });
 type Edition = z.infer<typeof edition>;
 type Row = Edition["rows"][number];
@@ -72,6 +74,7 @@ async function load(signal: AbortSignal) {
   const data = edition.parse(await response.json());
   const { rows, coverage: c, byCup, byCig, pnrrCups, sources } = data;
   if (
+    (data.entities && !valido(data.entities, rows)) ||
     c.withCig !== rows.length ||
     c.withCig > c.publications ||
     c.withCard !== c.withCup + c.withoutCup ||
@@ -106,6 +109,9 @@ const options = {
   multiple: "Più CIG sullo stesso progetto",
   pnrr: "Progetti nel registro PNRR",
   document: "CIG verificati nel PDF",
+  operator: "Aggiudicatari identificati",
+  place: "Luoghi citati direttamente",
+  work: "Interventi proposti nel piano",
 };
 
 function topic(r: Row) {
@@ -117,7 +123,11 @@ function result(data: Edition, row: Row, text: string, filter: string) {
     .trim()
     .toUpperCase()
     .replace(/^(?:CIG|CUP|ALBO)[:\s]+/, "");
+  const { operators, works, mentions } = relazioni(data.entities, row);
   const terms = [
+    ...works.flatMap((w) => [w.title, w.id]),
+    ...mentions.flatMap((p) => [p.label, p.id]),
+    ...operators.map((o) => o.key),
     row.number,
     row.act?.number,
     row.document?.determination,
@@ -134,6 +144,9 @@ function result(data: Edition, row: Row, text: string, filter: string) {
   } else if (/^[A-Z0-9]{10}$/.test(q) && /\d/.test(q)) {
     if (q !== row.cig) return false;
   } else if (q && !terms.some((part) => part?.toUpperCase().includes(q))) return false;
+  if (filter === "operator") return operators.length > 0;
+  if (filter === "place") return mentions.length > 0;
+  if (filter === "work") return works.length > 0;
   if (filter === "document") return !!row.document;
   if (filter === "repeated") return data.byCig[row.cig].length > 1;
   if (filter === "multiple") return row.cups.some((id) => data.byCup[id].length > 1);
@@ -200,6 +213,7 @@ function Publication({ row, data, ids }: { row: Row; data: Edition; ids: Set<str
           )}
         </div>
         <div>
+          <Identita indice={data.entities} row={row} />
           {status === "missing" && (
             <span>Controlla il codice sul sito ANAC. L’estratto copre solo parte delle gare.</span>
           )}
@@ -271,13 +285,30 @@ function Results({
         </span>
       </div>
       <p>Una gara può comparire in più atti. I collegamenti mancanti non provano irregolarità.</p>
+      {data.entities && (
+        <small>
+          {data.entities.observedOn
+            ? data.entities.coverage.operators +
+              " operatori su " +
+              data.entities.coverage.cigsWithOperator +
+              " CIG"
+            : "Aggiudicatari non valutabili"}
+          {data.entities.atlas
+            ? " · " +
+              data.entities.coverage.places +
+              " luoghi citati · " +
+              data.entities.coverage.works +
+              " interventi proposti"
+            : " · Atlante non disponibile"}
+        </small>
+      )}
       <div className="mc-filters">
         <label className="mc-search">
           <Search size={18} aria-hidden />
           <input
             type="search"
             aria-label="Cerca tra gli atti collegati"
-            placeholder="Albo, atto, CIG, CUP o tema"
+            placeholder="Albo, atto, CIG, CUP, tema o luogo"
             value={q}
             maxLength={100}
             onChange={(e) => change(e.target.value, filter)}
@@ -336,6 +367,15 @@ function Results({
         <p>
           Le schede ambigue, annullate o discordanti restano fuori dai collegamenti ai progetti. Il
           rinvio al PNRR riguarda il progetto e non certifica la fonte dei fondi del singolo lotto.
+        </p>
+        <p>
+          {data.entities?.observedOn && (
+            <>
+              Aggiudicatari ANAC · CC BY-SA 4.0 · {giorno(data.entities.observedOn)}.
+              L’aggiudicazione non attesta l’esecuzione.{" "}
+            </>
+          )}
+          I luoghi sono citazioni dirette. La presenza nel piano non prova l’avvio dei lavori.
         </p>
         <p>
           ANAC · elaborazione su dati CC BY-SA 4.0.{" "}
