@@ -58,13 +58,13 @@ describe("Densità della rassegna", () => {
       render(<Cronaca />);
       const iniziale = await screen.findByRole("button", { name: "Ipotesi di reato" }, { timeout: 10000 });
       expect(iniziale.getAttribute("aria-pressed")).toBe("true");
-      expect(screen.getByText("Tutti i luoghi").textContent).toContain(String(casi.length));
+      expect(screen.getByRole("button", { name: /^Tutti i luoghi\b/ }).textContent).toContain(String(casi.length));
       fireEvent.click(screen.getByText("Tutta la cronaca"));
-      expect(screen.getByText("Tutti i luoghi").textContent).toContain(String(archivio!.length));
+      expect(screen.getByRole("button", { name: /^Tutti i luoghi\b/ }).textContent).toContain(String(archivio!.length));
       fireEvent.click(screen.getByRole("button", { name: /^Solo comune/ }));
       expect(screen.getByText(/Nessuna posizione in mappa/)).toBeTruthy();
       fireEvent.click(iniziale);
-      expect(screen.getByText("Tutti i luoghi").getAttribute("aria-pressed")).toBe("true");
+      expect(screen.getByRole("button", { name: /^Tutti i luoghi\b/ }).getAttribute("aria-pressed")).toBe("true");
     } finally {
       history.replaceState(null, "", precedente);
       if (svg) Object.defineProperty(SVGSVGElement.prototype, "createSVGRect", svg);
