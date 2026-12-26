@@ -72,3 +72,23 @@ Testi in `src/data/tracce.ts`, luoghi in `src/data/tracceLuoghi.ts`. Aggiungere 
 ## Illustrazioni
 
 `src/assets/tracce/castello.webp` è un ritaglio di `public/lamezia-incisione.webp`. Le tessere SVG degli strati sono disegni decorativi e non riproducono murature reali.
+
+## Atlante storico e censimento del 26 dicembre 2026
+
+La vista `/tracce/?vista=tempo` usa le stesse schede della cronologia. Il periodo è un raggruppamento editoriale. La datazione di un reperto non è un intervallo di sovranità, occupazione o esistenza del sito. La presenza di un gruppo linguistico non equivale a dominio politico. Le undici tappe sono una guida di lettura separata e non vengono contate due volte.
+
+Il campo facoltativo `site` riguarda una testimonianza. L'identificatore coincide con `place` quando il riferimento geografico è documentato. Un sito noto solo per nome ha il proprio ID locale e nessun punto. Lo stato riguarda l'interpretazione, non la precisione delle coordinate. «Attestato» indica un riscontro esplicito nella fonte citata, «ipotizzato» una proposta dell'autore, «discusso» più letture incompatibili o ubicazioni alternative. «Memoria locale» segnala una testimonianza familiare. La revisione scientifica resta aperta.
+
+Il filtro sugli insediamenti comprende nuclei abitati, rioni, complessi monastici, edifici residenziali e ville, anche ipotetiche se indicate come tali. Esclude i reperti isolati, le necropoli, gli approdi e le strutture di funzione controversa. Il CSV UTF-8 separato da punto e virgola segue i filtri. Ogni riga rappresenta una testimonianza, anche toponomastica. Un valore vuoto per insediamento significa ancora da classificare. Per contare gli insediamenti distinguere gli ID dei luoghi e separare i dintorni, come Acconia e Vena di Maida. Le colonne delle fonti e degli URL mantengono lo stesso ordine.
+
+Il grafo JSON della vista conserva le identità locali e i collegamenti inversi. La generazione dell'Atlante civico aggiunge al JSON-LD le testimonianze, i periodi e le voci lessicali di Tracce. Solo `atlas` identifica direttamente un luogo civico. `within` fornisce contesto e non attribuisce al contenitore le testimonianze del sito. L'associazione lessicale a un'epoca rimanda alla lettura di Tracce. Nessun aggiornamento ai conteggi amministrativi.
+
+### Fonti e aggiornamento
+
+Sintesi editoriali di schede e studi pubblicamente consultabili, senza ripubblicare testi integrali, immagini o cartografie. Aggiornamento manuale dopo confronto tra fonte, nome, datazione e località. Conservare il numero di scheda o la pagina e le ipotesi concorrenti. Rieseguire i test di Tracce e del grafo e la generazione dell'Atlante.
+
+- [Mancuso e Taliano Grasso](https://www.sambiase.com/index.php?Itemid=11&catid=70&id=139%3Asiti-archeologici-nellaria-del-lametino&option=com_content&view=article), schede 32, 33, 36–39, 42, 44, 47, 48, 52. Palazzo e Palazzi sono località differenti. La località di San Pietro della scheda 46 non è stata equiparata a San Pietro Lametino.
+- [Davide Mastroianni, Layers 4 (2019)](https://www.academia.edu/41009625/Indagini_preliminari_di_aerofotointepretazione_archeologica_nella_piana_settentrionale_di_Lamezia_Terme_CZ_Terina_e_il_suo_territorio_pp_39_57), pp. 44–47, e [Paolo Orsi, trascrizione](https://www.inviaggioincalabria.it/alla-ricerca-di-terina-di-paolo-orsi/). Le strutture di San Sidero hanno interpretazioni diverse. Aquae Angae non è più ancorata alle terme di Caronte. Per Elemosina si conserva il carattere ipotetico della ricostruzione.
+- [Gioacchino Strano](https://www.academia.edu/114105992/L_AREA_DELL_ISTMO_LAMETINO_IN_ET%C3%80_BIZANTINA_SECOLI_VII_XI_CROCEVIA_DI_POPOLI_E_DI_CULTURE), pp. 129–133, e [Cristina Torre](https://www.tabedizioni.it/web/content/book/81/preview_file/la-passio-dei-santi-senatore-viatore-cassiodoro-e-dominata-226.pdf#page=11), p. 19. Il Brébion descrive beni ecclesiastici. Il diploma del 1062 menziona due porti, senza stabilirne qui le coordinate.
+- [Museo archeologico lametino](https://www.comune.lamezia-terme.cz.it/it/page/museo-archeologico-lametino) per i materiali di San Pietro Lametino e dei Quaranta Martiri. [Famiglia La Ferla](https://www.agriturismotrigna.it/la-storia/) per la scuola di Trigna, da confrontare con registri scolastici.
+- San Pietro Lametino, Sant'Ermia e Trigna usano il centro del rettangolo della località ISTAT 2021 nel repertorio geografico comunale di progetto, come orientamento moderno. Nessuna deduzione su sito di scavo, posizione della scuola o proprietà delle terre.
