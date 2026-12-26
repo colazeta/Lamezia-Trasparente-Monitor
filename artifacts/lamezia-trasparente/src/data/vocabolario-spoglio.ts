@@ -6199,4 +6199,249 @@ export const spoglio: Entry[] = [
       { spelling: "serpi", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 22 contando dall’alto", page: 4, kind: "Testo", readingId: "tuoni-marzo" },
     ],
   },
+  {
+    id: "barriquerta",
+    lemma: "a barriquerta",
+    category: "locuzione avverbiale",
+    italian: "ad ogni buon fine, comunque",
+    definition: "Si dice quando ci si prepara a un’eventualità. Per esempio, si porta l’ombrello anche se è uscito il sole.",
+    forms: [
+      { spelling: "a barriquerta", area: "sambiase", source: "precauzione", locator: "Apertura · forma di Sambiase richiamata da Santo Sesto", kind: "Glossa" },
+      { spelling: "a barriquestra", area: "nicastro", source: "precauzione", locator: "Apertura · forma di Nicastro", kind: "Glossa", detail: "Variante locale" },
+    ],
+  },
+  {
+    id: "papararo",
+    lemma: "papararo",
+    category: "nome di mestiere",
+    italian: "guardiano di oche e anatre",
+    definition: "A Trigna era la persona che portava gli animali al pascolo. La parola compare in un ricordo familiare scritto in italiano.",
+    forms: [
+      { spelling: "papararo", area: "lametino", source: "trigna", locator: "Elenco degli animali allevati a Trigna", kind: "Testo", readingId: "scuola-trigna" },
+    ],
+  },
+  {
+    id: "vagliu-arco",
+    lemma: "vàgliu",
+    category: "nome",
+    italian: "passaggio ad arco",
+    definition: "Apertura senza portone che dalla strada dà accesso a una corte o a un orto. Chi si ferma sotto l’arco è ancora al coperto.",
+    forms: [
+      { spelling: "vagliu", area: "sambiase", source: "vagli", locator: "Definizione iniziale e locuzione «sutta 'u vagliu»", kind: "Testo", readingId: "portoni-ferrucci", detail: "Grafia senza accento" },
+    ],
+  },
+  {
+    id: "zullu",
+    lemma: "zullu",
+    category: "nome",
+    italian: "passaggio sulle spalle o su un mezzo",
+    definition: "Nel gioco dei bambini si faceva un pezzo di strada trasportati da un’altra persona, da un animale o da un carro.",
+    forms: [
+      { spelling: "zullu", area: "sambiase", source: "zullu", locator: "Il gioco dei bambini sambiasini", kind: "Testo", readingId: "passaggio-asino" },
+    ],
+  },
+  {
+    id: "cudursu",
+    lemma: "cudursu",
+    category: "nome",
+    italian: "groppa",
+    definition: "Nel ricordo del giro sull’asino, la parte della groppa a ridosso della coda.",
+    forms: [
+      { spelling: "cudursu", area: "sambiase", source: "zullu", locator: "Il posto sull’asino", kind: "Testo", readingId: "passaggio-asino" },
+    ],
+  },
+  {
+    id: "zumbullari",
+    lemma: "zumbullari",
+    category: "verbo",
+    italian: "accollare, rifilare",
+    definition: "Mettere qualcosa a carico di un altro, anche con una certa furbizia.",
+    forms: [
+      { spelling: "zumbullari", area: "sambiase", source: "zullu", locator: "Commento all’esempio delle castagne", kind: "Testo", readingId: "passaggio-asino" },
+    ],
+  },
+  {
+    id: "assallupari",
+    lemma: "assallupari",
+    category: "verbo",
+    italian: "farsi carico del dolore altrui",
+    definition: "Sentire su di sé la sofferenza di un’altra persona, per esempio quella di un figlio malato.",
+    forms: [
+      { spelling: "assallupari", area: "sambiase", source: "zullu", locator: "Esempi di malattia e lutto", kind: "Testo", readingId: "passaggio-asino" },
+    ],
+  },
+  {
+    id: "arie",
+    lemma: "arie",
+    category: "nome plurale",
+    italian: "aie",
+    definition: "Spiazzi soleggiati e ventilati, utilizzati sia per la trebbiatura sia per far seccare i mattoni.",
+    forms: [
+      { spelling: "arie", area: "lametino", source: "edilizia", locator: "Luoghi di produzione dei mattoni", kind: "Testo", readingId: "mattoni-aia" },
+    ],
+  },
+  {
+    id: "chjancotta",
+    lemma: "chjancotta",
+    category: "nome",
+    italian: "pietra da appoggio",
+    definition: "Una pietra piana distribuisce il peso della trave sul muro. Gli autori descrivono anche pietre regolari agli angoli delle case.",
+    forms: [
+      { spelling: "chjancotta", area: "lametino", source: "edilizia", locator: "Incasso delle travi", kind: "Testo", readingId: "mattoni-aia" },
+      { spelling: "chjancotte", area: "lametino", source: "edilizia", locator: "Angoli e base della muratura", kind: "Testo", readingId: "mattoni-aia", detail: "Plurale" },
+    ],
+  },
+  {
+    id: "trona-pietre",
+    lemma: "trona",
+    category: "nome plurale",
+    italian: "grandi pietre da muro",
+    definition: "Pietre pesanti che, insieme ai mazzacani, formano la struttura del muro. Gli autori non distinguono le due pezzature.",
+    forms: [
+      { spelling: "trona", area: "lametino", source: "edilizia", locator: "Pietre da venti a cinquanta chili", kind: "Testo", readingId: "muro-garzoni" },
+    ],
+  },
+  {
+    id: "mazzacani",
+    lemma: "mazzacani",
+    category: "nome plurale",
+    italian: "grosse pietre da costruzione",
+    definition: "Blocchi di pietra che i muratori accostavano ad altri sassi di dimensioni diverse.",
+    forms: [
+      { spelling: "mazzacani", area: "lametino", source: "edilizia", locator: "Pietre da venti a cinquanta chili", kind: "Testo", readingId: "muro-garzoni" },
+    ],
+  },
+  {
+    id: "savurra",
+    lemma: "savurra",
+    category: "nome",
+    italian: "pietrame minuto",
+    definition: "Pietruzze mescolate alla malta per colmare gli spazi tra i sassi più grandi.",
+    forms: [
+      { spelling: "savurra", area: "lametino", source: "edilizia", locator: "Riempimento dei vuoti", kind: "Testo", readingId: "muro-garzoni" },
+    ],
+  },
+  {
+    id: "cuticchjatura",
+    lemma: "cuticchjatura",
+    category: "nome",
+    italian: "rasatura grossolana del muro",
+    definition: "Rivestimento economico di malta e piccoli frammenti che protegge i mattoni crudi.",
+    forms: [
+      { spelling: "cuticchjatura", area: "lametino", source: "edilizia", locator: "Protezione dei blocchi di terra", kind: "Testo", readingId: "muro-garzoni" },
+    ],
+  },
+  {
+    id: "cuticchji",
+    lemma: "cuticchji",
+    category: "nome plurale",
+    italian: "sassolini o cocci",
+    definition: "Frammenti incorporati nella malta per ricoprire le pareti di terra cruda.",
+    forms: [
+      { spelling: "cuticchji", area: "lametino", source: "edilizia", locator: "Composizione della cuticchjatura", kind: "Testo", readingId: "muro-garzoni" },
+    ],
+  },
+  {
+    id: "civatura",
+    lemma: "civatura",
+    category: "nome",
+    italian: "rivestimento di pietre e cocci",
+    definition: "File di schegge di pietra e pezzi di tegole di recupero proteggono la parete e le danno colore.",
+    forms: [
+      { spelling: "civatura", area: "lametino", source: "edilizia", locator: "Posa a mosaico", kind: "Testo", readingId: "muro-garzoni" },
+    ],
+  },
+  {
+    id: "civare",
+    lemma: "civare",
+    category: "verbo",
+    italian: "imboccare a piccole dosi",
+    definition: "Dare da mangiare ai pulcini un poco alla volta. Gli autori accostano il gesto a quello dei garzoni sul muro.",
+    forms: [
+      { spelling: "civare", area: "lametino", source: "edilizia", locator: "Confronto con l’alimentazione dei pulcini", kind: "Testo", readingId: "muro-garzoni" },
+    ],
+  },
+  {
+    id: "discipuli",
+    lemma: "discipuli",
+    category: "nome plurale",
+    italian: "garzoni, apprendisti",
+    definition: "I giovani che imparavano il mestiere in cantiere e curavano il rivestimento della facciata sotto la guida del mastro.",
+    forms: [
+      { spelling: "discipuli", area: "lametino", source: "edilizia", locator: "Chi eseguiva la civatura", kind: "Testo", readingId: "muro-garzoni" },
+    ],
+  },
+  {
+    id: "fravica",
+    lemma: "fràvica",
+    category: "nome",
+    italian: "costruzione, opera edilizia",
+    definition: "L’impresa di costruire una casa, accostata nel proverbio alle fatiche di una causa.",
+    forms: [
+      { spelling: "Fràvica", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 24 contando dall’alto", page: 2, kind: "Testo", readingId: "casa-liti", detail: "Maiuscole della fonte" },
+    ],
+  },
+  {
+    id: "pruvati",
+    lemma: "prùvati",
+    category: "verbo",
+    italian: "provate",
+    definition: "Si invita chi ascolta a giudicare solo dopo aver fatto esperienza.",
+    forms: [
+      { spelling: "prùvati", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 24 contando dall’alto", page: 2, kind: "Testo", readingId: "casa-liti" },
+    ],
+  },
+  {
+    id: "salutu",
+    lemma: "salutu",
+    category: "nome",
+    italian: "saluto",
+    definition: "La parola di cortesia che si rivolge a chi si incontra.",
+    forms: [
+      { spelling: "salutu", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 12 contando dall’alto", page: 3, kind: "Testo", readingId: "saluto-risposta" },
+    ],
+  },
+  {
+    id: "doveri",
+    lemma: "doveri",
+    category: "nome",
+    italian: "dovere",
+    definition: "L’obbligo di cortesia che qui ricade su chi riceve un saluto.",
+    forms: [
+      { spelling: "doveri", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 12 contando dall’alto", page: 3, kind: "Testo", readingId: "saluto-risposta" },
+    ],
+  },
+  {
+    id: "savanta",
+    lemma: "s'avanta",
+    category: "verbo",
+    italian: "si vanta",
+    definition: "Si attribuisce da sé un merito davanti agli altri.",
+    forms: [
+      { spelling: "s'avanta", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 28 contando dall’alto", page: 3, kind: "Testo", readingId: "lode-solo" },
+    ],
+  },
+  {
+    id: "caru",
+    lemma: "caru",
+    category: "aggettivo",
+    italian: "caro, prezioso",
+    definition: "Qualcosa a cui si è affezionati o che si custodisce con cura.",
+    forms: [
+      { spelling: "caru", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 47 contando dall’alto", page: 3, kind: "Testo", readingId: "poco-caro" },
+    ],
+  },
+  {
+    id: "musca",
+    lemma: "mùsca",
+    category: "nome",
+    italian: "mosca",
+    definition: "Il piccolo insetto che nei modi di dire fa imbizzarrire l’asino o diventa enorme agli occhi di un permaloso.",
+    forms: [
+      { spelling: "musca", area: "lametino", source: "mosca", locator: "Prima espressione · l’asino infastidito", kind: "Testo", readingId: "mosca-scatti", detail: "Grafia senza accento" },
+      { spelling: "musca", area: "lametino", source: "mosca", locator: "Seconda espressione · la permalosità", kind: "Testo", readingId: "mosca-cavallo", detail: "Grafia senza accento" },
+      { spelling: "mùsca", area: "lametino", source: "mosca", locator: "Terza espressione · la mitezza", kind: "Testo", readingId: "mosca-mite" },
+      { spelling: "Musca", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 23, formula 2 nella trascrizione", kind: "Testo", readingId: "mosca-vespa", detail: "Maiuscole della fonte" },
+    ],
+  },
 ];
