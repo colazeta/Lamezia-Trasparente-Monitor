@@ -1236,14 +1236,16 @@
       "title": "La gara di Natale",
       "category": "Sport",
       "place": "numistrano",
-      "start": "2026-12-27",
-      "cost": "unknown",
+      "start": "2026-12-27T09:30",
+      "cost": "paid",
       "sources": [
+        "https://www.lametino.it/images/gara-2026-12-23-alle-12.03.11_3efdfe11b95581e5.jpg",
         "https://www.lametino.it/eventi/lamezia-su-corso-numistrano-la-terza-edizione-de-la-gara-di-natale-il-27-dicembre.html",
         "https://www.lameziainforma.it/istituzione/2026/12/11/stanzati-5-000-euro-in-contributi-a-valere-sul-bilancio-comunale-per-le-tre-giornate-natalizie-di-sport/70790/"
       ],
-      "checked": "2026-12-23",
-      "note": "Terza edizione, organizzata dal Violetta Club."
+      "checked": "2026-12-26",
+      "note": "Ritrovo alle 9:30, prima partenza alle 10:30. Contributo di partecipazione alla gara di 5 euro.",
+      "family": true
     },
     {
       "id": "mulino-festa27",
@@ -1293,6 +1295,22 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "natale-in-sicurezza-27",
+      "title": "Natale in sicurezza",
+      "category": "Sport",
+      "place": "numistrano",
+      "start": "2026-12-27T15:00",
+      "end": "2026-12-27T20:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/images/gara-2026-12-23-alle-12.03.11_3efdfe11b95581e5.jpg",
+        "https://www.lametino.it/eventi/lamezia-su-corso-numistrano-la-terza-edizione-de-la-gara-di-natale-il-27-dicembre.html"
+      ],
+      "checked": "2026-12-26",
+      "family": true,
+      "note": "Attività per bambini sul soccorso e sul rispetto dell’ambiente."
     },
     {
       "id": "mulino-stella27",
