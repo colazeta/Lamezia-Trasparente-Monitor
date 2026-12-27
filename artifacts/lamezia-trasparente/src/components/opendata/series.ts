@@ -38,6 +38,7 @@ export type Series = {
   rows: Point[];
   note: string;
   category?: boolean;
+  projects?: Map<string, { title: string; cup: string | null; amount: Value; paid: Value; funded: Value }[]>;
 };
 export const ages = structure;
 export const fmt = (n: Value) =>
@@ -160,11 +161,11 @@ export async function getSeries(id: string): Promise<Series> {
   if (id === "lamezia-tourist-stays-2025")
     return {
       source: "ISTAT",
-      fields: ["Pernottamenti", "Arrivi"],
+      fields: ["Pernottamenti", "Arrivi", "Permanenza media (notti)", "Quota pernottamenti annui (%)"],
       note: "Gli arrivi contano registrazioni anche ripetute. Le presenze corrispondono alle notti.",
       rows: tourism.months.map((r) => ({
         label: r.period,
-        values: [r.nights, r.arrivals],
+        values: [r.nights, r.arrivals, r.arrivals ? r.nights / r.arrivals : null, tourism.totals.nights ? 100 * r.nights / tourism.totals.nights : null],
       })),
     };
   if (id === "lamezia-foreign-residents-age-sex")
@@ -218,6 +219,36 @@ export async function getSeries(id: string): Promise<Series> {
       }),
     };
   }
+  if (id === "lamezia-pnrr-projects") {
+    const [{ LAMEZIA_PNRR_STATIC_DATA }, { matchPayments, paymentData }] = await Promise.all([
+      import("@/data/lameziaPnrr"), import("@/lib/pnrrPayments"),
+    ]);
+    const all = LAMEZIA_PNRR_STATIC_DATA.projects.map((p, i) => ({ ...p, key: p.source_id + ":" + i }));
+    const payments = matchPayments(all);
+    const projects: NonNullable<Series["projects"]> = new Map();
+    for (const p of all) {
+      const label = p.mission?.trim() || "Missione non indicata";
+      const group = projects.get(label) ?? [];
+      const record = payments.get(p.key);
+      group.push({ title: p.title, cup: p.cup, amount: p.amount_eur,
+        paid: record?.paidPnrr, funded: record?.fundedPnrr });
+      projects.set(label, group);
+    }
+    const total = (ns: Value[]) => ns.some(n => n != null)
+      ? ns.reduce<number>((s,n) => s + Math.round((n ?? 0) * 100), 0) / 100 : null;
+    return {
+      category: true, projects,
+      source: "Comune · Italia Domani " + paymentData.referenceDate,
+      fields: ["Progetti", "Importi comunali noti (€)", "Pagamenti confrontabili (€)", "Finanziamenti confrontabili (€)", "Avanzamento (%)", "CUP confrontabili"],
+      note: "Avanzamento sui soli CUP univoci con pagamenti e finanziamento PNRR positivo. Importi comunali separati.",
+      rows: [...projects].map(([label, group]) => {
+        const pairs = group.filter(p => p.paid != null && (p.funded ?? 0) > 0);
+        const paid = total(pairs.map(p => p.paid)), funded = total(pairs.map(p => p.funded));
+        return { label, values: [group.length, total(group.map(p => p.amount)), paid, funded,
+          funded && paid != null ? 100 * paid / funded : null, pairs.length] };
+      }),
+    };
+  }
   const p = __OPEN_DATA_PREVIEWS__[id];
   if (!p) throw Error(id);
   const [source, unit, note] = (
@@ -231,11 +262,6 @@ export async function getSeries(id: string): Promise<Series> {
         "Comune",
         "Famiglie",
         "Numero di figli. Anno non dichiarato. Escluse le famiglie senza figli.",
-      ],
-      "lamezia-pnrr-projects": [
-        "Comune · OpenCUP",
-        "Progetti",
-        "Progetti per missione. I conteggi non misurano pagamenti.",
       ],
       "beni-confiscati-lamezia-documentati": [
         "ANBSC · Comune",
