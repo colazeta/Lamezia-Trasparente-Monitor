@@ -102,7 +102,7 @@ export const DEFAULT_OPEN_DATA_THEME_ID = "climate-territory";
 
 export const OPEN_DATA_SOURCE_REGISTRY: readonly OpenDataSourceDefinition[] = [
   { id: "open-meteo", label: "Open-Meteo" },
-  { id: "assaeroporti", label: "Assaeroporti" },
+  { id: "assaeroporti", label: airTrafficMetadata.source },
   { id: "istat", label: "ISTAT" },
   { id: "ibmdr", label: "IBMDR" },
   { id: "comune-opendata", label: "Comune di Lamezia Terme · Open Data" },
