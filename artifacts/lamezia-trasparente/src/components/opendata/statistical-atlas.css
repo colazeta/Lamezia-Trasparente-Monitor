@@ -1,0 +1,351 @@
+.sa {
+  --oggi-navy: hsl(214 56% 15%);
+  --oggi-grid: hsl(210 34% 72% / 0.32);
+  --oggi-art-castle: hsl(26 72% 61%);
+  --oggi-art-hillside: hsl(216 35% 32%);
+  --oggi-art-sienna: hsl(8 47% 46%);
+  --oggi-art-lamp: hsl(42 97% 78%);
+  --oggi-art-roof: hsl(358 40% 24%);
+  --sun: hsl(34 100% 76%);
+  --paper: hsl(210 55% 97%);
+  --sea: hsl(172 67% 69%);
+  --ice: hsl(207 100% 76%);
+  --heat: hsl(14 100% 75%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 0 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.sa-main {
+  background: var(--oggi-navy);
+  color: var(--paper);
+  padding: 16px 19px 6px;
+  border-radius: 20px;
+  min-width: 0;
+}
+.sa-line,
+.sa-tabs,
+.sa-key,
+.sa summary,
+.sa-measure,
+.sa-bars button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sa button,
+.sa select,
+.sa summary,
+.sa a {
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+}
+.sa button:focus-visible,
+.sa-plot:focus-visible,
+.sa select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.sa h1,
+.sa h2,
+.sa h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+.sa h2 {
+  margin-block: 14px;
+}
+.sa h1 {
+  white-space: nowrap;
+  letter-spacing: -1px;
+  font-size: 25px;
+}
+.sa select,
+.sa input {
+  background: var(--oggi-navy);
+  color: var(--sun);
+  max-width: 100%;
+  border-radius: 8px;
+  padding: 4px;
+  min-width: 0;
+}
+.sa label {
+  display: block;
+  font-size: 14px;
+  margin: 6px 0;
+}
+.sa label input {
+  border: 1px solid currentColor;
+  min-height: 38px;
+  vertical-align: middle;
+}
+.sa-line select {
+  max-width: 55%;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+.sa-tabs {
+  gap: 0;
+  border-bottom: 1px solid var(--oggi-grid);
+  margin: 5px 0 12px;
+}
+.sa-tabs button {
+  flex: 1;
+  border-bottom: 2px solid transparent;
+}
+.sa-main .sa-tabs button[aria-pressed="true"] {
+  color: var(--sun);
+  border-color: currentColor;
+}
+.sa-value {
+  position: relative;
+  min-height: 112px;
+  padding: 5px 0 0;
+  isolation: isolate;
+}
+.sa-value small {
+  display: block;
+  color: var(--sun);
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  max-width: 65%;
+}
+.sa-value .od-sky {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38%;
+  max-height: 100px;
+  z-index: -1;
+  color: var(--sun);
+}
+.sa-value output {
+  display: block;
+  font:
+    clamp(36px, 11vw, 56px)/1.15 Georgia,
+    serif;
+  letter-spacing: -1.6px;
+  margin: 4px 0;
+}
+.sa p {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 9px 0;
+}
+.sa-value p {
+  background: var(--oggi-navy);
+  width: fit-content;
+  color: var(--sun);
+}
+.sa-plot {
+  touch-action: pan-y;
+  cursor: crosshair;
+  outline-offset: 2px;
+}
+.sa-plot svg {
+  width: 100%;
+  display: block;
+  max-height: 300px;
+  pointer-events: none;
+}
+.sa-key {
+  font-size: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0 3px;
+}
+.sa-key span:first-child {
+  color: var(--ice);
+}
+.sa-key span:nth-child(2) {
+  color: var(--sun);
+}
+.sa-key span:nth-child(3):not(:last-child) {
+  color: var(--heat);
+}
+.sa[data-kind="air"] .sa-key span:first-child {
+  color: var(--sea);
+}
+.sa-source {
+  margin-top: 8px;
+  border-top: 1px solid var(--oggi-grid);
+}
+.sa-source button,
+.sa-source a {
+  color: var(--sun);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.sa-side {
+  min-width: 0;
+  padding: 20px 4px 0;
+}
+.sa-side small,
+.sa-side p {
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+}
+.sa-side .sa-tabs {
+  background: hsl(var(--muted));
+  border-radius: 12px;
+  padding: 4px;
+  margin-top: 12px;
+}
+.sa-side .sa-tabs button[aria-pressed="true"] {
+  background: hsl(var(--background));
+  border-radius: 9px;
+  color: hsl(var(--primary));
+}
+.sa-band {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 7px;
+  gap: 2px;
+  margin: 14px 0 4px;
+}
+.sa-band i {
+  background: hsl(172 60% 35%);
+}
+.sa-band i:nth-child(2) {
+  background: hsl(30 88% 55%);
+}
+.sa-band i:nth-child(3) {
+  background: hsl(221 60% 49%);
+}
+.sa-side summary,
+.sa-measure {
+  width: 100%;
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 10px 0;
+  text-align: left;
+  list-style: none;
+}
+.sa-side summary span {
+  flex: 1;
+}
+.sa-side summary small {
+  width: 60px;
+  text-align: right;
+}
+.sa-side summary b,
+.sa-measure b {
+  font-size: 17px;
+}
+.sa-measure small {
+  display: block;
+  font-weight: 400;
+}
+.sa-measure[aria-pressed="true"],
+.sa-link,
+.sa-table button {
+  color: hsl(var(--primary));
+}
+.sa-bars {
+  max-height: 260px;
+  overflow: auto;
+}
+.sa-bars button {
+  display: flex;
+  width: 100%;
+  position: relative;
+  padding: 7px 0 12px;
+  text-align: left;
+}
+.sa-bars i {
+  height: 5px;
+  position: absolute;
+  bottom: 2px;
+  background: var(--ice);
+  border-radius: 4px;
+}
+.sa-bars button[aria-pressed="true"] {
+  color: var(--sun);
+}
+.sa-bars button[aria-pressed="true"] i {
+  background: var(--sun);
+}
+.sa-table summary:after,
+.sa details:not(.sa-table) summary:after {
+  content: "+";
+}
+.sa details[open] summary:after {
+  content: "−";
+}
+.sa-table > div {
+  max-height: 285px;
+  overflow: auto;
+}
+.sa-table table {
+  font-size: 13px;
+  width: 100%;
+}
+.sa-table th,
+.sa-table td {
+  padding: 9px 6px;
+  text-align: right;
+  white-space: nowrap;
+}
+.sa-table th {
+  position: sticky;
+  top: 0;
+  background: hsl(var(--background));
+}
+@media (max-width: 520px) {
+  .sa-main {
+    border-radius: 0;
+    margin-inline: -16px;
+  }
+  .sa-side {
+    padding-inline: 0;
+  }
+  .sa-tabs button {
+    font-size: 13px;
+  }
+  .sa-key {
+    font-size: 11px;
+  }
+  .sa-main {
+    padding-inline: 16px;
+  }
+}
+@media (min-width: 840px) {
+  .sa {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 44px);
+    align-items: start;
+  }
+  .sa-side {
+    padding-top: 18px;
+  }
+  .sa-main {
+    padding: 22px 28px 12px;
+  }
+  .sa-value .od-sky {
+    max-height: 125px;
+  }
+  .sa-value {
+    min-height: 140px;
+  }
+  .sa-key,
+  .sa p {
+    font-size: 14px;
+  }
+  .sa h1 {
+    font-size: 32px;
+  }
+  .sa h3 {
+    font-size: 24px;
+  }
+  .sa-tabs button {
+    font-size: 16px;
+  }
+}

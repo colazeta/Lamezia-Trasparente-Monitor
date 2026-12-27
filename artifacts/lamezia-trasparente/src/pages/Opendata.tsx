@@ -1,4 +1,4 @@
-import { SectionCover } from "@/components/layout/SectionCover";
+
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -140,6 +140,7 @@ type OpenDataArchiveFamily = {
   id: string;
   label: string;
   theme: OpenDataThemeCategory;
+  showFuel: boolean;
   items: OpenDataArchiveItem[];
 };
 
@@ -155,6 +156,8 @@ function getArchiveItems(): OpenDataArchiveItem[] {
 }
 
 const archiveItems = getArchiveItems();
+const StatisticalAtlas = lazy(() => import("@/components/opendata/StatisticalAtlas"));
+const atlasCatalog = archiveItems.map(({dataset}) => ({id: dataset.id, label: dataset.label.replace(/ [·-] Lamezia Terme$/, "")}));
 const downloadFormats = [...new Set(
   archiveItems.flatMap(({ files }) => files.map((file) => file.format)),
 )].sort();
@@ -318,10 +321,12 @@ export function Opendata() {
   const { themeId: selectedThemeId, datasetId: selectedDatasetId } =
     useMemo(() => readOpenDataArchiveSelection(search), [search]);
   const [statusOpen, setStatusOpen] = useState(false);
+  const [keepAtlas, setKeepAtlas] = useState(false);
   const datasetOrigin = useRef<{
     themeId: string | null;
     datasetId: string;
     fromStatus: boolean;
+    fromAtlas: boolean;
   } | null>(null);
   const [query, setQuery] = useState("");
   const [fileFormat, setFileFormat] = useState("");
@@ -379,13 +384,14 @@ export function Opendata() {
     writeOpenDataArchiveSelection(themeId, null);
   };
 
-  const selectDataset = (datasetId: string, fromStatus = false) => {
+  const selectDataset = (datasetId: string, fromStatus = false, fromAtlas = false) => {
+    setKeepAtlas(fromAtlas);
     const item = archiveItems.find((entry) => entry.dataset.id === datasetId);
     if (!item) return;
     // Returning after a filtered lookup must restore its original scope,
     // including the cross-theme list. Shared links remain canonical.
-    datasetOrigin.current = fromStatus || searching
-      ? { themeId: selectedThemeId, datasetId, fromStatus }
+    datasetOrigin.current = fromStatus || searching || fromAtlas
+      ? { themeId: selectedThemeId, datasetId, fromStatus, fromAtlas }
       : null;
     if (fromStatus) setStatusOpen(true);
     nextFocus.current = DATASET_DETAIL_FOCUS_ID;
@@ -402,7 +408,7 @@ export function Opendata() {
       setFileFormat("");
     }
     if (selectedDatasetId) {
-      nextFocus.current = origin?.fromStatus
+      nextFocus.current = origin?.fromAtlas ? "atlas-more" : origin?.fromStatus
         ? statusDatasetButtonId(selectedDatasetId)
         : datasetButtonId(selectedDatasetId);
     }
@@ -414,10 +420,10 @@ export function Opendata() {
   const showFuel = (!selectedTheme || isMobilityTheme) &&
     ["", "csv", "geojson"].includes(fileFormat.toLowerCase()) &&
     normaliseSearch(query).split(" ").every(word =>
-      "prezzi carburanti benzina gasolio diesel gpl distributori impianti lamezia terme mimit mobilita serie storiche csv geojson".includes(word)
+      word !== "json" && "prezzi carburanti benzina gasolio diesel gpl distributori impianti lamezia terme mimit mobilita serie storiche csv geojson".includes(word)
     );
 
-  const datasetList = showFuel && !visibleArchiveItems.length ? null : (
+  const datasetList = (
     <CuratedDatasetList
       items={visibleArchiveItems}
       onOpenDataset={selectDataset}
@@ -428,15 +434,24 @@ export function Opendata() {
       }}
       fileFormat={fileFormat}
       searching={searching}
-      total={themeItems.length}
+      showFuel={showFuel}
+      total={themeItems.length + Number(!selectedTheme || isMobilityTheme)}
       selectedTheme={selectedTheme}
     />
   );
 
   return (
     <div className="civic-wrap od-page">
+      {(!selectedArchiveItem && !selectedTheme || keepAtlas) && (
+        <div hidden={!!selectedArchiveItem || !!selectedTheme}>
+          <Suspense fallback={<h1>Open Data</h1>}>
+            <StatisticalAtlas catalog={atlasCatalog} open={(id) => selectDataset(id, false, true)} />
+          </Suspense>
+        </div>
+      )}
       {selectedArchiveItem ? <h1 className="sr-only">Open Data</h1> : (
-      <SectionCover section="dati" title="Open Data">
+      <>
+        {selectedTheme && <h1>Open Data</h1>}
         {selectedTheme && !selectedArchiveItem && (
           <div className="od-links">
             <button
@@ -481,7 +496,7 @@ export function Opendata() {
             </a>
           </nav>
         )}
-      </SectionCover>
+      </>
       )}
 
       {selectedArchiveItem ? (
@@ -535,15 +550,7 @@ export function Opendata() {
             </div>
           </div>
 
-          {showFuel && (
-            <Link href="/opendata/carburanti" className="my-4 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-foreground hover:border-primary">
-              <span>
-                <strong className="block font-display text-xl">Carburanti</strong>
-                <span className="text-sm text-muted-foreground">Prezzi per distributore · Serie storiche e mappa</span>
-              </span>
-              <span aria-hidden="true" className="text-xl text-primary">→</span>
-            </Link>
-          )}
+
           <div className="od-browser">
             {resultsFirst && (
               <div className="od-list">
@@ -690,6 +697,7 @@ export function Opendata() {
 }
 
 function CuratedDatasetList({
+  showFuel,
   items,
   onOpenDataset,
   onResetTheme,
@@ -720,10 +728,19 @@ function CuratedDatasetList({
           {selectedTheme && selectedTheme.id !== "mobility-connections"
             ? `${selectedTheme.shortLabel} · `
             : ""}
-          {searching ? `${items.length} su ${total}` : `${total} dataset`}
+          {searching ? `${items.length + Number(showFuel)} su ${total}` : `${total} dataset`}
         </span>
       </div>
-      {items.length === 0 && (
+          {showFuel && (
+            <Link href="/opendata/carburanti" className="my-4 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-foreground hover:border-primary">
+              <span>
+                <strong className="block font-display text-xl">Carburanti</strong>
+                <span className="text-sm text-muted-foreground">Prezzi per distributore · Serie storiche e mappa</span>
+              </span>
+              <span aria-hidden="true" className="text-xl text-primary">→</span>
+            </Link>
+          )}
+      {items.length === 0 && !showFuel && (
         <div className="od-empty">
           <p>
             {searching

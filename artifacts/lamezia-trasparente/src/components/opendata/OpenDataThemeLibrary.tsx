@@ -69,7 +69,7 @@ export function OpenDataThemeLibrary({
   const publishedThemes = [...OPEN_DATA_THEME_LIBRARY]
     .filter((theme) => theme.datasets.length > 0)
     .sort((a, b) => b.datasets.length - a.datasets.length);
-  const total = publishedThemes.reduce((sum, theme) => sum + theme.datasets.length, 0);
+  const total = publishedThemes.reduce((sum, theme) => sum + theme.datasets.length, 1);
   return (
     <section aria-labelledby="opendata-theme-library-title" className="od-themes">
       <h2 id="opendata-theme-library-title" tabIndex={-1}>
@@ -87,7 +87,7 @@ export function OpenDataThemeLibrary({
         {publishedThemes.map((theme) => (
           <ThemeFilterButton
             accessibleLabel={theme.label}
-            count={theme.datasets.length}
+            count={theme.datasets.length + Number(theme.id === "mobility-connections")}
             icon={THEME_ICONS[theme.id] ?? <Database className="h-4 w-4" />}
             isSelected={selectedThemeId === theme.id}
             key={theme.id}
