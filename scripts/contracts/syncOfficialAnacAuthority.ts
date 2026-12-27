@@ -27,6 +27,7 @@ import {
 import { AnacAuthorityCsvMatcher } from "./anacAuthorityCsv";
 import {
   buildRequestedYears,
+  currentAuthorityArchives,
   mergeAuthorityDiscoveryAttempt,
   periodsToProcess,
   selectHistoricalYearsForRun,
@@ -78,6 +79,7 @@ const userAgent =
 async function main(): Promise<void> {
   const attemptedAt = new Date().toISOString();
   const referenceDate = new Date(attemptedAt);
+  const deadline = Date.now() + 30 * 60_000;
   const currentYear = referenceDate.getUTCFullYear();
   const currentPeriod = `${currentYear}-${String(referenceDate.getUTCMonth() + 1).padStart(2, "0")}`;
   const previous = await readPreviousSnapshot(outputPath, attemptedAt);
@@ -95,41 +97,39 @@ async function main(): Promise<void> {
   let catalogUnavailable = false;
 
   for (const year of targetYears) {
+    let listed: Array<{ period: string; url: string }> = [];
     try {
       const payload = await fetchCkanPackage(`cig-${year}`);
-      if (payload === null) {
-        catalogPeriodsByYear.set(year, []);
-        continue;
-      }
-      const yearCandidates = selectAnacCigArchiveCandidates(
+      listed = selectAnacCigArchiveCandidates(
         payload,
         new Date(Date.UTC(year, 11, 31)),
         12,
       );
-      const catalogPeriods = yearCandidates.map((candidate) => candidate.period);
-      catalogPeriodsByYear.set(year, catalogPeriods);
-      const selectedPeriods =
-        year === currentYear
-          ? periodsToProcess({
-              catalogPeriods,
-              completedPeriods: previous.completedPeriods,
-              currentPeriod,
-              refreshCurrentMonths,
-            })
-          : catalogPeriods.filter(
-              (period) => !previous.completedPeriods.includes(period),
-            );
-      const selected = new Set(selectedPeriods);
-      for (const candidate of yearCandidates) {
-        if (selected.has(candidate.period)) {
-          candidates.push({ ...candidate, year });
-        }
-      }
     } catch (error) {
       catalogUnavailable = true;
       console.warn(
         `ANAC authority CKAN ${year}: catalogo non disponibile (${error instanceof Error ? error.message : "errore sconosciuto"}).`,
       );
+    }
+    if (!listed.length) catalogUnavailable = true;
+    const listedPeriods = listed.map(item => item.period);
+    catalogPeriodsByYear.set(year, listedPeriods);
+    const archives = year === currentYear
+      ? currentAuthorityArchives(referenceDate, listed, Math.max(1, refreshCurrentMonths))
+      : listed;
+    const selected = new Set(periodsToProcess({
+      catalogPeriods: archives.map(item => item.period),
+      completedPeriods: previous.completedPeriods,
+      currentPeriod,
+      refreshCurrentMonths,
+    }));
+    for (const candidate of archives) {
+      const archiveYear = Number(candidate.period.slice(0, 4));
+      if (
+        requestedYears.includes(archiveYear) &&
+        selected.has(candidate.period) &&
+        !candidates.some(item => item.period === candidate.period)
+      ) candidates.push({ ...candidate, year: archiveYear });
     }
   }
 
@@ -147,6 +147,7 @@ async function main(): Promise<void> {
 
   try {
     for (const candidate of selectedCandidates) {
+      if (Date.now() >= deadline) { sourceUnavailable = true; break; }
       attemptedResources += 1;
       const archivePath = path.join(
         tempDirectory,
@@ -160,6 +161,9 @@ async function main(): Promise<void> {
           candidate,
           attemptedAt,
         );
+        if (parsed.recordsScanned === 0) {
+          throw new UnexpectedArchiveError("CSV privo di righe");
+        }
         successfulArchives.push({
           period: candidate.period,
           year: candidate.year,
@@ -253,7 +257,7 @@ async function fetchCkanPackage(packageId: string): Promise<unknown | null> {
 
 async function downloadArchive(url: string, destination: string): Promise<void> {
   const response = await fetch(url, {
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(420_000),
     headers: {
       Accept: "application/zip, application/octet-stream;q=0.9, */*;q=0.1",
       "User-Agent": userAgent,

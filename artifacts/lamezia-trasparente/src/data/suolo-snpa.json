@@ -1,0 +1,104 @@
+{
+  "id": "snpa-suolo-079160-2026",
+  "scope": "comune",
+  "code": "079160",
+  "source": "ISPRA · SNPA",
+  "url": "https://www.snpambiente.it/pubblicazioni/report-snpa/consumo-di-suolo-ecosistemi-urbani-e-stato-del-territorio-edizione-2026/",
+  "downloadUrl": "https://www.snpambiente.it/wp-content/uploads/2026/10/consumo_suolo_2026_dati_principali-1.xlsx",
+  "reportUrl": "https://www.snpambiente.it/wp-content/uploads/2026/10/Rapporto_consumo_suolo_2026.pdf#page=5",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
+  "method": "Selezione dei dati comunali e conversione in JSON da parte di Lamezia Trasparente.",
+  "acquired": "2026-12-12",
+  "sha256": "716e884e4249c6585b0d5d869a2dc76fd1c7bb14205a2e54e8d56e867b8cf3bd",
+  "edition": 2026,
+  "year": 2025,
+  "hectares": 2391.86,
+  "percent": 14.858,
+  "periods": [
+    {
+      "from": 2006,
+      "to": 2012,
+      "net": 83.95,
+      "gross": 83.95,
+      "restored": 0.0
+    },
+    {
+      "from": 2012,
+      "to": 2015,
+      "net": 29.98,
+      "gross": 29.98,
+      "restored": 0.0
+    },
+    {
+      "from": 2015,
+      "to": 2016,
+      "net": 6.59,
+      "gross": 6.59,
+      "restored": 0.0
+    },
+    {
+      "from": 2016,
+      "to": 2017,
+      "net": 17.05,
+      "gross": 17.05,
+      "restored": 0.0
+    },
+    {
+      "from": 2017,
+      "to": 2018,
+      "net": 6.09,
+      "gross": 6.1,
+      "restored": 0.01
+    },
+    {
+      "from": 2018,
+      "to": 2019,
+      "net": 1.87,
+      "gross": 2.05,
+      "restored": 0.18
+    },
+    {
+      "from": 2019,
+      "to": 2020,
+      "net": 6.87,
+      "gross": 6.87,
+      "restored": 0.0
+    },
+    {
+      "from": 2020,
+      "to": 2021,
+      "net": 3.95,
+      "gross": 4.0,
+      "restored": 0.05
+    },
+    {
+      "from": 2021,
+      "to": 2022,
+      "net": 1.38,
+      "gross": 1.5,
+      "restored": 0.12
+    },
+    {
+      "from": 2022,
+      "to": 2023,
+      "net": 1.39,
+      "gross": 1.86,
+      "restored": 0.47
+    },
+    {
+      "from": 2023,
+      "to": 2024,
+      "net": 0.4,
+      "gross": 0.4,
+      "restored": 0.0
+    },
+    {
+      "from": 2024,
+      "to": 2025,
+      "net": 4.54,
+      "gross": 4.54,
+      "restored": 0.0
+    }
+  ]
+}

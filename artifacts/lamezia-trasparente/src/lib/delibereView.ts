@@ -11,8 +11,16 @@ import type { AlboOperationalStatus } from "@/data/alboStatus";
 
 export type DeliberaOrgan = "giunta" | "consiglio" | "altro";
 export type DeliberaOrganFilter = "all" | DeliberaOrgan;
-export type DeliberaOrigin = "archive" | "api" | "archive+api";
-export type DeliberaDocumentStatus = "archived" | "available" | "not_archived";
+export type DeliberaOrigin =
+  | "archive"
+  | "api"
+  | "archive+api"
+  | "jcitygov"
+  | "trasparenza"
+  | "citation";
+
+/** Titolo di un atto di cui non conosciamo né oggetto né argomento. */
+export const NO_SUBJECT = "Oggetto non riprodotto";
 
 export const ALL_DELIBERE_THEMES = "all";
 export const UNCLASSIFIED_DELIBERE_THEME = "senza-area";
@@ -26,11 +34,7 @@ export type DeliberaFilterState = {
   dateTo: string;
 };
 
-export type DeliberaReaderState = DeliberaFilterState & {
-  page: number;
-};
-
-export type DeliberaReaderStatePatch = Partial<DeliberaReaderState>;
+export type DeliberaReaderStatePatch = Partial<DeliberaFilterState>;
 
 export type DeliberaThemeOption = {
   id: string;
@@ -52,6 +56,7 @@ export type DeliberaListItem = {
   searchText: string;
   actDate: string | null;
   publicationStart: string | null;
+  publicationEnd?: string;
   themeId: string | null;
   themeLabel: string | null;
   isNew: boolean;
@@ -230,6 +235,7 @@ export function apiDeliberaItem(
 export function mergeDelibere(
   archiveItems: DeliberaArchiveItem[],
   apiPublications: Publication[],
+  additions: DeliberaListItem[] = [],
 ): DeliberaListItem[] {
   const merged = new Map(
     archiveItems.map((item) => {
@@ -264,6 +270,27 @@ export function mergeDelibere(
     });
   }
 
+  // Keep the canonical archive (including its PDF decisions) authoritative.
+  // Suppress a citation as soon as the act itself is available at the Albo.
+  const actKey = (item: DeliberaListItem) =>
+    item.actNumber && item.actDate
+      ? [item.organ, item.actDate.slice(0, 4), item.actNumber].join("/")
+      : null;
+  const acts = new Set([...merged.values()].map(actKey).filter(Boolean));
+  for (const origin of ["jcitygov", "trasparenza", "citation"]) {
+    for (const item of additions) {
+      const key = actKey(item);
+      if (
+        item.origin !== origin ||
+        !key ||
+        acts.has(key) ||
+        merged.has(item.publicId)
+      )
+        continue;
+      merged.set(item.publicId, item);
+      acts.add(key);
+    }
+  }
   return [...merged.values()].sort(compareDelibere);
 }
 
@@ -282,7 +309,22 @@ function deliberationDate(item: DeliberaListItem): string | null {
   return item.actDate ?? item.publicationStart;
 }
 
-function deliberationDay(item: DeliberaListItem): string | null {
+export const deliberaHref = (item: DeliberaListItem) =>
+  `/delibere/${encodeURIComponent(item.publicId)}`;
+
+/** «Delibera di Giunta n. 330» */
+export function deliberaName(item: DeliberaListItem) {
+  const organ =
+    item.organ === "giunta"
+      ? " di Giunta"
+      : item.organ === "consiglio"
+        ? " del Consiglio"
+        : "";
+  return `Delibera${organ}${item.actNumber ? ` n. ${item.actNumber}` : ""}`;
+}
+
+/** Il giorno dell’atto o, quando manca, l’inizio della pubblicazione. */
+export function deliberaDay(item: DeliberaListItem): string | null {
   const match = /^(\d{4}-\d{2}-\d{2})(?:T|$)/u.exec(
     deliberationDate(item) ?? "",
   );
@@ -300,7 +342,7 @@ export function filterDelibere(
 ): DeliberaListItem[] {
   const normalizedQuery = normalizedSearch(filters.query);
   return items.filter((item) => {
-    const date = deliberationDay(item);
+    const date = deliberaDay(item);
     if (filters.organ !== "all" && item.organ !== filters.organ) return false;
     if (
       filters.theme !== ALL_DELIBERE_THEMES &&
@@ -379,47 +421,6 @@ export function deliberaYearOptions(items: DeliberaListItem[]): string[] {
   ].sort((left, right) => right.localeCompare(left));
 }
 
-export function deliberaOrganCounts(
-  items: DeliberaListItem[],
-  filters: DeliberaFilterState,
-): Record<DeliberaOrganFilter, number> {
-  const withoutOrgan = filterDelibere(items, { ...filters, organ: "all" });
-  return {
-    all: withoutOrgan.length,
-    giunta: withoutOrgan.filter((item) => item.organ === "giunta").length,
-    consiglio: withoutOrgan.filter((item) => item.organ === "consiglio").length,
-    altro: withoutOrgan.filter((item) => item.organ === "altro").length,
-  };
-}
-
-export function deliberaDocumentSummary(item: DeliberaListItem): {
-  status: DeliberaDocumentStatus;
-  count: number;
-  label: string;
-} {
-  const count =
-    Number(Boolean(item.archivedDocumentPath)) + item.attachments.length;
-  if (item.archivedDocumentPath) {
-    return {
-      status: "archived",
-      count,
-      label:
-        count === 1 ? "1 PDF archiviato" : `${count} documenti disponibili`,
-    };
-  }
-  if (count > 0) {
-    return {
-      status: "available",
-      count,
-      label:
-        count === 1
-          ? "1 documento disponibile"
-          : `${count} documenti disponibili`,
-    };
-  }
-  return { status: "not_archived", count: 0, label: "0 documenti archiviati" };
-}
-
 function validDate(value: string | null): string {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) return "";
   const parsed = new Date(`${value}T00:00:00Z`);
@@ -439,9 +440,8 @@ function validOrgan(value: string | null): DeliberaOrganFilter {
     : "all";
 }
 
-export function parseDeliberaReaderState(search: string): DeliberaReaderState {
+export function parseDeliberaReaderState(search: string): DeliberaFilterState {
   const params = new URLSearchParams(search);
-  const rawPage = Number(params.get("pagina"));
   const theme = params.get("tema")?.trim();
   let dateFrom = validDate(params.get("dal"));
   let dateTo = validDate(params.get("al"));
@@ -456,7 +456,6 @@ export function parseDeliberaReaderState(search: string): DeliberaReaderState {
     year: dateFrom || dateTo ? "" : validYear(params.get("anno")),
     dateFrom,
     dateTo,
-    page: Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1,
   };
 }
 
@@ -485,31 +484,7 @@ export function updateDeliberaReaderSearch(
   if (year) params.set("anno", year);
   if (dateFrom) params.set("dal", dateFrom);
   if (dateTo) params.set("al", dateTo);
-  if (next.page > 1) params.set("pagina", String(next.page));
   return params.toString();
-}
-
-export function paginateDelibere(
-  items: DeliberaListItem[],
-  requestedPage: number,
-  pageSize: number,
-): {
-  items: DeliberaListItem[];
-  currentPage: number;
-  totalPages: number;
-  firstVisible: number;
-  lastVisible: number;
-} {
-  const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
-  const currentPage = Math.min(Math.max(1, requestedPage), totalPages);
-  const firstIndex = (currentPage - 1) * pageSize;
-  return {
-    items: items.slice(firstIndex, firstIndex + pageSize),
-    currentPage,
-    totalPages,
-    firstVisible: items.length === 0 ? 0 : firstIndex + 1,
-    lastVisible: Math.min(firstIndex + pageSize, items.length),
-  };
 }
 
 function compareDelibere(
