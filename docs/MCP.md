@@ -113,6 +113,18 @@ publish `structuredContent` in this envelope:
 used to interpret it. The semantic layer is documented in
 [`SEMANTIC_MODEL.md`](SEMANTIC_MODEL.md).
 
+### Search coverage
+
+For `search_documents` and `search_contracts`, check
+`structuredContent.data.coverage` (or `coverage` in the text JSON).
+`empty_collection` means the unfiltered public index returned no records.
+`no_matches` applies only to the filters used. `page_out_of_range` calls for
+another page, while `results` describes a page within the result set.
+Resolve a root-relative `reference` against the API origin. The linked
+archive can cover different material. A zero total cannot establish that
+the municipality issued no acts or contracts. See the
+[public API guide](../artifacts/api-server/PUBLIC_API.md#come-interpretare-una-ricerca-vuota).
+
 ## Semantic interoperability
 
 The MCP is ontology-aware without replacing the operational JSON model with RDF.

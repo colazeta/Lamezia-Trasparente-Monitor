@@ -1,3 +1,6 @@
+import { riscontriMandato } from "./programmaRiscontri";
+import { propostePromessometro } from "./programmaMandato";
+
 export const PROMISE_AREAS = [
   "trasparenza",
   "urbanistica",
@@ -75,10 +78,17 @@ export interface ProgrammePromise {
   isPlaceholder?: boolean;
 }
 
+export type EvidenceStage = "citazione" | "atto" | "risultato";
+
 export interface PromiseActLink {
+  /** Una fonte documenta soltanto il passaggio esaminato. */
+  evidenceStage?: EvidenceStage;
   promiseId: string;
   actType: ActType;
+  /** Albo, oppure CIG quando `actType` è "contratto". */
   internalId?: string;
+  /** Atto verificato e poi uscito dall’Albo: resta il numero del registro. */
+  fuoriAlbo?: boolean;
   externalUrl?: string;
   title: string;
   date: string;
@@ -91,6 +101,7 @@ export const PROMESSOMETRO_REAL_DATA_EDITORIAL_NOTE =
   "Nuove promesse reali vanno inserite solo dopo verifica della fonte programmatica o istituzionale originale: ogni record non-placeholder deve avere URL fonte, data fonte, mandato/amministrazione, stato documentale, nota cautelativa, ultimo aggiornamento e cosa manca per considerare osservabile la realizzazione. Il record modello resta escluso dai conteggi.";
 
 export const PROGRAMME_PROMISES: ProgrammePromise[] = [
+  ...propostePromessometro,
   {
     id: "template-001",
     slug: "scheda-modello-da-censire",
@@ -116,6 +127,7 @@ export const PROGRAMME_PROMISES: ProgrammePromise[] = [
 ];
 
 export const PROMISE_ACT_LINKS: PromiseActLink[] = [
+  ...riscontriMandato,
   {
     promiseId: "template-001",
     actType: "altro",

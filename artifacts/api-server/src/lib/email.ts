@@ -10,7 +10,7 @@ interface SendEmailParams {
 const RESEND_API_URL = "https://api.resend.com/emails";
 
 function getFromAddress(): string {
-  return process.env.RESEND_FROM_EMAIL ?? "Lamezia Trasparente <onboarding@resend.dev>";
+  return process.env.RESEND_FROM_EMAIL ?? "a Lumera <onboarding@resend.dev>";
 }
 
 async function getResendApiKey(): Promise<string | null> {

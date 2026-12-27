@@ -1,21 +1,40 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router as WouterRouter } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
 
 import {
   PUBLIC_PROPOSALS,
   filterPublicProposals,
   getProposalPromoters,
+  getCanonicalProposalPresentation,
   getProposalThemes,
 } from "@/data/propostePubbliche";
 import { PropostePubbliche } from "@/pages/PropostePubbliche";
 
 function renderProposteCiviche() {
+  const location = memoryLocation({path:"/proposte-civiche"});
   return render(
-    <WouterRouter>
+    <WouterRouter hook={location.hook} searchHook={location.searchHook}>
       <PropostePubbliche />
     </WouterRouter>,
   );
+}
+
+// Read each result page through the same controls a reader uses. A title
+// outside the first page must still be found, and exclusions apply to all pages.
+function proposalTitles() {
+  const titles: string[] = [];
+  const archive = within(screen.getByRole("region", { name: "Dossier" }));
+  for (let i=0; i<PUBLIC_PROPOSALS.length; i++) {
+    const links=archive.queryAllByRole("link", { name: /^Apri scheda:/ });
+    expect(links.length).toBeLessThanOrEqual(8);
+    titles.push(...links.map(link => link.textContent?.trim() ?? ""));
+    const next=archive.queryAllByRole("button", { name: "Pagina successiva" })[0];
+    if (!next || next.hasAttribute("disabled")) return titles;
+    fireEvent.click(next);
+  }
+  throw new Error("Paginazione senza fine");
 }
 
 describe("proposte civiche", () => {
@@ -25,7 +44,7 @@ describe("proposte civiche", () => {
     );
     expect(internalSeeds).toHaveLength(4);
     expect(
-      internalSeeds.every((proposal) => proposal.promoter === "Lamezia Trasparente"),
+      internalSeeds.every((proposal) => proposal.promoter === "a Lumera"),
     ).toBe(true);
     expect(
       internalSeeds.every((proposal) => proposal.channel === "iniziativa_popolare"),
@@ -42,16 +61,22 @@ describe("proposte civiche", () => {
 
   it("mantiene il tema di acquisizione disponibile nelle utility pure", () => {
     expect(getProposalThemes()).toContain("Trasparenza e partecipazione democratica");
-    expect(getProposalPromoters()).toContain("Lamezia Trasparente");
+    expect(getProposalPromoters()).toContain("a Lumera");
 
     const filtered = filterPublicProposals(PUBLIC_PROPOSALS, {
       theme: "trasparenza e partecipazione democratica",
-      promoter: "lamezia trasparente",
+      promoter: "a lumera",
       status: "proposta_emersa",
     });
 
     expect(filtered).toHaveLength(4);
-    expect(filterPublicProposals(PUBLIC_PROPOSALS, { status: "discussa" })).toHaveLength(0);
+    expect(filterPublicProposals(PUBLIC_PROPOSALS, { status: "discussa" }).map(p => p.id).sort()).toEqual([
+      "scordovillo-consiglio-aperto-trasparenza-futuro-nazionale-2026",
+      "scordovillo-consiglio-aperto-pd-azione-per-vivere-bene-2026",
+      "centro-fibrosi-cistica-lamezia-tutela-spazi-lifc-2026",
+      "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
+      "viabilita-manutenzione-vie-vescio-2026",
+    ].sort());
   });
 
   it("renderizza un archivio compatto con materia e stato cittadino", () => {
@@ -59,32 +84,80 @@ describe("proposte civiche", () => {
 
     expect(screen.getByRole("heading", { name: "Proposte civiche" })).toBeInTheDocument();
     expect(screen.getByText("Stato documentale, non politico.")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Distribuzione temporale" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Nascita" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sviluppi" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Localizzazione")).toBeInTheDocument();
-    expect(screen.getByLabelText("Area locale")).toBeInTheDocument();
-    expect(screen.getByLabelText("Materia")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Materia PA")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Tema")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Promotore")).toBeInTheDocument();
-    expect(screen.getByLabelText("Anno")).toBeInTheDocument();
-    expect(screen.getByLabelText("Stato")).toBeInTheDocument();
-    expect(screen.getByLabelText("Canale")).toBeInTheDocument();
-    expect(screen.getAllByText("A chi è rivolta").length).toBeGreaterThan(0);
+    const timeline = within(screen.getByRole("region", { name: "Distribuzione temporale" }));
+    expect(timeline.getByRole("heading", { name: "Distribuzione temporale" })).toBeInTheDocument();
+    expect(timeline.getByRole("button", { name: "Nascita" })).toBeInTheDocument();
+    expect(timeline.getByRole("button", { name: "Sviluppi" })).toBeInTheDocument();
+    const filters = within(screen.getByRole("region", { name: "Filtri" }));
+    expect(filters.getByLabelText("Localizzazione")).toBeInTheDocument();
+    expect(filters.getByLabelText("Area locale")).toBeInTheDocument();
+    expect(filters.getByLabelText("Materia")).toBeInTheDocument();
+    expect(filters.queryByLabelText("Materia PA")).not.toBeInTheDocument();
+    expect(filters.queryByLabelText("Tema")).not.toBeInTheDocument();
+    expect(filters.getByLabelText("Promotore")).toBeInTheDocument();
+    expect(filters.getByLabelText("Anno")).toBeInTheDocument();
+    expect(filters.getByLabelText("Stato")).toBeInTheDocument();
+    expect(filters.getByLabelText("Canale")).toBeInTheDocument();
+    const archive = within(screen.getByRole("region", { name: "Dossier" }));
+    expect(archive.getAllByText("A chi è rivolta").length).toBeGreaterThan(0);
     expect(screen.queryByText(/^Destinatario$/)).not.toBeInTheDocument();
-    expect(
-      screen.getByText("Pubblicazione digitale di convocazioni e ordini del giorno"),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Sottoscrizione digitale di iniziative, istanze e petizioni"),
-    ).toBeInTheDocument();
-  });
+    const titles=proposalTitles();
+    expect(titles).toHaveLength(PUBLIC_PROPOSALS.length);
+    expect(titles).toContain("Pubblicazione digitale di convocazioni e ordini del giorno");
+    expect(titles).toContain("Sottoscrizione digitale di iniziative, istanze e petizioni");
 
-  it("non manifesta nel filtro l'intera tassonomia backend se una materia non è usata", () => {
+    const update = archive.getByRole("complementary", {
+      name: "Scordovillo: tre demolizioni e 15 persone ricollocate",
+    });
+    expect(within(update).getByText("3 dicembre 2026")).toHaveAttribute("datetime", "2026-12-03");
+    expect(
+      within(update).getByText(/62 dei 97 nuclei censiti, pari a 270 persone su 403/),
+    ).toBeInTheDocument();
+    expect(within(update).getByText(/non un esito della seduta/)).toBeInTheDocument();
+    expect(
+      within(update).getByRole("link", { name: "ANSA: nota della Prefettura" }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("701b9dd3-38f3-47da-82dd-11b84d76ef69"),
+    );
+    expect(
+      within(update).getByRole("link", { name: /La stessa nota ripubblicata/ }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("/435700/"),
+    );
+    expect(
+      within(update).getByRole("link", { name: "Contesto del Consiglio aperto del 19 novembre" }),
+    ).toHaveAttribute(
+      "href",
+      "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
+    );
+    const employment = within(update).getByRole("region", {
+      name: "INTRECCI: orientamento al lavoro e tirocini",
+    });
+    expect(within(employment).getByText("10 dicembre 2026"))
+      .toHaveAttribute("datetime", "2026-12-10");
+    expect(employment).toHaveTextContent(
+      /22 giovani adulti orientati al lavoro e sette tirocini avviati tra giugno e settembre 2026/,
+    );
+    expect(employment).toHaveTextContent(/non dice quanti siano conclusi né se ci siano assunzioni/);
+    expect(within(employment).getByRole("link", { name: /Resoconto del progetto/ }))
+      .toHaveAttribute("href", expect.stringContaining("ildispaccio.it/calabria/catanzaro/2026/12/10/"));
+    expect(within(employment).getByRole("link", { name: /Regione Calabria: piano/ }))
+      .toHaveAttribute("href", expect.stringContaining("DDG-n.-9206-"));
+    // L’avviso ATERP è scaduto il 18 dicembre 2026.
+    expect(within(update).queryByText(/ATERP/)).not.toBeInTheDocument();
+    expect(within(update).getByRole("link", { name: "Ministero dell’Interno: stessi dati (4 dicembre)" }))
+      .toHaveAttribute("href", "https://www.interno.gov.it/it/notizie/insediamento-scordovillo-proseguono-attivita-demolizione-dei-manufatti-abusivi-e-bonifica-dellarea");
+    expect(update.closest("details")).toBeNull();
+  }, 60_000); // Rendering dell’archivio completo in CI concorrente.
+
+  it("mostra solo materie primarie effettivamente utilizzate, conservando le altre nel backend", () => {
     renderProposteCiviche();
 
-    expect(screen.queryByRole("option", { name: "Vita lavorativa" })).not.toBeInTheDocument();
+    // Vita lavorativa è ora una materia primaria utilizzata dalla proposta SAP
+    // sull'indennità della Polizia di Frontiera: deve essere selezionabile.
+    expect(screen.getByRole("option", { name: "Vita lavorativa" })).toBeInTheDocument();
     expect(screen.queryByRole("option", { name: "Agricoltura e pesca" })).not.toBeInTheDocument();
     expect(screen.queryByRole("option", { name: "Appalti pubblici" })).not.toBeInTheDocument();
   });
@@ -97,8 +170,9 @@ describe("proposte civiche", () => {
     });
 
     expect(screen.getAllByText("Salute, benessere e assistenza").length).toBeGreaterThan(0);
-    expect(screen.getByText(/Emodinamica H24 strutturale al Giovanni Paolo II/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Continuità e avvio dei tre asili nido comunali/i)).not.toBeInTheDocument();
+    const titles = proposalTitles().join("\n");
+    expect(titles).toMatch(/Emodinamica H24 strutturale al Giovanni Paolo II/i);
+    expect(titles).not.toMatch(/Continuità e avvio dei tre asili nido comunali/i);
   });
 
   it("rende selezionabile GOVE come materia primaria per governo e settore pubblico", () => {
@@ -112,12 +186,9 @@ describe("proposte civiche", () => {
       target: { value: "GOVE" },
     });
 
-    expect(
-      screen.getByText("Pubblicazione digitale di convocazioni e ordini del giorno"),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(/Emodinamica H24 strutturale al Giovanni Paolo II/i),
-    ).not.toBeInTheDocument();
+    const titles=proposalTitles();
+    expect(titles).toContain("Pubblicazione digitale di convocazioni e ordini del giorno");
+    expect(titles.join("\n")).not.toMatch(/Emodinamica H24 strutturale al Giovanni Paolo II/i);
   });
 
   it("mostra nel filtro solo stati cittadini e non gli stati tecnici", () => {
@@ -140,22 +211,20 @@ describe("proposte civiche", () => {
       target: { value: "presentata" },
     });
 
+    const titles=proposalTitles().join("\n");
+    expect(titles).toMatch(/Manutenzione e valorizzazione dell.area di Ponte S. Antonio/i);
+    expect(titles).not.toMatch(/Continuità e avvio dei tre asili nido comunali/i);
     expect(
-      screen.getByText(/Manutenzione e valorizzazione dell.area di Ponte S. Antonio/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(/Continuità e avvio dei tre asili nido comunali/i),
+      screen.queryByRole("heading", { name: /Scordovillo: tre demolizioni/ }),
     ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText(/Sicurezza e vivibilità di Piazza Italia/i),
-    ).not.toBeInTheDocument();
+    expect(titles).not.toMatch(/Sicurezza e vivibilità di Piazza Italia/i);
   });
 
   it("aggiorna il conteggio quando una combinazione di filtri non contiene risultati", () => {
     renderProposteCiviche();
 
     fireEvent.change(screen.getByLabelText("Promotore"), {
-      target: { value: "Lamezia Trasparente" },
+      target: { value: "a Lumera" },
     });
     fireEvent.change(screen.getByLabelText("Stato"), {
       target: { value: "con_seguito" },
@@ -175,6 +244,13 @@ describe("proposte civiche", () => {
 
     expect(screen.getAllByText(/Intera città · non georeferenziata/i).length).toBeGreaterThan(0);
   });
+
+  it.each(["Filoni", "Promotori"])("conserva tutte le proposte una volta sola per %s", (view) => {
+    renderProposteCiviche();
+    fireEvent.click(screen.getByRole("button", { name: view }));
+    const actual=proposalTitles();
+    expect(actual.sort()).toEqual(PUBLIC_PROPOSALS.map(item=>getCanonicalProposalPresentation(item).title).sort());
+  }, 30000);
 
   it("non include dati personali non necessari nei contenuti descrittivi", () => {
     const serialized = JSON.stringify(PUBLIC_PROPOSALS, (key, value) =>

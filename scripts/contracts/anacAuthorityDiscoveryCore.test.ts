@@ -5,6 +5,7 @@ import { createPendingAnacAuthorityDiscoverySnapshot } from "../../artifacts/lam
 import type { AnacBdncpRecord } from "../../artifacts/lamezia-trasparente/src/lib/anacBdncpSync";
 import {
   buildRequestedYears,
+  currentAuthorityArchives,
   mergeAuthorityDiscoveryAttempt,
   periodsToProcess,
   selectHistoricalYearsForRun,
@@ -13,6 +14,16 @@ import {
 const taxId = "00301390795";
 
 describe("ANAC authority discovery core", () => {
+  it("fills missing current months using official ZIPs only through the reference month", () => {
+    const now = new Date("2026-03-20T00:00:00Z");
+    const listed = { period: "2026-02", url: "https://dati.anticorruzione.it/listed.zip" };
+    const plan = currentAuthorityArchives(now, [listed, { ...listed, period: "2026-12" }]);
+    assert.deepEqual(plan.map(item => item.period), ["2026-03", "2026-02", "2026-01"]);
+    assert.equal(plan[1], listed);
+    assert.equal(plan[0].url, "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260301-cig_csv.zip");
+    assert.deepEqual(currentAuthorityArchives(new Date("2027-01-01T00:00:00Z"), []).map(item => item.period), ["2027-01", "2026-12"]);
+  });
+
   it("builds the full requested historical range and backfills newest incomplete years first", () => {
     const requested = buildRequestedYears(
       new Date("2026-09-06T00:00:00Z"),

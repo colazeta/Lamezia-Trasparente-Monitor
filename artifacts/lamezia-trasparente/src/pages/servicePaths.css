@@ -1,0 +1,30 @@
+.service-paths {
+  border-block: 1px solid hsl(var(--border));
+}
+.service-paths a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .25rem 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem) 0;
+  color: hsl(var(--primary));
+  font-weight: 550;
+  outline-offset: -2px;
+}
+.service-paths a + a { border-top: 1px solid hsl(var(--border)); }
+.service-paths a strong {
+  color: hsl(var(--foreground));
+  font-weight: 625;
+  font-size: clamp(1.05rem, 1.7vw, 1.325rem);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+.service-paths a:is(:hover, :focus-visible) strong {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+@media (max-width: 42rem) {
+  .service-paths a { grid-template-columns: minmax(0, 1fr) auto; font-size: .925rem; }
+  .service-paths a > svg { grid-column: 2; grid-row: 1 / 3; }
+}

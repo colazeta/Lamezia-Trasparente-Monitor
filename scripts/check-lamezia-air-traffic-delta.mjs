@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { makeAirportPublicMetadata } from "./lamezia-air-traffic-publication.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -59,6 +60,13 @@ async function main() {
     throw new Error(
       `Airport record count mismatch: expected=${expectedCount}, metadata=${metadata.record_count}.`,
     );
+  }
+
+  const expectedMetadata = makeAirportPublicMetadata({
+    generatedAt: delta.generated_at, latestMonth: expectedLatest, recordCount: expectedCount,
+  });
+  if (Object.keys(expectedMetadata).some(key => metadata[key] !== expectedMetadata[key])) {
+    throw new Error("Airport public metadata must match the generated release and source attribution.");
   }
 
   console.log(

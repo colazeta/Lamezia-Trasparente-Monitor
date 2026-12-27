@@ -4,7 +4,16 @@ import {
   listStaticOrgani,
 } from "@/lib/institutionalStaticData";
 
-export type CivicSearchKind = "dataset" | "organo" | "persona";
+import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
+import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
+import { PUBLIC_PROPOSALS, type PublicProposal } from "@/data/propostePubbliche";
+import { proposalDossierHref } from "@/data/proposalSessionRelations";
+
+import { poems } from "@/data/poesie";
+import { nameOf, wordById } from "@/lib/vocabolario";
+import { calendar, dateLabel, storyPath } from "./civicCalendar";
+
+export type CivicSearchKind = "poesia" | "memoria" | "dataset" | "organo" | "persona" | "seduta" | "proposta";
 
 export interface CivicSearchItem {
   id: string;
@@ -21,12 +30,17 @@ export interface CivicSearchResult extends CivicSearchItem {
 }
 
 const KIND_PRIORITY: Record<CivicSearchKind, number> = {
-  persona: 0,
-  organo: 1,
-  dataset: 2,
+  seduta: 0,
+  persona: 1,
+  organo: 2,
+  dataset: 3,
+  proposta: 4,
+  memoria: 5,
+  poesia: 6,
 };
 
 const DATASET_SEARCH_ALIASES: Record<string, readonly string[]> = {
+  "lamezia-air-traffic-monthly": ["aeroporto"],
   "lamezia-demographic-trend": ["trend demografico"],
 };
 
@@ -100,17 +114,116 @@ export function buildCivicSearchIndex(): CivicSearchItem[] {
     })),
   );
 
-  return [...officials, ...organi, ...datasets];
+  const sessions: CivicSearchItem[] = councilSessionV0ReviewedRecords
+    .filter((session) => !session.isDemoFixture)
+    .map((session) => ({
+      id: `seduta:${session.id}`,
+      kind: "seduta",
+      label: session.title.value ?? "Seduta senza titolo",
+      detail: [
+        session.kind === "council"
+          ? "Consiglio comunale"
+          : "Commissione consiliare",
+        session.scheduledAt.value?.slice(0, 10) ?? "Data da verificare",
+        session.provenance
+          ? "Fonti nella scheda"
+          : "Contesto da fonti editoriali",
+      ].join(" · "),
+      href: `/convocazioni/${session.id}`,
+      keywords: [
+        "seduta convocazione ordine del giorno",
+        ...(session.agenda.value ?? []),
+        ...(session.contextResearch.editorialAgenda ?? []).map(
+          (item) => item.title,
+        ),
+        ...session.contextResearch.articles.map((item) => item.title),
+      ].join(" "),
+      statusLabel:
+        councilSessionV0StatusLabels[
+          session.sessionStatus.value ?? "non_verificata"
+        ],
+    }));
+
+  // Links expose only the existing archive’s public title and theme. Do not
+  // index editor notes, documents in review, or seed records without a public source.
+  const proposals: CivicSearchItem[] = (PUBLIC_PROPOSALS as readonly PublicProposal[])
+    .filter((proposal) => Boolean(proposal.sourceUrl) && proposal.evidenceLevel !== "fonte_interna_documentale")
+    .map((proposal) => ({
+      id: `proposta:${proposal.id}`,
+      kind: "proposta",
+      label: proposal.title,
+      detail: proposal.theme,
+      href: proposalDossierHref(proposal.id),
+      keywords: "dossier proposta civica",
+      statusLabel: "Scheda e fonti",
+    }));
+
+  const memories: CivicSearchItem[] = calendar.episodes.map((event) => ({
+    id: "memoria:" + event.id,
+    kind: "memoria",
+    label: event.title,
+    detail: dateLabel(event) + " · " + calendar.places[event.place].label,
+    href: storyPath(event),
+    keywords: "calendario accadde oggi " + calendar.themes[event.theme] + " " + event.story,
+    statusLabel: event.year === null ? "Tradizione" : "Memoria documentata",
+  }));
+  const poetry: CivicSearchItem[] = poems.map((p) => ({
+    id: "poesia:" + p.id,
+    kind: "poesia",
+    label: p.title,
+    detail: [p.author ?? "Firma non indicata", nameOf(p.area)].join(" · "),
+    href: "/poesie/?testo=" + encodeURIComponent(p.id),
+    keywords: [
+      "poesia poesie dialetto lametino",
+      p.excerpt,
+      ...p.words.flatMap((id) => {
+        const word = wordById.get(id);
+        return word ? [word.lemma, word.italian] : [];
+      }),
+    ].join(" "),
+    statusLabel: "Versi e fonte",
+  }));
+  return [...sessions, ...officials, ...organi, ...datasets, ...proposals, ...memories, ...poetry];
 }
 
 export const CIVIC_SEARCH_INDEX = buildCivicSearchIndex();
 
-function scoreItem(item: CivicSearchItem, normalizedQuery: string): number {
+function prepareText(item: CivicSearchItem) {
   const label = normalizeSearchText(item.label);
   const detail = normalizeSearchText(item.detail);
   const keywords = normalizeSearchText(item.keywords);
   const combined = `${label} ${detail} ${keywords}`;
-  const tokens = normalizedQuery.split(" ").filter(Boolean);
+  return {
+    sourceLabel: item.label,
+    sourceDetail: item.detail,
+    sourceKeywords: item.keywords,
+    label, detail, keywords, combined,
+  };
+}
+
+// Keep only the latest text per live record, never the visitor's queries.
+const prepared = new WeakMap<CivicSearchItem, ReturnType<typeof prepareText>>();
+
+function textFor(item: CivicSearchItem) {
+  const cached = prepared.get(item);
+  if (
+    cached &&
+    cached.sourceLabel === item.label &&
+    cached.sourceDetail === item.detail &&
+    cached.sourceKeywords === item.keywords
+  ) return cached;
+
+  const text = prepareText(item);
+  prepared.set(item, text);
+  return text;
+}
+
+function scoreItem(
+  item: CivicSearchItem,
+  normalizedQuery: string,
+  tokens: readonly string[],
+): number {
+  const { label, detail, keywords, combined } = textFor(item);
 
   if (tokens.some((token) => !combined.includes(token))) return 0;
 
@@ -128,6 +241,16 @@ function scoreItem(item: CivicSearchItem, normalizedQuery: string): number {
     else if (keywords.includes(token)) score += 10;
   }
 
+  // A generic word from a poem should not displace a public service or dataset.
+  if (item.kind === "poesia" && tokens.length === 1 && !label.includes(normalizedQuery) && !detail.includes(normalizedQuery)) {
+    return Math.min(score, 8);
+  }
+  // One-word topic matches in proposals or historical accounts must not displace existing
+  // archive results. A full proposal title or a more specific query keeps
+  // its normal relevance score.
+  if ((item.kind === "proposta" || item.kind === "memoria") && tokens.length === 1 && label !== normalizedQuery) {
+    return Math.min(score, 9);
+  }
   return score;
 }
 
@@ -139,14 +262,20 @@ export function searchCivicIndex(
   const normalizedQuery = normalizeSearchText(query);
   if (normalizedQuery.length < 2 || limit <= 0) return [];
 
-  return index
-    .map((item) => ({ ...item, score: scoreItem(item, normalizedQuery) }))
-    .filter((item) => item.score > 0)
+  const tokens = normalizedQuery.split(" ");
+  const matches: { item: CivicSearchItem; score: number }[] = [];
+  for (const item of index) {
+    const score = scoreItem(item, normalizedQuery, tokens);
+    if (score > 0) matches.push({ item, score });
+  }
+
+  return matches
     .sort(
       (a, b) =>
         b.score - a.score ||
-        KIND_PRIORITY[a.kind] - KIND_PRIORITY[b.kind] ||
-        a.label.localeCompare(b.label, "it"),
+        KIND_PRIORITY[a.item.kind] - KIND_PRIORITY[b.item.kind] ||
+        a.item.label.localeCompare(b.item.label, "it"),
     )
-    .slice(0, limit);
+    .slice(0, limit)
+    .map(({ item, score }) => ({ ...item, score }));
 }

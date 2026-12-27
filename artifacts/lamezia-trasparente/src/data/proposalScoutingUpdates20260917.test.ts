@@ -44,7 +44,7 @@ describe("scouting update 17 September 2026", () => {
     );
     expect(getProposalPrimaryPaSubject(proposal).code).toBe("2");
     expect(getProposalSecondaryPaSubjects(proposal)).toHaveLength(0);
-    expect(proposal.institutionalRecipient).toBe("Comune di Lamezia Terme");
+    expect(proposal.institutionalRecipient).toBe("Comune di Lamezia Terme — Ambito Territoriale Sociale");
 
     const competence = getProposalInstitutionalCompetence(proposal);
     expect(competence.assessmentStatus).toBe("verified");

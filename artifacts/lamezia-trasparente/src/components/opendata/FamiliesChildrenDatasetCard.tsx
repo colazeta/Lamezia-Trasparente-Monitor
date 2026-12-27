@@ -52,7 +52,7 @@ export function FamiliesChildrenDatasetCard() {
           <div className="max-w-3xl">
             <span className="eyebrow text-primary">
               <Users className="h-3.5 w-3.5" />
-              Popolazione e societa
+              Popolazione e società
             </span>
             <h2
               className="mt-2 text-2xl font-display font-bold text-foreground"
@@ -60,19 +60,14 @@ export function FamiliesChildrenDatasetCard() {
             >
               Famiglie per numero di figli - Lamezia Terme
             </h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Distribuzione aggregata delle famiglie per numero di figli
-              pubblicata dal Portale OpenData del Comune. È un approfondimento
-              distinto dal profilo ISTAT per numero di componenti.
-            </p>
           </div>
-          <a href={LAMEZIA_FAMILIES_CHILDREN_DATA_URL} download>
-            <Button variant="outline" size="sm" className="w-full md:w-auto">
+          <Button asChild variant="outline" size="sm" className="w-full md:w-auto">
+            <a href={LAMEZIA_FAMILIES_CHILDREN_DATA_URL} download>
               <FileJson className="h-4 w-4" />
               Scarica JSON
               <Download className="h-4 w-4 opacity-70" />
-            </Button>
-          </a>
+            </a>
+          </Button>
         </div>
       </div>
 
@@ -80,8 +75,7 @@ export function FamiliesChildrenDatasetCard() {
         <FamiliesChildrenChart records={records} />
 
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          Le barre mostrano la distribuzione pubblicata nel CSV comunale; le
-          quote sono calcolate sul totale delle famiglie presenti nella risorsa.
+          Quote calcolate sulle famiglie presenti nel file comunale.
         </p>
 
         <section
@@ -100,16 +94,13 @@ export function FamiliesChildrenDatasetCard() {
                 ISTAT è il riferimento per il totale delle famiglie
               </h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Il profilo censuario ISTAT copre tutte le famiglie anagrafiche
-                di Lamezia Terme al 31 dicembre 2023 e le classifica per numero
-                di componenti. Questa fonte comunale classifica invece soltanto
-                le famiglie presenti nella risorsa per numero di figli e non
-                dichiara l’anno di riferimento.
+                ISTAT conta tutte le famiglie per componenti, al 31 dicembre
+                2023. Il file comunale conta per figli e non indica l’anno.
               </p>
             </div>
             <Button asChild size="sm" variant="outline">
               <a href={HOUSEHOLD_COMPOSITION_DATASET_URL}>
-                Apri il benchmark ISTAT
+                Apri il dato ISTAT
                 <ArrowRight className="h-4 w-4" />
               </a>
             </Button>
@@ -119,13 +110,13 @@ export function FamiliesChildrenDatasetCard() {
             <BenchmarkItem
               detail="Classi da 1 a 6 o più figli · anno non dichiarato"
               icon={<Users className="h-4 w-4" />}
-              label="Risorsa comunale"
+              label="File comunale"
               value={`${formatInteger(summary.total)} famiglie classificate`}
             />
             <BenchmarkItem
               detail="Tutte le famiglie anagrafiche · 31 dicembre 2023"
               icon={<Home className="h-4 w-4" />}
-              label="Benchmark ISTAT 2023"
+              label="ISTAT 2023"
               value={`${formatInteger(
                 householdBenchmark.totalHouseholds,
               )} famiglie totali`}
@@ -133,12 +124,8 @@ export function FamiliesChildrenDatasetCard() {
           </div>
 
           <p className="mt-4 border-t border-primary/15 pt-3 text-xs leading-5 text-muted-foreground">
-            I due conteggi non vengono rapportati tra loro: “figli” e
-            “componenti” non sono la stessa variabile e, finché periodo e
-            copertura della fonte comunale non sono certificati, le{" "}
-            {formatInteger(summary.total)} famiglie non possono essere trattate
-            come un sottoinsieme direttamente confrontabile delle{" "}
-            {formatInteger(householdBenchmark.totalHouseholds)} famiglie ISTAT.
+            I due totali non si confrontano: contano cose diverse e il file
+            comunale non dichiara periodo e copertura.
           </p>
         </section>
 
