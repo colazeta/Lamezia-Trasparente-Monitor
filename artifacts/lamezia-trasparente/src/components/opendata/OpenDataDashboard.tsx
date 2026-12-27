@@ -118,8 +118,8 @@ export function OpenDataDashboard() {
                 Trasporto aereo
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                Passeggeri, movimenti e cargo mensili dello scalo SUF, con
-                fonte Assaeroporti e serie JSON statica.
+                Passeggeri, movimenti e cargo mensili dello scalo SUF.
+                {" "}{airMetadata.source}
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">

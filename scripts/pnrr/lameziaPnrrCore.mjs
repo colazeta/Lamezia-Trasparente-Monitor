@@ -6,6 +6,35 @@ export const COMUNE_PNRR_ORIGIN = "https://www.comune.lamezia-terme.cz.it";
 export const OPENCUP_PROJECT_BASE_URL =
   "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup";
 
+const PUBLIC_FETCH_FAILURES = new Map([
+  ["ENOTFOUND", "DNS name not found"],
+  ["EAI_AGAIN", "temporary DNS failure"],
+  ["ECONNREFUSED", "connection refused"],
+  ["ECONNRESET", "connection reset"],
+  ["ETIMEDOUT", "connection timed out"],
+  ["UND_ERR_CONNECT_TIMEOUT", "connection timed out"],
+  ["UND_ERR_HEADERS_TIMEOUT", "response headers timed out"],
+  ["UND_ERR_BODY_TIMEOUT", "response body timed out"],
+  ["CERT_HAS_EXPIRED", "TLS certificate expired"],
+  ["UNABLE_TO_VERIFY_LEAF_SIGNATURE", "TLS certificate verification failed"],
+  ["SELF_SIGNED_CERT_IN_CHAIN", "TLS certificate verification failed"],
+  ["ERR_TLS_CERT_ALTNAME_INVALID", "TLS hostname verification failed"],
+]);
+
+export function pnrrFetchFailureLabel(error) {
+  if (error?.name === "TimeoutError") return "request timed out";
+  if (error?.name === "AbortError") return "request aborted";
+  for (const code of [error?.cause?.code, error?.code]) {
+    const label = PUBLIC_FETCH_FAILURES.get(code);
+    if (label) return `${label} (${code})`;
+  }
+  return "unclassified fetch failure";
+}
+
+export function pnrrShouldRetryHttpStatus(status) {
+  return status === 408 || status === 429 || (status >= 500 && status <= 599);
+}
+
 const CUP_RE = /\b[A-Z][0-9]{2}[A-Z][0-9]{11}\b/g;
 const MISSION_RE = /\bM[1-7]\s*C[0-9]+(?:\s*I\s*[0-9]+(?:\.[0-9]+)*)?/gi;
 const EXPLICIT_PNRR_RE =
@@ -278,6 +307,31 @@ export function findNewProjectCups(projects, previousProjects = []) {
     .sort();
 }
 
+// OpenCUP can shuffle a multi-municipality field without adding or removing
+// places. Compare that one field as a multiset, but keep the accepted original
+// payload, hash and timestamps. Do not normalize other source fields or repair
+// invalid/empty tokens; those are substantive changes or input problems.
+function isOpenCupMunicipalityReordering(previous, incoming) {
+  function comparable(record) {
+    if (typeof record?.location?.municipality !== "string") return null;
+    const { source_record_hash: sourceHash, ...payload } = record;
+    if (sourceHash !== sha256(stableStringify(payload))) return null;
+    const municipalities = record.location.municipality
+      .split(",")
+      .map((part) => part.trim());
+    if (municipalities.length < 2 || municipalities.some((part) => !part)) {
+      return null;
+    }
+    return stableStringify({
+      ...payload,
+      location: { ...payload.location, municipality: municipalities.sort() },
+    });
+  }
+
+  const left = comparable(previous);
+  return left != null && left === comparable(incoming);
+}
+
 export function reconcileOpenCupAcquisition({
   fetchedOpenCup,
   previousOpenCup = null,
@@ -290,12 +344,13 @@ export function reconcileOpenCupAcquisition({
 
   if (fetchedOpenCup) {
     const unchangedFreshRecord =
-      previousOpenCup?.source_record_hash ===
-        fetchedOpenCup.source_record_hash &&
       previousAcquisition?.status === "fresh" &&
-      isIsoInstant(previousAcquisition.acquired_at);
+      isIsoInstant(previousAcquisition.acquired_at) &&
+      ((/^[a-f0-9]{64}$/.test(fetchedOpenCup.source_record_hash ?? "") &&
+        previousOpenCup?.source_record_hash === fetchedOpenCup.source_record_hash) ||
+        isOpenCupMunicipalityReordering(previousOpenCup, fetchedOpenCup));
     return {
-      opencup: fetchedOpenCup,
+      opencup: unchangedFreshRecord ? previousOpenCup : fetchedOpenCup,
       opencup_acquisition: {
         status: "fresh",
         acquired_at: unchangedFreshRecord
@@ -1545,4 +1600,38 @@ function withEvidenceHash(evidence) {
 function hashEvidence(evidence) {
   const { evidence_hash: _ignored, ...payload } = evidence;
   return sha256(stableStringify(payload));
+}
+
+// Compare the two remote sources only. Canonical identities and Albo links
+// follow their own release and visibility rules, not this verification.
+export function buildPnrrVerification(candidate, published, checkedAt) {
+  const edition = published.metadata.materialized_at;
+  if (!isIsoInstant(checkedAt) || !isIsoInstant(edition) || Date.parse(checkedAt) < Date.parse(edition)) {
+    throw new Error("Invalid PNRR verification date.");
+  }
+  const projects = candidate.projects;
+  if (!projects.length || !projects.every((row) =>
+    row.cup && row.opencup?.cup === row.cup &&
+    row.opencup_acquisition?.status === "fresh" &&
+    row.opencup_acquisition.fallback_used === false
+  )) {
+    throw new Error("Every municipal project requires a successful OpenCUP acquisition.");
+  }
+  const projectData = (dataset) => dataset.projects.map(
+    ({ canonical, albo_evidence_ids, ...source }) => source,
+  );
+  if (candidate.metadata.source_index_hash !== published.metadata.source_index_hash ||
+      candidate.metadata.opencup_source_hash !== published.metadata.opencup_source_hash ||
+      stableStringify(projectData(candidate)) !== stableStringify(projectData(published))) {
+    throw new Error("Municipal or OpenCUP data differ from the published edition. Refresh and reconcile before verification.");
+  }
+  return {
+    checkedAt,
+    edition,
+    municipalHash: published.metadata.source_index_hash,
+    openCupHash: published.metadata.opencup_source_hash,
+    projects: projects.length,
+    openCup: candidate.coverage.projects_with_opencup_fresh,
+    attachments: candidate.coverage.municipal_attachments,
+  };
 }

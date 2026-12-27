@@ -651,7 +651,7 @@ function AssetRow({
               </Badge>
             )}
             <Badge
-              variant="outline"
+              variant="status"
               className={`text-[10px] ${
                 asset.source === "manual"
                   ? "border-emerald-500/40 text-emerald-700 dark:text-emerald-400"

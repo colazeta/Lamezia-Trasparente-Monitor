@@ -105,7 +105,7 @@ export default function HomeScreen() {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScreenHeader
         eyebrow="Sorveglianza civica"
-        title="Lamezia Trasparente"
+        title="a Lumera"
         subtitle="Il controllo dei cittadini sulla cosa pubblica"
         right={
           <View style={styles.headerButtons}>

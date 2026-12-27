@@ -12,6 +12,7 @@ The validator intentionally checks more than RDF syntax:
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 from pyshacl import validate
@@ -342,6 +343,45 @@ def run_shacl(
     return bool(conforms), report_graph, str(report_text)
 
 
+def check_albo_register(shapes: Graph) -> int:
+    """Every published Albo record must be a typed, sourced node of the model."""
+    register = json.loads((ROOT / "data/public/albo/registro.json").read_text(encoding="utf-8"))
+    exported = subprocess.run(
+        ["node", "scripts/albo-registro-grafo.mjs", "--stdout"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    ).stdout
+    graph = Graph()
+    graph.parse(data=exported, format="json-ld", base=f"{BASE}/")
+    publications = set(graph.subjects(RDF.type, LT.PublicationEvent))
+    require(
+        len(publications) == len(register["records"]),
+        f"Albo register: {len(register['records'])} records, {len(publications)} publication nodes",
+    )
+    schemes = set(graph.subjects(RDF.type, SKOS.ConceptScheme))
+    for publication in publications:
+        kinds = list(graph.objects(publication, LT.hasPublicationType))
+        require(
+            len(kinds) == 1 and graph.value(kinds[0], SKOS.inScheme) in schemes,
+            f"Albo publication without one governed type: {publication}",
+        )
+    for relation in (LT.hasPublicationType, LT.hasActTheme, DCTERMS.subject, DCTERMS.creator):
+        for target in set(graph.objects(None, relation)):
+            require((target, RDF.type, LT.TaxonomyConcept) in graph, f"undeclared Albo concept: {target}")
+    for decision in set(graph.objects(None, LT.publishesAdministrativeDecision)):
+        require((decision, RDF.type, LT.AdministrativeDecision) in graph, f"dangling Albo act: {decision}")
+    # Types are explicit in the export: no inference is needed to check them.
+    # Shapes that target fixed nodes of the profile are checked on the profile.
+    _, results, _ = validate(data_graph=graph, shacl_graph=shapes, inference="none", advanced=True)
+    exported_nodes = set(graph.subjects())
+    broken = sorted({
+        f"{results.value(result, SH.focusNode)}: {results.value(result, SH.resultMessage)}"
+        for result in results.subjects(RDF.type, SH.ValidationResult)
+        if results.value(result, SH.focusNode) in exported_nodes
+    })
+    require(not broken, "Albo register failed SHACL:\n" + "\n".join(broken[:40]))
+    return len(publications)
+
+
 def main() -> None:
     context = load_context()
     ontology = parse_turtle(SEMANTIC_DIR / "ontology.ttl")
@@ -362,6 +402,7 @@ def main() -> None:
     conforms, _, report_text = run_shacl(positive_data, shapes, ontology)
     require(conforms, f"positive semantic fixture failed SHACL:\n{report_text}")
     mutations = check_model_mutations(positive_data, shapes, ontology, primary_nodes)
+    albo_publications = check_albo_register(shapes)
 
     # Mutation test: provenance is a deliberate fail-closed invariant for source-derived
     # administrative entities. Removing it must produce a SHACL violation.
@@ -392,6 +433,7 @@ def main() -> None:
         f"top_concepts={len(EXPECTED_TOP_CONCEPTS)}, "
         f"model_classes={len(primary_nodes)}, "
         f"model_mutations={mutations}, "
+        f"albo_publications={albo_publications}, "
         "negative_provenance_mutation=detected"
     )
 

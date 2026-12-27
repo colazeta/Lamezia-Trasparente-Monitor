@@ -3,6 +3,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import https from "node:https";
+import { AIRPORT_PUBLICATION, makeAirportPublicMetadata } from "./lamezia-air-traffic-publication.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -72,8 +73,7 @@ async function main() {
   const dataset = {
     schema_version: 3,
     metadata: {
-      source: "Assaeroporti - Dati di traffico aeroportuale",
-      source_url: SOURCE_PORTAL_URL,
+      ...AIRPORT_PUBLICATION,
       source_download_base_url: SOURCE_DOWNLOAD_BASE_URL,
       airport_name: AIRPORT_NAME,
       airport_iata: "SUF",
@@ -82,12 +82,6 @@ async function main() {
       first_month: records[0].month,
       latest_complete_month: latestRecord.month,
       months: records.length,
-      update_policy:
-        "Aggiornamento mensile quando Assaeroporti pubblica un nuovo file Excel di traffico aeroportuale.",
-      licence_or_terms_note:
-        "Dato riusato da file pubblici Assaeroporti; verificare le condizioni del sito sorgente prima di redistribuzioni esterne.",
-      caveat:
-        "La fonte misura traffico aeroportuale mensile dello scalo, non soli arrivi a Lamezia Terme: passeggeri e movimenti sono conteggi complessivi di aeroporto secondo le tabelle Assaeroporti.",
       source_file_url_template:
         "https://data-upload.assaeroporti.com/download-export/{year}/{month}",
       source_period_start: sourceFiles[0].period,
@@ -101,18 +95,7 @@ async function main() {
   await writeFile(
     METADATA_OUTPUT_PATH,
     `${JSON.stringify(
-      {
-        schema_version: 1,
-        dataset_id: "lamezia-air-traffic-monthly",
-        source: dataset.metadata.source,
-        source_url: dataset.metadata.source_url,
-        generated_at: dataset.metadata.generated_at,
-        latest_data_point: dataset.metadata.latest_complete_month,
-        record_count: dataset.metadata.months,
-        update_policy: dataset.metadata.update_policy,
-        caveat: dataset.metadata.caveat,
-        licence_or_terms_note: dataset.metadata.licence_or_terms_note,
-      },
+      makeAirportPublicMetadata({ generatedAt, latestMonth: latestRecord.month, recordCount: records.length }),
       null,
       2,
     )}\n`,

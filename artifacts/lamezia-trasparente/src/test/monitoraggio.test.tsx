@@ -14,6 +14,7 @@ import type { MonitoringReport } from "@workspace/api-client-react";
  */
 const mockState: {
   publicReports: MonitoringReport[];
+  publicError: boolean;
   detailReport: MonitoringReport | null;
   detailError: boolean;
   adminReports: MonitoringReport[];
@@ -23,6 +24,7 @@ const mockState: {
   contractStorylineError: boolean;
 } = {
   publicReports: [],
+  publicError: false,
   detailReport: null,
   detailError: false,
   adminReports: [],
@@ -55,7 +57,7 @@ vi.mock("@workspace/api-client-react", () => ({
   // Public list endpoint (server-filtered to pubblicato).
   useListMonitoringReports: () => {
     listPublicSpy();
-    return { data: mockState.publicReports, isLoading: false };
+    return { data: mockState.publicReports, isLoading: false, isError: mockState.publicError };
   },
   getListMonitoringReportsQueryKey: () => ["mock", "listMonitoringReports"],
   // Public detail endpoint (404s for non-pubblicato → isError).
@@ -122,6 +124,7 @@ vi.mock("sonner", () => ({
 
 import { toast } from "sonner";
 import { Monitoraggio } from "@/pages/Monitoraggio";
+import * as locale from "@/pages/monitoraggio/SchedaLocale";
 import { MonitoraggioDetail } from "@/pages/MonitoraggioDetail";
 import { MonitoraggioNuovo } from "@/pages/MonitoraggioNuovo";
 import { AdminMonitoraggio } from "@/pages/AdminMonitoraggio";
@@ -185,6 +188,7 @@ beforeEach(() => {
 afterEach(() => {
   sessionStorage.clear();
   mockState.publicReports = [];
+  mockState.publicError = false;
   mockState.detailReport = null;
   mockState.detailError = false;
   mockState.adminReports = [];
@@ -194,6 +198,40 @@ afterEach(() => {
 });
 
 describe("Monitoraggio (public list)", () => {
+  it("does not request the unavailable reports endpoint on the static publication", () => {
+    const mode = vi.spyOn(locale, "usaSchedeLocali").mockReturnValue(true);
+    try {
+      renderWithProviders(<Monitoraggio />);
+      expect(screen.getByRole("link", { name: "Prepara una scheda" }).getAttribute("href")).toBe("/monitoraggio/nuovo");
+      expect(listPublicSpy).not.toHaveBeenCalled();
+      expect(listAdminSpy).not.toHaveBeenCalled();
+      expect(screen.queryByText("Ancora nessun report pubblicato")).toBeNull();
+    } finally {
+      mode.mockRestore();
+    }
+  });
+  it("keeps all seven paths and the thirteen destinations reachable without expanding panels", () => {
+    renderWithProviders(<Monitoraggio />);
+    const paths = within(screen.getByRole("navigation", { name: "Scegli una domanda" }));
+    expect(paths.getAllByRole("listitem")).toHaveLength(7);
+    expect(paths.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/presidi", "/piao", "/presidi?vista=casi&stato=da_verificare", "/criticita-pubbliche",
+      "/promessometro", "/delibere", "/albo/", "/contratti", "/incarichimetro",
+      "/pnrr", "/legalita", "/beni-confiscati", "/accesso-civico",
+    ]);
+  });
+
+  it("distinguishes an unavailable service from an empty list", () => {
+    mockState.publicError = true;
+    renderWithProviders(<Monitoraggio />);
+    expect(
+      screen
+        .getAllByRole("status")
+        .filter((node) => node.textContent?.includes("Report temporaneamente non disponibili")),
+    ).toHaveLength(1);
+    expect(screen.queryByText("Ancora nessun report pubblicato")).not.toBeInTheDocument();
+  });
+
   it("shows the empty state when there are no published reports", () => {
     renderWithProviders(<Monitoraggio />);
     expect(
@@ -266,7 +304,7 @@ describe("MonitoraggioNuovo", () => {
   it("prompts the user to pick a project when none is selected", () => {
     renderWithProviders(<MonitoraggioNuovo />);
     expect(
-      screen.getByText("Scegli prima un progetto da monitorare"),
+      screen.getByRole("heading", { level: 1, name: "Scegli prima un progetto da monitorare" }),
     ).toBeInTheDocument();
   });
 
