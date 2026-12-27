@@ -57,7 +57,7 @@ export function DeliberaRow({
           </span>
           <div>
             <strong>{known ? item.subject : "Oggetto non riportato"}</strong>
-            {!item.actDate && day && <small>Data di pubblicazione</small>}
+            {!item.actDate && day && <small>data di pubblicazione</small>}
             {item.origin === "citation" && (
               <small>Citata in un altro atto</small>
             )}
