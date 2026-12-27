@@ -26,10 +26,11 @@ import {
   vuoti,
   type Episodio,
 } from "@/lib/cronaca";
-import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
+
 import { Catalogo, coloreFamiglia } from "./CronacaCatalogo";
 import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
-import { SectionCover } from "@/components/layout/SectionCover";
+import edicola from "@/assets/sezioni/cronaca.webp";
+import registro from "./cronacaRegistro.json";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { ConfrontoAnnuale } from "./CronacaConfronto";
@@ -51,7 +52,10 @@ const mese = new Intl.DateTimeFormat("it-IT", {
   timeZone: "UTC",
 });
 const data = (iso: string) => giorno.format(new Date(iso));
-const vociPerPagina = 15;
+const vociPerPagina = 6;
+const titoli: Record<string, string[]> = registro;
+const meseBreve = new Intl.DateTimeFormat("it-IT", { month: "short", timeZone: "UTC" });
+
 const pagina = () => window.location.origin + withPublicBasePath("/cronaca/");
 
 function CopiaLink({ indirizzo, children }: { indirizzo: () => string; children: string }) {
@@ -96,46 +100,33 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno }: {
   filtraGiorno: (giorno: string) => void;
 }) {
   const { temporal, quality } = item;
+  const riga = titoli[item.event_id];
+  const [, categoria, titolo] = riga?.[0] === item.title ? riga :
+    [item.title, item.tipi[0]?.tipologia ?? "Cronaca", item.title];
   const details = useRef<HTMLDetailsElement>(null);
   const [expanded, setExpanded] = useState(aperta);
   const id = "fonti-" + item.event_id;
   return (
     <article className="cr-entry row-target" data-first={prima} id={"fatto-" + item.event_id} tabIndex={-1} data-linked={aperta}>
-      <div className="cr-date">
-        {temporal.end ? (
-          <span className="cr-range">
-            {giorno.formatRange(new Date(temporal.start), new Date(temporal.end))}
-            <small>{quality.has_source_conflict ? "Fonti discordanti" : "Intervallo"}</small>
-          </span>
-        ) : (
-          <button type="button" aria-label={"Episodi del " + data(temporal.start)}
-            onClick={() => filtraGiorno(temporal.start)}>
-            <CivicDateStamp compact value={temporal.start} />
-          </button>
-        )}
+      <div className="cr-stamp">
+        <button type="button" aria-label={"Episodi del " + data(temporal.start)}
+          onClick={() => filtraGiorno(temporal.start)}>
+          <time dateTime={temporal.start}>{Number(temporal.start.slice(8, 10))} <small>
+            {meseBreve.format(new Date(temporal.start))} {temporal.start.slice(0, 4) !== String(new Date().getFullYear()) && temporal.start.slice(0, 4)}
+          </small>{temporal.end && <abbr title="Inizio intervallo"> ∼</abbr>}</time>
+        </button>
+        <button type="button" onClick={() => scegli(item.tipi[0]?.famiglia ?? "")}
+          aria-label={"Filtra per " + (item.tipi[0]?.famiglia ?? "")}>{categoria}</button>
       </div>
       <div className="cr-story">
-        <div className="cr-topics">
-          {[...new Set(item.tipi.map(t => t.famiglia))].map(nome => (
-            <button type="button" key={nome} style={{ color: coloreFamiglia(nome) }}
-              aria-label={"Filtra per " + nome} onClick={() => scegli(nome)}>{nome}</button>
-          ))}
-        </div>
         <h3>
           <button className="row-open" type="button" aria-expanded={expanded} aria-controls={id}
             onClick={() => {
               if (details.current) details.current.open = !details.current.open;
             }}>
-            {item.title}
+            {titolo}
           </button>
         </h3>
-        {prima && <p className="cr-lead">{item.summary}</p>}
-        {quality.has_source_conflict && !temporal.end && <small>Fonti discordanti</small>}
-        {item.procedural_summary && (
-          <p className="cr-outcome" data-fase={item.fase?.id}>
-            <strong>{item.fase?.nome ?? "Sviluppi"}</strong> {item.procedural_summary}
-          </p>
-        )}
       </div>
       <details className="cr-sources" open={aperta} id={id} ref={details}
         onToggle={event => setExpanded(event.currentTarget.open)}>
@@ -146,7 +137,21 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno }: {
           <span className="sr-only"> per {item.title}</span>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
-        {!prima && <p>{item.summary}</p>}
+        {temporal.end && <p>{quality.has_source_conflict ? "Fonti discordanti" : "Intervallo"} · {giorno.formatRange(new Date(temporal.start), new Date(temporal.end))}</p>}
+        <p>{item.summary}</p>
+        {quality.has_source_conflict && !temporal.end && <small>Fonti discordanti</small>}
+        {item.procedural_summary && (
+          <p className="cr-outcome" data-fase={item.fase?.id}>
+            <strong>{item.fase?.nome ?? "Sviluppi"}</strong> {item.procedural_summary}
+          </p>
+        )}
+        <div className="cr-topics">
+          {[...new Set(item.tipi.map(t => t.famiglia))].map(nome => (
+            <button type="button" key={nome} style={{ color: coloreFamiglia(nome) }}
+              aria-label={"Filtra per " + nome} onClick={() => scegli(nome)}>{nome}</button>
+          ))}
+        </div>
+
         {item.luogo.livello === "Comune" ? (
           <small>Solo comune indicato</small>
         ) : (
@@ -266,6 +271,8 @@ export function Cronaca() {
   const ambito = vista === "Mappa" || !tutta ? (query || ordine ? "&" : "?") + (tutta ? "mappa=tutta" : "mappa=ipotesi") : "";
   const share = query + ordine + ambito + (vista === "Episodi" ? "" : "#" + vista.toLowerCase());
   const viste = useRef<HTMLDivElement>(null);
+  const [nota, setNota] = useState(false);
+  const [strumenti, setStrumenti] = useState(false);
   const [aperti, setAperti] = useState(false);
   const quadro = useRef<HTMLDetailsElement>(null);
   const filtri = useRef<HTMLElement>(null);
@@ -303,6 +310,7 @@ export function Cronaca() {
     scheda?.scrollIntoView?.({ block: "start" });
   }, [collegata]);
   function modifica(patch: Partial<typeof vuoti>) {
+    setCollegata("");
     setFiltri(correnti => ({ ...correnti, ...(patch.mese !== undefined ? { giorno: "" } : {}), ...patch }));
     setLimite(vociPerPagina);
   }
@@ -335,6 +343,9 @@ export function Cronaca() {
   const risultati = perFonte
     ? [...selezione].sort((a, b) => ultimaFonte(b).localeCompare(ultimaFonte(a)))
     : selezione;
+  const totalePagine = Math.ceil(risultati.length / vociPerPagina);
+  const corrente = Math.max(1, Math.min(totalePagine, limite / vociPerPagina));
+  const inizio = (corrente - 1) * vociPerPagina;
   const n = numeroArticoli(risultati);
   const anni = [...new Set(archivio.map(e => e.temporal.start.slice(0, 4)))];
   const periodi = [...new Set(archivio.map(periodo))];
@@ -376,14 +387,13 @@ export function Cronaca() {
   return (
     <div className="cr-page" data-view={vista}>
       <div className="civic-wrap cr-mast">
-        <SectionCover section="cronaca" title="Cronaca">
+        <header className="cr-edizione">
+          <h1>Cronache <em>di Lamezia</em></h1>
           <p>{archivio.length} episodi · {numeroArticoli(archivio)} articoli</p>
-          <p className="cr-revision">Aggiornato il <time dateTime={aggiornato}>{data(aggiornato)}</time></p>
-        </SectionCover>
-        <p className="cr-note">
-          <Info size={16} aria-hidden="true" />
-          Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità.
-        </p>
+          <img src={edicola} alt="" width="960" height="480" />
+          <button type="button" aria-label="Informazioni sulla rassegna" aria-expanded={nota} onClick={() => setNota(!nota)}><Info size={18} /></button>
+        </header>
+        {nota && <p className="cr-note">Aggiornato il {data(aggiornato)}. Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità. ∼ indica l’inizio di un intervallo.</p>}
         <button type="button" className="cr-jump" onClick={vaiAiRisultati}>
           Vai agli episodi <ArrowDown size={16} aria-hidden="true" />
         </button>
@@ -397,12 +407,17 @@ export function Cronaca() {
               <Icon size={17} aria-hidden="true" />{label === "Episodi" ? "Ultime" : label}
             </button>
           ))}
+          <button type="button" className="cr-tool" aria-label="Cerca episodi" aria-expanded={strumenti} onClick={() => {
+            setStrumenti(true);
+            requestAnimationFrame(() => filtri.current?.querySelector("input")?.focus());
+          }}><Search size={19} /></button>
+          <button type="button" className="cr-tool" aria-label="Mostra o nascondi strumenti" aria-expanded={strumenti} onClick={() => setStrumenti(!strumenti)}><SlidersHorizontal size={19} /></button>
         </div>
-        <section
+        <section data-tools={strumenti || vista !== "Episodi"}
           tabIndex={-1}
           ref={filtri}
           aria-label="Filtri della rassegna"
-          className="cr-filters"
+          className="cr-filters" onFocus={() => setStrumenti(true)}
         >
           <label className="cr-query">
             <span className="cr-query-name">Cerca nell’archivio</span>
@@ -609,7 +624,7 @@ export function Cronaca() {
               filtro o a cambiare parola.
             </p>
           )}
-          {risultati.slice(0, limite).map((e, i) => (
+          {risultati.slice(inizio, inizio + vociPerPagina).map((e, i) => (
             <Scheda prima={i === 0} scegli={scegliFamiglia}
               filtraGiorno={giorno => applica({ mese: "", giorno })} key={e.event_id} item={e} aperta={e.event_id === collegata} mostra={() => {
               modifica({ luogo: e.luogo.id });
@@ -619,15 +634,24 @@ export function Cronaca() {
               viste.current?.scrollIntoView?.({ block: "start" });
             }} />
           ))}
-          {risultati.length > limite && (
-            <button
-              className="cr-more"
-              type="button"
-              onClick={() => setLimite(limite + vociPerPagina)}
-            >
-              Mostra altri episodi
-            </button>
-          )}
+          {totalePagine > 1 && <nav className="cr-pager" aria-label="Pagine degli episodi">
+            {Array.from({ length: totalePagine + 2 }, (_, pos) => {
+              const prev = pos === 0;
+              const next = pos === totalePagine + 1;
+              const target = prev ? corrente - 1 : next ? corrente + 1 : pos;
+              const centro = Math.min(Math.max(3, corrente), totalePagine - 2);
+              if (pos > 1 && pos < totalePagine && Math.abs(centro - pos) > 1)
+                return Math.abs(centro - pos) === 2 ? <span key={pos}>…</span> : null;
+              return <button type="button" key={pos} disabled={target < 1 || target > totalePagine}
+                aria-current={pos === corrente ? "page" : undefined}
+                aria-label={prev ? "Pagina precedente" : next ? "Pagina successiva" : "Pagina " + pos}
+                onClick={() => {
+                  setCollegata("");
+                  setLimite(target * vociPerPagina);
+                  requestAnimationFrame(vaiAiRisultati);
+                }}>{prev ? "‹" : next ? "›" : pos}</button>;
+            })}
+          </nav>}
           <div className="cr-actions">
             {risultati.length > 0 && (
               <>
