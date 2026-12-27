@@ -140,7 +140,7 @@ export function BeneConfiscatoDetail() {
               {asset.denominazione}
             </h1>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className={meta.className}>
+              <Badge variant="status" className={meta.className}>
                 {STATUS_LABEL[asset.status] ?? asset.status}
               </Badge>
               {asset.tipologia && (

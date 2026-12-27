@@ -1,279 +1,84 @@
-import { Link } from "wouter";
-import { ArrowRight, Calendar, Landmark, Search, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { lazy, Suspense, useRef } from "react";
+import { Link, Redirect } from "wouter";
+import { HomeLandscape } from "@/components/home/HomeLandscape";
+import { HomeNatale } from "@/components/home/HomeNatale";
+import { HomeSearch } from "@/components/home/HomeSearch";
+import { usePaused } from "@/components/home/motion/clock";
+import { useLivingFlame } from "@/components/home/motion/useLivingFlame";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { PageMeta } from "@/components/seo/PageMeta";
-import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
-import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
-import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
+import { isChristmasSeason } from "@/lib/christmasSeason";
+import { useNow } from "@/lib/useNow";
+import "./home.css";
+import "./homeMotion.css";
+import "./homeToday.css";
 
-export const HOME_PRIMARY_GATEWAYS = [
-  {
-    title: "Sedute e decisioni",
-    question: "Di cosa si discute in Comune?",
-    description:
-      "Consiglio e commissioni: argomenti, documenti e video disponibili.",
-    href: "/convocazioni",
-    icon: Calendar,
-  },
-  {
-    title: "Spesa pubblica",
-    question: "Come vengono spesi i soldi?",
-    description:
-      "Contratti, affidamenti e fornitori, con le fonti da consultare.",
-    href: "/contratti",
-    icon: Landmark,
-  },
-  {
-    title: "Amministratori",
-    question: "Chi amministra la città?",
-    description: "Sindaco, Giunta, Consiglio e commissioni: persone e ruoli.",
-    href: "/organi",
-    icon: Users,
-  },
-] as const;
+const HomeWeek = lazy(() => import("@/components/home/HomeWeek"));
+const HomeComune = lazy(() => import("@/components/home/HomeComune"));
+const City = lazy(() => import("@/components/home/City"));
+const Carburanti = lazy(() => import("@/components/home/Carburanti"));
+const Numbers = lazy(() => import("@/components/home/Numbers"));
+const HomeTiles = lazy(() => import("@/components/home/HomeTiles"));
 
-const OTHER_TOPICS = [
-  ["Atti e documenti del Comune", "/albo"],
-  ["Progetti PNRR", "/pnrr"],
-  ["Mappe del territorio", "/atlante-territoriale"],
-  ["Legalità e memoria", "/legalita"],
-  ["Dati da consultare e scaricare", "/opendata"],
-  ["Proposte dei cittadini", "/proposte-civiche"],
-  ["Come chiedere un documento", "/accesso-civico"],
-  ["Guida al sito", "/guida"],
-] as const;
-
-export function openGlobalSearch() {
-  document.dispatchEvent(
-    new KeyboardEvent("keydown", { key: "/", bubbles: true }),
-  );
-}
-
-function formatSessionDate(value: string | null) {
-  if (!value) return "Data da verificare";
-  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
-  const date = new Date(dateOnly ? `${value}T00:00:00Z` : value);
-  if (Number.isNaN(date.getTime())) return "Data da verificare";
-  return new Intl.DateTimeFormat("it-IT", {
-    timeZone: dateOnly ? "UTC" : "Europe/Rome",
-    dateStyle: "long",
-    ...(dateOnly ? {} : { timeStyle: "short" as const }),
-  }).format(date);
-}
+const longDay = new Intl.DateTimeFormat("it-IT", {
+  timeZone: "Europe/Rome",
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
 
 export function Home() {
-  const lastCheck = ALBO_OPERATIONAL_STATUS.last_update;
-  const parsedCheck = Date.parse(lastCheck ?? "");
-  const stale =
-    !Number.isFinite(parsedCheck) ||
-    Date.now() - parsedCheck > 24 * 60 * 60 * 1000;
+  const titleDot = useRef<HTMLElement>(null);
+  const moving = !usePaused();
+  useLivingFlame(moving);
+  const now = useNow();
+
+  // The atlases left the home for their own collection.
+  if (window.location.hash === "#atlanti")
+    return <Redirect to="/esplora/mappe" replace />;
+
+  const title = (
+    <>
+      <p className="home-date">{longDay.format(now)}</p>
+      <h1 id="home-title">
+        Oggi <span>a Lamezia</span>
+        <em ref={titleDot}>.</em>
+      </h1>
+    </>
+  );
   return (
-    <div className="civic-service-home mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 md:py-14">
+    <div className="civic-service-home" data-motion={moving || undefined}>
       <PageMeta
-        title="Lamezia Trasparente — orientarsi tra decisioni, spesa e amministratori"
-        description="Cerca un argomento o scegli tra sedute del Comune, spesa pubblica e amministratori. Documenti e fonti per capire la città."
+        title="a Lumera — che cosa succede a Lamezia Terme"
+        description="Eventi, sedute del Comune e contratti recenti. Da qui si aprono atti, spesa pubblica, amministratori, mappe e tradizioni di Lamezia Terme."
         path="/"
       />
-      <section data-tour="home-hero" aria-labelledby="home-title">
-        <h1
-          id="home-title"
-          className="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-        >
-          Cosa vuoi sapere su Lamezia?
-        </h1>
-        <p className="mt-4 max-w-3xl text-lg leading-7 text-muted-foreground sm:text-xl">
-          Informazioni su decisioni, spesa e persone del Comune.
-        </p>
-        <Button
-          onClick={openGlobalSearch}
-          variant="outline"
-          className="civic-service-search mt-7 h-auto w-full justify-start gap-3 whitespace-normal rounded-md border-2 border-primary px-5 py-4 text-left text-lg font-normal shadow-none sm:text-xl"
-          aria-keyshortcuts="Control+K Meta+K"
-        >
-          <Search
-            className="h-5 w-5 shrink-0 text-primary"
-            aria-hidden="true"
-          />
-          Cerca un argomento o una persona
-        </Button>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Per esempio: Scordovillo, bilancio, il nome di un consigliere.
-        </p>
-      </section>
-
-      <section
-        data-tour="home-themes"
-        aria-labelledby="home-choices"
-        className="mt-12"
-      >
-        <h2 id="home-choices" className="sr-only">
-          Oppure scegli da dove partire
-        </h2>
-        <div className="civic-service-paths grid gap-6 md:grid-cols-3 md:gap-0">
-          {HOME_PRIMARY_GATEWAYS.map(
-            ({ title, question, description, href }) => (
-              <Link
-                key={href}
-                href={href}
-                className="group py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:px-7 md:first:pl-0 md:last:pr-0"
-              >
-                <h3 className="font-display text-xl font-bold sm:text-2xl">
-                  {question}
-                </h3>
-                <p className="sr-only">{description}</p>
-                <span className="mt-3 inline-flex items-center gap-2 text-base font-semibold text-primary sm:text-lg">
-                  {title}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </Link>
-            ),
-          )}
-        </div>
-      </section>
-
-      <HomeInstitutionalSessions />
-
-      <details className="civic-service-disclosure mt-9 border-y border-border py-4">
-        <summary className="cursor-pointer rounded font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          Altri argomenti e strumenti
-        </summary>
-        <ul className="mt-4 grid gap-1 sm:grid-cols-2">
-          {OTHER_TOPICS.map(([label, href]) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className="block rounded px-2 py-3 text-sm text-primary hover:bg-primary/5 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </details>
-
-      <details className="civic-service-disclosure border-b border-border py-4">
-        <summary className="cursor-pointer rounded text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          Da dove arrivano le informazioni?
-        </summary>
-        <div className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">
-          <p>
-            Le schede collegano documenti ufficiali e, quando indicato, articoli
-            e video. Una notizia non conferma da sola una decisione del Comune.
-          </p>
-          <p>
-            La copertura è parziale: se non trovi qualcosa, non significa che
-            non esista.
-          </p>
-          <p>
-            {stale
-              ? "L’archivio Albo non ha un controllo confermato nelle ultime 24 ore."
-              : "L’archivio Albo ha un controllo confermato nelle ultime 24 ore."}{" "}
-            Ultimo controllo:{" "}
-            {Number.isFinite(parsedCheck)
-              ? formatSessionDate(lastCheck)
-              : "non disponibile"}
-            .
-          </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-3">
-            <Link
-              href="/fonti-dati"
-              className="font-semibold text-primary hover:underline"
-            >
-              Consulta le fonti
-            </Link>
-            <Link
-              href="/stato-monitoraggio"
-              className="font-semibold text-primary hover:underline"
-            >
-              Controlla gli aggiornamenti
-            </Link>
-            <Link
-              href="/metodologia"
-              className="font-semibold text-primary hover:underline"
-            >
-              Come lavoriamo
-            </Link>
+      {isChristmasSeason(now) ? (
+        <HomeNatale now={now}>{title}</HomeNatale>
+      ) : (
+        <section className="civic-panorama" aria-labelledby="home-title">
+          <HomeLandscape titleDot={titleDot} />
+          <div className="civic-wrap">
+            {title}
+            <HomeSearch />
           </div>
-        </div>
-      </details>
-    </div>
-  );
-}
+        </section>
+      )}
 
-export function HomeInstitutionalSessions() {
-  // Keep the existing curated order within each group. These are archive
-  // examples, not a calendar of the next meetings or a completeness claim.
-  const records = councilSessionV0ReviewedRecords.filter(
-    (session) => !session.isDemoFixture,
-  );
-  const selection = [
-    records.find(
-      (session) => session.kind === "council" && session.scheduledAt.value,
-    ),
-    records.find(
-      (session) => session.kind === "council" && !session.scheduledAt.value,
-    ),
-    records.find(
-      (session) => session.kind === "commission" && session.scheduledAt.value,
-    ),
-  ].filter((session) => session !== undefined);
-
-  return (
-    <section aria-labelledby="home-sessions" className="mt-12">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2
-          id="home-sessions"
-          className="font-display text-2xl font-bold sm:text-3xl"
-        >
-          Dall’archivio delle sedute
-        </h2>
-        <Link
-          href="/convocazioni"
-          className="text-base font-semibold text-primary hover:underline"
-        >
-          Vedi tutte le sedute
-        </Link>
+      <div className="home-today">
+        <section className="oggi-week" aria-labelledby="home-week">
+          <div className="home-today-head"><h2 id="home-week">Questa settimana</h2><Link href="/vivere-lamezia">Agenda</Link></div>
+          <Suspense fallback={<ListSkeleton label="Carico gli eventi…" rows={4} />}><HomeWeek now={now}/></Suspense>
+        </section>
+        <Suspense fallback={<ListSkeleton label="Carico le cronache…" rows={3} />}><City /></Suspense>
+        <section className="oggi-comune" aria-labelledby="home-comune">
+          <div className="home-today-head"><h2 id="home-comune">Dal Comune</h2><Link href="/albo/">Albo Pretorio</Link></div>
+          <Suspense fallback={<ListSkeleton label="Carico gli atti…" rows={3} />}><HomeComune now={now}/></Suspense>
+        </section>
+        <Suspense fallback={<ListSkeleton label="Carico i carburanti…" rows={3} />}><Carburanti /></Suspense>
+        <Suspense fallback={<ListSkeleton label="Carico le serie…" rows={3} />}><Numbers now={now}/></Suspense>
+        <Suspense fallback={<ListSkeleton label="Carico le memorie…" rows={3} />}><HomeTiles now={now}/></Suspense>
       </div>
-      <p className="sr-only">
-        Tre schede per iniziare. Gli stati indicati distinguono ciò che è
-        confermato da ciò che resta da verificare.
-      </p>
-      <ul className="mt-4 divide-y divide-border border-y border-border">
-        {selection.map((session) => (
-          <li key={session.id}>
-            <Link
-              href={`/convocazioni/${session.id}`}
-              className="civic-service-session group grid gap-2 py-4 transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:grid-cols-[1.15fr_1fr] md:gap-x-8"
-            >
-              <h3 className="text-base font-semibold leading-7 group-hover:text-primary sm:text-lg">
-                {session.title.value
-                  ?.replace(/ — segnalazione editoriale$/, "")
-                  .replace(/^Consiglio comunale su /, "")
-                  .replace(" — seduta del ", " — ")
-                  .replace(" consiliare permanente", "") ??
-                  "Seduta senza titolo"}
-              </h3>
-              <p className="text-base leading-7 text-muted-foreground">
-                {formatSessionDate(session.scheduledAt.value)} ·{" "}
-                {
-                  councilSessionV0StatusLabels[
-                    session.sessionStatus.value ?? "non_verificata"
-                  ]
-                }
-              </p>
-              {!session.provenance && (
-                <p className="text-xs text-muted-foreground md:col-start-2">
-                  Solo fonti editoriali; convocazione ufficiale non acquisita.
-                </p>
-              )}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        Selezione dall’archivio, non calendario delle prossime sedute. Fonti e
-        limiti sono disponibili in ogni scheda.
-      </p>
-    </section>
+    </div>
   );
 }

@@ -1,3 +1,7 @@
+import { SCOUTED_PUBLIC_PROPOSALS_20261130 } from "./propostePubblicheScouting20261130";
+import { SCOUTED_PUBLIC_PROPOSALS_20261128 } from "./propostePubblicheScouting20261128";
+import { SCOUTED_PUBLIC_PROPOSALS_20261126 } from "./propostePubblicheScouting20261126";
+import { SCOUTED_PUBLIC_PROPOSALS_20261125, applyScoutingUpdates20261125CorsiAcqua } from "./propostePubblicheScouting20261125";
 import * as core from "./propostePubblicheCore";
 import { applyScoutingUpdates } from "./proposalScoutingUpdates";
 import { applyScoutingUpdates20260904 } from "./proposalScoutingUpdates20260904";
@@ -8,6 +12,7 @@ import { applyScoutingUpdates20260909 } from "./proposalScoutingUpdates20260909"
 import { applyScoutingUpdates20260912 } from "./proposalScoutingUpdates20260912";
 import { applyScoutingUpdates20261027ProjectVita } from "./proposalScoutingUpdates20261027ProjectVita";
 import { applyScoutingUpdates20261101 } from "./proposalScoutingUpdates20261101";
+import { applyScoutingUpdates20261111Taverna } from "./proposalScoutingUpdates20261111Taverna";
 import { SCOUTED_PUBLIC_PROPOSALS } from "./propostePubblicheScouting";
 import { SCOUTED_PUBLIC_PROPOSALS_20260903 } from "./propostePubblicheScouting20260903";
 import { SCOUTED_PUBLIC_PROPOSALS_20260904 } from "./propostePubblicheScouting20260904";
@@ -35,6 +40,30 @@ import { SCOUTED_PUBLIC_PROPOSALS_20261105_BACKFILL } from "./propostePubblicheS
 import { SCOUTED_PUBLIC_PROPOSALS_20261106 } from "./propostePubblicheScouting20261106";
 import { SCOUTED_PUBLIC_PROPOSALS_20261107 } from "./propostePubblicheScouting20261107";
 import { SCOUTED_PUBLIC_PROPOSALS_20261108_B } from "./propostePubblicheScouting20261108B";
+import { SCOUTED_PUBLIC_PROPOSALS_20261109 } from "./propostePubblicheScouting20261109";
+import { SCOUTED_PUBLIC_PROPOSALS_20261110 } from "./propostePubblicheScouting20261110";
+import { SCOUTED_PUBLIC_PROPOSALS_20261111 } from "./propostePubblicheScouting20261111";
+import { SCOUTED_PUBLIC_PROPOSALS_20261112 } from "./propostePubblicheScouting20261112";
+import { SCOUTED_PUBLIC_PROPOSALS_20261113 } from "./propostePubblicheScouting20261113";
+import { SCOUTED_PUBLIC_PROPOSALS_20261114 } from "./propostePubblicheScouting20261114";
+import { SCOUTED_PUBLIC_PROPOSALS_20261114_B } from "./propostePubblicheScouting20261114B";
+import { SCOUTED_PUBLIC_PROPOSALS_20261116 } from "./propostePubblicheScouting20261116";
+import { SCOUTED_PUBLIC_PROPOSALS_20261117 } from "./propostePubblicheScouting20261117";
+import { SCOUTED_PUBLIC_PROPOSALS_20261118 } from "./propostePubblicheScouting20261118";
+import { SCOUTED_PUBLIC_PROPOSALS_20261119 } from "./propostePubblicheScouting20261119";
+import { SCOUTED_PUBLIC_PROPOSALS_20261119_REILLO } from "./propostePubblicheScouting20261119Reillo";
+import { SCOUTED_PUBLIC_PROPOSALS_20261120_NUCIFERO } from "./propostePubblicheScouting20261120Nucifero";
+import { SCOUTED_PUBLIC_PROPOSALS_20261121 } from "./propostePubblicheScouting20261121";
+import { SCOUTED_PUBLIC_PROPOSALS_20261121_MURACA } from "./propostePubblicheScouting20261121Muraca";
+import { SCOUTED_PUBLIC_PROPOSALS_20261121_AREE_CANI } from "./propostePubblicheScouting20261121AreeCani";
+import { SCOUTED_PUBLIC_PROPOSALS_20261122_LIFC } from "./propostePubblicheScouting20261122Lifc";
+import { SCOUTED_PUBLIC_PROPOSALS_20261124 } from "./propostePubblicheScouting20261124";
+import { SCOUTED_PUBLIC_PROPOSALS_20261123_CURCIO } from "./propostePubblicheScouting20261123Curcio";
+import { applyScoutingUpdates20261121Montello } from "./proposalScoutingUpdates20261121Montello";
+import { applyScoutingUpdates20261119Masi } from "./proposalScoutingUpdates20261119Masi";
+import { applyScoutingUpdates20261113Branca } from "./proposalScoutingUpdates20261113Branca";
+import { applyScoutingUpdates20261111Scordovillo } from "./proposalScoutingUpdates20261111";
+import { applyScoutingUpdates20261120Scordovillo } from "./proposalScoutingUpdates20261120Scordovillo";
 import { applyScoutingUpdates20261105CorsiAcqua } from "./proposalScoutingUpdates20261105";
 import { applyScoutingUpdates20261104Mascaro } from "./proposalScoutingUpdates20261104";
 
@@ -78,7 +107,7 @@ export {
   getCanonicalProposalPresentation,
   getCanonicalProposalPresentationIds,
   hasCanonicalProposalPresentation,
-} from "./proposalCanonicalPresentationArchive20261108B";
+} from "./proposalCanonicalPresentationArchive20261130";
 
 export type {
   LtSemanticExtensionId,
@@ -198,13 +227,17 @@ const UPDATED_EXISTING_PUBLIC_PROPOSALS_20260912 =
 export const PUBLIC_PROPOSALS = [
   ...UPDATED_EXISTING_PUBLIC_PROPOSALS_20260912.map(
     applyScoutingUpdates20261027ProjectVita,
-  ).map(applyScoutingUpdates20261101),
+  )
+    .map(applyScoutingUpdates20261101)
+    .map(applyScoutingUpdates20261111Taverna)
+    .map(applyScoutingUpdates20261113Branca)
+    .map(applyScoutingUpdates20261119Masi),
   ...UPDATED_SCOUTED_PUBLIC_PROPOSALS_20260904_20260909,
   ...UPDATED_SCOUTED_PUBLIC_PROPOSALS_20260906_20260909,
   ...UPDATED_SCOUTED_PUBLIC_PROPOSALS_20260908,
   ...SCOUTED_PUBLIC_PROPOSALS_20260909,
   ...SCOUTED_PUBLIC_PROPOSALS_20260911,
-  ...SCOUTED_PUBLIC_PROPOSALS_20260913,
+  ...SCOUTED_PUBLIC_PROPOSALS_20260913.map(applyScoutingUpdates20261111Scordovillo).map(applyScoutingUpdates20261120Scordovillo),
   ...SCOUTED_PUBLIC_PROPOSALS_20260915,
   ...SCOUTED_PUBLIC_PROPOSALS_20261013,
   ...SCOUTED_PUBLIC_PROPOSALS_20261023,
@@ -217,13 +250,36 @@ export const PUBLIC_PROPOSALS = [
   ...SCOUTED_PUBLIC_PROPOSALS_20261031_B.map(applyScoutingUpdates20261104Mascaro),
   ...SCOUTED_PUBLIC_PROPOSALS_20261101,
   ...SCOUTED_PUBLIC_PROPOSALS_20261102,
-  ...SCOUTED_PUBLIC_PROPOSALS_20261103.map(applyScoutingUpdates20261105CorsiAcqua),
+  ...SCOUTED_PUBLIC_PROPOSALS_20261103.map(applyScoutingUpdates20261105CorsiAcqua).map(applyScoutingUpdates20261125CorsiAcqua),
   ...SCOUTED_PUBLIC_PROPOSALS_20261104,
   ...SCOUTED_PUBLIC_PROPOSALS_20261105,
   ...SCOUTED_PUBLIC_PROPOSALS_20261105_BACKFILL,
   ...SCOUTED_PUBLIC_PROPOSALS_20261106,
   ...SCOUTED_PUBLIC_PROPOSALS_20261107,
   ...SCOUTED_PUBLIC_PROPOSALS_20261108_B,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261109,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261110,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261111.map(applyScoutingUpdates20261120Scordovillo),
+  ...SCOUTED_PUBLIC_PROPOSALS_20261112,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261113,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261114,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261114_B,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261116.map(applyScoutingUpdates20261121Montello),
+  ...SCOUTED_PUBLIC_PROPOSALS_20261117,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261118,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261119,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261119_REILLO,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261120_NUCIFERO,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261121,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261121_MURACA,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261121_AREE_CANI,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261122_LIFC,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261123_CURCIO,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261124,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261125,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261126,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261128,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261130,
 ] as const satisfies readonly core.PublicProposal[];
 
 export function getProposalThemes(

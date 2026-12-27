@@ -1,8 +1,12 @@
+import { productionStatus, queueStatus } from "./sourceOperations";
+import { feeds, snapshotAlert, inspect, openCupCoverage, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
 import assert from "node:assert/strict";
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   detectAnomalies,
   normalizePayload,
@@ -411,4 +415,331 @@ test("updates an existing issue when a substantive detail changes", () => {
     ),
     true,
   );
+});
+
+function runDryMonitor(...args: string[]) {
+  const script = fileURLToPath(new URL("./check-source-health.ts", import.meta.url));
+  return spawnSync(process.execPath, [script, "--dry-run", ...args], {
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      SOURCE_HEALTH_AUDIT_PATH: "",
+      SOURCE_HEALTH_URL: "",
+      SOURCE_HEALTH_SKIP_UNCONFIGURED: "",
+    },
+  });
+}
+
+test("unconfigured monitor makes no healthy claim", () => {
+  const result = runDryMonitor();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /Source health not checked: no endpoint or audit file configured/);
+  assert.doesNotMatch(result.stdout, /No source-health anomalies/);
+});
+
+test("configured inputs distinguish no observations from checked sources", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "source-health-status-"));
+  try {
+    const audit = join(dir, "audit.json");
+    for (const emptyPayload of [{ sources: [] }, { sources: [{ source: "albo", status: "unrecognized" }] }]) {
+      await writeFile(audit, JSON.stringify(emptyPayload));
+      const empty = runDryMonitor("--audit-file", audit);
+      assert.equal(empty.status, 0, empty.stderr);
+      assert.match(empty.stderr, /Source health not verified: input contains no usable source observations/);
+      assert.doesNotMatch(empty.stdout, /No source-health anomalies/);
+    }
+
+    await writeFile(audit, JSON.stringify({ sources: [{ source: "albo", status: "ok" }] }));
+    const checked = runDryMonitor("--audit-file", audit);
+    assert.equal(checked.status, 0, checked.stderr);
+    assert.match(checked.stdout, /Source health evaluated: 1 valid observation/);
+    assert.match(checked.stdout, /No source-health anomalies requiring issue updates/);
+    assert.doesNotMatch(checked.stderr, /not checked|not verified/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+const moment = Date.parse("2026-12-16T18:00:00Z");
+const at = (hours: number) => new Date(moment - hours * 3600000).toISOString();
+const success = {
+  id: 21,
+  event: "schedule",
+  head_branch: "main",
+  status: "completed",
+  conclusion: "success",
+  created_at: at(8),
+  updated_at: at(7),
+};
+const failed = {
+  ...success,
+  id: 22,
+  created_at: at(4),
+  updated_at: at(3),
+  conclusion: "failure",
+};
+
+test("scheduled monitor ignores PR successes and keeps the last failure during a retry", async () => {
+  const read = async (path: string) =>
+    path.endsWith("/jobs")
+      ? {
+          jobs: [
+            {
+              steps: [
+                {
+                  name: "Propose changed public series",
+                  conclusion: "failure",
+                },
+              ],
+            },
+          ],
+        }
+      : {
+          workflow_runs: [
+            success,
+            failed,
+            { ...success, id: 23, event: "pull_request", created_at: at(2) },
+            {
+              ...success,
+              id: 24,
+              created_at: at(1),
+              status: "in_progress",
+              conclusion: null,
+            },
+          ],
+        };
+  const row = await inspect(feeds[2], moment, read);
+  assert.equal(row.latest?.id, 24);
+  assert.equal(row.success?.id, 21);
+  assert.equal(row.alert, true);
+  assert.match(row.state, /proposta.*runs\/22/);
+});
+
+test("first scheduled cycle has a grace period, disabled and overdue flows alert", async () => {
+  const check = (age: number, state = "active") =>
+    inspect(feeds[1], moment, async (path) =>
+      path.endsWith(".yml")
+        ? { state, created_at: at(age) }
+        : { workflow_runs: [] },
+    );
+  assert.equal((await check(2)).alert, false);
+  assert.equal((await check(49)).alert, true);
+  assert.equal((await check(1, "disabled_manually")).alert, true);
+  const old = await inspect(feeds[2], moment, async (path) =>
+    path.endsWith(".yml")
+      ? { state: "active", created_at: at(100) }
+      : { workflow_runs: [{ ...success, created_at: at(40) }] },
+  );
+  assert.equal(old.alert, true);
+});
+
+test("a skipped reading is not a successful Albo observation", async () => {
+  const row = await inspect(feeds[0], moment, async (path) =>
+    path.endsWith("/jobs")
+      ? {
+          jobs: [
+            {
+              steps: [
+                {
+                  name: "Fetch current aggregate counts from the official Albo",
+                  conclusion: "skipped",
+                },
+              ],
+            },
+          ],
+        }
+      : { workflow_runs: [success] },
+  );
+  assert.equal(row.alert, true);
+  assert.match(row.state, /non confermata/);
+  assert.equal(row.success, undefined);
+});
+
+test("Albo keeps the last confirmed reading behind a skipped run", async () => {
+  const prior = { ...success, id: success.id + 1, created_at: at(8) };
+  const row = await inspect(feeds[0], moment, async (path) =>
+    path.endsWith("/jobs")
+      ? {
+          jobs: [
+            {
+              steps: [
+                {
+                  name: "Fetch current aggregate counts from the official Albo",
+                  conclusion: path.includes(`/${prior.id}/`) ? "success" : "skipped",
+                },
+              ],
+            },
+          ],
+        }
+      : { workflow_runs: [success, prior] },
+  );
+  assert.equal(row.latest?.id, success.id);
+  assert.equal(row.success?.id, prior.id);
+  assert.equal(row.alert, true);
+});
+
+test("Rome guard skips are neutral only behind a fresh confirmed Albo reading", async () => {
+  const now = Date.parse("2026-12-21T00:29:00Z");
+  const latest = { ...success, id: 33, created_at: "2026-12-20T22:19:04Z", updated_at: "2026-12-20T22:19:24Z" };
+  const earlier = { ...success, id: 32, created_at: "2026-12-20T18:18:00Z", updated_at: "2026-12-20T18:19:00Z" };
+  const get = (guardAt: string, runs = [latest, earlier], guardEnd = guardAt) =>
+    inspect(feeds[0], now, async (path) => {
+      if (path === "runs/33/jobs") return { jobs: [{ steps: [
+        { name: "Check Rome monitoring window", conclusion: "success",
+          started_at: guardAt, completed_at: guardEnd },
+        { name: "Fetch current aggregate counts from the official Albo", conclusion: "skipped" },
+      ] }] };
+      if (path === "runs/32/jobs") return { jobs: [{ steps: [
+        { name: "Fetch current aggregate counts from the official Albo", conclusion: "success" },
+      ] }] };
+      if (path.endsWith("/jobs")) return { jobs: [] };
+      return { workflow_runs: runs };
+    });
+  const night = "2026-12-20T22:19:20Z";
+  const expected = await get(night);
+  assert.equal(expected.alert, false);
+  assert.match(expected.state, /Pausa prevista/);
+  assert.equal(expected.success?.id, earlier.id);
+  assert.equal((await get("2026-12-20T19:19:20Z")).alert, true);
+  assert.equal((await get("2026-12-20T19:59:59Z", [latest, earlier], "2026-12-20T20:00:00Z")).alert, true);
+  assert.equal((await get(night, [latest])).alert, true);
+  assert.equal((await get(night, [latest, { ...earlier, created_at: "2026-12-19T18:18:00Z" }])).alert, true);
+  const recentFailure = { ...failed, id: 34, created_at: "2026-12-20T19:18:00Z" };
+  assert.match((await get(night, [latest, recentFailure, earlier])).state, /Errore/);
+});
+
+test("metadata failures are isolated, private error text never reaches the register", async () => {
+  const result = await report(moment, async (path) => {
+    if (path.includes("anac-bdncp")) throw new Error("sensitive content");
+    if (path.endsWith("/jobs"))
+      return {
+        jobs: [
+          {
+            steps: [
+              {
+                name: "Fetch current aggregate counts from the official Albo",
+                conclusion: "success",
+              },
+            ],
+          },
+        ],
+      };
+    return { workflow_runs: [success] };
+  }, async () => "—");
+  assert.equal(result.alerts.length, 1);
+  assert.doesNotMatch(result.markdown, /sensitive content/);
+  assert.match(result.markdown, /1 su 17/);
+  assert.equal(result.unavailable, false);
+});
+
+test("the tracker preserves manual text and refuses missing or repeated markers", async () => {
+  const body =
+    "Manual\n<!-- scheduled-health:start -->\nold\n<!-- scheduled-health:end -->\nFooter";
+  const expected = body.replace("old", "new");
+  assert.equal(replaceReport(body, "new"), expected);
+  assert.throws(() => replaceReport(body + body, "new"));
+  assert.throws(() => replaceReport("manual", "new"));
+  const writes: string[] = [];
+  const request = async (_path: string, init?: RequestInit) => {
+    if (init) writes.push(JSON.parse(String(init.body)).body);
+    return { body };
+  };
+  const build = async () => ({
+    markdown: "new",
+    alerts: [],
+    unavailable: false,
+  });
+  await publishHealth(true, request, build);
+  await publishHealth(false, request, async () => ({
+    ...(await build()),
+    markdown: "old",
+  }));
+  assert.deepEqual(writes, []);
+  await publishHealth(false, request, build);
+  assert.deepEqual(writes, [expected]);
+  await assert.rejects(
+    publishHealth(false, request, async () => ({
+      ...(await build()),
+      unavailable: true,
+    })),
+  );
+  assert.equal(writes.length, 1);
+});
+
+test("manual reports never sync issues and an all-source outage is visible", async () => {
+  assert.equal(parseArgs(["--scheduled-report"]).dryRun, true);
+  const result = await report(moment, async () => {
+    throw new Error("offline");
+  });
+  assert.equal(result.unavailable, true);
+  assert.equal(result.alerts.length, feeds.length);
+});
+
+test("OpenCUP coverage distinguishes stale copies from successful jobs", () => {
+  const valid = {
+    projects_with_cup: 30,
+    projects_with_opencup_fresh: 0,
+    projects_with_opencup_stale: 30,
+    projects_pending_opencup: 0,
+  };
+  assert.match(openCupCoverage(valid), /0\/30 aggiornate, 30 non aggiornate/);
+  assert.match(openCupCoverage({ ...valid, projects_with_opencup_stale: 29, projects_pending_opencup: 1 }), /29 non aggiornate, 1 in attesa/);
+  assert.match(openCupCoverage({ ...valid, projects_with_opencup_fresh: 1 }), /non verificabile/);
+  assert.match(openCupCoverage({ ...valid, projects_with_cup: "30" }), /non verificabile/);
+  assert.match(openCupCoverage(null), /non verificabile/);
+});
+
+test("control register flags partial or absent OpenCUP evidence even after a successful run", async () => {
+  const snapshot = (fresh: number) => openCupCoverage({
+    projects_with_cup: 30, projects_with_opencup_fresh: fresh,
+    projects_with_opencup_stale: 30 - fresh, projects_pending_opencup: 0,
+  });
+  assert.equal(snapshotAlert(snapshot(30)), false);
+  assert.equal(snapshotAlert(snapshot(29)), true);
+  assert.equal(snapshotAlert(openCupCoverage(null)), true);
+  const state = await report(moment, async () => ({ workflow_runs: [success] }),
+    async id => id === "lamezia-pnrr-static-data" ? snapshot(0) : "—");
+  assert.ok(state.alerts.some(row => row.label === "PNRR" && row.state.includes("copia da verificare")));
+});
+
+test("recurring failures remain visible behind the latest success", async () => {
+  const state = await report(moment, async () => ({ workflow_runs: [success,
+    { ...failed, created_at: at(10) }, { ...failed, id: 25, created_at: at(11) }] }),
+    async () => "—");
+  assert.match(state.markdown, /errori ricorrenti 2\/3/);
+});
+
+test("draft inactivity, unresolved conflicts and unknown mergeability remain distinct", () => {
+  const first = { number: 10, isDraft: true, updatedAt: at(100), mergeable: "CONFLICTING" };
+  const msg = queueStatus([first, { ...first, number: 11, isDraft: false, mergeable: "UNKNOWN" }], moment);
+  assert.match(msg, /Conflitti 1 \(#10\)/);
+  assert.match(msg, /incerto 1 \(#11\)/);
+  assert.match(msg, /72 ore 1 \(#11\)/);
+  assert.throws(() => queueStatus([first, first], moment));
+});
+
+test("deployment identity checks the repository, origin and full revision", () => {
+  const url = "https://lamezia-trasparente.pages.dev";
+  const sample = { publicUrl: url, repository: "colazeta/Lamezia-Trasparente-Monitor",
+    commitSha: "a".repeat(40), createdAt: at(1) };
+  assert.match(productionStatus(sample, sample.commitSha, url), /Allineata/);
+  assert.match(productionStatus(sample, "b".repeat(40), url), /Divergenza/);
+  assert.throws(() => productionStatus({ ...sample, publicUrl: "https://example.org" }, sample.commitSha, url));
+  assert.throws(() => productionStatus({ ...sample, repository: "wrong" }, sample.commitSha, url));
+});
+
+test("scheduled inventory includes every other cron workflow and real snapshot evidence", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const workflows = new URL("../.github/workflows/", import.meta.url);
+  const items = [];
+  for (const name of await readdir(workflows)) {
+    if (!/\.ya?ml$/.test(name) || name === "source-health.yml") continue;
+    if (/^  schedule:/m.test(await readFile(new URL(name, workflows), "utf8")))
+      items.push(name.replace(/\.ya?ml$/, ""));
+  }
+  assert.deepEqual([...feeds.map(([id]) => id)].sort(), items.sort());
+  const state = await report(moment, async () => ({ workflow_runs: [success] }));
+  assert.match(state.markdown, /OpenCUP nella copia: \d+\/\d+ aggiornate/);
+  assert.match(state.markdown, /Ultimo mese · \d{4}-\d{2}/);
+  assert.doesNotMatch(state.markdown, /Copia non leggibile|Data assente/);
 });

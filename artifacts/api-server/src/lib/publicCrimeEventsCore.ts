@@ -14,7 +14,7 @@ import {
 } from "@workspace/publication-standardisation/ltceds";
 
 export const CRIME_EVENTS_DISCLAIMER =
-  "Il registro rappresenta eventi criminali documentati nelle fonti censite da Lamezia Trasparente. Non rappresenta la totalità dei reati verificatisi, denunciati o perseguiti nel territorio e non deve essere interpretato come misura del rischio criminale di un'area." as const;
+  "Il registro rappresenta eventi criminali documentati nelle fonti censite da Lumera. Non rappresenta la totalità dei reati verificatisi, denunciati o perseguiti nel territorio e non deve essere interpretato come misura del rischio criminale di un'area." as const;
 
 export const CRIME_EVENTS_PUBLIC_SCHEMA_VERSION = LTCEDS_SCHEMA_VERSION;
 export const CRIME_EVENTS_DEFAULT_PAGE_SIZE = 20;
