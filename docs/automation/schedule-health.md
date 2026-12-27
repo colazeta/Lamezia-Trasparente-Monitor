@@ -1,5 +1,7 @@
 # Automation ownership and recovery • #2590
 
+Use [production.json](../../artifacts/lamezia-trasparente/src/config/production.json) for public links and production checks. Verify the origin before reporting a release. Keep third-party sources separate. Cloudflare Pages uses the project in wrangler.toml. Manual runs use the same target as main.
+
 Use #2413 for the shared dashboard. UX coordination owns the dashboard, procurement follow-up, research downloads (#2523) and performance (#2581). Treat closed #1951 as historical context. Resume unfinished items against current issues and PRs.
 
 | External work | Boundary |
