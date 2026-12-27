@@ -63,6 +63,11 @@ try {
   const pages = routes.filter(p => !p.includes(":"));
   const details = routes.filter(p => p.includes(":"));
   assert(pages.includes("/") && pages.includes("/esplora") && pages.length >= 69);
+  const targets = new Map([
+    ["/bandi", "/contratti"], ["/bandi/archivio", "/contratti"],
+    ["/archivio-proposte", "/proposte-civiche"], ["/legalita/timeline", "/legalita"],
+    ["/performance/confronta", "/performance"], ["/roadmap", "/novita"],
+  ]);
   const links = new Set(), rows = [], failures = [];
   const sizes = [[1366,768],[1280,720],[1536,864],[1920,1080],[2560,1440],[3840,2160],[390,844]];
   await mkdir("layout-report", { recursive: true });
@@ -94,6 +99,8 @@ try {
       };
     `);
     const errors = [];
+    if (/Questa sezione non è disponibile al momento/i.test(metrics.title ?? "")) errors.push("error boundary");
+    if (targets.has(path) && await run("return location.pathname") !== targets.get(path)) errors.push("wrong destination");
     if (metrics.width !== width || metrics.desktop !== (width>1024)) errors.push("breakpoint");
     if (metrics.overflow > 2) errors.push("horizontal overflow");
     if (path === "/" && !metrics.home) errors.push("home unavailable");
@@ -116,15 +123,23 @@ try {
     }
   }
   for (const path of pages) await audit(path);
-  const missing = [];
+  const missing = [], probes = [];
   for (const pattern of details) {
     const prefix = pattern.split(":")[0];
-    const sample = [...links].find(p => p.startsWith(prefix) && !pages.includes(p) &&
+    const sample = pattern === "/bandi/:slug" ? "/bandi/archivio" : [...links].find(p => p.startsWith(prefix) && !pages.includes(p) &&
       /^[^/]+$/.test(p.slice(prefix.length)) && !p.includes(":"));
     if (sample) await audit(sample);
-    else missing.push(pattern);
+    else {
+      missing.push(pattern);
+      // Exercise empty states separately. Never count them as real records.
+      const probe = prefix + "1";
+      if (!pages.includes(probe)) {
+        probes.push(probe);
+        await audit(probe);
+      }
+    }
   }
-  await writeFile("layout-report/results.json",JSON.stringify({rows,missing,failures},null,2));
+  await writeFile("layout-report/results.json",JSON.stringify({rows,missing,probes,failures},null,2));
   console.log(rows.length,"measurements",failures);
   if (missing.length) console.warn("::warning::No sample links for " + missing.join(", "));
   assert.equal(failures.length,0,"See layout-report/results.json");
