@@ -793,7 +793,21 @@ async function init() {
     $("list").append(b);
   });
   new ResizeObserver(draw).observe(map);
-  go(0);
+  const key = location.hash.slice(1);
+  let selected = { mazzini: 0, nicastro: 2, sambiase: 3, centrale: 4 }[key];
+  let estimatesOn = false;
+  if (/^[A-N][0-9]{2}$/.test(key)) {
+    const audit = await (await fetch("audit.json")).json();
+    const cell = audit.progress.cells[key];
+    if (cell) {
+      const [x, y, n] = cell;
+      selected =
+        zones.push(["Cella " + key, "Griglia comunale", x, y, 0.109]) - 1;
+      $("home3d").href = "./#" + key;
+      estimatesOn = n > 0;
+    }
+  }
+  go(Number.isInteger(selected) ? selected : 5);
   $("ml").onchange = async () => {
     try {
       if ($("ml").checked && !estimates) {
@@ -833,6 +847,10 @@ async function init() {
       $("ml").disabled = false;
     }
   };
+  if (estimatesOn) {
+    $("ml").checked = true;
+    await $("ml").onchange();
+  }
 }
 let frame;
 function draw() {
