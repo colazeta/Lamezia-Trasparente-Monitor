@@ -15,7 +15,7 @@ describe("Lamezia Open Data monitored series freshness", () => {
 
     expect(LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY).toEqual({
       total: 6,
-      automated: 4,
+      automated: 5,
       monitoredDaily: 4,
     });
     expect(new Set(ids).size).toBe(6);
@@ -23,7 +23,7 @@ describe("Lamezia Open Data monitored series freshness", () => {
     for (const series of LAMEZIA_OPEN_DATA_SERIES) {
       expect(series.source_url.startsWith("https://")).toBe(true);
       expect(["active", "manual", "paused"]).toContain(series.automation_status);
-      expect(["daily", "release-driven", "paused"]).toContain(series.monitoring_cadence);
+      expect(["daily", "monthly", "release-driven", "paused"]).toContain(series.monitoring_cadence);
       expect(["daily", "weekly", "monthly", "release-driven"]).toContain(
         series.source_cadence,
       );
@@ -104,10 +104,10 @@ describe("Lamezia Open Data monitored series freshness", () => {
     expect(
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-air-traffic-monthly"),
     ).toMatchObject({
-      monitoring_cadence: "paused",
-      monitoring_cadence_label: "Nessun prelievo automatico dalla fonte",
-      automation_status: "paused",
-      automation_status_label: "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte",
+      monitoring_cadence: "monthly",
+      monitoring_cadence_label: "Controllo mensile il 28",
+      automation_status: "active",
+      automation_status_label: "Controllo mensile il 28 · copia verificata",
       source_check_status: "integrity_only",
     });
     expect(
