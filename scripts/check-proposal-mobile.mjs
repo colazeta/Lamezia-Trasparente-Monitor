@@ -1800,6 +1800,13 @@ try {
     const layer = document.querySelector(".cr-map img.cr-density");
     return layer?.complete && layer.naturalWidth > 0;
   `));
+  async function captureCronaca(view) {
+    if (!process.env.OGGI_PREVIEW) return;
+    await sleep(600);
+    const {data} = await cdp("Page.captureScreenshot", {format:"png"});
+    await writeFile("oggi-cronaca-"+view+".png", Buffer.from(data,"base64"));
+  }
+  await captureCronaca("mappa");
   await checkLayout(".cr-map-expand");
   await tap(".cr-places-mode");
   await until("Street view without density", () => run(`
@@ -1809,6 +1816,7 @@ try {
   await tap(".cr-heat-mode");
   await tap(".cr-map-expand");
   await until("Expanded heatmap", () => has(".cr-map-dialog[open] .cr-density"));
+  await captureCronaca("estesa");
   await checkLayout(".cr-map-close");
   assert.ok(await run(`
     const note = document.querySelector(".cr-map-dialog[open] .cr-map-note");
