@@ -13,6 +13,7 @@ on:
       - "artifacts/lamezia-trasparente/src/data/spatialLayers.ts"
       - "artifacts/lamezia-trasparente/src/lib/spatial/**"
       - "artifacts/lamezia-trasparente/src/test/atlante-accessibility.test.tsx"
+      - "artifacts/lamezia-trasparente/src/test/plastico.test.ts"
   push:
     branches:
       - main
@@ -24,6 +25,7 @@ on:
       - "artifacts/lamezia-trasparente/src/data/spatialLayers.ts"
       - "artifacts/lamezia-trasparente/src/lib/spatial/**"
       - "artifacts/lamezia-trasparente/src/test/atlante-accessibility.test.tsx"
+      - "artifacts/lamezia-trasparente/src/test/plastico.test.ts"
 
 permissions:
   contents: read
@@ -61,6 +63,7 @@ jobs:
         run: >-
           pnpm --filter @workspace/lamezia-trasparente exec vitest run
           src/test/atlante-accessibility.test.tsx
+          src/test/plastico.test.ts
           src/lib/spatial/atlasNavigation.test.ts
           src/lib/spatial/layerRegistry.test.ts
           --configLoader runner
