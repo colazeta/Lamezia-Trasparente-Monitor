@@ -17,9 +17,10 @@ export const spoglio: Entry[] = [
     lemma: "mustràri",
     category: "verbo",
     italian: "mostrare",
-    definition: "Far vedere una prova dei propri poteri.",
+    definition: "Far vedere qualcosa. Nel proverbio su chi diede tutto il gesto segnala che si è rimasti senza beni.",
     forms: [
       { spelling: "mustràri", area: "nicastro", source: "festa", locator: "Materazzo, p. 64 · A Sbumba, 1904", page: 64, kind: "Testo", readingId: "sposo-nicastro" },
+      {"spelling":"mustrau","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 51 contando dall’alto","page":3,"kind":"Testo","readingId":"dare-tutto","detail":"Passato remoto"},
     ],
   },
   {
@@ -194,10 +195,11 @@ export const spoglio: Entry[] = [
     lemma: "bùagghjiu",
     category: "verbo",
     italian: "voglio",
-    definition: "Introduce il desiderio di mantenere il segreto.",
+    definition: "Esprime una volontà o un desiderio. Vua precede l’infinito nel consiglio sul riposo e vale «vuoi».",
     forms: [
       { spelling: "bùagghjiu", area: "nicastro", source: "festa", locator: "Materazzo, p. 64 · A Sbumba, 1904", page: 64, kind: "Testo", readingId: "sposo-nicastro" },
       {"spelling":"vua","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 26 contando dall’alto","kind":"Testo","readingId":"possibile-desiderato"},
+      {"spelling":"vua","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 6 contando dall’alto","page":6,"kind":"Testo","readingId":"riposo-pasto"},
     ],
   },
   {
@@ -236,11 +238,12 @@ export const spoglio: Entry[] = [
     lemma: "maritu",
     category: "nome",
     italian: "marito",
-    definition: "Lo sposo che anche Teresa desidera.",
+    definition: "Lo sposo desiderato da Teresa. Nella poesia sulla vestizione, al marito è legata la scelta del colore del panno.",
     forms: [
       {"spelling": "maritu", "area": "nicastro", "source": "festa", "locator": "Materazzo, p. 64 · A Sbumba, 1904", "page": 64, "kind": "Testo", "readingId": "sposo-nicastro"},
       {"spelling": "maritu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 40 contando dall’alto", "kind": "Testo", "readingId": "lite-sposi", "page": 1},
       {"spelling": "maritu", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 60 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68},
+      {"spelling":"marìtu","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 8 e vv. 10, 12","kind":"Testo","readingId":"davoli-vestizione"},
     ],
   },
   {
@@ -692,10 +695,12 @@ export const spoglio: Entry[] = [
     lemma: "muriri",
     category: "verbo",
     italian: "morire",
-    definition: "Esprime in forma esagerata l’intensità della devozione.",
+    definition: "Cessare di vivere. Accanto all’iperbole nella poesia devozionale, Davoli usa il participio per dire che il marito è morto.",
     forms: [
       { spelling: "muriri", area: "nicastro", source: "festa", locator: "Materazzo, p. 66 · Invocazione di Cianflone", page: 66, kind: "Testo", readingId: "santo" },
       { spelling: "muriri", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 10 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "tondo-quadrato" },
+      {"spelling":"murùtu","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 12","kind":"Testo","readingId":"davoli-vestizione"},
+      {"spelling":"mori","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 33 contando dall’alto","page":3,"kind":"Testo","readingId":"cento-nemici"},
     ],
   },
   {
@@ -1293,9 +1298,10 @@ export const spoglio: Entry[] = [
     lemma: "diri",
     category: "verbo",
     italian: "dire",
-    definition: "Il poeta annuncia che sta per tacere.",
+    definition: "Esprimere a parole. Nel proverbio sui capelli e sui denti, insieme a vò, vale «significare».",
     forms: [
       { spelling: "diri", area: "nicastro", source: "festa", locator: "Materazzo, p. 68 · Invocazione di Cianflone", page: 68, kind: "Testo", readingId: "santo" },
+      {"spelling":"diri","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 9 contando dall’alto","page":3,"kind":"Testo","readingId":"capelli-denti"},
     ],
   },
   {
@@ -1756,7 +1762,8 @@ export const spoglio: Entry[] = [
     italian: "dà",
     definition: "Indica il passaggio di un bene da una persona all’altra.",
     forms: [
-      { spelling: "duna", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 2", page: 1, kind: "Testo" },
+      { spelling: "duna", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 2", page: 1, kind: "Testo", readingId: "povero-ricco" },
+      {"spelling":"dunau","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 51 contando dall’alto","page":3,"kind":"Testo","readingId":"dare-tutto","detail":"Passato remoto"},
     ],
   },
   {
@@ -1830,12 +1837,13 @@ export const spoglio: Entry[] = [
     lemma: "nimicu",
     category: "aggettivo",
     italian: "nemico",
-    definition: "La persona ostile evocata accanto agli alberi da frutto.",
+    definition: "Chi si oppone a qualcuno. Il nemico compare nel paragone con gli alberi da frutto e al plurale nel detto sulla longevità.",
     forms: [
       {"spelling": "nimicu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 6", "page": 1, "kind": "Testo", "readingId": "silenzio-nemico"},
       {"spelling": "nimicu", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 10 contando dall’alto", "kind": "Testo", "readingId": "silenzio-nemico", "page": 2},
       {"spelling": "nimicu", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 15, formula 2 nella trascrizione", "kind": "Testo", "readingId": "olivo-fico"},
       {"spelling": "nimici", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, incipit «Suaru e frati»", "kind": "Testo", "readingId": "sorelle-fratelli", "page": 1},
+      {"spelling":"nimici","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 33 contando dall’alto","page":3,"kind":"Testo","readingId":"cento-nemici"},
     ],
   },
   {
@@ -1889,13 +1897,14 @@ export const spoglio: Entry[] = [
     lemma: "ciantu",
     category: "numerale",
     italian: "cento",
-    definition: "Un gran numero di porzioni ricavate da un solo animale.",
+    definition: "Un centinaio, spesso per esagerare. Può riferirsi alle porzioni ricavate da un animale o al gran numero di nemici.",
     forms: [
       {"spelling": "ciantu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 11", "page": 1, "kind": "Testo", "readingId": "rossore-unico"},
       {"spelling": "ciantu", "area": "nicastro", "source": "proverbi", "locator": "Cumu dicia Mammama!, p. 15, proverbio 9 dall’alto · fotografia nella recensione", "kind": "Testo", "readingId": "madre-cento"},
       {"spelling": "ciantu", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 20 contando dall’alto", "kind": "Testo", "readingId": "rossore-unico", "page": 2},
       {"spelling": "ciantu", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 48 contando dall’alto", "kind": "Testo", "readingId": "cento-lepri", "page": 2},
       {"spelling":"ciantu","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 10 contando dall’alto","kind":"Testo","readingId":"amicizia-distanza"},
+      {"spelling":"ciantu","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 33 contando dall’alto","page":3,"kind":"Testo","readingId":"cento-nemici"},
     ],
   },
   {
@@ -2088,10 +2097,11 @@ export const spoglio: Entry[] = [
     lemma: "Uamini",
     category: "nome",
     italian: "uomini",
-    definition: "Nel detto sono persone dedite al vino.",
+    definition: "Le persone di sesso maschile. In un detto sono dedite al vino, in un altro sono vincolate dalla parola data.",
     forms: [
       {"spelling": "Uamini", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 28", "page": 1, "kind": "Testo"},
       {"spelling": "uamini", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 16 della trascrizione", "kind": "Testo", "readingId": "festa-bella"},
+      {"spelling":"ùamini","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 37 contando dall’alto","page":3,"kind":"Testo","readingId":"buoi-parola"},
     ],
   },
   {
@@ -2258,13 +2268,14 @@ export const spoglio: Entry[] = [
     lemma: "mintiri",
     category: "verbo",
     italian: "mettere",
-    definition: "Scegliere la posizione dell’ansa sul vaso.",
+    definition: "Disporre qualcosa al suo posto, come l’ansa sul vaso. Con il pronome si, nella vestizione raccontata da Davoli, significa indossare.",
     forms: [
       {"spelling": "mintiri", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 41", "page": 1, "kind": "Testo", "readingId": "due-manici"},
       {"spelling": "minti", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 11 contando dall’alto", "kind": "Testo", "readingId": "togliere-rimettere", "page": 2},
       {"spelling": "minti", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 14 contando dall’alto", "kind": "Testo", "readingId": "pepe-cavoli", "page": 1},
       {"spelling": "minti", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 34 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75},
       {"spelling":"minti","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 7 · mette","kind":"Testo","readingId":"lumini-x"},
+      {"spelling":"minti","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 13 e v. 20","kind":"Testo","readingId":"davoli-vestizione"},
     ],
   },
   {
@@ -2327,7 +2338,8 @@ export const spoglio: Entry[] = [
     italian: "sedere",
     definition: "Parola popolare per la parte posteriore del corpo.",
     forms: [
-      { spelling: "culu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 43", page: 1, kind: "Testo" },
+      { spelling: "culu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 43", page: 1, kind: "Testo", readingId: "gallo-uovo" },
+      {"spelling":"culu","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 51 contando dall’alto","page":3,"kind":"Testo","readingId":"dare-tutto"},
     ],
   },
   {
@@ -2408,7 +2420,7 @@ export const spoglio: Entry[] = [
     lemma: "nenti",
     category: "pronome",
     italian: "niente",
-    definition: "Nel detto nega che il rimpianto sia di qualche utilità.",
+    definition: "Esclude che qualcosa abbia valore o utilità. Si riferisce al rimpianto e, nella grafia nianti, all’aspetto esteriore.",
     forms: [
       {"spelling": "nenti", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 1", "page": 2, "kind": "Testo", "readingId": "pentimento-tardi"},
       {"spelling": "nenti", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 13 dall’alto", "kind": "Testo", "readingId": "lana-da-cardare", "page": 5},
@@ -2416,6 +2428,7 @@ export const spoglio: Entry[] = [
       {"spelling": "nenti", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 9 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"},
       {"spelling": "nenti", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 72 · riga 53 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 72},
       {"spelling": "nenti", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 21 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"nianti","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 9 contando dall’alto","page":3,"kind":"Testo","readingId":"capelli-denti"},
     ],
   },
   {
@@ -2558,12 +2571,13 @@ export const spoglio: Entry[] = [
     lemma: "parra",
     category: "verbo",
     italian: "parla",
-    definition: "Il nemico continua a dire la sua.",
+    definition: "Prendere la parola o discorrere di qualcuno. Il contesto distingue il nemico che dice la sua da chi sparla degli assenti.",
     forms: [
       {"spelling": "parra", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 10", "page": 2, "kind": "Testo", "readingId": "silenzio-nemico"},
       {"spelling": "parra", "area": "sambiase", "source": "scene", "locator": "Filosofia, p. 3, detto 4 contando dall’alto", "page": 3, "kind": "Testo", "readingId": "parole-vento"},
       {"spelling": "parra", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 23, formula 2 nella trascrizione", "kind": "Testo", "readingId": "mosca-vespa"},
       {"spelling": "parra", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 71 · riga 40 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 71},
+      {"spelling":"parra","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 49 contando dall’alto","page":3,"kind":"Testo","readingId":"dietro-spalle"},
     ],
   },
   {
@@ -2909,7 +2923,8 @@ export const spoglio: Entry[] = [
     italian: "mantello",
     definition: "L’indumento che protegge chi lo porta sulle spalle.",
     forms: [
-      { spelling: "mantu", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 41", page: 2, kind: "Testo" },
+      { spelling: "mantu", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 41", page: 2, kind: "Testo", readingId: "pane-mantello" },
+      {"spelling":"mantu","area":"sambiase","source":"scene","locator":"Varie, p. 5, detto 46 contando dall’alto","page":5,"kind":"Testo","readingId":"manto-gile"},
     ],
   },
   {
@@ -2924,6 +2939,8 @@ export const spoglio: Entry[] = [
       {"spelling": "mangiari", "area": "sambiase", "source": "scene", "locator": "Amicizia, p. 4, detto 3 contando dall’alto", "page": 4, "kind": "Testo", "readingId": "quintale-sale"},
       {"spelling": "mangiari", "area": "nicastro", "source": "proverbi", "locator": "Cumu dicia Mammama!, p. 15, proverbio 3 dall’alto · fotografia nella recensione", "kind": "Testo", "readingId": "mangiare-bere"},
       {"spelling": "mangiari", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 14 dall’alto", "kind": "Testo", "readingId": "erba-maggio", "page": 5},
+      {"spelling":"mangi","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 6 contando dall’alto","page":6,"kind":"Testo","readingId":"riposo-pasto"},
+      {"spelling":"mangia","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 8 contando dall’alto","page":6,"kind":"Testo","readingId":"tavola-letto"},
     ],
   },
   {
@@ -3357,11 +3374,12 @@ export const spoglio: Entry[] = [
     lemma: "capilli",
     category: "nome",
     italian: "capelli",
-    definition: "Il loro colore identifica le persone anziane.",
+    definition: "I capelli, di cui il colore può indicare l’età. Nel proverbio sono accostati ai denti.",
     forms: [
       {"spelling": "capilli", "area": "lametino", "source": "bella", "locator": "Riga 11", "kind": "Testo", "readingId": "festa-bella"},
       {"spelling": "capilli", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 38 della trascrizione", "kind": "Testo", "readingId": "ritrattu"},
       {"spelling": "capìlli", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 30 della trascrizione", "kind": "Testo", "readingId": "borelli"},
+      {"spelling":"Capilli","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 9 contando dall’alto","page":3,"kind":"Testo","readingId":"capelli-denti"},
     ],
   },
   {
@@ -3379,10 +3397,14 @@ export const spoglio: Entry[] = [
     lemma: "gunnella",
     category: "nome",
     italian: "gonna",
-    definition: "Il nome dell’indumento indica qui ciascuna donna che canta.",
+    definition: "La gonna esterna del costume tradizionale. Nel ricordo della festa della Bella il nome dell’indumento indica ciascuna donna che canta.",
+    compare: "fadiglia",
     forms: [
       {"spelling": "gunnella", "area": "lametino", "source": "bella", "locator": "Riga 12", "kind": "Testo", "readingId": "festa-bella"},
       {"spelling": "gunnella", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 26 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"gunnella","area":"lametino","source":"persico17","locator":"Capoverso sulla gonna a ruota","kind":"Testo","readingId":"persico-costume"},
+      {"spelling":"gunnella","area":"lametino","source":"annus19","locator":"Sezione sulla coda, primo capoverso","kind":"Testo","readingId":"annus-abito"},
+      {"spelling":"gunnèlla","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 13 e v. 16","kind":"Testo","readingId":"davoli-vestizione"},
     ],
   },
   {
@@ -3817,9 +3839,10 @@ export const spoglio: Entry[] = [
     lemma: "guardava",
     category: "verbo",
     italian: "guardavo",
-    definition: "Il poeta ricorda come fissava gli occhi dell’amata.",
+    definition: "Rivolgere lo sguardo a qualcuno o a qualcosa. Nella poesia chi parla ricorda gli occhi dell’amata.",
     forms: [
       { spelling: "guardava", area: "nicastro", source: "galli", locator: "Riga 6 · Catini", kind: "Testo", readingId: "partenza-galli" },
+      {"spelling":"guardari","area":"sambiase","source":"scene","locator":"Varie, p. 5, detto 40 contando dall’alto","page":5,"kind":"Testo","readingId":"occhi-guardare"},
     ],
   },
   {
@@ -4273,6 +4296,7 @@ export const spoglio: Entry[] = [
       {"spelling": "mmài", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 6 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
       {"spelling": "mmai", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 36 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
       {"spelling": "mmai", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 69 · riga 16 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 69},
+      {"spelling":"mai","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 33 contando dall’alto","page":3,"kind":"Testo","readingId":"cento-nemici"},
     ],
   },
   {
@@ -4310,7 +4334,7 @@ export const spoglio: Entry[] = [
     lemma: "dopu",
     category: "avverbio",
     italian: "dopo",
-    definition: "La partenza per il mare avviene passata la festa del Carmine.",
+    definition: "Colloca un fatto in un momento successivo. Nella poesia la partenza segue la festa del Carmine, nel proverbio il riposo segue il pasto.",
     forms: [
       {"spelling": "dopu", "area": "lametino", "source": "praja", "locator": "Capoverso 2", "kind": "Testo", "readingId": "spiaggia"},
       {"spelling": "dopu", "area": "sambiase", "source": "scene", "locator": "Filosofia, p. 3, detto 53 contando dall’alto", "kind": "Testo", "readingId": "fretta-rana", "page": 3},
@@ -4319,6 +4343,7 @@ export const spoglio: Entry[] = [
       {"spelling": "dopu", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 8 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"},
       {"spelling": "Dopu", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 31 della trascrizione", "kind": "Testo", "readingId": "borelli"},
       {"spelling": "dopu", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 41 della trascrizione", "kind": "Testo", "readingId": "vendemmia"},
+      {"spelling":"dopu","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 6 contando dall’alto","page":6,"kind":"Testo","readingId":"riposo-pasto"},
     ],
   },
   {
@@ -4880,9 +4905,10 @@ export const spoglio: Entry[] = [
     lemma: "carma",
     category: "aggettivo",
     italian: "calma",
-    definition: "Il tono di voce con cui si apre il ricordo.",
+    definition: "Tranquillità nella voce o nei gesti. Davoli ripete l’aggettivo mentre la donna si prepara senza fretta.",
     forms: [
       { spelling: "carma", area: "lametino", source: "mamma", locator: "Riga 1", kind: "Testo", readingId: "mamma-muraca" },
+      {"spelling":"carma","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 3","kind":"Testo","readingId":"davoli-vestizione"},
     ],
   },
   {
@@ -5526,10 +5552,11 @@ export const spoglio: Entry[] = [
     lemma: "truvari",
     category: "verbo",
     italian: "trovare",
-    definition: "È l’asino che manca all’appello nel presepe.",
+    definition: "Riuscire a trovare qualcuno. Dall’asino che manca all’appello nel presepe al marito che nella poesia di Davoli la donna non ha trovato.",
     forms: [
       {"spelling": "truvari", "area": "sambiase", "source": "ninnaScala", "locator": "Riga 41 · Ninna allu Bambiniallu", "kind": "Testo", "readingId": "ninna-bambiniallu"},
       {"spelling": "truvàri", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 3 della trascrizione", "kind": "Testo", "readingId": "borelli"},
+      {"spelling":"truvàtu","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 10","kind":"Testo","readingId":"davoli-vestizione"},
     ],
   },
   {
@@ -5609,9 +5636,10 @@ export const spoglio: Entry[] = [
     lemma: "duarmi",
     category: "verbo",
     italian: "dormi",
-    definition: "L’invito al sonno rivolto al bambino.",
+    definition: "Prendere sonno. Nella ninna nanna è un invito, nel proverbio l’infinito segue la negazione.",
     forms: [
       { spelling: "duarmi", area: "sambiase", source: "ninnaScala", locator: "Riga 58 · Ninna allu Bambiniallu", kind: "Testo", readingId: "ninna-bambiniallu" },
+      {"spelling":"dormiri","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 8 contando dall’alto","page":6,"kind":"Testo","readingId":"tavola-letto"},
     ],
   },
   {
@@ -5863,9 +5891,10 @@ export const spoglio: Entry[] = [
     lemma: "vìardi",
     category: "aggettivo",
     italian: "verde",
-    definition: "Il colore tipico delle foglie fresche.",
+    definition: "Il colore delle foglie fresche e una delle tinte della gonna nella poesia di Davoli.",
     forms: [
       { spelling: "vìardi", area: "lametino", source: "termini", locator: "P. 5, voce «vìardi»", page: 5, kind: "Repertorio" },
+      {"spelling":"vìardi","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 14","kind":"Testo","readingId":"davoli-vestizione"},
     ],
   },
   {

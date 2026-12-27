@@ -12,6 +12,30 @@ export type Area = Locality | "lametino";
 
 const newspaper = "https://www.lameziaterme.it/";
 export const sources = {
+  pardi98: {
+    "author": "G. Pardi",
+    "title": "Alcune costumanze e tradizioni di Nicastro",
+    "publication": "La Calabria, anno X, n. 5, Monteleone di Calabria, giugno 1898, pp. 33–35",
+    "url": "https://anticabibliotecacoriglianorossano.it/wp-content/uploads/2020/04/La-Calabria-rivista-di-letteratura-popolare.-Annate-dal-1896.pdf"
+  },
+  persico17: {
+    "author": "Annamaria Persico",
+    "title": "Le pacchiane lametine, bellezza e fierezza delle donne con la coda",
+    "publication": "Reportage online, 31 gennaio 2017",
+    "url": "https://www.reportageonline.it/le-pacchiane-lametine-bellezza-e-fierezza-delle-donne-con-la-coda/"
+  },
+  annus19: {
+    "author": "Annus del Lametino",
+    "title": "La pacchiana lametina, costume femminile della Calabria",
+    "publication": "Annus del Lametino, 13 febbraio 2019",
+    "url": "https://www.annusdellametino.it/it/articles/27/la-pacchiana-lametina-costume-femminile-della-calabria.html"
+  },
+  davoliAbito: {
+    "author": "Francesco Davoli, presentato da Francesco Polopoli",
+    "title": "La Pacchiana · una foto, una foto in poesia, ed una fotografia linguistica",
+    "publication": "LameziaTerme.it, 10 ottobre 2018 · data dell’articolo",
+    "url": "https://www.lameziaterme.it/la-pacchiana-una-foto-una-foto-in-poesia-ed-una-fotografia-linguistica/"
+  },
   polAmici: {
     author: "Francesco Polopoli",
     title: "L’amico che saluta da lontano · due massime lametine",
@@ -1146,9 +1170,11 @@ export const entries: Entry[] = [
     category: "nome femminile",
     italian: "cucchiaio da cucina",
     definition:
-      "L’utensile con cui si rimescola il contenuto della pentola. Nel proverbio diventa l’immagine di chi conosce una situazione dall’interno.",
+      "L’utensile per rimescolare il contenuto della pentola rappresenta nel proverbio chi conosce i fatti da vicino. Pardi traduce il plurale cocchiare con «cucchiai» nel nome di una festa. Le lamine dette cucchiarelle ricordano la forma dell’utensile.",
+    origins: [{"language":"Latino","term":"cochliarium","status":"Ipotesi","source":"pardi98","page":124,"locator":"P. 35, col. 1, parentesi dopo la descrizione delle lamine","note":"Pardi propone questo etimo per la forma cocchiare. È la spiegazione storica dell’autore. Resta da verificare la storia delle altre grafie."}],
     forms: [
       attested("cucchjara", "lametino", "pigna", "Proverbio del cucchiaio"),
+      {"spelling":"cocchiare","area":"nicastro","source":"pardi98","locator":"P. 35, col. 1, nome della festa e glossa «cucchiai»","page":124,"kind":"Testo","readingId":"pardi-nicastro","detail":"Plurale"},
     ],
   },
   {
@@ -1514,6 +1540,7 @@ export const entries: Entry[] = [
         "Ultimo paragrafo",
         "Grafia senza accento",
       ),
+      {"spelling":"liattu","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 8 contando dall’alto","page":6,"kind":"Testo","readingId":"tavola-letto"},
     ],
   },
   {
@@ -1796,6 +1823,7 @@ export const entries: Entry[] = [
       {"spelling": "uacchji", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 4 della trascrizione", "kind": "Testo", "readingId": "ligea"},
       {"spelling": "uacchi", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 70 · riga 9 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 70},
       {"spelling": "uacchji", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 48 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"uacchi","area":"sambiase","source":"scene","locator":"Varie, p. 5, detto 40 contando dall’alto","page":5,"kind":"Testo","readingId":"occhi-guardare"},
     ],
   },
   {
@@ -1979,6 +2007,7 @@ export const entries: Entry[] = [
       {"spelling": "strata", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 12 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"},
       {"spelling": "strati", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 6 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"},
       {"spelling": "strata", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 10 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
+      {"spelling":"strata","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 25","kind":"Testo","readingId":"davoli-vestizione"},
     ],
   },
   {
@@ -2878,7 +2907,7 @@ export const entries: Entry[] = [
     category: "nome maschile",
     italian: "fazzoletto",
     definition:
-      "Il panno che si usava legare intorno al capo del defunto per tenere ferma la mandibola.",
+      "Fazzoletto di stoffa. A Nicastro fa parte dell’abito e copre le spalle. Nel racconto funebre di Sambiase si lega al capo del defunto per tenere ferma la mandibola.",
     forms: [
       attested(
         "ù maccaturu",
@@ -2887,6 +2916,8 @@ export const entries: Entry[] = [
         "Ruberto, preparazione della salma",
         "Con articolo",
       ),
+      {"spelling":"maccaturu","area":"nicastro","source":"persico17","locator":"Capoverso sulle pacchiane nicastresi","kind":"Testo","readingId":"persico-nicastro"},
+      {"spelling":"maccaturu","area":"nicastro","source":"annus19","locator":"Sezione sulla coda, ultimo capoverso, pacchiane nicastresi","kind":"Testo","readingId":"annus-nicastro"},
     ],
   },
   {
@@ -3291,6 +3322,7 @@ export const entries: Entry[] = [
       {"spelling": "puarcu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 23 contando dall’alto", "kind": "Testo", "readingId": "conti-mercante", "page": 1},
       {"spelling": "puarcu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 47 contando dall’alto", "kind": "Testo", "readingId": "mondo-frittuli", "page": 1},
       {"spelling":"puarcu","source":"polAmici","area":"lametino","locator":"Primo capoverso, seconda massima","kind":"Testo","readingId":"amici-maiale"},
+      {"spelling":"puarcu","area":"sambiase","source":"scene","locator":"Amicizia, p. 4, detto 11 contando dall’alto","page":4,"kind":"Testo","readingId":"porta-chiusa-maiale"},
     ],
   },
   {
@@ -4097,12 +4129,13 @@ export const entries: Entry[] = [
     category: "nome maschile",
     italian: "bue",
     definition:
-      "Il grande animale che pascola e che la rana prende a modello per misurare la propria grandezza.",
+      "Il bovino adulto che nella favola la rana prende a modello per misurare la propria grandezza. Nel proverbio sulla parola data compare al plurale.",
     forms: [
       {"spelling": "vòi", "area": "lametino", "source": "rana", "locator": "Riscrittura · incontro al pascolo", "kind": "Testo"},
       {"spelling": "voi", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 15 dall’alto", "kind": "Testo", "readingId": "bue-asino", "page": 5},
       {"spelling": "voi", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, incipit «U friddu i»", "kind": "Testo", "readingId": "freddo-corno", "page": 4},
       {"spelling": "voi", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 37 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"vua","area":"sambiase","source":"scene","locator":"Filosofia, p. 3, detto 37 contando dall’alto","page":3,"kind":"Testo","readingId":"buoi-parola","detail":"Plurale"},
     ],
   },
   {
@@ -4491,8 +4524,10 @@ export const entries: Entry[] = [
     category: "verbo",
     italian: "dimenticare",
     definition:
-      "Dimenticare. Nel verso la forma segue un verbo servile e riguarda un ricordo che nessuno riesce a perdere.",
-    forms: [work("scurdà", "lametino", "mamma", "v. 9", "mamma-muraca")],
+      "Perdere il ricordo di qualcuno o qualcosa. Nella poesia il ricordo resiste, nel rimprovero del proverbio si dimenticano gli amici.",
+    forms: [work("scurdà", "lametino", "mamma", "v. 9", "mamma-muraca"),
+      {"spelling":"scurdasti","area":"sambiase","source":"scene","locator":"Amicizia, p. 4, detto 11 contando dall’alto","page":4,"kind":"Testo","readingId":"porta-chiusa-maiale","detail":"Passato remoto"},
+    ],
   },
   {
     id: "ngioventu",
@@ -4597,6 +4632,7 @@ export const entries: Entry[] = [
       {"spelling": "campari", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 70 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68},
       {"spelling": "campari", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 50 della trascrizione", "kind": "Testo", "readingId": "vendemmia"},
       {"spelling": "campàri", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 36 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
+      {"spelling":"campari","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 6 contando dall’alto","page":6,"kind":"Testo","readingId":"riposo-pasto"},
     ],
   },
   {
@@ -6812,6 +6848,7 @@ export const entries: Entry[] = [
       {"spelling": "cani", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 63 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
       {"spelling": "cani", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 26 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
       {"spelling":"cani","source":"scene","area":"sambiase","page":2,"locator":"Consigli, p. 2, detto 46 contando dall’alto","kind":"Testo","readingId":"cane-padrone"},
+      {"spelling":"cani","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 11 contando dall’alto","page":6,"kind":"Testo","readingId":"morso-pelo"},
     ]
   },
   {
@@ -6833,6 +6870,7 @@ export const entries: Entry[] = [
       {"spelling":"amicu","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 9 contando dall’alto","kind":"Testo","readingId":"amico-bisogno"},
       {"spelling":"Amicu","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 10 contando dall’alto","kind":"Testo","readingId":"amicizia-distanza"},
       {"spelling":"amici","source":"polAmici","area":"lametino","locator":"Primo capoverso, seconda massima","kind":"Testo","readingId":"amici-maiale"},
+      {"spelling":"amici","area":"sambiase","source":"scene","locator":"Amicizia, p. 4, detto 11 contando dall’alto","page":4,"kind":"Testo","readingId":"porta-chiusa-maiale"},
     ]
   },
   {
@@ -7464,7 +7502,8 @@ export const entries: Entry[] = [
         "kind": "Testo",
         "readingId": "tavola-vestito",
         "page": 3
-      }
+      },
+      {"spelling":"véstari","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 1","kind":"Testo","readingId":"davoli-vestizione"},
     ]
   },
   {
@@ -7741,7 +7780,8 @@ export const entries: Entry[] = [
         "locator": "Cumu dicia Mammama!, p. 15, proverbio 3 dall’alto · fotografia nella recensione",
         "kind": "Testo",
         "readingId": "mangiare-bere"
-      }
+      },
+      {"spelling":"vivi","area":"sambiase","source":"scene","locator":"Salute, p. 6, detto 8 contando dall’alto","page":6,"kind":"Testo","readingId":"tavola-letto"},
     ]
   },
   {
@@ -8231,7 +8271,10 @@ export const entries: Entry[] = [
   {"id": "spiranza", "lemma": "spiranza", "category": "nome", "italian": "speranza", "definition": "La fiducia riposta in qualcosa che si desidera per il futuro.", "forms": [{"spelling": "spirànza", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 65 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "spiranza", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 37 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"}, {"spelling": "spiranza", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 29 della trascrizione", "kind": "Testo", "readingId": "vigilia"}]},
   {"id": "tutti", "lemma": "tutti", "category": "aggettivo e pronome", "italian": "tutti", "definition": "Indica le persone o le cose di un insieme senza escluderne nessuna.", "forms": [{"spelling": "tùtti", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 33 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "tutti", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 41 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"}, {"spelling": "tutti", "area": "sambiase", "source": "agatone", "locator": "I juachi \"i\" 'na vota · riga 13 della trascrizione", "kind": "Testo", "readingId": "juachi"}, {"spelling": "tutti", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 4 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "tutti", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 12 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "tutti", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 2 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "tutti", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 74 · riga 13 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 74}, {"spelling": "tutti", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 28 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"}, {"spelling": "tutti", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 67 · riga 35 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 67}, {"spelling": "Tutti", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 2 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "tutti", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 8 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "tutti", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 6 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"}, {"spelling": "tutti", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 18 della trascrizione", "kind": "Testo", "readingId": "festa-bella"}, {"spelling": "Tutti", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 72 · riga 57 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 72}, {"spelling": "tutti", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 6 della trascrizione", "kind": "Testo", "readingId": "vigilia"}, {"spelling": "tutti", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 6 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"}, {"spelling":"tutti","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 4 contando dall’alto","kind":"Testo","readingId":"amici-fedeli"}]},
   {"id": "terra", "lemma": "terra", "category": "nome", "italian": "terra", "definition": "Il mondo terreno, contrapposto al cielo nei versi sulla nascita di Lamezia.", "forms": [{"spelling": "Tèrra", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 25 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "terra", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 34 della trascrizione", "kind": "Testo", "readingId": "borelli"}]},
-  {"id": "fhari", "lemma": "fhari", "category": "verbo", "italian": "fare", "definition": "Compiere un’azione. Le poesie riportano sia la grafia con h sia quella senza h.", "forms": [{"spelling": "fhari", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 25 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "fari", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 7 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "fari", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 2 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 29 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 55 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68}, {"spelling": "fhari", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 20 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "fhari", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 22 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 69 · riga 2 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 69}, {"spelling": "fhàri", "area": "sambiase", "source": "bore", "locator": "Quandu vinia Natali · riga 17 della trascrizione", "kind": "Testo", "readingId": "natale-borelli"}, {"spelling": "fhari", "area": "nicastro", "source": "festa", "locator": "Un marito in segreto · p. 65 · riga 30 della trascrizione", "kind": "Testo", "readingId": "sposo-nicastro", "page": 65}, {"spelling":"Fa","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 26 contando dall’alto","kind":"Testo","readingId":"possibile-desiderato"}, {"spelling":"Facimu","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 26 · facciamo","kind":"Testo","readingId":"lumini-ix"}, {"spelling":"fattu","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 3 · fatto","kind":"Testo","readingId":"lumini-x"}]},
+  {"id": "fhari", "lemma": "fhari", "category": "verbo", "italian": "fare", "definition": "Compiere un’azione. Le poesie riportano sia la grafia con h sia quella senza h.", "forms": [{"spelling": "fhari", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 25 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "fari", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 7 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "fari", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 2 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 29 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 55 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68}, {"spelling": "fhari", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 20 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "fhari", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 22 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 69 · riga 2 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 69}, {"spelling": "fhàri", "area": "sambiase", "source": "bore", "locator": "Quandu vinia Natali · riga 17 della trascrizione", "kind": "Testo", "readingId": "natale-borelli"}, {"spelling": "fhari", "area": "nicastro", "source": "festa", "locator": "Un marito in segreto · p. 65 · riga 30 della trascrizione", "kind": "Testo", "readingId": "sposo-nicastro", "page": 65}, {"spelling":"Fa","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 26 contando dall’alto","kind":"Testo","readingId":"possibile-desiderato"}, {"spelling":"Facimu","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 26 · facciamo","kind":"Testo","readingId":"lumini-ix"}, {"spelling":"fattu","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 3 · fatto","kind":"Testo","readingId":"lumini-x"},
+      {"spelling":"fatti","area":"sambiase","source":"scene","locator":"Varie, p. 5, detto 40 contando dall’alto","page":5,"kind":"Testo","readingId":"occhi-guardare"},
+      {"spelling":"facisti","area":"sambiase","source":"scene","locator":"Varie, p. 5, detto 46 contando dall’alto","page":5,"kind":"Testo","readingId":"manto-gile","detail":"Passato remoto"},
+    ]},
   {"id": "anticu", "lemma": "anticu", "category": "aggettivo", "italian": "antico", "definition": "Appartenente al passato, detto di un tempo o di un modo di vivere.", "forms": [{"spelling": "anticu", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 34 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"}, {"spelling": "anticu", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 49 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "anticu", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 71 · riga 45 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 71}]},
   {
     "id": "patruni-animale",
@@ -8742,7 +8785,7 @@ export const entries: Entry[] = [
     "lemma": "saluta",
     "category": "verbo",
     "italian": "saluta",
-    "definition": "Rivolge un segno di riguardo a chi gode di una certa agiatezza.",
+    "definition": "Rivolgere un saluto. Accanto all’amico che saluta da lontano, in Davoli sono più persone a salutare dalle case.",
     "forms": [
       {
         "spelling": "saluta",
@@ -8752,7 +8795,8 @@ export const entries: Entry[] = [
         "locator": "Amicizia, p. 4, detto 10 contando dall’alto",
         "kind": "Testo",
         "readingId": "amicizia-distanza"
-      }
+      },
+      {"spelling":"salùtanu","area":"sambiase","source":"davoliAbito","locator":"Poesia sulla pacchiana, v. 27","kind":"Testo","readingId":"davoli-vestizione"},
     ]
   },
   {
@@ -8769,6 +8813,760 @@ export const entries: Entry[] = [
         "locator": "Primo capoverso, seconda massima",
         "kind": "Testo",
         "readingId": "amici-maiale"
+      },
+      {"spelling":"Ammazzasti","area":"sambiase","source":"scene","locator":"Amicizia, p. 4, detto 11 contando dall’alto","page":4,"kind":"Testo","readingId":"porta-chiusa-maiale","detail":"Passato remoto"},
+    ]
+  },
+  {
+    "id": "pacchiane",
+    "lemma": "pacchiane",
+    "category": "nome · uso regionale e dialettale",
+    "italian": "contadine in costume tradizionale",
+    "definition": "Pardi usa questo nome per le contadine di Nicastro di cui descrive l’abbigliamento. Nelle fonti recenti pacchiana indica anche l’abito.",
+    "forms": [
+      {
+        "spelling": "pacchiane",
+        "area": "nicastro",
+        "source": "pardi98",
+        "locator": "P. 33, col. 2, glossa sulle contadine",
+        "page": 122,
+        "kind": "Testo",
+        "readingId": "pardi-nicastro"
+      },
+      {
+        "spelling": "pacchiana",
+        "area": "lametino",
+        "source": "persico17",
+        "locator": "Apertura, figura della contadina",
+        "kind": "Testo",
+        "readingId": "persico-costume"
+      },
+      {
+        "spelling": "pacchjàna",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 1 e v. 28",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "saraceni-olivi",
+    "lemma": "saraceni",
+    "category": "nome plurale · denominazione locale",
+    "italian": "tipo di olivi",
+    "definition": "Nome che Pardi segnala a Nicastro per alcuni olivi. La testimonianza non identifica una cultivar botanica né dimostra una provenienza.",
+    "forms": [
+      {
+        "spelling": "saraceni",
+        "area": "nicastro",
+        "source": "pardi98",
+        "locator": "P. 34, col. 2, inciso sugli olivi",
+        "page": 123,
+        "kind": "Testo",
+        "readingId": "pardi-nicastro"
+      }
+    ]
+  },
+  {
+    "id": "cuda-abito",
+    "lemma": "cuda",
+    "category": "nome femminile",
+    "italian": "coda della gonna",
+    "definition": "La parte della gonna che ricade dietro dopo che la stoffa è stata raccolta e annodata in vita.",
+    "forms": [
+      {
+        "spelling": "cuda",
+        "area": "lametino",
+        "source": "persico17",
+        "locator": "Capoverso sulla piana e sulla coda",
+        "kind": "Testo",
+        "readingId": "persico-costume"
+      },
+      {
+        "spelling": "cuda",
+        "area": "lametino",
+        "source": "annus19",
+        "locator": "Sezione sulla coda, primo capoverso",
+        "kind": "Testo",
+        "readingId": "annus-abito"
+      }
+    ]
+  },
+  {
+    "id": "fadiglia",
+    "lemma": "fadiglia",
+    "category": "nome femminile",
+    "italian": "gonna a pieghe",
+    "definition": "La gonna esterna del costume lametino. Si porta raccolta dietro e il nome può indicare anche la coda che ne risulta.",
+    "forms": [
+      {
+        "spelling": "fadiglia",
+        "area": "lametino",
+        "source": "persico17",
+        "locator": "Capoverso sulla gonna a ruota",
+        "kind": "Testo",
+        "readingId": "persico-costume"
+      },
+      {
+        "spelling": "fadiglia",
+        "area": "lametino",
+        "source": "annus19",
+        "locator": "Sezione sulla coda, primo capoverso",
+        "kind": "Testo",
+        "readingId": "annus-abito"
+      }
+    ],
+    "compare": "gunnella"
+  },
+  {
+    "id": "suttana",
+    "lemma": "suttana",
+    "category": "nome femminile",
+    "italian": "sottoveste",
+    "definition": "Lo strato di lino bianco con maniche che si indossa sotto il resto del costume.",
+    "forms": [
+      {
+        "spelling": "suttana",
+        "area": "lametino",
+        "source": "persico17",
+        "locator": "Capoverso sulla sottoveste di lino",
+        "kind": "Testo",
+        "readingId": "persico-costume"
+      },
+      {
+        "spelling": "suttana",
+        "area": "lametino",
+        "source": "annus19",
+        "locator": "Sezione sulla coda, terzo capoverso",
+        "kind": "Testo",
+        "readingId": "annus-abito"
+      }
+    ]
+  },
+  {
+    "id": "bustinu",
+    "lemma": "bustinu",
+    "category": "nome maschile",
+    "italian": "corpetto",
+    "definition": "Il busto scuro che si stringe allacciandolo sul davanti. Le descrizioni lo chiamano anche cursè.",
+    "forms": [
+      {
+        "spelling": "bustinu",
+        "area": "sambiase",
+        "source": "persico17",
+        "locator": "Capoverso sulla suttana, parte dedicata a Sambiase",
+        "kind": "Testo",
+        "readingId": "persico-sambiase"
+      },
+      {
+        "spelling": "bustinu",
+        "area": "lametino",
+        "source": "annus19",
+        "locator": "Sezione sulla coda, corpetto",
+        "kind": "Testo",
+        "readingId": "annus-abito"
+      },
+      {
+        "spelling": "mbustìnu",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 18",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ],
+    "compare": "curse-corpetto"
+  },
+  {
+    "id": "curse-corpetto",
+    "lemma": "cursè",
+    "category": "nome",
+    "italian": "corsetto",
+    "definition": "Il corpetto aderente che sostiene il busto. È un altro nome del bustinu.",
+    "forms": [
+      {
+        "spelling": "cursè",
+        "area": "sambiase",
+        "source": "persico17",
+        "locator": "Capoverso sulla suttana, parte dedicata a Sambiase",
+        "kind": "Testo",
+        "readingId": "persico-sambiase"
+      },
+      {
+        "spelling": "cursè",
+        "area": "lametino",
+        "source": "annus19",
+        "locator": "Sezione sulla coda, corpetto",
+        "kind": "Testo",
+        "readingId": "annus-abito"
+      }
+    ],
+    "compare": "bustinu"
+  },
+  {
+    "id": "spalliari",
+    "lemma": "spalliari",
+    "category": "nome maschile",
+    "italian": "panciotto",
+    "definition": "Il capo nero che completa il corpetto nella descrizione del costume sambiasino. Stringe le maniche della sottoveste formando sbuffi.",
+    "forms": [
+      {
+        "spelling": "spalliari",
+        "area": "sambiase",
+        "source": "persico17",
+        "locator": "Capoverso sulla suttana, parte dedicata a Sambiase",
+        "kind": "Testo",
+        "readingId": "persico-sambiase"
+      },
+      {
+        "spelling": "spalliari",
+        "area": "sambiase",
+        "source": "annus19",
+        "locator": "Sezione sulla coda, ultimo capoverso, pacchiane sambiasine",
+        "kind": "Testo",
+        "readingId": "annus-sambiase"
+      },
+      {
+        "spelling": "spallìari",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 20",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "camigetta",
+    "lemma": "camigetta",
+    "category": "nome femminile",
+    "italian": "camicetta",
+    "definition": "Camicia colorata che nella descrizione dell’abito nicastrese subentra al fazzoletto portato sulle spalle.",
+    "forms": [
+      {
+        "spelling": "camigetta",
+        "area": "nicastro",
+        "source": "persico17",
+        "locator": "Capoverso sulle pacchiane nicastresi",
+        "kind": "Testo",
+        "readingId": "persico-nicastro"
+      },
+      {
+        "spelling": "camigetta",
+        "area": "nicastro",
+        "source": "annus19",
+        "locator": "Sezione sulla coda, ultimo capoverso, pacchiane nicastresi",
+        "kind": "Testo",
+        "readingId": "annus-nicastro"
+      }
+    ]
+  },
+  {
+    "id": "pannu-abito",
+    "lemma": "pannu",
+    "category": "nome maschile",
+    "italian": "sottogonna",
+    "definition": "Il capo interposto fra sottoveste e gonna. Nelle descrizioni il colore segnalava anche lo stato civile di chi lo portava.",
+    "forms": [
+      {
+        "spelling": "pannu",
+        "area": "lametino",
+        "source": "persico17",
+        "locator": "Capoverso sulla sottogonna e sui colori",
+        "kind": "Testo",
+        "readingId": "persico-costume"
+      },
+      {
+        "spelling": "pannu",
+        "area": "lametino",
+        "source": "annus19",
+        "locator": "Sezione sulla coda, secondo capoverso",
+        "kind": "Testo",
+        "readingId": "annus-abito"
+      },
+      {
+        "spelling": "pannu",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 4 e v. 22",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "mantisinu",
+    "lemma": "mantisinu",
+    "category": "nome maschile",
+    "italian": "grembiule",
+    "definition": "Si lega in vita sopra l’abito e porta due tasche. Persico ne registra anche il nome fadale.",
+    "forms": [
+      {
+        "spelling": "mantisinu",
+        "area": "lametino",
+        "source": "persico17",
+        "locator": "Capoverso sulla sottogonna, grembiule",
+        "kind": "Testo",
+        "readingId": "persico-costume"
+      },
+      {
+        "spelling": "mantisìnu",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 21",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ],
+    "compare": "fadale"
+  },
+  {
+    "id": "fadale",
+    "lemma": "fadale",
+    "category": "nome",
+    "italian": "grembiule",
+    "definition": "Il grembiule del costume femminile, distinto dal grembiule protettivo degli artigiani.",
+    "forms": [
+      {
+        "spelling": "fadale",
+        "area": "lametino",
+        "source": "persico17",
+        "locator": "Secondo nome del grembiule",
+        "kind": "Testo",
+        "readingId": "persico-costume"
+      }
+    ],
+    "compare": "mantisinu"
+  },
+  {
+    "id": "rituartu",
+    "lemma": "ritùartu",
+    "category": "nome maschile",
+    "italian": "fazzolettone di lino",
+    "definition": "Copricapo riservato alle occasioni importanti nella descrizione lametina. La stessa parola può indicare altrove l’intero abito.",
+    "forms": [
+      {
+        "spelling": "ritùartu",
+        "area": "lametino",
+        "source": "annus19",
+        "locator": "Capoverso sul capo scoperto",
+        "kind": "Testo",
+        "readingId": "annus-abito"
+      }
+    ]
+  },
+  {
+    "id": "fhazzulettuni-scialle",
+    "lemma": "fhazzulettuni",
+    "category": "nome maschile",
+    "italian": "scialle di lana",
+    "definition": "Il telo pesante che si avvolgeva sulle spalle d’inverno. L’articolo della fonte ne segnala il singolare.",
+    "forms": [
+      {
+        "spelling": "fhazzulettuni",
+        "area": "lametino",
+        "source": "persico17",
+        "locator": "Capoverso sugli accessori invernali",
+        "kind": "Testo",
+        "readingId": "persico-costume"
+      },
+      {
+        "spelling": "fhazzulittùni",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 24",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "dianti",
+    "lemma": "dianti",
+    "category": "nome plurale",
+    "italian": "denti",
+    "definition": "Accostati ai capelli, sono un segno esteriore da cui il proverbio invita a non trarre conclusioni.",
+    "forms": [
+      {
+        "spelling": "dianti",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 9 contando dall’alto",
+        "page": 3,
+        "kind": "Testo",
+        "readingId": "capelli-denti"
+      }
+    ]
+  },
+  {
+    "id": "parola-impegno",
+    "lemma": "parola",
+    "category": "nome femminile",
+    "italian": "parola data",
+    "definition": "L’impegno con cui ci si vincola davanti agli altri, come i buoi si trattengono per le corna.",
+    "forms": [
+      {
+        "spelling": "parola",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 37 contando dall’alto",
+        "page": 3,
+        "kind": "Testo",
+        "readingId": "buoi-parola"
+      }
+    ]
+  },
+  {
+    "id": "corna-bue",
+    "lemma": "corna",
+    "category": "nome plurale",
+    "italian": "corna dei buoi",
+    "definition": "Le sporgenze del capo per cui il proverbio immagina che si possa trattenere il bue.",
+    "forms": [
+      {
+        "spelling": "corna",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 37 contando dall’alto",
+        "page": 3,
+        "kind": "Testo",
+        "readingId": "buoi-parola"
+      }
+    ]
+  },
+  {
+    "id": "arriatu",
+    "lemma": "d'arriatu",
+    "category": "locuzione avverbiale",
+    "italian": "alle spalle, dietro",
+    "definition": "Chi parla alle spalle degli altri viene lasciato indietro. Le due grafie nella stessa massima accompagnano il passaggio dall’azione alla conseguenza.",
+    "forms": [
+      {
+        "spelling": "d'arriatu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 49 contando dall’alto",
+        "page": 3,
+        "kind": "Testo",
+        "readingId": "dietro-spalle"
+      },
+      {
+        "spelling": "d'arrietu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Filosofia, p. 3, detto 49 contando dall’alto",
+        "page": 3,
+        "kind": "Testo",
+        "readingId": "dietro-spalle"
+      }
+    ]
+  },
+  {
+    "id": "chiudisti",
+    "lemma": "chiudisti",
+    "category": "verbo",
+    "italian": "ti chiudesti",
+    "definition": "Il destinatario del rimprovero si è chiuso dentro tenendo gli amici fuori dalla festa.",
+    "forms": [
+      {
+        "spelling": "chiudisti",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Amicizia, p. 4, detto 11 contando dall’alto",
+        "page": 4,
+        "kind": "Testo",
+        "readingId": "porta-chiusa-maiale",
+        "detail": "Passato remoto"
+      }
+    ]
+  },
+  {
+    "id": "gile",
+    "lemma": "gilè",
+    "category": "nome maschile",
+    "italian": "gilet",
+    "definition": "Un indumento senza maniche. Nella battuta sarebbe bastata una parte della stoffa del mantello per ricavarlo.",
+    "forms": [
+      {
+        "spelling": "gilè",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Varie, p. 5, detto 46 contando dall’alto",
+        "page": 5,
+        "kind": "Testo",
+        "readingId": "manto-gile"
+      }
+    ]
+  },
+  {
+    "id": "sanizzu",
+    "lemma": "sanizzu",
+    "category": "aggettivo",
+    "italian": "in buona salute",
+    "definition": "Il proverbio rafforza l’augurio di stare bene ripetendo due volte l’aggettivo.",
+    "forms": [
+      {
+        "spelling": "sanizzu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Salute, p. 6, detto 6 contando dall’alto",
+        "page": 6,
+        "kind": "Testo",
+        "readingId": "riposo-pasto"
+      }
+    ]
+  },
+  {
+    "id": "riposati",
+    "lemma": "riposati",
+    "category": "verbo",
+    "italian": "riposati",
+    "definition": "Invito a interrompere le occupazioni per qualche tempo dopo il pasto.",
+    "forms": [
+      {
+        "spelling": "riposati",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Salute, p. 6, detto 6 contando dall’alto",
+        "page": 6,
+        "kind": "Testo",
+        "readingId": "riposo-pasto"
+      }
+    ]
+  },
+  {
+    "id": "nu-piazzu",
+    "lemma": "nu piazzu",
+    "category": "locuzione di tempo",
+    "italian": "un po’",
+    "definition": "Un breve intervallo di tempo. È la durata del riposo nella formula sambiasina.",
+    "forms": [
+      {
+        "spelling": "nu piazzu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Salute, p. 6, detto 6 contando dall’alto",
+        "page": 6,
+        "kind": "Testo",
+        "readingId": "riposo-pasto"
+      }
+    ]
+  },
+  {
+    "id": "rugnusu",
+    "lemma": "rugnusu",
+    "category": "nome",
+    "italian": "persona con la rogna",
+    "definition": "Appellativo popolare, oggi offensivo, usato nella massima per indicare la persona con cui si condivide la tavola.",
+    "forms": [
+      {
+        "spelling": "rugnusu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Salute, p. 6, detto 8 contando dall’alto",
+        "page": 6,
+        "kind": "Testo",
+        "readingId": "tavola-letto"
+      }
+    ]
+  },
+  {
+    "id": "muzzicune",
+    "lemma": "muzzicune",
+    "category": "nome",
+    "italian": "morso",
+    "definition": "La ferita lasciata dal cane nell’immagine proverbiale.",
+    "forms": [
+      {
+        "spelling": "muzzicune",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Salute, p. 6, detto 11 contando dall’alto",
+        "page": 6,
+        "kind": "Testo",
+        "readingId": "morso-pelo"
+      }
+    ]
+  },
+  {
+    "id": "pilu-cane",
+    "lemma": "pilu",
+    "category": "nome",
+    "italian": "pelo",
+    "definition": "Un pelo dell’animale che ha morso. Il rimedio evocato dal proverbio è figurato.",
+    "forms": [
+      {
+        "spelling": "pilu",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Salute, p. 6, detto 11 contando dall’alto",
+        "page": 6,
+        "kind": "Testo",
+        "readingId": "morso-pelo"
+      }
+    ]
+  },
+  {
+    "id": "sana-guarire",
+    "lemma": "si sana",
+    "category": "verbo",
+    "italian": "guarisce",
+    "definition": "Nel proverbio il soggetto è la ferita, che si immagina possa rimarginarsi.",
+    "forms": [
+      {
+        "spelling": "si sana",
+        "area": "sambiase",
+        "source": "scene",
+        "locator": "Salute, p. 6, detto 11 contando dall’alto",
+        "page": 6,
+        "kind": "Testo",
+        "readingId": "morso-pelo"
+      }
+    ]
+  },
+  {
+    "id": "nsuttana",
+    "lemma": "‘nsuttàna",
+    "category": "verbo",
+    "italian": "indossa la sottoveste",
+    "definition": "Primo gesto della vestizione. È la forma verbale del racconto, da distinguere dal nome del capo.",
+    "forms": [
+      {
+        "spelling": "‘nsuttàna",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 2",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "mbualica",
+    "lemma": "‘mbùalica",
+    "category": "verbo",
+    "italian": "si avvolge",
+    "definition": "La donna dispone la stoffa del panno intorno al corpo prima di mettere la gonna.",
+    "forms": [
+      {
+        "spelling": "‘mbùalica",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 4",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "niuru",
+    "lemma": "nìuru",
+    "category": "aggettivo",
+    "italian": "nero",
+    "definition": "Colore del panno della vedova. Nella stessa poesia la forma femminile si riferisce alla gonna.",
+    "forms": [
+      {
+        "spelling": "nìuru",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 5 e v. 11",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      },
+      {
+        "spelling": "nìura",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 14",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "russu-colore",
+    "lemma": "russu",
+    "category": "aggettivo",
+    "italian": "rosso",
+    "definition": "Colore del panno che nella descrizione del poeta contraddistingue la donna sposata con il marito in vita.",
+    "forms": [
+      {
+        "spelling": "russu",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 7",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "franella",
+    "lemma": "franèlla",
+    "category": "nome",
+    "italian": "flanella",
+    "definition": "Il tessuto menzionato nella descrizione della gonna e dei suoi colori.",
+    "forms": [
+      {
+        "spelling": "franèlla",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 14",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "ricamatu",
+    "lemma": "ricamàtu",
+    "category": "aggettivo",
+    "italian": "ricamato",
+    "definition": "Detto del grembiule ornato da un ricamo nella vestizione descritta da Davoli.",
+    "forms": [
+      {
+        "spelling": "ricamàtu",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 21",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "purtuni",
+    "lemma": "purtùni",
+    "category": "nome",
+    "italian": "portone",
+    "definition": "L’ingresso della casa, ultima tappa della vestizione prima di uscire in strada.",
+    "forms": [
+      {
+        "spelling": "purtùni",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 23",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
+      }
+    ]
+  },
+  {
+    "id": "fhata",
+    "lemma": "fhata",
+    "category": "nome",
+    "italian": "fata",
+    "definition": "Figura fiabesca che serve da termine di paragone per la bellezza della donna.",
+    "forms": [
+      {
+        "spelling": "fhata",
+        "area": "sambiase",
+        "source": "davoliAbito",
+        "locator": "Poesia sulla pacchiana, v. 26",
+        "kind": "Testo",
+        "readingId": "davoli-vestizione"
       }
     ]
   },
@@ -13554,6 +14352,408 @@ export const readings: Reading[] = [
       "inzuccarata",
       "asiniallu",
       "vecchiarellu"
+    ]
+  },
+  {
+    "id": "pardi-nicastro",
+    "genre": "Memoria",
+    "area": "nicastro",
+    "source": "pardi98",
+    "title": "Dalle pacchiane alla festa della Veterana",
+    "meaning": "Pardi passa dall’abbigliamento delle contadine al nome di certi olivi. Alla Veterana descrive le pergamene appese a supporti di latta simili a cucchiai. Le denominazioni sono riportate in una prosa italiana.",
+    "locator": "Pp. 33–35, prima e seconda colonna",
+    "page": 122,
+    "byline": "G. Pardi · 1898",
+    "words": [
+      "pacchiane",
+      "saraceni-olivi",
+      "cucchjara"
+    ]
+  },
+  {
+    "id": "persico-costume",
+    "genre": "Memoria",
+    "area": "lametino",
+    "source": "persico17",
+    "title": "Come si raccoglie la gonna",
+    "meaning": "La sottoveste resta sotto il panno. Sopra si annoda la gonna in modo che la stoffa ricada sul dietro. Il racconto distingue il grembiule e lo scialle invernale.",
+    "locator": "Dal capoverso sul costume a quello sugli accessori",
+    "byline": "Annamaria Persico · 2017",
+    "words": [
+      "pacchiane",
+      "cuda-abito",
+      "fadiglia",
+      "suttana",
+      "pannu-abito",
+      "mantisinu",
+      "fadale",
+      "gunnella",
+      "fhazzulettuni-scialle"
+    ]
+  },
+  {
+    "id": "persico-nicastro",
+    "genre": "Memoria",
+    "area": "nicastro",
+    "source": "persico17",
+    "title": "Il fazzoletto sulle spalle",
+    "meaning": "Nel confronto fra i costumi, Persico descrive un fazzoletto colorato con le punte infilate nel busto, poi sostituito da una camicetta.",
+    "locator": "Capoverso sulle pacchiane nicastresi",
+    "byline": "Annamaria Persico · 2017",
+    "words": [
+      "maccaturu",
+      "camigetta"
+    ]
+  },
+  {
+    "id": "persico-sambiase",
+    "genre": "Memoria",
+    "area": "sambiase",
+    "source": "persico17",
+    "title": "Corpetto e panciotto",
+    "meaning": "Persico descrive due capi sovrapposti soprattutto a Sambiase. Il corpetto si stringe davanti, il panciotto raccoglie le maniche.",
+    "locator": "Capoverso sulla suttana, parte dedicata a Sambiase",
+    "byline": "Annamaria Persico · 2017",
+    "words": [
+      "bustinu",
+      "curse-corpetto",
+      "spalliari"
+    ]
+  },
+  {
+    "id": "annus-abito",
+    "genre": "Memoria",
+    "area": "lametino",
+    "source": "annus19",
+    "title": "Un copricapo per le occasioni importanti",
+    "meaning": "La descrizione distingue il lino del copricapo dalla stoffa pieghettata della gonna. Il nome dato al copricapo ha un referente diverso fuori dalla piana.",
+    "locator": "Dalla descrizione del copricapo alla sezione sulla coda",
+    "byline": "Annus del Lametino · 2019",
+    "words": [
+      "rituartu",
+      "cuda-abito",
+      "fadiglia",
+      "gunnella",
+      "pannu-abito",
+      "suttana",
+      "bustinu",
+      "curse-corpetto"
+    ]
+  },
+  {
+    "id": "annus-nicastro",
+    "genre": "Memoria",
+    "area": "nicastro",
+    "source": "annus19",
+    "title": "Il capo portato sulle braccia a Nicastro",
+    "meaning": "Il confronto tra i centri accosta la camicetta al fazzoletto colorato e distingue entrambi dal panciotto sambiasino.",
+    "locator": "Sezione sulla coda, ultimo capoverso, pacchiane nicastresi",
+    "byline": "Annus del Lametino · 2019",
+    "words": [
+      "camigetta",
+      "maccaturu"
+    ]
+  },
+  {
+    "id": "annus-sambiase",
+    "genre": "Memoria",
+    "area": "sambiase",
+    "source": "annus19",
+    "title": "Il panciotto di Sambiase",
+    "meaning": "Il nome del panciotto nero è accompagnato dall’indicazione esplicita delle pacchiane sambiasine.",
+    "locator": "Sezione sulla coda, ultimo capoverso, pacchiane sambiasine",
+    "byline": "Annus del Lametino · 2019",
+    "words": [
+      "spalliari"
+    ]
+  },
+  {
+    "id": "davoli-vestizione",
+    "genre": "Poesia",
+    "area": "sambiase",
+    "source": "davoliAbito",
+    "title": "La vestizione della pacchiana",
+    "meaning": "La protagonista indossa un capo dopo l’altro. Il colore del panno racconta la sua condizione familiare. La scena si sposta poi sulla strada, dove i vicini la salutano.",
+    "locator": "Poesia di Davoli, 28 versi dopo la presentazione di Polopoli · titolo redazionale",
+    "byline": "Francesco Davoli, presentato da Francesco Polopoli · 2018",
+    "words": [
+      "vistiri",
+      "pacchiane",
+      "nsuttana",
+      "carma",
+      "mbualica",
+      "pannu-abito",
+      "niuru",
+      "russu-colore",
+      "maritu",
+      "truvari",
+      "muriri",
+      "mintiri",
+      "gunnella",
+      "viardi",
+      "franella",
+      "bustinu",
+      "spalliari",
+      "mantisinu",
+      "ricamatu",
+      "purtuni",
+      "fhazzulettuni-scialle",
+      "strata",
+      "fhata",
+      "saluta"
+    ]
+  },
+  {
+    "id": "capelli-denti",
+    "genre": "Proverbio",
+    "title": "Quello che si vede",
+    "excerpt": "Capilli e dianti un vò diri nianti.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Capelli e denti non vogliono dire niente.",
+      "example": "Esempio redazionale. Davanti a una foto di classe, qualcuno pretende di riconoscere il più sveglio dall’aspetto."
+    },
+    "meaning": "L’apparenza da sola dice poco di una persona.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 9 contando dall’alto",
+    "words": [
+      "capilli",
+      "dianti",
+      "diri",
+      "nenti"
+    ]
+  },
+  {
+    "id": "cento-nemici",
+    "genre": "Proverbio",
+    "title": "La lunga vita di chi ha nemici",
+    "excerpt": "Chi teni ciantu nimici un mori mai.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Chi ha cento nemici non muore mai.",
+      "example": "Esempio redazionale. A ogni elezione danno per finito lo stesso candidato, che puntualmente si ripresenta."
+    },
+    "meaning": "È un modo ironico per dire che l’ostilità di tanti non basta a far sparire un avversario.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 33 contando dall’alto",
+    "words": [
+      "ciantu",
+      "nimicu",
+      "muriri",
+      "mmai"
+    ]
+  },
+  {
+    "id": "buoi-parola",
+    "genre": "Proverbio",
+    "title": "L’impegno preso",
+    "excerpt": "I vua ppi lli corna, l'ùamini ppi lla parola.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "I buoi per le corna, gli uomini per la parola.",
+      "example": "Esempio redazionale. Due soci si stringono la mano e uno ricorda all’altro quanto vale la promessa."
+    },
+    "meaning": "La promessa vincola chi l’ha fatta. Il detto accosta il gesto di trattenere un animale alla forza di un impegno.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 37 contando dall’alto",
+    "words": [
+      "voi",
+      "corna-bue",
+      "uamini",
+      "parola-impegno"
+    ]
+  },
+  {
+    "id": "dietro-spalle",
+    "genre": "Proverbio",
+    "title": "Chi parla alle spalle",
+    "excerpt": "Chi parra d'arriatu d'arrietu è tinutu.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Chi parla alle spalle viene tenuto indietro.",
+      "example": "Esempio redazionale. Nessuno vuole confidare una novità a chi ha già raccontato i fatti degli altri."
+    },
+    "meaning": "Chi sparla degli assenti perde la fiducia del gruppo. La ripresa di «dietro» lega il comportamento alla conseguenza.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 49 contando dall’alto",
+    "words": [
+      "parra",
+      "arriatu"
+    ]
+  },
+  {
+    "id": "dare-tutto",
+    "genre": "Proverbio",
+    "title": "Restare senza niente",
+    "excerpt": "Chi tuttu dunau u culu mustrau.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Chi diede tutto mostrò il sedere.",
+      "example": "Esempio redazionale. Prima di regalare tutti gli attrezzi, un artigiano ne tiene alcuni per le riparazioni di casa."
+    },
+    "meaning": "Con un’immagine volutamente grossolana si ricorda che chi cede ogni bene rischia di restare senza il necessario.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 51 contando dall’alto",
+    "words": [
+      "duna",
+      "culu",
+      "mustrari"
+    ]
+  },
+  {
+    "id": "porta-chiusa-maiale",
+    "genre": "Proverbio",
+    "title": "Gli amici rimasti fuori",
+    "excerpt": "Ammazzasti u puarcu e ti chiudisti e d'amici tua tindi scurdasti.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Ammazzasti il maiale, ti chiudesti e ti dimenticasti dei tuoi amici.",
+      "example": "Esempio redazionale. Dopo la raccolta un vicino trattiene per sé anche le olive promesse a chi lo ha aiutato."
+    },
+    "meaning": "Il rimprovero è per chi, avendo finalmente qualcosa da spartire, si chiude in casa. Qui a venir meno è chi ospita.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 4,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Amicizia, p. 4, detto 11 contando dall’alto",
+    "words": [
+      "ammazzanu",
+      "puarcu",
+      "chiudisti",
+      "amicu",
+      "scurda"
+    ]
+  },
+  {
+    "id": "occhi-guardare",
+    "genre": "Proverbio",
+    "title": "A che servono gli occhi",
+    "excerpt": "L'uacchi su fatti ppi guardari.",
+    "saying": {
+      "topic": "Battute",
+      "translation": "Gli occhi sono fatti per guardare.",
+      "example": "Esempio redazionale. Un passante indugia davanti alla vetrina e l’amica gli fa notare che si è fermato di nuovo."
+    },
+    "meaning": "Risposta scherzosa a chi rimprovera di essersi fermati a guardare qualcosa.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 5,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Varie, p. 5, detto 40 contando dall’alto",
+    "words": [
+      "uacchji",
+      "fhari",
+      "guardava"
+    ]
+  },
+  {
+    "id": "manto-gile",
+    "genre": "Proverbio",
+    "title": "La stoffa sprecata",
+    "excerpt": "Di nu mantu un facisti mancu nu gilè.",
+    "saying": {
+      "topic": "Lavoro",
+      "translation": "Da un mantello non ricavasti nemmeno un gilet.",
+      "example": "Esempio redazionale. Con una tavola intera si dovevano costruire due ripiani. Tra tagli e scarti non ne è uscito uno."
+    },
+    "meaning": "Il lavoro ha reso molto meno di quanto permetteva il materiale a disposizione.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 5,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Varie, p. 5, detto 46 contando dall’alto",
+    "words": [
+      "mantu",
+      "fhari",
+      "gile"
+    ]
+  },
+  {
+    "id": "riposo-pasto",
+    "genre": "Proverbio",
+    "title": "Una pausa a tavola",
+    "excerpt": "Si vua campari sanizzu sanizzu, dopu chi mangi riposati nu piazzu.",
+    "saying": {
+      "topic": "A tavola",
+      "translation": "Se vuoi vivere in buona salute, dopo che mangi riposati un po’.",
+      "example": "Esempio redazionale. Finito il pranzo, il nonno invita i commensali a restare ancora un poco sotto la pergola."
+    },
+    "meaning": "La ripetizione dell’aggettivo dà enfasi all’invito a rallentare. È una consuetudine raccontata in forma proverbiale.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 6,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Salute, p. 6, detto 6 contando dall’alto",
+    "words": [
+      "buagghjiu",
+      "campari",
+      "sanizzu",
+      "dopu",
+      "mangiari",
+      "riposati",
+      "nu-piazzu"
+    ]
+  },
+  {
+    "id": "tavola-letto",
+    "genre": "Proverbio",
+    "title": "A tavola e a letto",
+    "excerpt": "Ccu llu rugnusu mangia e vivi, ma allu liattu un dormiri.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Con chi ha la rogna mangia e bevi, ma a letto non dormirci.",
+      "example": "Esempio redazionale. Un collega è piacevole a pranzo, ma prima di mettersi in società con lui è bene conoscerlo meglio."
+    },
+    "meaning": "Si può essere ospitali mantenendo dei limiti. L’immagine usa un appellativo offensivo e riflette una credenza del passato.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 6,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Salute, p. 6, detto 8 contando dall’alto",
+    "words": [
+      "rugnusu",
+      "mangiari",
+      "viviri",
+      "liattu",
+      "duarmi"
+    ]
+  },
+  {
+    "id": "morso-pelo",
+    "genre": "Proverbio",
+    "title": "Il pelo del cane",
+    "excerpt": "U muzzicune d'u cani si sana ccu llu pilu.",
+    "saying": {
+      "topic": "Animali",
+      "translation": "Il morso del cane guarisce con il pelo del cane.",
+      "example": "Esempio redazionale. Per correggere la tinta troppo forte si recupera una parte della miscela da cui era nato il colore."
+    },
+    "meaning": "La soluzione viene cercata proprio in ciò che ha causato il guaio. È una metafora popolare, senza valore di cura.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 6,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Salute, p. 6, detto 11 contando dall’alto",
+    "words": [
+      "muzzicune",
+      "cani",
+      "sana-guarire",
+      "pilu-cane"
     ]
   },
 ];
