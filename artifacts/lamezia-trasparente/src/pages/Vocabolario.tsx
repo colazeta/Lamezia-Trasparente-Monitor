@@ -19,7 +19,7 @@ import {
   ChevronRight,
   Download,
   Link2,
-  List,
+  SlidersHorizontal,
   PenLine,
   Search,
   X,
@@ -60,7 +60,7 @@ import { poems } from "@/data/poesie";
 import { periodOfWord, traceHref, tracesLinkedTo } from "@/data/tracce";
 import { SaveButton } from "@/components/favorites/SaveButton";
 import { favoriteKeyOf } from "@/lib/favoriteItems";
-import panorama from "@/assets/vocabolario.webp";
+import panorama from "@/assets/lessico.webp";
 import "./vocabolario.css";
 
 type Open = (item: Item) => void;
@@ -146,6 +146,28 @@ function ReadingShelf({ open }: { open: Open }) {
   );
 }
 
+// Only mark a single insertion in an explicitly attested local variant.
+function Variant({ base, spelling }: { base: string; spelling: string }) {
+  const letters = Array.from(spelling);
+  if (letters.length !== Array.from(base).length + 1) return <>{spelling}</>;
+  const i = letters.findIndex(
+    (_, k) =>
+      letters
+        .slice(0, k)
+        .concat(letters.slice(k + 1))
+        .join("") === base,
+  );
+  return i < 0 ? (
+    <>{spelling}</>
+  ) : (
+    <>
+      {letters.slice(0, i).join("")}
+      <u>{letters[i]}</u>
+      {letters.slice(i + 1).join("")}
+    </>
+  );
+}
+
 function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
   const layer = periodOfWord(entry.id);
@@ -165,7 +187,7 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   return (
     <>
       <div className="voc-lemma">
-        <h2>{displayForms(entry)}</h2>
+        <h2 aria-label={displayForms(entry)}>{entry.lemma}</h2>
         <p className="voc-italian">{entry.italian}</p>
       </div>
       <p className="voc-prose">{entry.definition}</p>
@@ -193,7 +215,7 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
       )}
       {entry.placeNamed && <AtlasLink place={entry.placeNamed} />}
       <section>
-        <h3>Forme e grafie</h3>
+        <h3>{specific ? "Varianti locali" : "Forme e grafie"}</h3>
         <dl className="voc-attestations">
           {areas.map((area) => {
             const matches = entry.forms.filter((f) => f.area === area);
@@ -226,7 +248,16 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
                     matches.map((form, i) => (
                       <div className="voc-form" key={i}>
                         <span>
-                          <b>{form.spelling}</b>{" "}
+                          <b>
+                            {form.detail === "Variante locale" ? (
+                              <Variant
+                                base={entry.lemma}
+                                spelling={form.spelling}
+                              />
+                            ) : (
+                              form.spelling
+                            )}
+                          </b>{" "}
                           <small>
                             {[form.kind, form.detail]
                               .filter(Boolean)
@@ -278,15 +309,23 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           Traccia storica · {sight.title} →
         </a>
       ))}
-      {stories.filter((s) => s.word?.id === entry.id).map((s) => (
-        <a key={s.id} className="voc-cross" href={"/leggende/?storia=" + s.id}>
-          <span>
-            <small>{s.genre} · {s.place}</small>
-            <b>{s.title}</b>
-          </span>
-          <ArrowRight size={18} aria-hidden="true" />
-        </a>
-      ))}
+      {stories
+        .filter((s) => s.word?.id === entry.id)
+        .map((s) => (
+          <a
+            key={s.id}
+            className="voc-cross"
+            href={"/leggende/?storia=" + s.id}
+          >
+            <span>
+              <small>
+                {s.genre} · {s.place}
+              </small>
+              <b>{s.title}</b>
+            </span>
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        ))}
       {texts.length > 0 && (
         <section>
           <h3>Nei testi</h3>
@@ -371,13 +410,7 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   );
 }
 
-function TextCard({
-  reading,
-  open,
-}: {
-  reading: Reading;
-  open: Open;
-}) {
+function TextCard({ reading, open }: { reading: Reading; open: Open }) {
   return (
     <>
       {reading.saying ? (
@@ -487,7 +520,12 @@ function saveProposal(event: FormEvent<HTMLFormElement>) {
   window.setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
+function Proposal({
+  proverbs,
+  eufemia,
+  dialogRef,
+  onOpen,
+}: {
   proverbs: boolean;
   eufemia: boolean;
   dialogRef: Ref<HTMLDialogElement>;
@@ -514,7 +552,10 @@ function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
       <dialog ref={dialogRef} aria-labelledby="voc-propose">
         <div className="voc-bar">
           <h2 id="voc-propose">{title}</h2>
-          <button aria-label="Chiudi" onClick={(e) => e.currentTarget.closest("dialog")?.close()}>
+          <button
+            aria-label="Chiudi"
+            onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+          >
             <X size={20} aria-hidden="true" />
           </button>
         </div>
@@ -525,7 +566,11 @@ function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
         <form key={proverbs ? "detto" : "voce"} onSubmit={saveProposal}>
           <label>
             {proverbs ? "Come si dice a casa tua?" : "Parola o espressione"}
-            <input required name="Forma dialettale" maxLength={proverbs ? 320 : 140} />
+            <input
+              required
+              name="Forma dialettale"
+              maxLength={proverbs ? 320 : 140}
+            />
           </label>
           <label>
             Altre grafie, se le conosci
@@ -535,7 +580,9 @@ function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
             <label>
               Dove hai sentito il detto?
               <select name="Luogo" required defaultValue="">
-                <option value="" disabled>Scegli il luogo d’uso</option>
+                <option value="" disabled>
+                  Scegli il luogo d’uso
+                </option>
                 <option>Sant’Eufemia Vetere</option>
                 <option>Sant’Eufemia Lamezia · centro ferroviario</option>
                 <option>Sant’Eufemia · zona da precisare</option>
@@ -556,7 +603,9 @@ function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
             <label>
               Come hai recuperato la frase?
               <select name="Tipo di testimonianza" required defaultValue="">
-                <option value="" disabled>Scegli una modalità</option>
+                <option value="" disabled>
+                  Scegli una modalità
+                </option>
                 <option>Ricordo spontaneo</option>
                 <option>Ricordo dopo un suggerimento</option>
                 <option>Testo scritto o registrazione</option>
@@ -581,8 +630,17 @@ function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
             />
           </label>
           <label>
-            {proverbs ? "Parole incerte o particolari della pronuncia" : "Etimo, solo se hai una fonte"}
-            <input name={proverbs ? "Dubbi e pronuncia" : "Origine proposta e riferimento"} maxLength={250} />
+            {proverbs
+              ? "Parole incerte o particolari della pronuncia"
+              : "Etimo, solo se hai una fonte"}
+            <input
+              name={
+                proverbs
+                  ? "Dubbi e pronuncia"
+                  : "Origine proposta e riferimento"
+              }
+              maxLength={250}
+            />
           </label>
           <button className="voc-outline" type="submit">
             <Download size={16} aria-hidden="true" /> Scarica la scheda
@@ -660,14 +718,33 @@ export function Vocabolario() {
     letters,
     letter,
     results,
-    selected,
+    selected: requested,
     unavailable,
   } = dictionaryView(params);
+  const selected =
+    params.has("voce") || params.has("testo") ? requested : results[0]?.item;
   const position = results.findIndex((r) => r.item === selected);
   const pageSize = 40;
   const pageStart = Math.floor(Math.max(0, position) / pageSize) * pageSize;
   const pageEnd = Math.min(pageStart + pageSize, results.length);
-  const [showIndex, setShowIndex] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const detail =
+    !!selected &&
+    !unavailable &&
+    params.has(itemKey(selected)) &&
+    !params.has("indice");
+  function backToList() {
+    const next = new URLSearchParams(params);
+    next.set("indice", "1");
+    go(next);
+    requestAnimationFrame(() => {
+      const active = index.current?.querySelector<HTMLButtonElement>(
+        '[aria-current="true"]',
+      );
+      active?.focus({ preventScroll: true });
+      active?.scrollIntoView?.({ block: "center" });
+    });
+  }
   const proposal = useRef<HTMLDialogElement>(null);
   const openProposal = () => proposal.current?.showModal();
   const method = useRef<HTMLDetailsElement>(null);
@@ -685,13 +762,14 @@ export function Vocabolario() {
         list.scrollTop + list.clientHeight
     )
       list.scrollTop = active.offsetTop - list.clientHeight / 3;
-  }, [selected, showIndex, queryString]);
+  }, [selected, detail, queryString]);
 
   function go(p: URLSearchParams, replace = false) {
     navigate(path + (p.size ? "?" + p : ""), { replace });
   }
   function change(key: string, value: string) {
     const next = new URLSearchParams(params);
+    next.delete("indice");
     next.delete("voce");
     next.delete("testo");
     if (texts) next.set("vista", proverbs ? "proverbi" : "testi");
@@ -702,17 +780,22 @@ export function Vocabolario() {
   }
   function reset(view = proverbs ? "proverbi" : texts ? "testi" : "") {
     go(new URLSearchParams(view ? "vista=" + view : ""));
-    setShowIndex(false);
+    setExpanded(false);
   }
   function open(item: Item, keep = false) {
     const next = keep ? new URLSearchParams(params) : new URLSearchParams();
     if (!keep && "genre" in item && sayings.includes(item))
       next.set("vista", "proverbi");
+    next.delete("indice");
     next.set(itemKey(item), item.id);
     go(next);
-    setShowIndex(false);
+    setExpanded(false);
     requestAnimationFrame(() => {
       card.current?.focus({ preventScroll: true });
+      if (window.matchMedia?.("(max-width: 46rem)").matches) {
+        card.current?.closest(".voc")?.scrollIntoView?.({ block: "start" });
+        return;
+      }
       const top = card.current?.getBoundingClientRect().top;
       if (top !== undefined && (top < 76 || top > window.innerHeight * 0.65))
         card.current?.scrollIntoView?.({ block: "start" });
@@ -723,10 +806,13 @@ export function Vocabolario() {
     if (!item) return;
     const next = new URLSearchParams(params);
     next.set(itemKey(item), item.id);
+    next.set("indice", "1");
     go(next);
     if (index.current) index.current.scrollTop = 0;
     requestAnimationFrame(() =>
-      index.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus(),
+      index.current
+        ?.querySelector<HTMLButtonElement>('[aria-current="true"]')
+        ?.focus(),
     );
   }
   function surprise() {
@@ -750,73 +836,45 @@ export function Vocabolario() {
       ? "Un testo a caso"
       : "Una voce a caso";
   return (
-    <div className="voc" data-proverbs={proverbs}>
+    <div
+      className="voc"
+      data-texts={texts}
+      data-detail={detail}
+      data-expanded={expanded}
+      data-proverbs={proverbs}
+    >
       <div className="civic-wrap">
-        <div className="voc-head">
-          <div>
+        <header className="voc-cover">
+          {detail ? (
+            <button aria-label="Torna all’indice" onClick={backToList}>
+              <ChevronLeft aria-hidden />
+            </button>
+          ) : (
+            <a href="/esplora/tradizioni" aria-label="Torna a Memorie">
+              <ChevronLeft aria-hidden />
+            </a>
+          )}
+          <h1>
             {proverbs ? (
               <>
-                <p className="voc-places">Vocabolario lametino</p>
-                <h1>
-                  Proverbi <em>e modi di dire</em>
-                </h1>
-                <p className="voc-lead">Come si dice a casa tua?</p>
+                Proverbi <em>e modi di dire</em>
               </>
             ) : (
               <>
-                <p className="voc-places">{places.map(nameOf).join("  ·  ")}</p>
-                <h1>
-                  Vocabolario <em>lametino</em>
-                </h1>
-                <p className="voc-lead">
-                  <a className="voc-cite" href="/poesie/">
-                    Sfoglia le poesie del Lametino <ArrowRight size={16} aria-hidden />
-                  </a>
-                </p>
+                Vocabolario <em>lametino</em>
               </>
             )}
-            <a className="voc-cite" href="/grammatica/">
-              Manuale di grammatica <ArrowRight size={16} aria-hidden />
-            </a>
-          </div>
+            <span aria-hidden>.</span>
+          </h1>
           <img
             src={panorama}
-            width={1380}
-            height={460}
+            width={1100}
+            height={733}
             alt=""
             fetchPriority="high"
           />
-        </div>
-        <div className="voc-nav">
-          <div className="voc-tabs" role="group" aria-label="Sezione">
-            <button aria-pressed={!texts} onClick={() => reset("")}>
-              <BookA size={18} aria-hidden /> Parole{" "}
-              <span>{entries.length}</span>
-            </button>
-            <button aria-pressed={proverbs} onClick={() => reset("proverbi")}>
-              <MessagesSquare size={18} aria-hidden /> Proverbi{" "}
-              <span>{sayings.length}</span>
-            </button>
-            <button
-              aria-pressed={texts && !proverbs}
-              onClick={() => reset("testi")}
-            >
-              <BookOpenText size={18} aria-hidden /> Testi{" "}
-              <span>{readings.length}</span>
-            </button>
-            <button aria-controls="voc-method" onClick={showSources}>
-              <LibraryBig size={18} aria-hidden /> Fonti{" "}
-              <span>{Object.keys(sources).length}</span>
-            </button>
-          </div>
-          <Proposal
-            proverbs={proverbs}
-            eufemia={proverbs && area === "eufemia"}
-            dialogRef={proposal}
-            onOpen={openProposal}
-          />
-        </div>
-        <div className="voc-tools">
+        </header>
+        <div className="voc-controls">
           <label className="voc-search">
             <Search size={19} aria-hidden="true" />
             <input
@@ -841,100 +899,149 @@ export function Vocabolario() {
                   ? "Frase o significato…"
                   : texts
                     ? "Titolo, autore o parola…"
-                    : "Dialetto o italiano…"
+                    : "Cerca in dialetto o in italiano"
               }
             />
           </label>
-          <label className="voc-select">
-            <MapPin size={17} aria-hidden />
-            <select
-              aria-label="Area di attestazione"
-              value={comparisons ? "confronti" : (area ?? "")}
-              onChange={(e) => change("area", e.target.value)}
+          <div className="voc-nav">
+            <div className="voc-tabs" role="group" aria-label="Sezione">
+              <button aria-pressed={!texts} onClick={() => reset("")}>
+                <BookA size={18} aria-hidden /> Parole{" "}
+                <span>{entries.length}</span>
+              </button>
+              <button aria-pressed={proverbs} onClick={() => reset("proverbi")}>
+                <MessagesSquare size={18} aria-hidden /> Proverbi{" "}
+                <span>{sayings.length}</span>
+              </button>
+              <button
+                aria-pressed={texts && !proverbs}
+                onClick={() => reset("testi")}
+              >
+                <BookOpenText size={18} aria-hidden /> Testi{" "}
+                <span>{readings.length}</span>
+              </button>
+              <button aria-controls="voc-method" onClick={showSources}>
+                <LibraryBig size={18} aria-hidden /> Fonti{" "}
+                <span>{Object.keys(sources).length}</span>
+              </button>
+            </div>
+          </div>
+          <div className="voc-actions">
+            <span aria-live="polite">
+              {results.length.toLocaleString("it-IT")}{" "}
+              {filters
+                ? results.length === 1
+                  ? "risultato"
+                  : "risultati"
+                : proverbs
+                  ? "proverbi"
+                  : texts
+                    ? "testi"
+                    : "parole"}
+            </span>
+            <button
+              aria-expanded={expanded}
+              aria-controls="voc-filters"
+              onClick={() => setExpanded(!expanded)}
             >
-              <option value="">Tutte le aree</option>
-              {!texts && <option value="confronti">Più centri</option>}
-              {areas.map((a) => (
-                <option key={a} value={a}>
-                  {a === "lametino" ? "Senza zona" : nameOf(a)}
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={16} aria-hidden />
-          </label>
-          <label className="voc-select">
-            {texts ? (
-              <ScrollText size={17} aria-hidden />
-            ) : (
-              <ArrowDownAZ size={18} aria-hidden />
-            )}
-            {texts ? (
-              <select
-                aria-label="Genere del testo"
-                value={genre ?? ""}
-                onChange={(e) => change("genere", e.target.value)}
-              >
-                <option value="">Tutti i generi</option>
-                {(proverbs ? sayingGenres : genres).map((g) => (
-                  <option key={g}>{g}</option>
-                ))}
-              </select>
-            ) : (
-              <select
-                aria-label="Ordine dell’indice"
-                value={italian ? "italiano" : ""}
-                onChange={(e) => change("ordine", e.target.value)}
-              >
-                <option value="">Dialetto A–Z</option>
-                <option value="italiano">Italiano A–Z</option>
-              </select>
-            )}
-            <ChevronDown size={16} aria-hidden />
-          </label>
-          <button
-            title={shuffleLabel}
-            className="voc-shuffle"
-            onClick={surprise}
-            disabled={results.length < 2}
-          >
-            <Shuffle size={17} aria-hidden /> {shuffleLabel}
-          </button>
-        </div>
-        <div
-          className="voc-alphabet"
-          role="group"
-          aria-label={proverbs ? "Tema" : "Iniziale nell’indice"}
-        >
-          <button
-            aria-pressed={proverbs ? !topic : !letter}
-            onClick={() => change(proverbs ? "tema" : "iniziale", "")}
-          >
-            {proverbs ? "Tutti i temi" : "Tutte"}
-          </button>
-          {proverbs
-            ? topics.map((t) => (
-                <button
-                  key={t}
-                  aria-pressed={topic === t}
-                  onClick={() => change("tema", topic === t ? "" : t)}
-                >
-                  {t}
-                </button>
-              ))
-            : letters.map((l) => (
-                <button
-                  key={l}
-                  aria-pressed={letter === l}
-                  onClick={() => change("iniziale", letter === l ? "" : l)}
-                >
-                  {l}
-                </button>
-              ))}
-          {filters && (
-            <button className="voc-clear" onClick={() => reset()}>
-              <X size={14} aria-hidden="true" /> Azzera filtri
+              <SlidersHorizontal size={17} aria-hidden /> Filtri
+              {filters ? " · attivi" : ""}
             </button>
-          )}
+          </div>
+          <div id="voc-filters">
+            <div className="voc-tools">
+              <label className="voc-select">
+                <MapPin size={17} aria-hidden />
+                <select
+                  aria-label="Area di attestazione"
+                  value={comparisons ? "confronti" : (area ?? "")}
+                  onChange={(e) => change("area", e.target.value)}
+                >
+                  <option value="">Tutte le aree</option>
+                  {!texts && <option value="confronti">Più centri</option>}
+                  {areas.map((a) => (
+                    <option key={a} value={a}>
+                      {a === "lametino" ? "Senza zona" : nameOf(a)}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={16} aria-hidden />
+              </label>
+              <label className="voc-select">
+                {texts ? (
+                  <ScrollText size={17} aria-hidden />
+                ) : (
+                  <ArrowDownAZ size={18} aria-hidden />
+                )}
+                {texts ? (
+                  <select
+                    aria-label="Genere del testo"
+                    value={genre ?? ""}
+                    onChange={(e) => change("genere", e.target.value)}
+                  >
+                    <option value="">Tutti i generi</option>
+                    {(proverbs ? sayingGenres : genres).map((g) => (
+                      <option key={g}>{g}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <select
+                    aria-label="Ordine dell’indice"
+                    value={italian ? "italiano" : ""}
+                    onChange={(e) => change("ordine", e.target.value)}
+                  >
+                    <option value="">Dialetto A–Z</option>
+                    <option value="italiano">Italiano A–Z</option>
+                  </select>
+                )}
+                <ChevronDown size={16} aria-hidden />
+              </label>
+              <button
+                title={shuffleLabel}
+                className="voc-shuffle"
+                onClick={surprise}
+                disabled={results.length < 2}
+              >
+                <Shuffle size={17} aria-hidden /> {shuffleLabel}
+              </button>
+            </div>
+            <div
+              className="voc-alphabet"
+              role="group"
+              aria-label={proverbs ? "Tema" : "Iniziale nell’indice"}
+            >
+              <button
+                aria-pressed={proverbs ? !topic : !letter}
+                onClick={() => change(proverbs ? "tema" : "iniziale", "")}
+              >
+                {proverbs ? "Tutti i temi" : "Tutte"}
+              </button>
+              {proverbs
+                ? topics.map((t) => (
+                    <button
+                      key={t}
+                      aria-pressed={topic === t}
+                      onClick={() => change("tema", topic === t ? "" : t)}
+                    >
+                      {t}
+                    </button>
+                  ))
+                : letters.map((l) => (
+                    <button
+                      key={l}
+                      aria-pressed={letter === l}
+                      onClick={() => change("iniziale", letter === l ? "" : l)}
+                    >
+                      {l}
+                    </button>
+                  ))}
+              {filters && (
+                <button className="voc-clear" onClick={() => reset()}>
+                  <X size={14} aria-hidden="true" /> Azzera filtri
+                </button>
+              )}
+            </div>
+          </div>
         </div>
         {unavailable && (
           <p role="status">
@@ -947,49 +1054,42 @@ export function Vocabolario() {
         {selected ? (
           <div className="voc-layout">
             <div className="voc-index">
-              <div className="voc-bar">
-                <span className="voc-count" role="status">
-                  {results.length === 1
-                    ? "1 risultato"
-                    : results.length + " risultati"}
-                </span>
-                <button
-                  className="voc-index-toggle"
-                  aria-expanded={showIndex}
-                  aria-controls="voc-index"
-                  onClick={() => setShowIndex(!showIndex)}
-                >
-                  <List size={17} aria-hidden="true" />
-                  {showIndex ? "Chiudi indice" : "Apri indice"}
-                </button>
-              </div>
-              <div
-                id="voc-index"
-                className="voc-list"
-                data-open={showIndex}
-                ref={index}
-              >
+              <div id="voc-index" className="voc-list" ref={index}>
                 {pageStart > 0 && (
-                  <button type="button" onClick={() => jumpTo(pageStart - pageSize)}>
+                  <button
+                    type="button"
+                    onClick={() => jumpTo(pageStart - pageSize)}
+                  >
                     <span>← Precedenti</span>
-                    <small>{pageStart - pageSize + 1}–{pageStart}</small>
+                    <small>
+                      {pageStart - pageSize + 1}–{pageStart}
+                    </small>
                   </button>
                 )}
-                {results.slice(pageStart, pageEnd).map(({ item, label, sub }) => (
-                  <button
-                    key={item.id}
-                    aria-current={item === selected}
-                    onClick={() => open(item, true)}
-                  >
-                    <span>{label}</span>
-                    <small>{sub}</small>
-                    {item === selected && <ArrowRight size={17} aria-hidden />}
-                  </button>
-                ))}
+                {results
+                  .slice(pageStart, pageEnd)
+                  .map(({ item, label, sub }) => (
+                    <div className="voc-row" key={item.id}>
+                      <button
+                        aria-current={item === selected}
+                        onClick={() => open(item, true)}
+                      >
+                        <span>{label}</span>
+                        <small>{sub}</small>
+                      </button>
+                      <SaveButton
+                        item={favoriteKeyOf(item)}
+                        name={label + " · " + sub}
+                      />
+                    </div>
+                  ))}
                 {pageEnd < results.length && (
                   <button type="button" onClick={() => jumpTo(pageEnd)}>
                     <span>Successivi →</span>
-                    <small>{pageEnd + 1}–{Math.min(pageEnd + pageSize, results.length)}</small>
+                    <small>
+                      {pageEnd + 1}–
+                      {Math.min(pageEnd + pageSize, results.length)}
+                    </small>
                   </button>
                 )}
               </div>
@@ -1041,7 +1141,11 @@ export function Vocabolario() {
           </div>
         ) : (
           <div className="voc-empty">
-            {area === "eufemia" && proverbs && !query && !topic && !sayings.some((t) => t.area === "eufemia") ? (
+            {area === "eufemia" &&
+            proverbs &&
+            !query &&
+            !topic &&
+            !sayings.some((t) => t.area === "eufemia") ? (
               <>
                 <h2>Ti ricordi un proverbio di Sant’Eufemia?</h2>
                 <p role="status">
@@ -1061,12 +1165,12 @@ export function Vocabolario() {
               <>
                 <h2>Le voci di Sant’Eufemia</h2>
                 <p role="status">
-                  Nessun risultato con questi filtri. Alla stazione è documentato
-                  l’appellativo ’U zzu Peppi.
+                  Nessun risultato con questi filtri. Alla stazione è
+                  documentato l’appellativo ’U zzu Peppi.
                 </p>
                 <p>
-                  Nodari segnala una pronuncia locale della doppia l latina. Cerchiamo
-                  esempi con luogo, periodo e fonte.
+                  Nodari segnala una pronuncia locale della doppia l latina.
+                  Cerchiamo esempi con luogo, periodo e fonte.
                 </p>
                 <Citation
                   cite={{
@@ -1101,6 +1205,20 @@ export function Vocabolario() {
             </button>
           </div>
         )}
+        <div className="voc-related">
+          <a className="voc-cite" href="/grammatica/">
+            Manuale di grammatica <ArrowRight size={16} aria-hidden />
+          </a>
+          <a className="voc-cite" href="/poesie/">
+            Sfoglia le poesie del Lametino <ArrowRight size={16} aria-hidden />
+          </a>
+          <Proposal
+            proverbs={proverbs}
+            eufemia={proverbs && area === "eufemia"}
+            dialogRef={proposal}
+            onOpen={openProposal}
+          />{" "}
+        </div>
         {!proverbs && <ReadingShelf open={open} />}
         <details id="voc-method" ref={method} className="voc-method">
           <summary>
