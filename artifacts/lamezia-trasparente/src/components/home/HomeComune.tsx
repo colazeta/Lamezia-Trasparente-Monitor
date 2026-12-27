@@ -39,7 +39,7 @@ export function sessionsForToday(
 }
 
 export default function HomeComune({now}:{now:Date}) {
-  const {sessions}=sessionsForToday(now.getTime());
+  const {upcoming,sessions}=sessionsForToday(now.getTime());
   const news=useContractIndex("news");
   const contracts=(news?.latest??[]).filter(r=>r.title && !/oggetto da leggere|oggetto non (disponibile|riportato)/i.test(r.title))
     .sort((a,b)=>b.day.localeCompare(a.day)).slice(0,3);
@@ -53,6 +53,7 @@ export default function HomeComune({now}:{now:Date}) {
       {session && date && <Link className="civic-row" href={`/convocazioni/${session.id}`}>
         <Stamp date={date}/><span><b>Convocazioni</b>
           <strong>{shortSessionTitle(session.title.value)}</strong>
+          {!upcoming && (session.sessionStatus.value!=="svolta" || session.sessionStatus.sourceStatus!=="verificato") && <small>Svolgimento da verificare</small>}
           {research && <small>{researchLabel} · {research.articles.length} {research.articles.length===1 ? "articolo" : "articoli"} · {research.media.length} video</small>}
         </span></Link>}
       {decision && <Link className="civic-row" href={deliberaHref(decision)}>
