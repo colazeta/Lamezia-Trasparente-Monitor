@@ -59,6 +59,15 @@ export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
     branch: "sito",
+    kind: "addition",
+    title: "Prezzi dei carburanti",
+    text: "Confronta benzina, gasolio e GPL a Lamezia e calcola la differenza sul pieno.",
+    href: "/",
+    ref: 2561,
+  },
+  {
+    on: "2026-12-27",
+    branch: "sito",
     kind: "revision",
     title: "Oggi a Lamezia",
     text: "Scorri appuntamenti, cronache e atti del Comune. Esplora i dati della città e le tradizioni di stagione.",
