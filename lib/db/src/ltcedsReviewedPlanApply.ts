@@ -1,7 +1,3 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { eq, inArray } from "drizzle-orm";
 
 import {
@@ -338,35 +334,5 @@ export async function applyLtcedsReviewedPlan(
       publicPayloadSha256: plan.public_projection?.payloadSha256 ?? null,
       publicAction,
     };
-  });
-}
-
-async function main(): Promise<void> {
-  const args = process.argv.slice(2);
-  if (args.length !== 1) {
-    throw new Error("usage: apply:ltceds-reviewed-plan <attested-plan.json>");
-  }
-  const planPath = path.resolve(args[0]!);
-  const rawPlan = JSON.parse(await readFile(planPath, "utf8")) as unknown;
-  assertAttestedReviewedPlan(rawPlan);
-
-  const { db, pool } = await import("./client");
-  try {
-    const report = await applyLtcedsReviewedPlan(rawPlan, db);
-    process.stdout.write(`${JSON.stringify({ ok: true, ...report }, null, 2)}\n`);
-  } finally {
-    await pool.end();
-  }
-}
-
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((error: unknown) => {
-    process.stderr.write(
-      `${JSON.stringify({
-        ok: false,
-        error: error instanceof Error ? error.message : String(error),
-      })}\n`,
-    );
-    process.exitCode = 1;
   });
 }
