@@ -1826,6 +1826,16 @@ try {
     return !!document.querySelector('.cr-places-mode[aria-pressed="true"]') &&
       !document.querySelector(".cr-map img.cr-density");
   `));
+  await until("Place counts", () => has(".cr-local"));
+  await captureCronaca("luoghi");
+  await tap(".cr-local");
+  console.log("Place selection",await run(`return [document.querySelector('.cr-local')?.outerHTML,document.querySelector('.cr-sheet h3')?.textContent, document.activeElement?.className]`));
+  await until("Territorial profile", () => has(".cr-sheet .cr-annata button"));
+  await tap(".cr-sheet .cr-annata button");
+  await until("Selected month", () => has('.cr-annata button[aria-pressed="true"]'));
+  await captureCronaca("profilo");
+  await tap(".cr-sheet > button");
+  await until("Profile dismissed", async () => !(await has(".cr-sheet")));
   await tap(".cr-heat-mode");
   await tap(".cr-map-expand");
   await until("Expanded heatmap", () => has(".cr-map-dialog[open] .cr-density"));
