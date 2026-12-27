@@ -388,6 +388,17 @@
       ],
       "precision": "strada",
       "geoSource": "https://www.openstreetmap.org/way/262226663"
+    },
+    "riviera-dei-tramonti": {
+      "name": "Riviera dei Tramonti",
+      "area": "Marinella",
+      "address": "Lungomare Falcone e Borsellino",
+      "point": [
+        38.9180626,
+        16.2201195
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/264308803"
     }
   },
   "events": [
@@ -2882,6 +2893,54 @@
       ],
       "end": "2027-05-01T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "color-fest-15-2027-08-11",
+      "title": "Color Fest 15 · 11 agosto",
+      "category": "Musica",
+      "place": "riviera-dei-tramonti",
+      "start": "2027-08-11",
+      "cost": "paid",
+      "sources": [
+        "https://colorfest.it/lineup-2027/concerti-11-agosto-2027",
+        "https://colorfest.it/biglietti-info/"
+      ],
+      "booking": "https://colorfest.it/biglietti-info/",
+      "checked": "2026-12-27",
+      "series": "Color Fest 15",
+      "note": "In programma Richie Hawtin, Dov’è Liana e Gold Panda."
+    },
+    {
+      "id": "color-fest-15-2027-08-12",
+      "title": "Color Fest 15 · 12 agosto",
+      "category": "Musica",
+      "place": "riviera-dei-tramonti",
+      "start": "2027-08-12",
+      "cost": "paid",
+      "sources": [
+        "https://colorfest.it/lineup-2027/concerti-12-agosto-2027",
+        "https://colorfest.it/biglietti-info/"
+      ],
+      "booking": "https://colorfest.it/biglietti-info/",
+      "checked": "2026-12-27",
+      "series": "Color Fest 15",
+      "note": "In programma Sama’ Abdulhadi, Davide Ambrogio e Cowboy Hunters."
+    },
+    {
+      "id": "color-fest-15-2027-08-13",
+      "title": "Color Fest 15 · 13 agosto",
+      "category": "Musica",
+      "place": "riviera-dei-tramonti",
+      "start": "2027-08-13",
+      "cost": "paid",
+      "sources": [
+        "https://colorfest.it/lineup-2027/concerti-13-agosto-2027",
+        "https://colorfest.it/biglietti-info/"
+      ],
+      "booking": "https://colorfest.it/biglietti-info/",
+      "checked": "2026-12-27",
+      "series": "Color Fest 15",
+      "note": "In programma Rareş, Acid Arab, Kerala Dust, Ana Lua Caiano e DITZ."
     }
   ]
 }
