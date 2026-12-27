@@ -34,6 +34,21 @@
       "area": "Nicastro",
       "credit": "Apollo Lumini, Studi calabresi, Cosenza, 1890, canto X, p. 107, vv. 2–7 e nota 2. Numerazione continua dal primo verso del canto",
       "url": "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=125"
+    },
+    "S37": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Filosofia, p. 3, formula 37 dall’alto nella sezione",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=3"
+    },
+    "SA11": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Amicizia, p. 4, formula 11 dall’alto nella sezione",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=4"
+    },
+    "SS6": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Salute, p. 6, formula 6 dall’alto nella sezione",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=6"
     }
   },
   "lessons": [
@@ -273,6 +288,63 @@
       ],
       "answer": 2,
       "feedback": "Entrambe si rivolgono a un tu. Le terminazioni diverse appartengono a due verbi distinti."
+    },
+    {
+      "id": "vua-nome",
+      "topic": "Numero",
+      "title": "Buoi e parola",
+      "source": "S37",
+      "quote": "*I vua* ppi lli corna, l'ùamini ppi lla parola.",
+      "translation": "I buoi per le corna, gli uomini per la parola.",
+      "notes": [
+        "Confronta i due gruppi che aprono le metà del proverbio al § 3.6."
+      ],
+      "question": "Quale gruppo si trova nella stessa posizione di I vua nella seconda metà?",
+      "options": [
+        "lli corna",
+        "l'ùamini",
+        "lla parola"
+      ],
+      "answer": 1,
+      "feedback": "Il secondo membro mette gli uomini al posto dei buoi. La parola data vincola gli uomini come le corna permettono di trattenere i buoi."
+    },
+    {
+      "id": "passato-rimprovero",
+      "topic": "Passato remoto",
+      "title": "Chi si è chiuso in casa?",
+      "source": "SA11",
+      "quote": "Ammazzasti u puarcu e *ti chiudisti* e d'amici tua tindi scurdasti.",
+      "translation": "Ammazzasti il maiale, ti chiudesti e ti dimenticasti dei tuoi amici.",
+      "notes": [
+        "Segui il destinatario del rimprovero al § 6.5."
+      ],
+      "question": "Quale persona accomuna i tre passati?",
+      "options": [
+        "Seconda singolare",
+        "Terza singolare",
+        "Seconda plurale"
+      ],
+      "answer": 0,
+      "feedback": "Il rimprovero è rivolto allo stesso tu dall’inizio alla fine. La presenza di ti davanti a chiudisti non introduce un nuovo soggetto."
+    },
+    {
+      "id": "tempo-riposo",
+      "topic": "Sintassi",
+      "title": "Quando si colloca il riposo?",
+      "source": "SS6",
+      "quote": "Si vua campari sanizzu sanizzu, *dopu chi mangi* riposati nu piazzu.",
+      "translation": "Se vuoi vivere in buona salute, dopo che mangi riposati un po’.",
+      "notes": [
+        "Al § 9.5 distingui la condizione dal momento dell’azione. Il detto è un esempio linguistico."
+      ],
+      "question": "Quale parte indica il momento in cui seguire l’invito?",
+      "options": [
+        "sanizzu sanizzu",
+        "riposati nu piazzu",
+        "dopu chi mangi"
+      ],
+      "answer": 2,
+      "feedback": "La temporale indica che il pasto precede il riposo. La ripetizione di sanizzu intensifica l’aggettivo."
     }
   ]
 }
