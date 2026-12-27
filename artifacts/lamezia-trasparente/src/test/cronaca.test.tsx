@@ -31,6 +31,23 @@ afterEach(() => {
 });
 
 describe("Cronaca di Lamezia", () => {
+  it("separa gli altri fatti da schede, filtri e conteggi", () => {
+    render(<Cronaca />);
+    const extra = screen.getByLabelText("Altri fatti di cronaca");
+    fireEvent.click(extra.querySelector("summary")!);
+    expect(extra.querySelector("article")).toBeNull();
+    const dates = [...extra.querySelectorAll("time")].map(t => t.dateTime);
+    expect(dates).toContain("2026-12-23");
+    expect(dates).toEqual([...dates].sort().reverse());
+    for (const row of extra.querySelectorAll("details > div")) {
+      const links = [...row.querySelectorAll("a")];
+      expect(new Set(links.map(a => a.hostname)).size).toBeGreaterThan(1);
+      expect(links.every(a => a.protocol === "https:")).toBe(true);
+    }
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "rapina" } });
+    expect(screen.queryByLabelText("Altri fatti di cronaca")).toBeNull();
+  });
+
   it("espone solo proiezioni pubbliche valide e il catalogo completo", () => {
     expect(voci).toHaveLength(69);
     expect(new Set(voci.map((t) => t.codice)).size).toBe(69);
