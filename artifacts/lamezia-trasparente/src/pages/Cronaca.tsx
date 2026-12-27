@@ -591,7 +591,7 @@ export function Cronaca() {
               onLeggi={vaiAiRisultati} scegli={luogo => modifica({ luogo })} />
           </Suspense>
         )}
-        <section aria-labelledby="cr-list">
+        <section tabIndex={-1} aria-labelledby="cr-list">
           <div className="cr-result" data-compact={!filtrata && vista === "Episodi"}>
             <h2 id="cr-list" ref={resultTitle} tabIndex={-1} aria-live="polite" aria-atomic="true">
               {risultati.length}{" "}
@@ -649,7 +649,9 @@ export function Cronaca() {
                 onClick={() => {
                   setCollegata("");
                   setLimite(target * vociPerPagina);
-                  vaiAiRisultati();
+                  const lista = resultTitle.current?.closest("section");
+                  lista?.focus({ preventScroll: true });
+                  lista?.scrollIntoView?.({ block: "start", behavior: "instant" });
                 }}>{prev ? "‹" : next ? "›" : pos}</button>;
             })}
           </nav>}

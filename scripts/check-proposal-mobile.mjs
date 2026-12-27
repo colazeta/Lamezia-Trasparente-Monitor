@@ -1762,7 +1762,9 @@ try {
   `));
   await tap('.cr-pager [aria-label="Pagina successiva"]');
   await until("Next six episodes", () => has('.cr-pager [aria-label="Pagina 2"][aria-current="page"]'));
+  await until("Previous page button enabled", () => has('.cr-pager button:first-child:enabled'));
   await tap('.cr-pager [aria-label="Pagina precedente"]');
+  console.log("Cronache after back", await run(`return [document.querySelector('.cr-pager [aria-current]')?.textContent, document.activeElement?.className, document.querySelector('.cr-pager')?.getBoundingClientRect().top]`));
   await until("First six episodes", () => has('.cr-pager [aria-label="Pagina 1"][aria-current="page"]'));
   await tap(".cr-tool:last-child");
   await until("Chronicle tools visible", () => has('.cr-filters[data-tools="true"]'));
