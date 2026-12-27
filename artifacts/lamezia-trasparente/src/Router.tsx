@@ -35,7 +35,6 @@ const AmministratoreDetail = lazyNamed(() => import("./pages/AmministratoreDetai
 const Pnrr = lazyNamed(() => import("./pages/Pnrr"), "Pnrr");
 const PareriVigilanza = lazyNamed(() => import("./pages/PareriVigilanza"), "PareriVigilanza");
 const PareriVigilanzaDetail = lazyNamed(() => import("./pages/PareriVigilanzaDetail"), "PareriVigilanzaDetail");
-const Fuel = lazyNamed(() => import("./pages/Fuel"), "Fuel");
 const Opendata = lazyNamed(() => import("./pages/Opendata"), "Opendata");
 const OpendataDetail = lazyNamed(() => import("./pages/OpendataDetail"), "OpendataDetail");
 const Feeds = lazyNamed(() => import("./pages/Feeds"), "Feeds");
@@ -374,12 +373,6 @@ export function Router() {
                 component={Opendata}
                 title="Open data"
                 description="Catalogo civico dei dataset disponibili, con risorse, aggiornamenti e limiti da leggere insieme alle fonti."
-              />
-              <PublicRouteWithMeta
-                path="/opendata/carburanti"
-                component={Fuel}
-                title="Carburanti · Open Data"
-                description="Prezzi di benzina, gasolio e GPL per distributore a Lamezia Terme. Serie storiche, mappe e dati MIMIT."
               />
               <Route path="/opendata/:id" component={OpendataDetail} />
               <PublicRouteWithMeta
