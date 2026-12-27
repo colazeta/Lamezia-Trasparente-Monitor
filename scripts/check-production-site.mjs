@@ -10,6 +10,12 @@ assert.ok(urls.length);
 for (const [, url] of urls) assert.equal(new URL(url).origin, origin);
 assert.deepEqual(read(publicDir + "robots.txt").match(/^Sitemap:.*$/gmi), ["Sitemap: " + origin + "/sitemap.xml"]);
 
+const workflow = read(".github/workflows/cloudflare-pages-deploy.yml");
+assert.match(workflow, /node scripts\/check-production-site\.mjs --env >> "\$GITHUB_ENV"/);
+assert.doesNotMatch(workflow, /(?:vars|inputs)\.(?:public_site_url|public_url|cloudflare_project_name|project_name)\b/i);
+assert.match(workflow, /--project-name "\$CLOUDFLARE_PROJECT_NAME"/);
+assert.match(workflow, /--url "\$PUBLIC_SITE_URL"/);
+
 const result = spawnSync("git", ["grep", "-ilF", "-e", "lameziatrasparente" + ".it",
   "--", "*.ts", "*.tsx", "*.js", "*.jsx", "*.mts", "*.mjs", "*.cjs", "*.py", "*.sh",
   "*.json", "*.jsonl", "*.html", "*.xml", "*.txt", "*.csv", "*.toml", "*.yml", "*.yaml",

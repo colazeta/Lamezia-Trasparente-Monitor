@@ -46,8 +46,7 @@ desired:
 
 - Secret: `CLOUDFLARE_API_TOKEN`
 - Secret or variable: `CLOUDFLARE_ACCOUNT_ID`
-- Optional variable: `CLOUDFLARE_PROJECT_NAME` (defaults to `lamezia-trasparente`)
-- Optional variable: `PUBLIC_SITE_URL` (defaults to `https://lamezia-trasparente.pages.dev`)
+- Production origin: [production.json](../../artifacts/lamezia-trasparente/src/config/production.json). Both manual runs and pushes validate this value against the project in `wrangler.toml`. Repository variables and dispatch inputs cannot override either value.
 - Optional variable: `VITE_API_BASE_URL` (public API origin; if omitted, the static edge fallback remains intentionally active)
 
 Create both values in GitHub at `Settings -> Secrets and variables -> Actions`.
@@ -63,7 +62,7 @@ credentials and otherwise fails immediately with an explicit error.
 The other workflows have different jobs:
 
 - `CI` verifies install, typecheck, build and tests.
-- `deploy smoke` builds locally and smoke-checks the currently configured public URL.
+- `deploy smoke` checks the static fallback locally. Cloudflare Pages deploy verifies the public site.
 - `GitHub Pages static fallback` verifies the static fallback artifact.
 
 Those workflows can be green without proving which commit is public. The deploy
