@@ -30,7 +30,7 @@ if (year) series.push({
   points: years.slice(-8).map(y => ({ date: String(y.year), value: y.residents })),
 });
 if (month) series.push({
-  id: "lamezia-air-traffic-monthly", name: "Passeggeri", unit: "", source: "Assaeroporti",
+  id: "lamezia-air-traffic-monthly", name: "Passeggeri", unit: "", source: LAMEZIA_AIR_TRAFFIC_DATA.metadata.source,
   period: short(month.month + "-01", true), topic: "Aeroporto", bars: true,
   comparison: month.passengers.total_yoy_pct == null ? "Aeroporto di Lamezia" :
     signed(month.passengers.total_yoy_pct * 100) + "% rispetto a " + short((month.year - 1) + month.month.slice(4) + "-01", true),
