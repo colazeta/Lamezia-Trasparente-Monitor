@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   pull_request:
     branches:
       - main
@@ -10,6 +11,11 @@ on:
 
 permissions:
   contents: read
+
+# Supersede obsolete PR revisions only. Keep every integrated revision.
+concurrency:
+  group: lumera-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:
@@ -41,8 +47,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Validate the isolated council archive with synthetic material
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python -m pip install --disable-pip-version-check --requirement scripts/archivio_sedute/requirements.txt
+          python scripts/archivio_sedute/guard.py --git
+          python -m unittest discover -s tests -p 'test_archivio_*.py'
+          node --test tests/check-session-edition.test.mjs tests/package-session-console.test.mjs
+          bundle=$(mktemp -d)
+          node scripts/package-session-console.mjs "$bundle" "$(git rev-parse HEAD)"
+          (cd "$bundle" && sha256sum --strict -c SHA256SUMS && python -B -m scripts.archivio_sedute --help >/dev/null)
+
       - name: Install semantic validators
         run: python -m pip install --disable-pip-version-check --requirement scripts/semantic/requirements.txt
+
+      - name: Check the news register and sampling rules offline
+        run: python -m unittest discover -s scripts/cronaca
 
       - name: Validate RDF, JSON-LD, SKOS and SHACL contract
         run: python scripts/semantic/validate.py
@@ -55,6 +75,30 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      - name: Verify the civic dossier journey on a mobile browser
+        timeout-minutes: 3
+        run: |
+          command -v chromedriver
+          pnpm --filter @workspace/lamezia-trasparente exec vite preview --configLoader runner --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          OGGI_PREVIEW=1 node scripts/check-proposal-mobile.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('oggi-*.png') != ''
+        with:
+          name: oggi-preview
+          path: oggi-*.png
+          retention-days: 3
+
+      - name: Measure public navigation on mobile Chrome
+        timeout-minutes: 2
+        run: |
+          pnpm --filter @workspace/lamezia-trasparente exec vite preview --configLoader runner --host 127.0.0.1 --port 4174 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          node scripts/check-navigation-performance.mjs
 
       - name: Test stable workspace suites
         run: pnpm -r --if-present run test

@@ -113,6 +113,26 @@ const REGION_CALABRIA_STAFFING: ProposalCompetentAuthority = {
     "https://www.asp.cz.it/files/FORMAZIONE_ROCCIA/000-documenti/piao-2026-2028-asp-cz.pdf",
 };
 
+const AZIENDA_ZERO_UROLOGIA: ProposalCompetentAuthority = {
+  id: "azienda-zero-calabria",
+  label: "Azienda Zero Calabria",
+  level: "health_authority",
+  sourceLabel:
+    "inPA — mobilità regionale e interregionale per 19 Dirigenti Medici di Urologia, Azienda Zero",
+  sourceUrl:
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8743d45835464cac955f196ef29b19e9",
+};
+
+const COMUNE_LAMEZIA_MOBILITY_VIGILANZA: ProposalCompetentAuthority = {
+  id: "comune-lamezia-terme",
+  label: "Comune di Lamezia Terme",
+  level: "municipal",
+  sourceLabel:
+    "Comune di Lamezia Terme — mobilità volontaria esterna per quattro Istruttori Agenti di Vigilanza",
+  sourceUrl:
+    "https://www.comune.lamezia-terme.cz.it/it/news/mobilita-volontaria-esterna-istruttore-di-vigilanza",
+};
+
 const REGION_CALABRIA_TRANSPORT: ProposalCompetentAuthority = {
   id: "regione-calabria",
   label: "Regione Calabria",
@@ -228,6 +248,58 @@ const REGION_CALABRIA_LA_MIA_ESTATE: ProposalCompetentAuthority = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "mercato-pino-cosentino-anticipo-goia-fenapi-2026": {
+  "status": "verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Governo del Territorio",
+    "level": "municipal",
+    "sourceLabel": "Ordinanza n. 308/2026, art. 107 TUEL e decreto di incarico richiamati",
+    "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf"
+  },
+  "involvedAuthorities": [
+    {
+      "id": "polizia-locale-lamezia-terme",
+      "label": "Polizia Locale di Lamezia Terme",
+      "level": "municipal",
+      "sourceLabel": "Ordinanza n. 308/2026 — parere favorevole",
+      "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf"
+    }
+  ],
+  "note": "L’atto documenta la competenza dirigenziale per la specifica variazione di calendario e il parere della Polizia Locale; non prova svolgimento del mercato."
+},
+  "audizione-unicef-diritti-infanzia-vitale-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Commissioni consiliari",
+    "level": "municipal",
+    "sourceLabel": "Regolamento del Consiglio comunale, art. 8, p. 10",
+    "sourceUrl": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/segreteria-generale/regolamento-consiglio-comun-31-01-2025.pdf#page=10"
+  },
+  "involvedAuthorities": [],
+  "note": "La facoltà di audire rappresentanti di associazioni è verificata; non sono verificati riparto tematico specifico, obbligo di convocazione o deposito."
+},
+  "emodinamica-permanente-stasi-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "regione-calabria",
+      "label": "Regione Calabria — Giunta regionale",
+      "level": "regional",
+      "sourceLabel": "Regione Calabria — registro seduta 21 luglio 2026, DGR 400 e 440",
+      "sourceUrl": "https://www.regione.calabria.it/wp-content/uploads/2026/08/REGSED_21_07_2026.pdf"
+    },
+    "involvedAuthorities": [
+      {
+        "id": "azienda-zero-calabria",
+        "label": "Azienda Zero Calabria",
+        "level": "health_authority",
+        "sourceLabel": "Regione Calabria — nota del 13 agosto 2026",
+        "sourceUrl": "https://www.regione.calabria.it/giunta-ha-gia-approvato-emodinamica-itinerante-cardiologi-calabresi-aggiorneranno-rete-sca/"
+      }
+    ],
+    "note": "Il registro ufficiale documenta gli atti della Giunta sulla programmazione e il comunicato regionale attesta il mandato al Dipartimento Salute e ad Azienda Zero per aggiornare la rete. Non sono acquisiti i testi integrali degli atti né la verifica delle condizioni giuridiche per la revoca, del dimensionamento o delle competenze operative sui singoli organici."
+  },
   "emodinamica-h24-vescio-2026": {
     status: "partially_verified",
     primaryAuthority: REGION_CALABRIA_EMODINAMICA,
@@ -256,6 +328,19 @@ export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
     note:
       "Il presidio Giovanni Paolo II appartiene all'ASP di Catanzaro e il fabbisogno di personale è pianificato dall'Azienda. Il PIAO ASP precisa però che il Piano dei fabbisogni è soggetto ai vincoli di spesa regionali e all'approvazione della struttura commissariale: il Comune, pur destinatario politico dell'interrogazione, non viene quindi trattato come autorità competente per gli organici ospedalieri.",
   },
+  "urologia-ripristino-operativita-pd-2026": {
+    status: "partially_verified",
+    primaryAuthority: AZIENDA_ZERO_UROLOGIA,
+    involvedAuthorities: [ASP_CATANZARO_STAFFING, REGION_CALABRIA_STAFFING],
+    note:
+      "L'avviso ufficiale inPA documenta che Azienda Zero gestisce una procedura di mobilità per 19 Dirigenti Medici di Urologia destinati alle aziende del SSR, coerentemente con la gestione accentrata delle procedure selettive. L'ASP di Catanzaro resta coinvolta nella dotazione e nell'organizzazione del presidio e la Regione/struttura commissariale nei vincoli e indirizzi di personale. L'assessment resta parziale perché le fonti acquisite non verificano la ripartizione specifica dei posti all'ASP di Catanzaro né attribuiscono a un solo ente tutte le decisioni necessarie per riaprire posti letto, ricoveri e chirurgia.",
+  },
+  "polizia-locale-mobilita-quattro-agenti-dicapp-2026": {
+    status: "partially_verified",
+    primaryAuthority: COMUNE_LAMEZIA_MOBILITY_VIGILANZA,
+    note:
+      "La fonte ufficiale comunale conferma che il Comune ha avviato e cura la procedura di mobilità ex art. 30 d.lgs. 165/2001 per quattro posti di Istruttore Agente di Vigilanza e individua il Settore Economico-Finanziario quale struttura curatrice. Questo sostiene la competenza comunale sulla conclusione del procedimento specifico. L'assessment resta parziale perché la proposta sindacale comprende anche ipotesi alternative di reclutamento, scorrimenti e utilizzo di risorse che non vengono attribuite automaticamente al medesimo percorso amministrativo senza ulteriore base verificata.",
+  },
   "scuole-posticipo-apertura-petizione-2026": {
     status: "verified",
     primaryAuthority: REGION_CALABRIA_SCHOOL_CALENDAR,
@@ -274,7 +359,7 @@ export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
     primaryAuthority: REGION_CALABRIA_TRANSPORT,
     involvedAuthorities: [SACAL],
     note:
-      "Il Piano Regionale dei Trasporti programma per Lamezia un hub di interscambio ferro-bus-aeroporto, mentre SACAL è il gestore aeroportuale responsabile della gestione e dello sviluppo infrastrutturale dello scalo. La proposta comprende anche Alta Velocità e collegamenti territoriali, per i quali servono ulteriori soggetti infrastrutturali: non viene quindi attribuita una competenza esclusiva né estesa oltre quanto documentato.",
+      "Il Piano Regionale dei Trasporti programma per Lamezia un hub di interscambio ferro-bus-aeroporto, mentre SACAL è il gestore aeroportuale responsabile della gestione e dello sviluppo infrastrutturale dello scalo. La proposta comprende anche Alta Velocità e collegamenti territoriali, per i quali servono ulteriori soggetti infrastrutturali: non viene quindi attribuita una competenza esclusiva né estesa oltre quanto documentato. La nuova richiesta del 10 novembre 2026 su eventuali accordi con compagnie aeree o calmierazione delle tariffe non è coperta da questo assessment infrastrutturale e di programmazione intermodale: per tale misura la competenza resta da accertare separatamente, senza inferirla dal destinatario.",
   },
   "piazza-italia-sicurezza-prevenzione-2026": {
     status: "partially_verified",

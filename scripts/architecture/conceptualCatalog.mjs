@@ -2,6 +2,10 @@ import { readFile, access, readdir } from "node:fs/promises";
 import path from "node:path";
 import ts from "typescript";
 import { checkConceptualProjections } from "./renderConceptualCatalog.mjs";
+import {
+  checkSemanticProjections,
+  validateSemanticModel,
+} from "../semantic/generate-model.mjs";
 
 export function routerPaths(source) {
   const file = ts.createSourceFile(
@@ -54,6 +58,22 @@ export function routerPaths(source) {
   return [...paths];
 }
 
+/** A module keeps its own definitions; the registry must own every class in it. */
+export function validateModule(module, source) {
+  const declared = [...source.matchAll(/^(lt:\w+) a owl:Class/gm)].map(
+    (m) => m[1],
+  );
+  const owned = Object.keys(module.classes);
+  return [
+    ...declared
+      .filter((term) => !owned.includes(term))
+      .map((term) => `unowned module class: ${term}`),
+    ...owned
+      .filter((term) => !declared.includes(term))
+      .map((term) => `undeclared module class: ${term}`),
+  ];
+}
+
 export function validateConceptualCatalog(
   model,
   tableNames,
@@ -72,6 +92,7 @@ export function validateConceptualCatalog(
   unique(model.overlaps, "overlap decision");
   const kinds = new Set([
     "entity",
+    "event",
     "source",
     "relation",
     "projection",
@@ -152,6 +173,8 @@ export function validateConceptualCatalog(
       !relation.label
     )
       problems.push("invalid relationship meaning");
+    if (relation.status !== "target" && !relation.evidence)
+      problems.push(`missing relation evidence: ${relation.rdfProperty}`);
   }
   for (const overlap of model.overlaps)
     if (overlap.tables.some((t) => !tables[t]))
@@ -192,7 +215,20 @@ export async function checkConceptualCatalog(root, registry, tableNames) {
     routes,
     classes,
   );
-  for (const file of new Set(model.siteSections.flatMap((s) => s.evidence))) {
+  problems.push(...validateSemanticModel(model));
+  const evidence = [
+    ...model.siteSections.flatMap((s) => s.evidence),
+    ...model.relationships.flatMap((r) => r.evidence ?? []),
+    ...(model.modules ?? []).map((m) => m.documentation),
+  ];
+  for (const module of model.modules ?? [])
+    problems.push(
+      ...validateModule(
+        module,
+        await readFile(path.join(root, module.file), "utf8"),
+      ),
+    );
+  for (const file of new Set(evidence)) {
     if (file.startsWith("/") || file.split("/").includes("..")) {
       problems.push(`unsafe evidence path: ${file}`);
       continue;
@@ -206,4 +242,5 @@ export async function checkConceptualCatalog(root, registry, tableNames) {
   if (problems.length)
     throw new Error(`Conceptual catalog: ${problems.join("; ")}`);
   await checkConceptualProjections(root, model);
+  await checkSemanticProjections(root, model);
 }

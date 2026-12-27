@@ -1,0 +1,264 @@
+{
+  "zones": {
+    "B5": [],
+    "B6": [
+      {
+        "id": 28,
+        "name": "Via Salvatore Miceli",
+        "n": 2
+      }
+    ],
+    "C4": [],
+    "C5": [],
+    "C6": [],
+    "C7": [],
+    "D18": [],
+    "D19": [
+      {
+        "id": 15,
+        "name": "Via Madre Teresa di Calcutta",
+        "n": 1
+      }
+    ],
+    "D20": [
+      {
+        "id": 23,
+        "name": "Via Senatore Arturo Perugini",
+        "n": 2
+      }
+    ],
+    "D21": [
+      {
+        "id": 17,
+        "name": "Via Guglielmo Marconi",
+        "n": 2
+      }
+    ],
+    "D22": [
+      {
+        "id": 21,
+        "name": "Via delle Terme",
+        "n": 2
+      }
+    ],
+    "D23": [],
+    "E12": [],
+    "E13": [],
+    "E18": [],
+    "E19": [],
+    "E21": [],
+    "E22": [],
+    "E23": [],
+    "E24": [],
+    "E25": [
+      {
+        "id": 27,
+        "name": "Viale Fortunato D'Amico",
+        "n": 2
+      }
+    ],
+    "E26": [],
+    "E27": [],
+    "E28": [
+      {
+        "id": 18,
+        "name": "Via del Progresso",
+        "n": 2
+      },
+      {
+        "id": 20,
+        "name": "Via Felice Scalzo",
+        "n": 2
+      }
+    ],
+    "E29": [
+      {
+        "id": 9,
+        "name": "Via dei Bizantini",
+        "n": 2
+      },
+      {
+        "id": 15,
+        "name": "Via Madre Teresa di Calcutta",
+        "n": 1
+      }
+    ],
+    "E7": [
+      {
+        "id": 8,
+        "name": "SP 78",
+        "n": 1
+      }
+    ],
+    "E8": [
+      {
+        "id": 5,
+        "name": "SP 77",
+        "n": 2
+      }
+    ],
+    "E9": [
+      {
+        "id": 16,
+        "name": "SP 159/1",
+        "n": 1
+      }
+    ],
+    "R2": [
+      {
+        "id": 1,
+        "name": "SP 73 Sambiase–Martirano",
+        "n": 2
+      },
+      {
+        "id": 2,
+        "name": "Contrada Muretto",
+        "n": 2
+      },
+      {
+        "id": 3,
+        "name": "SS 280 dei Due Mari",
+        "n": 2
+      },
+      {
+        "id": 4,
+        "name": "SP 76",
+        "n": 2
+      },
+      {
+        "id": 6,
+        "name": "SP 79",
+        "n": 2
+      },
+      {
+        "id": 7,
+        "name": "SP 109",
+        "n": 2
+      },
+      {
+        "id": 8,
+        "name": "SP 78",
+        "n": 1
+      },
+      {
+        "id": 10,
+        "name": "Via Monsignor Azio Davoli",
+        "n": 2
+      },
+      {
+        "id": 11,
+        "name": "Via Savutano",
+        "n": 2
+      },
+      {
+        "id": 12,
+        "name": "SS 18 Tirrena Inferiore",
+        "n": 2
+      },
+      {
+        "id": 13,
+        "name": "SS 18",
+        "n": 2
+      },
+      {
+        "id": 14,
+        "name": "SP 163",
+        "n": 2
+      },
+      {
+        "id": 16,
+        "name": "SP 159/1",
+        "n": 1
+      },
+      {
+        "id": 19,
+        "name": "Via Antonio Cappelli",
+        "n": 2
+      },
+      {
+        "id": 22,
+        "name": "Via Alida Nucifero",
+        "n": 2
+      },
+      {
+        "id": 24,
+        "name": "Via Pietro Mennea",
+        "n": 2
+      },
+      {
+        "id": 25,
+        "name": "Via Pigna",
+        "n": 2
+      },
+      {
+        "id": 26,
+        "name": "Viale San Bruno",
+        "n": 2
+      },
+      {
+        "id": 29,
+        "name": "SP 169/1",
+        "n": 2
+      },
+      {
+        "id": 30,
+        "name": "SP 110",
+        "n": 2
+      }
+    ]
+  },
+  "geography": "20261",
+  "source": "/notte/Punti_di_verifica.csv",
+  "hash": {
+    "points": "97284c26ffe3d78401f9ebfbd20157a963ca731bd8f4470f7de61995cc9ba772",
+    "geometry": "0a12d8dc51adafc14bee27a80ec5ad456d104ef55f44a4006cc3894052901dd8"
+  },
+  "audit": {
+    "points": 60,
+    "priorities": 30,
+    "coveredZones": 12,
+    "sharedPriorities": [
+      8,
+      15,
+      16
+    ],
+    "within10m": [
+      {
+        "id": 7,
+        "point": 1,
+        "zone": "R2"
+      },
+      {
+        "id": 10,
+        "point": 1,
+        "zone": "R2"
+      },
+      {
+        "id": 10,
+        "point": 2,
+        "zone": "R2"
+      },
+      {
+        "id": 20,
+        "point": 1,
+        "zone": "E28"
+      },
+      {
+        "id": 20,
+        "point": 2,
+        "zone": "E28"
+      },
+      {
+        "id": 21,
+        "point": 2,
+        "zone": "D22"
+      },
+      {
+        "id": 28,
+        "point": 2,
+        "zone": "B6"
+      }
+    ]
+  },
+  "note": "Punti proposti per sopralluoghi nell’Atlante notturno. Non rappresentano misure di illuminamento."
+}

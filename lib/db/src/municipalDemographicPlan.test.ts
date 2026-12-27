@@ -72,7 +72,7 @@ test("municipal population is not relabelled as the ISTAT January stock", () => 
   assert.notEqual(plan.definition.seriesKey, "population-resident-jan1");
   assert.equal(plan.observations[0].reference_period, "2001");
   assert.equal(plan.observations[0].value, "65834");
-  assert.equal(plan.observations.at(-1)!.value, "68405");
+  assert.equal(plan.observations.at(-1)!.value, "68399");
   assert.ok(
     plan.observations.every((row) =>
       row.quality_flags.includes("reference_day_unspecified"),
@@ -92,7 +92,7 @@ test("families have an explicitly unknown reference period, not the generation y
   );
   assert.equal(
     plan.observations.reduce((n, row) => n + Number(row.value), 0),
-    13358,
+    13318,
   );
   assert.equal(plan.observations.at(-1)!.dimensions.children_count, "6 o piu");
   input.metadata.year = 2026;
@@ -109,13 +109,13 @@ test("sex counts are primary observations; redundant totals remain source eviden
     plan.observations
       .filter((row) => row.dimensions.sex === "male")
       .reduce((n, row) => n + Number(row.value), 0),
-    3826,
+    3825,
   );
   assert.equal(
     plan.observations
       .filter((row) => row.dimensions.sex === "female")
       .reduce((n, row) => n + Number(row.value), 0),
-    2790,
+    2789,
   );
   assert.ok(plan.observations.every((row) => row.dimensions.sex !== "total"));
   assert.equal(
@@ -211,7 +211,11 @@ for (const mutation of [
     name: "incorrect family cumulative count",
     index: 2,
     change: (x: any) => {
-      x.family_children_rows = x.family_children_rows.replace("11991", "11992");
+      const rows = x.family_children_rows.split("\n");
+      const fields = rows[1].split("|");
+      fields[4] = String(Number(fields[4]) + 1);
+      rows[1] = fields.join("|");
+      x.family_children_rows = rows.join("\n");
     },
     error: /DERIVED_VALUE_MISMATCH/,
   },

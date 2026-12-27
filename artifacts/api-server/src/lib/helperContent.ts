@@ -85,8 +85,8 @@ const storyChapters: StoryChapter[] = [
   {
     id: "nascita",
     order: 1,
-    title: "Come nasce rendiamoLameziaTrasparente",
-    body: `rendiamoLameziaTrasparente è un osservatorio civico indipendente nato dalla volontà di cittadini di Lamezia Terme di rendere accessibili, comprensibili e monitorabili le informazioni pubbliche del proprio Comune.
+    title: "Come nasce Lumera",
+    body: `Lumera è un osservatorio civico indipendente nato dalla volontà di cittadini di Lamezia Terme di rendere accessibili, comprensibili e monitorabili le informazioni pubbliche del proprio Comune.
 
 Il progetto non è un sito istituzionale del Comune: è uno strumento **della comunità, per la comunità**. Raccoglie, organizza e presenta in modo chiaro i dati già pubblici ma spesso difficili da trovare o leggere: atti dell'Albo Pretorio, contratti pubblici, progetti PNRR, indicatori di performance, bandi, organi istituzionali e molto altro.
 
@@ -98,7 +98,7 @@ L'obiettivo è semplice: abbassare la barriera tra i dati pubblici e il cittadin
     title: "Trasparenza come diritto, non come favore",
     body: `La trasparenza amministrativa è un diritto sancito dalla legge (D.Lgs. 33/2013 e successive modifiche). Eppure, avere accesso formale ai dati non significa poterli usare davvero.
 
-rendiamoLameziaTrasparente parte da questa constatazione: non basta pubblicare, bisogna **rendere comprensibile**. Per questo il sito:
+Lumera parte da questa constatazione: non basta pubblicare, bisogna **rendere comprensibile**. Per questo il sito:
 
 - aggrega automaticamente dati da fonti ufficiali (ANAC, Albo Pretorio, censimento PNRR, ISTAT)
 - li organizza in temi di interesse civico
@@ -134,7 +134,7 @@ Non è una valutazione giuridica, ma uno strumento di consapevolezza civica: sap
     id: "opendata-api",
     order: 5,
     title: "Dati aperti e API pubblica: per chi vuole andare più in fondo",
-    body: `rendiamoLameziaTrasparente non è solo un sito di consultazione: è anche un **nodo di dati aperti**.
+    body: `Lumera non è solo un sito di consultazione: è anche un **nodo di dati aperti**.
 
 Tutti i dati esposti sono disponibili:
 
@@ -148,7 +148,7 @@ Chiunque può scaricare i dataset, integrarli nei propri strumenti o costruire n
     id: "futuro",
     order: 6,
     title: "Un progetto in continua crescita",
-    body: `rendiamoLameziaTrasparente è in costante evoluzione. Nuove sezioni vengono aggiunte man mano che nuove fonti di dati pubblici diventano disponibili o che la comunità esprime nuovi bisogni di monitoraggio.
+    body: `Lumera è in costante evoluzione. Nuove sezioni vengono aggiunte man mano che nuove fonti di dati pubblici diventano disponibili o che la comunità esprime nuovi bisogni di monitoraggio.
 
 Se sei un cittadino, un giornalista, un ricercatore o uno sviluppatore e vuoi contribuire, puoi:
 
@@ -175,7 +175,7 @@ const sections: HelperSection[] = [
     tourSteps: [
       {
         target: "[data-tour='home-hero']",
-        text: "Benvenuto/a su rendiamoLameziaTrasparente. Qui trovi una panoramica aggiornata dell'attività del Comune di Lamezia Terme.",
+        text: "Benvenuto/a su Lumera. Qui trovi una panoramica aggiornata dell'attività del Comune di Lamezia Terme.",
         order: 1,
       },
       {

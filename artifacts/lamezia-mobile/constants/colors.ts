@@ -1,5 +1,5 @@
 /**
- * Semantic design tokens for the Lamezia Trasparente mobile app.
+ * Semantic design tokens for the a Lumera mobile app.
  *
  * Mirrors the sibling web artifact (artifacts/lamezia-trasparente/src/index.css)
  * "Sentinella" activist brand identity: Civic Trust Blue base + Activist

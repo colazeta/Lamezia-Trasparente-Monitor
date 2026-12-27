@@ -288,9 +288,9 @@ function TimelineEventCard({
 }) {
   return (
     <Card className="mt-4 overflow-hidden p-0">
-      <div className="border-l-4 border-brand p-5 md:p-6">
+      <div className="p-5 md:p-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className={STATUS_BADGE[event.status]}>
+          <Badge variant="status" className={STATUS_BADGE[event.status]}>
             {TIMELINE_STATUS_LABELS[event.status]}
           </Badge>
           <Badge variant="secondary">
@@ -298,8 +298,7 @@ function TimelineEventCard({
           </Badge>
           {isSchemaPreview ? (
             <Badge
-              variant="outline"
-              className="border-border bg-muted text-muted-foreground"
+              variant="status"
             >
               Schema, non evento reale
             </Badge>

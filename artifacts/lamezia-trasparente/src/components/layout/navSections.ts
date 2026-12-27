@@ -2,31 +2,45 @@ import {
   Archive,
   BarChart3,
   Beaker,
+  Bike,
+  BookA,
   BookOpen,
   BookOpenCheck,
   Building2,
+  BusFront,
   CalendarClock,
-  CircleDotDashed,
+  CalendarDays,
+  GitBranch,
   ClipboardList,
+  CloudSnow,
   Code2,
   Database,
+  Feather,
+  FileDiff,
   FileSearch,
   FileText,
   Gauge,
   Gavel,
+  Heart,
+  HeartHandshake,
+  HardHat,
   Landmark,
+  Layers,
   MapPinned,
+  MoonStar,
   Megaphone,
   Network,
   Rss,
   Scale,
   Scale3D,
   ScrollText,
+  TreePine,
   ShieldAlert,
   ShieldCheck,
   ShieldOff,
   Telescope,
   Users,
+  Utensils,
 } from "lucide-react";
 import {
   getPublicV0RouteContract,
@@ -118,11 +132,20 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/albo/",
         label: "Albo Pretorio",
         description:
-          "Archivio navigabile degli atti pubblicati dal Comune e dei relativi documenti.",
+          "Tutti gli atti pubblicati dal Comune, giorno per giorno.",
         icon: ShieldAlert,
         state: "available",
         visibility: "primary",
-        keywords: "albo pretorio pubblicazioni atti ufficiali",
+        keywords: "albo pretorio pubblicazioni atti ufficiali determine ordinanze",
+      },
+      {
+        href: "/avvisi",
+        label: "Avvisi",
+        description: "Domande, contributi e orari degli uffici comunali.",
+        icon: Megaphone,
+        state: "available",
+        visibility: "primary",
+        keywords: "avvisi comune scadenze domanda domande contributi voucher trasporto scolastico orari uffici sportello",
       },
       {
         href: "/atti-fondamentali",
@@ -134,6 +157,17 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         hasUsefulPage: true,
         keywords: "statuto regolamenti atti fondamentali programmazione",
+      },
+      {
+        href: "/regolamenti",
+        label: "Regolamenti",
+        description:
+          "Le regole del Comune versione dopo versione, con gli atti che le hanno cambiate.",
+        icon: FileDiff,
+        state: "in_progress",
+        visibility: "primary",
+        hasUsefulPage: true,
+        keywords: "regolamento tari modifiche versioni confronto norme articoli",
       },
       {
         href: "/pareri",
@@ -153,6 +187,18 @@ const RAW_NAV_GROUPS: NavSection[] = [
     description:
       "Persone, organi, capacità amministrativa e risultati dell'organizzazione comunale.",
     items: [
+      {
+        href: "/promessometro",
+        label: "Promessometro",
+        description:
+          "Le proposte del programma elettorale e gli atti disponibili per verificarne l’attuazione.",
+        icon: BookOpenCheck,
+        state: "in_progress",
+        visibility: "primary",
+        hasUsefulPage: true,
+        keywords:
+          "promessometro programma del sindaco proposte elettorali coalizione mandato promesse impegni programmatici atti",
+      },
       {
         href: "/organi",
         label: "Organi istituzionali",
@@ -195,7 +241,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "performance indicatori kpi risultati amministrativi",
+        keywords: "performance confronto indicatori kpi risultati amministrativi",
       },
       {
         href: "/interventi-locali",
@@ -207,17 +253,6 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         keywords:
           "interventi evidence based politiche comunali valutazione impatto buone pratiche risultati",
-      },
-      {
-        href: "/promessometro",
-        label: "Promessometro",
-        description:
-          "Collega impegni programmatici, atti e stati documentali senza scoring politico.",
-        icon: BookOpenCheck,
-        state: "in_progress",
-        visibility: "primary",
-        hasUsefulPage: true,
-        keywords: "promessometro programma promesse impegni atti",
       },
       {
         href: "/elezioni-voti",
@@ -241,33 +276,47 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/contratti",
         label: "Contratti pubblici",
         description:
-          "Gare, affidamenti, CIG, importi e fornitori con fonti e limiti di copertura espliciti.",
+          "Segui le fasi dei contratti e cerca per CIG, categoria di spesa o fornitore.",
         icon: FileText,
         state: "available",
         visibility: "primary",
-        keywords: "contratti appalti gare affidamenti fornitori cig spesa",
+        keywords:
+          "contratti appalti gare affidamenti bandi e avvisi fornitori cig cpv categorie di spesa fasi pagamenti",
+      },
+      {
+        href: "/programmazione",
+        label: "Che cosa prevede il Comune",
+        description:
+          "Lavori e acquisti programmati, gare collegate e affidamenti fuori programma.",
+        icon: HardHat,
+        state: "available",
+        visibility: "primary",
+        keywords:
+          "programma triennale opere pubbliche acquisti previsti programmazione somma urgenza soglia",
       },
       {
         href: "/pnrr",
         label: "PNRR",
         description:
-          "Progetti, CUP, finanziamenti, luoghi e informazioni disponibili sullo stato degli interventi.",
+          "Confronta i finanziamenti e la spesa dei progetti, anche per codice CUP.",
         icon: Landmark,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "pnrr cup progetti finanziamenti cantieri",
+        keywords:
+          "pnrr cup progetti finanziamenti cantieri spesa pagamenti missioni fondi europei",
       },
       {
         href: "/incarichimetro",
         label: "Incarichi e consulenze",
         description:
-          "Incarichi, consulenze e ricorrenze come elementi documentali da approfondire.",
+          "Scopri quali fornitori e consulenti ricevono più incarichi dal Comune e per quali importi.",
         icon: ClipboardList,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "incarichi consulenze incarichimetro ricorrenza rotazione operatori",
+        keywords:
+          "incarichi consulenze incarichimetro ricorrenza rotazione operatori fornitori ricorrenti consulenti compensi",
       },
       {
         href: "/bandi",
@@ -299,6 +348,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
       "Mappe, criticità documentali e percorsi di monitoraggio collegati ai luoghi della città.",
     items: [
       {
+        href: "/temi",
+        label: "Atlante dei temi",
+        description: "Memoria amministrativa e confronto tra territori, per tema e periodo.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "primary",
+        keywords: "temi argomenti categorie menzioni quartieri frazioni strade interventi documenti equità territoriale attenzione amministrativa",
+      },
+      {
         href: "/atlante-territoriale",
         label: "Atlante territoriale",
         description:
@@ -310,6 +368,151 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "atlante territoriale mappa istat sezioni censuarie territorio",
       },
       {
+        href: "/atlante-elettorale",
+        label: "Atlante elettorale",
+        description:
+          "Comunali 2025 per sezione, dal primo turno al ballottaggio. Confini stimati.",
+        icon: BarChart3,
+        state: "available",
+        visibility: "primary",
+        keywords: "elezioni comunali voto voti 2025 affluenza sindaco liste ballottaggio sezioni elettorali mappa",
+      },
+      {
+        href: "/vivere-lamezia",
+        label: "Vivere Lamezia",
+        description: "Cosa fare in città, oggi e nei prossimi giorni.",
+        icon: CalendarClock,
+        state: "available",
+        visibility: "primary",
+        keywords: "eventi calendario agenda concerti escursioni musica spettacoli cinema teatro mostre weekend bambini libri sport tempo libero",
+      },
+      {
+        href: "/terzo-settore",
+        label: "Terzo settore",
+        description: "Associazioni, volontariato e 5 per mille a Lamezia.",
+        icon: HeartHandshake,
+        state: "available",
+        visibility: "primary",
+        keywords: "volontariato onlus associazioni 5x1000 cinque per mille",
+      },
+      {
+        href: "/natale",
+        label: "Natale lametino",
+        description: "Le feste, i cibi e i canti dall’Immacolata all’Epifania.",
+        icon: TreePine,
+        state: "available",
+        visibility: "primary",
+        keywords: "natale tradizioni vigilia immacolata santa lucia epifania capodanno grispelle grispelli crocette pignolata turdilli pastilli castagne strina zampogna focara presepe pacchiana ricette dolci novena",
+      },
+      {
+        href: "/stagioni",
+        label: "Che tempo fa di solito",
+        description: "Neve, freddo, pioggia o caldo, settimana per settimana.",
+        icon: CloudSnow,
+        state: "available",
+        visibility: "primary",
+        keywords: "neve nevicata nevica pioggia freddo caldo clima meteo stagioni temperatura temperature minima massima reventino inverno estate",
+      },
+      {
+        href: "/vocabolario",
+        label: "Vocabolario lametino",
+        description: "Parole in dialetto, varianti locali, poesie e filastrocche.",
+        icon: BookA,
+        state: "available",
+        visibility: "primary",
+        keywords: "dialetto dizionario glossario parole etimologia detti proverbi filastrocche poesie nicastro nicastrese sambiase sambiasino sant’eufemia sant'eufemia lametino",
+      },
+      {
+        href: "/leggende",
+        label: "Leggende del Lametino",
+        description: "Miti, racconti popolari e luoghi sulla mappa.",
+        icon: MoonStar,
+        state: "available",
+        visibility: "primary",
+        keywords: "miti leggende fate racconti Ligea Lamo Gerlando Ingrid Zangarona Caronte Nicastro Sant’Eufemia Sambiase",
+      },
+      {
+        href: "/sapori",
+        label: "Sapori del Lametino",
+        description: "Olio, vino e piatti di festa con le fonti.",
+        icon: Utensils,
+        state: "available",
+        visibility: "primary",
+        keywords: "cibo cucina olio vino clementine crocette pastilli castagne grispelle cuzzupa fragune ricette",
+      },
+      {
+        href: "/grammatica",
+        label: "Grammatica del lametino",
+        description: "Manuale, forme dialettali, esempi e corso con esercizi.",
+        icon: BookOpenCheck,
+        state: "available",
+        visibility: "primary",
+        keywords: "corso dialetto lingua verbi articoli fonetica pronuncia esercizi nicastro sambiase",
+      },
+      {
+        href: "/poesie",
+        label: "Le poesie del Lametino",
+        description: "Versi in dialetto, poeti e parole del territorio.",
+        icon: Feather,
+        state: "available",
+        visibility: "primary",
+        keywords: "antologia poesia dialettale vernacolo poeti dialetto nicastro sambiase borelli muraca la scala agatone",
+      },
+      {
+        href: "/tracce",
+        label: "Tracce del Lametino",
+        description: "Monumenti, nomi e parole lasciati da chi ha governato qui, anche sulla mappa.",
+        icon: Layers,
+        state: "available",
+        visibility: "primary",
+        keywords: "monumenti storia greci romani brettii bizantini arabi normanni svevi angioini aragonesi terina castello abbazia giudecca borbone",
+      },
+      {
+        href: "/calendario-civico",
+        label: "Calendario civico lametino",
+        description: "Accadde oggi e le date che hanno segnato la storia di Lamezia.",
+        icon: CalendarDays,
+        state: "available",
+        visibility: "primary",
+        keywords: "accadde oggi memoria storia ricorrenze fotografie nicastro sambiase sant’eufemia",
+      },
+      {
+        href: "/preferiti",
+        label: "Preferiti",
+        description: "Le parole, i proverbi, le poesie e le leggende che hai salvato.",
+        icon: Heart,
+        state: "available",
+        visibility: "primary",
+        keywords: "preferito salvati salvate salvare cuore segnalibri elenco personale",
+      },
+      {
+        href: "/atlante-mobilita",
+        label: "Atlante della mobilità",
+        description: "Le 18 linee urbane e i tempi di viaggio a piedi e in autobus.",
+        icon: BusFront,
+        state: "available",
+        visibility: "primary",
+        keywords: "bus isocrone orari arrivi partenze fermate stazione trasporto urbano multiservizi pedoni popolazione",
+      },
+      {
+        href: "/lamezia-ciclabile",
+        label: "Lamezia ciclabile",
+        description: "Piste, pendenze, servizi in 15 minuti in bici e incidenti.",
+        icon: Bike,
+        state: "available",
+        visibility: "primary",
+        keywords: "atlante mobilità bicicletta ciclabili bici incidenti sicurezza stradale isocrone stazioni",
+      },
+      {
+        href: "/atlante-notturno",
+        label: "Lamezia di notte",
+        description: "Luce notturna, traffico stimato e 30 dossier per i sopralluoghi.",
+        icon: MoonStar,
+        state: "available",
+        visibility: "primary",
+        keywords: "atlante notturno mappa illuminazione pubblica lampioni buio luce traffico strade viabilità satellite dossier",
+      },
+      {
         href: "/criticita-pubbliche",
         label: "Criticità pubbliche",
         description:
@@ -319,6 +522,24 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         hasUsefulPage: true,
         keywords: "criticita pubbliche segnalazioni verifiche fonti territorio",
+      },
+      {
+        href: "/presidi",
+        label: "Presìdi comunali",
+        description: "Obblighi, scelte e controlli da verificare negli atti del Comune.",
+        icon: ShieldCheck,
+        state: "available",
+        visibility: "primary",
+        keywords: "controlli obblighi facoltà prevenzione monitoraggio",
+      },
+      {
+        href: "/piao",
+        label: "PIAO e presìdi",
+        description: "Misure anticorruzione e antiriciclaggio, obiettivi e scadenze.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "secondary",
+        keywords: "piano integrato attività organizzazione PIAO rischi corruttivi antiriciclaggio UIF trasparenza RPCT",
       },
       {
         href: "/monitoraggio",
@@ -351,14 +572,14 @@ const RAW_NAV_GROUPS: NavSection[] = [
     items: [
       {
         href: "/legalita",
-        label: "Legalità e memoria",
+        label: "Guida alle verifiche",
         description:
-          "Percorsi documentati su legalità, prevenzione, memoria e fonti pubbliche.",
+          "Dalle domande sui controlli ai documenti del Comune.",
         icon: Scale,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "legalita memoria antimafia trasparenza storia",
+        keywords: "legalita legalità memoria antimafia trasparenza storia timeline controlli presìdi verifiche",
       },
       {
         href: "/beni-confiscati",
@@ -370,6 +591,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         hasUsefulPage: true,
         keywords: "beni confiscati anbsc riuso sociale antimafia",
+      },
+      {
+        href: "/cronaca",
+        label: "Cronaca di Lamezia",
+        description: "Notizie dal 2025 raccolte per episodio, con fonti e sviluppi.",
+        icon: FileText,
+        state: "available",
+        visibility: "primary",
+        keywords: "cronaca rassegna episodi articoli catalogo reati furti rapine notizie fonti",
       },
       {
         href: "/legalita/trame-festival",
@@ -404,12 +634,13 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/opendata",
         label: "Open data",
         description:
-          "Catalogo dei dataset e delle risorse aperte disponibili per consultazione e riuso.",
+          "Cerca per tema, consulta i dati e scarica le tabelle disponibili.",
         icon: Database,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "open data dati aperti dataset csv",
+        keywords:
+          "open data opendata dati aperti dataset csv download scaricare tabelle",
       },
       {
         href: "/fonti-dati",
@@ -425,10 +656,10 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/stato-monitoraggio",
         label: "Stato delle fonti",
         description:
-          "Copertura e freschezza delle fonti censite, lette come controllo operativo.",
+          "Verifica la copertura e la data di aggiornamento di ciascuna fonte.",
         icon: Gauge,
         state: "in_progress",
-        visibility: "primary",
+        visibility: "search_only",
         hasUsefulPage: true,
         keywords: "stato fonti monitoraggio copertura freschezza",
       },
@@ -560,17 +791,6 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "domande civiche orientamento",
       },
       {
-        href: "/temi",
-        label: "Temi",
-        description:
-          "Indice tematico trasversale usato come supporto alla navigazione e alla ricerca.",
-        icon: FileSearch,
-        state: "in_progress",
-        visibility: "search_only",
-        hasUsefulPage: true,
-        keywords: "temi argomenti categorie",
-      },
-      {
         href: "/archivio-proposte",
         label: "Archivio proposte",
         description:
@@ -601,23 +821,23 @@ const RAW_NAV_GROUPS: NavSection[] = [
     items: [
       {
         href: "/guida",
-        label: "Guida",
+        label: "Mappa del sito",
         description: "Guida pratica per orientarsi tra sezioni, fonti e strumenti.",
         icon: BookOpen,
         state: "available",
         visibility: "search_only",
-        keywords: "guida aiuto centro guida",
+        keywords: "mappa sito guida aiuto centro guida indice sezioni navigazione",
       },
       {
-        href: "/roadmap",
-        label: "Roadmap",
+        href: "/novita",
+        label: "Novità",
         description:
-          "Stato pubblico, limiti e priorità prudenti dei moduli civici.",
-        icon: CircleDotDashed,
-        state: "in_progress",
+          "Sezioni nuove e aggiunte al sito, con le proposte in arrivo.",
+        icon: GitBranch,
+        state: "available",
         visibility: "search_only",
-        hasUsefulPage: true,
-        keywords: "roadmap sviluppo moduli priorita",
+        keywords:
+          "novita aggiornamenti sviluppi roadmap changelog release versioni in arrivo",
       },
       {
         href: "/note-legali",
@@ -633,7 +853,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/chi-siamo",
         label: "Chi siamo",
         description:
-          "Obiettivi, natura civica e approccio documentale di Lamezia Trasparente.",
+          "Obiettivi, natura civica e approccio documentale di Lumera.",
         icon: Users,
         state: "available",
         visibility: "search_only",
@@ -688,6 +908,22 @@ export const COMMAND_PALETTE_GROUPS: NavSection[] = ALL_NAV_GROUPS.map(
     ),
   }),
 ).filter((group) => group.items.length > 0);
+
+// Keep historical names searchable while using the same public wording
+// in the mobile and desktop menus, search results and directory.
+const sectionLabels: Record<string, string> = {
+  "/promessometro": "Programma del sindaco",
+  "/amministratori": "Profili degli amministratori",
+  "/interventi-locali": "Interventi locali valutati",
+  "/macchina-comunale": "Personale e assunzioni",
+  "/performance": "Risultati del Comune",
+  "/stato-monitoraggio": "Stato delle fonti",
+  "/legalita/trame-festival": "Trame Festival",
+};
+
+export function publicSectionLabel(href: string, label: string) {
+  return sectionLabels[href] ?? label;
+}
 
 export function isSectionActive(href: string, location: string): boolean {
   const normalizedHref = normalizeSectionPath(href);

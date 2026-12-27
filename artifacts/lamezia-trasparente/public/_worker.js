@@ -12,6 +12,38 @@ const CONTRACTS_FEED_PATHS = new Set([
 ]);
 
 let contractsDatasetCache = null;
+let civicSnapshotCache = null;
+
+function canonicalJson(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(",")}}`;
+}
+
+async function handleCivicSnapshot(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return methodNotAllowed(request);
+  try {
+    if (!civicSnapshotCache) {
+      const asset = new URL(request.url);
+      asset.pathname = "/data/public/canonical/civic-snapshot.json";
+      asset.search = "";
+      const response = await env.ASSETS.fetch(new Request(asset, {method:"GET"}));
+      if (!response.ok) throw new Error("Missing canonical public snapshot");
+      const snapshot = await response.json();
+      if (snapshot.schema_version !== "canonical-civic-public.v1" || snapshot.reconciliation?.status !== "verified" || snapshot.reconciliation.unexplained_differences !== 0 || !Array.isArray(snapshot.albo?.items) || !Array.isArray(snapshot.alboArchive?.items) || !Array.isArray(snapshot.pnrr?.projects)) throw new Error("Invalid canonical public snapshot");
+      const body = {albo:snapshot.albo,alboArchive:snapshot.alboArchive,pnrr:snapshot.pnrr};
+      const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canonicalJson(body))))).map(v=>v.toString(16).padStart(2,"0")).join("");
+      if (digest !== snapshot.body_hash) throw new Error("Canonical snapshot digest mismatch");
+      civicSnapshotCache = snapshot;
+    }
+    const response = jsonResponse(request,civicSnapshotCache);
+    response.headers.set("ETag",`"${civicSnapshotCache.body_hash}"`);
+    response.headers.set("X-Civic-Projection-Origin","published-snapshot");
+    return response;
+  } catch {
+    return jsonResponse(request,{status:"canonical-projection-unavailable",scope:"registered_municipal_albo_and_pnrr_snapshots"},503);
+  }
+}
 
 function unavailableJson(request) {
   const body = JSON.stringify({
@@ -440,10 +472,95 @@ function escapeXml(value) {
     .replaceAll("'", "&apos;");
 }
 
+// One replaceable, signed edition. No originals, historical versions or query logs.
+const archiveHeaders = {
+  "Cache-Control": "no-store",
+  "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+};
+
+function exactFields(value, fields) {
+  return value && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).sort().join(" ") === fields;
+}
+
+function safeEdition(body) {
+  if (!exactFields(body, "expires items mode version") || body.version !== 1 ||
+      body.mode !== "production" || !Array.isArray(body.items) ||
+      typeof body.expires !== "string" ||
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00$/.test(body.expires)) return false;
+  const remaining = Date.parse(body.expires) - Date.now();
+  if (!(remaining > 0 && remaining <= 86400000)) return false;
+  const ids = new Set(body.items.map(i => i.id));
+  const kinds = new Set(["notice","agenda","minutes","transcript","audio","video",
+    "speech","present","absent","vote","motion","question","interpellation",
+    "resolution","attachment","pledge"]);
+  const string = (s, max) => typeof s === "string" && s.trim() && s.length <= max &&
+    !/[<>@\u0000-\u0008\u000b-\u000c\u000e-\u001f\u007f\u200b-\u200f\u202a-\u202e]|https?:\/\//i.test(s);
+  return ids.size === body.items.length && body.items.every(i =>
+    exactFields(i, "context date end id kind organ origin page person related session source start text topic") &&
+    typeof i.id === "string" && /^[a-f0-9]{32}$/.test(i.id) &&
+    typeof i.session === "string" && /^albo-[a-z0-9-]{1,135}$/.test(i.session) &&
+    typeof i.date === "string" && /^\d{4}-\d\d-\d\d$/.test(i.date) &&
+    new Date(i.date).toISOString().slice(0,10) === i.date && Date.parse(i.date) <= Date.now() &&
+    ["council","commission"].includes(i.organ) && kinds.has(i.kind) &&
+    ["official","technical","automatic","editorial"].includes(i.origin) &&
+    (!["present","absent","vote","minutes"].includes(i.kind) || i.origin === "official") &&
+    (i.person === null ? !["present","absent"].includes(i.kind) :
+      ["speech","present","absent","pledge","motion","question","interpellation"].includes(i.kind) &&
+      string(i.person,80)) &&
+    string(i.source,140) && string(i.context,500) && string(i.topic,120) && string(i.text,32000) &&
+    (i.page === null || (Number.isSafeInteger(i.page) && i.page > 0)) &&
+    ((i.start === null && i.end === null && !["audio","video"].includes(i.kind)) ||
+     (Number.isInteger(i.start) && Number.isInteger(i.end) && i.start >= 0 && i.end > i.start && i.end <= 86400)) &&
+    Array.isArray(i.related) && i.related.length <= 50 && new Set(i.related).size === i.related.length &&
+    i.related.every(id => ids.has(id) && id !== i.id)
+  );
+}
+
+async function archiveResponse(request, env) {
+  const headers = { ...archiveHeaders, "Content-Type": "application/json; charset=utf-8" };
+  const closed = () => new Response(null, {status:503, headers});
+  if (!["GET","HEAD"].includes(request.method)) {
+    return new Response(null, {status:405, headers:{...headers, Allow:"GET, HEAD"}});
+  }
+  try {
+    if (!env.SEDUTE_VERIFY_KEY || !env.SEDUTE || new URL(request.url).search) return closed();
+    const raw = await env.SEDUTE.get("current");
+    if (!raw || raw.length > 4194304) return closed();
+    const envelope = JSON.parse(raw);
+    if (!exactFields(envelope, "payload signature") || typeof envelope.payload !== "string") return closed();
+    const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey("raw", bytes(env.SEDUTE_VERIFY_KEY), "Ed25519", false, ["verify"]);
+    const signed = new TextEncoder().encode("LT-edition-v1\x00" + envelope.payload);
+    if (!await crypto.subtle.verify("Ed25519", key, bytes(envelope.signature), signed)) return closed();
+    const edition = JSON.parse(envelope.payload);
+    if (!safeEdition(edition)) return closed();
+    const {version, expires, items} = edition;
+    return new Response(request.method === "HEAD" ? null : JSON.stringify({version, expires, items}), {headers});
+  } catch {
+    return closed();
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const pathname = url.pathname;
+
+    if (pathname === "/api/archivio-sedute") return archiveResponse(request, env);
+    if (pathname === "/archivio-sedute" || pathname === "/archivio-sedute/") {
+      const index = new URL("/", url);
+      const shell = await env.ASSETS.fetch(new Request(index, {method: "GET"}));
+      const response = new Response(request.method === "HEAD" ? null : shell.body, shell);
+      for (const [name,value] of Object.entries(archiveHeaders)) response.headers.set(name, value);
+      return response;
+    }
+
+    if (pathname === "/api/public/v1/civic-snapshot") {
+      return handleCivicSnapshot(request, env);
+    }
 
     if (CONTRACTS_FEED_PATHS.has(pathname)) {
       if (request.method !== "GET" && request.method !== "HEAD") {
