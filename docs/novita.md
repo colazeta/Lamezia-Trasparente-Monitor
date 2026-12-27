@@ -54,3 +54,7 @@ La copia vuota nel repository permette di costruire il sito offline.
 - Fonte pubblica GitHub REST, sola lettura di contenuti, issue e PR. Nessun autore, commento o corpo della proposta nel sito. Con API indisponibile o oltre 25 secondi resta la cronologia redazionale. Il prossimo deploy riprova. Nessun aggiornamento diretto di main.
 
 Verifica con `node --test scripts/build-novita.test.mjs` e con i test della pagina.
+
+### Integrazione Git nativa di Cloudflare
+
+Se Wrangler è disattivato, Pages ricostruisce il sito dal repository. In produzione, prima di Vite, il comando con `--pages` usa CF_PAGES_COMMIT_SHA e le API pubbliche senza token. Per contenere le richieste anonime esamina fino a cinque diff recenti oltre alle iniziative censite e alle etichette. In anteprima, in locale e in Actions questo passaggio non modifica i dati. Restano validi il limite di tempo e la copia editoriale in caso di indisponibilità o limite di richieste.
