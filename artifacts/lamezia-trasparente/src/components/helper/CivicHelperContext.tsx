@@ -142,7 +142,10 @@ export function CivicHelperProvider({ children }: { children: ReactNode }) {
 
     setGuideLoading(true);
     const request = fetch("/api/helper/guide")
-      .then((r) => r.json())
+      .then((r) => {
+        if (r.ok === false) throw new Error("Introduzione non disponibile");
+        return r.json();
+      })
       .then((data) => setGuideContents(data as GuideContents))
       .catch(() => {})
       .finally(() => {

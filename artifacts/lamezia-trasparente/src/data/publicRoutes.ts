@@ -171,7 +171,7 @@ export type PublicIndexableRoute = {
 export const PUBLIC_INDEXABLE_ROUTES = [
   { path: "/", rationale: "Home page pubblica." },
   { path: "/domande", rationale: "Indice pubblico delle domande civiche." },
-  { path: "/temi", rationale: "Indice statico dei temi monitorati." },
+  { path: "/temi", rationale: "Atlante dei temi e dei luoghi citati nelle fonti pubbliche." },
   { path: "/contratti", rationale: "Indice pubblico dei contratti." },
   {
     path: "/incarichimetro",
@@ -183,17 +183,29 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Pagina pubblica degli atti fondamentali.",
   },
   {
+    path: "/regolamenti",
+    rationale: "Versioni dei regolamenti comunali e atti che li cambiano.",
+  },
+  {
     path: "/beni-confiscati",
     rationale: "Indice pubblico dei beni confiscati.",
   },
   { path: "/accesso-civico", rationale: "Guida pubblica sull'accesso civico." },
+  {
+    path: "/presidi",
+    rationale: "Controlli comunali, obblighi, scelte e relative evidenze.",
+  },
+  {
+    path: "/piao",
+    rationale: "Presìdi del PIAO comunale con indicatori, scadenze e fonti.",
+  },
   {
     path: "/monitoraggio",
     rationale: "Indice pubblico del monitoraggio civico.",
   },
   {
     path: "/promessometro",
-    rationale: "Modulo pubblico sulle promesse programmatiche monitorate.",
+    rationale: "Proposte del programma elettorale del sindaco e documenti che le riprendono.",
   },
   {
     path: "/proposte-civiche",
@@ -203,6 +215,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     path: "/interventi-locali",
     rationale:
       "Archivio pubblico di interventi locali accompagnati da valutazioni empiriche.",
+  },
+  {
+    path: "/cronaca",
+    rationale: "Rassegna cittadina dal 2025 con periodo, tipologie e fonti per episodio. Copertura parziale.",
   },
   {
     path: "/legalita/trame-festival",
@@ -229,6 +245,11 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     path: "/macchina-comunale",
     rationale:
       "Pagina pubblica su capacità amministrativa, organico e stato delle fonti.",
+  },
+  {
+    path: "/programmazione",
+    rationale:
+      "Programma triennale 2026-2028 e affidamenti del 2026 senza una voce nel programma. Previsioni e valori dei lotti, non spesa pagata.",
   },
   {
     path: "/pnrr",
@@ -259,13 +280,80 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale:
       "Mappa pubblica per sezioni censuarie ISTAT con metadati e limiti visibili.",
   },
+  {
+    path: "/atlante-elettorale",
+    rationale: "Comunali 2025, scrutinio ufficioso per sezione e mappa sperimentale con confini stimati.",
+  },
+  {
+    path: "/vivere-lamezia",
+    rationale: "Appuntamenti culturali e tempo libero, con luoghi, orari e fonti pubbliche. Copertura parziale.",
+  },
+  {
+    path: "/avvisi",
+    rationale: "Avvisi di servizio del Comune con date, moduli e fonti. Selezione parziale, visibile finché vale.",
+  },
+  {
+    path: "/terzo-settore",
+    rationale: "Enti del Terzo settore con sede a Lamezia dal registro nazionale e importi del 5 per mille. Esclusi gli enti non iscritti.",
+  },
+  {
+    path: "/natale",
+    rationale: "Tradizioni natalizie lametine con fonti giornalistiche locali. Raccolta parziale.",
+  },
+  {
+    path: "/stagioni",
+    rationale: "Medie climatiche settimanali da reanalisi e giorni di neve osservati all’aeroporto. Nessuna previsione né allerta.",
+  },
+  {
+    path: "/vocabolario",
+    rationale: "Vocabolario lametino con fonti, grafie, proposte etimologiche e testi. Raccolta parziale.",
+  },
+  {
+    path: "/leggende",
+    rationale: "Mappa parziale delle tradizioni narrative con fonti e riferimenti geografici indicativi.",
+  },
+  {
+    path: "/sapori",
+    rationale: "Selezione parziale di prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Nessuna promozione commerciale.",
+  },
+  {
+    path: "/grammatica",
+    rationale: "Corso introduttivo con esercizi, fonti e varianti locali. Copertura parziale.",
+  },
+  {
+    path: "/poesie",
+    rationale: "Antologia parziale della poesia dialettale lametina con estratti, note e fonti.",
+  },
+  {
+    path: "/tracce",
+    rationale: "Selezione parziale di luoghi, toponimi e parole legati alle dominazioni storiche, con fonti e origini da verificare.",
+  },
+  {
+    path: "/calendario-civico",
+    rationale: "Calendario perpetuo con episodi storici documentati, fotografie e fonti. Copertura parziale.",
+  },
+  {
+    path: "/atlante-mobilita",
+    rationale: "Schema delle linee urbane e isocrone sperimentali. Gli orari sono programmati e le posizioni delle fermate sono parziali.",
+  },
+  {
+    path: "/lamezia-ciclabile",
+    rationale: "Piste mappate e ipotesi distinte. Tempi stimati per sezione censuaria e copertura parziale degli incidenti ACI.",
+  },
+  {
+    path: "/atlante-notturno",
+    rationale: "Luce satellitare e stime di traffico su 30 tratti. Le priorità orientano i sopralluoghi e richiedono misure a terra.",
+  },
   { path: "/fonti-dati", rationale: "Pagina pubblica sulle fonti dati." },
   {
     path: "/stato-monitoraggio",
     rationale: "Dashboard pubblica sullo stato operativo delle fonti censite.",
   },
   { path: "/metodologia", rationale: "Pagina pubblica sulla metodologia." },
-  { path: "/roadmap", rationale: "Pagina pubblica della roadmap." },
+  {
+    path: "/novita",
+    rationale: "Novità principali del sito e proposte in arrivo, senza date promesse.",
+  },
   { path: "/note-legali", rationale: "Pagina pubblica delle note legali." },
   { path: "/chi-siamo", rationale: "Pagina pubblica sul progetto civico." },
   {
@@ -277,7 +365,14 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Pagina pubblica per iscrizioni agli aggiornamenti.",
   },
   { path: "/guida", rationale: "Guida pubblica alla consultazione." },
+  { path: "/esplora", rationale: "Raccolte con tutte le sezioni pubbliche." },
 ] as const satisfies readonly PublicIndexableRoute[];
+
+/**
+ * Pagine pubbliche con una voce nel menu ma fuori dai motori di ricerca:
+ * mostrano solo ciò che chi legge ha nel suo browser.
+ */
+export const PERSONAL_PATHS = ["/preferiti"] as const;
 
 export const PUBLIC_INDEXABLE_PATHS = PUBLIC_INDEXABLE_ROUTES.map(
   (route) => route.path,

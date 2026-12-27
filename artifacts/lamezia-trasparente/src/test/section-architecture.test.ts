@@ -65,7 +65,9 @@ describe("section architecture registry", () => {
       getSectionArchitecture("/convocazioni/demo-consiglio-comunale-v0")
         ?.dataReadiness.dataStatus,
     ).toBe("demo");
-    expect(getSectionArchitecture("/promessometro")?.status).toBe("demo");
+    const programme = getSectionArchitecture("/promessometro");
+    expect(programme?.status).toBe("partial");
+    expect(programme?.dataReadiness.dataStatus).toBe("partial");
     expect(getSectionArchitecture("/macchina-comunale")?.status).toBe("demo");
   });
 
