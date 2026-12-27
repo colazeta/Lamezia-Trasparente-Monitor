@@ -70,7 +70,7 @@
   outline: none;
 }
 .lx-search:focus-within,
-.lx :is(a, button, summary):focus-visible {
+.lx :is(a, button):focus-visible {
   outline: 3px solid hsl(var(--primary));
   outline-offset: 2px;
 }
@@ -102,11 +102,6 @@
   border-radius: 13px;
   margin-bottom: 7px;
 }
-.lx details {
-  border-top: 1px solid hsl(var(--border));
-  margin-top: 16px;
-}
-.lx summary,
 .lx-clear {
   cursor: pointer;
   padding: 14px 0;
