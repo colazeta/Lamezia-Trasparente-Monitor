@@ -129,3 +129,14 @@ test("the log states why a cycle stopped early, without response content", async
   assert.match(lines[1], /cinque errori di fila, ultimo TypeError ECONNRESET/);
   assert.doesNotMatch(lines.join(), /segreto/);
 });
+
+test("a persistent upstream outage costs at most one extra GET per batch", async () => {
+  let calls = 0;
+  const ids = Array.from({length: 9}, (_, i) => "C" + String(i).padStart(9, "0"));
+  const actual = await collectDetails(ids, good, at, async () => {
+    calls++;
+    return new Response(null, {status: 500});
+  });
+  assert.equal(calls, 6);
+  assert.deepEqual(actual, good);
+});
