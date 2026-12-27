@@ -41,12 +41,14 @@ export function PublicationRow({
   register = false,
   sameTopic = false,
   returnSearch,
+  returnId,
   title = publicationTitle(record),
 }: {
   record: AlboRecord;
   register?: boolean;
   sameTopic?: boolean;
   returnSearch?: string;
+  returnId?: string;
   /** Una sintesi controllata, quando c’è. */
   title?: string;
 }) {
@@ -55,7 +57,7 @@ export function PublicationRow({
       <li className="acts-row register-entry">
         <Link
           href={publicationHref(record)}
-          state={returnSearch ? { alboSearch: returnSearch } : undefined}
+          state={{ alboSearch: returnSearch, lumeraFrom: returnId }}
         >
           <span>
             {kindName(record)}
