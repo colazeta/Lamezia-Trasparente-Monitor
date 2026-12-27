@@ -43,7 +43,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "sito",
     kind: "revision",
     title: "Lamezia in numeri",
-    text: "Da Oggi puoi confrontare le date, leggere i grafici e scaricare in CSV residenti, passeggeri e temperature.",
+    text: "Tocca il grafico per leggere residenti, passeggeri e temperature nei diversi periodi. Apri la scheda per approfondire.",
     href: "/",
     ref: 2594,
   },
