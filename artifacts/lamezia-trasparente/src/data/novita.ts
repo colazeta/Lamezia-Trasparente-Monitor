@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
+    branch: "sito",
+    kind: "revision",
+    title: "Statistiche, pareri, atti e risultati",
+    text: "Puoi azzerare i filtri dei pareri e passare dagli obiettivi del Comune ai documenti e agli indicatori.",
+    href: "/performance",
+    ref: 2638,
+  },
+  {
+    on: "2026-12-27",
     branch: "mappe",
     kind: "revision",
     title: "Lamezia 3D",
