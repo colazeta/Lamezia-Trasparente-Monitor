@@ -903,3 +903,31 @@
 }
 
 .cr-page .cr-story .row-open { min-height:44px; }
+
+.cr-page .cr-entry .cr-sources[open] { padding:0 1rem 1rem; }
+.cr-dossier { margin:0 -1rem 1rem; padding:0 1.25rem 1rem; background:var(--paper); color:var(--ink); }
+.cr-dossier header { background:var(--ink); color:var(--paper); margin-inline:-1.25rem; padding:1.35rem 1.25rem; }
+.cr-dossier header span,.cr-dossier ol time { color:var(--gold); font:700 .8rem/1.35 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.06em; }
+.cr-dossier header h4 { font:700 clamp(1.7rem,6vw,2.1rem)/1.08 Georgia,serif; letter-spacing:-.03em; margin:.6rem 0 0; }
+.cr-dossier aside { margin:0 -1.25rem 1.25rem; background:hsl(40 73% 88%); padding:1rem 1.25rem; }
+.cr-dossier aside p { margin-top:.25rem; }
+.cr-dossier p { font-size:1rem; line-height:1.5; max-width:68ch; }
+.cr-dossier > p,.cr-dossier figure { margin-top:1.15rem; }
+.cr-dossier .cr-mini,.cr-dossier .cr-mini .cr-map { height:13rem; min-height:0; border-radius:.8rem; overflow:hidden; isolation:isolate; }
+.cr-dossier .cr-mini .leaflet-control-attribution a { display:inline; padding:0; border:0; }
+.cr-dossier figcaption,.cr-dossier > h4 { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
+.cr-dossier figcaption button { color:inherit; }
+.cr-dossier figcaption small { margin:0; }
+.cr-dossier > h4 { font-size:1.18rem; border-bottom:1px solid; margin:1.5rem 0 .4rem; padding-bottom:.55rem; }
+.cr-dossier ol { margin:1.1rem 0 .5rem .3rem; list-style:none; }
+.cr-dossier ol li { position:relative; border-left:1px solid hsl(33 28% 62%); padding:0 0 1rem 1.1rem; }
+.cr-dossier ol li:last-child { border-color:transparent; padding-bottom:0; }
+.cr-dossier ol li::before { content:""; position:absolute; left:-.32rem; top:.3rem; width:.6rem; height:.6rem; border-radius:50%; background:var(--ink); }
+.cr-dossier ol time { color:hsl(21 76% 32%); display:block; }
+.cr-dossier ol p { margin: .2rem 0 0; font-size:.94rem; }
+.cr-page .cr-dossier .cr-papers a { display:flex; gap:.75rem; align-items:center; color:inherit; border-color:hsl(35 22% 78%); }
+.cr-papers a b { display:grid; place-items:center; width:2.1rem; height:2.4rem; background:var(--ink); color:var(--paper); font:700 1.5rem Georgia,serif; flex:none; }
+.cr-papers a span { overflow-wrap:anywhere; }
+.cr-papers a time { display:block; font-size:.8rem; color:hsl(197 24% 32%); }
+.cr-papers a svg { margin-left:auto; flex:none; }
+.cr-entry:has(.cr-sources[open]) .cr-story .cr-outcome { display:none; }
