@@ -212,7 +212,7 @@ jobs:
             return 1
           }
 
-          gh api --paginate "repos/$REPO/pulls?state=open&base=main&per_page=100" \
+          gh api --paginate "repos/$REPO/pulls?state=open&base=main&sort=created&direction=asc&per_page=100" \
             --jq '.[] | select(.draft == false) | [.number, .head.ref, .head.repo.full_name] | @tsv' \
           | while IFS=$'\t' read -r pr branch head_repo; do
               [ -n "$pr" ] || continue
@@ -251,10 +251,12 @@ jobs:
 
               old_head_sha="$(gh api -H "Cache-Control: no-cache" "repos/$REPO/git/ref/heads/$branch" --jq '.object.sha')"
 
+              # A push and a merged-PR event may describe the same base.
+              # Never refresh or wait for a ref change on an up-to-date head.
+              behind=$(gh api "repos/$REPO/compare/main...$old_head_sha" --jq '.behind_by') || continue
+              [[ "$behind" =~ ^[1-9][0-9]*$ ]] || continue
               if [[ "$branch" == data/refresh-atlante-* ]]; then
                 # Never reuse the previous approval after the PR head changes.
-                behind=$(gh api "repos/$REPO/compare/main...$old_head_sha" --jq '.behind_by') || continue
-                [[ "$behind" =~ ^[1-9][0-9]*$ ]] || continue
                 armed=$(gh pr view "$pr" --repo "$REPO" --json autoMergeRequest --jq '.autoMergeRequest != null') || continue
                 if [[ "$armed" == true ]]; then
                   gh pr merge "$pr" --repo "$REPO" --disable-auto || continue
