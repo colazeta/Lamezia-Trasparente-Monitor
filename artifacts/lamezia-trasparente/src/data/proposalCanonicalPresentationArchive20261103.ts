@@ -35,6 +35,7 @@ const CANONICAL_20261103: Record<string, CanonicalProposalPresentation> = {
       "Definire modalità continuative e inclusive di partecipazione al confronto con il Comune e l'Ambito Territoriale Sociale.",
     ],
     expectedOutcome: "Rendere più strutturato il confronto fra servizi e associazioni; l'effettivo funzionamento dei tavoli e gli eventuali effetti sui servizi non risultano ancora comprovati.",
+    editorialNote: "Il Comune comunica il 24 dicembre 2026 che la determinazione dirigenziale n. 2168 del 23 dicembre dispone l’avvio dei tavoli e che è disponibile l’elenco degli ETS ammessi. È documentato un avanzamento procedurale, non la celebrazione delle riunioni, l’attuazione effettiva della co-programmazione o un nesso causale con la proposta del Forum.",
   },
 };
 
