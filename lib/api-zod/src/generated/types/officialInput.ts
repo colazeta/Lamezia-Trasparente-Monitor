@@ -23,5 +23,10 @@ export interface OfficialInput {
   activities?: OfficialInputActivitiesItem[];
   remunerations?: OfficialInputRemunerationsItem[];
   declarations?: OfficialInputDeclarationsItem[];
+  /**
+     * Legacy field. Non-empty input is rejected.
+     * @deprecated
+     * @maxItems 0
+     */
   votes?: OfficialInputVotesItem[];
 }

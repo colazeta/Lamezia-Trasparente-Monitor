@@ -1,0 +1,170 @@
+[
+  {
+    "area": "A",
+    "alto": 3,
+    "medio": 2,
+    "basso": 1,
+    "registro": 10,
+    "comuni": 6
+  },
+  {
+    "area": "B",
+    "alto": 162,
+    "medio": 10,
+    "basso": 0,
+    "registro": 172,
+    "comuni": 172
+  },
+  {
+    "area": "C",
+    "alto": 43,
+    "medio": 4,
+    "basso": 1,
+    "registro": 48,
+    "comuni": 48
+  },
+  {
+    "area": "D",
+    "alto": 76,
+    "medio": 21,
+    "basso": 0,
+    "registro": 97,
+    "comuni": 96
+  },
+  {
+    "area": "E",
+    "alto": 6,
+    "medio": 6,
+    "basso": 5,
+    "registro": 17,
+    "comuni": 17
+  },
+  {
+    "area": "F",
+    "alto": 57,
+    "medio": 19,
+    "basso": 6,
+    "registro": 82,
+    "comuni": 82
+  },
+  {
+    "area": "G",
+    "alto": 98,
+    "medio": 95,
+    "basso": 2,
+    "registro": 195,
+    "comuni": 195
+  },
+  {
+    "area": "H",
+    "alto": 16,
+    "medio": 13,
+    "basso": 1,
+    "registro": 30,
+    "comuni": 30
+  },
+  {
+    "area": "I",
+    "alto": 10,
+    "medio": 0,
+    "basso": 0,
+    "registro": 10,
+    "comuni": 10
+  },
+  {
+    "area": "L",
+    "alto": 12,
+    "medio": 2,
+    "basso": 0,
+    "registro": 14,
+    "comuni": 14
+  },
+  {
+    "area": "M",
+    "alto": 2,
+    "medio": 18,
+    "basso": 0,
+    "registro": 20,
+    "comuni": 20
+  },
+  {
+    "area": "N",
+    "alto": 5,
+    "medio": 1,
+    "basso": 0,
+    "registro": 6,
+    "comuni": 6
+  },
+  {
+    "area": "O",
+    "alto": 0,
+    "medio": 8,
+    "basso": 0,
+    "registro": 8,
+    "comuni": 8
+  },
+  {
+    "area": "P",
+    "alto": 23,
+    "medio": 78,
+    "basso": 1,
+    "registro": 102,
+    "comuni": 101
+  },
+  {
+    "area": "Q",
+    "alto": 9,
+    "medio": 2,
+    "basso": 0,
+    "registro": 11,
+    "comuni": 11
+  },
+  {
+    "area": "R",
+    "alto": 1,
+    "medio": 0,
+    "basso": 0,
+    "registro": 1,
+    "comuni": 1
+  },
+  {
+    "area": "S",
+    "alto": 3,
+    "medio": 30,
+    "basso": 0,
+    "registro": 33,
+    "comuni": 33
+  },
+  {
+    "area": "T",
+    "alto": 0,
+    "medio": 1,
+    "basso": 2,
+    "registro": 3,
+    "comuni": 3
+  },
+  {
+    "area": "V",
+    "alto": 25,
+    "medio": 0,
+    "basso": 0,
+    "registro": 25,
+    "comuni": 25
+  },
+  {
+    "area": "Z",
+    "alto": 1,
+    "medio": 13,
+    "basso": 4,
+    "registro": 18,
+    "comuni": 18
+  },
+  {
+    "area": "—",
+    "alto": 1,
+    "medio": 2,
+    "basso": 0,
+    "registro": 0,
+    "comuni": 0
+  }
+]

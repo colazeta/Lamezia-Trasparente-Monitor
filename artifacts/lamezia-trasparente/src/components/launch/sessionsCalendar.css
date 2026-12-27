@@ -1,0 +1,272 @@
+.sessions-toolbar,
+.sessions-types,
+.sessions-clear,
+.sessions-selected,
+.sessions-selected button,
+.sessions-calendar-toggle,
+.sessions-undated,
+.sessions-month-head,
+.sessions-month-legend,
+.sessions-month-legend span,
+.sessions-month-title {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.sessions-toolbar {
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-bottom: 1.65rem;
+}
+.sessions-search {
+  position: relative;
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.sessions-search svg {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+}
+.sessions-search input {
+  padding-left: 2.85rem;
+  border: none;
+  border-radius: .8rem;
+  background: hsl(var(--primary) / .055);
+  min-height: 3rem;
+}
+.sessions-archive button { min-height: 2.75rem; }
+.sessions-types { gap: clamp(.85rem, 2vw, 2rem); }
+.sessions-types button,
+.sessions-clear,
+.sessions-selected button,
+.sessions-undated,
+.sessions-calendar-toggle,
+.sessions-view-month {
+  font-weight: 550;
+  font-size: .9rem;
+  color: hsl(var(--primary));
+}
+.sessions-types button {
+  position: relative;
+  color: hsl(var(--muted-foreground));
+}
+.sessions-types button[aria-pressed="true"] { color: hsl(var(--primary)); }
+.sessions-types button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+}
+.sessions-types button:hover,
+.sessions-clear:hover,
+.sessions-selected button:hover,
+.sessions-undated:hover span,
+.sessions-view-month:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.sessions-index {
+  display: grid;
+  grid-template-columns: minmax(19.25rem, 28%) minmax(0, 1fr);
+  column-gap: clamp(1.7rem, 5vw, 4.5rem);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  padding-bottom: 1.5rem;
+}
+.sessions-results {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-width: 0;
+}
+.sessions-calendar-column,
+.sessions-extra { min-width: 0; }
+.sessions-extra {
+  margin-top: 1rem;
+  border-top: 1px solid hsl(var(--border));
+  padding-top: 1rem;
+}
+.sessions-extra h2 {
+  font-size: 1.12rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.sessions-calendar-toggle { display: none; }
+.sessions-month-head { justify-content: space-between; }
+.sessions-month-head button {
+  border-radius: 50%;
+  width: 2.75rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.sessions-month-head :is(button:enabled:hover, button:focus-visible) {
+  background: hsl(var(--primary) / .075);
+}
+.sessions-month-head button:disabled { opacity: .35; }
+.sessions-month-title {
+  position: relative;
+  min-height: 2.75rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.sessions-month-title select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font: 1rem var(--app-font-sans);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+}
+.sessions-month-title:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: .25rem;
+}
+.sessions-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-block: .65rem;
+  gap: .25rem 0;
+  text-align: center;
+}
+.sessions-weekday {
+  font-size: .75rem;
+  color: hsl(var(--muted-foreground));
+  font-weight: 550;
+  padding-block: .2rem;
+}
+.sessions-day {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 2.75rem);
+  min-height: 2.75rem;
+  display: grid;
+  place-items: center;
+  font: 500 .9rem/1.2 var(--app-font-sans);
+  font-variant-numeric: tabular-nums;
+  border-radius: 100%;
+}
+span.sessions-day { color: hsl(var(--muted-foreground)); }
+button.sessions-day {
+  font-weight: 650;
+  color: hsl(var(--primary));
+}
+button.sessions-day:hover { background: hsl(var(--primary) / .085); }
+.sessions-day[aria-current="date"] { box-shadow: inset 0 0 0 1px hsl(var(--brand)); }
+button.sessions-day[aria-pressed="true"] {
+  color: hsl(var(--background));
+  background: hsl(var(--primary));
+}
+.sessions-marks {
+  display: flex;
+  gap: .22rem;
+  position: absolute;
+  bottom: .28rem;
+}
+.sessions-commission,
+.sessions-council {
+  display: inline-block;
+  block-size: .36rem;
+  inline-size: .36rem;
+  background: hsl(var(--primary));
+  border-radius: 50%;
+}
+.sessions-council {
+  background: hsl(var(--brand));
+  border-radius: 1px;
+}
+.sessions-day[aria-pressed="true"] i { background: currentColor; }
+.sessions-month-legend {
+  justify-content: center;
+  gap: 1.4rem;
+  padding: .5rem 0 .75rem;
+  font-size: .8rem;
+  flex-wrap: wrap;
+}
+.sessions-month-note {
+  text-align: center;
+  font-size: .87rem;
+  color: hsl(var(--muted-foreground));
+}
+.sessions-undated {
+  margin-top: .5rem;
+  border-top: 1px solid hsl(var(--border));
+  width: 100%;
+  justify-content: space-between;
+  padding: .45rem .25rem 0;
+  color: hsl(var(--muted-foreground));
+}
+.sessions-undated strong { font-variant-numeric: tabular-nums; }
+.sessions-undated[aria-pressed="true"] {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+}
+.sessions-selected {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sessions-selected strong {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.sessions-result-count {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: .9rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+.sessions-agenda > * { min-width: 0; }
+@media (max-width: 54rem) {
+  .sessions-index {
+    display: flex;
+    flex-direction: column;
+  }
+  .sessions-results,
+  .sessions-calendar-column,
+  .sessions-extra { width: 100%; }
+  .sessions-toolbar { margin-bottom: .65rem; }
+  .sessions-calendar-toggle {
+    display: flex;
+    width: 100%;
+    padding: 0 .15rem;
+    font-size: .82rem;
+  }
+  .sessions-calendar-toggle span:first-of-type {
+    margin-right: auto;
+    color: hsl(var(--foreground));
+    font-size: .98rem;
+    letter-spacing: -.025em;
+  }
+  .sessions-calendar-toggle[aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+  }
+  /* Reuse the same buttons when switching from a week to the whole month. */
+  #sessions-month[data-expanded="false"] :is([data-in-week="false"], .sessions-month-head, .sessions-month-note),
+  #sessions-month[data-expanded="false"][data-empty="true"] { display: none; }
+  .sessions-calendar-column {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+  .sessions-month-grid { padding-block: 0; }
+  .sessions-month-legend { padding-bottom: .25rem; }
+  .sessions-undated { margin: 0; padding-block: 0; border-top: 0; font-size: .82rem; }
+}
+@media (max-width: 44rem) {
+  .sessions-search { flex-basis: 100%; }
+  .sessions-types button,
+  .sessions-clear { font-size: .83rem; }
+  .sessions-toolbar { gap: .3rem .85rem; }
+  .sessions-clear { margin-left: auto; gap: .15rem; }
+}

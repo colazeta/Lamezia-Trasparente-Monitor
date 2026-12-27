@@ -19,7 +19,7 @@ export type V0SectionLandingProps = {
   findItems: string[];
   missingItems: string[];
   sourceLimit: ReactNode;
-  cta: { label: string; href: string };
+  cta: { label: string; href: string; nativeFragment?: boolean };
   secondaryLink?: { label: string; href: string };
   actions?: ReactNode;
 };
@@ -38,6 +38,9 @@ export function V0SectionLanding({
   secondaryLink,
   actions,
 }: V0SectionLandingProps) {
+  const nativeFragment = cta.nativeFragment && cta.href.startsWith("#");
+  const CtaLink = nativeFragment ? "a" : Link;
+
   return (
     <section
       className="mb-6 rounded-2xl border border-border bg-card p-5 shadow-sm md:p-6"
@@ -58,7 +61,7 @@ export function V0SectionLanding({
           <p className="mt-3 text-base leading-7 text-muted-foreground md:text-lg">
             {subtitle}
           </p>
-          <div className="mt-4 flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1.5 border-l-2 border-primary/30 pl-3 text-sm">
+          <div className="mt-4 flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
             <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-semibold leading-none text-primary-foreground">
               {stateLabel}
             </span>
@@ -68,13 +71,16 @@ export function V0SectionLanding({
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2 lg:max-w-64 lg:justify-end">
-          <Link
+          <CtaLink
             href={cta.href}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+            className={
+              "inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90" +
+              (nativeFragment ? " min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" : "")
+            }
           >
             {cta.label}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </CtaLink>
           {secondaryLink ? (
             <Link
               href={secondaryLink.href}
