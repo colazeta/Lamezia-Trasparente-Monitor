@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import "./civicService.css";
+import { listenForNavigation } from "./navigationIntent";
 import { BottomBar } from "./BottomBar";
 import { BranchStrip } from "./BranchStrip";
 import { Navbar } from "./Navbar";
@@ -18,6 +19,8 @@ export function MainLayout({ children }: { children: ReactNode }) {
   const isAtlas = /^\/(?:atlante-(territoriale|elettorale|notturno|mobilita)|lamezia-ciclabile)\/?$/.test(location);
   const main = useRef<HTMLElement>(null);
   const snowing = useSnow() && snowsOn(location);
+
+  useEffect(listenForNavigation, []);
 
   // Wouter emits pushState for new journeys. Leave history restoration,
   // same-page filter changes and links to specific anchors to their owners.
