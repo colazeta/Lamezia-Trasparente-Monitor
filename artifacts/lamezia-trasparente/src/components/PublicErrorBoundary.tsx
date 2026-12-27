@@ -34,7 +34,7 @@ export class PublicErrorBoundary extends Component<
   }
 
   private recoverOnTraversal = () => {
-    if (window.location.pathname === this.failedPath) return;
+    if (window.location.pathname + window.location.search === this.failedPath) return;
     this.stopWatching();
     this.setState({ errorKind: "none" });
   };
@@ -55,7 +55,7 @@ export class PublicErrorBoundary extends Component<
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     // The failed lazy component is cached. A different history entry can still
     // render from memory, even without a connection or a full page reload.
-    this.failedPath = window.location.pathname;
+    this.failedPath = window.location.pathname + window.location.search;
     window.addEventListener("popstate", this.recoverOnTraversal);
     window.addEventListener("online", this.updateNetwork);
     window.addEventListener("offline", this.updateNetwork);
