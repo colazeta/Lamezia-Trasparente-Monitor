@@ -48,6 +48,7 @@ export const collections = order.map((slug, index) => {
   };
 });
 const aliases: Record<string, string> = {
+  "/novita": "timeline aggiornamenti rilasci funzionalità previste in lavorazione pubblicate",
   "/atlante-mobilita": "bus autobus fermate",
   "/vocabolario": "dialetto modi di dire proverbi",
   "/contratti": "gare appalti affidamenti",

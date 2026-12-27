@@ -68,6 +68,15 @@ export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
     branch: "sito",
+    kind: "revision",
+    title: "Novità in Esplora",
+    text: "Segui le funzioni già online, quelle in lavorazione e le proposte per il futuro.",
+    href: "/novita",
+    ref: 2616,
+  },
+  {
+    on: "2026-12-27",
+    branch: "sito",
     kind: "addition",
     title: "Carburanti in Open Data",
     text: "Confronta benzina, gasolio e GPL a Lamezia e consulta i prezzi nel tempo per singolo distributore.",
