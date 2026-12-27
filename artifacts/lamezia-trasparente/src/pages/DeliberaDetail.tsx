@@ -5,8 +5,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRoute } from "wouter";
 
 import { DeliberaRow } from "@/components/acts/DeliberaRow";
-import { ThemeIcon } from "@/components/acts/ThemeIcon";
-import { CivicRecordLink } from "@/components/CivicRecordLink";
+import { Archive, CalendarDays, Leaf, MapPinned, Plus } from "lucide-react";
+import "./decisionStory.css";
+
 import { PageMeta } from "@/components/seo/PageMeta";
 import { ALBO_VERIFICATION_LABELS } from "@/data/alboStatus";
 import { elencoArticoli, normeCambiateDa } from "@/data/norme";
@@ -27,7 +28,7 @@ import { isCurrent } from "@/lib/scadenze";
 import "@/components/acts/acts.css";
 import "@/components/layout/civicDirectory.css";
 
-const LONG_SUBJECT = 110;
+const LONG_SUBJECT = 60;
 const RELATED = 5;
 
 const longDate = (day: string) =>
@@ -66,7 +67,7 @@ export function DeliberaDetail() {
   const { items } = useDelibere();
   const item = items.find(({ publicId }) => publicId === params?.id);
   return (
-    <div className="civic-wrap civic-directory acts-page decision-sheet">
+    <div className="civic-wrap civic-directory acts-page decision-sheet decision-story">
       <Link
         className="acts-back"
         href={search ? "/delibere?" + search : "/delibere"}
@@ -74,7 +75,7 @@ export function DeliberaDetail() {
         <ArrowLeft aria-hidden="true" /> Delibere
       </Link>
       {item ? (
-        <Delibera item={item} items={items} />
+        <Delibera key={item.publicId} item={item} items={items} />
       ) : (
         <>
           <PageMeta
@@ -103,7 +104,20 @@ function Delibera({
   const name = deliberaName(item);
   const known = item.subject !== NO_SUBJECT;
   const long = item.subject.length > LONG_SUBJECT;
-  const title = known && !long ? item.subject : name;
+  // Keep the whole approved subject unless an editorial split is unambiguous.
+  const reviewed =
+    item.origin === "jcitygov" &&
+    item.publicVisibility !== "metadata_only" &&
+    known;
+  const split = reviewed ? /^([^:]{4,48}):\s+(.+)$/.exec(item.subject) : null;
+  const title = split?.[1] ?? (known && !long ? item.subject : name);
+  const last = title.lastIndexOf(" ");
+  const canile =
+    reviewed &&
+    item.publicId === "albo-2026-4287" &&
+    item.subject ===
+      "Canile comunale: scelta la gestione in house della Lamezia Multiservizi";
+  const day = item.actDate?.slice(0, 10) ?? item.publicationStart?.slice(0, 10);
   const record = findPublication(item.publicId);
   const session = useCouncilSession(item);
   const citation = item.origin === "citation";
@@ -131,12 +145,6 @@ function Delibera({
     ],
     ["Numero all’Albo", item.publicationNumber],
     ["Ufficio", record && officeName(record)],
-    [
-      "Tema",
-      item.themeId && (
-        <Link href={`/delibere?tema=${item.themeId}`}>{item.themeLabel}</Link>
-      ),
-    ],
   ];
   const links = [
     ...normeCambiateDa(item).map(({ norma, titolo, versione, articoli }) => ({
@@ -172,93 +180,155 @@ function Delibera({
         path={deliberaHref(item)}
         noIndex
       />
-      <header className="acts-head">
-        <ThemeIcon theme={item.themeId} />
-        <div>
-          {title !== name && <span>{name}</span>}
-          <h1 className="civic-title">{title}</h1>
-        </div>
+      <header className="decision-hero">
+        {title !== name && <span>{name}</span>}
+        <h1 className="civic-title">
+          {last > 0 && title !== name && title.length < 52 ? (
+            <>
+              {title.slice(0, last)} <i>{title.slice(last + 1)}</i>
+            </>
+          ) : (
+            title
+          )}
+        </h1>
       </header>
-      {long ? <p className="acts-subject">{item.subject}</p> : null}
-      {citation ? (
-        <p className="acts-subject">
-          La conosciamo perché un altro atto la cita. Non sappiamo quando è
-          stata pubblicata.
-        </p>
-      ) : item.publicVisibility === "metadata_only" ? (
-        <p className="acts-subject">
-          {known
-            ? "Per ora c’è solo l’argomento. Che cosa decide si legge nell’atto."
-            : "Conosciamo solo numero e data. L’oggetto si legge nell’atto."}
-        </p>
-      ) : null}
+      <div className="decision-body">
+        <div className="decision-lead">
+          {day && (
+            <time dateTime={day}>
+              <CalendarDays aria-hidden="true" />
+              {!item.actDate && "Pubblicazione · "}
+              {longDate(day)}
+            </time>
+          )}
+          {canile ? (
+            <p>
+              La Giunta ha scelto la gestione in house del canile comunale
+              tramite <b>Lamezia Multiservizi</b>.
+            </p>
+          ) : split ? (
+            <p>{split[2].charAt(0).toUpperCase() + split[2].slice(1)}</p>
+          ) : long ? (
+            <p>{item.subject}</p>
+          ) : null}
+          {citation ? (
+            <p className="decision-note">
+              La conosciamo perché un altro atto la cita. Non sappiamo quando è
+              stata pubblicata.
+            </p>
+          ) : item.publicVisibility === "metadata_only" ? (
+            <p className="decision-note">
+              {known
+                ? "Per ora c’è solo l’argomento. Che cosa decide si legge nell’atto."
+                : "Conosciamo solo numero e data. L’oggetto si legge nell’atto."}
+            </p>
+          ) : null}
 
-      <dl className="acts-facts">
-        {facts.map(([label, value]) =>
-          value ? (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ) : null,
-        )}
-      </dl>
-
-      <div className="acts-read">
-        {item.archivedDocumentPath ? (
-          <a
-            href={item.archivedDocumentPath}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            Leggi la delibera, PDF <FileText aria-hidden="true" />
-          </a>
-        ) : null}
-        {official ? (
-          <a href={official} target="_blank" rel="noreferrer noopener">
-            {provision
-              ? "Registro ufficiale"
-              : citation
-                ? official.endsWith(".pdf")
-                  ? "Documento che la cita, PDF"
-                  : "Registro dei provvedimenti"
-                : "Leggi l’atto sul sito del Comune"}{" "}
-            <ExternalLink aria-hidden="true" />
-          </a>
-        ) : null}
-        {!official && !item.archivedDocumentPath ? (
-          <>
-            <p>Il testo non è disponibile qui. Si può chiedere al Comune.</p>
-            <Link href="/accesso-civico">
-              Chiedi il documento <ArrowRight aria-hidden="true" />
-            </Link>
-          </>
-        ) : null}
-        <CivicRecordLink
-          recordId={`delibera:${item.publicId}`}
-          title={item.subject}
-        />
-      </div>
-
-      {links.length > 0 ? (
-        <section aria-labelledby="delibera-collegati">
-          <h2 id="delibera-collegati">Collegato a</h2>
-          <ul className="acts-links">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>
+          <div className="acts-read">
+            {item.archivedDocumentPath ? (
+              <a
+                href={item.archivedDocumentPath}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Leggi la delibera, PDF <FileText aria-hidden="true" />
+              </a>
+            ) : null}
+            {official ? (
+              <a href={official} target="_blank" rel="noreferrer noopener">
+                {provision
+                  ? "Registro ufficiale"
+                  : citation
+                    ? official.endsWith(".pdf")
+                      ? "Documento che la cita, PDF"
+                      : "Registro dei provvedimenti"
+                    : "Leggi l’atto sul sito del Comune"}{" "}
+                <ExternalLink aria-hidden="true" />
+              </a>
+            ) : null}
+            {!official && !item.archivedDocumentPath ? (
+              <>
+                <p>
+                  Il testo non è disponibile qui. Si può chiedere al Comune.
+                </p>
+                <Link href="/accesso-civico">
+                  Chiedi il documento <ArrowRight aria-hidden="true" />
+                </Link>
+              </>
+            ) : null}
+          </div>
+        </div>
+        <div className="decision-side">
+          <details className="decision-data">
+            <summary>
+              <FileText aria-hidden="true" />
+              Dati dell’atto
+              <Plus aria-hidden="true" />
+            </summary>
+            <dl className="acts-facts">
+              {facts.map(([label, value]) =>
+                value ? (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ) : null,
+              )}
+            </dl>
+          </details>
+          <section aria-labelledby="delibera-collegati">
+            <h2 id="delibera-collegati">Collegamenti</h2>
+            <ul className="acts-links">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>
+                    {link.href.startsWith("/albo/") ? (
+                      <Archive aria-hidden="true" />
+                    ) : (
+                      <FileText aria-hidden="true" />
+                    )}
+                    <span>
+                      <strong>{link.label}</strong>
+                      <small>{link.detail}</small>
+                    </span>
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+              {item.themeId && (
+                <li>
+                  <Link
+                    href={"/delibere?tema=" + encodeURIComponent(item.themeId)}
+                    aria-label={item.themeLabel ?? "Delibere sullo stesso tema"}
+                  >
+                    <Leaf aria-hidden="true" />
+                    <span>
+                      <strong>Delibere sullo stesso tema</strong>
+                      <small>{item.themeLabel}</small>
+                    </span>
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </li>
+              )}
+              <li>
+                <Link
+                  href={
+                    "/temi?rif=" +
+                    encodeURIComponent("delibera:" + item.publicId)
+                  }
+                >
+                  <MapPinned aria-hidden="true" />
                   <span>
-                    <strong>{link.label}</strong>
-                    <small>{link.detail}</small>
+                    <strong>Atlante civico</strong>
+                    <small>Temi e luoghi collegati</small>
                   </span>
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
+            </ul>
+          </section>
+        </div>
+      </div>
       {related.length > 0 ? (
         <section aria-labelledby="delibera-tema">
           <h2 id="delibera-tema">Sullo stesso tema</h2>
