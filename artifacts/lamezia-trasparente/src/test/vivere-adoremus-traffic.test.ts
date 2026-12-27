@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ALBO_PUBLICATION_ENDS, isClosedAlboAct } from "../lib/scadenze";
 import { calendarFile, events, initial, selectEvents, sourceName } from "../lib/vivere";
 
 const source = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/298504";
@@ -14,6 +15,11 @@ describe("Adoremus: ordinanza 338 distinta dall’orario dell’evento", () => {
       expect(e.note).toMatch(/17:30.*18:30/);
       expect(e.note).toContain("Via".toLowerCase() + " Scalfaro");
     }
+  });
+  it("distingue la fine della pubblicazione Albo dalla fine dell’evento", () => {
+    expect(ALBO_PUBLICATION_ENDS["298504"]).toBe("2027-01-10");
+    expect(isClosedAlboAct(source, new Date("2027-01-10T22:59:59Z"))).toBe(false);
+    expect(isClosedAlboAct(source, new Date("2027-01-10T23:00:00Z"))).toBe(true);
   });
   it("mantiene l’appuntamento di gennaio ricercabile, esportabile e con fonte riconoscibile", () => {
     const e = events.find((e) => e.id === "adoremus-6")!;
