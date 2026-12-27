@@ -133,6 +133,7 @@ function Profilo({ items, fino, filtro }: { items:Episodio[]; fino:string; filtr
   const corrente = righe.find(r => r.mese === mese);
   return <div className="cr-territorio">
     <strong>{items.length} {items.length === 1 ? "episodio" : "episodi"}</strong>
+    <h4>Categorie</h4>
     <div className="cr-voci">{categorie.map(([c,n]) => <span key={c}>{c} <b>{n}</b></span>)}</div>
     {categorie.reduce((a,[,n]) => a+n,0)>items.length && <small>Un episodio può avere più categorie.</small>}
     <h4>Episodi per mese</h4>
@@ -146,7 +147,7 @@ function Profilo({ items, fino, filtro }: { items:Episodio[]; fino:string; filtr
           </button>)}
       </div>)}
     {esclusi > 0 && <small>Intervalli esclusi dal grafico · {esclusi}</small>}
-    <h4>{corrente ? corrente.mese : "Ultimi episodi"}</h4>
+    <h4>{corrente ? new Date(corrente.mese + "-01T12:00:00").toLocaleDateString("it-IT", {month:"long",year:"numeric"}) : "Ultimi episodi"}</h4>
     {corrente && !corrente.eventi.length && <small>Nessuna scheda nel mese.</small>}
     {(corrente?.eventi ?? items.slice(0,3)).map(e => <div key={e.event_id} className="cr-fatto">
       <time>{e.temporal.start.split("-").reverse().join("/")}</time>

@@ -44,7 +44,7 @@ export const RELEASES: readonly NewsItem[] = [
     kind: "revision",
     title: "Luoghi della cronaca",
     text: "Seleziona un luogo sulla mappa per esplorare categorie, episodi e andamento mensile della copertura giornalistica.",
-    href: "/cronaca/#mappa",
+    href: "/cronaca",
     ref: 2587,
   },
   {

@@ -150,3 +150,12 @@ body:has(.cr-map-dialog[open]) { overflow: hidden; }
   .cr-cartografia .cr-map:not(dialog .cr-map) { height:clamp(22rem,58dvh,38rem); }
   .cr-cartografia:has(.cr-sheet) .cr-map:not(dialog .cr-map) {height:29dvh;}
 }
+
+.cr-page .cr-voci span { display:flex; align-items:center; gap:.65rem; font-size:.86rem; justify-content:space-between; width:100%; padding:.38rem .55rem; }
+.cr-voci b { font-variant-numeric:tabular-nums; }
+.cr-sheet h4 { margin-bottom:.45rem; }
+.cr-page .cr-annata button { border-radius:.25rem; }
+.cr-annata button span { font-size:.69rem; }
+.cr-page .cr-map-status .cr-fatto small { margin-top:.4rem; }
+.cr-map-status:has(.cr-sheet) > span { display:none; }
+.cr-sheet h3 { overflow-wrap:anywhere; }

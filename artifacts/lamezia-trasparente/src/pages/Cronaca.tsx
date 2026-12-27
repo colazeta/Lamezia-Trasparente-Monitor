@@ -427,6 +427,7 @@ export function Cronaca() {
           {([["Episodi", List], ["Mappa", MapPin], ["Statistiche", BarChart3]] as const).map(([label, Icon]) => (
             <button type="button" key={label} aria-pressed={vista === label}
               data-mode={label} onClick={() => {
+                if (label === "Mappa") setStrumenti(false);
                 setVista(label);
                 viste.current?.scrollIntoView?.({ block: "start" });
               }}>
