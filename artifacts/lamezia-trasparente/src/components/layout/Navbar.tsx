@@ -4,8 +4,6 @@ import { Search } from "lucide-react";
 import { LogoMark, LogoName } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useCommandPalette } from "@/components/search/searchLauncher";
-import { SnowToggle } from "@/components/season/SnowToggle";
-import { snowsOn } from "@/lib/snow";
 import { Participation } from "./Participation";
 import { currentTab, destinations } from "./navState";
 import "./civicNavigation.css";
@@ -85,7 +83,6 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
               </kbd>
             </button>
             <Participation current={tab === "partecipa"} />
-            {snowsOn(location) && <SnowToggle />}
             <ThemeToggle />
             {helper}
           </div>
