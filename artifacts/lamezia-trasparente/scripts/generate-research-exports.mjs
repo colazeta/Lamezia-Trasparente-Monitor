@@ -14,6 +14,7 @@ const licence = "CC BY 4.0";
 const licenceUrl = "https://creativecommons.org/licenses/by/4.0/";
 const municipality = ["comune_istat", "testo", "Codice ISTAT di Lamezia Terme. Conservare lo zero iniziale."];
 const hash = (value) => createHash("sha256").update(value).digest("hex");
+const distributionFields = ["csv", "zip", "data", "xlsx", "dictionary", "quality", "metadata"];
 const json = (object) => JSON.stringify(object, null, 2) + "\n";
 const csv = (rows) => rows.map((row) => row.map((field) => {
   const value = String(field ?? "");
@@ -300,7 +301,15 @@ export function generate(directory = app, output = join(directory, "public/ricer
       writeFileSync(join(folder, filename), files[filename]);
     }
   }
-  writeFileSync(join(output, "manifest.json"), json({ schemaVersion: 1, datasets: releases.map(({ entry }) => entry) }));
+  // Hash all distributed bytes after generation; do not modify the existing
+  // edition ID, metadata or reproducible ZIP. The catalogue is the integrity index.
+  const datasets = releases.map(({ entry }) => ({
+    ...entry,
+    distributionSha256: Object.fromEntries(distributionFields.map((field) => [
+      field, hash(readFileSync(join(output, entry[field].slice("/ricerca/".length)))),
+    ])),
+  }));
+  writeFileSync(join(output, "manifest.json"), json({ schemaVersion: 1, datasets }));
 }
 
 // Fail the production build on absent, truncated or substituted downloads.
@@ -311,10 +320,16 @@ export function checkBuild(directory = app) {
   const manifest = readFileSync(join(source, relative));
   assert.deepEqual(readFileSync(join(dest, relative)), manifest);
   for (const dataset of JSON.parse(manifest).datasets) {
-    for (const name of ["csv", "zip", "data", "xlsx", "dictionary", "quality", "metadata"]) {
+    assert.deepEqual(Object.keys(dataset.distributionSha256 ?? {}).sort(), [...distributionFields].sort(), "Impronte delle distribuzioni incomplete");
+    for (const name of distributionFields) {
       const file = dataset[name];
-      assert.equal(hash(readFileSync(join(dest, file))), hash(readFileSync(join(source, file))), file);
+      const expected = dataset.distributionSha256[name];
+      assert.match(expected, /^[a-f0-9]{64}$/, file);
+      assert.equal(hash(readFileSync(join(source, file))), expected, file + " (origine)");
+      assert.equal(hash(readFileSync(join(dest, file))), expected, file + " (build)");
     }
+    const quality = JSON.parse(readFileSync(join(source, dataset.quality), "utf8"));
+    assert.equal(dataset.distributionSha256.csv, quality.dataSha256, "CSV non allineato al rapporto di qualità");
   }
 }
 
