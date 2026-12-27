@@ -89,3 +89,45 @@
   text-wrap: pretty;
 }
 .civic-service-shell[data-atlas="false"] :where(main) :where(h2,h3) { text-wrap: pretty; }
+
+/* Desktop only. Keep body copy, browser zoom, maps and touch targets native.
+   Scope beats lazy page styles regardless of route import order. */
+@media screen and (min-width: 64.01rem) {
+  #contenuto-principale {
+    --desktop-heading: clamp(2.125rem, 2.8vw, 2.625rem);
+    --desktop-display: clamp(2.5rem, 3.55vw, 3.25rem);
+  }
+  #contenuto-principale #home-title { font-size: var(--desktop-display); }
+  #contenuto-principale .civic-panorama { padding-block: 2rem 1.5rem; }
+  #contenuto-principale .home-search { margin-top: 1rem; --field-size: 3.25rem; }
+  #contenuto-principale .home-today { gap: 1rem; padding-block: 1rem; }
+  #contenuto-principale .home-today section { padding: 1rem 1.25rem; }
+  #contenuto-principale .oggi-numbers .od-readout div { font-size: 2.75rem; }
+  #contenuto-principale .home-atlases { padding: 1.5rem; }
+  #contenuto-principale .home-atlases h2 { font-size: 1.875rem; }
+
+  /* Preserve the full illustrated scene (3000 × 1400), including foreground. */
+  #contenuto-principale .hn-stage {
+    max-width: clamp(44rem, 107dvh, 86rem);
+    margin-inline: auto;
+  }
+  #contenuto-principale .hn-title { padding-top: 1.25rem; }
+
+  #contenuto-principale .lx { padding-block: 1.25rem 2rem; }
+  #contenuto-principale .lx-top h1 { font-size: 2.125rem; }
+  #contenuto-principale .lx-groups { gap: 1.5rem; }
+  #contenuto-principale .lx-grid { gap: .75rem; }
+  #contenuto-principale .lx-grid a { gap: .875rem; padding-bottom: .75rem; }
+  #contenuto-principale .lx-grid .lx-art { width: clamp(5rem, 6vw, 6rem); }
+  #contenuto-principale :is(.contract-register, .contract-detail) { padding-top: 1.5rem; }
+
+  #contenuto-principale :is(.civic-title, .proposal-detail .proposal-heading,
+    .pi-head h1, .ets-page h1, .pr-hero h1, .sp-page h1, .memory-top h1,
+    .voc .voc-cover h1, .lt-reader h1) { font-size: var(--desktop-heading); }
+  #contenuto-principale :is(.branch-head, .vl-head, .na-intro, .sg-text,
+    .lt-night, .gl-cover, .po-head, .tr-page) h1 { font-size: var(--desktop-display); }
+  #contenuto-principale :is(.work-staff dd, .cr-numbers dd, .bike-big) {
+    font-size: clamp(2rem, 2.85vw, 2.75rem);
+  }
+  #contenuto-principale .sg-value { font-size: clamp(3rem, 4vw, 4rem); }
+}
