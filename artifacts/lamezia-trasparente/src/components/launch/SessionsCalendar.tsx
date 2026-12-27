@@ -28,6 +28,7 @@ export function labelForMonth(month: string) {
 }
 
 export function SessionsCalendar({
+  initiallyExpanded = false,
   records,
   month,
   day,
@@ -35,6 +36,7 @@ export function SessionsCalendar({
   allDates,
   onPick,
 }: {
+  initiallyExpanded?: boolean;
   records: RecordDate[];
   month: string;
   day: string;
@@ -42,7 +44,7 @@ export function SessionsCalendar({
   allDates: boolean;
   onPick: (month: string, day: string) => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(initiallyExpanded);
   const disclosure = useRef<HTMLButtonElement>(null);
   const [year, monthNumber] = month.split("-").map(Number);
   const firstDay = new Date(Date.UTC(year, monthNumber - 1, 1));
@@ -201,3 +203,4 @@ export function SessionsCalendar({
     </div>
   );
 }
+
