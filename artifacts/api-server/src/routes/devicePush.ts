@@ -240,3 +240,40 @@ export async function dispatchPush() {
     }
   }
 }
+
+// A provider accepting the request does not prove display on the device.
+devicePush.post("/test", async (req, res) => {
+  const token = auth.safeParse(req.body?.token);
+  if (!token.success) {
+    res.sendStatus(400);
+    return;
+  }
+  try {
+    const test = await pool.query<{ subscription: webpush.PushSubscription }>(
+      `update lumera_private.devices set tested=now() where owner=$1 and (tested is null or tested<now()-interval '1 minute') returning subscription`,
+      [digest(token.data)],
+    );
+    const device = test.rows[0];
+    if (!device) {
+      res.sendStatus(429);
+      return;
+    }
+    await webpush.sendNotification(
+      device.subscription,
+      JSON.stringify({
+        title: "’a Lumera",
+        body: "Notifica di prova. Tocca per aprire gli aggiornamenti.",
+        url: "/aggiornamenti",
+        tag: "lumera-test",
+      }),
+      {
+        TTL: 120,
+        timeout: 8000,
+        vapidDetails: { subject: origin, ...(await keys()) },
+      },
+    );
+    res.sendStatus(202);
+  } catch {
+    res.sendStatus(502);
+  }
+});

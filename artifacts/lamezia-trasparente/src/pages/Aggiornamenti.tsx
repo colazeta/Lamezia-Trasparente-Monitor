@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Bell, Check, Plus, X, Landmark, FileText, Search } from "lucide-react";
-import { apiFetch } from "../lib/apiBaseUrl";
+import { apiFetch, configuredApiBaseUrl } from "../lib/apiBaseUrl";
 import "./aggiornamenti.css";
 type Mode = "local" | "now" | "daily";
 type Prefs = Record<string, Mode>;
@@ -12,7 +12,15 @@ type Entry = {
   url: string;
 };
 type Data = { items: Entry[]; topics: Record<string, string>; key: string };
-const path = "/api/device-push";
+const path =
+  !configuredApiBaseUrl &&
+  [
+    "lameziatrasparente.it",
+    "www.lameziatrasparente.it",
+    "lamezia-trasparente.pages.dev",
+  ].includes(location.hostname)
+    ? "https://lamezia-trasparente-api.onrender.com/api/device-push"
+    : "/api/device-push";
 const storage = "lumera.alerts.1";
 function stored() {
   try {
@@ -23,8 +31,8 @@ function stored() {
 }
 const modes: Record<Mode, string> = {
   local: "Solo su ’a Lumera",
-  now: "Subito sul telefono",
-  daily: "Riepilogo alle 19",
+  now: "Avvisi sul telefono",
+  daily: "Riepilogo dalle 19",
 };
 const categories: Record<string, string[]> = {
   Luoghi: ["sambiase", "nicastro", "eufemia", "caronte"],
@@ -107,6 +115,28 @@ export function Aggiornamenti() {
     [mode, select] = useState<Mode>("local"),
     [busy, wait] = useState(false),
     [error, warn] = useState("");
+  const [delivery, status] = useState("");
+  async function testPush() {
+    status("Invio in corso…");
+    try {
+      const response = await apiFetch(path + "/test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          token: localStorage.getItem(storage + ".token"),
+        }),
+      });
+      status(
+        response.status === 202
+          ? "Prova inviata. Controlla il telefono."
+          : response.status === 429
+            ? "Attendi un minuto. Se il problema continua, riattiva gli avvisi."
+            : "Invio non riuscito. Riattiva gli avvisi.",
+      );
+    } catch {
+      status("Connessione non disponibile. Riprova.");
+    }
+  }
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     let active = true;
@@ -172,6 +202,7 @@ export function Aggiornamenti() {
     const next = { ...prefs };
     if (remove) delete next[id];
     else next[id] = mode;
+    status("");
     wait(true);
     warn("");
     try {
@@ -266,6 +297,15 @@ export function Aggiornamenti() {
               Le preferenze restano su questo dispositivo. Per le push salviamo
               anche iscrizione e interessi sul server.
             </p>
+            {ids.some((k) => prefs[k] !== "local") && (
+              <>
+                <button className="luRow" onClick={testPush}>
+                  <Bell />
+                  Invia una notifica di prova
+                </button>
+                <small role="status">{delivery}</small>
+              </>
+            )}
           </>
         )}
       </div>

@@ -10,5 +10,5 @@ CREATE TABLE lumera_private.vapid (
 CREATE TABLE lumera_private.devices (
   owner text PRIMARY KEY, endpoint text UNIQUE NOT NULL,
   subscription jsonb NOT NULL, prefs jsonb NOT NULL,
-  seen text[] NOT NULL, changed timestamptz(3) NOT NULL DEFAULT now()
+  seen text[] NOT NULL, tested timestamptz, changed timestamptz(3) NOT NULL DEFAULT now()
 );
