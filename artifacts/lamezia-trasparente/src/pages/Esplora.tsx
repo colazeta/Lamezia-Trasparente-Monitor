@@ -1,3 +1,8 @@
+import { lazy, Suspense } from "react";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
+import "./home.css";
+import "./homeMotion.css";
+import "./esplora.css";
 import { useState, type CSSProperties } from "react";
 import { Link, Redirect, useParams, useSearch } from "wouter";
 import { ChevronLeft, ChevronRight, Heart, Search } from "lucide-react";
@@ -11,6 +16,41 @@ import NotFound from "./not-found";
 import { collections, groups, matches } from "./exploreIndex";
 import "./illustratedIndex.css";
 
+const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
+const HomeSessions = lazy(() => import("./HomeSessions"));
+const HomeContracts = lazy(async () => ({
+  default: (await import("@/components/home/HomeContracts")).HomeContracts,
+}));
+const HomeVocabolario = lazy(async () => ({
+  default: (await import("@/components/home/HomeVocabolario")).HomeVocabolario,
+}));
+
+function Extra({ slug }: { slug: string }) {
+  if (slug === "decisioni")
+    return (
+      <Suspense fallback={<ListSkeleton label="Carico le sedute…" />}>
+        <div className="branch-extra civic-bulletin">
+          <HomeSessions />
+        </div>
+      </Suspense>
+    );
+  if (slug === "spesa")
+    return (
+      <Suspense fallback={<ListSkeleton label="Carico i contratti…" />}>
+        <div className="branch-extra civic-bulletin">
+          <HomeContracts />
+        </div>
+      </Suspense>
+    );
+  if (slug === "tradizioni")
+    return (
+      <Suspense fallback={null}>
+        <AccaddeOggi index={false} />
+        <HomeVocabolario />
+      </Suspense>
+    );
+  return null;
+}
 function art(i: number): CSSProperties {
   const stops = [0.5, 50, 99.5];
   return {
@@ -123,51 +163,56 @@ export function Raccolta() {
   if (!branch) return <NotFound />;
   const { label, items } = branch;
   return (
-    <div className="lx lx-detail">
-      <PageMeta
-        title={label + " — a Lumera"}
-        description={
-          label + " a Lamezia Terme. " + items.map((i) => i.label).join(", ")
-        }
-        path={"/esplora/" + ramo}
-      />
-      <header className="lx-banner">
-        {c && <div aria-hidden className="lx-art" style={art(c.index)} />}
-        <Link href="/esplora" aria-label="Torna a Esplora">
-          <ChevronLeft size={22} aria-hidden />
-        </Link>
-        <h1>
-          {ramo === "tradizioni" ? (
-            <>
-              Memorie <i>di Lamezia</i>
-            </>
-          ) : ramo === "oggi" ? (
-            <>
-              Vivere <i>Lamezia</i>
-            </>
-          ) : ramo === "chi-governa" ? (
-            <>
-              Chi <i>governa</i>
-            </>
-          ) : (
-            label
+    <>
+      <div className="lx lx-detail">
+        <PageMeta
+          title={label + " — a Lumera"}
+          description={
+            label + " a Lamezia Terme. " + items.map((i) => i.label).join(", ")
+          }
+          path={"/esplora/" + ramo}
+        />
+        <header className="lx-banner">
+          {c && <div aria-hidden className="lx-art" style={art(c.index)} />}
+          <Link href="/esplora" aria-label="Torna a Esplora">
+            <ChevronLeft size={22} aria-hidden />
+          </Link>
+          <h1>
+            {ramo === "tradizioni" ? (
+              <>
+                Memorie <i>di Lamezia</i>
+              </>
+            ) : ramo === "oggi" ? (
+              <>
+                Vivere <i>Lamezia</i>
+              </>
+            ) : ramo === "chi-governa" ? (
+              <>
+                Chi <i>governa</i>
+              </>
+            ) : (
+              label
+            )}
+            <em>.</em>
+          </h1>
+        </header>
+        <div>
+          <Rows items={items} />
+          {ramo === "osservatorio" && (
+            <Link className="lx-clear" href="/opendata#ricerca">
+              Turismo a Lamezia
+            </Link>
           )}
-          <em>.</em>
-        </h1>
-      </header>
-      <div>
-        <Rows items={items} />
-        {ramo === "osservatorio" && (
-          <Link className="lx-clear" href="/opendata#ricerca">
-            Turismo a Lamezia
-          </Link>
-        )}
-        {ramo === "legalita" && (
-          <Link className="lx-clear" href="/legalita">
-            Guida alle verifiche
-          </Link>
-        )}
+          {ramo === "legalita" && (
+            <Link className="lx-clear" href="/legalita">
+              Guida alle verifiche
+            </Link>
+          )}
+        </div>
       </div>
-    </div>
+      <div className="civic-wrap branch-body">
+        <Extra slug={ramo} />
+      </div>
+    </>
   );
 }
