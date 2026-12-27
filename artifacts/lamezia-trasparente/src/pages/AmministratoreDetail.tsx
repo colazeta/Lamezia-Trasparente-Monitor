@@ -11,6 +11,7 @@ import { OfficialMandate } from "./OfficialMandate";
 import {
   useGetOfficial,
   useListOfficials,
+  getListOfficialsQueryKey,
   getGetOfficialQueryKey,
 } from "@workspace/api-client-react";
 import {
@@ -164,7 +165,7 @@ function ProfilePage() {
   const fallbackOfficial = getStaticOfficial(routeId);
   const bySlug = fallbackOfficial?.slug === routeId && fallbackOfficial.role === "consigliere";
   const {data: directory} = useListOfficials({role:"consigliere"}, {
-    query: {enabled:bySlug, staleTime:300000, refetchOnWindowFocus:true}
+    query: {queryKey:getListOfficialsQueryKey({role:"consigliere"}),enabled:bySlug, staleTime:300000, refetchOnWindowFocus:true}
   });
   const matches = bySlug && isOfficialList(directory)
     ? directory.filter(o=>o.slug===routeId && o.name===fallbackOfficial?.name)
