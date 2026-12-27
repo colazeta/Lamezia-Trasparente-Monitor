@@ -67,6 +67,15 @@ export const RELEASES: readonly NewsItem[] = [
   },
   {
     on: "2026-12-27",
+    branch: "sito",
+    kind: "revision",
+    title: "Lamezia in numeri",
+    text: "Tocca il grafico per leggere residenti, passeggeri e temperature nei diversi periodi. Apri la scheda per approfondire.",
+    href: "/",
+    ref: 2594,
+  },
+  {
+    on: "2026-12-27",
     branch: "legalita",
     kind: "revision",
     title: "Schede di cronaca",
