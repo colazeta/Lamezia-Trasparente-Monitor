@@ -1,3 +1,5 @@
+import { useHistoryState } from "wouter/use-browser-location";
+import "./delibereRegistro.css";
 import { ArrowLeft, ArrowRight, ExternalLink, FileText } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRoute } from "wouter";
@@ -58,12 +60,17 @@ function useCouncilSession(item: DeliberaListItem) {
 
 /** `/delibere/:id`: una decisione, con ciò che la collega al resto del sito. */
 export function DeliberaDetail() {
+  const search = useHistoryState<{ decisionsSearch?: string } | null>()
+    ?.decisionsSearch;
   const [, params] = useRoute("/delibere/:id");
   const { items } = useDelibere();
   const item = items.find(({ publicId }) => publicId === params?.id);
   return (
-    <div className="civic-wrap civic-directory acts-page">
-      <Link className="acts-back" href="/delibere">
+    <div className="civic-wrap civic-directory acts-page decision-sheet">
+      <Link
+        className="acts-back"
+        href={search ? "/delibere?" + search : "/delibere"}
+      >
         <ArrowLeft aria-hidden="true" /> Delibere
       </Link>
       {item ? (
@@ -117,10 +124,7 @@ function Delibera({
     .slice(0, RELATED);
 
   const facts: [string, ReactNode][] = [
-    [
-      "Atto",
-      `${name}${item.actDate ? ` del ${longDate(item.actDate.slice(0, 10))}` : ""}`,
-    ],
+    ["Data dell’atto", item.actDate && longDate(item.actDate.slice(0, 10))],
     [
       provision ? "Nel registro dal" : "Pubblicata il",
       published && longDate(published),
@@ -170,7 +174,10 @@ function Delibera({
       />
       <header className="acts-head">
         <ThemeIcon theme={item.themeId} />
-        <h1 className="civic-title">{title}</h1>
+        <div>
+          {title !== name && <span>{name}</span>}
+          <h1 className="civic-title">{title}</h1>
+        </div>
       </header>
       {long ? <p className="acts-subject">{item.subject}</p> : null}
       {citation ? (
