@@ -140,7 +140,7 @@ export function searchPublications(
         record.number,
         record.act?.number,
         record.cig,
-        titles?.get(publicationId(record.number)),
+        !isPersonal(record) && titles?.get(publicationId(record.number)),
       ]
         .filter(Boolean)
         .join(" "),
