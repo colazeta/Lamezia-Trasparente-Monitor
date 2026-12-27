@@ -174,7 +174,7 @@ try {
   `, [taxSource]), true, "The dossier must distinguish a proposed date from effective taxation");
   console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
 
-  const bar = 'nav[aria-label="Navigazione principale"] .civic-explore-trigger';
+  const bar = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
   const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
@@ -236,27 +236,28 @@ try {
       rect.bottom <= innerHeight && document.activeElement === heading;
   `));
   console.log("Mobile Chrome 390px: cold Scordovillo link opened and focused its heading without manual scrolling.");
-  const collection = '.explore section[aria-labelledby="raccolta"]';
+  const collection = '.lx-detail .lx-list';
   const collectionAlbo = `${collection} a[href="/albo/"]`;
-  const collectionOpenData = '.branch-list a[href="/opendata"]';
+  const collectionOpenData = '.lx-list a[href="/opendata"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
   await until("Bottom bar on the home", () => has(bar));
   await checkLayout(bar);
   assert.equal(await run(`
     const nav = document.querySelector(arguments[0]).closest("nav");
-    const plus = nav.querySelector('button[aria-label="Partecipa"]').getBoundingClientRect();
+    const plus = nav.querySelector('a[href="/segnalazioni"]').getBoundingClientRect();
     return nav.children.length === 3 && nav.firstElementChild.textContent.trim() === "Oggi" &&
       nav.lastElementChild.textContent.trim() === "Esplora" &&
       plus.width >= 44 && plus.height >= 44 && Math.abs(plus.left + plus.width / 2 - innerWidth / 2) <= 1;
   `, [bar]), true, "Oggi, centred participation action and Esplora at 390px");
   await tap(bar);
-  const mobileArchive = '.civic-explore a[href="/esplora"]';
-  await until("Esplora shows Archivio and its sheet has finished opening", () => run(`
-    const link = document.querySelector(arguments[0]);
-    return !!link && !link.closest(".civic-explore").getAnimations().length;
-  `, [mobileArchive]));
-  await checkLayout(mobileArchive);
-  await tap(mobileArchive);
+  const decisionsTile = '.lx-grid a[href="/esplora/decisioni"]';
+  await until("Nine distinct illustrated collections", () => run(`
+    const links = [...document.querySelectorAll(".lx-grid a")];
+    return links.length === 9 && new Set(links.map(a => a.href)).size === 9 &&
+      links.every(a => a.querySelector(".lx-art")?.offsetWidth > 0);
+  `));
+  await checkLayout(decisionsTile);
+  await tap(decisionsTile);
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
   await checkLayout(collectionAlbo);
   await tap(collectionAlbo);
@@ -282,7 +283,7 @@ try {
   await until("Open Data page", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/opendata" &&
       await has("main h1"));
-  console.log("Mobile Chrome 390px: the current Albo is two taps from the home and Open Data one tap from its collection.");
+  console.log("Mobile Chrome 390px: the current Albo is three taps from the home and Open Data one tap from its collection.");
 
   const dataStatus = "#opendata-series-status";
   const dataStatusSummary = `${dataStatus} summary`;
@@ -499,6 +500,8 @@ try {
 
   const sessionsLink = `${collection} a[href="/convocazioni"]`;
   await request(`${session}/url`, "POST", { url: app + "/esplora/" });
+  await until("Decisions tile", () => has(decisionsTile));
+  await tap(decisionsTile);
   await until("Link to council and commission sessions", () => has(sessionsLink));
   await checkLayout(sessionsLink);
   await tap(sessionsLink);
@@ -1897,15 +1900,13 @@ try {
   }
   await tap(nextMemory);
   await until("Memorie moves to the second scene", () => has('.oggi-memory .oggi-step:nth-of-type(3)[aria-current="page"]'));
-  const exploreHome = 'nav[aria-label="Navigazione principale"] .civic-explore-trigger';
+  const exploreHome = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
   await tap(exploreHome);
-  const groupLegal = '.civic-explore details:has(a[href="/legalita"]) summary';
-  await until("Esplora shows Legalità", () => run(`
-    const link=document.querySelector(arguments[0]);
-    return !!link && !link.closest(".civic-explore").getAnimations().length;
-  `,[groupLegal]));
-  if (!await run("return document.querySelector(arguments[0]).parentElement.open",[groupLegal])) await tap(groupLegal);
-  const guide = '.civic-explore details[open] a[href="/legalita"]';
+  const groupLegal = '.lx-grid a[href="/esplora/legalita"]';
+  await until("Esplora shows Legalità", () => has(groupLegal));
+  await checkLayout(groupLegal);
+  await tap(groupLegal);
+  const guide = '.lx-detail a[href="/legalita"]';
   await until("Legalità from Esplora", () => has(guide));
   await checkLayout(guide);
   await tap(guide);
