@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
+    branch: "sito",
+    kind: "revision",
+    title: "Lamezia in numeri",
+    text: "Da Oggi puoi confrontare le date, leggere i grafici e scaricare in CSV residenti, passeggeri e temperature.",
+    href: "/",
+    ref: 2594,
+  },
+  {
+    on: "2026-12-27",
     branch: "legalita",
     kind: "revision",
     title: "Schede di cronaca",
