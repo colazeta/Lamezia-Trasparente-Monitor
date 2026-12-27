@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { collect, preview } from "./build-novita.mjs";
+import { buildTarget, collect, preview } from "./build-novita.mjs";
 
 test("stati, data italiana, esclusione dei duplicati e delle PR non distribuite", async () => {
   const time = "2026-12-26T23:15:00Z";
@@ -29,4 +29,14 @@ test("l’anteprima legge solo la nuova scheda della PR corrispondente", () => {
     patch: '-  { title: "Prima", ref: 18, },\n+  {\n+    title: "La mappa",\n+    branch: "mappe",\n+    kind: "section",\n+    ref: 19,\n+  },'}];
   assert.equal(preview({number:18}, files), undefined);
   assert.deepEqual(preview({number:19}, files), {title:"La mappa", ref:19, branch:"mappe", kind:"section"});
+});
+
+test("Pages usa la revisione nativa e non inoltra credenziali, senza doppia esecuzione", () => {
+  const env = { CF_PAGES: "1", CF_PAGES_BRANCH: "main", CF_PAGES_COMMIT_SHA: "a".repeat(40),
+    GITHUB_SHA: "b".repeat(40), GITHUB_TOKEN: "test" };
+  assert.deepEqual(buildTarget(env, true), { sha: env.CF_PAGES_COMMIT_SHA, headers: {} });
+  assert.equal(buildTarget({ ...env, CF_PAGES_BRANCH: "preview" }, true), undefined);
+  assert.equal(buildTarget({ ...env, CF_PAGES: undefined }, true), undefined);
+  assert.equal(buildTarget({}, true), undefined);
+  assert.equal(buildTarget(env, false).sha, env.GITHUB_SHA);
 });
