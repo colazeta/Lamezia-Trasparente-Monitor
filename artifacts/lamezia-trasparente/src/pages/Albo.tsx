@@ -260,7 +260,12 @@ export function Albo() {
             <select
               aria-label="Giorno di pubblicazione"
               value={date}
-              onChange={(event) => update({ giorno: event.target.value })}
+              onChange={(event) =>
+                update({
+                  giorno: event.target.value,
+                  vista: calendar ? "" : view,
+                })
+              }
             >
               <option value="">Tutti i giorni</option>
               {dates.map(({ day, label }) => (

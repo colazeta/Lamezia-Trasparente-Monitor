@@ -342,3 +342,13 @@
     padding-inline: 1.4rem;
   }
 }
+/* L’oggetto intero resta nella scheda e nel nome accessibile del link. */
+.register-entry strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.register-entry a:focus-visible strong {
+  display: block;
+}
