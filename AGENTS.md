@@ -148,3 +148,19 @@ Fallback rules:
 A final response without the `Materialization` section and a verifiable PR, complete unified diff, complete small file bundle or explicit blocker must be triaged as `output-without-PR` or `invalid-output`, must not count as an active slot, and must not be treated as completed work.
 
 See also: `docs/automation/codex-materialization-by-design.md` and `docs/automation/codex-pr-materialization.md`.
+
+For other development tools, apply the same civic, validation and review rules. See [CI](.github/workflows/ci.yml) for the full execution sequence including `pnpm -r --if-present run test`, [architecture](docs/architecture/README.md) for integrations and [deployment](docs/frontend-deployment.md) for service boundaries. The Codex-specific delivery format above remains unchanged.
+
+## Handover between development tools
+
+Start from current main. Read the issue and check open PRs for overlapping work before editing. If your tool does not discover this file, explicitly include it in the task. Keep durable decisions in the repository and link the relevant issue. A private conversation is not a prerequisite.
+
+Use this handover in the PR and update it when the head changes:
+
+- Goal, issue, acceptance test and exclusions.
+- Base and tested head SHA, changed paths, decision and rationale.
+- Commands actually run, outcomes, skipped checks and reasons. Link CI runs for this head. Never infer success from an empty run list.
+- Remaining risk, rollback procedure and next action. For external jobs record trigger, time zone, inputs, outputs, required permission names and duplicate prevention. Never include secret values or private records.
+- After merge record the integrated SHA and main CI link. For public changes verify the deployed revision and the affected user journey separately. Mark missing evidence as unverified. For regressions use a reviewed revert PR and assess any persistent side effects separately.
+
+To rehearse a switch, give a second tool only the repository and issue in a clean workspace. Start read-only, reproduce a relevant test and compare the expected result before granting write access. Keep one active scheduler per job.
