@@ -115,6 +115,7 @@ A trusted branch still requires manual merge when any changed file matches one o
 
 - `.github/*`
 - `.agents/*`
+- `AGENTS.md` at root or in any subdirectory. Both the old and new names of renamed files are checked on initial routing and on refresh.
 - `docs/automation/*`
 - dependency manifests and lockfiles: `package.json`, `pnpm-lock.yaml`, `package-lock.yaml`/`package-lock.json`, `yarn.lock` as applicable to the workflow matcher;
 - `.env*` and nested environment files;
