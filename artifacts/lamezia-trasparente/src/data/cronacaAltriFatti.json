@@ -5,18 +5,25 @@
     "testo": "Due auto si sono scontrate in serata. Una persona è morta e un’altra è rimasta ferita. La polizia locale ha effettuato i rilievi.",
     "fonti": [
       {
-        "nome": "ANSA",
-        "url": "https://www.ansa.it/calabria/notizie/2026/12/23/incidente-stradale-a-lamezia-terme-una-vittima-e-un-ferito_d5824e2e-d801-4a1b-8ef8-cbcf2378be92.html"
+        "url": "https://www.ansa.it/calabria/notizie/2026/12/23/incidente-stradale-a-lamezia-terme-una-vittima-e-un-ferito_d5824e2e-d801-4a1b-8ef8-cbcf2378be92.html",
+        "pubblicata": "2026-12-23",
+        "id": "6ddff0f6-3631-4e0a-9a98-3fb2d327315d"
       },
       {
-        "nome": "Soverato Web",
-        "url": "https://www.soveratoweb.com/incidente-stradale-sulla-sp-113-un-deceduto-e-un-ferito/"
+        "url": "https://www.soveratoweb.com/incidente-stradale-sulla-sp-113-un-deceduto-e-un-ferito/",
+        "pubblicata": "2026-12-23",
+        "id": "b7e367cd-8162-4dc1-be39-2d024b554695"
       },
       {
-        "nome": "Calabria News",
-        "url": "https://www.calabrianews.it/lamezia-terme-incidente-stradale-sulla-sp-113-un-deceduto-e-un-ferito/"
+        "url": "https://www.calabrianews.it/lamezia-terme-incidente-stradale-sulla-sp-113-un-deceduto-e-un-ferito/",
+        "pubblicata": "2026-12-23",
+        "id": "0192c5a6-b443-47cc-b096-28e57a723282"
       }
-    ]
+    ],
+    "codice": "CG01",
+    "id": "f6a99228-2f06-4737-b0cf-1458aabf498f",
+    "verifica": "2026-12-27",
+    "luogo": "comune"
   },
   {
     "giorno": "2026-12-22",
@@ -24,18 +31,25 @@
     "testo": "L’intervento della mattina rientra nel piano di trasferimento degli abitanti. Una delle tre unità era un container.",
     "fonti": [
       {
-        "nome": "CatanzaroInforma",
-        "url": "https://www.catanzaroinforma.it/cronaca/2026/12/22/scordovillo-nuove-demolizioni-ricollocato-circa-il-70-degli-originari-occupanti-del-campo/437928/"
+        "url": "https://www.catanzaroinforma.it/cronaca/2026/12/22/scordovillo-nuove-demolizioni-ricollocato-circa-il-70-degli-originari-occupanti-del-campo/437928/",
+        "pubblicata": "2026-12-22",
+        "id": "604afa6d-0822-42ca-b110-fcb8c70790ab"
       },
       {
-        "nome": "City One",
-        "url": "https://cityonelamezia.it/2026/12/22/scordovillo-nuova-operazione-demolizione-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari/"
+        "url": "https://cityonelamezia.it/2026/12/22/scordovillo-nuova-operazione-demolizione-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari/",
+        "pubblicata": "2026-12-22",
+        "id": "785afbb1-e4aa-4186-8d2b-d13c0786b340"
       },
       {
-        "nome": "Corriere di Lamezia",
-        "url": "https://www.corrieredilamezia.it/attualita/2026_12_22/lamezia-scordovillo-nuova-operazione-di-demolizione-dei-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari-2_69504/"
+        "url": "https://www.corrieredilamezia.it/attualita/2026_12_22/lamezia-scordovillo-nuova-operazione-di-demolizione-dei-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari-2_69504/",
+        "pubblicata": "2026-12-22",
+        "id": "c8ea96f5-0d02-415f-92f5-b844021b56fe"
       }
-    ]
+    ],
+    "codice": "CG06",
+    "id": "2523da8d-dba1-4e91-90c4-1eb462a47025",
+    "verifica": "2026-12-27",
+    "luogo": "comune"
   },
   {
     "giorno": "2026-12-03",
@@ -43,14 +57,20 @@
     "testo": "Nella stessa giornata le persone che vi abitavano hanno trovato sistemazione in altri alloggi.",
     "fonti": [
       {
-        "nome": "City One",
-        "url": "https://cityonelamezia.it/2026/12/03/scordovillo-nuova-fase-di-demolizioni-e-ricollocazione-delle-famiglie/"
+        "url": "https://cityonelamezia.it/2026/12/03/scordovillo-nuova-fase-di-demolizioni-e-ricollocazione-delle-famiglie/",
+        "pubblicata": "2026-12-03",
+        "id": "67ab781d-f353-4dd9-8245-485befc26e70"
       },
       {
-        "nome": "Corriere di Lamezia",
-        "url": "https://www.corrieredilamezia.it/attualita/2026_12_03/lamezia-scordovillo-nuova-operazione-di-demolizione-dei-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari_68892/"
+        "url": "https://www.corrieredilamezia.it/attualita/2026_12_03/lamezia-scordovillo-nuova-operazione-di-demolizione-dei-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari_68892/",
+        "pubblicata": "2026-12-03",
+        "id": "0748b8cc-a7f4-44ea-b37f-f5316a088b15"
       }
-    ]
+    ],
+    "codice": "CG06",
+    "id": "eeaa6aec-8cd8-4fed-8354-9ec53f4a42ff",
+    "verifica": "2026-12-27",
+    "luogo": "comune"
   },
   {
     "giorno": "2026-11-17",
@@ -58,14 +78,20 @@
     "testo": "I residenti sono stati trasferiti in appartamenti in città. Le due cronache del 18 novembre riferiscono l’intervento al giorno precedente.",
     "fonti": [
       {
-        "nome": "City One",
-        "url": "https://cityonelamezia.it/2026/11/18/campo-rom-di-scordovillo-proseguono-le-operazioni-di-abbattimento-delle-baracche-e-di-delocalizzazione-dei-rom/"
+        "url": "https://cityonelamezia.it/2026/11/18/campo-rom-di-scordovillo-proseguono-le-operazioni-di-abbattimento-delle-baracche-e-di-delocalizzazione-dei-rom/",
+        "pubblicata": "2026-11-18",
+        "id": "e9893b16-6ab1-4163-bd10-cfa1881cca71"
       },
       {
-        "nome": "Corriere di Lamezia",
-        "url": "https://www.corrieredilamezia.it/attualita/2026_11_18/lamezia-campo-rom-di-scordovillo-proseguono-le-operazioni-di-abbattimento-delle-baracche-e-di-delocalizzazione-dei-rom_68457/"
+        "url": "https://www.corrieredilamezia.it/attualita/2026_11_18/lamezia-campo-rom-di-scordovillo-proseguono-le-operazioni-di-abbattimento-delle-baracche-e-di-delocalizzazione-dei-rom_68457/",
+        "pubblicata": "2026-11-18",
+        "id": "a66cbb75-cfd2-486a-bca0-7d3117eb52ac"
       }
-    ]
+    ],
+    "codice": "CG06",
+    "id": "14dedf9b-5849-4082-8675-a7e23d985c1e",
+    "verifica": "2026-12-27",
+    "luogo": "comune"
   },
   {
     "giorno": "2026-11-06",
@@ -73,17 +99,212 @@
     "testo": "Durante la pulizia di un terreno privato il mezzo è precipitato per circa sei metri. Il conducente, soccorso dai vigili del fuoco, è morto il giorno successivo.",
     "fonti": [
       {
-        "nome": "Corriere di Lamezia",
-        "url": "https://www.corrieredilamezia.it/cronaca/2026_11_06/lamezia-precipita-con-bobcat-in-un-burrone-soccorso-dai-vigili-del-fuoco_68119/"
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_11_06/lamezia-precipita-con-bobcat-in-un-burrone-soccorso-dai-vigili-del-fuoco_68119/",
+        "pubblicata": "2026-11-06",
+        "id": "8a2e8788-c6ad-4381-966a-c8b59b1a28e1"
       },
       {
-        "nome": "City One",
-        "url": "https://cityonelamezia.it/2026/11/08/cade-con-il-bobcat-in-un-burrone-di-sei-metri-a-lamezia-muore-imprenditore-edile/"
+        "url": "https://cityonelamezia.it/2026/11/08/cade-con-il-bobcat-in-un-burrone-di-sei-metri-a-lamezia-muore-imprenditore-edile/",
+        "pubblicata": "2026-11-08",
+        "id": "37aed2f2-899f-4b8b-811d-7f2922cb0e72"
       },
       {
-        "nome": "ANSA",
-        "url": "https://www.ansa.it/calabria/notizie/2026/11/08/cade-in-un-burrone-alla-guida-del-bobcat-morto-un-imprenditore-edile_4ff7fbd4-07e1-4721-9641-5099728ddc64.html"
+        "url": "https://www.ansa.it/calabria/notizie/2026/11/08/cade-in-un-burrone-alla-guida-del-bobcat-morto-un-imprenditore-edile_4ff7fbd4-07e1-4721-9641-5099728ddc64.html",
+        "pubblicata": "2026-11-08",
+        "id": "c52160c4-4408-4d83-a129-61758628cb7f"
       }
-    ]
+    ],
+    "codice": "CG02",
+    "id": "b0324162-b5b0-451a-bff4-62b22fc14558",
+    "verifica": "2026-12-27",
+    "luogo": "comune"
+  },
+  {
+    "giorno": "2026-06-05",
+    "titolo": "Soccorso lungo la linea ferroviaria per Reggio Calabria",
+    "testo": "Nella notte i vigili del fuoco sono intervenuti nel territorio comunale per soccorrere una persona ferita lungo i binari dopo il passaggio di un treno merci.",
+    "codice": "CG03",
+    "luogo": "comune",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/investito-da-un-treno-merci-lamezia-giovane-soccorso-nella-notte/",
+        "pubblicata": "2026-06-05",
+        "id": "d74471fa-ee2e-4d3c-a69e-075afaca6137"
+      },
+      {
+        "url": "https://cityonelamezia.it/2026/06/05/lamezia-giovane-ferito-lungo-la-tratta-ferroviaria-intervento-dei-vigili-del-fuoco/",
+        "pubblicata": "2026-06-05",
+        "id": "7d819d01-019b-437a-9c88-0a0a00eeee49"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_06_05/lamezia-soccorso-lungo-la-ferrovia-giovane-ferito-dopo-il-passaggio-di-un-treno-merci_63419/",
+        "pubblicata": "2026-06-05",
+        "id": "ac4a7741-975e-4cba-a905-88fdb33523ec"
+      }
+    ],
+    "id": "d4adb666-6371-4180-8e51-93b490e1e404",
+    "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2026-02-19",
+    "titolo": "Auto fuori controllo in via Gioacchino Murat",
+    "testo": "Nella mattinata un’auto è uscita di strada. Il conducente è rimasto ferito. Non risultano altri veicoli coinvolti.",
+    "codice": "CG01",
+    "luogo": "comune",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-auto-fuori-controllo-in-via-murat-ferito-conducente/",
+        "pubblicata": "2026-02-19",
+        "id": "36d90b94-d9b3-47e6-9026-4902b4808736"
+      },
+      {
+        "url": "https://www.corrieredellacalabria.it/2026/02/19/perde-il-controllo-della-propria-auto-uomo-ferito-a-lamezia-terme/",
+        "pubblicata": "2026-02-19",
+        "id": "38623298-f894-4fcd-8ca8-5a87727f0898"
+      }
+    ],
+    "id": "da91f8cb-a65e-446e-b80b-32308f182a9b",
+    "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2026-02-14",
+    "titolo": "Scontro al bivio Bagni",
+    "testo": "Un’auto e un furgone si sono scontrati nel primo pomeriggio. I vigili del fuoco hanno liberato una persona rimasta incastrata nell’auto.",
+    "codice": "CG01",
+    "luogo": "comune",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-incidente-al-bivio-bagni-ferita-una-giovane/",
+        "pubblicata": "2026-02-14",
+        "id": "fbcd2a81-930e-4f89-947a-29d604211040"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_02_14/lamezia-incidente-stradale-tra-due-veicoli-ferita-giovane-donna_59112/",
+        "pubblicata": "2026-02-14",
+        "id": "2a9b6824-74fb-41f7-8cb7-3df680a63dca"
+      },
+      {
+        "url": "https://www.corrieredellacalabria.it/2026/02/14/incidente-a-lamezia-giovane-ferita-estratta-dalle-lamiere/",
+        "pubblicata": "2026-02-14",
+        "id": "06e57eef-fe3b-4da2-b36c-e2ff32d8bb36"
+      }
+    ],
+    "id": "258868e0-d4cd-456c-9732-858cf1224cbc",
+    "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2026-01-15",
+    "titolo": "Scontro mortale sulla statale 18 alla Marinella",
+    "testo": "Le cronache riferiscono una vittima e più feriti nello scontro della sera del 15 gennaio. La notizia del 16 si riferisce alla sera precedente.",
+    "codice": "CG01",
+    "luogo": "marinella",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/tragico-incidente-a-lamezia-sulla-ss18-un-morto/",
+        "pubblicata": "2026-01-15",
+        "id": "70e67cba-2000-4cf0-b4e0-229c474cdc1b"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_01_16/lamezia-tragedia-sulla-ss18-frontale-micidiale-in-localita-marinella-un-morto-feriti-e-strada-chiusa-per-ore_58147/",
+        "pubblicata": "2026-01-16",
+        "id": "7ae1b681-affd-4eb2-8bcf-c40ab45bf479"
+      }
+    ],
+    "id": "3b8928f3-23dd-4a2c-ab1f-220b2c05585b",
+    "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2026-01-04",
+    "titolo": "Auto ribaltata in via Giorgio La Pira",
+    "testo": "Due auto si sono scontrate in mattinata. Una si è ribaltata su un fianco, occupando parte della carreggiata.",
+    "codice": "CG01",
+    "luogo": "comune",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-incidente-stradale-in-via-giorgio-la-pira-un-ferito/",
+        "pubblicata": "2026-01-04",
+        "id": "7aa6100f-ff45-407c-8014-5f3f37f6cc7d"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_01_04/lamezia-incidente-stradale-in-via-la-pira-un-ferito_57835/",
+        "pubblicata": "2026-01-04",
+        "id": "bcd798e6-32f7-46e4-b23f-d588e0459c48"
+      }
+    ],
+    "id": "09d9056c-3cfa-4522-8399-459dffbba590",
+    "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2025-12-23",
+    "titolo": "Auto e furgone si scontrano in via delle Rose",
+    "testo": "Nel primo pomeriggio due mezzi si sono scontrati all’incrocio con via Stefanizzi. Una persona è rimasta ferita.",
+    "codice": "CG01",
+    "luogo": "comune",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-incidente-stradale-su-via-delle-rose-un-ferito/",
+        "pubblicata": "2025-12-23",
+        "id": "4edbb180-dc22-4c7c-9421-dc18256ad7d2"
+      },
+      {
+        "url": "https://cityonelamezia.it/2025/12/23/lamezia-terme-scontro-tra-auto-e-furgone-un-ferito-in-via-delle-rose/",
+        "pubblicata": "2025-12-23",
+        "id": "353965a5-51c8-4ef8-93fc-f73fcfeea2e2"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/cronaca/2025_12_23/lamezia-incidente-stradale-in-via-delle-rose-un-ferito_57589/",
+        "pubblicata": "2025-12-23",
+        "id": "04306592-9392-4b2f-a15b-d0bc56afd1bf"
+      }
+    ],
+    "id": "a4975bf1-f7c7-443a-bec7-798052d625d4",
+    "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2025-11-12",
+    "titolo": "Due feriti in via Prunia",
+    "testo": "Due auto si sono scontrate in mattinata e una si è ribaltata. I sanitari del 118 hanno soccorso due persone.",
+    "codice": "CG01",
+    "luogo": "comune",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-violento-scontro-in-via-prunia-auto-si-ribalta-dopo-impatto/",
+        "pubblicata": "2025-11-12",
+        "id": "3f3dc04a-9940-4920-8c0e-e21f2d5601f5"
+      },
+      {
+        "url": "https://cityonelamezia.it/2025/11/12/incidente-stradale-a-lamezia-terme-due-vetture-coinvolte-e-due-persone-ferite/",
+        "pubblicata": "2025-11-12",
+        "id": "3c056bbb-fe2a-461d-bc54-d7b2e0b61e49"
+      },
+      {
+        "url": "https://www.corrieredellacalabria.it/2025/11/12/incidente-stradale-a-lamezia-terme-due-feriti-trasportati-in-ospedale/",
+        "pubblicata": "2025-11-12",
+        "id": "debf3de1-453f-40ac-8da2-df7393e87e4b"
+      }
+    ],
+    "id": "a1dc26f6-a7d9-4051-96c1-639d7ca29646",
+    "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2025-03-14",
+    "titolo": "Auto ribaltata in via delle Terme",
+    "testo": "Nel pomeriggio un’auto ha urtato un muro e si è ribaltata. Le cronache riferiscono il coinvolgimento di altri due veicoli.",
+    "codice": "CG01",
+    "luogo": "comune",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-incidente-stradale-via-terme-ferita-una-donna-due-bambine/",
+        "pubblicata": "2025-03-14",
+        "id": "dfb2815e-989a-40da-8427-8298e7b2f66f"
+      },
+      {
+        "url": "https://www.corrieredellacalabria.it/2025/03/14/incidente-a-lamezia-auto-si-ribalta-in-via-delle-terme-ferita-una-donna-interviene-lelisoccorso-foto/",
+        "pubblicata": "2025-03-14",
+        "id": "024ea89d-6144-426a-ad60-0d249c2a1519"
+      }
+    ],
+    "id": "b46d6ba2-7485-45c3-acbe-2dca6e9a270f",
+    "verifica": "2026-12-27"
   }
 ]

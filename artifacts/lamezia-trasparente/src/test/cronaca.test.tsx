@@ -7,6 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import axe from "axe-core";
+import fatti from "@/data/cronacaAltriFatti.json";
 import edizione from "@/data/cronaca.json";
 import {
   archivio,
@@ -15,6 +16,7 @@ import {
   fasi,
   filtra,
   leggiArchivio,
+  registroUnico,
   numeroArticoli,
   serieStorica,
   voci,
@@ -31,28 +33,32 @@ afterEach(() => {
 });
 
 describe("Cronaca di Lamezia", () => {
-  it("separa gli altri fatti da schede, filtri e conteggi", () => {
+  it("integra i fatti generali secondo la data, senza attribuire condotte", () => {
+    const items = filtra(archivio!, { ...vuoti, famiglia: "Cronaca generale" });
+    expect(items).toHaveLength(fatti.length);
+    expect(items.every(e => e.catalogo === "generale" && !e.offences.length)).toBe(true);
+    expect(items.map(e => e.temporal.start)).toEqual(fatti.map(r => r.giorno).sort().reverse());
+    expect(csv(items, "")).toContain("generale");
+    expect(episodioDa(ancora(items[0].event_id))).toEqual(items[0]);
     render(<Cronaca />);
-    const extra = screen.getByLabelText("Altri fatti di cronaca");
-    fireEvent.click(extra.querySelector("summary")!);
-    expect(extra.querySelector("article")).toBeNull();
-    const dates = [...extra.querySelectorAll("time")].map(t => t.dateTime);
-    expect(dates).toContain("2026-12-23");
-    expect(dates).toEqual([...dates].sort().reverse());
-    for (const row of extra.querySelectorAll("details > div")) {
-      const links = [...row.querySelectorAll("a")];
-      expect(new Set(links.map(a => a.hostname)).size).toBeGreaterThan(1);
-      expect(links.every(a => a.protocol === "https:")).toBe(true);
-    }
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "rapina" } });
-    expect(screen.queryByLabelText("Altri fatti di cronaca")).toBeNull();
+    fireEvent.change(screen.getByLabelText("Tipologia"), { target: { value: "CG01" } });
+    expect(screen.getAllByRole("article")[0].textContent).toContain("SP 113");
+  });
+
+  it("rifiuta duplicati, fonti riusate e codici estranei", () => {
+    const r = fatti[0];
+    expect(registroUnico([...fatti, r])).toBeNull();
+    expect(registroUnico([{ ...r, codice: "I02" }])).toBeNull();
+    expect(registroUnico([{ ...r, fonti: [r.fonti[0]] }])).toBeNull();
+    expect(registroUnico([{ ...r, fonti: [{ ...r.fonti[0],
+      url: edizione.schede[0].evento.sources[0].url }, ...r.fonti.slice(1)] }])).toBeNull();
   });
 
   it("espone solo proiezioni pubbliche valide e il catalogo completo", () => {
-    expect(voci).toHaveLength(69);
-    expect(new Set(voci.map((t) => t.codice)).size).toBe(69);
-    expect(famiglie).toHaveLength(16);
-    expect(archivio?.length).toBe(edizione.schede.length);
+    expect(voci.filter(v => !v.codice.startsWith("CG"))).toHaveLength(69);
+    expect(new Set(voci.map((t) => t.codice)).size).toBe(75);
+    expect(famiglie).toHaveLength(17);
+    expect(archivio?.length).toBe(edizione.schede.length + fatti.length);
     expect(archivio?.length).toBeGreaterThan(0);
   });
 
@@ -325,7 +331,7 @@ describe("Territorio e statistiche", () => {
   it("collega esplicitamente ogni episodio a un luogo ammesso", async () => {
     const { default: indice } = await import("@/data/cronacaLuoghi.json");
     const { luoghi } = await import("@/lib/cronacaLuoghi");
-    expect(Object.keys(indice).sort()).toEqual(archivio!.map(e => e.event_id).sort());
+    expect(Object.keys(indice).sort()).toEqual(archivio!.filter(e => e.catalogo === "criminologico").map(e => e.event_id).sort());
     for (const k of Object.values(indice)) {
       expect(Object.hasOwn(luoghi, k)).toBe(true);
       const [[s, w], [n, e]] = luoghi[k].bounds;
