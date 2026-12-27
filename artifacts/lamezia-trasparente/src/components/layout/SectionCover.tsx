@@ -22,7 +22,7 @@ const editions = {
   legalita: ["legalita", legalita],
   delibere: ["decisioni", sala],
   decisioni: ["decisioni", archivio],
-  sedute: ["decisioni", comune],
+  sedute: ["decisioni", sala],
   spesa: ["spesa", cantiere],
   "chi-governa": ["chi-governa", comune],
   mappe: ["mappe", territorio],
@@ -58,4 +58,5 @@ export function SectionCover({ section, title, titleId, children, ...attributes 
     </header>
   );
 }
+
 

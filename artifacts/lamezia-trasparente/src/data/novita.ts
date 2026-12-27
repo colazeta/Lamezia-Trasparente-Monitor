@@ -49,6 +49,15 @@ export const RELEASES: readonly NewsItem[] = [
   },
   {
     on: "2026-12-27",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Sedute del Comune",
+    text: "Consulta le prossime convocazioni, sfoglia il calendario e cerca le sedute in archivio.",
+    href: "/convocazioni",
+    ref: 2596,
+  },
+  {
+    on: "2026-12-27",
     branch: "legalita",
     kind: "revision",
     title: "Schede di cronaca",
