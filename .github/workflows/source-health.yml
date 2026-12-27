@@ -15,6 +15,10 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: source-health
+  cancel-in-progress: false
+
 jobs:
   check-source-health:
     name: Check monitored source health

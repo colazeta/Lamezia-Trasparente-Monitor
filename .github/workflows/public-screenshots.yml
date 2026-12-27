@@ -10,6 +10,10 @@ on:
       - 'artifacts/lamezia-trasparente/src/Router.tsx'
 permissions:
   contents: read
+concurrency:
+  group: public-screenshots-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
 jobs:
   capture:
     runs-on: ubuntu-latest
