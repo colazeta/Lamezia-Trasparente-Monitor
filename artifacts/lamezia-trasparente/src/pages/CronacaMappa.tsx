@@ -272,3 +272,19 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
     </section>
   );
 }
+
+/** Finestra di orientamento: mai un punto attribuito all'episodio. */
+export function ContestoEpisodio({ luogo }: Pick<Episodio, "luogo">) {
+  const traccia = tracciati.get(luogo.nome);
+  return (
+    <div className="cr-heat-frame cr-mini" data-calore="false">
+      <MapContainer className="cr-map" bounds={luogo.bounds} boundsOptions={{ maxZoom: 15, padding: [12,12] }}
+        zoomSnap={0.25} zoomControl={false} dragging={false} scrollWheelZoom={false}
+        keyboard={false} touchZoom={false} doubleClickZoom={false} boxZoom={false}>
+        <Fondo />
+        {traccia?.length ? <Polyline positions={traccia} interactive={false}
+          pathOptions={{ color: "var(--cr-map-ink)", weight: 4 }} /> : null}
+      </MapContainer>
+    </div>
+  );
+}

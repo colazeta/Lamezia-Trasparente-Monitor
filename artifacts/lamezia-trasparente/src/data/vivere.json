@@ -365,6 +365,51 @@
       ],
       "precision": "sede",
       "geoSource": "https://www.openstreetmap.org/way/338143717"
+    },
+    "stadio-dippolito": {
+      "name": "Stadio Guido D’Ippolito",
+      "area": "Nicastro",
+      "address": "Via Guglielmo Marconi",
+      "municipal": "702729",
+      "point": [
+        38.96834,
+        16.3054
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/338161326"
+    },
+    "vizio-di-vivere": {
+      "name": "Sede dell’associazione Il Vizio di Vivere",
+      "area": "Nicastro",
+      "address": "Salita Fratelli Maruca",
+      "point": [
+        38.975469,
+        16.3186969
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/262226663"
+    },
+    "riviera-dei-tramonti": {
+      "name": "Riviera dei Tramonti",
+      "area": "Marinella",
+      "address": "Lungomare Falcone e Borsellino",
+      "point": [
+        38.9180626,
+        16.2201195
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/264308803"
+    },
+    "nuovo-palasport": {
+      "name": "Nuovo Palasport",
+      "area": "Stretto",
+      "address": "Via Pietro Mennea",
+      "point": [
+        38.910676,
+        16.329581
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/1350502264"
     }
   },
   "events": [
@@ -1225,11 +1270,13 @@
       "cost": "free",
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
-        "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/",
+        "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/298504"
       ],
-      "checked": "2026-12-25",
+      "checked": "2026-12-27",
       "family": true,
-      "end": "2026-12-26T20:30"
+      "end": "2026-12-26T20:30",
+      "note": "Viabilità: dalle 16 a fine rappresentazione, divieto di transito (salvo polizia ed emergenza) in via della Libertà, corso Vittorio Emanuele, via Scalfaro, vico II Cavour, vie Cavour, Fratelli Bandiera, D. Porchio, Cittadella e Addolorata. Ordinanza 338 del 26/12: nella premessa indica le 17:30, mentre il calendario comunale indica le 18:30; verificare l’orario prima di partire."
     },
     {
       "id": "gara-natale-27",
@@ -1529,6 +1576,20 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "il-sacco-della-calabria-2026-12-28",
+      "title": "Il sacco della Calabria",
+      "category": "Incontri",
+      "place": "vizio-di-vivere",
+      "start": "2026-12-28T17:30",
+      "cost": "unknown",
+      "sources": [
+        "https://cityonelamezia.it/2026/12/27/incontro-pubblico-il-sacco-della-calabria/",
+        "https://i0.wp.com/cityonelamezia.it/wp-content/uploads/2026/12/1000393726-1-e1798381802907-300x271.jpg?resize=654%2C591&ssl=1"
+      ],
+      "checked": "2026-12-27",
+      "note": "Incontro pubblico su sanità regionale e autonomia differenziata."
     },
     {
       "id": "visita-28-1730",
@@ -2132,6 +2193,36 @@
       "series": "Insieme per Savutano"
     },
     {
+      "id": "mulino-strina-2027-01-06",
+      "title": "A notti da Strina",
+      "category": "Tradizioni",
+      "place": "mulino",
+      "start": "2027-01-06T01:00",
+      "cost": "free",
+      "sources": [
+        "https://cn24tv.it/news/a-decina-da-fhata-gersomina-allantico-mulino-torna-la-magia-del-natale/",
+        "https://www.lametino.it/ultimora/lamezia-dal-24-dicembre-al-6-gennaio-allantico-mulino-delle-fate-la-quinta-edizione-di-a-decina-da-fhata-gersomina.html"
+      ],
+      "checked": "2026-12-27",
+      "series": "A’ Decina da Fhata Gersomina",
+      "note": "Canti tradizionali nella notte fra il 5 e il 6 gennaio."
+    },
+    {
+      "id": "calcio-vigor-lamezia-nissa-2027-01-06",
+      "title": "Vigor Lamezia – Nissa",
+      "category": "Sport",
+      "place": "stadio-dippolito",
+      "start": "2027-01-06T14:30",
+      "cost": "unknown",
+      "sources": [
+        "https://calcio.it/serie-d-girone-i/partite/2027-01-06-vigor-lamezia-nissa",
+        "https://www.lametino.it/sport/la-vigor-si-congeda-dal-2026-con-una-vittoria-che-porta-serenita-e-ottimismo-in-vista-del-girone-di-ritorno.html",
+        "https://www.comune.lamezia-terme.cz.it/it/vivere/702729"
+      ],
+      "checked": "2026-12-27",
+      "note": "Serie D, girone I. Prima giornata di ritorno."
+    },
+    {
       "id": "borgo-6",
       "title": "Presepe vivente di Zangarona",
       "category": "Tradizioni",
@@ -2169,11 +2260,13 @@
       "cost": "free",
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
-        "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/",
+        "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/298504"
       ],
-      "checked": "2026-12-25",
+      "checked": "2026-12-27",
       "family": true,
-      "end": "2027-01-06T20:30"
+      "end": "2027-01-06T20:30",
+      "note": "Viabilità: dalle 16 a fine rappresentazione, divieto di transito (salvo polizia ed emergenza) in via della Libertà, corso Vittorio Emanuele, via Scalfaro, vico II Cavour, vie Cavour, Fratelli Bandiera, D. Porchio, Cittadella e Addolorata. Ordinanza 338 del 26/12: nella premessa indica le 17:30, mentre il calendario comunale indica le 18:30; verificare l’orario prima di partire."
     },
     {
       "id": "ffaeeef2c89e3240",
@@ -2201,6 +2294,20 @@
       ],
       "checked": "2026-12-26",
       "series": "Divisione regionale 1"
+    },
+    {
+      "id": "lamezia-futsal-lady-mondragone-2027-01-10",
+      "title": "Lamezia Futsal – Lady Mondragone",
+      "category": "Sport",
+      "place": "nuovo-palasport",
+      "start": "2027-01-10T17:30",
+      "cost": "unknown",
+      "sources": [
+        "https://divisionecalcioa5.it/wp-content/uploads/2026/12/Comunicato-Ufficiale-380.pdf",
+        "https://www.lametino.it/sport/serie-b-calcio-a-5-lamezia-futsal-sconfitta-4-3-a-san-nicola-e-scivola-al-terzo-posto.html"
+      ],
+      "checked": "2026-12-27",
+      "note": "Primo turno della Coppa Italia di Serie B femminile di calcio a 5."
     },
     {
       "id": "8fbfac3c3420ae66",
@@ -2815,6 +2922,54 @@
       ],
       "end": "2027-05-01T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "color-fest-15-2027-08-11",
+      "title": "Color Fest 15 · 11 agosto",
+      "category": "Musica",
+      "place": "riviera-dei-tramonti",
+      "start": "2027-08-11",
+      "cost": "paid",
+      "sources": [
+        "https://colorfest.it/lineup-2027/concerti-11-agosto-2027",
+        "https://colorfest.it/biglietti-info/"
+      ],
+      "booking": "https://colorfest.it/biglietti-info/",
+      "checked": "2026-12-27",
+      "series": "Color Fest 15",
+      "note": "In programma Richie Hawtin, Dov’è Liana e Gold Panda."
+    },
+    {
+      "id": "color-fest-15-2027-08-12",
+      "title": "Color Fest 15 · 12 agosto",
+      "category": "Musica",
+      "place": "riviera-dei-tramonti",
+      "start": "2027-08-12",
+      "cost": "paid",
+      "sources": [
+        "https://colorfest.it/lineup-2027/concerti-12-agosto-2027",
+        "https://colorfest.it/biglietti-info/"
+      ],
+      "booking": "https://colorfest.it/biglietti-info/",
+      "checked": "2026-12-27",
+      "series": "Color Fest 15",
+      "note": "In programma Sama’ Abdulhadi, Davide Ambrogio e Cowboy Hunters."
+    },
+    {
+      "id": "color-fest-15-2027-08-13",
+      "title": "Color Fest 15 · 13 agosto",
+      "category": "Musica",
+      "place": "riviera-dei-tramonti",
+      "start": "2027-08-13",
+      "cost": "paid",
+      "sources": [
+        "https://colorfest.it/lineup-2027/concerti-13-agosto-2027",
+        "https://colorfest.it/biglietti-info/"
+      ],
+      "booking": "https://colorfest.it/biglietti-info/",
+      "checked": "2026-12-27",
+      "series": "Color Fest 15",
+      "note": "In programma Rareş, Acid Arab, Kerala Dust, Ana Lua Caiano e DITZ."
     }
   ]
 }

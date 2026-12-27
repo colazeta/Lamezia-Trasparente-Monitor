@@ -3,10 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
 
-import {
-  PublicationIcon,
-  PublicationRow,
-} from "@/components/acts/PublicationRow";
+import { PublicationRow } from "@/components/acts/PublicationRow";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { PageMeta } from "@/components/seo/PageMeta";
 import {
@@ -33,6 +30,8 @@ import {
 } from "@/lib/alboRegister";
 import "@/components/layout/civicDirectory.css";
 import "@/components/acts/acts.css";
+import "./alboRegistro.css";
+import { ActDossier, dossierFor } from "./ActDossier";
 
 const longDate = (day: string) =>
   new Intl.DateTimeFormat("it-IT", {
@@ -74,11 +73,15 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
   const pdf = edition?.retained_archival_edition
     ? ALBO_ARCHIVED_DOCUMENTS_BY_ID.get(id)
     : undefined;
-  const title = REVIEWED_DECISIONS.get(id) ?? publicationTitle(record);
+  const dossier = dossierFor(id);
+  const evidence = dossier?.evidence;
+  const title =
+    evidence?.heading ??
+    publicationTitle(record, REVIEWED_DECISIONS.get(id) ?? subject);
   const topic = topicOf(record);
   const theme = themeOf(record);
   const official = officialRecordHref(record);
-  const related = relatedPublications(record);
+  const related = isPersonal(record) ? [] : relatedPublications(record);
   const sessions = useSessions(record);
   const links = [
     ...sessions.map((session) => ({
@@ -86,13 +89,24 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
       label: "La seduta",
       detail: longDate(/\d{4}-\d\d-\d\d$/.exec(session)?.[0] ?? record.start),
     })),
-    ...publicationLinks(record),
+    ...publicationLinks(record).filter(
+      (l) => !dossier?.cigs.length || !l.href.startsWith("/contratti?"),
+    ),
   ];
-  const act = record.act
-    ? `${kindName(record)} n. ${record.act.number} del ${longDate(record.act.date)}`
-    : kindName(record);
   const facts: [string, ReactNode][] = [
-    ["Atto", act !== title && act],
+    [
+      "Registro generale",
+      evidence && evidence.general + " del " + longDate(evidence.registered),
+    ],
+    ["Data atto", record.act && longDate(record.act.date)],
+    [
+      "CIG",
+      !isPersonal(record) && record.cig && (
+        <Link href={"/contratti?q=" + encodeURIComponent(record.cig)}>
+          {record.cig}
+        </Link>
+      ),
+    ],
     [
       "Pubblicato il",
       <Link
@@ -105,17 +119,16 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
       </Link>,
     ],
     ["Numero all’Albo", record.number],
+    ["Fine pubblicazione", longDate(record.end)],
     ["Ufficio", officeName(record)],
     [
       "Tema",
-      theme && (
-        <Link href={`/albo/?tema=${theme}`}>{themeName(theme)}</Link>
-      ),
+      theme && <Link href={`/albo/?tema=${theme}`}>{themeName(theme)}</Link>,
     ],
   ];
 
   return (
-    <div className="civic-wrap civic-directory acts-page">
+    <div className="civic-wrap civic-directory acts-page albo-sheet">
       <PageMeta
         title={`${title} · Albo ${record.number}`}
         description={`${kindName(record)} pubblicata all’Albo Pretorio di Lamezia Terme il ${longDate(record.start)}.`}
@@ -126,11 +139,22 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
         <ArrowLeft aria-hidden="true" /> Albo Pretorio
       </Link>
       <header className="acts-head">
-        <PublicationIcon record={record} />
-        <h1 className="civic-title">{title}</h1>
+        <div>
+          <span>
+            {title === kindName(record)
+              ? "Albo · " + record.number
+              : kindName(record)}{" "}
+            {record.act && <>n. {evidence?.sector ?? record.act.number}</>}
+          </span>
+          <h1 className="civic-title">{title}</h1>
+          {evidence && <p>{evidence.summary}</p>}
+        </div>
       </header>
 
-      {subject ? <p className="acts-subject">{subject}</p> : null}
+      {dossier && <ActDossier key={id} d={dossier} sessions={sessions} />}
+      {subject && subject !== title && !isPersonal(record) ? (
+        <p className="acts-subject">{subject}</p>
+      ) : null}
       {isPersonal(record) ? (
         <p className="acts-subject">
           Può riguardare una persona: qui restano solo il tipo e la data.
@@ -157,7 +181,11 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
             </a>
           ) : null}
           {pdf ? (
-            <a href={pdf.platform_path} target="_blank" rel="noreferrer noopener">
+            <a
+              href={pdf.platform_path}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               Apri il documento <FileText aria-hidden="true" />
             </a>
           ) : null}
@@ -175,7 +203,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
         </div>
       )}
 
-      {links.length > 0 ? (
+      {!isPersonal(record) && links.length > 0 ? (
         <section aria-labelledby="albo-collegati">
           <h2 id="albo-collegati">Collegato a</h2>
           <ul className="acts-links">

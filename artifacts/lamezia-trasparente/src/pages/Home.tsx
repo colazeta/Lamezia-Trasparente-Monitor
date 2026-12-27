@@ -16,6 +16,7 @@ import "./homeToday.css";
 const HomeWeek = lazy(() => import("@/components/home/HomeWeek"));
 const HomeComune = lazy(() => import("@/components/home/HomeComune"));
 const City = lazy(() => import("@/components/home/City"));
+const Carburanti = lazy(() => import("@/components/home/Carburanti"));
 const Numbers = lazy(() => import("@/components/home/Numbers"));
 const HomeTiles = lazy(() => import("@/components/home/HomeTiles"));
 
@@ -74,6 +75,7 @@ export function Home() {
           <div className="home-today-head"><h2 id="home-comune">Dal Comune</h2><Link href="/albo/">Albo Pretorio</Link></div>
           <Suspense fallback={<ListSkeleton label="Carico gli atti…" rows={3} />}><HomeComune now={now}/></Suspense>
         </section>
+        <Suspense fallback={<ListSkeleton label="Carico i carburanti…" rows={3} />}><Carburanti /></Suspense>
         <Suspense fallback={<ListSkeleton label="Carico le serie…" rows={3} />}><Numbers now={now}/></Suspense>
         <Suspense fallback={<ListSkeleton label="Carico le memorie…" rows={3} />}><HomeTiles now={now}/></Suspense>
       </div>

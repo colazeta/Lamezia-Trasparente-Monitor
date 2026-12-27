@@ -44,19 +44,24 @@ beforeEach(() => {
 });
 
 describe("/delibere", () => {
-  it("apre sulle ultime decisioni, poi ricerca e archivio", () => {
+  it("mostra le decisioni in ordine in un solo registro dopo i controlli", () => {
     render(<Delibere />);
-    const latest = screen.getByRole("region", { name: "Le ultime" });
-    expect(hrefs(within(latest).getAllByTestId("delibera-card"))).toEqual(
-      ALL.slice(0, 5).map(deliberaHref),
-    );
-    const box = screen.getByRole("searchbox", { name: "Cerca tra le delibere" });
+    const box = screen.getByRole("searchbox", {
+      name: "Cerca tra le delibere",
+    });
     expect(
-      latest.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING,
+      box.compareDocumentPosition(cards()[0]) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    // Le ultime non si ripetono nell’archivio.
-    expect(hrefs(cards())).toEqual(ALL.slice(0, 35).map(deliberaHref));
-    expect(status()).toHaveTextContent(`Altre ${ALL.length - 5} delibere`);
+    expect(hrefs(cards())).toEqual(ALL.slice(0, 30).map(deliberaHref));
+    expect(new Set(hrefs(cards())).size).toBe(cards().length);
+    expect(status()).toHaveTextContent(`${ALL.length} delibere`);
+    fireEvent.click(screen.getByRole("button", { name: "Consiglio" }));
+    expect(hrefs(cards())).toEqual(
+      ALL.filter((row) => row.organ === "consiglio")
+        .slice(0, 30)
+        .map(deliberaHref),
+    );
   });
 
   it("mostra subito i risultati a chi arriva con un filtro", () => {
@@ -72,7 +77,7 @@ describe("/delibere", () => {
     expect(hrefs(cards())).toEqual(expected.slice(0, 30).map(deliberaHref));
   });
 
-  it("filtra mentre si legge senza spostare le ultime", () => {
+  it("applica la ricerca anche alle prime righe", () => {
     render(<Delibere />);
     fireEvent.change(
       screen.getByRole("searchbox", { name: "Cerca tra le delibere" }),
@@ -80,7 +85,8 @@ describe("/delibere", () => {
     );
     // Lo spazio resta, così si può scrivere una seconda parola.
     expect(screen.getByRole("searchbox")).toHaveValue("canile ");
-    expect(screen.getByRole("region", { name: "Le ultime" })).toBeInTheDocument();
+    expect(hrefs(cards())).toContain("/delibere/albo-2026-4287");
+    expect(hrefs(cards())).not.toContain("/delibere/albo-2026-4290");
     fireEvent.click(screen.getByRole("button", { name: "Giunta" }));
     expect(query()).toEqual({ q: "canile", organo: "giunta" });
     fireEvent.click(screen.getByRole("button", { name: "Azzera" }));
@@ -155,10 +161,16 @@ describe("/delibere", () => {
     expect(method).toHaveTextContent(`Abbiamo ${ALL.length} delibere`);
     expect(method).toHaveTextContent(/Tra fine agosto e novembre 2026/);
     expect(
-      within(method).getByRole("link", { name: "Albo ufficiale", hidden: true }),
+      within(method).getByRole("link", {
+        name: "Albo ufficiale",
+        hidden: true,
+      }),
     ).toHaveAttribute("href", expect.stringContaining("papca-ap"));
     expect(
-      within(method).getByRole("link", { name: /sul sito del Comune/, hidden: true }),
+      within(method).getByRole("link", {
+        name: /sul sito del Comune/,
+        hidden: true,
+      }),
     ).toHaveAttribute(
       "href",
       "https://www.comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente",
@@ -188,17 +200,29 @@ describe("/delibere/:id", () => {
   it("racconta l’atto e lo collega all’Albo e al tema", () => {
     const item = by("albo-2026-4287");
     open(item);
-    expect(heading()).toHaveTextContent(/Canile comunale/);
-    expect(document.body).toHaveTextContent(
-      "Delibera di Giunta n. 327 del 24 dicembre 2026",
+    expect(heading()).toHaveTextContent(/^Canile comunale$/);
+    expect(screen.getByText(/La Giunta ha scelto/)).toHaveTextContent(
+      "Lamezia Multiservizi",
     );
+    const toggle = screen.getByText("Dati dell’atto");
+    expect(toggle.closest("details")).not.toHaveAttribute("open");
+    fireEvent.click(toggle);
+    expect(toggle.closest("details")).toHaveAttribute("open");
+    expect(
+      screen.getByRole("link", { name: /Atlante civico/ }),
+    ).toHaveAttribute("href", "/temi?rif=delibera%3Aalbo-2026-4287");
+    expect(heading().closest("header")).toHaveTextContent(
+      "Delibera di Giunta n. 327",
+    );
+    expect(
+      screen.getByText("Data dell’atto").nextElementSibling,
+    ).toHaveTextContent("24 dicembre 2026");
     expect(
       screen.getByRole("link", { name: /La pubblicazione all’Albo/ }),
     ).toHaveAttribute("href", "/albo/albo-2026-4287");
-    expect(screen.getByRole("link", { name: item.themeLabel! })).toHaveAttribute(
-      "href",
-      `/delibere?tema=${item.themeId}`,
-    );
+    expect(
+      screen.getByRole("link", { name: item.themeLabel! }),
+    ).toHaveAttribute("href", `/delibere?tema=${item.themeId}`);
     expect(cards().length).toBeGreaterThan(0);
   });
 

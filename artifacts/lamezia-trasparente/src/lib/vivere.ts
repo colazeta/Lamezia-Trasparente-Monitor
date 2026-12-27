@@ -234,6 +234,7 @@ export function sourceName(link: string) {
     (
       {
         "comune.lamezia-terme.cz.it": "Comune di Lamezia Terme",
+        "lameziaterme.trasparenza-valutazione-merito.it": "Albo Pretorio · Comune di Lamezia Terme",
         "amaeventi.org": "AMA Calabria",
         "scenarivisibili.it": "TIP Teatro",
         "lametino.it": "il Lametino",
