@@ -95,7 +95,7 @@ describe("Esplora", () => {
 
   it.each([false, true])(
     "opens one collection and returns to the grid (wide=%s)",
-    (wide) => {
+    async (wide) => {
       visit("/esplora", wide);
       fireEvent.click(screen.getByRole("link", { name: "Memorie" }));
       expect(screen.getByRole("link", { name: /^Leggende/ })).toHaveAttribute(
@@ -106,6 +106,7 @@ describe("Esplora", () => {
         screen.getByRole("link", { name: "Natale lametino" }),
       ).toHaveAttribute("href", "/natale");
       fireEvent.click(screen.getByRole("link", { name: "Torna a Esplora" }));
+      expect(await screen.findByRole("link", { name: "Memorie" })).toHaveFocus();
       expect(window.location.pathname).toBe("/esplora");
       expect(screen.getByRole("link", { name: "Spesa" })).toHaveAttribute(
         "href",
@@ -165,6 +166,11 @@ describe("pages of the collections", () => {
     ).toBeInTheDocument();
     unmount();
     visit("/esplora/tradizioni");
+    for (const name of ["La lingua", "I racconti", "La storia"])
+      expect(screen.getByRole("heading", { name, level: 2 })).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Natale lametino" }),
+    ).toHaveAttribute("href", "/natale");
     expect(
       await screen.findByRole("link", { name: "Proverbi e modi di dire" }),
     ).toHaveAttribute("href", "/vocabolario?vista=proverbi");

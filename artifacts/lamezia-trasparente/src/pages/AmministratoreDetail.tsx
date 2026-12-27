@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { CouncilProfile } from "./CouncilProfile";
+import { applies, overlaps } from "@/lib/councilProfile";
 import { ProfileVotes } from "@/components/launch/SessionVotes";
 import { useRoute, Link } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
@@ -7,6 +10,8 @@ import "./civicPeople.css";
 import { OfficialMandate } from "./OfficialMandate";
 import {
   useGetOfficial,
+  useListOfficials,
+  getListOfficialsQueryKey,
   getGetOfficialQueryKey,
 } from "@workspace/api-client-react";
 import {
@@ -34,8 +39,11 @@ import {
 import {
   getStaticOfficial,
   isOfficialProfile,
+  isOfficialList,
 } from "@/lib/institutionalStaticData";
 
+// Only approved, locally hosted portraits. No requests to third-party image servers.
+const portraits = import.meta.glob<string>("../assets/consiglieri/*.webp", {eager:true, import:"default"});
 const ROLE_LABELS: Record<string, string> = {
   sindaco: "Sindaco",
   assessore: "Assessore",
@@ -138,6 +146,12 @@ function LocalProfile({ text }: { text: string }) {
 }
 
 export function AmministratoreDetail() {
+  const [, route] = useRoute("/amministratori/:id");
+  return <ProfilePage key={route?.id}/>;
+}
+function ProfilePage() {
+  const [year,setYear]=useState("");
+  const [tab,setTab]=useState(0);
   const [, params] = useRoute("/amministratori/:id");
   const history = useHistoryState<{
     peopleSearch?: string;
@@ -148,7 +162,15 @@ export function AmministratoreDetail() {
     typeof search === "string" && search.startsWith("?") ? search : "";
   const fromOrgano = history?.organoSlug;
   const routeId = params?.id ?? "";
-  const id = routeId ? Number(routeId) : NaN;
+  const fallbackOfficial = getStaticOfficial(routeId);
+  const bySlug = fallbackOfficial?.slug === routeId && fallbackOfficial.role === "consigliere";
+  const {data: directory} = useListOfficials({role:"consigliere"}, {
+    query: {queryKey:getListOfficialsQueryKey({role:"consigliere"}),enabled:bySlug, staleTime:300000, refetchOnWindowFocus:true}
+  });
+  const matches = bySlug && isOfficialList(directory)
+    ? directory.filter(o=>o.slug===routeId && o.name===fallbackOfficial?.name)
+    : [];
+  const id = matches.length===1 ? matches[0].id : Number(routeId);
   const apiEnabled = routeId !== "" && !Number.isNaN(id);
 
   const {
@@ -158,11 +180,12 @@ export function AmministratoreDetail() {
   } = useGetOfficial(id, {
     query: {
       enabled: apiEnabled,
+      refetchOnWindowFocus: true,
+      refetchInterval: apiEnabled ? 300000 : false,
       queryKey: getGetOfficialQueryKey(id),
     },
   });
-  const fallbackOfficial = getStaticOfficial(routeId);
-  const official = isOfficialProfile(officialData)
+  const official = isOfficialProfile(officialData) && (!bySlug || (officialData.slug === routeId && officialData.name === fallbackOfficial?.name))
     ? officialData
     : fallbackOfficial;
   const showLoading = isLoading && !official;
@@ -172,16 +195,18 @@ export function AmministratoreDetail() {
     official?.role === "assessore" ||
     official?.role === "sindaco";
 
+  const council = official?.role === "consigliere";
+  const portrait = council && official ? portraits["../assets/consiglieri/"+official.slug+".webp"] : null;
   const gaps = official
     ? [
         !official.activities.length && "attività presso l’ente",
         !official.remunerations.length && "compensi",
         !official.declarations.length && "dichiarazioni",
-        showMandate && "voti sulle delibere",
+        showMandate && !council && !official.votes?.length && "voti sulle delibere",
       ].filter((item): item is string => typeof item === "string")
     : [];
 
-  const memberships = [...(official?.organi ?? [])].sort(
+  const memberships = [...(official?.organi ?? []).filter(o=>overlaps(o.startDate,o.endDate,year))].sort(
     (a, b) =>
       Number(b.isCurrent) - Number(a.isCurrent) ||
       (b.startDate ?? "").localeCompare(a.startDate ?? ""),
@@ -191,7 +216,7 @@ export function AmministratoreDetail() {
       <PageMeta title="Salvatore Gennaro Vescio" path="/amministratori/salvatore-gennaro-vescio" description="Voti documentati nel Consiglio comunale del 21 luglio 2026." />
       <h1 className="civic-title">Salvatore Gennaro Vescio</h1>
       <p>Consigliere nella seduta del 21 luglio 2026. Questa scheda storica non attesta incarichi attuali.</p>
-      <ProfileVotes slug={routeId}/>
+      <CouncilProfile person={{name:"Salvatore Gennaro Vescio",slug:routeId,organi:[],activities:[],votes:[],declarations:[],remunerations:[]}} year={year} setYear={setYear} tab={tab} setTab={setTab}/>
     </div>
   }
   return (
@@ -240,9 +265,9 @@ export function AmministratoreDetail() {
         </Empty>
       ) : (
         <>
-          <header className="people-head">
+          <header className={council?"people-head cp-hero":"people-head"}>
             <span className="people-initials" aria-hidden="true">
-              {initials(official.name)}
+              {portrait ? <img src={portrait} alt="" width={100} height={100}/> : initials(official.name)}
             </span>
             <div>
               <h1 className="civic-title">{official.name}</h1>
@@ -270,10 +295,11 @@ export function AmministratoreDetail() {
             </div>
           </header>
 
-          {showMandate && (
+          {council && <CouncilProfile person={official} year={year} setYear={setYear} tab={tab} setTab={setTab}/>}
+          {showMandate && (!council || tab===3) && (
             <>
-              <ProfileVotes slug={official.slug} />
-              <OfficialMandate key={official.slug} person={official} />
+              {!council && <ProfileVotes slug={official.slug} />}
+              <OfficialMandate key={official.slug} person={official} year={year} />
               <Link
                 href="/archivio-sedute"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
@@ -284,7 +310,7 @@ export function AmministratoreDetail() {
             </>
           )}
 
-          <div>
+          {(!council || tab===3) && <div>
             {memberships.length > 0 && (
               <Section icon={History} title="Incarichi negli organi">
                 <ol className="people-timeline">
@@ -376,10 +402,10 @@ export function AmministratoreDetail() {
               </Section>
             )}
 
-            {official.activities.length > 0 && (
+            {official.activities.some(a=>applies(a.date,year)) && (
               <Section icon={Briefcase} title="Attività svolte presso l'ente">
                 <ul className="space-y-3">
-                  {official.activities.map((a) => (
+                  {official.activities.filter(a=>applies(a.date,year)).map((a) => (
                     <li
                       key={a.id}
                       className="border-t border-border pt-3 first:border-t-0 first:pt-0"
@@ -405,10 +431,10 @@ export function AmministratoreDetail() {
               </Section>
             )}
 
-            {official.remunerations.length > 0 && (
+            {official.remunerations.some(r=>applies(String(r.year),year)) && (
               <Section icon={Euro} title="Compensi percepiti dall'ente">
                 <div className="divide-y divide-border/60">
-                  {official.remunerations.map((r) => (
+                  {official.remunerations.filter(r=>applies(String(r.year),year)).map((r) => (
                     <div
                       key={r.id}
                       className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
@@ -435,10 +461,10 @@ export function AmministratoreDetail() {
               </Section>
             )}
 
-            {official.declarations.length > 0 && (
+            {official.declarations.some(d=>applies(d.date,year)) && (
               <Section icon={FileText} title="Dichiarazioni">
                 <ul className="space-y-3">
-                  {official.declarations.map((d) => (
+                  {official.declarations.filter(d=>applies(d.date,year)).map((d) => (
                     <li key={d.id} className="border-t border-border py-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-medium text-foreground">
@@ -478,7 +504,7 @@ export function AmministratoreDetail() {
                 {new Intl.ListFormat("it-IT").format(gaps)}.
               </p>
             )}
-          </div>
+          </div>}
         </>
       )}
     </div>

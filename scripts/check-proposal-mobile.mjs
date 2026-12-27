@@ -1,7 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -1826,6 +1826,16 @@ try {
     return !!document.querySelector('.cr-places-mode[aria-pressed="true"]') &&
       !document.querySelector(".cr-map img.cr-density");
   `));
+  await until("Place counts", () => has(".cr-local"));
+  await captureCronaca("luoghi");
+  await tap(".cr-local");
+  console.log("Place selection",await run(`return [document.querySelector('.cr-local')?.outerHTML,document.querySelector('.cr-sheet h3')?.textContent, document.activeElement?.className]`));
+  await until("Territorial profile", () => has(".cr-sheet .cr-annata button"));
+  await tap(".cr-sheet .cr-annata button");
+  await until("Selected month", () => has('.cr-annata button[aria-pressed="true"]'));
+  await captureCronaca("profilo");
+  await tap(".cr-sheet > button");
+  await until("Profile dismissed", async () => !(await has(".cr-sheet")));
   await tap(".cr-heat-mode");
   await tap(".cr-map-expand");
   await until("Expanded heatmap", () => has(".cr-map-dialog[open] .cr-density"));
@@ -1844,12 +1854,42 @@ try {
 
   await request(`${session}/url`, "POST", { url: app + "/" });
   await until("Oggi sections", () => run(`
-    return ['.oggi-week','.oggi-city','.oggi-comune','.oggi-numbers','.oggi-memory']
-      .every(s => document.querySelector(s+' .oggi-page a'));
+    return ['.oggi-week','.oggi-city','.oggi-comune','.oggi-memory']
+      .every(s => document.querySelector(s+' .oggi-page a')) &&
+      !!document.querySelector('.oggi-numbers .od-source a');
   `));
   await checkLayout('.oggi-city .civic-row');
   assert.equal(await run('return getComputedStyle(document.getElementById("oggi-data")).color'),
     "rgb(255, 255, 255)", "The data heading stays white against the navy background");
+  const homeData = async name => JSON.parse(await readFile(new URL(
+    "../artifacts/lamezia-trasparente/src/data/generated/"+name+".json", import.meta.url), "utf8"));
+  const expectedPeriod = {
+    "air-traffic-monthly": (await homeData("lameziaAirTrafficMonthly.metadata")).latest_data_point,
+    "climate-daily": (await homeData("lameziaClimateDaily")).daily.filter(d => d.tMean != null).at(-1).date,
+    "demographic-trend": String((await homeData("lameziaIstatResidentsReference")).observations.at(-1).year),
+  };
+  for (const [tab, dataset] of [[2,"air-traffic-monthly"],[3,"climate-daily"],[1,"demographic-trend"]]) {
+    const choice = ".oggi-numbers .od-choice:nth-child("+tab+")";
+    await tap(choice);
+    await until("Oggi switches to "+dataset, () => run(`
+      const box = document.querySelector(".oggi-numbers");
+      const link = box.querySelector(".od-source a");
+      return document.querySelector(arguments[0]).getAttribute("aria-pressed") === "true"
+        && new URL(link.href).searchParams.get("dataset") === "lamezia-"+arguments[1]
+        && !box.querySelector("[download]") && box.scrollWidth <= box.clientWidth + 1;
+    `,[choice,dataset]));
+    for (const end of ["first","last"]) {
+      const tick = ".oggi-numbers .od-ticks button:"+end+"-child";
+      await tap(tick);
+      await until("Data point "+end, () => run(`
+        const btn = document.querySelector(arguments[0]);
+        const date = document.querySelector(".oggi-numbers time").textContent;
+        return btn.getAttribute("aria-pressed") === "true" && btn.getAttribute("aria-label").startsWith(date+",");
+      `,[tick]));
+    }
+    assert.equal(await run('return document.querySelector(".oggi-numbers time").dateTime'),
+      expectedPeriod[dataset], "Oggi uses the latest published observation for "+dataset);
+  }
   const nextMemory = '.oggi-memory .oggi-pages button:last-child';
   await checkLayout(nextMemory);
   async function captureHome(view, width, height) {

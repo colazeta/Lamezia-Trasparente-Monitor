@@ -222,7 +222,13 @@ def validate():
         assert days
         for stamp, groups in days.items():
             day = date.fromisoformat(stamp)
-            assert name in (f"{day.year}_daily", f"{day.year}_{(day.month-1)//3+1}")
+            if name in ("2026_0", "2026_0api"):
+                assert "2026-10-01" <= stamp <= "2026-12-25"
+                assert (name == "2026_0api") == (
+                    "2026-10-26" <= stamp <= "2026-12-01" and stamp != "2026-11-26"
+                )
+            else:
+                assert name in (f"{day.year}_daily", f"{day.year}_{(day.month-1)//3+1}")
             count = 0
             for key, (cz, cal, rows) in groups.items():
                 assert rows and 0.1 < cz < 5 and 0.1 < cal < 5

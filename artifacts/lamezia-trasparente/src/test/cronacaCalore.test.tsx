@@ -9,7 +9,7 @@ import { Cronaca } from "@/pages/Cronaca";
 
 const tracciati = new Map(strade.map(s => [s.place, s.lines as [number, number][][]]));
 const casi = archivio!.filter(e => Object.hasOwn(ipotesi, e.event_id));
-const massa = (v: Float64Array) => v.reduce((a, b) => a + b, 0) / 100;
+const massa = (v: Float64Array) => v.reduce((a, b) => a + b, 0) * (50 / 1000) ** 2;
 
 afterEach(() => {
   cleanup();
@@ -41,7 +41,7 @@ describe("Densità della rassegna", () => {
     const due = calcolaCalore([a, { ...a, event_id: "b" }], tracciati).valori;
     expect(due.every((v, i) => v === 2 * uno[i])).toBe(true);
     const pixel = new Uint8ClampedArray(16);
-    colora(new Float64Array([0, 0.3, 3, 12]), pixel);
+    colora(new Float64Array([0, 0.3, 4, 12]), pixel);
     expect(pixel[3]).toBe(0);
     expect(pixel[7]).toBeGreaterThan(0);
     expect(pixel.slice(8, 12)).toEqual(pixel.slice(12));

@@ -292,3 +292,22 @@
     animation: none;
   }
 }
+
+.news-phase {
+  display: block;
+  font-size: 0.875rem;
+  color: hsl(var(--foreground));
+  margin-block-start: 0.2rem;
+}
+.news-phase::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-inline-end: 0.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.news-phase[data-phase="working"]::before {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}

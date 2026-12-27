@@ -117,7 +117,7 @@ test("permits verified municipal output while checking only stored airport data"
   const independentBuild = f.buildManifest();
   assert.equal(independentBuild.get(airport).source_check_status, "integrity_only");
   assert.equal(independentBuild.get(airport).automation_status_label,
-    "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte");
+    "Controllo mensile il 28 · copia verificata");
   assert.equal(result.states[demographic], "checked");
   assert.equal(independentBuild.get(istatTrend).source_url, "https://demo.istat.it/");
   assert.deepEqual(independentBuild.get(istatTrend).source_links, [
@@ -324,4 +324,52 @@ test("temporary server failure can recover once without retrying refusals", asyn
     return new Response(null, {status:503, headers:{"Retry-After":"120"}});
   }), /HTTP 503/);
   assert.equal(calls, 1);
+});
+
+test("a metadata refusal can only confirm the identical public edition", async (t) => {
+  const { createHash } = await import("node:crypto");
+  const f = fixture(t);
+  const filename = municipal[foreign][0];
+  const local = JSON.parse(f.read(filename));
+  const m = local.metadata;
+  const csv = Buffer.from("year,count\r\n2025,1\r\n");
+  m.resource_hash = createHash("md5").update(csv).digest("hex");
+  writeFileSync(join(f.root, dirPath, filename), JSON.stringify(local));
+  const copy = f.read(filename);
+  const resource = {
+    id: m.resource_id, package_id: m.dataset_id, state: "active", license_type: m.license_type,
+    format: "CSV", mimetype: "text/csv", size: csv.length,
+    hash: m.resource_hash, last_modified: m.resource_last_modified.slice(0, 19) + ".234567",
+    url: "https://www.opendata.maggioli.cloud" + new URL(m.source_csv_url).pathname,
+  };
+  const entry = {
+    id: m.dataset_id, name: m.dataset_name, organization: { name: m.organization, state: "active" },
+    state: "active", private: false, license_id: m.license_id, license_title: m.license_title,
+    resources: [resource],
+  };
+  async function check(catalog, content = csv, mime = "text/csv") {
+    const result = await refreshOpenData({ root: f.root, run: f.run, getJson(url) {
+      if (!url.includes(m.dataset_id)) return f.getJson(url);
+      return fetchJson(url, async () => new Response(null, { status: 403 }));
+    }, request: async (url, opts) => {
+      assert.equal(opts.redirect, "error");
+      if (url === m.source_csv_url) return new Response(content, { headers: { "content-type": mime } });
+      assert.equal(url, "https://www.opendata.maggioli.cloud/api/3/action/package_show?id=" + m.dataset_id);
+      return Response.json({ success: true, result: catalog });
+    } });
+    assert.equal(f.read(filename), copy);
+    return result;
+  }
+  const ok = await check(entry);
+  assert.deepEqual(ok.confirmedCopies, [foreign]);
+  assert.deepEqual(ok.failures, []);
+  for (const bad of [{ private: true }, { license_id: "other" }, { id: "other" },
+    { resources: [resource, resource] }, { resources: [{ ...resource, license_type: "other" }] },
+    { resources: [{ ...resource, url: "https://example.org/stale" }] },
+    { resources: [{ ...resource, last_modified: "2001-01-01T00:00:00" }] },
+    { resources: [{ ...resource, hash: "0".repeat(32) }] }]) {
+    assert.deepEqual((await check({ ...entry, ...bad })).failures, [foreign]);
+  }
+  assert.deepEqual((await check(entry, Buffer.alloc(csv.length))).failures, [foreign]);
+  assert.deepEqual((await check(entry, csv, "text/html")).failures, [foreign]);
 });

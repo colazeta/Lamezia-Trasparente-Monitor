@@ -3,11 +3,11 @@ import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import "./home.css";
 import "./homeMotion.css";
 import "./esplora.css";
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
-import { ChevronLeft, ChevronRight, Heart, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, GitBranch, Heart, Search } from "lucide-react";
 import {
-  PROJECT,
   findBranch,
   type BranchItem,
 } from "@/components/layout/branches";
@@ -82,7 +82,7 @@ function Rows({ items }: { items: readonly BranchItem[] }) {
   );
 }
 export function Esplora() {
-  const [query, setQuery] = useState("");
+  const { value: query, setValue: setQuery, root, remember, id } = useListReturn();
   const params = new URLSearchParams(useSearch());
   const slug = params.get("raccolta");
   if (slug && findBranch(slug)) {
@@ -101,11 +101,14 @@ export function Esplora() {
   }
   const results = query.trim() ? matches(query) : null;
   return (
-    <div className="lx">
+    <div className="lx" ref={root} onClickCapture={remember}>
       <div className="lx-top">
         <h1>
           Esplora<em aria-hidden="true">.</em>
         </h1>
+        <Link href="/novita">
+          <GitBranch size={18} aria-hidden /> Novità
+        </Link>
         <Link href="/preferiti">
           <Heart size={20} aria-hidden /> Preferiti
         </Link>
@@ -139,7 +142,7 @@ export function Esplora() {
               <h2>{title}</h2>
               <div className="lx-grid">
                 {collections.slice(i * 3, i * 3 + 3).map((c) => (
-                  <Link key={c.slug} href={c.href}>
+                  <Link key={c.slug} href={c.href} state={{ lumeraFrom: id }}>
                     <span className="lx-art" aria-hidden style={art(c.index)} />
                     {c.label}
                   </Link>
@@ -149,14 +152,54 @@ export function Esplora() {
           ))}
         </div>
       )}
-      <details>
-        <summary>Il progetto</summary>
-        <Rows items={PROJECT.items} />
-      </details>
+    </div>
+  );
+}
+const sections = [
+  ["La lingua", ["/vocabolario", "/grammatica", "/poesie"]],
+  ["I racconti", ["/leggende", "/sapori"]],
+  ["La storia", ["/tracce", "/calendario-civico"]],
+] as const;
+function Memories({ items }: { items: readonly BranchItem[] }) {
+  return (
+    <div className="lx-memory">
+      {sections.map(([title, paths]) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          <div>
+            {paths.map((path) => {
+              const item = items.find((i) => i.href === path);
+              return (
+                item && (
+                  <Link key={path} href={path}>
+                    <span aria-hidden className={"stamp " + path.slice(1)}>
+                      {path === "/grammatica" && (
+                        <>
+                          <b>atu</b>
+                          <b>
+                            a<u>u</u>tu
+                          </b>
+                        </>
+                      )}
+                    </span>
+                    {item.label}
+                  </Link>
+                )
+              );
+            })}
+          </div>
+        </section>
+      ))}
+      <Link href="/natale">
+        <span aria-hidden className="stamp natale" />
+        Natale lametino
+        <ChevronRight aria-hidden size={18} />
+      </Link>
     </div>
   );
 }
 export function Raccolta() {
+  const { root, remember } = useListReturn();
   const { ramo = "" } = useParams<{ ramo: string }>();
   const c = collections.find((b) => b.slug === ramo);
   const branch = c ?? findBranch(ramo);
@@ -164,7 +207,13 @@ export function Raccolta() {
   const { label, items } = branch;
   return (
     <>
-      <div className="lx lx-detail">
+      <div
+        ref={root}
+        onClickCapture={remember}
+        className={
+          ramo === "tradizioni" ? "lx lx-detail lx-mem" : "lx lx-detail"
+        }
+      >
         <PageMeta
           title={label + " — a Lumera"}
           description={
@@ -174,7 +223,7 @@ export function Raccolta() {
         />
         <header className="lx-banner">
           {c && <div aria-hidden className="lx-art" style={art(c.index)} />}
-          <Link href="/esplora" aria-label="Torna a Esplora">
+          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
             <ChevronLeft size={22} aria-hidden />
           </Link>
           <h1>
@@ -197,7 +246,11 @@ export function Raccolta() {
           </h1>
         </header>
         <div>
-          <Rows items={items} />
+          {ramo === "tradizioni" ? (
+            <Memories items={items} />
+          ) : (
+            <Rows items={items} />
+          )}
           {ramo === "osservatorio" && (
             <Link className="lx-clear" href="/opendata#ricerca">
               Turismo a Lamezia

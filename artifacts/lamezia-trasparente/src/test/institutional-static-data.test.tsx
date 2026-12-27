@@ -10,6 +10,7 @@ vi.mock("@workspace/api-client-react", () => ({
     data: "<!doctype html><html><body>SPA fallback</body></html>",
     isLoading: false,
   }),
+  getListOfficialsQueryKey: () => ["officials"],
   useListOfficials: () => ({
     data: "<!doctype html><html><body>SPA fallback</body></html>",
     isLoading: false,
@@ -118,6 +119,10 @@ describe("institutional static data fallback", () => {
       )!;
       window.history.replaceState(null, "", "/amministratori/" + person.id);
       render(<AmministratoreDetail />);
+      expect(screen.getByRole("button", { name: "Sintesi" })).toHaveAttribute("aria-pressed", "true");
+      fireEvent.click(screen.getByRole("button", { name: "Votazioni" }));
+      expect(screen.getByText(/Rendiconto della gestione 2025/)).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Mandato" }));
       expect(
         screen.getByRole("link", { name: "Scheda sul sito del Comune" }),
       ).toHaveAttribute(
@@ -151,7 +156,7 @@ describe("institutional static data fallback", () => {
       expect(sourceLink.closest("li")).toBe(organoLink.closest("li"));
       expect(
         screen.getByText(
-          /non contiene dati su attività presso l’ente, compensi, dichiarazioni e voti sulle delibere/,
+          /non contiene dati su attività presso l’ente, compensi e dichiarazioni/,
         ),
       ).toBeVisible();
       expect(

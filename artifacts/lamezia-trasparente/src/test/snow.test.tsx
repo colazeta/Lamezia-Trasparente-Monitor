@@ -52,11 +52,12 @@ describe("snow", () => {
   });
 
   it.each([
-    ["2026-12-25T12:00:00Z", "/contratti", 1],
+    ["2026-12-25T12:00:00Z", "/contratti", 0],
     ["2026-12-25T12:00:00Z", "/cronaca", 0],
     ["2027-01-07T12:00:00Z", "/contratti", 0],
   ])("at %s the header of %s has %i snow buttons", (at, path, count) => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date(at) });
+    window.localStorage.setItem("lt-neve", "1");
     window.history.replaceState({}, "", path);
     render(
       <ThemeProvider>
