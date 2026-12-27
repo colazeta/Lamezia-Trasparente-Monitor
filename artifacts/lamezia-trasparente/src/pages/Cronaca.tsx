@@ -127,6 +127,11 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno }: {
             {titolo}
           </button>
         </h3>
+        {item.procedural_summary && (
+          <p className="cr-outcome" data-fase={item.fase?.id}>
+            <strong>{item.fase?.nome ?? "Sviluppi"}</strong> {item.procedural_summary}
+          </p>
+        )}
       </div>
       <details className="cr-sources" open={aperta} id={id} ref={details}
         onToggle={event => setExpanded(event.currentTarget.open)}>
@@ -138,13 +143,9 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno }: {
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {temporal.end && <p>{quality.has_source_conflict ? "Fonti discordanti" : "Intervallo"} · {giorno.formatRange(new Date(temporal.start), new Date(temporal.end))}</p>}
+        {titolo !== item.title && <h4>{item.title}</h4>}
         <p>{item.summary}</p>
         {quality.has_source_conflict && !temporal.end && <small>Fonti discordanti</small>}
-        {item.procedural_summary && (
-          <p className="cr-outcome" data-fase={item.fase?.id}>
-            <strong>{item.fase?.nome ?? "Sviluppi"}</strong> {item.procedural_summary}
-          </p>
-        )}
         <div className="cr-topics">
           {[...new Set(item.tipi.map(t => t.famiglia))].map(nome => (
             <button type="button" key={nome} style={{ color: coloreFamiglia(nome) }}
