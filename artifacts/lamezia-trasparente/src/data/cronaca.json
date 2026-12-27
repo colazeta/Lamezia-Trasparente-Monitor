@@ -908,15 +908,21 @@
             "source_type": "press_secondary",
             "url": "https://www.corrieredellacalabria.it/2026/12/06/irruzione-nella-farmacia-di-lamezia-il-volto-coperto-la-pistola-e-la-paura-dei-clienti-cosi-ha-agito-il-rapinatore-video/",
             "published_at": "2026-12-06"
+          },
+          {
+            "source_id": "01a2b718-974a-7a70-bafa-84d0f4b8a17d",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/12/06/la-dinamica-della-rapina-in-farmacia-le-fasi-dellassalto/",
+            "published_at": "2026-12-06"
           }
         ],
         "quality": {
-          "source_count": 3,
+          "source_count": 4,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T11:15:07+00:00"
+        "updated_at": "2026-12-27T10:42:51+00:00"
       }
     },
     {
@@ -4217,8 +4223,8 @@
         "schema_version": "1.0-draft.1",
         "record_status": "published",
         "event_form": "discrete",
-        "title": "Minacce via e-mail, evacuato un liceo",
-        "summary": "Un messaggio con minacce di attentato ha portato all’evacuazione di un liceo. La scheda riguarda soltanto l’allarme a Lamezia nella serie di segnalazioni nazionali.",
+        "title": "Minacce via e-mail, evacuate più scuole",
+        "summary": "L’allarme dell’11 novembre ha portato all’evacuazione di più scuole in città, alcune per precauzione. Le verifiche si sono concluse senza riscontri di ordigni. Le fonti non permettono di contare una minaccia distinta per ogni scuola evacuata.",
         "temporal": {
           "start": "2026-11-11",
           "precision": "exact_date"
@@ -4259,15 +4265,33 @@
             "source_type": "press_secondary",
             "url": "https://www.corrieredilamezia.it/attualita/2026_11_11/allarme-bomba-nelle-scuole-in-tutta-italia-paura-anche-a-lamezia-terme-studenti-evacuati-dopo-le-minacce-via-email_68242/",
             "published_at": "2026-11-11"
+          },
+          {
+            "source_id": "01a2b718-9783-726c-abc8-736977f44d04",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/11/12/allarme-bomba-scuole-nuove-evacuazioni-calabria-12-novembre/",
+            "published_at": "2026-11-12"
+          },
+          {
+            "source_id": "01a2b718-9783-7216-8039-283d5353792e",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/11/12/allarme-bomba-la-minaccia-digitale-diventa-un-attacco-alla-quotidianita-la-calabria-e-lemergenza-nazionale/",
+            "published_at": "2026-11-12"
+          },
+          {
+            "source_id": "01a2b718-9783-7f9a-a090-75e384bf3c78",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-allarme-bomba-evacuate-diverse-scuole-in-citta.html",
+            "published_at": "2026-11-11"
           }
         ],
         "quality": {
-          "source_count": 3,
+          "source_count": 6,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T21:51:22+00:00"
+        "updated_at": "2026-12-27T10:42:51+00:00"
       }
     },
     {
@@ -5176,6 +5200,195 @@
           "privacy_review": "passed"
         },
         "updated_at": "2026-12-27T10:20:12+00:00"
+      }
+    },
+    {
+      "codici": [
+        "L03"
+      ],
+      "evento": {
+        "event_id": "01a2b718-9660-7c33-a68c-a7b3125a46f4",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Sequestro di alimenti in un negozio",
+        "summary": "I carabinieri hanno sequestrato oltre una tonnellata di alimenti scaduti o mal conservati. Le fonti riferiscono una sanzione e la sospensione dell’attività. Le cronache del 25 marzo indicano il fine settimana precedente, senza precisare il giorno. L’intervallo comprende anche il venerdì sera.",
+        "temporal": {
+          "start": "2026-03-20",
+          "end": "2026-03-22",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b718-9660-7bd7-a208-08fd1b1fa175",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b718-9660-7bb2-9704-6aaa6a75db09",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/03/25/cibo-scaduto-e-conservato-male-sequestrata-oltre-una-tonnellata_9861a2b8-3a52-4ad8-b49e-2899d76e4a16.html",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-707f-af45-91d41428147d",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/03/25/lamezia-terme-controlli-a-tappeto-dei-carabinieri-video/",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-7ce2-a42b-a9c60917f9aa",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-controlli-straordinari-nel-weekend-sequestri-alimentari-sanzioni-e-scoperti-lavoratori-in-nero-video.html",
+            "published_at": "2026-03-25"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T10:42:51+00:00"
+      }
+    },
+    {
+      "codici": [
+        "L02"
+      ],
+      "evento": {
+        "event_id": "01a2b718-96dc-7b1f-abc0-cf5e0572cef2",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Lavoro irregolare in un esercizio pubblico",
+        "summary": "In un locale diverso dal negozio di alimentari, gli ispettori hanno segnalato lavoro irregolare. Le fonti riferiscono una sospensione e una sanzione. Alcuni titoli e i testi divergono sul numero dei lavoratori coinvolti. Le cronache del 25 marzo indicano il fine settimana precedente, senza precisare il giorno. L’intervallo comprende anche il venerdì sera.",
+        "temporal": {
+          "start": "2026-03-20",
+          "end": "2026-03-22",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b718-96dc-7004-b5fa-45510ffb932c",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b718-9660-7bb2-9704-6aaa6a75db09",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/03/25/cibo-scaduto-e-conservato-male-sequestrata-oltre-una-tonnellata_9861a2b8-3a52-4ad8-b49e-2899d76e4a16.html",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-707f-af45-91d41428147d",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/03/25/lamezia-terme-controlli-a-tappeto-dei-carabinieri-video/",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-7ce2-a42b-a9c60917f9aa",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-controlli-straordinari-nel-weekend-sequestri-alimentari-sanzioni-e-scoperti-lavoratori-in-nero-video.html",
+            "published_at": "2026-03-25"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": true,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T10:42:51+00:00"
+      }
+    },
+    {
+      "codici": [
+        "D01"
+      ],
+      "evento": {
+        "event_id": "01a2b718-9712-7284-ad34-dbfd90b354ff",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Segnalazione alla Prefettura per una dose di marijuana",
+        "summary": "Durante i controlli in centro i carabinieri hanno trovato una dose di marijuana. Le fonti riferiscono una segnalazione alla Prefettura e non indicano attività di spaccio. Le cronache del 25 marzo indicano il fine settimana precedente, senza precisare il giorno. L’intervallo comprende anche il venerdì sera.",
+        "temporal": {
+          "start": "2026-03-20",
+          "end": "2026-03-22",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b718-9712-7ee3-8626-390b79fb0fd0",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b718-9660-707f-af45-91d41428147d",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/03/25/lamezia-terme-controlli-a-tappeto-dei-carabinieri-video/",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9712-76b2-b0f7-4c27855e5006",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/03/25/lamezia-serrati-controlli-dei-carabinieri-alimenti-sequestrati-e-scoperti-2-lavoratori-in-nero/",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-7ce2-a42b-a9c60917f9aa",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-controlli-straordinari-nel-weekend-sequestri-alimentari-sanzioni-e-scoperti-lavoratori-in-nero-video.html",
+            "published_at": "2026-03-25"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T10:42:51+00:00"
       }
     }
   ]
