@@ -81,7 +81,7 @@ function Procurement({ d, sessions }: { d: Data; sessions: string[] }) {
     <>
       {d.cigs.map((cig) => (
         <div key={cig}>
-          <Link href={contractHref(cig)}>Contratti · CIG {cig} →</Link>
+          <Link href={contractHref(cig)}>Il contratto · CIG {cig} →</Link>
           {names
             .filter((s) => s.cig === cig)
             .map((s) => (
