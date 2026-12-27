@@ -1,3 +1,4 @@
+import { SectionMap } from "./SectionMap";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import {
@@ -224,7 +225,7 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
   const max = Math.max(1, ...rows.map((p) => p.values[field] ?? 0));
   const sum = rows.reduce((n, p) => n + (p.values[field] ?? 0), 0);
   const hasShare =
-    series?.category &&
+    series?.category && !(series.projects && field === 4) &&
     ![census, marrow, "beni-confiscati-lamezia-documentati"].includes(id);
   const next = (i: number) => {
     setField(i);
@@ -343,6 +344,7 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
                     <p>Confronto non disponibile</p>
                   ) : null}
                 </div>
+                {id === census && <SectionMap {...{rows, field, index, pick}} />}
                 {series.category ? (
                   <div className="sa-bars">
                     {rows.map((p, j) => (
@@ -396,7 +398,7 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
             <Link href="/opendata/carburanti">Distributori e mappa →</Link>
           ) : (
             <button id="atlas-more" onClick={() => open(id)}>
-              Approfondisci →
+              {id === pop ? "Piramide e bilancio demografico →" : "Approfondisci →"}
             </button>
           )}
         </div>
@@ -488,6 +490,17 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
                         {fmt(+(r.values[2] - r.values[1]).toFixed(1))} °C
                       </p>
                     )}
+                  {id === "lamezia-foreign-residents-age-sex" && (
+                    <button className="sa-link" onClick={() => open(pop)}>Cittadinanze nella scheda demografica →</button>
+                  )}
+                  {series.projects?.get(r.label)?.map((p,i) => (
+                    <details key={i} style={{overflowWrap:"anywhere"}}>
+                      <summary>{p.title}</summary>
+                      <p>Importo comunale · {fmt(p.amount)} €</p>
+                      <p>Pagamenti PNRR · {fmt(p.paid)} € su {fmt(p.funded)} €</p>
+                      {p.cup && <Link href={"/pnrr/" + encodeURIComponent(p.cup.trim().toUpperCase())}>CUP {p.cup} →</Link>}
+                    </details>
+                  ))}
                   {id === marrow && (
                     <p>
                       {field === 0
