@@ -122,6 +122,7 @@ export async function collectDetails(
   const planned = planDetails(cigs, previous, at);
   let failures = 0;
   let empty = 0;
+  let retryAvailable = true;
   let lastFailure = "";
   // Say why a cycle ended early: a refusal and a slow network look the same
   // when only the number of verified records is logged.
@@ -131,7 +132,7 @@ export async function collectDetails(
     if (failures >= 5) stopped = `cinque errori di fila, ultimo ${lastFailure}`;
     if (stopped) break;
     try {
-      const response = await request(cigEndpoint + cig, {
+      const read = () => request(cigEndpoint + cig, {
         headers: {
           Accept: "application/json",
           "User-Agent":
@@ -140,6 +141,15 @@ export async function collectDetails(
         redirect: "error",
         signal: AbortSignal.timeout(12000),
       });
+      let response = await read();
+      // One additional GET across the entire batch, never on a refusal.
+      if (retryAvailable && [500, 502, 503, 504].includes(response.status)
+          && !response.headers.has("retry-after") && Date.now() + 14000 < deadline) {
+        retryAvailable = false;
+        await response.body?.cancel();
+        await wait(1500);
+        response = await read();
+      }
       if (!response.ok) {
         await response.body?.cancel();
         if ([401, 403, 429].includes(response.status)) {

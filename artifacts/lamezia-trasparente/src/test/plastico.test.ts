@@ -45,3 +45,13 @@ it("keeps estimates separate, includes the licence and preserves DEM gaps", () =
   expect(doc.querySelector("#bar")?.getAttribute("role")).toBe("slider");
   expect(doc.querySelector("#north")?.firstElementChild?.localName).toBe("svg");
 });
+
+it("provides metadata outside the SPA", () => {
+  const page = new DOMParser().parseFromString(read("index.html").toString(), "text/html");
+  const url = page.querySelector("link[rel=canonical]")?.getAttribute("href");
+  expect(url).toMatch(/^https:.*\/plastico\/$/);
+  expect(page.querySelector('meta[property="og:url"]')?.getAttribute("content")).toBe(url);
+  for (const selector of ['name="description"', 'property="og:image"', 'name="twitter:card"']) {
+    expect(page.querySelector("meta[" + selector + "]")?.getAttribute("content")).toBeTruthy();
+  }
+});
