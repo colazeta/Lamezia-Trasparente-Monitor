@@ -119,3 +119,43 @@ body:has(.cr-map-dialog[open]) { overflow: hidden; }
   .cr-map-tools > div button svg { display: none; }
   .cr-map-tools > div button { font-size: .8rem; }
 }
+
+.cr-map-panel .cr-map-tools button[aria-pressed=true],.cr-map-panel .cr-scope button[aria-pressed=true] { background:var(--ink);color:var(--paper); }
+.cr-page .atlas-canvas .cr-local {
+  position:absolute; transform:translate(-50%,-50%); z-index:650; display:flex; align-items:center;
+  gap:.35rem; padding:.35rem .65rem .35rem .35rem; max-width:137px; min-height:40px;
+  color:var(--ink); background:white; box-shadow:0 2px 9px hsl(196 70% 14% / .22); border-radius:24px;
+  font:700 12px system-ui,sans-serif;
+}
+.cr-local span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.cr-local b { flex:none; background:var(--ink); color:var(--paper); padding:.3rem; min-width:26px; border-radius:50%; }
+.cr-heat-frame[data-calore=false] .atlas-canvas:has(.cr-local) .atlas-place { display:none; }
+.cr-map-status progress { width:100%; height:.35rem; accent-color:var(--ink); }
+.cr-map-status:has(.cr-sheet) { max-height:52dvh; overflow:auto; display:block; padding:.85rem 1rem; color:var(--ink); background:var(--paper); border-radius:1rem; }
+.cr-page .cr-sheet > button { float:right; width:44px; font-size:1.55rem; color:inherit; }
+.cr-page .cr-sheet h3 { font:700 1.8rem Georgia,serif; color:inherit; }
+.cr-sheet h4 { font-size:1rem; font-weight:700; margin-top:.85rem; }
+.cr-voci { display:flex; gap:.3rem; flex-wrap:wrap; margin:.6rem 0; }
+.cr-voci span { padding:.28rem .45rem; background:hsl(38 60% 89%); border-radius:.4rem; }
+.cr-annata { display:flex; align-items:center; gap:1px; margin:.5rem 0; font-size:.75rem; }
+.cr-page .cr-annata button { display:flex; flex-direction:column; justify-content:space-between; height:76px; min-width:0; flex:1; color:inherit; gap:.1rem; }
+.cr-annata i { background:hsl(174 72% 25%); width:65%; margin-top:auto; border-radius:3px 3px 0 0; }
+.cr-page .cr-annata button[aria-pressed=true] { background:var(--gold); }
+.cr-fatto { display:grid; grid-template-columns:5rem 1fr; gap:.4rem; padding:.65rem 0; border-top:1px solid hsl(35 21% 76%); font-weight:600; }
+.cr-fatto time { color:hsl(19 73% 32%);font-size:.77rem; }
+.cr-fatto small { display:block; font-weight:400; }
+.cr-map-status:has(.cr-sheet) .cr-map-read { background:var(--ink); color:var(--paper); width:100%; justify-content:center; border-radius:.65rem; }
+.cr-map-panel .cr-heat-key i { background:linear-gradient(90deg, hsl(228 55% 40%),hsl(284 41% 48%) 9%,hsl(344 62% 56%) 18%,var(--cr-map-orange) 30%, var(--cr-map-amber) 50%,var(--cr-map-high)); }
+@media(max-width:800px) {
+  .cr-cartografia .cr-map:not(dialog .cr-map) { height:clamp(22rem,58dvh,38rem); }
+  .cr-cartografia:has(.cr-sheet) .cr-map:not(dialog .cr-map) {height:29dvh;}
+}
+
+.cr-page .cr-voci span { display:flex; align-items:center; gap:.65rem; font-size:.86rem; justify-content:space-between; width:100%; padding:.38rem .55rem; }
+.cr-voci b { font-variant-numeric:tabular-nums; }
+.cr-sheet h4 { margin-bottom:.45rem; }
+.cr-page .cr-annata button { border-radius:.25rem; }
+.cr-annata button span { font-size:.69rem; }
+.cr-page .cr-map-status .cr-fatto small { margin-top:.4rem; }
+.cr-map-status:has(.cr-sheet) > span { display:none; }
+.cr-sheet h3 { overflow-wrap:anywhere; }

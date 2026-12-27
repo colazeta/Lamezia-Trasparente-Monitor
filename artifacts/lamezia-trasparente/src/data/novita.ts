@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
+    branch: "legalita",
+    kind: "revision",
+    title: "Luoghi della cronaca",
+    text: "Seleziona un luogo sulla mappa per esplorare categorie, episodi e andamento mensile della copertura giornalistica.",
+    href: "/cronaca",
+    ref: 2587,
+  },
+  {
+    on: "2026-12-27",
     branch: "decisioni",
     kind: "revision",
     title: "Voti in Consiglio",
