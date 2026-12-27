@@ -2,8 +2,8 @@ import { inflateRawSync } from "node:zlib";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import https from "node:https";
-import { AIRPORT_PUBLICATION, makeAirportPublicMetadata } from "./lamezia-air-traffic-publication.mjs";
+import { execFileSync } from "node:child_process";
+import { makeAirportPublicMetadata } from "./lamezia-air-traffic-publication.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -21,7 +21,7 @@ const METADATA_OUTPUT_PATH = path.join(
 );
 
 const AIRPORT_NAME = "Lamezia Terme";
-const SOURCE_PORTAL_URL = AIRPORT_PUBLICATION.source_url;
+const SOURCE_PORTAL_URL = "https://assaeroporti.com/dati-di-traffico/";
 const SOURCE_DOWNLOAD_BASE_URL =
   "https://data-upload.assaeroporti.com/download-export";
 const USER_AGENT = "Lamezia-Trasparente-Monitor data refresher";
@@ -33,7 +33,27 @@ async function main() {
   const localLatest = parsePeriod(
     delta?.latest_complete_month ?? base.metadata.latest_complete_month,
   );
-  const sourceLatest = await getLatestAvailablePeriod();
+  if (process.argv.includes("--metadata-only")) {
+    const metadata = makeAirportPublicMetadata({
+      generatedAt: delta.generated_at, latestMonth: localLatest.id,
+      recordCount: countRows(base.monthly_rows) + countRows(delta.monthly_rows),
+    });
+    await writeFile(METADATA_OUTPUT_PATH, JSON.stringify(metadata, null, 2) + "\n");
+    return;
+  }
+  execFileSync(process.execPath, [path.join(__dirname, "check-lamezia-air-traffic-delta.mjs")]);
+  const sourceLatest = latestPeriod(await fetchText(SOURCE_PORTAL_URL));
+  if (sourceLatest.id >= new Date().toISOString().slice(0, 7) ||
+      comparePeriods(localLatest, sourceLatest) > 0) {
+    throw new Error("Unexpected period on Assaeroporti portal: " + sourceLatest.id);
+  }
+  if (process.argv.includes("--verify-workbook")) {
+    const record = await readMonth(localLatest);
+    const retained = (delta.monthly_rows || base.monthly_rows).trim().split("\n").at(-1);
+    if (stringifyMonthlyRow(record) !== retained) throw new Error("Stored month differs from source");
+    console.log("Workbook reconciled for " + localLatest.id);
+    return;
+  }
 
   if (comparePeriods(localLatest, sourceLatest) >= 0) {
     console.log(
@@ -46,18 +66,7 @@ async function main() {
   const appendedRows = [];
 
   for (const period of missingPeriods) {
-    const url = sourceUrlForPeriod(period);
-    const body = await fetchBinary(url);
-    if (body.length < 1000) {
-      throw new Error(`Assaeroporti workbook for ${period.id} is unexpectedly small.`);
-    }
-
-    const record = extractLameziaRecord(parseWorkbook(body), period);
-    if (!record) {
-      throw new Error(
-        `Unable to extract the Lamezia Terme row from Assaeroporti workbook ${period.id}.`,
-      );
-    }
+    const record = await readMonth(period);
     appendedRows.push(stringifyMonthlyRow(record));
   }
 
@@ -98,10 +107,9 @@ async function readOptionalJson(filePath) {
   }
 }
 
-async function getLatestAvailablePeriod() {
-  const html = await fetchText(SOURCE_PORTAL_URL);
+export function latestPeriod(html) {
   const periods = Array.from(
-    html.matchAll(/download-export\/(\d{4})\/(\d{1,2})/g),
+    html.matchAll(/data-upload\.assaeroporti\.com\/download-export\/(\d{4})\/(\d{1,2})/g),
     ([, year, month]) => makePeriod(Number(year), Number(month)),
   );
 
@@ -137,7 +145,10 @@ function comparePeriods(a, b) {
   return a.year === b.year ? a.month - b.month : a.year - b.year;
 }
 
-function buildMissingPeriods(localLatest, sourceLatest) {
+export function buildMissingPeriods(localLatest, sourceLatest) {
+  if ((sourceLatest.year - localLatest.year) * 12 + sourceLatest.month - localLatest.month > 3) {
+    throw new Error("More than three missing months require review.");
+  }
   const periods = [];
   let year = localLatest.year;
   let month = localLatest.month + 1;
@@ -187,17 +198,23 @@ function countRows(rows) {
     .filter(Boolean).length;
 }
 
-function extractLameziaRecord(workbook, period) {
+async function readMonth(period) {
+  const body = await fetchBinary(sourceUrlForPeriod(period));
+  if (body.length < 1000 || body.toString("ascii", 0, 2) !== "PK") throw new Error("Expected XLSX");
+  return extractLameziaRecord(parseWorkbook(body), period);
+}
+
+export function extractLameziaRecord(workbook, period) {
   const totals = findAirportRow(workbook, "Totali Mese");
   const movements = findAirportRow(workbook, "Movimenti Mese");
   const passengers = findAirportRow(workbook, "Passeggeri Mese");
   const cargo = findAirportRow(workbook, "Cargo Mese");
 
   if (!totals || !movements || !passengers || !cargo) {
-    return null;
+    throw new Error("Missing monthly SUF row");
   }
 
-  return {
+  const record = {
     month: period.id,
     year: period.year,
     month_number: period.month,
@@ -218,16 +235,27 @@ function extractLameziaRecord(workbook, period) {
       total_yoy_pct: toPercent(cargo[11]),
     },
   };
+  const commercial = toNumber(passengers[10]);
+  const general = toNumber(passengers[12]);
+  const counts = [commercial, general, record.rank, record.movements.total, record.passengers.total,
+    record.passengers.national, record.passengers.international, record.passengers.direct_transits];
+  if (!counts.every(n => Number.isSafeInteger(n) && n >= 0) ||
+      !record.rank || !record.movements.total || !record.passengers.total ||
+      !Number.isFinite(record.cargo_tons.total) || record.cargo_tons.total < 0 ||
+      record.passengers.national + record.passengers.international + record.passengers.direct_transits !== commercial ||
+      commercial + general !== record.passengers.total ||
+      toNumber(totals[4]) !== record.passengers.total || toNumber(totals[2]) !== record.movements.total) {
+    throw new Error("Invalid SUF totals for " + period.id);
+  }
+  return record;
 }
 
 function findAirportRow(workbook, sheetName) {
   const rows = workbook.sheets.get(sheetName);
   if (!rows) return null;
-  return (
-    rows.find((row) =>
-      row.some((value) => typeof value === "string" && value === AIRPORT_NAME),
-    ) ?? null
-  );
+  const matches = rows.filter(row => row.includes(AIRPORT_NAME));
+  if (matches.length !== 1) throw new Error("Expected exactly one SUF row in " + sheetName);
+  return matches[0];
 }
 
 function toNumber(value) {
@@ -272,6 +300,7 @@ function readZipEntries(buffer) {
   let offset = centralDirectoryOffset;
   const centralDirectoryEnd = centralDirectoryOffset + centralDirectorySize;
 
+  let remaining = 48 * 1024 * 1024;
   while (offset < centralDirectoryEnd) {
     if (buffer.readUInt32LE(offset) !== 0x02014b50) {
       throw new Error("Invalid XLSX central directory.");
@@ -291,8 +320,9 @@ function readZipEntries(buffer) {
       compressionMethod === 0
         ? compressed
         : compressionMethod === 8
-          ? inflateRawSync(compressed)
+          ? inflateRawSync(compressed, { maxOutputLength: remaining })
           : null;
+    if (!content || (remaining -= content.length) <= 0) throw new Error("Unexpected XLSX size or compression");
     if (content) entries.set(name, content.toString("utf8"));
     offset += 46 + nameLength + extraLength + commentLength;
   }
@@ -404,43 +434,42 @@ function fetchBinary(url) {
   return fetchUrl(url, null);
 }
 
-function fetchUrl(url, encoding) {
-  return new Promise((resolve, reject) => {
-    const request = https.get(
-      url,
-      { headers: { "User-Agent": USER_AGENT } },
-      (response) => {
-        if (
-          response.statusCode >= 300 &&
-          response.statusCode < 400 &&
-          response.headers.location
-        ) {
-          response.resume();
-          fetchUrl(new URL(response.headers.location, url).toString(), encoding).then(
-            resolve,
-            reject,
-          );
-          return;
-        }
-        if (response.statusCode !== 200) {
-          response.resume();
-          reject(new Error(`HTTP ${response.statusCode} for ${url}`));
-          return;
-        }
-        const chunks = [];
-        response.on("data", (chunk) => chunks.push(chunk));
-        response.on("end", () => {
-          const body = Buffer.concat(chunks);
-          resolve(encoding ? body.toString(encoding) : body);
-        });
-      },
-    );
-    request.on("error", reject);
-    request.end();
-  });
+const rules = new Map();
+
+async function request(url, isRules = false) {
+  const response = await fetch(url, {redirect:"error", signal:AbortSignal.timeout(45000),
+    headers:{"User-Agent":USER_AGENT}});
+  if (isRules && response.status === 404) return Buffer.alloc(0);
+  if (response.status !== 200) throw new Error("HTTP " + response.status + " for " + url);
+  let length = 0;
+  const chunks = [];
+  for await (const chunk of response.body) {
+    length += chunk.length;
+    if (length > (isRules ? 512000 : 8388608)) throw new Error("Response too large");
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
 }
 
-main().catch((error) => {
+async function fetchUrl(url, encoding) {
+  const {origin} = new URL(url);
+  if (!rules.has(origin)) rules.set(origin, await request(origin + "/robots.txt", true));
+  const delay = execFileSync("python3", ["-c", `
+import sys, urllib.robotparser
+policy = urllib.robotparser.RobotFileParser()
+raw = sys.stdin.read()
+if "<html" in raw.lower(): sys.exit("Unexpected robots response")
+policy.parse(raw.splitlines())
+if not policy.can_fetch(sys.argv[1], sys.argv[2]): sys.exit("Robots exclusion")
+print(policy.crawl_delay(sys.argv[1]) or 0)
+`, USER_AGENT, url], {input:rules.get(origin)});
+  if (Number(delay) > 120) throw new Error("Long crawl delay, defer to manual review");
+  await new Promise(resolve => setTimeout(resolve, Math.max(1, Number(delay)) * 1000));
+  const body = await request(url);
+  return encoding ? body.toString(encoding) : body;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });

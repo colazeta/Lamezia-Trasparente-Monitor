@@ -120,7 +120,9 @@ describe("Lamezia air traffic monthly OpenData dataset", () => {
   });
 
   it("compares a partial year only with the same months of the previous year", () => {
-    expect(getLameziaAirTrafficYearComparison(2026)).toMatchObject({
+    const latest = LAMEZIA_AIR_TRAFFIC_DATA.monthly.at(-1)!;
+    expect(getLameziaAirTrafficYearComparison(latest.year)?.latest_month).toBe(latest.month);
+    expect(getLameziaAirTrafficYearComparison(2026, 11)).toMatchObject({
       year: 2026,
       previous_year: 2025,
       months: 11,
