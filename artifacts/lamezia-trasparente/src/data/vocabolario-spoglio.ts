@@ -2018,7 +2018,7 @@ export const spoglio: Entry[] = [
     italian: "fratelli",
     definition: "Qui indica una parentela fra figli della stessa famiglia.",
     forms: [
-      { spelling: "frati", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 22", page: 1, kind: "Testo" },
+      { spelling: "frati", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 22", page: 1, kind: "Testo", readingId: "sorelle-fratelli" },
       {"spelling":"frati","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 29 contando dall’alto","kind":"Testo","readingId":"fratello-padre"},
     ],
   },
@@ -2668,7 +2668,7 @@ export const spoglio: Entry[] = [
     italian: "ferro",
     definition: "Il metallo da battere finché conserva il calore.",
     forms: [
-      { spelling: "fhiarru", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 23", page: 2, kind: "Testo" },
+      { spelling: "fhiarru", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 23", page: 2, kind: "Testo", readingId: "ferro-caldo" },
       {"spelling":"fhìarru","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 48 contando dall’alto","kind":"Testo","readingId":"limite-ferro"},
     ],
   },

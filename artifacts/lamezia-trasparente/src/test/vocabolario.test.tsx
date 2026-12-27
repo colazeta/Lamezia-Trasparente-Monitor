@@ -39,6 +39,13 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("separa la grafia del ferro nei due proverbi della stessa raccolta", () => {
+    const iron = wordById.get("fhiarru")!;
+    const spelling = (id: string) =>
+      formsIn(readings.find(t => t.id === id)!, iron).map(f => f.spelling);
+    expect(spelling("ferro-caldo")).toEqual(["fhiarru"]);
+    expect(spelling("limite-ferro")).toEqual(["fhìarru"]);
+  });
   it("distingue i canti di Lumini e il proverbio lametino dalla raccolta sambiasina", () => {
     expect(view("area=nicastro&q=ataru").selected?.id).toBe("ataru");
     expect(view("area=sambiase&q=assettanu").selected?.id).toBe("assetta");
