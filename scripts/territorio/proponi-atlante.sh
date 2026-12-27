@@ -8,7 +8,7 @@ dir=artifacts/lamezia-trasparente/src/components/atlas/changes
 git add -- "$dir"/{rifiuti,scuole,barriere,archeologia}.json
 city=artifacts/lamezia-trasparente/public/plastico
 if [[ "${PLASTICO_VERIFICATO:-}" == yes ]]; then
-  git add -- "$city"/{city.json.gz,audit.json}
+  git add -- "$city"/{city.json.gz,audit.json,candidates.json.gz}
 fi
 if git diff --cached --quiet; then
   echo "Estratti invariati"
@@ -17,7 +17,7 @@ fi
 # Non eliminare dati, cambiare modalità dei file o aggiungere percorsi imprevisti.
 while read -r status path; do
   [[ "$status" == M ]]
-  if [[ "$path" != "$city/audit.json" && "$path" != "$city/city.json.gz" ]]; then
+  if [[ "$path" != "$city/audit.json" && "$path" != "$city/city.json.gz" && "$path" != "$city/candidates.json.gz" ]]; then
     [[ "$path" =~ ^${dir}/(rifiuti|scuole|barriere|archeologia)\.json$ ]]
   else
     [[ "${PLASTICO_VERIFICATO:-}" == yes ]]

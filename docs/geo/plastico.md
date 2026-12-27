@@ -45,3 +45,38 @@ Tarquini et al. (2023), [TINITALY 1.1](https://doi.org/10.13127/tinitaly/1.1), I
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tessera e43010_s10 identica alla sezione ciclabile.
 Campionamento della cella di 10 m ogni 100 m nel perimetro, arrotondato al metro, -9999 fuori o mancante.
 Non usare per progetti esecutivi.
+
+## Uso e confronto delle fonti
+
+Entrare da Atlante territoriale → Consulta i dati → Lamezia in 3D.
+Il plastico è isolato dalla mappa 2D. Il terreno è un quadro comunale separato a scala verticale doppia.
+La scena urbana usa un piano locale e proiezione ortografica. Larghezze, facciate, chiome e ombre sono illustrative.
+Le destinazioni storiche sono segnaposto. Non rappresentano la forma dei monumenti.
+I dati di base del primo impianto comprendono il parco w1324351247, la piazza w262540462 e la fontana n9710023012.
+L’ipotesi a otto alberi è un disegno separato, non un intervento deliberato.
+I conteggi intorno al punto iniziale confrontano i centri dei rettangoli di ingombro con il raggio di 250 m.
+
+Le sagome da immagini si caricano solo su richiesta. Microsoft Global ML Building Footprints, Italy 122010133,
+edizione 23 febbraio 2026, [indice](https://minedbuildings.z5.web.core.windows.net/global-buildings/dataset-links.csv),
+CDLA Permissive 2.0, testo distribuito in CDLA.txt. Elaborazione derivata a confronto con OSM (ODbL).
+L’edizione non indica la data dello scatto. La tessera è bloccata dal digest in candidates.py.
+Il primo confronto seleziona 12.784 parti candidate su 18.167 oggetti intercettati.
+Soglie esplorative: almeno 25 m², punteggio del modello almeno 0,80, distanza dalle sagome OSM superiore a 1,5 m.
+I fori e i casi non validi non sono ammessi tra le sagome aggiuntive. Una stima di altezza viene associata a una
+sagoma OSM senza quota o piani solo per una corrispondenza univoca con intersezione su unione almeno 0,70.
+Conservare la riga originale della tessera come riferimento. Possibili falsi positivi, demolizioni e duplicati.
+La pubblicazione verifica l’allineamento dell’impronta OSM con il livello supplementare e blocca aggiornamenti parziali.
+
+Rigenerare le geometrie ciclabili con `python scripts/territorio/plastico/routes.py` quando cambia il registro
+di Lamezia ciclabile. I 20 tratti mappati e le tre ricostruzioni indicative hanno colori e tratteggi distinti.
+Le fermate OSM non descrivono traiettorie degli autobus. Per linee e orari usare l’Atlante della mobilità.
+Restano da rilevare gli edifici, le quote e gli arredi assenti, validare i monumenti con rilievi puntuali,
+agganciare le geometrie esecutive delle opere con CUP documentati e verificare sul campo i percorsi.
+
+Il generatore dell’Atlante pubblica ad ogni build soltanto le inquadrature di quartieri,
+frazioni ed edifici già pubblici con identificazione alta e scheda CUP verificabile.
+I collegamenti PNRR si aprono dalla vista della zona, senza assegnare alle opere
+una posizione puntuale. Non utilizzare il centro delle inquadrature per analisi spaziali.
+Il refresh mensile ricalcola le stime quando cambiano le geometrie OSM e verifica il
+digest comune dei tre file. Per cambiare la tessera Microsoft rivedere URL, licenza,
+digest e campione in una PR dedicata. I punti storici possono non avere un nome.

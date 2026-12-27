@@ -12,7 +12,7 @@ DIRECTORY = "artifacts/lamezia-trasparente/src/components/atlas/changes/"
 ALLOWED = {
     DIRECTORY + f + ".json" for f in ("rifiuti", "scuole", "barriere", "archeologia")
 }
-CITY = {"artifacts/lamezia-trasparente/public/plastico/" + f for f in ("audit.json", "city.json.gz")}
+CITY = {"artifacts/lamezia-trasparente/public/plastico/" + f for f in ("audit.json", "city.json.gz", "candidates.json.gz")}
 ALLOWED.update(CITY)
 EXTRA = {
     ".github/workflows/atlante-fonti.yml",

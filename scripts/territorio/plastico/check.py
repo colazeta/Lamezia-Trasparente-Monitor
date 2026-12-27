@@ -33,6 +33,15 @@ def check(old=None):
         raise ValueError('Copertura da riesaminare')
     if len(report['grid'])!=len({tuple(r[:2]) for r in report['grid']}) or abs(sum(r[2] for r in report['grid'])-area.area)>150:
         raise ValueError('Griglia comunale incompleta')
+    ms = json.loads(gzip.decompress((OUT/'candidates.json.gz').read_bytes()))
+    if ms['city'] != report['sha256'] or not ms['candidates']:
+        raise ValueError('Confronto da riallineare')
+    if not set(ms['heights']).issubset(ids['b']):
+        raise ValueError('Stima di quota orfana')
+    for index,ring,h,confidence in ms['candidates']:
+        polygon = s.Polygon(ring)
+        if confidence < .8 or not polygon.is_valid or not margin.covers(polygon):
+            raise ValueError('Sagoma da verificare '+str(index))
     if old:
         prev=json.loads(Path(old).read_text())
         if report['osm']<prev['osm'] or any(len(ids[k])<.98*v for k,v in prev['ids'].items() if v>=30):
