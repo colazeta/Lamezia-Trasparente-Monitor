@@ -80,3 +80,72 @@ una posizione puntuale. Non utilizzare il centro delle inquadrature per analisi 
 Il refresh mensile ricalcola le stime quando cambiano le geometrie OSM e verifica il
 digest comune dei tre file. Per cambiare la tessera Microsoft rivedere URL, licenza,
 digest e campione in una PR dedicata. I punti storici possono non avere un nome.
+
+## Lamezia 3D e stato del modello
+
+La pagina /plastico/ apre la griglia. /plastico/vista.html apre il rilievo, con
+frammenti #nicastro, #sambiase, #centrale, #mazzini o un codice come #L08.
+Il codice usa colonne A–N da ovest e righe 01–20 da nord nella griglia locale,
+con origine di A01 a −9000, −6000 m. La vista 3D parte da un punto interno.
+Il conteggio a 250 m non coincide con il totale della cella.
+
+Ad ogni refresh con variazioni il generatore progress.py integra in audit.json
+celle, impronte, quote, stime e storico per edizione OSM, senza nuove credenziali.
+I conteggi comunali usano ID distinti. I candidati sono assegnati una sola volta
+per punto interno Shapely. Le righe del lotto non più candidate potrebbero essere
+cambiate o escluse. La loro assenza non prova una verifica. I dati precedenti
+restano nello storico e nel controllo versione. Verifiche locali ed esportazione
+CSV sono personali, legate al browser e alla revisione, mai inviate al server.
+Esportare prima di cambiare versione. Non inserire dati personali.
+La copertura per presenza e le registrazioni locali non sono percentuali di
+completamento del modello. Solo una revisione documentata e pubblicata può
+cambiare la classificazione ufficiale di una sagoma.
+
+## Lotto 01 congelato al 26 dicembre 2026
+
+Prime dieci celle per numero di candidate nelle 96 senza sagome OSM.
+1.280 di 3.147 nelle 72 celle con sole candidate. Il CSV lotto-01.csv è
+un risultato derivato e versionato. I nuovi aggiornamenti OSM non lo riscrivono.
+Nessuna promozione, esclusione o deduzione sulla regolarità di immobili.
+
+- cella, riga_ms, lat, lon, m2, score_ms identificano cella, riga Microsoft
+  (da 1), punto interno WGS84, superficie proiettata e punteggio del modello.
+- classe_esa e pixel_50_su_9 sono la classe del punto e il numero di pixel
+  classificati come edificato in una finestra di 3×3. Il centro vale 50 per
+  416 sagome. Per altre 280 è 50 solo nel vicinato, per 584 mai nella finestra.
+  Questo prodotto del 2021 misura copertura del suolo a 10 m, non edifici.
+- sovrapposizione significa più di 1 m² in comune con un'altra candidata.
+  Le coppie 55448–83766 e 6077–29581 condividono circa 1,8 e 5,7 m².
+  asse_osm indica più di un metro di un asse viario o sentiero interno.
+  Le righe 45242, 40912, 46349, 22510, 64615 e 38817 richiedono un controllo.
+- pixel_catasto / pixel_interni è la quota dei centri pixel interni coperti
+  dal riempimento arancio del livello Fabbricati. Pixel di 0,65 m, bordo
+  nero escluso. I limiti esplorativi sono 70% e 20%. Risultati alti 57,
+  parziali 744, bassi 479 di cui 416 senza riempimento. Non è IoU o una
+  probabilità. Piccole sagome, scostamenti fra tetto e impronta al suolo,
+  date, generalizzazione, simboli e traslazioni locali possono cambiare l'esito.
+  Prima di qualsiasi correzione controllare ortofoto datate e allineamento,
+  in particolare per K07. Le anomalie geometriche attraversano le tre classi.
+
+### Fonti aggiuntive e riproduzione
+
+Elaborazione su WMS Fabbricati © Agenzia delle Entrate, titolare dei dati,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), consultazione del
+27 dicembre 2026. Dieci mappe EPSG:25833 con margine di 150 m, griglia
+UTM 33 coerente con EPSG:32633 alla scala del confronto. Richieste e
+maschera in cadastre.py. Il WMS è dinamico, una risposta differente blocca
+la replica esatta. Non sono conservate le immagini catastali nel repository.
+[Metadati](https://wms.cartografia.agenziaentrate.gov.it/inspire/wms/ows01.php?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities).
+
+Zanaga et al. (2022), [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221),
+CC BY 4.0. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel
+data (2021) processed by ESA WorldCover consortium. Classi ricampionate ai punti.
+Da https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/
+usare ESA_WorldCover_10m_2021_v200_N36E015_Map.tif e il corrispondente N39E015.
+Con i dati del commit df6794406e29c9b39a61addb7a3113691872c902 e in più rasterio,
+numpy e Pillow, lanciare dalla radice con una cartella cache esistente
+`python scripts/territorio/plastico/screen.py CACHE FILE_N36 FILE_N39`.
+Le mappe mancanti sono richieste in sequenza. Non aggiornare i digest storici
+per forzare l'esito. Una nuova campagna richiede un lotto separato.
+Per rigenerare il monitor usare progress.py con il percorso dell'audit precedente,
+poi check.py. Per ripristinare, revert della revisione completa.
