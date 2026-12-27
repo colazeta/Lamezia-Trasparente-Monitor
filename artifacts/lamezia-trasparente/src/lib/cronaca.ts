@@ -20,6 +20,8 @@ export const testate: Record<string, string> = {
   "www.quotidianodelsud.it": "Il Quotidiano del Sud",
   "calabria7.news": "Calabria7",
   "www.lametino.it": "il Lametino",
+  "www.tenonline.tv": "TEN TV",
+  "www.videocalabria.it": "Video Calabria",
   "www.corrieredellacalabria.it": "Corriere della Calabria",
   "www.lameziaterme.it": "LameziaTerme.it",
   "cn24tv.it": "CN24TV",

@@ -196,8 +196,11 @@ Il controllo successivo riguarda le segnalazioni senza luogo esplicito (442) e c
 termini procedurali senza tema (38). Non è una misura del richiamo.
 Due recuperi redazionali dalla coda di verifica, già intercettati dallo spoglio,
 riguardano il municipio il 13 novembre e il furto del 18 dicembre.
-Ricontrollare le date dei controlli su pneumatici, A2 e arma modificata,
-i disordini nel locale e il secondo riscontro per Savutano. Per la SP 113
+Per i danni a due auto in via Gorizia, TEN TV colloca il fatto nella mattina
+del 4 novembre e Video Calabria comprende anche la notte precedente.
+La scheda usa l’intervallo 3–4 novembre e distingue la segnalazione del 4.
+Ricontrollare le date dei controlli sulla A2 e sull’arma modificata, i disordini
+nel locale e il secondo riscontro per Savutano. Per la SP 113
 verificare eventuali sviluppi senza dedurre reati dalla gravità del sinistro.
 
 ### Esito della verifica qualitativa del 27 dicembre 2026
