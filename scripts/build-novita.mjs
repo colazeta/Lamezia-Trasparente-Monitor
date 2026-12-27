@@ -56,11 +56,23 @@ export function preview(pr, files) {
   }
 }
 
+export function buildTarget(env, native) {
+  if (native) {
+    if (env.CF_PAGES !== "1" || env.CF_PAGES_BRANCH !== "main") return;
+    if (!/^[0-9a-f]{40}$/i.test(env.CF_PAGES_COMMIT_SHA ?? "")) return;
+    return { sha: env.CF_PAGES_COMMIT_SHA, headers: {} };
+  }
+  if (env.GITHUB_SHA && env.GITHUB_TOKEN)
+    return { sha: env.GITHUB_SHA, headers: { Authorization: "Bearer " + env.GITHUB_TOKEN } };
+}
+
 async function generate() {
+  const target = buildTarget(process.env, process.argv.includes("--pages"));
+  if (!target) return;
   const signal = AbortSignal.timeout(25000);
   async function get(path) {
     const response = await fetch("https://api.github.com/repos/colazeta/Lamezia-Trasparente-Monitor/" + path, {
-      signal, headers: { Authorization: "Bearer " + process.env.GITHUB_TOKEN },
+      signal, headers: target.headers,
     });
     if (!response.ok) throw new Error("GitHub " + response.status);
     return response.json();
@@ -84,7 +96,7 @@ async function generate() {
     pr.head?.repo?.full_name === "colazeta/Lamezia-Trasparente-Monitor" &&
     ["OWNER", "MEMBER", "COLLABORATOR"].includes(pr.author_association) &&
     !entries.some(entry => entry.ref === pr.number)
-  ).slice(0, 20);
+  ).slice(0, process.argv.includes("--pages") ? 5 : 20);
   for (let i = 0; i < candidates.length; i += 4) {
     const previews = await Promise.allSettled(candidates.slice(i, i + 4).map(async pr =>
       preview(pr, await get("pulls/" + pr.number + "/files?per_page=100"))));
@@ -96,7 +108,7 @@ async function generate() {
   const data = new URL("../artifacts/lamezia-trasparente/src/data/", import.meta.url);
   const source = (await readFile(new URL("novita.ts", data), "utf8")).split("export const RELEASES")[1];
   const known = Array.from(source.matchAll(/\bref:\s*(\d+)/g), m => Number(m[1]));
-  const snapshot = await collect(entries, path => cache.get(path) ?? get(path), process.env.GITHUB_SHA, known);
+  const snapshot = await collect(entries, path => cache.get(path) ?? get(path), target.sha, known);
   await writeFile(new URL("novita-build.json", data), JSON.stringify(snapshot) + "\n");
   console.log("Novità GitHub", snapshot.pending.length, snapshot.published.length);
 }
