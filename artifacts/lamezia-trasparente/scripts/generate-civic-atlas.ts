@@ -226,6 +226,17 @@ emit(
   ),
 );
 emit("json", index);
+// Reuse only already-public navigation frames. Never infer the project footprint.
+emit("plastico.json", index.records.flatMap((record) => {
+  if (!record.funding || record.href !== "/pnrr/" + record.funding.cup) return [];
+  return record.placeIds.flatMap((id) => {
+    const place = index.places[id];
+    if (!place?.bounds || place.confidence !== "alta" ||
+        !["quartiere", "edificio", "frazione"].includes(place.kind)) return [];
+    return [{ title: record.title, cup: record.funding!.cup, placeId: id,
+      label: place.label, bounds: place.bounds }];
+  });
+}));
 const knowledge = federateKnowledge(
   civicGraph(index),
   index,
