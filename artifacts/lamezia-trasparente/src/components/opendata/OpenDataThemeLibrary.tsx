@@ -52,6 +52,7 @@ export function OpenDataTopicMark({ themeId }: { themeId: string }) {
 export const statusDatasetButtonId = (id: string) => `opendata-status-open-${id}`;
 
 interface OpenDataThemeLibraryProps {
+  filtersAbove?: boolean;
   selectedThemeId: string | null;
   onSelectTheme: (themeId: string | null) => void;
   onOpenStatusDataset?: (datasetId: string) => void;
@@ -59,13 +60,7 @@ interface OpenDataThemeLibraryProps {
   onStatusToggle?: (open: boolean) => void;
 }
 
-export function OpenDataThemeLibrary({
-  selectedThemeId,
-  onSelectTheme,
-  onOpenStatusDataset,
-  statusOpen,
-  onStatusToggle,
-}: OpenDataThemeLibraryProps) {
+export function ThemeFilters({ selectedThemeId, onSelectTheme }: OpenDataThemeLibraryProps) {
   const publishedThemes = [...OPEN_DATA_THEME_LIBRARY]
     .filter((theme) => theme.datasets.length > 0)
     .sort((a, b) => b.datasets.length - a.datasets.length);
@@ -97,6 +92,24 @@ export function OpenDataThemeLibrary({
         ))}
       </div>
 
+    </section>
+  );
+}
+
+export function OpenDataThemeLibrary({
+  filtersAbove,
+  selectedThemeId,
+  onSelectTheme,
+  onOpenStatusDataset,
+  statusOpen,
+  onStatusToggle,
+}: OpenDataThemeLibraryProps) {
+  const publishedThemes = [...OPEN_DATA_THEME_LIBRARY]
+    .filter((theme) => theme.datasets.length > 0)
+    .sort((a, b) => b.datasets.length - a.datasets.length);
+  return (
+    <section className="od-themes" aria-label="Fonti e statistiche">
+      {!filtersAbove && <ThemeFilters selectedThemeId={selectedThemeId} onSelectTheme={onSelectTheme} />}
       <details
         className="od-freshness"
         id="opendata-series-status"

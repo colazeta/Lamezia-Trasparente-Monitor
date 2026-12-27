@@ -26,6 +26,7 @@ import {
 import {
   OpenDataCatalogOverview,
   OpenDataThemeLibrary,
+  ThemeFilters,
   OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
@@ -441,13 +442,7 @@ export function Opendata() {
 
   return (
     <div className="civic-wrap od-page">
-      {(!selectedArchiveItem && !selectedTheme || keepAtlas) && (
-        <div hidden={!!selectedArchiveItem || !!selectedTheme}>
-          <Suspense fallback={<h1>Open Data</h1>}>
-            <StatisticalAtlas catalog={atlasCatalog} open={(id) => selectDataset(id, false, true)} />
-          </Suspense>
-        </div>
-      )}
+
       {selectedArchiveItem ? <h1 className="sr-only">Open Data</h1> : (
       <>
         {selectedTheme && <h1>Open Data</h1>}
@@ -498,6 +493,16 @@ export function Opendata() {
       </>
       )}
 
+      {!selectedArchiveItem && !selectedTheme && (
+        <ThemeFilters selectedThemeId={selectedThemeId} onSelectTheme={selectTheme} />
+      )}
+      {(!selectedArchiveItem && !selectedTheme || keepAtlas) && (
+        <div hidden={!!selectedArchiveItem || !!selectedTheme}>
+          <Suspense fallback={<h1>Open Data</h1>}>
+            <StatisticalAtlas catalog={atlasCatalog} open={(id) => selectDataset(id, false, true)} />
+          </Suspense>
+        </div>
+      )}
       {selectedArchiveItem ? (
         <DatasetDetailView
           item={selectedArchiveItem}
@@ -571,6 +576,7 @@ export function Opendata() {
             )}
 
             <OpenDataThemeLibrary
+              filtersAbove={!selectedTheme}
               onOpenStatusDataset={(datasetId) => selectDataset(datasetId, true)}
               onSelectTheme={selectTheme}
               onStatusToggle={setStatusOpen}
