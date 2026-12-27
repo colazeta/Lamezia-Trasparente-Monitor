@@ -51,10 +51,13 @@ describe("Convocazioni: citizen entry routes", () => {
         archive.compareDocumentPosition(coverage) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
-      const links = within(upcoming).getAllByRole("listitem");
-      expect(links).toHaveLength(3);
-      expect(links[0]).toHaveTextContent("9 dicembre 2026 alle ore 10:00");
+      const links = within(upcoming).getAllByRole("link");
+      expect(links.length).toBeGreaterThan(3);
+      expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(links.length);
+      expect(within(upcoming).getAllByRole("heading", { level: 3 }).reduce((sum, heading) => sum + Number(heading.querySelector("span")?.textContent?.split(" ")[0]), 0)).toBe(links.length);
+      expect(links[0].querySelector("time")).toHaveAttribute("datetime", "2026-12-09T10:00:00+01:00");
       expect(links[1]).toHaveTextContent("L’avviso riguarda più date");
+      fireEvent.click(screen.getByRole("button", { name: "Archivio" }));
       expect(coverage).toHaveAttribute("id", "convocazioni-elenco");
       expect(
         within(archive).getAllByRole("link", { name: "Apri scheda" }),
@@ -210,6 +213,7 @@ describe("Convocazioni: citizen entry routes", () => {
   it("uses the civil day of a sitting and retains the filters when combining it with a topic", () => {
     window.history.replaceState(null, "", "/convocazioni?src=home");
     render(<Convocazioni />);
+    fireEvent.click(screen.getByRole("button", { name: "Calendario" }));
     const calendar = within(screen.getByRole("group", { name: "Calendario delle sedute" }));
     const month = calendar.getByRole("combobox", { name: "Mese in archivio" });
     fireEvent.change(month, { target: { value: "2026-12" } });
@@ -224,7 +228,7 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(link.getAttribute("href")).toMatch(/commissione-iv-2026-12-10$/);
     expect(screen.getByText("Nell’avviso per più date").parentElement).toHaveTextContent("arti di strada");
     fireEvent.click(screen.getByRole("button", { name: "Azzera" }));
-    expect(location.search).toBe("?src=home");
+    expect(location.search).toBe("?src=home&vista=calendario");
   });
 
   it("keeps the active week aligned under the weekdays and lets mobile users open the entire month", () => {
