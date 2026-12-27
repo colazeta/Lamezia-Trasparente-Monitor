@@ -84,6 +84,7 @@ export const ALBO_PUBLICATION_ENDS: Readonly<Record<string, string>> = {
   "296233": "2027-01-05",
   "297027": "2026-12-28",
   "297640": "2026-12-30",
+  "298504": "2027-01-10", // Albo 2026/4295, ordinanza 338
 };
 
 const alboAct = /\/papca-ap\/-\/papca\/display\/(\d+)/;
