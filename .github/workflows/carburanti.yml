@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['scripts/carburanti.py', '.github/workflows/carburanti.yml']
+  pull_request:
+    paths: ['scripts/carburanti.py', '.github/workflows/carburanti.yml', 'scripts/test_carburanti.py']
   schedule:
     - cron: '37 10,15 * * *'
   workflow_dispatch:
@@ -11,14 +13,34 @@ permissions:
   pull-requests: write
 concurrency: carburanti-mimit
 jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test_carburanti.py
+      - name: Controlla la sintassi dello script di pubblicazione
+        run: |
+          sed -n '/^          git add /,$p' .github/workflows/carburanti.yml | bash -n
   aggiorna:
+    needs: verifica
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.CARBURANTI_TOKEN || github.token }}
-      - run: python3 scripts/carburanti.py
+      - name: Scarica le due estrazioni e verifica la coerenza
+        run: |
+          for delay in 0 15 45; do
+            sleep "$delay"
+            if python3 scripts/carburanti.py; then exit 0; fi
+          done
+          exit 1
       - name: Proponi aggiornamento
         env:
           GH_TOKEN: ${{ secrets.CARBURANTI_TOKEN || github.token }}
@@ -27,14 +49,23 @@ jobs:
           git diff --cached --quiet && exit 0
           stamp=$(python3 -c "import json;print(json.load(open('artifacts/lamezia-trasparente/src/data/carburanti/oggi.json'))['date'])")
           branch="data/carburanti-$stamp"
-          if git ls-remote --exit-code origin "refs/heads/$branch"; then
-            existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
-            test -n "$existing" || { echo "::error::Ramo esistente senza PR"; exit 1; }
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          git commit -m "Oggi · prezzi MIMIT $stamp"
-          git push origin "$branch"
-          gh pr create --head "$branch" --base main --title "Oggi · prezzi MIMIT $stamp" --body "Refs #2559. Solo dati MIMIT IODL 2.0. Verificati formato, date e copertura con scripts/carburanti.py."
+          if git ls-remote --exit-code origin "refs/heads/$branch"; then
+            git fetch origin "refs/heads/$branch"
+            git diff --cached --exit-code FETCH_HEAD -- artifacts/lamezia-trasparente/src/data/carburanti
+            sha=$(git rev-parse FETCH_HEAD)
+          else
+            git switch -c "$branch"
+            git commit -m "Oggi · prezzi MIMIT $stamp"
+            git push origin "$branch"
+            sha=$(git rev-parse HEAD)
+          fi
+          pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number')
+          if [ -z "$pr" ]; then
+            pr=$(gh pr create --head "$branch" --base main --title "Oggi · prezzi MIMIT $stamp" --body "Refs #2559. Solo dati MIMIT IODL 2.0. Verificati formato, date e copertura con scripts/carburanti.py.")
+          fi
+          paths=$(gh pr diff "$pr" --name-only)
+          test -n "$paths"
+          if grep -Ev '^artifacts/lamezia-trasparente/src/data/carburanti/(oggi|storico)\.json$' <<< "$paths"; then exit 1; fi
+          gh pr merge "$pr" --auto --squash --match-head-commit "$sha"
