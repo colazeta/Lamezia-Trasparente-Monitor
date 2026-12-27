@@ -1,0 +1,32 @@
+name: Prezzi carburanti MIMIT
+on:
+  schedule:
+    - cron: '37 10,15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: carburanti-mimit
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.CARBURANTI_TOKEN || github.token }}
+      - run: python3 scripts/carburanti.py
+      - name: Proponi aggiornamento
+        env:
+          GH_TOKEN: ${{ secrets.CARBURANTI_TOKEN || github.token }}
+        run: |
+          git add artifacts/lamezia-trasparente/src/data/carburanti
+          git diff --cached --quiet && exit 0
+          branch="data/carburanti-$(date -u +%F)"
+          git ls-remote --exit-code origin "refs/heads/$branch" && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Oggi · prezzi MIMIT $(date -u +%F)"
+          git push origin "$branch"
+          gh pr create --head "$branch" --base main --title "Oggi · prezzi MIMIT $(date -u +%F)" --body "Refs #2559. Solo dati MIMIT IODL 2.0. Verificati formato, date e copertura con scripts/carburanti.py."
