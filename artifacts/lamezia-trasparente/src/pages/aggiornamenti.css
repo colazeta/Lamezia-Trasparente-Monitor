@@ -1,0 +1,204 @@
+.luAlerts {
+  max-width: 38rem;
+  padding: 1.2rem 1rem 7rem;
+  margin: auto;
+  line-height: 1.4;
+  --blue: hsl(var(--primary));
+  overflow-wrap: anywhere;
+}
+.luAlerts h1 {
+  font-size: clamp(1.7rem, 8vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  margin: 0 0 0.85rem;
+}
+.luAlerts h1 span,
+.luAlerts .luRemove {
+  color: #c4420b;
+}
+.luAlerts h2 {
+  font-weight: 750;
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+  margin: 1rem 0;
+}
+.luAlerts p,
+.luAlerts small {
+  display: block;
+  font-size: 0.86rem;
+  color: hsl(var(--muted-foreground));
+  font-weight: 400;
+  margin: 0.55rem 0;
+}
+.luAlerts small {
+  margin: 0 0 0.25rem;
+}
+.luAlerts button {
+  min-height: 44px;
+  cursor: pointer;
+}
+.luAlerts nav,
+.luChoices,
+.luAlerts label,
+.luLine,
+.luRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.luAlerts nav,
+.luChoices,
+.luAlerts label {
+  background: hsl(var(--muted));
+  border-radius: 1.6rem;
+  padding: 0.25rem;
+  font-size: 0.89rem;
+  font-weight: 650;
+  margin-bottom: 1rem;
+}
+.luAlerts nav button,
+.luChoices button {
+  flex: 1;
+}
+.luAlerts button[aria-pressed="true"]:not(.luRow) {
+  background: hsl(var(--background));
+  border-radius: 1.5rem;
+  color: var(--blue);
+  box-shadow: 0 1px 5px #10203d20;
+}
+.luAlerts .luHero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    linear-gradient(90deg, #021f2feb, transparent),
+    url(/lumera-castello.webp) center 80% / cover;
+  color: white;
+  min-height: clamp(12rem, 50vw, 16rem);
+  border-radius: 1.4rem;
+  width: 100%;
+  padding: 1.35rem;
+}
+.luHero strong {
+  font-size: clamp(1.65rem, 7vw, 2.1rem);
+  letter-spacing: -0.05em;
+}
+.luHero b {
+  margin-top: 1.4rem;
+  background: white;
+  border-radius: 2rem;
+  color: #10203d;
+  font-size: 0.86rem;
+  padding: 0.65rem 1rem;
+}
+.luLine,
+.luRow {
+  justify-content: space-between;
+}
+.luLine button {
+  font-weight: 650;
+  color: var(--blue);
+  font-size: 0.83rem;
+}
+.luRow {
+  width: 100%;
+  text-align: left;
+  padding: 1rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+  font-weight: 600;
+  gap: 0.9rem;
+}
+.luRow span {
+  flex: 1;
+  min-width: 0;
+}
+.luRow i {
+  background: #d64b0b;
+  border-radius: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+}
+.luAlerts svg {
+  width: 1.25rem;
+  flex: none;
+  color: var(--blue);
+}
+.luAlerts a.luRow svg {
+  padding: 0.62rem;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 50%;
+  background: hsl(var(--muted));
+}
+.luAlerts .luAction {
+  display: block;
+  background: #1747bc;
+  color: white;
+  border-radius: 2rem;
+  font-weight: 700;
+  width: 100%;
+  padding: 0.75rem;
+}
+.luAlerts label {
+  padding: 0.75rem 1rem;
+}
+.luAlerts input {
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+  font-size: 1rem;
+}
+.luAlerts dialog {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 30rem);
+  max-width: 100%;
+  padding: 1.3rem 1.3rem calc(1.5rem + env(safe-area-inset-bottom));
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: hsl(var(--background));
+  color: inherit;
+}
+.luAlerts dialog::backdrop {
+  background: #08193288;
+}
+.luAlerts .luRemove {
+  display: block;
+  margin: 0.5rem auto 0;
+}
+@media (min-width: 900px) {
+  .luAlerts {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    max-width: 72rem;
+    padding-top: 2.5rem;
+    align-items: start;
+  }
+  .luAlerts > div {
+    position: sticky;
+    top: 7rem;
+  }
+  .luAlerts dialog {
+    inset: 0;
+    margin: auto;
+    border-radius: 1.5rem;
+  }
+  .luAlerts section h2 {
+    margin-top: 0.4rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luAlerts dialog[open],
+  .luAlerts .luHero {
+    animation: luReveal 0.22s ease-out;
+  }
+  @keyframes luReveal {
+    from {
+      transform: translateY(0.5rem);
+      opacity: 0;
+    }
+  }
+}

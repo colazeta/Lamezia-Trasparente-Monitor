@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
-import { Search } from "lucide-react";
+import { Bell, Search } from "lucide-react";
 import { LogoMark, LogoName } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useCommandPalette } from "@/components/search/searchLauncher";
@@ -79,11 +79,12 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
               onClick={() => setOpen(true)}
             >
               <Search size={19} aria-hidden="true" />
-              <span className="hidden min-[375px]:inline">Cerca</span>
+              <span className="hidden min-[460px]:inline">Cerca</span>
               <kbd className="hidden xl:inline" aria-hidden="true">
                 Ctrl K
               </kbd>
             </button>
+            <Link href="/aggiornamenti" aria-label="Aggiornamenti e notifiche" className="inline-flex items-center justify-center size-10"><Bell size={19} aria-hidden="true" /></Link>
             <Participation current={tab === "partecipa"} />
             {snowsOn(location) && <SnowToggle />}
             <ThemeToggle />

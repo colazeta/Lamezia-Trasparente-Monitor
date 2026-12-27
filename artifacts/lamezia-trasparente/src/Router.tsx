@@ -10,6 +10,7 @@ function lazyNamed<
   return lazy(async () => ({ default: (await loader())[exportName] }));
 }
 
+const Aggiornamenti = lazyNamed(() => import("./pages/Aggiornamenti"), "Aggiornamenti");
 const Home = lazyNamed(() => import("./pages/Home"), "Home");
 const Domande = lazyNamed(() => import("./pages/Domande"), "Domande");
 const Themes = lazyNamed(() => import("./pages/Themes"), "Themes");
@@ -211,6 +212,7 @@ export function Router() {
               />
               <Route path="/incarichimetro" component={Incarichimetro} />
               <Route path="/contratti/:id" component={ContractStoryline} />
+              <Route path="/aggiornamenti" component={Aggiornamenti} />
               <Route path="/albo" component={Albo} />
               <Route path="/avvisi">
                 <Avvisi />
