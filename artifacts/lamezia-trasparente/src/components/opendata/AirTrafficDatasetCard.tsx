@@ -757,7 +757,7 @@ function MethodDisclosure({
           mensile riprende il dato della fonte; i riepiloghi cumulati sono
           ricalcolati sui totali dei mesi allineati.
         </MethodBox>
-        <MethodBox title="Limiti">{metadata.caveat}</MethodBox>
+        <MethodBox title="Limiti">{metadata.caveat} {metadata.licence_or_terms_note}</MethodBox>
       </div>
     </details>
   );

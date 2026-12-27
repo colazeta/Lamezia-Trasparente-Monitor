@@ -46,6 +46,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # A PR runs on the synthetic GitHub merge commit. Compare it to the
+      # first parent (base), never to HEAD~1 of the contributor's branch.
+      # Schedules, pushes and dispatches always check every original source.
+      - name: Identify source integrations exercised by this change
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          live=true
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            files="$(git diff --name-only HEAD^1 HEAD)"
+            if grep -Eq '^scripts/(refresh-lamezia-air-traffic-data|lamezia-air-traffic-publication)\.mjs$' <<<"$files" &&
+               ! grep -Eq '^(scripts/(build-lamezia-(istat|demographic|foreign|families)|istat-reference-|refresh-lamezia-opendata-series\.mjs)|artifacts/.*/lamezia(Istat|Foreign|Families|Household|Demographic))' <<<"$files"; then
+              live=false
+              echo "Airport integration exercised by the monthly workflow. Validate the other published copies offline."
+            fi
+          fi
+          echo "live=$live" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -61,6 +82,7 @@ jobs:
           node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs scripts/istat-reference-tolerance.test.mjs
 
       - name: Check the independent ISTAT population reference
+        if: steps.scope.outputs.live == 'true'
         id: istat_reference
         continue-on-error: true
         shell: bash
@@ -87,8 +109,16 @@ jobs:
 
       # Build the public manifest from the newly verified ISTAT reference, if available.
       - name: Check official sources and refresh changed series
+        if: steps.scope.outputs.live == 'true'
         id: source_refresh
         run: node scripts/refresh-lamezia-opendata-series.mjs --workflow-report
+
+      - name: Verify the full published manifest and archive without mutating other sources
+        if: steps.scope.outputs.live == 'false'
+        run: |
+          node scripts/check-lamezia-air-traffic-delta.mjs
+          node scripts/build-lamezia-opendata-series-status.mjs
+          git diff --exit-code -- artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json
 
       - name: Validate freshness manifest
         run: |

@@ -51,7 +51,7 @@ export async function refreshOpenData({
   const failures = [];
   try {
     run("scripts/check-lamezia-air-traffic-delta.mjs", { root });
-    // The dedicated monthly airport workflow checks the external source.
+    // A data-reuse authorization is not authorization for scheduled retrieval.
     // This job validates the published copy only; it does not contact the source.
     states[AIRPORT_ID] = "integrity_only";
     console.log(`${AIRPORT_ID}: published copy integrity verified; source not checked.`);
