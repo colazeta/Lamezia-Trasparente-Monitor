@@ -216,7 +216,8 @@ try {
       };
     `, [target, origin, filters]);
     await report("Registro " + mode, { readyMs, ...result });
-    assert.ok(result.sameURL);
+    assert.ok(result.sameURL && result.samePanel && result.focused, "Lost list context: " + mode);
+    assert.ok(result.deltaPx <= 2, "Row moved after " + mode + ": " + result.deltaPx);
   }
   await go("/esplora");
   const search = 'main input[aria-label="Cerca una sezione"]';
@@ -229,6 +230,7 @@ try {
   await sleep(350);
   const retained = await run("return document.querySelector(arguments[0]).value === 'albo'", [search]);
   await report("Ricerca Esplora", { retained });
+  assert.ok(retained, "Lost search after history traversal");
   await go("/atlante-territoriale/");
   const map = "main .leaflet-container";
   await wait(map);

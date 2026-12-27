@@ -127,6 +127,8 @@ describe("public navigation audit", () => {
       expect(menu.querySelector(".lx-detail h1")).not.toBeNull();
       for (const path of links(menu)) direct.add(path);
       fireEvent.click(view.getByRole("link", { name: "Torna a Esplora" }));
+      await view.findByRole("searchbox");
+      expect(window.location.pathname).toBe("/esplora");
     }
     const input = view.getByRole("searchbox");
     for (const branch of BRANCHES)
