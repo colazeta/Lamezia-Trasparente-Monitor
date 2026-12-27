@@ -1,3 +1,20 @@
+.albo-register,
+.albo-sheet {
+  --albo-petrol: 196 71% 15%;
+  --albo-day: 170 17% 93%;
+  --albo-ink: 195 74% 14%;
+  --albo-muted: 198 19% 31%;
+  --albo-cream: 39 100% 97%;
+  --albo-highlight: 40 100% 91%;
+  --albo-line: 35 20% 84%;
+  --albo-amber: 36 100% 76%;
+  --albo-rule: 199 29% 30%;
+  --albo-secondary: 201 14% 36%;
+  --albo-link: 212 76% 30%;
+}
+.acts-row.register-entry {
+  border: 0;
+}
 /* Ricerca e filtri dell’Albo. Su telefono i due selettori restano affiancati. */
 .albo-register .acts-official {
   color: inherit;
@@ -68,17 +85,7 @@
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
 }
-.albo-register .acts-row > a::after {
-  content: "";
-  flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-inline: auto 0.375rem;
-  border-block-start: 1.5px solid;
-  border-inline-end: 1.5px solid;
-  transform: rotate(45deg);
-  color: hsl(var(--primary));
-}
+
 @media (max-width: 43.99rem) {
   .albo-register .acts-count:has(button) > span {
     order: 1;
@@ -124,7 +131,7 @@
   min-width: 0;
 }
 .register-panel button[aria-pressed="true"] {
-  background: #0b3341;
+  background: hsl(var(--albo-petrol));
   color: white;
   border-radius: 20px;
 }
@@ -138,24 +145,26 @@
 }
 .register-results .acts-day {
   padding: 0.8rem 1rem;
-  background: #eaf0ef;
-  color: #092f3c;
+  background: hsl(var(--albo-day));
+  color: hsl(var(--albo-ink));
   font-size: 1rem;
   margin: 0;
 }
 .register-results .acts-day span {
-  color: #40555e;
+  color: hsl(var(--albo-muted));
 }
 .register-results section ul {
   margin: 0;
   padding: 0;
 }
-.register-entry a {
+.acts-row.register-entry > a {
+  padding: 0;
+  gap: 0;
   display: grid;
   grid-template-columns: clamp(7rem, 30%, 11rem) 1fr 1.4rem;
   align-items: stretch;
-  background: #fdf9f1;
-  color: #092f3c;
+  background: hsl(var(--albo-cream));
+  color: hsl(var(--albo-ink));
   min-height: 5.25rem;
   overflow-wrap: anywhere;
   text-decoration: none;
@@ -169,9 +178,9 @@
   transform: rotate(45deg);
   align-self: center;
 }
-.register-entry a:hover,
-.register-entry a:focus-visible {
-  background: #ffefcf;
+.acts-row.register-entry a:hover,
+.acts-row.register-entry a:focus-visible {
+  background: hsl(var(--albo-highlight));
 }
 .register-entry a > span {
   display: flex;
@@ -180,21 +189,21 @@
   gap: 0.28rem;
   padding: 0.8rem;
   line-height: 1.32;
-  border-bottom: 1px solid #ded7cd;
+  border-bottom: 1px solid hsl(var(--albo-line));
 }
 .register-entry a > span:first-child {
-  color: #ffd08a;
-  background: #0b3341;
+  color: hsl(var(--albo-amber));
+  background: hsl(var(--albo-petrol));
   font-size: 0.84rem;
   font-weight: 650;
-  border-color: #365563;
+  border-color: hsl(var(--albo-rule));
 }
 .register-entry b {
   color: white;
   font-size: 1.05rem;
 }
 .register-entry small {
-  color: #50616a;
+  color: hsl(var(--albo-secondary));
   font-size: 0.875rem;
 }
 .register-calendar > div {
@@ -206,7 +215,7 @@
 }
 .register-calendar button {
   padding-block: 0.4rem;
-  background: #0b3341;
+  background: hsl(var(--albo-petrol));
   color: white;
   border-radius: 0.35rem;
 }
@@ -216,7 +225,7 @@
 }
 .register-calendar small {
   display: block;
-  color: #ffcf86;
+  color: hsl(var(--albo-amber));
 }
 .register-calendar :disabled small {
   color: inherit;
@@ -235,35 +244,35 @@
 }
 .albo-sheet .acts-head {
   display: block;
-  background: #0b3341;
-  color: #ffd08a;
+  background: hsl(var(--albo-petrol));
+  color: hsl(var(--albo-amber));
   padding: 1.4rem;
   border-radius: 1rem 1rem 0 0;
   font-weight: 650;
   overflow-wrap: anywhere;
 }
 .albo-sheet .acts-head .civic-title {
-  color: #fff9ee;
+  color: hsl(var(--albo-cream));
   font-size: clamp(1.55rem, 4vw, 2.4rem);
   line-height: 1.16;
   margin: 0.45rem 0 0;
 }
 .albo-sheet .acts-facts {
-  background: #fdf9f1;
-  color: #092f3c;
+  background: hsl(var(--albo-cream));
+  color: hsl(var(--albo-ink));
   margin: 0;
   padding: 0 1rem;
 }
 .albo-sheet .acts-facts dt {
-  color: #50616a;
+  color: hsl(var(--albo-secondary));
 }
 .albo-sheet .acts-facts a {
-  color: #124885;
+  color: hsl(var(--albo-link));
 }
 .albo-sheet .acts-facts > div {
   grid-template-columns: 38% 1fr;
   overflow-wrap: anywhere;
-  border-color: #ded7cd;
+  border-color: hsl(var(--albo-line));
 }
 @media (max-width: 59.99rem) {
   .register-panel:not([data-panel="search"]) label,
@@ -328,8 +337,8 @@
   justify-content: center;
   min-height: 48px;
   width: 100%;
-  background: #0b3341;
-  color: #fff9ee;
+  background: hsl(var(--albo-petrol));
+  color: hsl(var(--albo-cream));
   border-radius: 0.7rem;
   padding: 0.5rem;
 }
@@ -344,6 +353,7 @@
 }
 /* L’oggetto intero resta nella scheda e nel nome accessibile del link. */
 .register-entry strong {
+  font-size: 1rem;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;

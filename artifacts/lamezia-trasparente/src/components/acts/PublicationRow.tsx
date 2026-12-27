@@ -52,7 +52,7 @@ export function PublicationRow({
 }) {
   if (register)
     return (
-      <li className="register-entry">
+      <li className="acts-row register-entry">
         <Link
           href={publicationHref(record)}
           state={returnSearch ? { alboSearch: returnSearch } : undefined}
