@@ -1006,13 +1006,26 @@ try {
 
   await request(`${session}/url`, "POST", { url: app + "/delibere" });
   const latestDecision = '.acts-latest a[href^="/delibere/"]';
-  await until("Delibere opens on the latest decisions", () => run(`
+  const decisionSearch = '.decisions-bar button[aria-label="Cerca"]';
+  await until("Latest decision and search control in the first screen", () => run(`
     const row = document.querySelector(arguments[0])?.getBoundingClientRect();
-    const search = document.querySelector('main input[type="search"]')?.getBoundingClientRect();
-    return Boolean(row && search) && row.bottom <= innerHeight && search.top > row.bottom;
-  `, [latestDecision]));
+    const search = document.querySelector(arguments[1])?.getBoundingClientRect();
+    return Boolean(row && search) && row.bottom <= innerHeight && search.bottom <= row.top;
+  `, [latestDecision, decisionSearch]));
   await checkLayout(latestDecision);
-  console.log("Mobile Chrome 390px: the latest decision is in the first screen of Delibere, the search comes after.");
+  await checkLayout(decisionSearch);
+  await tap(decisionSearch);
+  await until("Delibere search opens", () => run('return document.querySelector("#decision-search input")?.getBoundingClientRect().height >= 44'));
+  await checkLayout("#decision-search input");
+  await tap(decisionSearch);
+  const councilOnly = '.decisions-bar [aria-label="Organo"] button:nth-child(3)';
+  await checkLayout(councilOnly);
+  await tap(councilOnly);
+  await until("The council filter also applies to the most recent rows", () => run(`
+    const decisions = [...document.querySelectorAll(".decision-entry")];
+    return decisions.length > 0 && decisions.every(row => row.dataset.organ === "consiglio");
+  `));
+  console.log("Mobile Chrome 390px: latest decisions, search and council filter.");
 
   const alboSearch = 'input[aria-label="Cerca atti Albo"]';
   await request(`${session}/url`, "POST", { url: app + "/albo/" });

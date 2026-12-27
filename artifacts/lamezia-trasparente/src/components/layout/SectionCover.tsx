@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { usePaused } from "@/components/home/motion/clock";
 import cronaca from "@/assets/sezioni/cronaca.webp";
+import sala from "@/assets/sezioni/sala-consiglio.webp";
 import albo from "@/assets/sezioni/albo.webp";
 import contratti from "@/assets/sezioni/contratti.webp";
 import legalita from "@/assets/sezioni/legalita.webp";
@@ -19,6 +20,7 @@ const editions = {
   albo: ["decisioni", albo],
   contratti: ["spesa", contratti],
   legalita: ["legalita", legalita],
+  delibere: ["decisioni", sala],
   decisioni: ["decisioni", archivio],
   sedute: ["decisioni", comune],
   spesa: ["spesa", cantiere],
@@ -56,3 +58,4 @@ export function SectionCover({ section, title, titleId, children, ...attributes 
     </header>
   );
 }
+
