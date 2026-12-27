@@ -123,7 +123,7 @@ describe("HomeInstitutionalSessions", () => {
   });
 });
 
-it("shows the two documented Council notices on the homepage with distinct dates and no operational counts", () => {
+it("shows the two documented Council notices on the homepage with verified dates and separate research counts", () => {
   const {container}=render(<HomeComune now={new Date("2026-12-26T05:31:41+01:00")} />);
   expect(container.querySelector('time[datetime^="2026-12-28"]')?.closest("a")).toHaveAttribute(
     "href", "/convocazioni/albo-2026-297027-consiglio-comunale-2026-12-28",
@@ -131,8 +131,14 @@ it("shows the two documented Council notices on the homepage with distinct dates
   expect(container.querySelector('time[datetime^="2026-12-30"]')?.closest("a")).toHaveAttribute(
     "href", "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
   );
+  expect(screen.getByText("Fonti collegate · 6 articoli · 0 video").closest("a")).toHaveAttribute(
+    "href", "/convocazioni/albo-2026-297027-consiglio-comunale-2026-12-28",
+  );
+  expect(screen.getByText("Fonti collegate · 4 articoli · 0 video").closest("a")).toHaveAttribute(
+    "href", "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
+  );
   for (const link of container.querySelectorAll('a[href^="/convocazioni/"]')) {
-    expect(link.textContent).not.toMatch(/aliquot|trasporto scolastico|articoli ·|video/i);
+    expect(link.textContent).not.toMatch(/aliquot|trasporto scolastico/i);
   }
 });
 
