@@ -72,6 +72,59 @@
 }
 
 @media (max-width:52rem){.civic-panorama .home-search{display:none}}
+.home-today{
+  --oggi-art-brick: hsl(14.20 54.36% 52.75%);
+  --oggi-art-apricot: hsl(34.60 100.00% 73.14%);
+  --oggi-art-orange: hsl(27.89 73.96% 62.35%);
+  --oggi-art-sand: hsl(37.83 82.14% 78.04%);
+  --oggi-art-sienna: hsl(8.11 47.23% 46.08%);
+  --oggi-art-teal: hsl(186.43 22.22% 49.41%);
+  --oggi-art-terracotta: hsl(7.13 59.76% 33.14%);
+  --oggi-art-midnight: hsl(238.13 43.24% 14.51%);
+  --oggi-art-lake: hsl(195.63 64.32% 36.27%);
+  --oggi-art-dusk: hsl(212.14 75.68% 14.51%);
+  --oggi-art-sunset: hsl(22.05 83.71% 56.67%);
+  --oggi-art-plum: hsl(337.18 33.97% 40.98%);
+  --oggi-art-sunlight: hsl(39.82 100.00% 77.84%);
+  --oggi-art-horizon: hsl(197.01 28.27% 53.53%);
+  --oggi-art-cloth: hsl(31.58 81.43% 72.55%);
+  --oggi-art-thread: hsl(9.43 63.06% 43.53%);
+  --oggi-art-shadow: hsl(4.41 47.89% 27.84%);
+  --oggi-art-porcelain: hsl(46.67 81.82% 87.06%);
+  --oggi-art-rim: hsl(198.81 60.36% 21.76%);
+  --oggi-art-crust: hsl(18.22 74.59% 35.49%);
+  --oggi-art-dough: hsl(30.31 83.76% 54.12%);
+  --oggi-art-honey: hsl(41.64 100.00% 73.73%);
+  --oggi-art-sugar: hsl(48.31 100.00% 84.90%);
+  --oggi-art-mist: hsl(38.77 100.00% 87.25%);
+  --oggi-art-stars: hsl(50.00 100.00% 88.24%);
+  --oggi-art-rose: hsl(32.66 100.00% 84.51%);
+  --oggi-art-flare: hsl(27.50 100.00% 67.06%);
+  --oggi-art-moon: hsl(42.39 100.00% 78.63%);
+  --oggi-art-ridge: hsl(204.00 48.39% 24.31%);
+  --oggi-art-hillside: hsl(205.20 60.98% 16.08%);
+  --oggi-art-castle: hsl(26.13 56.88% 57.25%);
+  --oggi-art-shade: hsl(324.71 34.69% 19.22%);
+  --oggi-art-roof: hsl(345.96 34.31% 26.86%);
+  --oggi-art-edge: hsl(38.06 100.00% 81.76%);
+  --oggi-art-window: hsl(206.34 54.67% 14.71%);
+  --oggi-art-lamp: hsl(47.50 100.00% 76.47%);
+  --oggi-art-foreground: hsl(205.33 54.22% 16.27%);
+  --oggi-art-trim: hsl(29.59 90.12% 68.24%);
+  --oggi-grid: hsl(210.00 25.00% 37.65%);
+  --oggi-highlight: hsl(32.09 100.00% 74.71%);
+  --oggi-series: hsl(209.38 97.96% 80.78%);
+  --oggi-paper: hsl(30.00 46.67% 94.12%);
+  --oggi-paper-text: hsl(18.95 24.68% 15.10%);
+  --oggi-paper-link: hsl(14.26 69.32% 34.51%);
+  --oggi-paper-dark: hsl(16.36 12.36% 17.45%);
+  --oggi-paper-light: hsl(31.30 100.00% 95.49%);
+  --oggi-paper-accent: hsl(17.82 100.00% 80.20%);
+  --oggi-navy: hsl(214.09 57.89% 14.90%);
+  --oggi-gold: hsl(33.28 100.00% 76.67%);
+  --oggi-divider: hsl(213 18% 38%);
+  --oggi-axis: hsl(205.00 42.86% 89.02%);
+}
 .home-today{display:grid;grid-template-columns:minmax(0,1fr);margin:auto;max-width:78rem;--ink:hsl(var(--primary))}
 .home-today section{min-width:0;padding:1.15rem clamp(1rem,5vw,2rem) .6rem}
 .home-today .home-today-head{min-height:44px;margin-bottom:.5rem}
@@ -97,15 +150,15 @@
 .home-today b{display:block;font:700 .68rem/1.3 var(--app-font-sans);color:var(--ink);text-transform:uppercase;letter-spacing:.085em;margin-bottom:.24rem}
 .home-today small,.home-caution,.home-day-empty{display:block;font:400 .84rem/1.4 var(--app-font-sans);margin-top:.25rem;color:inherit;opacity:.84}
 .home-today strong.oggi-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.oggi-city{background:#f7f0e9;color:#30231d;--ink:#95381b}
-.dark .oggi-city{background:#322a27;color:#fff4e8;--ink:#ffb89a}
+.oggi-city{background:var(--oggi-paper);color:var(--oggi-paper-text);--ink:var(--oggi-paper-link)}
+.dark .oggi-city{background:var(--oggi-paper-dark);color:var(--oggi-paper-light);--ink:var(--oggi-paper-accent)}
 .oggi-city .oggi-track,.oggi-comune .oggi-track{border-top:2px solid currentColor}
 .oggi-comune .oggi-track{border-color:var(--ink)}
-.oggi-numbers{background:#10233c;color:white;--ink:#ffca88}
+.oggi-numbers{background:var(--oggi-navy);color:white;--ink:var(--oggi-gold)}
 .oggi-numbers .oggi-page a{display:flex;flex-direction:column;height:100%;color:white;gap:.45rem}
 .oggi-numbers .oggi-page strong{font:400 3rem/1.05 Georgia,serif;letter-spacing:-.045em}
-.oggi-numbers small{color:var(--ink);margin-top:auto;border-top:1px solid #51637c;padding-top:.7rem;opacity:1}
-.oggi-chart{display:block;width:100%;height:auto;max-height:155px;fill:#d7e5ef;font:11px var(--app-font-sans);text-anchor:middle;overflow:visible;margin:.6rem 0}
+.oggi-numbers small{color:var(--ink);margin-top:auto;border-top:1px solid var(--oggi-divider);padding-top:.7rem;opacity:1}
+.oggi-chart{display:block;width:100%;height:auto;max-height:155px;fill:var(--oggi-axis);font:11px var(--app-font-sans);text-anchor:middle;overflow:visible;margin:.6rem 0}
 .oggi-memory .oggi-page svg{width:100%;height:auto;display:block;border-radius:12px}
 .oggi-memory strong{display:flex;justify-content:space-between;margin-top:.85rem}
 .oggi-memory strong span{color:var(--ink)}
@@ -129,7 +182,7 @@
 }
 
 .civic-service-home .home-today .home-today-head h2{color:inherit}
-.civic-service-home .home-today .oggi-numbers .home-today-head h2{color:#fff}
+.civic-service-home .home-today .oggi-numbers .home-today-head h2{color:white}
 .oggi-numbers .oggi-page p{color:inherit}
 @media(min-width:60rem){
  .home-today .oggi-city,.home-today .oggi-comune{display:flex;flex-direction:column;align-self:stretch}

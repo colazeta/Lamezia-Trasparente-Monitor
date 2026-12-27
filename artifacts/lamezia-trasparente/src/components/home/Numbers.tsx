@@ -22,12 +22,12 @@ function Trend({values,labels,bars=false}:{values:number[];labels:string[];bars?
   const y=(n:number)=>max===min?50:84-60*(n-min)/(max-min);
   return <svg className="oggi-chart" viewBox="0 0 300 114" role="img"
     aria-label={labels.map((v,i)=>v+": "+fmt(values[i])).join("; ")}>
-    <path d="M22 24H278 M22 54H278 M22 84H278" stroke="#486078"/>
-    {!bars && <polyline fill="none" stroke="#ffc37e" strokeWidth="2"
+    <path d="M22 24H278 M22 54H278 M22 84H278" stroke="var(--oggi-grid)"/>
+    {!bars && <polyline fill="none" stroke="var(--oggi-highlight)" strokeWidth="2"
       points={values.map((n,i)=>x(i)+","+y(n)).join(" ")}/>}
     {values.map((n,i)=><g key={i} transform={"translate("+x(i)+" 0)"}>
-      {bars?<rect x="-13" width="26" y={y(n)} height={84-y(n)} fill={i===values.length-1?"#ffc37e":"#9ecffe"}/>
-        :<circle cy={y(n)} r="3" fill="#ffc37e"/>}
+      {bars?<rect x="-13" width="26" y={y(n)} height={84-y(n)} fill={i===values.length-1?"var(--oggi-highlight)":"var(--oggi-series)"}/>
+        :<circle cy={y(n)} r="3" fill="var(--oggi-highlight)"/>}
       {(i===0||i===values.length-1)&&<text y={y(n)-9}>{fmt(n)}</text>}
       <text y="105">{labels[i]}</text>
     </g>)}
