@@ -9,6 +9,7 @@ LUOGHI = termini(
 )
 PISTE = {
     **INDIZI,
+    "altri_fatti": termini(r"sinistro stradale|incidente stradale|scontro (?:tra|fra|frontale)|precipitat[oa]|demolizion\w*|abbattut[ei]"),
     "danni": termini(r"divelt\w*|vandal\w*|sfondat\w*|imbratt\w*|danneggiat\w*|raid|vetri (?:rotti|infranti)"),
     "beni": termini(r"asportat\w*|sottratt\w*|derubat\w*|bottino|rubat\w*|effrazion\w*|scassinat\w*|ladri|depredat\w*"),
     "violenza": termini(r"colluttazion\w*|azzuff\w*|accoltell\w*|pugni|schiaff\w*|pestagg\w*|brutalment\w*|intimid\w*|lite|rissa|picchiat\w*"),
