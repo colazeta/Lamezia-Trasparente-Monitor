@@ -160,16 +160,16 @@ function SectionVotes({ result }: { result: ElectionResult }) {
   );
 }
 
-function Proposals({ person }: { person: Official }) {
+function Proposals({ person, year }: { person: Official; year: string }) {
   const [page, setPage] = useState(0);
   const [jointOnly, setJointOnly] = useState(false);
   const size = 3;
-  const all = proposalsFor(person);
+  const all = proposalsFor(person).filter(({proposal}) => !year || proposal.firstSeen.startsWith(year));
   const joint = all.filter((x) => x.role === "copromotore");
   const rows = jointOnly ? joint : all;
   return (
     <section className="mandate-proposals" aria-label="Proposte censite">
-      <p className="mandate-kicker">Registro civico · Tutti gli anni</p>
+      <p className="mandate-kicker">Registro civico · {year || "Tutti gli anni"}</p>
       <h2>Proposte censite{all.length > 0 && <span> {all.length}</span>}</h2>
       {all.length ? (
         <>
@@ -257,11 +257,11 @@ function Proposals({ person }: { person: Official }) {
   );
 }
 
-export function OfficialMandate({ person }: { person: Official }) {
+export function OfficialMandate({ person, year = "" }: { person: Official; year?: string }) {
   const result = electionFor(person);
   return (
     <div className="official-mandate">
-      {result ? (
+      {year && year !== "2025" ? null : result ? (
         <SectionVotes result={result} />
       ) : (
         person.role === "consigliere" && (
@@ -274,7 +274,7 @@ export function OfficialMandate({ person }: { person: Official }) {
           </section>
         )
       )}
-      <Proposals person={person} />
+      <Proposals key={year} person={person} year={year} />
     </div>
   );
 }
