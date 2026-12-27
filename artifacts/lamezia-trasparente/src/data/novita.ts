@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
+    branch: "sito",
+    kind: "revision",
+    title: "Atlante statistico",
+    text: "Esplora dodici indicatori, confronta i periodi e consulta i valori dei grafici in tabella.",
+    href: "/opendata",
+    ref: 2619,
+  },
+  {
+    on: "2026-12-27",
     branch: "mappe",
     kind: "addition",
     title: "Lamezia in 3D",

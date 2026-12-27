@@ -183,6 +183,8 @@ try {
   const [x, y] = await point(map);
   await sample("Atlante · spostamento", () => touch(x, y, x + 65, y - 45));
   await sample("Atlante · zoom", () => tap(map + " .leaflet-control-zoom-in"));
+  const { checkAtlas } = await import("./check-statistical-atlas.mjs");
+  await checkAtlas({ run, until, go, cdp });
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();
