@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { Pages, Stamp } from "./Pages";
+import { delibereRecenti } from "@/data/delibereRecenti";
+import { deliberaHref, NO_SUBJECT } from "@/lib/delibereView";
 import { Link } from "wouter";
 import {
   officialSessionDate,
   selectUpcomingHomeSessions,
 } from "@/components/launch/UpcomingSessions";
-import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import type { CouncilSessionV0 } from "@/data/councilSessionV0";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
@@ -13,11 +13,12 @@ import { shortSessionTitle } from "@/lib/sessionTitle";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatEuro } from "@/pages/contracts/contractValues";
 
-const day = new Intl.DateTimeFormat("it-IT", {
-  timeZone: "Europe/Rome",
-  day: "numeric",
-  month: "short",
-});
+const time = new Intl.DateTimeFormat("it-IT", {timeZone:"Europe/Rome", hour:"2-digit", minute:"2-digit"});
+const decisions = delibereRecenti.filter(d=>d.actDate && d.origin!=="citation" &&
+  d.publicVisibility==="publishable_with_minimisation" && d.subject && d.subject!==NO_SUBJECT)
+  .sort((a,b)=>b.actDate!.localeCompare(a.actDate!))
+  .filter((d,i,all)=>all.findIndex(other=>other.dedupeKey===d.dedupeKey)===i)
+  .slice(0,3);
 
 /** The next two checked meetings or, when there is none, the latest one. */
 export function sessionsForToday(
@@ -38,84 +39,34 @@ export function sessionsForToday(
   return { upcoming: false, sessions: past.slice(0, 1) };
 }
 
-export default function HomeComune({ now }: { now: Date }) {
-  const { upcoming, sessions } = sessionsForToday(now.getTime());
-  return (
-    <>
-      <ul>
-        {sessions.map((session) => {
-          const date = session.scheduledAt.value!;
-          const { status, articles, media } = session.contextResearch;
-          const researchLabel = status === "not_run"
-            ? "Ricerca da avviare"
-            : status === "checked_no_match"
-              ? "Nessun riscontro nel controllo"
-              : "Fonti collegate";
-          return (
-            <li key={session.id}>
-              <Link
-                className="civic-row"
-                href={`/convocazioni/${session.id}`}
-              >
-                <time dateTime={date}>{day.format(new Date(date))}</time>
-                <span>
-                  <strong>{shortSessionTitle(session.title.value)}</strong>
-                  <small>
-                    {researchLabel} · {articles.length} {articles.length === 1 ? "articolo" : "articoli"} · {media.length} video
-                  </small>
-                </span>
-                <ChevronRight size={19} aria-hidden="true" />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <Contracts />
-      {sessions.length > 0 && (
-        <p className="home-caution">
-          {upcoming
-            ? "Possono mancare altre date o variazioni."
-            : "Una convocazione non prova che la seduta si sia svolta."}
-        </p>
-      )}
-    </>
-  );
-}
-
-function Contracts() {
-  const [settled, setSettled] = useState(false);
-  const news = useContractIndex("news", () => setSettled(true));
-  if (!news && !settled) return <ListSkeleton label="Carico i contratti…" rows={2} />;
-  if (!news?.latest.length) return null;
-  return (
-    <ul>
-      {news.latest.slice(0, 2).map((row) => (
-        <li key={row.cig}>
-          <Link
-            className="civic-row"
-            href={
-              configuredApiBaseUrl
-                ? `/contratti?q=${encodeURIComponent(row.cig)}`
-                : `/contratti/${row.id}`
-            }
-          >
-            <time dateTime={row.day}>
-              {day.format(new Date(`${row.day}T12:00:00Z`))}
-            </time>
-            <span>
-              <strong className="home-clamp">{row.title}</strong>
-              <small>
-                {row.awardAmount != null && row.awardAmount > 0
-                  ? `Contratto · Aggiudicazione ${formatEuro(row.awardAmount)}`
-                  : row.tender != null && row.tender > 0
-                    ? `Contratto · Valore del lotto ${formatEuro(row.tender)}`
-                    : "Contratto"}
-              </small>
-            </span>
-            <ChevronRight size={19} aria-hidden="true" />
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
+export default function HomeComune({now}:{now:Date}) {
+  const {upcoming,sessions}=sessionsForToday(now.getTime());
+  const news=useContractIndex("news");
+  const contracts=(news?.latest??[]).filter(r=>r.title && !/oggetto da leggere|oggetto non (disponibile|riportato)/i.test(r.title))
+    .sort((a,b)=>b.day.localeCompare(a.day)).slice(0,3);
+  const items=Array.from({length:Math.max(sessions.length,decisions.length,contracts.length)},(_,i)=>{
+    const session=sessions[i], decision=decisions[i], contract=contracts[i];
+    const date=session?.scheduledAt.value;
+    return <div key={i}>
+      {session && date && <Link className="civic-row" href={`/convocazioni/${session.id}`}>
+        <Stamp date={date}/><span><b>Convocazioni</b>
+          <strong>{shortSessionTitle(session.title.value)}</strong>
+          <small>{upcoming ? "Ore "+time.format(new Date(date)) : "Svolgimento da verificare"}</small>
+        </span></Link>}
+      {decision && <Link className="civic-row" href={deliberaHref(decision)}>
+        <Stamp date={decision.actDate!}/><span><b>Deliberazioni</b>
+          <strong className="oggi-clamp">{decision.subject}</strong>
+          <small>{[decision.organ==="giunta"?"Giunta":decision.organ==="consiglio"?"Consiglio":null,
+            decision.actNumber && "N. "+decision.actNumber].filter(Boolean).join(" · ")}</small>
+        </span></Link>}
+      {contract && <Link className="civic-row" href={configuredApiBaseUrl ?
+        "/contratti?q="+encodeURIComponent(contract.cig) : "/contratti/"+contract.id}>
+        <Stamp date={contract.day}/><span><b>Contratti</b>
+        <strong className="oggi-clamp">{contract.title}</strong>
+        <small>{contract.awardAmount && contract.awardAmount>0 ? "Aggiudicazione "+formatEuro(contract.awardAmount)
+          : contract.tender && contract.tender>0 ? "Valore del lotto "+formatEuro(contract.tender) : null}</small>
+        </span></Link>}
+    </div>;
+  });
+  return <Pages name="Dal Comune" items={items}/>;
 }
