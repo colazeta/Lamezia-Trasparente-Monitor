@@ -1,6 +1,7 @@
 export const COUNCIL_SESSION_V0_STATUSES = [
   "programmata",
   "svolta",
+  "sospesa",
   "rinviata",
   "non_verificata",
 ] as const;
@@ -100,9 +101,20 @@ export const councilSessionV0StatusLabels: Record<
 > = {
   programmata: "Seduta programmata",
   svolta: "Seduta svolta",
+  sospesa: "Seduta sospesa",
   rinviata: "Seduta rinviata",
   non_verificata: "Stato della seduta non verificato",
 };
+
+/** The status to show beside a session: an unverified one is not announced. */
+export function knownSessionStatus(session: {
+  sessionStatus: { value: CouncilSessionV0Status | null };
+}) {
+  const { value } = session.sessionStatus;
+  return value && value !== "non_verificata"
+    ? councilSessionV0StatusLabels[value]
+    : null;
+}
 
 export const councilSessionV0FieldStatusLabels: Record<
   CouncilSessionV0FieldStatus,
@@ -133,19 +145,21 @@ export interface CouncilSessionV0Field<T> {
   value: T | null;
   sourceStatus: CouncilSessionV0FieldStatus;
   sourceUrl?: string;
+  sourceLinkLabel?: string;
   limit: string;
 }
 
 export type CouncilSessionV0SourceReviewStatus =
   | "official_metadata_only"
   | "reviewed_against_official_attachment"
-  | "reviewed_against_later_official_source";
+  | "reviewed_against_later_official_source"
+  | "reviewed_against_official_decisions";
 
 export interface CouncilSessionV0SupplementalEvidence {
   publicationNumber: string;
   sourceLabel: string;
   sourceUrl: string;
-  archivedDocumentUrl: string;
+  archivedDocumentUrl: string | null;
   documentSha256: string;
   retrievedAt: string;
   reviewedAt: string;
@@ -215,6 +229,10 @@ export interface CouncilSessionV0 {
   id: string;
   kind: CouncilSessionV0Kind;
   isDemoFixture: boolean;
+  /** Populated only from a reviewed institutional notice. */
+  venue?: string;
+  /** An alternative call within the same notice, not a separate sitting. */
+  secondConvocationAt?: string;
   provenance?: CouncilSessionV0Provenance;
   contextResearch: CouncilSessionV0ContextResearch;
   title: CouncilSessionV0Field<string>;

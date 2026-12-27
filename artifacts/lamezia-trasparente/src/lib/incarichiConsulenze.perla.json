@@ -1,0 +1,108 @@
+{
+  "checkedOn": "2026-12-12",
+  "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022
+  ],
+  "rows": [
+    {
+      "id": "189a5845-8e04-4ec1-a663-507dca93221e",
+      "date": "2024-10-04",
+      "reference": "1316 DEL 04 OTTOBRE 2024",
+      "name": "LAGONIA TERESA",
+      "amount": 45414.72,
+      "title": "Rafforzamento del servizio sociale territoriale · Fondo povertà"
+    },
+    {
+      "id": "f7dc8c0a-a951-48fa-a46e-97a094c204ae",
+      "date": "2024-10-04",
+      "reference": "1316 DEL 04 OTTOBRE 2024",
+      "name": "SALADINO ANNUNZIATA",
+      "amount": 45414.72,
+      "title": "Rafforzamento del servizio sociale territoriale · Fondo povertà"
+    },
+    {
+      "id": "ec838e4b-b78a-42f2-8d59-b07c807377ad",
+      "date": "2024-07-04",
+      "reference": "867/26.06.2024",
+      "name": "FIOZZO ROSANNA",
+      "amount": 45414.72,
+      "title": "Assistente sociale per l’ambito di Lamezia Terme · Fondo povertà"
+    },
+    {
+      "id": "0f9386e4-dfe4-42ec-9f3b-9287727136b1",
+      "date": "2024-04-05",
+      "reference": "412/28.03.2024",
+      "name": "LORENZINI VERUSCA",
+      "amount": 45414.72,
+      "title": "Assistente sociale per l’ambito di Lamezia Terme · Fondo povertà"
+    },
+    {
+      "id": "cc329ccf-c3ca-4536-ba41-10894aa9ec80",
+      "date": "2024-04-05",
+      "reference": "412/28.03.2024",
+      "name": "GRILLO PAMELA",
+      "amount": 45414.72,
+      "title": "Assistente sociale per l’ambito di Lamezia Terme · Fondo povertà"
+    },
+    {
+      "id": "12f7003a-b3ad-43e8-9675-3239d4c29caa",
+      "date": "2024-04-05",
+      "reference": "412/28.03.2024",
+      "name": "FERRAINA CATERINA ROSARIA",
+      "amount": 45414.72,
+      "title": "Assistente sociale per l’ambito di Lamezia Terme · Fondo povertà"
+    },
+    {
+      "id": "4681eb96-b70f-4232-b9e5-094f61a0ce16",
+      "date": "2023-11-30",
+      "reference": "disciplinare firmato il 30.11.2023",
+      "name": "TORCHIA FERNANDO",
+      "amount": 90,
+      "title": "Consulenza specialistica in organizzazione e gestione"
+    },
+    {
+      "id": "9b860a8d-5ae2-4f88-af4e-1b80b24fa1e8",
+      "date": "2023-11-30",
+      "reference": "disciplinare firmato il 30.11.2023",
+      "name": "SBANO FRANCESCO",
+      "amount": 150,
+      "title": "Consulenza specialistica in ambito tecnico"
+    },
+    {
+      "id": "f372d230-de77-47fe-9552-67935d7ba4c7",
+      "date": "2023-11-30",
+      "reference": "disciplinare firmato il 30.11.2023",
+      "name": "MICHIENZI FRANCESCO",
+      "amount": 90,
+      "title": "Supporto amministrativo al sistema sociosanitario integrato"
+    },
+    {
+      "id": "a75901e0-710a-4683-acb2-8ec602836db0",
+      "date": "2023-11-30",
+      "reference": "disciplinare firmato il 30.11.2023",
+      "name": "LEPORACE MARIO",
+      "amount": 150,
+      "title": "Progettazione e rendicontazione dei fondi europei e PNRR"
+    },
+    {
+      "id": "45df1c3b-fba4-48b6-89c9-53bde6e8127d",
+      "date": "2022-05-17",
+      "reference": "421 DEL 13 MAGGIO 2022",
+      "name": "LAGONIA TERESA",
+      "amount": 45414.72,
+      "title": "Assistente sociale territoriale"
+    },
+    {
+      "id": "adcf4709-7e1c-4629-9d57-9061df1c7918",
+      "date": "2022-02-23",
+      "reference": "157 DEL 23 FEBBRAIO 2022",
+      "name": "SALADINO ANNUNZIATA",
+      "amount": 45414.72,
+      "title": "Assistente sociale territoriale"
+    }
+  ]
+}

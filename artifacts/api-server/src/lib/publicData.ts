@@ -8,6 +8,10 @@ import {
   performanceIndicatorsTable,
   performanceIndicatorValuesTable,
   attuazionePnrrProjectsTable,
+  legacySubjectMapTable,
+  projectsTable,
+  canonicalPnrrReadColumns,
+  canonicalPnrrJoinCondition,
   type PerformanceIndicator,
 } from "@workspace/db";
 import {
@@ -30,6 +34,7 @@ import {
   findPublicationByPublicIdentifier,
   type PublicActIdentifier,
 } from "./publicActLookup";
+import { publicSearchCoverage } from "./publicSearchCoverage";
 import { normaliseSearchText } from "@workspace/publication-standardisation";
 
 // Strato di accesso ai dati condiviso dall'API pubblica REST e dal server MCP,
@@ -55,10 +60,15 @@ export type Paginated<T> = {
   };
 };
 
+type PublicSearchPage<T> = Paginated<T> & {
+  coverage: ReturnType<typeof publicSearchCoverage>;
+};
+
 export function parsePagination(query: Record<string, unknown>): Pagination {
   const rawPage = Number(query.page);
   const rawSize = Number(query.pageSize);
-  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+  const page =
+    Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
   const pageSize =
     Number.isFinite(rawSize) && rawSize >= 1
       ? Math.min(MAX_PAGE_SIZE, Math.floor(rawSize))
@@ -118,16 +128,17 @@ function documentFilters(query: Record<string, unknown>): SQL[] {
   return conditions;
 }
 
-function filterPublicDocuments(
-  rows: NonNullable<ReturnType<typeof mapPublicDocument>>[],
-  query: Record<string, unknown>,
-) {
+function publicDocumentFilters(query: Record<string, unknown>) {
   const q = asString(query.q);
   const normalisedQuery = q ? normaliseSearchText(q) : null;
   const tipologia = asString(query.tipologia);
   const isPnrr = asBool(query.isPnrr);
   const hasMarkdown = asBool(query.hasMarkdown);
-  return rows.filter((row) => {
+  const active =
+    Boolean(normalisedQuery || tipologia) ||
+    isPnrr !== undefined ||
+    hasMarkdown !== undefined;
+  function matches(row: NonNullable<ReturnType<typeof mapPublicDocument>>) {
     if (
       normalisedQuery &&
       !row.presentation.search_text.includes(normalisedQuery)
@@ -139,12 +150,13 @@ function filterPublicDocuments(
     if (hasMarkdown !== undefined && row.hasMarkdown !== hasMarkdown)
       return false;
     return true;
-  });
+  }
+  return { active, matches };
 }
 
 export async function listDocuments(
   query: Record<string, unknown>,
-): Promise<Paginated<NonNullable<ReturnType<typeof mapPublicDocument>>>> {
+): Promise<PublicSearchPage<NonNullable<ReturnType<typeof mapPublicDocument>>>> {
   const pagination = parsePagination(query);
   const conditions = documentFilters(query);
   const where = conditions.length ? and(...conditions) : undefined;
@@ -153,18 +165,26 @@ export async function listDocuments(
     .from(publicationsTable)
     .where(where)
     .orderBy(desc(publicationsTable.pubStart), desc(publicationsTable.id));
-  const projected = filterPublicDocuments(
-    rows.flatMap((row) => {
+  const filters = publicDocumentFilters(query);
+  const projected = rows
+    .flatMap((row) => {
       const item = mapPublicDocument(row);
       return item ? [item] : [];
-    }),
-    query,
-  );
-  return envelope(
+    })
+    .filter(filters.matches);
+  const result = envelope(
     projected.slice(pagination.offset, pagination.offset + pagination.pageSize),
     projected.length,
     pagination,
   );
+  return {
+    ...result,
+    coverage: publicSearchCoverage(
+      "documents",
+      conditions.length > 0 || filters.active,
+      result.pagination,
+    ),
+  };
 }
 
 export async function getDocument(identifier: PublicActIdentifier) {
@@ -172,7 +192,9 @@ export async function getDocument(identifier: PublicActIdentifier) {
   return row ? mapPublicDocument(row) : null;
 }
 
-export async function getDocumentMarkdown(identifier: PublicActIdentifier): Promise<{
+export async function getDocumentMarkdown(
+  identifier: PublicActIdentifier,
+): Promise<{
   id: number;
   publicId: string;
   progressivo: string;
@@ -226,7 +248,8 @@ function contractFilters(query: Record<string, unknown>): SQL[] {
     if (clause) conditions.push(clause);
   }
   const supplier = asString(query.supplier);
-  if (supplier) conditions.push(ilike(contractsTable.supplier, `%${supplier}%`));
+  if (supplier)
+    conditions.push(ilike(contractsTable.supplier, `%${supplier}%`));
   const procedureType = asString(query.procedureType);
   if (procedureType) {
     conditions.push(eq(contractsTable.procedureType, procedureType));
@@ -266,7 +289,7 @@ function contractFilters(query: Record<string, unknown>): SQL[] {
 
 export async function listContracts(
   query: Record<string, unknown>,
-): Promise<Paginated<ReturnType<typeof mapContract>>> {
+): Promise<PublicSearchPage<ReturnType<typeof mapContract>>> {
   const pagination = parsePagination(query);
   const conditions = contractFilters(query);
   const where = conditions.length ? and(...conditions) : undefined;
@@ -285,7 +308,15 @@ export async function listContracts(
       .where(where),
   ]);
 
-  return envelope(rows.map(mapContract), count, pagination);
+  const result = envelope(rows.map(mapContract), count, pagination);
+  return {
+    ...result,
+    coverage: publicSearchCoverage(
+      "contracts",
+      conditions.length > 0,
+      result.pagination,
+    ),
+  };
 }
 
 export async function getContract(
@@ -363,7 +394,10 @@ export async function listThemes(
     db
       .select(select)
       .from(themesTable)
-      .innerJoin(categoriesTable, eq(themesTable.categoryId, categoriesTable.id))
+      .innerJoin(
+        categoriesTable,
+        eq(themesTable.categoryId, categoriesTable.id),
+      )
       .where(where)
       .orderBy(desc(themesTable.updatedAt), desc(themesTable.id))
       .limit(pagination.pageSize)
@@ -507,7 +541,9 @@ export async function listPerformance(): Promise<
 
 // --- Progetti PNRR (censimento Attuazione) ---
 
-export function mapPnrrProject(p: typeof attuazionePnrrProjectsTable.$inferSelect) {
+export function mapPnrrProject(
+  p: typeof attuazionePnrrProjectsTable.$inferSelect,
+) {
   return {
     id: p.id,
     sourceId: p.sourceId,
@@ -534,36 +570,47 @@ export async function listPnrr(
 ): Promise<Paginated<ReturnType<typeof mapPnrrProject>>> {
   const pagination = parsePagination(query);
   const conditions: SQL[] = [];
+  const columns = canonicalPnrrReadColumns;
+  const bridge = and(
+    eq(legacySubjectMapTable.legacyNamespace, "postgres"),
+    eq(legacySubjectMapTable.legacyType, "attuazione_pnrr_projects"),
+    eq(
+      legacySubjectMapTable.legacyId,
+      sql`${attuazionePnrrProjectsTable.id}::text`,
+    ),
+    sql`${legacySubjectMapTable.validTo} IS NULL`,
+  );
   const search = asString(query.q) ?? asString(query.search);
   if (search) {
     const like = `%${search}%`;
     const clause = or(
-      ilike(attuazionePnrrProjectsTable.title, like),
-      ilike(attuazionePnrrProjectsTable.intervention, like),
+      ilike(columns.title, like),
+      ilike(columns.intervention, like),
       ilike(attuazionePnrrProjectsTable.cup, like),
     );
     if (clause) conditions.push(clause);
   }
   const mission = asString(query.mission);
-  if (mission) conditions.push(eq(attuazionePnrrProjectsTable.mission, mission));
+  if (mission) conditions.push(eq(columns.mission, mission));
   const status = asString(query.status);
-  if (status) conditions.push(eq(attuazionePnrrProjectsTable.status, status));
+  if (status) conditions.push(eq(columns.status, status));
   const where = conditions.length ? and(...conditions) : undefined;
 
   const [rows, [{ count }]] = await Promise.all([
     db
-      .select()
+      .select(columns)
       .from(attuazionePnrrProjectsTable)
+      .leftJoin(legacySubjectMapTable, bridge)
+      .leftJoin(projectsTable, canonicalPnrrJoinCondition)
       .where(where)
-      .orderBy(
-        desc(attuazionePnrrProjectsTable.publishedAt),
-        desc(attuazionePnrrProjectsTable.id),
-      )
+      .orderBy(desc(columns.publishedAt), desc(attuazionePnrrProjectsTable.id))
       .limit(pagination.pageSize)
       .offset(pagination.offset),
     db
       .select({ count: sql<number>`count(*)::int` })
       .from(attuazionePnrrProjectsTable)
+      .leftJoin(legacySubjectMapTable, bridge)
+      .leftJoin(projectsTable, canonicalPnrrJoinCondition)
       .where(where),
   ]);
 

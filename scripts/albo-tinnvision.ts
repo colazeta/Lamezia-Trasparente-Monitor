@@ -2294,6 +2294,12 @@ export function validateAlboDocumentsManifest(
     invalid("duplicate document ids");
   }
 
+  if (
+    decisions.filter((d) => d.preservation_status === "archived").length !==
+    documents.length
+  ) {
+    invalid("unpaired archived documents");
+  }
   const documentById = new Map(
     documents.map((document) => [document.id, document]),
   );
@@ -2433,6 +2439,9 @@ function sameArchivedDecision(
 ): boolean {
   if (!isArchivedPdfDocument(decision)) return false;
   return (
+    decision.publication_number === document.publication_number &&
+    decision.public_visibility === document.public_visibility &&
+    decision.privacy_risk === document.privacy_risk &&
     decision.storage_path === document.storage_path &&
     decision.sha256 === document.sha256 &&
     decision.size_bytes === document.size_bytes &&

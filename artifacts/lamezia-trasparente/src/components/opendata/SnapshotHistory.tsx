@@ -158,7 +158,7 @@ function SnapshotRow({
                 </Badge>
               )}
               {snap.changed && !isLatest && (
-                <Badge variant="outline" className="text-[10px] shadow-none text-amber-600 border-amber-300">
+                <Badge variant="status" className="text-[10px] text-amber-600 border-amber-300">
                   Variato
                 </Badge>
               )}

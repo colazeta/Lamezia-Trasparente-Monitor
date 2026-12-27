@@ -43,65 +43,74 @@
     {
       "id": 3,
       "key": "universal_source_registry",
-      "status": "planned",
+      "status": "in_progress",
       "objective": "Create one provenance model for every external source and acquisition run.",
       "prerequisites": [2],
       "deliverables": ["source.sources", "source.endpoints", "source.acquisition_runs", "source.releases", "source.records"],
-      "acceptance": ["Every recurring external ingestion has a source_id", "Runs expose coverage/failure metrics", "Existing source-specific provenance can be mapped without data loss"]
+      "acceptance": ["Every recurring external ingestion has a source_id", "Runs expose coverage/failure metrics", "Existing source-specific provenance can be mapped without data loss"],
+      "implementationNote": "Five repository sources are registered; other external acquisition adapters remain outside this tranche."
     },
     {
       "id": 4,
       "key": "artifact_registry",
-      "status": "planned",
+      "status": "in_progress",
       "objective": "Register physical source artifacts by hash and storage locator while allowing bytes to remain outside PostgreSQL.",
       "prerequisites": [3],
       "deliverables": ["source.artifacts", "legacy attachment dual-write"],
-      "acceptance": ["All migrated artifacts have content hash and source ownership", "Legacy publication attachments reconcile to registered artifacts", "No public-safety scope is broadened"]
+      "acceptance": ["All migrated artifacts have content hash and source ownership", "Legacy publication attachments reconcile to registered artifacts", "No public-safety scope is broadened"],
+      "implementationNote": "Bounded JSON bytes, hashes and versions are registered; binary and attachment adapters remain pending."
     },
     {
       "id": 5,
       "key": "assertion_evidence_layer",
-      "status": "planned",
+      "status": "in_progress",
       "objective": "Separate source-stated, extracted, derived and editorial claims from resolved canonical values and explicit non-resolution outcomes.",
       "prerequisites": [2, 3],
       "deliverables": ["core.assertions", "core.resolution_outcomes", "extraction provenance"],
-      "acceptance": ["Derived canonical facts can be traced to evidence", "Manual corrections supersede rather than erase automatic results", "Unknown/ambiguous/not-applicable/insufficient-evidence states remain explicit", "A source record is never forced into a canonical entity or event merely to complete the pipeline"]
+      "acceptance": ["Derived canonical facts can be traced to evidence", "Manual corrections supersede rather than erase automatic results", "Unknown/ambiguous/not-applicable/insufficient-evidence states remain explicit", "A source record is never forced into a canonical entity or event merely to complete the pipeline"],
+      "implementationNote": "Assertion and resolution foundation implemented for the scoped PNRR and Albo extractors; other domain extractors remain pending."
     },
     {
       "id": 6,
       "key": "taxonomy_core",
-      "status": "planned",
+      "status": "in_progress",
       "objective": "Persist reusable versioned taxonomies and classifications in the canonical database.",
       "prerequisites": [5],
       "deliverables": ["taxonomy.schemes", "taxonomy.concepts", "taxonomy.crosswalks", "taxonomy.classifications"],
-      "acceptance": ["lamezia-canonical-taxonomy.v1 is DB-represented", "Classifications record version/method/review state/evidence", "Classification failure cannot silently drop a record", "not_applicable, insufficient_evidence and review_required are first-class outcomes where applicable"]
+      "acceptance": ["lamezia-canonical-taxonomy.v1 is DB-represented", "Classifications record version/method/review state/evidence", "Classification failure cannot silently drop a record", "not_applicable, insufficient_evidence and review_required are first-class outcomes where applicable"],
+      "implementationNote": "Versioned relational taxonomy and source-record classifications for the existing Albo corpus; other domain schemes/crosswalks remain pending."
     },
     {
       "id": 7,
       "key": "albo_v2",
-      "status": "planned",
+      "status": "in_progress",
       "objective": "Separate source record, publication, document, administrative act and administrative event while preserving the current public-safety boundary.",
+      "implementationNotes": ["Issue #1655: current/archive Albo public readers now consume the verified canonical public edition; source-only record descriptions and legacy API rows are not merged into it."],
       "prerequisites": [2, 3, 4, 5, 6],
       "legacyModules": ["publications", "acts", "fundamentalActs", "oversightOpinions"],
-      "acceptance": ["Every current publication maps or has an explicit non-migration reason", "Attachments and extracted text retain provenance", "All acquired records receive a taxonomy outcome"]
+      "acceptance": ["Every current publication maps or has an explicit non-migration reason", "Attachments and extracted text retain provenance", "All acquired records receive a taxonomy outcome"],
+      "implementationNote": "Publication/act/document identities, immutable source versions and evidence-backed links imported for the registered public Albo snapshots. Complete attachment-byte registration, legacy API equivalence and other act domains remain pending."
     },
     {
       "id": 8,
       "key": "procurement_v2",
-      "status": "planned",
+      "status": "in_progress",
       "objective": "Replace monolithic contract rows with procedure, lot, contract, lifecycle events, parties and financial events.",
       "prerequisites": [7, 10],
       "legacyModules": ["contracts"],
-      "acceptance": ["Albo-only, ANAC-only, overlap and unresolved events reconcile", "CIG is an identifier rather than an ingestion prerequisite", "Legacy contracts becomes a compatibility projection before write freeze"]
+      "acceptance": ["Albo-only, ANAC-only, overlap and unresolved events reconcile", "CIG is an identifier rather than an ingestion prerequisite", "Legacy contracts becomes a compatibility projection before write freeze"],
+      "implementationNote": "Typed procedure/lot/contract/financial-event boundaries and source-scoped mentions. A CIG mention never creates a contract. Structured ANAC/party reconciliation and legacy cutover remain pending."
     },
     {
       "id": 9,
       "key": "projects_v2",
-      "status": "planned",
+      "status": "in_progress",
       "objective": "Resolve Attuazione PNRR, Italia Domani, OpenCUP and related evidence onto canonical project entities.",
+      "implementationNotes": ["Issue #1655: the 30 registered municipal project sheets, selected field evidence and historical CUP qualification are reconciled before public API/static export; national census readers remain outside this cutover."],
       "prerequisites": [2, 3, 5],
       "legacyModules": ["attuazionePnrr", "italiadomaniProjects"],
-      "acceptance": ["Same canonical project is not duplicated by source", "CUP is modeled as an identifier", "Source discrepancies remain visible as assertions"]
+      "acceptance": ["Same canonical project is not duplicated by source", "CUP is modeled as an identifier", "Source discrepancies remain visible as assertions"],
+      "implementationNote": "Canonical PNRR backfill, typed fields, qualified identifiers and provenance-aware reads for registered municipal/OpenCUP/Albo records. Italia Domani acquisition and retirement of legacy writers require separate reconciliation."
     },
     {
       "id": 10,
@@ -171,6 +180,7 @@
       "key": "universal_public_read_models",
       "status": "planned",
       "objective": "Generalize the LTCEDS canonical-to-public projection boundary across public domains.",
+      "implementationNotes": ["Issue #1655 delivers a bounded Albo/municipal-PNRR pilot with one read-only projection, source/hash proof, fail-closed API, deterministic static edition and checked refresh PRs. Universal phase remains planned; its cross-domain prerequisites are not claimed complete."],
       "prerequisites": [7, 8, 9, 11, 12, 13],
       "acceptance": ["Public APIs/static exports read public-safe projections", "Internal sensitive fields cannot leak through ad-hoc runtime reconstruction", "Projection policy/version is auditable"]
     },
@@ -187,6 +197,7 @@
       "key": "db_driven_static_exports",
       "status": "planned",
       "objective": "Move semantic resolution out of Vite/Cloudflare build into validated canonical/public projection jobs.",
+      "implementationNotes": ["Issue #1655 delivers a bounded Albo/municipal-PNRR pilot with one read-only projection, source/hash proof, fail-closed API, deterministic static edition and checked refresh PRs. Universal phase remains planned; its cross-domain prerequisites are not claimed complete."],
       "prerequisites": [17, 18],
       "acceptance": ["Vite serializes validated public data rather than resolving entities", "Static fallback remains deterministic and checksum-verifiable"]
     },

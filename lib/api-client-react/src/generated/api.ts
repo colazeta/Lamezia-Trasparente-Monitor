@@ -44,6 +44,8 @@ import type {
   Contract,
   ContractAnalytics,
   ContractStoryline,
+  DatabaseInspectionCatalog,
+  DatabaseInspectionPage,
   DeliberaVotes,
   DemographicHouseholdsResponse,
   Error,
@@ -54,6 +56,8 @@ import type {
   FundamentalActCreateInput,
   FundamentalActUpdateInput,
   GetContractsAnalyticsParams,
+  GetDatabaseInspectionRecordParams,
+  GetDatabaseInspectionRowsParams,
   GetDemographicHouseholdsParams,
   GetPublicationsMacrotemiParams,
   GetPublicationsTimelineParams,
@@ -121,7 +125,6 @@ import type {
   ReportInput,
   Seduta,
   SedutaDetail,
-  SedutaReportInput,
   SetPublicationBriefInput,
   ShareChannelStat,
   ShareInput,
@@ -150,6 +153,264 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
+
+
+
+export const getGetDatabaseInspectionCatalogUrl = () => {
+
+
+
+
+  return `/api/admin/database/catalog`
+}
+
+/**
+ * Private no-store metadata. Row estimates are nullable and are not exact counts. This operation does not certify complete ingestion or schema equivalence.
+ * @summary Inspect the live PostgreSQL catalog as the sole database owner
+ */
+export const getDatabaseInspectionCatalog = async ( options?: RequestInit): Promise<DatabaseInspectionCatalog> => {
+
+  return customFetch<DatabaseInspectionCatalog>(getGetDatabaseInspectionCatalogUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDatabaseInspectionCatalogQueryKey = () => {
+    return [
+    `/api/admin/database/catalog`
+    ] as const;
+    }
+
+
+export const getGetDatabaseInspectionCatalogQueryOptions = <TData = Awaited<ReturnType<typeof getDatabaseInspectionCatalog>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionCatalog>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDatabaseInspectionCatalogQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDatabaseInspectionCatalog>>> = ({ signal }) => getDatabaseInspectionCatalog({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionCatalog>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetDatabaseInspectionCatalogQueryResult = NonNullable<Awaited<ReturnType<typeof getDatabaseInspectionCatalog>>>
+export type GetDatabaseInspectionCatalogQueryError = ErrorType<void>
+
+
+/**
+ * @summary Inspect the live PostgreSQL catalog as the sole database owner
+ */
+
+export function useGetDatabaseInspectionCatalog<TData = Awaited<ReturnType<typeof getDatabaseInspectionCatalog>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionCatalog>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetDatabaseInspectionCatalogQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetDatabaseInspectionRowsUrl = (name: string,
+    params?: GetDatabaseInspectionRowsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/admin/database/tables/${name}?${stringifiedParams}` : `/api/admin/database/tables/${name}`
+}
+
+/**
+ * Repeatable-read read-only transaction. Values are text or null; list cells are limited to 2048 characters, with truncation declared. Sensitive credential columns are redacted. Search values are parameterised; table and column names are allowlisted. Query timeout is three seconds per statement.
+ * @summary Read a bounded page from a registered application table
+ */
+export const getDatabaseInspectionRows = async (name: string,
+    params?: GetDatabaseInspectionRowsParams, options?: RequestInit): Promise<DatabaseInspectionPage> => {
+
+  return customFetch<DatabaseInspectionPage>(getGetDatabaseInspectionRowsUrl(name,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDatabaseInspectionRowsQueryKey = (name: string,
+    params?: GetDatabaseInspectionRowsParams,) => {
+    return [
+    `/api/admin/database/tables/${name}`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDatabaseInspectionRowsQueryOptions = <TData = Awaited<ReturnType<typeof getDatabaseInspectionRows>>, TError = ErrorType<void>>(name: string,
+    params?: GetDatabaseInspectionRowsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionRows>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDatabaseInspectionRowsQueryKey(name,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDatabaseInspectionRows>>> = ({ signal }) => getDatabaseInspectionRows(name,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(name), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionRows>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetDatabaseInspectionRowsQueryResult = NonNullable<Awaited<ReturnType<typeof getDatabaseInspectionRows>>>
+export type GetDatabaseInspectionRowsQueryError = ErrorType<void>
+
+
+/**
+ * @summary Read a bounded page from a registered application table
+ */
+
+export function useGetDatabaseInspectionRows<TData = Awaited<ReturnType<typeof getDatabaseInspectionRows>>, TError = ErrorType<void>>(
+ name: string,
+    params?: GetDatabaseInspectionRowsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionRows>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetDatabaseInspectionRowsQueryOptions(name,params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetDatabaseInspectionRecordUrl = (name: string,
+    params: GetDatabaseInspectionRecordParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/admin/database/tables/${name}/record?${stringifiedParams}` : `/api/admin/database/tables/${name}/record`
+}
+
+/**
+ * The key is a JSON object mapping every primary-key column to its textual value. Each key value is limited to 512 characters. Detail cells are limited to 65536 characters with explicit truncation. A missing record returns an empty rows array.
+ * @summary Read one internal record by its complete primary key
+ */
+export const getDatabaseInspectionRecord = async (name: string,
+    params: GetDatabaseInspectionRecordParams, options?: RequestInit): Promise<DatabaseInspectionPage> => {
+
+  return customFetch<DatabaseInspectionPage>(getGetDatabaseInspectionRecordUrl(name,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDatabaseInspectionRecordQueryKey = (name: string,
+    params?: GetDatabaseInspectionRecordParams,) => {
+    return [
+    `/api/admin/database/tables/${name}/record`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDatabaseInspectionRecordQueryOptions = <TData = Awaited<ReturnType<typeof getDatabaseInspectionRecord>>, TError = ErrorType<void>>(name: string,
+    params: GetDatabaseInspectionRecordParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionRecord>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDatabaseInspectionRecordQueryKey(name,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDatabaseInspectionRecord>>> = ({ signal }) => getDatabaseInspectionRecord(name,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(name), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionRecord>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetDatabaseInspectionRecordQueryResult = NonNullable<Awaited<ReturnType<typeof getDatabaseInspectionRecord>>>
+export type GetDatabaseInspectionRecordQueryError = ErrorType<void>
+
+
+/**
+ * @summary Read one internal record by its complete primary key
+ */
+
+export function useGetDatabaseInspectionRecord<TData = Awaited<ReturnType<typeof getDatabaseInspectionRecord>>, TError = ErrorType<void>>(
+ name: string,
+    params: GetDatabaseInspectionRecordParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDatabaseInspectionRecord>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetDatabaseInspectionRecordQueryOptions(name,params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
 
 
 
@@ -3526,7 +3787,7 @@ export const getGetSedutaUrl = (id: number,) => {
 }
 
 /**
- * @summary Get a single seduta with its stenographic report
+ * @summary Get meeting metadata without unverified reports, speeches or votes
  */
 export const getSeduta = async (id: number, options?: RequestInit): Promise<SedutaDetail> => {
 
@@ -3573,7 +3834,7 @@ export type GetSedutaQueryError = ErrorType<Error>
 
 
 /**
- * @summary Get a single seduta with its stenographic report
+ * @summary Get meeting metadata without unverified reports, speeches or votes
  */
 
 export function useGetSeduta<TData = Awaited<ReturnType<typeof getSeduta>>, TError = ErrorType<Error>>(
@@ -3593,78 +3854,6 @@ export function useGetSeduta<TData = Awaited<ReturnType<typeof getSeduta>>, TErr
 
 
 
-
-export const getUpsertSedutaReportUrl = (id: number,) => {
-
-
-
-
-  return `/api/convocazioni/${id}/report`
-}
-
-/**
- * @summary Create or replace the stenographic report of a seduta
- */
-export const upsertSedutaReport = async (id: number,
-    sedutaReportInput: SedutaReportInput, options?: RequestInit): Promise<SedutaDetail> => {
-
-  return customFetch<SedutaDetail>(getUpsertSedutaReportUrl(id),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(
-      sedutaReportInput,)
-  }
-);}
-
-
-
-
-export const getUpsertSedutaReportMutationOptions = <TError = ErrorType<Error>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertSedutaReport>>, TError,{id: number;data: BodyType<SedutaReportInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof upsertSedutaReport>>, TError,{id: number;data: BodyType<SedutaReportInput>}, TContext> => {
-
-const mutationKey = ['upsertSedutaReport'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upsertSedutaReport>>, {id: number;data: BodyType<SedutaReportInput>}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  upsertSedutaReport(id,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type UpsertSedutaReportMutationResult = NonNullable<Awaited<ReturnType<typeof upsertSedutaReport>>>
-    export type UpsertSedutaReportMutationBody = BodyType<SedutaReportInput>
-    export type UpsertSedutaReportMutationError = ErrorType<Error>
-
-    /**
- * @summary Create or replace the stenographic report of a seduta
- */
-export const useUpsertSedutaReport = <TError = ErrorType<Error>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertSedutaReport>>, TError,{id: number;data: BodyType<SedutaReportInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
- ): UseMutationResult<
-        Awaited<ReturnType<typeof upsertSedutaReport>>,
-        TError,
-        {id: number;data: BodyType<SedutaReportInput>},
-        TContext
-      > => {
-      return useMutation(getUpsertSedutaReportMutationOptions(options));
-    }
 
 export const getListOrganiUrl = () => {
 
@@ -4294,7 +4483,7 @@ export const getGetDeliberaVotesUrl = (id: number,) => {
 }
 
 /**
- * @summary Voting breakdown for a single delibera
+ * @summary Get the act and availability of validated votes
  */
 export const getDeliberaVotes = async (id: number, options?: RequestInit): Promise<DeliberaVotes> => {
 
@@ -4341,7 +4530,7 @@ export type GetDeliberaVotesQueryError = ErrorType<Error>
 
 
 /**
- * @summary Voting breakdown for a single delibera
+ * @summary Get the act and availability of validated votes
  */
 
 export function useGetDeliberaVotes<TData = Awaited<ReturnType<typeof getDeliberaVotes>>, TError = ErrorType<Error>>(

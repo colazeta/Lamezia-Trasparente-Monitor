@@ -12,6 +12,7 @@ import type { SedutaIntervention } from './sedutaIntervention';
 import type { SedutaVote } from './sedutaVote';
 
 export type SedutaDetail = Publication & ({
+  /** Always false here. Summary is null and both interventions and votes are empty. */
   hasReport: boolean;
   /** @nullable */
   summary: string | null;
