@@ -86,7 +86,7 @@ describe("Open Data catalogue and files", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<Opendata />);
     fireEvent.click(screen.getByRole("button", { name: "GeoJSON" }));
-    expect(screen.getByText("1 su 11")).toBeVisible();
+    expect(screen.getByText("2 su 12")).toBeVisible();
     expect(
       screen.queryByRole("link", { name: /Scarica GeoJSON · Beni/ }),
     ).toBeNull();
@@ -112,12 +112,12 @@ describe("Open Data catalogue and files", () => {
     render(<Opendata />);
     const search = screen.getByRole("searchbox", { name: /tra i dataset/ });
     fireEvent.change(search, { target: { value: "JSON" } });
-    expect(screen.getByText("9 su 11")).toBeVisible();
+    expect(screen.getByText("9 su 12")).toBeVisible();
     expect(
       screen.queryByRole("button", { name: /Apri scheda dataset Sezioni/ }),
     ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "CSV" }));
-    expect(screen.getByText("2 su 11")).toBeVisible();
+    expect(screen.getByText("2 su 12")).toBeVisible();
     expect(screen.getByRole("link", { name: /Scarica CSV · Famiglie per numero di componenti/ })).toHaveAttribute("href", "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.csv");
     expect(screen.getByRole("link", { name: /Scarica CSV · Osservatorio demografico/ }))
       .toHaveAttribute("href", "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.csv");
