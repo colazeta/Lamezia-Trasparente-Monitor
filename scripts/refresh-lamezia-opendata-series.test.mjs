@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { refreshOpenData } from "./refresh-lamezia-opendata-series.mjs";
+import { refreshOpenData, fetchJson } from "./refresh-lamezia-opendata-series.mjs";
 
 const rootRepo = fileURLToPath(new URL("../", import.meta.url));
 const dirPath = "artifacts/lamezia-trasparente/src/data/generated";
@@ -305,4 +305,23 @@ test("protected proposal ignores a prior airport orphan and reuses only an exact
   assert.match(ghLog, /pr create .*--head data\/refresh-opendata-a-exact-current/);
   assert.doesNotMatch(ghLog, /pr create .*--head data\/refresh-opendata-z-old-airport/);
   assert.equal(git("rev-parse", unsafe), unsafeHash);
+});
+
+test("temporary server failure can recover once without retrying refusals", async () => {
+  for (const status of [401, 403, 429, 500, 503]) {
+    let calls = 0;
+    const run = () => fetchJson("fixture", async () => {
+      if (++calls === 2) return Response.json({ ok: true });
+      return new Response(null, {status});
+    }, async () => {});
+    if (status >= 500) assert.deepEqual(await run(), {ok:true});
+    else await assert.rejects(run, new RegExp("HTTP " + status));
+    assert.equal(calls, status >= 500 ? 2 : 1);
+  }
+  let calls = 0;
+  await assert.rejects(fetchJson("fixture", async () => {
+    calls++;
+    return new Response(null, {status:503, headers:{"Retry-After":"120"}});
+  }), /HTTP 503/);
+  assert.equal(calls, 1);
 });

@@ -223,8 +223,8 @@ function runNodeScript(relativePath, { root, env = process.env }) {
   }
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url, {
+export async function fetchJson(url, request = fetch, pause = ms => new Promise(resolve => setTimeout(resolve, ms))) {
+  const read = () => request(url, {
     headers: {
       Accept: "application/json",
       "User-Agent": USER_AGENT,
@@ -232,7 +232,14 @@ async function fetchJson(url) {
     signal: AbortSignal.timeout(30_000),
   });
 
+  let response = await read();
+  if ([500, 502, 503, 504].includes(response.status) && !response.headers.has("retry-after")) {
+    await response.body?.cancel();
+    await pause(1500);
+    response = await read();
+  }
   if (!response.ok) {
+    await response.body?.cancel();
     throw new Error(`HTTP ${response.status} while checking ${url}`);
   }
 
