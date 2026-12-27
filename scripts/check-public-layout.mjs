@@ -73,7 +73,12 @@ try {
   await mkdir("layout-report", { recursive: true });
   async function visit(path) {
     await request(session + "/url", "POST", { url: app + path });
-    await until(path, () => run("return !!document.querySelector('main')"));
+    // A branch strip may already contain text while the route chunk loads.
+    // Empty record states can legitimately have no h1.
+    await until(path, () => run(`
+      const main = document.querySelector('main');
+      return !!main && !main.querySelector('.loading-page') && !!main.innerText.trim();
+    `));
     for (let i=0; i<20; i++) {
       if (await run("return !!document.querySelector('main h1, main article, main [role=heading]')")) break;
       await sleep(75);
@@ -90,6 +95,7 @@ try {
       const main=document.querySelector('main');
       const heading=main?.querySelector('h1');
       return {
+        loading:!!main?.querySelector('.loading-page'),
         width:innerWidth, overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
         desktop:!!main && !!getComputedStyle(main).getPropertyValue('--desktop-heading'),
         title:heading?.innerText.slice(0,90) || null,
@@ -100,6 +106,7 @@ try {
       };
     `);
     const errors = [];
+    if (metrics.loading) errors.push("route still loading");
     if (/Questa sezione non è disponibile al momento/i.test(metrics.title ?? "")) errors.push("error boundary");
     if (targets.has(path) && await run("return location.pathname") !== targets.get(path)) errors.push("wrong destination");
     if (metrics.width !== width || metrics.desktop !== (width>1024)) errors.push("breakpoint");
