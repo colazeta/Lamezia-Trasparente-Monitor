@@ -53,7 +53,8 @@ function MapView({ rows, open }: { rows: Row[]; open: (id: string) => void }) {
           color: "white",
           weight: 2,
           fillOpacity: 1,
-          fillColor: p === rows[0]![5] ? "#bf3518" : "#134be0",
+          fillColor:
+            p === rows[0]![5] ? "var(--fuel-vermillion)" : "var(--fuel-accent)",
         })
           .addTo(m)
           .bindPopup(button);
@@ -264,18 +265,18 @@ export function Fuel() {
         <svg
           className="chart"
           viewBox="0 0 336 164"
-          fill="#d2dfec"
+          fill="var(--fuel-chart-label)"
           fontSize="11"
         >
           {[...new Set([lo, (hi + lo) / 2, hi])].map((v) => (
             <g key={v}>
-              <path d={"M6 " + y(v) + "H283"} stroke="#38506b" />
+              <path d={"M6 " + y(v) + "H283"} stroke="var(--fuel-chart-grid)" />
               <text x="332" y={y(v) + 4} textAnchor="end">
                 {fmt(v)}
               </text>
             </g>
           ))}
-          {["#8bcdfa", "#ffc478"].map((color, k) => {
+          {["var(--fuel-median)", "var(--fuel-minimum)"].map((color, k) => {
             let path = "",
               last = 0;
             const dots = ds.map((d, i) => {
@@ -352,29 +353,65 @@ export function Fuel() {
             {year} · {Object.keys(data).length} giorni rilevati
           </small>
           <svg className="pump" viewBox="0 0 130 145" aria-hidden="true">
-            <circle cx="67" cy="82" r="60" fill="#f3c580" />
+            <circle cx="67" cy="82" r="60" fill="var(--fuel-sun)" />
             <path
               d="M75 69 Q95 70 95 93V110 Q95 125 106 120 Q113 118 110 93L108 54L95 36"
-              stroke="#142a42"
+              stroke="var(--fuel-ink)"
               strokeWidth="5"
               fill="none"
             />
-            <path fill="#142a42" d="M105 48l8 6v18l-10-5-3-15z" />
-            <rect x="21" y="23" width="65" height="130" rx="9" fill="#922e17" />
-            <rect x="26" y="23" width="58" height="130" rx="7" fill="#ce4a20" />
-            <rect x="32" y="31" width="46" height="36" rx="4" fill="#172d47" />
-            <rect x="36" y="35" width="38" height="26" rx="2" fill="#fff1d2" />
+            <path fill="var(--fuel-ink)" d="M105 48l8 6v18l-10-5-3-15z" />
+            <rect
+              x="21"
+              y="23"
+              width="65"
+              height="130"
+              rx="9"
+              fill="var(--fuel-rust)"
+            />
+            <rect
+              x="26"
+              y="23"
+              width="58"
+              height="130"
+              rx="7"
+              fill="var(--fuel-pump)"
+            />
+            <rect
+              x="32"
+              y="31"
+              width="46"
+              height="36"
+              rx="4"
+              fill="var(--fuel-ink)"
+            />
+            <rect
+              x="36"
+              y="35"
+              width="38"
+              height="26"
+              rx="2"
+              fill="var(--fuel-dial)"
+            />
             <path
               d="M41 54a14 14 0 0 1 28 0"
               fill="none"
-              stroke="#142a42"
+              stroke="var(--fuel-ink)"
               strokeWidth="2"
             />
-            <path d="M55 54l8-10" stroke="#bf3518" strokeWidth="3" />
-            <circle cx="55" cy="54" r="3" fill="#142a42" />
-            <path d="M21 75h65M21 80h65" stroke="#ffdb9b" strokeWidth="2" />
-            <path d="M55 91q-22 25 0 28q22-3 0-28" fill="#ffe5ae" />
-            <path d="M15 135h78v10H15z" fill="#152943" />
+            <path
+              d="M55 54l8-10"
+              stroke="var(--fuel-vermillion)"
+              strokeWidth="3"
+            />
+            <circle cx="55" cy="54" r="3" fill="var(--fuel-ink)" />
+            <path
+              d="M21 75h65M21 80h65"
+              stroke="var(--fuel-light)"
+              strokeWidth="2"
+            />
+            <path d="M55 91q-22 25 0 28q22-3 0-28" fill="var(--fuel-light)" />
+            <path d="M15 135h78v10H15z" fill="var(--fuel-ink)" />
           </svg>
         </div>
       </div>
