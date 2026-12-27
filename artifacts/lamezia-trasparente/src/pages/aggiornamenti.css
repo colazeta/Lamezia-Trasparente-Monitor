@@ -14,7 +14,7 @@
 }
 .luAlerts h1 span,
 .luAlerts .luRemove {
-  color: #c4420b;
+  color: hsl(var(--brand));
 }
 .luAlerts h2 {
   font-weight: 750;
@@ -64,7 +64,7 @@
   background: hsl(var(--background));
   border-radius: 1.5rem;
   color: var(--blue);
-  box-shadow: 0 1px 5px #10203d20;
+  box-shadow: 0 1px 5px hsl(var(--lumera-ink) / 0.13);
 }
 .luAlerts .luHero {
   display: flex;
@@ -72,7 +72,7 @@
   justify-content: center;
   flex-direction: column;
   background:
-    linear-gradient(90deg, #021f2feb, transparent),
+    linear-gradient(90deg, hsl(var(--lumera-ink) / 0.92), transparent),
     url(/lumera-castello.webp) center 80% / cover;
   color: white;
   min-height: clamp(12rem, 50vw, 16rem);
@@ -88,7 +88,7 @@
   margin-top: 1.4rem;
   background: white;
   border-radius: 2rem;
-  color: #10203d;
+  color: hsl(var(--lumera-ink));
   font-size: 0.86rem;
   padding: 0.65rem 1rem;
 }
@@ -114,7 +114,7 @@
   min-width: 0;
 }
 .luRow i {
-  background: #d64b0b;
+  background: hsl(var(--brand));
   border-radius: 50%;
   width: 0.5rem;
   height: 0.5rem;
@@ -134,7 +134,7 @@
 }
 .luAlerts .luAction {
   display: block;
-  background: #1747bc;
+  background: hsl(var(--lumera-deep));
   color: white;
   border-radius: 2rem;
   font-weight: 700;
@@ -162,7 +162,7 @@
   color: inherit;
 }
 .luAlerts dialog::backdrop {
-  background: #08193288;
+  background: hsl(var(--lumera-ink) / 0.55);
 }
 .luAlerts .luRemove {
   display: block;
