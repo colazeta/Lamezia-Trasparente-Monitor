@@ -1,0 +1,21 @@
+id,group,label,unit,description,table,istat_label,1991,2001,2011,check2011
+residenti,Popolazione,Residenti,persone,Persone con dimora abituale a Lamezia Terme alla data del censimento.,1,Popolazione residente,70114,70501,70336,70336
+densita,Popolazione,Densità demografica,ab/km²,Abitanti per chilometro quadrato di superficie comunale.,1,Densità demografica,431.7,434,433,433
+under6,Popolazione,Bambini sotto i 6 anni,%,Quota della popolazione residente da 0 a 5 anni.,2,Incidenza popolazione residente con meno di 6 anni,8.4,6.2,5.8,5.8
+over75,Popolazione,Residenti di almeno 75 anni,%,Quota della popolazione residente con 75 anni o più.,2,Incidenza popolazione residente di 75 anni e più,4.5,6.2,8,8
+vecchiaia,Popolazione,Indice di vecchiaia,per 100,Residenti di almeno 65 anni ogni 100 residenti da 0 a 14 anni.,2,Indice di vecchiaia,47.2,81.7,109.4,109.4
+minori-stranieri,Popolazione,Minori tra i residenti stranieri,%,Percentuale di persone da 0 a 17 anni tra i soli residenti di cittadinanza straniera.,3,Incidenza di minori stranieri,16.1,16.2,18.8,18.8
+componenti,Famiglie,Componenti per famiglia,persone,Numero medio di persone per famiglia residente.,4,Ampiezza media delle famiglie,3.1,2.9,2.6,2.6
+anziani-soli,Famiglie,Anziani che vivono soli,%,Persone che vivono da sole tra i residenti di almeno 65 anni.,6,Incidenza di anziani soli,27.3,27.8,27,27
+numerose,Famiglie,Famiglie con almeno 6 componenti,%,Famiglie di sei o più persone sul totale delle famiglie.,15,Incidenza delle famiglie numerose,5.4,2.6,1.6,1.6
+centri-nuclei,Territorio e casa,Superficie di centri e nuclei abitati,%,Quota della superficie comunale classificata come centri o nuclei abitati. Il consumo di suolo segue una definizione diversa.,1,Incidenza superficie centri e nuclei abitati,9.1,13.9,13.9,13.9
+proprieta,Territorio e casa,Abitazioni di proprietà,%,Quota delle abitazioni occupate dai residenti a titolo di proprietà sul totale di quelle occupate dai residenti.,7,Incidenza delle abitazioni in proprietà,74.5,70.6,67.4,67.4
+superficie,Territorio e casa,Superficie media per abitazione,m²,Superficie media delle sole abitazioni occupate.,7,Superficie media delle abitazioni occupate,95.6,101.5,104.5,104.5
+affollamento,Territorio e casa,Residenti in alloggi affollati,%,"Tra i residenti in abitazioni occupate, quota di chi vive in meno di 40 m² con almeno 5 occupanti, in 40–59 m² con almeno 6 o in 60–79 m² con almeno 7.",15,Incidenza popolazione in condizione di affollamento,4.8,1.2,1.2,1.2
+diploma,Istruzione,Adulti con diploma o laurea,%,Residenti da 25 a 64 anni con diploma o titolo universitario sul totale dei residenti della stessa età.,10,Incidenza di adulti con diploma o laurea,29.5,42.7,53,53
+occupazione,Lavoro,Tasso di occupazione,%,Persone occupate tra i residenti di almeno 15 anni. La fascia di età può differire da quella delle statistiche correnti.,13,Tasso di occupazione,30.7,34.6,38.8,38.8
+occupazione-donne,Lavoro,Occupazione femminile,%,Donne occupate tra tutte le residenti di almeno 15 anni.,13,Tasso di occupazione femminile,20.6,23,29.4,29.4
+occupazione-uomini,Lavoro,Occupazione maschile,%,Uomini occupati tra tutti i residenti di sesso maschile di almeno 15 anni.,13,Tasso di occupazione maschile,41,46.7,48.9,48.9
+disoccupazione,Lavoro,Tasso di disoccupazione,%,"Persone in cerca di occupazione sul totale della popolazione attiva, che comprende anche gli occupati.",12,Tasso di disoccupazione,35.3,25.9,21.5,21.5
+disoccupazione-donne,Lavoro,Disoccupazione femminile,%,Donne in cerca di occupazione sul totale delle donne attive.,12,Tasso di disoccupazione femminile,39.1,33.3,25.4,25.4
+disoccupazione-uomini,Lavoro,Disoccupazione maschile,%,Uomini in cerca di occupazione sul totale degli uomini attivi.,12,Tasso di disoccupazione maschile,33.2,21.3,18.7,18.7

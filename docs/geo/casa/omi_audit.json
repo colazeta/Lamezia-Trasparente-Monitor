@@ -1,0 +1,656 @@
+{
+  "first": "20091",
+  "last": "20261",
+  "periods": 35,
+  "rows": 13646,
+  "lamezia_rows": 2620,
+  "lamezia_rent": 2580,
+  "invalid_fields": 4,
+  "zone_changes": [
+    {
+      "period": "20091",
+      "count": 24,
+      "enter": [
+        [
+          "B1",
+          "CZ00001141"
+        ],
+        [
+          "B2",
+          "CZ00001145"
+        ],
+        [
+          "B3",
+          "CZ00001146"
+        ],
+        [
+          "B4",
+          "CZ00001151"
+        ],
+        [
+          "C1",
+          "CZ00001139"
+        ],
+        [
+          "C2",
+          "CZ00001144"
+        ],
+        [
+          "C3",
+          "CZ00001140"
+        ],
+        [
+          "D10",
+          "CZ00001153"
+        ],
+        [
+          "D11",
+          "CZ00001154"
+        ],
+        [
+          "D12",
+          "CZ00001155"
+        ],
+        [
+          "D13",
+          "CZ00001158"
+        ],
+        [
+          "D14",
+          "CZ00001159"
+        ],
+        [
+          "D15",
+          "CZ00001160"
+        ],
+        [
+          "D16",
+          "CZ00001161"
+        ],
+        [
+          "D17",
+          "CZ00001162"
+        ],
+        [
+          "D5",
+          "CZ00001142"
+        ],
+        [
+          "D6",
+          "CZ00001143"
+        ],
+        [
+          "D7",
+          "CZ00001147"
+        ],
+        [
+          "D8",
+          "CZ00001149"
+        ],
+        [
+          "D9",
+          "CZ00001152"
+        ],
+        [
+          "E3",
+          "CZ00001148"
+        ],
+        [
+          "E4",
+          "CZ00001150"
+        ],
+        [
+          "E5",
+          "CZ00001156"
+        ],
+        [
+          "E6",
+          "CZ00001157"
+        ]
+      ],
+      "leave": []
+    },
+    {
+      "period": "20141",
+      "count": 34,
+      "enter": [
+        [
+          "E10",
+          "CZ00001843"
+        ],
+        [
+          "E11",
+          "CZ00001844"
+        ],
+        [
+          "E12",
+          "CZ00001845"
+        ],
+        [
+          "E13",
+          "CZ00001846"
+        ],
+        [
+          "E14",
+          "CZ00001859"
+        ],
+        [
+          "E15",
+          "CZ00001860"
+        ],
+        [
+          "E16",
+          "CZ00001861"
+        ],
+        [
+          "E17",
+          "CZ00001862"
+        ],
+        [
+          "E18",
+          "CZ00001863"
+        ],
+        [
+          "E19",
+          "CZ00001864"
+        ],
+        [
+          "E20",
+          "CZ00001865"
+        ],
+        [
+          "E21",
+          "CZ00001866"
+        ],
+        [
+          "E22",
+          "CZ00001867"
+        ],
+        [
+          "E7",
+          "CZ00001840"
+        ],
+        [
+          "E8",
+          "CZ00001841"
+        ],
+        [
+          "E9",
+          "CZ00001842"
+        ],
+        [
+          "R1",
+          "CZ00001839"
+        ]
+      ],
+      "leave": [
+        [
+          "B4",
+          "CZ00001151"
+        ],
+        [
+          "D13",
+          "CZ00001158"
+        ],
+        [
+          "D14",
+          "CZ00001159"
+        ],
+        [
+          "D15",
+          "CZ00001160"
+        ],
+        [
+          "D16",
+          "CZ00001161"
+        ],
+        [
+          "D17",
+          "CZ00001162"
+        ],
+        [
+          "E5",
+          "CZ00001156"
+        ]
+      ]
+    },
+    {
+      "period": "20242",
+      "count": 28,
+      "enter": [
+        [
+          "B5",
+          "CZ00010733"
+        ],
+        [
+          "B6",
+          "CZ00010738"
+        ],
+        [
+          "C4",
+          "CZ00010745"
+        ],
+        [
+          "C5",
+          "CZ00010752"
+        ],
+        [
+          "C6",
+          "CZ00010754"
+        ],
+        [
+          "C7",
+          "CZ00010756"
+        ],
+        [
+          "D18",
+          "CZ00010762"
+        ],
+        [
+          "D19",
+          "CZ00010763"
+        ],
+        [
+          "D20",
+          "CZ00010767"
+        ],
+        [
+          "D21",
+          "CZ00010777"
+        ],
+        [
+          "D22",
+          "CZ00010779"
+        ],
+        [
+          "D23",
+          "CZ00010781"
+        ],
+        [
+          "E23",
+          "CZ00010575"
+        ],
+        [
+          "E24",
+          "CZ00010596"
+        ],
+        [
+          "E26",
+          "CZ00010603"
+        ],
+        [
+          "E27",
+          "CZ00010650"
+        ],
+        [
+          "E28",
+          "CZ00010775"
+        ],
+        [
+          "E29",
+          "CZ00010776"
+        ],
+        [
+          "R2",
+          "CZ00010567"
+        ]
+      ],
+      "leave": [
+        [
+          "B1",
+          "CZ00001141"
+        ],
+        [
+          "B2",
+          "CZ00001145"
+        ],
+        [
+          "B3",
+          "CZ00001146"
+        ],
+        [
+          "C1",
+          "CZ00001139"
+        ],
+        [
+          "C2",
+          "CZ00001144"
+        ],
+        [
+          "C3",
+          "CZ00001140"
+        ],
+        [
+          "D10",
+          "CZ00001153"
+        ],
+        [
+          "D11",
+          "CZ00001154"
+        ],
+        [
+          "D12",
+          "CZ00001155"
+        ],
+        [
+          "D5",
+          "CZ00001142"
+        ],
+        [
+          "D6",
+          "CZ00001143"
+        ],
+        [
+          "D7",
+          "CZ00001147"
+        ],
+        [
+          "D8",
+          "CZ00001149"
+        ],
+        [
+          "D9",
+          "CZ00001152"
+        ],
+        [
+          "E10",
+          "CZ00001843"
+        ],
+        [
+          "E11",
+          "CZ00001844"
+        ],
+        [
+          "E14",
+          "CZ00001859"
+        ],
+        [
+          "E15",
+          "CZ00001860"
+        ],
+        [
+          "E16",
+          "CZ00001861"
+        ],
+        [
+          "E17",
+          "CZ00001862"
+        ],
+        [
+          "E20",
+          "CZ00001865"
+        ],
+        [
+          "E3",
+          "CZ00001148"
+        ],
+        [
+          "E4",
+          "CZ00001150"
+        ],
+        [
+          "E6",
+          "CZ00001157"
+        ],
+        [
+          "R1",
+          "CZ00001839"
+        ]
+      ]
+    }
+  ],
+  "agid": [
+    {
+      "city": "Lamezia Terme",
+      "period": "20261",
+      "zones": 29,
+      "observations": 75,
+      "agid": 75,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Catanzaro",
+      "period": "20261",
+      "zones": 19,
+      "observations": 54,
+      "agid": 54,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Cosenza",
+      "period": "20261",
+      "zones": 9,
+      "observations": 17,
+      "agid": 17,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Crotone",
+      "period": "20261",
+      "zones": 11,
+      "observations": 30,
+      "agid": 30,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Vibo Valentia",
+      "period": "20261",
+      "zones": 11,
+      "observations": 26,
+      "agid": 26,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Reggio Calabria",
+      "period": "20261",
+      "zones": 25,
+      "observations": 70,
+      "agid": 70,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Rende",
+      "period": "20261",
+      "zones": 5,
+      "observations": 12,
+      "agid": 12,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Brindisi",
+      "period": "20261",
+      "zones": 19,
+      "observations": 30,
+      "agid": 30,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Trapani",
+      "period": "20261",
+      "zones": 7,
+      "observations": 15,
+      "agid": 15,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    },
+    {
+      "city": "Vittoria",
+      "period": "20261",
+      "zones": 6,
+      "observations": 13,
+      "agid": 13,
+      "unmatched": 0,
+      "different": 0,
+      "licence": "CC-BY 4.0",
+      "generated_at": "2026-10-17T11:20:36.341252+00:00"
+    }
+  ],
+  "benchmark_exclusions": {
+    "20091": {
+      "rent_invalid": 349
+    },
+    "20092": {
+      "rent_invalid": 349,
+      "sale_invalid": 707
+    },
+    "20101": {
+      "rent_invalid": 343,
+      "sale_invalid": 95
+    },
+    "20102": {
+      "rent_invalid": 335,
+      "sale_invalid": 95
+    },
+    "20111": {
+      "rent_invalid": 334,
+      "sale_invalid": 95
+    },
+    "20112": {
+      "rent_invalid": 329,
+      "sale_invalid": 95
+    },
+    "20121": {
+      "rent_invalid": 299,
+      "sale_invalid": 95
+    },
+    "20122": {
+      "rent_invalid": 298,
+      "sale_invalid": 77
+    },
+    "20131": {
+      "rent_invalid": 297,
+      "sale_invalid": 41
+    },
+    "20132": {
+      "rent_invalid": 293,
+      "sale_invalid": 41
+    },
+    "20141": {
+      "rent_invalid": 176,
+      "sale_invalid": 78
+    },
+    "20142": {
+      "rent_invalid": 166,
+      "sale_duplicate": 12,
+      "rent_duplicate": 12,
+      "sale_invalid": 78,
+      "sale_ambiguous": 12,
+      "rent_ambiguous": 12
+    },
+    "20151": {
+      "rent_invalid": 141,
+      "sale_invalid": 78
+    },
+    "20152": {
+      "rent_invalid": 139,
+      "sale_invalid": 78
+    },
+    "20161": {
+      "rent_invalid": 139,
+      "sale_invalid": 78
+    },
+    "20162": {
+      "rent_invalid": 133,
+      "sale_invalid": 1202
+    },
+    "20171": {
+      "rent_invalid": 134,
+      "sale_invalid": 868
+    },
+    "20172": {
+      "rent_invalid": 132,
+      "sale_invalid": 617
+    },
+    "20181": {
+      "rent_invalid": 131,
+      "sale_invalid": 599
+    },
+    "20182": {
+      "rent_invalid": 131,
+      "sale_invalid": 442
+    },
+    "20191": {
+      "rent_invalid": 131,
+      "sale_invalid": 442
+    },
+    "20192": {
+      "rent_invalid": 104,
+      "sale_invalid": 442
+    },
+    "20201": {
+      "rent_invalid": 101,
+      "sale_invalid": 442
+    },
+    "20202": {
+      "rent_invalid": 96,
+      "sale_invalid": 441
+    },
+    "20211": {
+      "rent_invalid": 86,
+      "sale_invalid": 401
+    },
+    "20212": {
+      "rent_invalid": 82,
+      "sale_invalid": 234
+    },
+    "20221": {
+      "rent_invalid": 74,
+      "sale_invalid": 211
+    },
+    "20222": {
+      "rent_invalid": 73,
+      "sale_invalid": 211
+    },
+    "20231": {
+      "rent_invalid": 58,
+      "sale_invalid": 211
+    },
+    "20232": {
+      "rent_invalid": 57,
+      "sale_invalid": 202
+    },
+    "20241": {
+      "rent_invalid": 57,
+      "sale_invalid": 202
+    },
+    "20242": {
+      "rent_invalid": 29,
+      "sale_invalid": 145
+    },
+    "20251": {
+      "sale_invalid": 139
+    },
+    "20252": {
+      "sale_invalid": 139
+    },
+    "20261": {
+      "sale_invalid": 143
+    }
+  }
+}

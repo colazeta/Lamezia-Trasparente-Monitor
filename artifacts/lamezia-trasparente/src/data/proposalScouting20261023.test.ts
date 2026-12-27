@@ -67,8 +67,9 @@ describe("October civic scouting — same-ID end-to-end gates", () => {
 
       expect(proposal.sourceUrl, candidate.id).toMatch(/^https:\/\//);
       expect(proposal.institutionalRecipient?.trim(), candidate.id).toBeTruthy();
-      expect(proposal.status).toBe("proposta_emersa");
-      expect(proposal.events.map((event) => event.type)).toEqual(["emersione"]);
+      const hasRoadFollowUp = candidate.id === "viabilita-manutenzione-vie-vescio-2026";
+      expect(proposal.status).toBe(hasRoadFollowUp ? "discussa" : "proposta_emersa");
+      expect(proposal.events.map((event) => event.type)).toEqual(hasRoadFollowUp ? ["emersione", "discussione", "aggiornamento"] : ["emersione"]);
       expect(new Set(proposal.events.map((event) => event.id)).size).toBe(proposal.events.length);
       expect(proposal.events.every((event) => /^\d{4}-\d{2}-\d{2}$/.test(event.date))).toBe(true);
       expect(proposal.events.every((event) => Boolean(event.sourceUrl))).toBe(true);
@@ -95,9 +96,9 @@ describe("October civic scouting — same-ID end-to-end gates", () => {
       expect(recipientAndCompetence.primaryAuthority).toBeUndefined();
 
       const stage = getProposalInstitutionalState(proposal);
-      expect(stage.publicState).toBe("segnalata");
+      expect(stage.publicState).toBe(hasRoadFollowUp ? "con_seguito" : "segnalata");
       expect(stage.hasFormalization).toBe(false);
-      expect(stage.hasInstitutionalFollowUp).toBe(false);
+      expect(stage.hasInstitutionalFollowUp).toBe(hasRoadFollowUp);
       expect(stage.implementation).toBe("none");
 
       const geography = getProposalGeography(proposal.id);

@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
+import { SectionCover } from "@/components/layout/SectionCover";
+import { absoluteApiUrl, apiFetch } from "@/lib/apiBaseUrl";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { useListThemes } from "@workspace/api-client-react";
 import {
   Rss,
   Check,
   Copy,
-  Info,
   ShieldAlert,
   Gavel,
   FileText,
@@ -18,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
 
 type StaticFeed = {
+  section: string;
   path: string;
   title: string;
   description: string;
@@ -26,6 +28,7 @@ type StaticFeed = {
 
 const STATIC_FEEDS: StaticFeed[] = [
   {
+    section: "/albo",
     path: "/feeds/albo.xml",
     title: "Albo Pretorio",
     description:
@@ -33,6 +36,7 @@ const STATIC_FEEDS: StaticFeed[] = [
     icon: ShieldAlert,
   },
   {
+    section: "/delibere",
     path: "/feeds/delibere.xml",
     title: "Delibere",
     description:
@@ -40,6 +44,7 @@ const STATIC_FEEDS: StaticFeed[] = [
     icon: Gavel,
   },
   {
+    section: "/contratti",
     path: "/feeds/contratti.xml",
     title: "Appalti e contratti",
     description:
@@ -51,8 +56,7 @@ const STATIC_FEEDS: StaticFeed[] = [
 /** URL assoluto di un feed sulla stessa origine del sito. */
 function absoluteFeedUrl(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  if (typeof window === "undefined") return `/api${clean}`;
-  return `${window.location.origin}/api${clean}`;
+  return absoluteApiUrl(`/api${clean}`);
 }
 
 function CopyableUrl({ path }: { path: string }) {
@@ -93,16 +97,33 @@ function CopyableUrl({ path }: { path: string }) {
 }
 
 function FeedRow({
+  section,
   title,
   description,
   path,
   icon: Icon,
-}: {
-  title: string;
-  description: string;
-  path: string;
-  icon: typeof Rss;
-}) {
+}: StaticFeed) {
+  const [available, setAvailable] = useState<boolean | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      controller.abort();
+      setAvailable(false);
+    }, 8000);
+    apiFetch(`/api${path}`, { method: "HEAD", signal: controller.signal })
+      .then((response) => {
+        if (!controller.signal.aborted) {
+          const type = response.headers.get("content-type")?.split(";")[0].trim();
+          setAvailable(response.ok && /^(?:application\/(?:rss\+xml|atom\+xml|xml)|text\/xml)$/i.test(type ?? ""));
+        }
+      })
+      .catch(() => { if (!controller.signal.aborted) setAvailable(false); })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [path]);
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5 shadow-sm">
       <div className="flex items-start gap-3">
@@ -116,59 +137,46 @@ function FeedRow({
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         </div>
       </div>
-      <CopyableUrl path={path} />
-      <div className="flex">
-        <FeedSubscribeButton feedPath={path} title={title} />
-      </div>
+      {available === null ? (
+        <Skeleton className="h-20" />
+      ) : available ? (
+        <>
+          <CopyableUrl path={path} />
+          <div className="flex">
+            <FeedSubscribeButton feedPath={path} title={title} />
+          </div>
+        </>
+      ) : (
+        <p role="status" className="text-sm text-muted-foreground">
+          Feed non disponibile.{" "}
+          <Link className="underline" href={section}>Apri la sezione</Link>
+        </p>
+      )}
     </div>
   );
 }
 
 export function Feeds() {
-  const { data: themes, isLoading } = useListThemes();
+  const { data: themes, isLoading, isError } = useListThemes();
 
   const sortedThemes = useMemo(
     () =>
-      [...(themes ?? [])].sort((a, b) => a.title.localeCompare(b.title, "it")),
+      (Array.isArray(themes) ? themes : [])
+        .filter((theme) => typeof theme?.title === "string" && theme.id != null)
+        .sort((a, b) => a.title.localeCompare(b.title, "it")),
     [themes],
   );
 
   return (
     <div className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
-      {/* Header */}
-      <div className="mb-6">
-        <span className="eyebrow text-primary">
-          <Rss className="h-3.5 w-3.5" />
-          Abbonamenti
-        </span>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">
-          Feed e abbonamenti
-        </h1>
-        <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-          Resta aggiornato in automatico sugli atti, le delibere, i contratti e
-          i temi che ti interessano. Ogni feed ha un indirizzo stabile che puoi
-          aggiungere al tuo lettore RSS preferito.
-        </p>
-      </div>
+      <SectionCover section="dati" title="Feed e abbonamenti">
+        <p>Atti, delibere, contratti e temi nel tuo lettore RSS, appena escono.</p>
+      </SectionCover>
+      <details className="method mb-4">
+        <summary>Cos'è un feed RSS?</summary>
+        <p>Un indirizzo che segnala le novità. Copialo in un lettore RSS oppure usa «Abbonati al feed».</p>
+      </details>
 
-      {/* RSS explainer */}
-      <div className="mb-8 flex gap-3 rounded-xl border border-card-border bg-muted/30 p-4">
-        <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-        <div className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">
-            Cos'è un feed RSS?
-          </span>{" "}
-          È un modo per ricevere gli aggiornamenti di un sito senza doverlo
-          visitare ogni giorno. Copia l'indirizzo di un feed e incollalo in un
-          lettore RSS (come Feedly, NetNewsWire, Thunderbird o le estensioni del
-          browser): vedrai comparire le nuove pubblicazioni appena escono. In
-          alternativa, il pulsante{" "}
-          <span className="font-medium">«Abbonati al feed»</span> apre il feed
-          direttamente nel browser.
-        </div>
-      </div>
-
-      {/* Feed principali */}
       <section className="mb-10">
         <h2 className="mb-4 font-display text-xl font-bold tracking-tight">
           Feed principali
@@ -177,6 +185,7 @@ export function Feeds() {
           {STATIC_FEEDS.map((f) => (
             <FeedRow
               key={f.path}
+              section={f.section}
               title={f.title}
               description={f.description}
               path={f.path}
@@ -192,9 +201,7 @@ export function Feeds() {
           Feed per tema di monitoraggio
         </h2>
         <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
-          Ogni tema di monitoraggio civico ha un proprio feed con documenti,
-          atti, corrispondenza e aggiornamenti della cronistoria. Abbonati solo
-          ai temi che segui.
+          Documenti, atti, corrispondenza e cronistoria di un solo tema.
         </p>
 
         {isLoading ? (
@@ -247,7 +254,9 @@ export function Feeds() {
           </div>
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-muted/20 p-6 text-sm text-muted-foreground">
-            Al momento non ci sono temi di monitoraggio attivi.
+            {isError || !Array.isArray(themes) || themes.length > 0
+              ? "Il servizio dei feed tematici non è disponibile."
+              : "Al momento non ci sono temi di monitoraggio attivi."}
           </p>
         )}
       </section>

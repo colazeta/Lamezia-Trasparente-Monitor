@@ -1,0 +1,194 @@
+.hm .vc-canvas {
+  min-height: clamp(440px, 53vh, 550px);
+  max-height: 550px;
+}
+.vc-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--hair);
+}
+.hm .vc-zoom button {
+  color: var(--dim);
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.hm .vc-zoom button[aria-pressed="true"],
+.hm .vc-zoom button:hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+.hm .vc-canvas .vc-fit {
+  position: absolute;
+  right: 12px;
+  top: 92px;
+  z-index: 1;
+  background: var(--sheet);
+  width: 34px;
+  padding: 0;
+  box-shadow: var(--lift);
+}
+.hm .vc-canvas .leaflet-tooltip.vc-tip {
+  line-height: 1.45;
+  max-width: min(242px, 55vw);
+}
+.vc-tip b,
+.vc-tip span {
+  display: block;
+}
+.vc-tip span {
+  color: var(--dim);
+  font-weight: 550;
+}
+.vc-tip b:not(:first-child) {
+  margin-top: 5px;
+}
+.vc-choices {
+  display: grid;
+}
+.vc-choices button {
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.hm .vc-canvas .leaflet-popup-content-wrapper,
+.hm .vc-canvas .leaflet-popup-tip {
+  background: var(--sheet);
+  color: var(--ink);
+}
+.vc-cell {
+  border-radius: 50%;
+  border: 1px solid hsl(0 0% 100% / 0.9);
+  box-shadow: 0 0 0 0.6px hsl(216 35% 15% / 0.55);
+}
+.vc-cell[aria-pressed="true"],
+.vc-cell:hover,
+.vc-cell:focus-visible {
+  outline: 2px solid hsl(266 57% 36%);
+  outline-offset: 0;
+}
+.vc-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--sheet);
+  box-shadow: 0 1px 5px hsl(219 49% 15% / 25%);
+  color: var(--ink);
+  height: 32px;
+  padding: 3px 1px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 6px;
+  font: 650 10px/12px var(--app-font-sans, system-ui);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.vc-label b {
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 780;
+}
+.vc-label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  border-top: 6px solid var(--sheet);
+  border-inline: 5px solid transparent;
+}
+.vc-label.vc-below::after {
+  bottom: auto;
+  top: -6px;
+  transform: translateX(-50%) rotate(180deg);
+}
+.vc-label:hover,
+.vc-selected {
+  outline: 2px solid hsl(266 57% 36%);
+  z-index: 1;
+}
+.hm .vc-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 13px 15px;
+  font-size: 12px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.vc-ramp {
+  width: min(100%, 410px);
+}
+.vc-steps {
+  display: grid;
+  grid-template-columns: 1fr 10px 1fr;
+  height: 9px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.vc-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.vc-ticks span:first-child,
+.vc-ticks span:last-child {
+  font-weight: 700;
+}
+.vc-ticks span:first-child {
+  color: var(--fall);
+}
+.vc-ticks span:last-child {
+  color: var(--rise);
+}
+.vc-na {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.hm .vc-na i {
+  margin: 0;
+  border-radius: 3px;
+}
+.hm .vc-guide {
+  padding: 0 15px 12px;
+  text-align: center;
+}
+@media (max-width: 670px) {
+  .hm .vc-canvas {
+    min-height: 330px;
+    max-height: 370px;
+  }
+  .vc-zoom {
+    justify-content: space-between;
+    padding: 6px;
+    gap: 1px;
+  }
+  .hm .vc-zoom button {
+    font-size: clamp(10px, 2.95vw, 12px);
+    padding: 4px 5px;
+  }
+  .hm .vc-zoom svg {
+    display: none;
+  }
+  .hm .vc-legend {
+    gap: 12px;
+    padding: 11px 9px;
+    font-size: 10px;
+  }
+  .hm .vc-canvas .vc-fit {
+    top: 92px;
+  }
+}
