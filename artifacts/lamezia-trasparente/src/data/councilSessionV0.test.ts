@@ -1102,7 +1102,15 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4260",
       documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
     });
-    expect(first?.contextResearch.articles).toHaveLength(4);
+    expect(first?.contextResearch.articles).toHaveLength(6);
+    const lameziaInforma = first?.contextResearch.articles.filter((item) => item.url.endsWith("/71041/"));
+    expect(lameziaInforma).toHaveLength(1);
+    expect(lameziaInforma?.[0]).toMatchObject({
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-22T18:33:00+01:00",
+      relationship: "same_session",
+    });
+    expect(last?.contextResearch.articles.some((item) => item.url.endsWith("/71041/"))).toBe(false);
     expect(councilSessionV0ReviewedRecords.filter((item) => item.provenance?.publicationNumber === "2026/4260")).toEqual([first]);
 
     expect(last?.scheduledAt.value).toBe("2026-12-30T10:00:00+01:00");
@@ -1113,7 +1121,17 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4276",
       documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
     });
-    expect(last?.contextResearch.articles).toHaveLength(3);
+    expect(last?.contextResearch.articles).toHaveLength(4);
+    for (const session of [first, last]) {
+      const preview = session?.contextResearch.articles.filter((item) => item.url.includes("6648f60e-f620-4e4e-b4ed-186ae56eebe1"));
+      expect(preview).toHaveLength(1);
+      expect(preview?.[0]).toMatchObject({
+        publisher: "Gazzetta del Sud",
+        publishedAt: "2026-12-27T03:30:00+01:00",
+        relationship: "same_session",
+        relevanceNote: expect.stringMatching(/parte pubblica/),
+      });
+    }
     expect(last?.agenda.value?.[2]).toMatch(/81741.*via delle Nazioni/);
     expect(last?.contextResearch.articles.find((article) => article.url.endsWith("/71092/"))).toMatchObject({
       publisher: "LameziaInforma",

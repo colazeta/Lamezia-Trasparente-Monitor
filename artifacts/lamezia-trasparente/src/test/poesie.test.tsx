@@ -70,11 +70,24 @@ describe("Le poesie del Lametino", () => {
     expect(formsIn(reading, wordById.get("stilli")!).map((f) => f.spelling))
       .toContain("stilli");
   });
+  it("distinguishes the toys of Agatone from fish and records the lullaby spellings", () => {
+    const games = poems.find((p) => p.id === "juachi")!;
+    expect(games.words).toContain("strumbulu");
+    expect(games.words).not.toContain("strumbi");
+    const lullaby = readings.find((r) => r.id === "ninna-bambiniallu")!;
+    for (const [id, spelling] of [
+      ["vinella", "vinelli"],
+      ["fhurnesta", "furnesta"],
+      ["mbambiniallu", "Bambiniallu"],
+    ] as const) {
+      expect(formsIn(lullaby, wordById.get(id)!).map((f) => f.spelling)).toContain(spelling);
+    }
+  });
   it("distinguishes a lexical comparison from an attestation", () => {
-    window.history.replaceState(null, "", "/vocabolario/?voce=vinella");
+    window.history.replaceState(null, "", "/vocabolario/?voce=ammucciari");
     render(<Vocabolario />);
-    expect(screen.getByRole("link", { name: /Per confronto.*Ninna allu Bambiniallu/ }))
-      .toHaveAttribute("href", "/poesie/?testo=ninna-bambiniallu");
+    expect(screen.getByRole("link", { name: /Per confronto.*I juachi/ }))
+      .toHaveAttribute("href", "/poesie/?testo=juachi");
   });
   it("opens a deep link and returns from the dictionary to the same poem", () => {
     show("?testo=vendemmia");

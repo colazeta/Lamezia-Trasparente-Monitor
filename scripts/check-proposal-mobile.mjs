@@ -1,7 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readdir } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -104,7 +104,7 @@ try {
   async function tap(selector) {
     const point = await run(`
       const el = document.querySelector(arguments[0]);
-      el.scrollIntoView({block:"center"});
+      el.scrollIntoView({block:"center", behavior:"instant"});
       const r = el.getBoundingClientRect();
       return {x:Math.floor(r.x + r.width/2),y:Math.floor(r.y + r.height/2)};
     `, [selector]);
@@ -174,7 +174,7 @@ try {
   `, [taxSource]), true, "The dossier must distinguish a proposed date from effective taxation");
   console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
 
-  const bar = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
+  const bar = 'nav[aria-label="Navigazione principale"] .civic-explore-trigger';
   const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
@@ -242,17 +242,35 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/" });
   await until("Bottom bar on the home", () => has(bar));
   await checkLayout(bar);
+  assert.equal(await run(`
+    const nav = document.querySelector(arguments[0]).closest("nav");
+    const plus = nav.querySelector('button[aria-label="Partecipa"]').getBoundingClientRect();
+    return nav.children.length === 3 && nav.firstElementChild.textContent.trim() === "Oggi" &&
+      nav.lastElementChild.textContent.trim() === "Esplora" &&
+      plus.width >= 44 && plus.height >= 44 && Math.abs(plus.left + plus.width / 2 - innerWidth / 2) <= 1;
+  `, [bar]), true, "Oggi, centred participation action and Esplora at 390px");
   await tap(bar);
+  const mobileArchive = '.civic-explore a[href="/esplora"]';
+  await until("Esplora shows Archivio and its sheet has finished opening", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return !!link && !link.closest(".civic-explore").getAnimations().length;
+  `, [mobileArchive]));
+  await checkLayout(mobileArchive);
+  await tap(mobileArchive);
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
   await checkLayout(collectionAlbo);
   await tap(collectionAlbo);
-  const alboRow = '.acts-row a[href^="/albo/albo-"]';
+  const alboRow = '.register-entry a[href^="/albo/albo-"]';
   await until("The Albo lists the acts by day", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/albo" &&
       await has(alboRow));
   await checkLayout('header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]');
   await checkSectionCover("albo");
+  const filtersToggle = '.register-tools button[aria-label="Filtri"]';
+  await checkLayout(filtersToggle);
+  await tap(filtersToggle);
   await checkLayout('select[aria-label="Giorno di pubblicazione"]');
+  await tap(filtersToggle);
   await checkLayout(alboRow);
   console.log("Mobile Chrome 390px: the Albo opens on its latest acts, with the official Albo in the header.");
   await request(`${session}/back`, "POST", {});
@@ -955,12 +973,15 @@ try {
 
   await request(`${session}/url`, "POST", { url: app + "/albo/" });
   const decisionsFilter = '[aria-label="Tipo di atto"] button:nth-of-type(2)';
+  await until("Albo filter control", () => has(filtersToggle));
+  await tap(filtersToggle);
   await until("Kinds of act are one tap away", () => has(decisionsFilter));
   await checkLayout(decisionsFilter);
   await tap(decisionsFilter);
   await until("Only the decisions stay in the list", () => run(`
     return new URLSearchParams(location.search).get("tipo") === "deliberazioni" &&
-      [...document.querySelectorAll(".acts-row")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
+      document.querySelectorAll(".register-entry").length > 0 &&
+      [...document.querySelectorAll(".register-entry")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
   `));
   await tap(alboRow);
   const decisionLink = '.acts-links a[href^="/delibere/albo-"]';
@@ -985,16 +1006,33 @@ try {
 
   await request(`${session}/url`, "POST", { url: app + "/delibere" });
   const latestDecision = '.acts-latest a[href^="/delibere/"]';
-  await until("Delibere opens on the latest decisions", () => run(`
+  const decisionSearch = '.decisions-bar button[aria-label="Cerca"]';
+  await until("Latest decision and search control in the first screen", () => run(`
     const row = document.querySelector(arguments[0])?.getBoundingClientRect();
-    const search = document.querySelector('main input[type="search"]')?.getBoundingClientRect();
-    return Boolean(row && search) && row.bottom <= innerHeight && search.top > row.bottom;
-  `, [latestDecision]));
+    const search = document.querySelector(arguments[1])?.getBoundingClientRect();
+    return Boolean(row && search) && row.bottom <= innerHeight && search.bottom <= row.top;
+  `, [latestDecision, decisionSearch]));
   await checkLayout(latestDecision);
-  console.log("Mobile Chrome 390px: the latest decision is in the first screen of Delibere, the search comes after.");
+  await checkLayout(decisionSearch);
+  await tap(decisionSearch);
+  await until("Delibere search opens", () => run('return document.querySelector("#decision-search input")?.getBoundingClientRect().height >= 44'));
+  await checkLayout("#decision-search input");
+  await tap(decisionSearch);
+  const councilOnly = '.decisions-bar [aria-label="Organo"] button:nth-child(3)';
+  await checkLayout(councilOnly);
+  await tap(councilOnly);
+  await until("The council filter also applies to the most recent rows", () => run(`
+    const decisions = [...document.querySelectorAll(".decision-entry")];
+    return decisions.length > 0 && decisions.every(row => row.dataset.organ === "consiglio");
+  `));
+  console.log("Mobile Chrome 390px: latest decisions, search and council filter.");
 
   const alboSearch = 'input[aria-label="Cerca atti Albo"]';
   await request(`${session}/url`, "POST", { url: app + "/albo/" });
+  const searchToggle = '.register-tools button[aria-label="Cerca"]';
+  await until("Albo search control", () => has(searchToggle));
+  await checkLayout(searchToggle);
+  await tap(searchToggle);
   await until("Albo search", () => has(alboSearch));
   await checkLayout(alboSearch);
   const query = (await run(`return document.querySelector(arguments[0]).getAttribute("href")`, [alboRow]))
@@ -1003,7 +1041,7 @@ try {
   await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
   await until("One act for one publication number", () => run(`
     return new URLSearchParams(location.search).get("q") === arguments[0] &&
-      document.querySelectorAll(".acts-row").length === 1;
+      document.querySelectorAll(".register-entry").length === 1;
   `, [query]));
   await tap(alboRow);
   await until("The act found opens", () => run(`
@@ -1737,10 +1775,23 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
-  const chronicle = ".cr-entry .cr-sources summary";
+  const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
-  await checkSectionCover("cronaca");
+  await until("Cronache artwork, date and six stories", () => run(`
+    const art = document.querySelector(".cr-edizione img");
+    return art?.naturalWidth > 0 && document.querySelector(".cr-edizione h1")?.textContent.includes("Lamezia") &&
+      document.querySelectorAll(".cr-entry .cr-stamp time").length === 6 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  await tap('.cr-pager [aria-label="Pagina successiva"]');
+  await until("Next six episodes", () => has('.cr-pager [aria-label="Pagina 2"][aria-current="page"]'));
+  await until("Previous page button enabled", () => has('.cr-pager button:first-child:enabled'));
+  await tap('.cr-pager [aria-label="Pagina precedente"]');
+  console.log("Cronache after back", await run(`return [document.querySelector('.cr-pager [aria-current]')?.textContent, document.activeElement?.className, document.querySelector('.cr-pager')?.getBoundingClientRect().top]`));
+  await until("First six episodes", () => has('.cr-pager [aria-label="Pagina 1"][aria-current="page"]'));
+  await tap(".cr-tool:last-child");
+  await until("Chronicle tools visible", () => has('.cr-filters[data-tools="true"]'));
   await checkLayout(".cr-toggle");
   await checkLayout(".cr-query input");
   await tap(".cr-toggle");
@@ -1759,6 +1810,13 @@ try {
     const layer = document.querySelector(".cr-map img.cr-density");
     return layer?.complete && layer.naturalWidth > 0;
   `));
+  async function captureCronaca(view) {
+    if (!process.env.OGGI_PREVIEW) return;
+    await sleep(600);
+    const {data} = await cdp("Page.captureScreenshot", {format:"png"});
+    await writeFile("oggi-cronaca-"+view+".png", Buffer.from(data,"base64"));
+  }
+  await captureCronaca("mappa");
   await checkLayout(".cr-map-expand");
   await tap(".cr-places-mode");
   await until("Street view without density", () => run(`
@@ -1768,6 +1826,7 @@ try {
   await tap(".cr-heat-mode");
   await tap(".cr-map-expand");
   await until("Expanded heatmap", () => has(".cr-map-dialog[open] .cr-density"));
+  await captureCronaca("estesa");
   await checkLayout(".cr-map-close");
   assert.ok(await run(`
     const note = document.querySelector(".cr-map-dialog[open] .cr-map-note");
@@ -1781,8 +1840,43 @@ try {
   console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
   await request(`${session}/url`, "POST", { url: app + "/" });
-  const guide = '.home-registers a[href="/legalita"]';
-  await until("Legalità from the home", () => has(guide));
+  await until("Oggi sections", () => run(`
+    return ['.oggi-week','.oggi-city','.oggi-comune','.oggi-numbers','.oggi-memory']
+      .every(s => document.querySelector(s+' .oggi-page a'));
+  `));
+  await checkLayout('.oggi-city .civic-row');
+  assert.equal(await run('return getComputedStyle(document.getElementById("oggi-data")).color'),
+    "rgb(255, 255, 255)", "The data heading stays white against the navy background");
+  const nextMemory = '.oggi-memory .oggi-pages button:last-child';
+  await checkLayout(nextMemory);
+  async function captureHome(view, width, height) {
+    await cdp("Emulation.setDeviceMetricsOverride", {width, height, deviceScaleFactor:1, mobile:width<600});
+    try {
+      await sleep(220);
+      const full = await run("return document.documentElement.scrollHeight");
+      const {data} = await cdp("Page.captureScreenshot", {format:"png", captureBeyondViewport:true,
+        clip:{x:0,y:0,width,height:full,scale:1}});
+      await writeFile("oggi-"+view+".png", Buffer.from(data,"base64"));
+    } finally {
+      await cdp("Emulation.setDeviceMetricsOverride", {width:390,height:844,deviceScaleFactor:2,mobile:true});
+    }
+  }
+  if (process.env.OGGI_PREVIEW) {
+    await captureHome("mobile",390,844);
+    await captureHome("desktop",1440,900);
+  }
+  await tap(nextMemory);
+  await until("Memorie moves to the second scene", () => has('.oggi-memory .oggi-step:nth-of-type(3)[aria-current="page"]'));
+  const exploreHome = 'nav[aria-label="Navigazione principale"] .civic-explore-trigger';
+  await tap(exploreHome);
+  const groupLegal = '.civic-explore details:has(a[href="/legalita"]) summary';
+  await until("Esplora shows Legalità", () => run(`
+    const link=document.querySelector(arguments[0]);
+    return !!link && !link.closest(".civic-explore").getAnimations().length;
+  `,[groupLegal]));
+  if (!await run("return document.querySelector(arguments[0]).parentElement.open",[groupLegal])) await tap(groupLegal);
+  const guide = '.civic-explore details[open] a[href="/legalita"]';
+  await until("Legalità from Esplora", () => has(guide));
   await checkLayout(guide);
   await tap(guide);
   await checkSectionCover("legalita");

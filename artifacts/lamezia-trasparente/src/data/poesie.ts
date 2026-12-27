@@ -28,14 +28,14 @@ const details: Record<
   string,
   { credit?: string; excerpt?: string; anchor?: string; caution?: string; comparisons?: string[] }
 > = {
-  "tre-paesi": {"comparisons": ["nicastru", "sambiasi", "santafhemia"], "credit": "Intervista di Marco Foti · Corriere di Lamezia, 29 agosto 2025", "anchor": "Cchi rricchìzzi hanù smuntàtu"},
-  "vii-sambiasii": {"comparisons": ["strata", "vinella", "vindigna"], "credit": "Sambiase.com · Antonio Agatone, prima poesia", "anchor": "I vii e lli casi ancora i Sambiasii"},
-  "juachi": {"comparisons": ["strumbulu", "vinella", "ammucciari"], "credit": "Sambiase.com · Antonio Agatone, seconda poesia", "anchor": "I JUACHI \"i\" 'NA VOTA"},
-  "misteru": {"comparisons": ["suli", "cori", "sambiasi"], "credit": "Sambiase.com · Antonio Agatone, sotto il titolo «Misteru»", "anchor": "supra 'sta trempa 'i Sambiasi"},
-  "vita-passata": {"comparisons": ["muartu", "guagliuni", "dinari"], "credit": "‘A vita è ‘na passata · Sambiase.com, poesia di apertura", "anchor": "Madonna quantu fhacci a chilli mura"},
-  "ritrattu": {"comparisons": ["tiampu", "ricuardi", "cori"], "credit": "‘A vita è ‘na passata · Sambiase.com, poesia della foto di classe", "anchor": "U tiampu passa e puru a vanità"},
-  "ligea": {"comparisons": ["praja", "negghji", "stilli"], "credit": "Sambiase.com · Francesco La Scala, dopo i versi natalizi", "anchor": "A NINNA A LIGEA"},
-  "africano": {"comparisons": ["sindicu", "cumuni", "fhesta"], "credit": "’A Sbumba · 13 giugno 1950 · Trascrizione di Gaia Materazzo, pp. 74–76", "caution": "La firma è uno pseudonimo."},
+  "tre-paesi": {"comparisons": ["santafhemia"], "credit": "Intervista di Marco Foti · Corriere di Lamezia, 29 agosto 2025", "anchor": "Cchi rricchìzzi hanù smuntàtu"},
+  "vii-sambiasii": {"credit": "Sambiase.com · Antonio Agatone, prima poesia", "anchor": "I vii e lli casi ancora i Sambiasii"},
+  "juachi": {"comparisons": ["ammucciari"], "credit": "Sambiase.com · Antonio Agatone, seconda poesia", "anchor": "I JUACHI \"i\" 'NA VOTA"},
+  "misteru": {"credit": "Sambiase.com · Antonio Agatone, sotto il titolo «Misteru»", "anchor": "supra 'sta trempa 'i Sambiasi"},
+  "vita-passata": {"credit": "‘A vita è ‘na passata · Sambiase.com, poesia di apertura", "anchor": "Madonna quantu fhacci a chilli mura"},
+  "ritrattu": {"credit": "‘A vita è ‘na passata · Sambiase.com, poesia della foto di classe", "anchor": "U tiampu passa e puru a vanità"},
+  "ligea": {"credit": "Sambiase.com · Francesco La Scala, dopo i versi natalizi", "anchor": "A NINNA A LIGEA"},
+  "africano": {"comparisons": ["sindicu"], "credit": "’A Sbumba · 13 giugno 1950 · Trascrizione di Gaia Materazzo, pp. 74–76", "caution": "La firma è uno pseudonimo."},
   "sposo-nicastro": {
     excerpt: "dammi tu ‘nu maritìallu",
     caution: "Titolo redazionale. Il giornale non è una firma d’autore.",
@@ -47,7 +47,6 @@ const details: Record<
   "ninna-bambiniallu": {
     excerpt: "U cialu cerni stilli\nParu paru.\nCadinu d'intra i vagghji\nCumu a nivi!",
     anchor: "Ninna allu Bambiniallu",
-    comparisons: ["vinella", "fhurnesta", "mbambiniallu"],
   },
   "mamma-muraca": {
     excerpt:

@@ -70,7 +70,7 @@
 }
 .civic-nav-tools button:hover { background: hsl(var(--muted)); }
 .civic-nav-tools .civic-participate {
-  display: inline-flex;
+  display: none;
   border-radius: 1.375rem;
   color: hsl(var(--brand-foreground));
   background: hsl(var(--brand));
@@ -80,7 +80,7 @@
   box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--brand));
 }
 @media (min-width: 64rem) {
-  .civic-nav-tools .civic-participate { padding-inline: .75rem; }
+  .civic-nav-tools .civic-participate { display: inline-flex; padding-inline: .75rem; }
 }
 @media (min-width: 22.5rem) and (max-width: 26.49rem) {
   .civic-topbar .civic-identity > svg { display: none; }
@@ -100,7 +100,6 @@
   .civic-nav-tools { gap: 0; }
   .civic-nav-tools button:first-child { font-size: .875rem; gap: .28rem; border: none; margin: 0; padding: 0; }
   .civic-nav-tools button:last-child { display: inline-flex; }
-  .civic-nav-tools .civic-participate { margin-left: .4rem; }
 }
 @media (max-width: 22.49rem) {
   .civic-topbar { width: calc(100% - 1rem); }

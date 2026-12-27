@@ -622,7 +622,7 @@ const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
 const DECEMBER_26_SESSION_CHECKED_AT = "2026-12-26T05:34:00+01:00";
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-26T05:34:00+01:00",
+  checkedAt: "2026-12-27T11:34:00+01:00",
   searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti.",
   articles: [
     {
@@ -660,13 +660,31 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
       relationship: "same_session",
       relevanceNote: "Il testo identifica il Consiglio del 28 dicembre tramite data, seconda convocazione eventuale e variazioni di bilancio. Non documenta lo svolgimento.",
       reviewedAt: "2026-12-26T05:34:00+01:00"
+    },
+    {
+      title: "Lamezia, ultima chiamata per il Consiglio: sullo sfondo il nodo delle nomine",
+      url: "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/27/lamezia-ultima-chiamata-per-il-consiglio-sullo-sfondo-il-nodo-delle-nomine-6648f60e-f620-4e4e-b4ed-186ae56eebe1/",
+      publisher: "Gazzetta del Sud",
+      publishedAt: "2026-12-27T03:30:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "L’anteprima, datata 27 dicembre, anticipa il Consiglio dell’indomani e richiama tributi, bilancio e debiti fuori bilancio. È stata verificata solo la parte pubblica; non attesta svolgimento o esiti.",
+      reviewedAt: "2026-12-27T05:34:00+01:00"
+    },
+    {
+      title: "Prima di capodanno torna a riunirsi il consiglio comunale lametino",
+      url: "https://www.lameziainforma.it/istituzione/2026/12/22/prima-di-capodanno-torna-a-riunirsi-il-consiglio-comunale-lametino/71041/",
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-22T18:33:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "Sala Luisi, orari e 28 punti coincidono con l’avviso del 28 dicembre. Non documenta lo svolgimento o gli esiti.",
+      reviewedAt: "2026-12-27T11:34:00+01:00"
     }
   ],
   media: []
 };
 const december30CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-26T11:36:00+01:00",
+  checkedAt: "2026-12-27T05:34:00+01:00",
   searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti. L’articolo di LameziaInforma del 25 dicembre riguarda il campetto di via delle Nazioni, non la seduta.",
   articles: [
     {
@@ -695,6 +713,15 @@ const december30CouncilContext: CouncilSessionV0ContextResearch = {
       relationship: "agenda_item",
       relevanceNote: "L’articolo riguarda una proposta parlamentare di finanziamento che include il campo polivalente di via delle Nazioni, oggetto dell’interrogazione prot. n. 81741. Non riguarda la seduta e non conferma l’assegnazione o l’erogazione di fondi.",
       reviewedAt: "2026-12-26T11:36:00+01:00"
+    },
+    {
+      title: "Lamezia, ultima chiamata per il Consiglio: sullo sfondo il nodo delle nomine",
+      url: "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/27/lamezia-ultima-chiamata-per-il-consiglio-sullo-sfondo-il-nodo-delle-nomine-6648f60e-f620-4e4e-b4ed-186ae56eebe1/",
+      publisher: "Gazzetta del Sud",
+      publishedAt: "2026-12-27T03:30:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "L’anteprima identifica il Consiglio del 30 dicembre e richiama mozioni e interrogazioni. È stata verificata solo la parte pubblica; non attesta svolgimento o esiti.",
+      reviewedAt: "2026-12-27T05:34:00+01:00"
     }
   ],
   media: []

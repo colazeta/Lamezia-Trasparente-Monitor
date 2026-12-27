@@ -31,6 +31,23 @@ afterEach(() => {
 });
 
 describe("Cronaca di Lamezia", () => {
+  it("separa gli altri fatti da schede, filtri e conteggi", () => {
+    render(<Cronaca />);
+    const extra = screen.getByLabelText("Altri fatti di cronaca");
+    fireEvent.click(extra.querySelector("summary")!);
+    expect(extra.querySelector("article")).toBeNull();
+    const dates = [...extra.querySelectorAll("time")].map(t => t.dateTime);
+    expect(dates).toContain("2026-12-23");
+    expect(dates).toEqual([...dates].sort().reverse());
+    for (const row of extra.querySelectorAll("details > div")) {
+      const links = [...row.querySelectorAll("a")];
+      expect(new Set(links.map(a => a.hostname)).size).toBeGreaterThan(1);
+      expect(links.every(a => a.protocol === "https:")).toBe(true);
+    }
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "rapina" } });
+    expect(screen.queryByLabelText("Altri fatti di cronaca")).toBeNull();
+  });
+
   it("espone solo proiezioni pubbliche valide e il catalogo completo", () => {
     expect(voci).toHaveLength(69);
     expect(new Set(voci.map((t) => t.codice)).size).toBe(69);
@@ -173,11 +190,11 @@ describe("Cronaca di Lamezia", () => {
     expect(pannello.hasAttribute("open")).toBe(false);
     expect(document.activeElement).toBe(container.querySelector(".cr-filters"));
     expect(screen.getAllByRole("article").length).toBe(
-      filtra(archivio!, { ...vuoti, mese: "2026", tipo: "T05" }).slice(0, 15).length,
+      filtra(archivio!, { ...vuoti, mese: "2026", tipo: "T05" }).slice(0, 6).length,
     );
     fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
     expect(screen.getAllByRole("article").length).toBe(
-      Math.min(archivio!.length, 15),
+      Math.min(archivio!.length, 6),
     );
     const filtri = screen.getByRole("button", { name: "Filtri" });
     fireEvent.click(filtri);
@@ -219,16 +236,17 @@ describe("Cronaca di Lamezia", () => {
 
   it("mantiene data e famiglia passando dalle notizie alle statistiche", () => {
     const { container } = render(<Cronaca />);
+    fireEvent.click(screen.getByRole("button", { name: "Informazioni sulla rassegna" }));
     const nota = container.querySelector(".cr-note")!;
     expect(nota.textContent).toContain("non misurano la criminalità");
     expect(nota.compareDocumentPosition(container.querySelector(".cr-views")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const episodio = archivio!.find(e => !e.temporal.end)!;
     const riga = container.querySelector("#fatto-" + episodio.event_id)!;
     expect(riga.textContent).not.toContain("Ultimo articolo");
-    fireEvent.click(riga.querySelector(".cr-date button")!);
+    fireEvent.click(riga.querySelector(".cr-stamp button")!);
     const giorno = episodio.temporal.start;
     const famiglia = episodio.tipi[0].famiglia;
-    fireEvent.click(riga.querySelector(".cr-topics button")!);
+    fireEvent.click(riga.querySelector(".cr-stamp button:last-child")!);
     const filtro = { ...vuoti, giorno, famiglia };
     expect(leggiFiltri(scriviFiltri(filtro))).toEqual(filtro);
     expect(leggiFiltri("?giorno=2026-02-31")).toEqual(vuoti);
@@ -248,11 +266,11 @@ describe("Cronaca di Lamezia", () => {
     const luglio = screen.getByRole("button", { name: /Filtra 2026-07/ });
     fireEvent.click(luglio);
     expect(luglio.getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, filtra(archivio!, { ...vuoti, mese: "2026-07" }).length));
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, filtra(archivio!, { ...vuoti, mese: "2026-07" }).length));
     fireEvent.click(luglio);
     expect(luglio.getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(container.querySelector(".cr-caption button")!);
-    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, filtra(archivio!, { ...vuoti, mese: "intervallo" }).length));
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, filtra(archivio!, { ...vuoti, mese: "intervallo" }).length));
   });
 
   it("apre il mese scelto dalla copertura e azzera la ricerca", () => {
@@ -278,7 +296,7 @@ describe("Cronaca di Lamezia", () => {
     const luogo = archivio!.find((item) => item.luogo.livello === "Comune")!.luogo;
     fireEvent.change(screen.getByLabelText("Luogo indicato"), { target: { value: luogo.id } });
     expect(screen.getAllByRole("article")).toHaveLength(
-      Math.min(15, filtra(archivio!, { ...vuoti, luogo: luogo.id }).length),
+      Math.min(6, filtra(archivio!, { ...vuoti, luogo: luogo.id }).length),
     );
     expect(container.querySelector(".cr-show-place")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Vai agli episodi" }));
@@ -334,7 +352,7 @@ describe("Territorio e statistiche", () => {
     const risultati = filtra(archivio!, { ...vuoti, mese: "2025" });
     expect(pannello.querySelector("dd")?.textContent).toBe(String(risultati.length));
     expect(pannello.querySelectorAll("dd")[1].textContent).toBe(String(numeroArticoli(risultati)));
-    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, risultati.length));
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, risultati.length));
   });
 });
 
@@ -429,6 +447,12 @@ describe("Sviluppi, collegamenti e riuso", () => {
     expect(archivio!.indexOf(prosciolto)).toBeGreaterThan(15);
     expect(scheda.querySelector("details")!.open).toBe(true);
     expect(document.activeElement).toBe(scheda);
+    expect(scheda.querySelector(".cr-dossier aside")?.textContent).toContain(prosciolto.procedural_summary!);
+    expect(scheda.querySelectorAll(".cr-papers a")).toHaveLength(prosciolto.sources.length);
+    const dateFonti = [...new Set(prosciolto.sources.map(s => s.published_at))].sort();
+    if (dateFonti.length > 1) {
+      expect([...scheda.querySelectorAll(".cr-dossier ol time")].map(t => t.getAttribute("datetime"))).toEqual(dateFonti);
+    }
     expect(episodioDa("#fatto-inesistente")).toBeUndefined();
     expect(episodioDa("#statistiche")).toBeUndefined();
   });

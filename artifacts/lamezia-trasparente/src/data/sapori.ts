@@ -44,6 +44,7 @@ export const feasts: { title: string; dishes: Dish[] }[] = [
     title: "Vigilia di Natale",
     dishes: [
       { voce: "grispelli", name: "grispèlli", text: "Frittelle" },
+      { voce: "pastilli", name: "pastìlli", text: "Castagne secche e sbucciate" },
       { voce: "crucetti", name: "crucètti", text: "Fichi secchi al forno" },
       { voce: "pignulata", name: "pignulata", text: "Dolce di fine cena" },
     ],

@@ -402,7 +402,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: TreePine,
         state: "available",
         visibility: "primary",
-        keywords: "natale tradizioni vigilia immacolata santa lucia epifania capodanno grispelle grispelli crocette pignolata turdilli strina zampogna focara presepe pacchiana ricette dolci novena",
+        keywords: "natale tradizioni vigilia immacolata santa lucia epifania capodanno grispelle grispelli crocette pignolata turdilli pastilli castagne strina zampogna focara presepe pacchiana ricette dolci novena",
       },
       {
         href: "/stagioni",
@@ -438,7 +438,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: Utensils,
         state: "available",
         visibility: "primary",
-        keywords: "cibo cucina olio vino clementine crocette grispelle cuzzupa fragune ricette",
+        keywords: "cibo cucina olio vino clementine crocette pastilli castagne grispelle cuzzupa fragune ricette",
       },
       {
         href: "/grammatica",

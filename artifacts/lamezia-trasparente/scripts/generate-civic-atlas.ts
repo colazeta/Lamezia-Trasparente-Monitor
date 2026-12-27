@@ -1,3 +1,6 @@
+import { projectHistory } from "../../../lib/civic-atlas/src/historical";
+import { periods } from "../src/data/tracce";
+import { places } from "../src/data/tracceLuoghi";
 import { bodyReviews } from "./civic-body-reviews";
 import { events } from "../src/lib/vivere";
 import { civicArchives } from "./civic-archives";
@@ -233,6 +236,21 @@ const knowledge = federateKnowledge(
     readFileSync(new URL("../src/Router.tsx", import.meta.url), "utf8"),
   ),
 );
+const { unlocated, ...historical } = projectHistory(
+  knowledge.graph,
+  periods,
+  places,
+);
+const traces = knowledge.coverage.sections.find(
+  (section: { section: string }) => section.section === "/tracce",
+);
+assert(traces, "Tracce missing from the conceptual catalogue");
+traces.projection = "partial_graph";
+traces.projectedKinds = Object.entries(historical).map(([kind, nodes]) => ({
+  kind,
+  nodes,
+}));
+console.log("Tracce del Lametino", historical, { unlocated });
 const register = registerEdition(true);
 const { graph, audit } = connectAtlas(knowledge.graph, index, {
   register: register.graph,

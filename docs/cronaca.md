@@ -57,7 +57,7 @@ La griglia locale di 100 m usa Mercatore con scala calibrata a 38,93° N. Il fil
 
 Usare pagine pubbliche nel rispetto delle condizioni di accesso. Non si presume licenza aperta per testi, foto, video o banche dati. Conservare solo riferimenti bibliografici e formulazioni proprie limitate ai fatti essenziali. Le pagine esterne possono contenere particolari personali assenti dalla rassegna. Scartare URL con nomi di privati o informazioni identificative sensibili. Non riprodurre dettagli che rendano riconoscibili vittime, persone indagate o minori. Sospendere i casi ad alto rischio per revisione umana.
 
-[GitHub Actions](../.github/workflows/cronaca-lamezia.yml) controlla i quattro feed ogni sei ore, al minuto 37 UTC, e a ogni nuova edizione integrata. L’esito in `cronaca-indice` resta disponibile per 14 giorni. Conserva testata, data di pubblicazione, impronta del collegamento e presenza in archivio. Omette titoli, URL e classificazioni proposte. La chiave stabile consente il confronto con altri spogli. Il processo ha permessi di sola lettura sul repository. Un risultato positivo richiede di consultare il feed o l’archivio della testata per quella data.
+[GitHub Actions](../.github/workflows/cronaca-lamezia.yml) controlla i quattro feed ogni tre ore, al minuto 37 UTC, e a ogni nuova edizione integrata. L’esito in `cronaca-indice` resta disponibile per 14 giorni. Conserva testata, data di pubblicazione, impronta del collegamento e presenza in archivio. Omette titoli, URL e classificazioni proposte. La chiave stabile consente il confronto con altri spogli. Il processo ha permessi di sola lettura sul repository. Un risultato positivo richiede di consultare il feed o l’archivio della testata per quella data.
 
 Lo spoglio redazionale completa i feed con le novità e il recupero dei mesi meno coperti. Il sito distribuisce l’ultima edizione integrata dopo il passaggio in pull request e la distribuzione. La revisione esposta in pagina è quella delle schede, mai l’ora di un tentativo di connessione.
 
@@ -121,7 +121,7 @@ pnpm run build
 
 Lo script `scripts/cronaca/archivi.py` consulta gli indici pubblici WordPress di Corriere di Lamezia, City One, LameziaTerme.it e Corriere della Calabria. Per la testata regionale limita la ricerca a «Lamezia». Nella prima edizione sono state interrogate 96 finestre mensili su quattro testate e riconciliate le 443 pagine di risultati, incluse le pagine di LameziaTerme.it recuperate dopo errori temporanei. Al 20 dicembre 2026 risultano 39.401 pubblicazioni distinte e 1.645 riscontri lessicali, di cui 765 per il 2025 e 880 per il 2026. Per City One i primi due mesi del 2025 restituiscono zero documenti. LameziaInforma non è inclusa nello spoglio retrospettivo per indisponibilità dell’accesso automatico. Calabria7 (calabria7.news) è una fonte supplementare letta manualmente, come il Lametino e le altre testate citate nelle schede. Non tutte le pubblicazioni citate figurano negli indici consultati.
 
-Si interrogano solo metadati accessibili pubblicamente per selezionare rinvii da leggere, rispettando le direttive robots e i limiti d’accesso. Nessuna licenza di ripubblicazione è presunta. Non distribuire testi, titoli originali o l’elenco delle ipotesi. Riesaminare condizioni e accessibilità prima di estendere l’acquisizione. L’azione giornaliera delle 03:17 UTC e i push pertinenti esaminano il mese aperto e uno storico a rotazione. L’avvio manuale riesamina l’intera serie dal gennaio 2025. I feed restano su ciclo di sei ore. I risultati minimizzati restano artefatti per 14 giorni senza scritture automatiche sul sito.
+Si interrogano solo metadati accessibili pubblicamente per selezionare rinvii da leggere, rispettando le direttive robots e i limiti d’accesso. Nessuna licenza di ripubblicazione è presunta. Non distribuire testi, titoli originali o l’elenco delle ipotesi. Riesaminare condizioni e accessibilità prima di estendere l’acquisizione. L’azione giornaliera delle 03:17 UTC e i push pertinenti esaminano il mese aperto e uno storico a rotazione. L’avvio manuale riesamina l’intera serie dal gennaio 2025. I feed restano su ciclo di tre ore. I risultati minimizzati restano artefatti per 14 giorni senza scritture automatiche sul sito.
 
 ```sh
 python3 scripts/cronaca/archivi.py --out /tmp/cronaca-indici
@@ -174,3 +174,130 @@ python3 "$OLDPWD/scripts/cronaca/indicatori.py" campione.csv lettura_A.csv --sec
 ```
 
 Omettere `--seconda` finché B non è completa. Il rapporto distingue conteggi grezzi, quota ponderata Y, quota U e sensibilità all’inclusione di tutti gli U. Per ciascuno dei due gruppi P ed E, l’intervallo al 95% combina i limiti ipergeometrici esatti degli strati con correzione di Bonferroni, assumendo equiprobabilità del sorteggio. Misura l’incertezza del campionamento delle etichette Y. Non copre errori di lettura, variazioni degli indici o notizie mancanti. Su B si calcolano accordo osservato, matrice A × B e kappa di Cohen non ponderato, lasciato nullo se indefinito. Risolvere a parte i disaccordi. Per confronti con Caivano usare la stessa unità documentale e distinguere sempre testate, periodo e protocollo. Le quote non stimano l’incidenza dei reati o la quota di tutti i fatti intercettati.
+
+### Verifica mobile dei 60 giorni
+
+Il controllo giornaliero delle 03:17 UTC e gli avvii manuali producono anche
+`audit60` per sette giorni. Il file include le impronte delle pubblicazioni
+escluse. Le verifiche di completezza riguardano mesi interi fino al giorno
+di esecuzione, le righe soltanto 60 date di pubblicazione, estremi inclusi
+in ora italiana. Confrontare per chiave con la coda privata. Riesaminare
+anche le esclusioni prive di indicatori e leggere i testi prima di decidere.
+Un errore di copertura lascia consultabile l'esito parziale.
+Il Quotidiano del Sud entra fra i riscontri supplementari su singoli articoli
+pubblici, da verificare a ogni sviluppo. Solo collegamenti e sintesi originali.
+Non si aggiunge agli archivi del confronto. Due testate possono riprendere
+lo stesso comunicato. Verificare separatamente data, luogo e rettifiche.
+
+Prima verifica, dal 29 ottobre al 27 dicembre 2026. Su 3.765 chiavi distinte,
+193 superano il filtro ordinario. La seconda ricerca trova una variante
+geografica relativa a una rotatoria, insufficiente a documentare un episodio.
+Il controllo successivo riguarda le segnalazioni senza luogo esplicito (442) e con
+termini procedurali senza tema (38). Non è una misura del richiamo.
+Due recuperi redazionali dalla coda di verifica, già intercettati dallo spoglio,
+riguardano il municipio il 13 novembre e il furto del 18 dicembre.
+Ricontrollare le date dei controlli su pneumatici, A2 e arma modificata,
+i disordini nel locale e il secondo riscontro per Savutano. Per la SP 113
+verificare eventuali sviluppi senza dedurre reati dalla gravità del sinistro.
+
+### Esito della verifica qualitativa del 27 dicembre 2026
+
+Le 480 impronte di audit60 sono state riconciliate con gli articoli pubblici
+dei quattro archivi, verificando indirizzo e giorno. Per questo controllo
+straordinario si è usato il testo pubblico in ambiente di lavoro, con ricerca
+di toponimi, confronto dei contesti e lettura mirata. Nessun testo integrale,
+titolo originale o elenco di candidati viene distribuito. Una nuova versione
+di un articolo può richiedere di riaprire la verifica.
+
+| Esito per pubblicazione | Senza luogo | Senza tema |
+| --- | ---: | ---: |
+| Localizzazione insufficiente o altro comune | 392 | 2 |
+| Fuori catalogo o contesto senza fatto autonomo | 27 | 34 |
+| Già censito | 16 | 0 |
+| Pista storica ripresa in due bilanci | 2 | 0 |
+| Sospeso | 5 | 2 |
+| Totale | 442 | 38 |
+
+Le 16 riprese riguardano la rapina in farmacia (3), l’allarme nelle scuole
+(2) e il municipio (11). Non si assume che ogni evacuazione implichi una
+minaccia separata. Il luogo in apertura di un articolo, la sede di un
+reparto, il comune servito da una condotta o la direzione di marcia
+non provano il luogo del fatto.
+
+Dal bilancio dei carabinieri del 17 dicembre si risale al sequestro alimentare
+descritto il 25 marzo. La lettura incrociata di marzo distingue anche
+un altro esercizio e una segnalazione alla Prefettura. Si conserva il fine
+settimana precedente come intervallo prudenziale dal venerdì alla domenica,
+senza assegnare un giorno esatto. I tre riscontri restano nella vista generale,
+senza inferire reati dalle sole sanzioni o dalla segnalazione. Alcuni articoli
+riprendono la stessa comunicazione. La pubblicazione di dicembre non sposta
+il fatto nel periodo dell’audit.
+
+Da riaprire con nuove fonti il danneggiamento della panchina (2 pubblicazioni,
+data del ripristino soltanto), il controllo sull’arma modificata (2, luogo e
+periodo), il sequestro sulla A2 (1, periodo) e il deposito GPL (2, comune).
+Non estendere questi risultati alle altre esclusioni o alle notizie non indicizzate.
+
+### Controllo dei testi residui dal 29 ottobre al 27 dicembre 2026
+
+Nell’indice audit60 del 27 dicembre ci sono 3.765 chiavi distinte. Tolte le
+193 selezionate dal catalogo, una variante geografica e le 480 già esaminate,
+restano 3.091 pubblicazioni. Confronto sui testi pubblici delle quattro
+testate, in ambiente di lavoro, senza pubblicare i corpi né la coda privata.
+
+Per replicare il controllo su testi legittimamente accessibili, passare a
+`corpo.confronta(riga, url, data, titolo, estratto, corpo)` la riga audit60,
+l’URL originale, il giorno locale ISO e i testi ripuliti dai tag. Verificare
+chiave e data e tenere separati i mancati accessi. Usare l’output solo per
+scegliere i passaggi da leggere. Controllare anche titoli e varianti fuori
+catalogo, resoconti cumulativi, omonimie, competenza dell’autorità e cronache
+precedenti. Una chiave identica non garantisce che il testo sia rimasto invariato.
+
+| Primo segnale nel corpo | Con riferimento geografico nel corpo o nell’indice | Senza riferimento | Totale |
+| --- | ---: | ---: | ---: |
+| Termine del catalogo | 257 | 254 | 511 |
+| Solo indizio supplementare | 66 | 70 | 136 |
+| Nessuno dei due | 1.463 | 981 | 2.444 |
+
+I 511 testi hanno almeno un codice assente da titolo ed estratto.
+Un indizio supplementare può invece comparire già nell’indice. Lo screening
+automatico è seguito da lettura mirata, senza stima del richiamo.
+
+Tre riprese della stessa proposta politica descrivono una presunta occupazione
+in corso presso l’ex opificio. La data riguarda la segnalazione. Separatamente,
+la verifica sulle notizie di edilizia pubblica ha portato a riesaminare le due
+cronache del 14 novembre già collegate al primo incendio. Distinguono un secondo
+rogo nello stesso alloggio. Il limite inferiore è il giorno del primo intervento,
+quello superiore la pubblicazione. Non assegnare il secondo incendio a un mese
+specifico. La diversa evacuazione di settembre riguarda un alloggio abitato.
+Entrambe le nuove schede rimangono nella vista generale, senza ipotesi penale.
+Le minacce riferite in municipio integrano la stessa aggressione. LameziaInforma
+è usata anche per il riscontro puntuale di dichiarazioni pubbliche, con verifica
+manuale della data e delle rettifiche. Non cambia la serie dei quattro archivi.
+
+Le contestazioni amministrative sui trasferimenti di denaro sono cumulative
+e riguardano operazioni su scala nazionale. Non identificano singoli episodi
+di riciclaggio in città. Il riferimento a rifiuti sui marciapiedi di Capizzaglie
+non permette di isolare singoli abbandoni. Un allarme tecnico in aeroporto
+non documenta un incendio.
+
+### Altri fatti di cronaca · verifica del 27 dicembre 2026
+
+Nella prima pagina senza filtri, cronacaAltriFatti.json documenta incidenti
+e interventi pubblici databili nel comune. Ordinare per giorno decrescente,
+con almeno due testate, verificando rettifiche, minimizzazione e duplicati.
+I comunicati ripresi da più testate possono avere un’unica origine.
+La sezione rimane separata dai 69 codici, dai conteggi, dalle esportazioni
+e dalle mappe. Se emerge una condotta pertinente, verificare e trasferire
+la notizia nella scheda ordinaria senza duplicarla.
+
+Il confronto con ANSA, Soverato Web, Calabria News, Calabria Reportage,
+StrettoWeb e CatanzaroInforma integra lo spoglio senza alterare la serie dei
+quattro archivi. La SP 113 ha un sinistro documentato il 23 dicembre. Per
+Scordovillo contano i giorni degli interventi, non quelli della costruzione.
+Le tre notizie sulla minipala riguardano un incidente solo. La natura
+professionale del lavoro non è stabilita. Per tre riprese di un controllo
+e due di un sequestro la provincia o la sede giudiziaria non provano il comune.
+Una notizia giudiziaria richiama fatti precedenti senza localizzarli e datarli
+a sufficienza. La decima pubblicazione descrive un intervento fuori regione.
+Eventuali riferimenti sensibili restano riservati.

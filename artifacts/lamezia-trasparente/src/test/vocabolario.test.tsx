@@ -39,6 +39,59 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("distingue la veste dalla coda dell’animale e le due fogge del costume", () => {
+    expect(view("area=nicastro&q=maccaturu").selected?.id).toBe("maccaturu");
+    expect(view("area=sambiase&q=spalliari").selected?.id).toBe("spalliari");
+    expect(view("area=nicastro&q=spalliari").results).toHaveLength(0);
+    expect(textsFor("cuda-abito").map(t => t.id)).toContain("annus-abito");
+    expect(textsFor("cuda").map(t => t.id)).not.toContain("annus-abito");
+    const poem = readings.find(t => t.id === "davoli-vestizione")!;
+    expect(formsIn(poem, wordById.get("bustinu")!).map(f => f.spelling)).toEqual(["mbustìnu"]);
+    expect(formsIn(poem, wordById.get("niuru")!).map(f => f.spelling)).toEqual(["nìuru", "nìura"]);
+  });
+
+  it("rinvia alla colonna di Pardi senza confondere le lamine con l’utensile", () => {
+    expect(view("area=nicastro&q=cocchiare").selected?.id).toBe("cucchjara");
+    const word = wordById.get("cucchjara")!;
+    expect(word.compare).not.toBe("cucchiarelle");
+    expect(word.origins?.[0].status).toBe("Ipotesi");
+    expect(sourceUrl(word.forms.find(f => f.source === "pardi98")!)).toMatch(/#page=124$/);
+  });
+
+  it("privilegia la grafia del proverbio rispetto alle altre pagine della raccolta", () => {
+    const proverb = readings.find(t => t.id === "buoi-parola")!;
+    const men = wordById.get("uamini")!;
+    expect(men.forms.some(f => f.spelling === "Uamini" && f.page === 1)).toBe(true);
+    expect(formsIn(proverb, men).map(f => f.spelling)).toEqual(["ùamini"]);
+    expect(formsIn(proverb, wordById.get("voi")!)[0].detail).toBe("Plurale");
+    expect(view("vista=proverbi&area=sambiase&tema=Lavoro&q=gile").selected?.id).toBe("manto-gile");
+  });
+
+  it("separa la grafia del ferro nei due proverbi della stessa raccolta", () => {
+    const iron = wordById.get("fhiarru")!;
+    const spelling = (id: string) =>
+      formsIn(readings.find(t => t.id === id)!, iron).map(f => f.spelling);
+    expect(spelling("ferro-caldo")).toEqual(["fhiarru"]);
+    expect(spelling("limite-ferro")).toEqual(["fhìarru"]);
+  });
+  it("distingue i canti di Lumini e il proverbio lametino dalla raccolta sambiasina", () => {
+    expect(view("area=nicastro&q=ataru").selected?.id).toBe("ataru");
+    expect(view("area=sambiase&q=assettanu").selected?.id).toBe("assetta");
+    expect(view("vista=testi&area=nicastro&q=lumini").selected?.id).toBe("lumini-x");
+    expect(view("vista=proverbi&area=sambiase&q=maturu").selected?.id).toBe("pera-matura");
+    expect(view("vista=proverbi&area=lametino&q=ammazzanu").selected?.id).toBe("amici-maiale");
+    expect(wordById.get("ataru")?.forms[0].page).toBe(125);
+    expect(textsFor("ancilicchj").map(t => t.id)).toEqual(["lumini-ix"]);
+  });
+  it("collega le due grafie di pastìlli al verso della Vigilia", () => {
+    for (const q of ["pastilli", "pastìlli", "castagne secche"]) {
+      expect(view("q=" + q).selected?.id).toBe("pastilli");
+    }
+    const entry = wordById.get("pastilli")!;
+    const poem = textsFor(entry.id).find((t) => t.id === "vigilia")!;
+    expect(formsIn(poem, entry).map((f) => f.spelling)).toEqual(["pastilli"]);
+  });
+
   it("riconduce le due grafie dei lavoratori alla memoria di Borrello", () => {
     for (const q of ["palmentari", "palmintari"]) {
       expect(view("area=sambiase&q=" + q).selected?.id).toBe("palmintari");
@@ -100,7 +153,7 @@ describe("Vocabolario lametino", () => {
   });
 
   it("distingue le due soste di Saveru e la forma del detto su Pasquale", () => {
-    expect(wordById.get("fhirmava")?.forms.map((f) => f.locator)).toEqual([
+    expect(wordById.get("fhirmava")?.forms.filter((f) => f.readingId === "saveru-borelli").map((f) => f.locator)).toEqual([
       "v. 11",
       "v. 32",
     ]);
@@ -122,14 +175,14 @@ describe("Vocabolario lametino", () => {
       expect(sub.trim()).not.toBe("");
       expect(sub).toBe(item.saying?.translation);
     }
-    expect(subset.length).toBeGreaterThanOrEqual(202);
+    expect(subset.length).toBeGreaterThanOrEqual(225);
     // Two fixed expressions are documented as whole dictionary entries.
     expect(subset.filter((t) => readingKeys(t).length < 2)
       .map((t) => readingKeys(t)[0]).sort())
       .toEqual(["papanella-coppia", "sarvu-piconi"]);
     expect(view("vista=proverbi&area=nicastro&genere=Proverbio").results.length).toBeGreaterThanOrEqual(18);
     expect(view("vista=proverbi&area=nicastro&q=abballanu").selected?.id).toBe("gatto-topi");
-    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(150);
+    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(198);
     expect(view("vista=proverbi&area=lametino&q=finistrelli").selected?.id).toBe("sole-finestrelle");
     expect(view("vista=proverbi&area=eufemia&q=finistrelli").results).toHaveLength(0);
     expect(view("vista=proverbi&genere=Proverbio&q=quintali").selected?.id).toBe("quintale-sale");
@@ -397,9 +450,12 @@ describe("Vocabolario lametino", () => {
     expect(view("area=nicastro&q=autu").results).toHaveLength(0);
     expect(view("area=sambiase&q=alto").results[0].label).toBe("autu");
     expect(view("area=sambiase&q=ninnu").results).toHaveLength(0);
-    expect(
-      view("area=sambiase").results.some((r) => r.item.id === "sambiasi"),
-    ).toBe(false);
+    const place = wordById.get("sambiasi")!;
+    expect(view("area=sambiase&voce=sambiasi").selected).toBe(place);
+    expect(place.forms.filter((f) => f.area === "sambiase").map((f) => f.readingId).sort())
+      .toEqual(["misteru", "tre-paesi"]);
+    expect(place.forms.find((f) => f.readingId === "patrono-davoli")?.area)
+      .toBe("lametino");
     expect(
       view("area=eufemia").results.some((r) => r.item.id === "santafhemia"),
     ).toBe(false);
@@ -469,7 +525,9 @@ describe("Vocabolario lametino", () => {
   });
   it("indexes the new authored texts without widening their geographical scope", () => {
     const mamma = readings.find((text) => text.id === "mamma-muraca")!;
-    expect(view("vista=testi&q=mamma&area=lametino").selected).toBe(mamma);
+    const matches = view("vista=testi&q=mamma&area=lametino");
+    expect(matches.selected).toBe(mamma);
+    expect(matches.results.map((r) => r.item.id)).toContain("ligea");
     expect(
       formsIn(mamma, wordById.get("mamma")!).map((form) => form.spelling),
     ).toEqual(["Mammà"]);

@@ -1,7 +1,7 @@
 // Editorial selection, not a complete census. See docs/tracce-del-lametino.md.
 import type { PlaceId } from "./tracceLuoghi";
 
-export type Source = { label: string; url: string };
+export type Source = { label: string; url: string; locator?: string };
 
 /** A page of this site that tells more about the same subject. */
 export type Related = {
@@ -10,8 +10,29 @@ export type Related = {
   href: string;
 };
 
+export const plainThemes = [
+  "Città",
+  "Sepolture e scambi",
+  "Vie e approdi",
+  "Campagne",
+] as const;
+export type PlainTheme = (typeof plainThemes)[number];
+
 /** A place or an object to look at, or a name to listen to when `heard`. */
 export type Sight = {
+  /** Pairs for comparison, declared once. No inference of identity or succession. */
+  compare?: string[];
+  /** Editorial grouping across overlapping periods, not a geographical boundary. */
+  plain?: PlainTheme;
+  /** Classification of this evidence only. A site may be known without coordinates. */
+  site?: {
+    id: string;
+    name: string;
+    kind: string;
+    dating: string;
+    confidence: "attestato" | "ipotizzato" | "discusso" | "memoria locale";
+    settlement: boolean;
+  };
   /** Permanent anchor. Do not rename: other sections link here. */
   id: string;
   title: string;
@@ -38,6 +59,63 @@ export type Period = {
   words: Word[];
 };
 
+const repertorio = (number: number): Source => ({
+  label: "Mancuso e Taliano Grasso · scheda " + number,
+  locator: "scheda-" + number,
+  url: "https://www.sambiase.com/index.php?Itemid=11&catid=70&id=139%3Asiti-archeologici-nellaria-del-lametino&option=com_content&view=article",
+});
+const mastroianni: Source = {
+  label: "D. Mastroianni · Layers 4, pp. 39–57",
+  url: "https://www.academia.edu/41009625/Indagini_preliminari_di_aerofotointepretazione_archeologica_nella_piana_settentrionale_di_Lamezia_Terme_CZ_Terina_e_il_suo_territorio_pp_39_57",
+};
+const introduzioneStorica: Source = {
+  label: "G. De Sensi Sestito · Introduzione storica, p. 29",
+  url: "https://www.costajonicaweb.it/wp-content/uploads/2024/04/allegato-alla-Lettera-a-Tito-n.-532-BENI-CULTURALI-IDENTITARI-CZ-KR-VV.pdf#page=20",
+};
+const scavoTerina: Source = {
+  label: "Soprintendenza · Iardini di Renda, relazione di scavo",
+  url: "https://www.beniculturalicalabria.it/echoweb/echofiles/allegati/25_10_relazionedecrittiva_scavo_B.pdf#page=2",
+};
+const quartiere: Source = {
+  label: "Comune · Area archeologica di Terina",
+  url: "https://comune.lamezia-terme.cz.it/it/vivere/area-archeologica-di-terina",
+};
+const viabilita: Source = {
+  label: "F. Ansioso e altri · GEOmedia 2 (2017), p. 17",
+  url: "https://mediageo.it/ojs/index.php/GEOmedia/article/download/1435/1308/6138#page=4",
+};
+const orsi: Source = {
+  label: "P. Orsi · Alla ricerca di Terina, trascrizione",
+  url: "https://www.inviaggioincalabria.it/alla-ricerca-di-terina-di-paolo-orsi/",
+};
+const diocesi: Source = {
+  label: "Diocesi di Lamezia Terme · Storia e cronotassi",
+  url: "https://www.diocesidilameziaterme.it/diocesi-storia-e-cronotassi",
+};
+const scavoCastello: Source = {
+  label: "Comune · Scavi al castello di Nicastro",
+  url: "https://www.comune.lamezia-terme.cz.it/it/page/scavi-castello-normanno",
+};
+const borgoSambiase: Source = {
+  label: "Comune · Sambiase",
+  url: "https://comune.lamezia-terme.cz.it/it/page/sambiase",
+};
+const strano: Source = {
+  label: "G. Strano · L’area dell’istmo lametino, pp. 129–133",
+  url: "https://www.academia.edu/114105992/L_AREA_DELL_ISTMO_LAMETINO_IN_ET%C3%80_BIZANTINA_SECOLI_VII_XI_CROCEVIA_DI_POPOLI_E_DI_CULTURE",
+};
+const torre: Source = {
+  label: "C. Torre · La Passio, p. 19",
+  url: "https://www.tabedizioni.it/web/content/book/81/preview_file/la-passio-dei-santi-senatore-viatore-cassiodoro-e-dominata-226.pdf#page=11",
+};
+const museoLametino: Source = {
+  label: "Comune · Museo archeologico lametino",
+  url: "https://www.comune.lamezia-terme.cz.it/it/page/museo-archeologico-lametino",
+};
+const memoriaTrigna: Source = {
+  label: "Memoria della famiglia La Ferla",
+  url: "https://www.agriturismotrigna.it/la-storia/",
+};
 const repertoire: Source = {
   label: "Repertorio lametino",
   url: "https://www.sambiase.com/documenti/dialettus.pdf",
@@ -88,6 +166,21 @@ export const periods: Period[] = [
     years: "Dalla chiesa di Vetere alla ferrovia nella piana",
     sights: [
       {
+        id: "scuola-trigna",
+        title: "Una scuola tra le risaie",
+        text: "La famiglia La Ferla racconta che a Trigna vivevano abbastanza famiglie da aprire una scuola. Nella stessa aula studiavano bambini di classi diverse. La testimonianza riguarda il nucleo agricolo, senza individuare l’edificio.",
+        place: "trigna",
+        site: {
+          id: "trigna",
+          name: "Trigna",
+          kind: "Nucleo agricolo",
+          dating: "Novecento",
+          confidence: "memoria locale",
+          settlement: true,
+        },
+        sources: [memoriaTrigna],
+      },
+      {
         id: "pastelli-malta",
         title: "Da Sant’Eufemia Vetere a Malta, a pastello",
         text: "Nel 1900 il vescovo Valensise raccontò come fece confrontare le reliquie attribuite a sant’Eufemia. A Malta mandò i disegni.",
@@ -101,6 +194,14 @@ export const periods: Period[] = [
       },
       {
         id: "otto-strade",
+        site: {
+          id: "eufemia-nuova",
+          name: "Sant’Eufemia Lamezia",
+          kind: "Villaggio di bonifica",
+          dating: "Anni Trenta",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "Un paese a otto strade",
         text: "Con la bonifica nasce un villaggio accanto alla stazione. Otto strade convergono su una pianta ottagonale. Nel 1936 diventa il comune di Sant’Eufemia Lamezia.",
         place: "eufemia-nuova",
@@ -122,6 +223,7 @@ export const periods: Period[] = [
       },
       {
         id: "trigna-riso",
+        place: "trigna",
         title: "Da Trigna al Vercellese e ritorno",
         text: "Da Trigna partiva il riso da seme per il Vercellese. In direzione opposta viaggiavano le mondine.",
         related: [
@@ -136,10 +238,7 @@ export const periods: Period[] = [
             label: "Vincenzo Villella · La risicoltura nella piana lametina",
             url: "https://www.lameziastorica.it/risicoltura.html",
           },
-          {
-            label: "Memoria della famiglia La Ferla",
-            url: "https://www.agriturismotrigna.it/la-storia/",
-          },
+          memoriaTrigna,
         ],
       },
       {
@@ -153,7 +252,8 @@ export const periods: Period[] = [
             url: "https://www.lametino.it/ultimora/lamezia-citta-ricorda-25-aprile-e-dedica-ricordo-a-morti-bombardamento-1943.html",
           },
           {
-            label: "il Lametino · Le testimonianze raccolte da Marialisa Palermo",
+            label:
+              "il Lametino · Le testimonianze raccolte da Marialisa Palermo",
             url: "https://www.lametino.it/ultimora/studentessa-lametina-si-laurea-in-lettere-con-una-tesi-dedicata-ai-bombardamenti-di-sant-eufemia.html",
           },
         ],
@@ -238,7 +338,8 @@ export const periods: Period[] = [
             url: "https://www.lametino.it/ultimora/lamezia-quella-via-salvatore-miceli-che-in-realta-non-esiste-ecco-la-vera-storia-della-strada-dedicata-a-una-chiesetta-del-600.html",
           },
           {
-            label: "Lamezia Multiservizi · Via Salvatore Miceli nei percorsi degli autobus",
+            label:
+              "Lamezia Multiservizi · Via Salvatore Miceli nei percorsi degli autobus",
             url: "https://www.lameziamultiservizi.it/trasporti/orari-e-linee/",
           },
         ],
@@ -296,6 +397,14 @@ export const periods: Period[] = [
     sights: [
       {
         id: "sambiase-comune",
+        site: {
+          id: "sambiase",
+          name: "Sambiase",
+          kind: "Casale e comune",
+          dating: "1799 e 1811",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "Sambiase diventa comune",
         text: "Era un casale di Nicastro. Il generale Championnet lo riconobbe comune nel 1799, e nel 1811 diventò capoluogo di circondario.",
         heard: true,
@@ -466,6 +575,14 @@ export const periods: Period[] = [
       },
       {
         id: "zangarona",
+        site: {
+          id: "zangarona",
+          name: "Zangarona",
+          kind: "Comunità arbëreshe",
+          dating: "XV secolo",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "Zangarona",
         text: "Gli albanesi arrivarono nel Quattrocento come profughi, non come dominatori. In chiesa si recita ancora il Padre Nostro in arbëreshë.",
         place: "zangarona",
@@ -506,6 +623,14 @@ export const periods: Period[] = [
       },
       {
         id: "vena",
+        site: {
+          id: "vena",
+          name: "Vena di Maida",
+          kind: "Comunità arbëreshe · dintorni",
+          dating: "Seconda metà del XV secolo",
+          confidence: "ipotizzato",
+          settlement: true,
+        },
         title: "Vena di Maida",
         text: "Come Zangarona, è un paese di albanesi. Alcune fonti lo dicono fondato nella seconda metà del Quattrocento.",
         place: "vena",
@@ -531,6 +656,21 @@ export const periods: Period[] = [
     years: "1266–1442",
     sights: [
       {
+        id: "quaranta-monete",
+        title: "Monete nella chiesa dei Quaranta",
+        text: "Tra gli oggetti provenienti dalla chiesa il Museo archeologico lametino elenca anche monete angioine. Il ritrovamento lascia aperta la questione di chi occupasse il complesso in quel periodo.",
+        place: "quaranta",
+        site: {
+          id: "quaranta",
+          name: "Santi Quaranta",
+          kind: "Monete",
+          dating: "Età angioina",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [museoLametino],
+      },
+      {
         id: "torri-castello",
         title: "Le torri rotonde del castello",
         text: "Fra l’età angioina e quella dei viceré il castello fu adattato alle armi da fuoco. Le quattro torri cilindriche appartengono a questi rifacimenti.",
@@ -539,6 +679,14 @@ export const periods: Period[] = [
       },
       {
         id: "giudecca",
+        site: {
+          id: "timpone",
+          name: "Timpone",
+          kind: "Rione della Giudecca",
+          dating: "XIII–XVI secolo",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "La Giudecca",
         text: "Dal Duecento al Cinquecento una comunità ebraica visse al Timpone, sotto il castello. L’acqua del Barisco e del Canne muoveva i mulini e serviva a conciare e tingere.",
         place: "timpone",
@@ -641,12 +789,63 @@ export const periods: Period[] = [
   {
     id: "normanni",
     name: "Normanni",
-    years: "1057–1194",
+    years: "Metà XI secolo – 1194",
     sights: [
       {
+        id: "porto-san-senatore",
+        title: "Due ipotesi per un porto",
+        text: "Il diploma di Roberto il Guiscardo per Sant’Eufemia menziona il porto di San Senatore. Cristina Torre riporta due possibili identificazioni, alla foce del Bagni o presso lo scalo medievale di Sant’Eufemia.",
+        site: {
+          id: "porto-san-senatore",
+          name: "San Senatore",
+          kind: "Approdo",
+          dating: "1062",
+          confidence: "discusso",
+          settlement: false,
+        },
+        sources: [torre, strano],
+      },
+      {
+        id: "porto-fico",
+        title: "Il secondo porto dell’abbazia",
+        text: "Nel diploma per l’abbazia il Fico compare accanto a San Senatore, alle terre tra l’Amato e il torrente di Maida e alle foreste del litorale. Non ne conosciamo qui la posizione esatta.",
+        site: {
+          id: "porto-fico",
+          name: "Porto del Fico",
+          kind: "Approdo",
+          dating: "1062",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [strano],
+      },
+      {
+        id: "chiesa-ermia",
+        title: "L’abside di Sant’Ermia",
+        text: "Sul pendio del monte Mitoio il repertorio segnala una piccola chiesa con una sola navata e un’abside del XII secolo. Sulla mappa è indicata la località moderna.",
+        place: "sant-ermia",
+        site: {
+          id: "sant-ermia",
+          name: "Sant’Ermia",
+          kind: "Chiesa",
+          dating: "XII secolo",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(48)],
+      },
+      {
         id: "abbazia-santa-maria",
+        site: {
+          id: "abbazia",
+          name: "Sant’Eufemia",
+          kind: "Abbazia",
+          dating: "Età normanna",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "Abbazia di Santa Maria",
-        text: "Roberto il Guiscardo la fondò dove sorgeva un monastero bizantino. Nei muri senza intonaco si vedono pietre e mattoni presi da Terina, la città greca.",
+        text: "La fondazione benedettina di Roberto il Guiscardo seguì il monastero greco di Sant’Eufemia. Nei muri senza intonaco si vedono pietre e mattoni presi da Terina, la città greca.",
         place: "abbazia",
         related: [
           {
@@ -676,6 +875,14 @@ export const periods: Period[] = [
       },
       {
         id: "castello-nicastro",
+        site: {
+          id: "castello",
+          name: "Castello di Nicastro",
+          kind: "Fortificazione",
+          dating: "Seconda metà dell’XI secolo",
+          confidence: "attestato",
+          settlement: false,
+        },
         title: "Castello di Nicastro",
         text: "I normanni fortificarono la collina nella seconda metà dell’XI secolo, probabilmente sopra una difesa bizantina.",
         place: "castello",
@@ -695,6 +902,14 @@ export const periods: Period[] = [
       },
       {
         id: "san-teodoro",
+        site: {
+          id: "san-teodoro",
+          name: "San Teodoro",
+          kind: "Borgo fortificato",
+          dating: "Età normanna",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "Rione San Teodoro",
         text: "È il nucleo più antico di Nicastro. Crebbe attorno al castello e ne conserva l’aspetto fortificato.",
         place: "san-teodoro",
@@ -703,7 +918,7 @@ export const periods: Period[] = [
       {
         id: "pietro-paolo",
         title: "Santi Pietro e Paolo",
-        text: "Nel 1100 la contessa Eremburga, nipote del Guiscardo, dedicò a loro la cattedrale. L’edificio crollò nel 1638. La dedica è rimasta.",
+        text: "La cattedrale di oggi è dedicata ai santi Pietro e Paolo. La diocesi ricorda per la chiesa medievale di Eremburga il titolo di San Pietro in Vincoli. Il punto indica l’edificio attuale.",
         heard: true,
         place: "cattedrale",
         related: [
@@ -713,7 +928,75 @@ export const periods: Period[] = [
             href: "/calendario-civico/?storia=patroni",
           },
         ],
-        sources: [cathedral],
+        sources: [cathedral, diocesi],
+      },
+      {
+        id: "eufemia-grantmesnil",
+        title: "L’arrivo dei benedettini",
+        text: "Nel 1062 Roberto il Guiscardo affidò Sant’Eufemia a Robert de Grantmesnil. Il passaggio ai benedettini fece dell’abbazia un centro del rito latino. Nella diocesi di Nicastro il cambiamento avvenne più tardi.",
+        site: {
+          id: "abbazia",
+          name: "Sant’Eufemia",
+          kind: "Passaggio ai benedettini",
+          dating: "1062",
+          confidence: "attestato",
+          settlement: false,
+        },
+        place: "abbazia",
+        sources: [diocesi],
+        compare: [
+          "eufemia-greca",
+          "abbazia-santa-maria",
+          "porto-fico",
+          "porto-san-senatore",
+        ],
+      },
+      {
+        id: "nicastro-enrico",
+        title: "Il tempo del vescovo Enrico",
+        text: "La diocesi colloca il passaggio al rito latino durante l’episcopato di Enrico. La contessa Eremburga fece costruire la nuova cattedrale di San Pietro in Vincoli, dove fu sepolta nel 1101.",
+        site: {
+          id: "neokastron",
+          name: "Neókastron, territorio diocesano",
+          kind: "Storia della diocesi",
+          dating: "1094–1124",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [diocesi],
+        compare: ["neokastron-diocesi", "pietro-paolo", "eufemia-grantmesnil"],
+      },
+      {
+        id: "nicastro-rupe",
+        title: "Il torrione appoggiato sulla roccia",
+        text: "Gli scavi sui due versanti del torrione hanno riportato alla luce il banco di roccia su cui si appoggia la fortificazione. Le fasi costruttive documentate partono dall’età normanna. Resta da dimostrare la presenza di una struttura bizantina precedente.",
+        site: {
+          id: "castello",
+          name: "Castello di Nicastro",
+          kind: "Arroccamento",
+          dating: "Fase normanna",
+          confidence: "attestato",
+          settlement: false,
+        },
+        place: "castello",
+        sources: [scavoCastello],
+        compare: ["castello-nicastro", "san-teodoro", "mastio"],
+      },
+      {
+        id: "nicastro-scala",
+        title: "La scala nascosta nel muro",
+        text: "Una scala di pietra permetteva di salire sulla rupe del castello. In età angioina un grande muro di sostegno coprì l’accesso originario. Lo scavo permette di riconoscere entrambi gli interventi.",
+        site: {
+          id: "castello",
+          name: "Castello di Nicastro",
+          kind: "Accesso alla rupe",
+          dating: "Accesso anteriore alla sistemazione angioina",
+          confidence: "attestato",
+          settlement: false,
+        },
+        place: "castello",
+        sources: [scavoCastello],
+        compare: ["nicastro-rupe", "torri-castello"],
       },
     ],
     words: [],
@@ -752,6 +1035,50 @@ export const periods: Period[] = [
     years: "VI–XI secolo",
     sights: [
       {
+        id: "san-costantino",
+        title: "Una vigna, un campo, un pascolo",
+        text: "Il Brébion, inventario della metropolia di Reggio, elenca i beni del monastero di San Costantino. Lo colloca nel territorio ecclesiastico di Neokastron, più ampio della città. La sua sede precisa resta incerta.",
+        site: {
+          id: "san-costantino",
+          name: "San Costantino",
+          kind: "Monastero",
+          dating: "Prima metà dell’XI sec.",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [strano],
+      },
+      {
+        id: "eufemia-greca",
+        title: "Sant’Eufemia prima dei Normanni",
+        text: "L’inventario bizantino di Reggio registra un monastero greco di Sant’Eufemia. Il punto orienta verso la successiva abbazia benedettina. La pianta del complesso più antico resta da ricostruire.",
+        place: "abbazia",
+        site: {
+          id: "abbazia",
+          name: "Sant’Eufemia",
+          kind: "Monastero",
+          dating: "Prima metà dell’XI sec.",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [strano],
+      },
+      {
+        id: "quaranta-inventario",
+        title: "I Quaranta nell’inventario di Reggio",
+        text: "Il Brébion nomina il monastero tra i beni ecclesiastici di Neokastron. Una bottiglia del VI–VII secolo rinvenuta nella chiesa documenta un reperto più antico, senza datare la fondazione.",
+        place: "quaranta",
+        site: {
+          id: "quaranta",
+          name: "Santi Quaranta",
+          kind: "Monastero",
+          dating: "Prima metà dell’XI sec.",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [strano, museoLametino],
+      },
+      {
         id: "neocastron",
         title: "Nicastro, castello nuovo",
         text: "In età bizantina la città si chiamava Neocastron, che in greco vuol dire proprio questo.",
@@ -760,8 +1087,9 @@ export const periods: Period[] = [
       },
       {
         id: "san-biagio",
+        compare: ["sambiase-comune"],
         title: "Sambiase, San Biagio",
-        text: "Il nome del paese viene dal santo e dalla chiesa che gli era dedicata.",
+        text: "Il Comune riconduce il nome di Sambiase al cenobio di San Biagio. La derivazione del nome non basta per datare le prime case.",
         heard: true,
         place: "sambiase",
         related: [
@@ -772,6 +1100,7 @@ export const periods: Period[] = [
           },
         ],
         sources: [
+          borgoSambiase,
           {
             label: "Comune",
             url: "https://www.comune.lamezia-terme.cz.it/it/vivere/753646",
@@ -841,6 +1170,110 @@ export const periods: Period[] = [
           },
         ],
       },
+      {
+        id: "piana-sedimenti",
+        title: "Quando i sedimenti coprirono le rovine",
+        text: "Nella ricostruzione di Russo Ermolli e colleghi, i sedimenti portati dai corsi d’acqua coprirono sia i resti di Terina sia la villa romana di Acconia. I due depositi non provano che gli abitanti abbiano lasciato questi luoghi nello stesso momento.",
+        site: {
+          id: "costa-piana",
+          name: "Litorale della piana di Sant’Eufemia",
+          kind: "Trasformazione del paesaggio",
+          dating: "Tarda antichità e alto Medioevo",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label:
+              "E. Russo Ermolli e altri · Quaternary International 483, § 5.4",
+            locator: "sezione-5-4",
+            url: "https://www.researchgate.net/publication/328929254_An_8300-yr_record_of_environmental_and_cultural_changes_in_the_Sant%27Eufemia_Plain_Calabria_Italy",
+          },
+        ],
+        compare: ["terina-piene", "terme-acconia", "piana-costa"],
+      },
+      {
+        id: "neokastron-diocesi",
+        title: "Nicastro tra le diocesi di Reggio",
+        text: "Le disposizioni di Leone VI elencano Neókastron fra le diocesi dipendenti da Reggio. È una traccia dell’organizzazione ecclesiastica del territorio. Non ci dice quando sorse il primo abitato né dove si trovasse la sua cinta.",
+        site: {
+          id: "neokastron",
+          name: "Neókastron, territorio diocesano",
+          kind: "Diocesi",
+          dating: "Regno di Leone VI, 886–912",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [diocesi],
+        compare: [
+          "neocastron",
+          "san-costantino",
+          "quaranta-inventario",
+          "eufemia-greca",
+        ],
+      },
+      {
+        id: "torri-diocesi",
+        title: "Che cosa sappiamo di Torri?",
+        text: "Documenti ecclesiastici del VII secolo menzionano una diocesi latina di Torri. La diocesi di Lamezia considera incerto il passaggio da Torri a Nicastro. Anche l’identificazione con la stazione romana di Ad Turres resta da provare.",
+        site: {
+          id: "torri-diocesi",
+          name: "Torri, sede diocesana",
+          kind: "Sede ecclesiastica",
+          dating: "VII secolo",
+          confidence: "discusso",
+          settlement: false,
+        },
+        sources: [diocesi, borgoSambiase],
+        compare: ["neokastron-diocesi", "ad-turres"],
+      },
+      {
+        id: "terre-costantino",
+        title: "Le terre affidate al monastero",
+        text: "L’inventario di Reggio attribuisce al metropolita Leone la donazione di San Costantino. Con il monastero elenca una vigna, un campo, prati, pascoli, alberi e terre incolte. Non descrive confini che permettano di disegnare le singole proprietà.",
+        site: {
+          id: "san-costantino",
+          name: "San Costantino",
+          kind: "Patrimonio fondiario",
+          dating: "Inventario della prima metà dell’XI secolo",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [strano],
+        compare: ["san-costantino"],
+      },
+      {
+        id: "quaranta-sebaste",
+        title: "Da Sebaste alle terme di Caronte",
+        text: "Il nome del monastero presso le terme conserva il culto orientale dei quaranta martiri di Sebaste. Strano distingue questa tradizione dal racconto dei santi Senatore, Viatore, Cassiodoro e Dominata, che vi si intreccia.",
+        site: {
+          id: "quaranta",
+          name: "Santi Quaranta",
+          kind: "Culto monastico",
+          dating: "Monastero attestato nell’XI secolo",
+          confidence: "attestato",
+          settlement: false,
+        },
+        place: "quaranta",
+        sources: [strano],
+        compare: ["quaranta-inventario", "caronte", "quaranta-monete"],
+      },
+      {
+        id: "sambiase-prime-case",
+        title: "Le case attorno a San Biagio",
+        text: "La storia comunale colloca le prime abitazioni di Sambiase presso un piccolo monastero. Cita anche la visita del vescovo Pace alla chiesa nel 1769. Fra l’origine proposta e quella testimonianza rimane un intervallo da documentare.",
+        site: {
+          id: "sambiase",
+          name: "Sambiase",
+          kind: "Ipotesi sul nucleo abitato",
+          dating: "Origine medievale proposta, secolo incerto",
+          confidence: "ipotizzato",
+          settlement: true,
+        },
+        place: "sambiase",
+        sources: [borgoSambiase],
+        compare: ["san-biagio"],
+      },
     ],
     note: "I nomi e le parole greche possono essere bizantini o più antichi.",
     names: {
@@ -876,7 +1309,108 @@ export const periods: Period[] = [
     years: "III sec. a.C. – V sec. d.C.",
     sights: [
       {
+        id: "villa-palazzo",
+        plain: "Campagne",
+        title: "Una villa con ambienti termali a Palazzo",
+        text: "Pavimenti rialzati, laterizi e tessere di mosaico indicano un edificio termale. A sud di Carrà sono emerse anche tracce di una fattoria ellenistica. Non sappiamo se l’occupazione fu continua.",
+        site: {
+          id: "palazzo",
+          name: "Palazzo",
+          kind: "Villa rurale",
+          dating: "Età romana",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [repertorio(38), mastroianni],
+      },
+      {
+        id: "palazzi",
+        plain: "Campagne",
+        title: "Palazzi, vicino a San Sidero",
+        text: "Paolo Orsi raccolse segnalazioni di ruderi in questa contrada. La scheda archeologica avverte che non erano più visibili. La villa di Palazzo si trova in un’altra contrada, a sud di Carrà.",
+        site: {
+          id: "palazzi",
+          name: "Palazzi",
+          kind: "Ruderi",
+          dating: "Età romana e alto Medioevo",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(37), orsi],
+      },
+      {
+        id: "paracocchio",
+        plain: "Campagne",
+        title: "Muri e ceramiche a Paracocchio",
+        text: "Vicino a Palazzi si segnalano murature e ceramiche. La datazione attraversa due epoche. I materiali da soli non precisano a cosa servissero gli edifici.",
+        site: {
+          id: "paracocchio",
+          name: "Paracocchio",
+          kind: "Resti di strutture",
+          dating: "Età romana e alto Medioevo",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(39), orsi],
+      },
+      {
+        id: "zuppello",
+        plain: "Campagne",
+        title: "Zuppello, i pavimenti lungo il Cantagalli",
+        text: "Orsi scrive «Zupello» e ricorda di aver visto una colonna. Gli studi riportano pavimenti a spina di pesce e in cocciopesto. L’ipotesi di una villa successiva a una fattoria ellenistica resta aperta.",
+        site: {
+          id: "zuppello",
+          name: "Zuppello",
+          kind: "Possibile villa rurale",
+          dating: "Età romana imperiale",
+          confidence: "ipotizzato",
+          settlement: true,
+        },
+        sources: [repertorio(52), orsi, mastroianni],
+      },
+      {
+        id: "carra-bollo",
+        plain: "Campagne",
+        title: "Una tegola con il bollo",
+        text: "Una tegola di Carrà porta il bollo Q-LAR-COS-IMP-ITER. La scheda la data al I secolo a.C. Per localizzare la fornace che lo produsse servirebbero altre prove.",
+        place: "carra",
+        site: {
+          id: "carra",
+          name: "Carrà",
+          kind: "Laterizio",
+          dating: "I sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(32), mastroianni],
+      },
+      {
+        id: "sidero-laterizi",
+        plain: "Campagne",
+        title: "San Sidero, villa o fornaci?",
+        text: "Una delle strutture in mattoni aveva pianta circolare. La scheda di Stefania Mancuso propone una villa. Davide Mastroianni suggerisce invece delle fornaci. La funzione resta discussa.",
+        place: "san-sidero",
+        site: {
+          id: "san-sidero",
+          name: "San Sidero",
+          kind: "Strutture in laterizio",
+          dating: "Età romana",
+          confidence: "discusso",
+          settlement: false,
+        },
+        sources: [repertorio(47), mastroianni, orsi],
+      },
+      {
         id: "sarcofago",
+        site: {
+          id: "san-giovanni",
+          name: "San Giovanni Battista",
+          kind: "Sarcofago riutilizzato",
+          dating: "III sec. d.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        plain: "Sepolture e scambi",
         title: "Un sarcofago per fonte battesimale",
         text: "È nella chiesa di San Giovanni Battista, a Sant’Eufemia Vetere, e risale al III secolo. Sulla fronte un putto regge due festoni con due Meduse.",
         place: "san-giovanni",
@@ -884,24 +1418,158 @@ export const periods: Period[] = [
       },
       {
         id: "mosaico-carmine",
+        plain: "Città",
+        site: {
+          id: "carmine",
+          name: "Carmine, Sambiase",
+          kind: "Edificio residenziale",
+          dating: "Età romana",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "Un mosaico davanti al Carmine",
         text: "A Sambiase, nel piazzale della chiesa, gli scavi hanno trovato un pavimento romano con figure geometriche nere su fondo bianco.",
         place: "carmine",
-        sources: [survey],
+        sources: [survey, repertorio(33)],
       },
       {
         id: "aquae-angae",
-        title: "Aquae Angae",
-        text: "Una stazione sulla strada per Reggio, segnata in un’antica carta. C’è chi la riconosce nelle terme di Caronte e chi la cerca più a valle, verso Bosco Amatello.",
-        place: "terme-caronte",
-        sources: [survey],
+        plain: "Vie e approdi",
+        title: "Aquae Angae, una stazione da localizzare",
+        text: "La Tabula Peutingeriana indica una sosta sulla strada per Reggio. Fra le localizzazioni proposte per Aquae Ange ci sono le terme di Caronte e Terravecchia. Mastroianni la cerca più a valle, fra Bosco Amatello e Angillito.",
+        site: {
+          id: "aquae-angae",
+          name: "Aquae Angae",
+          kind: "Stazione viaria",
+          dating: "Età romana",
+          confidence: "discusso",
+          settlement: false,
+        },
+        sources: [mastroianni, viabilita],
       },
       {
         id: "terme-acconia",
+        plain: "Campagne",
+        site: {
+          id: "acconia",
+          name: "Acconia di Curinga",
+          kind: "Villa con terme · dintorni",
+          dating: "Età romana",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "Le terme di Acconia",
         text: "Facevano parte di una grande villa, nel territorio di Curinga. I muri sono ancora in piedi quasi per intero.",
         place: "acconia",
         sources: [curinga],
+      },
+      {
+        id: "via-cona-bagni",
+        plain: "Vie e approdi",
+        title: "Dalla Cona di San Mazzeo alla piana",
+        text: "Nella ricostruzione di Mastroianni la via da Capua a Reggio, detta Annia o Popilia, scendeva dal valico della Cona lungo il Bagni. Nella piana incontrava la via costiera e quella che attraversava l’istmo da Scolacium.",
+        site: {
+          id: "cona-bagni",
+          name: "Cona di San Mazzeo e valle del Bagni",
+          kind: "Tracciato viario",
+          dating: "Età romana",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [mastroianni],
+      },
+      {
+        id: "via-amatello",
+        plain: "Vie e approdi",
+        title: "Un indizio nelle foto aeree del 1975",
+        text: "Sulla destra del Bagni, Mastroianni riconosce nelle fotografie dell’Istituto Geografico Militare un possibile tratto della via Annia. Da Bosco Amatello la traccia piega verso Il Feudo e si perde a Montesanto.",
+        site: {
+          id: "amatello-montesanto",
+          name: "Bosco Amatello, Il Feudo e Montesanto",
+          kind: "Tracciato viario",
+          dating: "Età romana",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [mastroianni],
+      },
+      {
+        id: "ad-turres",
+        plain: "Vie e approdi",
+        title: "Ad Turres e la strada dello Ionio",
+        text: "Francesca Ansioso e colleghi propongono di cercare la stazione presso Turrazzo, sulla sinistra dell’Amato. Qui sarebbe arrivata la strada che attraversava l’istmo da Scolacium.",
+        site: {
+          id: "ad-turres",
+          name: "Ad Turres",
+          kind: "Stazione viaria",
+          dating: "Età romana",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [viabilita],
+      },
+      {
+        id: "piana-costa",
+        plain: "Vie e approdi",
+        title: "Una costa che avanzava",
+        text: "Il modello di Russo Ermolli e colleghi stima che in età greco-romana la costa sia avanzata verso il mare di circa 500 metri rispetto alla fase precedente. A sud della piana, un lago costiero si trasformò in palude. La misura non indica la distanza dalla spiaggia di oggi.",
+        site: {
+          id: "costa-piana",
+          name: "Litorale della piana di Sant’Eufemia",
+          kind: "Ricostruzione del paesaggio",
+          dating: "Età greca e romana",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label:
+              "E. Russo Ermolli e altri · Quaternary International 483, § 5.3, fig. 8",
+            url: "https://www.researchgate.net/publication/328929254_An_8300-yr_record_of_environmental_and_cultural_changes_in_the_Sant%27Eufemia_Plain_Calabria_Italy",
+          },
+        ],
+      },
+      {
+        id: "acconia-frigidarium",
+        plain: "Campagne",
+        title: "Il bagno freddo della villa",
+        text: "Il frigidarium era l’ambiente più grande delle terme di Acconia. Due absidi semicircolari chiudevano l’aula di circa ottanta metri quadrati. A nord, una porta stretta conduceva in un locale di servizio.",
+        place: "acconia",
+        site: {
+          id: "acconia",
+          name: "Acconia di Curinga",
+          kind: "Ambiente termale · dintorni",
+          dating: "Età romana",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label:
+              "C. Raimondo · Terme di Curinga, relazione archeologica, § 1.2",
+            url: "https://www.beniculturalicalabria.it/echoweb/echofiles/allegati/25_Curinga_relazioneArcheologica.pdf",
+          },
+        ],
+      },
+      {
+        id: "pian-delle-vigne",
+        plain: "Campagne",
+        title: "Il magazzino e i torchi di Falerna",
+        text: "A Pian delle Vigne gli archeologi hanno scavato parte del settore produttivo di una villa. Accanto a un grande magazzino quadrangolare c’era l’area dei torchi per la produzione di vino e olio.",
+        site: {
+          id: "pian-delle-vigne",
+          name: "Pian delle Vigne, Falerna",
+          kind: "Villa rurale · dintorni",
+          dating: "Età romana",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [
+          {
+            label: "ArcheoBand · Villa romana di Pian delle Vigne",
+            url: "https://www.archeoband.it/i-luoghi-2/",
+          },
+        ],
       },
     ],
     words: [
@@ -927,11 +1595,25 @@ export const periods: Period[] = [
     sights: [
       {
         id: "terina-brettii",
-        title: "La prima città a cadere",
-        text: "Secondo Diodoro, Terina fu la prima città greca conquistata dai Brettii, intorno al 356 a.C.",
+        plain: "Città",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Polis",
+          dating: "IV sec. a.C., data discussa",
+          confidence: "discusso",
+          settlement: true,
+        },
+        title: "Quando i Brettii conquistarono Terina",
+        text: "William Smith colloca la conquista poco dopo il 356 a.C. Giovanna De Sensi Sestito distingue la formazione dei Brettii dalla presa delle città greche e propone per Terina una data successiva al 347/346 a.C.",
         heard: true,
         place: "terina",
         sources: [
+          {
+            label:
+              "G. De Sensi Sestito · Caulonia e Terina, pp. 181–182, nota 276",
+            url: "https://www.academia.edu/127852425/Caulonia_e_Terina_problemi_storici_fra_analogie_e_differenze_in_Gli_altri_Achei_Kaulonia_e_Terina_contesti_e_nuovi_apporti",
+          },
           {
             label: "W. Smith",
             url: "https://www.gtp.gr/destinations/terina",
@@ -940,10 +1622,35 @@ export const periods: Period[] = [
       },
       {
         id: "tombe-san-sidero",
+        plain: "Sepolture e scambi",
+        site: {
+          id: "san-sidero",
+          name: "San Sidero",
+          kind: "Necropoli",
+          dating: "Età greca e brettia",
+          confidence: "attestato",
+          settlement: false,
+        },
         title: "Le tombe di San Sidero",
-        text: "Scavate nel 2010, hanno riti funebri diversi l’uno accanto all’altro. Per gli archeologi è il segno di greci e brettii che vivevano insieme.",
+        text: "Nella stessa area si incontrano riti funerari diversi. Mastroianni vi legge un indizio di integrazione fra Greci e Brettii. Il rito da solo non rivela l’origine di chi fu sepolto.",
         place: "san-sidero",
         sources: [survey],
+      },
+      {
+        id: "sidero-lipari",
+        plain: "Sepolture e scambi",
+        title: "Da Lipari a San Sidero",
+        text: "Nel 2010, durante i lavori per il metanodotto, è emersa una tomba con copertura a doppio spiovente e lettere greche. Le analisi della pietra hanno ricondotto le lastre a Lipari. Il tragitto del carico resta ignoto.",
+        place: "san-sidero",
+        site: {
+          id: "san-sidero",
+          name: "San Sidero",
+          kind: "Sepoltura a cassa di pietra",
+          dating: "III sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [mastroianni],
       },
     ],
     words: [],
@@ -951,10 +1658,50 @@ export const periods: Period[] = [
   {
     id: "greci",
     name: "Greci",
+    note: "L’età ellenistica si sovrappone alla presenza brettia. La datazione di una fattoria non rivela l’origine dei suoi abitanti.",
     years: "VI–III sec. a.C.",
     sights: [
       {
+        id: "moscarello",
+        plain: "Sepolture e scambi",
+        title: "I due vasi di Moscarello",
+        text: "In una tomba coperta da tegole a doppio spiovente si trovavano un vaso attico a figure nere, in frammenti, e un secondo vaso a vernice nera. Da sola, la tomba non definisce una necropoli.",
+        site: {
+          id: "moscarello",
+          name: "Moscarello",
+          kind: "Sepoltura",
+          dating: "Secondo quarto del V sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(36)],
+      },
+      {
+        id: "elemosina-necropoli",
+        plain: "Sepolture e scambi",
+        title: "Dove finiva l’abitato di Terina?",
+        text: "Nella ricostruzione di Davide Mastroianni, Elemosina è una delle possibili aree funerarie intorno a Terina. La proposta aiuta a leggere il rapporto fra case e tombe. Il perimetro resta da verificare.",
+        site: {
+          id: "elemosina",
+          name: "Elemosina",
+          kind: "Necropoli",
+          dating: "Età greca, cronologia da precisare",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [mastroianni],
+      },
+      {
         id: "terina-greca",
+        plain: "Città",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Polis",
+          dating: "Età greca",
+          confidence: "attestato",
+          settlement: true,
+        },
         title: "Terina",
         text: "Una colonia di Crotone. A Iardini di Renda gli scavi hanno riportato alla luce strade parallele larghe 6,30 metri, case e un ampio cortile.",
         place: "terina",
@@ -965,17 +1712,35 @@ export const periods: Period[] = [
             href: "/leggende/?storia=ligea",
           },
         ],
-        sources: [survey],
+        sources: [survey, quartiere],
       },
       {
         id: "damiurgo",
-        title: "La firma del damiurgo",
-        text: "Un frammento di bronzo trovato nel 2002 porta la firma del magistrato della città. È dell’inizio del V secolo a.C.",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Iscrizione su bronzo",
+          dating: "V sec. a.C., datazione discussa",
+          confidence: "attestato",
+          settlement: false,
+        },
+        plain: "Città",
+        title: "Il damiurgo sulla tavoletta",
+        text: "Una tavoletta di bronzo trovata nel 2002 menziona il damiurgo, una carica pubblica presente anche a Crotone. Mastroianni data il frammento all’inizio del V secolo a.C., la scheda del Museo archeologico lametino alla metà dello stesso secolo.",
         place: "terina",
-        sources: [survey],
+        sources: [survey, museoLametino, quartiere],
       },
       {
         id: "monete-amatello",
+        site: {
+          id: "amatello",
+          name: "Bosco Amatello",
+          kind: "Ripostiglio monetale",
+          dating: "Intorno al 400 a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        plain: "Sepolture e scambi",
         title: "Le monete di Bosco Amatello",
         text: "Un gruzzolo di 147 monete d’argento, messo insieme intorno al 400 a.C. e ritrovato nel 1949. Ventisette erano di Terina.",
         place: "amatello",
@@ -983,6 +1748,15 @@ export const periods: Period[] = [
       },
       {
         id: "tesoro",
+        site: {
+          id: "terravecchia",
+          name: "Terravecchia",
+          kind: "Oreficeria",
+          dating: "330–300 a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        plain: "Sepolture e scambi",
         title: "Il tesoro di Sant’Eufemia",
         text: "Un diadema, collane e un anello realizzati fra il 330 e il 300 a.C. Ritrovati nel 1865, oggi sono al British Museum.",
         sources: [
@@ -990,15 +1764,232 @@ export const periods: Period[] = [
             label: "Ministero della Cultura",
             url: "https://cultura.gov.it/evento/tutte-le-cose-si-compiono-al-museo-archeologico-lametino",
           },
+          repertorio(51),
         ],
       },
       {
         id: "ocinaro",
-        title: "Zinnavo",
+        site: {
+          id: "zinnavo",
+          name: "Zinnavo",
+          kind: "Identificazione del corso d’acqua",
+          dating: "Età greca",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        plain: "Vie e approdi",
+        title: "Zinnavo e l’antico Ocinaro",
         text: "Nel nome del torrente c’è chi riconosce l’Ocinaro, il fiume legato a Terina e alla sirena Ligea.",
         heard: true,
         place: "zinnavo",
         sources: [repertoire],
+      },
+      {
+        id: "terina-lametinoi",
+        plain: "Città",
+        title: "I Lametînoi e i due nomi di Terina",
+        text: "Sulle monete compaiono due forme del nome della città, Terína e Téreina. Giovanna De Sensi Sestito vi legge un possibile indizio di convivenza fra i coloni di Crotone e i Lametînoi, la comunità enotria del territorio. Resta aperta la questione di come avvenne l’incontro.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Interpretazione delle legende monetali",
+          dating: "Prima età della colonia",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [introduzioneStorica],
+      },
+      {
+        id: "terina-vicoli",
+        plain: "Città",
+        title: "Fra una casa e l’altra, poco più di un metro",
+        text: "Due strade larghe 6,30 metri delimitano il settore scavato a Iardini di Renda. Fra le case restano passaggi di circa 1,10 metri. Nelle fondamenta si alternano ciottoli scuri di fiume e blocchetti chiari.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Quartiere abitativo",
+          dating: "IV–III sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [scavoTerina, quartiere],
+      },
+      {
+        id: "terina-canalette",
+        plain: "Città",
+        title: "Dove finiva l’acqua dei tetti?",
+        text: "Nel 2016 gli archeologi hanno individuato quattro nuclei di abitazioni. In uno le stanze si disponevano intorno a un cortile. Due canalette in pietra raccoglievano la pioggia dalle gronde.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Drenaggio delle case",
+          dating: "IV–III sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [mastroianni, quartiere],
+      },
+      {
+        id: "terina-piene",
+        plain: "Città",
+        title: "Le piene sopra le strade",
+        text: "Le alluvioni del Piscirò e dello Spilinga hanno lasciato tracce soprattutto nello strato che si formò quando le strade caddero in disuso. Questo deposito da solo non spiega perché gli abitanti se ne andarono.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Depositi alluvionali",
+          dating: "Abbandono delle strade del quartiere, data incerta",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [scavoTerina],
+      },
+      {
+        id: "terina-anthropiskos",
+        plain: "Città",
+        title: "Il nome di Anthropiskos",
+        text: "Una sferetta di bronzo di appena 14 millimetri, trovata a Terina nel 2016, conserva il nome di Anthropiskos e quello del padre. De Sensi Sestito la interpreta come una tessera per partecipare alla scelta di chi avrebbe ricoperto una carica pubblica.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Iscrizione su bronzo",
+          dating: "V sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label:
+              "G. De Sensi Sestito · La tessera di Anthropiskos, pp. 33–36 e 41–43",
+            url: "https://www.editricesapienza.it/sites/default/files/5555_Munus_Laetitiae_Part_1_0.pdf#page=43",
+          },
+        ],
+      },
+      {
+        id: "cerzeto-tombe",
+        plain: "Sepolture e scambi",
+        title: "Un vaso campano sulle alture di Gizzeria",
+        text: "Dal terrazzo di Celsito, detto anche Cerzeto, si guarda verso Iardini di Renda. Una tomba coperta di tegole conteneva un’idria a figure rosse, un vaso per l’acqua di produzione campana. In altre sepolture si trovarono statuette di terracotta.",
+        site: {
+          id: "cerzeto",
+          name: "Celsito o Cerzeto, Gizzeria",
+          kind: "Sepolture · dintorni",
+          dating: "Primo quarto del IV sec. a.C. per l’idria",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(27)],
+      },
+      {
+        id: "cerzeto-monete",
+        plain: "Sepolture e scambi",
+        title: "Sessanta monete in un vasetto",
+        text: "A Cerzeto un vasetto d’argilla custodiva due monete d’argento e 58 di bronzo. Vi sono emissioni di Crotone, Messana e Reggio. Il repertorio descrive il deposito separatamente dalle tombe.",
+        site: {
+          id: "cerzeto",
+          name: "Celsito o Cerzeto, Gizzeria",
+          kind: "Ripostiglio monetale · dintorni",
+          dating: "Inizio del IV sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(27)],
+      },
+      {
+        id: "serrone-monete",
+        plain: "Sepolture e scambi",
+        title: "A Serrone le monete di cinque città",
+        text: "Vicino alla stazione di Curinga si rinvenne un deposito di circa trecento monete. Fra gli esemplari conservati si riconoscono le emissioni di Sibari, Crotone, Metaponto, Caulonia e Taranto.",
+        site: {
+          id: "serrone",
+          name: "Serrone, Curinga",
+          kind: "Ripostiglio monetale · dintorni",
+          dating: "Circa 480 a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(22)],
+      },
+      {
+        id: "ormeggi-terina",
+        plain: "Vie e approdi",
+        title: "Dove poteva approdare una nave?",
+        text: "Per De Sensi Sestito, le lagune della piana e le foci dell’Amato, del Bagni e dello Zinnavo offrivano più possibilità di ormeggio. Restano da localizzare gli approdi usati da Terina e da verificare eventuali strutture portuali.",
+        site: {
+          id: "lagune-terina",
+          name: "Lagune e foci della piana di Sant’Eufemia",
+          kind: "Possibili approdi",
+          dating: "Età greca",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [introduzioneStorica],
+      },
+      {
+        id: "palazzo-fattoria",
+        plain: "Campagne",
+        title: "La campagna a sud di Carrà",
+        text: "A Palazzo sono segnalate tracce di una fattoria ellenistica. Nella stessa contrada si trovano resti di una villa romana. La sequenza lascia aperta la questione di quanto tempo separi le due occupazioni.",
+        site: {
+          id: "palazzo",
+          name: "Palazzo",
+          kind: "Fattoria",
+          dating: "Età ellenistica",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [repertorio(38)],
+      },
+      {
+        id: "zuppello-fattoria",
+        plain: "Campagne",
+        title: "Una fattoria fra il Cantagalli e il Bagni",
+        text: "A Zuppello il repertorio distingue tracce di una fattoria e di tombe ellenistiche. L’ipotesi che una villa romana sia sorta proprio sopra la fattoria richiede altre verifiche.",
+        site: {
+          id: "zuppello",
+          name: "Zuppello",
+          kind: "Fattoria",
+          dating: "Età ellenistica",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [repertorio(52)],
+      },
+      {
+        id: "sidero-fattoria",
+        plain: "Campagne",
+        title: "Ceramiche sulle pendici di San Sidero",
+        text: "Sopra Sant’Eufemia Vetere i frammenti di ceramica e i resti di strutture suggeriscono la presenza di una fattoria. È una lettura distinta da quella delle costruzioni in mattoni di epoca romana.",
+        place: "san-sidero",
+        site: {
+          id: "san-sidero",
+          name: "San Sidero",
+          kind: "Possibile fattoria",
+          dating: "Età ellenistica",
+          confidence: "ipotizzato",
+          settlement: true,
+        },
+        sources: [repertorio(47)],
+      },
+      {
+        id: "balzano-fattoria",
+        plain: "Campagne",
+        title: "Fra il Pesipe e il Cottola",
+        text: "Su un terrazzo di Balzano, a Maida, gli studiosi hanno raccolto frammenti di ceramica che potrebbero provenire da una fattoria ellenistica. L’area ha restituito anche materiali funerari romani.",
+        site: {
+          id: "balzano",
+          name: "Balzano, Maida",
+          kind: "Possibile fattoria · dintorni",
+          dating: "Età ellenistica",
+          confidence: "ipotizzato",
+          settlement: true,
+        },
+        sources: [repertorio(53)],
       },
     ],
     words: [],
@@ -1006,8 +1997,51 @@ export const periods: Period[] = [
   {
     id: "origini",
     name: "Prima dei greci",
-    years: "Età protostorica",
+    years: "Preistoria e protostoria",
     sights: [
+      {
+        id: "san-pietro-neolitico",
+        title: "I coltivatori di San Pietro Lametino",
+        text: "Il Museo archeologico lametino collega gli strumenti in pietra a comunità di agricoltori. Il punto indica la località odierna. Ignoriamo dove sorgessero le case.",
+        place: "san-pietro-lametino",
+        site: {
+          id: "san-pietro-lametino",
+          name: "San Pietro Lametino",
+          kind: "Presenza agricola",
+          dating: "Neolitico",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [museoLametino],
+      },
+      {
+        id: "burrone-colonnello",
+        title: "Due epoche nella stessa grotta",
+        text: "Sul monte Sant’Elia si sono trovati frammenti di ceramica neolitica e greca. Fra i due ritrovamenti rimane un intervallo di millenni.",
+        site: {
+          id: "burrone-colonnello",
+          name: "Grotta del Burrone del Colonnello",
+          kind: "Grotta",
+          dating: "Neolitico ed età greca",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(42)],
+      },
+      {
+        id: "grotta-manichelli",
+        title: "Tre fasi nella grotta di Manichelli",
+        text: "Sul monte Sant’Elia i frammenti più antichi di questa grotta risalgono al Bronzo finale. Altri frammenti appartengono a due fasi successive, ellenistica e romana.",
+        site: {
+          id: "grotta-manichelli",
+          name: "Grotta di Manichelli",
+          kind: "Grotta",
+          dating: "Bronzo finale, età ellenistica e romana",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(44)],
+      },
       {
         id: "nome-lamezia",
         title: "Il nome di Lamezia",

@@ -16,6 +16,8 @@ export const fasi = elencoFasi;
 const perFase = new Map(fasi.map((f) => [f.id, f]));
 export const testate: Record<string, string> = {
   "www.ansa.it": "ANSA",
+  "www.lameziainforma.it": "LameziaInforma",
+  "www.quotidianodelsud.it": "Il Quotidiano del Sud",
   "calabria7.news": "Calabria7",
   "www.lametino.it": "il Lametino",
   "www.corrieredellacalabria.it": "Corriere della Calabria",
