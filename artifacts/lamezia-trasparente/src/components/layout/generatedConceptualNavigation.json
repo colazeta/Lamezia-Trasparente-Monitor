@@ -30,6 +30,7 @@
   "/opendata": "Dataset e indicatori",
   "/opendata/:id": "Dataset e indicatori",
   "/atlante-territoriale": "Mappe e beni",
+  "/plastico/": "Mappe e beni",
   "/atlante-elettorale": "Mappe e beni",
   "/vivere-lamezia": "Mappe e beni",
   "/terzo-settore": "Mappe e beni",
