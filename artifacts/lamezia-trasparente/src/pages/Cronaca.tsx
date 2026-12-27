@@ -413,7 +413,7 @@ export function Cronaca() {
           }}><Search size={19} /></button>
           <button type="button" className="cr-tool" aria-label="Mostra o nascondi strumenti" aria-expanded={strumenti} onClick={() => setStrumenti(!strumenti)}><SlidersHorizontal size={19} /></button>
         </div>
-        <section data-tools={strumenti || vista !== "Episodi"}
+        <section data-tools={strumenti || filtrata || vista !== "Episodi"}
           tabIndex={-1}
           ref={filtri}
           aria-label="Filtri della rassegna"

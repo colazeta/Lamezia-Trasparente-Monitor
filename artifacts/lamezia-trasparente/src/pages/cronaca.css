@@ -901,3 +901,5 @@
   .cr-entry .cr-stamp,.cr-entry .cr-story { padding:.75rem clamp(.5rem,3.5vw,1rem); }
   .cr-page .cr-stamp button { font-size:clamp(.85rem,3.8vw,.94rem); letter-spacing:-.025em; }
 }
+
+.cr-page .cr-story .row-open { min-height:44px; }

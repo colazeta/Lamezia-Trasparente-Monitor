@@ -1751,10 +1751,21 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
-  const chronicle = ".cr-entry .cr-sources summary";
+  const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
-  await checkSectionCover("cronaca");
+  await until("Cronache artwork, date and six stories", () => run(`
+    const art = document.querySelector(".cr-edizione img");
+    return art?.naturalWidth > 0 && document.querySelector(".cr-edizione h1")?.textContent.includes("Lamezia") &&
+      document.querySelectorAll(".cr-entry .cr-stamp time").length === 6 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  await tap('.cr-pager [aria-label="Pagina successiva"]');
+  await until("Next six episodes", () => has('.cr-pager [aria-label="Pagina 2"][aria-current="page"]'));
+  await tap('.cr-pager [aria-label="Pagina precedente"]');
+  await until("First six episodes", () => has('.cr-pager [aria-label="Pagina 1"][aria-current="page"]'));
+  await tap(".cr-tool:last-child");
+  await until("Chronicle tools visible", () => has('.cr-filters[data-tools="true"]'));
   await checkLayout(".cr-toggle");
   await checkLayout(".cr-query input");
   await tap(".cr-toggle");
