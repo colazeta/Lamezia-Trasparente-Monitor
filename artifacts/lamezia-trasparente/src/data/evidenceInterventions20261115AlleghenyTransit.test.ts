@@ -24,6 +24,14 @@ describe("Allegheny County Discounted Fares Pilot RCT — 2026-11-15", () => {
     expect(record.interventionStatus).toContain("NON è stato generalizzato");
     expect(record.limitations.join(" ")).toContain("GPS");
   });
+  it("links to the closed Lamezia consultation without treating responses as findings", () => {
+    expect(record.lameziaAdaptation).toContain("19 marzo 2026");
+    expect(record.lameziaAdaptation).toContain("oltre 450 questionari compilati");
+    expect(record.lameziaAdaptation).toContain("non un risultato sulla domanda di mobilità o un atto di adozione");
+    expect(record.lameziaAdaptation).not.toContain("avviato nel 2026");
+    expect(record.evaluationStudies.some(study => study.url === "https://comune.lamezia-terme.cz.it/it/news/1968862")).toBe(true);
+    expect(record.evaluationStudies.some(study => study.url.includes("/161099"))).toBe(false);
+  });
   it("preserves source traceability and unfavourable/null outcomes", () => {
     expect(record.primarySource.url).toContain("analytics.alleghenycounty.us");
     expect(record.evaluationStudies.some(study => study.url.endsWith("Discounted-Fares-Report_2025_ACDHS.pdf"))).toBe(true);

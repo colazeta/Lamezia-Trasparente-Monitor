@@ -34,6 +34,7 @@ import {
   findPublicationByPublicIdentifier,
   type PublicActIdentifier,
 } from "./publicActLookup";
+import { publicSearchCoverage } from "./publicSearchCoverage";
 import { normaliseSearchText } from "@workspace/publication-standardisation";
 
 // Strato di accesso ai dati condiviso dall'API pubblica REST e dal server MCP,
@@ -57,6 +58,10 @@ export type Paginated<T> = {
     total: number;
     totalPages: number;
   };
+};
+
+type PublicSearchPage<T> = Paginated<T> & {
+  coverage: ReturnType<typeof publicSearchCoverage>;
 };
 
 export function parsePagination(query: Record<string, unknown>): Pagination {
@@ -123,16 +128,17 @@ function documentFilters(query: Record<string, unknown>): SQL[] {
   return conditions;
 }
 
-function filterPublicDocuments(
-  rows: NonNullable<ReturnType<typeof mapPublicDocument>>[],
-  query: Record<string, unknown>,
-) {
+function publicDocumentFilters(query: Record<string, unknown>) {
   const q = asString(query.q);
   const normalisedQuery = q ? normaliseSearchText(q) : null;
   const tipologia = asString(query.tipologia);
   const isPnrr = asBool(query.isPnrr);
   const hasMarkdown = asBool(query.hasMarkdown);
-  return rows.filter((row) => {
+  const active =
+    Boolean(normalisedQuery || tipologia) ||
+    isPnrr !== undefined ||
+    hasMarkdown !== undefined;
+  function matches(row: NonNullable<ReturnType<typeof mapPublicDocument>>) {
     if (
       normalisedQuery &&
       !row.presentation.search_text.includes(normalisedQuery)
@@ -144,12 +150,13 @@ function filterPublicDocuments(
     if (hasMarkdown !== undefined && row.hasMarkdown !== hasMarkdown)
       return false;
     return true;
-  });
+  }
+  return { active, matches };
 }
 
 export async function listDocuments(
   query: Record<string, unknown>,
-): Promise<Paginated<NonNullable<ReturnType<typeof mapPublicDocument>>>> {
+): Promise<PublicSearchPage<NonNullable<ReturnType<typeof mapPublicDocument>>>> {
   const pagination = parsePagination(query);
   const conditions = documentFilters(query);
   const where = conditions.length ? and(...conditions) : undefined;
@@ -158,18 +165,26 @@ export async function listDocuments(
     .from(publicationsTable)
     .where(where)
     .orderBy(desc(publicationsTable.pubStart), desc(publicationsTable.id));
-  const projected = filterPublicDocuments(
-    rows.flatMap((row) => {
+  const filters = publicDocumentFilters(query);
+  const projected = rows
+    .flatMap((row) => {
       const item = mapPublicDocument(row);
       return item ? [item] : [];
-    }),
-    query,
-  );
-  return envelope(
+    })
+    .filter(filters.matches);
+  const result = envelope(
     projected.slice(pagination.offset, pagination.offset + pagination.pageSize),
     projected.length,
     pagination,
   );
+  return {
+    ...result,
+    coverage: publicSearchCoverage(
+      "documents",
+      conditions.length > 0 || filters.active,
+      result.pagination,
+    ),
+  };
 }
 
 export async function getDocument(identifier: PublicActIdentifier) {
@@ -274,7 +289,7 @@ function contractFilters(query: Record<string, unknown>): SQL[] {
 
 export async function listContracts(
   query: Record<string, unknown>,
-): Promise<Paginated<ReturnType<typeof mapContract>>> {
+): Promise<PublicSearchPage<ReturnType<typeof mapContract>>> {
   const pagination = parsePagination(query);
   const conditions = contractFilters(query);
   const where = conditions.length ? and(...conditions) : undefined;
@@ -293,7 +308,15 @@ export async function listContracts(
       .where(where),
   ]);
 
-  return envelope(rows.map(mapContract), count, pagination);
+  const result = envelope(rows.map(mapContract), count, pagination);
+  return {
+    ...result,
+    coverage: publicSearchCoverage(
+      "contracts",
+      conditions.length > 0,
+      result.pagination,
+    ),
+  };
 }
 
 export async function getContract(

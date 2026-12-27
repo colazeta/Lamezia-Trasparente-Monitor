@@ -79,12 +79,12 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261118 = [
   {
     "id": "coordinamento-sport-impianti-associazioni-2026",
     "title": "Coordinamento delle associazioni sportive per l'accesso agli impianti pubblici",
-    "summary": "Il 17 novembre 2026 alcune associazioni sportive lametine, senza elenco nominativo dei soggetti aderenti, rendono nota l'intenzione di creare un Coordinamento Territoriale per lo Sport. Annunciano la richiesta di accesso agli atti comunali sugli impianti e sui criteri di concessione degli spazi e un incontro con Sindaco, assessore e uffici per discutere disponibilità, sicurezza, manutenzione e uso delle palestre scolastiche. Si tratta di iniziative dichiarate come future, non di atti presentati o di un tavolo già istituito.",
+    "summary": "Il 17 novembre 2026 alcune associazioni sportive lametine, senza elenco nominativo dei soggetti aderenti, rendono nota l'intenzione di creare un Coordinamento Territoriale per lo Sport. Annunciano la richiesta di accesso agli atti comunali sugli impianti e sui criteri di concessione degli spazi e un incontro con Sindaco, assessore e uffici per discutere disponibilità, sicurezza, manutenzione e uso delle palestre scolastiche. Si tratta di iniziative dichiarate come future, non di atti presentati o di un tavolo già istituito. Il 25 novembre il Coordinamento riferisce un incontro con l’assessore Pirelli e il funzionario Serra; nella nota del 27 novembre chiede una ricognizione pubblica degli impianti entro Natale e affronta il nuovo regolamento per i bandi sportivi.",
     "promoterId": "associazioni-sportive-lametine-coordinamento-territoriale",
     "promoter": "Associazioni sportive lametine promotrici del Coordinamento Territoriale per lo Sport",
     "promoterType": "associazione",
     "coPromoters": [],
-    "periodLabel": "17 novembre 2026",
+    "periodLabel": "17–27 novembre 2026",
     "year": "2026",
     "theme": "Trasparenza e coordinamento nell'uso degli impianti sportivi",
     "threadId": "impianti-sportivi-accesso-criteri-coordinamento-2026",
@@ -96,10 +96,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261118 = [
     "sourceUrl": "https://www.lameziainforma.it/sport/2026/11/17/coordinamento-territoriale-per-lo-sport-a-lamezia-terme-contro-lesistente-realta-degli-impianti/70306/",
     "status": "proposta_emersa",
     "linkedActs": [],
-    "verificationNote": "LameziaInforma attribuisce il progetto ad alcune associazioni sportive non identificate singolarmente. Non è stato acquisito un atto costitutivo, un elenco aderenti, un'istanza protocollata di accesso, un incontro confermato o accordi con Provincia, scuole, CONI o federazioni. Le questioni di sicurezza/manutenzione e trasparenza sono obiettivi dei promotori, non non-conformità accertate. Destinatario documentato; la competenza su ciascun impianto e palestra dipende dai titoli specifici e non è inferita: not_assessed. Ambito citywide senza coordinate WGS84.",
-    "evidenceLevel": "fonte_stampa",
+    "verificationNote": "LameziaInforma attribuisce il progetto ad alcune associazioni sportive non identificate singolarmente. Non è stato acquisito un atto costitutivo, un elenco aderenti, un'istanza protocollata di accesso, un incontro confermato o accordi con Provincia, scuole, CONI o federazioni. Le questioni di sicurezza/manutenzione e trasparenza sono obiettivi dei promotori, non non-conformità accertate. Destinatario documentato; la competenza su ciascun impianto e palestra dipende dai titoli specifici e non è inferita: not_assessed. Ambito citywide senza coordinate WGS84. Aggiornamento del 27 novembre: il comunicato del Coordinamento documenta il resoconto dell’incontro del 25 novembre e riferisce disponibilità al dialogo e rassicurazioni sulle tempistiche dei bandi. La PEC per richiedere l’incontro è dichiarata ma non acquisita; non prova il deposito formale della proposta. Non sono acquisiti verbale comunale, mappatura pubblicata, regolamento approvato o riaperture. L’interlocuzione con la IV Commissione e il ricorso al Difensore civico sono prospettati, non verificati come avvenuti.",
+    "evidenceLevel": "ricostruzione_multi_fonte",
     "firstSeen": "2026-11-17",
-    "lastUpdated": "2026-11-17",
+    "lastUpdated": "2026-11-27",
     "events": [
       {
         "id": "associazioni-sportive-coordinamento-presentazione-2026-11-17",
@@ -109,6 +109,26 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261118 = [
         "summary": "Annunciati un coordinamento, una futura istanza di accesso agli atti e un confronto con Comune e altri soggetti. Nessun deposito o incontro verificato.",
         "sourceLabel": "LameziaInforma — proposta di coordinamento sportivo, 17 novembre 2026",
         "sourceUrl": "https://www.lameziainforma.it/sport/2026/11/17/coordinamento-territoriale-per-lo-sport-a-lamezia-terme-contro-lesistente-realta-degli-impianti/70306/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "coordinamento-sport-incontro-comune-2026-11-25",
+        "date": "2026-11-25",
+        "type": "risposta_istituzionale",
+        "title": "Incontro con assessore e ufficio sport, riferito dal Coordinamento",
+        "summary": "Nel resoconto del 27 novembre il Coordinamento riferisce il confronto del 25 con l’assessore Pirelli e il funzionario Serra, disponibilità al dialogo e rassicurazioni sulle tempistiche dei bandi. Non risulta acquisito un verbale istituzionale.",
+        "sourceLabel": "LameziaTerme.it — comunicato del Coordinamento del 27 novembre",
+        "sourceUrl": "https://www.lameziaterme.it/lamezia-terme-sport-impianti-confronto-costruttivo-tra-comune-coordinamento/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "coordinamento-sport-mappatura-bandi-2026-11-27",
+        "date": "2026-11-27",
+        "type": "aggiornamento",
+        "title": "Richiesta di mappatura pubblica e confronto sul regolamento dei bandi",
+        "summary": "Il Coordinamento chiede di pubblicare entro Natale una ricognizione degli impianti chiusi e delle relative cause, affronta il nuovo regolamento dei bandi e annuncia un’interlocuzione con il presidente della IV Commissione. Nessun nuovo regolamento, calendario della commissione o intervento attuato è verificato.",
+        "sourceLabel": "LameziaTerme.it — comunicato del Coordinamento",
+        "sourceUrl": "https://www.lameziaterme.it/lamezia-terme-sport-impianti-confronto-costruttivo-tra-comune-coordinamento/",
         "evidenceLevel": "fonte_stampa"
       }
     ]

@@ -1,0 +1,86 @@
+{
+  "municipality": "Lamezia Terme",
+  "istatCode": "079160",
+  "year": 2025,
+  "totals": {
+    "arrivals": 48069,
+    "nights": 78320
+  },
+  "months": [
+    {
+      "period": "2025-01",
+      "arrivals": 2398,
+      "nights": 4004
+    },
+    {
+      "period": "2025-02",
+      "arrivals": 2454,
+      "nights": 4229
+    },
+    {
+      "period": "2025-03",
+      "arrivals": 2626,
+      "nights": 4251
+    },
+    {
+      "period": "2025-04",
+      "arrivals": 3585,
+      "nights": 5515
+    },
+    {
+      "period": "2025-05",
+      "arrivals": 3928,
+      "nights": 6061
+    },
+    {
+      "period": "2025-06",
+      "arrivals": 4645,
+      "nights": 7081
+    },
+    {
+      "period": "2025-07",
+      "arrivals": 6142,
+      "nights": 10022
+    },
+    {
+      "period": "2025-08",
+      "arrivals": 7089,
+      "nights": 13683
+    },
+    {
+      "period": "2025-09",
+      "arrivals": 5435,
+      "nights": 8427
+    },
+    {
+      "period": "2025-10",
+      "arrivals": 4365,
+      "nights": 6308
+    },
+    {
+      "period": "2025-11",
+      "arrivals": 3063,
+      "nights": 4826
+    },
+    {
+      "period": "2025-12",
+      "arrivals": 2339,
+      "nights": 3913
+    }
+  ],
+  "source": {
+    "publisher": "Istat",
+    "flow": "DF_BULK_DCSC_OCCUPCOLLE",
+    "url": "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip",
+    "workbook": "2_dati_comunali.xlsx",
+    "zipSha256": "34de435ceeba173ccc40b9fdf56c2cfcf07425feb522b10407b72df3b93466e4",
+    "workbookSha256": "f900914afe009aeb05ee34ea12d31a7233cf55bff5cef3424cda4df6df48c592",
+    "workbookDate": "2026-07-15",
+    "verifiedAt": "2026-12-09",
+    "annualSheet": "Comunali annuali | Annual data",
+    "annualRow": 4078,
+    "monthlySheet": "Comunali Mensili | Monthly data",
+    "monthlyRow": 2261,
+    "methodologyFlag": "(f)"
+  }
+}

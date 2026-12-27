@@ -148,9 +148,8 @@ export function PopulationHouseholdsPanel() {
             Come cambiano le famiglie
           </h3>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            Numero di famiglie, popolazione residente in famiglia e dimensione
-            media. La serie usa gli stessi bilanci P02 già versionati
-            nell'Osservatorio, senza una seconda copia della fonte.
+            Quante famiglie, quante persone ci vivono e quanto sono grandi in
+            media.
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
@@ -215,8 +214,7 @@ export function PopulationHouseholdsPanel() {
           <CardHeader>
             <CardTitle>Numero di famiglie nel tempo</CardTitle>
             <CardDescription>
-              Stock al 31 dicembre per le annualità P02 effettivamente presenti
-              nell'archivio versionato.
+              Famiglie al 31 dicembre, per gli anni presenti in archivio.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -300,9 +298,8 @@ export function PopulationHouseholdsPanel() {
               Composizione delle famiglie nel 2023
             </CardTitle>
             <CardDescription>
-              Famiglie anagrafiche per numero di componenti, aggregate dalle
-              sezioni censuarie di Lamezia Terme. Questa fotografia resta fissa
-              anche quando si cambia l'anno nel selettore dello storico.
+              Famiglie per numero di componenti. La fotografia è del 2023 e non
+              cambia con l’anno scelto.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -454,10 +451,8 @@ function StaticHouseholdCompositionFallback() {
           Come cambiano le famiglie
         </h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          La serie annuale P02 e la fotografia censuaria 2023 hanno periodi e
-          funzioni distinti. Quando il servizio annuale non risponde, il profilo
-          strutturale ISTAT resta disponibile dal JSON canonico incluso nella
-          pubblicazione.
+          Serie annuale e fotografia 2023 sono dati distinti. Se la prima non
+          risponde, la seconda resta disponibile.
         </p>
       </div>
 
@@ -470,9 +465,8 @@ function StaticHouseholdCompositionFallback() {
                 Serie annuale non disponibile in questa sessione
               </p>
               <p>
-                L'endpoint demografico non ha restituito un profilo P02
-                utilizzabile, quindi qui non vengono mostrati conteggi annuali.
-                La fotografia ISTAT 2023 verificata è consultabile qui sotto.
+                I conteggi annuali non sono disponibili ora. Qui sotto trovi la
+                fotografia ISTAT 2023.
               </p>
             </div>
           </div>

@@ -80,7 +80,193 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "welfare-tavoli-permanenti-forum-terzo-settore-2025": {
+    status: "partially_verified",
+    primaryAuthority: {
+      id: "comune-lamezia-terme",
+      label: "Comune di Lamezia Terme — capofila dell’Ambito Territoriale Sociale",
+      level: "municipal",
+      sourceLabel: "Comune — avvisi ATS del 30 ottobre e del 24 dicembre 2026; determinazioni n. 1656 e n. 2168",
+      sourceUrl: "https://comune.lamezia-terme.cz.it/it/news/2101326",
+    },
+    note: "L’avviso ufficiale del 30 ottobre identifica il Comune come capofila ATS e l’avviso del 24 dicembre documenta che il settore competente ha disposto l’avvio dei tavoli e pubblicato l’elenco degli ammessi. È verificato il ruolo procedurale comunale nella costituzione dei tavoli, non l’intera ripartizione delle attribuzioni nella co-programmazione dei servizi, né la competenza esclusiva. Fonte complementare: https://comune.lamezia-terme.cz.it/it/news/manifestazione-di-interesse-per-la-costituzione-dei-tavoli-tematici-permanenti . Nessuna inferenza dal destinatario o dalla materia.",
+  },
+"cimiteri-ampliamento-riqualificazione-lamezia-domani-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Servizi Manutentivi",
+    "level": "municipal",
+    "sourceLabel": "Comune — scheda istituzionale Settore Servizi Manutentivi",
+    "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/settore-servizi-manutentivi"
+  },
+  "note": "La scheda ufficiale include servizi cimiteriali e lavori tra gli ambiti del settore. Riscontro limitato all’ambito operativo comunale, non prova del potere di approvare lo studio, il finanziamento o l’ampliamento né della ripartizione con il gestore. Destinatario separato."
+},
+"sanita-organici-specialistica-fdi-lamezia-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "asp-catanzaro",
+    "label": "ASP di Catanzaro",
+    "level": "health_authority",
+    "sourceLabel": "ASP — U.O. Assistenza Specialistica, Distretto del Lametino",
+    "sourceUrl": "https://www.asp.cz.it/distretti-sanitari/distretto-socio-sanitario-di-lamezia-terme/assistenza-specialistica/"
+  },
+  "note": "La scheda ufficiale dell’U.O. documenta la gestione dei rapporti con specialisti e infermieri e il controllo delle prestazioni, a sostegno del ruolo operativo dell’ASP per la specialistica. Non accerta il potere di disporre l’aumento delle ore, le specifiche assegnazioni o le risorse necessarie. Assessment parziale, fondato sulla fonte amministrativa e non sul destinatario. La convocazione per l’incarico di direttore di Urologia del 25 novembre precede la proposta e non ne rappresenta una risposta."
+},
+"una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — capofila dell’Ambito Territoriale Sociale",
+    "level": "municipal",
+    "sourceLabel": "Comune — avviso Una Casa per Tutti, 15 dicembre 2026",
+    "sourceUrl": "https://comune.lamezia-terme.cz.it/it/news/avviso-pubblico-una-casa-per-tutti-2097235"
+  },
+  "note": "L’avviso documenta le liquidazioni a cura dell’Ambito e la dipendenza dai successivi trasferimenti regionali. Verificato il ruolo operativo del Comune capofila e dell’Ambito per il pagamento, non il potere di rifinanziare la misura né le competenze sul recupero degli alloggi. Nessuna inferenza dal destinatario; l’avviso precede la richiesta."
+},
+"spesa-festivita-tari-progetto-civico-italia-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme",
+    "level": "municipal",
+    "sourceLabel": "Comune — riapertura termini riduzioni TARI, 3 agosto 2026",
+    "sourceUrl": "https://comune.lamezia-terme.cz.it/it/news/115171/riaperti-i-termini-di-presentazione-di-agevolazione-delle-riduzioni-tari"
+  },
+  "note": "L’avviso richiama la deliberazione consiliare n. 64 del 30 luglio e l’art. 23 del regolamento TARI: documenta un procedimento comunale sulle riduzioni. Non accerta la fattibilità della specifica estensione né la disponibilità o riallocabilità delle risorse delle festività. Non è una risposta alla proposta."
+},
+"trasporto-scolastico-accessibile-progetto-civico-italia-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Servizi alla Persona",
+    "level": "municipal",
+    "sourceLabel": "Comune di Lamezia Terme — avviso per l’assegnazione di voucher per trasporto degli alunni con disabilità, 7 dicembre 2026",
+    "sourceUrl": "https://comune.lamezia-terme.cz.it/it/news/115171/avviso-pubblico-per-l-assegnazione-di-voucher-per-trasporto-degli-alunni-con-disabilita"
+  },
+  "note": "L’avviso ufficiale documenta il ruolo del Comune e del Settore Servizi alla Persona nella procedura di potenziamento del trasporto scolastico tramite voucher. Non stabilisce il riparto delle responsabilità per un diverso modello di erogazione diretta o personalizzata del servizio. L’avviso precede il comunicato e non costituisce risposta o recepimento; nessuna inferenza dal destinatario."
+},
+  "isola-ecologica-rotoli-organizzazione-masi-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme",
+    "level": "municipal",
+    "sourceLabel": "Comune di Lamezia Terme — scheda Isola ecologica",
+    "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/news/115178/isola-ecologica"
+  },
+  "note": "La scheda comunale documenta la titolarità comunale del centro e la gestione affidata a Lamezia Multiservizi, che pubblica gli orari del servizio (https://www.lameziamultiservizi.it/ambiente/isola-ecologica/). È verificato il coinvolgimento nella gestione del centro; non sono acquisiti contratto, standard, deleghe o riparto delle responsabilità sulle singole procedure e sui carichi di lavoro. Nessuna inferenza dal destinatario."
+},
+  "videosorveglianza-urbana-liberali-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme",
+      "level": "municipal",
+      "sourceLabel": "Ministero dell'Interno — scheda POC Videosorveglianza urbana, Comune beneficiario",
+      "sourceUrl": "https://ponlegalita.interno.gov.it/node/12020"
+    },
+    "note": "La scheda ministeriale individua il Comune beneficiario del progetto da 250.000 euro; lo schema DUP comunale (pp. 92 e 134, https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup/2026-2028/dup-2026-2028.pdf#page=134) documenta il programma e la sala di controllo. Valutazione limitata al progetto comunale, non alle competenze sui pattugliamenti delle altre forze dell'ordine. Nessuna inferenza dal destinatario o prova di completamento."
+  },
+  "polizia-locale-mobilita-serratore-vescio-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Economico-Finanziario",
+    "level": "municipal",
+    "sourceLabel": "Comune — avviso di mobilità esterna per quattro Istruttori Agenti di Vigilanza, 11 marzo 2026",
+    "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/news/mobilita-volontaria-esterna-istruttore-di-vigilanza"
+  },
+  "note": "L'avviso ufficiale documenta la procedura comunale ex art. 30 d.lgs. 165/2001 per quattro posti e il settore che la cura. Non stabilisce l'esito, l'autorizzazione COSFEL o la fattibilità degli altri reclutamenti. Competenza non inferita dal destinatario."
+},
+
+  "imposta-soggiorno-revisione-regolamento-masi-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme — Consiglio comunale",
+      "level": "municipal",
+      "sourceLabel": "Gazzetta Ufficiale — d.lgs. 23/2011, art. 4",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=011G0066&art.dataPubblicazioneGazzetta=2011-03-23&art.flagTipoArticolo=0&art.idArticolo=4&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1"
+    },
+    "note": "La potestà comunale di regolamentare il tributo, comprese esenzioni e riduzioni, è documentata dall’art. 4. Non sono accertati tutti i presupposti delle modifiche concrete né la loro approvazione; distinto dalla Giunta destinataria della richiesta."
+  },
+  "campanella-fiorentino-riscaldamento-vescio-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "provincia-catanzaro",
+      "label": "Provincia di Catanzaro",
+      "level": "other",
+      "sourceLabel": "Gazzetta Ufficiale — circolare del 20 agosto 1998, richiamo alla legge 23/1996, art. 3, commi 1 e 2",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=098A7441&atto.dataPubblicazioneGazzetta=1998-08-20&atto.tipoProvvedimento=CIRCOLARE"
+    },
+    "note": "La normativa attribuisce alle province manutenzione e riscaldamento degli edifici delle scuole secondarie superiori. Il polo è un istituto di istruzione secondaria superiore (https://www.pololicealecampanellafiorentino.edu.it/struttura/istituto-scolastico/). Non acquisiti eventuali deleghe, contratto di gestione, causa specifica del guasto o riparto operativo dei lavori."
+  },
   ...baseline.PROPOSAL_COMPETENCE_ASSESSMENTS,
+  "illuminazione-bucolia-branca-raso-2026": {
+    "status": "partially_verified",
+    "involvedAuthorities": [
+      {
+        "id": "comune-lamezia-terme",
+        "label": "Comune di Lamezia Terme — Ufficio Controllo di gestione delle manutenzioni",
+        "level": "municipal",
+        "sourceLabel": "Comune di Lamezia Terme — competenze dell’Ufficio Controllo di gestione delle manutenzioni",
+        "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni"
+      }
+    ],
+    "note": "La fonte ufficiale documenta la gestione comunale del servizio esternalizzato di illuminazione pubblica. Non dimostra la responsabilità per il guasto, il riparto contrattuale, la necessità dell’autorizzazione specifica o l’avvenuta sostituzione del palo. Nessuna autorità primaria inferita."
+  },
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme — uffici comunali detentori dei documenti",
+      "level": "municipal",
+      "sourceLabel": "Regolamento del Consiglio comunale, art. 12, comma 1",
+      "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/regolamento-di-funzionamento-del-consiglio-comunale-modificato-con-deliberazione-di-consiglio-comunale-n-1-del-31-01-2025"
+    },
+    "note": "L’art. 12, comma 1, del Regolamento consiliare, verificato nel testo ufficiale a pagina 15, prevede l’accesso dei consiglieri alle informazioni in possesso degli uffici e agli atti utili al mandato. Non prova la disponibilità o consegna degli specifici elaborati né la competenza sulle scelte progettuali o sulle opere."
+  },
+  "imposta-soggiorno-esenzione-disabilita-nicotera-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme — Consiglio comunale",
+      "level": "municipal",
+      "sourceLabel": "Gazzetta Ufficiale — d.lgs. 14 marzo 2011 n. 23, art. 4, commi 1 e 3",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=011G0066&art.dataPubblicazioneGazzetta=2011-03-23&art.flagTipoArticolo=0&art.idArticolo=4&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1"
+    },
+    "note": "La norma istitutiva documenta la potestà regolamentare comunale sull’imposta e la possibilità di prevedere esenzioni e riduzioni. Non accertati i requisiti della specifica misura, il testo dello schema locale o l’approvazione della modifica; assessment parziale indipendente dal destinatario."
+  },
+  "via-settembrini-illuminazione-pagliaro-2026": {
+    "status": "partially_verified",
+    "involvedAuthorities": [
+      {
+        "id": "comune-lamezia-terme",
+        "label": "Comune di Lamezia Terme — Ufficio Controllo di gestione delle manutenzioni",
+        "level": "municipal",
+        "sourceLabel": "Comune di Lamezia Terme — competenze dell’Ufficio Controllo di gestione delle manutenzioni",
+        "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni"
+      }
+    ],
+    "note": "La fonte istituzionale attribuisce all’ufficio la gestione del servizio esternalizzato di illuminazione pubblica. Documenta il coinvolgimento del Comune sulla misura, non la responsabilità per il guasto o il riparto degli interventi straordinari con il gestore. Nessuna autorità primaria inferita."
+  },
+  "via-settembrini-illuminazione-cristiano-villella-2026": {
+    status: "partially_verified",
+    involvedAuthorities: [{ id: "comune-lamezia-terme", label: "Comune di Lamezia Terme — Ufficio Controllo di gestione delle manutenzioni", level: "municipal", sourceLabel: "Comune di Lamezia Terme — competenze dell'Ufficio Controllo di gestione delle manutenzioni", sourceUrl: "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni" }],
+    note: "La scheda ufficiale attribuisce all'ufficio la gestione del servizio esternalizzato di pubblica illuminazione. Sostiene il coinvolgimento del Comune, non la responsabilità sullo specifico guasto o il riparto della manutenzione straordinaria con il gestore; nessuna autorità primaria inferita dal destinatario.",
+  },
+  "partecipate-accesso-atti-flussi-informativi-masi-2026": {
+    status: "partially_verified",
+    primaryAuthority: { id: "comune-lamezia-terme", label: "Comune di Lamezia Terme — uffici comunali", level: "municipal", sourceLabel: "Regolamento consiliare, art. 12, commi 1 e 4", sourceUrl: "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/regolamento-di-funzionamento-del-consiglio-comunale-modificato-con-deliberazione-di-consiglio-comunale-n-1-del-31-01-2025" },
+    involvedAuthorities: [{ id: "presidente-consiglio-comunale-lamezia-terme", label: "Presidente del Consiglio comunale di Lamezia Terme", level: "municipal", sourceLabel: "Regolamento consiliare, art. 29, comma 6", sourceUrl: "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/regolamento-di-funzionamento-del-consiglio-comunale-modificato-con-deliberazione-di-consiglio-comunale-n-1-del-31-01-2025" }],
+    note: "Art. 12 del Regolamento consiliare ufficiale: diritto di accesso alle informazioni detenute dagli uffici comunali e dagli enti e aziende dipendenti; art. 29 c. 6: il Presidente, sentita la Conferenza dei Capigruppo, fissa la discussione delle relazioni presentate dai rappresentanti. Non accertata la detenzione dei singoli atti, la portata dell'obbligo di attestazione o la disciplina di ogni società. Destinatario distinto dalla base normativa.",
+  },
+  "palestra-gatti-igiene-gestione-cestistica-2026": {
+    status: "partially_verified",
+    primaryAuthority: { id: "asp-catanzaro", label: "ASP di Catanzaro — Dipartimento di Prevenzione", level: "health_authority", sourceLabel: "ASP Catanzaro — funzioni del Dipartimento di Prevenzione", sourceUrl: "https://www.asp.cz.it/dipartimenti/dipartimento-di-prevenzione/" },
+    note: "La fonte ufficiale documenta il ruolo di tutela della salute nelle attività sportive e di prevenzione sanitaria. Assessment limitato alla componente di verifica igienico-sanitaria; non prova la competenza specifica su un eventuale ordine di chiusura, né il riparto degli obblighi di pulizia e manutenzione tra Comune, gestore e utilizzatori. Non è confermato l'invio della segnalazione.",
+  },
   "polo-sportivo-paralimpico-stretto-iona-2026": {
     status: "partially_verified",
     primaryAuthority: {

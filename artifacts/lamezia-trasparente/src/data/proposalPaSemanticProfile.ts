@@ -154,6 +154,67 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+"Organici ospedalieri e specialistica ambulatoriale lametina": { primary: ps("2"), secondary: [ps("3")], mappingNote: "Il potenziamento delle prestazioni sanitarie è la materia primaria; gli organici sono dimensione lavorativa secondaria. Nessuna inferenza di competenza." },
+"Sostegno alla locazione e politiche abitative": { primary: ps("2"), secondary: [ps("5"), ps("9")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
+"Spesa comunale per le festività e agevolazioni tributarie": { primary: ps("9"), secondary: [ps("2"), ps("10")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
+"Manutenzione e sicurezza stradale di via Scalfaro": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
+"Coordinamento sulla fauna selvatica nelle aree urbane": { primary: ps("11"), secondary: [ps("8")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
+"Collegamenti ferroviari interregionali e accessibilità tariffaria": { primary: ps("4"), secondary: [], mappingNote: "Il servizio ferroviario è la misura principale; le agevolazioni sono parte della richiesta di accessibilità tariffaria, senza attribuzione automatica di competenza." },
+  "Accessibilità del trasporto scolastico per alunni con disabilità": { primary: ps("4"), secondary: [ps("1"), ps("2")], mappingNote: "Il servizio di trasporto è l’oggetto della proposta; educazione e inclusione sociale sono dimensioni secondarie. Nessuna inferenza di competenza." },
+  "Organizzazione del centro comunale di raccolta rifiuti a Rotoli": { primary: ps("11"), secondary: [], mappingNote: "Il servizio di raccolta rifiuti è la materia sostanziale (Ambiente); organizzazione e trasparenza sono facet operative, non materie tematiche. Nessuna inferenza di competenza." },
+  "Diritti dell'infanzia e ascolto istituzionale": { primary: ps("2"), mappingNote: "Il tema sostanziale è il benessere e la tutela dei minori; l'audizione è una modalità operativa e non prova competenza o adesione a un programma." },
+  "Organizzazione del commercio su aree pubbliche": { primary: ps("12"), mappingNote: "La misura riguarda il calendario del mercato e quindi Impresa e commercio; non si inferiscono competenze dalla materia." },
+  "Relazioni sindacali e organico della Polizia Locale": { primary: ps("3"), secondary: [ps("8")], mappingNote: "Il confronto sulle relazioni di lavoro è la misura principale (Vita lavorativa); sicurezza pubblica è secondaria per il servizio interessato. Nessuna inferenza di competenza." },
+  "Prevenzione dei furti e coordinamento della sicurezza pubblica": { primary: ps("8"), mappingNote: "Controlli e coordinamento di sicurezza pubblica; nessuna competenza inferita dalla classificazione." },
+  "Revisione del regolamento dell’imposta di soggiorno": { primary: ps("9"), secondary: [ps("2"), ps("7")], mappingNote: "Regolazione tributaria primaria; inclusione e turismo come classificazioni secondarie. Nessuna inferenza di competenza." },
+  "Riscaldamento e continuità didattica al Polo liceale Campanella-Fiorentino": { primary: ps("1"), secondary: [], mappingNote: "Manutenzione del servizio scolastico, materia Educazione e formazione. Nessuna inferenza di competenza o attuazione." },
+  "Ripristino e verifica dell’illuminazione pubblica a Bucolia e in città": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Illuminazione stradale come richiesta principale; sicurezza pubblica come secondaria. Nessuna inferenza di competenza o attuazione." },
+  "Accesso agli elaborati del progetto di Piazza Mazzini": { primary: eu("GOVE"), secondary: [ps("5"), ps("9")], mappingNote: "Accesso consiliare e trasparenza progettuale non rappresentati specificamente dalle 15 materie di servizio. Riutilizzo del fallback ufficiale EU Data Theme GOVE correlato al vocabolario della trasparenza; urbanistica e risorse pubbliche secondarie. Non prova consegna o attuazione." },
+  "Manutenzione e sicurezza stradale di via Cassiodoro": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },
+  "Illuminazione pubblica della zona industriale di San Pietro Lametino": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },
+  "Esenzioni dall’imposta di soggiorno per disabilità": { primary: ps("9"), secondary: [ps("2"), ps("7")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },
+  "Integrazione e prolungamento del trasporto pubblico serale": { primary: ps("4"), secondary: [ps("7")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },
+  "Illuminazione pubblica e sicurezza di via del Progresso": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie per le misure complementari. Nessuna inferenza di competenza o attuazione." },
+  "Tutela del litorale e alternativa alla portualità turistica": { primary: ps("11"), secondary: [ps("7"), ps("5"), ps("4")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie per le misure complementari. Nessuna inferenza di competenza o attuazione." },
+  "Pedonalizzazione natalizia di corso Numistrano": { primary: ps("4"), secondary: [ps("12"), ps("10")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie per le misure complementari. Nessuna inferenza di competenza o attuazione." },
+  "Ricollocazione della postazione territoriale di ambulanza": { primary: ps("2"), secondary: [], mappingNote: "Organizzazione del servizio sanitario di emergenza; nessuna inferenza di competenza o efficacia." },
+  "Rafforzamento degli organici del reparto di Oncologia": { primary: ps("2"), secondary: [ps("3")], mappingNote: "Primaria salute per la continuità assistenziale; vita lavorativa per organici e mansioni. Nessuna inferenza di competenza o attuazione." },
+  "Valorizzazione culturale delle sfere di Terina": { primary: ps("10"), secondary: [ps("7"), ps("4")], mappingNote: "Patrimonio culturale come materia primaria; promozione turistica e contesto aeroportuale come secondarie. Nessuna attribuzione di competenza o prova di installazione." },
+  "Risorse per il riutilizzo sociale dei beni confiscati": { primary: ps("8"), secondary: [ps("9")], mappingNote: "Riuso dei beni confiscati come misura di giustizia e legalità; destinazione di risorse pubbliche come secondaria. La petizione non costituisce deposito formale né attuazione." },
+  "Illuminazione pubblica e manutenzione di via Settembrini": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Ripristino dell’illuminazione stradale; sicurezza come materia secondaria, non attribuzione di competenza." },
+  "Candidatura comunale per approdo turistico leggero": { primary: ps("4"), secondary: [ps("7"), ps("5"), ps("11")], mappingNote: "Infrastruttura per il diporto; turismo, urbanistica e ambiente secondari. Nessuna inferenza di autorizzazione o competenza." },
+  "Verde urbano e adattamento al caldo": { primary: ps("11"), secondary: [ps("2"), ps("5")], mappingNote: "Primaria ambiente per verde e adattamento; salute e urbanistica come dimensioni secondarie." },
+  "Prevenzione della violenza di genere e sostegno territoriale": { primary: ps("2"), secondary: [ps("1"), ps("3"), ps("8")], mappingNote: "Primaria salute, benessere e assistenza per il sostegno territoriale e i centri antiviolenza; educazione, vita lavorativa e sicurezza come dimensioni secondarie." },
+  "Accesso agli atti e flussi informativi delle partecipate comunali": {
+    primary: eu("GOVE"), secondary: [ps("9")],
+    mappingNote: "Accesso consiliare e governance delle partecipate non sono adeguatamente rappresentati dalle 15 materie di servizio AgID; si usa il concetto ufficiale interoperabile EU Data Theme GOVE, già correlato al vocabolario nazionale della trasparenza. Finanze (AgID 9) secondaria per il controllo della partecipazione pubblica. Nessuna competenza o mancanza di atti inferita.",
+  },
+  "Igiene e organizzazione della gestione della palestra S. Gatti": {
+    primary: ps("10"), secondary: [ps("2"), ps("11")],
+    mappingNote: "Gestione dell'impianto sportivo (AgID 10); igiene sanitaria (2) e raccolta differenziata (11) secondarie. Non prova disservizi o competenze.",
+  },
+  "Manutenzione e drenaggio stradale a Magolà": {
+    primary: ps("4"),
+    secondary: [ps("8"), ps("11")],
+    mappingNote:
+      "Interventi sulla pavimentazione e sull'accessibilità di una strada urbana: Mobilità e trasporti (AgID 4). La sicurezza stradale (AgID 8) e il deflusso delle acque meteoriche (AgID 11) sono materie secondarie; il mapping non prova competenza comunale, deposito, causa degli allagamenti o attuazione.",
+  },
+  "Tutela dei locali e continuità assistenziale del Centro Fibrosi Cistica": {
+    primary: ps("2"),
+    mappingNote: "L'oggetto principale è la disponibilità dei locali per continuità di cure specialistiche: Salute, benessere e assistenza (AgID 2). La materia ufficiale è una classificazione tematica, non determina la competenza ASP, il deposito della diffida, la formalizzazione dell'intesa o l'attuazione delle misure.",
+  },
+  "Riorganizzazione sanitaria e polo di emergenza sismica": {
+    primary: ps("2"), secondary: [ps("8")],
+    mappingNote: "Rete clinica, riorganizzazione sanitaria e continuità assistenziale: Salute, benessere e assistenza (AgID 2). La protezione dalle maxi-emergenze è secondaria (AgID 8). Nessuna competenza, finanziamento o accreditamento è dedotto dalla classificazione.",
+  },
+  "Illuminazione pubblica e accessibilità dell'Area PIP Rotoli": {
+    primary: ps("4"), secondary: [ps("8"),ps("12")],
+    mappingNote: "Intervento sui punti luce e sull'accessibilità dell'area produttiva: Mobilità e trasporti (AgID 4), con sicurezza (AgID 8) e contesto imprenditoriale (AgID 12) secondari. La classificazione non prova competenze né attuazione.",
+  },
+  "Illuminazione pubblica e verifica degli interventi a Rotoli": {
+    primary: ps("4"), secondary: [ps("8"),ps("12")],
+    mappingNote: "Ripristino della visibilità sulle strade della zona produttiva (AgID 4); sicurezza (AgID 8) e attività produttive (AgID 12) sono classificazioni secondarie, senza inferire competenza, finanziamenti o appalti.",
+  },
   "Sicurezza e manutenzione delle alberature della villetta Reillo": {
     primary: ps("11"),
     secondary: [ps("8")],
@@ -198,6 +259,16 @@ const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
     primary: ps("4"),
     secondary: [ps("1"), ps("8")],
     mappingNote: "La richiesta riguarda il collegamento viario alla scuola (Mobilità e trasporti, AgID 4); il contesto educativo e i rischi segnalati giustificano AgID 1 e 8 come classificazioni secondarie. Non si inferisce competenza o proprietà dalla lettera indirizzata alla Provincia: not_assessed.",
+  },
+  "Trasparenza e partecipazione nella pianificazione urbanistica": {
+    primary: ps("5"),
+    secondary: [eu("GOVE")],
+    mappingNote: "La richiesta riguarda il governo urbanistico del territorio; il coinvolgimento del Consiglio e l'accesso agli atti sono classificati come secondaria ufficiale EU Data Theme GOVE. Nessuna competenza inferita.",
+  },
+  "Ampliamento e riqualificazione dei cimiteri esistenti": {
+    primary: ps("5"),
+    secondary: [ps("2")],
+    mappingNote: "Programmazione e fattibilità di ampliamento degli spazi cimiteriali: Catasto e urbanistica primaria, servizi alle famiglie secondari. Nessuna competenza inferita dal tema.",
   },
   "Programmazione del nuovo cimitero e verifica degli spazi cimiteriali": {
     primary: ps("5"),
@@ -397,6 +468,21 @@ const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
   "Mobilità, aeroporto e sviluppo territoriale": {
     primary: ps("4"),
     secondary: [ps("7")],
+  },
+  "Accordi tariffari per i collegamenti aerei regionali": {
+    primary: ps("4"),
+    secondary: [ps("9")],
+    mappingNote:
+      "La richiesta principale riguarda le condizioni di accessibilità economica dei servizi di trasporto aereo (AgID 4). Incentivi e risorse pubbliche sono una materia secondaria finanziaria (AgID 9). La classificazione non attribuisce competenze né comprova accordi, vincoli sui prezzi o finanziamenti effettivi.",
+  },
+  "Aree comunali recintate per lo sgambamento dei cani": {
+    primary: ps("11"),
+    secondary: [ps("10")],
+    mappingNote: "La proposta principale riguarda aree verdi comunali attrezzate e benessere animale (AgID 11 Ambiente), con fruizione ricreativa dei parchi come materia secondaria (AgID 10 Cultura e tempo libero). La classificazione non attribuisce competenza né prova il deposito della proposta del 2023 o il nesso causale con l'atto comunale del 2026.",
+  },
+  "Programmazione di eventi natalizi nei quartieri": {
+    primary: ps("10"),
+    mappingNote: "Il programma di eventi e animazione per le festività rientra in Cultura e tempo libero (AgID 10). La richiesta è distinta dalle luminarie nelle frazioni, senza materia secondaria necessaria. Il tema non dimostra competenza amministrativa, finanziamenti o attuazione.",
   },
   "Allestimenti natalizi diffusi nelle frazioni e contrade": {
     primary: ps("10"),

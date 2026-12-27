@@ -6,12 +6,22 @@
       "theme_id": "climate-territory",
       "label": "Anomalie climatiche · Lamezia Terme",
       "source": "Open-Meteo Historical Weather API (ERA5 seamless) e Open-Meteo past-days per aggiornamento recente",
-      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.9629&longitude=16.3092&start_date=1991-01-01&end_date=2026-11-03&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum&timezone=Europe%2FRome&temperature_unit=celsius&precipitation_unit=mm&models=era5_seamless",
-      "latest_observation": "2026-11-03",
-      "latest_observation_label": "3 nov 2026",
-      "latest_observation_note": null,
+      "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "source_links": [
+        {
+          "label": "Archivio ERA5",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api"
+        },
+        {
+          "label": "Open-Meteo Forecast",
+          "url": "https://open-meteo.com/en/docs"
+        }
+      ],
+      "latest_observation": "2026-12-26",
+      "latest_observation_label": "26 dic 2026",
+      "latest_observation_note": "I giorni più recenti possono provenire da Forecast. La scheda indica la fonte del dato.",
       "source_modified_at": null,
-      "materialised_at": "2026-11-04T14:12:48.467Z",
+      "materialised_at": "2026-12-27T11:47:18.036Z",
       "cadence": "daily",
       "cadence_label": "Fonte giornaliera",
       "source_cadence": "daily",
@@ -19,29 +29,30 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
-      "update_policy": "Aggiornamento giornaliero pianificato al mattino presto (Europe/Rome): la pipeline richiede il giorno precedente e pubblica il JSON statico solo se la fonte restituisce nuovi dati completi."
+      "automation_status_label": "Controllo automatico previsto",
+      "update_policy": "Aggiornamento giornaliero pianificato (Europe/Rome): la pipeline cerca il giorno precedente e confronta una finestra recente con ERA5-Seamless quando disponibile. Pubblica solo nuovi dati completi o correzioni verificate."
     },
     {
       "id": "lamezia-air-traffic-monthly",
       "theme_id": "mobility-connections",
       "label": "Traffico aeroportuale mensile - Lamezia Terme",
-      "source": "Assaeroporti - Dati di traffico aeroportuale",
-      "source_url": "https://assaeroporti.com/dati-di-traffico/",
-      "latest_observation": "2026-07",
-      "latest_observation_label": "lug 2026",
+      "source": "Fonte: Assaeroporti, Associazione Italiana Gestori Aeroporti",
+      "source_url": "https://assaeroporti.com/",
+      "latest_observation": "2026-11",
+      "latest_observation_label": "nov 2026",
       "latest_observation_note": null,
       "source_modified_at": null,
-      "materialised_at": "2026-08-31T13:34:53.416Z",
+      "materialised_at": "2026-12-26T09:55:06.868Z",
       "cadence": "monthly",
       "cadence_label": "Fonte mensile",
       "source_cadence": "monthly",
       "source_cadence_label": "Fonte mensile",
-      "monitoring_cadence": "daily",
-      "monitoring_cadence_label": "Controllo giornaliero",
+      "monitoring_cadence": "monthly",
+      "monitoring_cadence_label": "Controllo mensile il 28",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
-      "update_policy": "Aggiornamento mensile quando Assaeroporti pubblica un nuovo file Excel di traffico aeroportuale."
+      "automation_status_label": "Controllo mensile il 28 · copia verificata",
+      "update_policy": "Controllo mensile il 28. I nuovi mesi vengono pubblicati dopo la validazione.",
+      "source_check_status": "integrity_only"
     },
     {
       "id": "lamezia-demographic-trend",
@@ -49,9 +60,19 @@
       "label": "Osservatorio demografico - Lamezia Terme",
       "source": "ISTAT - Demo e servizi SDMX",
       "source_url": "https://demo.istat.it/",
-      "latest_observation": null,
-      "latest_observation_label": "Serie corrente via API",
-      "latest_observation_note": "Il periodo più recente è letto dall'API demografica canonica; questo manifest statico non duplica il valore.",
+      "source_links": [
+        {
+          "label": "Fonte ufficiale",
+          "url": "https://demo.istat.it/"
+        },
+        {
+          "label": "Estratto dei residenti · IstatData",
+          "url": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99"
+        }
+      ],
+      "latest_observation": "2026-01-01",
+      "latest_observation_label": "1 gen 2026 (estratto ISTAT)",
+      "latest_observation_note": "La data si riferisce all’estratto ISTAT pubblicato, non alla disponibilità dell’API demografica canonica.",
       "source_modified_at": null,
       "materialised_at": null,
       "cadence": "release-driven",
@@ -61,8 +82,8 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
-      "update_policy": "Aggiornamento automatico sulle fonti ISTAT: le nuove release vengono acquisite nel layer demografico versionato e le versioni precedenti restano conservate."
+      "automation_status_label": "Controllo automatico previsto",
+      "update_policy": "Controllo ISTAT previsto; la serie versionata è consultabile nella scheda quando disponibile, separatamente dall’estratto pubblicato."
     },
     {
       "id": "lamezia-household-composition-2023",
@@ -94,8 +115,8 @@
       "latest_observation": "2025",
       "latest_observation_label": "2025",
       "latest_observation_note": null,
-      "source_modified_at": "2026-08-30T16:07:07.000Z",
-      "materialised_at": "2026-09-01T11:34:04.041Z",
+      "source_modified_at": "2026-12-21T17:13:30.000Z",
+      "materialised_at": "2026-12-22T13:52:21.987Z",
       "cadence": "weekly",
       "cadence_label": "Fonte settimanale",
       "source_cadence": "weekly",
@@ -103,8 +124,9 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
-      "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia."
+      "automation_status_label": "Controllo non riuscito; ultimo dato verificato conservato",
+      "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia.",
+      "source_check_status": "failed"
     },
     {
       "id": "lamezia-families-children",
@@ -115,8 +137,8 @@
       "latest_observation": null,
       "latest_observation_label": "Risorsa corrente",
       "latest_observation_note": "La fonte non espone un anno di riferimento per questa distribuzione.",
-      "source_modified_at": "2026-08-30T16:08:13.000Z",
-      "materialised_at": "2026-09-01T11:34:05.959Z",
+      "source_modified_at": "2026-12-21T17:11:33.000Z",
+      "materialised_at": "2026-12-22T13:52:23.719Z",
       "cadence": "weekly",
       "cadence_label": "Fonte settimanale",
       "source_cadence": "weekly",
@@ -124,8 +146,9 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
-      "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia."
+      "automation_status_label": "Controllo non riuscito; ultimo dato verificato conservato",
+      "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia.",
+      "source_check_status": "failed"
     }
   ]
 }

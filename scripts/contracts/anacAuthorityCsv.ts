@@ -179,7 +179,7 @@ function mergeRows(
   };
 }
 
-class DelimitedTextParser {
+export class DelimitedTextParser {
   private row: string[] = [];
   private field = "";
   private inQuotes = false;
