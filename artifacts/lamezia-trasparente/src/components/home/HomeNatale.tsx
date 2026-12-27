@@ -98,8 +98,6 @@ function Panorama({ children }: { children: ReactNode }) {
         <span className="hn-stars" />
         <span className="hn-stars hn-late" />
         <span className="hn-comet" />
-        <span className="hn-snow" />
-        <span className="hn-snow hn-near" />
       </div>
       <div className="hn-title civic-wrap">
         {children}
