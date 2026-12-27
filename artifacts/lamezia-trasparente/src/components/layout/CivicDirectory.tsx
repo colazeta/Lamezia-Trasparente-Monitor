@@ -7,6 +7,7 @@ import "./civicDirectory.css";
 
 type CivicDirectoryProps = {
   section: string;
+  illustration?: CoverSection;
   title: string;
   description: string;
   related: { href: string; label: string };
@@ -16,6 +17,7 @@ type CivicDirectoryProps = {
 /** Shared heading and reading width for the public directories. */
 export function CivicDirectory({
   section,
+  illustration,
   title,
   description,
   related,
@@ -29,7 +31,7 @@ export function CivicDirectory({
     branch === "partecipa" || branch === "dati" ? branch : "progetto";
   return (
     <div className="civic-wrap civic-directory">
-      <SectionCover section={cover} title={title}>
+      <SectionCover section={illustration ?? cover} title={title}>
         <span className="sr-only">{section}</span>
         <p>{description}</p>
         <Link href={related.href}>
