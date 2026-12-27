@@ -1,5 +1,31 @@
 [
   {
+    "giorno": "2026-12-25",
+    "titolo": "Disagi idrici in viale San Bruno e a Bosco Amatello",
+    "testo": "Un calo di pressione ha interrotto la fornitura in parte delle due zone. Il 26 dicembre Sorical ha comunicato di avere individuato la perdita e di essere al lavoro per completare la riparazione.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/ultimora/lamezia-problemi-alla-rete-idrica-disagi-nella-zona-di-viale-san-bruno-e-bosco-amatello.html",
+        "pubblicata": "2026-12-25",
+        "id": "862cc6bb-cb4e-5652-8852-1889f9f391d5"
+      },
+      {
+        "url": "https://www.lameziaterme.it/bosco-amatello-senzacqua-a-natale-carito-attacca-sorical-e-comune/",
+        "pubblicata": "2026-12-25",
+        "id": "f16c3efe-ce63-585b-b853-24a07b409c97"
+      },
+      {
+        "url": "https://www.lametino.it/ultimora/lamezia-in-via-di-ultimazione-riparazione-della-condotta-a-servizio-di-viale-san-bruno-e-localita-bosco-amatello.html",
+        "pubblicata": "2026-12-26",
+        "id": "c57dc614-e2dc-5aab-ab06-7a526444b133"
+      }
+    ],
+    "codice": "CG05",
+    "id": "2e2132de-9161-5bee-82ed-1a7f04b289df",
+    "verifica": "2026-12-27",
+    "luogo": "comune"
+  },
+  {
     "giorno": "2026-12-23",
     "titolo": "Scontro mortale sulla SP 113 a San Pietro Lametino",
     "testo": "Due auto si sono scontrate in serata. Una persona è morta e un’altra è rimasta ferita. La polizia locale ha effettuato i rilievi.",
