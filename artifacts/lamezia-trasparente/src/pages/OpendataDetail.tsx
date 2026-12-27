@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link, useRoute } from "wouter";
 import {
   useGetOpendataDataset,
@@ -37,7 +37,21 @@ import {
 import { ResourceTable } from "@/components/opendata/ResourceTable";
 import { apiUrl } from "@/lib/apiBaseUrl";
 
+const Fuel = lazy(() => import("./Fuel").then(({ Fuel }) => ({ default: Fuel })));
+
 export function OpendataDetail() {
+  const [, params] = useRoute("/opendata/:id");
+  if (params?.id === "carburanti") {
+    return (
+      <Suspense fallback={<p role="status">Caricamento prezzi…</p>}>
+        <Fuel />
+      </Suspense>
+    );
+  }
+  return <MunicipalDatasetDetail />;
+}
+
+function MunicipalDatasetDetail() {
   const [, params] = useRoute("/opendata/:id");
   const id = params?.id ? Number(params.id) : NaN;
   const {

@@ -21,6 +21,9 @@ import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { SourceLink } from "@/components/civic/SourceLink";
 import { isClosedAlboAct } from "@/lib/scadenze";
 import "./sessionProgramme.css";
+import { VoteAgenda } from "./SessionVotes";
+import { sittingId } from "@/data/sessionVotes";
+import { ListOrdered, Files, AudioLines, Landmark, BookOpen } from "lucide-react";
 import {
   councilSessionV0DemoFixture,
   councilSessionV0FieldStatusLabels,
@@ -550,6 +553,7 @@ export function CouncilSessionV0Detail({
       ]
     : [];
   const hasDocuments = decisionSources.length > 0 || availableFollowUpDocuments.length > 0;
+  const withVotes = session.id === sittingId && !isDemo && !!decisionProvenance && session.agenda.sourceStatus === "verificato";
   const sectionLinkClass = "session-jump";
 
   const documents = (
@@ -642,12 +646,13 @@ export function CouncilSessionV0Detail({
 
   return (
     <article className="session-programme">
-      <header className="session-masthead">
+      <header className="session-masthead" data-council={session.kind==="council" && !isDemo}>
         <div className="session-masthead-grid">
           <SessionMark session={session} />
           <div className="min-w-0">
             <SessionWhen session={session} full />
             <h1 className="civic-title">{displayTitle}</h1>
+            {withVotes && <p>12:08 · Sala consiliare Renato Luisi</p>}
             {session.venue && <p>{session.venue}</p>}
             {session.secondConvocationAt && (
               <p>
@@ -696,24 +701,28 @@ export function CouncilSessionV0Detail({
 
       <nav
         aria-label="Sezioni della scheda"
-        className="session-index"
+        className="session-index sv-index"
       >
         <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
           {agendaAvailable && (
-            <a href="#ordine-del-giorno" className={sectionLinkClass}>Ordine del giorno</a>
+            <a href="#ordine-del-giorno" className={sectionLinkClass} aria-label="Ordine del giorno"><ListOrdered aria-hidden size={20}/>{withVotes?"Agenda":"Ordine del giorno"}</a>
           )}
+          {withVotes && <>
+            <a href="#seduta-documenti" className={sectionLinkClass}><Files aria-hidden size={20}/>Documenti</a>
+            <a href="#seduta-media" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Multimedia</a>
+          </>}
           {hasDocuments && (
             <a href="#documenti-ufficiali" className={sectionLinkClass}>
-              {decisionSources.length > 0 ? `Delibere (${decisionSources.length})` : "Documenti"}
+              <Landmark aria-hidden size={20}/>{decisionSources.length > 0 ? `Delibere (${decisionSources.length})` : "Documenti"}
             </a>
           )}
-          {(hasContextItems || hasEditorialAgenda) && (
+          {!withVotes && (hasContextItems || hasEditorialAgenda) && (
             <a href="#contenuti-collegati" className={sectionLinkClass}>
-              {hasContextMedia ? (hasContextArticles ? "Video e articoli" : "Video e interviste")
+              <Newspaper aria-hidden size={20}/>{hasContextMedia ? (hasContextArticles ? "Video e articoli" : "Video e interviste")
                 : hasContextArticles ? "Articoli" : "Temi dalla copertura"}
             </a>
           )}
-          <a href="#fonti-limiti-v0" className={sectionLinkClass}>Fonti</a>
+          {!withVotes && <a href="#fonti-limiti-v0" className={sectionLinkClass}><BookOpen aria-hidden size={20}/>Fonti</a>}
         </div>
       </nav>
 
@@ -746,7 +755,7 @@ export function CouncilSessionV0Detail({
                       : "Non disponibile"}
               </Badge>
             </div>
-            <SessionAgenda key={session.id} field={session.agenda} />
+            {withVotes ? <VoteAgenda items={session.agenda.value ?? []} sources={decisionSources}/> : <SessionAgenda key={session.id} field={session.agenda} />}
             {session.agenda.sourceLinkLabel && (
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{session.agenda.limit}</p>
             )}
@@ -765,6 +774,18 @@ export function CouncilSessionV0Detail({
         </section>
       )}
 
+      {withVotes && <div className="sv-support">
+        <section id="seduta-documenti" className="scroll-mt-36">
+          <h2>Documenti</h2>
+          {session.agenda.sourceUrl && <a className="inline-flex items-center gap-2 font-semibold text-primary" href={session.agenda.sourceUrl}>Avviso del 17 luglio · PDF <ExternalLink size={16} aria-hidden/></a>}
+          {!session.minutesOrReport.value && <p>Le quattro delibere non sostituiscono il verbale della seduta.</p>}
+        </section>
+        <section id="seduta-media" className="scroll-mt-36">
+          <h2>Registrazioni e trascrizioni</h2>
+          {session.recording.value ? <a href="#documenti-ufficiali">Consulta la registrazione</a> : <p>Nessuna registrazione istituzionale verificata per questa seduta.</p>}
+          <a className="inline-flex items-center font-semibold text-primary" href="/archivio-sedute">Cerca interventi e trascrizioni nell’archivio</a>
+        </section>
+      </div>}
       {hasDocuments && documents}
 
       <SessionCoverage key={session.id} session={session} />

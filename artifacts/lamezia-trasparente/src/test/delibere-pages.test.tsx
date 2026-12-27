@@ -200,7 +200,17 @@ describe("/delibere/:id", () => {
   it("racconta l’atto e lo collega all’Albo e al tema", () => {
     const item = by("albo-2026-4287");
     open(item);
-    expect(heading()).toHaveTextContent(/Canile comunale/);
+    expect(heading()).toHaveTextContent(/^Canile comunale$/);
+    expect(screen.getByText(/La Giunta ha scelto/)).toHaveTextContent(
+      "Lamezia Multiservizi",
+    );
+    const toggle = screen.getByText("Dati dell’atto");
+    expect(toggle.closest("details")).not.toHaveAttribute("open");
+    fireEvent.click(toggle);
+    expect(toggle.closest("details")).toHaveAttribute("open");
+    expect(
+      screen.getByRole("link", { name: /Atlante civico/ }),
+    ).toHaveAttribute("href", "/temi?rif=delibera%3Aalbo-2026-4287");
     expect(heading().closest("header")).toHaveTextContent(
       "Delibera di Giunta n. 327",
     );

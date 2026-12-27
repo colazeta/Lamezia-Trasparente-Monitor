@@ -1,3 +1,4 @@
+import { ProfileVotes } from "@/components/launch/SessionVotes";
 import { useRoute, Link } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
 import { PageMeta } from "@/components/seo/PageMeta";
@@ -185,6 +186,14 @@ export function AmministratoreDetail() {
       Number(b.isCurrent) - Number(a.isCurrent) ||
       (b.startDate ?? "").localeCompare(a.startDate ?? ""),
   );
+  if (!official && routeId === "salvatore-gennaro-vescio") {
+    return <div className="civic-wrap people-profile">
+      <PageMeta title="Salvatore Gennaro Vescio" path="/amministratori/salvatore-gennaro-vescio" description="Voti documentati nel Consiglio comunale del 21 luglio 2026." />
+      <h1 className="civic-title">Salvatore Gennaro Vescio</h1>
+      <p>Consigliere nella seduta del 21 luglio 2026. Questa scheda storica non attesta incarichi attuali.</p>
+      <ProfileVotes slug={routeId}/>
+    </div>
+  }
   return (
     <div className="civic-wrap people-profile">
       <PageMeta
@@ -263,6 +272,7 @@ export function AmministratoreDetail() {
 
           {showMandate && (
             <>
+              <ProfileVotes slug={official.slug} />
               <OfficialMandate key={official.slug} person={official} />
               <Link
                 href="/archivio-sedute"
