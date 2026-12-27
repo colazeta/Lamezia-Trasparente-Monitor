@@ -30,7 +30,6 @@ import {
 import { Catalogo, coloreFamiglia } from "./CronacaCatalogo";
 import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
 import edicola from "@/assets/sezioni/cronaca.webp";
-import altriFatti from "@/data/cronacaAltriFatti.json";
 import registro from "./cronacaRegistro.json";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { withPublicBasePath } from "@/lib/publicBasePath";
@@ -203,7 +202,7 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno }: {
           {item.tipi.map((v, i) => (
             <li key={v.codice}>
               <b>{v.codice}</b> {v.tipologia}
-              {item.offences[i].attempt_status === "attempted"
+              {item.offences[i]?.attempt_status === "attempted"
                 ? " · tentativo"
                 : ""}
             </li>
@@ -338,7 +337,12 @@ export function Cronaca() {
   }, [collegata]);
   function modifica(patch: Partial<typeof vuoti>) {
     setCollegata("");
-    setFiltri(correnti => ({ ...correnti, ...(patch.mese !== undefined ? { giorno: "" } : {}), ...patch }));
+    const categoria = patch.tipo ? voci.find(v => v.codice === patch.tipo)?.famiglia : patch.famiglia;
+    if (categoria === "Cronaca generale") setTutta(true);
+    setFiltri(correnti => ({ ...correnti,
+      ...(categoria && correnti.catalogo && (categoria === "Cronaca generale") !== (correnti.catalogo === "generale")
+        ? { catalogo: "" } : {}),
+      ...(patch.mese !== undefined ? { giorno: "" } : {}), ...patch }));
     setLimite(vociPerPagina);
   }
   function vaiAiRisultati() {
@@ -364,7 +368,7 @@ export function Cronaca() {
       </section>
     );
   const base = !tutta
-    ? archivio.filter(e => Object.hasOwn(ipotesi, e.event_id))
+    ? archivio.filter(e => e.catalogo === "criminologico" && Object.hasOwn(ipotesi, e.event_id))
     : archivio;
   const selezione = filtra(base, f);
   const risultati = perFonte
@@ -396,6 +400,7 @@ export function Cronaca() {
           ? "Tra più mesi"
           : f.mese.length === 4 ? f.mese : f.mese && mese.format(new Date(f.mese + "-01")),
     },
+    { key: "catalogo", label: f.catalogo && (f.catalogo === "generale" ? "Catalogo generale" : "Catalogo criminologico") },
     { key: "famiglia", label: f.famiglia },
     { key: "tipo", label: voci.find((v) => v.codice === f.tipo)?.tipologia },
     { key: "fonte", label: f.fonte },
@@ -493,6 +498,17 @@ export function Cronaca() {
                 {periodi.includes("intervallo") && (
                   <option value="intervallo">Tra più mesi</option>
                 )}
+              </select>
+            </label>
+            <label>
+              Catalogo
+              <select value={f.catalogo} onChange={e => {
+                if (e.target.value === "generale") setTutta(true);
+                modifica({ catalogo: e.target.value, famiglia: "", tipo: "" });
+              }}>
+                <option value="">Entrambi i cataloghi</option>
+                <option value="generale">Cronaca generale</option>
+                <option value="criminologico">Criminologico</option>
               </select>
             </label>
             <label>
@@ -616,28 +632,6 @@ export function Cronaca() {
               }}
               onLeggi={vaiAiRisultati} scegli={luogo => modifica({ luogo })} />
           </Suspense>
-        )}
-        {vista === "Episodi" && !filtrata && corrente === 1 && altriFatti.length > 0 && (
-          <aside aria-label="Altri fatti di cronaca" className="cr-note">
-            <details>
-              <summary style={{ cursor: "pointer", paddingBlock: "0.5rem" }}>
-                <strong>Altri fatti di cronaca · {altriFatti.length}</strong><br />
-                {data(altriFatti[0].giorno)} · {altriFatti[0].titolo}
-              </summary>
-              <p>Incidenti e interventi pubblici fuori dal catalogo. Non rientrano nei filtri, nella mappa o nelle statistiche.</p>
-              {altriFatti.map((fatto) => (
-                <div key={fatto.giorno + fatto.titolo} style={{ borderTop: "1px solid currentColor", paddingBlock: "0.75rem" }}>
-                  <time dateTime={fatto.giorno}>{data(fatto.giorno)}</time>
-                  <h3>{fatto.titolo}</h3>
-                  <p>{fatto.testo}</p>
-                  {fatto.fonti.map(({ nome, url }) => (
-                    <a key={url} href={url} target="_blank" rel="noopener noreferrer"
-                      style={{ display: "inline-block", padding: "0.45rem 0.9rem 0.45rem 0", textDecoration: "underline" }}>{nome}</a>
-                  ))}
-                </div>
-              ))}
-            </details>
-          </aside>
         )}
         <section tabIndex={-1} aria-labelledby="cr-list">
           <div className="cr-result" data-compact={!filtrata && vista === "Episodi"}>
@@ -774,8 +768,7 @@ export function Cronaca() {
         <details className="cr-method">
           <summary>Come leggere le schede</summary>
           <p>
-            Il catalogo di ricerca raggruppa le tipologie in {famiglie.length}{" "}
-            famiglie. Una scheda può avere più codici descrittivi. Nessun codice
+            Il registro unisce il catalogo criminologico e la cronaca generale (CG). I fatti generali entrano nei totali della rassegna e restano esclusi dalle ipotesi di reato. Una scheda può avere più codici descrittivi. Nessun codice
             equivale a una qualificazione giudiziaria. Un articolo può
             documentare più azioni distinte e più testate possono riprendere lo
             stesso comunicato.
