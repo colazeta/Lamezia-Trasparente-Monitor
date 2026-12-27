@@ -3,7 +3,8 @@ import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import "./home.css";
 import "./homeMotion.css";
 import "./esplora.css";
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
 import { ChevronLeft, ChevronRight, GitBranch, Heart, Search } from "lucide-react";
 import {
@@ -81,7 +82,7 @@ function Rows({ items }: { items: readonly BranchItem[] }) {
   );
 }
 export function Esplora() {
-  const [query, setQuery] = useState("");
+  const { value: query, setValue: setQuery, root, remember, id } = useListReturn();
   const params = new URLSearchParams(useSearch());
   const slug = params.get("raccolta");
   if (slug && findBranch(slug)) {
@@ -100,7 +101,7 @@ export function Esplora() {
   }
   const results = query.trim() ? matches(query) : null;
   return (
-    <div className="lx">
+    <div className="lx" ref={root} onClickCapture={remember}>
       <div className="lx-top">
         <h1>
           Esplora<em aria-hidden="true">.</em>
@@ -141,7 +142,7 @@ export function Esplora() {
               <h2>{title}</h2>
               <div className="lx-grid">
                 {collections.slice(i * 3, i * 3 + 3).map((c) => (
-                  <Link key={c.slug} href={c.href}>
+                  <Link key={c.slug} href={c.href} state={{ lumeraFrom: id }}>
                     <span className="lx-art" aria-hidden style={art(c.index)} />
                     {c.label}
                   </Link>
@@ -198,6 +199,7 @@ function Memories({ items }: { items: readonly BranchItem[] }) {
   );
 }
 export function Raccolta() {
+  const { root, remember } = useListReturn();
   const { ramo = "" } = useParams<{ ramo: string }>();
   const c = collections.find((b) => b.slug === ramo);
   const branch = c ?? findBranch(ramo);
@@ -206,6 +208,8 @@ export function Raccolta() {
   return (
     <>
       <div
+        ref={root}
+        onClickCapture={remember}
         className={
           ramo === "tradizioni" ? "lx lx-detail lx-mem" : "lx lx-detail"
         }
@@ -219,7 +223,7 @@ export function Raccolta() {
         />
         <header className="lx-banner">
           {c && <div aria-hidden className="lx-art" style={art(c.index)} />}
-          <Link href="/esplora" aria-label="Torna a Esplora">
+          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
             <ChevronLeft size={22} aria-hidden />
           </Link>
           <h1>
