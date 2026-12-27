@@ -293,9 +293,19 @@ try {
   const { checkAtlas } = await import("./check-statistical-atlas.mjs");
   await checkAtlas({ run, until, go, cdp });
   // Exercise keyboard activation and Back at desktop width as well.
-  await cdp("Emulation.setDeviceMetricsOverride", {
-    width: 1366, height: 900, deviceScaleFactor: 1, mobile: false,
-  });
+  // ChromeDriver reapplies mobileEmulation on navigation. Start desktop independently.
+  await request(session, "DELETE");
+  session = null;
+  const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
+    browserName: "chrome",
+    "goog:chromeOptions": {
+      args: ["--headless=new", "--disable-background-networking", "--window-size=1366,900"],
+    },
+  } } });
+  assert.ok(desktop.sessionId);
+  session = "/session/" + desktop.sessionId;
+  await cdp("Network.enable", {});
+  await cdp("Network.setBlockedURLs", { urls: ["https://*"] });
   await go("/esplora");
   await wait(search);
   await run("document.querySelector(arguments[0]).focus()", [search]);
@@ -307,6 +317,11 @@ try {
   await wait(rows);
   await request(session + "/back", "POST", {});
   await wait(search);
+  await sleep(350);
+  await report("Desktop state", await run(`
+    return { width: innerWidth, retained: document.querySelector(arguments[0]).value === "albo",
+      focus: document.activeElement.tagName, selected: document.activeElement.matches(arguments[1]) };
+  `, [search, albo]));
   await until("Desktop focus and query", () => run(`
     return innerWidth >= 1200 && document.querySelector(arguments[0]).value === "albo" &&
       document.activeElement.matches(arguments[1]);
