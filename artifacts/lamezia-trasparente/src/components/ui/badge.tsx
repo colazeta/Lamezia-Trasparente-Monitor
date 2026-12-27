@@ -3,30 +3,28 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+/*
+ * Un badge segnala un'eccezione: una novità, un errore, un dato da verificare.
+ * `secondary` e `outline` portano informazioni presenti in ogni riga (tipo,
+ * codice, anno): restano testo semplice, separato da un punto in index.css.
+ * Per uno stato con un colore proprio c'è `status`.
+ */
+const pill =
+  "rounded-md border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+
 const badgeVariants = cva(
-  // @replit
-  "inline-flex max-w-full items-center rounded-md border px-2.5 py-0.5 text-left text-xs font-semibold leading-tight transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 sm:whitespace-nowrap" +
-  " hover-elevate ",
+  "inline-flex max-w-full items-center text-left text-xs leading-tight sm:whitespace-nowrap",
   {
     variants: {
       variant: {
-        default:
-          // @replit shadow-xs instead of shadow, no hover because we use hover-elevate
-          "border-transparent bg-primary text-primary-foreground shadow-xs",
-        secondary:
-          // @replit no hover because we use hover-elevate
-          "border-transparent bg-secondary text-secondary-foreground",
-        brand:
-          "border-transparent bg-brand text-brand-foreground shadow-xs",
-        success:
-          "border-transparent bg-success text-success-foreground shadow-xs",
-        warning:
-          "border-transparent bg-warning text-warning-foreground shadow-xs",
-        destructive:
-          // @replit shadow-xs instead of shadow, no hover because we use hover-elevate
-          "border-transparent bg-destructive text-destructive-foreground shadow-xs",
-          // @replit shadow-xs" - use badge outline variable
-        outline: "text-foreground border [border-color:var(--badge-outline)]",
+        default: `${pill} border-transparent bg-primary text-primary-foreground`,
+        brand: `${pill} border-transparent bg-brand text-brand-foreground`,
+        success: `${pill} border-transparent bg-success text-success-foreground`,
+        warning: `${pill} border-transparent bg-warning text-warning-foreground`,
+        destructive: `${pill} border-transparent bg-destructive text-destructive-foreground`,
+        status: `${pill} text-foreground [border-color:var(--badge-outline)]`,
+        secondary: "font-medium text-foreground",
+        outline: "font-medium text-muted-foreground",
       },
     },
     defaultVariants: {
@@ -40,8 +38,13 @@ export interface BadgeProps
     VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {
+  const plain = variant === "secondary" || variant === "outline"
   return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+    <div
+      data-badge={plain ? "plain" : undefined}
+      className={cn(badgeVariants({ variant }), className)}
+      {...props}
+    />
   )
 }
 

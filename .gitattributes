@@ -6,3 +6,6 @@ data/processed/geo/**/*.gpkg -text -diff
 data/interim/geo/**/*.gpkg -text -diff
 data/interim/qa/**/*.gpkg -text -diff
 tools/electoral-review-workbench/public/source/**/*.pdf -text -diff
+
+# Materiali dei sopralluoghi
+artifacts/lamezia-trasparente/public/notte/**/*.pdf binary

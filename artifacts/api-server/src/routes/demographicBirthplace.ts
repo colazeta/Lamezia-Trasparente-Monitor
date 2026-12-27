@@ -36,7 +36,7 @@ router.get("/demographics/birthplace", async (req, res) => {
       coverage:
         "La somma delle categorie per paese di nascita viene confrontata con la popolazione residente indipendente dello stesso anno. L'eventuale differenza resta visibile e non viene redistribuita artificialmente.",
       citizenshipCross:
-        "ISTAT non diffonde in questa tavola l'incrocio cittadinanza × paese di nascita. LameziaTrasparente mantiene quindi i due assi separati e non ricostruisce celle mancanti o categorie ibride.",
+        "ISTAT non diffonde in questa tavola l'incrocio cittadinanza × paese di nascita. Lumera mantiene quindi i due assi separati e non ricostruisce celle mancanti o categorie ibride.",
     },
   });
 });

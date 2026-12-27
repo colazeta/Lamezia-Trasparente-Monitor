@@ -81,7 +81,13 @@ describe("Scouting 4 novembre — controlli end-to-end sui medesimi proposal ID"
   it("non converte il voto sul piano in rigetto, deposito o attuazione della proposta Mascaro", () => {
     const p = PUBLIC_PROPOSALS.find(p => p.id === ids[1])!;
     expect(p.events).toHaveLength(3);
-    expect(p.events.at(-1)!.sourceUrl).toContain("ansa.it");
+    const event = p.events.at(-1)!;
+    expect(event.sourceUrl).toBe("https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso_signed-funzionarioamm.pdf#page=1");
+    expect(event.evidenceLevel).toBe("fonte_ufficiale");
+    expect(event.title).toContain("delibera n. 91");
+    expect(event.summary).toContain("non ne riproduce il testo");
+    expect(p.verificationNote).toContain("variazione di bilancio n. 92");
+    expect(p.verificationNote).toContain("Non si attesta un esito della Corte dei conti");
     expect(p.events.at(-1)!.type).toBe("aggiornamento");
     expect(p.verificationNote).toContain("testo originale della deliberazione");
     expect(p.events.some(e => e.type === "recepimento" || e.type === "deposito")).toBe(false);

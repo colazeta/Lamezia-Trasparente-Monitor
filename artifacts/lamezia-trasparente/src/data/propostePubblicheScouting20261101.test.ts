@@ -30,16 +30,20 @@ describe("Scouting 1 novembre — gate end-to-end Federalberghi, medesimo propos
     expect(proposal.institutionalRecipient).toContain("Assessorato al Turismo");
     expect(proposal.channel).toBe("comunicato");
     expect(proposal.firstSeen).toBe("2026-10-31");
-    expect(proposal.lastUpdated).toBe("2026-10-31");
+    expect(proposal.lastUpdated).toBe("2026-11-26");
     expect(proposal.status).toBe("proposta_emersa");
     expect(proposal.evidenceLevel).toBe("fonte_stampa");
     expect(proposal.sourceUrl).toContain("lametino.it");
     expect(proposal.verificationNote).toContain("not_assessed");
     expect(proposal.linkedActs).toEqual([]);
-    expect(proposal.events).toHaveLength(1);
+    expect(proposal.events).toHaveLength(2);
+    expect(proposal.events[1]).toMatchObject({ id: "federalberghi-turismo-giunta-tavolo-2026-11-26", date: "2026-11-26", type: "aggiornamento", evidenceLevel: "fonte_ufficiale", sourceUrl: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288051?p_p_state=pop_up" });
+    expect(proposal.events[1]!.summary).toContain("almeno ogni trimestre");
+    expect(proposal.events[1]!.summary).toContain("non decide la spesa");
+    expect(proposal.events[1]!.summary).toContain("prima seduta");
     expect(proposal.events[0]?.type).toBe("emersione");
     expect(proposal.events[0]?.date).toBe("2026-10-31");
-    expect(new Set(proposal.events.map((e) => e.id)).size).toBe(1);
+    expect(new Set(proposal.events.map((e) => e.id)).size).toBe(2);
     expect(proposal.events.every((e) => e.type !== "deposito" && e.type !== "recepimento")).toBe(true);
 
     const canonical = getCanonicalProposalPresentation(proposal);

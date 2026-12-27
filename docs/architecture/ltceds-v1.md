@@ -293,7 +293,7 @@ Default filters should include time, ICCS hierarchy, Istat layer, locality/neigh
 
 Mandatory disclaimer concept:
 
-> La mappa rappresenta eventi criminali documentati nelle fonti censite da Lamezia Trasparente. Non è un censimento completo dei reati commessi o denunciati in città; copertura e selezione delle fonti variano nel tempo e per tipologia di reato.
+> La mappa rappresenta eventi criminali documentati nelle fonti censite da Lumera. Non è un censimento completo dei reati commessi o denunciati in città; copertura e selezione delle fonti variano nel tempo e per tipologia di reato.
 
 No ranking “quartieri più criminali”, predictive policing or risk scoring follows from LTCEDS.
 
