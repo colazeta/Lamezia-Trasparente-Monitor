@@ -38,6 +38,7 @@ import { Statistiche } from "./CronacaStatistiche";
 import ipotesi from "@/data/cronacaIpotesi.json";
 import "./cronaca.css";
 
+const Contesto = lazy(async () => ({ default: (await import("./CronacaMappa")).ContestoEpisodio }));
 const Mappa = lazy(() => import("./CronacaMappa"));
 
 const giorno = new Intl.DateTimeFormat("it-IT", {
@@ -100,6 +101,7 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno }: {
   filtraGiorno: (giorno: string) => void;
 }) {
   const { temporal, quality } = item;
+  const pubblicazioni = [...new Set(item.sources.map(s => s.published_at))].sort();
   const riga = titoli[item.event_id];
   const [, categoria, titolo] = riga?.[0] === item.title ? riga :
     [item.title, item.tipi[0]?.tipologia ?? "Cronaca", item.title];
@@ -142,10 +144,53 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno }: {
           <span className="sr-only"> per {item.title}</span>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
-        {temporal.end && <p>{quality.has_source_conflict ? "Fonti discordanti" : "Intervallo"} · {giorno.formatRange(new Date(temporal.start), new Date(temporal.end))}</p>}
-        {titolo !== item.title && <h4>{item.title}</h4>}
-        <p>{item.summary}</p>
-        {quality.has_source_conflict && !temporal.end && <small>Fonti discordanti</small>}
+        <div className="cr-dossier">
+          <header>
+            <span>{temporal.end ? giorno.formatRange(new Date(temporal.start), new Date(temporal.end)) : data(temporal.start)}</span>
+            <h4>{titolo === item.title ? categoria : item.title}</h4>
+          </header>
+          {quality.has_source_conflict && <small>Fonti discordanti</small>}
+          {item.procedural_summary && <aside>
+            <strong>{item.fase?.nome ?? "Sviluppi"}</strong>
+            <p>{item.procedural_summary}</p>
+          </aside>}
+          <p>{item.summary}</p>
+          {item.luogo.livello === "Comune" ? <small>Solo comune indicato</small> : (
+            <figure>
+              {expanded && <Suspense fallback={<div className="cr-mini" />}><Contesto luogo={item.luogo} /></Suspense>}
+              <figcaption>
+                <button type="button" className="cr-show-place" onClick={mostra}
+                  aria-label={"Mostra sulla mappa " + item.luogo.nome + " · " + item.title}>
+                  <MapPin size={15} aria-hidden="true" />{item.luogo.nome} ↗
+                </button>
+                <small>Area indicativa</small>
+              </figcaption>
+            </figure>
+          )}
+          {pubblicazioni.length > 1 && <>
+            <h4>Cronologia della copertura</h4>
+            <ol>
+              {pubblicazioni.map(d => (
+                <li key={d}><time dateTime={d}>{data(d)}</time>
+                  <p>{[...new Set(item.sources.filter(s => s.published_at === d).map(s => s.testata))].join(" · ")}</p>
+                </li>
+              ))}
+            </ol>
+          </>}
+          <h4>Articoli originali <span>{item.sources.length}</span></h4>
+          <ul className="cr-papers">
+            {item.sources.map(s => (
+              <li key={s.source_id}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  <b aria-hidden="true">{s.testata.slice(0, 1)}</b>
+                  <span>{s.testata}<time dateTime={s.published_at}>{data(s.published_at)}</time></span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                  <span className="sr-only"> · {item.title} (nuova scheda)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="cr-topics">
           {[...new Set(item.tipi.map(t => t.famiglia))].map(nome => (
             <button type="button" key={nome} style={{ color: coloreFamiglia(nome) }}
@@ -153,26 +198,6 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno }: {
           ))}
         </div>
 
-        {item.luogo.livello === "Comune" ? (
-          <small>Solo comune indicato</small>
-        ) : (
-          <button type="button" className="cr-show-place" onClick={mostra}
-            aria-label={"Mostra sulla mappa " + item.luogo.nome + " · " + item.title}>
-            <MapPin size={15} aria-hidden="true" />{item.luogo.nome}
-          </button>
-        )}
-        <h4>Articoli originali</h4>
-        <ul>
-          {item.sources.map((s) => (
-            <li key={s.source_id}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.testata} <ArrowUpRight size={14} aria-hidden="true" />
-                <span className="sr-only"> · {item.title} (nuova scheda)</span>
-                <time dateTime={s.published_at}>{data(s.published_at)}</time>
-              </a>
-            </li>
-          ))}
-        </ul>
         <ul className="cr-codes" aria-label="Tipologie di ricerca">
           {item.tipi.map((v, i) => (
             <li key={v.codice}>
