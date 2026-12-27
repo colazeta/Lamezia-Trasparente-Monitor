@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
+    branch: "legalita",
+    kind: "revision",
+    title: "Cronache di Lamezia",
+    text: "Sfoglia sei episodi per pagina e apri il titolo per leggere la ricostruzione e le fonti.",
+    href: "/cronaca",
+    ref: 2564,
+  },
+  {
+    on: "2026-12-27",
     branch: "sito",
     kind: "revision",
     title: "Oggi a Lamezia",

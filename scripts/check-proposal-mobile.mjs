@@ -104,7 +104,7 @@ try {
   async function tap(selector) {
     const point = await run(`
       const el = document.querySelector(arguments[0]);
-      el.scrollIntoView({block:"center"});
+      el.scrollIntoView({block:"center", behavior:"instant"});
       const r = el.getBoundingClientRect();
       return {x:Math.floor(r.x + r.width/2),y:Math.floor(r.y + r.height/2)};
     `, [selector]);
@@ -1754,10 +1754,23 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
-  const chronicle = ".cr-entry .cr-sources summary";
+  const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
-  await checkSectionCover("cronaca");
+  await until("Cronache artwork, date and six stories", () => run(`
+    const art = document.querySelector(".cr-edizione img");
+    return art?.naturalWidth > 0 && document.querySelector(".cr-edizione h1")?.textContent.includes("Lamezia") &&
+      document.querySelectorAll(".cr-entry .cr-stamp time").length === 6 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  await tap('.cr-pager [aria-label="Pagina successiva"]');
+  await until("Next six episodes", () => has('.cr-pager [aria-label="Pagina 2"][aria-current="page"]'));
+  await until("Previous page button enabled", () => has('.cr-pager button:first-child:enabled'));
+  await tap('.cr-pager [aria-label="Pagina precedente"]');
+  console.log("Cronache after back", await run(`return [document.querySelector('.cr-pager [aria-current]')?.textContent, document.activeElement?.className, document.querySelector('.cr-pager')?.getBoundingClientRect().top]`));
+  await until("First six episodes", () => has('.cr-pager [aria-label="Pagina 1"][aria-current="page"]'));
+  await tap(".cr-tool:last-child");
+  await until("Chronicle tools visible", () => has('.cr-filters[data-tools="true"]'));
   await checkLayout(".cr-toggle");
   await checkLayout(".cr-query input");
   await tap(".cr-toggle");
