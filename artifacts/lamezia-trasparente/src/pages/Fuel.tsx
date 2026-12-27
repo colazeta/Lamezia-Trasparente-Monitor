@@ -201,6 +201,15 @@ export function Fuel() {
     return day && id ? (station(day) ?? selected.at(-1)) : null;
   }
   const price = (d: string) => (id ? station(d)?.[5] : rows(d)[0]![5]);
+  const gaps = ds.flatMap((d, i) => {
+    const prev = ds[i - 1];
+    if (!prev || Date.parse(d) - Date.parse(prev) <= 86400000) return [];
+    const start = new Date(Date.parse(prev) + 86400000)
+      .toISOString()
+      .slice(0, 10);
+    const end = new Date(Date.parse(d) - 86400000).toISOString().slice(0, 10);
+    return [start === end ? stamp(start) : stamp(start) + " – " + stamp(end)];
+  });
   const list = r.filter((a) =>
     a.slice(0, 3).join(" ").toLowerCase().includes(query.toLowerCase()),
   );
@@ -462,6 +471,13 @@ export function Fuel() {
                     <p className="note">
                       {ds.length} giorni rilevati · Le interruzioni indicano
                       dati mancanti.
+                      {gaps.length > 0 && (
+                        <>
+                          <br />
+                          Senza dati comunali nel periodo selezionato ·{" "}
+                          {gaps.join(", ")}
+                        </>
+                      )}
                     </p>
                   </div>
                   <div>
