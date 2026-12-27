@@ -160,7 +160,7 @@ def ritenta(leggi, pausa=10):
     return leggi()
 
 
-def acquisisci(host, periodi, oggi, *, osserva=None, fino=None):
+def acquisisci(host, periodi, oggi, *, osserva=None, fino=None, corpo=False):
     client = build_opener(SenzaRedirect())
     robots = RobotFileParser()
     def scarica(url, limite):
@@ -179,12 +179,14 @@ def acquisisci(host, periodi, oggi, *, osserva=None, fino=None):
 
     def leggi(host, mese, pagina):
         url = pagina_archivio(host, mese, pagina, oggi, osserva=osserva, fino=fino)
+        if corpo:
+            url = url.replace("title,excerpt", "title,excerpt,content")
         if not robots.can_fetch(AGENTE, url):
             raise PermissionError("robots")
         pausa = max(1.05, robots.crawl_delay(AGENTE) or 0)
         time.sleep(pausa)
         if osserva is not None:
-            dati, intestazioni = ritenta(lambda: scarica(url, 3000000), pausa)
+            dati, intestazioni = ritenta(lambda: scarica(url, 12000000 if corpo else 3000000), pausa)
         else:
             dati, intestazioni = scarica(url, 3000000)
         return dict(total=int(intestazioni["X-WP-Total"]), pages=int(intestazioni["X-WP-TotalPages"]),
