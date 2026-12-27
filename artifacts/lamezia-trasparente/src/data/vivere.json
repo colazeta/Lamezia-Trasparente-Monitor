@@ -365,6 +365,12 @@
       ],
       "precision": "sede",
       "geoSource": "https://www.openstreetmap.org/way/338143717"
+    },
+    "stadio-dippolito": {
+      "name": "Stadio Guido D’Ippolito",
+      "area": "Lamezia Terme",
+      "address": "Via Guglielmo Marconi",
+      "municipal": "702729"
     }
   },
   "events": [
@@ -2130,6 +2136,36 @@
       "checked": "2026-12-26",
       "family": true,
       "series": "Insieme per Savutano"
+    },
+    {
+      "id": "mulino-strina-2027-01-06",
+      "title": "A notti da Strina",
+      "category": "Tradizioni",
+      "place": "mulino",
+      "start": "2027-01-06T01:00",
+      "cost": "free",
+      "sources": [
+        "https://cn24tv.it/news/a-decina-da-fhata-gersomina-allantico-mulino-torna-la-magia-del-natale/",
+        "https://www.lametino.it/ultimora/lamezia-dal-24-dicembre-al-6-gennaio-allantico-mulino-delle-fate-la-quinta-edizione-di-a-decina-da-fhata-gersomina.html"
+      ],
+      "checked": "2026-12-27",
+      "series": "A’ Decina da Fhata Gersomina",
+      "note": "Canti tradizionali nella notte fra il 5 e il 6 gennaio."
+    },
+    {
+      "id": "calcio-vigor-lamezia-nissa-2027-01-06",
+      "title": "Vigor Lamezia – Nissa",
+      "category": "Sport",
+      "place": "stadio-dippolito",
+      "start": "2027-01-06T14:30",
+      "cost": "unknown",
+      "sources": [
+        "https://calcio.it/serie-d-girone-i/partite/2027-01-06-vigor-lamezia-nissa",
+        "https://www.lametino.it/sport/la-vigor-si-congeda-dal-2026-con-una-vittoria-che-porta-serenita-e-ottimismo-in-vista-del-girone-di-ritorno.html",
+        "https://www.comune.lamezia-terme.cz.it/it/vivere/702729"
+      ],
+      "checked": "2026-12-27",
+      "note": "Serie D, girone I. Prima giornata di ritorno."
     },
     {
       "id": "borgo-6",
