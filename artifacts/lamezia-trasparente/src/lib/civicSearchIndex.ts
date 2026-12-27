@@ -188,12 +188,42 @@ export function buildCivicSearchIndex(): CivicSearchItem[] {
 
 export const CIVIC_SEARCH_INDEX = buildCivicSearchIndex();
 
-function scoreItem(item: CivicSearchItem, normalizedQuery: string): number {
+function prepareText(item: CivicSearchItem) {
   const label = normalizeSearchText(item.label);
   const detail = normalizeSearchText(item.detail);
   const keywords = normalizeSearchText(item.keywords);
   const combined = `${label} ${detail} ${keywords}`;
-  const tokens = normalizedQuery.split(" ").filter(Boolean);
+  return {
+    sourceLabel: item.label,
+    sourceDetail: item.detail,
+    sourceKeywords: item.keywords,
+    label, detail, keywords, combined,
+  };
+}
+
+// Keep only the latest text per live record, never the visitor's queries.
+const prepared = new WeakMap<CivicSearchItem, ReturnType<typeof prepareText>>();
+
+function textFor(item: CivicSearchItem) {
+  const cached = prepared.get(item);
+  if (
+    cached &&
+    cached.sourceLabel === item.label &&
+    cached.sourceDetail === item.detail &&
+    cached.sourceKeywords === item.keywords
+  ) return cached;
+
+  const text = prepareText(item);
+  prepared.set(item, text);
+  return text;
+}
+
+function scoreItem(
+  item: CivicSearchItem,
+  normalizedQuery: string,
+  tokens: readonly string[],
+): number {
+  const { label, detail, keywords, combined } = textFor(item);
 
   if (tokens.some((token) => !combined.includes(token))) return 0;
 
@@ -232,14 +262,20 @@ export function searchCivicIndex(
   const normalizedQuery = normalizeSearchText(query);
   if (normalizedQuery.length < 2 || limit <= 0) return [];
 
-  return index
-    .map((item) => ({ ...item, score: scoreItem(item, normalizedQuery) }))
-    .filter((item) => item.score > 0)
+  const tokens = normalizedQuery.split(" ");
+  const matches: { item: CivicSearchItem; score: number }[] = [];
+  for (const item of index) {
+    const score = scoreItem(item, normalizedQuery, tokens);
+    if (score > 0) matches.push({ item, score });
+  }
+
+  return matches
     .sort(
       (a, b) =>
         b.score - a.score ||
-        KIND_PRIORITY[a.kind] - KIND_PRIORITY[b.kind] ||
-        a.label.localeCompare(b.label, "it"),
+        KIND_PRIORITY[a.item.kind] - KIND_PRIORITY[b.item.kind] ||
+        a.item.label.localeCompare(b.item.label, "it"),
     )
-    .slice(0, limit);
+    .slice(0, limit)
+    .map(({ item, score }) => ({ ...item, score }));
 }
