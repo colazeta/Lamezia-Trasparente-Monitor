@@ -4,6 +4,9 @@ import { Newspaper, Search, Video, X } from "lucide-react";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { SessionsCalendar, labelForMonth } from "./SessionsCalendar";
 import "./sessionsCalendar.css";
+import { SessionProgramme } from "./SessionProgramme";
+import { SlidersHorizontal } from "lucide-react";
+import "./sessionRegister.css";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -44,7 +47,8 @@ const dayKey = (text: string) => text.replace(/\b0(\d)\b/g, "$1");
 
 // Only a complete date paired with a topic constrains the sitting’s date.
 // Do not let an hour or a date mentioned in an agenda stand in for that date.
-const civilDateInQuery = /\b(?:\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) \d{4}|\d{4} \d{1,2} \d{1,2}|\d{1,2} \d{1,2} \d{4})\b/;
+const civilDateInQuery =
+  /\b(?:\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) \d{4}|\d{4} \d{1,2} \d{1,2}|\d{1,2} \d{1,2} \d{4})\b/;
 
 function sessionDayKeys(value: string | null) {
   if (!value) return [];
@@ -115,10 +119,14 @@ function bySchedule(
 }
 
 export function ReviewedSessionsArchive({
+  programme = false,
+  archiveLink,
   upcoming,
   sourceNote,
   showAdvancedFilters = false,
 }: {
+  programme?: boolean;
+  archiveLink?: ReactNode;
   upcoming?: ReactNode;
   sourceNote?: ReactNode;
   showAdvancedFilters?: boolean;
@@ -129,7 +137,10 @@ export function ReviewedSessionsArchive({
   const type =
     typeOptions.find(([key]) => key === params.get("tipo"))?.[0] ?? "";
   const requestedContent = params.get("contenuti");
-  const content = requestedContent === "articoli" || requestedContent === "video" ? requestedContent : "";
+  const content =
+    requestedContent === "articoli" || requestedContent === "video"
+      ? requestedContent
+      : "";
   const onlyUndated = params.get("senzaData") === "1";
   const requested = params.get("giorno") ?? "";
   const selectedDay =
@@ -148,9 +159,13 @@ export function ReviewedSessionsArchive({
   const searchInput = useRef<HTMLInputElement>(null);
   const normalized = normalize(query);
   const queryDate = normalized.match(civilDateInQuery)?.[0];
-  const dateWithTopic = queryDate && queryDate !== normalized ? queryDate : null;
-  const tokens = (dateWithTopic ? normalized.replace(dateWithTopic, " ") : normalized)
-    .split(" ").filter(Boolean);
+  const dateWithTopic =
+    queryDate && queryDate !== normalized ? queryDate : null;
+  const tokens = (
+    dateWithTopic ? normalized.replace(dateWithTopic, " ") : normalized
+  )
+    .split(" ")
+    .filter(Boolean);
   const requestedDay = dayKey(dateWithTopic ?? normalized);
   const exact: typeof searchableRecords = [];
   const other: typeof searchableRecords = [];
@@ -162,10 +177,18 @@ export function ReviewedSessionsArchive({
       continue;
     const { articles, media } = entry.record.contextResearch;
     if (content === "articoli" && !articles.length) continue;
-    if (content === "video" && !media.some((item) => item.availability !== "unavailable")) continue;
+    if (
+      content === "video" &&
+      !media.some((item) => item.availability !== "unavailable")
+    )
+      continue;
     const sameDay = entry.days.includes(requestedDay);
     if (dateWithTopic) {
-      if (entry.day && sameDay && tokens.every((term) => entry.text.includes(term))) {
+      if (
+        entry.day &&
+        sameDay &&
+        tokens.every((term) => entry.text.includes(term))
+      ) {
         exact.push(entry);
       }
     } else if (sameDay) {
@@ -197,6 +220,20 @@ export function ReviewedSessionsArchive({
         ? labelForMonth(selectedMonth)
         : "";
 
+  const [filters, setFilters] = useState(!!type);
+  const view =
+    params.get("vista") ||
+    (filtered ||
+    query ||
+    (typeof window !== "undefined" &&
+      window.location.hash === "#archivio-sedute")
+      ? "archivio"
+      : "prossime");
+  const mode = !programme
+    ? "classic"
+    : view === "calendario" || view === "prossime"
+      ? view
+      : "archivio";
   function update(values: Record<string, string>, clearDate = false) {
     const url = new URL(window.location.href);
     if (clearDate) calendarKeys.forEach((key) => url.searchParams.delete(key));
@@ -211,6 +248,7 @@ export function ReviewedSessionsArchive({
   return (
     <section
       id="archivio-sedute"
+      data-view={mode}
       className="sessions-archive mb-8 scroll-mt-24"
       aria-labelledby="reviewed-sessions-title"
     >
@@ -218,6 +256,20 @@ export function ReviewedSessionsArchive({
         Cerca nell’archivio
       </h2>
       <div className="sessions-toolbar">
+        {programme && (
+          <div className="sp-nav" role="group" aria-label="Vista sedute">
+            {["Prossime", "Calendario", "Archivio"].map((label) => (
+              <button
+                type="button"
+                key={label}
+                aria-pressed={mode === label.toLowerCase()}
+                onClick={() => update({ vista: label.toLowerCase() }, true)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <div
           className="sessions-search"
           role="search"
@@ -235,10 +287,27 @@ export function ReviewedSessionsArchive({
             placeholder="Data, commissione o argomento"
             value={query}
             maxLength={160}
-            onChange={(event) => update({ q: event.currentTarget.value })}
+            onChange={(event) =>
+              update({
+                q: event.currentTarget.value,
+                ...(mode === "prossime" ? { vista: "" } : {}),
+              })
+            }
           />
         </div>
+        {programme && (
+          <button
+            type="button"
+            className="sp-filter"
+            aria-label="Filtra per organo"
+            aria-expanded={filters}
+            onClick={() => setFilters(!filters)}
+          >
+            <SlidersHorizontal size={19} />
+          </button>
+        )}
         <div
+          data-open={!programme || filters}
           className="sessions-types"
           role="group"
           aria-label="Tipo di seduta"
@@ -248,7 +317,12 @@ export function ReviewedSessionsArchive({
               type="button"
               key={value}
               aria-pressed={type === value}
-              onClick={() => update({ tipo: value })}
+              onClick={() =>
+                update({
+                  tipo: value,
+                  ...(mode === "prossime" ? { vista: "prossime" } : {}),
+                })
+              }
             >
               {label}
             </button>
@@ -268,11 +342,18 @@ export function ReviewedSessionsArchive({
           </button>
         )}
       </div>
+      {mode === "prossime" && (
+        <SessionProgramme
+          records={matches.map((x) => x.record)}
+          noticeDays={noticeDays}
+        />
+      )}
       <div className="sessions-index">
         <div className="sessions-calendar-column">
           {month && (
             <SessionsCalendar
-              key={type + "-" + content + "-" + Boolean(query)}
+              initiallyExpanded={mode === "calendario"}
+              key={mode + type + "-" + content + "-" + Boolean(query)}
               records={allMatches}
               month={month}
               months={months}
@@ -301,14 +382,30 @@ export function ReviewedSessionsArchive({
           )}
         </div>
         <div className="sessions-results">
-          <div className="sessions-media-filter" role="group" aria-label="Copertura editoriale">
-            <button type="button" aria-pressed={content === "articoli"}
-              onClick={() => update({ contenuti: content === "articoli" ? "" : "articoli" })}>
-              <Newspaper size={16} aria-hidden="true" />Con articoli
+          <div
+            className="sessions-media-filter"
+            role="group"
+            aria-label="Copertura editoriale"
+          >
+            <button
+              type="button"
+              aria-pressed={content === "articoli"}
+              onClick={() =>
+                update({ contenuti: content === "articoli" ? "" : "articoli" })
+              }
+            >
+              <Newspaper size={16} aria-hidden="true" />
+              Con articoli
             </button>
-            <button type="button" aria-pressed={content === "video"}
-              onClick={() => update({ contenuti: content === "video" ? "" : "video" })}>
-              <Video size={16} aria-hidden="true" />Con video
+            <button
+              type="button"
+              aria-pressed={content === "video"}
+              onClick={() =>
+                update({ contenuti: content === "video" ? "" : "video" })
+              }
+            >
+              <Video size={16} aria-hidden="true" />
+              Con video
             </button>
           </div>
           {rangeLabel && (
@@ -359,19 +456,22 @@ export function ReviewedSessionsArchive({
             </Button>
           )}
         </div>
-        {!filtered && (
+        {!programme && !filtered && (
           <div className="sessions-extra">
             {upcoming}
             {sourceNote}
           </div>
         )}
       </div>
+      {archiveLink}
+      {programme && sourceNote}
       <details className="border-y border-border text-sm leading-6 text-muted-foreground marker:text-primary">
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground">
           Copertura delle schede raccolte
         </summary>
         <p id="archivio-sedute-limiti">
-          L’archivio è parziale. Le segnalazioni senza fonte istituzionale sono indicate come editoriali.
+          L’archivio è parziale. Le segnalazioni senza fonte istituzionale sono
+          indicate come editoriali.
         </p>
         <p>
           Una seduta del Consiglio risulta confermata da una fonte istituzionale
