@@ -24,8 +24,8 @@ export function RegionalRailSample() {
         Salite e discese dai treni regionali
       </h2>
       <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-        Media giornaliera di salite e discese in cinque giorni feriali di una settimana
-        di novembre 2023, sui soli treni regionali di competenza della Calabria.
+        Media di cinque giorni feriali di novembre 2023, sui soli treni regionali
+        della Calabria.
       </p>
       <dl className="mt-3 grid gap-2 sm:grid-cols-3">
         {REGIONAL_RAIL_SAMPLE.map(([station, movements]) => (
@@ -36,8 +36,8 @@ export function RegionalRailSample() {
         ))}
       </dl>
       <p className="mt-3 max-w-prose text-sm text-muted-foreground">
-        Sono movimenti, non persone distinte. Il campione non misura il traffico attuale
-        e non è direttamente confrontabile con le fasce RFI 2025.
+        Sono movimenti, non persone distinte. Il campione non misura il traffico
+        attuale e non si confronta con le fasce RFI 2025.
       </p>
       <a
         className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

@@ -39,7 +39,7 @@
 .journey-steps button strong {font-weight:600;letter-spacing:-.02em;}
 .journey-steps button small {font-size:.77rem;color:var(--journey-sub);}
 .journey-intro,.journey-warning {margin:.8rem 0;max-width:85ch;}
-.journey-guidance {border-left:3px solid var(--journey-ink);padding:.25rem 1.1rem;margin:1.25rem 0;}
+.journey-guidance {border-radius:.75rem;background:var(--journey-bg);padding:1rem 1.1rem;margin:1.25rem 0;}
 .journey-guidance h3 {font-weight:600;}
 .journey-guidance p {color:var(--journey-sub);font-size:.92rem;line-height:1.6;margin-top:.35rem;max-width:80ch;}
 .journey-project svg {flex:none;}

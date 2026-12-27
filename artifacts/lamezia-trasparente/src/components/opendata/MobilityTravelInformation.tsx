@@ -1,10 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { TemporaryRoadNotices } from "@/components/opendata/TemporaryRoadNotices";
-
-const romeDay = new Intl.DateTimeFormat("sv-SE", {
-  timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
-});
+import { romeDay } from "@/lib/scadenze";
 
 // A dated excerpt for these holidays only. To renew it, read the operator’s
 // current PDF and reconcile any notices before changing the dates or hours.
@@ -173,7 +170,7 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
-  const today = romeDay.format(now);
+  const today = romeDay(now);
   const showHolidayExcerpt = verifiedDay <= today && today <= lastHoliday;
   return (
     <section
@@ -344,7 +341,7 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
           ))}
         </ul>
       </div>
-      <TemporaryRoadNotices />
+      <TemporaryRoadNotices now={now} />
       <AcquafreddaRoadWorks today={today} />
       <details className="mt-3 rounded-lg border border-card-border px-3" id="opendata-mobility-project-status">
         <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">

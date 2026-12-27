@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
-import { LogoMark } from "@/components/brand/Logo";
+import { LogoMark, LogoName } from "@/components/brand/Logo";
 import { MONITORING_FOOTER_NOTICE } from "@/lib/monitoring";
 
 const FOOTER_GROUPS = [
@@ -44,12 +44,10 @@ export function Footer() {
               <Link
                 href="/"
                 className="civic-identity text-foreground max-md:mr-20 [&_svg]:size-7"
-                aria-label="Lamezia Trasparente, pagina iniziale"
+                aria-label="a Lumera, pagina iniziale"
               >
                 <LogoMark />
-                <span>
-                  Lamezia<span>Trasparente</span>
-                </span>
+                <LogoName />
               </Link>
               <p>Progetto civico indipendente dal Comune di Lamezia Terme.</p>
             </div>

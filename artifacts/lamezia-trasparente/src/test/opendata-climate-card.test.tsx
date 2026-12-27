@@ -45,6 +45,7 @@ vi.mock("@/components/demographics/ChangeDriversPanel", () => ({
 
 describe("OpenData climate territory card", () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
@@ -64,7 +65,7 @@ describe("OpenData climate territory card", () => {
     const search = screen.getByRole("searchbox", { name: "Cerca tra i dataset del portale" });
     fireEvent.change(search, { target: { value: "MOBILITÀ aeroporto JSON" } });
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(1);
-    expect(screen.getByText("1 su 10")).toBeVisible();
+    expect(screen.getByText("1 su 12")).toBeVisible();
     fireEvent.keyDown(search, { key: "Enter" });
     expect(screen.getByRole("heading", { name: "Dati disponibili" })).toHaveFocus();
     const airport = /Apri scheda dataset Traffico aeroportuale mensile/;
@@ -94,7 +95,7 @@ describe("OpenData climate territory card", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cancella ricerca" }));
     expect(search).toHaveFocus();
     expect(search).toHaveValue("");
-    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(10);
+    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(11);
   });
 
   it("opens a dataset from its update card and returns to the same status control and theme", () => {
@@ -167,7 +168,7 @@ describe("OpenData climate territory card", () => {
     window.history.back();
     await waitFor(() => {
       expect(screen.queryByRole("button", { name: "Torna ai dataset" })).not.toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /Tutti i dataset: 10 dataset/i })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: /Tutti i dataset: 12 dataset/i })).toHaveAttribute("aria-pressed", "true");
     });
   });
 
@@ -660,6 +661,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("separates Maggiore Perri’s two technical incentive advances from reopening", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     window.history.replaceState({}, "", "/opendata/?tema=population-society");
     const { unmount } = render(<Opendata />);
     const school = screen.getByRole("region", { name: /Maggiore Perri/i });
@@ -691,6 +694,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
     const { unmount } = render(<Opendata />);
     const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
@@ -837,7 +842,7 @@ describe("OpenData climate territory card", () => {
     fireEvent.click(screen.getByText("Catalogo completo del Comune"));
     expect(screen.queryByRole("searchbox", { name: "Cerca nel catalogo comunale" })).not.toBeInTheDocument();
     expect(screen.queryByText("API e riuso dei dati")).not.toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Il catalogo non è consultabile da questa pagina");
+    expect(screen.getAllByRole("status").find(node => !node.closest(".sa"))).toHaveTextContent("Il catalogo non è consultabile da questa pagina");
     expect(screen.getByText("Data dell’ultima sincronizzazione non disponibile.")).toBeVisible();
     expect(screen.queryByText("Nessun dataset corrisponde alla ricerca.")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Portale comunale" })).toHaveAttribute(
@@ -859,7 +864,7 @@ describe("OpenData climate territory card", () => {
     rerender(<Opendata />);
     expect(input).toHaveFocus();
     expect(input).toHaveValue("mobilità");
-    expect(screen.getByRole("status")).toHaveTextContent("Puoi cercare i dataset sul portale comunale.");
+    expect(screen.getAllByRole("status").find(node => !node.closest(".sa"))).toHaveTextContent("Puoi cercare i dataset sul portale comunale.");
     fireEvent.change(input, { target: { value: "" } });
     expect(input).toHaveFocus();
     expect(input).toHaveValue("");
@@ -885,7 +890,7 @@ describe("OpenData climate territory card", () => {
     } as ReturnType<typeof useListOpendataDatasets>);
     render(<Opendata />);
     fireEvent.click(screen.getByText("Catalogo completo del Comune"));
-    expect(screen.getByRole("status")).toHaveTextContent("Vedi gli ultimi risultati disponibili.");
+    expect(screen.getAllByRole("status").find(node => !node.closest(".sa"))).toHaveTextContent("Vedi gli ultimi risultati disponibili.");
     expect(screen.getByRole("link", { name: "Scheda comunale già ricevuta Dataset comunale" }))
       .toHaveAttribute("href", "/opendata/1");
   });
@@ -942,7 +947,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
     expect(
-      screen.getByText(/il relativo pannello mostra un estratto ISTAT datato/i),
+      screen.getByText(/vedi un estratto ISTAT con la sua data/i),
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte canonica: ISTAT")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Vai ai dati per età" })).toHaveAttribute("href", "#chi-vive");
@@ -965,7 +970,7 @@ describe("OpenData climate territory card", () => {
     );
     expect(
       screen.getByText(
-        /precedente serie generata dal CSV del Portale OpenData comunale/i,
+        /Il file comunale sui figli resta a parte/i,
       ),
     ).toBeInTheDocument();
   });
@@ -1051,10 +1056,10 @@ describe("OpenData climate territory card", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("27.591 famiglie totali")).toBeInTheDocument();
     expect(
-      screen.getByText(/non possono essere trattate come un sottoinsieme/i),
+      screen.getByText(/I due totali non si confrontano/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Apri il benchmark ISTAT/i }),
+      screen.getByRole("link", { name: /Apri il dato ISTAT/i }),
     ).toHaveAttribute(
       "href",
       "/opendata?tema=population-society&dataset=lamezia-household-composition-2023",

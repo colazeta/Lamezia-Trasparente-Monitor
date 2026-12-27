@@ -1,6 +1,8 @@
+import storico from "./storico.json";
 import { bdncpUrlForCig } from "../../lib/bdncp";
 import { stati, type ProvaFattuale } from "../../lib/presidi/fatto";
 import type { Signals } from "../contracts/contractEvidence";
+import { azioni, limiti } from "../contracts/signalGuide";
 
 export const esiti = {
   da_verificare: stati.da_verificare,
@@ -11,7 +13,12 @@ export const esiti = {
 type Esito = keyof typeof esiti;
 type Regola = Signals["rules"][number];
 type Lotto = Regola["hits"][number];
-export type Fonte = { titolo: string; url: string; data?: string | null; dataOsservazione?: boolean };
+export type Fonte = {
+  titolo: string;
+  url: string;
+  data?: string | null;
+  dataOsservazione?: boolean;
+};
 export type Verifica = {
   contesto?: string;
   codice: string;
@@ -29,6 +36,13 @@ export type Verifica = {
   lotti?: Lotto[];
 };
 export type Fascicolo = { contesto?: string; id: string; titolo: string; verifiche: Verifica[] };
+const versioni: Record<string, (typeof storico)[keyof typeof storico]> = storico;
+export function revisioni(id: string, v: Verifica) {
+  return v.codice === "cronologie" && Object.hasOwn(versioni, id) ? (versioni[id] ?? []) : [];
+}
+export function descriviEsito(value: string) {
+  return Object.hasOwn(esiti, value) ? esiti[value as Esito] : value;
+}
 export const giorno = (d?: string | null) =>
   d ? d.slice(0, 10).split("-").reverse().join("/") : "Data non disponibile";
 const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
@@ -104,22 +118,6 @@ export function controlli(prove: ProvaFattuale[]) {
   );
 }
 
-const azioni = {
-  fonti: "Confronta la scheda ANAC con l’atto del Comune e cerca eventuali rettifiche.",
-  ravvicinati:
-    "Confronta le determine a contrarre, il progetto e il quadro economico. Verifica se le prestazioni erano previste insieme e se sono utilizzabili separatamente.",
-  valore: "Confronta capitolato, quantità, durata e prezzi unitari con quelli dei lotti comparabili.",
-  offerte: "Controlla bando, tempi per presentare l’offerta, requisiti e verbale di gara.",
-};
-const limiti = {
-  fonti:
-    "Un annullamento può essere motivato. Gli aggiornamenti delle fonti possono avere tempi diversi.",
-  ravvicinati:
-    "Stesso progetto, date vicine e codici merceologici simili non provano un frazionamento artificioso. Gli importi sono valori dei lotti, non pagamenti.",
-  valore: "La soglia è statistica. Oggetti e durate possono essere diversi.",
-  offerte: "Un solo offerente non dimostra restrizioni alla concorrenza.",
-};
-
 // Ciascuna coppia è contata una volta. A–B e B–C non implicano A–C.
 export function confronti(lotti: Lotto[]) {
   return lotti.flatMap((a, i) =>
@@ -189,7 +187,14 @@ export function segnali(indice: Signals) {
             return [
               { titolo: "Pubblicazione · CIG " + l.cig, url: "/contratti?q=" + l.cig, data: l.day },
               ...(anac
-                ? [{ titolo: "ANAC · " + l.cig, url: anac, data: l.checked, dataOsservazione: true }]
+                ? [
+                    {
+                      titolo: "ANAC · " + l.cig,
+                      url: anac,
+                      data: l.checked,
+                      dataOsservazione: true,
+                    },
+                  ]
                 : []),
             ];
           }),
@@ -234,6 +239,7 @@ export function corrisponde(f: Fascicolo, q: string) {
       f.id,
       ...f.verifiche.flatMap((v) => [
         v.domanda,
+        v.contesto,
         v.ambito,
         v.fatto,
         ...v.riferimenti.map((r) => r.titolo),
@@ -257,6 +263,15 @@ export function firma(f: Fascicolo) {
         v.contesto,
         v.riferimenti.map((a) => [a.url, a.dataOsservazione ? null : a.data]).sort(),
         v.lotti?.map((l) => [l.cig, l.day, l.category, l.project]),
+        ...(v.codice === "cronologie"
+          ? [
+              v.domanda,
+              v.limite,
+              v.prossimo,
+              v.metodo,
+              v.riferimenti.map((a) => [a.url, a.data, a.titolo]).sort(),
+            ]
+          : []),
       ]),
     )
     .sort();
@@ -265,7 +280,12 @@ export function firma(f: Fascicolo) {
   return String(n);
 }
 
-export const fasi = ["Da approfondire", "Richiesta inviata", "Risposta ricevuta", "Verifica conclusa"];
+export const fasi = [
+  "Da approfondire",
+  "Richiesta inviata",
+  "Risposta ricevuta",
+  "Verifica conclusa",
+];
 export type Seguiti = Record<string, { fase: string; firma: string }>;
 export function leggiSeguiti(): Seguiti {
   const letti = JSON.parse(localStorage.getItem(chiave) ?? "{}");
@@ -312,8 +332,19 @@ export function bozza(f: Fascicolo, v: Verifica) {
       " e il quadro economico del progetto, per confrontare oggetto, importo e programmazione delle prestazioni",
     offerte:
       "il disciplinare e il verbale di gara nella parte relativa al numero di offerte pervenute e ammesse",
+    limite:
+      "la decisione di contrarre, la stima del valore e gli eventuali preventivi acquisiti prima dell’affidamento",
+    impresa:
+      "la decisione di contrarre nella parte che motiva la scelta dell’impresa e l’eventuale deroga alla rotazione",
+    termine:
+      "il bando, le eventuali proroghe del termine per le offerte e la motivazione dei termini ridotti",
+    modifiche:
+      "la perizia o la determina che approva la modifica, con motivazione, importo e scadenza",
+    avvio:
+      "il verbale di consegna o di avvio, con la motivazione dell’urgenza, e la data di stipula",
     "pnrr-rendiconti": "il rendiconto allegato alla determina e l’eventuale rettifica del CUP",
-    "anac-gara": "il verbale con la proposta di aggiudicazione e il provvedimento di aggiudicazione",
+    "anac-gara":
+      "il verbale con la proposta di aggiudicazione e il provvedimento di aggiudicazione",
     "seguito-accessi":
       "il prospetto aggregato degli esiti delle richieste di accesso per il periodo indicato, se predisposto",
     "seguito-controlli":
@@ -339,7 +370,7 @@ export function bozza(f: Fascicolo, v: Verifica) {
 
 export function schedaTesto(f: Fascicolo, edizione: string, assoluto: (s: string) => string) {
   return [
-    "Monitor civico · Lamezia Trasparente",
+    "Monitor civico · a Lumera",
     f.titolo,
     f.contesto ?? "",
     edizione,
@@ -371,6 +402,21 @@ export function schedaTesto(f: Fascicolo, edizione: string, assoluto: (s: string
           .filter(Boolean)
           .join(" · "),
       ),
+      ...revisioni(f.id, v).flatMap(({ data, scheda }, i, all) => [
+        "Revisione " + (i + 1) + " del " + giorno(data) + " · " + descriviEsito(scheda.esito),
+        ...(i === all.length - 1
+          ? []
+          : [
+              scheda.domanda,
+              scheda.fatto,
+              scheda.metodo,
+              scheda.limite,
+              scheda.prossimo,
+              ...scheda.riferimenti.map((a) =>
+                [giorno(a.data), a.titolo, assoluto(a.url)].join(" · "),
+              ),
+            ]),
+      ]),
       assoluto(v.link),
     ]),
     "ANAC · elaborazione su dati CC BY-SA 4.0",

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearchParams } from "wouter";
 import {
   ArrowUpRight,
   BookOpen,
@@ -95,67 +95,68 @@ type Entry = ReturnType<typeof prepareRegister>["real"][number];
 export function Promessometro() {
   const { real, examples } = useMemo(prepareRegister, []);
   const hasData = real.length > 0;
-  const programme = real.flatMap(({ promise, acts }) => {
-    const proposal = propostaById.get(promise.id);
-    return proposal ? [{ proposal, promise, acts }] : [];
-  });
+  const programme = useMemo(
+    () =>
+      real.flatMap(({ promise, acts }) => {
+        const proposal = propostaById.get(promise.id);
+        return proposal ? [{ proposal, promise, acts }] : [];
+      }),
+    [real],
+  );
   const other = real.filter(({ promise }) => !propostaById.has(promise.id));
+  const [params] = useSearchParams();
+  const scelta = propostaById.get(params.get("proposta") ?? "");
   return (
     <>
       <PageMeta
-        title="Programma del sindaco"
-        description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le fonti su discussioni, atti e risultati osservati."
+        title={(scelta ? scelta.titolo + " · " : "") + "Programma del sindaco"}
+        description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le fonti su linee di mandato, atti e risultati osservati."
         path="/promessometro"
       />
-      <CivicDirectory
-        section="Promessometro amministrativo"
-        title="Programma del sindaco"
-        description="Mario Murone e liste collegate · Elezioni comunali 2025"
-        related={{
-          href: "/proposte-civiche",
-          label: "Proposte dei cittadini",
-        }}
-      >
-        <div className="promise-page">
-          {hasData ? (
-            <>
-              {programme.length > 0 && (
-                <ProgrammaElettorale records={programme} />
-              )}
-              {other.length > 0 && <Register records={other} />}
-            </>
-          ) : (
-            <section
-              id="filtri-promessometro"
-              className="promise-notice"
-              aria-labelledby="schede-promesse"
-            >
-              <Info size={21} aria-hidden="true" />
-              <div>
-                <h2 id="schede-promesse">Registro in preparazione</h2>
-                <p>
-                  Non ci sono ancora impegni con fonte verificata in questo
-                  registro.
-                  {examples.length > 0 &&
-                    " Le schede di esempio sono escluse dai conteggi."}
-                </p>
-              </div>
-            </section>
+      {programme.length > 0 ? (
+        <>
+          <ProgrammaElettorale records={programme} />
+          {other.length > 0 && (
+            <div className="civic-wrap promise-page">
+              <Register records={other} />
+            </div>
           )}
-
-          {programme.length ? (
-            <details className="programme-notes">
-              <summary>
-                Come verificare le proposte e dove cercare gli atti
-                <ChevronDown size={19} aria-hidden="true" />
-              </summary>
-              <Method examples={[]} real={real} />
-            </details>
-          ) : (
+        </>
+      ) : (
+        <CivicDirectory
+          section="Promessometro amministrativo"
+          title="Programma del sindaco"
+          description="Mario Murone e liste collegate · Elezioni comunali 2025"
+          related={{
+            href: "/proposte-civiche",
+            label: "Proposte dei cittadini",
+          }}
+        >
+          <div className="promise-page">
+            {hasData ? (
+              <Register records={other} />
+            ) : (
+              <section
+                id="filtri-promessometro"
+                className="promise-notice"
+                aria-labelledby="schede-promesse"
+              >
+                <Info size={21} aria-hidden="true" />
+                <div>
+                  <h2 id="schede-promesse">Registro in preparazione</h2>
+                  <p>
+                    Non ci sono ancora impegni con fonte verificata in questo
+                    registro.
+                    {examples.length > 0 &&
+                      " Le schede di esempio sono escluse dai conteggi."}
+                  </p>
+                </div>
+              </section>
+            )}
             <Method real={real} examples={hasData ? [] : examples} />
-          )}
-        </div>
-      </CivicDirectory>
+          </div>
+        </CivicDirectory>
+      )}
     </>
   );
 }

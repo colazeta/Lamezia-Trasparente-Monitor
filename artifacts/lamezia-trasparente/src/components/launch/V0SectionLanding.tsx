@@ -61,7 +61,7 @@ export function V0SectionLanding({
           <p className="mt-3 text-base leading-7 text-muted-foreground md:text-lg">
             {subtitle}
           </p>
-          <div className="mt-4 flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1.5 border-l-2 border-primary/30 pl-3 text-sm">
+          <div className="mt-4 flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
             <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-semibold leading-none text-primary-foreground">
               {stateLabel}
             </span>

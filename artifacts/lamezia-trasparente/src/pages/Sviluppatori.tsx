@@ -1,8 +1,8 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
-  Code2,
   Play,
   Loader2,
   Check,
@@ -219,7 +219,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
         aria-expanded={open}
       >
         <Badge
-          variant="outline"
+          variant="status"
           className={cn(
             "shrink-0 font-mono text-[11px] shadow-none",
             METHOD_STYLES[method] ?? "",
@@ -314,7 +314,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
             </Button>
             {status !== null && (
               <Badge
-                variant="outline"
+                variant="status"
                 className={cn(
                   "font-mono text-[11px] shadow-none",
                   status >= 200 && status < 300
@@ -360,7 +360,7 @@ function CoverageBadge({
           : "border-muted-foreground/20 bg-muted/60 text-muted-foreground";
 
   return (
-    <Badge variant="outline" className={cn("w-fit shadow-none", style)}>
+    <Badge variant="status" className={cn("w-fit shadow-none", style)}>
       {value}
     </Badge>
   );
@@ -511,22 +511,9 @@ export function Sviluppatori() {
   return (
     <div className="container mx-auto min-w-0 max-w-5xl px-4 py-8 [overflow-wrap:anywhere] md:py-12">
       {/* Header */}
-      <div data-tour="api-intro" className="mb-6">
-        <span className="eyebrow text-primary">
-          <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-          Per sviluppatori, giornalisti e ricercatori
-        </span>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">
-          API e riuso dei dati
-        </h1>
-        <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-          Alcune risorse civiche documentate dalla piattaforma sono
-          interrogabili tramite superfici pubbliche di lettura: REST, MCP e
-          catalogo open data. Questa pagina chiarisce copertura, limiti e
-          differenze tra dati ufficiali, derivati e arricchiti senza presentare
-          il catalogo come completo.
-        </p>
-      </div>
+      <SectionCover data-tour="api-intro" section="dati" title="API e riuso dei dati">
+        <p>Consulta dati ufficiali, derivati e arricchiti tramite REST, MCP e catalogo open data. La copertura è parziale.</p>
+      </SectionCover>
 
       {/* Quick links */}
       <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">

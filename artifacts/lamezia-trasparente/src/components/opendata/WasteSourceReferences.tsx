@@ -1,6 +1,8 @@
 import { ExternalLink } from "lucide-react";
 
+import { SourceLink } from "@/components/civic/SourceLink";
 import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
+import { DATED_CHECK_DAYS, daysAfter, isCurrent } from "@/lib/scadenze";
 
 const percent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const tonnes = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
@@ -34,10 +36,16 @@ const WASTE_ZONE_CALENDARS = [
   ["Zona Gialla", "gialla"],
   ["Zona Verde", "verde"],
 ] as const;
+// Le due misure riguardano la TARI 2027.
+const BENEFITS_VALIDITY = { until: "2027-12-31" };
+// Dal 2027 una nuova DSU riguarda l’ISEE 2027.
+const ISEE_2026_VALIDITY = { until: "2026-12-31" };
+const TARI_CHECKED_ON = "2026-12-12";
+const TARI_VALIDITY = { until: daysAfter(TARI_CHECKED_ON, DATED_CHECK_DAYS) };
 const LINK_CLASS =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
-export function WasteSourceReferences() {
+export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {}) {
   return (
     <section
       aria-labelledby="opendata-waste-sources"
@@ -93,7 +101,7 @@ export function WasteSourceReferences() {
         </a>
         .
       </p>
-      <details className="mb-4 rounded-lg border border-border px-3" id="rifiuti-tari-compostiera">
+      {isCurrent(BENEFITS_VALIDITY, now) && <details className="mb-4 rounded-lg border border-border px-3" id="rifiuti-tari-compostiera">
         <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           Bonus TARI e compostiera: due misure distinte
         </summary>
@@ -106,12 +114,12 @@ export function WasteSourceReferences() {
               ISEE fino a 9.796 € (20.000 € con almeno quattro figli a carico)
               e utenza domestica intestata a un componente del nucleo ISEE.
             </p>
-            <p className="mt-2 text-muted-foreground">
+            {isCurrent(ISEE_2026_VALIDITY, now) && <p className="mt-2 text-muted-foreground">
               Hai già l’attestazione ISEE 2026 valida? Non serve una seconda DSU per il bonus.
               ARERA avverte che una DSU presentata dopo il 20 dicembre, con attestazione
               rilasciata a gennaio, può spostare il riconoscimento di un anno. Non è una
               scadenza per fare domanda al Comune.
-            </p>
+            </p>}
             <div className="flex flex-wrap gap-x-4">
               <a className={LINK_CLASS} href={ARERA_WASTE_BONUS}>Come funziona il bonus (ARERA)</a>
               <a className={LINK_CLASS} href={INPS_ISEE}>Consulta la tua attestazione (INPS)</a>
@@ -131,20 +139,20 @@ export function WasteSourceReferences() {
             </div>
           </div>
         </div>
-      </details>
-      <div id="rifiuti-tari-2027" className="mb-4 rounded-lg border border-border bg-muted/40 px-3 pt-3">
+      </details>}
+      {isCurrent(TARI_VALIDITY, now) && <div id="rifiuti-tari-2027" className="mb-4 rounded-lg border border-border bg-muted/40 px-3 pt-3">
         <h3 className="text-sm font-semibold">TARI 2027: tariffe definitive non confermate</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Il 26 novembre la Giunta ha proposto al Consiglio di mantenere provvisoriamente
-          le tariffe 2026, in attesa del nuovo piano dei costi del servizio. Al 12 dicembre
-          2026 nel portale del MEF non risultano delibere sulle tariffe TARI 2027 di Lamezia.
-          Per importo e scadenza, fai riferimento all’avviso di pagamento del Comune.
+          Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le
+          tariffe 2026. Al 12 dicembre sul portale del MEF non risultano delibere
+          TARI 2027 di Lamezia. Per
+          importo e scadenza vale l’avviso di pagamento del Comune.
         </p>
         <div className="flex flex-wrap gap-x-4">
-          <a className={LINK_CLASS} href={MUNICIPAL_TARI_PROPOSAL}>Proposta di Giunta n. 287 (Albo)</a>
+          <SourceLink className={LINK_CLASS} href={MUNICIPAL_TARI_PROPOSAL} now={now}>Proposta di Giunta n. 287</SourceLink>
           <a className={LINK_CLASS} href={MEF_TARI_2027}>Verifica le delibere 2027 (MEF)</a>
         </div>
-      </div>
+      </div>}
       <h3 className="border-t border-border pt-3 text-sm font-semibold">Dati sulla raccolta</h3>
       <p className="mt-2 text-sm text-foreground">
         <strong className="text-base">{percent.format(waste.current.percent)}% di raccolta differenziata nel {waste.current.year}</strong>

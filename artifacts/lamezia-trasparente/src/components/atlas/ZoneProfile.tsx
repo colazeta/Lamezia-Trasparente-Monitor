@@ -381,7 +381,7 @@ export function ZoneProfile({
                     {whole
                       ? "da almeno un punto di sezione"
                       : "dal punto della sezione"}
-                    . I conteggi riguardano il tratto intero, anche fuori zona.
+                    . Si conta il tratto intero, anche fuori zona.
                   </p>
                   {covered < rows.length && (
                     <p>
@@ -442,11 +442,8 @@ export function ZoneProfile({
                     ))}
                   </dl>
                   <p className={hint}>
-                    Gli atti comprendono delibere, determine e altri atti. I
-                    collegamenti documentali possono derivare anche da CUP e
-                    CIG. Una menzione non prova l’esecuzione di un’opera. Uno
-                    zero indica che l’archivio non ha restituito riferimenti
-                    nella categoria.
+                    Collegamenti anche da CUP e CIG. Una menzione non prova l’esecuzione di
+                    un’opera. Zero: nessun riferimento nell’archivio.
                   </p>
                   {civic.data?.places[id] && (
                     <a

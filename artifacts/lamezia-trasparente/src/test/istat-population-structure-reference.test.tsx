@@ -10,7 +10,7 @@ describe("dated ISTAT age and sex reference", () => {
     render(<PopulationStructurePanel />);
     const table = await screen.findByRole("table", { name: /residenti per fascia d’età e sesso/i });
     expect(screen.getByText("67.020 residenti")).toBeInTheDocument();
-    expect(screen.getByText(/estratto ISTAT per Lamezia Terme.*non indica lo stato del dato/i)).toBeInTheDocument();
+    expect(screen.getByText(/estratto ISTAT per Lamezia Terme.*non indica se il dato è definitivo/i)).toBeInTheDocument();
     expect(within(table).getAllByRole("row")).toHaveLength(4);
     const formatPeople = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
     for (const total of [8649, 43004, 15367]) {

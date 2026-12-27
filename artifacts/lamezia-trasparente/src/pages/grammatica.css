@@ -98,7 +98,7 @@
 
 .gm-layout nav strong { display: block; font-size: .79rem; letter-spacing: .04em; color: var(--rust); margin: 1.1rem 0 .1rem; text-transform: uppercase; }
 .gm-preface h2 { font: 1.8rem Georgia,serif; margin-bottom: .7rem; }
-.gm-outline { padding: .8rem 1rem; border-left: .2rem solid var(--rust); background: var(--wash); font-weight: 600; }
+.gm-outline { padding: .8rem 1rem; border-radius: .5rem; background: var(--wash); font-weight: 600; }
 .gm-terms { columns: 13rem auto; margin: 1rem 0; }
 .gm-terms li { break-inside: avoid; padding: .45rem 0; border-top: 1px solid hsl(var(--border)); }
 .gm-terms a { display: inline-block; font-size: .9rem; margin-left: .35rem; }
@@ -134,7 +134,7 @@
   .gm-print-key::before { content: "Soluzione · "; font-weight: bold; }
 }
 
-.gm-definition { border-left: 2px solid var(--rust); padding-left: 1rem; margin: .5rem 0; }
+.gm-definition { margin: .5rem 0; }
 .gm-definition summary { font: bold 1.08rem Georgia,serif; }
 .gm-definition p { margin: .25rem 0 .75rem; }
 @media screen and (max-width: 600px) {

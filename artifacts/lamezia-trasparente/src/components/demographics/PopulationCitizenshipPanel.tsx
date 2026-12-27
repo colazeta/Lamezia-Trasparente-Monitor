@@ -205,10 +205,8 @@ export function PopulationCitizenshipPanel() {
             Cittadinanza e presenza straniera
           </h3>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            Quanti residenti hanno cittadinanza non italiana, come è cambiata la
-            loro presenza nel tempo e quali cittadinanze sono più rappresentate.
-            Il paese di nascita è un'informazione diversa e non viene dedotto
-            dalla cittadinanza.
+            Residenti con cittadinanza non italiana. La cittadinanza non indica
+            il paese di nascita.
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
@@ -371,15 +369,14 @@ export function PopulationCitizenshipPanel() {
                   </div>
                 ))}
                 <p className="border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
-                  Controllo di copertura paesi: differenza rispetto al totale
-                  stranieri {formatPeople(data.citizenshipDetail.coverageDifference)}.
-                  Una differenza non viene redistribuita artificialmente.
+                  Differenza tra la somma dei paesi e il totale degli stranieri:{" "}
+                  {formatPeople(data.citizenshipDetail.coverageDifference)}.
                 </p>
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                La serie storica dell'incidenza resta disponibile; il dettaglio
-                per singolo paese è pubblicato nel layer corrente dal 2019.
+                L’incidenza ha la serie storica. Il dettaglio per paese parte dal
+                2019.
               </p>
             )}
           </CardContent>

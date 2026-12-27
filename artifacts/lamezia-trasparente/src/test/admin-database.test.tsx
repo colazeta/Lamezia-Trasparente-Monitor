@@ -241,9 +241,7 @@ describe("private database console", () => {
       expect(await screen.findByRole("alert")).toHaveTextContent(
         "Impossibile visualizzare questa tabella",
       );
-      expect(
-        screen.getByRole("heading", { name: /Lamezia Trasparente/ }),
-      ).toBeVisible();
+      expect(screen.getByRole("heading", { name: /a Lumera/ })).toBeVisible();
       fireEvent.click(
         screen.getByRole("button", { name: "Torna al catalogo" }),
       );

@@ -104,6 +104,13 @@ async function smallJson(response: Response): Promise<unknown> {
   return JSON.parse(Buffer.concat(parts).toString("utf8"));
 }
 
+/** Error class and network code only, never response content. */
+function failureReason(error: unknown) {
+  if (!(error instanceof Error)) return "errore sconosciuto";
+  const code = (error.cause as { code?: unknown } | undefined)?.code;
+  return typeof code === "string" ? `${error.name} ${code}` : error.name;
+}
+
 export async function collectDetails(
   cigs: string[],
   previous: CigDetails | undefined,
@@ -112,11 +119,20 @@ export async function collectDetails(
 ) {
   const incoming: CigDetail[] = [];
   const deadline = Date.now() + 4 * 60000;
+  const planned = planDetails(cigs, previous, at);
   let failures = 0;
-  for (const cig of planDetails(cigs, previous, at)) {
-    if (Date.now() > deadline || failures >= 5) break;
+  let empty = 0;
+  let retryAvailable = true;
+  let lastFailure = "";
+  // Say why a cycle ended early: a refusal and a slow network look the same
+  // when only the number of verified records is logged.
+  let stopped = "";
+  for (const cig of planned) {
+    if (Date.now() > deadline) stopped = "tempo massimo raggiunto";
+    if (failures >= 5) stopped = `cinque errori di fila, ultimo ${lastFailure}`;
+    if (stopped) break;
     try {
-      const response = await request(cigEndpoint + cig, {
+      const read = () => request(cigEndpoint + cig, {
         headers: {
           Accept: "application/json",
           "User-Agent":
@@ -125,9 +141,22 @@ export async function collectDetails(
         redirect: "error",
         signal: AbortSignal.timeout(12000),
       });
+      let response = await read();
+      // One additional GET across the entire batch, never on a refusal.
+      if (retryAvailable && [500, 502, 503, 504].includes(response.status)
+          && !response.headers.has("retry-after") && Date.now() + 14000 < deadline) {
+        retryAvailable = false;
+        await response.body?.cancel();
+        await wait(1500);
+        response = await read();
+      }
       if (!response.ok) {
         await response.body?.cancel();
-        if ([401, 403, 429].includes(response.status)) break;
+        if ([401, 403, 429].includes(response.status)) {
+          stopped = `accesso rifiutato dalla fonte (HTTP ${response.status})`;
+          break;
+        }
+        lastFailure = `HTTP ${response.status}`;
         failures++;
       } else {
         const row = readCigDetail(
@@ -136,13 +165,19 @@ export async function collectDetails(
           new Date().toISOString(),
         );
         if (row) incoming.push(row);
+        else empty++;
         failures = 0;
       }
-    } catch {
+    } catch (error) {
+      lastFailure = failureReason(error);
       failures++;
     }
     await wait(350);
   }
-  console.log("Schede CIG verificate in questo ciclo", incoming.length);
+  console.log(
+    `Schede CIG verificate in questo ciclo ${incoming.length} su ${planned.length}; risposte senza scheda ${empty}.`,
+  );
+  if (stopped)
+    console.log(`::warning::Schede CIG ANAC, lettura interrotta: ${stopped}.`);
   return mergeDetails(previous, incoming);
 }

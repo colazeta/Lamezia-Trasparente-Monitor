@@ -3,6 +3,8 @@
  * Only explicitly verified landmark points in proposalGeography are copied.
  * A label by itself never supplies coordinates or a census assignment.
  */
+import { censusAreas, censusBuildings } from "./geo-census";
+
 export type SiteStreet = { id: string; source: string; url: string };
 export const civilProtectionPlan =
   "https://lamezia-terme-api.municipiumapp.it/system/attachments/attachment/attachment/1/5/5/0/3/3/Scheda_6__Il_modello_d_intervento.compressed.pdf";
@@ -11,7 +13,7 @@ const municipalStreet = (number: string, page: number): SiteStreet => ({
   source: "Comune · Piano di protezione civile, scheda 6, pag. " + page,
   url: civilProtectionPlan + "#page=" + page,
 });
-type NamedPlace = {
+export type NamedPlace = {
   street?: SiteStreet;
   key: string;
   label: string;
@@ -493,6 +495,7 @@ export const otherPlaces: (NamedPlace & { kind: "microarea" | "strada" })[] = [
     sourceUrl:
       "https://www.lametino.it/ultimora/lamezia-lallarme-dei-residenti-senza-illuminazione-tratto-via-del-progresso-nuovo-palazzetto-pronti-a-lanciare-petizione.html",
   },
+  ...censusAreas,
 ];
 
 export const landmarks: NamedPlace[] = [
@@ -990,4 +993,5 @@ export const landmarks: NamedPlace[] = [
     sourceUrl:
       "https://www.regione.calabria.it/wp-content/uploads/2023/12/dgr--720----del-15.12.2023-_.pdf",
   },
+  ...censusBuildings,
 ];

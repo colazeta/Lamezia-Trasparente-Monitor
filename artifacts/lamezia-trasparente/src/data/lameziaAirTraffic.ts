@@ -127,6 +127,7 @@ export const LAMEZIA_AIR_TRAFFIC_DATA: LameziaAirTrafficDataset = {
   metadata: {
     ...rawAirTrafficData.metadata,
     source: airTrafficMetadata.source,
+    source_url: airTrafficMetadata.source_url,
     licence_or_terms_note: airTrafficMetadata.licence_or_terms_note,
     update_policy: airTrafficMetadata.update_policy,
     generated_at:
@@ -172,8 +173,9 @@ export function getLameziaAirTrafficAnnualMetrics(year: number) {
 
 export function getLameziaAirTrafficYearComparison(
   year: number,
+  throughMonth = 12,
 ): LameziaAirTrafficYearComparison | null {
-  const currentRecords = getLameziaAirTrafficRecordsForYear(year);
+  const currentRecords = getLameziaAirTrafficRecordsForYear(year).filter(row => row.month_number <= throughMonth);
   const previousRecordsByMonth = new Map(
     getLameziaAirTrafficRecordsForYear(year - 1).map((record) => [
       record.month_number,

@@ -2,7 +2,11 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AirTrafficDatasetCard } from "../components/opendata/AirTrafficDatasetCard";
-import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR } from "../data/lameziaAirTraffic";
+import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR, getLatestLameziaAirTrafficRecord } from "../data/lameziaAirTraffic";
+
+const latest = getLatestLameziaAirTrafficRecord();
+const monthLabel = new Intl.DateTimeFormat("it-IT", {month:"long", year:"numeric"}).format(new Date(latest.month+"-01T12:00Z"));
+const credit = "Fonte: Assaeroporti, Associazione Italiana Gestori Aeroporti";
 
 describe("AirTrafficDatasetCard year-over-year comparison", () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -30,7 +34,7 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
       screen.getByRole("link", {
         name: "Fonte: Assaeroporti, Associazione Italiana Gestori Aeroporti",
       }),
-    ).toHaveAttribute("href", "https://assaeroporti.com/dati-di-traffico/");
+    ).toHaveAttribute("href", "https://assaeroporti.com/");
     const previousYear = LAMEZIA_AIR_TRAFFIC_LATEST_YEAR - 1;
 
     expect(screen.getByText(`Totale ${previousYear}`)).toBeInTheDocument();
@@ -39,22 +43,24 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
         `barre ${LAMEZIA_AIR_TRAFFIC_LATEST_YEAR} · linea ${previousYear}`,
       ),
     ).toBeInTheDocument();
-    expect(chart.querySelectorAll("circle")).toHaveLength(10);
+    expect(chart.querySelectorAll("circle")).toHaveLength(latest.month_number);
+    fireEvent.change(screen.getByLabelText("Anno del dataset sul traffico aeroportuale"), {target:{value:"2026"}});
     expect(
       within(chart).getByRole("group", {
         name: /ottobre 2026: 316\.447 passeggeri; 268\.676 nello stesso mese dell'anno precedente; variazione \+17,8%/i,
       }),
     ).toBeInTheDocument();
 
+    fireEvent.change(screen.getByLabelText("Anno del dataset sul traffico aeroportuale"), {target:{value:String(latest.year)}});
     expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
       "href",
       "/data/public/opendata/lamezia-traffico-aeroportuale-mensile.json",
     );
     fireEvent.click(screen.getByText("Dettagli del dataset"));
     expect(
-      screen.getByText(/ottobre 2026 · \+17,8% sullo stesso mese del 2025/i),
+      screen.getByText(new RegExp(monthLabel + " · .*" + previousYear, "i")),
     ).toBeInTheDocument();
-    expect(screen.getAllByText(/sullo stesso periodo del 2025/i)).toHaveLength(
+    expect(screen.getAllByText(new RegExp("sullo stesso periodo del "+previousYear,"i"))).toHaveLength(
       3,
     );
   });
@@ -75,23 +81,23 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
       screen.queryByRole("img", { name: /Grafico del traffico/i }),
     ).not.toBeInTheDocument();
     const rows = within(table).getAllByRole("row");
-    expect(rows).toHaveLength(11);
-    expect(rows[1]).toHaveTextContent(/ott.*316\.447.*\+17,8%/i);
+    expect(rows).toHaveLength(latest.month_number + 1);
+    expect(rows[1]).toHaveTextContent(latest.passengers.total!.toLocaleString("it-IT"));
     expect(rows[1].querySelector("time")).toHaveAttribute(
       "datetime",
-      "2026-10",
+      latest.month,
     );
     const period = screen.getByRole("region", {
       name: "Ultimo mese dell’anno selezionato",
     });
-    expect(period).toHaveAccessibleDescription("Dati mensili Assaeroporti");
-    expect(within(period).getByText("Dati mensili Assaeroporti")).toBeVisible();
+    expect(period).toHaveAccessibleDescription(credit);
+    expect(within(period).getByText(credit)).toBeVisible();
     const passengers = within(period).getByText("Passeggeri totali");
-    expect(passengers.nextElementSibling).toHaveTextContent("316.447");
+    expect(passengers.nextElementSibling).toHaveTextContent(latest.passengers.total!.toLocaleString("it-IT"));
     const movements = within(period).getByText("Movimenti totali");
-    expect(movements.nextElementSibling).toHaveTextContent(/^2[.]?362$/);
-    expect(within(period).queryByText("316.397")).not.toBeInTheDocument();
-    expect(within(period).getByText("141,576")).toBeInTheDocument();
+    expect(movements.nextElementSibling).toHaveTextContent(latest.movements.total!.toLocaleString("it-IT"));
+
+    expect(within(period).getByText(latest.cargo_tons.total!.toLocaleString("it-IT"))).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Grafico" }));
     expect(screen.getByRole("button", { name: "Grafico" })).toHaveAttribute(
@@ -108,9 +114,9 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     expect(
       screen.getByRole("img", { name: /Grafico del traffico/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Dati fino a")).toHaveTextContent("ottobre 2026");
-    expect(period).toHaveAccessibleDescription("Dati mensili Assaeroporti");
-    expect(within(period).getByText("Dati mensili Assaeroporti")).toBeVisible();
+    expect(screen.getByText("Dati fino a")).toHaveTextContent(monthLabel);
+    expect(period).toHaveAccessibleDescription(credit);
+    expect(within(period).getByText(credit)).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Tabella" }));
     const firstYearTable = screen.getByRole("table", {
       name: "Passeggeri per mese · 2000",

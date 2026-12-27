@@ -161,7 +161,7 @@ function IstatPopulationReference({ archiveState }: { archiveState: ArchiveState
             : archiveState === "unavailable"
               ? "L’archivio delle revisioni non è raggiungibile."
               : "L’archivio delle revisioni non contiene ancora osservazioni per questa serie."}{" "}
-          Qui è disponibile un estratto della fonte ISTAT; non include la cronologia delle revisioni.
+          L’estratto ISTAT non include la cronologia delle revisioni.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -248,9 +248,7 @@ export function PopulationHistoryPanel() {
           Lamezia nel tempo
         </h2>
         <p className="mt-2 max-w-3xl text-muted-foreground">
-          La serie corrente e la storia delle pubblicazioni della fonte sono
-          tenute separate. Se ISTAT rivede un'annualità, la nuova release non
-          cancella quella acquisita in precedenza.
+          Se ISTAT corregge un anno, conserviamo anche il valore precedente.
         </p>
       </div>
 

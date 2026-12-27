@@ -112,12 +112,14 @@ describe("Contract detail by spending and process", () => {
     expect(summary).toHaveTextContent(/Valore del lotto1\.?800\s€/);
     expect(summary).toHaveTextContent("Procedura aperta");
     expect(summary).toHaveTextContent("OperatoreNon indicato");
+    expect(summary).toHaveTextContent("Il nome non è nell’estratto usato qui");
     expect(summary).toHaveTextContent(/non attestano un pagamento/);
     expect(summary).toHaveTextContent("mercoledì 1 aprile 2026");
     expect(summary).toHaveTextContent("Liquidazione");
     expect(summary).toHaveTextContent("Esecuzione");
-    expect(summary).not.toHaveTextContent(/Albo|ANAC/);
+    expect(summary).not.toHaveTextContent(/Albo/);
     expect(screen.queryByText("Confronto con ANAC")).toBeNull();
+    expect(screen.queryByRole("region", { name: "Da verificare" })).toBeNull();
   });
 
   it("separates the official contract type, primary and secondary CPVs from the spending category", () => {
@@ -159,8 +161,17 @@ describe("Contract detail by spending and process", () => {
     expect(codes.getByText(/3 lotti/)).toBeVisible();
     expect(codes.getByText(/ha delegato la gara/)).toBeVisible();
     expect(
-      codes.getByText("I due importi dichiarati differiscono."),
+      within(header).getByRole("link", {
+        name: "Da verificare: Le fonti non concordano",
+      }),
+    ).toHaveAttribute("href", "#da-verificare");
+    const signals = within(
+      screen.getByRole("region", { name: "Da verificare" }),
+    );
+    expect(
+      signals.getByText("I due importi dichiarati differiscono."),
     ).toBeVisible();
+    expect(signals.getByText(/Non dimostra irregolarità/)).toBeVisible();
     expect(codes.getByText("CPV secondari")).not.toBeVisible();
     fireEvent.click(codes.getByText("Altri dati di gara"));
     expect(codes.getByRole("link", { name: /CPV 39160000-1/ })).toHaveAttribute(
@@ -189,6 +200,27 @@ describe("Contract detail by spending and process", () => {
     fireEvent.click(screen.getByText("Dati tecnici, identificativi e fonti"));
     expect(screen.queryByText("Stazione appaltante")).toBeNull();
     expect(screen.getByText("Ente delegante")).toBeVisible();
+  });
+
+  it("links the awarded company and explains an amount repeated across lots", () => {
+    window.history.replaceState(null, "", "/contratti/1");
+    current = {
+      ...journey,
+      awardDate: "2025-03-15",
+      tenderAward: { total: 5000, lots: 3 },
+    };
+    reference = {
+      suppliers: [{ name: "ALFA SERVIZI S.R.L.", key: "abc", solo: true }],
+    };
+    render(<ContractStoryline />);
+    const summary = screen.getByRole("region", {
+      name: "Spesa e ultimo passaggio",
+    });
+    expect(
+      within(summary).getByRole("link", { name: "Alfa Servizi S.r.l." }),
+    ).toHaveAttribute("href", "/incarichimetro?fornitore=abc");
+    expect(summary).toHaveTextContent(/ANAC registra 5\.?000\s€ per tutti i 3 lotti/);
+    expect(summary).not.toHaveTextContent("Non indicato");
   });
 
   it("keeps a long tender ID searchable, without promoting a missing CPV or assuming a deadline", () => {
@@ -282,7 +314,7 @@ describe("Contract detail by spending and process", () => {
     });
     expect(summary).toHaveTextContent("Esito senza aggiudicazione");
     expect(summary).toHaveTextContent("Data non disponibile");
-    expect(summary).toHaveTextContent("ProceduraNon indicata");
+    expect(summary).not.toHaveTextContent("Procedura");
     expect(summary).not.toHaveTextContent(/€|pagamento/);
   });
 

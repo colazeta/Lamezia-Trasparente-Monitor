@@ -1,3 +1,4 @@
+import donationSnapshotUrl from "./donazioneMidollo2025.json?url&no-inline";
 import touristStaysCsv from "@/data/lamezia-arrivi-pernottamenti-2025.csv?url&no-inline";
 import assetLayer from "../../../../data/processed/territorio/beni_confiscati_lamezia.geojson?raw";
 import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
@@ -13,7 +14,7 @@ const hasAssetPoints = JSON.parse(assetLayer).features.some(
 );
 
 export type OpenDataThemeStatus = "published" | "ready";
-export type OpenDataDatasetFormat = "JSON" | "CSV" | "API" | "GeoJSON";
+export type OpenDataDatasetFormat = "JSON" | "CSV" | "API" | "GeoJSON" | "XLSX" | "ZIP";
 export type OpenDataDatasetLayer = "canonical";
 
 export type OpenDataDetailKind =
@@ -23,7 +24,8 @@ export type OpenDataDetailKind =
   | "demographic-trend"
   | "families-children"
   | "household-composition-2023"
-  | "foreign-residents-age-sex";
+  | "foreign-residents-age-sex"
+  | "bone-marrow-donation";
 
 export interface OpenDataDistribution {
   id: string;
@@ -33,6 +35,19 @@ export interface OpenDataDistribution {
   downloadName?: string;
   metadataOnly?: boolean;
   description?: string;
+}
+
+function researchDistributions(id: string, includeCsv = true): OpenDataDistribution[] {
+  const files = [
+    ["CSV", "Tabella per la ricerca"],
+    ["XLSX", "Foglio Excel con dizionario e fonti"],
+    ["ZIP", "Dati, metodo e citazione"],
+  ] as const;
+  return files.slice(includeCsv ? 0 : 1).map(([format, label]) => {
+    const downloadName = id + "." + format.toLowerCase();
+    return { id: id + "-" + format.toLowerCase(), format, label, downloadName,
+      url: "/ricerca/" + id + "/" + downloadName };
+  });
 }
 
 export interface OpenDataThemeDataset {
@@ -87,8 +102,9 @@ export const DEFAULT_OPEN_DATA_THEME_ID = "climate-territory";
 
 export const OPEN_DATA_SOURCE_REGISTRY: readonly OpenDataSourceDefinition[] = [
   { id: "open-meteo", label: "Open-Meteo" },
-  { id: "assaeroporti", label: "Assaeroporti" },
+  { id: "assaeroporti", label: airTrafficMetadata.source },
   { id: "istat", label: "ISTAT" },
+  { id: "ibmdr", label: "IBMDR" },
   { id: "comune-opendata", label: "Comune di Lamezia Terme · Open Data" },
   {
     id: "confiscated-assets-public-evidence",
@@ -101,6 +117,35 @@ export const OPEN_DATA_SOURCE_REGISTRY: readonly OpenDataSourceDefinition[] = [
 ];
 
 export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
+  {
+    id: "ibmdr-donazione-midollo-2025",
+    label: "Donazione di midollo osseo",
+    statusLabel: "Contesto regionale · dati comunali mancanti",
+    dataType: "Indicatori annuali aggregati",
+    description: "Il reclutamento e le donazioni effettive nei registri regionali IBMDR, con confronto Calabria/Italia e il polo di Lamezia Terme.",
+    updateCadence: "Verifica editoriale annuale; aggiornamento non automatico.",
+    sourceLabel: "IBMDR · Annual Report 2025",
+    sourceUrl: "https://ibmdr.galliera.it/dati-attivita",
+    detailKind: "bone-marrow-donation",
+    themeId: "population-society",
+    subtheme: "Salute e partecipazione civica",
+    familyId: "bone-marrow-donation",
+    familyLabel: "Donazione di midollo osseo",
+    sourceId: "ibmdr",
+    formats: ["JSON"],
+    distributions: [{
+      id: "ibmdr-donazione-midollo-2025-json",
+      label: "Scarica indicatori e metadati",
+      format: "JSON",
+      url: donationSnapshotUrl,
+      downloadName: "donazione-midollo-2025.json",
+    }],
+    geographicCoverage: "Italia e registri regionali; Lamezia Terme: solo polo di reclutamento",
+    temporalCoverage: { from: "2025-01-01", to: "2025-12-31", label: "2025" },
+    licence: null,
+    methodNote: "Soli valori aggregati attribuiti a IBMDR; licenza aperta non verificata. Dati comunali per residenza non disponibili.",
+    layer: "canonical",
+  },
   {
     id: "lamezia-tourist-stays-2025",
     label: "Arrivi e pernottamenti",
@@ -116,14 +161,14 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     familyId: "tourist-stays",
     familyLabel: "Soggiorni turistici",
     sourceId: "istat",
-    formats: ["CSV"],
+    formats: ["CSV", "XLSX", "ZIP"],
     distributions: [{
       id: "lamezia-tourist-stays-2025-csv",
       label: "Scarica i 12 mesi",
       format: "CSV",
       url: touristStaysCsv,
       downloadName: "lamezia-arrivi-pernottamenti-2025.csv",
-    }],
+    }, ...researchDistributions("lamezia-tourist-stays-2025", false)],
     geographicCoverage: "Comune di Lamezia Terme (079160)",
     temporalCoverage: { from: "2025-01-01", to: "2025-12-31", label: "Gennaio–dicembre 2025" },
     licence: "CC BY 4.0",
@@ -193,7 +238,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     familyId: "resident-population",
     familyLabel: "Popolazione residente",
     sourceId: "istat",
-    formats: ["JSON", "API"],
+    formats: ["JSON", "CSV", "XLSX", "ZIP", "API"],
     geographicCoverage: "Comune di Lamezia Terme",
     temporalCoverage: {
       from: "2002",
@@ -219,14 +264,14 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     familyId: "households",
     familyLabel: "Famiglie e composizione",
     sourceId: "istat",
-    formats: ["JSON"],
+    formats: ["JSON", "CSV", "XLSX", "ZIP"],
     geographicCoverage: "Comune di Lamezia Terme",
     temporalCoverage: {
       from: "2023",
       to: "2023",
       label: "2023",
     },
-    licence: null,
+    licence: "CC BY 4.0, salvo diversa indicazione di ISTAT",
     layer: "canonical",
   },
   {
@@ -293,7 +338,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     familyId: "census-sections",
     familyLabel: "Sezioni di censimento",
     sourceId: "istat",
-    formats: ["GeoJSON"],
+    formats: ["GeoJSON", "CSV", "XLSX", "ZIP"],
     distributions: [
       {
         id: "geojson",
@@ -304,6 +349,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
         description:
           "Confini e indicatori delle sezioni di censimento, in un formato leggibile dai programmi cartografici.",
       },
+      ...researchDistributions("istat-census-sections-lamezia-2023"),
     ],
     geographicCoverage: "Sezioni censuarie del Comune di Lamezia Terme",
     temporalCoverage: {

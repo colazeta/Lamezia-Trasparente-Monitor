@@ -47,7 +47,7 @@ describe("Indizi documentali negli archivi pubblici", () => {
       for (const r of m.riferimenti ?? []) {
         expect(r.titolo).toMatch(/^(Albo \d{4}\/\d+|Progetto [A-Z0-9]{15})$/);
         expect(r.url).toMatch(
-          /^(\/albo\/\?atto=albo-\d{4}-\d+$|https:\/\/[^/]+\/it\/attuazione-misure-pnrr\/\d+)/,
+          /^(\/albo\/albo-\d{4}-\d+$|https:\/\/[^/]+\/it\/attuazione-misure-pnrr\/\d+)/,
         );
       }
     }

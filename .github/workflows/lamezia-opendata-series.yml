@@ -20,6 +20,8 @@ on:
       - "scripts/build-lamezia-demographic-trend-data.mjs"
       - "scripts/build-lamezia-istat-resident-reference.mjs"
       - "scripts/build-lamezia-istat-resident-reference.test.mjs"
+      - "scripts/istat-reference-tolerance.mjs"
+      - "scripts/istat-reference-tolerance.test.mjs"
       - "scripts/build-lamezia-foreign-residents-data.mjs"
       - "scripts/build-lamezia-families-children-data.mjs"
       - "artifacts/api-server/src/data/lameziaHouseholdComposition2023.json"
@@ -44,6 +46,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # A PR runs on the synthetic GitHub merge commit. Compare it to the
+      # first parent (base), never to HEAD~1 of the contributor's branch.
+      # Schedules, pushes and dispatches always check every original source.
+      - name: Identify source integrations exercised by this change
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          live=true
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            files="$(git diff --name-only HEAD^1 HEAD)"
+            if grep -Eq '^scripts/(refresh-lamezia-air-traffic-data|lamezia-air-traffic-publication)\.mjs$' <<<"$files" &&
+               ! grep -Eq '^(scripts/(build-lamezia-(istat|demographic|foreign|families)|istat-reference-|refresh-lamezia-opendata-series\.mjs)|artifacts/.*/lamezia(Istat|Foreign|Families|Household|Demographic))' <<<"$files"; then
+              live=false
+              echo "Airport integration exercised by the monthly workflow. Validate the other published copies offline."
+            fi
+          fi
+          echo "live=$live" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -56,9 +79,10 @@ jobs:
           node --check scripts/refresh-lamezia-air-traffic-data.mjs
           node --check scripts/refresh-lamezia-opendata-series.mjs
           node --check scripts/build-lamezia-opendata-series-status.mjs
-          node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs
+          node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs scripts/istat-reference-tolerance.test.mjs
 
       - name: Check the independent ISTAT population reference
+        if: steps.scope.outputs.live == 'true'
         id: istat_reference
         continue-on-error: true
         shell: bash
@@ -66,19 +90,35 @@ jobs:
           set -euo pipefail
           temp="$(mktemp -d)"
           trap 'rm -rf "$temp"' EXIT
-          status="$(curl --disable -fsS --proto '=https' --max-time 25 --max-filesize 128000 \
+          status="$(curl --disable -fsS --proto '=https' --connect-timeout 20 --max-time 60 --max-filesize 128000 \
+            --retry 4 --retry-delay 45 --retry-max-time 420 \
             -H 'Accept: application/vnd.sdmx.data+csv;version=1.0.0' \
             -D "$temp/headers" \
             'https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99' \
             -o "$temp/istat" -w '%{http_code}')"
+          # A refused extract is a real failure; only silence is tolerated below.
+          echo "answered=true" >> "$GITHUB_OUTPUT"
           test "$status" = 200
           grep -Eiq '^content-type: application/vnd.sdmx.data[+]csv([;[:space:]]|$)' "$temp/headers"
           node scripts/build-lamezia-istat-resident-reference.mjs "$temp/istat" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
+      # Later runs read this step: an unanswered check is tolerated for a few days only.
+      - name: Confirm the ISTAT population reference
+        if: steps.istat_reference.outcome == 'success'
+        run: echo "ISTAT population reference confirmed."
+
       # Build the public manifest from the newly verified ISTAT reference, if available.
       - name: Check official sources and refresh changed series
+        if: steps.scope.outputs.live == 'true'
         id: source_refresh
         run: node scripts/refresh-lamezia-opendata-series.mjs --workflow-report
+
+      - name: Verify the full published manifest and archive without mutating other sources
+        if: steps.scope.outputs.live == 'false'
+        run: |
+          node scripts/check-lamezia-air-traffic-delta.mjs
+          node scripts/build-lamezia-opendata-series-status.mjs
+          git diff --exit-code -- artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json
 
       - name: Validate freshness manifest
         run: |
@@ -92,8 +132,8 @@ jobs:
           const ids = new Set(manifest.series.map((series) => series.id));
           if (ids.size !== 6) throw new Error('Open Data series IDs must be unique.');
           const automated = manifest.series.filter((series) => series.automation_status === 'active');
-          if (automated.length !== 4 || !automated.every((series) => series.monitoring_cadence === 'daily')) {
-            throw new Error('The four automated Open Data series must declare daily source checking.');
+          if (automated.length !== 5 || automated.filter((series) => series.monitoring_cadence === 'daily').length !== 4) {
+            throw new Error('Expected four daily checks and one monthly airport check.');
           }
           const plannedChecks = [
             'lamezia-air-traffic-monthly',
@@ -138,7 +178,7 @@ jobs:
           const airBase = JSON.parse(readFileSync(`${dir}/lameziaAirTrafficMonthly.json`, 'utf8'));
           if (!air || air.latest_observation !== airMetadata.latest_data_point ||
               air.source !== airMetadata.source ||
-              air.monitoring_cadence !== 'paused' || air.automation_status !== 'paused' ||
+              air.monitoring_cadence !== 'monthly' || air.automation_status !== 'active' ||
               !['integrity_only', 'failed'].includes(air.source_check_status)) {
             throw new Error('Airport freshness must match metadata and distinguish integrity from source checks.');
           }
@@ -172,6 +212,13 @@ jobs:
             steps.istat_reference.outcome == 'failure' ||
             (steps.source_refresh.outcome == 'success' && steps.source_refresh.outputs.failed_sources != '0')
           )
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MUNICIPAL_CHECKS_FAILED: ${{ steps.source_refresh.outcome == 'success' && steps.source_refresh.outputs.failed_sources != '0' }}
+          ISTAT_EXTRACT_REFUSED: ${{ steps.istat_reference.outcome == 'failure' && steps.istat_reference.outputs.answered == 'true' }}
         run: |
-          echo "::error::At least one independent source check failed; its prior published data were retained."
-          exit 1
+          if [[ "$MUNICIPAL_CHECKS_FAILED" == "true" || "$ISTAT_EXTRACT_REFUSED" == "true" ]]; then
+            echo "::error::At least one independent source check failed; its prior published data were retained."
+            exit 1
+          fi
+          node scripts/istat-reference-tolerance.mjs

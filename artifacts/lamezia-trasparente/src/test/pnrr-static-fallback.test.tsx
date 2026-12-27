@@ -35,7 +35,10 @@ import { buildPnrrEvidenceTimeline } from "@/lib/pnrrEvidenceTimeline";
 import { OpenCupProjectDetails, Pnrr } from "@/pages/Pnrr";
 
 describe("PNRR page static feed", () => {
-  afterEach(() => window.history.replaceState({}, "", "/pnrr"));
+  afterEach(() => {
+    vi.useRealTimers();
+    window.history.replaceState({}, "", "/pnrr");
+  });
   it("separates regional and municipal payments, keeps the query shareable and opens the right CUP", () => {
     window.history.replaceState({}, "", "/pnrr?vista=pagamenti&spesa=regione");
     renderCivic(<Router><Pnrr /></Router>);
@@ -193,6 +196,8 @@ describe("PNRR page static feed", () => {
   });
 
   it("loads the requested evidence without building every project timeline at entry", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     renderCivic(<Router><Pnrr /></Router>);
     const project = LAMEZIA_PNRR_STATIC_VIEW.projects.find((item) => item.cup === "C81B21003550001")!;
     const timeline = screen.getByTestId(`pnrr-evidence-timeline-${project.id}`);
@@ -289,6 +294,8 @@ describe("PNRR page static feed", () => {
   });
 
   it("shows the Nike engineering expense without labelling it works or payment", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
     const event = buildPnrrEvidenceTimeline(source).events.find((item) => item.id === "albo-nike-survey-2026-4080");
     expect(event).toMatchObject({
@@ -513,6 +520,8 @@ describe("PNRR page static feed", () => {
     ["C86F24000150006", "C85E26000580004", "262.639,50", 303, "290771"],
     ["C86F24000180006", "C85E26000570004", "267.779,01", 302, "290774"],
   ])("exposes only the matching municipal exterior project for %s", (cup, exteriorCup, budget, number, docId) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     const location = memoryLocation({ path: `/pnrr/${cup}` });
     renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
 
@@ -564,6 +573,8 @@ describe("PNRR page static feed", () => {
   });
 
   it("shows the two San Pietro Lametino SALs without treating the work as finished", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     const cup = "C81B21003550001";
     const location = memoryLocation({ path: `/pnrr/${cup}` });
     renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
@@ -574,9 +585,20 @@ describe("PNRR page static feed", () => {
     expect(link.closest("li")).toHaveTextContent(/64.816,16 € IVA inclusa.*SAL 2.*stralcio 3.*SAL 1.*stralcio 4/);
     expect(link.closest("li")).toHaveTextContent(/non prova l’avvenuto pagamento, il collaudo o la fine dell’intervento/);
     expect(link.closest("details:not([open])")).toBeNull();
-    expect(screen.getByText(/Nessun atto nei dati importati per questo CUP/)).toBeVisible();
+    expect(screen.queryByText("Atti dell’Albo nel censimento PNRR")).toBeNull();
     expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) => project.cup !== cup)
       .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id === "albo-san-pietro-lametino-2026-4043"))).toBe(false);
+  });
+
+  it("keeps the SAL evidence but removes the Albo link after publication closes", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-27T12:00:00Z"));
+    const location = memoryLocation({ path: "/pnrr/C81B21003550001" });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
+    const title = /liquidazione di due stati di avanzamento/i;
+    expect(within(timeline).getByText(title).closest("li")).toHaveTextContent(/pubblicazione conclusa/);
+    expect(within(timeline).queryByRole("link", { name: title })).toBeNull();
   });
 
   it("dates the San Pietro Lametino contract and notice without conflating them with the SAL", () => {
@@ -703,7 +725,7 @@ describe("PNRR page static feed", () => {
     expect(
       screen.getByText("OpenCUP in acquisizione automatica"),
     ).toBeInTheDocument();
-    expect(screen.getByText(/ritenterà automaticamente/i)).toBeInTheDocument();
+    expect(screen.getByText(/Riproviamo al prossimo controllo/i)).toBeInTheDocument();
 
     rerender(
       <OpenCupProjectDetails

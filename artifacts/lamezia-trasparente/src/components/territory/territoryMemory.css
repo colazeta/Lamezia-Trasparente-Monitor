@@ -263,8 +263,6 @@
   margin-bottom: 0.55rem;
 }
 .tm-funding > div {
-  border-left: 2px solid var(--ct-line);
-  padding-left: 0.8rem;
   margin: 0.75rem 0;
 }
 .ct-filters.tm-filters {
@@ -308,7 +306,6 @@
   padding: 0.68rem 0.6rem;
 }
 .tm-row[data-pinned="true"] {
-  box-shadow: inset 3px 0 var(--ct-action);
   background: var(--ct-tint);
 }
 .tm-row b {

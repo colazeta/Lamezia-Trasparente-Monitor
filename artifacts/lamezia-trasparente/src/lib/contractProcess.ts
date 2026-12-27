@@ -7,6 +7,7 @@ import {
   type Kind,
 } from "./contractJourney";
 import { spendingCategory, spendingLabels } from "./contractSpending";
+import { procurementHeading, procurementText } from "./procurementText";
 
 export const stageLabels = {
   procedura: "Preparazione e gara",
@@ -34,6 +35,48 @@ export function procedureName(value?: string | null) {
   return name && !/^Non (?:determinabile|disponibile|indicat)/i.test(name)
     ? name
     : null;
+}
+
+export function cpvLabel(description?: string | null) {
+  return description ? procurementHeading(procurementText(description)) : null;
+}
+
+// «Servizi», «Determina comunale» o un numero di gara non dicono che cosa si compra.
+const lotCode = /^\d{5,}\s*-\s*lotto\s+(\d+)$/i;
+const vague = (title: string) =>
+  lotCode.test(title) || /^(?:Determina comunale|Servizi|Lavori|Fornitur[ae])$/i.test(title);
+
+// Il CUP ha già il suo posto nella scheda. Nel titolo spezza la lettura.
+const withoutCup = (title: string) =>
+  title
+    .replace(/[\s.,;–-]*\bCUP\b[\s.:]*[A-Z]\d{2}[A-Z0-9]{12}\b[\s.,;–-]*/gi, " · ")
+    .replace(/^ · | · $/g, "");
+
+export function plainTitle(
+  title: string,
+  anacTitle: string | null | undefined,
+  cpvDescription: string | null | undefined,
+  type: PurchaseType,
+): { title: string; source: "oggetto" | "anac" | "cpv" | null } {
+  if (!vague(title))
+    return {
+      title: withoutCup(title),
+      source: title === anacTitle ? "anac" : "oggetto",
+    };
+  if (anacTitle && !vague(anacTitle))
+    return { title: withoutCup(anacTitle), source: "anac" };
+  const cpv = cpvLabel(cpvDescription);
+  if (cpv) {
+    const lot = title.match(lotCode)?.[1];
+    return { title: lot ? `${cpv} · lotto ${lot}` : cpv, source: "cpv" };
+  }
+  return {
+    title:
+      type === "altro"
+        ? "Oggetto da leggere nell’atto"
+        : `${typeLabels[type]}, oggetto da leggere nell’atto`,
+    source: null,
+  };
 }
 
 function purchaseType(
@@ -176,12 +219,11 @@ export function contractProcess(
     if (lastDay && lastDay === ref?.publication) latest = "publication";
   }
   const stage = stageOf(journey, steps);
+  const heading = plainTitle(title, journey?.anacTitle, ref?.cpvDescription, type);
   return {
-    title:
-      /^(?:Determina comunale|Servizi|Fornitura)$/i.test(title) &&
-      journey?.anacTitle
-        ? journey.anacTitle
-        : title,
+    title: heading.title,
+    titleSource: heading.source,
+    cpvLabel: cpvLabel(ref?.cpvDescription),
     category,
     categoryLabel: spendingLabels[category],
     type,

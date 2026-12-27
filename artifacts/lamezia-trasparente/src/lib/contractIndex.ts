@@ -29,6 +29,32 @@ export type ContractReference = {
   buyerUrl?: string;
   discrepancies?: string[];
   delegated?: boolean;
+  cancelled?: true;
+  deadline?: string | null;
+  suppliers?: ContractSupplier[];
+  // Only when the journey has no heading of its own.
+  title?: string;
+};
+// Only companies and bodies with a valid identifier. Sole traders and
+// professionals stay out of the source extract, so a missing name is not a gap.
+export type ContractSupplier = {
+  name: string;
+  key: string;
+  role?: "mandataria" | "mandante" | "consorzio";
+  solo: boolean;
+};
+export type SupplierRow = {
+  cig: string;
+  name: string;
+  operatorKey: string;
+  role: string;
+  solo: boolean;
+  date: string | null;
+};
+const roles: Record<string, ContractSupplier["role"]> = {
+  MANDATARIA: "mandataria",
+  MANDANTE: "mandante",
+  "CONSORZIO STABILE": "consorzio",
 };
 export type ContractReferences = Record<string, ContractReference>;
 
@@ -46,7 +72,11 @@ export function buildContractIndex(
   data: StaticContractsDataset,
   observation?: ContractObservation,
   details?: CigDetails,
+  suppliers: readonly SupplierRow[] = [],
 ) {
+  const suppliersByCig = new Map<string, SupplierRow[]>();
+  for (const row of suppliers)
+    suppliersByCig.set(row.cig, [...(suppliersByCig.get(row.cig) ?? []), row]);
   const cards = new Map(details?.records.map((r) => [r.cig, r]));
   const coverage = data.authorityDiscovery;
   const byCig = new Map(coverage.records.map((record) => [record.cig, record]));
@@ -74,6 +104,14 @@ export function buildContractIndex(
       !!record ||
       journey?.events.some((e) => e.source.startsWith("ANAC"));
     if (municipal && latestAct) local.set(contract.cig, act);
+    // The supplier extract can be older than the awards. Keep a name only when
+    // both describe the same award.
+    const winners =
+      journey?.outcome === "AGGIUDICATA" && journey.awardDate
+        ? suppliersByCig
+            .get(contract.cig)
+            ?.filter((row) => row.date === journey.awardDate)
+        : undefined;
     const ref: ContractReference = {
       day:
         [act, publication, facts.outcomeDate]
@@ -81,10 +119,24 @@ export function buildContractIndex(
           .sort()
           .at(-1) ?? null,
       ...facts.ref,
+      ...(winners?.length
+        ? {
+            suppliers: winners.map(({ name, operatorKey, role, solo }) => ({
+              name,
+              key: operatorKey,
+              ...(roles[role] ? { role: roles[role] } : {}),
+              solo,
+            })),
+          }
+        : {}),
       source: !anac ? "Albo" : local.has(contract.cig) ? "Albo e ANAC" : "ANAC",
     };
     const process = contractProcess(contract, journey ?? null, ref);
-    refs[contract.cig] = { ...ref, day: process.lastDay };
+    refs[contract.cig] = {
+      ...ref,
+      day: process.lastDay,
+      ...(journey?.headline ? {} : { title: process.title }),
+    };
     processes.set(contract.cig, process);
   }
   const latest = data.contracts
@@ -140,6 +192,7 @@ export function buildContractIndex(
             cpvCount: Object.values(refs).filter((r) => r.cpvCode).length,
             declaredTypes: Object.values(refs).filter((r) => r.contractType)
               .length,
+            named: Object.values(refs).filter((r) => r.suppliers).length,
           }
         : {}),
       local: local.size,

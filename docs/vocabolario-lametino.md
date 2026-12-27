@@ -4,17 +4,23 @@
 
 La ricerca parte da una domanda familiare. Come si diceva a casa tua e in quale occasione? Una scheda raccoglie le forme documentate di una parola in una particolare accezione. Si può partire anche dall’italiano, da una grafia senza accenti oppure dai testi in cui la parola compare.
 
+## Consistenza al 27 dicembre 2026
+
+1.286 voci, 2.307 registrazioni, 288 letture, 74 riferimenti. Sono 27 le voci con note etimologiche. Le consistenze datate più sotto sono fotografie delle singole revisioni.
+
 ## Consultazione
 
 La home introduce il confronto tra *atu* e *autu*. Nella pagina del Vocabolario si può scegliere una voce o un testo a caso fra i risultati filtrati. I nomi dei centri aprono le rispettive schede nell’Atlante. Il pulsante «Fonti» porta ai criteri di lettura e alla bibliografia senza perdere la ricerca.
+
+Il cuore nella scheda salva una parola, un proverbio o un testo nei [Preferiti](homepage-navigation-architecture.md#preferiti), solo nel browser di chi legge.
 
 Le letture illustrate sono scelte dalla redazione tramite gli identificativi `rosa-costabile`, `vendemmia` e `trottole`. Titoli, autori, luoghi e conteggi vengono dal registro. Il panorama ispirato a Nicastro e le tre vignette sono illustrazioni decorative generate per questa pagina. Non hanno valore di ricostruzione storica o di fonte linguistica.
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 150 proverbi, 4 detti e 9 modi di dire hanno tutti la frase dialettale in apertura. Le 163 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 187 proverbi, 10 detti e 17 modi di dire hanno tutti la frase dialettale in apertura. Le 214 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
-Sono localizzati un proverbio a Nicastro e 39 schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
+Al 27 dicembre 2026 la raccolta comprende 18 schede di Nicastro, 155 di Sambiase e 41 riferite al Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
 | Fonte | Passi controllati |
 | --- | --- |
@@ -153,6 +159,18 @@ Le nuove voci sono in [vocabolario-spoglio.ts](../artifacts/lamezia-trasparente/
 
 Le glosse sono redazionali e riguardano il passo indicato. Non rappresentano un censimento del parlato odierno. Si pubblicano forme isolate con rimando ai testi, senza riprodurre le opere. Nessun nuovo etimo o uso specifico di Sant’Eufemia è stato inferito.
 
+## Nuovi riscontri del 26 dicembre 2026
+
+Il registro passa da 1.026 a 1.044 voci e da 196 a 204 letture. Le 52 fonti comprendono sei aggiunte. La data della prima raccolta resta distinta da questo controllo delle sole integrazioni.
+
+- Il [ricordo di Ettore Benforte](https://www.lametino.it/ultimora/il-ricordo-di-giuseppe-la-gamba-l-ultimo-portabagagli-della-stazione-di-lamezia.html) e la [cronaca del riconoscimento del 2016](https://www.lametino.it/cultura/stazione-centrale-di-lamezia-celebra-i-50-anni-di-servizio-di-zzu-peppi-la-gamba.html) riportano sullo stesso giornale l’appellativo di Giuseppe La Gamba. Per zzu si aggiunge un’attestazione scritta legata alla comunità ferroviaria di Sant’Eufemia Lamezia, circoscritta a quell’appellativo. Non dimostra una pronuncia esclusiva, un uso a Vetere o un proverbio. La grafia è nell’introduzione della redazione, il racconto degli incontri è di Benforte.
+- [Borrello](https://www.sambiase.com/index.php?Itemid=16&catid=75&id=154:la-vendemmia-a-sambiase&option=com_content&view=article) descrive il reclutamento in piazza Fiorentino, la pigiatura e il ritorno alla stazione. La sintesi riguarda la memoria pubblicata nel 1988, consultata in trascrizione. Le due grafie per gli addetti al palmento compaiono nello stesso paragrafo. Non si può stabilire dal testo se la differenza sia fonetica.
+- [Sesto, p. 4](https://www.sambiase.com/documenti/proverbi.pdf#page=4), Tempo, righe 8, 15 e 22 contando le formule. Il singolare di cicali e il mese del detto sulla pioggia riusano le voci o i testi pertinenti. La voce ficàra rinvia anche a ficu. Le scene d’uso e le letture del calendario agricolo sono redazionali.
+- Le rubriche di Polopoli sul [passo incerto](https://www.lameziaterme.it/parica-ciampa-ova/) e sulle [due metafore di cucina](https://www.lameziaterme.it/non-valere-una-cicca-come-dirlo-in-dialetto/) restano al livello del Lametino. Le traduzioni tengono conto del contesto, le due espressioni offensive sono segnalate nelle spiegazioni. Il plurale ova affianca uavu senza estendere il plurale a Sambiase.
+- [Villella](https://www.lameziaterme.it/grotta-fate-leggenda-zangarona/) spiega jestima nella chiusa della leggenda. Il riferimento a Zangarona resta esplicito, senza attribuzione automatica a Nicastro. Le [cucchiarelle](https://www.meravigliedicalabria.it/museo-diocesano-di-lamezia-terme-storie-di-memoria-e-bellezza/) sono un appellativo popolare documentato a Nicastro. La grafia pubblicata non è una trascrizione fonetica.
+
+Rivedere i passi a ogni modifica. Si usano brevi forme commentate, sintesi originali e collegamenti alle fonti pubbliche. Nessuna importazione di testi integrali, immagini o dati di parlanti.
+
 ## Ampliare il censimento
 
 1. Raccogliere una forma per volta. Chiedere il significato, un esempio spontaneo, il rione o la frazione dove la si è sentita, in quale periodo e in quale situazione. A Sant’Eufemia distinguere, quando documentabile, il centro sorto intorno alla stazione e Sant’Eufemia Vetere. Evitare di suggerire ai parlanti la risposta attesa.
@@ -173,3 +191,93 @@ pnpm run build
 ```
 
 Dopo una modifica ai percorsi, rigenerare il catalogo con `node scripts/architecture/renderConceptualCatalog.mjs --write`. Verificare in browser la ricerca, i collegamenti di ritorno, il filtro per area, la tastiera e lo scaricamento della scheda.
+
+## 26 dicembre 2026 · Cortili, cantieri e risaie
+
+Secondo spoglio della giornata, 24 nuove voci, 5 memorie e 7 espressioni. Il registro arriva a 1.068 voci, 216 letture e 58 fonti. Le schede contano le accezioni separatamente. Una variante geografica o un plurale non fanno aumentare il numero di voci.
+
+- Polopoli documenta *a barriquerta* a Sambiase e *a barriquestra* a Nicastro. Una sola locuzione nel confronto tra centri. Le proposte sull’origine latina restano aperte. Le tre espressioni sulla mosca sono invece attestate per il Lametino. Si ritrovano sotto *mùsca*, insieme alla rima scolastica già in raccolta.
+- Sesto, *Scene di vita*, Consigli 24 e Filosofia 12, 28 e 47. Numerazione redazionale dal primo punto di ciascuna sezione. Grafie della raccolta, esempi d’uso e traduzioni della redazione.
+- A Sambiase Vescio descrive il passaggio ad arco e distingue due locuzioni di luogo. Si conserva la glossa «cortile» del repertorio, con rinvio alla discussione di Vescio. Accento del lemma dal repertorio, grafia di Vescio nelle forme. Eliminato un trattino facoltativo di sillabazione in *vagliu*. Il ricordo di Lascala documenta *zullu* e tre voci collegate. Le sue etimologie greche non sono assunte come dati.
+- Proto e Cicione studiano Nicastro e Sambiase insieme. Si usa il filtro Lametino. *Vriesto* e *vriesti* si legano al mattone. *Trona* come pietre resta distinto dai tuoni. Il confronto fra la posa dei frammenti e il gesto di alimentare i pulcini è degli autori.
+- Per *papararo* fa fede il racconto familiare in italiano sulla tenuta di Trigna. Non prova un uso specifico di Sant’Eufemia Vetere o del centro ferroviario. I rimandi storici sono in [Tracce](tracce-del-lametino.md).
+
+Le nuove letture sono sintesi redazionali. Ogni aggiornamento deve conservare i rinvii alla fonte e al punto del testo, verificare gli omografi e provare entrambe le direzioni del filtro geografico.
+
+## 26 dicembre 2026 · La trottola di riserva e le corse dei ragazzi
+
+Terzo spoglio della giornata. Aggiunte 26 accezioni, cinque memorie, quattro proverbi e due modi di dire. Le 182 espressioni rientrano nelle 227 letture. In totale 1.094 voci e 64 fonti. I collegamenti sono nel registro delle fonti, con indicazione del punto per ciascuna forma.
+
+- Vescio, *Storicittà* 22, gennaio 1994, p. 27, trascrizione di Sambiase.com. La trottola di riserva e la persona che paga per tutti condividono la scheda. Solo Vescio attesta qui il senso figurato. La Scala scrive *servu d’i piconi* per il giocattolo. Si conserva il filtro Lametino del racconto della Miraglia. Il richiamo degli sgombri non è una variante del nome della trottola.
+- La Scala, *Gran Premio Carruacci Formula Uno*, in una rubrica di Polopoli. Toponimi e premio provengono dal ricordo dell’autore. I tappi decorano lo sterzo. Il nome delle melanzane indica anche i lividi. Non si ricostruisce un itinerario stradale attuale.
+- Polopoli sul nascondino, la cantilena del volo e *Papanella e cucinella*. Nessuna assegnazione a un singolo centro. Non si importano il componimento italiano sul nascondino o i confronti con altre parlate.
+- Sesto, *Scene di vita* 13, *Filosofia* 6 e 41, *Amicizia* 5. Numerazione dal primo elemento della sezione. La traduzione scioglie le immagini quando necessario. Gli esempi sono redazionali.
+- Per *Santu Miceli* si rinvia anche a [Tracce](tracce-del-lametino.md). Nessuna modifica allo stradario. Il racconto di una possibile lettura errata dell’iniziale rimane un’ipotesi.
+
+Per i prossimi spogli verificare le grafie contro il passo indicato e ricontrollare le forme presenti in più letture della stessa fonte. Solo sintesi originali, brevi formule e rinvii pubblici. Non si riproducono immagini né pagine delle opere.
+
+## Spoglio delle poesie del 26 dicembre 2026
+
+Le 23 poesie sono state esaminate sulle trascrizioni pubbliche associate alle schede. Ogni coppia opera–lemma conta una volta, anche quando ricorre più volte o ha più grafie. I collegamenti diretti passano da 553 a 1.103, con 638 lemmi distinti. Lo spoglio aggiunge 38 lemmi al vocabolario e 553 attestazioni. I conteggi descrivono questa revisione, non la percentuale di parole lemmatizzate.
+
+| Opera | Lemmi prima | Lemmi dopo | Righe esaminate |
+|---|---:|---:|---:|
+| Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta | 2 | 34 | 65 |
+| I vii e lli casi ancora i Sambiasii | 2 | 33 | 50 |
+| I juachi "i" 'na vota | 2 | 28 | 38 |
+| Misteru | 2 | 25 | 20 |
+| ‘A vita è ‘na passata | 2 | 33 | 52 |
+| U tiampu passa e puru a vanità | 2 | 43 | 52 |
+| A ninna a Ligea | 2 | 31 | 4 |
+| ‘A prighiera d’u Sindicu a Sant’Antoni | 2 | 30 | 61 |
+| Mammà | 45 | 67 | 38 |
+| Ha turnatu ’u zzu Saveru | 44 | 74 | 63 |
+| Santu miraculusu e giuviniallu | 98 | 123 | 79 |
+| Unn' era ppi lla mamma chi ciangia | 6 | 30 | 54 |
+| ‘A vindigna | 66 | 92 | 56 |
+| U patruni ‘i Sambiasi | 7 | 19 | 14 |
+| M’arricuardu a fhesta da Bella | 75 | 106 | 35 |
+| Il ricordo di una partenza | 9 | 37 | 40 |
+| Una preghiera sulle tasse comunali | 27 | 35 | 32 |
+| U Ceriu a Sant’Antoni | 20 | 48 | 65 |
+| Quandu vinia Natali | 35 | 43 | 28 |
+| A Vijilia i Natali | 22 | 43 | 30 |
+| Un marito in segreto | 31 | 38 | 30 |
+| Una preghiera per le vigne | 19 | 26 | 12 |
+| Ninna allu Bambiniallu | 33 | 65 | 65 |
+
+Le righe partono da 1 per opera e seguono la trascrizione consultata, esclusi titolo, spazi vuoti e note separate. La distribuzione dei versi può cambiare nelle versioni web. In particolare, la pagina della ninna nanna a Ligea raggruppa molti versi in pochi paragrafi. Per ritrovare una forma usare anche titolo, grafia e, per Materazzo, pagina del PDF. Per *Catini* resta da confrontare l’edizione a stampa.
+
+La corrispondenza grafica serve a trovare candidati. Il contesto distingue le trottole in Agatone dagli sgombri e impedisce di leggere come dialetto il latino «cani» nella satira dell’Africano. Restano confronti separati Sant’Eufemia nella poesia di Mercuri, il verbo nascondere nei giochi di Agatone e il sindaco nel titolo della preghiera. Per estendere il lavoro, verificare le altre flessioni e le forme con articolo eliso direttamente nei versi. Registrare la forma con la grafia della fonte e l’identificativo dell’opera prima di aggiungere il rimando inverso.
+
+## 27 dicembre · L’amicizia alla prova e le voci del Natale
+
+Rispetto alla revisione con 1.223 lemmi e 202 espressioni si aggiungono 28 schede lessicali e 93 registrazioni. Si arricchiscono 52 voci già presenti. I rimandi delle espressioni ai lemmi passano da 505 a 552 e quelli dei canti popolari da 9 a 51. Ogni coppia testo–lemma conta una volta.
+
+- [Santo Sesto](https://www.sambiase.com/documenti/proverbi.pdf#page=2), Consigli 46, Filosofia 25, 26, 29, 42, 48, Amicizia 4, 8, 9, 10 e Tempo 23. Le righe si contano per sezione, senza titolo. Formule tradizionali brevi, con spiegazione e scene redazionali. Resta in sospeso Filosofia 15 per l’interpretazione della negazione.
+- [Francesco Polopoli](https://www.lameziaterme.it/amicu-ti-po-bidari-quandhai-e-ti-salut-e-ciantu-miglia-i-via/), 8 agosto 2020. Il saluto dell’amico interessato nel titolo è una variante di Amicizia 10 (*bìdari* rispetto a *vidari*, *salùt’* rispetto a *saluta*). Una sola scheda, nella grafia della raccolta sambiasina. La seconda massima nel primo capoverso riguarda invece la macellazione del maiale e rimane di area lametina. Nessuna derivazione dai paralleli latini. In tutto 12 nuovi proverbi distinti.
+- [Apollo Lumini](https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=124), *Studi calabresi*, Cosenza, 1890. Verificati frontespizio e pp. 106–107 (fogli digitali 124–125). Canto IX, Sambiase, e X, Nicastro. Si conta dal primo verso dopo il numero romano, continuando sulla pagina seguente. I nomi di luogo chiudono i rispettivi canti e non si estendono ai contigui. Il 1890 è l’anno dell’edizione. Si riportano forme isolate, senza ricavare pronunce o riprodurre canti e registrazioni. In IX i ciottoli della nota 1 precisano il confronto con *cuticchji* nelle murature. In X la nota 2 documenta il bacio e l’altare. Confrontare i §§ 3.5, 4.5, 5.6 e 6.4 del [manuale](/grammatica/).
+
+### Verifiche territoriali e seguito
+
+- Centro ferroviario, già Biforcazione. Il [DLF di Lamezia](https://www.magazine.dlf.it/cultura-e-spettacolo/canta-miarulu-ca.html) documenta la presentazione del libro di Antonio Cuda, senza dimostrare la provenienza linguistica del testo. Cercare l’edizione e un’indicazione esplicita sul parlante. Il catalogo Falcone non era accessibile per la verifica del punto sonoro.
+- Sant’Eufemia Vetere. La [scheda dell’abbazia](https://fondoambiente.it/luoghi/abbazia-sant-eufemia-vetere) offre storia del luogo, senza formule localizzate. Cercare testimonianze sul lavoro alla piana distinguendo Trigna, Marinella e il borgo.
+- Nicastro. La [recensione di De Fazio](https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/) documenta l’apertura già censita e la fotografia delle pp. 14–15. Non è emersa una nuova pagina verificabile. Cercare le pp. 16–17. Per il canto IX confrontare la grafia di *nucilli* con un glossario locale prima di assegnare il referente del gioco.
+
+## 27 dicembre · La vestizione e le immagini del corpo
+
+Dopo i canti di Lumini (1.251 voci), lo spoglio dei testi già raccolti (1.223) e il ciclo delle 202 espressioni (1.100), il confronto riguarda il nome dei capi, i gesti e gli usi figurati. 35 nuove schede per accezione, di cui due per grafie già presenti (la coda della gonna e le corna dei buoi). 33 nuove forme di intestazione, 40 schede preesistenti arricchite con attestazioni, 98 registrazioni in più. Il plurale *vua* è nella voce *voi*, distinto dal verbo. Le letture crescono di 19, con una poesia, sette schede di memoria e undici proverbi. Le memorie sono passi localizzati di tre articoli, non sette fonti indipendenti.
+
+- [G. Pardi, Alcune costumanze e tradizioni di Nicastro](https://anticabibliotecacoriglianorossano.it/wp-content/uploads/2020/04/La-Calabria-rivista-di-letteratura-popolare.-Annate-dal-1896.pdf#page=122), *La Calabria* X, 5, giugno 1898, pp. 33–35. Controllati sommario, testo e firma nelle scansioni 122–124. Prosa italiana con denominazioni locali, non trascrizione fonetica. *Cocchiare* ha una glossa esplicita, la proposta latina è di Pardi. Le *cucchiarelle* della Veterana restano una scheda distinta. I proverbi nella colonna accanto provengono da Spezzano Albanese.
+- [Annamaria Persico, 31 gennaio 2017](https://www.reportageonline.it/le-pacchiane-lametine-bellezza-e-fierezza-delle-donne-con-la-coda/) e [Annus del Lametino, 13 febbraio 2019](https://www.annusdellametino.it/it/articles/27/la-pacchiana-lametina-costume-femminile-della-calabria.html). Si distinguono l’articolo sull’abito nel suo insieme e i singoli passi riferiti a Nicastro e Sambiase. Due descrizioni concordanti, senza presupporre due inchieste sul campo. Non si trasferisce al Lametino il significato di *ritùartu* di San Giovanni in Fiore.
+- [Francesco Davoli nella rubrica di Francesco Polopoli](https://www.lameziaterme.it/la-pacchiana-una-foto-una-foto-in-poesia-ed-una-fotografia-linguistica/), 10 ottobre 2018. La presentazione qualifica il vernacolo come sambiasino. Titolo redazionale, versi contati da 1 a 28 tra introduzione e firma, senza gli spazi bianchi. Sole parole isolate. Si mantiene il nome usato nella firma. Confrontare con l’edizione di *Si cci piansu* prima di uniformare Franco e Francesco nelle diverse fonti.
+- [Santo Sesto, pp. 3–6](https://www.sambiase.com/documenti/proverbi.pdf#page=3). Filosofia 9, 33, 37, 49, 51, Amicizia 11, Varie 40 e 46, Salute 6, 8, 11. Formule tradizionali brevi, contate per sezione. Il rimprovero all’ospite che si chiude dentro e la battuta sull’amico interessato in Polopoli hanno destinatari diversi. Salute 7 riprende la massima nicastrese del medico già censita e non aggiunge una scheda. Nessuna indicazione terapeutica. I rimandi puntuali prevalgono su altre occorrenze prive di identificativo della stessa fonte e zona. Tutte le registrazioni restano nella voce.
+
+Totale di 225 espressioni distinte (198 proverbi, 10 detti, 17 modi di dire) e 596 collegamenti ai lemmi, contro 552. Le 11 aggiunte sono di Sambiase. La distribuzione delle espressioni è 166 Sambiase, 18 Nicastro, 41 Lametino, 0 Sant’Eufemia.
+
+### Piste ancora aperte
+
+1. Centro ferroviario, già Biforcazione. Riscontro sul [libro di Antonio Cuda](https://www.lameziaterme.it/lamezia-presentato-libro-antonio-cuda-canta-miarulu-ca/). La cronaca identifica il dialetto come nicastrese. La carriera ferroviaria dell’autore e il DLF non localizzano le formule alla stazione. Catalogo [Falcone](https://www.labfon.it/archivio-dialettologico-falcone/) non raggiungibile. Verificare l’inventario dei punti prima di attribuire registrazioni.
+2. [Natale a Sant’Eufemia Vetere](https://www.lametino.it/eventi/magia-del-natale-a-sant-eufemia-vetere-tradizioni-e-convivialita-fanno-rinascere-il-borgo.html). Testimonianza sulla festa nel borgo, senza formula proverbiale riportata. Tenere separati i racconti agricoli di Trigna, Marinella e le testimonianze di Zangarona.
+3. Nicastro. La [recensione di De Fazio](https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/) non ha dato una seconda apertura verificabile oltre le pp. 14–15. Cercare le pp. 16–17. Per il confronto storico, Pardi rinvia alla p. 26 delle *Memorie storiche della città di Nicastro* di P. Giuliani (1894). Verificare in originale la denominazione della festa. Nessun nuovo audio o etimo dedotto dalla sola somiglianza.
+4. [Sambiase attraverso la canzone popolare](https://www.sambiase.com/index.php?Itemid=6&catid=40&id=17%3Asambiase-attraverso-la-canzone-popolare&option=com_content&view=article) distingue esecuzioni e rielaborazioni. La presentazione e i titoli non bastano per datare l’uso delle parole. Cercare una trascrizione d’autore dei testi di F. D’Andrea e distinguere gli adattamenti di De Biase prima di censirli.

@@ -118,5 +118,10 @@ describe("Variazioni delle quotazioni zonali e delle stime a civici costanti", (
     });
     expect(csv).toContain("Meno del 95%");
     expect(csv).toContain("Agenzia Entrate - OMI");
+    expect(csv).toContain("verifica_trascrizione");
+    expect(csv).toContain("verifica_url");
+    expect(csv).toContain("Dati elaborati da Zornade");
+    expect(csv).toContain("non fonte dei valori esportati");
+    expect(csv).toContain("https://zornade.com");
   });
 });

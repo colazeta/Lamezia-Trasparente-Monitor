@@ -1,6 +1,6 @@
 from unittest import TestCase
 from bs4 import BeautifulSoup
-from agenda import ama, event, host, key, municipal, scan, tip, validate
+from agenda import ama, event, hints, host, key, municipal, published, scan, summary, tip, validate
 
 
 def html(s):
@@ -90,3 +90,35 @@ class AgendaTests(TestCase):
             validate({"places": PLACES, "events": [e, dict(e, id="bis")]})
         with self.assertRaises(ValueError):
             host("http://example.org")
+
+    def test_summary(self):
+        data = {"places": {"tip": {"name": "Sala", "area": "Nicastro"}}, "events": [
+            event(URL, "Titolo", "Cinema", "tip", "2027-02-06T21:00")]}
+        result = dict(date="2027-01-01", sources={"a": {"links": 1}, "b": {"error": "Timeout"}},
+                      additions=data["events"], review=[dict(url=URL, id="x", change={"start": "1"})],
+                      leads=[dict(source="a", title="[Concerto](x) rinviato", url=URL, alert=True)])
+        body = summary(result, data)
+        self.assertIn("Appuntamenti nuovi: 1 ·", body)
+        self.assertIn("Fonti raggiunte: 1 su 2", body)
+        self.assertIn("- [Concerto (x) rinviato](https://example.org/a) · a", body)
+        self.assertIn("cambia start", body)
+        self.assertIn("## Sedi senza posizione\n\n- Sala", body)
+
+    def test_hints(self):
+        page = html("<article>Lamezia Terme, sabato 2 gennaio alle ore 17.30 nella Sala. "
+                    "Il 12 dicembre 2026 si era tenuto il primo incontro, il 31 febbraio no.</article>")
+        found = hints(page, "2026-12-23", PLACES)
+        self.assertEqual(found, dict(days=["2027-01-02"], hours=["17:30"], places=["tip"], lamezia=True))
+        self.assertEqual(published("https://example.org/a/2026/12/11/titolo/1/"), "2026-12-11")
+        self.assertEqual(published("https://example.org/x/2026_12_23/titolo"), "2026-12-23")
+        self.assertIsNone(published("https://example.org/titolo-2026.html"))
+
+    def test_leads(self):
+        listing = html('''<main><a href="/n/2026/12/01/vecchia/">Vecchia</a>
+        <a href="/n/2026/12/20/nuova/">Nuova</a><a href="/n/2026/12/20/nuova/#comment">Commenta</a></main>''')
+        src = {"parser": "links", "name": "esempio", "url": "https://example.org/n/", "selector": "main a[href]"}
+        page = html("<article>A Lamezia il 27 dicembre</article>")
+        report = scan({"places": PLACES, "events": []}, lambda u: listing if u == src["url"] else page,
+                      "2026-12-23", [src, dict(src, name="doppione")])
+        self.assertEqual([x["title"] for x in report["leads"]], ["Nuova"])
+        self.assertEqual(report["leads"][0]["days"], ["2026-12-27"])

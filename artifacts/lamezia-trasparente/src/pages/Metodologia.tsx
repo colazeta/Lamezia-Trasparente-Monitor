@@ -184,11 +184,13 @@ export function Metodologia() {
             documenti cercare per verificare l’attuazione.
           </p>
           <p>
-            La classificazione separa promessa dichiarata, atto di indirizzo,
-            atto attuativo/gestionale e realizzazione osservabile. Una delibera,
-            un comunicato o una scheda di finanziamento non vengono trattati
-            automaticamente come completamento della promessa: indicano solo il
-            livello documentale che la fonte consente di osservare.
+            La luce di ogni proposta cresce con il documento più concreto che
+            abbiamo trovato. Prima c’è il solo programma, poi le linee di
+            mandato approvate dal Consiglio comunale il 9 settembre 2025, le
+            discussioni e i documenti di programmazione, gli atti e i risultati
+            osservati. Nessun passo dimostra gli altri: una delibera, un
+            contratto o un comunicato non bastano per dire che una promessa è
+            stata mantenuta.
           </p>
           <p>
             Gli stati sono descrittivi e non costituiscono giudizi politici,
@@ -200,7 +202,7 @@ export function Metodologia() {
         <Chapter id="registro-metodologico" title="Registro metodologico">
           <p>
             Le modifiche rilevanti al metodo sono annotate in un registro
-            versionato. Il registro serve a ricostruire quando cambia una regola
+            che conserva le versioni precedenti. Il registro serve a ricostruire quando cambia una regola
             di lettura, una fonte o una classificazione, distinguendo questi
             casi dalla manutenzione ordinaria del sito. Non introduce
             valutazioni sull'operato di enti, persone o soggetti citati negli
@@ -316,10 +318,10 @@ export function Metodologia() {
             .
           </p>
           <p className="reader-note">
-            rendiamoLameziaTrasparente è un progetto civico indipendente gestito
-            da cittadini. Non è un sito istituzionale e non ha alcun legame con
-            il Comune di Lamezia Terme. Tutti i dati sono raccolti da fonti
-            pubbliche o dichiarati come estratti, arricchiti o da verificare.
+            Lumera è un progetto civico indipendente gestito da cittadini. Non è
+            un sito istituzionale e non ha alcun legame con il Comune di Lamezia
+            Terme. Tutti i dati sono raccolti da fonti pubbliche o dichiarati
+            come estratti, arricchiti o da verificare.
           </p>
         </Chapter>
       </CivicReader>

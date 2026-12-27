@@ -44,6 +44,8 @@ Nessun accesso autenticato eseguito. Non è stato individuato un canale aperto p
 
 ## Verifica attraverso Zornade
 
+Dati elaborati da [Zornade](https://zornade.com) — esclusivamente per il riscontro campionario della trascrizione OMI. Le serie e le elaborazioni dell’Atlante si basano su archivi e cartografie acquisiti separatamente; non dipendono da Zornade.
+
 L'[API REST](https://app.zornade.com/api/) richiede una chiave e documenta accesso gratuito per usi non commerciali con limiti di richiesta. Per uso e attribuzione valgono i [termini del servizio](https://zornade.com/terms) e quelli delle rispettive fonti. La [documentazione OMI](https://app.zornade.com/api/quotazioni-omi/) indica 22 semestri dal 2015 S1 al 2025 S2. La verifica effettiva tramite il connettore Zornade il 12 dicembre 2026 ha invece restituito 23 semestri fino al 2026 S1.
 
 Si sono selezionati dieci punti di controllo distribuiti nel territorio comunale, senza campionamento probabilistico. Due ricadevano su strade, otto su particelle con serie disponibile. Si è interrogata la sezione `valuation_history` attraverso `parcel_by_id`, limitando il controllo ad abitazioni civili in stato normale. Il campo `series_origin` indicava `omi_zone_facts` in tutti gli otto casi. Si sono conservati per la verifica soltanto intervalli zonali distinti, senza coordinate o riferimenti catastali di singoli beni.
@@ -57,7 +59,7 @@ Confronto fra l'estratto di controllo e la serie dell'Atlante, chiave comune M20
 | Vendita · 134 | 114 | 20 | 0 |
 | Locazione · 134 | 92 | 42 | 0 |
 
-Il controllo verifica la trascrizione degli estremi su un sottoinsieme. I due percorsi derivano dalla stessa fonte, l'Agenzia delle Entrate – Osservatorio del Mercato Immobiliare. Il confronto non convalida i prezzi di transazione né tutti i perimetri. La verifica campionaria è stata condotta tramite [Zornade](https://app.zornade.com/api/quotazioni-omi/). I risultati puntuali del connettore restano fuori dal pacchetto pubblico. Per ripetere il controllo confrontare gli estremi per comune, zona, periodo, tipologia e stato, trattando le coppie mancanti separatamente.
+Il controllo verifica la trascrizione degli estremi su un sottoinsieme. I due percorsi derivano dalla stessa fonte, l'Agenzia delle Entrate – Osservatorio del Mercato Immobiliare. Il confronto non convalida i prezzi di transazione né tutti i perimetri. La verifica campionaria è stata condotta tramite [Zornade](https://app.zornade.com/api/quotazioni-omi/). I risultati puntuali del connettore restano fuori dal pacchetto pubblico. Il credito accompagna il riscontro, non modifica la provenienza delle serie autonome né autorizza il riuso delle risposte del servizio. Per ripetere il controllo confrontare gli estremi per comune, zona, periodo, tipologia e stato, trattando le coppie mancanti separatamente.
 
 
 ## Perché il confronto resta descrittivo

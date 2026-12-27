@@ -114,8 +114,9 @@ export function AtlasSearch({
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLDivElement>(null);
-  const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState(() => typeof window === "undefined" ? "" :
+    (new URLSearchParams(window.location.search).get("cercaLuogo") ?? "").trim().slice(0, 100));
+  const [open, setOpen] = useState(Boolean(query));
   const [limit, setLimit] = useState(pageSize);
   const index = useMemo(() => {
     const linked = new Set(

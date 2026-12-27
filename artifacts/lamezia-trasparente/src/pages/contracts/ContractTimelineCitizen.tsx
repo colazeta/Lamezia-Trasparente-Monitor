@@ -147,13 +147,8 @@ function TimelineItem({
           <span className="text-[10px] uppercase tracking-wide text-muted-foreground">{index + 1} di {total}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className="text-[10px] shadow-none">{meta.label}</Badge>
-          <Badge
-            variant="outline"
-            className={retrievable
-              ? "border-emerald-300/70 bg-emerald-50 text-[10px] text-emerald-800 shadow-none dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
-              : "text-[10px] font-normal text-muted-foreground shadow-none"}
-          >
+          <Badge variant="outline">{meta.label}</Badge>
+          <Badge variant="outline">
             {retrievable ? <FileCheck className="mr-1 h-3 w-3" /> : <FileSearch className="mr-1 h-3 w-3" />}
             {retrievable ? "Documento disponibile" : "Solo riferimento"}
           </Badge>

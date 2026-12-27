@@ -389,8 +389,8 @@ export function IncidentPanel({
         </>
       )}
       <small>
-        Un ponte può produrre una vicinanza senza incrocio a raso. Nessun evento
-        è attribuito al percorso. I dati escludono i soli danni materiali.
+        Un ponte può creare una vicinanza senza incrocio. Nessun evento è
+        attribuito al percorso. Esclusi i soli danni materiali.
       </small>
       {!route && (
         <>
@@ -496,15 +496,13 @@ export function GradePanel({
         </>
       ) : (
         <p>
-          Esplora {integer(data.grades.length)} assi con tratti di almeno 100
-          metri. Seleziona una strada per leggere le pendenze di ogni tratto in
-          tabella o sulla mappa.
+          {integer(data.grades.length)} assi con tratti di almeno 100 metri. Scegli
+          una strada.
         </p>
       )}
       <small>
-        Stima in valore assoluto su finestre di 100 m. Ogni colore rappresenta
-        la mediana delle stime su circa 50 m. Il terreno può differire dalla
-        carreggiata, specialmente sui ponti.
+        Stime su finestre di 100 m. Il terreno può differire dalla carreggiata,
+        specialmente sui ponti.
       </small>
       <h3>Vie da confrontare</h3>
       {["Savutano", "Marconi", "Bizantini", "del Mare"].map((name) => {

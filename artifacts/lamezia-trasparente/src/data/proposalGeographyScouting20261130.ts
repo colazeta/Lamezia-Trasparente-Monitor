@@ -1,5 +1,35 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+"urbanistica-tavoli-tecnici-partecipazione-masi-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Localizzazione descrittiva dalla fonte; nessuna coordinata verificata. https://www.lameziaterme.it/lamezia-urbanistica-psc-masi-interroga-amministrazione-sui-tavoli-tecnici/"
+},
+"cimiteri-ampliamento-riqualificazione-lamezia-domani-2026": {
+  "label": "Cimiteri di Nicastro, Sambiase e Sant’Eufemia",
+  "scope": "area",
+  "areas": [
+    "nicastro",
+    "sambiase",
+    "sant_eufemia"
+  ],
+  "points": [],
+  "note": "Localizzazione descrittiva dalla fonte; nessuna coordinata verificata. https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/"
+},
+
+"sanita-organici-specialistica-fdi-lamezia-2026": {
+  "label": "Ospedale Giovanni Paolo II e servizi sanitari territoriali di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "La richiesta interessa il presidio e i servizi territoriali, non un singolo punto; nessun perimetro o coordinate. Fonte: https://www.lameziaterme.it/sanita-lametina-fdi-piu-personale-servizi-per-ospedale-territorio/"
+},
 "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
   "label": "Territorio lametino (misura dell’Ambito Territoriale Sociale)",
   "scope": "citywide",

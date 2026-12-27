@@ -2,6 +2,7 @@ import { ActExport } from "./PnrrExport";
 import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight, ChevronDown, ExternalLink } from "lucide-react";
+import { SourceLink } from "@/components/civic/SourceLink";
 import { PaymentSummary } from "./PnrrPayments";
 import type { PaymentRecord } from "@/lib/pnrrPayments";
 import type { PnrrViewProject } from "@/data/lameziaPnrr";
@@ -284,9 +285,9 @@ function Liquidations({
                 </Link>
               )}
               <p>{act.scope}</p>
-              <a href={act.url} target="_blank" rel="noopener noreferrer">
+              <SourceLink href={act.url} target="_blank" rel="noopener noreferrer">
                 {act.source} <ExternalLink size={14} aria-hidden="true" />
-              </a>
+              </SourceLink>
             </div>
             <strong>{money(act.amount)}</strong>
           </li>
@@ -383,9 +384,8 @@ export function PnrrContracts({
       ) : (
         <>
           <p>
-            Importi di aggiudicazione disponibili per {awards.known} CIG su{" "}
-            {contracts.length}. Gli importi si riferiscono ai singoli contratti
-            e non misurano il totale pagato.
+            Aggiudicazioni di {awards.known} CIG su {contracts.length}. Riguardano i
+            singoli contratti, non il totale pagato.
           </p>
           <ul className="pnrr-contracts">
             {contracts.map((item) => (

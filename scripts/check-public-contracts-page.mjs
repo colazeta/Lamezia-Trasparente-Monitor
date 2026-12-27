@@ -14,7 +14,7 @@ const MULTI_SOURCE_SCHEMA = "lamezia-contracts-multisource.v1";
 const AUTHORITY_SCHEMA = "anac-authority-discovery.v1";
 const REQUIRED_DEPLOYMENT_CONTRACT = "contracts-anac-bdncp-resilient-v4";
 const REQUIRED_PUBLIC_TEXT = [
-  "rendiamoLameziaTrasparente",
+  "a Lumera",
   "Osservatorio Civico Indipendente",
 ];
 const REQUIRED_CONTRACT_BUNDLE_TEXT = [

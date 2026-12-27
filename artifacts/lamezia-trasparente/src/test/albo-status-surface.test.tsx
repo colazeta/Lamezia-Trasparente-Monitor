@@ -72,7 +72,7 @@ describe("Albo Pretorio source status surface", () => {
     expect(coverage).not.toBeNull();
 
     const panel = within(coverage as HTMLElement);
-    expect(panel.getByText(/10 dei 10 dataset pubblicati/i)).toBeInTheDocument();
+    expect(panel.getByText(/11 dei 11 dataset pubblicati/i)).toBeInTheDocument();
     expect(panel.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       "100",

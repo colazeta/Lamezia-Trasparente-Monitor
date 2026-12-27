@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Router as WouterRouter } from "wouter";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -68,6 +68,8 @@ function renderContractsPage() {
 }
 
 describe("Contracts page public rendering", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   beforeEach(() => {
     window.history.replaceState(null, "", "/contratti");
     contractQueryState.isError = false;
@@ -131,6 +133,18 @@ describe("Contracts page public rendering", () => {
     expect(window.location.search).toContain("from=2026-03-03");
   });
 
+  it("keeps the caution visible when the final check filter is shared or collapsed", () => {
+    window.history.replaceState(null, "", "/contratti?lifecycleFilter=missing-evaluation");
+    renderContractsPage();
+    const note = screen.getByText(/Questo non dimostra un inadempimento/);
+    expect(note).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: /Filtri avanzati/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Chiudi filtri" }));
+    expect(note).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(note).not.toBeInTheDocument();
+  });
+
   it("renders a single register, sorted by date or reported amount with missing values last", () => {
     contractQueryState.data = [12.35, 40, 0].map((amount, index) => ({
       id: index + 1,
@@ -168,6 +182,12 @@ describe("Contracts page public rendering", () => {
     }));
     renderContractsPage();
     expect(screen.getAllByRole("row")).toHaveLength(21);
+    const select = screen.getByRole("combobox", { name: "Vai alla pagina" });
+    fireEvent.change(select, { target: { value: "2" } });
+    expect(window.location.search).toContain("pagina=2");
+    expect(screen.getAllByRole("row")).toHaveLength(2);
+    fireEvent.change(select, { target: { value: "1" } });
+    expect(window.location.search).not.toContain("pagina");
     fireEvent.click(screen.getByRole("button", { name: "Avanti" }));
     expect(window.location.search).toContain("pagina=2");
     expect(screen.getAllByRole("row")).toHaveLength(2);
@@ -272,11 +292,42 @@ describe("Contracts page public rendering", () => {
     );
   });
 
-  it("does not count the static HTML fallback as a valid empty result", () => {
+  it("honours shared queries in the public copy and discloses unavailable signal filters", async () => {
+    window.history.replaceState(null, "", "/contratti?vista=segnali&q=c86f24000150006");
     contractQueryState.data = "<!doctype html><html></html>";
+    const snapshot = {
+      schemaVersion: "lamezia-contracts-multisource.v1",
+      source: { scope: "known-public-sources" },
+      generatedAt: "2026-12-19T13:00:00Z",
+      coverage: { multiSourceContracts: 2, unionInvariantSatisfied: true },
+      contracts: [
+        { cig: "B63A87D3EA", cup: "C86F24000150006", title: "Lavori asilo" },
+        { cig: "B234567890", title: "Manutenzione strade" },
+      ],
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(snapshot), {
+      headers: { "content-type": "application/json" },
+    })));
+    renderContractsPage();
+    const field = await screen.findByRole("searchbox", { name: /Cerca per CIG, CUP/ });
+    expect(field).toHaveValue("c86f24000150006");
+    expect(field).toHaveAccessibleDescription(/I segnali e gli altri filtri non si applicano/);
+    expect(screen.getByText("Lavori asilo")).toBeVisible();
+    expect(screen.queryByText("Manutenzione strade")).toBeNull();
+    expect(screen.queryByText(/non mostra valori sostitutivi/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(window.location.search).toBe("");
+    expect(field).toHaveValue("");
+    expect(field).toHaveFocus();
+    expect(screen.getByText("Manutenzione strade")).toBeVisible();
+  });
+
+  it("does not count the static HTML fallback as a valid empty result", async () => {
+    contractQueryState.data = "<!doctype html><html></html>";
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("<!doctype html>")));
     renderContractsPage();
     expect(
-      screen.getByRole("link", { name: "Verifica su BDNCP ANAC" }),
+      await screen.findByRole("link", { name: "Verifica su BDNCP ANAC" }),
     ).toBeVisible();
     expect(screen.queryByText("0 risultati")).not.toBeInTheDocument();
     expect(
@@ -284,11 +335,12 @@ describe("Contracts page public rendering", () => {
     ).toBeNull();
   });
 
-  it("does not present an unavailable source as zero contracts", () => {
+  it("does not present an unavailable source as zero contracts", async () => {
     contractQueryState.isError = true;
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     renderContractsPage();
 
-    expect(screen.getAllByText("Fonte in attivazione").length).toBeGreaterThan(
+    expect((await screen.findAllByText("Fonte in attivazione")).length).toBeGreaterThan(
       0,
     );
     expect(

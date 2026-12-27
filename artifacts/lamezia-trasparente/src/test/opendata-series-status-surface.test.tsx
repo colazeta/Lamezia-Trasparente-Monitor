@@ -14,17 +14,17 @@ describe("Open Data discovery surface", () => {
       screen.getByRole("heading", { name: "Esplora i dati" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Tutti i dataset: 10 dataset/i }),
+      screen.getByRole("button", { name: /Tutti i dataset: 12 dataset/i }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(
-      screen.getByRole("button", { name: /popolazione e societa: 5 dataset/i }),
+      screen.getByRole("button", { name: /popolazione e societa: 6 dataset/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /clima e territorio: 1 dataset/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
-        name: /mobilita e collegamenti: 1 dataset/i,
+        name: /mobilita e collegamenti: 2 dataset/i,
       }),
     ).toBeInTheDocument();
     expect(
@@ -47,7 +47,7 @@ describe("Open Data discovery surface", () => {
     ).not.toBeInTheDocument();
 
     expect(
-      screen.getByText(/4 con controllo automatico previsto/i),
+      screen.getByText(/5 con controllo automatico previsto/i),
     ).toBeInTheDocument();
     const disclosure = screen
       .getByText("Aggiornamento e fonti")
@@ -62,7 +62,7 @@ describe("Open Data discovery surface", () => {
       name: "Una vista unica sui dataset pubblicati",
     });
     expect(
-      within(overview).getByText(/6\/10 con stato documentato/i),
+      within(overview).getByText(/6\/11 con stato documentato/i),
     ).toBeInTheDocument();
     expect(
       within(overview).getByText("Vedi distribuzione per tema, fonte e formato"),
@@ -98,7 +98,7 @@ describe("Open Data discovery surface", () => {
       scope.getByText(`Ultimo dato: ${airTraffic!.latest_observation_label}`),
     ).toBeInTheDocument();
     expect(
-      scope.getByText(/Fonte mensile · Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte/i),
+      scope.getByText(/Fonte mensile · Controllo mensile il 28 · copia verificata/i),
     ).toBeInTheDocument();
     expect(
       scope.getByText("Ultimo dato: Risorsa corrente"),

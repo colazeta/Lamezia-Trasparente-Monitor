@@ -1,41 +1,43 @@
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link } from "wouter";
+import { SectionCover, type CoverSection } from "./SectionCover";
+import { findPlace } from "./navState";
+import { Link, useLocation } from "wouter";
 import "./civicDirectory.css";
 
 type CivicDirectoryProps = {
   section: string;
+  illustration?: CoverSection;
   title: string;
   description: string;
   related: { href: string; label: string };
   children: ReactNode;
 };
 
-/** Shared heading and reading width for the three directories linked from home. */
+/** Shared heading and reading width for the public directories. */
 export function CivicDirectory({
   section,
+  illustration,
   title,
   description,
   related,
   children,
 }: CivicDirectoryProps) {
+  const [path] = useLocation();
+  const branch = findPlace(path)?.branch.slug;
+  const cover: CoverSection =
+    path.startsWith("/convocazioni") ? "sedute" :
+    branch === "chi-governa" || branch === "mappe" || branch === "decisioni" ||
+    branch === "partecipa" || branch === "dati" ? branch : "progetto";
   return (
     <div className="civic-wrap civic-directory">
-      <header className="civic-directory-head">
-        <div>
-          <p className="sr-only">{section}</p>
-          <h1 className="civic-title">{title}</h1>
-          <p className="civic-intro-text">
-            {description}
-          </p>
-        </div>
-        <Link
-          href={related.href}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4"
-        >
+      <SectionCover section={illustration ?? cover} title={title}>
+        <span className="sr-only">{section}</span>
+        <p>{description}</p>
+        <Link href={related.href}>
           {related.label} <ArrowRight size={17} aria-hidden="true" />
         </Link>
-      </header>
+      </SectionCover>
       {children}
     </div>
   );

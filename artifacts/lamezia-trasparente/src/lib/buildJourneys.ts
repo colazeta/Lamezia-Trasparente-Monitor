@@ -15,7 +15,7 @@ import { contractProjectContext } from "./contractProjectContext";
 import { contractActEvidence, contractActPdf } from "./contractActEvidence";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "./jcitygovAlboSnapshot";
 import type { MunicipalReference } from "./contractJourney";
-import type { CigDetails } from "./anacCigDetails";
+import type { CigDetail, CigDetails } from "./anacCigDetails";
 import { tenderFacts } from "./contractTender";
 import { bdncpUrlForCig } from "./bdncp";
 import { calvarioActs } from "./contractCalvario";
@@ -116,6 +116,45 @@ function localEvent(event: CanonicalProcurementEvent): JourneyEvent {
   };
 }
 
+const cents = (value: number) => Math.round(value * 100);
+
+// Some tenders report the total award on every lot. Summing the lots would
+// count it once per lot. When every lot is known and their values add up to
+// that same total, each lot can only be worth its own value.
+export function repeatedTenderAwards(
+  awards: ReadonlyMap<string, Pick<Award, "awardAmount">>,
+  cards: Iterable<Pick<CigDetail, "cig" | "tenderId" | "lotCount" | "tender">>,
+) {
+  const tenders = new Map<
+    string,
+    Pick<CigDetail, "cig" | "lotCount" | "tender">[]
+  >();
+  for (const card of cards) {
+    if (!card.tenderId) continue;
+    const lots = tenders.get(card.tenderId) ?? [];
+    lots.push(card);
+    tenders.set(card.tenderId, lots);
+  }
+  const repeated = new Map<string, { total: number; lots: number }>();
+  for (const lots of tenders.values()) {
+    const total = awards.get(lots[0].cig)?.awardAmount;
+    if (
+      !total ||
+      lots.length < 2 ||
+      !lots.every(
+        (lot) =>
+          lot.lotCount === lots.length &&
+          lot.tender &&
+          awards.get(lot.cig)?.awardAmount === total,
+      ) ||
+      lots.reduce((sum, lot) => sum + cents(lot.tender!), 0) !== cents(total)
+    )
+      continue;
+    for (const lot of lots) repeated.set(lot.cig, { total, lots: lots.length });
+  }
+  return repeated;
+}
+
 export function buildJourneys(
   data: StaticContractsDataset,
   awards: { schemaVersion: string; generatedAt: string; records: Award[] },
@@ -145,6 +184,7 @@ export function buildJourneys(
   }
   const byCig = new Map(data.authorityDiscovery.records.map((r) => [r.cig, r]));
   const cards = new Map(details?.records.map((r) => [r.cig, r]));
+  const repeated = repeatedTenderAwards(awardMap, cards.values());
   const journeys: Journeys = {};
   for (const { cig, id, cup: knownCup, procedureType } of data.contracts) {
     if (!cig) continue;
@@ -436,7 +476,15 @@ export function buildJourneys(
             : "Esito non specificato",
       });
     if (award && !disagreement && awardOutcome === "AGGIUDICATA") {
-      if (
+      if (award.awardDate) row.awardDate = award.awardDate;
+      const shared = repeated.get(cig);
+      // A cancelled code is often replaced by a new one for the same purchase.
+      // Its amount stays in ANAC and never enters the totals here.
+      if (shared && card?.tender && !card.cancelled) {
+        row.awardAmount = card.tender;
+        row.tenderAward = shared;
+      } else if (
+        !card?.cancelled &&
         award.awardAmount != null &&
         award.awardAmount > 0 &&
         Number.isFinite(award.awardAmount)

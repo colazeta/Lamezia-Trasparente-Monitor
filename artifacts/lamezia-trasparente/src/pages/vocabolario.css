@@ -310,7 +310,6 @@
   background: hsl(var(--foreground) / 0.04);
 }
 .voc-list button[aria-current="true"] {
-  box-shadow: inset 3px 0 var(--rust);
   background: var(--wash);
 }
 .voc-list button[aria-current="true"] span,
@@ -395,7 +394,7 @@
   width: 100%;
 }
 .voc-copy button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
 }
 .voc-copy button svg {
   margin-right: 0.4rem;
@@ -540,7 +539,7 @@
   margin: 1.8rem 0 1.2rem;
   padding: 1.3rem 1.5rem;
   background: var(--wash);
-  border-left: 3px solid var(--rust);
+  border-radius: 0.5rem;
   font: italic 1.6rem/1.45 var(--serif);
 }
 .voc-empty {
@@ -796,6 +795,7 @@
   }
   .voc-step {
     order: -1;
+    margin-right: auto;
   }
 }
 @media (max-width: 46rem) {
@@ -845,6 +845,23 @@
   .voc-tabs svg,
   .voc-long {
     display: none;
+  }
+  /* Salva, copia e avanti stanno su una riga: il collegamento resta icona. */
+  .voc-copy {
+    margin-left: auto;
+  }
+  .voc-copy button {
+    min-width: 2.75rem;
+  }
+  .voc-copy button svg {
+    margin: 0;
+  }
+  .voc-copy button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .voc-propose {
     font-size: 0.85rem;
@@ -1055,7 +1072,7 @@
 .voc-example {
   padding: 1rem 1.25rem;
   background: var(--wash);
-  border-left: 3px solid var(--rust);
+  border-radius: 0.5rem;
   margin-top: 1.15rem;
 }
 .voc-example h3 {
@@ -1097,5 +1114,319 @@
   }
   .voc-saying h2 {
     font-size: 1.95rem;
+  }
+}
+
+.voc {
+  background: var(--paper);
+  padding-bottom: 7rem;
+}
+.voc-cover {
+  position: relative;
+  isolation: isolate;
+  border-radius: 20px;
+  overflow: hidden;
+  background: hsl(195 100% 11%);
+  color: hsl(41 100% 93%);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  min-height: 13rem;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.voc-cover img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 55%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 73%;
+  mask-image: linear-gradient(to right, transparent, black 32%);
+  z-index: -1;
+}
+.voc .voc-cover h1 {
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  letter-spacing: -0.045em;
+  line-height: 1.13;
+  color: inherit;
+  margin: 0;
+  font-weight: 750;
+  max-width: 48%;
+}
+.voc .voc-cover em {
+  font: italic 1em var(--serif);
+  color: inherit;
+}
+.voc-cover h1 span {
+  color: hsl(37 100% 67%);
+}
+.voc-cover :is(a, button) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  color: inherit;
+  border-radius: 50%;
+  background: hsl(0 0% 100% / 0.12);
+}
+.voc-controls .voc-search {
+  display: block;
+  height: 50px;
+}
+.voc .voc-search input {
+  border-radius: 14px;
+}
+.voc-controls .voc-nav {
+  margin: 0;
+  border-top: none;
+}
+.voc-controls .voc-tabs {
+  justify-content: space-between;
+  width: 100%;
+  display: flex;
+  gap: 0.45rem;
+}
+.voc-actions,
+.voc-actions button,
+.voc-related {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+.voc-actions {
+  justify-content: space-between;
+  min-height: 52px;
+  color: var(--soft);
+}
+.voc-actions button {
+  min-height: 44px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.voc-related {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+.voc[data-expanded="false"] #voc-filters {
+  display: none;
+}
+.voc-controls .voc-tools {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  margin-top: 0;
+}
+.voc .voc-layout {
+  grid-template-columns: minmax(18rem, 36%) minmax(0, 1fr);
+}
+.voc-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.voc .voc-row button:first-child {
+  min-width: 0;
+  padding: 1rem 0.5rem;
+  border: 0;
+}
+.voc .voc-row .save-button {
+  display: inline-flex;
+  width: 44px;
+  padding: 0;
+  border: none;
+}
+.voc-row .save-button svg {
+  position: static;
+  color: var(--soft);
+}
+.voc-row .save-button[data-saved] svg {
+  color: var(--rust);
+}
+.voc-form u {
+  color: var(--rust);
+  text-underline-offset: 0.14em;
+}
+.voc .voc-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 700 1.22rem/1.3 var(--app-font-sans, sans-serif);
+}
+.voc .voc-card h3::after {
+  content: "";
+  flex: 1;
+  background: var(--line);
+  height: 1px;
+}
+.voc .voc-card section {
+  border: none;
+  padding-top: 0;
+}
+@media (max-width: 46rem) {
+  .voc .voc-cover {
+    margin: 0 calc((100% - 100vw) / 2) 16px;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 0;
+    padding: 16px 18px 0 48px;
+    aspect-ratio: 2.08;
+    min-height: 0;
+  }
+  .voc[data-detail="true"] .voc-cover {
+    aspect-ratio: 3.45;
+  }
+  .voc .voc-cover img {
+    mask-image: none;
+    width: 100%;
+    object-position: center 15%;
+  }
+  .voc .voc-cover h1 {
+    max-width: none;
+    font-size: clamp(19px, 6.8vw, 35px);
+  }
+  .voc[data-detail="true"] .voc-cover h1 {
+    font-size: clamp(18px, 5.9vw, 30px);
+  }
+  .voc .voc-cover :is(a, button) {
+    position: absolute;
+    left: 6px;
+    top: 7px;
+  }
+  .voc-controls .voc-tabs button {
+    font-size: clamp(0.81rem, 3.8vw, 1rem);
+    padding: 0;
+    min-height: 50px;
+    justify-content: center;
+    flex: none;
+  }
+  .voc-controls .voc-tabs :is(svg, span) {
+    display: none;
+  }
+  .voc-controls .voc-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .voc[data-detail="true"] :is(.voc-controls, .voc-index),
+  .voc[data-detail="false"] .voc-card {
+    display: none;
+  }
+  .voc .voc-list {
+    max-height: none;
+    overflow: visible;
+  }
+  .voc .voc-row button:first-child {
+    padding-left: 0;
+    background: none;
+  }
+  .voc .voc-row button:first-child span {
+    color: var(--ink);
+  }
+  .voc[data-texts="false"] .voc-row button:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .voc .voc-row small {
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .voc .voc-card {
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .voc .voc-attestations {
+    display: block;
+  }
+  .voc .voc-attestations > div {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    padding: 0.6rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .voc .voc-attestations dd {
+    text-align: right;
+    margin: 0;
+  }
+  .voc .voc-form small {
+    display: block;
+  }
+  .voc .voc-italian {
+    border-left: 1px solid var(--line);
+    padding-left: 14px;
+    color: var(--ink);
+    font: 1.45rem/1.25 var(--app-font-sans, sans-serif);
+  }
+}
+.voc {
+  scroll-margin-top: var(--civic-header);
+}
+.voc-controls .voc-search {
+  margin: 0;
+}
+@media (max-width: 46rem) {
+  .voc-controls .voc-tools .voc-shuffle {
+    grid-area: auto;
+    justify-self: stretch;
+    width: auto;
+    font-size: 0.95rem;
+    gap: 0.5rem;
+  }
+  .voc .voc-controls .voc-tools .voc-select {
+    grid-area: auto;
+  }
+}
+
+/* The cover owns the return link. Avoid a second navigation rail. */
+body:has(.voc-cover) .civic-strip {
+  display: none;
+}
+@media (max-width: 46rem) {
+  .voc[data-detail="true"] :is(.voc-shelf, .voc-atlas, .voc-related > a) {
+    display: none;
+  }
+  .voc[data-detail="true"] .voc-related {
+    margin: 1rem 0;
+  }
+  .voc .voc-card .voc-label {
+    width: auto;
+    order: -2;
+    margin-right: auto;
+  }
+  .voc .voc-card .voc-step {
+    order: 2;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes voc-reveal {
+    from {
+      opacity: 0.55;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .voc-cover,
+  .voc-card > .voc-lemma,
+  .voc-card > .voc-reading-heading {
+    animation: voc-reveal 150ms ease-out;
+  }
+  @media (max-width: 46rem) {
+    .voc-index,
+    .voc-card {
+      animation: voc-reveal 150ms ease-out;
+    }
+    .voc-card > .voc-lemma,
+    .voc-card > .voc-reading-heading {
+      animation: none;
+    }
   }
 }

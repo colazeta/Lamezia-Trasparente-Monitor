@@ -36,9 +36,11 @@ export function useRomanDay() {
   return day;
 }
 
-export default function AccaddeOggi() {
+/** `index` keeps a way into the calendar on days without a reading. */
+export default function AccaddeOggi({ index = true }: { index?: boolean }) {
   const reading = dailyReading(useRomanDay());
   if (!reading) {
+    if (!index) return null;
     return (
       <Link className="calendar-index" href={calendarPath}>
         Sfoglia la storia di Lamezia <ArrowUpRight size={17} aria-hidden />

@@ -267,7 +267,7 @@ export function SedutaDetail() {
                   <Link href={`/organi/${seduta.organo.slug}`}>
                     <Badge
                       variant="secondary"
-                      className="uppercase tracking-wide gap-1.5 hover:bg-secondary/80 transition-colors"
+                      className="gap-1.5 text-primary hover:underline"
                     >
                       <Building2 className="h-3.5 w-3.5" />
                       {seduta.organo.name}
@@ -275,10 +275,7 @@ export function SedutaDetail() {
                   </Link>
                 ) : (
                   seduta.subcategory && (
-                    <Badge
-                      variant="secondary"
-                      className="uppercase tracking-wide"
-                    >
+                    <Badge variant="secondary">
                       {seduta.subcategory === "consiglio"
                         ? "Consiglio Comunale"
                         : seduta.subcategory === "commissione"

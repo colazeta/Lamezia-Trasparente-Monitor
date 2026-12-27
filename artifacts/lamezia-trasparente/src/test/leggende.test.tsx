@@ -35,7 +35,8 @@ it("distingue le due tradizioni sulle fate e cerca nel testo", () => {
 it("collega la zona all’Atlante", () => {
   history.replaceState(null, "", "/leggende/?area=nicastro");
   render(<Leggende />);
-  expect(screen.getAllByRole("article")).toHaveLength(2);
+  expect(screen.getAllByRole("article")).toHaveLength(3);
+  expect(screen.getByText("Il colle di fronte al castello")).toBeTruthy();
   expect(screen.getByText(/Apri l’Atlante/).getAttribute("href")).toContain(
     "quartiere%3Anicastro",
   );
@@ -109,4 +110,22 @@ it("non anticipa una leggenda fuori dalla zona scelta", () => {
   const next = screen.getByRole("link", { name: /Torna all’inizio/ });
   expect(next.getAttribute("href")).toContain("storia=canne");
   expect(next.textContent).not.toContain("Sambiase");
+});
+
+it("dalla Veterana apre il nome popolare e la traccia storica", () => {
+  history.replaceState(null, "", "/leggende/?storia=veterana");
+  render(<Leggende />);
+  expect(screen.getByRole("link", { name: /Vocabolario · cucchiarelle/ })
+    .getAttribute("href")).toBe("/vocabolario/?voce=cucchiarelle");
+  expect(screen.getByRole("link", { name: /Traccia storica · La Veterana/ })
+    .getAttribute("href")).toBe("/tracce/#veterana");
+});
+
+it("ritrova la testimonianza di Kircher nella piana", () => {
+  history.replaceState(null, "", "/leggende/?area=eufemia&q=kircher");
+  render(<Leggende />);
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  fireEvent.click(screen.getByText("La nube sopra Sant’Eufemia"));
+  expect(screen.getByRole("link", { name: /Traccia storica · Abbazia/ })
+    .getAttribute("href")).toBe("/tracce/#abbazia-santa-maria");
 });

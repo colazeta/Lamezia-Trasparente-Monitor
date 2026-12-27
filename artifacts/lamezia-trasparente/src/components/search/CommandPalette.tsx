@@ -200,9 +200,8 @@ function SearchDialog({
             <X className="size-5" aria-hidden="true" />
           </DialogClose>
           <DialogDescription className="border-t border-border bg-muted/40 px-5 py-3 leading-5">
-            Cerca tra sedute, titoli di proposte civiche, profili pubblici,
-            organi, dati e sezioni del sito. La ricerca non copre tutti i
-            documenti ufficiali.
+            Sedute, proposte, persone, organi, dati e sezioni del sito. La
+            ricerca non copre tutti i documenti ufficiali.
           </DialogDescription>
         </DialogPanel>
       </DialogPortal>

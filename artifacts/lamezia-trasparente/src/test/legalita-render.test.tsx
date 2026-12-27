@@ -1,9 +1,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Router as WouterRouter } from "wouter";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { percorsi } from "@/lib/presidi/osservatorio";
+import repertorio from "@/lib/presidi/repertorio.json";
 import type { LegalitySection } from "@workspace/api-client-react";
 
 /**
@@ -13,12 +15,14 @@ import type { LegalitySection } from "@workspace/api-client-react";
 const mockState: {
   data: LegalitySection | undefined;
   isLoading: boolean;
+  isError?: boolean;
 } = { data: undefined, isLoading: false };
 
 vi.mock("@workspace/api-client-react", () => ({
   useGetLegalitySection: () => ({
     data: mockState.data,
     isLoading: mockState.isLoading,
+    isError: mockState.isError,
   }),
 }));
 
@@ -43,15 +47,17 @@ function renderPage() {
 
 beforeEach(() => {
   mockState.data = undefined;
+  mockState.isError = false;
   mockState.isLoading = false;
 });
 
 afterEach(() => {
   window.localStorage.clear();
+  window.history.replaceState(null, "", "/");
 });
 
 describe("Legalita page", () => {
-  it("shows the empty state when there is no content", () => {
+  it("keeps the guide usable without an editorial assessment", () => {
     mockState.isLoading = false;
     mockState.data = {
       overallJudgment: "",
@@ -61,10 +67,13 @@ describe("Legalita page", () => {
 
     renderPage();
 
-    expect(screen.getByText("Legalità e Trasparenza")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Guida alle verifiche", level: 1 })).toBeInTheDocument();
     expect(
-      screen.getByText("Valutazioni redazionali in preparazione"),
-    ).toBeInTheDocument();
+      screen.queryByText("Valutazioni redazionali in preparazione"),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "White list" })).toHaveAttribute(
+      "href", "/presidi?vista=schede&percorso=contratto&scheda=AMF-02",
+    );
     expect(
       screen.getByRole("link", { name: "Presìdi comunali" }),
     ).toHaveAttribute("href", "/presidi");
@@ -76,10 +85,42 @@ describe("Legalita page", () => {
 
     renderPage();
 
-    expect(screen.getByText("Legalità e Trasparenza")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Guida alle verifiche", level: 1 })).toBeInTheDocument();
     expect(
       screen.queryByText("Valutazioni redazionali in preparazione"),
     ).not.toBeInTheDocument();
+  });
+
+  it("links each step to the matching control and retains the selected route", () => {
+    window.history.replaceState(null, "", "/legalita?percorso=riuso");
+    renderPage();
+    expect(screen.getByRole("link", { name: "Inventario" })).toHaveAttribute(
+      "href", "/presidi?vista=schede&percorso=riuso&scheda=PAT-02",
+    );
+    const menu = screen.getByRole("navigation", { name: "Percorsi di verifica" });
+    const choices = within(menu).getAllByRole("link");
+    expect(choices).toHaveLength(percorsi.length);
+    percorsi.forEach(({ id, passi, titolo }, index) => {
+      fireEvent.click(choices[index]);
+      expect(choices[index]).toHaveAttribute("aria-current", "page");
+      const section = screen.getByRole("region", { name: titolo });
+      expect(within(section).getAllByRole("listitem")).toHaveLength(passi.length);
+      for (const [code, title] of passi) {
+        expect(repertorio.some((item) => item.id === code)).toBe(true);
+        expect(within(section).getByRole("link", { name: title })).toHaveAttribute(
+          "href", "/presidi?vista=schede&percorso=" + id + "&scheda=" + code,
+        );
+      }
+    });
+  });
+
+  it("distinguishes an unavailable service from an empty editorial section", () => {
+    mockState.isError = true;
+    renderPage();
+    expect(screen.getByRole("status")).toHaveTextContent("temporaneamente indisponibili");
+    expect(screen.getByRole("link", { name: /Antiriciclaggio/ })).toHaveAttribute(
+      "href", "/presidi?vista=schede&funzione=AML",
+    );
   });
 
   it("renders the overall judgment, areas and requirements when populated", () => {

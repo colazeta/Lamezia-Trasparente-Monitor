@@ -85,6 +85,15 @@ describe("Incarichimetro · identificazione dei fornitori", () => {
       amount: 100.11,
     });
   });
+  it("lists a cancelled CIG without adding its amount", () => {
+    const { records } = supplierSnapshot;
+    const row = records.find((r) => r.solo && r.lotCount === 1 && r.amount > 0)!;
+    const contract = { id: 1, title: "Servizio", cig: row.cig };
+    const total = (cancelled?: Set<string>) =>
+      groupSuppliers(matchSupplierAwards([contract], [row], cancelled))[0];
+    expect(total()).toMatchObject({ priced: 1, amount: row.amount });
+    expect(total(new Set([row.cig]))).toMatchObject({ tenders: 1, priced: 0, amount: null });
+  });
   it("links only visible CIGs and keeps a record locator for each award", () => {
     const { records, archives } = supplierSnapshot;
     expect(records.length).toBeGreaterThan(0);

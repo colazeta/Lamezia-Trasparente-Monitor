@@ -25,12 +25,11 @@ import {
   type RiscontroFornitore,
 } from "@/lib/fornitoriRiscontri";
 import { withPublicBasePath } from "@/lib/publicBasePath";
+import { supplierPath } from "@/lib/supplierPath";
 
 type Supplier = ReturnType<typeof groupSuppliers>[number];
 
-export function supplierPath(key: string) {
-  return `/incarichimetro?fornitore=${encodeURIComponent(key)}` as const;
-}
+export { supplierPath };
 
 const euro = new Intl.NumberFormat("it-IT", {
   style: "currency",
@@ -322,6 +321,8 @@ function AwardEvidence({ row }: { row: SupplierAward }) {
         <p>
           {amount !== null ? (
             <strong>{euro.format(amount)} aggiudicati</strong>
+          ) : row.cancelled ? (
+            "Codice annullato in ANAC · importo escluso dal totale"
           ) : !row.solo ? (
             "Più soggetti o ruoli · quota individuale esclusa dal totale"
           ) : row.lotCount > 1 ? (

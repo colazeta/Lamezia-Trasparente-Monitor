@@ -38,7 +38,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: max(520px, calc(100dvh - var(--civic-header, 4rem)));
+  height: max(520px, calc(100dvh - var(--civic-header, 4rem) - var(--civic-bar, 0rem)));
   background: hsl(209 44% 94%);
 }
 .atlas-frame[data-open="true"] {
@@ -968,7 +968,7 @@
     --edge: 10px;
     --free: 10px;
     --panel: 100%;
-    height: max(420px, calc(100dvh - var(--civic-header, 4rem)));
+    height: max(420px, calc(100dvh - var(--civic-header, 4rem) - var(--civic-bar, 0rem)));
   }
   .atlas-frame.atlas-full {
     height: 100dvh;
@@ -1394,7 +1394,7 @@
 }
 @media (min-width: 761px) and (max-height: 520px) {
   .atlas-explorer .atlas-frame:not(.atlas-full) {
-    height: max(296px, calc(100dvh - var(--civic-header, 4rem)));
+    height: max(296px, calc(100dvh - var(--civic-header, 4rem) - var(--civic-bar, 0rem)));
   }
   .atlas-frame .atlas-legend {
     bottom: 15px;

@@ -20,6 +20,7 @@ import {
   type Poem,
 } from "@/data/poesie";
 import { nameOf, wordById } from "@/lib/vocabolario";
+import { SaveButton } from "@/components/favorites/SaveButton";
 import "./poesie.css";
 
 const unsigned = "Firma non indicata";
@@ -42,6 +43,7 @@ function Reading({ poem }: { poem: Poem }) {
       )}
       <h2>{poem.title}</h2>
       <p className="po-sign">{poem.author ?? unsigned}</p>
+      <SaveButton item={`p.${poem.id}`} />
       {poem.excerpt && (
         <blockquote cite={poem.url} aria-label="Estratto" lang="it-x-lametino">
           {poem.excerpt}
@@ -88,7 +90,22 @@ function Reading({ poem }: { poem: Poem }) {
             </a>
           )}
         </div>
-        <a className="po-credit inline-flex min-h-11 items-center underline" href="/vocabolario/?vista=testi&genere=Proverbio">
+        {!!poem.comparisons?.length && (
+          <details>
+            <summary className="po-label cursor-pointer">Per confronto</summary>
+            <div className="po-words">
+              {poem.comparisons.map((id) => {
+                const word = wordById.get(id)!;
+                return (
+                  <a key={id} href={"/vocabolario/?voce=" + encodeURIComponent(id)}>
+                    <b>{word.lemma}</b> {word.italian}
+                  </a>
+                );
+              })}
+            </div>
+          </details>
+        )}
+        <a className="po-credit inline-flex min-h-11 items-center underline" href="/vocabolario/?vista=proverbi">
           Proverbi del Lametino
         </a>
       </section>
@@ -102,7 +119,8 @@ export function Poesie() {
   const query = params.get("q") ?? "";
   const author = params.get("firma") ?? "";
   const area = params.get("area") ?? "";
-  const requested = params.get("testo");
+  const requestedId = params.get("testo");
+  const requested = requestedId === "passata" ? "vita-passata" : requestedId;
   const results = searchPoems(query, author, area);
   const position = requested ? results.findIndex((p) => p.id === requested) : 0;
   const active = results[position];

@@ -1,4 +1,4 @@
-import { Bike, BookOpen, BusFront, CarFront, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
+import { Bike, BookOpen, BusFront, CarFront, House, Map as MapIcon, MoonStar, Radar, Vote } from "lucide-react";
 
 // Share destinations with the home and navigation without loading the map viewer.
 export const atlases = {
@@ -33,6 +33,14 @@ export const atlases = {
     description: "Incidenti · Copertura parziale",
     href: "/atlante-territoriale?tema=incidenti",
     Icon: CarFront,
+  },
+  environment: {
+    title: "Osservatorio ambientale",
+    short: "Ambiente",
+    subtitle: "Lamezia Terme",
+    description: "Anomalie termiche, incendi documentati e qualità dell’aria",
+    href: "/atlante-territoriale?tema=ambiente",
+    Icon: Radar,
   },
   elections: {
     title: "Atlante elettorale",

@@ -10,16 +10,22 @@ import {
   BusFront,
   CalendarClock,
   CalendarDays,
-  CircleDotDashed,
+  GitBranch,
   ClipboardList,
+  CloudSnow,
   Code2,
   Database,
   Feather,
+  FileDiff,
   FileSearch,
   FileText,
   Gauge,
   Gavel,
+  Heart,
+  HeartHandshake,
+  HardHat,
   Landmark,
+  Layers,
   MapPinned,
   MoonStar,
   Megaphone,
@@ -28,11 +34,13 @@ import {
   Scale,
   Scale3D,
   ScrollText,
+  TreePine,
   ShieldAlert,
   ShieldCheck,
   ShieldOff,
   Telescope,
   Users,
+  Utensils,
 } from "lucide-react";
 import {
   getPublicV0RouteContract,
@@ -124,11 +132,20 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/albo/",
         label: "Albo Pretorio",
         description:
-          "Archivio navigabile degli atti pubblicati dal Comune e dei relativi documenti.",
+          "Tutti gli atti pubblicati dal Comune, giorno per giorno.",
         icon: ShieldAlert,
         state: "available",
         visibility: "primary",
-        keywords: "albo pretorio pubblicazioni atti ufficiali",
+        keywords: "albo pretorio pubblicazioni atti ufficiali determine ordinanze",
+      },
+      {
+        href: "/avvisi",
+        label: "Avvisi",
+        description: "Domande, contributi e orari degli uffici comunali.",
+        icon: Megaphone,
+        state: "available",
+        visibility: "primary",
+        keywords: "avvisi comune scadenze domanda domande contributi voucher trasporto scolastico orari uffici sportello",
       },
       {
         href: "/atti-fondamentali",
@@ -140,6 +157,17 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         hasUsefulPage: true,
         keywords: "statuto regolamenti atti fondamentali programmazione",
+      },
+      {
+        href: "/regolamenti",
+        label: "Regolamenti",
+        description:
+          "Le regole del Comune versione dopo versione, con gli atti che le hanno cambiate.",
+        icon: FileDiff,
+        state: "in_progress",
+        visibility: "primary",
+        hasUsefulPage: true,
+        keywords: "regolamento tari modifiche versioni confronto norme articoli",
       },
       {
         href: "/pareri",
@@ -256,6 +284,17 @@ const RAW_NAV_GROUPS: NavSection[] = [
           "contratti appalti gare affidamenti bandi e avvisi fornitori cig cpv categorie di spesa fasi pagamenti",
       },
       {
+        href: "/programmazione",
+        label: "Che cosa prevede il Comune",
+        description:
+          "Lavori e acquisti programmati, gare collegate e affidamenti fuori programma.",
+        icon: HardHat,
+        state: "available",
+        visibility: "primary",
+        keywords:
+          "programma triennale opere pubbliche acquisti previsti programmazione somma urgenza soglia",
+      },
+      {
         href: "/pnrr",
         label: "PNRR",
         description:
@@ -348,6 +387,33 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "eventi calendario agenda concerti escursioni musica spettacoli cinema teatro mostre weekend bambini libri sport tempo libero",
       },
       {
+        href: "/terzo-settore",
+        label: "Terzo settore",
+        description: "Associazioni, volontariato e 5 per mille a Lamezia.",
+        icon: HeartHandshake,
+        state: "available",
+        visibility: "primary",
+        keywords: "volontariato onlus associazioni 5x1000 cinque per mille",
+      },
+      {
+        href: "/natale",
+        label: "Natale lametino",
+        description: "Le feste, i cibi e i canti dall’Immacolata all’Epifania.",
+        icon: TreePine,
+        state: "available",
+        visibility: "primary",
+        keywords: "natale tradizioni vigilia immacolata santa lucia epifania capodanno grispelle grispelli crocette pignolata turdilli pastilli castagne strina zampogna focara presepe pacchiana ricette dolci novena",
+      },
+      {
+        href: "/stagioni",
+        label: "Che tempo fa di solito",
+        description: "Neve, freddo, pioggia o caldo, settimana per settimana.",
+        icon: CloudSnow,
+        state: "available",
+        visibility: "primary",
+        keywords: "neve nevicata nevica pioggia freddo caldo clima meteo stagioni temperatura temperature minima massima reventino inverno estate",
+      },
+      {
         href: "/vocabolario",
         label: "Vocabolario lametino",
         description: "Parole in dialetto, varianti locali, poesie e filastrocche.",
@@ -364,6 +430,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "miti leggende fate racconti Ligea Lamo Gerlando Ingrid Zangarona Caronte Nicastro Sant’Eufemia Sambiase",
+      },
+      {
+        href: "/sapori",
+        label: "Sapori del Lametino",
+        description: "Olio, vino e piatti di festa con le fonti.",
+        icon: Utensils,
+        state: "available",
+        visibility: "primary",
+        keywords: "cibo cucina olio vino clementine crocette pastilli castagne grispelle cuzzupa fragune ricette",
       },
       {
         href: "/grammatica",
@@ -384,6 +459,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "antologia poesia dialettale vernacolo poeti dialetto nicastro sambiase borelli muraca la scala agatone",
       },
       {
+        href: "/tracce",
+        label: "Tracce del Lametino",
+        description: "Monumenti, nomi e parole lasciati da chi ha governato qui, anche sulla mappa.",
+        icon: Layers,
+        state: "available",
+        visibility: "primary",
+        keywords: "monumenti storia greci romani brettii bizantini arabi normanni svevi angioini aragonesi terina castello abbazia giudecca borbone",
+      },
+      {
         href: "/calendario-civico",
         label: "Calendario civico lametino",
         description: "Accadde oggi e le date che hanno segnato la storia di Lamezia.",
@@ -391,6 +475,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "accadde oggi memoria storia ricorrenze fotografie nicastro sambiase sant’eufemia",
+      },
+      {
+        href: "/preferiti",
+        label: "Preferiti",
+        description: "Le parole, i proverbi, le poesie e le leggende che hai salvato.",
+        icon: Heart,
+        state: "available",
+        visibility: "primary",
+        keywords: "preferito salvati salvate salvare cuore segnalibri elenco personale",
       },
       {
         href: "/atlante-mobilita",
@@ -440,6 +533,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "controlli obblighi facoltà prevenzione monitoraggio",
       },
       {
+        href: "/piao",
+        label: "PIAO e presìdi",
+        description: "Misure anticorruzione e antiriciclaggio, obiettivi e scadenze.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "secondary",
+        keywords: "piano integrato attività organizzazione PIAO rischi corruttivi antiriciclaggio UIF trasparenza RPCT",
+      },
+      {
         href: "/monitoraggio",
         label: "Monitor civico",
         description:
@@ -470,14 +572,14 @@ const RAW_NAV_GROUPS: NavSection[] = [
     items: [
       {
         href: "/legalita",
-        label: "Legalità e memoria",
+        label: "Guida alle verifiche",
         description:
-          "Percorsi documentati su legalità, prevenzione, memoria e fonti pubbliche.",
+          "Dalle domande sui controlli ai documenti del Comune.",
         icon: Scale,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "legalita memoria antimafia trasparenza storia timeline",
+        keywords: "legalita legalità memoria antimafia trasparenza storia timeline controlli presìdi verifiche",
       },
       {
         href: "/beni-confiscati",
@@ -727,15 +829,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "mappa sito guida aiuto centro guida indice sezioni navigazione",
       },
       {
-        href: "/roadmap",
-        label: "Roadmap",
+        href: "/novita",
+        label: "Novità",
         description:
-          "Stato pubblico, limiti e priorità prudenti dei moduli civici.",
-        icon: CircleDotDashed,
-        state: "in_progress",
+          "Sezioni nuove e aggiunte al sito, con le proposte in arrivo.",
+        icon: GitBranch,
+        state: "available",
         visibility: "search_only",
-        hasUsefulPage: true,
-        keywords: "roadmap sviluppo moduli priorita",
+        keywords:
+          "novita aggiornamenti sviluppi roadmap changelog release versioni in arrivo",
       },
       {
         href: "/note-legali",
@@ -751,7 +853,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/chi-siamo",
         label: "Chi siamo",
         description:
-          "Obiettivi, natura civica e approccio documentale di Lamezia Trasparente.",
+          "Obiettivi, natura civica e approccio documentale di Lumera.",
         icon: Users,
         state: "available",
         visibility: "search_only",
@@ -817,7 +919,6 @@ const sectionLabels: Record<string, string> = {
   "/performance": "Risultati del Comune",
   "/stato-monitoraggio": "Stato delle fonti",
   "/legalita/trame-festival": "Trame Festival",
-  "/roadmap": "Sviluppi del progetto",
 };
 
 export function publicSectionLabel(href: string, label: string) {

@@ -4,6 +4,8 @@ import { Registro } from "./Registro";
 import { chiave } from "./fascicoli";
 vi.mock("../../lib/apiBaseUrl", () => ({ configuredApiBaseUrl: null }));
 
+vi.mock("./cronologie", () => ({ cronologie: [] }));
+
 function archivio(fatto: string, errore = false) {
   const fonte = { data: "2026-01-01", url: "/contratti", titolo: "Fonte pubblica" };
   const caso = {

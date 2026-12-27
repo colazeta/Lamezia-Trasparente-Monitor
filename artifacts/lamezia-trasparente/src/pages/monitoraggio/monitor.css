@@ -61,7 +61,6 @@
 .mc-list,.mc-reader,.mc-list button,.mc-method{scroll-margin:6rem}
 .mc-list>button:not(.mc-load){position:relative;display:grid;gap:.35rem;text-align:left;width:100%;padding:1rem 2rem 1rem .85rem;border-top:1px solid var(--rule);font-weight:450;line-height:1.35}
 .mc-list button:hover,.mc-list button[aria-current=true]{background:var(--tint)}
-.mc-list button[aria-current=true]{box-shadow:inset 4px 0 var(--accent)}
 .mc-list button>b{font-size:1.05rem}
 .mc-list button svg{position:absolute;top:45%;right:.5rem}
 .mc-state{display:flex;align-items:center;gap:.45rem;font-weight:650;color:var(--sub);font-size:.82rem}
@@ -80,7 +79,6 @@
 .mc-step>p,.mc-draft p,.mc-lotti p{margin-bottom:.55rem}
 .mc-note,.mc-draft,.mc-lotti p{font-size:.88rem}
 .mc-next,.mc-alert,.mc-private,.mc-draft,.mc-lotti{margin:.85rem 0;padding:.85rem 1rem;border-radius:10px;background:var(--tint)}
-.mc-next{border-left:3px solid var(--accent);border-radius:0 9px 9px 0}
 .mc-time{margin-left:.3rem;border-left:1px solid var(--rule)}
 .mc-time li{padding:.35rem 0 .35rem 1rem;position:relative;display:grid;gap:.12rem}
 .mc-time li:before{content:"";position:absolute;top:.8rem;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--accent)}

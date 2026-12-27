@@ -43,12 +43,12 @@ export function NoteLegali() {
       >
         <Chapter id="natura-progetto" title="Natura del progetto">
           <p>
-            rendiamoLameziaTrasparente è un'iniziativa civica indipendente. Non
-            è un sito istituzionale, non rappresenta il Comune di Lamezia Terme
-            e non produce certificazioni ufficiali. I contenuti servono a
-            facilitare la consultazione pubblica, la partecipazione e il
-            controllo democratico sull'amministrazione, nel rispetto delle fonti
-            e del contesto.
+            Lumera è un'iniziativa civica indipendente. Non è un sito
+            istituzionale, non rappresenta il Comune di Lamezia Terme e non
+            produce certificazioni ufficiali. I contenuti servono a facilitare
+            la consultazione pubblica, la partecipazione e il controllo
+            democratico sull'amministrazione, nel rispetto delle fonti e del
+            contesto.
           </p>
           <ul>
             {PRINCIPLES.map((item) => (

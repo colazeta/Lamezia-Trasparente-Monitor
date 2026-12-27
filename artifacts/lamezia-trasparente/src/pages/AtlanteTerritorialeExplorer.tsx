@@ -402,9 +402,7 @@ export function AtlanteTerritoriale({
                       (f) => getSectionId(f) === id,
                     );
                     setFocusRequest(requested ? { ...requested } : null);
-                    document
-                      .getElementById("atlante-mappa")
-                      ?.scrollIntoView?.({ block: "start" });
+                    jumpToAtlasPart("atlante-mappa");
                   }}
                 />
                 <CoverageStrip
@@ -499,6 +497,13 @@ export function AtlanteTerritoriale({
           </div>
         )}
         <div className="mx-auto my-4 max-w-6xl space-y-4 px-3">
+          <Link className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-5 hover:bg-muted" href="/atlante-territoriale?tema=territorio">
+            <span>
+              <strong className="block font-display text-xl">Come cambia Lamezia</strong>
+              <span className="text-sm text-muted-foreground">Dalla costa agli oliveti · Nove percorsi tra mappe e dati</span>
+            </span>
+            <ArrowUpRight aria-hidden className="shrink-0" />
+          </Link>
           <MunicipalHistory />
           <MunicipalSoil />
           <button
@@ -516,6 +521,7 @@ export function AtlanteTerritoriale({
             <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/geo/atlante-territoriale.md">
               Metodo e prossimi interventi ↗
             </a>
+            <Link href="/opendata#ricerca">Serie comunali · popolazione e turismo</Link>
             <Link href="/temi">Atlante dei temi</Link>
             <Link href="/contratti">Contratti pubblici</Link>
             <Link href="/pnrr">Progetti PNRR</Link>
@@ -683,8 +689,9 @@ function MapExplorer({
   const [pins, setPins] = useState(() =>
     initial.pinned.filter((id) => features.some((f) => getSectionId(f) === id)),
   );
-  const pinned = pins.flatMap((id) =>
-    features.filter((f) => getSectionId(f) === id),
+  const pinned = useMemo(
+    () => pins.flatMap((id) => features.filter((f) => getSectionId(f) === id)),
+    [pins, features],
   );
   const camera = useRef<AtlasCamera | null>(initial.camera);
   const visibleCenter = useRef<(() => AtlasCamera | null) | null>(null);
@@ -740,6 +747,27 @@ function MapExplorer({
       })
       .sort((a, b) => b.radius - a.radius);
   }, [symbols, points, features, activeIndicator, summary.max]);
+  // Stable centres and path options keep unrelated panel updates out of Leaflet.
+  const circleMarkers = useMemo(() => {
+    if (!showCensusSections) return null;
+    return circles.map(({ id, point, radius, place: area }) => (
+      <CircleMarker
+        key={id}
+        center={[point[1], point[0]]}
+        radius={radius}
+        interactive={false}
+        className="atlas-symbol"
+        pathOptions={{
+          stroke: true,
+          color: atlasColors.sectionEdge,
+          weight: 0.65,
+          fillColor: atlasColors.symbol,
+          fillOpacity:
+            (opacity / 100) * (place && place !== area ? 0.18 : 0.84),
+        }}
+      />
+    ));
+  }, [showCensusSections, circles, opacity, place]);
   const scale = useMemo(
     () =>
       atlasScale(
@@ -1263,6 +1291,12 @@ function MapExplorer({
             {tab === "Dati" && (
               <div className="atlas-resources">
                 <h3 className="atlas-kicker">Consulta i dati</h3>
+                <a href={import.meta.env.BASE_URL + "plastico/index.html"}>
+                  <Layers /> Lamezia in 3D <ArrowUpRight />
+                </a>
+                <Link href="/atlante-territoriale?tema=territorio">
+                  <Layers /> Come cambia Lamezia <ArrowUpRight />
+                </Link>
                 {showCensusSections && (
                   <button
                     type="button"
@@ -1282,6 +1316,9 @@ function MapExplorer({
                 </Link>
                 <Link href="/atlante-territoriale?tema=casa">
                   <House /> Abitazioni e affitti <ArrowUpRight />
+                </Link>
+                <Link href="/atlante-territoriale?tema=ambiente">
+                  <Trees /> Osservatorio ambientale <ArrowUpRight />
                 </Link>
                 <Link href="/atlante-territoriale?tema=incidenti">
                   <CarFront /> Sicurezza stradale <ArrowUpRight />
@@ -1413,24 +1450,7 @@ function MapExplorer({
               style={style}
             />
           ) : null}
-          {showCensusSections &&
-            circles.map(({ id, point, radius, place: area }) => (
-              <CircleMarker
-                key={id}
-                center={[point[1], point[0]]}
-                radius={radius}
-                interactive={false}
-                className="atlas-symbol"
-                pathOptions={{
-                  stroke: true,
-                  color: atlasColors.sectionEdge,
-                  weight: 0.65,
-                  fillColor: atlasColors.symbol,
-                  fillOpacity:
-                    (opacity / 100) * (place && place !== area ? 0.18 : 0.84),
-                }}
-              />
-            ))}
+          {circleMarkers}
           <MobilityLines
             piste={mobility.piste.data}
             incidenti={mobility.incidenti.data}

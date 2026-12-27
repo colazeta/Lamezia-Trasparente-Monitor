@@ -65,8 +65,9 @@
   border-top: 1px dashed hsl(var(--primary) / .32);
 }
 .promise-caveat {
-  padding-left: 1rem;
-  border-left: 2px solid hsl(var(--brand));
+  padding: .7rem 1rem;
+  border-radius: .5rem;
+  background: hsl(var(--muted) / .6);
   font-size: .9rem;
   max-width: 90ch;
 }

@@ -36,4 +36,33 @@ describe("Verifiche dei contratti", () => {
     expect(conflict[0]!.hits.length).toBe(1);
     expect(conflict[3]!.count).toBe(0);
   });
+  it("does not compare works with the technical services of the same project", () => {
+    const works = {...row(2),type:"Lavori" as const};
+    expect(run([{...row(1),type:"Servizi"},works])[1]!.hits.length).toBe(0);
+    expect(run([{...row(1),type:"Lavori"},works])[1]!.hits.length).toBe(1);
+  });
+  it("includes negotiated procedures but never direct awards among tenders with one bidder", () => {
+    const procedure = "Procedura negoziata senza previa pubblicazione";
+    expect(run([{...row(1),procedure,bidders:1}])[3]!.hits.length).toBe(1);
+    expect(run([{...row(1),bidders:1}])[3]!.count).toBe(0);
+  });
+  it("applies the direct award limit only to ordinary purchases under the current code", () => {
+    const near = {...row(1),type:"Servizi" as const,total:126000,ordinary:true};
+    const limit = (patch: Partial<Evidence>) => run([{...near,...patch}]).find(r => r.code === "limite")!;
+    expect(limit({}).hits.length).toBe(1);
+    expect(limit({total:125999.99}).hits.length).toBe(0);
+    expect(limit({type:"Lavori"}).hits.length).toBe(0);
+    for (const patch of [{ordinary:false},{framework:"X"},{day:"2023-06-30"},{type:undefined},{total:undefined}])
+      expect(limit(patch).count).toBe(0);
+  });
+  it("needs the same company, a similar purchase, twelve months and 40.000 € for repetition", () => {
+    const one = {...row(1),operator:"a",award:20000,awardDate:"2026-01-01"};
+    const two = {...row(2),operator:"a",award:20000,awardDate:"2027-01-01"};
+    const repeated = (patch: Partial<Evidence>) =>
+      run([one,{...two,...patch}]).find(r => r.code === "impresa")!.hits.length;
+    expect(repeated({})).toBe(1);
+    for (const patch of [{operator:"b"},{operator:undefined},{awardDate:"2027-01-02"},{cpv:"79952000-2"},
+      {award:19999},{award:4999},{framework:"X"},{tenderId:"1"}])
+      expect(repeated(patch)).toBe(0);
+  });
 });

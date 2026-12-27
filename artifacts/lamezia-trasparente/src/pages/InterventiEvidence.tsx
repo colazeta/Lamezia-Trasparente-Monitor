@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "wouter";
 import {
@@ -210,14 +211,12 @@ export function InterventiEvidence() {
 
   return (
     <div className="civic-wrap evidence-page">
-      <header>
-        <h1 className="civic-title">Interventi locali valutati</h1>
-        <p className="civic-intro-text">
-          Misure adottate da città e territori. Ogni scheda presenta i risultati
-          osservati, i limiti dello studio e le condizioni per un eventuale uso
-          a Lamezia.
+      <SectionCover section="partecipa" title="Interventi locali valutati">
+        <p>
+          Misure provate altrove: risultati osservati, limiti dello studio e
+          condizioni per usarle a Lamezia.
         </p>
-      </header>
+      </SectionCover>
 
       <section
         aria-labelledby="evidence-filters-title"
@@ -347,9 +346,8 @@ export function InterventiEvidence() {
         ))}
         <div className="evidence-controls">
           <p>
-            Le schede da verificare sono escluse. Le valutazioni non
-            costituiscono una graduatoria né una raccomandazione automatica per
-            Lamezia Terme.
+            Non è una graduatoria né una raccomandazione per Lamezia Terme. Escluse le
+            schede da verificare.
           </p>
           <Pager page={page} pages={pages} onChange={changePage} />
         </div>

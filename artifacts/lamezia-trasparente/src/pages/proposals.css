@@ -97,10 +97,9 @@
 .proposal-detail .proposal-intro { font-size: 1.1rem; margin-block: 1.25rem; }
 .proposal-story summary { min-height: 2.75rem; padding-block: .75rem; }
 .proposal-story [aria-label="Sedute collegate"] {
-  border-radius: 0;
+  border-radius: .5rem;
   background-color: hsl(var(--primary) / .04);
   border: 0;
-  border-left: 3px solid hsl(var(--primary));
   padding: 1rem;
 }
 .proposal-history { border-block: 1px solid hsl(var(--border)); }

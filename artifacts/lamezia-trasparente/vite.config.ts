@@ -12,6 +12,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import supplierSnapshot from "./src/data/generated/incarichimetroAwards.json";
 import canonicalSnapshot from "../../data/public/canonical/civic-snapshot.json";
 import { publicStudies, index as studyIndex } from "./src/lib/evidenceSource";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
@@ -318,7 +319,7 @@ function readContractIndex(contracts: ReturnType<typeof readStaticContractsDatas
   const snapshot = (name:string) => JSON.parse(readFileSync(path.join(repoRoot,"data/public/contracts",name,"latest.json"),"utf8"));
   const details = validateAnacBdncpSyncSnapshot(snapshot("anac-bdncp")).cigDetails;
   const observation = buildJourneys(contracts, snapshot("anac-awards"), snapshot("anac-execution"), details);
-  return buildContractIndex(contracts, observation, details);
+  return buildContractIndex(contracts, observation, details, supplierSnapshot.records);
 }
 
 function readStaticContractsDataset() {

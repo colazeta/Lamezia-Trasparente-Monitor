@@ -257,9 +257,8 @@
   margin: 10px 0;
 }
 .vr-side .vr-warn {
-  border-left: 3px solid var(--fall);
   color: var(--ink);
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   padding: 7px 9px;
   background: color-mix(in srgb, var(--fall) 6%, var(--sheet));
   font-size: 12px;

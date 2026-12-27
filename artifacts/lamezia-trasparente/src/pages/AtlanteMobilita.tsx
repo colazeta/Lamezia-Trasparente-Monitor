@@ -137,7 +137,7 @@ export function AtlanteMobilita() {
       <div className="bus-sheet">
         <header>
           <div>
-            <p>Lamezia Trasparente　 /　 Atlante della mobilità</p>
+            <p>a Lumera　 /　 Atlante della mobilità</p>
             <h1 id="bus-title">Lamezia in autobus</h1>
           </div>
           <div className="bus-brand">
@@ -489,9 +489,8 @@ export function AtlanteMobilita() {
         </div>
       </div>
       <p className="bus-source">
-        Schema indipendente dei collegamenti principali. Alcuni ritorni e
-        passaggi intermedi sono omessi. I nodi raggruppano nomi comuni e non
-        garantiscono coincidenze o la stessa palina.{" "}
+        Schema indipendente, con alcuni ritorni omessi. I nodi non garantiscono
+        coincidenze o la stessa palina.{" "}
         <a href={directory}>Orari e varianti festive · Lamezia Multiservizi</a>{" "}
         · 18 dicembre 2026
       </p>
@@ -504,8 +503,7 @@ export function AtlanteMobilita() {
               : "Percorsi per linea"}
         </h2>
         <p>
-          I numeri accanto alle fermate indicano le altre linee con lo stesso
-          nome di fermata. Seleziona un numero per aprire il percorso.
+          I numeri accanto alle fermate aprono le altre linee.
         </p>
         {ids.map((id) => (
           <details key={id + (line ?? "")} open={!!line}>

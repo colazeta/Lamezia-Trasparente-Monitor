@@ -217,11 +217,8 @@ export function ClimateTerritoryDatasetCard() {
         />
 
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          La fascia superiore mette in evidenza lo scarto dalla normale:
-          barre sopra lo zero indicano giornate piu calde, barre sotto lo zero
-          giornate piu fresche. La parte inferiore conserva il confronto tra
-          temperatura media su griglia, normale climatica e intervallo p10-p90
-          del periodo 1991–2020.
+          In alto lo scarto dalla normale, in basso la media con l’intervallo
+          p10–p90 del 1991–2020.
         </p>
 
         <PrecipitationSeries key={selectedYear} records={LAMEZIA_CLIMATE_DATA.daily} year={selectedYear} />

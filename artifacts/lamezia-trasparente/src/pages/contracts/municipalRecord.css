@@ -169,3 +169,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.contract-parties a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.contract-parties small {
+  display: block;
+  max-width: 34ch;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: hsl(var(--muted-foreground));
+}

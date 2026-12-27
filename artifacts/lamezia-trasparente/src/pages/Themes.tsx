@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { CivicDirectory } from "@/components/layout/CivicDirectory";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import {
   atlasUrl,
   civicKinds,
@@ -26,6 +27,7 @@ import {
   geoMode,
   identity,
   linkedRecords,
+  recordLinks,
   placeIdsForRecord,
   useCivicAtlas,
   type CivicIndex,
@@ -192,11 +194,13 @@ function Entry({
   row,
   change,
   focus,
+  connection,
 }: {
   index: CivicIndex;
   row: CivicRecord;
   change: Change;
   focus: boolean;
+  connection?: string;
 }) {
   const connected = linkedRecords(index.records, row.id).length - 1;
   return (
@@ -210,6 +214,7 @@ function Entry({
           )}
         </span>
         <span>{civicKinds[row.kind]}</span>
+        {connection && <strong>{connection}</strong>}
         <span className="ct-phase" data-phase={row.phase}>
           {civicPhases[row.phase]}
         </span>
@@ -398,6 +403,10 @@ function Explorer({
   const type = query.get("tipo") ?? "";
   const q = query.get("q") ?? "";
   const selected = index.records.find((r) => identity(r).includes(ref));
+  const links = useMemo(
+    () => (ref ? recordLinks(index.records, ref) : null),
+    [index.records, ref],
+  );
   const change: Change = (key, value) => {
     const params = new URLSearchParams(query);
     params.delete("pagina");
@@ -578,7 +587,9 @@ function Explorer({
               <X size={15} aria-label="Rimuovi periodo" />
             </button>
           )}
-          <Link href="/temi" state={{ ltAtlas: readJourney() }}>Azzera filtri</Link>
+          <Link href="/temi" state={{ ltAtlas: readJourney() }}>
+            Azzera filtri
+          </Link>
         </div>
       )}
       <div className="ct-summary">
@@ -624,8 +635,8 @@ function Explorer({
         ))}
       </div>
       <p className="ct-note">
-        Seleziona una fase per filtrare. Ogni riferimento conta una volta, anche
-        se cita più luoghi. La fase riguarda il singolo atto o lotto.
+        Ogni riferimento conta una volta. La fase riguarda il singolo atto o
+        lotto.
       </p>
       <div className="ct-overview">
         <Ranking
@@ -718,6 +729,10 @@ function Explorer({
         <a href={atlasUrl + "ld"} download>
           <Download size={15} aria-hidden /> Grafo JSON-LD
         </a>
+        <a href="/semantic/#relazioni">Esplora i collegamenti</a>
+        <a href={atlasUrl.replace(/\.json$/, ".relazioni.json")} download>
+          <Download size={15} aria-hidden /> Copertura dei collegamenti
+        </a>
       </details>
       <div id="riferimenti" tabIndex={-1} className="ct-head">
         <h2>{selectedGroup ? memoryGroups[selectedGroup] : "Riferimenti"}</h2>
@@ -755,6 +770,7 @@ function Explorer({
           row={r}
           change={change}
           focus={r === selected}
+          connection={links?.get(r)}
         />
       ))}
       {pages > 1 && (
@@ -826,7 +842,7 @@ function EditorialFallback() {
         </Link>
       </p>
       {isLoading ? (
-        <p role="status">Caricamento dei temi…</p>
+        <ListSkeleton label="Caricamento dei temi…" />
       ) : available && themes.length ? (
         <div
           data-tour="themes-list"
@@ -929,7 +945,7 @@ export function Themes() {
       ) : isError ? (
         <EditorialFallback />
       ) : (
-        <p role="status">Caricamento dei riferimenti…</p>
+        <ListSkeleton label="Caricamento dei riferimenti…" />
       )}
     </CivicDirectory>
   );

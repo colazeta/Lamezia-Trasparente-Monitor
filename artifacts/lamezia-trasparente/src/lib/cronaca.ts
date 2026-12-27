@@ -1,4 +1,6 @@
-import { localizza } from "./cronacaLuoghi";
+import generale from "@/data/cronacaCatalogoGenerale.json";
+import fatti from "@/data/cronacaAltriFatti.json";
+import { luoghi, localizza } from "./cronacaLuoghi";
 import { z } from "zod";
 import {
   LTCEDS_SCHEMA_VERSION,
@@ -6,14 +8,27 @@ import {
 } from "@workspace/publication-standardisation/ltceds";
 import catalogo from "@/data/cronacaCatalogo.json";
 import edizione from "@/data/cronaca.json";
+import elencoFasi from "@/data/cronacaFasi.json";
 
-export const voci = catalogo.voci;
+export const vociGenerali = generale.map(v => ({
+  ...v, famiglia: "Cronaca generale", iccs_orientativo: "",
+}));
+export const voci = [...catalogo.voci, ...vociGenerali];
 export const famiglie = [...new Set(voci.map((v) => v.famiglia))];
-const perCodice = new Map(voci.map((v) => [v.codice, v]));
+const perCodice = new Map(catalogo.voci.map((v) => [v.codice, v]));
+// What the press reported afterwards. Never a judgement on the people involved.
+export const fasi = elencoFasi;
+const perFase = new Map(fasi.map((f) => [f.id, f]));
 export const testate: Record<string, string> = {
   "www.ansa.it": "ANSA",
+  "www.catanzaroinforma.it": "CatanzaroInforma",
+  "www.calabrianews.it": "Calabria News",
+  "www.lameziainforma.it": "LameziaInforma",
+  "www.quotidianodelsud.it": "Il Quotidiano del Sud",
   "calabria7.news": "Calabria7",
   "www.lametino.it": "il Lametino",
+  "www.tenonline.tv": "TEN TV",
+  "www.videocalabria.it": "Video Calabria",
   "www.corrieredellacalabria.it": "Corriere della Calabria",
   "www.lameziaterme.it": "LameziaTerme.it",
   "cn24tv.it": "CN24TV",
@@ -63,6 +78,7 @@ const fonte = z
 const scheda = z
   .object({
     codici: z.array(z.string().refine((c) => perCodice.has(c))).min(1),
+    fase: z.string().refine((f) => perFase.has(f)).optional(),
     evento: z
       .object({
         event_id: z.string().uuid(),
@@ -109,10 +125,11 @@ const scheda = z
       .strict(),
   })
   .strict()
-  .refine(({ evento: e, codici }) => {
+  .refine(({ evento: e, codici, fase }) => {
     const { start, end, precision } = e.temporal;
     const updated = e.updated_at.slice(0, 10);
     return (
+      (!fase || !!e.procedural_summary) &&
       start >= "2025-01-01" &&
       (end ?? start) <= updated &&
       (precision === "exact_date" ? end === undefined : !!end && end > start) &&
@@ -156,8 +173,9 @@ export function leggiArchivio(input: unknown) {
     }
   }
   return result.data.schede
-    .map(({ evento, codici }) => ({
+    .map(({ evento, codici, fase }) => ({
       ...evento,
+      fase: fase ? perFase.get(fase) : undefined,
       luogo: localizza(evento.event_id),
       tipi: codici.map((key) => perCodice.get(key)!),
       sources: evento.sources
@@ -171,8 +189,58 @@ export function leggiArchivio(input: unknown) {
     );
 }
 
-export const archivio = leggiArchivio(edizione);
-export type Episodio = NonNullable<typeof archivio>[number];
+type Scheda = NonNullable<ReturnType<typeof leggiArchivio>>[number];
+// Modello di lettura comune. Nessuna proiezione LTCEDS per i fatti generali.
+export type Episodio = Pick<Scheda, "event_id" | "temporal" | "title" | "summary" |
+  "procedural_summary" | "fase" | "luogo" | "tipi" | "offences" | "updated_at"> & {
+  catalogo: "generale" | "criminologico";
+  sources: Omit<Scheda["sources"][number], "source_type">[];
+  quality: Pick<Scheda["quality"], "has_source_conflict" | "source_count">;
+};
+
+const generaleSchema = z.object({
+  id: z.string().uuid(), giorno: data, verifica: data,
+  codice: z.string().refine(c => vociGenerali.some(v => v.codice === c)),
+  titolo: z.string().trim().min(5).max(180), testo: z.string().trim().min(10).max(500),
+  luogo: z.string().refine(k => Object.hasOwn(luoghi, k)),
+  fonti: z.array(z.object({ id: z.string().uuid(), url: fonte.shape.url, pubblicata: data }).strict()).min(2),
+}).strict();
+
+export function registroUnico(input: unknown): Episodio[] | null {
+  const base = leggiArchivio(edizione);
+  const extra = z.array(generaleSchema).safeParse(input);
+  if (!base || !extra.success) return null;
+  const righe: Episodio[] = base.map(e => ({ ...e, catalogo: "criminologico" }));
+  const ids = new Set(base.map(e => e.event_id));
+  const fonti = new Set(base.flatMap(e => e.sources.flatMap(s => [s.url, s.source_id])));
+  const chiavi = new Set(base.map(e => e.temporal.start + normalizza(e.title)));
+  for (const r of extra.data) {
+    const key = r.giorno + normalizza(r.titolo);
+    if (ids.has(r.id) || chiavi.has(key) || r.giorno < "2025-01-01") return null;
+    ids.add(r.id);
+    chiavi.add(key);
+    const sources = r.fonti.map(s => ({
+      url: s.url, source_id: s.id, published_at: s.pubblicata, testata: testate[new URL(s.url).hostname],
+    })).sort((a, b) => a.published_at.localeCompare(b.published_at));
+    if (new Set(sources.map(s => s.testata)).size < 2) return null;
+    for (const s of sources) {
+      if (fonti.has(s.url) || fonti.has(s.source_id) ||
+          s.published_at < r.giorno || s.published_at > r.verifica) return null;
+      fonti.add(s.url);
+      fonti.add(s.source_id);
+    }
+    righe.push({
+      catalogo: "generale", event_id: r.id, title: r.titolo, summary: r.testo,
+      temporal: { start: r.giorno, precision: "exact_date" }, updated_at: r.verifica + "T00:00:00Z",
+      fase: undefined, luogo: luoghi[r.luogo], sources,
+      tipi: vociGenerali.filter(v => v.codice === r.codice), offences: [],
+      quality: { has_source_conflict: false, source_count: sources.length },
+    });
+  }
+  return righe.sort((a, b) => b.temporal.start.localeCompare(a.temporal.start) ||
+    a.title.localeCompare(b.title, "it"));
+}
+export const archivio = registroUnico(fatti);
 export const numeroArticoli = (items: Episodio[]) =>
   new Set(items.flatMap((e) => e.sources.map((s) => s.source_id))).size;
 
@@ -211,11 +279,20 @@ function normalizza(s: string) {
     .replace(/\p{M}/gu, "")
     .replace(/[’']/g, " ");
 }
-export const vuoti = { q: "", mese: "", famiglia: "", tipo: "", fonte: "", luogo: "" };
+export const vuoti = { catalogo: "", q: "", giorno: "", mese: "", famiglia: "", tipo: "", fonte: "", luogo: "", sviluppi: "" };
+// "noti" and "nessuno" sit beside the single phases in the same filter.
+function sviluppo(e: Episodio, scelta: string) {
+  if (scelta === "noti") return !!e.procedural_summary;
+  if (scelta === "nessuno") return !e.procedural_summary;
+  return e.fase?.id === scelta;
+}
 export function filtra(items: Episodio[], f: typeof vuoti) {
   const query = normalizza(f.q).trim().split(/\s+/);
   return items.filter((e) => {
+    if (f.catalogo && f.catalogo !== e.catalogo) return false;
+    if (f.giorno && (e.temporal.end || e.temporal.start !== f.giorno)) return false;
     if (f.luogo && f.luogo !== e.luogo.id) return false;
+    if (f.sviluppi && !sviluppo(e, f.sviluppi)) return false;
     if (f.mese && (f.mese.length === 4 ? annoDelFatto(e) : periodo(e)) !== f.mese)
       return false;
     if (f.fonte && !e.sources.some((s) => s.testata === f.fonte)) return false;
@@ -233,6 +310,7 @@ export function filtra(items: Episodio[], f: typeof vuoti) {
         e.luogo.nome,
         e.summary,
         e.procedural_summary,
+        e.fase?.nome,
         ...e.tipi.flatMap((v) => [v.codice, v.tipologia, v.famiglia]),
         ...e.sources.map((s) => s.testata),
       ].join(" "),

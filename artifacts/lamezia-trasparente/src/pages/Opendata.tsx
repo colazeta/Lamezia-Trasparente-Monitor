@@ -1,3 +1,4 @@
+
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -25,11 +26,13 @@ import {
 import {
   OpenDataCatalogOverview,
   OpenDataThemeLibrary,
+  ThemeFilters,
   OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
 import "./opendata.css";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -47,6 +50,7 @@ import {
   type OpenDataThemeDataset,
 } from "@/data/opendataThemeCategories";
 import { apiUrl } from "@/lib/apiBaseUrl";
+import { isCurrent } from "@/lib/scadenze";
 import { formatPublicTimeField } from "@/lib/time";
 
 const PORTAL_URL = "https://opendata.comune.lamezia-terme.cz.it";
@@ -56,8 +60,14 @@ const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const DATASET_LIST_HEADING_ID = "opendata-datasets-title";
 const WASTE_CALENDARS_ID = "opendata-waste-calendars";
 const MAGGIORE_PERRI_ID = "opendata-maggiore-perri";
+// Pubblicazione all’Albo delle determine 2032 e 2033: poi non sono più leggibili.
+const MAGGIORE_PERRI_VALIDITY = { from: "2026-12-12", until: "2026-12-27" };
 const THEME_LIBRARY_HEADING_ID = "opendata-theme-library-title";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
+
+const research = () => import("@/components/opendata/ResearchDownloads");
+const ResearchDownloads = lazy(async () => ({ default: (await research()).ResearchDownloads }));
+const ResearchPreview = lazy(async () => ({ default: (await research()).ResearchPreview }));
 
 const GenericDatasetDetail = lazy(async () => ({
   default: (await import("@/components/opendata/GenericDatasetDetail")).GenericDatasetDetail,
@@ -94,6 +104,9 @@ const NurserySourceReferences = lazy(async () => ({
 const AirTrafficDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/AirTrafficDatasetCard"))
     .AirTrafficDatasetCard,
+}));
+const BoneMarrowDonationDatasetCard = lazy(async () => ({
+  default: (await import("@/components/opendata/BoneMarrowDonationDatasetCard")).BoneMarrowDonationDatasetCard,
 }));
 const ClimateTerritoryDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/ClimateTerritoryDatasetCard"))
@@ -143,6 +156,8 @@ function getArchiveItems(): OpenDataArchiveItem[] {
 }
 
 const archiveItems = getArchiveItems();
+const StatisticalAtlas = lazy(() => import("@/components/opendata/StatisticalAtlas"));
+const atlasCatalog = archiveItems.map(({dataset}) => ({id: dataset.id, label: dataset.label.replace(/ [·-] Lamezia Terme$/, "")}));
 const downloadFormats = [...new Set(
   archiveItems.flatMap(({ files }) => files.map((file) => file.format)),
 )].sort();
@@ -165,6 +180,7 @@ function searchArchive(items: OpenDataArchiveItem[], query: string) {
       dataset.temporalCoverage?.label,
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id)?.latest_observation_label,
       ...files.map((file) => file.scope),
+      files.some((file) => file.format === "ZIP") ? "ricerca pacchetto excel" : "",
     ].join(" "));
     return terms.every((term) =>
       downloadFormats.some((format) => format.toLowerCase() === term) || term === "api"
@@ -236,7 +252,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
+  if (["#ricerca", LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -305,10 +321,12 @@ export function Opendata() {
   const { themeId: selectedThemeId, datasetId: selectedDatasetId } =
     useMemo(() => readOpenDataArchiveSelection(search), [search]);
   const [statusOpen, setStatusOpen] = useState(false);
+  const [keepAtlas, setKeepAtlas] = useState(false);
   const datasetOrigin = useRef<{
     themeId: string | null;
     datasetId: string;
     fromStatus: boolean;
+    fromAtlas: boolean;
   } | null>(null);
   const [query, setQuery] = useState("");
   const [fileFormat, setFileFormat] = useState("");
@@ -366,13 +384,14 @@ export function Opendata() {
     writeOpenDataArchiveSelection(themeId, null);
   };
 
-  const selectDataset = (datasetId: string, fromStatus = false) => {
+  const selectDataset = (datasetId: string, fromStatus = false, fromAtlas = false) => {
+    setKeepAtlas(fromAtlas);
     const item = archiveItems.find((entry) => entry.dataset.id === datasetId);
     if (!item) return;
     // Returning after a filtered lookup must restore its original scope,
     // including the cross-theme list. Shared links remain canonical.
-    datasetOrigin.current = fromStatus || searching
-      ? { themeId: selectedThemeId, datasetId, fromStatus }
+    datasetOrigin.current = fromStatus || searching || fromAtlas
+      ? { themeId: selectedThemeId, datasetId, fromStatus, fromAtlas }
       : null;
     if (fromStatus) setStatusOpen(true);
     nextFocus.current = DATASET_DETAIL_FOCUS_ID;
@@ -389,7 +408,7 @@ export function Opendata() {
       setFileFormat("");
     }
     if (selectedDatasetId) {
-      nextFocus.current = origin?.fromStatus
+      nextFocus.current = origin?.fromAtlas ? "atlas-more" : origin?.fromStatus
         ? statusDatasetButtonId(selectedDatasetId)
         : datasetButtonId(selectedDatasetId);
     }
@@ -398,6 +417,12 @@ export function Opendata() {
 
   const isMobilityTheme = selectedTheme?.id === "mobility-connections";
   const isClimateTheme = selectedTheme?.id === "climate-territory";
+  const showFuel = (!selectedTheme || isMobilityTheme) &&
+    ["", "csv", "geojson"].includes(fileFormat.toLowerCase()) &&
+    normaliseSearch(query).split(" ").every(word =>
+      word !== "json" && "prezzi carburanti benzina gasolio diesel gpl distributori impianti lamezia terme mimit mobilita serie storiche csv geojson".includes(word)
+    );
+
   const datasetList = (
     <CuratedDatasetList
       items={visibleArchiveItems}
@@ -409,15 +434,18 @@ export function Opendata() {
       }}
       fileFormat={fileFormat}
       searching={searching}
-      total={themeItems.length}
+      showFuel={showFuel}
+      total={themeItems.length + Number(!selectedTheme || isMobilityTheme)}
       selectedTheme={selectedTheme}
     />
   );
 
   return (
     <div className="civic-wrap od-page">
-      <header className={selectedArchiveItem ? "sr-only" : "od-head"}>
-        <h1 className="civic-title">Open Data</h1>
+
+      {selectedArchiveItem ? <h1 className="sr-only">Open Data</h1> : (
+      <>
+        {selectedTheme && <h1>Open Data</h1>}
         {selectedTheme && !selectedArchiveItem && (
           <div className="od-links">
             <button
@@ -449,6 +477,7 @@ export function Opendata() {
               <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
               Vai ai dataset<span className="sr-only"> raccolti qui</span>
             </a>
+            {!searching && <a href="#ricerca"><Download size={16} aria-hidden="true" />Pacchetti di ricerca</a>}
             <a
               id="opendata-official-catalog"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -461,8 +490,19 @@ export function Opendata() {
             </a>
           </nav>
         )}
-      </header>
+      </>
+      )}
 
+      {!selectedArchiveItem && !selectedTheme && (
+        <ThemeFilters selectedThemeId={selectedThemeId} onSelectTheme={selectTheme} />
+      )}
+      {(!selectedArchiveItem && !selectedTheme || keepAtlas) && (
+        <div hidden={!!selectedArchiveItem || !!selectedTheme}>
+          <Suspense fallback={<h1>Open Data</h1>}>
+            <StatisticalAtlas catalog={atlasCatalog} open={(id) => selectDataset(id, false, true)} />
+          </Suspense>
+        </div>
+      )}
       {selectedArchiveItem ? (
         <DatasetDetailView
           item={selectedArchiveItem}
@@ -514,6 +554,7 @@ export function Opendata() {
             </div>
           </div>
 
+
           <div className="od-browser">
             {resultsFirst && (
               <div className="od-list">
@@ -535,6 +576,7 @@ export function Opendata() {
             )}
 
             <OpenDataThemeLibrary
+              filtersAbove={!selectedTheme}
               onOpenStatusDataset={(datasetId) => selectDataset(datasetId, true)}
               onSelectTheme={selectTheme}
               onStatusToggle={setStatusOpen}
@@ -544,6 +586,12 @@ export function Opendata() {
 
             {!resultsFirst && <div className="od-list">{datasetList}</div>}
           </div>
+
+          {!resultsFirst && (
+            <Suspense fallback={<ListSkeleton label="Caricamento dei pacchetti di ricerca…" />}>
+              <ResearchDownloads />
+            </Suspense>
+          )}
 
           {isMobilityTheme && (
             <Suspense fallback={null}>
@@ -565,10 +613,10 @@ export function Opendata() {
                 Punto informazioni turistiche negli arrivi
               </h2>
               <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-                Il <time dateTime={airportTourismDesk.decreeDate}>4 dicembre 2026</time> la Regione Calabria
-                ha approvato un nuovo schema con SACAL: prevede l’uso gratuito di un locale
-                negli arrivi per un punto turistico gestito dalla Regione. Il decreto non
-                conferma l’apertura o gli orari. Non è l’ufficio informazioni passeggeri di SACAL.
+                Schema approvato dalla Regione Calabria con SACAL il{" "}
+                <time dateTime={airportTourismDesk.decreeDate}>4 dicembre 2026</time>. Il
+                decreto non conferma l’apertura o gli orari. Non è l’ufficio informazioni
+                passeggeri di SACAL.
               </p>
               <a
                 className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -595,10 +643,8 @@ export function Opendata() {
                 Frequentazione delle stazioni ferroviarie
               </h2>
               <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-                La mappa RFI permette di consultare le fasce di frequentazione
-                del 2025 per Lamezia Terme Centrale, Nicastro e Sambiase.
-                Sono stime dei viaggiatori medi al giorno, non conteggi puntuali.
-                I dati sono consultabili alla fonte e non sono ripubblicati qui.
+                Viaggiatori medi al giorno nel 2025 a Lamezia Terme Centrale, Nicastro e
+                Sambiase. Stime per fasce, non conteggi puntuali.
               </p>
               <a
                 className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -627,7 +673,7 @@ export function Opendata() {
 
           {selectedTheme?.id === "population-society" && (
             <>
-              <MaggiorePerriEvidenceNotice />
+              {isCurrent(MAGGIORE_PERRI_VALIDITY) && <MaggiorePerriEvidenceNotice />}
               <Suspense fallback={null}><NurserySourceReferences /></Suspense>
             </>
           )}
@@ -656,6 +702,7 @@ export function Opendata() {
 }
 
 function CuratedDatasetList({
+  showFuel,
   items,
   onOpenDataset,
   onResetTheme,
@@ -673,6 +720,7 @@ function CuratedDatasetList({
   fileFormat: string;
   onClear: () => void;
   total: number;
+  showFuel: boolean;
 }) {
   const families = groupArchiveItemsByFamily(items);
   return (
@@ -686,10 +734,19 @@ function CuratedDatasetList({
           {selectedTheme && selectedTheme.id !== "mobility-connections"
             ? `${selectedTheme.shortLabel} · `
             : ""}
-          {searching ? `${items.length} su ${total}` : `${total} dataset`}
+          {searching ? `${items.length + Number(showFuel)} su ${total}` : `${total} dataset`}
         </span>
       </div>
-      {items.length === 0 && (
+          {showFuel && (
+            <Link href="/opendata/carburanti" className="my-4 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-foreground hover:border-primary">
+              <span>
+                <strong className="block font-display text-xl">Carburanti</strong>
+                <span className="text-sm text-muted-foreground">Prezzi per distributore · Serie storiche e mappa</span>
+              </span>
+              <span aria-hidden="true" className="text-xl text-primary">→</span>
+            </Link>
+          )}
+      {items.length === 0 && !showFuel && (
         <div className="od-empty">
           <p>
             {searching
@@ -810,7 +867,7 @@ function DatasetDetailView({
   const ownDownload =
     isAirport ||
     item.dataset.detailKind === "families-children" ||
-    item.dataset.detailKind === "household-composition-2023" ||
+    (item.dataset.detailKind === "household-composition-2023" && (!fileFormat || fileFormat === "JSON")) ||
     item.dataset.detailKind === "foreign-residents-age-sex";
   const primaryDownload = ownDownload
     ? null
@@ -829,6 +886,12 @@ function DatasetDetailView({
           <ArrowLeft className="h-4 w-4" />
           Torna ai dataset
         </Button>
+        {item.files.filter((file) => file !== primaryDownload && file.url !== primaryDownload?.url
+          && ["XLSX", "ZIP"].includes(file.format)).map((file) => (
+          <a key={file.format} className="od-inline-link" href={file.url} download={file.downloadName}>
+            <Download size={16} aria-hidden="true" />{file.format === "ZIP" ? "ZIP ricerca" : "Excel"}
+          </a>
+        ))}
         <DatasetShareLink item={item} key={item.dataset.id} />
       </div>
 
@@ -871,14 +934,14 @@ function DatasetDetailView({
         </header>
       ) : null}
 
+      {item.files.some(({ format }) => format === "ZIP") && (
+        <Suspense fallback={null}>
+          <ResearchPreview key={item.dataset.id} id={item.dataset.id} />
+        </Suspense>
+      )}
       <Suspense
         fallback={
-          <div
-            className="flex min-h-64 items-center justify-center rounded-xl border border-border bg-card p-6 text-sm font-semibold text-muted-foreground"
-            role="status"
-          >
-            Caricamento dataset…
-          </div>
+          <ListSkeleton label="Caricamento dataset…" />
         }
       >
         {item.dataset.detailKind === "climate-daily" ? (
@@ -893,6 +956,8 @@ function DatasetDetailView({
           <ForeignResidentsDatasetCard />
         ) : item.dataset.detailKind === "families-children" ? (
           <FamiliesChildrenDatasetCard />
+        ) : item.dataset.detailKind === "bone-marrow-donation" ? (
+          <BoneMarrowDonationDatasetCard />
         ) : item.dataset.detailKind === "household-composition-2023" ? (
           <HouseholdCompositionDatasetCard title={item.dataset.label} />
         ) : (

@@ -767,7 +767,7 @@ export const PUBLIC_PROPOSALS = [
     summary:
       "Proposta progettuale interna per rendere più accessibili online convocazioni, ordini del giorno e aggiornamenti delle sedute pubbliche del Consiglio comunale.",
     promoterId: "lamezia-trasparente",
-    promoter: "Lamezia Trasparente",
+    promoter: "a Lumera",
     promoterType: "cittadino_comitato",
     periodLabel: "Seed progettuale — data di presentazione pubblica non censita",
     year: "non determinato",
@@ -802,7 +802,7 @@ export const PUBLIC_PROPOSALS = [
     summary:
       "Proposta progettuale interna per consentire la fruizione a distanza delle sedute pubbliche e conservare un archivio digitale consultabile dai cittadini.",
     promoterId: "lamezia-trasparente",
-    promoter: "Lamezia Trasparente",
+    promoter: "a Lumera",
     promoterType: "cittadino_comitato",
     periodLabel: "Seed progettuale — data di presentazione pubblica non censita",
     year: "non determinato",
@@ -837,7 +837,7 @@ export const PUBLIC_PROPOSALS = [
     summary:
       "Proposta progettuale interna per pubblicare resoconti stenografici o integrali delle sedute, facilitando controllo civico, memoria documentale e accessibilità.",
     promoterId: "lamezia-trasparente",
-    promoter: "Lamezia Trasparente",
+    promoter: "a Lumera",
     promoterType: "cittadino_comitato",
     periodLabel: "Seed progettuale — data di presentazione pubblica non censita",
     year: "non determinato",
@@ -872,7 +872,7 @@ export const PUBLIC_PROPOSALS = [
     summary:
       "Proposta progettuale interna per valutare strumenti digitali che rendano più accessibile la sottoscrizione di iniziative popolari, istanze e petizioni rivolte all'ente.",
     promoterId: "lamezia-trasparente",
-    promoter: "Lamezia Trasparente",
+    promoter: "a Lumera",
     promoterType: "cittadino_comitato",
     periodLabel: "Seed progettuale — data di presentazione pubblica non censita",
     year: "non determinato",

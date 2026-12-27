@@ -44,7 +44,7 @@ const SOURCE_HEALTH_FORBIDDEN_TEXT = [
   '"tMean"',
 ];
 const REQUIRED_PUBLIC_TEXT = [
-  "rendiamoLameziaTrasparente",
+  "a Lumera",
   "Osservatorio Civico Indipendente",
 ];
 const REQUIRED_CONTRACT_BUNDLE_TEXT = [

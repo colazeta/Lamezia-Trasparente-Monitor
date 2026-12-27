@@ -319,7 +319,7 @@ export function IncarichiFornitori({
           nello stesso aggiornamento ANAC. Includiamo mandataria e mandanti dei
           raggruppamenti. Una gara può quindi comparire per più operatori. Il
           totale delle gare conta gli identificativi distinti. I numeri di
-          record partono da 1 dopo l’intestazione del CSV.
+          riga partono da 1 dopo l’intestazione del CSV.
         </p>
         <div className="work-links">
           {["Aggiudicatari", "Aggiudicazioni", "CIG"].map((name) => (
@@ -369,9 +369,8 @@ export function Consulenze() {
       <p className="inc-note">
         {incarichiConsulenze.length} incarichi del Comune nel registro PerlaPA.{" "}
         {Array.from(names.values()).filter((n) => n > 1).length} nominativi
-        compaiono più volte negli anni consultati. L’assenza di un
-        identificativo impedisce di escludere omonimie. I compensi dichiarati
-        possono usare unità diverse e non documentano i pagamenti.
+        compaiono più volte: non si possono escludere omonimie. I compensi
+        dichiarati non documentano i pagamenti e possono usare unità diverse.
         {noRecords.length > 0 &&
           " La consultazione non ha restituito schede per " +
             noRecords.join(", ") +

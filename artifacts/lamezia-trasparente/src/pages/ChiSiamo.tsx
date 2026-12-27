@@ -43,12 +43,12 @@ export function ChiSiamo() {
     <>
       <PageMeta
         title="Chi siamo"
-        description="Informazioni sulla natura civica e indipendente di rendiamoLameziaTrasparente, su cosa il portale fa e non fa e sui rimandi metodologici."
+        description="’a Lumera, atlante vivo di Lamezia Terme. Ricerca indipendente, memoria della città e monitoraggio civico."
         path="/chi-siamo"
       />
       <CivicReader
         title="Chi siamo"
-        intro="rendiamoLameziaTrasparente è un progetto civico indipendente che aggrega e spiega informazioni amministrative di interesse pubblico per facilitarne la consultazione. Non è un sito istituzionale e non rappresenta il Comune di Lamezia Terme."
+        intro="’a Lumera è un atlante vivo di Lamezia Terme, un progetto indipendente di ricerca e monitoraggio civico."
       >
         <Chapter
           id="natura-indipendente"
@@ -56,10 +56,14 @@ export function ChiSiamo() {
           label="Il progetto"
         >
           <p>
-            Il portale nasce come iniziativa civica di monitoraggio e
-            orientamento alla trasparenza. Le informazioni sono presentate con
-            linguaggio prudente, rimandi alle fonti e indicazioni sui limiti del
-            metodo per evitare interpretazioni improprie o accusatorie.
+            Colleghiamo la memoria della città ai luoghi, ai dati e alle decisioni pubbliche.
+          </p>
+          <p>
+            Nell’<Link href="/esplora/osservatorio">Osservatorio</Link> puoi verificare le analisi e
+            <Link href="/opendata#ricerca"> scaricare i dati</Link> per le tue ricerche.
+          </p>
+          <p>
+            Indichiamo fonti e limiti delle verifiche. Il progetto non rappresenta il Comune di Lamezia Terme.
           </p>
           <p>
             Non sono ancora disponibili informazioni verificate sulla
@@ -67,6 +71,14 @@ export function ChiSiamo() {
             Pubblicheremo nomi e recapiti dei referenti solo dopo le necessarie
             verifiche e autorizzazioni.
           </p>
+        </Chapter>
+        <Chapter id="nome" title="Il nome">
+          <p>
+            In lametino la <Link href="/vocabolario?voce=lumera">lumera</Link> è
+            la lucerna a olio, quella che si reggeva in mano. Nel segno ha la
+            forma del Bastione di Malta.
+          </p>
+          <p>Fino a dicembre 2026 il sito si chiamava Lamezia Trasparente.</p>
         </Chapter>
         <Chapter id="cosa-fa" title="Cosa fa il portale">
           <ul>

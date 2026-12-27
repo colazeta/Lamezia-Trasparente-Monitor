@@ -189,8 +189,7 @@ export function PopulationStructurePanel() {
         <CardHeader>
           <CardTitle>Residenti per età e sesso al 1° gennaio {year}</CardTitle>
           <CardDescription>
-            Estratto ISTAT per Lamezia Terme. La fonte non indica lo stato del dato.
-            L’archivio delle revisioni non fornisce questa serie; l’estratto non include altri anni.
+            Estratto ISTAT per Lamezia Terme. Un solo anno; la fonte non indica se il dato è definitivo.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -253,10 +252,8 @@ export function PopulationStructurePanel() {
             Chi vive a Lamezia
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">
-            La popolazione residente viene letta per singola età e sesso. Le
-            classi sintetiche e gli indici sono calcolati direttamente sulle
-            osservazioni ISTAT, senza stimare età mancanti o trasformare la
-            classe aperta 100+ in un'età convenzionale.
+            Residenti per età e sesso, dai dati ISTAT. Nessuna età è stimata;
+            100+ resta una classe aperta.
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">

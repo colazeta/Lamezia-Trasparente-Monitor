@@ -46,16 +46,13 @@ export class PublicErrorBoundary extends Component<
       return (
         <main className="container mx-auto flex min-h-[60vh] items-center justify-center px-4 py-12">
           <section className="max-w-xl rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm">
-            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Anteprima pubblica
-            </p>
-            <h1 className="mt-3 text-2xl font-bold">
+            <h1 className="text-2xl font-bold">
               Questa sezione non è disponibile al momento
             </h1>
             <p className="mt-4 text-muted-foreground">
               {canReloadPage
                 ? "Non è stato possibile caricare la pagina. Ricaricala per riprovare senza perdere l’indirizzo o i filtri salvati nel link."
-                : "Un errore di visualizzazione ha interessato questa pagina. Il resto del sito resta consultabile e i dati vanno comunque verificati sulle fonti pubbliche indicate."}
+                : "Questa pagina ha un errore. Il resto del sito resta consultabile."}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {canReloadPage && (

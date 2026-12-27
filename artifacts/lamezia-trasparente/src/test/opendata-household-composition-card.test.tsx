@@ -55,9 +55,9 @@ describe("HouseholdCompositionDatasetCard", () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/PF3 \+ PF4 \+ PF5 \+ PF6 \+ PF7 \+ PF8 = PF1/i),
+      screen.getByText(/I conteggi interi tornano/i),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Uso come benchmark/i)).toBeInTheDocument();
+    expect(screen.getByText(/Dato di riferimento/i)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Apri la fonte comunale/i }),
     ).toHaveAttribute(

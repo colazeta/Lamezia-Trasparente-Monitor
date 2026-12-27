@@ -216,6 +216,9 @@
   gap: 20px;
   flex-wrap: wrap;
 }
+.lt-foot .lt-atlas {
+  min-height: 44px;
+}
 .lt-foot summary {
   cursor: pointer;
 }
@@ -304,6 +307,12 @@
 .lt-back {
   font-size: 14px;
   min-height: 44px;
+}
+.lt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 @media (max-width: 1000px) {
   .lt-shelf {

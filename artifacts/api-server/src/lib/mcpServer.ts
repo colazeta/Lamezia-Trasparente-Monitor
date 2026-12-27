@@ -19,7 +19,7 @@ import {
 const PUBLIC_SITE_URL = "https://lamezia-trasparente.pages.dev";
 
 const SERVER_INSTRUCTIONS =
-  "LameziaTrasparente exposes read-only civic transparency data for Lamezia Terme. " +
+  "Lumera (formerly Lamezia Trasparente) exposes read-only civic transparency data for Lamezia Terme. " +
   "Use search/list tools before detail tools when the exact identifier is unknown. " +
   "Treat missing, partial or stale data as a documentation limitation, never as evidence that an event, contract or irregularity does not exist. " +
   "For search_documents and search_contracts, read coverage.state and coverage.scope before interpreting pagination.total. The reference links to a separate collection. " +
@@ -117,7 +117,7 @@ export function createMcpServer(): McpServer {
   const server = new McpServer(
     {
       name: "lamezia-trasparente-public",
-      title: "LameziaTrasparente Public MCP",
+      title: "a Lumera Public MCP",
       version: "1.2.0",
       description:
         "Read-only, source-verifiable and ontology-aligned civic transparency data for Lamezia Terme.",

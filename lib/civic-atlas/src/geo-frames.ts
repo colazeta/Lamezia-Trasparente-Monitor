@@ -9,6 +9,7 @@ import {
   supplementaryFrames,
   nightSegments,
 } from "./geo-frames.generated";
+import { censusSites } from "./geo-census";
 import { civilProtectionPlan } from "./geo-landmarks";
 import type { GeoMatch } from "./geography";
 
@@ -23,9 +24,15 @@ const documentation =
 
 // Only named public amenities. © OpenStreetMap contributors, ODbL 1.0
 // https://www.openstreetmap.org/copyright. Object IDs and representative
-// positions checked via Mapcarta on 2026-12-13. Stored in millidegrees.
+// positions checked via Mapcarta on 2026-12-13, or read from OpenStreetMap
+// on the date given with the site. Stored in millidegrees.
 // This is an indicative map window, never a footprint or intervention point.
-type PublicSite = [osm: string, latitude: number, longitude: number];
+type PublicSite = [
+  osm: string,
+  latitude: number,
+  longitude: number,
+  read?: string,
+];
 const sites: Record<string, PublicSite> = {
   "edificio:stadio-renda": ["way/342312780", 38952, 16288],
   "edificio:stadio-riga": ["way/597158051", 38918, 16251],
@@ -39,6 +46,16 @@ const sites: Record<string, PublicSite> = {
   "edificio:teatro-umberto": ["way/263859775", 38975, 16319],
   "edificio:teatro-grandinetti": ["node/3774855966", 38973, 16318],
   "edificio:ex-cinema-grandinetti": ["way/596701561", 38966, 16279],
+  "edificio:abbazia-santa-maria": ["way/355283848", 38934, 16234, "2026-12-22"],
+  "edificio:san-domenico": ["way/263859773", 38975, 16319, "2026-12-22"],
+  "edificio:museo-archeologico": [
+    "node/2695349417",
+    38975,
+    16319,
+    "2026-12-22",
+  ],
+  "edificio:palazzo-nicotera": ["way/263849483", 38974, 16320, "2026-12-22"],
+  "edificio:ex-zuccherificio": ["way/310661546", 38918, 16259, "2026-12-22"],
   "area:parco-gancia": ["way/916182483", 38971, 16280],
   "area:parco-impastato": ["way/303144750", 38954, 16326],
   "area:parco-xxv-aprile": ["way/372991562", 38957, 16319],
@@ -48,11 +65,22 @@ const sites: Record<string, PublicSite> = {
   "area:cimitero-nicastro": ["way/259559431", 38968, 16332],
   "area:cimitero-sambiase": ["way/201248426", 38960, 16262],
   "area:cimitero-sant-eufemia": ["way/151109836", 38924, 16245],
+  ...censusSites,
 };
 
 // Each reference has an explicit source for the link to the public site.
 // No automatic reverse lookup from buildings to roads or nearby areas.
 const siteReferences: Record<string, [id: string, reference: string]> = {
+  // Comune, https://www.comune.lamezia-terme.cz.it/it/vivere/chiostro-ex-convento-san-domenico
+  "edificio:chiostro-san-domenico": [
+    "edificio:san-domenico",
+    "Chiostro nel complesso di San Domenico",
+  ],
+  // Comune, https://comune.lamezia-terme.cz.it/it/vivere/702719
+  "edificio:casa-libro-antico": [
+    "edificio:palazzo-nicotera",
+    "Casa del Libro Antico in Palazzo Nicotera",
+  ],
   // Comune, https://www.comune.lamezia-terme.cz.it/it/vivere/teatro-grandinettit
   "anncsu:1245169": [
     "edificio:teatro-grandinetti",
@@ -104,7 +132,7 @@ function publicSiteFrame(id: string): Frame | undefined {
   ];
   const site = sites[siteId];
   if (!site) return;
-  const [osm, lat, lon] = site;
+  const [osm, lat, lon, read] = site;
   const pad = siteId === id ? 2 : 4;
   return {
     bounds: [
@@ -113,7 +141,8 @@ function publicSiteFrame(id: string): Frame | undefined {
     ],
     frameSource:
       reference +
-      " · © OpenStreetMap contributors, ODbL 1.0 · Mapcarta, verifica 2026-12-13",
+      " · © OpenStreetMap contributors, ODbL 1.0 · " +
+      (read ? "lettura " + read : "Mapcarta, verifica 2026-12-13"),
     frameSourceUrl: "https://www.openstreetmap.org/" + osm,
   };
 }

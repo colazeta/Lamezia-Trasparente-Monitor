@@ -24,6 +24,8 @@ function buildPreviews(): Record<string, DatasetPreview> {
     climate.daily.slice(-30);
   const anomaly = days.at(-1)?.anomalyTMean;
   const traffic = LAMEZIA_AIR_TRAFFIC_DATA.monthly.slice(-12);
+  const donor = read("src/data/donazioneMidollo2025.json");
+  const calabria = donor.regions.find((row: { name: string }) => row.name === "Calabria");
   const tourism = read("src/data/lameziaTouristStays2025.json");
   const residents: {
     year: number;
@@ -63,6 +65,12 @@ function buildPreviews(): Record<string, DatasetPreview> {
   ).records;
   const reused = assets.filter((row) => row.status === "riutilizzato").length;
   return {
+    "ibmdr-donazione-midollo-2025": {
+      value: count(calabria.recruitment_index),
+      unit: "nuovi iscritti per 10.000 giovani · Calabria",
+      axis: "Calabria / Italia (2025)",
+      points: [["Calabria", calabria.recruitment_index], ["Italia", donor.national.recruitment_index]],
+    },
     "lamezia-climate-daily": {
       value:
         anomaly == null

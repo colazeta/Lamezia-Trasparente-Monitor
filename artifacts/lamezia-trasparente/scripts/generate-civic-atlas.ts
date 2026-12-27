@@ -1,3 +1,8 @@
+import { projectHistory } from "../../../lib/civic-atlas/src/historical";
+import { periods } from "../src/data/tracce";
+import { places } from "../src/data/tracceLuoghi";
+import { bodyReviews } from "./civic-body-reviews";
+import { events } from "../src/lib/vivere";
 import { civicArchives } from "./civic-archives";
 import { articlePlaces } from "../../../lib/civic-atlas/src/article-places";
 import { buildPlaceGraph } from "../../../lib/civic-atlas/src/place-graph";
@@ -19,9 +24,26 @@ import { populationContext } from "./civic-population";
 import { registeredPlaces } from "../../../lib/civic-atlas/src/geography";
 import { withGeoFrame } from "../../../lib/civic-atlas/src/geo-frames";
 import { civicGraph } from "../../../lib/civic-atlas/src/jsonld";
+import {
+  federateKnowledge,
+  publicRoutePatterns,
+} from "../../../lib/civic-atlas/src/universal.mjs";
+import calendar from "../src/data/calendario.json";
+import controls from "../src/lib/presidi/repertorio.json";
+import registry from "../../../architecture/data-domain-registry.v1.json";
 import { civicOtherActs, sectionOfPoint, sheetOfPoint } from "./civic-acts";
 import { civicPublications } from "./civic-publications";
-import { civicSessions, linkSessionDecisions } from "./civic-sessions";
+import {
+  registerEdition,
+  writeRegister,
+} from "../../../scripts/albo-registro-grafo.mjs";
+import { modelCoverage } from "../../../lib/civic-atlas/src/model-coverage";
+import { connectAtlas } from "../../../lib/civic-atlas/src/connections";
+import {
+  civicSessions,
+  linkSessionDecisions,
+  institutionalSources,
+} from "./civic-sessions";
 
 const edition: unknown = snapshot;
 assertCivicPublicSnapshot(edition);
@@ -143,12 +165,19 @@ const emit = (ext: string, value: unknown) =>
     new URL("../public/data/atlante-civico." + ext, import.meta.url),
     JSON.stringify(value) + "\n",
   );
-Object.assign(index, buildPlaceGraph(index.places));
+Object.assign(
+  index,
+  buildPlaceGraph(
+    index.places,
+    new Set(index.streetAreas.associations.map((a) => a.odonymId)),
+  ),
+);
 index.articleIndex = articlePlaces(
   councilSessionV0ReviewedRecords,
   index.places,
+  bodyReviews,
 );
-console.log("Menzioni nei titoli", index.articleIndex.coverage);
+console.log("Menzioni nella rassegna", index.articleIndex.coverage);
 // Session pages only need the handful of matching URLs, not the full atlas.
 emit(
   "articoli.json",
@@ -157,7 +186,9 @@ emit(
       a.url,
       {
         title: a.title,
-        places: a.mentions.map(({ id }) => ({
+        places: a.mentions.map(({ id, headline, bodyReviewedAt }) => ({
+          headline,
+          bodyReviewedAt,
           id,
           label: index.places[id].label,
         })),
@@ -195,7 +226,65 @@ emit(
   ),
 );
 emit("json", index);
-emit("jsonld", civicGraph(index));
+// Reuse only already-public navigation frames. Never infer the project footprint.
+emit("plastico.json", index.records.flatMap((record) => {
+  if (!record.funding || record.href !== "/pnrr/" + record.funding.cup) return [];
+  return record.placeIds.flatMap((id) => {
+    const place = index.places[id];
+    if (!place?.bounds || place.confidence !== "alta" ||
+        !["quartiere", "edificio", "frazione"].includes(place.kind)) return [];
+    return [{ title: record.title, cup: record.funding!.cup, placeId: id,
+      label: place.label, bounds: place.bounds }];
+  });
+}));
+const knowledge = federateKnowledge(
+  civicGraph(index),
+  index,
+  calendar,
+  controls,
+  registry.conceptualCatalog,
+  publicRoutePatterns(
+    readFileSync(new URL("../src/Router.tsx", import.meta.url), "utf8"),
+  ),
+);
+const { unlocated, ...historical } = projectHistory(
+  knowledge.graph,
+  periods,
+  places,
+);
+const traces = knowledge.coverage.sections.find(
+  (section: { section: string }) => section.section === "/tracce",
+);
+assert(traces, "Tracce missing from the conceptual catalogue");
+traces.projection = "partial_graph";
+traces.projectedKinds = Object.entries(historical).map(([kind, nodes]) => ({
+  kind,
+  nodes,
+}));
+console.log("Tracce del Lametino", historical, { unlocated });
+const register = registerEdition(true);
+const { graph, audit } = connectAtlas(knowledge.graph, index, {
+  register: register.graph,
+  awards: register.awards,
+  events,
+  cards: register.cards,
+  ...institutionalSources(index.records),
+});
+const model = modelCoverage(graph, registry.conceptualCatalog);
+writeRegister(register);
+emit("jsonld", graph);
+emit("relazioni.json", { ...audit, model });
+console.log("Relazioni dell’Atlante", audit.references);
+knowledge.coverage.counts.totalTopLevelNodes = audit.nodes;
+writeFileSync(
+  new URL("../public/data/knowledge-coverage.json", import.meta.url),
+  JSON.stringify(knowledge.coverage, null, 2) + "\n",
+);
+console.log(
+  "Copertura semantica",
+  knowledge.coverage.counts,
+  knowledge.coverage.routeAudit,
+);
 console.log("Atlante civico", {
   inputs: rows.length,
   references: index.records.length,

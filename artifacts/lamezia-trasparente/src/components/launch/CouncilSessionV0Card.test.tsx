@@ -36,13 +36,13 @@ describe("CouncilSessionV0Card", () => {
     const editorial = { ...source, provenance: undefined };
     const { container, rerender } = render(<CouncilSessionV0SummaryCard session={editorial} />);
     expect(container.querySelector("time")).toBeNull();
-    expect(screen.getByText("Data da verificare")).toBeVisible();
+    expect(screen.getByText("Senza data")).toHaveClass("sr-only");
 
     for (const value of [null, "2026-02-31", "2026-12-09T09:00:00"]) {
       const session = { ...source, scheduledAt: { ...source.scheduledAt, value } };
       rerender(<CouncilSessionV0Detail session={session} />);
       expect(container.querySelector(".session-masthead time")).toBeNull();
-      expect(screen.getByText("Data da verificare")).toBeVisible();
+      expect(screen.getByText("Senza data")).toHaveClass("sr-only");
     }
   });
 
@@ -131,12 +131,9 @@ describe("CouncilSessionV0Card", () => {
     );
 
     expect(screen.getByText("Solo copertura editoriale")).toBeInTheDocument();
-    expect(screen.getByText("Data da verificare")).toBeInTheDocument();
+    expect(screen.queryByText(/da verificare/i)).not.toBeInTheDocument();
     expect(
-      screen.getByText(/registra soltanto una copertura editoriale/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(/Metadati ufficiali disponibili/i),
+      screen.queryByText(/Avviso trovato nell’Albo/i),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: /Fonte ufficiale/i }),
@@ -169,8 +166,6 @@ describe("CouncilSessionV0Card", () => {
     expect(
       screen.getByText(/copertura editoriale non prova lo svolgimento/i),
     ).toBeInTheDocument();
-    expect(screen.getByText("Provenienza istituzionale")).toBeInTheDocument();
-    expect(screen.getByText("Non acquisita")).toBeInTheDocument();
     expect(screen.queryByText("Pubblicazione Albo")).not.toBeInTheDocument();
     expect(
       screen.queryByText(/La convocazione non prova lo svolgimento/i),
@@ -246,7 +241,7 @@ describe("CouncilSessionV0Card", () => {
         /La convocazione non prova lo svolgimento della seduta/i,
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText("Svolgimento da verificare")).toBeInTheDocument();
+    expect(screen.queryByText("Stato della seduta")).not.toBeInTheDocument();
     expect(screen.getByText("Verifica delle fonti")).toBeInTheDocument();
     expect(screen.queryByText("Non verificato")).not.toBeInTheDocument();
     expect(
@@ -269,11 +264,11 @@ describe("CouncilSessionV0Card", () => {
       within(navigation).getByRole("link", { name: "Fonti" }),
     ).toHaveAttribute("href", "#fonti-limiti-v0");
     expect(
-      screen.getByText("Nessun video verificabile trovato."),
-    ).toBeInTheDocument();
+      screen.queryByText("Nessun video verificabile trovato."),
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByText("Nessun documento successivo disponibile."),
-    ).toBeInTheDocument();
+      screen.queryByText("Nessun documento successivo disponibile."),
+    ).not.toBeInTheDocument();
   });
 
   it("shows the four announced items separately from the four decisions and editorial coverage", () => {
@@ -301,7 +296,6 @@ describe("CouncilSessionV0Card", () => {
       "/allegati/2026_2504_12_ALLEG",
     ]);
     expect(within(official).getByText(/non l[’']intero ordine del giorno o il verbale/i)).toBeInTheDocument();
-    expect(screen.queryByText("Nessun documento successivo disponibile.")).not.toBeInTheDocument();
   });
 
   it("describes a verified suspended sitting without contradicting its status", () => {
@@ -408,7 +402,7 @@ describe("CouncilSessionV0Card", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Ricostruzione editoriale distinta dall'ordine del giorno/i,
+        /non dall’ordine del giorno ufficiale/i,
       ),
     ).toBeInTheDocument();
     expect(
@@ -447,8 +441,8 @@ describe("CouncilSessionV0Card", () => {
     expect(screen.getByText("13 agosto 2026")).toBeInTheDocument();
     expect(screen.getByText("Svolta")).toBeInTheDocument();
     expect(
-      screen.getByText("Ordine del giorno non disponibile."),
-    ).toBeInTheDocument();
+      screen.queryByRole("heading", { name: "Ordine del giorno" }),
+    ).not.toBeInTheDocument();
     expect(
       screen.getByText(/fonte successiva conferma un solo punto/i),
     ).toBeInTheDocument();
@@ -520,11 +514,6 @@ describe("CouncilSessionV0Card", () => {
       screen.getByText("Allegato ufficiale controllato"),
     ).toBeInTheDocument();
     expect(screen.getByText(/1 settembre 2026.*12:00/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Ricerca di contesto eseguita: nessuna corrispondenza sufficientemente precisa",
-      ),
-    ).toBeInTheDocument();
     expect(screen.queryByText("31 agosto 2026")).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Fonte ufficiale/i }),
@@ -534,7 +523,7 @@ describe("CouncilSessionV0Card", () => {
     );
   });
 
-  it("uses concise one-line empty states", () => {
+  it("leaves out the sections that have nothing to show", () => {
     const base = reviewedRecord("albo-2026-2648-commissione-ii-2026-08-10");
     const session = {
       ...base,
@@ -549,22 +538,18 @@ describe("CouncilSessionV0Card", () => {
 
     render(<CouncilSessionV0Detail session={session} />);
 
-    expect(screen.getByText("Nessun risultato")).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Sezioni della scheda" });
     expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual([
       "Ordine del giorno", "Fonti",
     ]);
-    expect(
-      screen.getByText("Nessun articolo o video pertinente trovato."),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { name: "Video" }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { name: "Articoli" }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByText("Nessun documento successivo disponibile."),
-    ).toBeInTheDocument();
+    for (const name of [
+      "Copertura della seduta",
+      "Documenti e registrazioni",
+      "Video",
+      "Articoli",
+    ])
+      expect(
+        screen.queryByRole("heading", { name, hidden: true }),
+      ).not.toBeInTheDocument();
   });
 });

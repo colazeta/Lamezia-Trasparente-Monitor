@@ -154,6 +154,7 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+"Organici ospedalieri e specialistica ambulatoriale lametina": { primary: ps("2"), secondary: [ps("3")], mappingNote: "Il potenziamento delle prestazioni sanitarie è la materia primaria; gli organici sono dimensione lavorativa secondaria. Nessuna inferenza di competenza." },
 "Sostegno alla locazione e politiche abitative": { primary: ps("2"), secondary: [ps("5"), ps("9")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
 "Spesa comunale per le festività e agevolazioni tributarie": { primary: ps("9"), secondary: [ps("2"), ps("10")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
 "Manutenzione e sicurezza stradale di via Scalfaro": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
@@ -258,6 +259,16 @@ const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
     primary: ps("4"),
     secondary: [ps("1"), ps("8")],
     mappingNote: "La richiesta riguarda il collegamento viario alla scuola (Mobilità e trasporti, AgID 4); il contesto educativo e i rischi segnalati giustificano AgID 1 e 8 come classificazioni secondarie. Non si inferisce competenza o proprietà dalla lettera indirizzata alla Provincia: not_assessed.",
+  },
+  "Trasparenza e partecipazione nella pianificazione urbanistica": {
+    primary: ps("5"),
+    secondary: [eu("GOVE")],
+    mappingNote: "La richiesta riguarda il governo urbanistico del territorio; il coinvolgimento del Consiglio e l'accesso agli atti sono classificati come secondaria ufficiale EU Data Theme GOVE. Nessuna competenza inferita.",
+  },
+  "Ampliamento e riqualificazione dei cimiteri esistenti": {
+    primary: ps("5"),
+    secondary: [ps("2")],
+    mappingNote: "Programmazione e fattibilità di ampliamento degli spazi cimiteriali: Catasto e urbanistica primaria, servizi alle famiglie secondari. Nessuna competenza inferita dal tema.",
   },
   "Programmazione del nuovo cimitero e verifica degli spazi cimiteriali": {
     primary: ps("5"),

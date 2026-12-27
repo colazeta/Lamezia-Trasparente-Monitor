@@ -1,6 +1,119 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "urbanistica-tavoli-tecnici-partecipazione-masi-2026",
+  "title": "Lamezia, urbanistica e PSC: Masi interroga l’Amministrazione sui tavoli tecnici",
+  "summary": "Il consigliere chiede di mettere a disposizione gli atti dei tavoli urbanistici del 24 ottobre e del 10 dicembre, riferire sulle direttive agli uffici e coinvolgere il Consiglio prima di eventuali modifiche del PSC e del REU, con un raccordo periodico anche mediante audizioni.",
+  "promoterId": "gennarino-masi",
+  "promoter": "Gennarino Masi",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "19 dicembre 2026",
+  "year": "2026",
+  "theme": "Trasparenza e partecipazione nella pianificazione urbanistica",
+  "threadId": "regolamento-edilizio-urbanistico-verifica-2026",
+  "threadLabel": "REU comunale: verifica e adeguamento normativo",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Sindaco e assessora all’Urbanistica; per conoscenza Presidente del Consiglio comunale",
+  "channel": "interrogazione",
+  "sourceLabel": "LameziaTerme.it — comunicato firmato da Gennarino Masi, 19 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-urbanistica-psc-masi-interroga-amministrazione-sui-tavoli-tecnici/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato firmato riferisce il deposito di un’interrogazione orale; non acquisiti protocollo o testo protocollato. La mancata informazione dei consiglieri è riferita dal promotore, non accertata. Non sono stati verificati decisioni di variante, risposta o attuazione. Gli artt. 42 e 43 TUEL sono richiamati dal promotore; non si attribuisce competenza sulle singole richieste senza completa verifica della disciplina applicabile. Oggetto distinto dalla proposta di verifica del REU e dalla richiesta Masi sulle partecipate.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-19",
+  "lastUpdated": "2026-12-19",
+  "events": [
+    {
+      "id": "urbanistica-tavoli-tecnici-partecipazione-masi-2026-emersione",
+      "date": "2026-12-19",
+      "type": "emersione",
+      "title": "Trasparenza dei tavoli urbanistici e coinvolgimento del Consiglio comunale",
+      "summary": "Il consigliere chiede di mettere a disposizione gli atti dei tavoli urbanistici del 24 ottobre e del 10 dicembre, riferire sulle direttive agli uffici e coinvolgere il Consiglio prima di eventuali modifiche del PSC e del REU, con un raccordo periodico anche mediante audizioni.",
+      "sourceLabel": "LameziaTerme.it — comunicato firmato da Gennarino Masi, 19 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-urbanistica-psc-masi-interroga-amministrazione-sui-tavoli-tecnici/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026",
+  "title": "Lamezia, emergenza cimiteri: 1.600 richieste inevase per nuovi suoli",
+  "summary": "Lamezia Domani, insieme ai consiglieri della V Commissione, chiede di discutere l’ampliamento e la riqualificazione dei tre cimiteri, rilevarne la capienza residua e avviare uno studio tecnico-economico valutando forme di finanziamento.",
+  "promoterId": "lamezia-domani",
+  "promoter": "Lamezia Domani",
+  "promoterType": "forza_politica",
+  "coPromoters": [
+    "Consiglieri della V Commissione consiliare (non nominati singolarmente nella fonte)"
+  ],
+  "periodLabel": "19 dicembre 2026",
+  "year": "2026",
+  "theme": "Ampliamento e riqualificazione dei cimiteri esistenti",
+  "threadId": "cimiteri-programmazione-spazi-lamezia-2026",
+  "threadLabel": "Programmazione di nuovi spazi cimiteriali e mantenimento dei cimiteri storici",
+  "territorialArea": "Cimiteri di Nicastro, Sambiase e Sant’Eufemia",
+  "institutionalRecipient": "Presidente del Consiglio comunale, Sindaco e Giunta di Lamezia Terme",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato firmato da Francesco Caruso, capogruppo Lamezia Domani, 19 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato riferisce un documento indirizzato alla Presidenza e al Sindaco e una richiesta di iscrizione all’ordine del giorno; non acquisiti protocollo, testo del documento o convocazione. Le circa 1.600 richieste e la stima di circa 2.500 loculi sono dichiarazioni riferite, non dati verificati. La scheda del Settore Servizi Manutentivi documenta l’ambito dei servizi cimiteriali, non la ripartizione delle responsabilità per studio, ampliamento o finanziamento. Distinta dalla proposta De Biase di nuovo cimitero monumentale, nello stesso filone; nessuna attuazione o risposta accertata.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-19",
+  "lastUpdated": "2026-12-19",
+  "events": [
+    {
+      "id": "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026-emersione",
+      "date": "2026-12-19",
+      "type": "emersione",
+      "title": "Ampliamento e riqualificazione dei tre cimiteri comunali",
+      "summary": "Lamezia Domani, insieme ai consiglieri della V Commissione, chiede di discutere l’ampliamento e la riqualificazione dei tre cimiteri, rilevarne la capienza residua e avviare uno studio tecnico-economico valutando forme di finanziamento.",
+      "sourceLabel": "LameziaTerme.it — comunicato firmato da Francesco Caruso, capogruppo Lamezia Domani, 19 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "sanita-organici-specialistica-fdi-lamezia-2026",
+  "title": "Sanità lametina, FdI: «Più personale e servizi per l’ospedale e il territorio»",
+  "summary": "Il gruppo consiliare di Fratelli d’Italia chiede un incontro con l’ASP per definire priorità e tempi del rafforzamento della sanità lametina, destinare personale infermieristico e sociosanitario al presidio e ai servizi territoriali, potenziare gli organici medici di Urologia e tutelare la continuità di Anatomia patologica, aumentando le ore di specialistica ambulatoriale.",
+  "promoterId": "fdi-gruppo-consiliare-lamezia",
+  "promoter": "Fratelli d'Italia — gruppo consiliare di Lamezia Terme",
+  "promoterType": "forza_politica",
+  "coPromoters": [],
+  "periodLabel": "17 dicembre 2026",
+  "year": "2026",
+  "theme": "Organici ospedalieri e specialistica ambulatoriale lametina",
+  "threadId": "ospedale-organici-continuita-chirurgica",
+  "threadLabel": "Ospedale Giovanni Paolo II: organici, posti letto e continuità chirurgica",
+  "territorialArea": "Ospedale Giovanni Paolo II e servizi sanitari territoriali di Lamezia Terme",
+  "institutionalRecipient": "Vertici dell’ASP di Catanzaro",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato del gruppo consiliare FdI, 17 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/sanita-lametina-fdi-piu-personale-servizi-per-ospedale-territorio/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del gruppo del 17 dicembre è la fonte delle richieste; le assunzioni, le consistenze degli organici, il numero di sale operative e il nuovo atto aziendale citati non sono verificati come risultati di questa proposta. La scheda ASP dell’U.O. Assistenza specialistica documenta la gestione dei rapporti con specialisti e personale infermieristico; la convocazione ASP per l’incarico di direttore di Urologia del 25 novembre documenta una procedura anteriore alla proposta. Nessuna prova del potere di disporre le specifiche assegnazioni, delle risorse disponibili, di deposito, risposta, recepimento o attuazione.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-17",
+  "lastUpdated": "2026-12-17",
+  "events": [
+    {
+      "id": "sanita-organici-specialistica-fdi-lamezia-2026-emersione",
+      "date": "2026-12-17",
+      "type": "emersione",
+      "title": "Rafforzamento degli organici e della specialistica sanitaria lametina",
+      "summary": "Il gruppo consiliare di Fratelli d’Italia chiede un incontro con l’ASP per definire priorità e tempi del rafforzamento della sanità lametina, destinare personale infermieristico e sociosanitario al presidio e ai servizi territoriali, potenziare gli organici medici di Urologia e tutelare la continuità di Anatomia patologica, aumentando le ore di specialistica ambulatoriale.",
+      "sourceLabel": "LameziaTerme.it — comunicato del gruppo consiliare FdI, 17 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/sanita-lametina-fdi-piu-personale-servizi-per-ospedale-territorio/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
   "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026",
   "title": "Lamezia, una trentina di famiglie idonee ancora senza contributo per l’affitto",
   "summary": "SUNIA-CGIL e CGIL chiedono di rifinanziare Una Casa per Tutti, completare la copertura delle domande idonee, accelerare i trasferimenti e le liquidazioni, e avviare un tavolo permanente e un piano di recupero degli alloggi pubblici.",
@@ -24,10 +137,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "sourceUrl": "https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/",
   "status": "proposta_emersa",
   "linkedActs": [],
-  "verificationNote": "Il comunicato del 16 dicembre riferisce circa trenta nuclei idonei non finanziati; il numero non è confermato dall’avviso comunale del 15 dicembre, che documenta invece 166 beneficiari, cinque mensilità liquidate a tutti e una sesta ai primi 68. L’avviso è anteriore alla proposta, non una risposta. La misura riguarda l’Ambito, non soltanto residenti nel Comune; non si attribuiscono al Comune le competenze sul rifinanziamento regionale o sugli alloggi pubblici. Nessun deposito, risposta, recepimento o attuazione della nuova richiesta documentati.",
+  "verificationNote": "Il comunicato del 16 dicembre riferisce circa trenta nuclei idonei non finanziati; il numero non è confermato dall’avviso comunale del 15 dicembre, che documenta invece 166 beneficiari, cinque mensilità liquidate a tutti e una sesta ai primi 68. L’avviso è anteriore alla proposta, non una risposta. La misura riguarda l’Ambito, non soltanto residenti nel Comune; non si attribuiscono al Comune le competenze sul rifinanziamento regionale o sugli alloggi pubblici. Il 17 dicembre l’assessore comunale Mimmo Gianturco, rispondendo a SUNIA e CGIL, riferisce che la Regione ha garantito la copertura di tutte le domande idonee e che i fondi già assegnati all’Ambito potrebbero essere sufficienti; annuncia la prosecuzione dello scorrimento e delle liquidazioni. Non sono acquisiti un nuovo atto di finanziamento, prove dei pagamenti ai nuclei ancora esclusi, un deposito formale o evidenze di recepimento e attuazione delle ulteriori misure sindacali.",
   "evidenceLevel": "fonte_stampa",
   "firstSeen": "2026-12-16",
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-17",
   "events": [
     {
       "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026-emersione",
@@ -37,6 +150,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "summary": "SUNIA-CGIL e CGIL chiedono di rifinanziare Una Casa per Tutti, completare la copertura delle domande idonee, accelerare i trasferimenti e le liquidazioni, e avviare un tavolo permanente e un piano di recupero degli alloggi pubblici.",
       "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
       "sourceUrl": "https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026-risposta-2026-12-17",
+      "date": "2026-12-17",
+      "type": "risposta_istituzionale",
+      "title": "Risposta dell’assessore comunale sulla copertura della graduatoria",
+      "summary": "L’assessore Mimmo Gianturco riferisce la garanzia regionale di copertura dell’intera graduatoria e la possibile sufficienza delle risorse già assegnate all’Ambito. Annuncia la prosecuzione dello scorrimento e delle liquidazioni; nuovi stanziamenti e pagamenti ai nuclei ancora esclusi non sono documentati.",
+      "sourceLabel": "Il Lametino — dichiarazione dell’assessore comunale, 17 dicembre 2026",
+      "sourceUrl": "https://www.lametino.it/ultime/lamezia-assessore-gianturco-su-avviso-una-casa-per-tutti-nessuna-famiglia-idonea-restera-esclusa.html",
       "evidenceLevel": "fonte_stampa"
     }
   ]
@@ -211,7 +334,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "promoter": "Massimo Cristiano e Carmine Villella (Futuro Nazionale)",
   "promoterType": "consigliere",
   "coPromoters": [],
-  "periodLabel": "11 dicembre 2026",
+  "periodLabel": "11–18 dicembre 2026",
   "year": "2026",
   "theme": "Polizia locale e sicurezza urbana",
   "threadId": "polizia-locale-organico-mobilita-reclutamento",
@@ -223,10 +346,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "sourceUrl": "https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html",
   "status": "proposta_emersa",
   "linkedActs": [],
-  "verificationNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure.",
+  "verificationNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure. Il 18 dicembre la Prefettura di Catanzaro documenta il finanziamento di 55.411,91 euro e la previsione comunale di due agenti per dodici mesi, di cui uno a tempo parziale. È un aggiornamento amministrativo pertinente al fabbisogno di personale, non una risposta all'interrogazione né prova di assunzioni, revisione dei turni o attuazione.",
   "evidenceLevel": "fonte_stampa",
   "firstSeen": "2026-12-11",
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-18",
   "events": [
     {
       "id": "polizia-locale-turni-organico-cristiano-villella-2026-emersione",
@@ -237,6 +360,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "sourceLabel": "Il Lametino — dichiarazione dei consiglieri Cristiano e Villella",
       "sourceUrl": "https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html",
       "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "polizia-locale-turni-cristiano-villella-finanziamento-2026-12-18",
+      "date": "2026-12-18",
+      "type": "aggiornamento",
+      "title": "Finanziamento per due agenti a tempo determinato",
+      "summary": "La Prefettura riferisce un finanziamento di 55.411,91 euro destinato al Comune e un progetto di impiego di due agenti per dodici mesi, di cui uno a tempo parziale. Non documenta assunzioni effettive, modifiche dei turni né un collegamento con l'interrogazione dei consiglieri.",
+      "sourceLabel": "Prefettura di Catanzaro — Sicurezza urbana, 18 dicembre 2026",
+      "sourceUrl": "https://prefettura.interno.gov.it/it/prefetture/catanzaro/notizie/sicurezza-urbana",
+      "evidenceLevel": "fonte_ufficiale"
     }
   ]
 },
@@ -1134,13 +1267,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "channel": "altro",
     "sourceLabel": "Il Lametino — appello dei residenti",
     "sourceUrl": "https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html",
-    "verificationNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata.",
+    "verificationNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata. Il 17 dicembre i consiglieri Cristiano e Villella, interpellati dai residenti, riferiscono di avere inviato una nota al dirigente comunale e all’assessore per conoscenza. Il comunicato scrive via Cesarolo; conservata la denominazione Cerasolo delle fonti precedenti e di Sorical. Il sostegno dei consiglieri è un aggiornamento collegato alla stessa richiesta di ripristino, non risposta istituzionale; le ulteriori richieste di chiarimento e l’eventuale ordinanza restano attribuite ai consiglieri, non ai residenti. Nota, sopralluoghi e ripartizione delle responsabilità non verificati; nessun deposito o ripristino accertato.",
     "year": "2026",
     "status": "proposta_emersa",
     "linkedActs": [],
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-12-03",
-    "lastUpdated": "2026-12-03",
+    "lastUpdated": "2026-12-17",
     "events": [
       {
         "id": "via-cerasolo-ripristino-idrico-residenti-2026-emersione",
@@ -1150,6 +1283,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
         "sourceLabel": "Il Lametino — appello dei residenti",
         "sourceUrl": "https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "via-cerasolo-ripristino-idrico-residenti-2026-sostegno-cristiano-villella-2026-12-17",
+        "date": "2026-12-17",
+        "type": "aggiornamento",
+        "title": "Intervento dei consiglieri sulla richiesta dei residenti",
+        "summary": "Cristiano e Villella (Futuro Nazionale) riferiscono di essere stati interpellati dai residenti e di avere inviato una nota al dirigente comunale, per conoscenza all’assessore, chiedendo l’intervento urgente per fermare la perdita e ripristinare il servizio. Chiedono di chiarire proprietà dell’area, responsabilità e costi dell’acqua dispersa; in caso di mancato intervento prospettano una richiesta al Sindaco di valutare un’ordinanza urgente, ricorrendone i presupposti.",
+        "sourceLabel": "LameziaTerme.it — comunicato firmato da Massimo Cristiano e Carmine Villella, 17 dicembre 2026",
+        "sourceUrl": "https://www.lameziaterme.it/lamezia-cristiano-villella-perdita-dacqua-da-tre-mesi-in-via-cesarolo/",
         "evidenceLevel": "fonte_stampa"
       }
     ]

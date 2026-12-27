@@ -180,7 +180,7 @@ export const FALLBACK_SLIDES: WalkthroughSlide[] = [
   {
     id: "welcome",
     icon: "eye",
-    title: "Benvenuto in Lamezia Trasparente",
+    title: "Benvenuto su Lumera",
     body: "Un osservatorio civico indipendente sui dati pubblici del Comune di Lamezia Terme. Scopri come vengono spesi i tuoi soldi, monitora gli appalti e segnala anomalie.",
   },
   {
@@ -219,7 +219,7 @@ export const FALLBACK_STORY_CHAPTERS: StoryChapter[] = [
   {
     id: "nascita",
     order: 1,
-    title: "Come nasce rendiamoLameziaTrasparente",
+    title: "Come nasce Lumera",
     body: "Un osservatorio civico indipendente nato dalla volontà di cittadini di Lamezia Terme di rendere accessibili e monitorabili le informazioni pubbliche del proprio Comune. Non è un sito istituzionale: è uno strumento della comunità, per la comunità.",
   },
   {
@@ -279,7 +279,7 @@ function mapApiToGuideContent(api: ApiGuideContent): GuideContent {
     {
       id: "welcome",
       icon: "eye",
-      title: "Benvenuto in Lamezia Trasparente",
+      title: "Benvenuto su Lumera",
       body:
         storyChapters[0]?.body.split("\n\n")[0].replace(/\*\*/g, "") ??
         FALLBACK_SLIDES[0].body,

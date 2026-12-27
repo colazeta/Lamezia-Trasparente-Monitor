@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { UpcomingSessions } from "@/components/launch/UpcomingSessions";
 import { ReviewedSessionsArchive } from "@/components/launch/ReviewedSessionsArchive";
 import { Link } from "wouter";
 import { useListSedute } from "@workspace/api-client-react";
@@ -16,11 +15,10 @@ import {
   BookOpen,
   ArrowUpRight,
 } from "lucide-react";
-import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
+import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 
 import { Card } from "@/components/ui/card";
 import { CivicDirectory } from "@/components/layout/CivicDirectory";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyHeader,
@@ -47,6 +45,7 @@ import {
   type SedutaPublication,
 } from "@/lib/convocazioniCoverage";
 import { asApiList } from "@/lib/apiList";
+import { isCurrent } from "@/lib/scadenze";
 
 function MacrotemasRow({ macrotemi }: { macrotemi: string[] }) {
   const unique = Array.from(new Set(macrotemi)).filter((m) => m !== "altro");
@@ -80,22 +79,10 @@ const SUMMARY_CARDS = [
   { key: "withContractsOrPnrr", label: "Contratti o PNRR", icon: Layers },
 ] as const;
 
-function CoverageBadge({
-  present,
-  label,
-}: {
-  present: boolean;
-  label: string;
-}) {
+function CoverageBadge({ label }: { label: string }) {
   return (
-    <span
-      className={`inline-flex items-center rounded border px-2 py-1 text-xs font-medium ${
-        present
-          ? "border-primary/20 bg-primary/5 text-primary"
-          : "border-border bg-muted/40 text-muted-foreground"
-      }`}
-    >
-      {present ? label : `${label}: da verificare`}
+    <span className="inline-flex items-center rounded border border-primary/20 bg-primary/5 px-2 py-1 text-xs font-medium text-primary">
+      {label}
     </span>
   );
 }
@@ -128,7 +115,11 @@ function groupByOrgano(sedute: Seduta[]) {
   return Array.from(groups.values());
 }
 
+// La determina si legge solo durante la pubblicazione all’Albo.
+const TRANSCRIPT_VALIDITY = { from: "2026-12-11", until: "2026-12-26" };
+
 function CouncilTranscriptEvidence() {
+  if (!isCurrent(TRANSCRIPT_VALIDITY)) return null;
   return (
     <details
       id="registrazioni-trascrizioni-consiglio"
@@ -264,26 +255,25 @@ export function Convocazioni() {
   return (
     <CivicDirectory
       section="Sedute e decisioni"
-      title="Sedute e ordini del giorno"
+      title="Sedute del Comune"
       description="Il calendario è parziale. Una convocazione non conferma che la seduta si sia svolta."
-      related={{ href: "/organi", label: "Chi siede in Consiglio e nelle commissioni" }}
+      related={{
+        href: "/organi",
+        label: "Chi siede in Consiglio e nelle commissioni",
+      }}
     >
-      <Link
-        href="/archivio-sedute"
-        className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary/5 px-3 text-sm font-semibold text-primary hover:underline"
-      >
-        <BookOpen size={18} aria-hidden="true" />
-        Archivio consiliare · verbali e interventi
-        <ArrowUpRight size={17} aria-hidden="true" />
-      </Link>
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
-        upcoming={
-          <UpcomingSessions
-            headingId="prossime-convocazioni"
-            archiveHref={null}
-            className="py-2 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:text-sm [&_p]:leading-6"
-          />
+        programme
+        archiveLink={
+          <Link
+            href="/archivio-sedute"
+            className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary/5 px-3 text-sm font-semibold text-primary hover:underline"
+          >
+            <BookOpen size={18} aria-hidden="true" />
+            Archivio consiliare · verbali e interventi
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
         }
         sourceNote={<CouncilTranscriptEvidence />}
       />
@@ -304,33 +294,40 @@ export function Convocazioni() {
                   Documenti delle sedute aggiuntive
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Nell’elenco aggiuntivo: ordine del giorno,
-                  resoconti, votazioni, atti collegati e segnali di collegamento a
+                  Nell’elenco aggiuntivo: ordine del giorno, resoconti,
+                  votazioni, atti collegati e segnali di collegamento a
                   contratti o PNRR.
                 </p>
               </div>
-              <span className="shrink-0 text-sm font-semibold text-primary tabular-nums" role="status">
+              <span
+                className="shrink-0 text-sm font-semibold text-primary tabular-nums"
+                role="status"
+              >
                 {filteredSedute.length} sedute visibili
               </span>
             </div>
 
             {supplementaryUnavailable && (
-              <p className="mb-3 text-sm text-muted-foreground" aria-live="polite">
-                L’elenco aggiuntivo non si è aggiornato. Vedi le ultime schede disponibili.
+              <p
+                className="mb-3 text-sm text-muted-foreground"
+                aria-live="polite"
+              >
+                L’elenco aggiuntivo non si è aggiornato. Vedi le ultime schede
+                disponibili.
               </p>
             )}
 
             <div className="grid grid-cols-2 gap-3 border-y border-border py-4 sm:grid-cols-3 lg:grid-cols-6">
               {SUMMARY_CARDS.map(({ key, label, icon: Icon }) => (
-                <div
-                  key={key}
-                  className="flex flex-col-reverse justify-end"
-                >
+                <div key={key} className="flex flex-col-reverse justify-end">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-sm font-medium text-muted-foreground">
                       {label}
                     </span>
-                    <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    <Icon
+                      className="h-4 w-4 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
                   </div>
                   <p className="text-2xl font-semibold tabular-nums">
                     {coverageSummary[key]}
@@ -340,17 +337,12 @@ export function Convocazioni() {
             </div>
 
             <p className="mt-3 max-w-4xl text-sm leading-6 text-muted-foreground">
-              Nota metodologica: un dato non presente nel portale indica assenza
-              nella base locale o elemento da verificare sulle fonti, non una
-              conclusione sull'ente né sulla completezza della documentazione
-              amministrativa originale.
+              Un dato assente qui va verificato sulle fonti. Non dice nulla
+              sull’ente né sulla completezza dei suoi atti.
             </p>
           </section>
 
-          <section
-            className="mb-8"
-            aria-label="Filtri convocazioni"
-          >
+          <section className="mb-8" aria-label="Filtri convocazioni">
             <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
               <Select value={organoFilter} onValueChange={setOrganoFilter}>
                 <SelectTrigger
@@ -377,7 +369,10 @@ export function Convocazioni() {
                 </SelectContent>
               </Select>
 
-              <Select value={macrotemaFilter} onValueChange={setMacrotemaFilter}>
+              <Select
+                value={macrotemaFilter}
+                onValueChange={setMacrotemaFilter}
+              >
                 <SelectTrigger
                   className="h-10 bg-background"
                   aria-label="Filtra per tema"
@@ -387,7 +382,8 @@ export function Convocazioni() {
                     <span className="truncate text-sm">
                       {macrotemaFilter === "all"
                         ? "Tutti i temi"
-                        : (MACROTEMA_LABELS[macrotemaFilter] ?? macrotemaFilter)}
+                        : (MACROTEMA_LABELS[macrotemaFilter] ??
+                          macrotemaFilter)}
                     </span>
                   </div>
                 </SelectTrigger>
@@ -443,18 +439,7 @@ export function Convocazioni() {
         </>
       )}
 
-      {isLoading && !hasSupplementarySessions ? (
-        <div className="space-y-3">
-          {Array(4)
-            .fill(0)
-            .map((_, i) => (
-              <Card key={i} className="p-5">
-                <Skeleton className="h-4 w-40 mb-3" />
-                <Skeleton className="h-5 w-full" />
-              </Card>
-            ))}
-        </div>
-      ) : groups.length > 0 ? (
+      {groups.length > 0 ? (
         <div className="space-y-10">
           {groups.map((g) => (
             <section key={g.slug ?? g.name}>
@@ -492,32 +477,43 @@ export function Convocazioni() {
                     <Card className="flex flex-row gap-4 rounded-md p-4 shadow-none transition-colors group-hover:border-primary">
                       <CivicDateStamp value={s.date} compact />
                       <div className="min-w-0">
-                      {!civilDayKey(s.date) && <p className="text-sm text-muted-foreground">Data da verificare</p>}
-                      {s.agenda && (
-                        <h3 className="font-semibold leading-snug group-hover:text-primary">
-                          {s.agenda}
-                        </h3>
-                      )}
-                      {macrotemi.length > 0 && <MacrotemasRow macrotemi={macrotemi} />}
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        <CoverageBadge present={flags.hasReport} label="Resoconto" />
-                        <CoverageBadge present={flags.hasVotes} label="Votazioni" />
-                        <CoverageBadge present={flags.hasLinkedActs} label="Atti collegati" />
-                      </div>
-                      {s.publicationId != null ? (
-                        <span className="mt-3 block text-sm font-semibold text-primary group-hover:underline">
-                          Apri scheda seduta
-                        </span>
-                      ) : (
-                        <p className="mt-3 text-sm text-muted-foreground">
-                          Nessuna scheda collegata a questa seduta.
-                        </p>
-                      )}
+                        {s.agenda && (
+                          <h3 className="font-semibold leading-snug group-hover:text-primary">
+                            {s.agenda}
+                          </h3>
+                        )}
+                        {macrotemi.length > 0 && (
+                          <MacrotemasRow macrotemi={macrotemi} />
+                        )}
+                        {(flags.hasReport ||
+                          flags.hasVotes ||
+                          flags.hasLinkedActs) && (
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {flags.hasReport && (
+                              <CoverageBadge label="Resoconto" />
+                            )}
+                            {flags.hasVotes && (
+                              <CoverageBadge label="Votazioni" />
+                            )}
+                            {flags.hasLinkedActs && (
+                              <CoverageBadge label="Atti collegati" />
+                            )}
+                          </div>
+                        )}
+                        {s.publicationId != null && (
+                          <span className="mt-3 block text-sm font-semibold text-primary group-hover:underline">
+                            Apri scheda seduta
+                          </span>
+                        )}
                       </div>
                     </Card>
                   );
                   return s.publicationId != null ? (
-                    <Link key={s.id} href={`/convocazioni/${s.publicationId}`} className="group block">
+                    <Link
+                      key={s.id}
+                      href={`/convocazioni/${s.publicationId}`}
+                      className="group block"
+                    >
                       {card}
                     </Link>
                   ) : (
@@ -528,18 +524,7 @@ export function Convocazioni() {
             </section>
           ))}
         </div>
-      ) : !hasSupplementarySessions ? (
-        <p
-          id="convocazioni-elenco"
-          className="mt-5 border-l-2 border-border pl-4 text-sm leading-6 text-muted-foreground"
-          aria-live="polite"
-        >
-          {supplementaryUnavailable
-            ? "L’elenco aggiuntivo delle sedute non è disponibile."
-            : "Non ci sono schede nell’elenco aggiuntivo."}{" "}
-          Puoi continuare a cercare nelle schede dell’archivio qui sopra.
-        </p>
-      ) : (
+      ) : hasSupplementarySessions ? (
         <Empty className="border bg-muted/20">
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -553,7 +538,7 @@ export function Convocazioni() {
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
-      )}
+      ) : null}
     </CivicDirectory>
   );
 }

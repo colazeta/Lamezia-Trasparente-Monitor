@@ -6,8 +6,10 @@ import {
   SessionTime,
   UpcomingSessions,
 } from "@/components/launch/UpcomingSessions";
+import { CalendarLeaves } from "@/components/home/motion/reveal";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
-import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
+import { knownSessionStatus } from "@/data/councilSessionV0";
+import { shortSessionTitle } from "@/lib/sessionTitle";
 
 export {
   UpcomingSessions as HomeUpcomingSessions,
@@ -36,7 +38,7 @@ export function HomeInstitutionalSessions({ now = Date.now() }: { now?: number }
   const examples = [
     ...selection,
     ...(undated ? [{ session: undated, date: null }] : []),
-  ];
+  ].map((entry) => ({ ...entry, status: knownSessionStatus(entry.session) }));
 
   return (
     <section aria-labelledby="home-sessions" className="civic-archive">
@@ -50,7 +52,7 @@ export function HomeInstitutionalSessions({ now = Date.now() }: { now?: number }
         </Link>
       </div>
       <ul className="divide-y divide-border">
-        {examples.map(({ session, date }) => (
+        {examples.map(({ session, date, status }) => (
           <li key={session.id}>
             <Link
               href={`/convocazioni/${session.id}`}
@@ -61,32 +63,32 @@ export function HomeInstitutionalSessions({ now = Date.now() }: { now?: number }
                 className="civic-agenda-date grid w-[3.375rem] shrink-0 place-items-center text-muted-foreground"
               >
                 {date ? (
-                  <CivicDateStamp
-                    value={date}
-                    tone={session.kind === "council" ? "brand" : "primary"}
-                    compact
-                  />
+                  <>
+                    <CivicDateStamp
+                      value={date}
+                      tone={session.kind === "council" ? "brand" : "primary"}
+                      compact
+                    />
+                    <CalendarLeaves value={date} />
+                  </>
                 ) : (
                   <CalendarSearch size={25} strokeWidth={1.6} />
                 )}
               </span>
               <div className="min-w-0 flex-1">
                 <h3 className="font-semibold text-pretty group-hover:text-primary">
-                  {session.title.value
-                    ?.replace(/ — segnalazione editoriale$/, "")
-                    .replace(/^Consiglio comunale su /, "")
-                    .replace(/ — seduta del(?:l[’']| )\d{1,2} [a-z]+ \d{4}$/i, "")
-                    .replace(" consiliare permanente", "") ??
-                    "Seduta senza titolo"}
+                  {shortSessionTitle(session.title.value)}
                 </h3>
-                <p className="civic-agenda-meta text-sm leading-6 text-muted-foreground">
-                  {date ? <SessionTime value={date} /> : "Data da verificare"}
-                  {(!date || date.includes("T")) && " · "}
-                  {councilSessionV0StatusLabels[session.sessionStatus.value ?? "non_verificata"]}
-                </p>
+                {(date || status) && (
+                  <p className="civic-agenda-meta text-sm leading-6 text-muted-foreground">
+                    {date && <SessionTime value={date} />}
+                    {date?.includes("T") && status && " · "}
+                    {status}
+                  </p>
+                )}
                 {!session.provenance && (
                   <p className="civic-agenda-source text-sm leading-5 text-muted-foreground">
-                    Solo fonti editoriali. Convocazione ufficiale non acquisita.
+                    Solo fonti editoriali
                   </p>
                 )}
               </div>
@@ -96,7 +98,7 @@ export function HomeInstitutionalSessions({ now = Date.now() }: { now?: number }
         ))}
       </ul>
       <p className="civic-agenda-note text-sm leading-5 text-muted-foreground">
-        Archivio, non calendario delle prossime sedute.
+        Una convocazione non prova che la seduta si sia svolta.
       </p>
     </section>
   );

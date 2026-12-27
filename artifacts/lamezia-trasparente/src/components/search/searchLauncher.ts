@@ -2,6 +2,10 @@ import { useState, useCallback, useEffect } from "react";
 
 const OPEN_CIVIC_SEARCH = "lamezia:open-civic-search";
 
+// Una finestra non si apre sopra un'altra: prima si chiude quella aperta.
+const OPEN_WINDOW =
+  '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"], dialog[open]';
+
 export function openCivicSearch(query: string) {
   document.dispatchEvent(new CustomEvent(OPEN_CIVIC_SEARCH, { detail: query }));
 }
@@ -29,7 +33,10 @@ export function useCommandPalette() {
         )
           return;
         e.preventDefault();
-        setInitialQuery((current) => (current === null ? "" : null));
+        const occupied = document.querySelector(OPEN_WINDOW) !== null;
+        setInitialQuery((current) =>
+          current === null && !occupied ? "" : null,
+        );
       }
     };
     document.addEventListener(OPEN_CIVIC_SEARCH, showSuggestion);

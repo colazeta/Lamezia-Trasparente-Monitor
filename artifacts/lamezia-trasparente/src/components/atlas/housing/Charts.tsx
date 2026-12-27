@@ -254,9 +254,8 @@ export function Patterns({
       <div>
         <h2>Quali zone superano entrambe le soglie?</h2>
         <p className="hm-note">
-          Scegli gli assi e imposta le soglie. Lascia i campi vuoti per usare le
-          mediane delle {data.length} zone con dati su entrambi gli assi. Le
-          stime censuarie si riferiscono ai confini attuali.
+          Senza soglie valgono le mediane delle {data.length} zone. Stime censuarie
+          sui confini attuali.
         </p>
         {(
           [
@@ -440,14 +439,17 @@ export function Patterns({
                 ))}
               </div>
             ))}
-            <p className="hm-note">
-              Si raggruppano {base.reduce((n, g) => n + g.ids.length, 0)} serie
-              complete con il metodo di Ward sulle curve in base 100. Il grafico
-              mostra la media di ciascun gruppo. Togliendo il primo semestre
-              l’indice di Rand corretto vale <b>{fmt(ari, 2)}</b>. Vale 1 se i
-              gruppi coincidono, circa 0 se l’accordo è quello atteso per caso.
-              In grigio le serie incomplete.
-            </p>
+            <details className="method hm-note">
+              <summary>Come sono formati i gruppi</summary>
+              <p className="hm-note">
+                Si raggruppano {base.reduce((n, g) => n + g.ids.length, 0)} serie
+                complete con il metodo di Ward sulle curve in base 100. Il grafico
+                mostra la media di ciascun gruppo. Togliendo il primo semestre
+                l’indice di Rand corretto vale <b>{fmt(ari, 2)}</b>. Vale 1 se i
+                gruppi coincidono, circa 0 se l’accordo è quello atteso per caso.
+                In grigio le serie incomplete.
+              </p>
+            </details>
           </>
         ) : (
           <p className="hm-note">
@@ -456,11 +458,8 @@ export function Patterns({
           </p>
         )}
         <p className="hm-note">
-          I valori di C4 e D18 cambiano bruscamente nella revisione del 2024. Il
-          gruppo che formano può riflettere il nuovo perimetro. Il riquadro
-          evidenziato indica una coincidenza fra indicatori. Cambi di confine,
-          poche osservazioni e stime territoriali possono modificare i gruppi.
-          Non si può attribuire una causa ai movimenti osservati.
+          Un gruppo è una coincidenza, non una causa. C4 e D18 possono riflettere i
+          confini cambiati nel 2024.
         </p>
       </div>
     </section>

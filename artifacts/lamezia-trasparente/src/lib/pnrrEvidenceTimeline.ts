@@ -572,7 +572,7 @@ export function buildPnrrEvidenceTimeline(
       sourceLabel: attachment.phaseLabel,
       description: exactDate
         ? "Data individuata nel titolo o nel nome del documento comunale."
-        : "È disponibile soltanto l'anno individuato nel titolo o nel nome del file; l'ordine interno all'anno non è determinabile.",
+        : "Del documento si conosce solo l’anno.",
       href: attachment.url,
     });
   }

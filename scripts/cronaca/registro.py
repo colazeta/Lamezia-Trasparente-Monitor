@@ -25,27 +25,32 @@ FEED = ("www.lameziaterme.it", "www.corrieredilamezia.it", "www.lameziainforma.i
 INIZIO = date(2025, 1, 1)
 
 
-def verifica(originale=None):
+def verifica(originale=None, edizione=None, luoghi=None):
+    """Controlla l'edizione distribuita o una prova ancora in memoria."""
     from jsonschema import Draft202012Validator, FormatChecker
+    edizione = edizione or EDIZIONE
     schema = ROOT / "data/legalita/ltceds/public-event-1.0-draft.1.schema.json"
     validator = Draft202012Validator(json.loads(schema.read_text()), format_checker=FormatChecker())
     payload = json.dumps(VOCI, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
-    if hashlib.sha256(payload).hexdigest() != IMPRONTA or EDIZIONE["catalogo"] != CATALOGO["versione"]:
+    if hashlib.sha256(payload).hexdigest() != IMPRONTA or edizione["catalogo"] != CATALOGO["versione"]:
         raise ValueError("Catalogo diverso dalla versione di riferimento")
     if originale:
         with originale.open(encoding="utf-8-sig", newline="") as stream:
             if list(csv.DictReader(stream)) != VOCI:
                 raise ValueError("Il catalogo non coincide con il CSV di riferimento")
     codici = {v["codice"] for v in VOCI}
+    fasi = {f["id"] for f in json.loads((DATI / "cronacaFasi.json").read_text(encoding="utf-8"))}
     ids, fonti, editori, impronte, classificazioni = set(), set(), set(), set(), set()
     oggi = datetime.now(ROMA).date()
-    for scheda in EDIZIONE["schede"]:
+    for scheda in edizione["schede"]:
         e = scheda["evento"]
         validator.validate(e)
         if e["event_id"] in ids or not set(scheda["codici"]) <= codici:
             raise ValueError("Identità ripetuta o codice sconosciuto")
         ids.add(e["event_id"])
         classificazioni.update(scheda["codici"])
+        if ("fase" in scheda) != bool(e.get("procedural_summary")) or scheda.get("fase", "indagini") not in fasi:
+            raise ValueError("Ogni sviluppo richiede la propria fase: " + e["title"])
         t = e["temporal"]
         inizio = date.fromisoformat(t["start"])
         fine = date.fromisoformat(t.get("end", t["start"]))
@@ -63,7 +68,8 @@ def verifica(originale=None):
         for fonte in e["sources"]:
             fonti.add(fonte["url"])
             editori.add(urlsplit(fonte["url"]).hostname.removeprefix("www."))
-    luoghi = json.loads((DATI / "cronacaLuoghi.json").read_text(encoding="utf-8"))
+    if luoghi is None:
+        luoghi = json.loads((DATI / "cronacaLuoghi.json").read_text(encoding="utf-8"))
     if set(luoghi) != ids or any(not isinstance(k, str) or not k for k in luoghi.values()):
         raise ValueError("Verificare il raccordo geografico degli episodi")
     return dict(episodi=len(ids), articoli=len(fonti), testate=len(editori),

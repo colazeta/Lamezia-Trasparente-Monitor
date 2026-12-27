@@ -59,6 +59,7 @@ function odonym(label: string) {
       return name.replace(/(^|’)[a-z]/g, (s) => s.toUpperCase());
     })
     .join(" ")
+    .replace(/^(Vico (?:Primo|Terzo|Quarto)) Via /, "$1 di via ")
     .replace(/^Strada Statale /, "Strada statale ")
     .replace(
       /(Giuseppe|Luigi|Antonino) di (Vittorio|Sarro|Fiore)\b/g,

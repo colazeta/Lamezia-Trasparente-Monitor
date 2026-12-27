@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useListOpendataDatasets } from "@workspace/api-client-react";
 import { OPEN_DATA_DATASET_REGISTRY } from "@/data/openDataDatasetRegistry";
@@ -48,6 +48,16 @@ describe("Open Data catalogue and files", () => {
     expect(fetchPreview).not.toHaveBeenCalled();
   });
 
+  it("keeps theme filters above the packages and provides a direct shortcut", async () => {
+    render(<Opendata />);
+    // Wait for the actual lazy bundle before querying the entire catalogue in jsdom.
+    await act(async () => { await vi.dynamicImportSettled(); });
+    const tourism = screen.getByRole("button", { name: /Turismo: 1 dataset/i });
+    const section = screen.getByRole("region", { name: "Dati per la ricerca" });
+    expect(screen.getByRole("link", { name: "Pacchetti di ricerca" })).toHaveAttribute("href", "#" + section.id);
+    expect(tourism.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("offers a file for each advertised file format without loading the municipal feed", () => {
     render(<Opendata />);
     for (const dataset of OPEN_DATA_DATASET_REGISTRY) {
@@ -76,7 +86,7 @@ describe("Open Data catalogue and files", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<Opendata />);
     fireEvent.click(screen.getByRole("button", { name: "GeoJSON" }));
-    expect(screen.getByText("1 su 10")).toBeVisible();
+    expect(screen.getByText("2 su 12")).toBeVisible();
     expect(
       screen.queryByRole("link", { name: /Scarica GeoJSON · Beni/ }),
     ).toBeNull();
@@ -102,11 +112,16 @@ describe("Open Data catalogue and files", () => {
     render(<Opendata />);
     const search = screen.getByRole("searchbox", { name: /tra i dataset/ });
     fireEvent.change(search, { target: { value: "JSON" } });
-    expect(screen.getByText("8 su 10")).toBeVisible();
+    expect(screen.getByText("9 su 12")).toBeVisible();
     expect(
       screen.queryByRole("button", { name: /Apri scheda dataset Sezioni/ }),
     ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "CSV" }));
+    expect(screen.getByText("2 su 12")).toBeVisible();
+    expect(screen.getByRole("link", { name: /Scarica CSV · Famiglie per numero di componenti/ })).toHaveAttribute("href", "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.csv");
+    expect(screen.getByRole("link", { name: /Scarica CSV · Osservatorio demografico/ }))
+      .toHaveAttribute("href", "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.csv");
+    fireEvent.change(search, { target: { value: "PNRR" } });
     fireEvent.click(
       screen.getByRole("button", { name: "Azzera ricerca e formato" }),
     );
@@ -114,7 +129,20 @@ describe("Open Data catalogue and files", () => {
     expect(search).toHaveValue("");
     expect(
       screen.getAllByRole("button", { name: /Apri scheda dataset/ }),
-    ).toHaveLength(10);
+    ).toHaveLength(11);
+  });
+
+  it("keeps the geocoding caveat beside the preview on a direct link to the census", async () => {
+    window.history.replaceState({}, "", "/opendata?dataset=istat-census-sections-lamezia-2023");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+    render(<Opendata />);
+    const preview = await screen.findByRole("button", { name: /Anteprima e filtri · Residenti, famiglie/ }, { timeout: 5000 });
+    const limit = screen.getByText(/La geocodifica è cambiata/);
+    expect(limit).toBeVisible();
+    expect(preview).toHaveAccessibleDescription(/Confronta solo le 242 sezioni con dati in entrambi gli anni/);
+    fireEvent.click(preview);
+    expect(preview).toHaveAttribute("aria-expanded", "true");
+    expect(limit).toBeVisible();
   });
 
   it("uses the deployment base path for repository files without rewriting remote URLs", () => {
@@ -128,6 +156,7 @@ describe("Open Data catalogue and files", () => {
   });
 
   it("computes coverage and shows zero separately from missing values in the census preview", async () => {
+    await import("@/components/opendata/GenericDatasetDetail");
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({

@@ -47,7 +47,7 @@ describe("proposte civiche data model", () => {
 
   it("filters by canonical promoter label", () => {
     const proposals = filterPublicProposals(PUBLIC_PROPOSALS, {
-      promoter: "Lamezia Trasparente",
+      promoter: "a Lumera",
     });
 
     expect(proposals).toHaveLength(4);

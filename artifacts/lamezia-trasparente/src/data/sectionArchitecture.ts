@@ -150,7 +150,8 @@ const sourceFamilies: Record<SectionSourceType, string> = {
 };
 
 const titleOverrides: Partial<Record<PublicPath, string>> = {
-  "/": "Lamezia Trasparente Monitor",
+  "/": "a Lumera",
+  "/programmazione": "Che cosa prevede il Comune",
   "/pnrr": "PNRR",
   "/opendata": "Open data",
   "/fonti-dati": "Fonti dati",
@@ -162,19 +163,27 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atlante-territoriale": "Atlante territoriale",
   "/atlante-elettorale": "Atlante elettorale",
   "/vivere-lamezia": "Vivere Lamezia",
+  "/avvisi": "Avvisi",
   "/cronaca": "Cronaca di Lamezia",
+  "/terzo-settore": "Terzo settore",
+  "/natale": "Natale lametino",
+  "/stagioni": "Che tempo fa di solito",
   "/vocabolario": "Vocabolario lametino",
   "/leggende": "Leggende del Lametino",
+  "/sapori": "Sapori del Lametino",
   "/grammatica": "Grammatica del lametino",
   "/poesie": "Le poesie del Lametino",
+  "/tracce": "Tracce del Lametino",
   "/calendario-civico": "Calendario civico lametino",
   "/atlante-mobilita": "Atlante della mobilità",
   "/lamezia-ciclabile": "Lamezia ciclabile",
   "/atlante-notturno": "Lamezia di notte",
   "/criticita-pubbliche": "Criticita pubbliche",
   "/atti-fondamentali": "Atti fondamentali",
+  "/regolamenti": "Regolamenti",
   "/beni-confiscati": "Beni confiscati",
   "/presidi": "Presìdi comunali",
+  "/piao": "PIAO e presìdi",
   "/legalita": "Legalita",
   "/legalita/trame-festival": "Trame - Festival",
   "/proposte-civiche": "Proposte civiche",
@@ -724,28 +733,34 @@ function titleFor(path: PublicPath) {
 }
 
 function groupFor(path: PublicPath) {
-  if (path === "/" || ["/domande", "/statistiche"].includes(path)) {
+  if (["/", "/esplora", "/domande", "/statistiche"].includes(path)) {
     return GROUPS.orient;
   }
-  if (/^\/(convocazioni|delibere|albo|atti-fondamentali|pareri)/.test(path)) {
+  if (/^\/(convocazioni|delibere|albo|atti-fondamentali|regolamenti|pareri)/.test(path)) {
     return GROUPS.decide;
   }
   if (/^\/(organi|amministratori)/.test(path)) return GROUPS.people;
-  if (/^\/(contratti|incarichimetro)/.test(path)) return GROUPS.money;
+  if (/^\/(contratti|programmazione|incarichimetro)/.test(path)) return GROUPS.money;
   if (/^\/(pnrr|performance|macchina-comunale)/.test(path)) {
     return GROUPS.works;
   }
   if (path === "/vivere-lamezia") return GROUPS.places;
+  if (path === "/avvisi") return GROUPS.decide;
   if (path === "/cronaca") return GROUPS.memory;
+  if (path === "/terzo-settore") return GROUPS.places;
+  if (path === "/natale") return GROUPS.places;
+  if (path === "/stagioni") return GROUPS.places;
   if (path === "/vocabolario") return GROUPS.places;
   if (path === "/leggende") return GROUPS.places;
+  if (path === "/sapori") return GROUPS.places;
   if (path === "/grammatica") return GROUPS.places;
   if (path === "/poesie") return GROUPS.places;
+  if (path === "/tracce") return GROUPS.places;
   if (path === "/calendario-civico") return GROUPS.places;
   if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-mobilita" || path === "/lamezia-ciclabile" || path === "/atlante-notturno") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
-    /^\/(accesso-civico|monitoraggio|presidi|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
+    /^\/(accesso-civico|monitoraggio|presidi|piao|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
       path,
     )
   ) {
@@ -755,13 +770,13 @@ function groupFor(path: PublicPath) {
 }
 
 function sourceTypeFor(path: PublicPath): SectionSourceType {
-  if (/^\/(albo|atti-fondamentali|convocazioni|delibere|organi|amministratori|pareri)/.test(path)) {
+  if (/^\/(albo|atti-fondamentali|regolamenti|convocazioni|delibere|organi|amministratori|pareri)/.test(path)) {
     return "primary";
   }
   if (/^\/(opendata|feeds|sviluppatori|stato-monitoraggio|statistiche|iscrizioni|atlante-territoriale)/.test(path)) {
     return "technical";
   }
-  if (/^\/(domande|guida|metodologia|note-legali|chi-siamo|contatti|accesso-civico|roadmap)/.test(path)) {
+  if (/^\/(domande|guida|esplora|metodologia|note-legali|chi-siamo|contatti|accesso-civico|novita)/.test(path)) {
     return "manual";
   }
   return "mixed";
@@ -789,12 +804,20 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 }
 
 function filtersFor(group: string, path: PublicPath) {
+  if (path === "/piao") return ["Ambito", "Parola o codice"];
   if (path === "/vivere-lamezia") return ["Data", "Categoria", "Zona", "Ingresso"];
+  if (path === "/avvisi") return ["Data", "Servizio"];
   if (path === "/cronaca") return ["Periodo", "Famiglia", "Tipologia", "Fonte"];
+  if (path === "/terzo-settore") return ["Nome", "Tipo di ente", "Importo"];
+  if (path === "/programmazione") return ["Anno", "Ambito", "Stato", "Fuori programma"];
+  if (path === "/natale") return ["Giorno", "Piatto", "Canto"];
+  if (path === "/stagioni") return ["Settimana", "Stagione", "Anno"];
   if (path === "/vocabolario") return ["Parola", "Iniziale", "Area", "Genere"];
   if (path === "/leggende") return ["Parola", "Zona"];
+  if (path === "/sapori") return ["Prodotti", "Vigilia", "Pasqua"];
   if (path === "/grammatica") return ["Lezione"];
   if (path === "/poesie") return ["Titolo o parola", "Firma", "Area"];
+  if (path === "/tracce") return ["Epoca", "Luogo"];
   if (path === "/calendario-civico") return ["Giorno", "Tema", "Luogo", "Periodo"];
   if (path === "/atlante-mobilita") return ["Partenza", "Orario", "Linea", "Tempo di viaggio"];
   if (path === "/lamezia-ciclabile") return ["Percorso", "Pendenza", "Servizio", "Anno"];
@@ -814,17 +837,25 @@ function filtersFor(group: string, path: PublicPath) {
 function relatedFor(path: PublicPath) {
   const local: Partial<Record<PublicPath, readonly PublicPath[]>> = {
     "/convocazioni": ["/delibere", "/organi", "/fonti-dati"],
-    "/contratti": ["/incarichimetro", "/pnrr", "/fonti-dati"],
+    "/contratti": ["/programmazione", "/incarichimetro", "/pnrr", "/fonti-dati"],
+    "/programmazione": ["/contratti", "/pnrr", "/fonti-dati"],
     "/beni-confiscati": ["/legalita", "/legalita/trame-festival", "/fonti-dati"],
     "/legalita/trame-festival": ["/legalita", "/beni-confiscati", "/fonti-dati"],
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
-    "/presidi": ["/monitoraggio", "/legalita", "/accesso-civico"],
+    "/piao": ["/presidi", "/monitoraggio", "/performance"],
+    "/presidi": ["/piao", "/monitoraggio", "/legalita", "/accesso-civico"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
+    "/avvisi": ["/albo/", "/accesso-civico", "/fonti-dati"],
+    "/terzo-settore": ["/vivere-lamezia", "/atlante-territoriale", "/fonti-dati"],
+    "/natale": ["/vocabolario", "/poesie", "/vivere-lamezia", "/calendario-civico"],
+    "/stagioni": ["/opendata", "/calendario-civico", "/natale"],
     "/vivere-lamezia": ["/atlante-territoriale", "/calendario-civico"],
     "/cronaca": ["/legalita", "/metodologia", "/fonti-dati"],
-    "/leggende": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
+    "/leggende": ["/tracce", "/vocabolario", "/atlante-territoriale", "/calendario-civico"],
+    "/sapori": ["/vocabolario", "/poesie", "/calendario-civico"],
     "/grammatica": ["/vocabolario", "/poesie", "/leggende"],
     "/poesie": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
+    "/tracce": ["/leggende", "/vocabolario", "/calendario-civico", "/atlante-territoriale"],
     "/vocabolario": ["/poesie", "/atlante-territoriale", "/calendario-civico", "/vivere-lamezia"],
     "/calendario-civico": ["/atlante-territoriale", "/legalita/trame-festival", "/fonti-dati"],
     "/atlante-mobilita": ["/lamezia-ciclabile", "/atlante-territoriale", "/fonti-dati"],

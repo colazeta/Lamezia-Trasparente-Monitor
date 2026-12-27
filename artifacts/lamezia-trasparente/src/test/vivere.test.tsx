@@ -5,11 +5,16 @@ import {
   available,
   calendarFile,
   dateWindow,
+  directionsTo,
   ended,
+  endsOn,
   events,
+  foldRepeats,
   initial,
   inRome,
+  joinNear,
   places,
+  sameSpot,
   selectEvents,
   type Appointment,
 } from "@/lib/vivere";
@@ -93,20 +98,68 @@ describe("Vivere Lamezia", () => {
       expect(e.sources[0]).toMatch(/^https:\/\//);
       expect(places[e.place]).toBeDefined();
       expect(e.checked).toMatch(/^\d{4}-\d\d-\d\d$/);
-      if (places[e.place].point)
-        expect(places[e.place].geoSource).toMatch(/^https:\/\//);
     }
+  });
+  it("colloca ogni sede in programma e dichiara quanto è precisa", () => {
+    for (const p of Object.values(places)) {
+      if (!p.point) continue;
+      expect(["sede", "piazza", "strada", "zona"]).toContain(p.precision);
+      expect(p.geoSource).toMatch(/^https:\/\//);
+    }
+    for (const e of events)
+      if (endsOn(e) >= "2026-12-23")
+        expect(places[e.place].point, e.id).toBeDefined();
+    // L'indirizzario nazionale colloca via Aspromonte lontano dal TIP Teatro.
+    expect(places.tip.point![0]).toBeGreaterThan(38.97);
+    expect(sameSpot("foyer", "grandinetti")).toBe(true);
+    expect(sameSpot("tip", "grandinetti")).toBe(false);
+    expect(sameSpot("bus", "bus")).toBe(true);
+    expect(decodeURIComponent(directionsTo(places.grandinetti))).toContain(
+      places.grandinetti.point!.join(","),
+    );
+    expect(decodeURIComponent(directionsTo(places.tip))).toContain(
+      "TIP Teatro, Via Aspromonte, Lamezia Terme",
+    );
+    expect(calendarFile(item)).toContain(
+      "GEO:" + places.museo.point!.join(";"),
+    );
+    expect(calendarFile({ ...item, place: "tip" })).not.toContain("GEO:");
+  });
+  it("raccoglie in una riga le attività che si ripetono", () => {
+    const on = (day: string, id: string) => ({
+      ...item,
+      id,
+      start: day + "T10:00",
+      end: undefined,
+    });
+    const three = [
+      on("2026-12-24", "a"),
+      on("2026-12-25", "b"),
+      on("2026-12-26", "c"),
+    ];
+    const rows = foldRepeats([...three, { ...item, title: "Altro" }]);
+    expect(rows).toHaveLength(2);
+    expect(rows[0].event.id).toBe("a");
+    expect(rows[0].others.map((e) => e.id)).toEqual(["b", "c"]);
+    expect(foldRepeats(three.slice(0, 2))).toHaveLength(2);
+    const near = joinNear(
+      [
+        { x: 0, y: 0 },
+        { x: 10, y: 0 },
+        { x: 90, y: 0 },
+      ],
+      34,
+    );
+    expect(near.map((g) => g.members.length)).toEqual([2, 1]);
   });
   it("consente di filtrare e ritrovare una scheda permanente", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-18T11:00Z"));
     const view = render(<VivereLamezia />);
     fireEvent.click(screen.getByRole("button", { name: "Weekend" }));
-    fireEvent.change(screen.getByLabelText("Categoria"), {
-      target: { value: "Cinema" },
-    });
+    fireEvent.click(screen.getByRole("button", { name: /^Cinema/ }));
     expect(screen.getAllByText("Va’ sentiero")).toHaveLength(2);
-    fireEvent.click(screen.getByRole("checkbox", { name: "Gratuiti" }));
+    fireEvent.click(screen.getByRole("button", { name: "Gratuiti" }));
     expect(screen.queryByText("Va’ sentiero")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
     view.unmount();

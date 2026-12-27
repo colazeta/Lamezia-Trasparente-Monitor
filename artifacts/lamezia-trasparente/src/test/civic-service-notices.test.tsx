@@ -1,6 +1,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CivicServiceAgenda, CivicServiceNotices } from "@/components/CivicServiceNotices";
+import { Avvisi } from "@/pages/Avvisi";
 
 afterEach(cleanup);
 
@@ -224,7 +225,7 @@ describe("via SS. Salvatore traffic notice", () => {
   it("links from the agenda, shows distinct hours and expires locally", () => {
     const view = (now: Date) => <><CivicServiceAgenda now={now} /><CivicServiceNotices now={now} /></>;
     const { rerender } = render(view(new Date("2026-12-15T12:00:00Z")));
-    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const agenda = screen.getByRole("navigation", { name: "Date utili" });
     const shortcut = within(agenda).getByRole("link", { name: /via ss. salvatore/i });
     expect(shortcut).toHaveAttribute("href", "#viabilita-via-ss-salvatore");
     expect(shortcut.querySelector("time")).toBeNull();
@@ -246,19 +247,6 @@ describe("via SS. Salvatore traffic notice", () => {
 });
 
 describe("agenda of service notices", () => {
-  it("keeps the first deadline visible in compact mode and makes the rest expandable", () => {
-    render(<CivicServiceAgenda compact now={new Date("2026-12-12T10:00:00Z")} />);
-    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
-    const details = agenda.querySelector("details")!;
-    expect(details.open).toBe(false);
-    expect(agenda.querySelector("time")).toBeVisible();
-    expect(agenda.querySelector("time")).toHaveAttribute("datetime", "2026-12-15");
-    expect(details.querySelectorAll("a")).toHaveLength(5);
-    details.querySelector("summary")!.click();
-    expect(details.open).toBe(true);
-    expect(within(agenda).getAllByRole("link")).toHaveLength(6);
-  });
-
   it("links dated actions to their full notices, separating office hours from deadlines", () => {
     const now = new Date("2026-12-12T10:00:00Z");
     render(
@@ -267,7 +255,7 @@ describe("agenda of service notices", () => {
         <CivicServiceNotices now={now} />
       </>,
     );
-    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const agenda = screen.getByRole("navigation", { name: "Date utili" });
     const links = within(agenda).getAllByRole("link");
     expect(links).toHaveLength(6);
     expect([...agenda.querySelectorAll("time")].map((time) => time.dateTime)).toEqual([
@@ -287,16 +275,16 @@ describe("agenda of service notices", () => {
   });
 
   it("shows the next municipal schedule first when it comes before other deadlines", () => {
-    const { rerender } = render(<CivicServiceAgenda compact now={new Date("2026-12-22T12:00:00Z")} />);
-    const nav = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const { rerender } = render(<CivicServiceAgenda now={new Date("2026-12-22T12:00:00Z")} />);
+    const nav = screen.getByRole("navigation", { name: "Date utili" });
     const first = () => within(nav).getAllByRole("link")[0];
     expect(first()).toHaveAttribute("href", "#orari-uffici-natale-2026");
     expect(first()).toHaveTextContent("23 dicembre · 07:30–13:30 e 14:00–17:00");
-    rerender(<CivicServiceAgenda compact now={new Date("2026-12-23T23:00:00Z")} />);
+    rerender(<CivicServiceAgenda now={new Date("2026-12-23T23:00:00Z")} />);
     expect(first()).toHaveTextContent("24 dicembre · 07:30–13:30, pomeriggio chiuso");
-    rerender(<CivicServiceAgenda compact now={new Date("2026-12-24T23:00:00Z")} />);
+    rerender(<CivicServiceAgenda now={new Date("2026-12-24T23:00:00Z")} />);
     expect(first()).toHaveAttribute("href", "#contributi-attivita-ottobre-2024");
-    rerender(<CivicServiceAgenda compact now={new Date("2026-12-31T23:00:00Z")} />);
+    rerender(<CivicServiceAgenda now={new Date("2026-12-31T23:00:00Z")} />);
     expect(within(nav).queryByRole("link", { name: /orari degli uffici/i })).not.toBeInTheDocument();
   });
 
@@ -323,5 +311,23 @@ describe("Una Casa per Tutti civic notice", () => {
     const entry = screen.getByRole("link", { name: /una casa per tutti/i });
     expect(entry).toHaveAttribute("href", "#una-casa-per-tutti");
     expect(entry.querySelector("time")).toBeNull();
+  });
+});
+
+describe("/avvisi", () => {
+  it("lists the notices still open, with the page of the Comune", () => {
+    render(<Avvisi now={new Date("2026-12-27T12:00:00Z")} />);
+    expect(screen.getByRole("heading", { level: 1, name: "Avvisi" })).toBeInTheDocument();
+    const agenda = screen.getByRole("navigation", { name: "Date utili" });
+    expect(within(agenda).getAllByRole("link")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: /Tutti gli avvisi sul sito del Comune/ })).toHaveAttribute(
+      "href", "https://www.comune.lamezia-terme.cz.it/it/news",
+    );
+  });
+
+  it("says so when none is open", () => {
+    render(<Avvisi now={new Date("2027-02-01T12:00:00Z")} />);
+    expect(screen.getByText("Nessun avviso in questo momento.")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).toBeNull();
   });
 });

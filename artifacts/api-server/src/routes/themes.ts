@@ -998,7 +998,7 @@ function renderSubscriptionsPage(params: {
   token: string;
   subscriptions: { themeId: number; title: string }[];
 }): string {
-  const homeLink = `<p style="margin-top:24px"><a href="${escapeHtml(homeUrl())}">Torna a Lamezia Trasparente</a></p>`;
+  const homeLink = `<p style="margin-top:24px"><a href="${escapeHtml(homeUrl())}">Torna a Lumera</a></p>`;
 
   if (params.subscriptions.length === 0) {
     return `<!doctype html><html lang="it"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Le tue iscrizioni</title><style>body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}.card{background:#fff;padding:32px 40px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.1);max-width:560px;width:90%;color:#1a1a1a}a{color:#2563eb}</style></head><body><div class="card"><h1>Le tue iscrizioni</h1><p>Non segui più nessun tema.</p>${homeLink}</div></body></html>`;
@@ -1039,12 +1039,12 @@ function renderStatusPage(params: {
     ? `<p><a href="${escapeHtml(apiUrl(`/subscriptions?token=${encodeURIComponent(params.subscriptionsToken)}`))}">Gestisci tutte le tue iscrizioni</a></p>`
     : "";
   const link = params.withHomeLink
-    ? `<p><a href="${escapeHtml(homeUrl())}">Torna a Lamezia Trasparente</a></p>`
+    ? `<p><a href="${escapeHtml(homeUrl())}">Torna a Lumera</a></p>`
     : "";
   const form = params.resubscribe
     ? `<form method="post" action="${escapeHtml(apiUrl("/resubscribe"))}" style="margin-top:8px"><input type="hidden" name="themeId" value="${params.resubscribe.themeId}" /><input type="hidden" name="email" value="${escapeHtml(params.resubscribe.email)}" /><button type="submit" style="background:#2563eb;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:14px;cursor:pointer">Iscriviti di nuovo</button></form>`
     : "";
-  return `<!doctype html><html lang="it"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>${escapeHtml(params.title)}</title><style>body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}div{background:#fff;padding:32px 40px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.1);max-width:480px;text-align:center;color:#1a1a1a}a{color:#2563eb}</style></head><body><div><h1>Lamezia Trasparente</h1><p>${params.message}</p>${form}${subscriptionsLink}${link}</div></body></html>`;
+  return `<!doctype html><html lang="it"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>${escapeHtml(params.title)}</title><style>body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}div{background:#fff;padding:32px 40px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.1);max-width:480px;text-align:center;color:#1a1a1a}a{color:#2563eb}</style></head><body><div><h1>a Lumera</h1><p>${params.message}</p>${form}${subscriptionsLink}${link}</div></body></html>`;
 }
 
 router.get("/unsubscribe", async (req, res) => {

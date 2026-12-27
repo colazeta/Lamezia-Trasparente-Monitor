@@ -653,7 +653,7 @@
 .pr-caveat {
   margin-top: 0.95rem;
   background: hsl(var(--brand) / 0.06);
-  border-left: 3px solid hsl(var(--brand));
+  border-radius: 0.5rem;
   padding: 0.85rem 1rem;
   font-size: 0.94rem;
 }
@@ -1726,8 +1726,6 @@
   transform: rotate(90deg);
 }
 .pf-acts {
-  border-left: 2px solid var(--rule);
-  padding: 0 0 0 1rem;
   margin: 0.1rem 0 1rem;
   font-size: 0.88rem;
   line-height: 1.43;

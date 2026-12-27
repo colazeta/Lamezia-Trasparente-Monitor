@@ -6,6 +6,7 @@ import { ArrowRight, Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { CivicDirectory } from "@/components/layout/CivicDirectory";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { QuestionPreview } from "@/components/questions/QuestionPreview";
 import { iconForTopic } from "@/lib/questionTopics";
 import "./servicePaths.css";
@@ -101,7 +102,7 @@ export function Domande() {
       related={{ label: "Mappa del sito", href: "/guida" }}
     >
       {isLoading ? (
-        <p role="status">Caricamento delle domande…</p>
+        <ListSkeleton label="Caricamento delle domande…" />
       ) : !questions?.length ? (
         <div data-tour="questions-new">
           <p role="status" className="mb-4 text-muted-foreground">

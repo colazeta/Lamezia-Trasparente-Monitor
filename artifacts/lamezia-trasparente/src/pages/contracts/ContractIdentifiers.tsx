@@ -181,11 +181,6 @@ export function ContractIdentifiers({
           appaltante.
         </p>
       )}
-      {source?.discrepancies?.map((note) => (
-        <p className="tender-difference" key={note}>
-          {note}
-        </p>
-      ))}
       {more && (
         <details>
           <summary>

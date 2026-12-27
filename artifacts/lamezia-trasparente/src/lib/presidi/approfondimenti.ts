@@ -49,7 +49,7 @@ function riferimenti(atti: Atto[]) {
   return atti.slice(0, 5).map((r) => ({
     titolo: "Albo " + r.publication_number,
     data: r.act_date ?? "",
-    url: "/albo/?atto=" + encodeURIComponent(r.id),
+    url: "/albo/" + encodeURIComponent(r.id),
   }));
 }
 

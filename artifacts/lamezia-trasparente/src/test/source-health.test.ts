@@ -4,7 +4,7 @@ import { assessSourceHealth, SOURCE_HEALTH } from "@/data/sourceHealth";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(11);
+    expect(SOURCE_HEALTH.sources).toHaveLength(12);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -34,8 +34,8 @@ describe("SOURCE_HEALTH", () => {
 
   it("covers every dataset published in the Open Data archive", () => {
     expect(SOURCE_HEALTH.openDataCoverage).toEqual({
-      published: 10,
-      monitored: 10,
+      published: 11,
+      monitored: 11,
       percentage: 100,
       missingDatasetIds: [],
     });
@@ -43,7 +43,7 @@ describe("SOURCE_HEALTH", () => {
     const datasetIds = SOURCE_HEALTH.sources
       .map((source) => source.openDataDatasetId)
       .filter(Boolean);
-    expect(new Set(datasetIds).size).toBe(10);
+    expect(new Set(datasetIds).size).toBe(11);
   });
 
   it("keeps household verification separate from the ISTAT source update", () => {

@@ -544,8 +544,7 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
           )}
         </div>
         <p>
-          Apri un luogo per vedere i documenti. Zero indica nessuna occorrenza
-          nell’archivio con i filtri scelti. «n.d.» indica un dato assente o non
+          Zero: nessun documento con i filtri scelti. «n.d.»: dato assente o non
           confrontabile.
         </p>
       </div>

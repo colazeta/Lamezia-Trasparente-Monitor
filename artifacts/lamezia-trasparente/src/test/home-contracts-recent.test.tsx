@@ -6,7 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HomeContracts } from "@/pages/Home";
+import { HomeContracts } from "@/components/home/HomeContracts";
 import { useContractIndex } from "@/lib/useContractIndex";
 
 const config = vi.hoisted(() => ({
@@ -42,6 +42,17 @@ describe("home procurement links", () => {
       );
     },
   );
+
+  it.each([
+    ["loads", async () => Response.json({ refs: {} })],
+    ["fails", async () => Promise.reject(new Error("offline"))],
+  ] as const)("reports the index as settled when it %s", async (_, fetch) => {
+    vi.stubGlobal("fetch", fetch);
+    const settled = vi.fn();
+    renderHook(() => useContractIndex("register", settled));
+    expect(settled).not.toHaveBeenCalled();
+    await waitFor(() => expect(settled).toHaveBeenCalledOnce());
+  });
 
   it("shows spending, stage and award ahead of the lot regardless of source", async () => {
     vi.stubGlobal("fetch", async () =>
@@ -135,9 +146,9 @@ describe("home procurement links", () => {
         "href",
         "/contratti",
       );
-      const histogram = section.queryByRole("link", { name: /soglie UE/ });
-      if (base) expect(histogram).toBeNull();
-      else expect(histogram).toHaveAttribute("href", "/contratti?grafico=eu");
+      const routes = section.queryByRole("link", { name: "Con o senza gara" });
+      if (base) expect(routes).toBeNull();
+      else expect(routes).toHaveAttribute("href", "/contratti?vista=gara");
       expect(fetch).toHaveBeenCalledTimes(1);
       expect(fetch).toHaveBeenCalledWith(
         "/data/processed/contracts/ultimi.json",

@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ExternalLink } from "lucide-react";
@@ -18,6 +19,8 @@ import {
   type DataStatus,
 } from "@/data/macchinaComunale";
 import dotazioneComunale from "@/data/macchinaComunaleDotazione.json";
+import { SourceLink } from "@/components/civic/SourceLink";
+import { daysAfter, isCurrent, UNCONFIRMED_SIGNAL_DAYS } from "@/lib/scadenze";
 
 const ALL_AREAS = "__all_areas__";
 const ALL_STATUSES = "__all_statuses__";
@@ -108,23 +111,21 @@ function OrganicoComunale() {
         />
       </div>
       <p>
-        L’allegato {source.annex} confronta i {filledPositions} posti coperti al{" "}
-        {formatLocalDate(observationDate)} con i {revisedEstablishment} posti
-        della dotazione aggiornata dalla delibera del{" "}
-        {formatLocalDate(source.actDate)}. Risultano{" "}
         <strong>
           {vacantPositions} posti vacanti ({vacancyRate})
         </strong>
-        .
+        : {filledPositions} coperti al {formatLocalDate(observationDate)} sui{" "}
+        {revisedEstablishment} della dotazione del{" "}
+        {formatLocalDate(source.actDate)}.
       </p>
       <p>
-        È un dato complessivo del Comune. Non indica il personale oggi in
-        servizio, la disponibilità nei singoli uffici o i bandi aperti.
+        Totale del Comune. Non indica il personale oggi in servizio o i posti nei
+        singoli uffici.
       </p>
-      <a href={source.url}>
-        Consulta l’allegato {source.annex} sull’Albo comunale
+      <SourceLink href={source.url}>
+        Delibera n. 301, allegato {source.annex}
         <ExternalLink aria-hidden="true" size={16} />
-      </a>
+      </SourceLink>
     </section>
   );
 }
@@ -137,9 +138,8 @@ function HiringPlan() {
       </p>
       <h2 id="piano-assunzioni-heading">Assunzioni previste dal Comune</h2>
       <p>
-        Il piano dei fabbisogni 2026–2028 (PIAO, sezione 3.3) prevede{" "}
-        <strong>28 posti a tempo indeterminato nel 2027</strong> (allegato D) e{" "}
-        <strong>9 nel 2028</strong> (allegato F).
+        <strong>28 posti a tempo indeterminato nel 2027</strong> e{" "}
+        <strong>9 nel 2028</strong> (PIAO 2026–2028, sezione 3.3, allegati D e F).
       </p>
       <p>
         Per la <strong>vigilanza</strong>, nei totali sono inclusi{" "}
@@ -148,15 +148,13 @@ function HiringPlan() {
         un funzionario di vigilanza esperto informatico.
       </p>
       <p>
-        Sono posti programmati, non bandi aperti o assunzioni concluse. Non
-        indicano quante persone sono in servizio e non alimentano gli indicatori
-        dimostrativi qui sotto.
+        Sono posti programmati, non bandi aperti o assunzioni concluse.
       </p>
       <div className="work-links">
-        <a href={dotazioneComunale.source.url}>
-          Delibera n. 301 e allegati sull’Albo{" "}
+        <SourceLink href={dotazioneComunale.source.url}>
+          Delibera n. 301 e allegati{" "}
           <ExternalLink aria-hidden="true" size={16} />
-        </a>
+        </SourceLink>
         <a href="https://www.delibo.it/lamezia-terme-079160/delibere/variazione-al-piao-2026-2028-approvazione-modifica-alla-sottosezione-3-z30tekfSVs3q3Eqb">
           Testo archiviato della delibera{" "}
           <ExternalLink aria-hidden="true" size={16} />
@@ -167,15 +165,18 @@ function HiringPlan() {
 }
 
 function AdministrativeSources() {
+  const signals = publicAdministrativeSignals.filter(({ source }) =>
+    isCurrent({ until: daysAfter(source.publishedAt, UNCONFIRMED_SIGNAL_DAYS) }),
+  );
+  if (!signals.length) return null;
   return (
     <section aria-labelledby="segnali-pubblici" className="work-block">
       <h2 id="segnali-pubblici">Segnali pubblici da verificare</h2>
       <p>
-        {SECONDARY_SOURCES_POLICY.summary} Questi elementi non alimentano i
-        conteggi sull'organico finché non sono confermati da fonti ufficiali o
-        atti pubblici pertinenti.
+        Notizie da verificare. Non entrano nei conteggi finché non le conferma una
+        fonte ufficiale.
       </p>
-      {publicAdministrativeSignals.map((signal) => (
+      {signals.map((signal) => (
         <article className="work-story" key={signal.id}>
           <div className="work-byline">
             <time dateTime={signal.source.publishedAt}>
@@ -243,9 +244,8 @@ function SampleStaffing() {
     <section aria-label="Sintesi degli indicatori" className="work-block">
       <h2>Dataset dimostrativo</h2>
       <p>
-        La simulazione per area usa dati di esempio, separati dai dati comunali.
-        Gli indicatori sono segnali di monitoraggio aggregato e non valutano
-        produttività individuale, responsabilità personali o correttezza degli
+        Simulazione con dati di esempio, non comunali. Gli indicatori sono
+        aggregati: non valutano persone, responsabilità o correttezza degli
         uffici.
       </p>
       <details className="work-fold">
@@ -403,18 +403,15 @@ function SampleStaffing() {
 export function MacchinaComunale() {
   return (
     <div className="civic-wrap civic-workforce">
-      <header className="work-top">
-        <div>
-          <h1 className="civic-title">Macchina comunale</h1>
-          <p className="civic-intro-text">
-            Quanti posti sono coperti e quali assunzioni ha programmato il
-            Comune?
-          </p>
-        </div>
+      <SectionCover section="chi-governa" title="Macchina comunale">
+        <p>
+          Quanti posti sono coperti e quali assunzioni ha programmato il
+          Comune?
+        </p>
         <Link href="/incarichimetro">
           Incarichi e consulenze <ArrowRight size={17} aria-hidden="true" />
         </Link>
-      </header>
+      </SectionCover>
       <div className="work-split work-official">
         <OrganicoComunale />
         <HiringPlan />
@@ -446,7 +443,7 @@ export function MacchinaComunale() {
             <p>
               La sostituzione dei dati di esempio dovrà documentare fonte, data
               di aggiornamento, metodo di estrazione e limiti d'uso pubblico per
-              ogni record, privilegiando PIAO, dotazione organica, piano dei
+              ogni dato, privilegiando PIAO, dotazione organica, piano dei
               fabbisogni, Amministrazione Trasparente e atti ufficiali
               pubblicati. Fonti giornalistiche o segnalazioni pubbliche possono
               orientare verifiche e richieste di accesso, ma restano escluse dai

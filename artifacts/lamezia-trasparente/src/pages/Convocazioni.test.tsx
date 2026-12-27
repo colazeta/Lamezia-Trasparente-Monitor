@@ -23,7 +23,10 @@ describe("Convocazioni: citizen entry routes", () => {
     window.history.replaceState(null, "", "/convocazioni");
     useListSedute.mockReturnValue({ data: undefined, isLoading: false, isError: true });
   });
-  afterEach(() => window.history.replaceState(null, "", "/"));
+  afterEach(() => {
+    vi.useRealTimers();
+    window.history.replaceState(null, "", "/");
+  });
   it("places upcoming notices and archive search ahead of the additional list", () => {
     useListSedute.mockReturnValue({ data: [extraSession], isLoading: false, isError: false });
     const clock = vi
@@ -48,10 +51,13 @@ describe("Convocazioni: citizen entry routes", () => {
         archive.compareDocumentPosition(coverage) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
-      const links = within(upcoming).getAllByRole("listitem");
-      expect(links).toHaveLength(3);
-      expect(links[0]).toHaveTextContent("9 dicembre 2026 alle ore 10:00");
+      const links = within(upcoming).getAllByRole("link");
+      expect(links.length).toBeGreaterThan(3);
+      expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(links.length);
+      expect(within(upcoming).getAllByRole("heading", { level: 3 }).reduce((sum, heading) => sum + Number(heading.querySelector("span")?.textContent?.split(" ")[0]), 0)).toBe(links.length);
+      expect(links[0].querySelector("time")).toHaveAttribute("datetime", "2026-12-09T10:00:00+01:00");
       expect(links[1]).toHaveTextContent("L’avviso riguarda più date");
+      fireEvent.click(screen.getByRole("button", { name: "Archivio" }));
       expect(coverage).toHaveAttribute("id", "convocazioni-elenco");
       expect(
         within(archive).getAllByRole("link", { name: "Apri scheda" }),
@@ -61,20 +67,19 @@ describe("Convocazioni: citizen entry routes", () => {
     }
   });
 
-  it("shows a clear fallback instead of zero counters or dead filters", () => {
+  it("shows only the archive instead of zero counters or dead filters", () => {
     render(<Convocazioni />);
-    expect(screen.getByText(/L’elenco aggiuntivo delle sedute non è disponibile/)).toBeVisible();
+    expect(screen.queryByText(/elenco aggiuntivo/)).not.toBeInTheDocument();
     expect(screen.queryByText("0 sedute visibili")).not.toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Filtri convocazioni" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Filtri e documenti delle sedute aggiuntive" })).not.toBeInTheDocument();
     expect(screen.getByRole("searchbox")).toBeVisible();
   });
 
-  it("distinguishes a successful empty list from an unavailable feed", () => {
+  it("does not announce an additional list that is empty", () => {
     useListSedute.mockReturnValue({ data: [], isLoading: false, isError: false });
     render(<Convocazioni />);
-    expect(screen.getByText(/Non ci sono schede nell’elenco aggiuntivo/)).toBeVisible();
-    expect(screen.queryByText(/non è disponibile/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/elenco aggiuntivo/)).not.toBeInTheDocument();
     expect(screen.queryByText("0 sedute visibili")).not.toBeInTheDocument();
   });
 
@@ -84,13 +89,14 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(screen.getByText(/Vedi le ultime schede disponibili/)).toBeVisible();
     expect(screen.getByText(extraSession.agenda)).toBeVisible();
     expect(screen.getByText(extraSession.agenda).closest("a")).toBeNull();
-    expect(screen.getByText("Nessuna scheda collegata a questa seduta.")).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Filtra per votazioni" })).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Filtra per organo" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Filtri e documenti delle sedute aggiuntive" })).toBeVisible();
   });
 
   it("keeps the administrative evidence separate from audio, minutes, and archive results", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     render(<Convocazioni />);
     const summary = screen.getByText("Registrazioni e trascrizioni del Consiglio");
     const note = summary.closest("details")!;
@@ -193,10 +199,21 @@ describe("Convocazioni: citizen entry routes", () => {
     render(<Convocazioni />);
     expect(screen.getByRole("searchbox")).toHaveValue("10 dicembre 2026 arti di strada");
     expect(screen.getByRole("status")).toHaveTextContent("1 scheda trovata");
+    expect(screen.getByRole("link", { name: "Apri scheda" })).toHaveAttribute(
+      "href", "/convocazioni/albo-2026-289929-commissione-iv-2026-12-10",
+    );
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "30 dicembre 2026 stadi" },
+    });
+    expect(screen.getByRole("status")).toHaveTextContent("1 scheda trovata");
+    expect(screen.getByRole("link", { name: "Apri scheda" })).toHaveAttribute(
+      "href", "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
+    );
   });
   it("uses the civil day of a sitting and retains the filters when combining it with a topic", () => {
     window.history.replaceState(null, "", "/convocazioni?src=home");
     render(<Convocazioni />);
+    fireEvent.click(screen.getByRole("button", { name: "Calendario" }));
     const calendar = within(screen.getByRole("group", { name: "Calendario delle sedute" }));
     const month = calendar.getByRole("combobox", { name: "Mese in archivio" });
     fireEvent.change(month, { target: { value: "2026-12" } });
@@ -211,7 +228,7 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(link.getAttribute("href")).toMatch(/commissione-iv-2026-12-10$/);
     expect(screen.getByText("Nell’avviso per più date").parentElement).toHaveTextContent("arti di strada");
     fireEvent.click(screen.getByRole("button", { name: "Azzera" }));
-    expect(location.search).toBe("?src=home");
+    expect(location.search).toBe("?src=home&vista=calendario");
   });
 
   it("keeps the active week aligned under the weekdays and lets mobile users open the entire month", () => {
@@ -261,7 +278,7 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(location.search).toContain("mese=2026-09");
     expect(location.search).not.toContain("giorno=");
     expect(screen.getByRole("status")).toHaveTextContent("Nessuna scheda trovata");
-    fireEvent.click(screen.getByRole("button", { name: /Senza data verificata/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Senza data/ }));
     expect(location.search).toContain("senzaData=1");
     expect(location.search).not.toContain("mese=");
     expect(screen.getByRole("status")).toHaveTextContent("2 schede trovate");

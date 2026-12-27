@@ -269,7 +269,7 @@ function buildWebMcpTools({
       name: "search_civic_documents",
       title: "Cerca atti civici",
       description:
-        "Cerca negli atti pubblici indicizzati da LameziaTrasparente. Usa questo tool per trovare documenti amministrativi per parole chiave e mostrare la stessa ricerca nell'interfaccia pubblica. I risultati sono informativi e devono essere verificati sulla fonte ufficiale.",
+        "Cerca negli atti pubblici indicizzati da Lumera. Usa questo tool per trovare documenti amministrativi per parole chiave e mostrare la stessa ricerca nell'interfaccia pubblica. I risultati sono informativi e devono essere verificati sulla fonte ufficiale.",
       inputSchema: {
         type: "object",
         additionalProperties: false,
@@ -317,7 +317,7 @@ function buildWebMcpTools({
       name: "filter_public_contracts",
       title: "Filtra contratti pubblici",
       description:
-        "Filtra i contratti pubblici disponibili in LameziaTrasparente per testo, procedura, importo o periodo e porta l'utente alla sezione civica corrispondente. Gli indicatori non costituiscono prova di irregolarità.",
+        "Filtra i contratti pubblici disponibili su Lumera per testo, procedura, importo o periodo e porta l'utente alla sezione civica corrispondente. Gli indicatori non costituiscono prova di irregolarità.",
       inputSchema: {
         type: "object",
         additionalProperties: false,
@@ -391,7 +391,7 @@ function buildWebMcpTools({
       name: "explore_pnrr_projects",
       title: "Esplora progetti PNRR",
       description:
-        "Cerca e filtra i progetti PNRR censiti da LameziaTrasparente per testo, missione o stato e porta l'utente alla sezione PNRR. Le informazioni vanno lette insieme alle fonti e alle note di aggiornamento.",
+        "Cerca e filtra i progetti PNRR censiti da Lumera per testo, missione o stato e porta l'utente alla sezione PNRR. Le informazioni vanno lette insieme alle fonti e alle note di aggiornamento.",
       inputSchema: {
         type: "object",
         additionalProperties: false,
@@ -438,7 +438,7 @@ function buildWebMcpTools({
       name: "inspect_civic_record",
       title: "Apri una scheda civica",
       description:
-        "Apre e restituisce una singola scheda pubblica già esposta da LameziaTrasparente. Usa `document` per un atto, `contract` per un contratto e `pnrr` per un progetto identificato dal CUP.",
+        "Apre e restituisce una singola scheda pubblica già esposta da Lumera. Usa `document` per un atto, `contract` per un contratto e `pnrr` per un progetto identificato dal CUP.",
       inputSchema: {
         type: "object",
         additionalProperties: false,
