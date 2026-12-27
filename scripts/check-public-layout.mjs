@@ -93,6 +93,7 @@ try {
         width:innerWidth, overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
         desktop:!!main && !!getComputedStyle(main).getPropertyValue('--desktop-heading'),
         title:heading?.innerText.slice(0,90) || null,
+        newsTitle:heading?.closest(".cr-edizione") ? getComputedStyle(heading).color : null,
         font:heading ? parseFloat(getComputedStyle(heading).fontSize) : null,
         home:!!main?.querySelector('#home-title'),
         content:main?.innerText.trim().length || 0
@@ -105,6 +106,7 @@ try {
     if (metrics.overflow > 2) errors.push("horizontal overflow");
     if (path === "/" && !metrics.home) errors.push("home unavailable");
     if (width>1024 && metrics.font>52.1) errors.push("oversized title");
+    if (width>1024 && metrics.newsTitle && metrics.newsTitle !== "rgb(255, 255, 255)") errors.push("news title on dark cover");
     if (!metrics.content) errors.push("empty main");
     rows.push({ path, height, ...metrics, errors });
     if (errors.length) failures.push({path,width,errors});

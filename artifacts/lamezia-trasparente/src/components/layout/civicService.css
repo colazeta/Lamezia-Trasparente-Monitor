@@ -130,5 +130,6 @@
   #contenuto-principale :is(.work-staff dd, .cr-numbers dd, .bike-big) {
     font-size: clamp(2rem, 2.85vw, 2.75rem);
   }
+  #contenuto-principale .cr-edizione h1 { color: white; }
   #contenuto-principale .sg-value { font-size: clamp(3rem, 4vw, 4rem); }
 }
