@@ -1270,11 +1270,13 @@
       "cost": "free",
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
-        "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/",
+        "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/298504"
       ],
-      "checked": "2026-12-25",
+      "checked": "2026-12-27",
       "family": true,
-      "end": "2026-12-26T20:30"
+      "end": "2026-12-26T20:30",
+      "note": "Viabilità: dalle 16 a fine rappresentazione, divieto di transito (salvo polizia ed emergenza) in via della Libertà, corso Vittorio Emanuele, via Scalfaro, vico II Cavour, vie Cavour, Fratelli Bandiera, D. Porchio, Cittadella e Addolorata. Ordinanza 338 del 26/12: nella premessa indica le 17:30, mentre il calendario comunale indica le 18:30; verificare l’orario prima di partire."
     },
     {
       "id": "gara-natale-27",
@@ -2258,11 +2260,13 @@
       "cost": "free",
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
-        "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/",
+        "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/298504"
       ],
-      "checked": "2026-12-25",
+      "checked": "2026-12-27",
       "family": true,
-      "end": "2027-01-06T20:30"
+      "end": "2027-01-06T20:30",
+      "note": "Viabilità: dalle 16 a fine rappresentazione, divieto di transito (salvo polizia ed emergenza) in via della Libertà, corso Vittorio Emanuele, via Scalfaro, vico II Cavour, vie Cavour, Fratelli Bandiera, D. Porchio, Cittadella e Addolorata. Ordinanza 338 del 26/12: nella premessa indica le 17:30, mentre il calendario comunale indica le 18:30; verificare l’orario prima di partire."
     },
     {
       "id": "ffaeeef2c89e3240",
