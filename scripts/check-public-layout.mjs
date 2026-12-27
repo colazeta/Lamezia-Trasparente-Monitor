@@ -104,7 +104,7 @@ try {
     if (metrics.width !== width || metrics.desktop !== (width>1024)) errors.push("breakpoint");
     if (metrics.overflow > 2) errors.push("horizontal overflow");
     if (path === "/" && !metrics.home) errors.push("home unavailable");
-    if (width>1024 && metrics.home && metrics.font>52.1) errors.push("home title");
+    if (width>1024 && metrics.font>52.1) errors.push("oversized title");
     if (!metrics.content) errors.push("empty main");
     rows.push({ path, height, ...metrics, errors });
     if (errors.length) failures.push({path,width,errors});
