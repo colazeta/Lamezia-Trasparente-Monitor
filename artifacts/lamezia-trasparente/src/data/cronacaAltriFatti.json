@@ -1,0 +1,89 @@
+[
+  {
+    "giorno": "2026-12-23",
+    "titolo": "Scontro mortale sulla SP 113 a San Pietro Lametino",
+    "testo": "Due auto si sono scontrate in serata. Una persona è morta e un’altra è rimasta ferita. La polizia locale ha effettuato i rilievi.",
+    "fonti": [
+      {
+        "nome": "ANSA",
+        "url": "https://www.ansa.it/calabria/notizie/2026/12/23/incidente-stradale-a-lamezia-terme-una-vittima-e-un-ferito_d5824e2e-d801-4a1b-8ef8-cbcf2378be92.html"
+      },
+      {
+        "nome": "Soverato Web",
+        "url": "https://www.soveratoweb.com/incidente-stradale-sulla-sp-113-un-deceduto-e-un-ferito/"
+      },
+      {
+        "nome": "Calabria News",
+        "url": "https://www.calabrianews.it/lamezia-terme-incidente-stradale-sulla-sp-113-un-deceduto-e-un-ferito/"
+      }
+    ]
+  },
+  {
+    "giorno": "2026-12-22",
+    "titolo": "Scordovillo, demolite tre unità abitative e una pertinenza",
+    "testo": "L’intervento della mattina rientra nel piano di trasferimento degli abitanti. Una delle tre unità era un container.",
+    "fonti": [
+      {
+        "nome": "CatanzaroInforma",
+        "url": "https://www.catanzaroinforma.it/cronaca/2026/12/22/scordovillo-nuove-demolizioni-ricollocato-circa-il-70-degli-originari-occupanti-del-campo/437928/"
+      },
+      {
+        "nome": "City One",
+        "url": "https://cityonelamezia.it/2026/12/22/scordovillo-nuova-operazione-demolizione-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari/"
+      },
+      {
+        "nome": "Corriere di Lamezia",
+        "url": "https://www.corrieredilamezia.it/attualita/2026_12_22/lamezia-scordovillo-nuova-operazione-di-demolizione-dei-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari-2_69504/"
+      }
+    ]
+  },
+  {
+    "giorno": "2026-12-03",
+    "titolo": "Scordovillo, tre abitazioni demolite",
+    "testo": "Nella stessa giornata le persone che vi abitavano hanno trovato sistemazione in altri alloggi.",
+    "fonti": [
+      {
+        "nome": "City One",
+        "url": "https://cityonelamezia.it/2026/12/03/scordovillo-nuova-fase-di-demolizioni-e-ricollocazione-delle-famiglie/"
+      },
+      {
+        "nome": "Corriere di Lamezia",
+        "url": "https://www.corrieredilamezia.it/attualita/2026_12_03/lamezia-scordovillo-nuova-operazione-di-demolizione-dei-manufatti-abusivi-e-di-ricollocazione-dei-nuclei-familiari_68892/"
+      }
+    ]
+  },
+  {
+    "giorno": "2026-11-17",
+    "titolo": "Quattro strutture abbattute a Scordovillo",
+    "testo": "I residenti sono stati trasferiti in appartamenti in città. Le due cronache del 18 novembre riferiscono l’intervento al giorno precedente.",
+    "fonti": [
+      {
+        "nome": "City One",
+        "url": "https://cityonelamezia.it/2026/11/18/campo-rom-di-scordovillo-proseguono-le-operazioni-di-abbattimento-delle-baracche-e-di-delocalizzazione-dei-rom/"
+      },
+      {
+        "nome": "Corriere di Lamezia",
+        "url": "https://www.corrieredilamezia.it/attualita/2026_11_18/lamezia-campo-rom-di-scordovillo-proseguono-le-operazioni-di-abbattimento-delle-baracche-e-di-delocalizzazione-dei-rom_68457/"
+      }
+    ]
+  },
+  {
+    "giorno": "2026-11-06",
+    "titolo": "Minipala precipita in un burrone",
+    "testo": "Durante la pulizia di un terreno privato il mezzo è precipitato per circa sei metri. Il conducente, soccorso dai vigili del fuoco, è morto il giorno successivo.",
+    "fonti": [
+      {
+        "nome": "Corriere di Lamezia",
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_11_06/lamezia-precipita-con-bobcat-in-un-burrone-soccorso-dai-vigili-del-fuoco_68119/"
+      },
+      {
+        "nome": "City One",
+        "url": "https://cityonelamezia.it/2026/11/08/cade-con-il-bobcat-in-un-burrone-di-sei-metri-a-lamezia-muore-imprenditore-edile/"
+      },
+      {
+        "nome": "ANSA",
+        "url": "https://www.ansa.it/calabria/notizie/2026/11/08/cade-in-un-burrone-alla-guida-del-bobcat-morto-un-imprenditore-edile_4ff7fbd4-07e1-4721-9641-5099728ddc64.html"
+      }
+    ]
+  }
+]
