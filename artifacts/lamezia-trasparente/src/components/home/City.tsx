@@ -22,5 +22,6 @@ export default function City(){
           <strong>{e.title}</strong>
         </span>
       </Link>)}/>
+    <small>Copertura parziale degli episodi riportati dalla stampa.</small>
   </section>;
 }
