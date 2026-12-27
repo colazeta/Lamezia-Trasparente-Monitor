@@ -1,6 +1,6 @@
 import { SectionCover } from "@/components/layout/SectionCover";
 import { ExternalLink, Search, SlidersHorizontal, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import { useLocation, useSearch } from "wouter";
 
 import { DeliberaRow } from "@/components/acts/DeliberaRow";
@@ -24,7 +24,7 @@ import { romeDay } from "@/lib/scadenze";
 import "@/components/acts/acts.css";
 import "@/components/layout/civicDirectory.css";
 
-const LATEST = 5;
+import "./delibereRegistro.css";
 const STEP = 30;
 
 const ORGANS: { value: DeliberaOrganFilter; label: string }[] = [
@@ -80,12 +80,6 @@ function byDay(items: readonly DeliberaListItem[]) {
   return [...days];
 }
 
-/**
- * `/delibere`: le ultime decisioni, poi la ricerca e tutto l’archivio.
- *
- * Chi arriva con un filtro nell’indirizzo trova subito i risultati. Durante la
- * lettura le ultime decisioni restano al loro posto: la pagina non salta.
- */
 export function Delibere() {
   const search = useSearch();
   const [, navigate] = useLocation();
@@ -106,17 +100,19 @@ export function Delibere() {
 
   const filtered = Boolean(
     state.query ||
-      state.organ !== "all" ||
-      theme !== ALL_DELIBERE_THEMES ||
-      state.year ||
-      state.dateFrom ||
-      state.dateTo ||
-      extra.fonte ||
-      extra.data ||
-      extra.pdf,
+    state.organ !== "all" ||
+    theme !== ALL_DELIBERE_THEMES ||
+    state.year ||
+    state.dateFrom ||
+    state.dateTo ||
+    extra.fonte ||
+    extra.data ||
+    extra.pdf,
   );
-  const [showLatest] = useState(!filtered);
-  const latest = showLatest ? items.slice(0, LATEST) : [];
+  const [searchOpen, setSearchOpen] = useState(Boolean(state.query));
+  const field = useRef<HTMLInputElement>(null);
+  const filters = useRef<HTMLDetailsElement>(null);
+  const [expanded, setExpanded] = useState(false);
 
   const found = filterDelibere(items, { ...state, theme }).filter(
     (item) =>
@@ -124,7 +120,12 @@ export function Delibere() {
       (!extra.pdf || item.archivedDocumentPath) &&
       (!extra.data || (extra.data === "atto") === Boolean(item.actDate)),
   );
-  const list = filtered ? found : found.slice(latest.length);
+  const list = found;
+  const counts = new Map<string, number>();
+  for (const row of list) {
+    const day = deliberaDay(row) ?? "";
+    counts.set(day, (counts.get(day) ?? 0) + 1);
+  }
 
   function update(
     patch: Partial<DeliberaFilterState> & Partial<typeof extra>,
@@ -153,6 +154,7 @@ export function Delibere() {
     }) ||
     "";
   const chosen = [
+    state.query && !searchOpen && state.query,
     themes.find(({ id }) => id === theme)?.label,
     period.length === 7
       ? monthName(`${period}-01`)
@@ -172,233 +174,273 @@ export function Delibere() {
     items.filter((item) => sourceOf(item) === source).length;
 
   return (
-    <div className="civic-wrap civic-directory acts-page">
+    <div className="civic-wrap civic-directory acts-page decisions-register">
       <PageMeta
         title="Delibere di Giunta e Consiglio"
         description="Le delibere di Giunta e Consiglio di Lamezia Terme, dalla più recente. Cerca per parola, numero, tema o periodo."
         path="/delibere"
       />
-      <SectionCover section="decisioni" title="Delibere">
-        <p>
-          Le decisioni di Giunta e Consiglio. L’archivio è parziale.
-        </p>
+      <SectionCover section="delibere" title="Delibere">
+        <p>Giunta e Consiglio · Archivio parziale</p>
       </SectionCover>
 
-      {latest.length > 0 ? (
-        <section aria-labelledby="ultime-delibere" className="acts-latest">
-          <h2 id="ultime-delibere">Le ultime</h2>
-          <ul>
-            {latest.map((item) => (
-              <DeliberaRow key={item.publicId} item={item} dated />
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section aria-labelledby="cerca-delibere">
-        <h2
-          id="cerca-delibere"
-          className={latest.length > 0 ? undefined : "sr-only"}
+      <div className="decisions-layout">
+        <section
+          aria-label="Cerca una delibera"
+          className="decisions-controls"
+          data-search={searchOpen}
         >
-          Cerca una delibera
-        </h2>
-        <form
-          role="search"
-          aria-label="Cerca tra le delibere"
-          className="acts-search"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <label>
-            <Search aria-hidden="true" />
-            <input
-              type="search"
-              aria-label="Cerca tra le delibere"
-              value={state.query}
-              placeholder="Una parola o un numero"
-              onChange={(event) =>
-                update({ query: event.target.value }, { replace: true })
-              }
-            />
-          </label>
-        </form>
-        <div role="group" aria-label="Organo" className="acts-kinds">
-          {ORGANS.map(({ value, label }) => (
+          <div className="decisions-bar">
+            {" "}
+            <div role="group" aria-label="Organo" className="acts-kinds">
+              {ORGANS.map(({ value, label }) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={state.organ === value}
+                  onClick={() => update({ organ: value })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <button
-              key={value}
-              type="button"
-              aria-pressed={state.organ === value}
-              onClick={() => update({ organ: value })}
+              className="decisions-toggle"
+              aria-label="Cerca"
+              aria-expanded={searchOpen}
+              aria-controls="decision-search"
+              onClick={() => {
+                setSearchOpen(!searchOpen);
+                if (!searchOpen)
+                  requestAnimationFrame(() => field.current?.focus());
+              }}
             >
-              {label}
+              <Search aria-hidden="true" />
             </button>
-          ))}
-        </div>
-        <details className="acts-filters">
-          <summary>
-            <SlidersHorizontal aria-hidden="true" /> Altri filtri
-          </summary>
-          <div>
-            <label>
-              Tema
-              <select
-                value={theme}
-                onChange={(event) => update({ theme: event.target.value })}
-              >
-                <option value={ALL_DELIBERE_THEMES}>Tutti</option>
-                {themes.map(({ id, label }) => (
-                  <option key={id} value={id}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Periodo
-              <select
-                value={period}
-                onChange={(event) => {
-                  const value = event.target.value;
-                  update(
-                    value.length === 7
-                      ? { ...monthRange(value), year: "" }
-                      : { year: value, dateFrom: "", dateTo: "" },
-                  );
-                }}
-              >
-                <option value="">
-                  {state.dateFrom || state.dateTo ? "Date scelte" : "Tutto"}
-                </option>
-                {deliberaYearOptions(items).map((year) => (
-                  <option key={year} value={year}>
-                    Anno {year}
-                  </option>
-                ))}
-                {months.map((month) => (
-                  <option key={month} value={month}>
-                    {monthName(`${month}-01`)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Dal
-              <input
-                type="date"
-                value={state.dateFrom}
-                max={state.dateTo || undefined}
-                onChange={(event) =>
-                  update({ dateFrom: event.target.value, year: "" })
-                }
-              />
-            </label>
-            <label>
-              Al
-              <input
-                type="date"
-                value={state.dateTo}
-                min={state.dateFrom || undefined}
-                onChange={(event) =>
-                  update({ dateTo: event.target.value, year: "" })
-                }
-              />
-            </label>
-            <label>
-              Fonte
-              <select
-                value={extra.fonte}
-                onChange={(event) => update({ fonte: event.target.value })}
-              >
-                <option value="">Tutte</option>
-                {Object.entries(SOURCES).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Data
-              <select
-                value={extra.data}
-                onChange={(event) => update({ data: event.target.value })}
-              >
-                <option value="">Tutte</option>
-                {Object.entries(DATES).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="acts-check">
-              <input
-                type="checkbox"
-                checked={Boolean(extra.pdf)}
-                onChange={(event) =>
-                  update({ pdf: event.target.checked ? "1" : "" })
-                }
-              />
-              Solo con il PDF
-            </label>
+            <button
+              className="decisions-toggle"
+              aria-label="Filtri"
+              aria-expanded={expanded}
+              aria-controls="decision-filters"
+              onClick={() => {
+                if (filters.current)
+                  filters.current.open = !filters.current.open;
+              }}
+            >
+              <SlidersHorizontal aria-hidden="true" />
+            </button>
           </div>
-        </details>
-        <div className="acts-count">
-          <p role="status">
-            {filtered
-              ? found.length === 1
-                ? "1 delibera"
-                : `${found.length} delibere`
-              : latest.length > 0
-                ? `Altre ${list.length} delibere`
+          <form
+            id="decision-search"
+            role="search"
+            aria-label="Cerca tra le delibere"
+            className="acts-search"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <label>
+              <Search aria-hidden="true" />
+              <input
+                type="search"
+                ref={field}
+                aria-label="Cerca tra le delibere"
+                value={state.query}
+                placeholder="Una parola o un numero"
+                onChange={(event) =>
+                  update({ query: event.target.value }, { replace: true })
+                }
+              />
+            </label>
+          </form>
+          <details
+            className="acts-filters"
+            id="decision-filters"
+            ref={filters}
+            onToggle={(e) => setExpanded(e.currentTarget.open)}
+          >
+            <summary>
+              <SlidersHorizontal aria-hidden="true" /> Altri filtri
+            </summary>
+            <div>
+              <label>
+                Tema
+                <select
+                  value={theme}
+                  onChange={(event) => update({ theme: event.target.value })}
+                >
+                  <option value={ALL_DELIBERE_THEMES}>Tutti</option>
+                  {themes.map(({ id, label }) => (
+                    <option key={id} value={id}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Periodo
+                <select
+                  value={period}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    update(
+                      value.length === 7
+                        ? { ...monthRange(value), year: "" }
+                        : { year: value, dateFrom: "", dateTo: "" },
+                    );
+                  }}
+                >
+                  <option value="">
+                    {state.dateFrom || state.dateTo ? "Date scelte" : "Tutto"}
+                  </option>
+                  {deliberaYearOptions(items).map((year) => (
+                    <option key={year} value={year}>
+                      Anno {year}
+                    </option>
+                  ))}
+                  {months.map((month) => (
+                    <option key={month} value={month}>
+                      {monthName(`${month}-01`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Dal
+                <input
+                  type="date"
+                  value={state.dateFrom}
+                  max={state.dateTo || undefined}
+                  onChange={(event) =>
+                    update({ dateFrom: event.target.value, year: "" })
+                  }
+                />
+              </label>
+              <label>
+                Al
+                <input
+                  type="date"
+                  value={state.dateTo}
+                  min={state.dateFrom || undefined}
+                  onChange={(event) =>
+                    update({ dateTo: event.target.value, year: "" })
+                  }
+                />
+              </label>
+              <label>
+                Fonte
+                <select
+                  value={extra.fonte}
+                  onChange={(event) => update({ fonte: event.target.value })}
+                >
+                  <option value="">Tutte</option>
+                  {Object.entries(SOURCES).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Data
+                <select
+                  value={extra.data}
+                  onChange={(event) => update({ data: event.target.value })}
+                >
+                  <option value="">Tutte</option>
+                  {Object.entries(DATES).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="acts-check">
+                <input
+                  type="checkbox"
+                  checked={Boolean(extra.pdf)}
+                  onChange={(event) =>
+                    update({ pdf: event.target.checked ? "1" : "" })
+                  }
+                />
+                Solo con il PDF
+              </label>
+            </div>
+          </details>
+        </section>
+        <div className="decisions-results">
+          <div className={filtered ? "acts-count" : "sr-only"}>
+            <p role="status">
+              {filtered
+                ? found.length === 1
+                  ? "1 delibera"
+                  : `${found.length} delibere`
                 : `${items.length} delibere`}
-            {chosen.length > 0 ? `: ${chosen.join(", ")}` : null}
-          </p>
-          {filtered ? (
+              {chosen.length > 0 ? `: ${chosen.join(", ")}` : null}
+            </p>
+            {filtered ? (
+              <button
+                type="button"
+                onClick={() =>
+                  update({
+                    ...DEFAULT_DELIBERA_FILTERS,
+                    fonte: "",
+                    data: "",
+                    pdf: "",
+                  })
+                }
+              >
+                <X aria-hidden="true" /> Azzera
+              </button>
+            ) : null}
+          </div>
+          {byDay(list.slice(0, steps * STEP)).map(([day, group], i) => (
+            <section
+              className={i === 0 ? "acts-latest" : undefined}
+              key={day}
+              aria-labelledby={`giorno-${day}`}
+            >
+              <h2 id={`giorno-${day}`} className="acts-day">
+                {day ? (
+                  <time dateTime={day}>{dayLabel(day)}</time>
+                ) : (
+                  "Senza data"
+                )}
+                <span>
+                  {group.length !== counts.get(day)
+                    ? group.length + " di "
+                    : ""}
+                  {counts.get(day)}{" "}
+                  {counts.get(day) === 1 ? "delibera" : "delibere"}
+                </span>
+              </h2>
+              <ul>
+                {group.map((item) => (
+                  <DeliberaRow
+                    key={item.publicId}
+                    item={item}
+                    register
+                    returnSearch={search}
+                  />
+                ))}
+              </ul>
+            </section>
+          ))}
+
+          {list.length === 0 ? (
+            <p className="acts-empty">
+              Nessuna delibera con questi filtri. Prova con una parola sola.
+            </p>
+          ) : null}
+          {list.length > steps * STEP ? (
             <button
               type="button"
-              onClick={() =>
-                update({
-                  ...DEFAULT_DELIBERA_FILTERS,
-                  fonte: "",
-                  data: "",
-                  pdf: "",
-                })
-              }
+              className="acts-more"
+              onClick={() => update({}, { more: steps + 1, replace: true })}
             >
-              <X aria-hidden="true" /> Azzera
+              Mostra altre delibere
             </button>
           ) : null}
         </div>
-      </section>
-
-      {byDay(list.slice(0, steps * STEP)).map(([day, group]) => (
-        <section key={day} aria-labelledby={`giorno-${day}`}>
-          <h2 id={`giorno-${day}`} className="acts-day">
-            {day ? <time dateTime={day}>{dayLabel(day)}</time> : "Senza data"}
-          </h2>
-          <ul>
-            {group.map((item) => (
-              <DeliberaRow key={item.publicId} item={item} />
-            ))}
-          </ul>
-        </section>
-      ))}
-
-      {list.length === 0 ? (
-        <p className="acts-empty">
-          Nessuna delibera con questi filtri. Prova con una parola sola.
-        </p>
-      ) : null}
-      {list.length > steps * STEP ? (
-        <button
-          type="button"
-          className="acts-more"
-          onClick={() => update({}, { more: steps + 1, replace: true })}
-        >
-          Mostra altre delibere
-        </button>
-      ) : null}
-
+      </div>
       <details className="acts-method">
         <summary>Che cosa c’è e che cosa manca</summary>
         <p>

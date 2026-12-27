@@ -80,6 +80,17 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "welfare-tavoli-permanenti-forum-terzo-settore-2025": {
+    status: "partially_verified",
+    primaryAuthority: {
+      id: "comune-lamezia-terme",
+      label: "Comune di Lamezia Terme — capofila dell’Ambito Territoriale Sociale",
+      level: "municipal",
+      sourceLabel: "Comune — avvisi ATS del 30 ottobre e del 24 dicembre 2026; determinazioni n. 1656 e n. 2168",
+      sourceUrl: "https://comune.lamezia-terme.cz.it/it/news/2101326",
+    },
+    note: "L’avviso ufficiale del 30 ottobre identifica il Comune come capofila ATS e l’avviso del 24 dicembre documenta che il settore competente ha disposto l’avvio dei tavoli e pubblicato l’elenco degli ammessi. È verificato il ruolo procedurale comunale nella costituzione dei tavoli, non l’intera ripartizione delle attribuzioni nella co-programmazione dei servizi, né la competenza esclusiva. Fonte complementare: https://comune.lamezia-terme.cz.it/it/news/manifestazione-di-interesse-per-la-costituzione-dei-tavoli-tematici-permanenti . Nessuna inferenza dal destinatario o dalla materia.",
+  },
 "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026": {
   "status": "partially_verified",
   "primaryAuthority": {

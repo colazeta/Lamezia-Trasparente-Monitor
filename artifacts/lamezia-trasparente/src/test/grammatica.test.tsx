@@ -89,3 +89,24 @@ it("rende consultabili le definizioni nei paragrafi e nella ricerca", () => {
   expect(screen.queryAllByRole("table")).toHaveLength(0);
   expect(document.querySelector("#analisi-passato")).toBeTruthy();
 });
+
+it("conserva il confronto di numero e le due grafie storiche", () => {
+  const forms = (chapter: number, section: number) =>
+    manual.chapters[chapter - 1].sections[section - 1].examples.map(e => e.form);
+  expect(forms(5, 6)).toEqual(["assetta", "assettanu"]);
+  expect(forms(3, 5)).toContain("ancilicchj");
+  expect(forms(3, 5)).toContain("Angilicchj");
+  expect(manual.sources.L10.area).toBe("Nicastro");
+});
+
+it("distingue vua nome e verbo e collega il periodo alla lezione", () => {
+  const section = (chapter: number, number: number) =>
+    manual.chapters[chapter - 1].sections[number - 1];
+  expect(section(3, 6).examples[0].it).toBe("i buoi");
+  expect(section(7, 4).examples[0].it).toBe("se vuoi vivere");
+  const lesson = lessons.find(l => l.id === "tempo-riposo")!;
+  const parts = section(9, 5).examples;
+  expect(parts.every(e => e.ref === lesson.source)).toBe(true);
+  expect(parts[1].form).toBe(lesson.options[lesson.answer]);
+  expect(section(6, 5).examples.slice(-2).map(e => e.form)).toEqual(["dunau", "mustrau"]);
+});

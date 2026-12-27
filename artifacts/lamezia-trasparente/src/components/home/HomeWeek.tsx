@@ -1,3 +1,4 @@
+import { Pages } from "./Pages";
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { Link } from "wouter";
@@ -49,13 +50,10 @@ export default function HomeWeek({ now }: { now: Date }) {
   const clock = inRome(now);
   const week = weekAhead(clock);
   const [picked, setPicked] = useState("");
-  const [all, setAll] = useState(false);
   const current =
     week.find(({ day }) => day === picked) ??
     week.find(({ items }) => items.length) ??
     week[0];
-  const shown = all ? current.items : current.items.slice(0, FIRST);
-  const more = current.items.length - shown.length;
   // A week without collected events says nothing about the city.
   if (!week.some(({ items }) => items.length))
     return (
@@ -78,7 +76,6 @@ export default function HomeWeek({ now }: { now: Date }) {
             aria-label={`${localDate(day, { weekday: "long", day: "numeric", month: "long" })}, ${items.length === 1 ? "1 evento" : `${items.length} eventi`}`}
             onClick={() => {
               setPicked(day);
-              setAll(false);
             }}
           >
             <span>{localDate(day, { weekday: "short" })}</span>
@@ -89,11 +86,9 @@ export default function HomeWeek({ now }: { now: Date }) {
           </button>
         ))}
       </div>
-      {shown.length ? (
-        <ul>
-          {shown.map((event) => (
-            <li key={event.id}>
-              <Link
+      {current.items.length ? (
+        <Pages key={current.day} name="Appuntamenti" size={FIRST} items={current.items.map(event => (
+              <Link key={event.id}
                 className="civic-row"
                 href={`${agenda}?evento=${encodeURIComponent(event.id)}`}
               >
@@ -101,23 +96,15 @@ export default function HomeWeek({ now }: { now: Date }) {
                 <span>
                   <strong>{event.title}</strong>
                   <small>
-                    {[places[event.place].name, event.status && changes[event.status]]
+                    {[event.category, places[event.place].name, event.status && changes[event.status]]
                       .filter(Boolean)
                       .join(" · ")}
                   </small>
                 </span>
-                <ChevronRight size={19} aria-hidden="true" />
               </Link>
-            </li>
-          ))}
-        </ul>
+        ))}/>
       ) : (
         <p className="home-day-empty">Nessun evento in agenda per questo giorno.</p>
-      )}
-      {more > 0 && (
-        <button type="button" className="home-more" onClick={() => setAll(true)}>
-          {more === 1 ? "Un altro evento" : `Altri ${more} eventi`}
-        </button>
       )}
       {lastEdition && addDays(lastEdition, 7) < clock.slice(0, 10) && (
         <p className="home-caution">

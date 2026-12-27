@@ -69,7 +69,7 @@ export interface Place {
 export const destinations = [
   { tab: "oggi", href: "/", label: "Oggi", Icon: CalendarDays },
   { tab: "atlante", href: ATLAS.href, label: ATLAS.label, Icon: MapPinned },
-  { tab: "archivio", href: "/esplora", label: "Archivio", Icon: LibraryBig },
+  { tab: "archivio", href: "/esplora", label: "Esplora", Icon: LibraryBig },
   { tab: OBSERVATORY.slug, href: OBSERVATORY.href, label: OBSERVATORY.label, Icon: Telescope },
   { tab: "dati", href: DATA_CATALOG, label: DATA.label, Icon: Database },
 ] as const;

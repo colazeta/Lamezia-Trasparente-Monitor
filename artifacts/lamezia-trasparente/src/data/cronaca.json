@@ -743,16 +743,19 @@
       "codici": [
         "I01"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a29329-9be6-7d5e-91d6-aef205a55214",
         "schema_version": "1.0-draft.1",
         "record_status": "published",
         "event_form": "discrete",
         "title": "Pneumatici danneggiati su due auto in sosta",
-        "summary": "Le fonti descrivono un unico intervento a Sambiase per i danni a due vetture. I carabinieri hanno acquisito le registrazioni delle telecamere e segnalato il caso alla procura.",
+        "summary": "Due auto in sosta a Sambiase sono state trovate con gli pneumatici tagliati. La segnalazione è del 4 novembre. Le cronache collocano il danneggiamento fra la notte precedente e la mattina, con indicazioni diverse sul momento esatto.",
+        "procedural_summary": "I carabinieri hanno acquisito le registrazioni delle telecamere e riferito il caso alla Procura.",
         "temporal": {
-          "start": "2026-11-04",
-          "precision": "exact_date"
+          "start": "2026-11-03",
+          "end": "2026-11-04",
+          "precision": "bounded_interval"
         },
         "privacy_tier": "suppressed",
         "locations": [
@@ -784,15 +787,27 @@
             "source_type": "press_secondary",
             "url": "https://www.corrieredilamezia.it/cronaca/2026_11_04/lamezia-atti-vandalici-contro-auto-in-sosta-una-denuncia_68053/",
             "published_at": "2026-11-04"
+          },
+          {
+            "source_id": "01a2b786-bc71-71e2-9d1e-2493028223de",
+            "source_type": "press_secondary",
+            "url": "https://www.tenonline.tv/news/cronaca/lamezia-terme-taglia-le-gomme-a-due-auto-in-sosta-identificato-e-denunciato/",
+            "published_at": "2026-11-04"
+          },
+          {
+            "source_id": "01a2b786-bc71-76a1-ad78-65a618cb3bb2",
+            "source_type": "press_secondary",
+            "url": "https://www.videocalabria.it/2026/11/04/lamezia-terme-tagliati-gli-pneumatici-a-due-auto-individuato-un-uomo/",
+            "published_at": "2026-11-04"
           }
         ],
         "quality": {
-          "source_count": 2,
-          "has_source_conflict": false,
+          "source_count": 4,
+          "has_source_conflict": true,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T11:15:07+00:00"
+        "updated_at": "2026-12-27T12:43:10+00:00"
       }
     },
     {
@@ -908,15 +923,21 @@
             "source_type": "press_secondary",
             "url": "https://www.corrieredellacalabria.it/2026/12/06/irruzione-nella-farmacia-di-lamezia-il-volto-coperto-la-pistola-e-la-paura-dei-clienti-cosi-ha-agito-il-rapinatore-video/",
             "published_at": "2026-12-06"
+          },
+          {
+            "source_id": "01a2b718-974a-7a70-bafa-84d0f4b8a17d",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/12/06/la-dinamica-della-rapina-in-farmacia-le-fasi-dellassalto/",
+            "published_at": "2026-12-06"
           }
         ],
         "quality": {
-          "source_count": 3,
+          "source_count": 4,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T11:15:07+00:00"
+        "updated_at": "2026-12-27T10:42:51+00:00"
       }
     },
     {
@@ -3653,7 +3674,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Incendio in un impianto di trattamento dei rifiuti",
-        "summary": "Le fiamme hanno interessato un capannone nei pressi della strada statale 280. Arpacal ha monitorato la qualità dell’aria. Le fonti collocano il rogo in località diverse.",
+        "summary": "Le fiamme hanno interessato un capannone nei pressi della strada statale 280. Per gli inquinanti misurati nell’area campionata tra il 14 e il 15 luglio, Arpacal non ha rilevato superamenti dei limiti normativi. Le fonti collocano il rogo in località diverse.",
         "temporal": {
           "start": "2025-07-13",
           "precision": "exact_date"
@@ -3724,15 +3745,21 @@
             "source_type": "press_secondary",
             "url": "https://www.corrieredilamezia.it/attualita/2025_07_17/incendio-ecologia-oggi-a-lamezia-terme-arpacal-comunica-gli-esiti-del-monitoraggio-dellaria_54400/",
             "published_at": "2025-07-17"
+          },
+          {
+            "source_id": "01a2b61a-22d7-76f8-9603-9fc5c92d9651",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/ultimora/incendio-in-azienda-rifiuti-a-lamezia-arpacal-nessuna-criticita-valori-nella-norma.html",
+            "published_at": "2025-07-16"
           }
         ],
         "quality": {
-          "source_count": 8,
+          "source_count": 9,
           "has_source_conflict": true,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T21:51:22+00:00"
+        "updated_at": "2026-12-27T06:04:55+00:00"
       }
     },
     {
@@ -4211,8 +4238,8 @@
         "schema_version": "1.0-draft.1",
         "record_status": "published",
         "event_form": "discrete",
-        "title": "Minacce via e-mail, evacuato un liceo",
-        "summary": "Un messaggio con minacce di attentato ha portato all’evacuazione di un liceo. La scheda riguarda soltanto l’allarme a Lamezia nella serie di segnalazioni nazionali.",
+        "title": "Minacce via e-mail, evacuate più scuole",
+        "summary": "L’allarme dell’11 novembre ha portato all’evacuazione di più scuole in città, alcune per precauzione. Le verifiche si sono concluse senza riscontri di ordigni. Le fonti non permettono di contare una minaccia distinta per ogni scuola evacuata.",
         "temporal": {
           "start": "2026-11-11",
           "precision": "exact_date"
@@ -4253,15 +4280,39 @@
             "source_type": "press_secondary",
             "url": "https://www.corrieredilamezia.it/attualita/2026_11_11/allarme-bomba-nelle-scuole-in-tutta-italia-paura-anche-a-lamezia-terme-studenti-evacuati-dopo-le-minacce-via-email_68242/",
             "published_at": "2026-11-11"
+          },
+          {
+            "source_id": "01a2b718-9783-726c-abc8-736977f44d04",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/11/12/allarme-bomba-scuole-nuove-evacuazioni-calabria-12-novembre/",
+            "published_at": "2026-11-12"
+          },
+          {
+            "source_id": "01a2b718-9783-7216-8039-283d5353792e",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/11/12/allarme-bomba-la-minaccia-digitale-diventa-un-attacco-alla-quotidianita-la-calabria-e-lemergenza-nazionale/",
+            "published_at": "2026-11-12"
+          },
+          {
+            "source_id": "01a2b718-9783-7f9a-a090-75e384bf3c78",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-allarme-bomba-evacuate-diverse-scuole-in-citta.html",
+            "published_at": "2026-11-11"
+          },
+          {
+            "source_id": "01a2b74c-e898-7fd6-a233-baed9f82586f",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/11/11/allarme-bomba-scuole-lamezia-mail-minacce-campanella/",
+            "published_at": "2026-11-11"
           }
         ],
         "quality": {
-          "source_count": 3,
+          "source_count": 7,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T21:51:22+00:00"
+        "updated_at": "2026-12-27T11:40:00+00:00"
       }
     },
     {
@@ -5058,6 +5109,450 @@
           "privacy_review": "passed"
         },
         "updated_at": "2026-12-21T10:11:39+01:00"
+      }
+    },
+    {
+      "codici": [
+        "T02"
+      ],
+      "evento": {
+        "event_id": "01a2b703-7aeb-7060-99ab-743099bf10a7",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Furto in un’abitazione durante la Novena",
+        "summary": "La comunità parrocchiale riferisce un furto in casa nella serata del 18 dicembre. Le tre testate riportano lo stesso appello. L’indirizzo della chiesa non localizza l’abitazione.",
+        "temporal": {
+          "start": "2026-12-18",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b703-7aeb-7ebf-9fe9-460f4774d048",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b703-7aea-7fac-863c-eca5fa4d4c31",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-furto-durante-la-novena-di-natale-appello-della-comunita-di-santa-maria-goretti/",
+            "published_at": "2026-12-21"
+          },
+          {
+            "source_id": "01a2b703-7aea-760a-a05d-f55d8058279d",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/ultimora/lamezia-furto-in-casa-durante-la-novena-di-natale-dalla-parrocchia-santa-maria-goretti-appello-per-una-maggiore-sicurezza.html",
+            "published_at": "2026-12-21"
+          },
+          {
+            "source_id": "01a2b74c-e85a-7f3f-a2d1-737dba2259c4",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/12/21/icurezza-e-bene-comune-la-comunita-di-santa-maria-goretti-propone-un-dialogo-con-le-istituzioni/",
+            "published_at": "2026-12-21"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T11:40:00+00:00"
+      }
+    },
+    {
+      "codici": [
+        "V01",
+        "V02"
+      ],
+      "evento": {
+        "event_id": "01a2b703-da76-7810-9243-e5c8c277f3fe",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Aggressione nella sede del Comune",
+        "summary": "Il sindaco ha riferito di un’aggressione avvenuta in municipio il 13 novembre. Il giorno dopo la persona aggredita ha riferito anche minacce nello stesso episodio. Le dichiarazioni di solidarietà non costituiscono fatti distinti.",
+        "temporal": {
+          "start": "2026-11-13",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b703-da76-7432-8137-6b132515aad2",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a2b74c-e911-72b3-8507-8ef3fd382bbf",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b703-da76-7f59-8ebe-c192a2a5f47c",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/11/13/aggredito-nella-sede-del-comune-lassessore-al-welfare-di-lamezia-terme_a57528d9-35a9-426a-8bc6-30b27f38053b.html",
+            "published_at": "2026-11-13"
+          },
+          {
+            "source_id": "01a2b703-da76-7583-b1e7-248a8e046e96",
+            "source_type": "press_secondary",
+            "url": "https://www.quotidianodelsud.it/calabria/catanzaro/cronache/politica/2026/11/13/aggredito-assessore-al-welfare-del-comune-di-lamezia-terme",
+            "published_at": "2026-11-13"
+          },
+          {
+            "source_id": "01a2b74c-e911-7d5c-b004-b6d6184efb16",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziainforma.it/politica/2026/11/14/non-mi-faccio-intimidire-e-continuero-a-lavorare-per-lamezia-e-per-il-superamento-del-campo-rom/70280/",
+            "published_at": "2026-11-14"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T11:40:00+00:00"
+      }
+    },
+    {
+      "codici": [
+        "L03"
+      ],
+      "evento": {
+        "event_id": "01a2b718-9660-7c33-a68c-a7b3125a46f4",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Sequestro di alimenti in un negozio",
+        "summary": "I carabinieri hanno sequestrato oltre una tonnellata di alimenti scaduti o mal conservati. Le fonti riferiscono una sanzione e la sospensione dell’attività. Le cronache del 25 marzo indicano il fine settimana precedente, senza precisare il giorno. L’intervallo comprende anche il venerdì sera.",
+        "temporal": {
+          "start": "2026-03-20",
+          "end": "2026-03-22",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b718-9660-7bd7-a208-08fd1b1fa175",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b718-9660-7bb2-9704-6aaa6a75db09",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/03/25/cibo-scaduto-e-conservato-male-sequestrata-oltre-una-tonnellata_9861a2b8-3a52-4ad8-b49e-2899d76e4a16.html",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-707f-af45-91d41428147d",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/03/25/lamezia-terme-controlli-a-tappeto-dei-carabinieri-video/",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-7ce2-a42b-a9c60917f9aa",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-controlli-straordinari-nel-weekend-sequestri-alimentari-sanzioni-e-scoperti-lavoratori-in-nero-video.html",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b74c-e8d1-700b-97c7-f5c094d1f45e",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/attualita/2026_12_17/i-carabinieri-del-comando-provinciale-di-catanzaro-presentano-il-bilancio-delle-attivita-del-2026_69293/",
+            "published_at": "2026-12-17"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T11:40:00+00:00"
+      }
+    },
+    {
+      "codici": [
+        "L02"
+      ],
+      "evento": {
+        "event_id": "01a2b718-96dc-7b1f-abc0-cf5e0572cef2",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Lavoro irregolare in un esercizio pubblico",
+        "summary": "In un locale diverso dal negozio di alimentari, gli ispettori hanno segnalato lavoro irregolare. Le fonti riferiscono una sospensione e una sanzione. Alcuni titoli e i testi divergono sul numero dei lavoratori coinvolti. Le cronache del 25 marzo indicano il fine settimana precedente, senza precisare il giorno. L’intervallo comprende anche il venerdì sera.",
+        "temporal": {
+          "start": "2026-03-20",
+          "end": "2026-03-22",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b718-96dc-7004-b5fa-45510ffb932c",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b718-9660-7bb2-9704-6aaa6a75db09",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/03/25/cibo-scaduto-e-conservato-male-sequestrata-oltre-una-tonnellata_9861a2b8-3a52-4ad8-b49e-2899d76e4a16.html",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-707f-af45-91d41428147d",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/03/25/lamezia-terme-controlli-a-tappeto-dei-carabinieri-video/",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-7ce2-a42b-a9c60917f9aa",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-controlli-straordinari-nel-weekend-sequestri-alimentari-sanzioni-e-scoperti-lavoratori-in-nero-video.html",
+            "published_at": "2026-03-25"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": true,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T10:42:51+00:00"
+      }
+    },
+    {
+      "codici": [
+        "D01"
+      ],
+      "evento": {
+        "event_id": "01a2b718-9712-7284-ad34-dbfd90b354ff",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Segnalazione alla Prefettura per una dose di marijuana",
+        "summary": "Durante i controlli in centro i carabinieri hanno trovato una dose di marijuana. Le fonti riferiscono una segnalazione alla Prefettura e non indicano attività di spaccio. Le cronache del 25 marzo indicano il fine settimana precedente, senza precisare il giorno. L’intervallo comprende anche il venerdì sera.",
+        "temporal": {
+          "start": "2026-03-20",
+          "end": "2026-03-22",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b718-9712-7ee3-8626-390b79fb0fd0",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b718-9660-707f-af45-91d41428147d",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/03/25/lamezia-terme-controlli-a-tappeto-dei-carabinieri-video/",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9712-76b2-b0f7-4c27855e5006",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/03/25/lamezia-serrati-controlli-dei-carabinieri-alimenti-sequestrati-e-scoperti-2-lavoratori-in-nero/",
+            "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b718-9660-7ce2-a42b-a9c60917f9aa",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-controlli-straordinari-nel-weekend-sequestri-alimentari-sanzioni-e-scoperti-lavoratori-in-nero-video.html",
+            "published_at": "2026-03-25"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T10:42:51+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T08"
+      ],
+      "evento": {
+        "event_id": "01a2b74c-e79f-7ba6-81f0-6e82fd19933d",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "continuous_episode",
+        "title": "Segnalata un’occupazione nell’ex opificio",
+        "summary": "Il 13 novembre una proposta di riqualificazione descrive come occupato senza titolo l’ex opificio per l’olio, vicino all’ex zuccherificio. Le tre testate riprendono la stessa dichiarazione politica. La data indica la segnalazione. Restano da verificare il titolo di occupazione e la data di inizio.",
+        "temporal": {
+          "start": "2026-11-13",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b74c-e79f-791c-b2a8-5c6ee6916eed",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b74c-e79f-774a-98df-875ec309f9c6",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/11/13/lamezia-una-cittadella-multifunzionale-nellarea-ex-zuccherificio-la-proposta-di-forza-italia/",
+            "published_at": "2026-11-13"
+          },
+          {
+            "source_id": "01a2b74c-e79f-7a1f-9e49-a88d477ef6c3",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/politica/2026_11_13/lamezia-una-cittadella-multifunzionale-nel-cuore-della-calabria-forza-italia-rilancia-la-rigenerazione-dellarea-ex-zuccherificio-ed-ex-opificio_68279/",
+            "published_at": "2026-11-13"
+          },
+          {
+            "source_id": "01a2b74c-e79f-73a0-90e3-24830b037f4f",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/ex-zuccherificio-forza-italia-propone-una-cittadella-multifunzionale/",
+            "published_at": "2026-11-13"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T11:40:00+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a2b74c-e81f-7cf3-b42e-d1569ecbf7c8",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Secondo incendio in un alloggio di edilizia pubblica",
+        "summary": "Due cronache del 14 novembre distinguono un nuovo incendio da quello già documentato il 23 luglio nello stesso alloggio. Le date delimitano il periodo possibile tra il primo intervento e la notizia del secondo. Giorno preciso e origine delle fiamme restano incerti.",
+        "temporal": {
+          "start": "2026-07-23",
+          "end": "2026-11-14",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b74c-e81f-72fc-afe5-e7eb9afe04c9",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a297de-79ff-74dc-b578-0b5dcd022f0b",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/11/14/lamezia-nuovo-incendio-in-un-alloggio-aterp-di-via-miceli-e-lo-stesso-gia-danneggiato-a-luglio/",
+            "published_at": "2026-11-14"
+          },
+          {
+            "source_id": "01a297de-79ff-73f0-90aa-37c001417daa",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-incendio-in-un-appartamento-in-via-miceli-intervenuti-i-carabinieri.html",
+            "published_at": "2026-11-14"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T11:40:00+00:00"
       }
     }
   ]

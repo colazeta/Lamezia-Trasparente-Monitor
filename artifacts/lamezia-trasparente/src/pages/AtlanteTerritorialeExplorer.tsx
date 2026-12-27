@@ -689,8 +689,9 @@ function MapExplorer({
   const [pins, setPins] = useState(() =>
     initial.pinned.filter((id) => features.some((f) => getSectionId(f) === id)),
   );
-  const pinned = pins.flatMap((id) =>
-    features.filter((f) => getSectionId(f) === id),
+  const pinned = useMemo(
+    () => pins.flatMap((id) => features.filter((f) => getSectionId(f) === id)),
+    [pins, features],
   );
   const camera = useRef<AtlasCamera | null>(initial.camera);
   const visibleCenter = useRef<(() => AtlasCamera | null) | null>(null);
@@ -746,6 +747,27 @@ function MapExplorer({
       })
       .sort((a, b) => b.radius - a.radius);
   }, [symbols, points, features, activeIndicator, summary.max]);
+  // Stable centres and path options keep unrelated panel updates out of Leaflet.
+  const circleMarkers = useMemo(() => {
+    if (!showCensusSections) return null;
+    return circles.map(({ id, point, radius, place: area }) => (
+      <CircleMarker
+        key={id}
+        center={[point[1], point[0]]}
+        radius={radius}
+        interactive={false}
+        className="atlas-symbol"
+        pathOptions={{
+          stroke: true,
+          color: atlasColors.sectionEdge,
+          weight: 0.65,
+          fillColor: atlasColors.symbol,
+          fillOpacity:
+            (opacity / 100) * (place && place !== area ? 0.18 : 0.84),
+        }}
+      />
+    ));
+  }, [showCensusSections, circles, opacity, place]);
   const scale = useMemo(
     () =>
       atlasScale(
@@ -1269,6 +1291,9 @@ function MapExplorer({
             {tab === "Dati" && (
               <div className="atlas-resources">
                 <h3 className="atlas-kicker">Consulta i dati</h3>
+                <a href={import.meta.env.BASE_URL + "plastico/index.html"}>
+                  <Layers /> Lamezia in 3D <ArrowUpRight />
+                </a>
                 <Link href="/atlante-territoriale?tema=territorio">
                   <Layers /> Come cambia Lamezia <ArrowUpRight />
                 </Link>
@@ -1425,24 +1450,7 @@ function MapExplorer({
               style={style}
             />
           ) : null}
-          {showCensusSections &&
-            circles.map(({ id, point, radius, place: area }) => (
-              <CircleMarker
-                key={id}
-                center={[point[1], point[0]]}
-                radius={radius}
-                interactive={false}
-                className="atlas-symbol"
-                pathOptions={{
-                  stroke: true,
-                  color: atlasColors.sectionEdge,
-                  weight: 0.65,
-                  fillColor: atlasColors.symbol,
-                  fillOpacity:
-                    (opacity / 100) * (place && place !== area ? 0.18 : 0.84),
-                }}
-              />
-            ))}
+          {circleMarkers}
           <MobilityLines
             piste={mobility.piste.data}
             incidenti={mobility.incidenti.data}

@@ -1,5 +1,6 @@
+import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { GeoJSON, ImageOverlay, MapContainer, useMap, Pane, Polyline, Rectangle, SVGOverlay, Tooltip } from "react-leaflet";
+import { GeoJSON, ImageOverlay, MapContainer, useMap, useMapEvents, Pane, Polyline, SVGOverlay } from "react-leaflet";
 import { latLngBounds, type LatLngTuple } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { ArrowDown, Focus, Flame, Map as MapIcon, Maximize, Minimize } from "lucide-react";
@@ -11,7 +12,7 @@ import strade from "@/components/atlas/roads/streets.json";
 import { loadMunicipalBoundarySpatialLayer, type MunicipalBoundarySpatialCollection } from "@/data/spatialLayers";
 import { calcolaCalore, colora, lato, limiti } from "@/lib/cronacaCalore";
 import { luoghi } from "@/lib/cronacaLuoghi";
-import { distribuzione, type Episodio } from "@/lib/cronaca";
+import { serieStorica, distribuzione, type Episodio } from "@/lib/cronaca";
 
 function Fondo() {
   const [confine, setConfine] = useState<MunicipalBoundarySpatialCollection | null>();
@@ -100,7 +101,64 @@ function immagine(valori: Float64Array) {
   return tela.toDataURL();
 }
 
-export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, onLeggi }: {
+type Zona = { luogo: Episodio["luogo"]; n: number };
+
+function Etichette({ zone, scegli }: { zone: Zona[]; scegli: (id: string) => void }) {
+  const [, aggiorna] = useState(0);
+  const refresh = () => aggiorna(n => n + 1);
+  const map = useMapEvents({ move: refresh, zoomend: refresh, resize: refresh });
+  const occupati: { x:number; y:number }[] = [];
+  const size = map.getSize();
+  const layer = map.getContainer().parentElement;
+  if (!layer) return null;
+  return createPortal(<>{[...zone].sort((a,b) => b.n-a.n).map(({ luogo, n }) => {
+    const centro = map.latLngToContainerPoint(latLngBounds(luogo.bounds).getCenter());
+    if (centro.x < 0 || centro.y < 0 || centro.x > size.x || centro.y > size.y) return null;
+    const x = Math.max(70, Math.min(size.x - 70, centro.x));
+    const y = Math.max(30, Math.min(size.y - 42, centro.y));
+    if (occupati.some(p => Math.abs(x-p.x)<140 && Math.abs(y-p.y)<48)) return null;
+    occupati.push({ x,y });
+    return <button type="button" className="cr-local" key={luogo.id}
+      style={{left:x,top:y}} title={luogo.nome} onClick={() => scegli(luogo.id)}>
+      <b>{n}</b><span>{luogo.nome}</span>
+    </button>;
+  })}</>, layer);
+}
+
+function Profilo({ items, fino, filtro }: { items:Episodio[]; fino:string; filtro:string }) {
+  const {righe, esclusi} = serieStorica(items, fino, 1, filtro);
+  const massimo = Math.max(1,...righe.map(r => r.eventi.length));
+  const categorie = distribuzione(items, e => e.tipi.map(t => t.tipologia));
+  const [mese, setMese] = useState("");
+  const corrente = righe.find(r => r.mese === mese);
+  return <div className="cr-territorio">
+    <strong>{items.length} {items.length === 1 ? "episodio" : "episodi"}</strong>
+    <h4>Categorie</h4>
+    <div className="cr-voci">{categorie.map(([c,n]) => <span key={c}>{c} <b>{n}</b></span>)}</div>
+    {categorie.reduce((a,[,n]) => a+n,0)>items.length && <small>Un episodio può avere più categorie.</small>}
+    <h4>Episodi per mese</h4>
+    {[...new Set(righe.map(r => r.mese.slice(0,4)))].reverse().map(anno =>
+      <div key={anno} className="cr-annata"><b>{anno}</b>
+        {righe.filter(r => r.mese.startsWith(anno)).map(r =>
+          <button type="button" key={r.mese} aria-label={r.mese + " · " + r.eventi.length}
+            aria-pressed={mese === r.mese} onClick={() => setMese(mese === r.mese ? "" : r.mese)}>
+            {r.eventi.length || "–"}<i style={{height: (r.eventi.length/massimo)*26}}/>
+            <span>{"GFMAMGLASOND"[Number(r.mese.slice(-2))-1]}</span>
+          </button>)}
+      </div>)}
+    {esclusi > 0 && <small>Intervalli esclusi dal grafico · {esclusi}</small>}
+    <h4>{corrente ? new Date(corrente.mese + "-01T12:00:00").toLocaleDateString("it-IT", {month:"long",year:"numeric"}) : "Ultimi episodi"}</h4>
+    {corrente && !corrente.eventi.length && <small>Nessuna scheda nel mese.</small>}
+    {(corrente?.eventi ?? items.slice(0,3)).map(e => <div key={e.event_id} className="cr-fatto">
+      <time>{e.temporal.start.split("-").reverse().join("/")}</time>
+      <span>{e.title}{e.procedural_summary && <small>{e.procedural_summary}</small>}</span>
+    </div>)}
+  </div>;
+}
+
+export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, onLeggi, fino, filtro }: {
+  fino: string;
+  filtro: string;
   items: Episodio[];
   selezione: string;
   scegli: (id: string) => void;
@@ -186,24 +244,11 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
           <Inquadratura area={area} reset={reset} />
           <Fondo />
           {url && <ImageOverlay className="cr-density" url={url} bounds={limiti} interactive={false} alt="" />}
-          {zone.map(({ luogo, n }) => {
-            const linee = tracciati.get(luogo.nome);
-            const handlers = { click: () => scegli(attivo ? "" : luogo.id) };
-            const label = <Tooltip direction="top">{luogo.nome} · {n}</Tooltip>;
-            const colore = calore ? "var(--cr-map-label)" : "var(--cr-map-ink)";
-            const evidenza = !calore || !!attivo;
-            return linee?.length ? (
-              <Polyline key={luogo.id} positions={linee} eventHandlers={handlers}
-                pathOptions={{ color: colore, opacity: evidenza ? 0.9 : 0, weight: calore ? (attivo ? 2 : 12) : 6 }}>
-                {label}
-              </Polyline>
-            ) : (
-              <Rectangle key={luogo.id} bounds={luogo.bounds} eventHandlers={handlers}
-                pathOptions={{ color: colore, weight: 2, dashArray: "5 4", stroke: evidenza, fill: true, fillOpacity: calore ? 0 : 0.2 }}>
-                {label}
-              </Rectangle>
-            );
-          })}
+          {!calore && <Etichette zone={zone} scegli={scegli} />}
+          {attivo && tracciati.get(attivo.nome)?.length ? (
+            <Polyline positions={tracciati.get(attivo.nome)!} interactive={false}
+              pathOptions={{color:calore ? "var(--cr-map-label)" : "var(--cr-map-ink)", weight:4}} />
+          ) : null}
         </MapContainer>
         {(!localizzati || (calore && !url)) && <div role="status" className="cr-heat-empty">
           {localizzati ? "Grafico non disponibile. Consulta i luoghi in elenco."
@@ -212,22 +257,28 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
       </div>
       {url && <div className="cr-heat-key">
         <span>Episodi/km² · stima</span>
-        <div>0 <i aria-hidden="true" /> 3+</div>
+        <div>0 <i aria-hidden="true" /> 4+</div>
       </div>}
-      {!calore && !!localizzati && <div className="cr-lines-key">Tracciati stradali e riquadri indicativi</div>}
+
     </div>
   );
   const conteggio = (
-    <div className="cr-map-status">
+    <div className="cr-map-status" key={selezione}>
+      {attivo && attivo.livello !== "Comune" && <div className="cr-sheet">
+        <button type="button" aria-label="Chiudi profilo" onClick={() => scegli("")}>×</button>
+        <h3>{attivo.nome}</h3>
+        <Profilo key={attivo.id + filtro} items={items.filter(e => e.luogo.id === attivo.id)} fino={fino} filtro={filtro} />
+      </div>}
+      {!attivo && <progress max={totale || 1} value={localizzati} aria-label="Copertura territoriale" />}
       <span aria-live="polite">
         <strong>In mappa {localizzati} su {totale}.</strong>{" "}
         {soloComune > 0 && <span>Solo comune · {soloComune}</span>}
         {attivo && attivo.livello !== "Comune" && <> · {attivo.nome}</>}
       </span>
-      {attivo && <button type="button" onClick={() => scegli("")}>Rimuovi luogo</button>}
+      {attivo?.livello === "Comune" && <button type="button" onClick={() => scegli("")}>Rimuovi luogo</button>}
       {lettura}
       <p id="cr-map-note" className="cr-map-note">
-        La mappa mostra la copertura giornalistica. Non misura il rischio e non attesta reati.
+        Copertura della stampa. Non misura il rischio.
       </p>
     </div>
   );
@@ -264,11 +315,28 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
         <p>Il giallo indica la maggiore concentrazione di episodi riportati dalla stampa.</p>
         <p>«Ipotesi di reato» raccoglie i fatti per cui le fonti suggeriscono un possibile reato.</p>
         <p>«Tutta la cronaca» include anche gli incendi di origine incerta.</p>
-        <p>Ogni episodio pesa una volta. Il peso si distribuisce sulla strada o zona indicata, con sfumatura di 500 metri.</p>
+        <p>Ogni episodio pesa una volta. La sfumatura è di 400 m sui tracciati e 650–1.400 m nelle aree indicative.</p>
+        <p>Griglia di 50 m. Senza tracciato, il peso diminuisce dal centro della finestra ellittica verso il bordo.</p>
         <p>I colori mantengono la stessa scala con lo zoom e con i filtri.</p>
         <p>Le aree possono sovrapporsi. Selezionando un luogo si leggono le sole schede associate a quel nome.</p>
         <p>I casi con luogo riservato, incerto o noto solo a livello comunale restano in elenco senza generare calore.</p>
       </details>
     </section>
+  );
+}
+
+/** Finestra di orientamento: mai un punto attribuito all'episodio. */
+export function ContestoEpisodio({ luogo }: Pick<Episodio, "luogo">) {
+  const traccia = tracciati.get(luogo.nome);
+  return (
+    <div className="cr-heat-frame cr-mini" data-calore="false">
+      <MapContainer className="cr-map" bounds={luogo.bounds} boundsOptions={{ maxZoom: 15, padding: [12,12] }}
+        zoomSnap={0.25} zoomControl={false} dragging={false} scrollWheelZoom={false}
+        keyboard={false} touchZoom={false} doubleClickZoom={false} boxZoom={false}>
+        <Fondo />
+        {traccia?.length ? <Polyline positions={traccia} interactive={false}
+          pathOptions={{ color: "var(--cr-map-ink)", weight: 4 }} /> : null}
+      </MapContainer>
+    </div>
   );
 }

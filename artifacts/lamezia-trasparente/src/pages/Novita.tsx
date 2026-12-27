@@ -11,11 +11,20 @@ import {
   type NewsKind,
 } from "@/data/novita";
 import { DATED_CHECK_DAYS, daysAfter, isCurrent } from "@/lib/scadenze";
+import snapshot from "@/data/novita-build.json";
 import "./novita.css";
+
+type Proposal = NewsItem & { phase?: "working" | "planned" };
+const newest = (a: NewsItem, b: NewsItem) => b.on.localeCompare(a.on);
+const published = [...RELEASES, ...(snapshot.published as NewsItem[])].sort(newest);
+const scheduled = [...(snapshot.pending as Proposal[]), ...UPCOMING]
+  .filter((item, index, list) => !published.some(row => row.ref === item.ref) &&
+    list.findIndex(row => row.ref === item.ref) === index)
+  .sort(newest);
 
 const REPOSITORY = "https://github.com/colazeta/Lamezia-Trasparente-Monitor";
 /** L’ultimo mese si legge giorno per giorno. Il resto per mese, su richiesta. */
-const LATEST = RELEASES[0].on;
+const LATEST = published[0].on;
 const DAILY_FROM = daysAfter(LATEST, -31);
 /** Quante proposte si leggono prima di chiedere le altre. */
 const FIRST_UPCOMING = 5;
@@ -50,7 +59,7 @@ function dateLabel(on: string) {
     : monthAndYear(on);
 }
 
-function Row({ item, waiting }: { item: NewsItem; waiting?: boolean }) {
+function Row({ item, waiting }: { item: Proposal; waiting?: boolean }) {
   const [open, setOpen] = useState(false);
   const panel = useId();
   const { on, branch, kind, title, text, href, ref } = item;
@@ -75,7 +84,12 @@ function Row({ item, waiting }: { item: NewsItem; waiting?: boolean }) {
               {branchNames.get(branch)}
             </span>
             {older && ` · ${shortDay(on)}`}
-            {waiting && <span className="news-wide"> · dal {longDay(on)}</span>}
+            {waiting && <span className="news-wide"> · {longDay(on)}</span>}
+            {waiting && (
+              <strong className="news-phase" data-phase={item.phase ?? "working"}>
+                {item.phase === "planned" ? "Prevista" : "In lavorazione"}
+              </strong>
+            )}
             {kind === "section" && (
               <span className={older ? "news-narrow sr-only" : "news-narrow"}>
                 {" "}
@@ -94,7 +108,7 @@ function Row({ item, waiting }: { item: NewsItem; waiting?: boolean }) {
         <nav aria-label={title}>
           {href && <Link href={href}>Apri la pagina</Link>}
           <a
-            href={`${REPOSITORY}/${typeof ref === "number" ? "pull" : "commit"}/${ref}`}
+            href={`${REPOSITORY}/${item.phase === "planned" ? "issues" : typeof ref === "number" ? "pull" : "commit"}/${ref}`}
             target="_blank"
             rel="noreferrer"
           >
@@ -120,10 +134,10 @@ function groupByDate(items: readonly NewsItem[]) {
 /** `/novita`: che cosa è uscito sul sito e che cosa è in arrivo. */
 export function Novita({
   now,
-  proposals = UPCOMING,
+  proposals = scheduled,
 }: {
   now?: Date;
-  proposals?: readonly NewsItem[];
+  proposals?: readonly Proposal[];
 }) {
   const params = new URLSearchParams(useSearch());
   const [, navigate] = useLocation();
@@ -148,7 +162,7 @@ export function Novita({
       (!onlySections || item.kind === "section");
     const next = waiting.filter(wanted);
     const shown = allUpcoming || branch ? next : next.slice(0, FIRST_UPCOMING);
-    const out = RELEASES.filter(wanted);
+    const out = published.filter(wanted);
     const recent = out.filter(({ on }) => on >= DAILY_FROM);
     return {
       count: next.length,
@@ -225,7 +239,7 @@ export function Novita({
           <section aria-labelledby="in-arrivo">
             <div className="news-title">
               <h2 id="in-arrivo">In arrivo</h2>
-              <p>In prova: possono cambiare prima di uscire.</p>
+              <p>Le funzionalità previste o in lavorazione possono cambiare prima di uscire.</p>
             </div>
             <ul>
               {upcoming.map((item) => (
@@ -280,7 +294,7 @@ export function Novita({
         </p>
       )}
       <p className="news-source">
-        Le novità principali, scelte dalla cronologia del progetto su{" "}
+        Funzionalità pubblicate e proposte selezionate su{" "}
         <a href={`${REPOSITORY}/pulls`} target="_blank" rel="noreferrer">
           GitHub
         </a>

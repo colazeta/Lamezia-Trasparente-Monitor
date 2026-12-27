@@ -7,6 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import axe from "axe-core";
+import fatti from "@/data/cronacaAltriFatti.json";
 import edizione from "@/data/cronaca.json";
 import {
   archivio,
@@ -15,6 +16,7 @@ import {
   fasi,
   filtra,
   leggiArchivio,
+  registroUnico,
   numeroArticoli,
   serieStorica,
   voci,
@@ -31,11 +33,49 @@ afterEach(() => {
 });
 
 describe("Cronaca di Lamezia", () => {
+  it("termina con la paginazione e sposta le azioni negli strumenti", () => {
+    const { container } = render(<Cronaca />);
+    const pager = screen.getByRole("navigation", { name: "Pagine degli episodi" });
+    expect(pager.parentElement?.lastElementChild).toBe(pager);
+    expect(container.querySelector(".cr-mast")?.lastElementChild).toBe(pager.parentElement);
+    expect(screen.queryByText("Come leggere le schede")).toBeNull();
+    expect(screen.queryByText("Copertura mensile e qualità delle date")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Scarica CSV" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Filtri" }));
+    const strumenti = within(screen.getByLabelText("Filtri della rassegna"));
+    expect(strumenti.getByRole("button", { name: "Scarica CSV" })).toBeTruthy();
+    expect(strumenti.getByRole("button", { name: "Copia link" })).toBeTruthy();
+    expect(strumenti.getByText("Per mese")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Informazioni sulla rassegna" }));
+    expect(screen.getByText("Come leggere le schede")).toBeTruthy();
+  });
+
+  it("integra i fatti generali secondo la data, senza attribuire condotte", () => {
+    const items = filtra(archivio!, { ...vuoti, famiglia: "Cronaca generale" });
+    expect(items).toHaveLength(fatti.length);
+    expect(items.every(e => e.catalogo === "generale" && !e.offences.length)).toBe(true);
+    expect(items.map(e => e.temporal.start)).toEqual(fatti.map(r => r.giorno).sort().reverse());
+    expect(csv(items, "")).toContain("generale");
+    expect(episodioDa(ancora(items[0].event_id))).toEqual(items[0]);
+    render(<Cronaca />);
+    fireEvent.change(screen.getByLabelText("Tipologia"), { target: { value: "CG01" } });
+    expect(screen.getAllByRole("article")[0].textContent).toContain("SP 113");
+  });
+
+  it("rifiuta duplicati, fonti riusate e codici estranei", () => {
+    const r = fatti[0];
+    expect(registroUnico([...fatti, r])).toBeNull();
+    expect(registroUnico([{ ...r, codice: "I02" }])).toBeNull();
+    expect(registroUnico([{ ...r, fonti: [r.fonti[0]] }])).toBeNull();
+    expect(registroUnico([{ ...r, fonti: [{ ...r.fonti[0],
+      url: edizione.schede[0].evento.sources[0].url }, ...r.fonti.slice(1)] }])).toBeNull();
+  });
+
   it("espone solo proiezioni pubbliche valide e il catalogo completo", () => {
-    expect(voci).toHaveLength(69);
-    expect(new Set(voci.map((t) => t.codice)).size).toBe(69);
-    expect(famiglie).toHaveLength(16);
-    expect(archivio?.length).toBe(edizione.schede.length);
+    expect(voci.filter(v => !v.codice.startsWith("CG"))).toHaveLength(69);
+    expect(new Set(voci.map((t) => t.codice)).size).toBe(75);
+    expect(famiglie).toHaveLength(17);
+    expect(archivio?.length).toBe(edizione.schede.length + fatti.length);
     expect(archivio?.length).toBeGreaterThan(0);
   });
 
@@ -173,11 +213,11 @@ describe("Cronaca di Lamezia", () => {
     expect(pannello.hasAttribute("open")).toBe(false);
     expect(document.activeElement).toBe(container.querySelector(".cr-filters"));
     expect(screen.getAllByRole("article").length).toBe(
-      filtra(archivio!, { ...vuoti, mese: "2026", tipo: "T05" }).slice(0, 15).length,
+      filtra(archivio!, { ...vuoti, mese: "2026", tipo: "T05" }).slice(0, 6).length,
     );
     fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
     expect(screen.getAllByRole("article").length).toBe(
-      Math.min(archivio!.length, 15),
+      Math.min(archivio!.length, 6),
     );
     const filtri = screen.getByRole("button", { name: "Filtri" });
     fireEvent.click(filtri);
@@ -219,16 +259,17 @@ describe("Cronaca di Lamezia", () => {
 
   it("mantiene data e famiglia passando dalle notizie alle statistiche", () => {
     const { container } = render(<Cronaca />);
+    fireEvent.click(screen.getByRole("button", { name: "Informazioni sulla rassegna" }));
     const nota = container.querySelector(".cr-note")!;
     expect(nota.textContent).toContain("non misurano la criminalità");
     expect(nota.compareDocumentPosition(container.querySelector(".cr-views")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const episodio = archivio!.find(e => !e.temporal.end)!;
     const riga = container.querySelector("#fatto-" + episodio.event_id)!;
     expect(riga.textContent).not.toContain("Ultimo articolo");
-    fireEvent.click(riga.querySelector(".cr-date button")!);
+    fireEvent.click(riga.querySelector(".cr-stamp button")!);
     const giorno = episodio.temporal.start;
     const famiglia = episodio.tipi[0].famiglia;
-    fireEvent.click(riga.querySelector(".cr-topics button")!);
+    fireEvent.click(riga.querySelector(".cr-stamp button:last-child")!);
     const filtro = { ...vuoti, giorno, famiglia };
     expect(leggiFiltri(scriviFiltri(filtro))).toEqual(filtro);
     expect(leggiFiltri("?giorno=2026-02-31")).toEqual(vuoti);
@@ -241,6 +282,7 @@ describe("Cronaca di Lamezia", () => {
 
   it("filtra dagli istogrammi e conserva gli intervalli fuori dalle barre", () => {
     const { container } = render(<Cronaca />);
+    fireEvent.click(screen.getByRole("button", { name: "Filtri" }));
     fireEvent.click(screen.getByText("Per mese"));
     const barre = [...container.querySelectorAll<HTMLButtonElement>(".cr-bars button")];
     const tot = barre.reduce((n, b) => n + (Number(b.querySelector("b")?.textContent) || 0), 0);
@@ -248,11 +290,11 @@ describe("Cronaca di Lamezia", () => {
     const luglio = screen.getByRole("button", { name: /Filtra 2026-07/ });
     fireEvent.click(luglio);
     expect(luglio.getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, filtra(archivio!, { ...vuoti, mese: "2026-07" }).length));
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, filtra(archivio!, { ...vuoti, mese: "2026-07" }).length));
     fireEvent.click(luglio);
     expect(luglio.getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(container.querySelector(".cr-caption button")!);
-    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, filtra(archivio!, { ...vuoti, mese: "intervallo" }).length));
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, filtra(archivio!, { ...vuoti, mese: "intervallo" }).length));
   });
 
   it("apre il mese scelto dalla copertura e azzera la ricerca", () => {
@@ -262,8 +304,9 @@ describe("Cronaca di Lamezia", () => {
     fireEvent.change(screen.getByRole("searchbox"), {
       target: { value: "nessunriscontro" },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
     fireEvent.click(screen.getByText("Copertura mensile e qualità delle date"));
-    fireEvent.click(screen.getByRole("button", { name: /luglio 2026/i }));
+    fireEvent.click(within(screen.getByText("Copertura mensile e qualità delle date").closest("details")!).getByRole("button", { name: /luglio 2026/i }));
     expect(screen.queryByRole("button", { name: "Ipotesi di reato" })).toBeNull();
     expect(screen.getByText("Coltivazioni su un’area del demanio marittimo")).toBeTruthy();
     expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
@@ -278,7 +321,7 @@ describe("Cronaca di Lamezia", () => {
     const luogo = archivio!.find((item) => item.luogo.livello === "Comune")!.luogo;
     fireEvent.change(screen.getByLabelText("Luogo indicato"), { target: { value: luogo.id } });
     expect(screen.getAllByRole("article")).toHaveLength(
-      Math.min(15, filtra(archivio!, { ...vuoti, luogo: luogo.id }).length),
+      Math.min(6, filtra(archivio!, { ...vuoti, luogo: luogo.id }).length),
     );
     expect(container.querySelector(".cr-show-place")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Vai agli episodi" }));
@@ -307,7 +350,7 @@ describe("Territorio e statistiche", () => {
   it("collega esplicitamente ogni episodio a un luogo ammesso", async () => {
     const { default: indice } = await import("@/data/cronacaLuoghi.json");
     const { luoghi } = await import("@/lib/cronacaLuoghi");
-    expect(Object.keys(indice).sort()).toEqual(archivio!.map(e => e.event_id).sort());
+    expect(Object.keys(indice).sort()).toEqual(archivio!.filter(e => e.catalogo === "criminologico").map(e => e.event_id).sort());
     for (const k of Object.values(indice)) {
       expect(Object.hasOwn(luoghi, k)).toBe(true);
       const [[s, w], [n, e]] = luoghi[k].bounds;
@@ -334,7 +377,7 @@ describe("Territorio e statistiche", () => {
     const risultati = filtra(archivio!, { ...vuoti, mese: "2025" });
     expect(pannello.querySelector("dd")?.textContent).toBe(String(risultati.length));
     expect(pannello.querySelectorAll("dd")[1].textContent).toBe(String(numeroArticoli(risultati)));
-    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, risultati.length));
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, risultati.length));
   });
 });
 
@@ -429,6 +472,12 @@ describe("Sviluppi, collegamenti e riuso", () => {
     expect(archivio!.indexOf(prosciolto)).toBeGreaterThan(15);
     expect(scheda.querySelector("details")!.open).toBe(true);
     expect(document.activeElement).toBe(scheda);
+    expect(scheda.querySelector(".cr-dossier aside")?.textContent).toContain(prosciolto.procedural_summary!);
+    expect(scheda.querySelectorAll(".cr-papers a")).toHaveLength(prosciolto.sources.length);
+    const dateFonti = [...new Set(prosciolto.sources.map(s => s.published_at))].sort();
+    if (dateFonti.length > 1) {
+      expect([...scheda.querySelectorAll(".cr-dossier ol time")].map(t => t.getAttribute("datetime"))).toEqual(dateFonti);
+    }
     expect(episodioDa("#fatto-inesistente")).toBeUndefined();
     expect(episodioDa("#statistiche")).toBeUndefined();
   });

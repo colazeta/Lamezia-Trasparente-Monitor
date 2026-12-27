@@ -5,7 +5,7 @@ export type OpenDataSeriesSourceCadence =
   | "weekly"
   | "monthly"
   | "release-driven";
-export type OpenDataSeriesMonitoringCadence = "daily" | "release-driven" | "paused";
+export type OpenDataSeriesMonitoringCadence = "monthly" | "daily" | "release-driven" | "paused";
 export type OpenDataSeriesAutomationStatus = "active" | "manual" | "paused";
 
 export interface LameziaOpenDataSeriesStatusItem {

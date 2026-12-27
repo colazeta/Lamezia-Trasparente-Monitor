@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PUBLIC_PROPOSALS, getAllPaPublicServiceSubjects, getCanonicalProposalPresentation, getCanonicalProposalPresentationIds, getProposalPrimaryPaSubject, getProposalSecondaryPaSubjects, getProposalInstitutionalCompetence, getProposalInstitutionalState } from "./propostePubbliche";
 import { getProposalGeography, isProposalGeoreferenced } from "./proposalGeography";
+import type { PublicProposal } from "./propostePubblicheCore";
 const cases = [
   {
     "id": "via-settembrini-illuminazione-cristiano-villella-2026",
@@ -59,7 +60,8 @@ describe("Scouting 26 novembre — gate congiunto", () => {
    expect(matches).toHaveLength(1);
    const p=matches[0]!;
    expect(p.promoterId).toBe(row.promoter);
-   expect(p.firstSeen).toBe(row.date); expect(p.lastUpdated).toBe(row.date);
+   const port = row.id === "approdo-turistico-leggero-gruppo-pd-2026";
+   expect(p.firstSeen).toBe(row.date); expect(p.lastUpdated).toBe(port ? "2026-12-23" : row.date);
    expect(p.sourceUrl).toMatch(/^https:\/\//);
    expect(getCanonicalProposalPresentationIds()).toContain(row.id);
    const c=getCanonicalProposalPresentation(p);
@@ -73,18 +75,30 @@ describe("Scouting 26 novembre — gate congiunto", () => {
    expect(competence.assessmentStatus).toBe(row.assessment); expect(competence.primaryAuthority).toBeUndefined();
    if(row.assessment==="partially_verified") expect(competence.involvedAuthorities[0]?.sourceUrl).toContain("comune.lamezia-terme.cz.it");
    else expect(competence.involvedAuthorities).toEqual([]);
-   expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events.map(e=>e.date)).toEqual([row.date]); expect(p.linkedActs).toHaveLength(0);
+   expect(p.events.map(e=>e.type)).toEqual(port ? ["emersione", "deposito", "calendarizzazione"] : ["emersione"]); expect(p.events.map(e=>e.date)).toEqual(port ? [row.date, row.date, "2026-12-23"] : [row.date]); expect(p.linkedActs).toHaveLength(port ? 1 : 0);
    const state=getProposalInstitutionalState(p);
-   expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.publicState).toBe("segnalata"); expect(state.implementation).toBe("none");
-   expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+   expect(state.hasFormalization).toBe(port); expect(state.hasInstitutionalFollowUp).toBe(port); expect(state.publicState).toBe(port ? "con_seguito" : "segnalata"); expect(state.implementation).toBe("none");
+   expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(port);
    expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
    const geo=getProposalGeography(row.id)!;
    expect(geo.scope).toBe(row.scope); expect(geo.areas).toEqual([row.area]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
  });
  it("mantiene distinti i promotori delle candidature costiere", () => {
    const p=PUBLIC_PROPOSALS.find(p=>p.id==="porto-turistico-marinella-cafarone-ginepri-cristiano-villella-2026")!;
-   const q=PUBLIC_PROPOSALS.find(p=>p.id==="approdo-turistico-leggero-gruppo-pd-2026")!;
+   const q: PublicProposal=PUBLIC_PROPOSALS.find(p=>p.id==="approdo-turistico-leggero-gruppo-pd-2026")!;
    expect(p.promoterId).not.toBe(q.promoterId);
    expect(p.threadId).toBe(q.threadId);
+   expect(p.events.some(e=>e.sourceUrl?.includes("297640"))).toBe(false);
+   expect(q.status).toBe("presentata_formalmente");
+   expect(q.events.filter(e=>e.evidenceLevel==="fonte_ufficiale")).toHaveLength(2);
+   expect(q.events[1]?.title).toContain("91829");
+   expect(q.events[2]?.sourceUrl).toContain("297640");
+   expect(q.events[2]?.title).toContain("30 dicembre");
+   expect(q.linkedActs[0]).toContain("99960");
+   expect(q.events.some(e=>e.type==="discussione" || e.type==="recepimento")).toBe(false);
+   expect(getProposalInstitutionalState(q).progressStage).toBe("calendarizzata");
+   expect(getProposalInstitutionalState(q).implementation).toBe("none");
+   expect(q.historicalContext?.sources.some(s=>s.url.startsWith("https://www.regione.calabria.it/"))).toBe(true);
+   expect(getCanonicalProposalPresentation(q).measures[0]).toContain("confermato dalla Regione Calabria");
  });
 });

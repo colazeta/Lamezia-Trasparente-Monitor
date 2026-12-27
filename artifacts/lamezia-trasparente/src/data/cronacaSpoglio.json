@@ -1,5 +1,5 @@
 {
-  "al": "2026-12-26",
+  "al": "2026-12-27",
   "verifiche": [
     {
       "testata": "cityonelamezia.it",
@@ -1384,10 +1384,10 @@
     {
       "testata": "cityonelamezia.it",
       "mese": "2026-12",
-      "attese": 413,
+      "attese": 425,
       "pagine": 5,
-      "lette": 413,
-      "selezionate": 26,
+      "lette": 425,
+      "selezionate": 27,
       "stato": "riscontro",
       "errori": [],
       "temi": {
@@ -1399,24 +1399,24 @@
     {
       "testata": "www.corrieredellacalabria.it",
       "mese": "2026-12",
-      "attese": 139,
+      "attese": 142,
       "pagine": 2,
-      "lette": 139,
-      "selezionate": 13,
+      "lette": 142,
+      "selezionate": 14,
       "stato": "riscontro",
       "errori": [],
       "temi": {
         "furti": 0,
         "incendi": 1,
-        "stupefacenti": 7
+        "stupefacenti": 8
       }
     },
     {
       "testata": "www.corrieredilamezia.it",
       "mese": "2026-12",
-      "attese": 323,
+      "attese": 325,
       "pagine": 4,
-      "lette": 323,
+      "lette": 325,
       "selezionate": 15,
       "stato": "riscontro",
       "errori": [],
@@ -1429,9 +1429,9 @@
     {
       "testata": "www.lameziaterme.it",
       "mese": "2026-12",
-      "attese": 796,
-      "pagine": 8,
-      "lette": 796,
+      "attese": 817,
+      "pagine": 9,
+      "lette": 817,
       "selezionate": 19,
       "stato": "riscontro",
       "errori": [],
