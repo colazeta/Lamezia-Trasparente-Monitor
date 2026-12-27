@@ -13,9 +13,9 @@ type Row = [
 type Days = Record<string, Record<string, [number, number, Row[]]>>;
 const fmt = (v: number) => v.toFixed(3).replace(".", ",");
 const stamp = (d: string) => d.split("-").reverse().join("/");
-const median = (r: Row[]) =>
+export const median = (r: Row[]) =>
   (r[Math.floor(r.length / 2)]![5] + r[Math.floor((r.length - 1) / 2)]![5]) / 2;
-async function read(name: string): Promise<Days> {
+export async function read(name: string): Promise<Days> {
   const response = await fetch("/fuel/" + name + ".bin", { cache: "no-cache" });
   if (!response.ok) throw Error(name);
   const bytes = new Uint8Array(await response.arrayBuffer());
