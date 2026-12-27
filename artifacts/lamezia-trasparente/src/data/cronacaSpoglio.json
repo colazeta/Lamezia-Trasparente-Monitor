@@ -1384,9 +1384,9 @@
     {
       "testata": "cityonelamezia.it",
       "mese": "2026-12",
-      "attese": 425,
+      "attese": 427,
       "pagine": 5,
-      "lette": 425,
+      "lette": 427,
       "selezionate": 27,
       "stato": "riscontro",
       "errori": [],
@@ -1414,9 +1414,9 @@
     {
       "testata": "www.corrieredilamezia.it",
       "mese": "2026-12",
-      "attese": 325,
+      "attese": 329,
       "pagine": 4,
-      "lette": 325,
+      "lette": 329,
       "selezionate": 15,
       "stato": "riscontro",
       "errori": [],
