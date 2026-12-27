@@ -112,6 +112,15 @@ export const RELEASES: readonly NewsItem[] = [
   },
   {
     on: "2026-12-27",
+    branch: "sito",
+    kind: "section",
+    title: "Aggiornamenti sul telefono",
+    text: "Segui Albo e contratti senza account. Scegli gli avvisi sul telefono o il riepilogo serale.",
+    href: "/aggiornamenti",
+    ref: 2600,
+  },
+  {
+    on: "2026-12-27",
     branch: "legalita",
     kind: "revision",
     title: "Cronache di Lamezia",
