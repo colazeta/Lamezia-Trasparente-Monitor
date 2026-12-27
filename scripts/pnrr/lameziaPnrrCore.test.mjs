@@ -830,3 +830,34 @@ test("PNRR fetch only retries explicitly transient HTTP outcomes", () => {
   for (const status of [401, 403, 404, 410, 418]) assert.equal(pnrrShouldRetryHttpStatus(status), false);
   for (const status of [408, 429, 500, 503]) assert.equal(pnrrShouldRetryHttpStatus(status), true);
 });
+
+import { EventEmitter } from "node:events";
+import { Readable } from "node:stream";
+import { acquisitionSummary, readOpenCupAfterTimeout } from "./openCupRefresh.mjs";
+
+test("OpenCUP: a retained copy is never a successful live acquisition", () => {
+  const counts = { projects_with_cup: 30, projects_with_opencup_fresh: 0,
+    projects_with_opencup_stale: 30, projects_pending_opencup: 0 };
+  assert.equal(acquisitionSummary(counts).complete, false);
+  assert.equal(acquisitionSummary({ ...counts, projects_with_opencup_fresh: 29, projects_with_opencup_stale: 0, projects_pending_opencup: 1 }).complete, false);
+  assert.equal(acquisitionSummary({ ...counts, projects_with_opencup_fresh: 30, projects_with_opencup_stale: 0 }).complete, true);
+  assert.throws(() => acquisitionSummary({ ...counts, projects_with_opencup_fresh: 30 }));
+});
+
+test("OpenCUP: bounded connection recovery accepts only complete HTML on the official project route", async () => {
+  const url = buildOpenCupProjectUrl("C12A12345678901");
+  const fake = (statusCode, complete = true, mime = "text/html; charset=UTF-8") => (target, options, callback) => {
+    assert.equal(target, url);
+    assert.ok(options.signal);
+    const stream = Readable.from([Buffer.from("<p>progetto</p>")]);
+    Object.assign(stream, { statusCode, complete, headers: { "content-type": mime } });
+    callback(stream);
+    return new EventEmitter();
+  };
+  assert.equal(await readOpenCupAfterTimeout(url, fake(200)), "<p>progetto</p>");
+  for (const code of [301, 403, 429, 500])
+    await assert.rejects(readOpenCupAfterTimeout(url, fake(code)), /unexpected response/);
+  await assert.rejects(readOpenCupAfterTimeout(url, fake(200, false)), /incomplete/);
+  await assert.rejects(readOpenCupAfterTimeout(url, fake(200, true, "application/json")), /unexpected response/);
+  assert.throws(() => readOpenCupAfterTimeout(url + "/other", fake(200)), /Invalid/);
+});

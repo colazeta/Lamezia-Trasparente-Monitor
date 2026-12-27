@@ -19,3 +19,9 @@ Gli orari dei flussi aggiunti includono margini per code e calendari di pubblica
 La sezione collegata a #2413 e #2590 conta le PR aperte con paginazione. Distingue bozze, conflitti, valutazioni Git ancora incerte e proposte fuori bozza senza attività da almeno 72 ore. Queste categorie possono sovrapporsi. Confronta la revisione completa di main con il marcatore di produzione, rifiutando reindirizzamenti o identità diverse. La data di build non attesta la pubblicazione di ciascun dataset. Le verifiche usano letture separate, senza trasmettere il token a Pages. Una divergenza durante il deploy va ricontrollata a pubblicazione conclusa. Rimuovere questi cambiamenti insieme in caso di regressione.
 
 Per ogni nuovo flusso programmato aggiungere la relativa voce in `feeds` e valutare quale metadato locale mostrare. Il monitor non può rilevare autonomamente la sospensione della propria pianificazione.
+
+## Provenienza delle date
+
+Sotto gli avvii dei flussi, il registro mostra le date attestabili per 14 copie. La modifica di una risorsa comunale proviene da `resource_last_modified`. La generazione di un file e l’ultimo giorno misurato restano separati dalla data di acquisizione. Per OpenCUP si considera la più recente acquisizione effettiva di una scheda, anche se la verifica della copia è successiva. Una rilettura senza modifica può essere documentata nei log senza cambiare questi metadati.
+
+Si cerca un deploy concluso con successo per lo SHA restituito da Pages. L’ora indicata è quella di completamento della verifica del rilascio, non la prima pubblicazione del contenuto. Solo per i file identici tra revisione online e checkout è riportata questa conferma. Se il confronto è incompleto, divergente o non disponibile, la conferma rimane assente. Le altre sezioni del monitor restano disponibili. Il controllo delle pagine resta distinto dalla presenza dei file nel commit.
