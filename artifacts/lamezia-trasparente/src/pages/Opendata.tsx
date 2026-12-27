@@ -140,7 +140,6 @@ type OpenDataArchiveFamily = {
   id: string;
   label: string;
   theme: OpenDataThemeCategory;
-  showFuel: boolean;
   items: OpenDataArchiveItem[];
 };
 
@@ -715,6 +714,7 @@ function CuratedDatasetList({
   fileFormat: string;
   onClear: () => void;
   total: number;
+  showFuel: boolean;
 }) {
   const families = groupArchiveItemsByFamily(items);
   return (
