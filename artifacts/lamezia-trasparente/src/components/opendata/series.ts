@@ -83,7 +83,7 @@ export async function getSeries(id: string): Promise<Series> {
   if (id === pop) return residentsSeries;
   if (id === air)
     return {
-      source: "Assaeroporti",
+      source: traffic.metadata.source,
       fields: [
         "Passeggeri",
         "Nazionali",
