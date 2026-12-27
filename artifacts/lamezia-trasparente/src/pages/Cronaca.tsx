@@ -439,7 +439,7 @@ export function Cronaca() {
           }}><Search size={19} /></button>
           <button type="button" className="cr-tool" aria-label="Mostra o nascondi strumenti" aria-expanded={strumenti} onClick={() => setStrumenti(!strumenti)}><SlidersHorizontal size={19} /></button>
         </div>
-        <section data-tools={strumenti || filtrata || vista !== "Episodi"}
+        <section data-tools={strumenti || vista === "Statistiche" || (filtrata && vista === "Episodi")}
           tabIndex={-1}
           ref={filtri}
           aria-label="Filtri della rassegna"
@@ -608,7 +608,7 @@ export function Cronaca() {
         )}
         {vista === "Mappa" && (
           <Suspense fallback={<MapSkeleton className="cr-map" />}>
-            <Mappa items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo}
+            <Mappa fino={aggiornato} filtro={f.giorno.slice(0,7) || f.mese} items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo}
               tutta={tutta} cambia={valore => {
                 setTutta(valore);
                 modifica({ luogo: "" });
