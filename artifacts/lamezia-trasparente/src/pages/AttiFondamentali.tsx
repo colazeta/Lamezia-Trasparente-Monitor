@@ -43,7 +43,7 @@ export function AttiFondamentali() {
       related={{ href: "/programmazione", label: "Programmazione del Comune" }}
     >
       <div className="mb-5">
-        <div className="border-l-2 border-primary pl-4">
+        <div className="rounded-xl bg-muted/40 p-4">
           <p className="text-sm leading-6 text-muted-foreground">
             Le etichette ISTAT segnalano un documento utile da leggere. Non sono
             una valutazione del Comune.
