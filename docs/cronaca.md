@@ -283,3 +283,24 @@ e riguardano operazioni su scala nazionale. Non identificano singoli episodi
 di riciclaggio in città. Il riferimento a rifiuti sui marciapiedi di Capizzaglie
 non permette di isolare singoli abbandoni. Un allarme tecnico in aeroporto
 non documenta un incendio.
+
+### Altri fatti di cronaca · verifica del 27 dicembre 2026
+
+Nella prima pagina senza filtri, cronacaAltriFatti.json documenta incidenti
+e interventi pubblici databili nel comune. Ordinare per giorno decrescente,
+con almeno due testate, verificando rettifiche, minimizzazione e duplicati.
+I comunicati ripresi da più testate possono avere un’unica origine.
+La sezione rimane separata dai 69 codici, dai conteggi, dalle esportazioni
+e dalle mappe. Se emerge una condotta pertinente, verificare e trasferire
+la notizia nella scheda ordinaria senza duplicarla.
+
+Il confronto con ANSA, Soverato Web, Calabria News, Calabria Reportage,
+StrettoWeb e CatanzaroInforma integra lo spoglio senza alterare la serie dei
+quattro archivi. La SP 113 ha un sinistro documentato il 23 dicembre. Per
+Scordovillo contano i giorni degli interventi, non quelli della costruzione.
+Le tre notizie sulla minipala riguardano un incidente solo. La natura
+professionale del lavoro non è stabilita. Per tre riprese di un controllo
+e due di un sequestro la provincia o la sede giudiziaria non provano il comune.
+Una notizia giudiziaria richiama fatti precedenti senza localizzarli e datarli
+a sufficienza. La decima pubblicazione descrive un intervento fuori regione.
+Eventuali riferimenti sensibili restano riservati.
