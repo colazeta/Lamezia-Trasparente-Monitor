@@ -89,3 +89,12 @@ it("rende consultabili le definizioni nei paragrafi e nella ricerca", () => {
   expect(screen.queryAllByRole("table")).toHaveLength(0);
   expect(document.querySelector("#analisi-passato")).toBeTruthy();
 });
+
+it("conserva il confronto di numero e le due grafie storiche", () => {
+  const forms = (chapter: number, section: number) =>
+    manual.chapters[chapter - 1].sections[section - 1].examples.map(e => e.form);
+  expect(forms(5, 6)).toEqual(["assetta", "assettanu"]);
+  expect(forms(3, 5)).toContain("ancilicchj");
+  expect(forms(3, 5)).toContain("Angilicchj");
+  expect(manual.sources.L10.area).toBe("Nicastro");
+});

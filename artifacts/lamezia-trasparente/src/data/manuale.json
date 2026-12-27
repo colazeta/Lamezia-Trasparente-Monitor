@@ -99,6 +99,21 @@
       "area": "Nicastro",
       "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 4 dall’alto, fotografia nella recensione",
       "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "L9": {
+      "area": "Sambiase",
+      "credit": "Apollo Lumini, Studi calabresi, Cosenza, 1890, canto IX, p. 106, vv. 3–4, 8, 16 e 18. Numerazione continua dal primo verso del canto",
+      "url": "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=124"
+    },
+    "L9b": {
+      "area": "Sambiase",
+      "credit": "Apollo Lumini, Studi calabresi, Cosenza, 1890, canto IX, p. 107, vv. 20–24. Numerazione continua dal primo verso del canto",
+      "url": "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=125"
+    },
+    "L10": {
+      "area": "Nicastro",
+      "credit": "Apollo Lumini, Studi calabresi, Cosenza, 1890, canto X, p. 107, vv. 2–7 e nota 2. Numerazione continua dal primo verso del canto",
+      "url": "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=125"
     }
   },
   "chapters": [
@@ -358,6 +373,30 @@
               "ref": "G2"
             }
           ]
+        },
+        {
+          "title": "Il numero senza articolo davanti al nome",
+          "text": "Nel canto IX gli angioletti sono prima introdotti da un articolo eliso e poi richiamati con un aggettivo. Il secondo gruppo si riconosce come plurale dal senso, dal modificatore e dal verbo della relativa. Non basta cercare una -i finale. La stampa alterna due grafie per gli stessi personaggi, senza documentare qui un singolare corrispondente.",
+          "examples": [
+            {
+              "form": "ancilicchj",
+              "it": "angioletti",
+              "note": "V. 22. Il verbo plurale precede il nome.",
+              "ref": "L9b"
+            },
+            {
+              "form": "Angilicchj",
+              "it": "angioletti",
+              "note": "V. 23. Ripresa con g e iniziale di verso maiuscola.",
+              "ref": "L9b"
+            },
+            {
+              "form": "piccirilli",
+              "it": "piccolini",
+              "note": "V. 23. L’aggettivo si riferisce al gruppo degli angioletti.",
+              "ref": "L9b"
+            }
+          ]
         }
       ],
       "part": "II · Morfologia nominale",
@@ -467,6 +506,30 @@
               "it": "quello che fa",
               "note": "Dimostrativo seguito da relativa",
               "ref": "F14"
+            }
+          ]
+        },
+        {
+          "title": "Lo stesso oggetto con tre verbi",
+          "text": "Nel canto X la madre prende il bambino, lo bacia e lo posa sull’altare. Davanti a ciascuno dei tre verbi ricompare lu. Il referente rimane il bambino anche dopo la congiunzione. Il pronome è oggetto diretto. Il soggetto resta la madre. Confronta il criterio del § 4.1. La ripetizione osservata in questo passo non stabilisce un obbligo per ogni coordinazione.",
+          "examples": [
+            {
+              "form": "piglia",
+              "it": "prende",
+              "note": "V. 6. Primo verbo preceduto dal pronome lu.",
+              "ref": "L10"
+            },
+            {
+              "form": "vasa",
+              "it": "bacia",
+              "note": "V. 6. Seconda azione sullo stesso oggetto. La nota 2 conferma la traduzione.",
+              "ref": "L10"
+            },
+            {
+              "form": "minti",
+              "it": "mette",
+              "note": "V. 7. La destinazione si aggiunge all’oggetto già espresso da lu.",
+              "ref": "L10"
             }
           ]
         }
@@ -610,6 +673,24 @@
               "ref": "F4"
             }
           ]
+        },
+        {
+          "title": "Quando il soggetto segue il verbo",
+          "text": "Nel canto IX la scena delle sedie si ripete. Prima si siede il Signore, poi la Madonna. In seguito si siedono i santi e gli angioletti. Il verbo cambia numero con il soggetto che lo segue. La grafia della particella di luogo oscilla fra ci e cci anche davanti alla stessa forma plurale. Non è la particella a segnalare il numero. Il confronto copre soltanto la terza persona del presente.",
+          "examples": [
+            {
+              "form": "assetta",
+              "it": "si siede",
+              "note": "Vv. 16 e 18. Con si e ci, terza singolare per entrambi i generi.",
+              "ref": "L9"
+            },
+            {
+              "form": "assettanu",
+              "it": "si siedono",
+              "note": "Vv. 20 e 22. Con si e cci oppure ci, terza plurale.",
+              "ref": "L9b"
+            }
+          ]
         }
       ],
       "part": "III · Morfologia verbale",
@@ -695,6 +776,36 @@
               "it": "siamo rimasti",
               "note": "Ausiliare essere",
               "ref": "I"
+            }
+          ]
+        },
+        {
+          "title": "Il passato del racconto e quello dell’interlocutore",
+          "text": "Chi canta si rivolge al bambino e ricorda due fatti conclusi. Passa poi alla descrizione di una giovane che cantava. Più avanti sono gli angioletti a giocare. Per leggere le desinenze bisogna riconoscere prima chi compie l’azione. Le due forme del remoto condividono la persona, ma appartengono a verbi diversi. Non sono varianti dello stesso verbo.",
+          "examples": [
+            {
+              "form": "nascisti",
+              "it": "nascesti",
+              "note": "V. 3. Seconda singolare del passato remoto.",
+              "ref": "L9"
+            },
+            {
+              "form": "assaggiasti",
+              "it": "assaggiasti",
+              "note": "V. 4. Seconda singolare del remoto. L’esperienza è quella del freddo.",
+              "ref": "L9"
+            },
+            {
+              "form": "cantava",
+              "it": "cantava",
+              "note": "V. 8. Imperfetto, terza singolare nella relativa.",
+              "ref": "L9"
+            },
+            {
+              "form": "jucavanu",
+              "it": "giocavano",
+              "note": "V. 24. Imperfetto, terza plurale riferita agli angioletti del § 3.5.",
+              "ref": "L9b"
             }
           ]
         }
@@ -987,6 +1098,11 @@
       "9.1"
     ],
     [
+      "Antecedente",
+      "Nome o gruppo a cui rinvia un elemento successivo, per esempio un pronome.",
+      "4.5"
+    ],
+    [
       "Attributo",
       "Aggettivo che accompagna direttamente un nome per precisarne una caratteristica.",
       "3.3"
@@ -1065,6 +1181,11 @@
       "Soggetto",
       "Elemento con cui il verbo di modo finito concorda per persona e numero. Può essere sottinteso.",
       "5.1"
+    ],
+    [
+      "Soggetto posposto",
+      "Soggetto collocato dopo il verbo. L’ordine non lo trasforma in oggetto.",
+      "5.6"
     ],
     [
       "Subordinata temporale",
