@@ -399,6 +399,17 @@
       ],
       "precision": "strada",
       "geoSource": "https://www.openstreetmap.org/way/264308803"
+    },
+    "nuovo-palasport": {
+      "name": "Nuovo Palasport",
+      "area": "Stretto",
+      "address": "Via Pietro Mennea",
+      "point": [
+        38.910676,
+        16.329581
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/1350502264"
     }
   },
   "events": [
@@ -2279,6 +2290,20 @@
       ],
       "checked": "2026-12-26",
       "series": "Divisione regionale 1"
+    },
+    {
+      "id": "lamezia-futsal-lady-mondragone-2027-01-10",
+      "title": "Lamezia Futsal – Lady Mondragone",
+      "category": "Sport",
+      "place": "nuovo-palasport",
+      "start": "2027-01-10T17:30",
+      "cost": "unknown",
+      "sources": [
+        "https://divisionecalcioa5.it/wp-content/uploads/2026/12/Comunicato-Ufficiale-380.pdf",
+        "https://www.lametino.it/sport/serie-b-calcio-a-5-lamezia-futsal-sconfitta-4-3-a-san-nicola-e-scivola-al-terzo-posto.html"
+      ],
+      "checked": "2026-12-27",
+      "note": "Primo turno della Coppa Italia di Serie B femminile di calcio a 5."
     },
     {
       "id": "8fbfac3c3420ae66",
