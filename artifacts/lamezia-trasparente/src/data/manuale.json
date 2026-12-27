@@ -114,6 +114,31 @@
       "area": "Nicastro",
       "credit": "Apollo Lumini, Studi calabresi, Cosenza, 1890, canto X, p. 107, vv. 2–7 e nota 2. Numerazione continua dal primo verso del canto",
       "url": "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=125"
+    },
+    "S37": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Filosofia, p. 3, formula 37 dall’alto nella sezione",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=3"
+    },
+    "S51": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Filosofia, p. 3, formula 51 dall’alto nella sezione",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=3"
+    },
+    "SA11": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Amicizia, p. 4, formula 11 dall’alto nella sezione",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=4"
+    },
+    "SV46": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Varie, p. 5, formula 46 dall’alto nella sezione",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=5"
+    },
+    "SS6": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Salute, p. 6, formula 6 dall’alto nella sezione",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=6"
     }
   },
   "chapters": [
@@ -395,6 +420,36 @@
               "it": "piccolini",
               "note": "V. 23. L’aggettivo si riferisce al gruppo degli angioletti.",
               "ref": "L9b"
+            }
+          ]
+        },
+        {
+          "title": "Il numero nei due membri di un proverbio",
+          "text": "La massima accosta il modo in cui si trattengono i buoi all’impegno che vincola gli uomini. I due gruppi iniziali sono plurali. Nei gruppi introdotti da ppi il primo nome è plurale e il secondo è singolare. Il parallelismo della frase non impone lo stesso numero a tutti i nomi. L’apostrofo davanti a ùamini rende meno visibile il numero dell’articolo. Il confronto non basta a ricavare una regola per ogni nome che comincia per vocale.",
+          "examples": [
+            {
+              "form": "I vua",
+              "it": "i buoi",
+              "note": "Il primo gruppo è plurale. Qui vua indica animali, mentre al § 7.4 è un verbo.",
+              "ref": "S37"
+            },
+            {
+              "form": "lli corna",
+              "it": "le corna",
+              "note": "Dopo ppi si trova un articolo plurale. La -a finale del nome non indica qui il singolare.",
+              "ref": "S37"
+            },
+            {
+              "form": "l'ùamini",
+              "it": "gli uomini",
+              "note": "Il secondo gruppo riprende la posizione dei buoi. Nella traduzione il plurale è esplicito.",
+              "ref": "S37"
+            },
+            {
+              "form": "lla parola",
+              "it": "la parola",
+              "note": "Il singolare indica l’impegno preso. L’articolo si distingue da lli davanti a corna.",
+              "ref": "S37"
             }
           ]
         }
@@ -808,6 +863,48 @@
               "ref": "L9b"
             }
           ]
+        },
+        {
+          "title": "Il passato in un rimprovero",
+          "text": "Chi parla può rievocare una serie di fatti conclusi senza ripetere il soggetto. Nel rimprovero rivolto a chi non ha condiviso il maiale, i tre verbi hanno per soggetto lo stesso tu. Davanti al secondo verbo si legge ti come parola autonoma. Davanti al terzo la stampa presenta tindi unito. Nel detto su chi dà via tutto, invece, i due passati hanno per referente la stessa persona generica. Le serie documentano due persone di verbi diversi. Per fare, confronta facisti con le forme del § 6.1, tenendo distinte le fonti.",
+          "examples": [
+            {
+              "form": "Ammazzasti",
+              "it": "ammazzasti",
+              "note": "Seconda singolare. L’oggetto è il maiale.",
+              "ref": "SA11"
+            },
+            {
+              "form": "ti chiudisti",
+              "it": "ti chiudesti",
+              "note": "Seconda singolare. Il pronome precede il verbo e si riferisce al destinatario.",
+              "ref": "SA11"
+            },
+            {
+              "form": "scurdasti",
+              "it": "dimenticasti",
+              "note": "Seconda singolare. Il rimprovero si conclude ricordando gli amici esclusi.",
+              "ref": "SA11"
+            },
+            {
+              "form": "facisti",
+              "it": "facesti",
+              "note": "Seconda singolare dopo la negazione, nel rimprovero per il mantello sprecato.",
+              "ref": "SV46"
+            },
+            {
+              "form": "dunau",
+              "it": "diede",
+              "note": "Terza singolare. Chi introduce la persona che ha dato via tutto.",
+              "ref": "S51"
+            },
+            {
+              "form": "mustrau",
+              "it": "mostrò",
+              "note": "Terza singolare. Nella seconda parte non viene ripetuto il soggetto.",
+              "ref": "S51"
+            }
+          ]
         }
       ],
       "part": "III · Morfologia verbale",
@@ -892,6 +989,24 @@
               "it": "quando è morto",
               "note": "Determinazione temporale",
               "ref": "S"
+            }
+          ]
+        },
+        {
+          "title": "La ripetizione che intensifica",
+          "text": "Il parlante può ripetere immediatamente un aggettivo per accentuare una qualità. Nel proverbio sul riposo dopo il pasto, la ripetizione riguarda la salute di una sola persona. Non ha valore di plurale e non stabilisce un confronto. La resa italiana con «ben» esplicita il grado. Questo uso non autorizza a raddoppiare qualsiasi aggettivo.",
+          "examples": [
+            {
+              "form": "Si vua campari",
+              "it": "se vuoi vivere",
+              "note": "Dopo il si condizionale, vua regge un infinito. Confronta il nome omografo del § 3.6.",
+              "ref": "SS6"
+            },
+            {
+              "form": "sanizzu sanizzu",
+              "it": "ben sano",
+              "note": "L’aggettivo ripetuto si riferisce al tu implicito di vua.",
+              "ref": "SS6"
             }
           ]
         }
@@ -1068,6 +1183,30 @@
               "ref": "F10"
             }
           ]
+        },
+        {
+          "title": "Una condizione, un momento e un invito",
+          "text": "La stessa formula contiene due subordinate e una reggente all’imperativo. Prima viene posta una condizione, poi si precisa quando vale l’invito. Per distinguere le due subordinate chiediti a quale condizione si dà il consiglio e in quale momento si dovrebbe agire. Il soggetto resta la seconda persona singolare. È un esempio di lingua proverbiale, privo di valore medico.",
+          "examples": [
+            {
+              "form": "Si vua campari sanizzu sanizzu",
+              "it": "se vuoi vivere in buona salute",
+              "note": "La condizionale introduce lo scopo desiderato. Per la ripetizione vedi § 7.4.",
+              "ref": "SS6"
+            },
+            {
+              "form": "dopu chi mangi",
+              "it": "dopo che mangi",
+              "note": "La temporale colloca il pasto prima del riposo. Mangi è al presente, anche se il pasto viene prima.",
+              "ref": "SS6"
+            },
+            {
+              "form": "riposati nu piazzu",
+              "it": "riposati un po’",
+              "note": "La reggente contiene l’invito. Il pronome ti segue il verbo, a differenza di ti chiudisti al § 6.5.",
+              "ref": "SS6"
+            }
+          ]
         }
       ],
       "part": "V · Sintassi",
@@ -1146,6 +1285,16 @@
       "Infinito",
       "Forma del verbo che non indica la persona né il numero del soggetto.",
       "5.3"
+    ],
+    [
+      "Intensificazione",
+      "Aumento del grado di una qualità, qui espresso ripetendo un aggettivo.",
+      "7.4"
+    ],
+    [
+      "Omografo",
+      "Parola che si scrive come un’altra ma ha un significato diverso. La costruzione aiuta a distinguerle.",
+      "3.6"
     ],
     [
       "Paradigma",
