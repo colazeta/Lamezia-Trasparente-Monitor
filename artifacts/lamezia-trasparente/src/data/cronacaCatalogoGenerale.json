@@ -1,0 +1,32 @@
+[
+  {
+    "codice": "CG01",
+    "tipologia": "Incidenti stradali",
+    "termini": "incidente stradale,sinistro stradale,scontro tra,si ribalta,fuori strada,incidente sulla,incidente in via,frontale tra,impatto tra"
+  },
+  {
+    "codice": "CG02",
+    "tipologia": "Altri incidenti",
+    "termini": "precipita,incidente domestico,incidente autonomo,incidente ferroviario"
+  },
+  {
+    "codice": "CG03",
+    "tipologia": "Soccorsi",
+    "termini": "soccorso a persona,soccorso lungo,salvataggio,tratto in salvo,soccorsa,recuperato dai vigili"
+  },
+  {
+    "codice": "CG04",
+    "tipologia": "Incendi",
+    "termini": "incendio,rogo,in fiamme"
+  },
+  {
+    "codice": "CG05",
+    "tipologia": "Emergenze",
+    "termini": "allagamento,allagamenti,esondazione,frana,crollo,evacuazione"
+  },
+  {
+    "codice": "CG06",
+    "tipologia": "Sicurezza urbana e interventi pubblici",
+    "termini": "demolizione,demolizioni,abbattute,messa in sicurezza,sgombero"
+  }
+]
