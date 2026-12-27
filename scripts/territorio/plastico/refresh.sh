@@ -22,7 +22,8 @@ if ! cmp -s "$dest/city.json.gz" <(git show "HEAD:$dest/city.json.gz"); then
   curl -fsSL --retry 3 "$tile" -o "$temp/buildings.gz"
   python "$dir/candidates.py" "$temp/buildings.gz"
 fi
-python "$dir/check.py" "$temp/old.json"
 if cmp -s "$dest/city.json.gz" <(git show "HEAD:$dest/city.json.gz"); then
   cp "$temp/old.json" "$dest/audit.json"
 fi
+python "$dir/progress.py" "$temp/old.json"
+python "$dir/check.py" "$temp/old.json"
