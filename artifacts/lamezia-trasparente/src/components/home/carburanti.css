@@ -1,38 +1,71 @@
-#carburanti{background:var(--oggi-navy);color:var(--oggi-paper);font:15px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:20px;align-self:start}
-#carburanti .cf-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#carburanti h2{font:bold 1.65rem Georgia,serif;color:inherit;margin:0}
-#carburanti a{color:inherit;text-decoration:none}
-#carburanti .cf-line:first-child a,#carburanti small,#carburanti .cf-save b{color:var(--oggi-gold)}
-#carburanti select{background:var(--oggi-paper);color:var(--oggi-navy);font-weight:650;padding:0 10px;height:44px;border-radius:8px;margin:14px 0;appearance:none;width:100%;padding-right:26px}
-#carburanti .cf-choice+span,#carburanti .cf-best div+div{text-align:right;font-size:13px}
-#carburanti .cf-best{border-block:1px solid var(--oggi-divider);padding:17px 0}
-#carburanti .cf-best strong{display:block;font:normal clamp(38px,12vw,54px)/1.2 Georgia,serif;white-space:nowrap;letter-spacing:-.04em}
-#carburanti i{font:normal 16px system-ui;letter-spacing:0}
-#carburanti small{font-size:14px}
-#carburanti .cf-best b{font-size:17px;display:inline-block;margin-bottom:4px}
-#carburanti .cf-save{margin:12px 0 4px;flex-wrap:wrap}
-#carburanti input{background:transparent;border:1px solid var(--oggi-series);height:44px;width:58px;text-align:center;border-radius:8px;font-size:16px}
-#carburanti .cf-save b{font-size:19px}
-#carburanti p{color:inherit;font-size:13px;margin:0 0 12px}
-#carburanti .cf-chart{background:var(--oggi-paper);color:var(--oggi-paper-text);padding:14px 12px 0;border-radius:12px;margin:18px 0 6px}
-#carburanti .cf-chart b{font-size:17px}
-#carburanti .cf-chart span{font-size:12px}
-#carburanti .cf-chart .cf-line{flex-wrap:wrap;margin-bottom:8px}
-#carburanti .cf-chart .cf-line:nth-child(2) span:first-child{color:var(--oggi-paper-link);font-weight:bold}
-#carburanti svg{display:block;width:100%;margin-bottom:4px}
-#carburanti summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:650;list-style:none}
+#carburanti {
+  --line: color-mix(in srgb,currentColor 20%,transparent);
+  grid-column:1/-1;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:1.2rem;
+}
+#carburanti .cf-line,.cf-best,.cf-tabs {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.45rem;
+}
+#carburanti .cf-tabs {
+  border-bottom:1px solid var(--line);
+  margin:0 0 1.15rem;
+  gap:clamp(.5rem,3vw,1.35rem);
+}
+#carburanti .cf-tabs button {
+  min-height:44px;
+  font-size:.94rem;
+  font-weight:650;
+  border-bottom:3px solid transparent;
+}
+#carburanti button[aria-pressed=true] {
+  border-color:currentColor;
+  color:var(--ink);
+}
+#carburanti .cf-mode{margin-left:auto;position:relative}
+#carburanti .cf-mode::after{content:"⌄";pointer-events:none;position:absolute;right:0;top:10px;color:var(--ink)}
+#carburanti select {
+  appearance:none;
+  padding-right:1rem;
+  height:44px;
+  min-height:44px;
+  background:transparent;
+  margin-left:auto;
+  color:var(--ink);
+  font-size:.88rem;
+}
+#carburanti option{background:var(--oggi-paper);color:var(--oggi-paper-text)}
+#carburanti .cf-best {color:inherit;margin:.25rem 0 1rem;gap:1rem}
+.cf-best>span{font:400 clamp(2.35rem,12vw,3.35rem)/1 Georgia,serif;letter-spacing:-.045em;white-space:nowrap}
+.cf-best i{font:1rem var(--app-font-sans);letter-spacing:0}
+.cf-best div{flex:1;min-width:7rem;border-left:1px solid var(--line);padding-left:.95rem;overflow-wrap:anywhere}
+.cf-best strong {font-size:1.06rem}
+.cf-save {padding:.6rem 0 .85rem;border-top:1px solid var(--line)}
+.cf-save strong {color:var(--ink);font-size:1.12rem}
+.cf-save input {width:3.1rem;background:transparent;color:var(--ink);border-bottom:1px solid currentColor;text-align:center;appearance:textfield;min-height:40px;font-size:1rem;font-weight:650}
+.cf-save input::-webkit-inner-spin-button{appearance:none}
+.cf-chart {border-top:1px solid var(--line);padding:1rem 0}
+.cf-chart svg{width:100%;margin:.65rem 0;display:block}
+.cf-key{font-size:.84rem}
+.cf-key span:first-child{color:var(--ink);font-weight:650}
+#carburanti summary{cursor:pointer;list-style:none;padding:.75rem 0;color:var(--ink);font-weight:650;border-top:1px solid var(--line)}
+#carburanti summary::-webkit-details-marker{display:none}
 #carburanti summary::after{content:"+";float:right}
 #carburanti details[open] summary::after{content:"−"}
-#carburanti .cf-chart summary{font-size:14px;border-top:1px solid var(--oggi-art-sand)}
-#carburanti .cf-scroll{max-height:230px;overflow:auto}
-#carburanti table{width:100%;text-align:right;font-size:14px}
-#carburanti th,#carburanti td{padding:6px 0}
-#carburanti .cf-row{padding:12px 0;border-top:1px solid var(--oggi-divider);font-size:13px}
-#carburanti .cf-row b{font-size:16px;white-space:nowrap}
-@media(min-width:768px){#carburanti{border-radius:1rem}}
-@media(max-width:355px){#carburanti{padding:14px}#carburanti .cf-save b{font-size:16px}}
-#carburanti .cf-choice{position:relative;max-width:63%}
-#carburanti .cf-choice span{position:absolute;right:9px;top:50%;transform:translateY(-55%);color:var(--oggi-navy);pointer-events:none}
-#carburanti .cf-line b{color:inherit;text-transform:none;letter-spacing:normal}
-#carburanti .cf-line.cf-save b,#carburanti .cf-best b{color:var(--oggi-gold)}
-#carburanti .cf-chart .cf-line b{font:700 18px Georgia,serif}
+.cf-scroll {max-height:17rem;overflow:auto}
+.cf-scroll table{width:100%;text-align:right}
+.cf-scroll th,.cf-scroll td{padding:.35rem}
+.cf-scroll :is(th,td):first-child{text-align:left}
+#carburanti .cf-row{color:inherit;font-size:.86rem;border-top:1px solid var(--line);padding:.75rem 0}
+#carburanti .cf-row div{flex:1}
+#carburanti .cf-row b{display:inline;font-size:1rem;letter-spacing:0}
+@media(min-width:60rem){
+  .cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:1rem}
+  .cf-chart{border:0;padding:0 0 0 2rem;border-left:1px solid var(--line)}
+  .cf-save{padding-bottom:0}
+  #carburanti .cf-tabs{margin-top:-.6rem}
+}
