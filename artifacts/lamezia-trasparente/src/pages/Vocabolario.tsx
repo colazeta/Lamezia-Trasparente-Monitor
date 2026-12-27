@@ -1,5 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent, type Ref } from "react";
-import { useLocation, useSearch } from "wouter";
+import {
+  useLayoutEffect,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type Ref,
+} from "react";
+import { Link, useLocation, useSearch } from "wouter";
 import { stories } from "@/data/leggende";
 import {
   ArrowRight,
@@ -733,16 +740,42 @@ export function Vocabolario() {
     !unavailable &&
     params.has(itemKey(selected)) &&
     !params.has("indice");
+  // Only pop a history entry created by this mounted index. Direct links
+  // and cross-references must also work in a fresh tab.
+  const origin = useRef<{
+    query: string;
+    top: number;
+    row: HTMLElement | null;
+    expanded: boolean;
+  } | null>(null);
+  const mobile = () => window.matchMedia?.("(max-width: 46rem)").matches;
+  useLayoutEffect(() => {
+    const saved = origin.current;
+    if (detail || !saved) return;
+    origin.current = null;
+    if (saved.query !== queryString || !mobile()) return;
+    setExpanded(saved.expanded);
+    const frame = requestAnimationFrame(() => {
+      saved.row?.focus({ preventScroll: true });
+      window.scrollTo({ top: saved.top, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [detail, queryString]);
+
   function backToList() {
+    if (origin.current && mobile()) {
+      window.history.back();
+      return;
+    }
     const next = new URLSearchParams(params);
     next.set("indice", "1");
-    go(next);
+    go(next, true);
     requestAnimationFrame(() => {
       const active = index.current?.querySelector<HTMLButtonElement>(
         '[aria-current="true"]',
       );
       active?.focus({ preventScroll: true });
-      active?.scrollIntoView?.({ block: "center" });
+      if (mobile()) active?.scrollIntoView?.({ block: "center" });
     });
   }
   const proposal = useRef<HTMLDialogElement>(null);
@@ -788,16 +821,29 @@ export function Vocabolario() {
       next.set("vista", "proverbi");
     next.delete("indice");
     next.set(itemKey(item), item.id);
-    go(next);
+    if (mobile() && !detail) {
+      origin.current = {
+        query: queryString,
+        top: window.scrollY,
+        expanded,
+        row:
+          index.current?.querySelector<HTMLElement>(
+            '[data-item="' + CSS.escape(item.id) + '"]',
+          ) ?? null,
+      };
+    } else if (!keep) origin.current = null;
+    go(next, detail && keep);
     setExpanded(false);
     requestAnimationFrame(() => {
       card.current?.focus({ preventScroll: true });
-      if (window.matchMedia?.("(max-width: 46rem)").matches) {
-        card.current?.closest(".voc")?.scrollIntoView?.({ block: "start" });
+      if (mobile()) {
+        card.current
+          ?.closest(".voc")
+          ?.scrollIntoView?.({ block: "start", behavior: "instant" });
         return;
       }
       const top = card.current?.getBoundingClientRect().top;
-      if (top !== undefined && (top < 76 || top > window.innerHeight * 0.65))
+      if (top !== undefined && (top < 76 || top > window.innerHeight - 120))
         card.current?.scrollIntoView?.({ block: "start" });
     });
   }
@@ -850,9 +896,9 @@ export function Vocabolario() {
               <ChevronLeft aria-hidden />
             </button>
           ) : (
-            <a href="/esplora/tradizioni" aria-label="Torna a Memorie">
+            <Link href="/esplora/tradizioni" aria-label="Torna a Memorie">
               <ChevronLeft aria-hidden />
-            </a>
+            </Link>
           )}
           <h1>
             {proverbs ? (
@@ -1071,6 +1117,7 @@ export function Vocabolario() {
                   .map(({ item, label, sub }) => (
                     <div className="voc-row" key={item.id}>
                       <button
+                        data-item={item.id}
                         aria-current={item === selected}
                         onClick={() => open(item, true)}
                       >
@@ -1112,25 +1159,27 @@ export function Vocabolario() {
                   item={selected}
                   proverbs={proverbs}
                 />
-                <div className="voc-step">
-                  <button
-                    disabled={position <= 0}
-                    aria-label="Scheda precedente"
-                    onClick={() => open(results[position - 1].item, true)}
-                  >
-                    <ChevronLeft size={17} aria-hidden="true" />
-                  </button>
-                  <span>
-                    {position + 1} di {results.length}
-                  </span>
-                  <button
-                    disabled={position === results.length - 1}
-                    aria-label="Scheda successiva"
-                    onClick={() => open(results[position + 1].item, true)}
-                  >
-                    <ChevronRight size={17} aria-hidden="true" />
-                  </button>
-                </div>
+                {results.length > 1 && (
+                  <div className="voc-step">
+                    <button
+                      disabled={position <= 0}
+                      aria-label="Scheda precedente"
+                      onClick={() => open(results[position - 1].item, true)}
+                    >
+                      <ChevronLeft size={17} aria-hidden="true" />
+                    </button>
+                    <span>
+                      {position + 1} di {results.length}
+                    </span>
+                    <button
+                      disabled={position === results.length - 1}
+                      aria-label="Scheda successiva"
+                      onClick={() => open(results[position + 1].item, true)}
+                    >
+                      <ChevronRight size={17} aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               </div>
               {"genre" in selected ? (
                 <TextCard reading={selected} open={open} />
@@ -1206,12 +1255,12 @@ export function Vocabolario() {
           </div>
         )}
         <div className="voc-related">
-          <a className="voc-cite" href="/grammatica/">
+          <Link className="voc-cite" href="/grammatica">
             Manuale di grammatica <ArrowRight size={16} aria-hidden />
-          </a>
-          <a className="voc-cite" href="/poesie/">
+          </Link>
+          <Link className="voc-cite" href="/poesie">
             Sfoglia le poesie del Lametino <ArrowRight size={16} aria-hidden />
-          </a>
+          </Link>
           <Proposal
             proverbs={proverbs}
             eufemia={proverbs && area === "eufemia"}

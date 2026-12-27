@@ -45,6 +45,7 @@ describe("Vocabolario lametino", () => {
     expect(within(list).queryByText("← Precedenti")).toBeNull();
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "autu" } });
     fireEvent.click(within(list).getByText("atu · autu"));
+    expect(screen.queryByRole("button", { name: "Scheda successiva" })).toBeNull();
     expect(container.querySelector(".voc-form u")).toHaveTextContent("u");
     fireEvent.click(screen.getByRole("button", { name: "Torna all’indice" }));
     expect(screen.getByRole("searchbox")).toHaveValue("autu");
@@ -746,4 +747,5 @@ describe("Vocabolario lametino", () => {
     15000,
   );
 });
+
 
