@@ -155,9 +155,27 @@
 .oggi-city .oggi-track,.oggi-comune .oggi-track{border-top:2px solid currentColor}
 .oggi-comune .oggi-track{border-color:var(--ink)}
 .oggi-numbers{background:var(--oggi-navy);color:white;--ink:var(--oggi-gold)}
-.oggi-numbers .oggi-page a{display:flex;flex-direction:column;height:100%;color:white;gap:.45rem}
-.oggi-numbers .oggi-page strong{font:400 3rem/1.05 Georgia,serif;letter-spacing:-.045em}
-.oggi-numbers small{color:var(--ink);margin-top:auto;border-top:1px solid var(--oggi-divider);padding-top:.7rem;opacity:1}
+.oggi-numbers .home-today-head{flex-wrap:wrap;gap:.3rem}
+.od-choice,.od-actions button{cursor:pointer;color:inherit;background:none;border:0;font:inherit}
+.od-choice{width:100%;display:grid;grid-template-columns:1fr 22% 30%;align-items:center;text-align:left;padding:.8rem .55rem;border-top:1px solid var(--oggi-divider);font-size:.94rem}
+.od-choice:is(:hover,[aria-pressed=true]){background:var(--oggi-grid)}
+.od-choice[aria-pressed=true]{font-weight:700;border-radius:.5rem}
+.od-choice time,.od-range{display:block;color:var(--oggi-axis);font-size:.8rem;margin-top:.18rem}
+.od-choice strong{font:400 clamp(1.22rem,5.6vw,1.8rem)/1 Georgia,serif;text-align:right;white-space:nowrap;letter-spacing:-.03em}
+.od-spark{width:100%;height:auto}
+.od-detail{padding-top:1.15rem;border-top:1px solid var(--oggi-divider)}
+.od-detail .oggi-chart{margin:.65rem auto 0}
+.od-range{text-align:center}
+.od-actions{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:.85rem;font-size:.92rem}
+.od-actions :is(a,button){min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.od-actions a{color:var(--ink)}
+.od-actions button{background:var(--ink);color:var(--oggi-navy);border-radius:2rem;padding:0 1rem}
+.oggi-numbers :focus-visible{outline:2px solid white;outline-offset:2px}
+@media(min-width:60rem){
+ .home-today .oggi-numbers{align-self:stretch}
+ .od-choice{padding:1rem}
+ .oggi-numbers .od-detail .oggi-chart{max-height:185px}
+}
 .oggi-chart{display:block;width:100%;height:auto;max-height:155px;fill:var(--oggi-axis);font:11px var(--app-font-sans);text-anchor:middle;overflow:visible;margin:.6rem 0}
 .oggi-memory .oggi-page svg{width:100%;height:auto;display:block;border-radius:12px}
 .oggi-memory strong{display:flex;justify-content:space-between;margin-top:.85rem}
@@ -183,7 +201,7 @@
 
 .civic-service-home .home-today .home-today-head h2{color:inherit}
 .civic-service-home .home-today .oggi-numbers .home-today-head h2{color:white}
-.oggi-numbers .oggi-page p{color:inherit}
+
 @media(min-width:60rem){
  .home-today .oggi-city,.home-today .oggi-comune{display:flex;flex-direction:column;align-self:stretch}
  .oggi-city .oggi-pages,.oggi-comune .oggi-pages{margin-top:auto}
