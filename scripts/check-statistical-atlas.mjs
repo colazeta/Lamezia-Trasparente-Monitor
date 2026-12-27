@@ -18,16 +18,29 @@ export async function checkAtlas({ run, until, go, cdp }) {
       await until(id, () => run('return document.querySelector(".sa select")?.value === arguments[0] && !!document.querySelector(".sa-table tbody tr")', [id]));
       const result = await run(`
         const el = document.querySelector(".sa");
-        const bounds = el.getBoundingClientRect();
+        const bounds = el.querySelector(".sa-main").getBoundingClientRect();
         const headers = Array.from(el.querySelectorAll("thead th"), x => x.textContent);
         el.querySelector(".sa-table summary").click();
         const visible = el.querySelector("tbody tr").getBoundingClientRect().height > 0;
         el.querySelector(".sa-table summary").click();
-        return { headers, visible, fits: bounds.left >= -1 && bounds.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1 };
+        return { headers, visible, fits: bounds.left >= -1 && bounds.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1 };
       `);
       assert.ok(result.visible && result.fits, width + " " + id + JSON.stringify(result));
       if (id === "lamezia-air-traffic-monthly") {
         assert.ok(result.headers.length >= 13);
+        await run('document.querySelectorAll(".sa-measure")[2].click()');
+        await until("Passeggeri internazionali", () => run(`
+          const el = document.querySelector(".sa");
+          return el.querySelector("output").textContent === el.querySelectorAll(".sa-measure b")[2].textContent;
+        `));
+        await run('document.querySelector("#atlas-more").click()');
+        await until("Scheda aeroporto", () => run('return !!document.querySelector("#opendata-dataset-navigation button")'));
+        await run('document.querySelector("#opendata-dataset-navigation button").click()');
+        await until("Ritorno all’indicatore", () => run(`
+          const el = document.querySelector(".sa");
+          return !!el?.offsetWidth && el.querySelector("select").value === arguments[0] &&
+            el.querySelector("output").textContent === el.querySelectorAll(".sa-measure b")[2].textContent;
+        `, [id]));
         assert.ok(result.headers.includes("Nazionali") && result.headers.includes("Internazionali"));
       }
       if (id === "lamezia-climate-daily") {
