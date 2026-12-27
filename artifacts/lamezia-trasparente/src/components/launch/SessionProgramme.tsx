@@ -82,7 +82,7 @@ export function SessionProgramme({
   return (
     <section aria-labelledby="prossime-convocazioni">
       <h2 id="prossime-convocazioni" className="sr-only">
-        Prossime convocazioni
+        Prossime convocazioni documentate
       </h2>
       {!months.size && (
         <p className="py-6">
@@ -145,7 +145,7 @@ export function SessionProgramme({
                 </div>
                 <div className="sp-topics">
                   {shared
-                    ? "Avviso relativo a più date"
+                    ? "L’avviso riguarda più date"
                     : items.length > 0 && <p>{topics(items)}</p>}
                   <strong>
                     {items.length

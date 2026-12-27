@@ -223,6 +223,7 @@ export function ReviewedSessionsArchive({
   const [filters, setFilters] = useState(!!type);
   const view =
     params.get("vista") ||
+    (selectedMonth ? "calendario" : "") ||
     (filtered ||
     query ||
     (typeof window !== "undefined" &&
@@ -352,8 +353,15 @@ export function ReviewedSessionsArchive({
         <div className="sessions-calendar-column">
           {month && (
             <SessionsCalendar
-              initiallyExpanded={mode === "calendario"}
-              key={mode + type + "-" + content + "-" + Boolean(query)}
+              initiallyExpanded={params.get("vista") === "calendario"}
+              key={
+                String(params.get("vista") === "calendario") +
+                type +
+                "-" +
+                content +
+                "-" +
+                Boolean(query)
+              }
               records={allMatches}
               month={month}
               months={months}
@@ -464,7 +472,7 @@ export function ReviewedSessionsArchive({
         )}
       </div>
       {archiveLink}
-      {programme && sourceNote}
+      {programme && !filtered && sourceNote}
       <details className="border-y border-border text-sm leading-6 text-muted-foreground marker:text-primary">
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground">
           Copertura delle schede raccolte
