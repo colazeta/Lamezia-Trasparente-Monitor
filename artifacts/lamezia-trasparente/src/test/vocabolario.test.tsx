@@ -39,6 +39,34 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("distingue la veste dalla coda dell’animale e le due fogge del costume", () => {
+    expect(view("area=nicastro&q=maccaturu").selected?.id).toBe("maccaturu");
+    expect(view("area=sambiase&q=spalliari").selected?.id).toBe("spalliari");
+    expect(view("area=nicastro&q=spalliari").results).toHaveLength(0);
+    expect(textsFor("cuda-abito").map(t => t.id)).toContain("annus-abito");
+    expect(textsFor("cuda").map(t => t.id)).not.toContain("annus-abito");
+    const poem = readings.find(t => t.id === "davoli-vestizione")!;
+    expect(formsIn(poem, wordById.get("bustinu")!).map(f => f.spelling)).toEqual(["mbustìnu"]);
+    expect(formsIn(poem, wordById.get("niuru")!).map(f => f.spelling)).toEqual(["nìuru", "nìura"]);
+  });
+
+  it("rinvia alla colonna di Pardi senza confondere le lamine con l’utensile", () => {
+    expect(view("area=nicastro&q=cocchiare").selected?.id).toBe("cucchjara");
+    const word = wordById.get("cucchjara")!;
+    expect(word.compare).not.toBe("cucchiarelle");
+    expect(word.origins?.[0].status).toBe("Ipotesi");
+    expect(sourceUrl(word.forms.find(f => f.source === "pardi98")!)).toMatch(/#page=124$/);
+  });
+
+  it("privilegia la grafia del proverbio rispetto alle altre pagine della raccolta", () => {
+    const proverb = readings.find(t => t.id === "buoi-parola")!;
+    const men = wordById.get("uamini")!;
+    expect(men.forms.some(f => f.spelling === "Uamini" && f.page === 1)).toBe(true);
+    expect(formsIn(proverb, men).map(f => f.spelling)).toEqual(["ùamini"]);
+    expect(formsIn(proverb, wordById.get("voi")!)[0].detail).toBe("Plurale");
+    expect(view("vista=proverbi&area=sambiase&tema=Lavoro&q=gile").selected?.id).toBe("manto-gile");
+  });
+
   it("separa la grafia del ferro nei due proverbi della stessa raccolta", () => {
     const iron = wordById.get("fhiarru")!;
     const spelling = (id: string) =>
@@ -147,14 +175,14 @@ describe("Vocabolario lametino", () => {
       expect(sub.trim()).not.toBe("");
       expect(sub).toBe(item.saying?.translation);
     }
-    expect(subset.length).toBeGreaterThanOrEqual(214);
+    expect(subset.length).toBeGreaterThanOrEqual(225);
     // Two fixed expressions are documented as whole dictionary entries.
     expect(subset.filter((t) => readingKeys(t).length < 2)
       .map((t) => readingKeys(t)[0]).sort())
       .toEqual(["papanella-coppia", "sarvu-piconi"]);
     expect(view("vista=proverbi&area=nicastro&genere=Proverbio").results.length).toBeGreaterThanOrEqual(18);
     expect(view("vista=proverbi&area=nicastro&q=abballanu").selected?.id).toBe("gatto-topi");
-    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(150);
+    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(198);
     expect(view("vista=proverbi&area=lametino&q=finistrelli").selected?.id).toBe("sole-finestrelle");
     expect(view("vista=proverbi&area=eufemia&q=finistrelli").results).toHaveLength(0);
     expect(view("vista=proverbi&genere=Proverbio&q=quintali").selected?.id).toBe("quintale-sale");
