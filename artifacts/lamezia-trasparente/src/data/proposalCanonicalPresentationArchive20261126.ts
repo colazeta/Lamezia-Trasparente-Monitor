@@ -31,7 +31,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
       "prevenzione_rischio"
     ],
     "measures": [
-      "Presentare la candidatura comunale entro il 15 gennaio 2027, termine indicato nella nota.",
+      "Presentare la candidatura comunale entro il 15 gennaio 2027, termine confermato dalla Regione Calabria.",
       "Valutare una rampa antiscivolo per alaggio e varo di piccole imbarcazioni.",
       "Valutare un braccio frangiflutti in massi naturali.",
       "Prevedere una zona di sosta drenante per veicoli e carrelli e servizi ecologici minimi.",
@@ -39,7 +39,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
       "Convocare la commissione consiliare competente prima dell’invio."
     ],
     "expectedOutcome": "Disponibilità di una candidatura valutabile per un accesso pubblico al mare destinato al diporto leggero.",
-    "editorialNote": "Nota firmata da Carito attribuisce la mozione al gruppo PD; deposito dichiarato, senza copia protocollata. La proposta è distinta da quella Cristiano–Villella del 18 novembre per promotore e configurazione di approdo leggero, pur nello stesso filone. L’avviso regionale è ricognitivo e non dimostra finanziamento, autorizzazione, localizzazione definitiva, adesione o attuazione. Nessuna competenza esclusiva su demanio o autorizzazioni inferita; not_assessed."
+    "editorialNote": "Il comunicato di Carito attribuisce la mozione al gruppo PD. La convocazione ufficiale Albo 2026/4276, prot. 99960, conferma al punto 2 la mozione prot. 91829 del 24 novembre 2026, iscritta all’ordine del giorno del 30 dicembre. Non è stato acquisito il testo integrale della mozione. La proposta resta distinta da quella Cristiano–Villella del 18 novembre per promotore e configurazione di approdo leggero. L’avviso regionale è una ricognizione: non risultano documentati trattazione, voto, candidatura comunale, finanziamento, autorizzazione, localizzazione definitiva o attuazione. Nessuna competenza esclusiva su demanio o autorizzazioni inferita; not_assessed."
   },
   "prevenzione-violenza-genere-azione-lamezia-2026": {
     "proposalId": "prevenzione-violenza-genere-azione-lamezia-2026",

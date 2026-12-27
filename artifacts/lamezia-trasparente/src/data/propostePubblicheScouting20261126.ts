@@ -40,7 +40,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261126 = [
   {
     "id": "approdo-turistico-leggero-gruppo-pd-2026",
     "title": "Francesco Carito (PD Lamezia): depositata una mozione per approdo turistico leggero",
-    "summary": "Candidare all’avviso regionale un approdo per il diporto leggero, con punto pubblico di alaggio e varo, previa verifica di fattibilità. Presentare la candidatura comunale entro il 15 gennaio 2027, termine indicato nella nota. Valutare una rampa antiscivolo per alaggio e varo di piccole imbarcazioni. Valutare un braccio frangiflutti in massi naturali. Prevedere una zona di sosta drenante per veicoli e carrelli e servizi ecologici minimi. Svolgere verifiche tecniche, idrauliche e ambientali per definire il sito. Convocare la commissione consiliare competente prima dell’invio.",
+    "summary": "Candidare all’avviso regionale un approdo per il diporto leggero, con punto pubblico di alaggio e varo, previa verifica di fattibilità. Presentare la candidatura comunale entro il 15 gennaio 2027, termine confermato dalla Regione Calabria. Valutare una rampa antiscivolo per alaggio e varo di piccole imbarcazioni. Valutare un braccio frangiflutti in massi naturali. Prevedere una zona di sosta drenante per veicoli e carrelli e servizi ecologici minimi. Svolgere verifiche tecniche, idrauliche e ambientali per definire il sito. Convocare la commissione consiliare competente prima dell’invio.",
     "promoterId": "gruppo-consiliare-pd-lamezia-terme",
     "promoter": "Gruppo consiliare Partito Democratico — Lamezia Terme",
     "promoterType": "forza_politica",
@@ -57,12 +57,14 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261126 = [
     "channel": "mozione",
     "sourceLabel": "LameziaTerme.it — comunicato, 2026-11-24",
     "sourceUrl": "https://www.lameziaterme.it/francesco-carito-pd-lamezia-depositata-una-mozione-per-approdo-turistico-leggero/",
-    "status": "proposta_emersa",
-    "linkedActs": [],
-    "verificationNote": "Nota firmata da Carito attribuisce la mozione al gruppo PD; deposito dichiarato, senza copia protocollata. La proposta è distinta da quella Cristiano–Villella del 18 novembre per promotore e configurazione di approdo leggero, pur nello stesso filone. L’avviso regionale è ricognitivo e non dimostra finanziamento, autorizzazione, localizzazione definitiva, adesione o attuazione. Nessuna competenza esclusiva su demanio o autorizzazioni inferita; not_assessed.",
-    "evidenceLevel": "fonte_stampa",
+    "status": "presentata_formalmente",
+    "linkedActs": [
+      "Convocazione del Consiglio comunale del 30 dicembre 2026 — Albo 2026/4276, avviso prot. 99960 (mozione prot. 91829 del 24/11/2026, punto 2)"
+    ],
+    "verificationNote": "Il comunicato di Carito attribuisce la mozione al gruppo PD. La convocazione ufficiale Albo 2026/4276, prot. 99960, conferma al punto 2 la mozione prot. 91829 del 24 novembre 2026, iscritta all’ordine del giorno del 30 dicembre. Non è stato acquisito il testo integrale della mozione. La proposta resta distinta da quella Cristiano–Villella del 18 novembre per promotore e configurazione di approdo leggero. L’avviso regionale è una ricognizione: non risultano documentati trattazione, voto, candidatura comunale, finanziamento, autorizzazione, localizzazione definitiva o attuazione. Nessuna competenza esclusiva su demanio o autorizzazioni inferita; not_assessed.",
+    "evidenceLevel": "ricostruzione_multi_fonte",
     "firstSeen": "2026-11-24",
-    "lastUpdated": "2026-11-24",
+    "lastUpdated": "2026-12-23",
     "events": [
       {
         "id": "approdo-turistico-leggero-gruppo-pd-2026-emersione",
@@ -73,8 +75,41 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261126 = [
         "sourceLabel": "LameziaTerme.it — comunicato",
         "sourceUrl": "https://www.lameziaterme.it/francesco-carito-pd-lamezia-depositata-una-mozione-per-approdo-turistico-leggero/",
         "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "approdo-turistico-leggero-gruppo-pd-2026-deposito-91829",
+        "date": "2026-11-24",
+        "type": "deposito",
+        "title": "Mozione protocollata n. 91829",
+        "summary": "L’avviso ufficiale del 23 dicembre identifica la mozione, datata 24 novembre, sulla candidatura all’avviso regionale DGR 605/2026; non contiene il suo testo integrale.",
+        "sourceLabel": "Comune di Lamezia Terme — Albo 2026/4276, punto 2",
+        "sourceUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297640?p_p_state=pop_up",
+        "evidenceLevel": "fonte_ufficiale"
+      },
+      {
+        "id": "approdo-turistico-leggero-gruppo-pd-2026-calendarizzazione-20261223",
+        "date": "2026-12-23",
+        "type": "calendarizzazione",
+        "title": "Iscritta all’ordine del giorno del 30 dicembre",
+        "summary": "La convocazione dispone la trattazione della mozione al punto 2 della seduta prevista il 30 dicembre alle 10, Sala Renato Luisi. Nessuna trattazione o votazione è attestata dall’avviso.",
+        "sourceLabel": "Comune di Lamezia Terme — Albo 2026/4276, punto 2",
+        "sourceUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297640?p_p_state=pop_up",
+        "evidenceLevel": "fonte_ufficiale"
       }
-    ]
+    ],
+    "historicalContext": {
+      "note": "La Regione conferma il termine del 15 gennaio 2027 per la presentazione delle proposte comunali (BURC 16 novembre). Occorrono relazione, stima preliminare, modulistica e documentazione sulla disponibilità dell’area. L’avviso consente anche proposte pubblico-private con eventuale quota regionale fino al 20%, senza assegnazione automatica di fondi. Il voto del Consiglio e l’eventuale invio della candidatura sono sviluppi distinti, da documentare.",
+      "sources": [
+        {
+          "label": "Regione Calabria — termine e finalità dell’avviso",
+          "url": "https://www.regione.calabria.it/portualita-turistica-mancuso-pubblicato-lavviso-per-raccogliere-le-proposte-dei-comuni-finalizzate-a-realizzare-nuovi-porti-e-approdi-turistici/"
+        },
+        {
+          "label": "Manifestazione di interesse — artt. 2, 4, 5 e 8",
+          "url": "https://www.regione.calabria.it/wp-content/uploads/2026/11/2026-11-13-DG-portale-introduzione-ALLEGATO-1-MANIFESTAZIONE-DI-INTERESSE.pdf"
+        }
+      ]
+    }
   },
   {
     "id": "prevenzione-violenza-genere-azione-lamezia-2026",
