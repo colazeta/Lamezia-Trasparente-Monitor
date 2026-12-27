@@ -51,14 +51,14 @@ export const readingLabel = (t: Reading) =>
   t.area === null ? t.genre : t.genre + " · " + nameOf(t.area);
 export const readingKeys = (t: Reading) =>
   t.area === null ? Object.keys(t.parallels) : t.words;
-export const formsIn = (t: Reading, entry: Entry) =>
-  entry.forms.filter(
-    (f) =>
-      f.source === t.source &&
-      f.area === t.area &&
-      f.kind !== "Glossa" &&
-      (!f.readingId || f.readingId === t.id),
+export function formsIn(t: Reading, entry: Entry) {
+  const matching = entry.forms.filter(
+    (f) => f.source === t.source && f.area === t.area && f.kind !== "Glossa",
   );
+  // A named work takes precedence over unassigned occurrences in the same collection.
+  const specific = matching.filter((f) => f.readingId === t.id);
+  return specific.length ? specific : matching.filter((f) => !f.readingId);
+}
 export const displayForms = (entry: Entry) =>
   [
     ...new Set([

@@ -121,7 +121,7 @@ pnpm run build
 
 Lo script `scripts/cronaca/archivi.py` consulta gli indici pubblici WordPress di Corriere di Lamezia, City One, LameziaTerme.it e Corriere della Calabria. Per la testata regionale limita la ricerca a «Lamezia». Nella prima edizione sono state interrogate 96 finestre mensili su quattro testate e riconciliate le 443 pagine di risultati, incluse le pagine di LameziaTerme.it recuperate dopo errori temporanei. Al 20 dicembre 2026 risultano 39.401 pubblicazioni distinte e 1.645 riscontri lessicali, di cui 765 per il 2025 e 880 per il 2026. Per City One i primi due mesi del 2025 restituiscono zero documenti. LameziaInforma non è inclusa nello spoglio retrospettivo per indisponibilità dell’accesso automatico. Calabria7 (calabria7.news) è una fonte supplementare letta manualmente, come il Lametino e le altre testate citate nelle schede. Non tutte le pubblicazioni citate figurano negli indici consultati.
 
-Si interrogano solo metadati accessibili pubblicamente per selezionare rinvii da leggere, rispettando le direttive robots e i limiti d’accesso. Nessuna licenza di ripubblicazione è presunta. Non distribuire testi, titoli originali o l’elenco delle ipotesi. Riesaminare condizioni e accessibilità prima di estendere l’acquisizione. L’azione giornaliera delle 03:17 UTC e i push pertinenti esaminano il mese aperto e uno storico a rotazione. L’avvio manuale riesamina l’intera serie dal gennaio 2025. I feed restano su ciclo di sei ore. I risultati minimizzati restano artefatti per 14 giorni senza scritture automatiche sul sito.
+Si interrogano solo metadati accessibili pubblicamente per selezionare rinvii da leggere, rispettando le direttive robots e i limiti d’accesso. Nessuna licenza di ripubblicazione è presunta. Non distribuire testi, titoli originali o l’elenco delle ipotesi. Riesaminare condizioni e accessibilità prima di estendere l’acquisizione. L’azione giornaliera delle 03:17 UTC e i push pertinenti esaminano il mese aperto e uno storico a rotazione. L’avvio manuale riesamina l’intera serie dal gennaio 2025. I feed restano su ciclo di tre ore. I risultati minimizzati restano artefatti per 14 giorni senza scritture automatiche sul sito.
 
 ```sh
 python3 scripts/cronaca/archivi.py --out /tmp/cronaca-indici
@@ -192,10 +192,48 @@ lo stesso comunicato. Verificare separatamente data, luogo e rettifiche.
 Prima verifica, dal 29 ottobre al 27 dicembre 2026. Su 3.765 chiavi distinte,
 193 superano il filtro ordinario. La seconda ricerca trova una variante
 geografica relativa a una rotatoria, insufficiente a documentare un episodio.
-Restano da leggere anche le segnalazioni senza luogo esplicito (442) e con
+Il controllo successivo riguarda le segnalazioni senza luogo esplicito (442) e con
 termini procedurali senza tema (38). Non è una misura del richiamo.
 Due recuperi redazionali dalla coda di verifica, già intercettati dallo spoglio,
 riguardano il municipio il 13 novembre e il furto del 18 dicembre.
 Ricontrollare le date dei controlli su pneumatici, A2 e arma modificata,
 i disordini nel locale e il secondo riscontro per Savutano. Per la SP 113
 verificare eventuali sviluppi senza dedurre reati dalla gravità del sinistro.
+
+### Esito della verifica qualitativa del 27 dicembre 2026
+
+Le 480 impronte di audit60 sono state riconciliate con gli articoli pubblici
+dei quattro archivi, verificando indirizzo e giorno. Per questo controllo
+straordinario si è usato il testo pubblico in ambiente di lavoro, con ricerca
+di toponimi, confronto dei contesti e lettura mirata. Nessun testo integrale,
+titolo originale o elenco di candidati viene distribuito. Una nuova versione
+di un articolo può richiedere di riaprire la verifica.
+
+| Esito per pubblicazione | Senza luogo | Senza tema |
+| --- | ---: | ---: |
+| Localizzazione insufficiente o altro comune | 392 | 2 |
+| Fuori catalogo o contesto senza fatto autonomo | 27 | 34 |
+| Già censito | 16 | 0 |
+| Pista storica ripresa in due bilanci | 2 | 0 |
+| Sospeso | 5 | 2 |
+| Totale | 442 | 38 |
+
+Le 16 riprese riguardano la rapina in farmacia (3), l’allarme nelle scuole
+(2) e il municipio (11). Non si assume che ogni evacuazione implichi una
+minaccia separata. Il luogo in apertura di un articolo, la sede di un
+reparto, il comune servito da una condotta o la direzione di marcia
+non provano il luogo del fatto.
+
+Dal bilancio dei carabinieri del 17 dicembre si risale al sequestro alimentare
+descritto il 25 marzo. La lettura incrociata di marzo distingue anche
+un altro esercizio e una segnalazione alla Prefettura. Si conserva il fine
+settimana precedente come intervallo prudenziale dal venerdì alla domenica,
+senza assegnare un giorno esatto. I tre riscontri restano nella vista generale,
+senza inferire reati dalle sole sanzioni o dalla segnalazione. Alcuni articoli
+riprendono la stessa comunicazione. La pubblicazione di dicembre non sposta
+il fatto nel periodo dell’audit.
+
+Da riaprire con nuove fonti il danneggiamento della panchina (2 pubblicazioni,
+data del ripristino soltanto), il controllo sull’arma modificata (2, luogo e
+periodo), il sequestro sulla A2 (1, periodo) e il deposito GPL (2, comune).
+Non estendere questi risultati alle altre esclusioni o alle notizie non indicizzate.
