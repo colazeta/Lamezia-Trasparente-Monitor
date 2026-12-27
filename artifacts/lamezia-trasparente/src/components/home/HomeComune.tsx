@@ -13,7 +13,6 @@ import { shortSessionTitle } from "@/lib/sessionTitle";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatEuro } from "@/pages/contracts/contractValues";
 
-const time = new Intl.DateTimeFormat("it-IT", {timeZone:"Europe/Rome", hour:"2-digit", minute:"2-digit"});
 const decisions = delibereRecenti.filter(d=>d.actDate && d.origin!=="citation" &&
   d.publicVisibility==="publishable_with_minimisation" && d.subject && d.subject!==NO_SUBJECT)
   .sort((a,b)=>b.actDate!.localeCompare(a.actDate!))
@@ -46,12 +45,16 @@ export default function HomeComune({now}:{now:Date}) {
     .sort((a,b)=>b.day.localeCompare(a.day)).slice(0,3);
   const items=Array.from({length:Math.max(sessions.length,decisions.length,contracts.length)},(_,i)=>{
     const session=sessions[i], decision=decisions[i], contract=contracts[i];
-    const date=session?.scheduledAt.value;
+    const date=session && officialSessionDate(session);
+    const research=session?.contextResearch;
+    const researchLabel=research?.status==="reviewed_matches" ? "Fonti collegate"
+      : research?.status==="checked_no_match" ? "Ricerca senza riscontri" : "Ricerca da fare";
     return <div key={i}>
       {session && date && <Link className="civic-row" href={`/convocazioni/${session.id}`}>
         <Stamp date={date}/><span><b>Convocazioni</b>
           <strong>{shortSessionTitle(session.title.value)}</strong>
-          <small>{upcoming ? "Ore "+time.format(new Date(date)) : "Svolgimento da verificare"}</small>
+          {!upcoming && (session.sessionStatus.value!=="svolta" || session.sessionStatus.sourceStatus!=="verificato") && <small>Svolgimento da verificare</small>}
+          {research && <small>{researchLabel} · {research.articles.length} {research.articles.length===1 ? "articolo" : "articoli"} · {research.media.length} video</small>}
         </span></Link>}
       {decision && <Link className="civic-row" href={deliberaHref(decision)}>
         <Stamp date={decision.actDate!}/><span><b>Deliberazioni</b>

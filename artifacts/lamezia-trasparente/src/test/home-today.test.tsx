@@ -122,6 +122,9 @@ describe("the Comune today", () => {
     expect(
       screen.getByText("Svolgimento da verificare"),
     ).toBeVisible();
+    expect(
+      screen.getByText("Fonti collegate · 4 articoli · 0 video"),
+    ).toBeVisible();
   });
 
   it("tells the value of a lot from an award", async () => {

@@ -622,7 +622,7 @@ const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
 const DECEMBER_26_SESSION_CHECKED_AT = "2026-12-26T05:34:00+01:00";
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-27T05:34:00+01:00",
+  checkedAt: "2026-12-27T11:34:00+01:00",
   searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti.",
   articles: [
     {
@@ -669,6 +669,15 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
       relationship: "same_session",
       relevanceNote: "L’anteprima, datata 27 dicembre, anticipa il Consiglio dell’indomani e richiama tributi, bilancio e debiti fuori bilancio. È stata verificata solo la parte pubblica; non attesta svolgimento o esiti.",
       reviewedAt: "2026-12-27T05:34:00+01:00"
+    },
+    {
+      title: "Prima di capodanno torna a riunirsi il consiglio comunale lametino",
+      url: "https://www.lameziainforma.it/istituzione/2026/12/22/prima-di-capodanno-torna-a-riunirsi-il-consiglio-comunale-lametino/71041/",
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-22T18:33:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "Sala Luisi, orari e 28 punti coincidono con l’avviso del 28 dicembre. Non documenta lo svolgimento o gli esiti.",
+      reviewedAt: "2026-12-27T11:34:00+01:00"
     }
   ],
   media: []
