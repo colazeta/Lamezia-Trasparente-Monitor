@@ -1,3 +1,4 @@
+import { returnToList } from "@/components/layout/useListReturn";
 import { ArrowLeft, ArrowRight, ExternalLink, FileText } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
@@ -135,7 +136,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
         path={publicationHref(record)}
         noIndex
       />
-      <Link className="acts-back" href={search ? "/albo/?" + search : "/albo/"}>
+      <Link className="acts-back" onClickCapture={returnToList} href={search ? "/albo/?" + search : "/albo/"}>
         <ArrowLeft aria-hidden="true" /> Albo Pretorio
       </Link>
       <header className="acts-head">
