@@ -31,6 +31,7 @@ import {
 import "@/components/layout/civicDirectory.css";
 import "@/components/acts/acts.css";
 import "./alboRegistro.css";
+import { ActDossier, dossierFor } from "./ActDossier";
 
 const longDate = (day: string) =>
   new Intl.DateTimeFormat("it-IT", {
@@ -72,7 +73,11 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
   const pdf = edition?.retained_archival_edition
     ? ALBO_ARCHIVED_DOCUMENTS_BY_ID.get(id)
     : undefined;
-  const title = publicationTitle(record, REVIEWED_DECISIONS.get(id) ?? subject);
+  const dossier = dossierFor(id);
+  const evidence = dossier?.evidence;
+  const title =
+    evidence?.heading ??
+    publicationTitle(record, REVIEWED_DECISIONS.get(id) ?? subject);
   const topic = topicOf(record);
   const theme = themeOf(record);
   const official = officialRecordHref(record);
@@ -84,9 +89,15 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
       label: "La seduta",
       detail: longDate(/\d{4}-\d\d-\d\d$/.exec(session)?.[0] ?? record.start),
     })),
-    ...publicationLinks(record),
+    ...publicationLinks(record).filter(
+      (l) => !dossier?.cigs.length || !l.href.startsWith("/contratti?"),
+    ),
   ];
   const facts: [string, ReactNode][] = [
+    [
+      "Registro generale",
+      evidence && evidence.general + " del " + longDate(evidence.registered),
+    ],
     ["Data atto", record.act && longDate(record.act.date)],
     [
       "CIG",
@@ -133,12 +144,14 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
             {title === kindName(record)
               ? "Albo · " + record.number
               : kindName(record)}{" "}
-            {record.act && <>n. {record.act.number}</>}
+            {record.act && <>n. {evidence?.sector ?? record.act.number}</>}
           </span>
           <h1 className="civic-title">{title}</h1>
+          {evidence && <p>{evidence.summary}</p>}
         </div>
       </header>
 
+      {dossier && <ActDossier key={id} d={dossier} sessions={sessions} />}
       {subject && subject !== title && !isPersonal(record) ? (
         <p className="acts-subject">{subject}</p>
       ) : null}
