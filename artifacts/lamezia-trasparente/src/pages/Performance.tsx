@@ -57,7 +57,17 @@ export function Performance() {
       description="Obiettivi, passaggi e documenti che li dimostrano. Non assegna un voto al Comune."
       related={{ href: "/metodologia", label: "Come leggere i numeri" }}
     >
-      <div className="ris">
+      <nav
+        aria-label="Sezioni dei risultati del Comune"
+        className="mb-6 flex flex-wrap gap-x-5 border-b border-border text-sm font-semibold text-primary [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:underline"
+      >
+        <a href="#ris-obiettivi">Obiettivi</a>
+        <a href="#ris-percorso">Ciclo 2024</a>
+        {missing.length > 0 && <a href="#ris-manca">Che cosa manca</a>}
+        <a href="#ris-documenti">Documenti</a>
+        {indicators.length > 0 && <a href="#ris-indicatori">Indicatori</a>}
+      </nav>
+      <div className="ris [&_h2]:scroll-mt-28">
         <PerformanceObjectives />
         <PerformanceProcessChainPanel />
 
@@ -78,7 +88,7 @@ export function Performance() {
           </section>
         ) : null}
 
-        <PerformanceSources />
+        <div id="ris-documenti" className="scroll-mt-28"><PerformanceSources /></div>
 
         {indicators.length > 0 ? (
           <>
