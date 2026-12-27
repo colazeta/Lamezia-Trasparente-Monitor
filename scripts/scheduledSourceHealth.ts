@@ -1,3 +1,4 @@
+import { operations } from "./sourceOperations";
 import { appendFile, readFile } from "node:fs/promises";
 
 export const repository = "colazeta/Lamezia-Trasparente-Monitor";
@@ -16,6 +17,16 @@ export const feeds = [
   ["lamezia-pnrr-static-data", "PNRR", 24],
   ["lamezia-climate-data", "Clima", 48],
   ["database-source-sync", "Sincronizzazione Render", 48],
+  ["albo-registro", "Registro Albo", 24],
+  ["atlante-fonti", "Fonti dell’Atlante", 216],
+  ["carburanti", "Prezzi carburanti", 48],
+  ["contracts-albo", "Determine e contratti", 36],
+  ["cronaca-lamezia", "Cronache", 12],
+  ["lamezia-airport-monthly", "Aeroporto", 840],
+  ["open-data-carburanti", "Archivio carburanti", 48],
+  ["osservatorio-ambiente", "Ambiente", 12],
+  ["public-screenshots", "Verifiche grafiche", 216],
+  ["vivere-agenda", "Agenda", 96],
 ] as const;
 type Feed = (typeof feeds)[number];
 type Read = (path: string) => Promise<unknown>;
@@ -35,6 +46,8 @@ type Row = {
   latest?: Run;
   success?: Run;
   unavailable?: boolean;
+  failures?: number;
+  completed?: number;
 };
 
 // Public metadata only. Never pass the issues token to the Actions reader.
@@ -63,6 +76,8 @@ async function failureStage(run: Run, read: Read) {
       .flatMap((j) => j.steps)
       .filter((s) => s.conclusion === "failure")
       .map((s) => s.name);
+    if (failed.includes("Report incomplete OpenCUP acquisition"))
+      return "acquisizione OpenCUP incompleta";
     if (failed.includes("Check the independent ISTAT population reference"))
       return "verifica ISTAT";
     if (
@@ -182,7 +197,10 @@ export async function inspect(
         }
       }
     }
-    const row = { label, latest, success };
+    const row = { label, latest, success,
+      completed: completed.length,
+      failures: completed.filter(r => r.conclusion === "failure").length,
+    };
     if (!latest || now - Date.parse(latest.created_at) > limit * hour)
       return {
         ...row,
@@ -249,7 +267,7 @@ export function openCupCoverage(coverage: unknown): string {
   if (!parsed.every((n) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0))
     return "OpenCUP: copertura non verificabile";
   const [total, fresh, stale, pending] = parsed as number[];
-  if (fresh + stale + pending !== total) return "OpenCUP: copertura non verificabile";
+  if (!total || fresh + stale + pending !== total) return "OpenCUP: copertura non verificabile";
   return `OpenCUP nella copia: ${fresh}/${total} aggiornate, ${stale} non aggiornate, ${pending} in attesa`;
 }
 
@@ -266,6 +284,10 @@ async function snapshot(id: Feed[0]) {
           .observedAt;
         label = "Rilevazione";
         break;
+      case "albo-registro":
+        value = (await load("data/public/albo/registro.json")).observedAt;
+        label = "Osservazione registro";
+        break;
       case "delibere-ingestion": {
         const dates: string[] = (
           await load("data/public/albo/delibere-jcitygov.json")
@@ -279,6 +301,10 @@ async function snapshot(id: Feed[0]) {
           .lastSuccessAt;
         label = "Scansione ente";
         break;
+      case "lamezia-airport-monthly": {
+        const month = (await load(generated + "lameziaAirTrafficMonthly.metadata.json")).latest_data_point;
+        return typeof month === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? "Ultimo mese · " + month : "Data assente";
+      }
       case "lamezia-climate-data":
         value = (await load(generated + "lameziaClimateDaily.metadata.json"))
           .latest_data_point;
@@ -309,12 +335,25 @@ async function snapshot(id: Feed[0]) {
   }
 }
 
-export async function report(now = Date.now(), read: Read = readPublic) {
+export function snapshotAlert(value: string) {
+  if (value === "Copia non leggibile" || value === "Data assente") return true;
+  if (!value.includes("OpenCUP")) return false;
+  const counts = value.match(/OpenCUP nella copia: (\d+)\/(\d+) aggiornate/);
+  return !counts || counts[1] !== counts[2] || counts[2] === "0";
+}
+
+export async function report(now = Date.now(), read: Read = readPublic, readSnapshot = snapshot) {
   const rows = await Promise.all(feeds.map((feed) => inspect(feed, now, read)));
-  const dates = await Promise.all(feeds.map(([id]) => snapshot(id)));
+  const dates = await Promise.all(feeds.map(([id]) => readSnapshot(id)));
   rows.forEach((row, i) => {
-    if (dates[i] === "Copia non leggibile" || dates[i] === "Data assente")
+    if (snapshotAlert(dates[i])) {
       row.alert = true;
+      row.state += " · copia da verificare";
+    }
+    if ((row.failures ?? 0) >= 2) {
+      row.alert = true;
+      row.state += " · errori ricorrenti " + row.failures + "/" + row.completed;
+    }
   });
   const alerts = rows.filter((r) => r.alert);
   const markdown = [
@@ -358,6 +397,8 @@ export async function publishHealth(
   build = report,
 ) {
   const result = await build();
+  if (build === report && !result.unavailable && !dry)
+    result.markdown += "\n\n" + await operations(Date.now());
   console.log(result.markdown);
   if (dry) return;
   if (process.env.GITHUB_STEP_SUMMARY)
