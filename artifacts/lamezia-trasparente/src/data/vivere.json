@@ -1334,11 +1334,12 @@
       "start": "2026-12-27T17:00",
       "cost": "free",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-di-zangarona-seconda-edizione"
+        "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-di-zangarona-seconda-edizione",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/26/il-presepe-vivente-di-zangarona-torna-ad-animare-il-borgo-arbereshe-lametino/70984/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-27",
       "family": true,
-      "note": "Navetta dall’area mercatale G. Lucchino.",
+      "note": "Navetta gratuita dall’area mercatale G. Lucchino.",
       "end": "2026-12-27T20:30"
     },
     {
@@ -1355,6 +1356,21 @@
       "checked": "2026-12-25",
       "note": "Installazioni e video nelle cantine e nei magazzini del centro storico.",
       "end": "2026-12-27T23:00"
+    },
+    {
+      "id": "costabile-con-i-nostri-occhi",
+      "title": "Costabile con i nostri occhi",
+      "category": "Arte",
+      "place": "chiostro",
+      "start": "2026-12-27T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-tre-giornate-per-riscoprire-poeta-franco-costabile/",
+        "https://www.lametino.it/ultimora/lamezia-tre-giornate-conclusive-per-costabile-futuro-laboratori-incontri-e-iniziative-dedicate-al-poeta.html"
+      ],
+      "checked": "2026-12-27",
+      "series": "Costabile Futuro",
+      "note": "Inaugurazione della mostra con i lavori delle scuole secondarie di primo grado di Lamezia."
     },
     {
       "id": "mulino-canti27",
@@ -1447,10 +1463,11 @@
       "start": "2026-12-27T21:00",
       "cost": "paid",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/l-anno-nuovo-che-non-arriva"
+        "https://comune.lamezia-terme.cz.it/it/eventi/l-anno-nuovo-che-non-arriva",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/26/ultime-tre-proiezioni-della-stagione-per-la-rassegna-cinematografica-in-lingua-originale-al-chiostro/71018/"
       ],
-      "checked": "2026-12-26",
-      "note": "Per la rassegna serve una tessera associativa da 10 euro."
+      "checked": "2026-12-27",
+      "note": "Ingresso incluso per i soci UNA. Tessera da 10 euro sul posto, valida per le tre proiezioni."
     },
     {
       "id": "f61df5e50b41477b",
@@ -1490,10 +1507,12 @@
       "start": "2026-12-28T11:00",
       "cost": "unknown",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino"
+        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino",
+        "https://www.lametino.it/ultimora/al-museo-archeologico-lametino-visite-accompagnate-tra-le-feste-per-riscoprire-lidentita-del-territorio.html"
       ],
-      "checked": "2026-12-18",
-      "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
+      "checked": "2026-12-27",
+      "note": "Con il personale del museo. Verifica la tariffa d’ingresso.",
+      "series": "Ritrovarsi al Museo"
     },
     {
       "id": "mulino-bosco28",
@@ -1519,10 +1538,12 @@
       "start": "2026-12-28T17:30",
       "cost": "unknown",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino"
+        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino",
+        "https://www.lametino.it/ultimora/al-museo-archeologico-lametino-visite-accompagnate-tra-le-feste-per-riscoprire-lidentita-del-territorio.html"
       ],
-      "checked": "2026-12-18",
-      "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
+      "checked": "2026-12-27",
+      "note": "Con il personale del museo. Verifica la tariffa d’ingresso.",
+      "series": "Ritrovarsi al Museo"
     },
     {
       "id": "963ceacc504c7f4b",
@@ -1592,10 +1613,12 @@
       "start": "2026-12-29T11:00",
       "cost": "unknown",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino"
+        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino",
+        "https://www.lametino.it/ultimora/al-museo-archeologico-lametino-visite-accompagnate-tra-le-feste-per-riscoprire-lidentita-del-territorio.html"
       ],
-      "checked": "2026-12-18",
-      "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
+      "checked": "2026-12-27",
+      "note": "Con il personale del museo. Verifica la tariffa d’ingresso.",
+      "series": "Ritrovarsi al Museo"
     },
     {
       "id": "mulino-bosco29",
@@ -1634,10 +1657,12 @@
       "start": "2026-12-29T17:30",
       "cost": "unknown",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino"
+        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino",
+        "https://www.lametino.it/ultimora/al-museo-archeologico-lametino-visite-accompagnate-tra-le-feste-per-riscoprire-lidentita-del-territorio.html"
       ],
-      "checked": "2026-12-18",
-      "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
+      "checked": "2026-12-27",
+      "note": "Con il personale del museo. Verifica la tariffa d’ingresso.",
+      "series": "Ritrovarsi al Museo"
     },
     {
       "id": "186c607ecfcd2f8b",
@@ -1715,10 +1740,12 @@
       "start": "2026-12-30T11:00",
       "cost": "unknown",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino"
+        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino",
+        "https://www.lametino.it/ultimora/al-museo-archeologico-lametino-visite-accompagnate-tra-le-feste-per-riscoprire-lidentita-del-territorio.html"
       ],
-      "checked": "2026-12-18",
-      "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
+      "checked": "2026-12-27",
+      "note": "Con il personale del museo. Verifica la tariffa d’ingresso.",
+      "series": "Ritrovarsi al Museo"
     },
     {
       "id": "mulino-bosco30",
@@ -1743,10 +1770,12 @@
       "start": "2026-12-30T17:30",
       "cost": "unknown",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino"
+        "https://comune.lamezia-terme.cz.it/it/eventi/dicembre-al-museo-archeologico-lametino",
+        "https://www.lametino.it/ultimora/al-museo-archeologico-lametino-visite-accompagnate-tra-le-feste-per-riscoprire-lidentita-del-territorio.html"
       ],
-      "checked": "2026-12-18",
-      "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
+      "checked": "2026-12-27",
+      "note": "Con il personale del museo. Verifica la tariffa d’ingresso.",
+      "series": "Ritrovarsi al Museo"
     },
     {
       "id": "50aab594540b2b62",
@@ -1756,10 +1785,11 @@
       "start": "2026-12-30T21:00",
       "cost": "paid",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/era-meglio-domani"
+        "https://comune.lamezia-terme.cz.it/it/eventi/era-meglio-domani",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/26/ultime-tre-proiezioni-della-stagione-per-la-rassegna-cinematografica-in-lingua-originale-al-chiostro/71018/"
       ],
-      "checked": "2026-12-26",
-      "note": "Per la rassegna serve una tessera associativa da 10 euro."
+      "checked": "2026-12-27",
+      "note": "Ingresso incluso per i soci UNA. Tessera da 10 euro sul posto, valida per le tre proiezioni."
     },
     {
       "id": "spiritual-front-30",
@@ -2010,10 +2040,11 @@
       "start": "2027-01-03T21:00",
       "cost": "paid",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/bugonia"
+        "https://comune.lamezia-terme.cz.it/it/eventi/bugonia",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/26/ultime-tre-proiezioni-della-stagione-per-la-rassegna-cinematografica-in-lingua-originale-al-chiostro/71018/"
       ],
-      "checked": "2026-12-26",
-      "note": "Per la rassegna serve una tessera associativa da 10 euro."
+      "checked": "2026-12-27",
+      "note": "Ingresso incluso per i soci UNA. Tessera da 10 euro sul posto, valida per le tre proiezioni."
     },
     {
       "id": "mulino-bosco4",
@@ -2108,11 +2139,12 @@
       "start": "2027-01-06T17:00",
       "cost": "free",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-di-zangarona-seconda-edizione-737419"
+        "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-di-zangarona-seconda-edizione-737419",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/26/il-presepe-vivente-di-zangarona-torna-ad-animare-il-borgo-arbereshe-lametino/70984/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-27",
       "family": true,
-      "note": "Navetta dall’area mercatale G. Lucchino.",
+      "note": "Navetta gratuita dall’area mercatale G. Lucchino.",
       "end": "2027-01-06T20:30"
     },
     {

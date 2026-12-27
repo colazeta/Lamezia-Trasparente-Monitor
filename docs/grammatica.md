@@ -13,3 +13,7 @@ Dalla radice eseguire `node artifacts/lamezia-trasparente/scripts/check-grammati
 
 ## Manuale di riferimento
 La fonte editoriale primaria è src/data/manuale.json. Aggiornare prima il manuale, poi gli esercizi in grammatica.json. Ogni capitolo usa un id di lezione valido per il rinvio. Ogni paragrafo spiega una regola, i suoi contesti d’uso e i limiti, con esempi analizzati e riferimenti puntuali. Non presentare una tabella di forme isolate come paradigma completo. Inserire nuove sigle in sources e controllare reciprocamente testo, località e fonte. F e G derivano dallo spoglio nicastrese in vocabolario.ts. La fonte I è l’antologia di Aurelio d’Ippolito su Sambiase.com. Nessun aggiornamento automatico da testi esterni privi di revisione.
+
+## 27 dicembre 2026 · La scena delle sedie e il racconto della nascita
+
+I §§ 3.5, 4.5, 5.6 e 6.4 confrontano 12 forme isolate in [Lumini, Studi calabresi, 1890](https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=124), pp. 106–107. Le località sono le indicazioni tipografiche alla fine dei canti IX e X. Nessuna deduzione sulla pronuncia odierna. Una coppia di terze persone, nessun paradigma completo. Tre esercizi nel corso. Per il seguito, cercare altre persone degli stessi verbi e confrontare le grafie di ci nel parlato documentato.

@@ -39,6 +39,22 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("separa la grafia del ferro nei due proverbi della stessa raccolta", () => {
+    const iron = wordById.get("fhiarru")!;
+    const spelling = (id: string) =>
+      formsIn(readings.find(t => t.id === id)!, iron).map(f => f.spelling);
+    expect(spelling("ferro-caldo")).toEqual(["fhiarru"]);
+    expect(spelling("limite-ferro")).toEqual(["fhìarru"]);
+  });
+  it("distingue i canti di Lumini e il proverbio lametino dalla raccolta sambiasina", () => {
+    expect(view("area=nicastro&q=ataru").selected?.id).toBe("ataru");
+    expect(view("area=sambiase&q=assettanu").selected?.id).toBe("assetta");
+    expect(view("vista=testi&area=nicastro&q=lumini").selected?.id).toBe("lumini-x");
+    expect(view("vista=proverbi&area=sambiase&q=maturu").selected?.id).toBe("pera-matura");
+    expect(view("vista=proverbi&area=lametino&q=ammazzanu").selected?.id).toBe("amici-maiale");
+    expect(wordById.get("ataru")?.forms[0].page).toBe(125);
+    expect(textsFor("ancilicchj").map(t => t.id)).toEqual(["lumini-ix"]);
+  });
   it("collega le due grafie di pastìlli al verso della Vigilia", () => {
     for (const q of ["pastilli", "pastìlli", "castagne secche"]) {
       expect(view("q=" + q).selected?.id).toBe("pastilli");
@@ -131,7 +147,7 @@ describe("Vocabolario lametino", () => {
       expect(sub.trim()).not.toBe("");
       expect(sub).toBe(item.saying?.translation);
     }
-    expect(subset.length).toBeGreaterThanOrEqual(202);
+    expect(subset.length).toBeGreaterThanOrEqual(214);
     // Two fixed expressions are documented as whole dictionary entries.
     expect(subset.filter((t) => readingKeys(t).length < 2)
       .map((t) => readingKeys(t)[0]).sort())

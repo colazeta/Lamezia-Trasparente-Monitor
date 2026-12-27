@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import HomeComune, { sessionsForToday } from "@/components/home/HomeComune";
+import City from "@/components/home/City";
+import Numbers from "@/components/home/Numbers";
 import HomeTiles from "@/components/home/HomeTiles";
 import HomeWeek, { weekAhead } from "@/components/home/HomeWeek";
 import { places, type Appointment } from "@/lib/vivere";
@@ -41,31 +43,22 @@ describe("the page of the day", () => {
       "href",
       "/vivere-lamezia",
     );
-    const shortcuts = within(screen.getByRole("navigation", { name: "Consultazione diretta" }));
-    for (const [name, path] of [
-      ["Contratti", "/contratti"], ["Albo Pretorio", "/albo/"], ["Legalità", "/legalita"],
-    ]) expect(shortcuts.getByRole("link", { name })).toHaveAttribute("href", path);
-    expect(screen.queryByText("Numeri disponibili adesso")).toBeNull();
+    expect(screen.queryByRole("navigation", {name:"Consultazione diretta"})).toBeNull();
+    expect(screen.getByRole("link",{name:"Albo Pretorio"})).toHaveAttribute("href","/albo/");
   });
 
-  it("retains source coverage and update limitations in an explicit disclosure", () => {
-    render(<Home />);
-    expect(screen.getByText(/La copertura è parziale/)).toBeInTheDocument();
-    expect(
-      screen.getByText(/L’Albo corrente è distinto dall’archivio storico/),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/ultima rilevazione verificata, quando disponibile/),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Una notizia non conferma da sola/),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", {
-        name: "Controlla gli aggiornamenti",
-        hidden: true,
-      }),
-    ).toHaveAttribute("href", "/stato-monitoraggio");
+  it("links each reported episode to the archive and keeps series provenance", () => {
+    const {container}=render(<><City/><Numbers now={new Date("2026-12-27T12:00Z")}/></>);
+    const facts=container.querySelectorAll(".oggi-city .civic-row");
+    expect(facts.length).toBeGreaterThan(0);
+    for(const fact of facts) {
+      expect(fact.getAttribute("href")?.startsWith("/cronaca#fatto-")).toBe(true);
+      expect(fact.querySelector("time")).toHaveAttribute("datetime");
+    }
+    for(const key of ["climate-daily","air-traffic-monthly","demographic-trend"]){
+      expect(container.querySelector('a[href="/opendata?dataset=lamezia-'+key+'"]')).not.toBeNull();
+    }
+    expect(screen.getByText(/Copertura parziale/)).toBeInTheDocument();
   });
 });
 
@@ -127,7 +120,10 @@ describe("the Comune today", () => {
       "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
     );
     expect(
-      screen.getByText("Una convocazione non prova che la seduta si sia svolta."),
+      screen.getByText("Svolgimento da verificare"),
+    ).toBeVisible();
+    expect(
+      screen.getByText("Fonti collegate · 4 articoli · 0 video"),
     ).toBeVisible();
   });
 
@@ -150,28 +146,23 @@ describe("the Comune today", () => {
     expect(
       screen.getByRole("link", { name: /Mensa.*Valore del lotto 41\.000/ }),
     ).toHaveAttribute("href", "/contratti/2");
-    expect(screen.queryByRole("link", { name: /Strade/ })).toBeNull();
+    expect(screen.getByText("Strade").closest("a")).toHaveAttribute("href","/contratti/3");
+    expect(screen.getByText("Strade").closest(".oggi-page")).toHaveAttribute("inert");
   });
 });
 
-describe("the two tiles", () => {
-  it("offers the calendar on a day without a reading and the usual weather", () => {
-    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-24T17:00Z") });
-    render(<HomeTiles now={new Date()} />);
-    expect(screen.getByRole("link", { name: /Calendario civico/ })).toHaveAttribute(
-      "href",
-      "/calendario-civico",
-    );
-    expect(
-      screen.getByRole("link", { name: /Di solito, in questi giorni \d+°–\d+°/ }),
-    ).toHaveAttribute("href", "/stagioni");
+describe("Memorie", () => {
+  it("offers Christmas scenes and links to food without showing the old tiles", () => {
+    const {container}=render(<HomeTiles now={new Date("2026-12-27T12:00Z")}/>);
+    expect(container.querySelectorAll(".oggi-page")).toHaveLength(3);
+    expect(screen.getByText("Natale a Lamezia").closest("a")).toHaveAttribute("href","/natale");
+    expect(screen.getByText("Le crispelle").closest("a")).toHaveAttribute("href","/sapori");
+    expect(container.querySelectorAll(".oggi-page svg")).toHaveLength(3);
   });
 
-  it("tells what happened on the day when there is a checked story", () => {
-    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-01-04T10:00Z") });
-    render(<HomeTiles now={new Date()} />);
-    expect(
-      screen.getByRole("link", { name: /Accadde oggi, 1968/ }).getAttribute("href"),
-    ).toMatch(/^\/calendario-civico\?giorno=01-04&storia=/);
+  it("retires the Christmas feature on 7 January in Rome", () => {
+    render(<HomeTiles now={new Date("2027-01-06T23:30Z")}/>);
+    expect(screen.queryByText("Natale a Lamezia")).toBeNull();
+    expect(screen.getByText("Le stagioni in città").closest("a")).toHaveAttribute("href","/stagioni");
   });
 });

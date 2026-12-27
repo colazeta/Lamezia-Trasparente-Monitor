@@ -19,6 +19,21 @@
       "area": "Sambiase",
       "credit": "Salvatore Borelli, Eranu i matinati, in L’angolo della poesia. Le forme sono estratti separati",
       "url": "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=101%3Aborelli-salvatore&option=com_content&view=article"
+    },
+    "L9": {
+      "area": "Sambiase",
+      "credit": "Apollo Lumini, Studi calabresi, Cosenza, 1890, canto IX, p. 106, vv. 3–4, 8, 16 e 18. Numerazione continua dal primo verso del canto",
+      "url": "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=124"
+    },
+    "L9b": {
+      "area": "Sambiase",
+      "credit": "Apollo Lumini, Studi calabresi, Cosenza, 1890, canto IX, p. 107, vv. 20–24. Numerazione continua dal primo verso del canto",
+      "url": "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=125"
+    },
+    "L10": {
+      "area": "Nicastro",
+      "credit": "Apollo Lumini, Studi calabresi, Cosenza, 1890, canto X, p. 107, vv. 2–7 e nota 2. Numerazione continua dal primo verso del canto",
+      "url": "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=125"
     }
   },
   "lessons": [
@@ -201,6 +216,63 @@
       ],
       "answer": 2,
       "feedback": "U malatu si nda va. Ora prova a raccontare una situazione in cui useresti questo detto, poi recitalo senza leggere."
+    },
+    {
+      "id": "soggetto-posposto",
+      "topic": "Accordo verbale",
+      "title": "Chi prende posto?",
+      "source": "L9b",
+      "quote": "*assettanu*",
+      "translation": "Si siedono",
+      "notes": [
+        "Nel § 5.6 il soggetto segue il verbo. La scena dei santi è ripresa con gli angioletti. In entrambi i casi si siede più di una persona."
+      ],
+      "question": "Quale elemento conferma il plurale anche se cambia la grafia di ci?",
+      "options": [
+        "Il verbo assettanu",
+        "Il raddoppio in cci",
+        "La posizione del soggetto"
+      ],
+      "answer": 0,
+      "feedback": "Il verbo resta al plurale in entrambi i passi. Il raddoppio compare solo nel primo."
+    },
+    {
+      "id": "oggetto-ripreso",
+      "topic": "Pronomi oggetto",
+      "title": "Un bambino, tre azioni",
+      "source": "L10",
+      "quote": "*vasa*",
+      "translation": "Bacia",
+      "notes": [
+        "Nel § 4.5 la madre prende il bambino, lo bacia e lo posa sull’altare. Osserva il pronome che precede ogni verbo."
+      ],
+      "question": "A chi si riferisce lu davanti a vasa?",
+      "options": [
+        "Alla madre",
+        "Al bambino",
+        "All’altare"
+      ],
+      "answer": 1,
+      "feedback": "Il bambino riceve il bacio. La madre compie l’azione e l’altare indica la destinazione successiva."
+    },
+    {
+      "id": "remoto-tu",
+      "topic": "Passato remoto",
+      "title": "La persona a cui si parla",
+      "source": "L9",
+      "quote": "*nascisti* · *assaggiasti*",
+      "translation": "Nascesti · assaggiasti",
+      "notes": [
+        "Nel § 6.4 chi canta ricorda al bambino la sua nascita e il freddo di quella notte."
+      ],
+      "question": "Che cosa hanno in comune queste due forme?",
+      "options": [
+        "Lo stesso infinito",
+        "La terza persona plurale",
+        "La seconda persona singolare del passato remoto"
+      ],
+      "answer": 2,
+      "feedback": "Entrambe si rivolgono a un tu. Le terminazioni diverse appartengono a due verbi distinti."
     }
   ]
 }
