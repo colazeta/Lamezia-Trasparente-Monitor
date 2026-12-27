@@ -104,7 +104,7 @@ try {
   async function tap(selector) {
     const point = await run(`
       const el = document.querySelector(arguments[0]);
-      el.scrollIntoView({block:"center"});
+      el.scrollIntoView({block:"center", behavior:"instant"});
       const r = el.getBoundingClientRect();
       return {x:Math.floor(r.x + r.width/2),y:Math.floor(r.y + r.height/2)};
     `, [selector]);

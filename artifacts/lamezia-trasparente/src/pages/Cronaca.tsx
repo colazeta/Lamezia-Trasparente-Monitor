@@ -316,7 +316,7 @@ export function Cronaca() {
   }
   function vaiAiRisultati() {
     resultTitle.current?.focus({ preventScroll: true });
-    resultTitle.current?.scrollIntoView?.({ block: "start" });
+    resultTitle.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
   }
   function applica(patch: Partial<typeof vuoti>) {
     modifica(patch);
@@ -648,7 +648,7 @@ export function Cronaca() {
                 onClick={() => {
                   setCollegata("");
                   setLimite(target * vociPerPagina);
-                  requestAnimationFrame(vaiAiRisultati);
+                  vaiAiRisultati();
                 }}>{prev ? "‹" : next ? "›" : pos}</button>;
             })}
           </nav>}
