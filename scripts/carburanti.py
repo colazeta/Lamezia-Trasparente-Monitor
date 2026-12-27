@@ -8,8 +8,10 @@ from zoneinfo import ZoneInfo
 from statistics import median
 from urllib.request import urlopen
 
-def read(name, header):
-    if len(sys.argv) > 1:
+def read(name, header, archive=None):
+    if archive is not None:
+        data = archive[name]
+    elif len(sys.argv) > 1:
         data = (Path(sys.argv[1]) / name).read_bytes()
     else:
         with urlopen(f'https://www.mimit.gov.it/images/exportCSV/{name}.csv', timeout=90) as response:
@@ -21,11 +23,11 @@ def read(name, header):
         raise ValueError(name)
     return day, rows
 
-def build():
-    day, stations = read('anagrafica_impianti_attivi','idImpianto Comune Provincia Bandiera Indirizzo Latitudine Longitudine')
-    stamp, prices = read('prezzo_alle_8','idImpianto descCarburante prezzo isSelf dtComu')
+def build(archive=None):
+    day, stations = read('anagrafica_impianti_attivi','idImpianto Comune Provincia Bandiera Indirizzo Latitudine Longitudine',archive)
+    stamp, prices = read('prezzo_alle_8','idImpianto descCarburante prezzo isSelf dtComu',archive)
     age = (datetime.now(ZoneInfo('Europe/Rome')).date()-day).days
-    if stamp != day or not 0 <= age <= 2:
+    if stamp != day or (archive is None and not 0 <= age <= 2):
         raise ValueError('Estrazioni discordanti o scadute')
     registry = {s['idImpianto']:s for s in stations if s['Provincia'].strip() in ('CZ','CS','KR','RC','VV')}
     local = {k:s for k,s in registry.items() if s['Comune'].strip().upper()=='LAMEZIA TERME' and s['Provincia'].strip()=='CZ'}
@@ -53,7 +55,7 @@ def build():
             s = local[k]
             g['rows'].append(dict(id=k,name=s['Bandiera'].strip(),address=' '.join(s['Indirizzo'].split()),lat=s['Latitudine'],lon=s['Longitudine'],price=value,time=when.isoformat()))
     for key in ('Benzina self','Gasolio self'):
-        if len(groups[key]['rows']) < 20:
+        if key not in groups or len(groups[key]['rows']) < 20:
             raise ValueError('Copertura insufficiente')
     result = {}
     for key,g in sorted(groups.items()):
@@ -67,12 +69,15 @@ def build():
     dest = Path('artifacts/lamezia-trasparente/src/data/carburanti')
     dest.mkdir(parents=True,exist_ok=True)
     current = dest/'oggi.json'
+    summary = {k:[g['rows'][0]['price'],g['local'],g['rows'][-1]['price'],len(g['rows'])] for k,g in result.items()}
+    if archive is not None:
+        return str(day), summary
     if current.exists() and json.loads(current.read_text())['date'] > str(day):
         raise ValueError('Regressione')
     payload = json.dumps(dict(date=str(day),stations=len(local),groups=result),ensure_ascii=False,indent=2)+'\n'
     history = dest/'storico.json'
     series = json.loads(history.read_text()) if history.exists() else {}
-    series[str(day)] = {k:[g['rows'][0]['price'],g['local'],g['rows'][-1]['price'],len(g['rows'])] for k,g in result.items()}
+    series[str(day)] = summary
     history.write_text(json.dumps(series,indent=2)+'\n')
     current.write_text(payload)
 
