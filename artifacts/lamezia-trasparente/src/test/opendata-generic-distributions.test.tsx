@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Opendata } from "../pages/Opendata";
 
@@ -18,6 +18,20 @@ vi.mock("@workspace/api-client-react", () => ({
 }));
 
 describe("OpenData generic canonical distributions", () => {
+  // Compile the actual lazy panels outside the DOM assertion polling window.
+  // Keep the same Suspense boundary, user actions and visibility assertions.
+  beforeAll(async () => {
+    await Promise.all([
+      import("@/components/opendata/MobilityTravelInformation"),
+      import("@/components/opendata/DomesticChargingGrantNotice"),
+      import("@/components/opendata/AirportTerminalWorks"),
+    ]);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   beforeEach(() => {
     localStorage.clear();
     window.history.replaceState({}, "", "/opendata");
@@ -66,6 +80,57 @@ describe("OpenData generic canonical distributions", () => {
     );
   });
 
+  it("links from the Mobility datasets directly to the travel guidance, not from other themes", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    const link = screen.getByRole("link", { name: "Vai agli orari e avvisi di viaggio" });
+    expect(link).toHaveAttribute("href", "#opendata-travel-information");
+    expect(link).toHaveClass("min-h-11");
+    const heading = await screen.findByRole("heading", { name: "Orari e avvisi di viaggio" }, { timeout: 5000 });
+    expect(heading).toHaveAttribute("id", "opendata-travel-information");
+    fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
+    expect(screen.queryByRole("link", { name: "Vai agli orari e avvisi di viaggio" })).not.toBeInTheDocument();
+  });
+
+  it("links to the reachable terminal card and clears its fragment when leaving Mobility", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections#opendata-airport-terminal-works");
+    render(<Opendata />);
+    const link = screen.getByRole("link", { name: "Vai alla scheda del nuovo terminal" });
+    expect(link).toHaveAttribute("href", "#opendata-airport-terminal-works");
+    expect(link).toHaveClass("min-h-11");
+    const heading = await screen.findByRole("heading", { name: "Aeroporto di Lamezia: aerostazione e impianti" }, { timeout: 5000 });
+    expect(heading).toHaveAttribute("id", "opendata-airport-terminal-works");
+    expect(heading).not.toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
+    expect(window.location.hash).toBe("");
+    expect(screen.queryByRole("link", { name: "Vai alla scheda del nuovo terminal" })).not.toBeInTheDocument();
+  });
+
+  it("shows one source-linked terminal contract, not a payment, start or opening", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    const card = await screen.findByRole("region", { name: "Aeroporto di Lamezia: aerostazione e impianti" }, { timeout: 5000 });
+    expect(within(card).getByText("3 dicembre 2026")).toHaveAttribute("datetime", "2026-12-03");
+    expect(within(card).getByText("60.878.340,87 €")).toBeVisible();
+    expect(card).toHaveTextContent("esclusi IVA ed eventuali oneri di legge");
+    expect(card).toHaveTextContent("BA106C088B");
+    expect(card).toHaveTextContent(/Non è un importo già pagato.*La consegna dei lavori non è verificata/);
+    expect(within(card).getByText("10 dicembre 2026")).toHaveAttribute("datetime", "2026-12-10");
+    expect(card).toHaveTextContent(/presidente della Regione ha indicato fine dicembre.*è una previsione, non un avvio verificato/);
+    const announcement = within(card).getByRole("link", { name: "Annuncio riportato da ANSA" });
+    expect(announcement).toHaveAttribute("href", expect.stringContaining("www.ansa.it/amp/calabria/notizie/2026/12/10/"));
+    expect(announcement).toHaveClass("min-h-11");
+    expect(card).toHaveTextContent("Accessi e parcheggi sono un appalto separato");
+    expect(within(card).getByRole("link", { name: "Esito sul portale SACAL" })).toHaveAttribute(
+      "href", expect.stringContaining("&codice=G02116&currentFrame=7"),
+    );
+    expect(within(card).getByRole("link", { name: "Importo nel contratto (PDF)" })).toHaveAttribute(
+      "href", expect.stringMatching(/^https:\/\/sacal\.it\/.+#page=7$/),
+    );
+  });
+
   it("opens confiscated assets with a chart, one primary download and secondary formats", async () => {
     render(<Opendata />);
 
@@ -97,11 +162,13 @@ describe("OpenData generic canonical distributions", () => {
       "/data/curated/territorio/beni_confiscati_lamezia_pilot.json",
     );
     expect(
-      screen.getByRole("link", { name: "Scarica GeoJSON" }),
+      screen.getByRole("link", { name: "Scarica GeoJSON · solo metadati" }),
     ).toHaveAttribute(
       "href",
       "/data/processed/territorio/beni_confiscati_lamezia.geojson",
     );
+    expect(screen.getByText("GeoJSON senza posizioni")).toBeVisible();
+    expect(screen.queryByText(/Il GeoJSON contiene geometrie/)).toBeNull();
     expect(
       screen.getByText(/deliberatamente incompleto/i),
     ).toBeInTheDocument();
@@ -155,7 +222,7 @@ describe("OpenData generic canonical distributions", () => {
         name: "Copertura degli indicatori ISTAT 2023",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Con indicatori")).toBeInTheDocument();
-    expect(screen.getByText("Solo geometria")).toBeInTheDocument();
+    expect(screen.getByText("Con indicatori 2023")).toBeInTheDocument();
+    expect(screen.getByText("Senza indicatori 2023")).toBeInTheDocument();
   });
 });

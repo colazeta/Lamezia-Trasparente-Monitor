@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="it">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>Plastico di Lamezia Terme · ’a Lumera</title>
+  <meta name="description" content="Esplora Lamezia Terme in 3D. Confronta Piazza Mazzini con una proposta illustrativa e consulta rilievi, percorsi e opere." />
+  <link rel="canonical" href="https://lamezia-trasparente.pages.dev/plastico/vista.html" />
+  <meta property="og:url" content="https://lamezia-trasparente.pages.dev/plastico/vista.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:title" content="Plastico di Lamezia Terme · ’a Lumera" />
+  <meta property="og:description" content="Dal rilievo comunale al confronto fra il parco di Piazza Mazzini e una proposta illustrativa." />
+  <meta property="og:image" content="https://lamezia-trasparente.pages.dev/opengraph.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Plastico di Lamezia Terme · ’a Lumera" />
+  <meta name="twitter:description" content="Esplora i quartieri, i progetti e il rilievo di Lamezia Terme." />
+  <meta name="twitter:image" content="https://lamezia-trasparente.pages.dev/opengraph.jpg" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #10203d;
+      font:
+        15px Arial,
+        sans-serif;
+      --red: #c83808;
+      --green: #107568;
+      --line: #dfe5ef;
+    }
+    main {
+      height: 100dvh;
+      min-height: 510px;
+      display: flex;
+      flex-direction: column;
+      max-width: 1550px;
+      margin: auto;
+    }
+    header,
+    section,
+    nav,
+    button,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+    }
+    header,
+    section,
+    footer {
+      padding: 0 16px;
+      justify-content: space-between;
+    }
+    header {
+      height: 52px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: bold;
+    }
+    strong {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    em {
+      color: var(--red);
+      font-style: normal;
+    }
+    button {
+      border: none;
+      background: none;
+      justify-content: center;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      min-height: 40px;
+      padding: 0 10px;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+    button:active {
+      opacity: 0.7;
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    section {
+      padding-block: 12px;
+    }
+    h1 {
+      font-size: clamp(23px, 5vw, 29px);
+      letter-spacing: -0.9px;
+      margin: 0 0 3px;
+    }
+    small {
+      font-size: 13px;
+      color: #51617a;
+    }
+    section button {
+      font-size: 12px;
+      font-weight: bold;
+      color: #93421e;
+      background: #fff2e5;
+      border-radius: 20px;
+      min-height: 34px;
+    }
+    section svg {
+      width: 16px;
+    }
+    nav {
+      background: #edf1f6;
+      margin: 0 16px 12px;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 3px;
+    }
+    nav button {
+      flex: 1;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 9px;
+      min-height: 36px;
+    }
+    nav button.on {
+      background: #122745;
+      color: white;
+    }
+    #map {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: #e6e2d9;
+      touch-action: none;
+      user-select: none;
+    }
+    canvas {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+    #after {
+      clip-path: inset(0 0 0 var(--at));
+    }
+    #bar {
+      position: absolute;
+      left: var(--at);
+      width: 44px;
+      transform: translateX(-50%);
+      height: 100%;
+      cursor: ew-resize;
+      background: linear-gradient(
+        90deg,
+        transparent 46%,
+        #fff 47% 53%,
+        transparent 54%
+      );
+      filter: drop-shadow(0 1px 3px #14223b38);
+    }
+    #bar b {
+      position: absolute;
+      top: 61%;
+      left: 1px;
+      background: white;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+    }
+    #bar svg {
+      width: 26px;
+      height: 26px;
+    }
+    .chip,
+    .tools,
+    #guide {
+      position: absolute;
+      background: white;
+      border-radius: 11px;
+      box-shadow: 0 2px 9px #13203b26;
+    }
+    .chip {
+      top: 14px;
+      left: 14px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      pointer-events: none;
+    }
+    .chip:before {
+      content: "";
+      display: inline-block;
+      background: #526884;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 7px;
+    }
+    .chip.r {
+      left: auto;
+      right: 14px;
+      color: var(--green);
+    }
+    .r:before {
+      background: var(--green);
+    }
+    .tools {
+      bottom: 14px;
+      right: 14px;
+      overflow: hidden;
+    }
+    .tools button {
+      width: 42px;
+      height: 42px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .tools button + button {
+      border-top: 1px solid var(--line);
+    }
+    .left {
+      right: auto;
+      left: 14px;
+    }
+    #guide {
+      bottom: 17px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 12px;
+      padding: 8px 10px;
+      pointer-events: none;
+    }
+    footer {
+      padding-block: 12px calc(13px + env(safe-area-inset-bottom));
+      display: block;
+    }
+    .row {
+      justify-content: space-between;
+    }
+    footer button {
+      padding: 0;
+      min-height: 29px;
+      font-weight: bold;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 10px;
+    }
+    .stats div + div {
+      padding-left: 16px;
+      border-left: 1px solid var(--line);
+    }
+    .stats b {
+      font-size: 19px;
+      display: block;
+      margin-top: 5px;
+    }
+    .stats span {
+      color: var(--green);
+    }
+    .stats i {
+      font-style: normal;
+      color: #8291a4;
+      font-weight: 400;
+    }
+    dialog {
+      border: none;
+      border-radius: 20px;
+      color: inherit;
+      width: min(92vw, 460px);
+      padding: 22px;
+      line-height: 1.45;
+    }
+    dialog::backdrop {
+      background: #10203d77;
+    }
+    dialog button {
+      background: #edf1f6;
+      border-radius: 50%;
+      float: right;
+    }
+    h2 {
+      margin: 4px 0;
+      font-size: 21px;
+    }
+    a {
+      color: var(--green);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .full #map {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+    }
+    .full nav {
+      position: fixed;
+      top: 6px;
+      left: 0;
+      right: 0;
+      z-index: 6;
+    }
+    .full .chip {
+      top: 64px;
+    }
+    @media (min-width: 820px) {
+      nav {
+        width: 420px;
+        position: absolute;
+        right: 0;
+        top: 68px;
+      }
+      main {
+        position: relative;
+      }
+      section {
+        justify-content: flex-start;
+        gap: 18px;
+      }
+      footer {
+        display: flex;
+        gap: 40px;
+      }
+      .stats {
+        width: 55%;
+        margin: 0;
+      }
+      .row {
+        gap: 20px;
+      }
+    }
+    @media (max-height: 680px) {
+      header {
+        height: 39px;
+      }
+      section {
+        padding-block: 6px;
+      }
+      footer {
+        padding-block: 6px;
+      }
+      nav {
+        margin-bottom: 6px;
+      }
+      .stats {
+        margin-top: 4px;
+      }
+      #guide {
+        display: none;
+      }
+    }
+    @media (max-width: 365px) {
+      section,
+      footer {
+        padding-inline: 10px;
+      }
+      nav {
+        margin-inline: 8px;
+      }
+      nav button {
+        padding: 0 5px;
+      }
+      #guide {
+        font-size: 11px;
+      }
+      .stats div + div {
+        padding-left: 8px;
+      }
+    }
+
+    #list button {
+      width: 100%;
+      border-radius: 0;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      background: white;
+      min-height: 50px;
+      font-weight: bold;
+    }
+    #list {
+      display: grid;
+    }
+    section button {
+      background: #eaf0f6;
+      color: #122745;
+      font-size: 13px;
+    }
+    #title {
+      font-size: clamp(20px, 5.6vw, 25px);
+    }
+    #guide {
+      bottom: 42px;
+    }
+    #attrib {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      font: 10px Arial;
+      background: #ffffffdf;
+      padding: 3px 6px;
+      color: #21374d;
+      text-decoration: none;
+    }
+    .tools {
+      bottom: 26px;
+    }
+    .chip {
+      top: 12px;
+    }
+    #north {
+      position: absolute;
+      left: 14px;
+      top: 56px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 1px 5px #0002;
+      width: 40px;
+      padding: 0;
+    }
+    #scale {
+      position: absolute;
+      left: 70px;
+      bottom: 21px;
+      font: bold 10px Arial;
+      text-align: center;
+      border: solid #142744;
+      border-width: 0 1px 2px;
+      background: #ffffffb8;
+    }
+    #info label {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      gap: 8px;
+    }
+    input {
+      accent-color: #147365;
+      width: 18px;
+      height: 18px;
+    }
+    #info p {
+      font-size: 14px;
+    }
+    #list small {
+      font-weight: 400;
+    }
+    .stats b {
+      font-size: 17px;
+    }
+    #note {
+      color: #98501a;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .away #bar,
+    .away .chip,
+    .away #after,
+    .away nav {
+      display: none !important;
+    }
+    .away #north {
+      top: 15px;
+    }
+    .away.full #north {
+      top: 15px;
+    }
+    .full #north {
+      top: 105px;
+    }
+    #drag.active {
+      background: #122745;
+      color: white;
+    }
+    @media (min-width: 820px) and (max-width: 900px) {
+      nav {
+        width: 360px;
+      }
+    }
+    @media (max-width: 365px) {
+      #title {
+        font-size: 18px;
+      }
+      #sub {
+        font-size: 11px;
+      }
+      .stats b {
+        font-size: 15px;
+      }
+      section button {
+        font-size: 12px;
+      }
+    }
+    #key {
+      position: absolute;
+      bottom: 80px;
+      left: 63px;
+      right: 63px;
+      text-align: center;
+      pointer-events: none;
+      font-size: 12px;
+      background: #ffffffec;
+      border-radius: 8px;
+      padding: 5px;
+    }
+    #key:empty {
+      display: none;
+    }
+    .relief .chip,
+    .relief #bar,
+    .relief #after {
+      display: none;
+    }
+    #list {
+      max-height: 54dvh;
+      overflow: auto;
+    }
+    #map {
+      min-height: 220px;
+    }
+    #title {
+      max-width: 62vw;
+    }
+    #info a {
+      color: #075b54;
+    }
+    #info label {
+      min-height: 44px;
+    }
+  </style>
+  <main>
+    <header>
+      <a
+        href="./" id="home3d"
+        style="text-decoration: none; color: inherit"
+        ><strong><em>’a</em> Lumera</strong> ‹ Città</a
+      >
+      <div class="row" style="gap: 7px">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16" /></svg
+        >Plastico 3D
+      </div>
+    </header>
+    <section>
+      <div>
+        <h1 id="title">Lamezia 3D</h1>
+        <small id="sub">Nicastro · Lamezia Terme</small>
+      </div>
+      <button onclick="$('places').showModal()">Esplora ▾</button>
+    </section>
+    <dialog id="places">
+      <button onclick="this.parentNode.close()">✕</button>
+      <h2>Esplora Lamezia</h2>
+      <p>
+        Confronto a Piazza Mazzini. Le viste PNRR mostrano la zona, non il perimetro del cantiere.
+      </p>
+      <div id="list"></div>
+    </dialog>
+    <nav>
+      <button>Base</button
+      ><button class="on">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5" /></svg
+        >Confronta</button
+      ><button>Ipotesi</button>
+    </nav>
+    <div id="map" style="--at: 46%">
+      <canvas
+        id="before"
+        aria-label="Plastico esplorabile di Lamezia Terme"
+      ></canvas
+      ><canvas id="after"></canvas>
+      <div class="chip" id="l">Base</div>
+      <div class="chip r" id="r">Ipotesi</div>
+      <div
+        id="bar"
+        tabindex="0"
+        role="slider"
+        aria-label="Quota visibile della base"
+        aria-valuemin="7"
+        aria-valuemax="93"
+      >
+        <b
+          ><svg viewBox="0 0 24 24">
+            <path d="M8 8l-4 4 4 4m8-8 4 4-4 4m-4-11v14" /></svg
+        ></b>
+      </div>
+      <a
+        id="attrib"
+        href="https://www.openstreetmap.org/copyright"
+        target="_blank"
+        >© OpenStreetMap contributors</a
+      >
+      <div id="scale"></div>
+      <button id="north" aria-label="Orienta a nord">
+        <svg viewBox="0 0 24 24">
+          <path fill="#cb4317" stroke="none" d="M12 0L5 14l7-3 7 3z" />
+          <path fill="#18324a" stroke="none" d="M12 24L5 14l7-3 7 3z" />
+        </svg>
+      </button>
+      <div class="tools left">
+        <button id="drag" aria-label="Sposta o ruota">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m4 10 3 3 3-3m4-10 3 3-3 3"
+            />
+          </svg></button
+        ><button id="tilt">2D</button
+        ><button aria-label="Ripristina vista" id="reset">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" />
+          </svg>
+        </button>
+      </div>
+      <div id="key"></div>
+      <div id="guide">Trascina per ruotare</div>
+      <div class="tools">
+        <button id="full" aria-label="Espandi o riduci">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+          </svg></button
+        ><button id="plus" aria-label="Avvicina">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg></button
+        ><button id="minus" aria-label="Allontana">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+        </button>
+      </div>
+    </div>
+    <footer>
+      <div class="row">
+        <button onclick="$('info').showModal()">
+          Dati e livelli
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button
+        ><a id="cup" hidden>Progetto PNRR ↗</a><small id="note">Scenario illustrativo</small>
+      </div>
+      <div class="stats"></div>
+    </footer>
+  </main>
+  <dialog id="info">
+    <button onclick="this.parentNode.close()" aria-label="Chiudi">✕</button>
+    <h2>Dati e livelli</h2>
+    <label
+      ><input type="checkbox" id="names" checked />Nomi dei luoghi e delle
+      strade</label
+    >
+    <label
+      ><input type="checkbox" id="crowns" checked />Chiome e vialetti indicativi
+      a Piazza Mazzini</label
+    >
+    <label
+      ><input type="checkbox" id="vol" checked />Volumi convenzionali e da
+      piani</label
+    >
+    <label><input id="ml" type="checkbox" />Sagome e altezze da immagini</label>
+    <label
+      ><input id="street" type="checkbox" />Arredi, fermate e marciapiedi</label
+    >
+    <label><input id="mob" type="checkbox" />Piste e progetti ciclabili</label>
+    <p id="msg" role="status"></p>
+    <p>
+      <b>Base cartografica</b> · Sagome degli edifici, assi stradali, parco e
+      piazze provengono da OpenStreetMap. Copertura disomogenea. Le larghezze
+      stradali, le facciate, le coperture e il terreno piano sono semplificati.
+      Dove mancano quote o piani uso volumi convenzionali.
+    </p>
+    <p id="coverage"></p>
+    <p>
+      <b>Lamezia 3D</b> · Il perimetro del parco include i vialetti. Le
+      statistiche della piazza si riferiscono al perimetro iniziale. Le
+      superfici sono stime planimetriche arrotondate. Il parco è compreso nella
+      piazza. Le chiome e i vialetti sono indicativi, senza censimento dei
+      singoli alberi. I monumenti sono simboli. Fontana, edicola e pensilina
+      hanno posizione cartografica e forma semplificata.
+    </p>
+    <p>
+      <b>Ipotesi</b> · Due aiuole con otto nuovi alberi e sedute sul lato verso
+      via Milite Ignoto. Il percorso di servizio diventerebbe pedonale. Da
+      verificare accessi, sottoservizi e viabilità. Nessun progetto ufficiale.
+    </p>
+    <p>
+      Usa le quattro frecce per passare dalla rotazione allo spostamento. Con
+      due dita regoli lo zoom. La bussola riporta il nord in alto.
+    </p>
+    <a href="https://www.openstreetmap.org/way/262540462" target="_blank"
+      >Piazza</a
+    >
+    ·
+    <a href="https://www.openstreetmap.org/way/1324351247" target="_blank"
+      >Parco</a
+    >
+    · <a href="city.json.gz" download>Geometrie ODbL</a>
+    <p>
+      © OpenStreetMap contributors · Geofabrik Sud.
+      <a href="audit.json">Inventario e data</a>. EPSG:32633, origine 614038,72
+      E e 4314616,43 N, asse y verso sud.
+    </p>
+    <p>
+      Rilievo · Tarquini et al.,
+      <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, INGV, CC
+      BY 4.0. Passo 100 m, senza quote mancanti interpolate. Scala verticale
+      doppia nella vista comunale.
+    </p>
+    <p>
+      Sagome azzurre e quote stimate da Microsoft Global ML Building Footprints,
+      2026. Possono mancare edifici o esserci duplicati.
+      <a href="CDLA.txt">CDLA Permissive 2.0</a> ·
+      <a href="candidates.json.gz" download>Stime</a>.
+    </p>
+    <p>
+      Mobilità · verde per le piste OSM, arancio tratteggiato per ricostruzioni
+      indicative. Nessuna attestazione di apertura o avanzamento.
+      <a href="../lamezia-ciclabile">Fonti e progetti</a> ·
+      <a href="../atlante-mobilita">Linee e tempi</a> ·
+      <a href="../pnrr">Opere PNRR</a>.
+    </p>
+  </dialog>
+  <script src="atlas.js"></script>
+</html>

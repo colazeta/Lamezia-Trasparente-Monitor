@@ -153,7 +153,7 @@ export function CivicOnboardingPanel({
                 {title}
               </h2>
               <Badge
-                variant="outline"
+                variant="status"
                 className={cn("shrink-0", statusDetails.badgeClassName)}
               >
                 {statusDetails.label}

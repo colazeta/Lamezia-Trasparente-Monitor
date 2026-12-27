@@ -248,6 +248,58 @@ const REGION_CALABRIA_LA_MIA_ESTATE: ProposalCompetentAuthority = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "mercato-pino-cosentino-anticipo-goia-fenapi-2026": {
+  "status": "verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Governo del Territorio",
+    "level": "municipal",
+    "sourceLabel": "Ordinanza n. 308/2026, art. 107 TUEL e decreto di incarico richiamati",
+    "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf"
+  },
+  "involvedAuthorities": [
+    {
+      "id": "polizia-locale-lamezia-terme",
+      "label": "Polizia Locale di Lamezia Terme",
+      "level": "municipal",
+      "sourceLabel": "Ordinanza n. 308/2026 — parere favorevole",
+      "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf"
+    }
+  ],
+  "note": "L’atto documenta la competenza dirigenziale per la specifica variazione di calendario e il parere della Polizia Locale; non prova svolgimento del mercato."
+},
+  "audizione-unicef-diritti-infanzia-vitale-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Commissioni consiliari",
+    "level": "municipal",
+    "sourceLabel": "Regolamento del Consiglio comunale, art. 8, p. 10",
+    "sourceUrl": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/segreteria-generale/regolamento-consiglio-comun-31-01-2025.pdf#page=10"
+  },
+  "involvedAuthorities": [],
+  "note": "La facoltà di audire rappresentanti di associazioni è verificata; non sono verificati riparto tematico specifico, obbligo di convocazione o deposito."
+},
+  "emodinamica-permanente-stasi-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "regione-calabria",
+      "label": "Regione Calabria — Giunta regionale",
+      "level": "regional",
+      "sourceLabel": "Regione Calabria — registro seduta 21 luglio 2026, DGR 400 e 440",
+      "sourceUrl": "https://www.regione.calabria.it/wp-content/uploads/2026/08/REGSED_21_07_2026.pdf"
+    },
+    "involvedAuthorities": [
+      {
+        "id": "azienda-zero-calabria",
+        "label": "Azienda Zero Calabria",
+        "level": "health_authority",
+        "sourceLabel": "Regione Calabria — nota del 13 agosto 2026",
+        "sourceUrl": "https://www.regione.calabria.it/giunta-ha-gia-approvato-emodinamica-itinerante-cardiologi-calabresi-aggiorneranno-rete-sca/"
+      }
+    ],
+    "note": "Il registro ufficiale documenta gli atti della Giunta sulla programmazione e il comunicato regionale attesta il mandato al Dipartimento Salute e ad Azienda Zero per aggiornare la rete. Non sono acquisiti i testi integrali degli atti né la verifica delle condizioni giuridiche per la revoca, del dimensionamento o delle competenze operative sui singoli organici."
+  },
   "emodinamica-h24-vescio-2026": {
     status: "partially_verified",
     primaryAuthority: REGION_CALABRIA_EMODINAMICA,
@@ -307,7 +359,7 @@ export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
     primaryAuthority: REGION_CALABRIA_TRANSPORT,
     involvedAuthorities: [SACAL],
     note:
-      "Il Piano Regionale dei Trasporti programma per Lamezia un hub di interscambio ferro-bus-aeroporto, mentre SACAL è il gestore aeroportuale responsabile della gestione e dello sviluppo infrastrutturale dello scalo. La proposta comprende anche Alta Velocità e collegamenti territoriali, per i quali servono ulteriori soggetti infrastrutturali: non viene quindi attribuita una competenza esclusiva né estesa oltre quanto documentato.",
+      "Il Piano Regionale dei Trasporti programma per Lamezia un hub di interscambio ferro-bus-aeroporto, mentre SACAL è il gestore aeroportuale responsabile della gestione e dello sviluppo infrastrutturale dello scalo. La proposta comprende anche Alta Velocità e collegamenti territoriali, per i quali servono ulteriori soggetti infrastrutturali: non viene quindi attribuita una competenza esclusiva né estesa oltre quanto documentato. La nuova richiesta del 10 novembre 2026 su eventuali accordi con compagnie aeree o calmierazione delle tariffe non è coperta da questo assessment infrastrutturale e di programmazione intermodale: per tale misura la competenza resta da accertare separatamente, senza inferirla dal destinatario.",
   },
   "piazza-italia-sicurezza-prevenzione-2026": {
     status: "partially_verified",

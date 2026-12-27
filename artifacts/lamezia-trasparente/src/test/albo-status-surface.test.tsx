@@ -2,6 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
+import { JCITYGOV_ALBO_OFFICIAL_URL, MUNICIPAL_ALBO_PAGE } from "@/lib/jcitygovAlboSnapshot";
 import { StatoMonitoraggio } from "@/pages/StatoMonitoraggio";
 import { renderPage } from "./pages-harness";
 
@@ -10,7 +11,7 @@ describe("Albo Pretorio source status surface", () => {
     renderPage(StatoMonitoraggio);
 
     const heading = screen.getByRole("heading", {
-      name: /Albo Pretorio.*stato fonte/,
+      name: /Albo Pretorio.*archivio storico/,
     });
     const section = heading.closest("section");
 
@@ -20,12 +21,24 @@ describe("Albo Pretorio source status surface", () => {
 
     expect(panel.getByText("Fonte")).toBeInTheDocument();
     expect(panel.getByText(ALBO_OPERATIONAL_STATUS.source)).toBeInTheDocument();
-    expect(panel.getByText("Ultimo aggiornamento")).toBeInTheDocument();
+    expect(panel.getByText("Data della rilevazione storica")).toBeInTheDocument();
+    expect(panel.queryByText("Prossimo controllo")).not.toBeInTheDocument();
     expect(panel.getByText("Verifica")).toBeInTheDocument();
     expect(panel.getByText("Fonte ufficiale acquisita")).toBeInTheDocument();
     expect(
-      panel.getByRole("link", { name: /Fonte ufficiale/i }),
+      panel.getByRole("link", { name: /Fonte Tinnvision/i }),
     ).toHaveAttribute("href", ALBO_OPERATIONAL_STATUS.source_url);
+
+    const currentHeading = screen.getByRole("heading", {
+      name: "Albo corrente",
+    });
+    expect(currentHeading.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const currentPanel = within(currentHeading.closest("section")!);
+    expect(currentPanel.getByRole("link", { name: "Consulta gli atti in pubblicazione" }))
+      .toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
+    expect(currentPanel.getByRole("link", { name: "Informazioni e archivi del Comune" }))
+      .toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
+    expect(currentPanel.queryByText("Acquisiti")).not.toBeInTheDocument();
 
     for (const label of [
       "Acquisiti",
@@ -59,7 +72,7 @@ describe("Albo Pretorio source status surface", () => {
     expect(coverage).not.toBeNull();
 
     const panel = within(coverage as HTMLElement);
-    expect(panel.getByText(/9 dei 9 dataset pubblicati/i)).toBeInTheDocument();
+    expect(panel.getByText(/11 dei 11 dataset pubblicati/i)).toBeInTheDocument();
     expect(panel.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
       "100",

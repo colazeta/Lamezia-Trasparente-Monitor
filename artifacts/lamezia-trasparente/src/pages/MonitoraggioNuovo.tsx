@@ -1,3 +1,4 @@
+import { SchedaLocale, usaSchedeLocali } from "./monitoraggio/SchedaLocale";
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
@@ -45,7 +46,6 @@ import {
   Empty,
   EmptyHeader,
   EmptyMedia,
-  EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
 import { apiUrl } from "@/lib/apiBaseUrl";
@@ -146,6 +146,10 @@ const ASSESSMENT_OPTIONS: {
 type PhaseKey = (typeof PHASES)[number]["key"];
 
 export function MonitoraggioNuovo() {
+  return usaSchedeLocali() ? <SchedaLocale /> : <MonitoraggioNuovoConnesso />;
+}
+
+function MonitoraggioNuovoConnesso() {
   const search = useSearch();
   const params = new URLSearchParams(search);
   const contractIdRaw = params.get("contractId");
@@ -187,7 +191,7 @@ export function MonitoraggioNuovo() {
             <EmptyMedia variant="icon">
               <Telescope className="h-6 w-6" />
             </EmptyMedia>
-            <EmptyTitle>Scegli prima un progetto da monitorare</EmptyTitle>
+            <h1 className="text-lg font-medium tracking-tight">Scegli prima un progetto da monitorare</h1>
             <EmptyDescription>
               Avvia un report dalla scheda di un appalto o dalla pagina dei
               progetti PNRR.
@@ -236,7 +240,7 @@ export function MonitoraggioNuovo() {
             <EmptyMedia variant="icon">
               <Telescope className="h-6 w-6" />
             </EmptyMedia>
-            <EmptyTitle>Progetto non trovato</EmptyTitle>
+            <h1 className="text-lg font-medium tracking-tight">Progetto non trovato</h1>
             <EmptyDescription>
               Il progetto da monitorare non esiste o non è più disponibile.
             </EmptyDescription>

@@ -61,27 +61,25 @@ export const TRAME_FESTIVAL_ROUTE = "/legalita/trame-festival" as const;
 export const trameFestivalMethodology = {
   title: "Trame - Festival",
   subtitle:
-    "Idee, proposte e analisi emerse dal festival Trame, selezionate per rilevanza civica e utilita per il territorio lametino.",
+    "Idee, proposte e analisi del festival utili a Lamezia.",
   primarySource:
-    "Sito ufficiale Trame Festival e playlist YouTube Trame.15 incorporata nel sito ufficiale.",
+    "Sito ufficiale del festival e playlist YouTube di Trame.15.",
   selectionCriteria:
-    "Solo contenuti specifici, verificabili e utili per leggere o migliorare il territorio lametino.",
+    "Contenuti specifici, verificabili e utili al territorio.",
   transcriptState:
-    "Probe tecnico avviato, nessuna trascrizione automatica trattata come verificata.",
+    "Nessuna trascrizione automatica è considerata verificata.",
   lastUpdated: "2026-06-19",
   knownLimits:
-    "Durate, timestamp, speaker e transcript richiedono controllo umano prima della pubblicazione.",
-  internalRepository:
-    "Il censimento interno conserva fonti, video, interlocutori, transcript, analisi e QA; la pagina pubblica mostra solo schede approvate.",
+    "Prima di pubblicare, una persona controlla chi parla, il minuto del video e la trascrizione.",
 } as const;
 
 export const trameFestivalQualityCriteria = [
-  "Non ovvieta: esclude formule generiche senza analisi concreta o proposta operativa.",
-  "Ampiezza della riflessione: collega cause, conseguenze, attori, vincoli o traiettorie di intervento.",
-  "Rilevanza territoriale: deve essere utile per Lamezia, Calabria, Mezzogiorno o territori comparabili.",
-  "Specificita: indica problema, meccanismo, pratica, soluzione, criticita o linea di azione.",
-  "Trasformabilita civica: puo diventare proposta, indicatore, accesso civico, benchmark o approfondimento.",
-  "Verificabilita: richiede interlocutore, ruolo, evento, data, minuto video, fonte e stato transcript.",
+  "Non ovvia: niente formule generiche.",
+  "Ragionata: collega cause, conseguenze e possibili interventi.",
+  "Vicina: riguarda Lamezia, la Calabria, il Mezzogiorno o luoghi simili.",
+  "Specifica: indica un problema, una pratica o una soluzione.",
+  "Utile: può diventare una proposta, un indicatore o una richiesta di accesso civico.",
+  "Verificabile: ha nome, ruolo, evento, data e minuto del video.",
 ] as const;
 
 export const tramePublicCards: TramePublicCard[] = [];

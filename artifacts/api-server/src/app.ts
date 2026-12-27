@@ -21,21 +21,26 @@ import { logger } from "./lib/logger";
 import { getMigrationHealth } from "./lib/migrationStatus";
 import { sourceSnapshotStartup } from "./lib/sourceSnapshotRuntime";
 import { createOperationalHealthRouter } from "./routes/operationalHealth";
+import { guardLegacySedute, legacySedutePath } from "./middlewares/guardLegacySedute";
 import { requireClerkConfiguration } from "./middlewares/requireClerkConfiguration";
 
 const app: Express = express();
 
 app.set("trust proxy", true);
 
+// The retired report endpoint must run before request logging and body parsers.
+app.use(guardLegacySedute);
+
 app.use(
   pinoHttp({
     logger,
     serializers: {
       req(req) {
+        const path = req.url?.split("?")[0];
         return {
           id: req.id,
           method: req.method,
-          url: req.url?.split("?")[0],
+          url: path && legacySedutePath(path) ? "[percorso riservato]" : path,
         };
       },
       res(res) {
@@ -94,7 +99,12 @@ app.use(
 app.use("/api", router);
 
 app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
-  req.log?.error({ err }, "Unhandled request error");
+  // JSON parsing and DB errors can carry the original body or SQL values.
+  if (legacySedutePath(req.path)) {
+    req.log?.error("Errore nella consultazione istituzionale");
+  } else {
+    req.log?.error({ err }, "Unhandled request error");
+  }
   if (res.headersSent) {
     return;
   }
