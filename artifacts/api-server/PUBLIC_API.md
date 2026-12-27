@@ -1,4 +1,4 @@
-# API pubblica — rendiamoLameziaTrasparente
+# API pubblica — a Lumera
 
 API pubblica, documentata e **in sola lettura** per interrogare i dati civici
 della piattaforma di trasparenza di Lamezia Terme: atti dell'Albo Pretorio (con
@@ -9,7 +9,7 @@ indicatori di performance e progetti PNRR.
 richiede autenticazione: espone solo dati già pubblici. Tutte le operazioni di
 scrittura restano sui canali interni protetti e non fanno parte di questa API.
 
-Le superfici pubbliche condividono lo stesso perimetro public-safe:
+Le superfici pubbliche applicano regole di pubblicazione prudenziali. La copertura dipende dalla raccolta interrogata.
 
 1. **REST** con paginazione e filtri, montata su `/api/public/v1`.
 2. **MCP** (Model Context Protocol) per assistenti AI, su `/api/mcp`.
@@ -55,6 +55,28 @@ e restituiscono una busta uniforme:
   "pagination": { "page": 1, "pageSize": 20, "total": 242, "totalPages": 13 }
 }
 ```
+
+### Come interpretare una ricerca vuota
+
+Su questo server, `GET /documents` e `GET /contracts` restituiscono anche
+`coverage`. Il totale conta i risultati pubblici dell’indice interrogato.
+Non misura l’attività complessiva del Comune. Gli stessi dati sono disponibili
+nei risultati MCP di `search_documents` e `search_contracts`.
+
+| `coverage.state` | Lettura e azione |
+| --- | --- |
+| `results` | Consultare i risultati e verificare la fonte di ciascuna voce. |
+| `empty_collection` | Senza filtri l’indice non restituisce record pubblici. Consultare la raccolta distinta in `coverage.reference`. |
+| `no_matches` | Nessuna corrispondenza con i filtri applicati. Riprovare senza filtri prima di descrivere la copertura dell’indice. |
+| `page_out_of_range` | Esistono risultati. Richiedere una pagina fra 1 e `pagination.totalPages`. |
+
+`coverage.filtered` esclude la paginazione. `scope` e `guidance` spiegano il
+perimetro e il passo successivo. Il riferimento per gli atti è il percorso
+`/api/public/v1/civic-snapshot` sulla stessa origine del servizio. Per i
+contratti è la pagina delle schede civiche ricavate dagli atti. Il worker
+statico del portale può servire una raccolta diversa sullo stesso percorso
+contratti. Non sommare i totali e non assumere che gli ID coincidano.
+Un errore HTTP non va convertito in un elenco vuoto.
 
 ## Endpoint REST
 
@@ -191,7 +213,7 @@ ufficiale del profilo.
 
 Il profilo nazionale di riferimento resta l'ontologia DCAT-AP_IT con IRI
 `http://dati.gov.it/onto/dcatapit`. In parallelo, il profilo semantico generale
-di LameziaTrasparente usa **DCAT 3 / DCAT-AP 3.0.1** come target europeo di
+di Lumera usa **DCAT 3 / DCAT-AP 3.0.1** come target europeo di
 hardening futuro. I due livelli non vengono confusi.
 
 ### API CKAN compatibile (Action API)
@@ -225,7 +247,7 @@ curl -H "Accept: application/json" "https://<host>/api/3/action/package_show?id=
 
 ## Profilo semantico civico
 
-LameziaTrasparente pubblica un piccolo profilo semantico locale, progettato per
+Lumera pubblica un piccolo profilo semantico locale, progettato per
 riusare ontologie esterne senza duplicarle o dichiarare equivalenze eccessive:
 
 ```text

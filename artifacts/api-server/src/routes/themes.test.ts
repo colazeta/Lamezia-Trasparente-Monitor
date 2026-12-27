@@ -307,7 +307,7 @@ describe("GET /api/unsubscribe", () => {
     expect(res.text).toContain(
       `Non riceverai più aggiornamenti su <strong>${theme.title}</strong>`,
     );
-    expect(res.text).toContain("Torna a Lamezia Trasparente");
+    expect(res.text).toContain("Torna a Lumera");
     expect(res.text).toContain("<a href=");
   });
 
@@ -428,7 +428,7 @@ describe("POST /api/resubscribe", () => {
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toContain("text/html");
     expect(res.text).toContain("Iscrizione ripristinata.");
-    expect(res.text).toContain("Torna a Lamezia Trasparente");
+    expect(res.text).toContain("Torna a Lumera");
     expect(await getFollowerCount(themeId)).toBe(1);
 
     const restored = await db

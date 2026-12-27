@@ -866,7 +866,7 @@ function MatchAdminRow({
           </Badge>
           {confirmed && (
             <Badge
-              variant="outline"
+              variant="status"
               className="border-emerald-500/40 text-[9px] text-emerald-700 dark:text-emerald-400"
             >
               Confermato

@@ -133,7 +133,8 @@ def _error_code_from_payload(body: str) -> str:
             return known
     if "TOO GENERIC" in text or "TOO BROAD" in text:
         return "QUERY_TOO_BROAD"
-    return candidates[0] if candidates else ""
+    # Never persist arbitrary response text in the candidates export.
+    return ""
 
 
 def classify_http_error(http_status: int, body: str) -> tuple[str, str]:

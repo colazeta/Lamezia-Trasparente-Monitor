@@ -439,7 +439,7 @@ export function AdminDomande() {
                               <div className="flex flex-wrap items-center gap-1.5">
                                 {q.featured && (
                                   <Badge
-                                    variant="outline"
+                                    variant="status"
                                     className="gap-1 border-brand/40 text-brand"
                                   >
                                     <Star className="h-3 w-3 fill-current" />

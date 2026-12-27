@@ -1,3 +1,4 @@
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { 
   useGetStatsOverview, 
   useGetTopThemes, 
@@ -5,7 +6,7 @@ import {
   useGetRecentActivity,
   useGetPublicationsTimeline
 } from "@workspace/api-client-react";
-import { BarChart3, TrendingUp, HandCoins, Share2, Activity, PieChart, Users, FileClock } from "lucide-react";
+import { TrendingUp, HandCoins, Share2, Activity, PieChart, Users, FileClock } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format, parseISO } from "date-fns";
@@ -23,11 +24,11 @@ import {
 const TIMELINE_DAYS = 90;
 
 export function Statistics() {
-  const { data: stats, isLoading: statsLoading } = useGetStatsOverview();
-  const { data: topThemes, isLoading: themesLoading } = useGetTopThemes();
-  const { data: shareStats, isLoading: shareLoading } = useGetShareStats();
-  const { data: activity, isLoading: activityLoading } = useGetRecentActivity();
-  const { data: timeline, isLoading: timelineLoading } = useGetPublicationsTimeline({
+  const { data: stats, isLoading: statsLoading, isError: statsError } = useGetStatsOverview();
+  const { data: topThemes, isLoading: themesLoading, isError: themesError } = useGetTopThemes();
+  const { data: shareStats, isLoading: shareLoading, isError: shareError } = useGetShareStats();
+  const { data: activity, isLoading: activityLoading, isError: activityError } = useGetRecentActivity();
+  const { data: timeline, isLoading: timelineLoading, isError: timelineError } = useGetPublicationsTimeline({
     days: TIMELINE_DAYS,
   });
 
@@ -39,22 +40,24 @@ export function Statistics() {
   const timelineTotal = timelineData.reduce((sum, p) => sum + p.count, 0);
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12">
-      <div className="mb-8">
-        <span className="eyebrow text-primary">
-          <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-          Osservatorio in cifre
-        </span>
-        <h1 className="mt-2 text-3xl md:text-4xl font-display font-bold tracking-tight">
-          Dati & Statistiche
-        </h1>
-        <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
-          Quadro riassuntivo dell'attività dell'osservatorio civico e del coinvolgimento della cittadinanza.
-        </p>
+    <CivicDirectory
+      section="Osservatorio in cifre"
+      illustration="dati"
+      title="Dati & Statistiche"
+      description="Attività dell’osservatorio, non di tutto il Comune. I dati mancanti non valgono zero."
+      related={{ href: "/opendata", label: "Atlante statistico" }}
+    >
+      <div className="mb-5">
+        {(statsError || themesError || shareError || activityError || timelineError) && (
+          <p role="status" className="mt-4 rounded-lg border border-border bg-muted p-4 text-sm">
+            Alcune statistiche non sono disponibili. I valori già visibili
+            possono venire da un controllo precedente.
+          </p>
+        )}
       </div>
 
       {/* Main KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 mb-6">
         <KpiCard 
           title="Totale Rilevanze" 
           value={stats?.totalRelevance} 
@@ -67,7 +70,7 @@ export function Statistics() {
           value={stats?.totalShares} 
           loading={statsLoading} 
           icon={Share2}
-          desc="Volano di informazione"
+          desc="Condivisioni registrate"
         />
         <KpiCard 
           title="Appalti Monitorati" 
@@ -78,10 +81,10 @@ export function Statistics() {
         />
         <KpiCard 
           title="Valore Sotto Lente" 
-          value={stats ? `€ ${(stats.monitoredAmount / 1000000).toFixed(2)}M` : undefined} 
+          value={stats && Number.isFinite(stats.monitoredAmount) ? `€ ${(stats.monitoredAmount / 1000000).toFixed(2)}M` : undefined} 
           loading={statsLoading} 
           icon={TrendingUp}
-          desc="Soldi pubblici seguiti"
+          desc="Valore dei contratti"
           highlight
         />
       </div>
@@ -102,7 +105,7 @@ export function Statistics() {
             {!timelineLoading && (
               <div className="text-right">
                 <div className="text-2xl font-display font-bold tabular-nums text-brand">
-                  {timelineTotal}
+                  {timeline ? timelineTotal : "Non disponibile"}
                 </div>
                 <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
                   atti nel periodo
@@ -177,13 +180,13 @@ export function Statistics() {
             </div>
           ) : (
             <div className="text-center text-sm text-muted-foreground py-12">
-              Nessuna pubblicazione registrata nel periodo selezionato.
+              {timelineError || !timeline ? "Serie delle pubblicazioni non disponibile." : "Nessuna pubblicazione registrata nel periodo selezionato."}
             </div>
           )}
         </CardContent>
       </Card>
 
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid lg:grid-cols-3 gap-5">
         {/* Left Column - Rankings */}
         <div className="lg:col-span-2 space-y-8">
           
@@ -198,7 +201,7 @@ export function Statistics() {
               <div className="divide-y divide-border">
                 {themesLoading ? (
                   Array(5).fill(0).map((_, i) => <RankRowSkeleton key={i} />)
-                ) : topThemes?.byRelevance.map((theme, i) => (
+                ) : (topThemes?.byRelevance ?? []).map((theme, i) => (
                   <div key={theme.id} className="flex items-center p-4 gap-4 hover-elevate transition-colors">
                     <div className="font-display font-bold text-2xl tabular-nums text-muted-foreground/40 w-6 text-center">
                       {i + 1}
@@ -233,7 +236,7 @@ export function Statistics() {
               <div className="divide-y divide-border">
                 {themesLoading ? (
                   Array(5).fill(0).map((_, i) => <RankRowSkeleton key={i} />)
-                ) : topThemes?.byShares.map((theme, i) => (
+                ) : (topThemes?.byShares ?? []).map((theme, i) => (
                   <div key={theme.id} className="flex items-center p-4 gap-4 hover-elevate transition-colors">
                     <div className="font-display font-bold text-2xl tabular-nums text-muted-foreground/40 w-6 text-center">
                       {i + 1}
@@ -278,7 +281,7 @@ export function Statistics() {
                         <div 
                           className="h-full rounded-full transition-all"
                           style={{
-                            width: `${(stat.count / Math.max(...shareStats.map(s => s.count))) * 100}%`,
+                            width: `${(stat.count / Math.max(1, ...shareStats.map(s => s.count))) * 100}%`,
                             backgroundColor: `hsl(var(--chart-${(i % 5) + 1}))`,
                           }}
                         />
@@ -308,20 +311,24 @@ export function Statistics() {
                       <Skeleton className="h-4 w-full" />
                     </div>
                   ))
-                ) : activity?.slice(0, 8).map(item => (
+                ) : activity && activity.length > 0 ? activity.slice(0, 8).map(item => (
                   <div key={item.id} className="p-4 hover-elevate transition-colors">
                     <div className="text-xs text-muted-foreground font-mono mb-1">
                       {format(new Date(item.date), 'dd MMM', { locale: it })} • {item.type}
                     </div>
                     <div className="font-medium line-clamp-2 leading-snug">{item.title}</div>
                   </div>
-                ))}
+                )) : (
+                  <p className="p-4 text-muted-foreground">
+                    {activityError || !activity ? "Attività recente non disponibile" : "Nessuna attività registrata nel periodo"}
+                  </p>
+                )}
               </div>
             </CardContent>
           </Card>
         </div>
       </div>
-    </div>
+    </CivicDirectory>
   );
 }
 
@@ -329,19 +336,19 @@ function KpiCard({ title, value, loading, icon: Icon, desc, highlight = false }:
   return (
     <Card className={`relative overflow-hidden ${highlight ? 'border-brand/40 bg-brand/5' : ''}`}>
       {highlight && <span className="absolute left-0 top-0 h-full w-1 bg-brand" />}
-      <CardContent className="p-6">
-        <div className="flex justify-between items-start mb-4">
+      <CardContent className="p-3 sm:p-5">
+        <div className="flex justify-between items-start mb-3 gap-2">
           <div className="space-y-1">
             <p className="eyebrow text-muted-foreground">{title}</p>
             {loading ? (
               <Skeleton className="h-9 w-24" />
             ) : (
-              <p className={`text-3xl font-display font-bold tracking-tight tabular-nums ${highlight ? 'text-brand' : 'text-foreground'}`}>
-                {value || 0}
+              <p className={`text-xl sm:text-2xl font-display font-bold tracking-tight tabular-nums ${highlight ? 'text-brand' : 'text-foreground'}`}>
+                {value ?? "Non disponibile"}
               </p>
             )}
           </div>
-          <div className={`p-2 rounded-lg ${highlight ? 'bg-brand/15 text-brand' : 'bg-muted text-muted-foreground'}`}>
+          <div className={`hidden xl:block p-2 rounded-lg ${highlight ? 'bg-brand/15 text-brand' : 'bg-muted text-muted-foreground'}`}>
             <Icon className="h-5 w-5" aria-hidden="true" />
           </div>
         </div>
