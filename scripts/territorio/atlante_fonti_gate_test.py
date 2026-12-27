@@ -54,6 +54,11 @@ class Gate(unittest.TestCase):
         else:
             return self.pr
 
+    def test_plastico_requires_pair(self):
+        self.files = [{"filename": sorted(checks.CITY)[0], "status": "modified"}]
+        with self.assertRaises(ValueError):
+            self.execute()
+
     def execute(self):
         with (
             patch.object(checks, "api", self.fixture),

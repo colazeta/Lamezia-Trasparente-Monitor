@@ -6,13 +6,22 @@ set -euo pipefail
 git diff --cached --quiet || { echo "Indice non pulito" >&2; exit 1; }
 dir=artifacts/lamezia-trasparente/src/components/atlas/changes
 git add -- "$dir"/{rifiuti,scuole,barriere,archeologia}.json
+city=artifacts/lamezia-trasparente/public/plastico
+if [[ "${PLASTICO_VERIFICATO:-}" == yes ]]; then
+  git add -- "$city"/{city.json.gz,audit.json}
+fi
 if git diff --cached --quiet; then
   echo "Estratti invariati"
   exit 0
 fi
 # Non eliminare dati, cambiare modalità dei file o aggiungere percorsi imprevisti.
 while read -r status path; do
-  [[ "$status" == M && "$path" =~ ^${dir}/(rifiuti|scuole|barriere|archeologia)\.json$ ]]
+  [[ "$status" == M ]]
+  if [[ "$path" != "$city/audit.json" && "$path" != "$city/city.json.gz" ]]; then
+    [[ "$path" =~ ^${dir}/(rifiuti|scuole|barriere|archeologia)\.json$ ]]
+  else
+    [[ "${PLASTICO_VERIFICATO:-}" == yes ]]
+  fi
   [[ "$(git ls-files -s -- "$path" | cut -d' ' -f1)" == 100644 ]]
 done < <(git diff --cached --name-status)
 prefix=data/refresh-atlante-
@@ -54,7 +63,7 @@ fi
 if [[ -z "$number" ]]; then
   url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
     --title 'Atlante · aggiorna gli estratti territoriali (#2507)' \
-    --body "Refs #2507, #2526. Aggiornamento dei soli dati aggregati verificati. Interfaccia e metodo invariati. Verifiche Python nel ciclo https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Le fonti respinte conservano gli estratti precedenti.")
+    --body "Refs #2507, #2526, #2606. Aggiornamento dei soli estratti verificati. Limiti di copertura nelle schede delle fonti. Interfaccia e metodo invariati. Verifiche Python nel ciclo https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Le fonti respinte conservano gli estratti precedenti.")
   number=${url##*/}
 else
   url="https://github.com/$GITHUB_REPOSITORY/pull/$number"

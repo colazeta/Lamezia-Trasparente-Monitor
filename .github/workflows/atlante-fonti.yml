@@ -21,6 +21,8 @@ on:
         description: Commit esatto della PR dati
   pull_request:
     paths:
+      - "artifacts/lamezia-trasparente/public/plastico/**"
+      - "scripts/territorio/plastico/**"
       - ".github/workflows/atlante-fonti.yml"
       - "scripts/territorio/atlante_fonti*.py"
       - "scripts/territorio/fonti_atlante.py"
@@ -73,6 +75,8 @@ jobs:
           python -m unittest discover -s scripts/territorio -p 'atlante_fonti_gate_test.py'
           bash -n scripts/territorio/proponi-atlante.sh
           bash scripts/territorio/proponi-atlante.test.sh
+      - name: Controlla copertura, ritaglio, quote e integrità del plastico
+        run: python scripts/territorio/plastico/check.py
       - name: Verifica dal vivo gli edifici MIM e il suolo SNPA senza pubblicare
         if: github.event_name == 'pull_request'
         run: |
@@ -108,12 +112,23 @@ jobs:
           python scripts/territorio/suolo_snpa.py --check || status=1
           echo "failed=$status" >> "$GITHUB_OUTPUT"
           python -m unittest discover -s scripts/territorio -p 'atlante_fonti_test.py'
+      - name: Aggiorna il plastico comunale la prima settimana del mese
+        id: city
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule && $(date -u +%-d) -gt 7 ]]; then exit 0; fi
+          sudo apt-get update && sudo apt-get install -y osmctools
+          python -m pip install osmium==4.4.0
+          bash scripts/territorio/plastico/refresh.sh
+          echo "checked=yes" >> "$GITHUB_OUTPUT"
       - name: Proponi solo variazioni verificate delle serie aggiornabili
         env:
           GH_TOKEN: ${{ github.token }}
+          PLASTICO_VERIFICATO: ${{ steps.city.outputs.checked }}
         run: bash scripts/territorio/proponi-atlante.sh
       - name: Segnala le fonti da riesaminare
-        if: steps.extract.outputs.failed == '1'
+        if: steps.extract.outputs.failed == '1' || steps.city.outcome == 'failure'
         run: |
           echo "::error::Una o più fonti non sono aggiornabili. Vedi estrazione. Conservati gli ultimi dati validi."
           exit 1

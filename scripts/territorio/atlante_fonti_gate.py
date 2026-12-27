@@ -12,6 +12,8 @@ DIRECTORY = "artifacts/lamezia-trasparente/src/components/atlas/changes/"
 ALLOWED = {
     DIRECTORY + f + ".json" for f in ("rifiuti", "scuole", "barriere", "archeologia")
 }
+CITY = {"artifacts/lamezia-trasparente/public/plastico/" + f for f in ("audit.json", "city.json.gz")}
+ALLOWED.update(CITY)
 EXTRA = {
     ".github/workflows/atlante-fonti.yml",
     ".github/workflows/atlas-validation.yml",
@@ -118,6 +120,9 @@ def gate(repo, number, sha):
         f["status"] != "modified" or f["filename"] not in ALLOWED for f in files
     ):
         raise ValueError("Modifiche estranee agli estratti")
+    city_files = CITY.intersection(f["filename"] for f in files)
+    if city_files and city_files != CITY:
+        raise ValueError("Estratto 3D e inventario devono essere aggiornati insieme")
     approved = set()
     for attempt in range(100):
         if attempt:
