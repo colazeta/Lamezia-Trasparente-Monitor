@@ -95,6 +95,7 @@ vi.mock("@workspace/api-client-react", () => {
     "getGetOpendataSnapshotQueryKey",
     "getGetPerformanceIndicatorQueryKey",
     "getGetOfficialQueryKey",
+    "getListOfficialsQueryKey",
     "getGetOrganoQueryKey",
     "getGetPerformanceIndicatorQueryKey",
     "getGetPublicationQueryKey",
