@@ -35,7 +35,7 @@ const rows = [
     promoter: "silvia-di-spena",
     first: "2026-09-19",
     primary: "1",
-    secondary: [],
+    secondary: ["4"],
     scope: "area",
     channel: "petizione",
   },
@@ -62,13 +62,26 @@ describe("Recupero civico 5 novembre — stesso insieme di proposal ID end to en
       const proposal = duplicates[0]!;
       expect(proposal.promoterId).toBe(row.promoter);
       expect(proposal.firstSeen).toBe(row.first);
-      expect(proposal.lastUpdated).toBe(row.first);
+      const isAcu = row.id === "turismo-imposta-soggiorno-trasparenza-acu-calabria-2026";
+      expect(proposal.lastUpdated).toBe(isAcu ? "2026-11-26" : row.first);
       expect(proposal.channel).toBe(row.channel);
       expect(proposal.status).toBe("proposta_emersa");
       expect(proposal.sourceUrl).toMatch(/^https:\/\//);
-      expect(proposal.verificationNote).toContain("not_assessed");
+      if (row.id === "scuola-perri-pitagora-orario-sei-giorni-di-spena-2026") {
+        expect(proposal.verificationNote).toContain("partially_verified");
+        expect(proposal.verificationNote).toContain("adozione-della-settimana-corta");
+      } else {
+        expect(proposal.verificationNote).toContain("not_assessed");
+      }
       expect(proposal.institutionalRecipient?.trim()).toBeTruthy();
-      expect(proposal.events).toHaveLength(1);
+      expect(proposal.events).toHaveLength(isAcu ? 2 : 1);
+      expect(new Set(proposal.events.map(e => e.id)).size).toBe(proposal.events.length);
+      if (isAcu) {
+        expect(proposal.events[1]).toMatchObject({ id: "acu-calabria-turismo-giunta-osservatorio-2026-11-26", date: "2026-11-26", type: "aggiornamento", evidenceLevel: "fonte_ufficiale", sourceUrl: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288051?p_p_state=pop_up" });
+        expect(proposal.events[1]!.summary).toContain("report per il Comune");
+        expect(proposal.events[1]!.summary).toContain("pubblicazione dei report o dei dati");
+        expect(proposal.events[1]!.summary).toContain("partecipazione effettiva di ACU");
+      }
       expect(proposal.events[0]!.date).toBe(row.first);
       expect(proposal.events[0]!.sourceUrl).toBe(proposal.sourceUrl);
       expect(proposal.events[0]!.type).toBe(row.channel === "petizione" ? "petizione" : "emersione");
@@ -93,8 +106,14 @@ describe("Recupero civico 5 novembre — stesso insieme di proposal ID end to en
       const competence = getProposalInstitutionalCompetence(proposal);
       expect(competence.sourceAddressee).toBe(proposal.institutionalRecipient);
       expect(competence.publicAddressee).toBeTruthy();
-      expect(competence.assessmentStatus).toBe("not_assessed");
-      expect(competence.primaryAuthority).toBeUndefined();
+      if (row.id === "scuola-perri-pitagora-orario-sei-giorni-di-spena-2026") {
+        expect(competence.assessmentStatus).toBe("partially_verified");
+        expect(competence.primaryAuthority?.id).toBe("ic-perri-pitagora-don-milani");
+        expect(competence.primaryAuthority?.sourceUrl).toContain("adozione-della-settimana-corta");
+      } else {
+        expect(competence.assessmentStatus).toBe("not_assessed");
+        expect(competence.primaryAuthority).toBeUndefined();
+      }
       expect(competence.involvedAuthorities).toEqual([]);
 
       const institutional = getProposalInstitutionalState(proposal);

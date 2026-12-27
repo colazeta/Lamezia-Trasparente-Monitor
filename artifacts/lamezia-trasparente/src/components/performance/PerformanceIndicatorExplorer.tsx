@@ -176,7 +176,7 @@ function CategorySection({
 }) {
   return (
     <section>
-      <div className="mb-4 border-l-2 border-brand pl-3">
+      <div className="mb-4">
         <h3 className="flex items-center gap-2 text-xl font-display font-bold tracking-tight">
           <Layers className="h-5 w-5 text-brand" />
           {category.name}

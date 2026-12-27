@@ -26,6 +26,7 @@ on:
       - 'data/public/canonical/**'
       - 'data/public/contracts/**'
       - 'data/processed/territorio/**'
+      - 'data/raw/geo/anncsu_lamezia_stradario_*.csv'
       - 'data/sources/organi-istituzionali-*.json'
       - 'lib/db/src/institutional-officials*.ts'
       - 'lib/db/src/organi-sync.ts'
@@ -37,7 +38,8 @@ on:
       - 'scripts/check-canonical-static-fallback.mjs'
       - 'scripts/check-civic-public-snapshot.mjs'
       - 'scripts/build-civic-public-support.mjs'
-      - 'lib/publication-standardisation/src/canonical-public.ts'
+      - 'lib/publication-standardisation/src/**'
+      - 'lib/civic-atlas/**'
       - 'scripts/check-v0-static-fallback.mjs'
       - 'scripts/contracts/anacBdncpSyncCore.ts'
       - 'scripts/contracts/anacAuthorityCsv.ts'
@@ -48,6 +50,8 @@ on:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: cloudflare-pages-production
@@ -68,6 +72,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Reject restricted archives before building
+        run: python3 scripts/archivio_sedute/guard.py --git
+
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -82,6 +89,13 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Refresh Novità for the revision being deployed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node --test scripts/build-novita.test.mjs
+          node scripts/build-novita.mjs
 
       - name: Build static frontend
         env:

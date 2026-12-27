@@ -11,7 +11,7 @@ const GENERATED_DIR = path.join(
 const OUTPUT_PATH = path.join(GENERATED_DIR, "lameziaOpenDataSeriesStatus.json");
 
 async function main() {
-  const [climate, airport, foreignResidents, families, householdComposition] =
+  const [climate, airport, foreignResidents, families, householdComposition, residentsReference] =
     await Promise.all([
       readJson("lameziaClimateDaily.metadata.json"),
       readJson("lameziaAirTrafficMonthly.metadata.json"),
@@ -20,7 +20,15 @@ async function main() {
       readRepoJson(
         "artifacts/api-server/src/data/lameziaHouseholdComposition2023.json",
       ),
+      readJson("lameziaIstatResidentsReference.json"),
     ]);
+  const latestReference = [...residentsReference.observations].sort(
+    (a, b) => b.year - a.year,
+  )[0];
+  const residentsReferenceDate = latestReference ? `${latestReference.year}-01-01` : null;
+  const residentsReferenceLabel = residentsReferenceDate
+    ? `${formatObservation(residentsReferenceDate)} (${latestReference.observationStatus === "e" ? "stima ISTAT" : "estratto ISTAT"})`
+    : "Consulta la scheda";
 
   const manifest = {
     schema_version: 1,
@@ -30,8 +38,15 @@ async function main() {
         themeId: "climate-territory",
         label: "Anomalie climatiche · Lamezia Terme",
         source: climate.source,
-        sourceUrl: climate.source_url,
+        // Public reading links, not the historical API materializer's full-period query.
+        sourceUrl: "https://open-meteo.com/en/docs/historical-weather-api",
+        sourceLinks: [
+          { label: "Archivio ERA5", url: "https://open-meteo.com/en/docs/historical-weather-api" },
+          { label: "Open-Meteo Forecast", url: "https://open-meteo.com/en/docs" },
+        ],
         latestObservation: climate.latest_data_point,
+        latestObservationNote:
+          "I giorni più recenti possono provenire da Forecast. La scheda indica la fonte del dato.",
         latestObservationLabel: formatObservation(climate.latest_data_point),
         sourceModifiedAt: null,
         materialisedAt: climate.generated_at,
@@ -51,6 +66,10 @@ async function main() {
         materialisedAt: airport.generated_at,
         sourceCadence: "monthly",
         sourceCadenceLabel: "Fonte mensile",
+        monitoringCadence: "monthly",
+        monitoringCadenceLabel: "Controllo mensile il 28",
+        automationStatus: "active",
+        automationStatusLabel: "Controllo mensile il 28",
         updatePolicy: airport.update_policy,
       }),
       buildSeries({
@@ -59,16 +78,20 @@ async function main() {
         label: "Osservatorio demografico - Lamezia Terme",
         source: "ISTAT - Demo e servizi SDMX",
         sourceUrl: "https://demo.istat.it/",
-        latestObservation: null,
-        latestObservationLabel: "Serie corrente via API",
+        sourceLinks: [
+          { label: "Fonte ufficiale", url: "https://demo.istat.it/" },
+          { label: "Estratto dei residenti · IstatData", url: residentsReference.sourceUrl },
+        ],
+        latestObservation: residentsReferenceDate,
+        latestObservationLabel: residentsReferenceLabel,
         latestObservationNote:
-          "Il periodo più recente è letto dall'API demografica canonica; questo manifest statico non duplica il valore.",
+          "La data si riferisce all’estratto ISTAT pubblicato, non alla disponibilità dell’API demografica canonica.",
         sourceModifiedAt: null,
         materialisedAt: null,
         sourceCadence: "release-driven",
         sourceCadenceLabel: "Rilascio ISTAT",
         updatePolicy:
-          "Aggiornamento automatico sulle fonti ISTAT: le nuove release vengono acquisite nel layer demografico versionato e le versioni precedenti restano conservate.",
+          "Controllo ISTAT previsto; la serie versionata è consultabile nella scheda quando disponibile, separatamente dall’estratto pubblicato.",
       }),
       buildSeries({
         id: "lamezia-household-composition-2023",
@@ -124,6 +147,46 @@ async function main() {
     ],
   };
 
+  // Only cards backed by the checked files may receive these check outcomes.
+  const independentlyCheckedCards = new Set([
+    "lamezia-air-traffic-monthly",
+    "lamezia-foreign-residents-age-sex",
+    "lamezia-families-children",
+  ]);
+  const reports = JSON.parse(process.env.LAMEZIA_OPENDATA_CHECK_RESULTS ?? "{}");
+  const checkLabels = {
+    checked: "Fonte verificata; aggiornamento automatico previsto",
+    failed: "Controllo non riuscito; ultimo dato verificato conservato",
+    integrity_only: "Controllo mensile il 28 · copia verificata",
+  };
+  if (!reports || typeof reports !== "object" || Array.isArray(reports) ||
+      Object.entries(reports).some(([id, state]) =>
+        !independentlyCheckedCards.has(id) ||
+        !Object.hasOwn(checkLabels, state)
+      )) {
+    throw new Error("Unrecognised Open Data source check state.");
+  }
+  let previous;
+  try {
+    previous = JSON.parse(await readFile(OUTPUT_PATH, "utf8"));
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  const lastChecks = new Map((previous?.series ?? [])
+    .map((series) => [series.id, series.source_check_status]));
+  for (const series of manifest.series) {
+    if (!independentlyCheckedCards.has(series.id)) continue;
+    const state = reports[series.id] ?? lastChecks.get(series.id);
+    // The independent climate materializer must retain other source outcomes.
+    if (Object.hasOwn(checkLabels, state)) {
+      series.source_check_status = state;
+      series.automation_status_label =
+        series.id === "lamezia-air-traffic-monthly" && state === "failed"
+          ? "Controllo della copia pubblicata non riuscito; nessun nuovo dato inserito"
+          : checkLabels[state];
+    }
+  }
+
   await writeFile(OUTPUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
   console.log(`Wrote ${manifest.series.length} Open Data series states.`);
 }
@@ -134,6 +197,7 @@ function buildSeries({
   label,
   source,
   sourceUrl,
+  sourceLinks,
   latestObservation,
   latestObservationLabel,
   latestObservationNote = null,
@@ -144,7 +208,7 @@ function buildSeries({
   monitoringCadence = "daily",
   monitoringCadenceLabel = "Controllo giornaliero",
   automationStatus = "active",
-  automationStatusLabel = "Aggiornamento automatico",
+  automationStatusLabel = "Controllo automatico previsto",
   updatePolicy,
 }) {
   return {
@@ -153,6 +217,7 @@ function buildSeries({
     label,
     source,
     source_url: sourceUrl,
+    ...(sourceLinks ? { source_links: sourceLinks } : {}),
     latest_observation: latestObservation,
     latest_observation_label: latestObservationLabel,
     latest_observation_note: latestObservationNote,

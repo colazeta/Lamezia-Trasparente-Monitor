@@ -28,10 +28,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261105_BACKFILL = [
     status: "proposta_emersa",
     linkedActs: [],
     verificationNote:
-      "La pubblicazione del Lametino del 2 novembre riproduce una nota attribuita ad ACU Calabria e al suo presidente Sergio Tomaino. Sono richieste concrete la pubblicazione delle presenze turistiche, la trasparenza sull'uso di eventuali introiti e sugli adempimenti dei gestori, anche tramite piattaforma accessibile, e l'inclusione delle associazioni dei consumatori nel confronto. La mancata convocazione dell'associazione e le valutazioni sul regime legislativo dell'imposta sono posizioni attribuite al promotore; non sono riscontri autonomi. Non risultano un deposito, una risposta ufficiale specifica ad ACU, un regolamento deliberato, una piattaforma attiva o una misura attuata. Il promotore e l'oggetto prevalente (verifiche informative e partecipazione dei consumatori) differiscono da Federalberghi Calabria, che propone tavolo per gli operatori e impiego turistico del gettito: stesso filone, due proposal ID. Destinatario documentato senza inferenza di competenza: not_assessed.",
+      "La nota attribuita ad ACU Calabria e pubblicata da il Lametino il 2 novembre chiede dati pubblici sulle presenze, trasparenza sull’uso dei proventi e coinvolgimento dei consumatori; le valutazioni sull’imposta e la mancata convocazione restano dichiarazioni del promotore. La delibera di Giunta 286/2026, proposta 2827 e pubblicazione Albo 2026/3900 dal 30 novembre, affida al tavolo analisi e report da sottoporre al Comune. L’Osservatorio compare nell’oggetto e nelle premesse; l’atto non comprova l’avvio operativo, né pubblicazione dei report o dei dati, piattaforma accessibile, partecipazione ACU o risposta specifica. Non prova deposito, recepimento o attuazione della richiesta. ACU e Federalberghi rimangono due proposte distinte. Destinatario documentato senza inferenza di competenza: not_assessed.",
     evidenceLevel: "fonte_stampa",
     firstSeen: "2026-11-02",
-    lastUpdated: "2026-11-02",
+    lastUpdated: "2026-11-26",
     events: [
       {
         id: "acu-calabria-trasparenza-imposta-soggiorno-2026-11-02",
@@ -43,6 +43,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261105_BACKFILL = [
         sourceLabel: "il Lametino — nota ACU Calabria, 2 novembre 2026",
         sourceUrl: "https://www.lametino.it/ultimora/tassa-di-soggiorno-a-lamezia-acu-inutile-balzello-che-limita-i-diritti-degli-utenti.html",
         evidenceLevel: "fonte_stampa",
+      },
+      {
+        "id": "acu-calabria-turismo-giunta-osservatorio-2026-11-26",
+        "date": "2026-11-26",
+        "type": "aggiornamento",
+        "title": "La delibera sul tavolo prevede monitoraggio e report per il Comune",
+        "summary": "La delibera 286 affida al tavolo il monitoraggio di arrivi e presenze e la preparazione di report per il Comune. L’Osservatorio è richiamato nell’oggetto e nelle premesse; il dispositivo prevede che ulteriori soggetti possano essere invitati in base all’ordine del giorno. Non risultano dimostrati pubblicazione dei report o dei dati, operatività dell’Osservatorio, partecipazione effettiva di ACU o una risposta specifica alla sua richiesta.",
+        "sourceLabel": "Comune di Lamezia Terme, Albo pretorio 2026/3900 — delibera di Giunta n. 286 del 26 novembre 2026",
+        "sourceUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288051?p_p_state=pop_up",
+        "evidenceLevel": "fonte_ufficiale"
       },
     ],
   },
@@ -106,7 +116,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261105_BACKFILL = [
     status: "proposta_emersa",
     linkedActs: [],
     verificationNote:
-      "La pagina originale Change.org indica la data 19 settembre 2026 e la promotrice Silvia Di Spena. La petizione chiede esplicitamente al dirigente e al Consiglio d'Istituto di valutare un diverso calendario settimanale e al Comune soltanto di agevolare il confronto; la distinzione è conservata nell'elenco dei destinatari, senza inferire competenza. Il sito ufficiale della scuola documenta una comunicazione del 12 settembre sull'organizzazione dei plessi per l'a.s. 2026/27 (https://icperripitagoradonmilani.edu.it/orari-di-funzionamento-plessi-scolastici/): è antecedente alla petizione, NON una risposta o un recepimento. Il 07:55–13:55 per le classi interessate è riferito dalla petizione, non verificato per ogni plesso. La raccolta firme online non dimostra consegna, protocollo, discussione istituzionale o modifica degli orari. Competenza per l'atto organizzativo concreto non accertata su base amministrativa ulteriore: not_assessed. Distinta dalla proposta cittadina di riduzione temporanea dell'orario per il caldo, che ha oggetto e promotore differenti.",
+      "La pagina originale Change.org indica la data 19 settembre 2026 e la promotrice Silvia Di Spena. La petizione chiede esplicitamente al dirigente e al Consiglio d'Istituto di valutare un diverso calendario settimanale e al Comune soltanto di agevolare il confronto; la distinzione è conservata nell'elenco dei destinatari, senza inferire competenza. Il sito ufficiale della scuola documenta una comunicazione del 12 settembre sull'organizzazione dei plessi per l'a.s. 2026/27 (https://icperripitagoradonmilani.edu.it/orari-di-funzionamento-plessi-scolastici/): è antecedente alla petizione, NON una risposta o un recepimento. Il 07:55–13:55 per le classi interessate è riferito dalla petizione, non verificato per ogni plesso. La raccolta firme online non dimostra consegna, protocollo, discussione istituzionale o modifica degli orari. Il decreto del Dirigente scolastico n. 1386 del 28 agosto 2026, in esecuzione della delibera del Consiglio d'Istituto n. 161 del 15 dicembre 2025 (https://icperripitagoradonmilani.edu.it/adozione-della-settimana-corta-a-s-2026-27/), precede la petizione e consente un assessment di competenza partially_verified per l'istituto, non per il Comune. Non prova risposta, rigetto, recepimento o modifica degli orari. Distinta dalla proposta cittadina di riduzione temporanea dell'orario per il caldo, che ha oggetto e promotore differenti.",
     evidenceLevel: "fonte_social_verificabile",
     firstSeen: "2026-09-19",
     lastUpdated: "2026-09-19",
