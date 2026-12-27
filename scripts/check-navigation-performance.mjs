@@ -176,9 +176,26 @@ try {
     await request(session + "/back", "POST", {});
     await wait(albo);
     assert.equal(await run("return location.pathname"), before);
-    await tap(bar + ' a[href="/"]');
+    // After history restoration a tap during momentum scrolling can just stop the scroll.
+    const today = bar + ' a[href="/"]';
+    let previous;
+    let stable = 0;
+    await until("Oggi tappable after back", async () => {
+      const position = await run(`
+        const a = [...document.querySelectorAll(arguments[0])].find(el => el.getClientRects().length);
+        if (!a) return null;
+        const r = a.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        return a.contains(document.elementFromPoint(x, y)) ? [scrollY, x, y].join(":") : null;
+      `, [today]);
+      stable = position && position === previous ? stable + 1 : 0;
+      previous = position;
+      return stable >= 3;
+    });
+    await tap(today);
     await until("Oggi", () => run('return location.pathname === "/" && !!document.querySelector("main h1")'));
     await sleep(500);
+    assert.equal(await run('return document.querySelectorAll("canvas.snow, .hn-snow, .na-snow").length'), 0, "Snow on home");
     await cdp("HeapProfiler.collectGarbage", {});
     const { usedSize } = await cdp("Runtime.getHeapUsage", {});
     heaps.push(usedSize);

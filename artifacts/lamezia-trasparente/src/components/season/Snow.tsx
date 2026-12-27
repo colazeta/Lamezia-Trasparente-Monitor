@@ -30,15 +30,10 @@ export default function Snow() {
     // Il bianco su bianco non si vede: di giorno i fiocchi sono celesti.
     const color = theme === "dark" ? "hsl(210 60% 96%)" : "hsl(212 58% 70%)";
 
-    let pixelRatio = 0;
     const resize = () => {
+      width = element.clientWidth;
+      height = element.clientHeight;
       const ratio = Math.min(2, window.devicePixelRatio || 1);
-      const nextWidth = element.clientWidth;
-      const nextHeight = element.clientHeight;
-      if (width === nextWidth && height === nextHeight && pixelRatio === ratio) return;
-      width = nextWidth;
-      height = nextHeight;
-      pixelRatio = ratio;
       element.width = Math.round(width * ratio);
       element.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -58,8 +53,6 @@ export default function Snow() {
 
     const draw = (at: number) => {
       frame = requestAnimationFrame(draw);
-      // Keep time-based motion while leaving frames for scrolling and input.
-      if (at - last < 32) return;
       const seconds = Math.min(0.05, (at - last) / 1000);
       last = at;
       // Scorrendo, i fiocchi vicini si spostano più di quelli lontani.
@@ -101,19 +94,13 @@ export default function Snow() {
     };
 
     resize();
-    const visibility = () => {
-      cancelAnimationFrame(frame);
-      if (document.hidden) return;
-      last = performance.now() - 34;
-      scroll = window.scrollY;
-      frame = requestAnimationFrame(draw);
-    };
-    visibility();
-    document.addEventListener("visibilitychange", visibility);
+    frame = requestAnimationFrame((at) => {
+      last = at;
+      draw(at);
+    });
     window.addEventListener("resize", resize);
     return () => {
       cancelAnimationFrame(frame);
-      document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("resize", resize);
     };
   }, [theme]);
