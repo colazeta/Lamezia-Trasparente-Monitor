@@ -65,7 +65,7 @@ describe("OpenData climate territory card", () => {
     const search = screen.getByRole("searchbox", { name: "Cerca tra i dataset del portale" });
     fireEvent.change(search, { target: { value: "MOBILITÀ aeroporto JSON" } });
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(1);
-    expect(screen.getByText("1 su 11")).toBeVisible();
+    expect(screen.getByText("1 su 12")).toBeVisible();
     fireEvent.keyDown(search, { key: "Enter" });
     expect(screen.getByRole("heading", { name: "Dati disponibili" })).toHaveFocus();
     const airport = /Apri scheda dataset Traffico aeroportuale mensile/;
@@ -168,7 +168,7 @@ describe("OpenData climate territory card", () => {
     window.history.back();
     await waitFor(() => {
       expect(screen.queryByRole("button", { name: "Torna ai dataset" })).not.toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /Tutti i dataset: 11 dataset/i })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: /Tutti i dataset: 12 dataset/i })).toHaveAttribute("aria-pressed", "true");
     });
   });
 
@@ -842,7 +842,7 @@ describe("OpenData climate territory card", () => {
     fireEvent.click(screen.getByText("Catalogo completo del Comune"));
     expect(screen.queryByRole("searchbox", { name: "Cerca nel catalogo comunale" })).not.toBeInTheDocument();
     expect(screen.queryByText("API e riuso dei dati")).not.toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Il catalogo non è consultabile da questa pagina");
+    expect(screen.getAllByRole("status").find(node => !node.closest(".sa"))).toHaveTextContent("Il catalogo non è consultabile da questa pagina");
     expect(screen.getByText("Data dell’ultima sincronizzazione non disponibile.")).toBeVisible();
     expect(screen.queryByText("Nessun dataset corrisponde alla ricerca.")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Portale comunale" })).toHaveAttribute(
@@ -864,7 +864,7 @@ describe("OpenData climate territory card", () => {
     rerender(<Opendata />);
     expect(input).toHaveFocus();
     expect(input).toHaveValue("mobilità");
-    expect(screen.getByRole("status")).toHaveTextContent("Puoi cercare i dataset sul portale comunale.");
+    expect(screen.getAllByRole("status").find(node => !node.closest(".sa"))).toHaveTextContent("Puoi cercare i dataset sul portale comunale.");
     fireEvent.change(input, { target: { value: "" } });
     expect(input).toHaveFocus();
     expect(input).toHaveValue("");
@@ -890,7 +890,7 @@ describe("OpenData climate territory card", () => {
     } as ReturnType<typeof useListOpendataDatasets>);
     render(<Opendata />);
     fireEvent.click(screen.getByText("Catalogo completo del Comune"));
-    expect(screen.getByRole("status")).toHaveTextContent("Vedi gli ultimi risultati disponibili.");
+    expect(screen.getAllByRole("status").find(node => !node.closest(".sa"))).toHaveTextContent("Vedi gli ultimi risultati disponibili.");
     expect(screen.getByRole("link", { name: "Scheda comunale già ricevuta Dataset comunale" }))
       .toHaveAttribute("href", "/opendata/1");
   });
