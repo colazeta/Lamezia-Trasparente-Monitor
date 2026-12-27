@@ -194,10 +194,8 @@ export function PopulationBirthCountryPanel() {
             Dove sono nati i residenti
           </h3>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            Quanti residenti sono nati in Italia o all'estero e quali paesi di
-            nascita sono più rappresentati. Il luogo di nascita è distinto dalla
-            cittadinanza e non descrive automaticamente etnia, identità o
-            provenienza migratoria recente.
+            Dove sono nati i residenti. Il paese di nascita non indica
+            cittadinanza, etnia, identità o migrazione recente.
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
@@ -270,8 +268,8 @@ export function PopulationBirthCountryPanel() {
           <CardHeader>
             <CardTitle>Incidenza dei residenti nati all'estero</CardTitle>
             <CardDescription>
-              Quota sulla popolazione residente dello stesso anno. La cesura
-              2018/2019 resta metodologicamente esplicita.
+              Quota sulla popolazione residente dello stesso anno. Tra 2018 e 2019
+              la serie cambia metodo.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -344,7 +342,6 @@ export function PopulationBirthCountryPanel() {
                 Somma per paese di nascita: {formatPeople(data.quality.sourceCountryTotal)} ·
                 popolazione indipendente: {formatPeople(data.quality.independentPopulation)} ·
                 differenza: {formatPeople(data.quality.coverageDifference)}.
-                Una differenza non nulla resta visibile e non viene redistribuita.
               </p>
             </div>
           </div>

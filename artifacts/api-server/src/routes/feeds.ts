@@ -86,7 +86,7 @@ router.get("/feeds/albo.xml", async (_req, res) => {
 
   const fallback = siteUrl("/albo");
   sendFeed(res, {
-    title: "Albo Pretorio Civico — Lamezia Trasparente",
+    title: "Albo Pretorio Civico — a Lumera",
     link: fallback,
     description:
       "Gli atti pubblicati più recenti dall'Albo Pretorio del Comune di Lamezia Terme, monitorati in modo indipendente.",
@@ -106,7 +106,7 @@ router.get("/feeds/delibere.xml", async (_req, res) => {
 
   const fallback = siteUrl("/delibere");
   sendFeed(res, {
-    title: "Delibere — Lamezia Trasparente",
+    title: "Delibere — a Lumera",
     link: fallback,
     description:
       "Le delibere comunali più recenti pubblicate all'Albo Pretorio del Comune di Lamezia Terme.",
@@ -130,7 +130,7 @@ router.get("/feeds/contratti.xml", async (_req, res) => {
   });
 
   sendFeed(res, {
-    title: "Appalti Pubblici — Lamezia Trasparente",
+    title: "Appalti Pubblici — a Lumera",
     link: siteUrl("/contratti"),
     description:
       "I contratti e gli affidamenti pubblici più recenti della stazione appaltante Comune di Lamezia Terme (dati ANAC).",
@@ -235,7 +235,7 @@ router.get("/feeds/temi/:id.xml", async (req, res) => {
   });
 
   sendFeed(res, {
-    title: `Tema: ${theme.title} — Lamezia Trasparente`,
+    title: `Tema: ${theme.title} — a Lumera`,
     link: themePage,
     description: theme.summary,
     selfUrl: feedUrl(`/feeds/temi/${id}.xml`),

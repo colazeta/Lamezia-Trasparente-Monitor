@@ -1,7 +1,8 @@
+import { SectionCover } from "@/components/layout/SectionCover";
+import { withPublicBasePath } from "@/lib/publicBasePath";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
-  Code2,
   Play,
   Loader2,
   Check,
@@ -218,7 +219,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
         aria-expanded={open}
       >
         <Badge
-          variant="outline"
+          variant="status"
           className={cn(
             "shrink-0 font-mono text-[11px] shadow-none",
             METHOD_STYLES[method] ?? "",
@@ -259,7 +260,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
               <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 Parametri
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {endpoint.parameters.map((param) => {
                   const type = Array.isArray(param.schema?.type)
                     ? param.schema?.type.join(" | ")
@@ -313,7 +314,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
             </Button>
             {status !== null && (
               <Badge
-                variant="outline"
+                variant="status"
                 className={cn(
                   "font-mono text-[11px] shadow-none",
                   status >= 200 && status < 300
@@ -359,7 +360,7 @@ function CoverageBadge({
           : "border-muted-foreground/20 bg-muted/60 text-muted-foreground";
 
   return (
-    <Badge variant="outline" className={cn("w-fit shadow-none", style)}>
+    <Badge variant="status" className={cn("w-fit shadow-none", style)}>
       {value}
     </Badge>
   );
@@ -383,7 +384,7 @@ function TransparencyDatasetCard({
         </div>
         <CoverageBadge value={dataset.coverageStatus} />
       </div>
-      <dl className="grid gap-3 text-sm sm:grid-cols-2">
+      <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
         <div>
           <dt className="font-semibold text-foreground">Fonte</dt>
           <dd className="mt-1 text-muted-foreground">{dataset.sourceNote}</dd>
@@ -508,27 +509,14 @@ export function Sviluppatori() {
   }, [endpoints, spec]);
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
+    <div className="container mx-auto min-w-0 max-w-5xl px-4 py-8 [overflow-wrap:anywhere] md:py-12">
       {/* Header */}
-      <div data-tour="api-intro" className="mb-6">
-        <span className="eyebrow text-primary">
-          <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-          Per sviluppatori, giornalisti e ricercatori
-        </span>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">
-          API e riuso dei dati
-        </h1>
-        <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-          Alcune risorse civiche documentate dalla piattaforma sono
-          interrogabili tramite superfici pubbliche di lettura: REST, MCP e
-          catalogo open data. Questa pagina chiarisce copertura, limiti e
-          differenze tra dati ufficiali, derivati e arricchiti senza presentare
-          il catalogo come completo.
-        </p>
-      </div>
+      <SectionCover data-tour="api-intro" section="dati" title="API e riuso dei dati">
+        <p>Consulta dati ufficiali, derivati e arricchiti tramite REST, MCP e catalogo open data. La copertura è parziale.</p>
+      </SectionCover>
 
       {/* Quick links */}
-      <div className="mb-8 grid gap-3 sm:grid-cols-3">
+      <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="flex flex-col gap-2 rounded-xl border border-card-border bg-muted/30 p-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <FileJson className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -562,6 +550,19 @@ export function Sviluppatori() {
         </div>
       </div>
 
+      <section className="mb-8 rounded-xl border border-card-border p-5">
+        <h2 className="font-display text-xl font-bold">Atlante dei temi</h2>
+        <p className="my-2 text-sm text-muted-foreground">
+          Edizione statica con identificativi, fonti, fasi e collegamenti tra luoghi e documenti.
+          Le integrazioni in linea delle segnalazioni e dei temi redazionali restano separate.
+        </p>
+        <div className="flex flex-wrap gap-5 text-sm font-semibold text-primary">
+          <Link href="/temi">Esplora</Link>
+          <a href={withPublicBasePath("/data/atlante-civico.json")} download>Indice JSON</a>
+          <a href={withPublicBasePath("/data/atlante-civico.jsonld")} download>Grafo JSON-LD</a>
+        </div>
+      </section>
+
       {/* API / dataset transparency */}
       <section className="mb-12 rounded-2xl border border-card-border bg-muted/20 p-5 md:p-6">
         <div className="mb-5">
@@ -589,7 +590,7 @@ export function Sviluppatori() {
           </p>
         </div>
 
-        <div className="mb-5 grid gap-3 md:grid-cols-3">
+        <div className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-3">
           <div className="rounded-xl border border-border bg-background/70 p-4">
             <h3 className="text-sm font-semibold text-foreground">
               Dato ufficiale
@@ -645,7 +646,7 @@ export function Sviluppatori() {
           </Link>
         </div>
 
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           {TRANSPARENCY_DATASETS.map((dataset) => (
             <TransparencyDatasetCard
               key={dataset.datasetName}
@@ -654,7 +655,7 @@ export function Sviluppatori() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-border bg-background/70 p-4">
             <h3 className="font-display text-base font-bold tracking-tight">
               Esempio REST minimale
@@ -750,7 +751,7 @@ export function Sviluppatori() {
         <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
           Metadati DCAT-AP_IT (JSON-LD)
         </h3>
-        <div className="mb-6 grid gap-3 sm:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {DCAT_ENDPOINTS.map((ep) => (
             <CkanCard key={ep.example} ep={ep} />
           ))}
@@ -759,7 +760,7 @@ export function Sviluppatori() {
         <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
           API CKAN (Action API)
         </h3>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {CKAN_ENDPOINTS.map((ep) => (
             <CkanCard key={ep.example} ep={ep} />
           ))}

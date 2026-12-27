@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "year": 2025,
+  "verified_on": "2026-12-17",
+  "source": {
+    "publisher": "IBMDR – Registro Italiano Donatori di Midollo Osseo",
+    "title": "Annual Report 2025",
+    "url": "https://ibmdr.galliera.it/dati-attivita",
+    "pdf": "https://ibmdr.galliera.it/dati-attivita/annual-report-2023-finale.pdf/@@download/file",
+    "pages": [
+      3,
+      8
+    ],
+    "licence": null,
+    "reuse_note": "Estratto originale di soli valori statistici aggregati, attribuiti alla fonte; nessuna riproduzione integrale del rapporto o licenza aperta dichiarata."
+  },
+  "units": {
+    "recruitment": "Nuovi donatori reclutati nel 2025 per 10.000 residenti di 18–35 anni (ISTAT 1 gennaio 2025)",
+    "donation": "Prime donazioni 2025 per 10.000 donatori potenzialmente selezionabili"
+  },
+  "national": {
+    "active_donors": 525682,
+    "new_donors": 30872,
+    "first_donations": 490,
+    "recruitment_index": 28,
+    "donation_index": 9.3
+  },
+  "regions": [
+    {
+      "name": "Abruzzo-Molise",
+      "recruitment_index": 9,
+      "donation_index": 9.4
+    },
+    {
+      "name": "Basilicata",
+      "recruitment_index": 20,
+      "donation_index": 0
+    },
+    {
+      "name": "Calabria",
+      "recruitment_index": 6,
+      "donation_index": 10.5
+    },
+    {
+      "name": "Campania",
+      "recruitment_index": 3,
+      "donation_index": 3
+    },
+    {
+      "name": "Emilia-Romagna",
+      "recruitment_index": 90,
+      "donation_index": 9
+    },
+    {
+      "name": "Friuli-Venezia Giulia",
+      "recruitment_index": 65,
+      "donation_index": 5.4
+    },
+    {
+      "name": "Lazio",
+      "recruitment_index": 16,
+      "donation_index": 6
+    },
+    {
+      "name": "Liguria",
+      "recruitment_index": 12,
+      "donation_index": 7.1
+    },
+    {
+      "name": "Lombardia",
+      "recruitment_index": 20,
+      "donation_index": 8.9
+    },
+    {
+      "name": "Marche",
+      "recruitment_index": 17,
+      "donation_index": 12.6
+    },
+    {
+      "name": "Piemonte",
+      "recruitment_index": 28,
+      "donation_index": 10.5
+    },
+    {
+      "name": "Provincia autonoma di Bolzano",
+      "recruitment_index": 46,
+      "donation_index": 7.4
+    },
+    {
+      "name": "Provincia autonoma di Trento",
+      "recruitment_index": 73,
+      "donation_index": 12.1
+    },
+    {
+      "name": "Puglia",
+      "recruitment_index": 47,
+      "donation_index": 11.5
+    },
+    {
+      "name": "Sardegna",
+      "recruitment_index": 39,
+      "donation_index": 7.6
+    },
+    {
+      "name": "Sicilia",
+      "recruitment_index": 10,
+      "donation_index": 9.2
+    },
+    {
+      "name": "Toscana",
+      "recruitment_index": 13,
+      "donation_index": 9.6
+    },
+    {
+      "name": "Umbria",
+      "recruitment_index": 12,
+      "donation_index": 4.9
+    },
+    {
+      "name": "Valle d’Aosta",
+      "recruitment_index": 5,
+      "donation_index": 11.2
+    },
+    {
+      "name": "Veneto",
+      "recruitment_index": 53,
+      "donation_index": 12.1
+    }
+  ],
+  "local": {
+    "municipality": "Lamezia Terme",
+    "istat_code": "079160",
+    "active_resident_donors": null,
+    "new_resident_donors": null,
+    "resident_first_donations": null,
+    "reason": "Dati comunali per residenza non reperiti nelle fonti consultate; null non equivale a zero. Le campagne documentate o annunciate non misurano il reclutamento.",
+    "recruitment_site": {
+      "name": "Servizio Trasfusionale, Ospedale Giovanni Paolo II",
+      "address": "Via Perugini 1, Lamezia Terme",
+      "source_url": "https://ibmdr.galliera.it/la-rete/poli-di-reclutamento",
+      "verified_on": "2026-12-17"
+    },
+    "campaigns": [
+      {
+        "start": "2021-09-20",
+        "end": "2021-09-24",
+        "venue": "Ospedale Giovanni Paolo II",
+        "kind": "Open day per iscrizioni IBMDR",
+        "status": "annunciato",
+        "source_url": "https://admo.it/match-it-now-2021/",
+        "new_donors": null
+      },
+      {
+        "start": "2022-11-26",
+        "end": "2022-11-26",
+        "venue": "Liceo Galilei",
+        "kind": "Incontro di sensibilizzazione con studenti",
+        "status": "documentato",
+        "source_url": "https://www.lametino.it/ultimora/lamezia-incontro-con-i-volontari-dell-associazione-donatori-midollo-osseo-al-liceo-galilei.html",
+        "new_donors": null
+      },
+      {
+        "start": "2022-12-02",
+        "end": "2022-12-02",
+        "venue": "ITE Valentino De Fazio",
+        "kind": "Incontro di sensibilizzazione con studenti",
+        "status": "documentato",
+        "source_url": "https://www.lametino.it/ultimora/lamezia-l-importanza-della-donazione-per-la-collettivita-studenti-istituto-valentino-de-fazio-incontrano-associazione-admo.html",
+        "new_donors": null
+      },
+      {
+        "start": "2025-05-06",
+        "end": "2025-05-06",
+        "venue": "ITE Valentino De Fazio",
+        "kind": "AnDiaMO a scuola con ADMO",
+        "status": "annunciato",
+        "source_url": "https://admo.it/soci/",
+        "new_donors": null
+      }
+    ]
+  },
+  "update_policy": "Verifica editoriale annuale del nuovo rapporto IBMDR e degli elenchi istituzionali. Nessuna raccolta di dati individuali."
+}
