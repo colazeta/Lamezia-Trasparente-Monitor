@@ -117,7 +117,7 @@ test("permits verified municipal output while checking only stored airport data"
   const independentBuild = f.buildManifest();
   assert.equal(independentBuild.get(airport).source_check_status, "integrity_only");
   assert.equal(independentBuild.get(airport).automation_status_label,
-    "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte");
+    "Controllo mensile il 28 · copia verificata");
   assert.equal(result.states[demographic], "checked");
   assert.equal(independentBuild.get(istatTrend).source_url, "https://demo.istat.it/");
   assert.deepEqual(independentBuild.get(istatTrend).source_links, [
