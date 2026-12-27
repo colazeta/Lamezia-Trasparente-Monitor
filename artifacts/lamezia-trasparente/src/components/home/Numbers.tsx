@@ -13,7 +13,7 @@ const short=(iso:string,monthOnly=false)=>new Date(iso+"T12:00Z").toLocaleDateSt
 type Point = { date: string; value: number };
 type Series = {
   id: string; name: string; unit: string; source: string;
-  period: string; comparison: string; field: string; points: Point[];
+  period: string; comparison: string; topic: string; points: Point[];
   bars?: boolean;
 };
 
@@ -25,96 +25,117 @@ const series: Series[] = [];
 
 if (year) series.push({
   id: "lamezia-demographic-trend", name: "Residenti", unit: "", source: "ISTAT",
-  period: "1° gen " + year.year, field: "residenti_al_1_gennaio",
-  comparison: previous ? signed(year.residents - previous.residents) + " residenti rispetto al " + previous.year : "",
-  points: years.map(y => ({ date: String(y.year), value: y.residents })),
+  period: "1° gen " + year.year, topic: "Popolazione",
+  comparison: previous ? signed(year.residents - previous.residents) + " rispetto al " + previous.year : "",
+  points: years.slice(-8).map(y => ({ date: String(y.year), value: y.residents })),
 });
 if (month) series.push({
   id: "lamezia-air-traffic-monthly", name: "Passeggeri", unit: "", source: "Assaeroporti",
-  period: short(month.month + "-01", true), field: "passeggeri_aeroporto", bars: true,
+  period: short(month.month + "-01", true), topic: "Aeroporto", bars: true,
   comparison: month.passengers.total_yoy_pct == null ? "Aeroporto di Lamezia" :
     signed(month.passengers.total_yoy_pct * 100) + "% rispetto a " + short((month.year - 1) + month.month.slice(4) + "-01", true),
-  points: months.map(m => ({ date: m.month, value: m.passengers.total! })),
+  points: months.slice(-6).map(m => ({ date: m.month, value: m.passengers.total! })),
 });
 if (day) series.push({
   id: "lamezia-climate-daily", name: "Temperatura media", unit: " °C", source: "Open-Meteo",
-  period: short(day.date), field: "temperatura_media_c",
+  period: short(day.date), topic: "Clima",
   comparison: day.anomalyTMean == null ? "Media giornaliera" :
     signed(day.anomalyTMean) + " °C rispetto alla media 1991–2020",
-  points: days.map(d => ({ date: d.date, value: d.tMean! })),
+  points: days.slice(-7).map(d => ({ date: d.date, value: d.tMean! })),
 });
 
-function downloadCsv(item: Series) {
-  const rows = item.points.map(p => [p.date, p.value, item.source].join(","));
-  const file = new Blob([["periodo," + item.field + ",fonte", ...rows].join("\r\n")], { type: "text/csv;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(file);
-  a.download = "lamezia-" + item.field + ".csv";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-}
-
-function sample(item: Series) {
-  return item.points.slice(item.bars ? -6 : item.unit ? -7 : -8);
-}
-
-function period(date: string) {
-  return date.length === 4 ? date : date.length === 7 ? short(date + "-01", true) : short(date);
-}
-
-function label(date: string) {
-  if (date.length === 4) return date;
-  if (date.length === 7) return short(date + "-01", true).slice(0, 3);
-  return date.slice(8);
-}
-
-function Trend({values,labels,bars=false,mini=false}:{values:number[];labels:string[];bars?:boolean;mini?:boolean}){
-  if(values.length<2) return null;
-  const min=bars?0:Math.min(...values), max=Math.max(...values);
-  const x=(i:number)=>22+i*256/(values.length-1);
-  const y=(n:number)=>max===min?50:84-60*(n-min)/(max-min);
-  return <svg className={mini ? "od-spark" : "oggi-chart"} aria-hidden={mini || undefined} viewBox="0 0 300 114" role="img"
-    aria-label={mini ? undefined : labels.map((v,i)=>v+": "+fmt(values[i])).join("; ")}>
-    {!mini && <path d="M22 24H278 M22 54H278 M22 84H278" stroke="var(--oggi-grid)"/>}
-    {!bars && <polyline fill="none" stroke="var(--oggi-highlight)" strokeWidth={mini ? 7 : 2}
-      points={values.map((n,i)=>x(i)+","+y(n)).join(" ")}/>}
-    {values.map((n,i)=><g key={i} transform={"translate("+x(i)+" 0)"}>
-      {bars?<rect x="-13" width="26" y={y(n)} height={84-y(n)} fill={i===values.length-1?"var(--oggi-highlight)":"var(--oggi-series)"}/>
-        :<circle cy={y(n)} r={mini ? 5 : 3} fill="var(--oggi-highlight)"/>}
-      {!mini && (i===0||i===values.length-1)&&<text y={y(n)-9}>{fmt(n)}</text>}
-      {!mini && <text y="105">{labels[i]}</text>}
-    </g>)}
+function Skyline({air}: {air: boolean}) {
+  return <svg className="od-sky" viewBox="0 0 170 112" aria-hidden="true">
+    <g fill="currentColor">
+      <circle cx="98" cy="50" r="44" opacity=".06"/>
+      <circle cx="98" cy="50" r="35" opacity=".12"/>
+      <circle className="od-sun" cx="98" cy="50" r="25"/>
+      <path d="M37 33h4l1-5 1 5h4l-4 1-1 5-1-5zM143 15h3l1-4 1 4h3l-3 1-1 4-1-4z"/>
+      <circle cx="61" cy="13" r="1"/><circle cx="155" cy="36" r="1"/>
+    </g>
+    {air && <path className="od-flight" fill="white" d="M28 34l13-6-12-9 5-2 17 6 13-5q9-2 4 3L52 30l-5 14-4 1 1-13-14 5-7-5 3-1z"/>}
+    <path fill="var(--oggi-grid)" d="M0 94L41 71l18 1 44-23 27 9 40-22v76H0z"/>
+    <path fill="var(--oggi-art-hillside)" d="M0 96l62-16 31-13 30-3 47-13v61H0z"/>
+    <g fill="var(--oggi-art-castle)">
+      <path d="M107 64V44h4v3h4v-3h4v8h11v-6h4v3h4v-3h4v18z"/>
+      <path fill="var(--oggi-navy)" d="M111 53h3v6h-3zm23 0h3v6h-3zm-13 11v-5a3 3 0 016 0v5z"/>
+    </g>
+    {Array.from({length: 13}, (_,i) => {
+      const x = 14+i*12, y = 93-i*1.65-(i*7%10);
+      return <g key={i} transform={"translate("+x+" "+y+")"}>
+        <path d="M0 0L7-5 14 0V22H0Z" fill={i%3 ? "var(--oggi-art-sienna)" : "var(--oggi-art-castle)"}/>
+        <path fill="var(--oggi-art-roof)" d="M-1 0L7-6 15 0Z M9 0h5v20H9z"/>
+        <path className="od-light" style={{animationDelay:i*38+"ms"}} fill="var(--oggi-art-lamp)" d="M2 3h2v3H2zM6 3h2v3H6z"/>
+      </g>;
+    })}
+    <path fill="var(--oggi-navy)" d="M0 89l41 5 38-7 32 6 59-16v35H0z"/>
   </svg>;
 }
 
+function Trend({item}: {item: Series}) {
+  const {points,bars} = item;
+  const [picked, pick] = useState<number | null>(null);
+  const last = points.length - 1;
+  const active = picked ?? last;
+  const point = points[active];
+  const values = points.map(p => p.value);
+  const min = bars ? 0 : Math.min(...values), max = Math.max(...values);
+  const x = (i: number) => (i + .5) * 320 / points.length;
+  const y = (v: number) => max === min ? 50 : 94 - 76 * (v-min)/(max-min);
+  const path = points.map((p,i) => (i ? "L" : "M")+x(i)+" "+y(p.value)).join(" ");
+  const date = (d: string) => d.length === 4 ? "1° gen "+d : d.length === 7 ? short(d+"-01",true) : short(d);
+  return <>
+    <div className="od-scene">
+      <Skyline air={!!bars}/>
+      <div className="od-readout" aria-live="polite">
+        <b>{item.name}</b>
+        <div>{fmt(point.value)}{item.unit}</div>
+        <time>{date(point.date)}</time>
+      </div>
+    </div>
+    <div className="od-change">{active === last ? item.comparison : "Ultimo dato · "+fmt(values[last])+item.unit+" · "+item.period}</div>
+    <div className="od-plot" role="group" aria-label={"Serie storica · "+item.name}>
+      <svg viewBox="0 0 320 106" aria-hidden="true">
+        <defs><linearGradient id="oggi-fill" x2="0" y2="1">
+          <stop stopColor="currentColor" stopOpacity=".33"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/>
+        </linearGradient></defs>
+        <path d="M0 18H320 M0 56H320 M0 94H320" stroke="var(--oggi-grid)" strokeDasharray="2 5"/>
+        {!bars && <>
+          <path d={path+"V106H"+x(0)+"Z"} fill="url(#oggi-fill)" className="od-wash"/>
+          <path className="od-line" d={path} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" pathLength="1"/>
+        </>}
+        {points.map((p,i) => bars ?
+          <rect key={p.date} className="od-bar" x={x(i)-15} y={y(p.value)} width="30" height={94-y(p.value)} rx="4"
+            fill={active===i ? "currentColor" : "var(--oggi-grid)"} style={{animationDelay:i*45+"ms"}}/> :
+          <g key={p.date}>
+            {active===i && <circle className="od-halo" cx={x(i)} cy={y(p.value)} r="12" fill="currentColor" opacity=".23"/>}
+            <circle cx={x(i)} cy={y(p.value)} r={active===i ? 5 : 3} stroke="currentColor" strokeWidth="2"
+              fill={active===i ? "currentColor" : "var(--oggi-navy)"}/>
+          </g>)}
+      </svg>
+      <div className="od-ticks">
+        {points.map((p,i) => <button key={p.date} type="button" onClick={()=>pick(i)}
+          aria-pressed={i===active} aria-label={date(p.date)+", "+fmt(p.value)+item.unit}>
+          {bars ? date(p.date).slice(0,3) : item.unit ? p.date.slice(8) : p.date}
+        </button>)}
+      </div>
+    </div>
+    <div className="od-source"><span>{item.source}</span>
+      <Link href={"/opendata?dataset="+item.id}>Scheda dati →</Link>
+    </div>
+  </>;
+}
 
-export default function Numbers(_props: { now: Date }) {
+export default function Numbers(_props: {now: Date}) {
   const [index, select] = useState(0);
   const item = series[index];
   if (!item) return null;
-  const points = sample(item);
-  return <section className="oggi-numbers" aria-labelledby="oggi-data">
+  return <section className="oggi-numbers" aria-labelledby="oggi-data" data-topic={item.topic}>
     <div className="home-today-head"><h2 id="oggi-data">Lamezia in numeri</h2><Link href="/opendata">Open data →</Link></div>
-    <div className="od-layout">
-      <div role="group" aria-label="Scegli un indicatore">
-        {series.map((entry, i) => <button key={entry.id} className="od-choice" type="button"
-          aria-pressed={i === index} onClick={() => select(i)}>
-          <span>{entry.name}<time>{entry.period}</time></span>
-          <Trend mini bars={entry.bars} values={sample(entry).map(p => p.value)} labels={[]}/>
-          <strong>{fmt(entry.points.at(-1)!.value)}{entry.unit}</strong>
-        </button>)}
-      </div>
-      <div className="od-detail" aria-live="polite">
-        <b>{item.name} · {item.source}</b>
-        <div>{item.comparison}</div>
-        <Trend bars={item.bars} values={points.map(p => p.value)} labels={points.map(p => label(p.date))}/>
-        <div className="od-range">{item.unit || item.bars ? period(points[0].date) + " – " + period(points.at(-1)!.date) : "Residenti al 1° gennaio"}</div>
-        <div className="od-actions">
-          <Link href={"/opendata?dataset=" + item.id}>Scheda dati →</Link>
-          <button type="button" onClick={() => downloadCsv(item)}>↓ Scarica CSV</button>
-        </div>
-        <div className="od-range">CSV · {fmt(item.points.length)} osservazioni · {period(item.points[0].date)} – {period(item.points.at(-1)!.date)}</div>
-      </div>
+    <div className="od-switch" role="group" aria-label="Indicatore">
+      {series.map((entry,i) => <button className="od-choice" type="button" key={entry.id}
+        aria-pressed={index===i} onClick={()=>select(i)}>{entry.topic}</button>)}
     </div>
+    <Trend key={item.id} item={item}/>
   </section>;
 }
