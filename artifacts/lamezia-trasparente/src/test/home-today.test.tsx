@@ -57,7 +57,7 @@ describe("the page of the day", () => {
     }
     for (const [name, key, source] of [
       ["Clima", "climate-daily", "Open-Meteo"],
-      ["Aeroporto", "air-traffic-monthly", "Assaeroporti"],
+      ["Aeroporto", "air-traffic-monthly", "Fonte: Assaeroporti, Associazione Italiana Gestori Aeroporti"],
       ["Popolazione", "demographic-trend", "ISTAT"],
     ] as const) {
       const tab = screen.getByRole("button", { name });

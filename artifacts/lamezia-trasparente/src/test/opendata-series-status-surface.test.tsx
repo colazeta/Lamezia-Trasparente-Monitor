@@ -47,7 +47,7 @@ describe("Open Data discovery surface", () => {
     ).not.toBeInTheDocument();
 
     expect(
-      screen.getByText(/4 con controllo automatico previsto/i),
+      screen.getByText(/5 con controllo automatico previsto/i),
     ).toBeInTheDocument();
     const disclosure = screen
       .getByText("Aggiornamento e fonti")
@@ -98,7 +98,7 @@ describe("Open Data discovery surface", () => {
       scope.getByText(`Ultimo dato: ${airTraffic!.latest_observation_label}`),
     ).toBeInTheDocument();
     expect(
-      scope.getByText(/Fonte mensile · Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte/i),
+      scope.getByText(/Fonte mensile · Controllo mensile il 28 · copia verificata/i),
     ).toBeInTheDocument();
     expect(
       scope.getByText("Ultimo dato: Risorsa corrente"),

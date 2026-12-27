@@ -102,8 +102,8 @@ jobs:
           const ids = new Set(manifest.series.map((series) => series.id));
           if (ids.size !== 6) throw new Error('Open Data series IDs must be unique.');
           const automated = manifest.series.filter((series) => series.automation_status === 'active');
-          if (automated.length !== 4 || !automated.every((series) => series.monitoring_cadence === 'daily')) {
-            throw new Error('The four automated Open Data series must declare daily source checking.');
+          if (automated.length !== 5 || automated.filter((series) => series.monitoring_cadence === 'daily').length !== 4) {
+            throw new Error('Expected four daily checks and one monthly airport check.');
           }
           const plannedChecks = [
             'lamezia-air-traffic-monthly',
@@ -148,7 +148,7 @@ jobs:
           const airBase = JSON.parse(readFileSync(`${dir}/lameziaAirTrafficMonthly.json`, 'utf8'));
           if (!air || air.latest_observation !== airMetadata.latest_data_point ||
               air.source !== airMetadata.source ||
-              air.monitoring_cadence !== 'paused' || air.automation_status !== 'paused' ||
+              air.monitoring_cadence !== 'monthly' || air.automation_status !== 'active' ||
               !['integrity_only', 'failed'].includes(air.source_check_status)) {
             throw new Error('Airport freshness must match metadata and distinguish integrity from source checks.');
           }
