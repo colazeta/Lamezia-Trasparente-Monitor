@@ -89,7 +89,10 @@ function DataTable({
     ...(previous ? series.fields.map((_, j) => r.previous?.[j]) : []),
   ]);
   function download() {
-    const content = [columns, ...data]
+    const csv = id === air
+      ? [[...columns, "Fonte"], ...data.map(row => [...row, series.source])]
+      : [columns, ...data];
+    const content = csv
       .map((row) =>
         row
           .map((cell) => '"' + String(cell ?? "").replaceAll('"', '""') + '"')

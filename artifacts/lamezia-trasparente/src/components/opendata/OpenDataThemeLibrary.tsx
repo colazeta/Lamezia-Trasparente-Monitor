@@ -144,6 +144,9 @@ export function OpenDataThemeLibrary({
                 <p className="mt-1 text-xs text-muted-foreground">
                   Ultimo dato: {series.latest_observation_label}
                 </p>
+                {series.id === "lamezia-air-traffic-monthly" && (
+                  <p className="mt-1 text-xs text-muted-foreground">{series.source}</p>
+                )}
                 {series.latest_observation_note && (
                   <p className="mt-1 text-xs text-muted-foreground">
                     {series.latest_observation_note}

@@ -19,7 +19,7 @@ const CACHE_DIR = path.join(REPO_ROOT, "data/raw/air-traffic/assaeroporti");
 
 const START_YEAR = 2000;
 const AIRPORT_NAME = "Lamezia Terme";
-const SOURCE_PORTAL_URL = AIRPORT_PUBLICATION.source_url;
+const SOURCE_PORTAL_URL = "https://assaeroporti.com/dati-di-traffico/";
 const SOURCE_DOWNLOAD_BASE_URL =
   "https://data-upload.assaeroporti.com/download-export";
 const USER_AGENT = "Lamezia-Trasparente-Monitor data builder";
