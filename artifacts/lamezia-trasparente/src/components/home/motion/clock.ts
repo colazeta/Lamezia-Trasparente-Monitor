@@ -33,8 +33,14 @@ const listeners = new Set<() => void>();
 export const isPaused = () => paused;
 export const time = () => now;
 
+function stopFrame() {
+  if (frame) cancelAnimationFrame(frame);
+  frame = 0;
+}
+
 function step(at: number) {
   frame = 0;
+  if (paused || document.hidden) return;
   const elapsed = Math.min(50, at - last);
   last = at;
   now += elapsed;
@@ -66,8 +72,10 @@ export function setPaused(value: boolean) {
   } catch {
     // The choice still holds for this visit.
   }
-  if (paused) for (const scene of scenes) settle(scene);
-  else wake();
+  if (paused) {
+    stopFrame();
+    for (const scene of scenes) settle(scene);
+  } else wake();
   for (const listener of listeners) listener();
 }
 
@@ -98,12 +106,15 @@ export function play(element: Element, scene: Scene, enter?: () => void) {
   return () => {
     observer.disconnect();
     scenes.delete(scene);
-    if (!scenes.size)
+    if (!scenes.size) {
+      stopFrame();
       document.removeEventListener("visibilitychange", onVisibility);
+    }
   };
 }
 function onVisibility() {
-  wake();
+  if (document.hidden) stopFrame();
+  else wake();
 }
 
 export const clamp = (value: number, min = 0, max = 1) =>
