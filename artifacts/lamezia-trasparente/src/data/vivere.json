@@ -368,9 +368,15 @@
     },
     "stadio-dippolito": {
       "name": "Stadio Guido D’Ippolito",
-      "area": "Lamezia Terme",
+      "area": "Nicastro",
       "address": "Via Guglielmo Marconi",
-      "municipal": "702729"
+      "municipal": "702729",
+      "point": [
+        38.96834,
+        16.3054
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/338161326"
     }
   },
   "events": [
