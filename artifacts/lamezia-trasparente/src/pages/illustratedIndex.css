@@ -1,0 +1,254 @@
+.lx {
+  max-width: 70rem;
+  margin: auto;
+  padding: 0 16px calc(6rem + env(safe-area-inset-bottom));
+  color: hsl(var(--foreground));
+}
+.lx-top,
+.lx-top a,
+.lx-search,
+.lx-list a,
+.lx-clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lx-top,
+.lx-list a {
+  justify-content: space-between;
+}
+.lx h1,
+.lx h2 {
+  margin: 0;
+  line-height: 1.13;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+.lx-top {
+  min-height: 64px;
+}
+.lx-top h1 {
+  font-size: 2.1rem;
+}
+.lx em {
+  color: hsl(var(--brand));
+  font-style: normal;
+}
+.lx-top a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+.lx-search {
+  border-radius: 14px;
+  background: hsl(var(--muted));
+  padding: 0 14px;
+}
+.lx-search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  height: 46px;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.lx-search:focus-within,
+.lx :is(a, button, summary):focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.lx h2 {
+  font-size: 1.28rem;
+  margin: 17px 0 9px;
+}
+.lx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.lx-grid a {
+  font-size: clamp(0.78rem, 3.55vw, 0.96rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.lx-art {
+  display: block;
+  aspect-ratio: 1;
+  background: #032530 url("../assets/raccolte/esplora-v4.webp") no-repeat;
+  background-size: 306% 306%;
+}
+.lx-grid .lx-art {
+  border-radius: 13px;
+  margin-bottom: 7px;
+}
+.lx details {
+  border-top: 1px solid hsl(var(--border));
+  margin-top: 16px;
+}
+.lx summary,
+.lx-clear {
+  cursor: pointer;
+  padding: 14px 0;
+  font-weight: 600;
+}
+.lx-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lx-list li {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.lx-list a {
+  min-height: 62px;
+  padding: 10px 0;
+  line-height: 1.32;
+}
+.lx-list strong {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.lx-list small {
+  display: block;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.85rem;
+  margin-top: 3px;
+}
+.lx-list svg {
+  flex: none;
+  color: hsl(var(--primary));
+}
+.lx-list .lx-child {
+  padding-left: 16px;
+  min-height: 44px;
+  font-size: 0.94rem;
+}
+.lx a:hover,
+.lx-clear:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lx a:hover .lx-art {
+  filter: brightness(1.12);
+}
+.lx-detail {
+  padding-inline: 20px;
+}
+.lx-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #032530;
+  color: #fff4dc;
+  margin: 0 -20px 6px;
+  aspect-ratio: 1.2;
+}
+.lx-banner .lx-art {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+}
+.lx-banner h1 {
+  padding: 22px 54px 0;
+  text-align: center;
+  font-size: clamp(1.25rem, 7.35vw, 2.4rem);
+  text-shadow: 0 1px 5px #00222f;
+}
+.lx-banner i {
+  font:
+    italic 1.04em Georgia,
+    serif;
+}
+.lx-banner em {
+  color: #ffbd55;
+}
+.lx-banner a {
+  position: absolute;
+  top: 14px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff20;
+}
+@media (min-width: 520px) and (max-width: 899px) {
+  .lx {
+    max-width: 540px;
+  }
+  .lx-banner {
+    border-radius: 16px;
+    margin: 18px 0 0;
+  }
+}
+@media (min-width: 900px) {
+  .lx {
+    padding: 32px 32px 60px;
+  }
+  .lx:not(.lx-detail) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 40px;
+    align-items: center;
+  }
+  .lx:not(.lx-detail) > :nth-child(n + 3) {
+    grid-column: 1/-1;
+  }
+  .lx-top {
+    min-height: 48px;
+  }
+  .lx-top h1 {
+    font-size: 2.65rem;
+  }
+  .lx-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .lx-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .lx-grid a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1.12rem;
+    text-align: left;
+    border-bottom: 1px solid hsl(var(--border));
+    padding-bottom: 15px;
+  }
+  .lx-grid .lx-art {
+    width: clamp(94px, 9vw, 124px);
+    flex: none;
+    margin: 0;
+  }
+  .lx h2 {
+    font-size: 1.54rem;
+    margin: 12px 0 20px;
+  }
+  .lx-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: 42px;
+  }
+  .lx-banner {
+    margin: 0;
+    border-radius: 20px;
+    aspect-ratio: 1;
+    position: sticky;
+    top: 6rem;
+  }
+  .lx-banner h1 {
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+  }
+  .lx-list a {
+    min-height: 70px;
+  }
+}
