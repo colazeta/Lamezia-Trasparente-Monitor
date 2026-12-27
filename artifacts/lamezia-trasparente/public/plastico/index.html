@@ -314,6 +314,20 @@
         padding: 9px;
       }
     }
+    #loading > div {
+      min-height: 580px;
+      border-radius: 20px;
+      background: #eeeee7;
+    }
+    #loading > div + div {
+      border: 1px solid #d6d9d3;
+      background: repeating-linear-gradient(white 0 49px, #eef0ea 49px 50px);
+    }
+    @media (max-width: 710px) {
+      #loading > div:first-child {
+        min-height: 400px;
+      }
+    }
   </style>
   <header>
     <strong><em>’a</em> Lumera</strong
@@ -330,6 +344,10 @@
     ><a href="vista.html#centrale">Sant’Eufemia</a
     ><a href="vista.html#mazzini">Prima e dopo · Piazza Mazzini</a>
   </nav>
+  <section id="loading" aria-hidden="true">
+    <div></div>
+    <div></div>
+  </section>
   <main hidden id="board">
     <section>
       <div class="map">

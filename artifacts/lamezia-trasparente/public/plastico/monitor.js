@@ -289,7 +289,11 @@ async function start() {
   }
   $("board").hidden = false;
 }
-start().catch(() => {
-  document.getElementById("edition").textContent =
-    "Inventario non disponibile. Puoi comunque aprire le viste 3D.";
-});
+start()
+  .finally(() => {
+    document.getElementById("loading").hidden = true;
+  })
+  .catch(() => {
+    document.getElementById("edition").textContent =
+      "Inventario non disponibile. Puoi comunque aprire le viste 3D.";
+  });
