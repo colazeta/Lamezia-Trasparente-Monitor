@@ -1,0 +1,30 @@
+/* Chi ha una connessione veloce non vede lampeggiare la sagoma. */
+.loading { animation: loading-in .2s .15s both; }
+@keyframes loading-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .loading, .loading .animate-pulse { animation: none; }
+}
+
+.loading-page {
+  min-height: calc(100svh - 5rem);
+  padding-block: clamp(1.75rem, 3.85vw, 3.65rem) 4rem;
+}
+.loading-title {
+  width: min(100%, 26rem);
+  height: clamp(2.3rem, 4vw, 3.6rem);
+}
+.loading-title + .loading-line { margin-top: .9rem; }
+.loading-search { height: 2.875rem; margin-block: 1.75rem 1.25rem; }
+.loading-line { height: 1.1rem; width: min(100%, 38rem); }
+.loading-short { width: min(70%, 22rem); }
+
+.loading-rows > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(.85rem, 2vw, 1.5rem);
+  padding-block: 1.25rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.loading-stamp { width: 4.125rem; height: 4.125rem; }
+.loading-rows .loading-line { margin-top: .4rem; }
+.loading-rows .loading-short { margin-top: .8rem; }

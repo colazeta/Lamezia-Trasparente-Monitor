@@ -1,3 +1,5 @@
+import { buildContractIndex, lotOf } from "./contractIndex";
+import { procurementHeading, procurementText } from "./procurementText";
 import { describe, expect, it } from "vitest";
 
 import { createPendingAnacBdncpSnapshot } from "./anacBdncpSync";
@@ -53,7 +55,7 @@ describe("multi-source contracts census", () => {
       title: "Servizio ANAC non presente nell'Albo corrente",
       amount: 0,
       supplier: "Non disponibile nel dataset CIG ANAC",
-      status: "Individuato in ANAC/BDNCP; lifecycle locale da ricostruire",
+      status: "Procedura ANAC senza atti locali collegati",
     });
     expect(dataset.storylines[String(anacOnly?.id)]).toMatchObject({
       indicators: {
@@ -68,6 +70,39 @@ describe("multi-source contracts census", () => {
       tipologia: "Record strutturato ANAC/BDNCP",
       estimatedAmount: 25000,
     });
+  });
+
+  it("uses the last local act on overlaps, with tender values distinct from awards", () => {
+    const data = buildMultiSourceContractsDataset(
+      alboFixture(),
+      createPendingAnacBdncpSnapshot(),
+      authorityFixture(),
+    );
+    const { news, register } = buildContractIndex(data);
+    expect(news.count).toBe(2);
+    expect(register.overlap).toBe(1);
+    expect(news.latest[0].source).toBe("Albo e ANAC");
+    expect(news.latest[0].day).toBe(
+      data.contractEntities[0].lastEvidenceDate?.slice(0, 10),
+    );
+    expect(news.latest[1]).toMatchObject({
+      source: "ANAC",
+      day: "2025-01-15",
+      tender: 25000,
+    });
+    const anac = data.contracts.find((c) => c.cig === "A01D5289C5")!;
+    expect(lotOf(anac, register.refs)).toBe(25000);
+    expect(anac.amount).toBe(0);
+    expect(register.lastPublication).toBe("2025-01-15");
+  });
+
+  it("renders escaped CSV titles as text while preserving project codes", () => {
+    const title = procurementText(
+      "<P>L&#8217;ATTIVIT&#192; DEL COMUNE DI LAMEZIA TERME - CUP B123ABC</P>",
+    );
+    expect(procurementHeading(title)).toBe(
+      "L’attività del Comune di Lamezia Terme - CUP B123ABC",
+    );
   });
 
   it("keeps no-CIG Albo procurement evidence unresolved rather than matching it heuristically", () => {

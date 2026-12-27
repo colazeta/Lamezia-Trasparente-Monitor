@@ -33,7 +33,7 @@ Each public route now has a typed architecture record with:
 | `/beni-confiscati`, `/legalita`, `/legalita/timeline`, `/legalita/trame-festival` | Preserve civic memory and antimafia context. | Sensitive records need strict source discipline. | Source-first copy, location accuracy, legal notes, minute/source attribution, no unsourced event publication. |
 | `/atlante-territoriale` | Read territorial indicators by place. | Maps can imply precision or official completeness before source checks. | ISTAT/source badge, territorial level, demo/official state, indicator filters, map empty state. |
 | `/monitoraggio`, `/monitoraggio/nuovo`, `/criticita-pubbliche`, `/segnalazioni`, `/archivio-proposte`, `/promessometro`, `/accesso-civico` | Turn civic questions into verifiable records. | Submissions can look like accusations or automatic publication. | Moderation/readiness state, signal-vs-verification language, source checklist. |
-| `/fonti-dati`, `/stato-monitoraggio`, `/opendata`, `/feeds`, `/sviluppatori`, `/metodologia`, `/roadmap`, `/note-legali`, `/guida`, `/contatti`, `/iscrizioni` | Explain sources, method, roadmap and channels. | Technical health can be confused with verified content. | Source registry, method/legal caveats, channel readiness, clear not-ready states. |
+| `/fonti-dati`, `/stato-monitoraggio`, `/opendata`, `/feeds`, `/sviluppatori`, `/metodologia`, `/novita`, `/note-legali`, `/guida`, `/contatti`, `/iscrizioni` | Explain sources, method, roadmap and channels. | Technical health can be confused with verified content. | Source registry, method/legal caveats, channel readiness, clear not-ready states. |
 
 ## Page-level implementation pass
 

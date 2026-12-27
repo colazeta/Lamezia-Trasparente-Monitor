@@ -15,6 +15,7 @@ export interface Seduta {
   date: string | null;
   /** @nullable */
   agenda: string | null;
+  /** Always false on this legacy endpoint, independent of the signed archive. */
   hasReport: boolean;
   /** @nullable */
   publicationId: number | null;
