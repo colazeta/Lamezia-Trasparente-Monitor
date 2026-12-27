@@ -5,7 +5,8 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
+import { useListReturn } from "@/components/layout/useListReturn";
 import { Redirect, useLocation, useSearch } from "wouter";
 
 import { PublicationRow } from "@/components/acts/PublicationRow";
@@ -70,6 +71,10 @@ const dates = [...new Set(ALBO_RECORDS.map((record) => record.start))]
   .reverse()
   .map((day) => ({ day, label: shortDay.format(new Date(day)) }));
 
+const months = [...new Set(dates.map((d) => d.day.slice(0, 7)))];
+const year = ALBO_RECORDS[0].number.slice(0, 4);
+const coverage = registerCoverage(year);
+
 /** Conta tutto il giorno anche quando il pulsante «Mostra altri» lo divide. */
 function byDay(records: readonly AlboRecord[], limit: number) {
   const days = new Map<string, { rows: AlboRecord[]; total: number }>();
@@ -106,11 +111,10 @@ export function Albo() {
   const family = params.get("tipo") ?? "";
   const theme = params.get("tema") ?? "";
   const date = dates.find(({ day }) => day === params.get("giorno"))?.day ?? "";
-  const [panel, setPanel] = useState("");
+  const { value: panel, setValue: setPanel, root, remember, id } = useListReturn();
   const cig = params.get("cig") === "1" ? "1" : "";
   const office = params.get("ufficio") ?? "";
   const view = params.get("vista") ?? "";
-  const months = [...new Set(dates.map((d) => d.day.slice(0, 7)))];
   const month =
     months.find((m) => m === params.get("mese")) ||
     date.slice(0, 7) ||
@@ -174,8 +178,6 @@ export function Albo() {
     navigate(`/albo/${next.size ? `?${next}` : ""}`, { replace });
   }
 
-  const year = ALBO_RECORDS[0].number.slice(0, 4);
-  const coverage = registerCoverage(year);
   const filtered = Boolean(cig || office || q || family || theme || date);
   const observed = (
     <span>
@@ -187,8 +189,8 @@ export function Albo() {
   );
 
   const daily = new Map<string, number>();
-  for (const r of found) daily.set(r.start, (daily.get(r.start) ?? 0) + 1);
   const calendar = view === "Calendario";
+  if (calendar) for (const r of found) daily.set(r.start, (daily.get(r.start) ?? 0) + 1);
   const stats = view === "Statistiche";
   return (
     <div className="civic-wrap civic-directory acts-page albo-register">
@@ -239,7 +241,7 @@ export function Albo() {
           <SlidersHorizontal />
         </button>
       </div>
-      <div className="register-layout">
+      <div className="register-layout" ref={root} onClickCapture={remember}>
         <div className="register-panel" data-panel={panel}>
           <form
             role="search"
@@ -470,6 +472,7 @@ export function Albo() {
                       key={record.number}
                       record={record}
                       returnSearch={search}
+                      returnId={id}
                       register
                       title={publicationTitle(
                         record,

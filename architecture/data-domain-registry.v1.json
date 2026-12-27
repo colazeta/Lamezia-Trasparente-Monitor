@@ -3560,7 +3560,8 @@
         ],
         "note": "Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica.",
         "staticPaths": [
-          "/plastico/"
+          "/plastico/",
+          "/plastico/vista.html"
         ]
       },
       {
