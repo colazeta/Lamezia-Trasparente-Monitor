@@ -873,7 +873,7 @@
 .cr-page { --ink: hsl(196 73% 14%); --paper: hsl(39 100% 97%); --gold: hsl(35 100% 76%); }
 .cr-edizione { background:hsl(195 78% 12%); color:var(--paper); text-align:center; position:relative; padding-top:1.35rem; }
 /* Keep the masthead legible when the shared heading colour is loaded last. */
-#contenuto-principale .cr-page .cr-edizione h1 { color: #fff; }
+#contenuto-principale .cr-page .cr-edizione h1 { color: var(--paper); }
 .cr-edizione h1 { font:700 clamp(1.7rem,9vw,2.5rem)/1.15 system-ui,sans-serif; letter-spacing:-.055em; }
 .cr-edizione em { font:italic 1em Georgia,serif; }
 .cr-edizione p { margin:.4rem 0; font-size:.875rem; }
