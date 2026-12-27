@@ -1,8 +1,10 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readOpenCupAfterTimeout, acquisitionSummary } from "./pnrr/openCupRefresh.mjs";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   COMUNE_PNRR_INDEX_URL,
+  OPENCUP_PROJECT_BASE_URL,
   buildOpenCupProjectUrl,
   buildPnrrVerification,
   buildAlboEvidenceArchive,
@@ -111,6 +113,14 @@ if (reconcileLocal) {
   });
   validateStaticPnrrDataset(candidate, { minimumProjects: minimumProjectCount });
   validateCoverageRegression(candidate, existing);
+
+// Emit evidence for this live attempt even when the versioned payload is stable.
+if (!verifyPublic && !reconcileLocal && process.env.GITHUB_OUTPUT) {
+  const { complete, summary } = acquisitionSummary(candidate.coverage);
+  await appendFile(process.env.GITHUB_OUTPUT, "opencup_complete=" + complete + "\n");
+  if (process.env.GITHUB_STEP_SUMMARY)
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
+}
   await writeFile(outputPath, `${JSON.stringify(candidate, null, 2)}\n`, "utf8");
   console.log("Reconciled local PNRR evidence; source acquisition timestamps were preserved.");
   process.exit(0);
@@ -292,6 +302,10 @@ async function fetchText(url) {
       }
       return await response.text();
     } catch (error) {
+      if (attempt === 1 && error?.cause?.code === "UND_ERR_CONNECT_TIMEOUT" &&
+          url.startsWith(OPENCUP_PROJECT_BASE_URL + "/")) {
+        return readOpenCupAfterTimeout(url);
+      }
       lastError = pnrrFetchFailureLabel(error);
       if (attempt < 3) {
         await new Promise((resolve) => setTimeout(resolve, 400 * attempt));

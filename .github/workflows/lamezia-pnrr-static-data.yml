@@ -59,6 +59,7 @@ jobs:
           node scripts/check-lamezia-pnrr-static-data.mjs
 
       - name: Detect new CUPs and materialize municipal/OpenCUP project pages
+        id: acquisition
         if: github.event_name != 'pull_request'
         run: node scripts/build-lamezia-pnrr-static-data.mjs
 
@@ -71,3 +72,10 @@ jobs:
           bash scripts/submit-data-refresh-pr.sh pnrr
           "Update Lamezia PNRR static feed"
           artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json
+
+      # Keep independent municipal updates eligible for review before reporting gaps.
+      - name: Report incomplete OpenCUP acquisition
+        if: always() && steps.acquisition.outcome == 'success' && steps.acquisition.outputs.opencup_complete != 'true'
+        run: |
+          echo "::error::OpenCUP incomplete. See the run summary. Previous verified records were retained."
+          exit 1
