@@ -4,11 +4,14 @@ import { fileURLToPath } from "node:url";
 import {
   COMUNE_PNRR_INDEX_URL,
   buildOpenCupProjectUrl,
+  buildPnrrVerification,
   buildAlboEvidenceArchive,
   buildStaticPnrrDataset,
   extractProjectLinks,
   findNewProjectCups,
   parseOpenCupProject,
+  pnrrFetchFailureLabel,
+  pnrrShouldRetryHttpStatus,
   parseMunicipalPnrrProject,
   reconcileOpenCupAcquisition,
   stableDatasetPayload,
@@ -36,19 +39,24 @@ const reviewedDocumentAllowlistPath = path.join(
   repoRoot,
   "data/public/albo/reviewed-document-serving-allowlist.json",
 );
+const verifyPublic = process.argv.includes("--verify-public");
 const minimumProjectCount = Number.parseInt(
   process.env.LAMEZIA_PNRR_MIN_PROJECTS ?? "10",
   10,
 );
 const concurrency = Number.parseInt(
-  process.env.LAMEZIA_PNRR_FETCH_CONCURRENCY ?? "5",
+  process.env.LAMEZIA_PNRR_FETCH_CONCURRENCY ?? (verifyPublic ? "1" : "5"),
   10,
 );
 const openCupConcurrency = Number.parseInt(
-  process.env.LAMEZIA_PNRR_OPENCUP_FETCH_CONCURRENCY ?? "3",
+  process.env.LAMEZIA_PNRR_OPENCUP_FETCH_CONCURRENCY ?? (verifyPublic ? "1" : "3"),
   10,
 );
 const materializationAttemptedAt = new Date().toISOString();
+const reconcileLocal = process.argv.includes("--reconcile-local");
+if (process.argv.length > 3 || (process.argv.length === 3 && !reconcileLocal && !verifyPublic)) {
+  throw new Error("Usage: node scripts/build-lamezia-pnrr-static-data.mjs [--reconcile-local | --verify-public]");
+}
 
 if (!Number.isInteger(minimumProjectCount) || minimumProjectCount < 1) {
   throw new Error(`Invalid LAMEZIA_PNRR_MIN_PROJECTS: ${minimumProjectCount}`);
@@ -76,13 +84,37 @@ const [
   reviewedDocumentAllowlist,
   existing,
 ] = await Promise.all([
-  fetchText(COMUNE_PNRR_INDEX_URL),
+  reconcileLocal ? Promise.resolve(null) : fetchText(COMUNE_PNRR_INDEX_URL),
   readJson(latestAlboPath),
   readJson(deliberationArchivePath),
   readJson(documentManifestPath),
   readJson(reviewedDocumentAllowlistPath),
   readJson(outputPath, null),
 ]);
+
+// Reconcile publication policy independently of remote acquisition. Keep the
+// original materialisation clock: a local repair is not a fresh source fetch.
+if (reconcileLocal) {
+  if (!existing) throw new Error("Local reconciliation requires an existing feed.");
+  const alboEvidence = buildAlboEvidenceArchive({
+    currentSources: [deliberationArchive, latestAlbo],
+    existingEvidence: existing.albo_evidence,
+    officialProjectCups: existing.projects.map((project) => project.cup).filter(Boolean),
+    documentManifest,
+    reviewedDocumentAllowlist,
+  });
+  const candidate = buildStaticPnrrDataset({
+    projects: existing.projects,
+    alboEvidence,
+    materializedAt: existing.metadata.materialized_at,
+    alboSnapshotGeneratedAt: latestAlbo.generated_at ?? null,
+  });
+  validateStaticPnrrDataset(candidate, { minimumProjects: minimumProjectCount });
+  validateCoverageRegression(candidate, existing);
+  await writeFile(outputPath, `${JSON.stringify(candidate, null, 2)}\n`, "utf8");
+  console.log("Reconciled local PNRR evidence; source acquisition timestamps were preserved.");
+  process.exit(0);
+}
 
 const links = extractProjectLinks(indexHtml);
 if (links.length < minimumProjectCount) {
@@ -186,6 +218,17 @@ const candidate = buildStaticPnrrDataset({
 validateStaticPnrrDataset(candidate, { minimumProjects: minimumProjectCount });
 validateCoverageRegression(candidate, existing);
 
+// On-demand receipt only. Never replace either dataset or update a verification
+// date from a local rebuild, an incomplete acquisition or an older edition.
+if (verifyPublic) {
+  const snapshot = await readJson(path.join(repoRoot, "data/public/canonical/civic-snapshot.json"));
+  const receipt = buildPnrrVerification(candidate, snapshot.pnrr, new Date().toISOString());
+  const receiptPath = path.join(path.dirname(outputPath), "lameziaPnrrVerification.json");
+  await writeFile(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, "utf8");
+  console.log(`Verified ${receipt.projects} municipal projects and ${receipt.openCup} OpenCUP records against the published edition.`);
+  process.exit(0);
+}
+
 if (
   existing &&
   stableStringify(stableDatasetPayload(existing)) ===
@@ -227,20 +270,35 @@ async function fetchText(url) {
         },
         signal: AbortSignal.timeout(30_000),
       });
+      if (response.status === 429) {
+        // Avoid retrying three times within a second during a rate limit.
+        // Leave long pauses to the next scheduled check.
+        const retryAfter = response.headers.get("Retry-After");
+        const delay = !retryAfter ? 30_000 * attempt
+          : /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000
+          : Date.parse(retryAfter) - Date.now();
+        await response.body?.cancel();
+        lastError = "HTTP 429";
+        if (attempt === 3 || delay > 60_000 || !Number.isFinite(delay)) break;
+        await new Promise((resolve) => setTimeout(resolve, Math.max(delay, 1_000)));
+        continue;
+      }
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+        await response.body?.cancel().catch(() => undefined);
+        lastError = `HTTP ${response.status}`;
+        if (!pnrrShouldRetryHttpStatus(response.status)) break;
+        if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
+        continue;
       }
       return await response.text();
     } catch (error) {
-      lastError = error;
+      lastError = pnrrFetchFailureLabel(error);
       if (attempt < 3) {
         await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
       }
     }
   }
-  const detail =
-    lastError instanceof Error ? lastError.message : String(lastError);
-  throw new Error(`Unable to fetch ${url}: ${detail}`);
+  throw new Error(`Unable to fetch ${url}: ${lastError ?? "unclassified fetch failure"}`);
 }
 
 async function readJson(filePath, fallback) {

@@ -13,11 +13,18 @@ const databaseConfig = hasTestDatabaseConfig()
 // URL (for example the lightweight CI validation workflow), still run the
 // database-free unit tests instead of failing while loading the config.
 const databaseFreeTests = [
+  "src/lib/databaseBundle.test.ts",
+  "src/routes/legacySedute.unit.test.ts",
+  "src/lib/databaseAdmin.test.ts",
+  "src/lib/operationalHealth.test.ts",
+  "src/lib/sourceSnapshotStartup.test.ts",
   "src/lib/geocode.test.ts",
   "src/lib/confiscatedAssetsCleanup.unit.test.ts",
   "src/lib/confiscatedAssetsSpatial.test.ts",
   "src/lib/ingestionSchedulerConfig.test.ts",
   "src/lib/publicActProjection.unit.test.ts",
+  "src/lib/publicSearchCoverage.test.ts",
+  "src/lib/publicCrimeEventsCore.test.ts",
   "src/lib/semanticContract.test.ts",
   // Parser/contract only: imports the DB schema but never opens a connection.
   // Keeping these in the DB-free suite means source-contract regressions are

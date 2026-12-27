@@ -43,10 +43,8 @@ describe("OCDS Cardinal readiness", () => {
     );
   });
 
-  it("keeps every Cardinal red flag gated while the committed ANAC snapshot has no records", async () => {
-    const snapshot = validateAnacBdncpSyncSnapshot(
-      JSON.parse(await readFile(currentSnapshotPath, "utf8")) as unknown,
-    );
+  it("keeps every Cardinal red flag gated when the ANAC snapshot has no records", () => {
+    const snapshot = createPendingAnacBdncpSnapshot("2026-09-02T12:00:00.000Z");
     const report = buildCardinalReadinessReport(
       snapshot,
       "2026-09-02T12:00:00.000Z",
@@ -75,6 +73,34 @@ describe("OCDS Cardinal readiness", () => {
       "/tender/tenderPeriod/startDate",
     ]);
     assert.deepEqual(report.locallyDerivedOcdsPaths, ["/ocid"]);
+  });
+
+  it("requires complete evidence on the same CIG for each indicator in the published snapshot", async () => {
+    const snapshot = validateAnacBdncpSyncSnapshot(
+      JSON.parse(await readFile(currentSnapshotPath, "utf8")) as unknown,
+    );
+    const report = buildCardinalReadinessReport(snapshot, snapshot.generatedAt);
+    assert.equal(report.adapter.mode, "readiness-only");
+    assert.equal(report.source.recordCount, snapshot.records.length);
+    assert.equal(report.indicators.length, CARDINAL_RED_FLAGS.length);
+    assert.ok(report.sourceFieldCoverage.every(
+      field => field.totalRecords === snapshot.records.length,
+    ));
+    const evidence = snapshot.records.map(record => buildCardinalRecordOcdsPaths(record));
+    let supported = 0;
+    for (const definition of CARDINAL_RED_FLAGS) {
+      const row = report.indicators.find(item => item.code === definition.code);
+      assert.ok(row);
+      const complete = evidence.filter(
+        paths => definition.requiredOcdsPaths.every(path => paths.has(path)),
+      ).length;
+      assert.equal(row.recordCoverage.totalRecords, snapshot.records.length);
+      assert.equal(row.recordCoverage.computableRecords, complete);
+      assert.equal(row.status === "computable", complete > 0);
+      if (complete) supported++;
+    }
+    assert.equal(report.summary.computable, supported);
+    assert.equal(report.executionGate.canRunIndicators, supported > 0);
   });
 
   it("makes R003 computable on a source-backed open procedure with both dates", () => {

@@ -5,6 +5,112 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface DatabaseInspectionColumn {
+  name: string;
+  type: string;
+  nullable: boolean;
+  /** @nullable */
+  default: string | null;
+  ordinal: number;
+  primaryKey: boolean;
+  redacted: boolean;
+}
+
+export interface DatabaseInspectionRelation {
+  name: string;
+  columns: string[];
+  targetSchema: string;
+  targetTable: string;
+  targetColumns: string[];
+  definition: string;
+  validated: boolean;
+}
+
+export interface DatabaseInspectionIndex {
+  name: string;
+  definition: string;
+  valid: boolean;
+}
+
+export interface DatabaseInspectionConstraint {
+  name: string;
+  type: string;
+  definition: string;
+  validated: boolean;
+}
+
+export interface DatabaseInspectionTable {
+  name: string;
+  schema: string;
+  /** @nullable */
+  estimatedRows: number | null;
+  bytes: number;
+  rls: boolean;
+  registered: boolean;
+  columns: DatabaseInspectionColumn[];
+  relations: DatabaseInspectionRelation[];
+  indexes: DatabaseInspectionIndex[];
+  constraints: DatabaseInspectionConstraint[];
+  issues: string[];
+}
+
+export type ProjectReconciliationStatus = typeof ProjectReconciliationStatus[keyof typeof ProjectReconciliationStatus];
+
+
+export const ProjectReconciliationStatus = {
+  verified: 'verified',
+  review_required: 'review_required',
+  not_materialized: 'not_materialized',
+} as const;
+
+/**
+ * Exact PNRR reconciliation counts for registered source snapshots. Does not certify the completeness of external sources or CUP validity with the issuer.
+ */
+export interface ProjectReconciliation {
+  status: ProjectReconciliationStatus;
+  /** @nullable */
+  sourceSnapshotAt: string | null;
+  sourceRecords: number;
+  projectRecords: number;
+  canonicalProjects: number;
+  resolvedCandidates: number;
+  unresolvedCandidates: number;
+  unprocessedRecords: number;
+  currentFieldDecisions: number;
+  fieldsWithAlternatives: number;
+  typedValueMismatches: number;
+  unmappedLegacyRows: number;
+  legacyValueMismatches: number;
+}
+
+export interface DatabaseInspectionCatalog {
+  capturedAt: string;
+  database: string;
+  version: string;
+  bytes: number;
+  /** @nullable */
+  migrationCount: number | null;
+  tables: DatabaseInspectionTable[];
+  missingTables: string[];
+  projectReconciliation?: ProjectReconciliation;
+}
+
+export type DatabaseInspectionRowValues = {[key: string]: string | null};
+
+export interface DatabaseInspectionRow {
+  values: DatabaseInspectionRowValues;
+  truncated: string[];
+}
+
+export interface DatabaseInspectionPage {
+  table: string;
+  capturedAt: string;
+  rows: DatabaseInspectionRow[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 export interface HealthStatus {
   status: string;
 }
@@ -2124,6 +2230,7 @@ export interface OdgPoint {
 }
 
 export type SedutaDetail = Publication & ({
+  /** Always false here. Summary is null and both interventions and votes are empty. */
   hasReport: boolean;
   /** @nullable */
   summary: string | null;
@@ -2204,6 +2311,7 @@ export interface Seduta {
   date: string | null;
   /** @nullable */
   agenda: string | null;
+  /** Always false on this legacy endpoint, independent of the signed archive. */
   hasReport: boolean;
   /** @nullable */
   publicationId: number | null;
@@ -2222,19 +2330,6 @@ export type OrganoDetail = Organo & {
   terms: OrganoTerm[];
   sedute: Seduta[];
 };
-
-export type SedutaReportInputInterventionsItem = {
-  /** @minLength 1 */
-  speakerName: string;
-  speakerRole?: string;
-  /** @minLength 1 */
-  content: string;
-};
-
-export interface SedutaReportInput {
-  summary?: string;
-  interventions: SedutaReportInputInterventionsItem[];
-}
 
 export interface SetPublicationBriefInput {
   /** Hand-written "In breve" summary. A non-empty value sets briefManual=true; an empty/whitespace value clears the summary and re-enables automatic generation. */
@@ -2679,6 +2774,8 @@ export type DeliberaVotesTally = {
 };
 
 export interface DeliberaVotes {
+  /** False means counts are placeholders for compatibility, not evidence that no vote took place. */
+  votesAvailable: boolean;
   delibera: Publication;
   tally: DeliberaVotesTally;
   votes: DeliberaVoteEntry[];
@@ -2735,6 +2832,11 @@ export interface OfficialInput {
   activities?: OfficialInputActivitiesItem[];
   remunerations?: OfficialInputRemunerationsItem[];
   declarations?: OfficialInputDeclarationsItem[];
+  /**
+     * Legacy field. Non-empty input is rejected.
+     * @deprecated
+     * @maxItems 0
+     */
   votes?: OfficialInputVotesItem[];
 }
 
@@ -3063,6 +3165,50 @@ export interface AccessoCivicoImportResult {
   /** Rows skipped due to validation errors. */
   scartate: AccessoCivicoImportResultScartateItem[];
 }
+
+export type GetDatabaseInspectionRowsParams = {
+/**
+ * @minimum 1
+ * @maximum 1000
+ */
+page?: number;
+/**
+ * @minimum 1
+ * @maximum 100
+ */
+pageSize?: number;
+column?: string;
+/**
+ * @maxLength 200
+ */
+value?: string;
+match?: GetDatabaseInspectionRowsMatch;
+sort?: string;
+direction?: GetDatabaseInspectionRowsDirection;
+};
+
+export type GetDatabaseInspectionRowsMatch = typeof GetDatabaseInspectionRowsMatch[keyof typeof GetDatabaseInspectionRowsMatch];
+
+
+export const GetDatabaseInspectionRowsMatch = {
+  contains: 'contains',
+  equals: 'equals',
+} as const;
+
+export type GetDatabaseInspectionRowsDirection = typeof GetDatabaseInspectionRowsDirection[keyof typeof GetDatabaseInspectionRowsDirection];
+
+
+export const GetDatabaseInspectionRowsDirection = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type GetDatabaseInspectionRecordParams = {
+/**
+ * @maxLength 4096
+ */
+key: string;
+};
 
 export type ListThemesParams = {
 categoryId?: number;

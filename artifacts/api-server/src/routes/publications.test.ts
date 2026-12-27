@@ -94,15 +94,17 @@ describe("GET /api/convocazioni/:id", () => {
   });
 });
 
-describe("POST /api/convocazioni/:id/report", () => {
-  it("rejects writes without the ingest token", async () => {
+describe("retired report ingestion and historical text", () => {
+  it("does not accept input with or without a token", async () => {
     const id = await makeConvocazione();
-
-    const res = await request(app)
-      .post(`/api/convocazioni/${id}/report`)
-      .send({ interventions: [{ speakerName: "Mario", content: "Ciao" }] });
-
-    expect(res.status).toBe(401);
+    for (const token of ["", INGEST_TOKEN]) {
+      const res = await request(app)
+        .post(`/api/convocazioni/${id}/report`)
+        .set("Authorization", `Bearer ${token}`)
+        .send({ interventions: [{ speakerName: "TEST", content: "PRIVATE_CANARY" }] });
+      expect(res.status).toBe(410);
+      expect(res.text).not.toContain("PRIVATE_CANARY");
+    }
     const reports = await db
       .select()
       .from(sessionReportsTable)
@@ -110,112 +112,18 @@ describe("POST /api/convocazioni/:id/report", () => {
     expect(reports).toHaveLength(0);
   });
 
-  it("creates a report with ordered interventions", async () => {
+  it("keeps historical rows private even when the publication is visible", async () => {
     const id = await makeConvocazione();
-
-    const res = await request(app)
-      .post(`/api/convocazioni/${id}/report`)
-      .set("Authorization", `Bearer ${INGEST_TOKEN}`)
-      .send({
-        summary: "Sintesi della seduta",
-        interventions: [
-          { speakerName: "Mario Rossi", speakerRole: "Presidente", content: "Apro la seduta." },
-          { speakerName: "Giulia Bianchi", content: "Intervengo sul punto 1." },
-        ],
-      });
-
+    const [report] = await db.insert(sessionReportsTable)
+      .values({ publicationId: id, summary: "PRIVATE_CANARY" }).returning();
+    await db.insert(sessionInterventionsTable).values({
+      reportId: report.id, speakerName: "PRIVATE_CANARY", content: "PRIVATE_CANARY",
+    });
+    const res = await request(app).get(`/api/convocazioni/${id}`);
     expect(res.status).toBe(200);
-    expect(res.body.hasReport).toBe(true);
-    expect(res.body.summary).toBe("Sintesi della seduta");
-    expect(res.body.interventions).toHaveLength(2);
-    expect(res.body.interventions[0].speakerName).toBe("Mario Rossi");
-    expect(res.body.interventions[0].position).toBe(0);
-    expect(res.body.interventions[1].position).toBe(1);
-    expect(res.body.interventions[1].speakerRole).toBeNull();
-  });
-
-  it("replaces interventions on a second upsert", async () => {
-    const id = await makeConvocazione();
-
-    await request(app)
-      .post(`/api/convocazioni/${id}/report`)
-      .set("Authorization", `Bearer ${INGEST_TOKEN}`)
-      .send({
-        interventions: [
-          { speakerName: "A", content: "Primo" },
-          { speakerName: "B", content: "Secondo" },
-        ],
-      });
-
-    const res = await request(app)
-      .post(`/api/convocazioni/${id}/report`)
-      .set("Authorization", `Bearer ${INGEST_TOKEN}`)
-      .send({ interventions: [{ speakerName: "C", content: "Terzo" }] });
-
-    expect(res.status).toBe(200);
-    expect(res.body.interventions).toHaveLength(1);
-    expect(res.body.interventions[0].speakerName).toBe("C");
-
-    const stored = await db
-      .select()
-      .from(sessionReportsTable)
-      .where(eq(sessionReportsTable.publicationId, id));
-    expect(stored).toHaveLength(1);
-  });
-
-  it("strips HTML/script from stored text", async () => {
-    const id = await makeConvocazione();
-
-    const res = await request(app)
-      .post(`/api/convocazioni/${id}/report`)
-      .set("Authorization", `Bearer ${INGEST_TOKEN}`)
-      .send({
-        summary: "<script>alert('x')</script>Sintesi",
-        interventions: [
-          {
-            speakerName: "<b>Mario</b> Rossi",
-            speakerRole: "<i>Presidente</i>",
-            content: "<img src=x onerror=alert(1)>Dichiaro aperta la seduta.",
-          },
-        ],
-      });
-
-    expect(res.status).toBe(200);
-    expect(res.body.summary).toBe("Sintesi");
-    const intervention = res.body.interventions[0];
-    expect(intervention.speakerName).toBe("Mario Rossi");
-    expect(intervention.speakerRole).toBe("Presidente");
-    expect(intervention.content).toBe("Dichiaro aperta la seduta.");
-    expect(intervention.content).not.toContain("<");
-  });
-
-  it("returns 400 when an intervention is blank after sanitization", async () => {
-    const id = await makeConvocazione();
-
-    const res = await request(app)
-      .post(`/api/convocazioni/${id}/report`)
-      .set("Authorization", `Bearer ${INGEST_TOKEN}`)
-      .send({
-        interventions: [{ speakerName: "<b></b>", content: "   " }],
-      });
-
-    expect(res.status).toBe(400);
-    const reports = await db
-      .select()
-      .from(sessionReportsTable)
-      .where(eq(sessionReportsTable.publicationId, id));
-    expect(reports).toHaveLength(0);
-  });
-
-  it("returns 404 when posting to a non-convocazione publication", async () => {
-    const id = await createPublication("delibera");
-    createdPublicationIds.push(id);
-
-    const res = await request(app)
-      .post(`/api/convocazioni/${id}/report`)
-      .set("Authorization", `Bearer ${INGEST_TOKEN}`)
-      .send({ interventions: [{ speakerName: "Mario", content: "Ciao" }] });
-
-    expect(res.status).toBe(404);
+    expect(res.body).toMatchObject({
+      id, hasReport: false, summary: null, interventions: [], votes: [],
+    });
+    expect(res.text).not.toContain("PRIVATE_CANARY");
   });
 });

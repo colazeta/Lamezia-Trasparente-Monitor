@@ -108,7 +108,7 @@ export default function ThemeDetailScreen() {
       },
     );
     const url = `https://${process.env.EXPO_PUBLIC_DOMAIN}`;
-    const text = `${theme.title} — Lamezia Trasparente`;
+    const text = `${theme.title} — a Lumera`;
     try {
       if (channel === "link") {
         await Share.share({ message: `${text}\n${url}`, url });

@@ -1,3 +1,4 @@
+import { DettaglioLocale, usaSchedeLocali } from "./monitoraggio/SchedaLocale";
 import { useRoute, Link } from "wouter";
 import {
   useGetMonitoringReport,
@@ -21,6 +22,7 @@ import {
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
 
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -64,6 +66,10 @@ function formatDate(value: string | null | undefined) {
 }
 
 export function MonitoraggioDetail() {
+  return usaSchedeLocali() ? <DettaglioLocale /> : <MonitoraggioDetailConnesso />;
+}
+
+function MonitoraggioDetailConnesso() {
   const [, params] = useRoute("/monitoraggio/:id");
   const id = params?.id ? Number(params.id) : NaN;
 
@@ -147,6 +153,17 @@ function ReportContent({ report }: { report: MonitoringReport }) {
           {report.authorName ? `Report di ${report.authorName} · ` : ""}
           {formatDate(report.publishedAt ?? report.createdAt)}
         </p>
+
+        {report.status === "pubblicato" &&
+          Number.isSafeInteger(report.id) &&
+          report.title?.trim() &&
+          report.publishedAt &&
+          Number.isFinite(Date.parse(report.publishedAt)) && (
+            <CivicRecordLink
+              recordId={`monitoraggio:${report.id}`}
+              title={report.title}
+            />
+          )}
 
         {/* Progetto monitorato, con link bidirezionale alla scheda. */}
         <div className="mt-5 rounded-xl border border-border bg-muted/40 p-4">

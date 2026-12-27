@@ -1,152 +1,71 @@
-import type { FeedStatus } from "@workspace/api-client-react";
+import type { MunicipalActs } from "./municipalContractEvents";
 import {
-  buildAnacBdncpConnectionStatus,
   createPendingAnacBdncpSnapshot,
   type AnacBdncpSyncSnapshot,
 } from "./anacBdncpSync";
-import { officialAlboUrl, isUnknownSupplier } from "./staticContractsDataset.parse";
 import {
-  buildContractProjection,
-  buildUnresolvedCandidate,
-} from "./staticContractsDataset.projection";
+  createPendingAnacAuthorityDiscoverySnapshot,
+  type AnacAuthorityDiscoverySnapshot,
+} from "./anacAuthorityDiscovery";
 import {
-  STATIC_CONTRACTS_SCHEMA_VERSION,
+  buildMultiSourceContractsDataset,
+  MULTI_SOURCE_CONTRACTS_SCHEMA_VERSION,
+  type MultiSourceContractsDataset,
+} from "./multiSourceContractsDataset";
+import { extractCigs, extractCups } from "./canonicalAlboTaxonomy";
+import {
+  parseExplicitAmount,
   type AlboPublicSnapshot,
-  type CanonicalAlboCorpusSnapshot,
-  type CanonicalProcurementRecord,
-  type StaticContractsDataset,
-} from "./staticContractsDataset.types";
+} from "./contractsSource";
 
-export {
-  STATIC_CONTRACTS_DATA_PATH,
-  STATIC_CONTRACTS_SCHEMA_VERSION,
-  type AlboPublicSnapshot,
-  type CanonicalAlboCorpusSnapshot,
-  type StaticContractsDataset,
-  type UnresolvedProcurementCandidate,
-} from "./staticContractsDataset.types";
-export { extractCig, extractCup, parseExplicitAmount } from "./staticContractsDataset.parse";
+export const STATIC_CONTRACTS_DATA_PATH =
+  "data/processed/contracts/lamezia-contracts-current.json";
 
+export const STATIC_CONTRACTS_SCHEMA_VERSION = MULTI_SOURCE_CONTRACTS_SCHEMA_VERSION;
+
+export type StaticContractsDataset = MultiSourceContractsDataset;
+export type { AlboPublicSnapshot } from "./contractsSource";
+export { parseExplicitAmount } from "./contractsSource";
+
+/**
+ * Compatibility entry point. The public contracts dataset is a projection of
+ * the canonical Albo corpus reconciled with independent ANAC discovery by
+ * contracting-authority tax id. Callers keep one stable entry point while the
+ * source model remains explicit in the returned dataset.
+ */
 export function buildStaticContractsDataset(
   snapshot: AlboPublicSnapshot,
   anacSnapshot: AnacBdncpSyncSnapshot = createPendingAnacBdncpSnapshot(),
-  canonicalCorpus: CanonicalAlboCorpusSnapshot,
+  authoritySnapshot: AnacAuthorityDiscoverySnapshot =
+    createPendingAnacAuthorityDiscoverySnapshot(),
+  municipal?: MunicipalActs,
 ): StaticContractsDataset {
-  const generatedAt = validIsoDate(snapshot.generated_at)
-    ? snapshot.generated_at!
-    : validIsoDate(snapshot.retrieved_at)
-      ? snapshot.retrieved_at!
-      : new Date(0).toISOString();
-  const sourceUrl =
-    officialAlboUrl(snapshot.source_url) ??
-    "https://albo.tinnvision.cloud/?ente=00301390795";
-  const candidateRecords = canonicalCorpus.records.filter(
-    (record) =>
-      record.public_projection_eligible &&
-      isProcurementCandidate(record.taxonomy.procurement.relevance),
-  );
-  const unresolvedProcurementCandidates = candidateRecords
-    .filter((record) => record.identifiers.cigs.length === 0)
-    .map(buildUnresolvedCandidate)
-    .sort((a, b) =>
-      (b.publicationNumber ?? "").localeCompare(a.publicationNumber ?? ""),
-    );
-  const projection = buildContractProjection(candidateRecords);
-  const limitations = uniqueStrings([
-    "Il perimetro resta limitato alla finestra corrente dell'Albo Pretorio: non e' ancora uno storico completo dei contratti del Comune.",
-    "Tutti i record dello snapshot ricevono una decisione tassonomica; gli atti procurement-related senza CIG non vengono scartati ma restano esplicitamente unresolved finche' non e' possibile collegarli a un contratto canonico.",
-    "La materializzazione dell'entita' Contract nel contratto API corrente richiede ancora un CIG; questo requisito non e' usato come filtro di ingresso nella tassonomia procurement.",
-    "Il campo legacy publicClaim descrive soltanto la lista Contract materializzata con CIG; researchClaim, taxonomy e unresolvedProcurementCandidates descrivono la proiezione procurement piu' ampia.",
-    "La tassonomia opera sui campi public-safe dello snapshot corrente; allegati e PDF non sono ancora analizzati per estrarre CIG, CUP, operatori o importi aggiuntivi.",
-    "Ogni CIG formalmente identificato collega la vista ufficiale ANAC; la copertura strutturata resta limitata ai pacchetti dichiarati nello stato della fonte.",
-    "Un CIG senza match nello snapshot ANAC consultato non risulta per questo assente dalla BDNCP.",
-    ...(snapshot.known_limits ?? []),
-  ]);
-  const feedStatus: FeedStatus = {
-    source: "albo_pretorio_procurement_current",
-    label: "Albo Pretorio — atti procurement tassonomizzati",
-    url: sourceUrl,
-    status: "current-window",
-    error: null,
-    itemsTotal: projection.contracts.length,
-    itemsNew: 0,
-    lastCheckedAt: validIsoDate(snapshot.retrieved_at)
-      ? snapshot.retrieved_at!
-      : generatedAt,
-    lastUpdatedAt: generatedAt,
-  };
-  const anacConnection = buildAnacBdncpConnectionStatus(
+  return buildMultiSourceContractsDataset(
+    snapshot,
     anacSnapshot,
-    projection.contracts.map((contract) => contract.cig),
+    authoritySnapshot,
+    municipal,
   );
-
-  return {
-    schemaVersion: STATIC_CONTRACTS_SCHEMA_VERSION,
-    generatedAt,
-    source: {
-      id: "albo_pretorio_procurement_current",
-      label: snapshot.source?.trim() || "Albo Pretorio Comune di Lamezia Terme",
-      url: sourceUrl,
-      scope: "current-albo-window",
-      publicClaim: "atti correnti con CIG",
-      researchClaim: "atti procurement correnti tassonomizzati",
-      limitations,
-    },
-    taxonomy: {
-      canonicalCorpusSchemaVersion: canonicalCorpus.schema_version,
-      taxonomyCoverage: canonicalCorpus.coverage.taxonomy_coverage,
-      taxonomyDecided: canonicalCorpus.coverage.taxonomy_decided,
-    },
-    coverage: {
-      alboItemsAcquired:
-        finiteNonNegative(snapshot.counts?.acquired) ??
-        canonicalCorpus.coverage.records_materialised,
-      publicItems:
-        finiteNonNegative(snapshot.counts?.publishable) ??
-        canonicalCorpus.coverage.public_projection_eligible,
-      procurementCandidates: candidateRecords.length,
-      procurementItemsWithCig: candidateRecords.filter(
-        (record) => record.identifiers.cigs.length > 0,
-      ).length,
-      unresolvedProcurementCandidates: unresolvedProcurementCandidates.length,
-      // Compatibility-only alias for consumers of the v1 Contract-list shape.
-      // Record-level research coverage is procurementItemsWithCig in this view
-      // and public_procurement_with_cig in the canonical corpus ledger.
-      cigBearingItems: projection.contracts.length,
-      contracts: projection.contracts.length,
-      lifecycleEvents: projection.lifecycleEvents,
-      withCup: projection.contracts.filter((contract) => Boolean(contract.cup)).length,
-      withExplicitAmount: projection.contracts.filter((contract) => contract.amount > 0).length,
-      withExplicitSupplier: projection.contracts.filter(
-        (contract) => !isUnknownSupplier(contract.supplier),
-      ).length,
-    },
-    unresolvedProcurementCandidates,
-    feedStatus,
-    anacConnection,
-    contracts: projection.contracts,
-    storylines: projection.storylines,
-  };
 }
 
-function isProcurementCandidate(
-  relevance: CanonicalProcurementRecord["taxonomy"]["procurement"]["relevance"],
-): relevance is "confirmed" | "possible" {
-  return relevance === "confirmed" || relevance === "possible";
+/**
+ * Compatibility helper for consumers expecting one CIG. Prefer extractCigs()
+ * in new code. When an act contains both an agreement CIG and a specific
+ * contract CIG, the specific-contract identifier takes precedence.
+ */
+export function extractCig(value: string | null | undefined): string | null {
+  const subject = value?.toUpperCase() ?? "";
+  const specific = Array.from(
+    subject.matchAll(
+      /\bC\.?\s*I\.?\s*G\.?\s+CONTRATTO\s+SPECIFICO\s*(?:N(?:\.|°|º)?\s*)?[:\-]?\s*([A-Z0-9]{10})\b/giu,
+    ),
+  )
+    .map((match) => match[1]?.toUpperCase())
+    .filter((candidate): candidate is string => Boolean(candidate));
+  return specific.at(-1) ?? extractCigs(value).at(-1) ?? null;
 }
 
-function validIsoDate(value: string | null | undefined): boolean {
-  return Boolean(value && !Number.isNaN(Date.parse(value)));
-}
-
-function finiteNonNegative(value: number | undefined): number | null {
-  return typeof value === "number" && Number.isFinite(value) && value >= 0
-    ? value
-    : null;
-}
-
-function uniqueStrings(values: string[]): string[] {
-  return Array.from(
-    new Set(values.map((value) => value.replace(/\s+/gu, " ").trim()).filter(Boolean)),
-  );
+/** Compatibility helper for single-CUP consumers. Prefer extractCups(). */
+export function extractCup(value: string | null | undefined): string | null {
+  return extractCups(value)[0] ?? null;
 }

@@ -1,0 +1,120 @@
+/* Avvisi di servizio: le date in alto, il dettaglio sotto. */
+.service-agenda {
+  margin-top: 1.5rem;
+}
+
+.service-agenda h2 {
+  scroll-margin-top: 6rem;
+}
+
+.service-agenda h2,
+.service-notice h2 {
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+}
+
+.service-agenda ul {
+  display: grid;
+  margin-top: 0.8rem;
+  column-gap: 1.5rem;
+}
+
+.service-agenda a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  height: 100%;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.service-agenda a > svg,
+.service-agenda a:is(:hover, :focus-visible) .service-agenda-name {
+  color: hsl(var(--primary));
+}
+
+.service-agenda a:is(:hover, :focus-visible) .service-agenda-name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.service-agenda-name {
+  display: block;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.service-agenda-action {
+  display: block;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  margin-top: 0.25rem;
+  line-height: 1.35;
+}
+
+.service-agenda-hours {
+  display: grid;
+  width: 3.375rem;
+  height: 4.5rem;
+  align-self: start;
+  place-items: center;
+  border-radius: 0.45rem;
+  background: hsl(var(--primary) / 0.07);
+  color: hsl(var(--primary));
+}
+
+.service-notices {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid hsl(var(--primary));
+}
+
+.service-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+  font-weight: 650;
+  color: hsl(var(--primary));
+}
+
+.service-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.service-list {
+  display: grid;
+  gap: 1.25rem 3rem;
+}
+
+.service-notice {
+  min-width: 0;
+  border-top: 1px solid hsl(var(--border));
+  padding: 1rem 0 0.25rem;
+}
+
+.service-notice:target,
+.service-notice:has(h2:target) {
+  border-color: hsl(var(--brand));
+  background: linear-gradient(hsl(var(--brand) / 0.055), transparent);
+}
+
+.service-notice a {
+  max-width: 100%;
+}
+
+@media (min-width: 44rem) {
+  .service-agenda ul,
+  .service-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

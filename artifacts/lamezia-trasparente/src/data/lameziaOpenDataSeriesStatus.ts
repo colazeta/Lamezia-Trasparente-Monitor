@@ -5,8 +5,8 @@ export type OpenDataSeriesSourceCadence =
   | "weekly"
   | "monthly"
   | "release-driven";
-export type OpenDataSeriesMonitoringCadence = "daily" | "release-driven";
-export type OpenDataSeriesAutomationStatus = "active" | "manual";
+export type OpenDataSeriesMonitoringCadence = "monthly" | "daily" | "release-driven" | "paused";
+export type OpenDataSeriesAutomationStatus = "active" | "manual" | "paused";
 
 export interface LameziaOpenDataSeriesStatusItem {
   id: string;
@@ -14,6 +14,7 @@ export interface LameziaOpenDataSeriesStatusItem {
   label: string;
   source: string;
   source_url: string;
+  source_links?: Array<{ label: string; url: string }>;
   latest_observation: string | null;
   latest_observation_label: string;
   latest_observation_note: string | null;

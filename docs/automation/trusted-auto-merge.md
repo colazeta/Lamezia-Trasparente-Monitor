@@ -115,6 +115,7 @@ A trusted branch still requires manual merge when any changed file matches one o
 
 - `.github/*`
 - `.agents/*`
+- `AGENTS.md` at root or in any subdirectory. Both the old and new names of renamed files are checked on initial routing and on refresh.
 - `docs/automation/*`
 - dependency manifests and lockfiles: `package.json`, `pnpm-lock.yaml`, `package-lock.yaml`/`package-lock.json`, `yarn.lock` as applicable to the workflow matcher;
 - `.env*` and nested environment files;
@@ -176,3 +177,5 @@ Leave the PR open for human intervention when any of these occurs:
 ## Governance changes
 
 Changes to this policy, `.github/workflows/*`, `docs/automation/*`, Codex governance prompts, authentication, deployment configuration, migrations/schema and other protected paths must themselves remain manual-review work. The trusted auto-merge policy must not be used to auto-merge changes to its own governance or execution mechanism.
+
+See [automation ownership and recovery](schedule-health.md) for schedule checks and handover.
