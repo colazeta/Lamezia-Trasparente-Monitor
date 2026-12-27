@@ -41,6 +41,8 @@ import {
   isOfficialList,
 } from "@/lib/institutionalStaticData";
 
+// Only approved, locally hosted portraits. No requests to third-party image servers.
+const portraits = import.meta.glob<string>("../assets/consiglieri/*.webp", {eager:true, import:"default"});
 const ROLE_LABELS: Record<string, string> = {
   sindaco: "Sindaco",
   assessore: "Assessore",
@@ -193,6 +195,7 @@ function ProfilePage() {
     official?.role === "sindaco";
 
   const council = official?.role === "consigliere";
+  const portrait = council && official ? portraits["../assets/consiglieri/"+official.slug+".webp"] : null;
   const gaps = official
     ? [
         !official.activities.length && "attività presso l’ente",
@@ -263,7 +266,7 @@ function ProfilePage() {
         <>
           <header className={council?"people-head cp-hero":"people-head"}>
             <span className="people-initials" aria-hidden="true">
-              {initials(official.name)}
+              {portrait ? <img src={portrait} alt="" width={100} height={100}/> : initials(official.name)}
             </span>
             <div>
               <h1 className="civic-title">{official.name}</h1>

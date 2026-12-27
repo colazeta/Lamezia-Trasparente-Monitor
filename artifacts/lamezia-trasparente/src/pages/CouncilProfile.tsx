@@ -239,6 +239,7 @@ export function CouncilProfile({
       [
         year,
         person.appointmentDate,
+        ...(identities.length === 1 ? ["2025"] : []),
         ...all.map((x) => x.proposal.firstSeen),
         ...allVotes.map((v) => v.day),
         ...attributed.map((a) => a.date),
@@ -260,6 +261,16 @@ export function CouncilProfile({
   const counts = totals(rows);
   const match = (s: string) =>
     s.toLowerCase().includes(query.trim().toLowerCase());
+  const filteredInitiatives = initiatives.filter((p) =>
+    match(
+      [
+        heading(p),
+        p.proposal.theme,
+        p.proposal.territorialArea,
+        p.proposal.summary,
+      ].join(" "),
+    ),
+  );
   const timeline = [
     ...(person.appointmentDate && applies(person.appointmentDate, year)
       ? [
@@ -352,7 +363,9 @@ export function CouncilProfile({
           <p>
             {counts.known} appelli verificati su {rows.length} atti censiti.{" "}
             {initiatives.length} iniziative con promotori espliciti.{" "}
-            {speeches.length} contributi in archivio.
+            {status === "ready"
+              ? speeches.length + " interventi in archivio."
+              : "Interventi non conteggiati durante il caricamento o se l’archivio non risponde."}
           </p>
           <p>
             Le proposte seguono la prima rilevazione. Le assenze riguardano il
@@ -381,8 +394,9 @@ export function CouncilProfile({
               <h2>Di cosa si occupa</h2>
               <p>
                 {initiatives.length
-                  ? initiatives.length +
-                    " proposte e co-promozioni nel registro. Voti esclusi."
+                  ? "Iniziative censite nel registro · " +
+                    initiatives.length +
+                    " · Voti esclusi"
                   : "Il registro non consente ancora di ricostruire i temi."}
               </p>
               {topics.slice(0, more ? undefined : 4).map(([t, list]) => (
@@ -451,20 +465,12 @@ export function CouncilProfile({
           <div className="cp-grid">
             <section>
               <h2>Iniziative</h2>
-              {initiatives
-                .filter((p) =>
-                  match(
-                    [
-                      heading(p),
-                      p.proposal.theme,
-                      p.proposal.territorialArea,
-                      p.proposal.summary,
-                    ].join(" "),
-                  ),
-                )
-                .map((entry) => (
-                  <InitiativeRow key={entry.proposal.id} entry={entry} />
-                ))}
+              {!filteredInitiatives.length && (
+                <p>Nessuna iniziativa per la selezione.</p>
+              )}
+              {filteredInitiatives.map((entry) => (
+                <InitiativeRow key={entry.proposal.id} entry={entry} />
+              ))}
               <Link className="cp-area" href="/proposte-civiche">
                 Registro delle proposte <ChevronRight size={16} />
               </Link>
