@@ -1,5 +1,4 @@
 import { lazy, Suspense, useRef } from "react";
-import { ChevronDown, FileText, HardHat, Scale } from "lucide-react";
 import { Link, Redirect } from "wouter";
 import { HomeLandscape } from "@/components/home/HomeLandscape";
 import { HomeNatale } from "@/components/home/HomeNatale";
@@ -16,6 +15,8 @@ import "./homeToday.css";
 
 const HomeWeek = lazy(() => import("@/components/home/HomeWeek"));
 const HomeComune = lazy(() => import("@/components/home/HomeComune"));
+const City = lazy(() => import("@/components/home/City"));
+const Numbers = lazy(() => import("@/components/home/Numbers"));
 const HomeTiles = lazy(() => import("@/components/home/HomeTiles"));
 
 const longDay = new Intl.DateTimeFormat("it-IT", {
@@ -63,75 +64,18 @@ export function Home() {
         </section>
       )}
 
-      <nav className="civic-wrap home-registers" aria-label="Consultazione diretta">
-        <Link href="/contratti"><HardHat aria-hidden="true" />Contratti</Link>
-        <Link href="/albo/"><FileText aria-hidden="true" />Albo Pretorio</Link>
-        <Link href="/legalita"><Scale aria-hidden="true" />Legalità</Link>
-      </nav>
-
-      <div className="civic-wrap home-today">
-        <section aria-labelledby="home-week" className="home-week">
-          <div className="home-today-head">
-            <h2 id="home-week">Questa settimana</h2>
-            <Link href="/vivere-lamezia">Agenda</Link>
-          </div>
-          <Suspense fallback={<ListSkeleton label="Carico gli eventi…" rows={5} />}>
-            <HomeWeek now={now} />
-          </Suspense>
+      <div className="home-today">
+        <section className="oggi-week" aria-labelledby="home-week">
+          <div className="home-today-head"><h2 id="home-week">Questa settimana</h2><Link href="/vivere-lamezia">Agenda</Link></div>
+          <Suspense fallback={<ListSkeleton label="Carico gli eventi…" rows={4} />}><HomeWeek now={now}/></Suspense>
         </section>
-        <div>
-          <section aria-labelledby="home-comune">
-            <h2 id="home-comune">Dal Comune</h2>
-            <Suspense fallback={<ListSkeleton label="Carico gli atti…" rows={3} />}>
-              <HomeComune now={now} />
-            </Suspense>
-          </section>
-          <div className="home-tiles">
-            <Suspense fallback={null}>
-              <HomeTiles now={now} />
-            </Suspense>
-          </div>
-        </div>
-      </div>
-
-      <div className="civic-wrap">
-        <details className="civic-service-disclosure home-sources">
-          <summary>
-            Fonti e aggiornamenti <ChevronDown aria-hidden="true" />
-          </summary>
-          <div className="max-w-3xl space-y-3 pb-6 leading-6 text-muted-foreground">
-            <p>
-              Una notizia non conferma da sola una decisione del Comune. La
-              copertura è parziale. Altri atti possono essere disponibili presso
-              il Comune.
-            </p>
-            <p>
-              L’Albo corrente è distinto dall’archivio storico. Trovi il link al
-              portale ufficiale e la data dell’ultima rilevazione verificata,
-              quando disponibile.
-            </p>
-            <div className="home-source-links">
-              <Link
-                href="/fonti-dati"
-                className="font-semibold text-primary hover:underline"
-              >
-                Consulta le fonti
-              </Link>
-              <Link
-                href="/stato-monitoraggio"
-                className="font-semibold text-primary hover:underline"
-              >
-                Controlla gli aggiornamenti
-              </Link>
-              <Link
-                href="/metodologia"
-                className="font-semibold text-primary hover:underline"
-              >
-                Come lavoriamo
-              </Link>
-            </div>
-          </div>
-        </details>
+        <Suspense fallback={<ListSkeleton label="Carico le cronache…" rows={3} />}><City /></Suspense>
+        <section className="oggi-comune" aria-labelledby="home-comune">
+          <div className="home-today-head"><h2 id="home-comune">Dal Comune</h2><Link href="/albo/">Albo Pretorio</Link></div>
+          <Suspense fallback={<ListSkeleton label="Carico gli atti…" rows={3} />}><HomeComune now={now}/></Suspense>
+        </section>
+        <Suspense fallback={<ListSkeleton label="Carico le serie…" rows={3} />}><Numbers now={now}/></Suspense>
+        <Suspense fallback={<ListSkeleton label="Carico le memorie…" rows={3} />}><HomeTiles now={now}/></Suspense>
       </div>
     </div>
   );

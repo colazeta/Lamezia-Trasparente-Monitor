@@ -39,6 +39,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 /** Ciò che è online, dalla novità più recente. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    on: "2026-12-27",
+    branch: "sito",
+    kind: "revision",
+    title: "Oggi a Lamezia",
+    text: "Scorri appuntamenti, cronache e atti del Comune. Esplora i dati della città e le tradizioni di stagione.",
+    href: "/",
+    ref: 2556,
+  },
+  {
     on: "2026-12-26",
     branch: "tradizioni",
     kind: "addition",

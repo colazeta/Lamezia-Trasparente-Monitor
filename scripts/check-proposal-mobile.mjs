@@ -1,7 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readdir } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -1795,8 +1795,43 @@ try {
   console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
   await request(`${session}/url`, "POST", { url: app + "/" });
-  const guide = '.home-registers a[href="/legalita"]';
-  await until("Legalità from the home", () => has(guide));
+  await until("Oggi sections", () => run(`
+    return ['.oggi-week','.oggi-city','.oggi-comune','.oggi-numbers','.oggi-memory']
+      .every(s => document.querySelector(s+' .oggi-page a'));
+  `));
+  await checkLayout('.oggi-city .civic-row');
+  assert.equal(await run('return getComputedStyle(document.getElementById("oggi-data")).color'),
+    "rgb(255, 255, 255)", "The data heading stays white against the navy background");
+  const nextMemory = '.oggi-memory .oggi-pages button:last-child';
+  await checkLayout(nextMemory);
+  async function captureHome(view, width, height) {
+    await cdp("Emulation.setDeviceMetricsOverride", {width, height, deviceScaleFactor:1, mobile:width<600});
+    try {
+      await sleep(220);
+      const full = await run("return document.documentElement.scrollHeight");
+      const {data} = await cdp("Page.captureScreenshot", {format:"png", captureBeyondViewport:true,
+        clip:{x:0,y:0,width,height:full,scale:1}});
+      await writeFile("oggi-"+view+".png", Buffer.from(data,"base64"));
+    } finally {
+      await cdp("Emulation.setDeviceMetricsOverride", {width:390,height:844,deviceScaleFactor:2,mobile:true});
+    }
+  }
+  if (process.env.OGGI_PREVIEW) {
+    await captureHome("mobile",390,844);
+    await captureHome("desktop",1440,900);
+  }
+  await tap(nextMemory);
+  await until("Memorie moves to the second scene", () => has('.oggi-memory .oggi-step:nth-of-type(3)[aria-current="page"]'));
+  const exploreHome = 'nav[aria-label="Navigazione principale"] .civic-explore-trigger';
+  await tap(exploreHome);
+  const groupLegal = '.civic-explore details:has(a[href="/legalita"]) summary';
+  await until("Esplora shows Legalità", () => run(`
+    const link=document.querySelector(arguments[0]);
+    return !!link && !link.closest(".civic-explore").getAnimations().length;
+  `,[groupLegal]));
+  if (!await run("return document.querySelector(arguments[0]).parentElement.open",[groupLegal])) await tap(groupLegal);
+  const guide = '.civic-explore details[open] a[href="/legalita"]';
+  await until("Legalità from Esplora", () => has(guide));
   await checkLayout(guide);
   await tap(guide);
   await checkSectionCover("legalita");
