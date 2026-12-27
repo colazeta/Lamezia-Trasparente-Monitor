@@ -33,6 +33,23 @@ afterEach(() => {
 });
 
 describe("Cronaca di Lamezia", () => {
+  it("termina con la paginazione e sposta le azioni negli strumenti", () => {
+    const { container } = render(<Cronaca />);
+    const pager = screen.getByRole("navigation", { name: "Pagine degli episodi" });
+    expect(pager.parentElement?.lastElementChild).toBe(pager);
+    expect(container.querySelector(".cr-mast")?.lastElementChild).toBe(pager.parentElement);
+    expect(screen.queryByText("Come leggere le schede")).toBeNull();
+    expect(screen.queryByText("Copertura mensile e qualità delle date")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Scarica CSV" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Filtri" }));
+    const strumenti = within(screen.getByLabelText("Filtri della rassegna"));
+    expect(strumenti.getByRole("button", { name: "Scarica CSV" })).toBeTruthy();
+    expect(strumenti.getByRole("button", { name: "Copia link" })).toBeTruthy();
+    expect(strumenti.getByText("Per mese")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Informazioni sulla rassegna" }));
+    expect(screen.getByText("Come leggere le schede")).toBeTruthy();
+  });
+
   it("integra i fatti generali secondo la data, senza attribuire condotte", () => {
     const items = filtra(archivio!, { ...vuoti, famiglia: "Cronaca generale" });
     expect(items).toHaveLength(fatti.length);
@@ -265,6 +282,7 @@ describe("Cronaca di Lamezia", () => {
 
   it("filtra dagli istogrammi e conserva gli intervalli fuori dalle barre", () => {
     const { container } = render(<Cronaca />);
+    fireEvent.click(screen.getByRole("button", { name: "Filtri" }));
     fireEvent.click(screen.getByText("Per mese"));
     const barre = [...container.querySelectorAll<HTMLButtonElement>(".cr-bars button")];
     const tot = barre.reduce((n, b) => n + (Number(b.querySelector("b")?.textContent) || 0), 0);
@@ -286,8 +304,9 @@ describe("Cronaca di Lamezia", () => {
     fireEvent.change(screen.getByRole("searchbox"), {
       target: { value: "nessunriscontro" },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
     fireEvent.click(screen.getByText("Copertura mensile e qualità delle date"));
-    fireEvent.click(screen.getByRole("button", { name: /luglio 2026/i }));
+    fireEvent.click(within(screen.getByText("Copertura mensile e qualità delle date").closest("details")!).getByRole("button", { name: /luglio 2026/i }));
     expect(screen.queryByRole("button", { name: "Ipotesi di reato" })).toBeNull();
     expect(screen.getByText("Coltivazioni su un’area del demanio marittimo")).toBeTruthy();
     expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");

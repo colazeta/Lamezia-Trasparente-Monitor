@@ -425,7 +425,35 @@ export function Cronaca() {
           <img src={edicola} alt="" width="960" height="480" />
           <button type="button" aria-label="Informazioni sulla rassegna" aria-expanded={nota} onClick={() => setNota(!nota)}><Info size={18} /></button>
         </header>
-        {nota && <p className="cr-note">Aggiornato il {data(aggiornato)}. Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità. ∼ indica l’inizio di un intervallo.</p>}
+        {nota && <>
+          <p className="cr-note">Aggiornato il {data(aggiornato)}. Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità. ∼ indica l’inizio di un intervallo.</p>
+          <details className="cr-method">
+            <summary>Come leggere le schede</summary>
+            <p>
+              Il registro unisce il catalogo criminologico e la cronaca generale (CG). I fatti generali entrano nei totali della rassegna e restano esclusi dalle ipotesi di reato. Una scheda può avere più codici descrittivi. Nessun codice
+              equivale a una qualificazione giudiziaria. Un articolo può
+              documentare più azioni distinte e più testate possono riprendere lo
+              stesso comunicato.
+            </p>
+            <p>
+              Le schede seguono la data del fatto o del riscontro indicato. Gli
+              intervalli a cavallo di due mesi compaiono solo in «Tra più mesi» e
+              nell’anno di riferimento, se univoco. I periodi assenti dal filtro sono privi di
+              schede. Le date accanto alle testate indicano la pubblicazione.
+            </p>
+            <p>
+              «Sviluppi» riporta ciò che le testate hanno riferito dopo il fatto. Se manca, non ne abbiamo
+              trovati: non significa che il caso sia chiuso o irrisolto. Chi è coinvolto resta innocente
+              fino a una condanna definitiva.
+            </p>
+            <p>
+              Il filtro per testata seleziona le schede che la citano e conserva
+              gli altri articoli. Omettiamo nomi, numeri civici e posizioni puntuali.
+              Per segnalare sviluppi o chiedere una rettifica usa i{" "}
+              <Link href="/contatti">contatti del progetto</Link>.
+            </p>
+          </details>
+        </>}
         <button type="button" className="cr-jump" onClick={vaiAiRisultati}>
           Vai agli episodi <ArrowDown size={16} aria-hidden="true" />
         </button>
@@ -592,6 +620,36 @@ export function Cronaca() {
                 <option value="articoli">Pubblicazione più recente</option>
               </select>
             </label>
+            <div className="cr-utilities" hidden={!aperti}>
+              <div className="cr-actions">
+                {risultati.length > 0 && (
+                  <>
+                    <CopiaLink key={share} indirizzo={() => pagina() + share}>
+                      {attivi.length || f.q || perFonte ? "Copia link alla ricerca" : "Copia link"}
+                    </CopiaLink>
+                    <button type="button" onClick={() => scarica(risultati)}>
+                      <Download size={16} aria-hidden="true" /> Scarica CSV
+                    </button>
+                  </>
+                )}
+              </div>
+              <div className="cr-intro">
+                {vista === "Episodi" && (
+                  <details className="cr-calendar">
+                    <summary><CalendarDays size={17} aria-hidden="true" /> Per mese <ChevronDown size={16} aria-hidden="true" /></summary>
+                      <Cronologia righe={copertura} items={archivio} scelta={f.mese} fino={aggiornato} scegli={chiave => {
+                        modifica({ mese: chiave });
+                        filtri.current?.focus({ preventScroll: true });
+                        filtri.current?.scrollIntoView?.({ block: "start" });
+                      }} />
+                    {confrontabili && (
+                      <ConfrontoAnnuale items={senzaPeriodo} fino={aggiornato}
+                        titolo={confrontabili} />
+                    )}
+                  </details>
+                )}
+              </div>
+            </div>
           </div>
         </section>
         {(attivi.length > 0 || (!tutta && vista !== "Mappa")) && (
@@ -622,6 +680,48 @@ export function Cronaca() {
             famiglia={f.famiglia} tipo={f.tipo} scegli={modifica} senzaPeriodo={senzaPeriodo}
             confronto={<ConfrontoAnnuale items={senzaPeriodo} fino={aggiornato}
               titolo={confrontabili || (tutta ? "Intero archivio" : "Ipotesi di reato")} />} />
+        )}
+        {vista === "Statistiche" && (
+          <details className="cr-method cr-coverage" ref={quadro}>
+            <summary>Copertura mensile e qualità delle date</summary>
+            <p>
+              Schede con un intervallo di date nell’intero archivio:{" "}
+              {conIntervallo} su {archivio.length}. Schede con fonti discordanti:{" "}
+              {discordanti}. I mesi senza schede indicano lacune nella raccolta.
+            </p>
+            <p>
+              Seleziona un periodo per vedere tutte le sue schede e azzerare gli
+              altri filtri. Ogni articolo si conta una sola volta per periodo.
+            </p>
+            <div className="cr-months">
+              {copertura.map(({ chiave, schede, articoli }) => (
+                <button
+                  key={chiave}
+                  type="button"
+                  disabled={!schede}
+                  onClick={() => {
+                    if (quadro.current) quadro.current.open = false;
+                    setVista("Episodi");
+                    setTutta(true);
+                    modifica({ ...vuoti, mese: chiave });
+                    filtri.current?.focus({ preventScroll: true });
+                    filtri.current?.scrollIntoView?.({ block: "start" });
+                  }}
+                >
+                  <span>
+                    {chiave === "intervallo"
+                      ? "Tra più mesi"
+                      : mese.format(new Date(chiave + "-01"))}
+                  </span>
+                  <small>
+                    {schede
+                      ? `${schede} ${schede === 1 ? "scheda" : "schede"} · ${articoli} articoli`
+                      : "Senza schede"}
+                  </small>
+                </button>
+              ))}
+            </div>
+          </details>
         )}
         {vista === "Mappa" && (
           <Suspense fallback={<MapSkeleton className="cr-map" />}>
@@ -697,100 +797,7 @@ export function Cronaca() {
                 }}>{prev ? "‹" : next ? "›" : pos}</button>;
             })}
           </nav>}
-          <div className="cr-actions">
-            {risultati.length > 0 && (
-              <>
-                <CopiaLink key={share} indirizzo={() => pagina() + share}>
-                  {attivi.length || f.q || perFonte ? "Copia link alla ricerca" : "Copia link"}
-                </CopiaLink>
-                <button type="button" onClick={() => scarica(risultati)}>
-                  <Download size={16} aria-hidden="true" /> Scarica CSV
-                </button>
-              </>
-            )}
-          </div>
         </section>
-        <div className="cr-intro">
-          {vista === "Episodi" && (
-            <details className="cr-calendar">
-              <summary><CalendarDays size={17} aria-hidden="true" /> Per mese <ChevronDown size={16} aria-hidden="true" /></summary>
-                <Cronologia righe={copertura} items={archivio} scelta={f.mese} fino={aggiornato} scegli={chiave => {
-                  modifica({ mese: chiave });
-                  filtri.current?.focus({ preventScroll: true });
-                  filtri.current?.scrollIntoView?.({ block: "start" });
-                }} />
-              {confrontabili && (
-                <ConfrontoAnnuale items={senzaPeriodo} fino={aggiornato}
-                  titolo={confrontabili} />
-              )}
-            </details>
-          )}
-        </div>
-        <details className="cr-method cr-coverage" ref={quadro}>
-          <summary>Copertura mensile e qualità delle date</summary>
-          <p>
-            Schede con un intervallo di date nell’intero archivio:{" "}
-            {conIntervallo} su {archivio.length}. Schede con fonti discordanti:{" "}
-            {discordanti}. I mesi senza schede indicano lacune nella raccolta.
-          </p>
-          <p>
-            Seleziona un periodo per vedere tutte le sue schede e azzerare gli
-            altri filtri. Ogni articolo si conta una sola volta per periodo.
-          </p>
-          <div className="cr-months">
-            {copertura.map(({ chiave, schede, articoli }) => (
-              <button
-                key={chiave}
-                type="button"
-                disabled={!schede}
-                onClick={() => {
-                  if (quadro.current) quadro.current.open = false;
-                  setTutta(true);
-                  modifica({ ...vuoti, mese: chiave });
-                  filtri.current?.focus({ preventScroll: true });
-                  filtri.current?.scrollIntoView?.({ block: "start" });
-                }}
-              >
-                <span>
-                  {chiave === "intervallo"
-                    ? "Tra più mesi"
-                    : mese.format(new Date(chiave + "-01"))}
-                </span>
-                <small>
-                  {schede
-                    ? `${schede} ${schede === 1 ? "scheda" : "schede"} · ${articoli} articoli`
-                    : "Senza schede"}
-                </small>
-              </button>
-            ))}
-          </div>
-        </details>
-        <details className="cr-method">
-          <summary>Come leggere le schede</summary>
-          <p>
-            Il registro unisce il catalogo criminologico e la cronaca generale (CG). I fatti generali entrano nei totali della rassegna e restano esclusi dalle ipotesi di reato. Una scheda può avere più codici descrittivi. Nessun codice
-            equivale a una qualificazione giudiziaria. Un articolo può
-            documentare più azioni distinte e più testate possono riprendere lo
-            stesso comunicato.
-          </p>
-          <p>
-            Le schede seguono la data del fatto o del riscontro indicato. Gli
-            intervalli a cavallo di due mesi compaiono solo in «Tra più mesi» e
-            nell’anno di riferimento, se univoco. I periodi assenti dal filtro sono privi di
-            schede. Le date accanto alle testate indicano la pubblicazione.
-          </p>
-          <p>
-            «Sviluppi» riporta ciò che le testate hanno riferito dopo il fatto. Se manca, non ne abbiamo
-            trovati: non significa che il caso sia chiuso o irrisolto. Chi è coinvolto resta innocente
-            fino a una condanna definitiva.
-          </p>
-          <p>
-            Il filtro per testata seleziona le schede che la citano e conserva
-            gli altri articoli. Omettiamo nomi, numeri civici e posizioni puntuali.
-            Per segnalare sviluppi o chiedere una rettifica usa i{" "}
-            <Link href="/contatti">contatti del progetto</Link>.
-          </p>
-        </details>
       </div>
     </div>
   );
