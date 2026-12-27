@@ -256,3 +256,126 @@
     min-height: 70px;
   }
 }
+
+.lx-mem .lx-banner {
+  aspect-ratio: 1.35;
+  background: hsl(195 100% 11%);
+}
+.lx-mem .lx-banner .lx-art {
+  bottom: 0;
+  aspect-ratio: auto;
+  background: url("../assets/memorie/nicastro.webp") center bottom / 100% auto
+    no-repeat;
+  background-position: center bottom !important;
+}
+.lx-mem .lx-banner h1,
+.lx-mem .lx-banner i,
+.lx-mem .lx-banner a {
+  color: hsl(var(--lx-paper));
+}
+.lx-mem .lx-banner h1 {
+  padding-inline: 48px 32px;
+  font-size: clamp(20px, 7.5vw, 36px);
+}
+.lx-memory h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+  margin: 20px 0 12px;
+}
+.lx-memory h2:after {
+  content: "";
+  height: 1px;
+  background: hsl(var(--border));
+  flex: 1;
+}
+.lx-memory section > div {
+  display: flex;
+}
+.lx-memory a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  font-size: clamp(13px, 3.8vw, 16px);
+  font-weight: 700;
+  text-align: center;
+}
+.lx-memory section a {
+  flex-direction: column;
+}
+.lx-memory a + a {
+  border-left: 1px solid hsl(var(--border));
+}
+.lx-memory a:hover {
+  text-decoration: underline;
+}
+.lx-memory .stamp {
+  width: clamp(66px, 20vw, 96px);
+  aspect-ratio: 1;
+  background: url("../assets/memorie/indice.webp") 0.6% 0.6% /306% 306%;
+  mix-blend-mode: multiply;
+}
+.dark .lx-memory .stamp {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+.lx-memory .grammatica {
+  background: none;
+  display: grid;
+  align-content: center;
+  transform: rotate(-5deg);
+  color: hsl(var(--lx-night));
+  font:
+    italic clamp(25px, 7vw, 34px)/1 Georgia,
+    serif;
+}
+.grammatica.stamp b {
+  font-weight: normal;
+}
+.grammatica.stamp b + b {
+  border-top: 1px solid;
+  margin: 3px auto;
+}
+.grammatica.stamp u {
+  color: hsl(10 70% 40%);
+}
+.lx-memory .poesie {
+  background: url("../assets/memorie/poesie.webp") center/contain no-repeat;
+}
+.lx-memory .leggende {
+  background-position: 0.6% 50%;
+}
+.lx-memory .sapori {
+  background-position: 48% 48%;
+  clip-path: inset(0 4% 2% 2%);
+}
+.lx-memory .tracce {
+  background-position: 98% 49%;
+}
+.lx-memory .calendario-civico {
+  background-position: 0.6% 99.4%;
+}
+.lx-memory .natale {
+  background-position: 50% 99.4%;
+  clip-path: inset(0 13% 0 0);
+  width: 54px;
+}
+.lx-memory > a {
+  border-top: 1px solid hsl(var(--border));
+  margin-top: 22px;
+  padding: 8px 0;
+}
+.lx-memory > a svg {
+  margin-left: auto;
+}
+@media (min-width: 900px) {
+  .lx-mem .lx-banner h1 {
+    font-size: min(3vw, 36px);
+  }
+  .lx-memory section:first-child h2 {
+    margin-top: 0;
+  }
+}
