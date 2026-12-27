@@ -1,5 +1,11 @@
-import { ArrowRight, ExternalLink, Search, X } from "lucide-react";
-import { useMemo } from "react";
+import {
+  ArrowRight,
+  ExternalLink,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import { useState, useMemo } from "react";
 import { Redirect, useLocation, useSearch } from "wouter";
 
 import { PublicationRow } from "@/components/acts/PublicationRow";
@@ -13,6 +19,8 @@ import {
   ALBO_RECORDS,
   ALBO_THEMES,
   alboRegister,
+  officeName,
+  publicationTitle,
   familyOf,
   findPublication,
   publicationHref,
@@ -52,6 +60,11 @@ const TITLES = new Map([
   ...REVIEWED_DECISIONS,
 ]);
 const families = new Set(ALBO_RECORDS.map(familyOf));
+const offices = [
+  ...new Set(
+    ALBO_RECORDS.map((r) => officeName(r)).filter((v): v is string => !!v),
+  ),
+].sort((a, b) => a.localeCompare(b, "it"));
 const dates = [...new Set(ALBO_RECORDS.map((record) => record.start))]
   .sort()
   .reverse()
@@ -93,6 +106,16 @@ export function Albo() {
   const family = params.get("tipo") ?? "";
   const theme = params.get("tema") ?? "";
   const date = dates.find(({ day }) => day === params.get("giorno"))?.day ?? "";
+  const [panel, setPanel] = useState("");
+  const cig = params.get("cig") === "1" ? "1" : "";
+  const office = params.get("ufficio") ?? "";
+  const view = params.get("vista") ?? "";
+  const months = [...new Set(dates.map((d) => d.day.slice(0, 7)))];
+  const month =
+    months.find((m) => m === params.get("mese")) ||
+    date.slice(0, 7) ||
+    months[0];
+  const first = new Date(month + "-01T12:00:00Z");
   const steps = Math.max(
     1,
     Math.min(
@@ -102,12 +125,15 @@ export function Albo() {
   );
 
   const matches = useMemo(() => {
-    const records = searchPublications({ q, theme }, TITLES);
-    if (date) return records.filter((r) => r.start === date);
+    const records = searchPublications({ q, theme }, TITLES).filter(
+      (r) => (!cig || r.cig) && (!office || officeName(r) === office),
+    );
+    if (date && view !== "Calendario")
+      return records.filter((r) => r.start === date);
     // L’ordine dei numeri non coincide sempre con il giorno di pubblicazione.
     // Ordinare prima di paginare mantiene ogni giorno in un solo gruppo.
     return [...records].sort((a, b) => b.start.localeCompare(a.start));
-  }, [q, theme, date]);
+  }, [q, theme, date, cig, office, view]);
   const familyCounts = useMemo(() => {
     const totals = new Map<string, number>();
     for (const record of matches) {
@@ -136,6 +162,10 @@ export function Albo() {
       tipo: family,
       tema: theme,
       giorno: date,
+      cig,
+      ufficio: office,
+      vista: view,
+      mese: params.get("mese") || "",
       mostra: "",
       ...patch,
     };
@@ -146,7 +176,7 @@ export function Albo() {
 
   const year = ALBO_RECORDS[0].number.slice(0, 4);
   const coverage = registerCoverage(year);
-  const filtered = Boolean(q || family || theme || date);
+  const filtered = Boolean(cig || office || q || family || theme || date);
   const observed = (
     <span>
       Ultima lettura{" "}
@@ -156,6 +186,10 @@ export function Albo() {
     </span>
   );
 
+  const daily = new Map<string, number>();
+  for (const r of found) daily.set(r.start, (daily.get(r.start) ?? 0) + 1);
+  const calendar = view === "Calendario";
+  const stats = view === "Statistiche";
   return (
     <div className="civic-wrap civic-directory acts-page albo-register">
       <PageMeta
@@ -173,135 +207,299 @@ export function Albo() {
         </p>
       </SectionCover>
 
-      <form
-        role="search"
-        aria-label="Cerca nell’Albo"
-        className="acts-search albo-search"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <label>
-          <Search aria-hidden="true" />
-          <input
-            type="search"
-            value={q}
-            aria-label="Cerca atti Albo"
-            placeholder="Parola, numero o CIG"
-            onChange={(event) => update({ q: event.target.value }, true)}
-          />
-        </label>
-        <select
-          aria-label="Giorno di pubblicazione"
-          value={date}
-          onChange={(event) => update({ giorno: event.target.value })}
-        >
-          <option value="">Tutti i giorni</option>
-          {dates.map(({ day, label }) => (
-            <option key={day} value={day}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Tema"
-          value={theme}
-          onChange={(event) => update({ tema: event.target.value })}
-        >
-          <option value="">Tutti i temi</option>
-          {ALBO_THEMES.map(({ id, nome }) => (
-            <option key={id} value={id}>
-              {nome}
-            </option>
-          ))}
-        </select>
-      </form>
-
-      <div
-        role="group"
-        aria-label="Tipo di atto"
-        className="acts-kinds albo-kinds"
-      >
+      <div className="register-tools">
+        {["Registro", "Calendario", "Statistiche"].map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={name === (view || "Registro")}
+            onClick={() =>
+              update({
+                vista: name === "Registro" ? "" : name,
+                giorno: name === "Calendario" ? "" : date,
+                mese: name === "Calendario" && date ? date.slice(0, 7) : month,
+              })
+            }
+          >
+            {name}
+          </button>
+        ))}
         <button
-          type="button"
-          aria-describedby="albo-total"
-          aria-pressed={!family}
-          onClick={() => update({ tipo: "" })}
+          aria-label="Cerca"
+          aria-expanded={panel === "search"}
+          onClick={() => setPanel(panel === "search" ? "" : "search")}
         >
-          Tutti
-          <span id="albo-total" aria-hidden="true">
-            {count.format(matches.length)}
-          </span>
+          <Search />
         </button>
-        {ALBO_FAMILIES.filter(({ id }) => families.has(id)).map(
-          ({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              aria-describedby={`albo-total-${id}`}
-              aria-pressed={family === id}
-              onClick={() => update({ tipo: family === id ? "" : id })}
+        <button
+          aria-label="Filtri"
+          aria-expanded={panel === "filters"}
+          onClick={() => setPanel(panel === "filters" ? "" : "filters")}
+        >
+          <SlidersHorizontal />
+        </button>
+      </div>
+      <div className="register-layout">
+        <div className="register-panel" data-panel={panel}>
+          <form
+            role="search"
+            aria-label="Cerca nell’Albo"
+            className="acts-search albo-search"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <label>
+              <Search aria-hidden="true" />
+              <input
+                type="search"
+                value={q}
+                aria-label="Cerca atti Albo"
+                placeholder="Parola, numero o CIG"
+                onChange={(event) => update({ q: event.target.value }, true)}
+              />
+            </label>
+            <select
+              aria-label="Giorno di pubblicazione"
+              value={date}
+              onChange={(event) =>
+                update({
+                  giorno: event.target.value,
+                  vista: calendar ? "" : view,
+                })
+              }
             >
-              {label}
-              <span id={`albo-total-${id}`} aria-hidden="true">
-                {count.format(familyCounts.get(id) ?? 0)}
+              <option value="">Tutti i giorni</option>
+              {dates.map(({ day, label }) => (
+                <option key={day} value={day}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Tema"
+              value={theme}
+              onChange={(event) => update({ tema: event.target.value })}
+            >
+              <option value="">Tutti i temi</option>
+              {ALBO_THEMES.map(({ id, nome }) => (
+                <option key={id} value={id}>
+                  {nome}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Ufficio"
+              value={office}
+              onChange={(e) => update({ ufficio: e.target.value })}
+            >
+              <option value="">Tutti gli uffici</option>
+              {offices.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+            <button
+              type="button"
+              aria-pressed={!!cig}
+              onClick={() => update({ cig: cig ? "" : "1" })}
+            >
+              Con CIG
+            </button>
+          </form>
+
+          <div
+            role="group"
+            aria-label="Tipo di atto"
+            className="acts-kinds albo-kinds"
+          >
+            <button
+              type="button"
+              aria-describedby="albo-total"
+              aria-pressed={!family}
+              onClick={() => update({ tipo: "" })}
+            >
+              Tutti
+              <span id="albo-total" aria-hidden="true">
+                {count.format(matches.length)}
               </span>
             </button>
-          ),
-        )}
+            {ALBO_FAMILIES.filter(({ id }) => families.has(id)).map(
+              ({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-describedby={`albo-total-${id}`}
+                  aria-pressed={family === id}
+                  onClick={() => update({ tipo: family === id ? "" : id })}
+                >
+                  {label}
+                  <span id={`albo-total-${id}`} aria-hidden="true">
+                    {count.format(familyCounts.get(id) ?? 0)}
+                  </span>
+                </button>
+              ),
+            )}
+          </div>
+        </div>
+        <div className="register-results">
+          <div className="acts-count">
+            <p role="status">
+              {actCount(found.length)}
+              {[
+                q,
+                office,
+                cig && "Con CIG",
+                ALBO_THEMES.find((t) => t.id === theme)?.nome,
+                !calendar && dates.find((d) => d.day === date)?.label,
+              ]
+                .filter(Boolean)
+                .map((v, i) => (
+                  <span key={i}> · {v}</span>
+                ))}
+              {family &&
+                ` · ${ALBO_FAMILIES.find(({ id }) => id === family)?.label ?? "Tipo sconosciuto"}`}
+            </p>
+            {observed}
+            {filtered && (
+              <button type="button" onClick={() => navigate("/albo/")}>
+                <X aria-hidden="true" /> Azzera
+              </button>
+            )}
+          </div>
+
+          {calendar ? (
+            <section className="register-calendar">
+              <select
+                aria-label="Mese"
+                value={month}
+                onChange={(e) => update({ mese: e.target.value, giorno: "" })}
+              >
+                {months.map((m) => (
+                  <option key={m} value={m}>
+                    {new Date(m + "-01T12:00:00Z").toLocaleDateString("it-IT", {
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </option>
+                ))}
+              </select>
+              <div>
+                {["Lu", "Ma", "Me", "Gi", "Ve", "Sa", "Do"].map((d) => (
+                  <b key={d}>{d}</b>
+                ))}
+                {Array.from(
+                  {
+                    length: new Date(
+                      Date.UTC(
+                        first.getUTCFullYear(),
+                        first.getUTCMonth() + 1,
+                        0,
+                      ),
+                    ).getUTCDate(),
+                  },
+                  (_, i) => {
+                    const key = month + "-" + String(i + 1).padStart(2, "0");
+                    const n = daily.get(key);
+                    return (
+                      <button
+                        key={key}
+                        style={
+                          i
+                            ? undefined
+                            : {
+                                gridColumnStart:
+                                  ((first.getUTCDay() + 6) % 7) + 1,
+                              }
+                        }
+                        disabled={!n}
+                        aria-label={
+                          dayLabel(key) +
+                          (n ? ", " + actCount(n) : ", nessun risultato")
+                        }
+                        onClick={() => update({ giorno: key, vista: "" })}
+                      >
+                        {i + 1}
+                        <small>{n || "–"}</small>
+                      </button>
+                    );
+                  },
+                )}
+              </div>
+              <p>
+                Il trattino indica che non risultano atti nell’archivio con
+                questi filtri.
+              </p>
+            </section>
+          ) : stats ? (
+            <section className="register-stats">
+              <h2>Atti per tipo</h2>
+              <p>Solo le pubblicazioni raccolte, con i filtri attivi.</p>
+              {ALBO_FAMILIES.filter((f) => !family || family === f.id).map(
+                (f) => {
+                  const n = familyCounts.get(f.id) || 0;
+                  return n ? (
+                    <button
+                      key={f.id}
+                      onClick={() => update({ tipo: f.id, vista: "" })}
+                    >
+                      {f.label}
+                      <meter
+                        aria-label={f.label}
+                        max={found.length}
+                        value={n}
+                      />
+                      {n}
+                    </button>
+                  ) : null;
+                },
+              )}
+            </section>
+          ) : (
+            days.map(([day, { rows, total }]) => (
+              <section key={day} aria-labelledby={`giorno-${day}`}>
+                <h2 id={`giorno-${day}`} className="acts-day">
+                  <time dateTime={day}>{dayLabel(day)}</time>
+                  <span>
+                    {rows.length < total
+                      ? `${count.format(rows.length)} di `
+                      : ""}
+                    {actCount(total)}
+                  </span>
+                </h2>
+                <ul>
+                  {rows.map((record) => (
+                    <PublicationRow
+                      key={record.number}
+                      record={record}
+                      returnSearch={search}
+                      register
+                      title={publicationTitle(
+                        record,
+                        TITLES.get(publicationId(record.number)),
+                      )}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))
+          )}
+
+          {found.length === 0 ? (
+            <p className="acts-empty">
+              {q
+                ? "Nessun atto con queste parole. Prova con un argomento, come «scuole»."
+                : "Nessun atto con questi filtri. Prova un altro giorno o un altro tipo."}
+            </p>
+          ) : null}
+          {!calendar && !stats && found.length > steps * STEP ? (
+            <button
+              type="button"
+              className="acts-more"
+              onClick={() => update({ mostra: String(steps + 1) }, true)}
+            >
+              Mostra altri atti
+            </button>
+          ) : null}
+        </div>
       </div>
-
-      <div className="acts-count">
-        <p role="status">
-          {actCount(found.length)}
-          {family &&
-            ` · ${ALBO_FAMILIES.find(({ id }) => id === family)?.label ?? "Tipo sconosciuto"}`}
-        </p>
-        {observed}
-        {filtered && (
-          <button type="button" onClick={() => navigate("/albo/")}>
-            <X aria-hidden="true" /> Azzera
-          </button>
-        )}
-      </div>
-
-      {days.map(([day, { rows, total }]) => (
-        <section key={day} aria-labelledby={`giorno-${day}`}>
-          <h2 id={`giorno-${day}`} className="acts-day">
-            <time dateTime={day}>{dayLabel(day)}</time>
-            <span>
-              {rows.length < total ? `${count.format(rows.length)} di ` : ""}
-              {actCount(total)}
-            </span>
-          </h2>
-          <ul>
-            {rows.map((record) => (
-              <PublicationRow
-                key={record.number}
-                record={record}
-                returnSearch={search}
-                title={REVIEWED_DECISIONS.get(publicationId(record.number))}
-              />
-            ))}
-          </ul>
-        </section>
-      ))}
-
-      {found.length === 0 ? (
-        <p className="acts-empty">
-          {q
-            ? "Nessun atto con queste parole. Prova con un argomento, come «scuole»."
-            : "Nessun atto con questi filtri. Prova un altro giorno o un altro tipo."}
-        </p>
-      ) : null}
-      {found.length > steps * STEP ? (
-        <button
-          type="button"
-          className="acts-more"
-          onClick={() => update({ mostra: String(steps + 1) }, true)}
-        >
-          Mostra altri atti
-        </button>
-      ) : null}
-
       <details className="acts-method">
         <summary>Che cosa c’è e che cosa manca</summary>
         <p>
