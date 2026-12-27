@@ -2082,9 +2082,12 @@ try {
   await until("Chronicle on desktop", () => has(chronicle));
   await clickDesktop(".cr-catalogue > summary");
   await until("Full chronicle catalogue and desktop filters", () => run(`
+    const codes = [...document.querySelectorAll(".cr-catalogue[open] button[data-tipo]")].map(b => b.dataset.tipo);
     const mast = document.querySelector(".cr-mast img");
     return mast?.naturalWidth > 0 && innerWidth >= 1200 &&
-      document.querySelectorAll(".cr-catalogue[open] button[data-tipo]").length === 69 &&
+      codes.length === 75 && new Set(codes).size === 75 &&
+      codes.filter(code => !code.startsWith("CG")).length === 69 &&
+      ["CG01", "CG02", "CG03", "CG04", "CG05", "CG06"].every(code => codes.includes(code)) &&
       document.querySelector("#cr-options select").getBoundingClientRect().width > 0 &&
       document.documentElement.scrollWidth <= innerWidth + 1;
   `));
