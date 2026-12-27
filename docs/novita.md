@@ -38,3 +38,18 @@ Confronta la pagina con la cronologia di `main`. Elenca le proposte già unite m
 - Una linea tratteggiata è una proposta. Parte dal giorno in cui è stata aperta: più è lunga, più aspetta.
 
 La disposizione è in `src/lib/newsLanes.ts`, il disegno in `src/components/novita/NewsGraph.tsx`. Per i lettori di schermo c’è l’elenco, che dice le stesse cose.
+
+## Da Esplora al rilascio
+
+Novità è accanto a Preferiti. La ricerca riconosce anche «timeline» e «aggiornamenti».
+Ogni build di produzione rigenera novita-build.json prima di Vite. Nessuna chiamata a GitHub nel browser.
+La copia vuota nel repository permette di costruire il sito offline.
+
+- Prevista indica una issue aperta. In lavorazione indica una PR aperta verso main.
+- Per il percorso automatico applicare l’etichetta `novita` a issue o PR di proprietari, membri o collaboratori, con titolo pubblico di massimo 20 parole e 120 caratteri. Chiudere la proposta quando le subentra una PR o spostare l’etichetta. Mantenere l’etichetta sulle PR integrate.
+- Le iniziative precedenti sono selezionate in tracked. Per Piazza Mazzini vale solo il punto 5 ancora da fare di #2606.
+- Il giorno mostrato per le proposte è quello dell’ultimo aggiornamento GitHub in Italia. Scadono dopo 30 giorni. Le PR chiuse senza merge spariscono.
+- Una PR integrata compare tra le pubblicate se il commit è incluso nella revisione distribuita. Le righe redazionali in RELEASES hanno priorità e conservano i testi e i percorsi stabili.
+- Fonte pubblica GitHub REST, sola lettura di contenuti, issue e PR. Nessun autore, commento o corpo della proposta nel sito. Con API indisponibile o oltre 25 secondi resta la cronologia redazionale. Il prossimo deploy riprova. Nessun aggiornamento diretto di main.
+
+Verifica con `node --test scripts/build-novita.test.mjs` e con i test della pagina.

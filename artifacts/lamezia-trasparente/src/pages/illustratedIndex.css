@@ -256,3 +256,15 @@
     min-height: 70px;
   }
 }
+
+.lx-top:has(a[href="/novita"]) {
+  flex-wrap: wrap;
+  column-gap: clamp(8px, 3vw, 24px);
+}
+.lx-top a[href="/novita"] {
+  margin-inline-start: auto;
+}
+@media (max-width: 380px) {
+  .lx-top:has(a[href="/novita"]) h1 { font-size: 1.65rem; }
+  .lx-top:has(a[href="/novita"]) a { gap: 4px; }
+}

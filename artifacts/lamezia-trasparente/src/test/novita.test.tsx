@@ -113,6 +113,18 @@ describe("la pagina Novità", () => {
     expect(screen.getByText(/possono cambiare prima di uscire/)).toBeVisible();
   });
 
+  it("distingue le previsioni dal lavoro in corso e apre la fonte corretta", () => {
+    render(<Novita now={day(sample[0].on)} proposals={[
+      ...sample, { ...sample[0], ref: 99998, title: "Progetto futuro", phase: "planned" },
+    ]} />);
+    expect(screen.getByText("Prevista")).toBeVisible();
+    expect(screen.getByText("In lavorazione")).toBeVisible();
+    const button = screen.getByRole("button", { name: "Progetto futuro" });
+    fireEvent.click(button);
+    expect(within(button.closest("li")!).getByRole("link", { name: "Vedi su GitHub" }))
+      .toHaveAttribute("href", expect.stringContaining("/issues/99998"));
+  });
+
   it("toglie una proposta ferma da oltre trenta giorni", () => {
     const last = sample[0].on;
     render(<Novita proposals={sample} now={day(daysAfter(last, DATED_CHECK_DAYS + 1))} />);
