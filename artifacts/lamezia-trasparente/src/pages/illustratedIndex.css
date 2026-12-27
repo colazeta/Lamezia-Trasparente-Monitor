@@ -1,4 +1,7 @@
 .lx {
+  --lx-night: 193 88% 10%;
+  --lx-paper: 41 100% 93%;
+  --lx-light: 37 100% 67%;
   max-width: 70rem;
   margin: auto;
   padding: 0 16px calc(6rem + env(safe-area-inset-bottom));
@@ -78,7 +81,8 @@
 .lx-art {
   display: block;
   aspect-ratio: 1;
-  background: #032530 url("../assets/raccolte/esplora-v4.webp") no-repeat;
+  background: hsl(var(--lx-night)) url("../assets/raccolte/esplora-v4.webp")
+    no-repeat;
   background-size: 306% 306%;
 }
 .lx-grid .lx-art {
@@ -142,8 +146,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #032530;
-  color: #fff4dc;
+  background: hsl(var(--lx-night));
+  color: hsl(var(--lx-paper));
   margin: 0 -20px 6px;
   aspect-ratio: 1.2;
 }
@@ -156,7 +160,7 @@
   padding: 22px 54px 0;
   text-align: center;
   font-size: clamp(1.25rem, 7.35vw, 2.4rem);
-  text-shadow: 0 1px 5px #00222f;
+  text-shadow: 0 1px 5px hsl(var(--lx-night));
 }
 .lx-banner i {
   font:
@@ -164,7 +168,7 @@
     serif;
 }
 .lx-banner em {
-  color: #ffbd55;
+  color: hsl(var(--lx-light));
 }
 .lx-banner a {
   position: absolute;
@@ -175,7 +179,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #ffffff20;
+  background: hsl(var(--lx-paper) / 0.13);
 }
 @media (min-width: 520px) and (max-width: 899px) {
   .lx {

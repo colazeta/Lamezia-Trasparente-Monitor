@@ -104,7 +104,7 @@ export function Esplora() {
     <div className="lx">
       <div className="lx-top">
         <h1>
-          Esplora<em>.</em>
+          Esplora<em aria-hidden="true">.</em>
         </h1>
         <Link href="/preferiti">
           <Heart size={20} aria-hidden /> Preferiti
@@ -193,7 +193,7 @@ export function Raccolta() {
             ) : (
               label
             )}
-            <em>.</em>
+            <em aria-hidden="true">.</em>
           </h1>
         </header>
         <div>

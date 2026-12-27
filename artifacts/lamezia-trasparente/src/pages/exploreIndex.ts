@@ -1,3 +1,5 @@
+import { searchSections } from "@/components/search/sectionSearch";
+import { OFF_MENU } from "@/components/layout/branches";
 import {
   BRANCHES,
   PARTICIPATION,
@@ -73,6 +75,13 @@ const index = BRANCHES.flatMap((b) =>
     ),
   })),
 );
+for (const entry of searchSections) {
+  if (Object.prototype.hasOwnProperty.call(OFF_MENU, entry.href))
+    index.push({
+      item: { href: entry.href, label: entry.label, description: entry.group },
+      words: clean(entry.label + " " + entry.keywords),
+    });
+}
 export function matches(query: string): BranchItem[] {
   const terms = clean(query).split(/\s+/);
   return index
