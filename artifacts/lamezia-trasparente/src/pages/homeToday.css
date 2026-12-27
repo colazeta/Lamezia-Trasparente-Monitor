@@ -155,10 +155,52 @@
 .oggi-city .oggi-track,.oggi-comune .oggi-track{border-top:2px solid currentColor}
 .oggi-comune .oggi-track{border-color:var(--ink)}
 .oggi-numbers{background:var(--oggi-navy);color:white;--ink:var(--oggi-gold)}
-.oggi-numbers .oggi-page a{display:flex;flex-direction:column;height:100%;color:white;gap:.45rem}
-.oggi-numbers .oggi-page strong{font:400 3rem/1.05 Georgia,serif;letter-spacing:-.045em}
-.oggi-numbers small{color:var(--ink);margin-top:auto;border-top:1px solid var(--oggi-divider);padding-top:.7rem;opacity:1}
-.oggi-chart{display:block;width:100%;height:auto;max-height:155px;fill:var(--oggi-axis);font:11px var(--app-font-sans);text-anchor:middle;overflow:visible;margin:.6rem 0}
+.oggi-numbers[data-topic="Aeroporto"]{--ink:var(--oggi-series)}
+.oggi-numbers[data-topic="Clima"]{--ink:var(--oggi-art-apricot)}
+.oggi-numbers .home-today-head{flex-wrap:wrap;gap:.3rem}
+.od-switch,.od-source,.od-ticks{display:flex;align-items:center;justify-content:space-between}
+.od-switch,.od-source{border-bottom:1px solid var(--oggi-divider)}
+.od-choice,.od-ticks button{border:0;cursor:pointer;background:none;font:inherit;color:var(--oggi-axis);padding:0}
+.od-switch .od-choice{flex:1;min-height:44px;font-size:clamp(.84rem,3.8vw,.94rem);font-weight:600}
+.oggi-numbers .od-choice:is(:hover,[aria-pressed=true]),.od-ticks button[data-active=true]{color:var(--ink)}
+.od-choice[aria-pressed=true]{box-shadow:inset 0 -2px var(--ink)}
+.oggi-numbers :focus-visible{outline:2px solid white;outline-offset:1px}
+.od-scene{position:relative;margin:1.35rem 0 .45rem}
+.od-readout{position:relative;font-size:.94rem;color:var(--oggi-axis)}
+.od-readout div{font:400 clamp(2.85rem,13vw,4.2rem)/1.07 Georgia,serif;color:white;letter-spacing:-.05em;margin-bottom:.3rem}
+.od-sky{position:absolute;right:0;bottom:-6%;width:48%;max-width:225px;color:var(--ink)}
+.od-change{font-size:.92rem;color:var(--ink);min-height:1.4em}
+.od-plot{max-width:550px;position:relative;color:var(--ink);margin:1rem auto .6rem;padding-bottom:1.7rem}
+.od-plot svg{display:block;width:100%}
+.od-ticks{position:absolute;inset:0}
+.od-ticks button{height:100%;flex:1;font-size:clamp(.69rem,3vw,.84rem);display:flex;align-items:flex-end;justify-content:center;padding-bottom:.25rem}
+@media(hover:hover) and (pointer:fine){.od-ticks button:hover{background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 9%,transparent))}}
+.od-readout,.od-change{font-variant-numeric:tabular-nums}
+@media(min-width:60rem){
+ .oggi-numbers .od-switch .od-choice{min-height:48px;font-size:1rem}
+ .oggi-numbers .od-ticks button{font-size:.92rem}
+ .oggi-numbers .od-scene{margin:1.75rem 0 .75rem}
+ .oggi-numbers .od-readout div{font-size:clamp(3.35rem,5vw,4.2rem)}
+ .oggi-numbers .od-sky{width:46%}
+ .oggi-numbers .od-plot{margin:1.25rem auto 1rem}
+ .oggi-numbers .od-source,.oggi-numbers .od-change{font-size:1rem}
+}
+.od-source{border-top:1px solid var(--oggi-divider);border-bottom:0;font-size:.88rem;color:var(--oggi-axis)}
+.od-source a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion=true] .od-line{stroke-dasharray:1;animation:od-draw .7s ease-out both}
+ [data-motion=true] .od-wash{animation:od-appear .45s .26s both}
+ [data-motion=true] .od-light{animation:od-appear .4s both}
+ [data-motion=true] .od-bar{transform-origin:bottom;transform-box:fill-box;animation:od-rise .45s both}
+ [data-motion=true] .od-sun{animation:od-dawn .65s ease-out both}
+ [data-motion=true] .od-flight{animation:od-fly .9s ease-out both}
+ [data-motion=true] .od-halo{animation:od-appear .55s 2 alternate-reverse}
+}
+@keyframes od-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes od-appear{from{opacity:0}}
+@keyframes od-rise{from{transform:scaleY(0)}}
+@keyframes od-dawn{from{transform:translateY(17px);opacity:.2}}
+@keyframes od-fly{from{transform:translate(-40px,19px);opacity:0}}
 .oggi-memory .oggi-page svg{width:100%;height:auto;display:block;border-radius:12px}
 .oggi-memory strong{display:flex;justify-content:space-between;margin-top:.85rem}
 .oggi-memory strong span{color:var(--ink)}
@@ -183,7 +225,7 @@
 
 .civic-service-home .home-today .home-today-head h2{color:inherit}
 .civic-service-home .home-today .oggi-numbers .home-today-head h2{color:white}
-.oggi-numbers .oggi-page p{color:inherit}
+
 @media(min-width:60rem){
  .home-today .oggi-city,.home-today .oggi-comune{display:flex;flex-direction:column;align-self:stretch}
  .oggi-city .oggi-pages,.oggi-comune .oggi-pages{margin-top:auto}
