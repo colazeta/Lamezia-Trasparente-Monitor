@@ -1291,6 +1291,9 @@ function MapExplorer({
             {tab === "Dati" && (
               <div className="atlas-resources">
                 <h3 className="atlas-kicker">Consulta i dati</h3>
+                <a href={import.meta.env.BASE_URL + "plastico/index.html"}>
+                  <Layers /> Lamezia in 3D <ArrowUpRight />
+                </a>
                 <Link href="/atlante-territoriale?tema=territorio">
                   <Layers /> Come cambia Lamezia <ArrowUpRight />
                 </Link>
