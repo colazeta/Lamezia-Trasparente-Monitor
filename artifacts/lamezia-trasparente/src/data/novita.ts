@@ -49,6 +49,15 @@ export const RELEASES: readonly NewsItem[] = [
   },
   {
     on: "2026-12-27",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Profili dei consiglieri",
+    text: "Consulta voti, iniziative e incarichi per anno e cerca nell’Atlante i luoghi delle proposte.",
+    href: "/amministratori?ruolo=consigliere",
+    ref: 2615,
+  },
+  {
+    on: "2026-12-27",
     branch: "sito",
     kind: "revision",
     title: "Atlante statistico",
