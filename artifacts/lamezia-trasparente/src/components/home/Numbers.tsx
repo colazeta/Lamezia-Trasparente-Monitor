@@ -76,7 +76,8 @@ function Trend({item}: {item: Series}) {
   const {points,bars} = item;
   const [picked, pick] = useState<number | null>(null);
   const last = points.length - 1;
-  const active = picked ?? last;
+  const [hovered, hover] = useState<number | null>(null);
+  const active = hovered ?? picked ?? last;
   const point = points[active];
   const values = points.map(p => p.value);
   const min = bars ? 0 : Math.min(...values), max = Math.max(...values);
@@ -90,7 +91,7 @@ function Trend({item}: {item: Series}) {
       <div className="od-readout" aria-live="polite">
         <b>{item.name}</b>
         <div>{fmt(point.value)}{item.unit}</div>
-        <time>{date(point.date)}</time>
+        <time dateTime={point.date}>{date(point.date)}</time>
       </div>
     </div>
     <div className="od-change">{active === last ? item.comparison : "Ultimo dato · "+fmt(values[last])+item.unit+" · "+item.period}</div>
@@ -113,9 +114,10 @@ function Trend({item}: {item: Series}) {
               fill={active===i ? "currentColor" : "var(--oggi-navy)"}/>
           </g>)}
       </svg>
-      <div className="od-ticks">
-        {points.map((p,i) => <button key={p.date} type="button" onClick={()=>pick(i)}
-          aria-pressed={i===active} aria-label={date(p.date)+", "+fmt(p.value)+item.unit}>
+      <div className="od-ticks" onPointerLeave={() => hover(null)}>
+        {points.map((p,i) => <button key={p.date} type="button" onPointerEnter={event => { if (event.pointerType === "mouse") hover(i); }}
+          onClick={() => { hover(null); pick(i); }}
+          aria-pressed={i===(picked ?? last)} data-active={i===active} aria-label={date(p.date)+", "+fmt(p.value)+item.unit}>
           {bars ? date(p.date).slice(0,3) : item.unit ? p.date.slice(8) : p.date}
         </button>)}
       </div>
