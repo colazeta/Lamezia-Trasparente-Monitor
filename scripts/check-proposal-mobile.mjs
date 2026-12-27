@@ -261,13 +261,17 @@ try {
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
   await checkLayout(collectionAlbo);
   await tap(collectionAlbo);
-  const alboRow = '.acts-row a[href^="/albo/albo-"]';
+  const alboRow = '.register-entry a[href^="/albo/albo-"]';
   await until("The Albo lists the acts by day", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/albo" &&
       await has(alboRow));
   await checkLayout('header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]');
   await checkSectionCover("albo");
+  const filtersToggle = '.register-tools button[aria-label="Filtri"]';
+  await checkLayout(filtersToggle);
+  await tap(filtersToggle);
   await checkLayout('select[aria-label="Giorno di pubblicazione"]');
+  await tap(filtersToggle);
   await checkLayout(alboRow);
   console.log("Mobile Chrome 390px: the Albo opens on its latest acts, with the official Albo in the header.");
   await request(`${session}/back`, "POST", {});
@@ -972,12 +976,15 @@ try {
 
   await request(`${session}/url`, "POST", { url: app + "/albo/" });
   const decisionsFilter = '[aria-label="Tipo di atto"] button:nth-of-type(2)';
+  await until("Albo filter control", () => has(filtersToggle));
+  await tap(filtersToggle);
   await until("Kinds of act are one tap away", () => has(decisionsFilter));
   await checkLayout(decisionsFilter);
   await tap(decisionsFilter);
   await until("Only the decisions stay in the list", () => run(`
     return new URLSearchParams(location.search).get("tipo") === "deliberazioni" &&
-      [...document.querySelectorAll(".acts-row")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
+      document.querySelectorAll(".register-entry").length > 0 &&
+      [...document.querySelectorAll(".register-entry")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
   `));
   await tap(alboRow);
   const decisionLink = '.acts-links a[href^="/delibere/albo-"]';
@@ -1012,6 +1019,10 @@ try {
 
   const alboSearch = 'input[aria-label="Cerca atti Albo"]';
   await request(`${session}/url`, "POST", { url: app + "/albo/" });
+  const searchToggle = '.register-tools button[aria-label="Cerca"]';
+  await until("Albo search control", () => has(searchToggle));
+  await checkLayout(searchToggle);
+  await tap(searchToggle);
   await until("Albo search", () => has(alboSearch));
   await checkLayout(alboSearch);
   const query = (await run(`return document.querySelector(arguments[0]).getAttribute("href")`, [alboRow]))
@@ -1020,7 +1031,7 @@ try {
   await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
   await until("One act for one publication number", () => run(`
     return new URLSearchParams(location.search).get("q") === arguments[0] &&
-      document.querySelectorAll(".acts-row").length === 1;
+      document.querySelectorAll(".register-entry").length === 1;
   `, [query]));
   await tap(alboRow);
   await until("The act found opens", () => run(`
