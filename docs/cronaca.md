@@ -286,13 +286,7 @@ non documenta un incendio.
 
 ### Altri fatti di cronaca · verifica del 27 dicembre 2026
 
-Nella prima pagina senza filtri, cronacaAltriFatti.json documenta incidenti
-e interventi pubblici databili nel comune. Ordinare per giorno decrescente,
-con almeno due testate, verificando rettifiche, minimizzazione e duplicati.
-I comunicati ripresi da più testate possono avere un’unica origine.
-La sezione rimane separata dai 69 codici, dai conteggi, dalle esportazioni
-e dalle mappe. Se emerge una condotta pertinente, verificare e trasferire
-la notizia nella scheda ordinaria senza duplicarla.
+La prima versione separava cinque fatti dal registro. La sezione successiva descrive la migrazione.
 
 Il confronto con ANSA, Soverato Web, Calabria News, Calabria Reportage,
 StrettoWeb e CatanzaroInforma integra lo spoglio senza alterare la serie dei
@@ -304,3 +298,37 @@ e due di un sequestro la provincia o la sede giudiziaria non provano il comune.
 Una notizia giudiziaria richiama fatti precedenti senza localizzarli e datarli
 a sufficienza. La decima pubblicazione descrive un intervento fuori regione.
 Eventuali riferimenti sensibili restano riservati.
+
+### Registro unico e recupero della cronaca generale
+
+Il registro ordina per data del fatto due cataloghi separati. I 69 codici
+del catalogo criminologico non cambiano. cronacaCatalogoGenerale.json definisce
+CG01–CG06 per incidenti stradali, altri incidenti, soccorsi, incendi, emergenze
+e interventi pubblici. La famiglia Cronaca generale e il filtro Catalogo
+consentono di separare le serie. Il CSV indica il catalogo. I totali di tutta
+la rassegna includono entrambi. Solo il sottoinsieme editoriale del primo
+catalogo entra nella vista delle ipotesi di reato. Un incendio già censito
+come I02 non ha una seconda scheda CG04.
+
+In cronacaAltriFatti.json conservare UUID stabili per fatti e fonti, giorno
+di calendario accertato nel comune, verifica, titolo e testo minimizzati,
+luogo ammesso e almeno due testate con URL e date di pubblicazione.
+Usare comune se manca un raccordo geografico verificato. Le riprese di uno
+stesso comunicato non sono riscontri indipendenti. Calabria News e
+CatanzaroInforma sono consultate come fonti giornalistiche pubbliche con
+verifica di eventuali rettifiche. Non riprodurre testi o dati personali.
+Controllare anche per dinamica, giorno e luogo eventuali doppioni tra cataloghi.
+Se emerge una condotta pertinente, trasferire il fatto conservando l’ID
+e rimuovere la scheda generale nella stessa modifica.
+
+Una volta al giorno nel ciclo Cronaca eseguire in ambiente privato
+`python scripts/cronaca/generale.py --out /tmp/recupero.json`.
+Il mese corrente e uno storico dal 2025 ruotano in base al giorno di Roma.
+Per riprendere lacune usare --mese AAAA-MM ripetibile. Le quattro fonti
+WordPress, inclusa la limitazione regionale della ricerca, restano quelle
+di archivi.py. Il confronto include il corpo disponibile. Codice di uscita
+2 per copertura parziale. Un indice vuoto non prova assenza di eventi.
+Non committare la coda. Risalire al testo da testata e id_post, controllare
+anche le corrispondenze senza luogo e gli sviluppi delle fonti già note
+separatamente. La coda esclude URL già citati in entrambi i registri.
+Un candidato non determina la data, la categoria o l’idoneità alla pubblicazione.
