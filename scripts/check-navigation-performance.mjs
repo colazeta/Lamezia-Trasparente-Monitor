@@ -1,0 +1,189 @@
+/** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { appendFile } from "node:fs/promises";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const app = "http://127.0.0.1:4174";
+const driver = "http://127.0.0.1:9516";
+async function request(path, method = "GET", data = undefined) {
+  const res = await fetch(driver + path, {
+    method,
+    headers: data === undefined ? undefined : { "Content-Type": "application/json" },
+    body: data === undefined ? undefined : JSON.stringify(data),
+    signal: AbortSignal.timeout(20_000),
+  });
+  const { value } = await res.json();
+  if (!res.ok) throw new Error(`ChromeDriver ${method} ${path.split("/").at(-1)}: ${value?.error ?? res.status}`);
+  return value;
+}
+
+async function until(label, check) {
+  let last;
+  for (let i = 0; i < 100; i++) {
+    try {
+      if (await check()) return;
+    } catch (error) {
+      last = error;
+    }
+    await sleep(100);
+  }
+  throw new Error(`${label}: not reached`, { cause: last });
+}
+
+const service = spawn("chromedriver", ["--port=9516", "--allowed-ips=127.0.0.1"], { stdio: "inherit" });
+let launchError;
+service.on("error", (error) => { launchError = error; });
+let session;
+try {
+  await until("Static app", async () => (await fetch(app, { signal: AbortSignal.timeout(1000) })).ok);
+  await until("ChromeDriver", async () => {
+    if (launchError) throw launchError;
+    return (await request("/status")).ready;
+  });
+  const started = await request("/session", "POST", { capabilities: { alwaysMatch: {
+    browserName: "chrome",
+    "goog:loggingPrefs": { browser: "ALL" },
+    "goog:chromeOptions": {
+      args: ["--headless=new", "--disable-background-networking"],
+      mobileEmulation: { deviceMetrics: { width: 390, height: 844, pixelRatio: 2, mobile: true, touch: true } },
+    },
+  } } });
+  assert.ok(started.sessionId, "Requires a live Chrome session");
+  session = `/session/${started.sessionId}`;
+
+  const run = (script, args = []) => request(`${session}/execute/sync`, "POST", { script, args });
+  const cdp = (cmd, params) =>
+    request(`${session}/goog/cdp/execute`, "POST", { cmd, params });
+  // Lab diagnostics only. Never send browser telemetry or visit external tiles.
+  await cdp("Network.enable", {});
+  await cdp("Network.setBlockedURLs", { urls: ["https://*"] });
+  await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
+    window.lab = { lcp: 0, shiftSum: 0, longestTask: 0, maxEvent: 0, interactions: 0 };
+    for (const type of ["largest-contentful-paint", "layout-shift", "longtask", "event"]) {
+      if (!PerformanceObserver.supportedEntryTypes.includes(type)) continue;
+      new PerformanceObserver(list => {
+        for (const e of list.getEntries()) {
+          if (type === "largest-contentful-paint") lab.lcp = Math.round(e.startTime);
+          if (type === "layout-shift" && !e.hadRecentInput) lab.shiftSum += e.value;
+          if (type === "longtask") lab.longestTask = Math.max(lab.longestTask, e.duration);
+          if (type === "event" && e.interactionId) {
+            lab.interactions++;
+            lab.maxEvent = Math.max(lab.maxEvent, e.duration);
+          }
+        }
+      }).observe({ type, buffered: true, durationThreshold: 16 });
+    }
+  ` });
+  const report = async (label, values) => {
+    const line = label + " " + JSON.stringify(values);
+    console.log(line);
+    if (process.env.GITHUB_STEP_SUMMARY)
+      await appendFile(process.env.GITHUB_STEP_SUMMARY, "- " + line + "\n");
+  };
+  const visible = selector => run(`
+    return [...document.querySelectorAll(arguments[0])].some(el => el.getClientRects().length);
+  `, [selector]);
+  const wait = selector => until(selector, () => visible(selector));
+  const touch = async (x, y, endX = x, endY = y) => {
+    const send = (type, touchPoints) => cdp("Input.dispatchTouchEvent", { type, touchPoints });
+    await send("touchStart", [{ x, y }]);
+    if (endX !== x || endY !== y) {
+      for (let i = 1; i <= 8; i++) {
+        await send("touchMove", [{ x: x + (endX - x) * i / 8, y: y + (endY - y) * i / 8 }]);
+        await sleep(20);
+      }
+    }
+    await send("touchEnd", []);
+  };
+  const point = async selector => {
+    await wait(selector);
+    return run(`
+      const el = [...document.querySelectorAll(arguments[0])].find(el => el.getClientRects().length);
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      const r = el.getBoundingClientRect();
+      return [r.left + r.width / 2, r.top + r.height / 2];
+    `, [selector]);
+  };
+  const tap = async selector => touch(...await point(selector));
+  const sample = async (label, action) => {
+    await run(`
+      window.framesLab = { last: performance.now(), gaps: [], active: true };
+      const sample = framesLab;
+      requestAnimationFrame(function tick(t) {
+        if (!sample.active) return;
+        if (sample.gaps.length < 900) sample.gaps.push(t - sample.last);
+        sample.last = t;
+        requestAnimationFrame(tick);
+      });
+    `);
+    await action();
+    await sleep(400);
+    const metrics = await run(`
+      framesLab.active = false;
+      const gaps = framesLab.gaps;
+      return { frames: gaps.length, over33ms: gaps.filter(n => n > 33.4).length,
+        maxGapMs: Math.round(Math.max(0, ...gaps)), scrollY, ...lab };
+    `);
+    await report(label, metrics);
+    assert.ok(metrics.frames > 0 && metrics.maxGapMs < 3000, label + ": stalled rendering");
+    assert.ok(metrics.longestTask < 3000, label + ": main thread blocked for 3s");
+  };
+  const go = path => request(session + "/url", "POST", { url: app + path });
+  const bar = 'nav[aria-label="Navigazione principale"]';
+  const explore = bar + ' a[href="/esplora"]';
+  const decisions = 'main a[href="/esplora/decisioni"]';
+  const albo = 'main a[href="/albo/"], main a[href="/albo"]';
+  const rows = 'main a[href^="/albo/albo-"]';
+  await go("/");
+  await wait(bar + ' a[href="/"]');
+  await wait("main h1");
+  await sleep(500);
+  await report("Oggi", await run("return { ...lab, scripts: performance.getEntriesByType('resource').filter(e => e.initiatorType === 'script').length }"));
+  const heaps = [];
+  for (let pass = 1; pass <= 2; pass++) {
+    await sample("Oggi → Esplora " + pass, async () => {
+      if (await visible(explore)) await tap(explore);
+      else {
+        await tap(bar + " .civic-explore-trigger");
+        await wait('.civic-explore a[href="/esplora"]');
+        await sleep(350);
+        await tap('.civic-explore a[href="/esplora"]');
+      }
+      await until("Esplora", async () => await run('return location.pathname.startsWith("/esplora")') &&
+        (await visible(decisions) || await visible(albo)));
+    });
+    if (!await visible(albo)) await tap(decisions);
+    await wait(albo);
+    const before = await run("return location.pathname");
+    await sample("Albo " + pass, async () => {
+      await tap(albo);
+      await wait(rows);
+    });
+    await sample("Scorrimento Albo " + pass, async () => {
+      const start = await run("return scrollY");
+      await touch(180, 600, 180, 220);
+      await until("Archive scroll", () => run("return scrollY > arguments[0]", [start]));
+    });
+    await request(session + "/back", "POST", {});
+    await wait(albo);
+    assert.equal(await run("return location.pathname"), before);
+    await tap(bar + ' a[href="/"]');
+    await until("Oggi", () => run('return location.pathname === "/" && !!document.querySelector("main h1")'));
+    await sleep(500);
+    await cdp("HeapProfiler.collectGarbage", {});
+    const { usedSize } = await cdp("Runtime.getHeapUsage", {});
+    heaps.push(usedSize);
+    await report("Ritorno " + pass, { heapBytes: usedSize, ...await cdp("Memory.getDOMCounters", {}) });
+  }
+  assert.ok(heaps[1] - heaps[0] < 64 * 1024 * 1024, "Repeated journey retained over 64 MiB");
+  await go("/atlante-territoriale/");
+  const map = "main .leaflet-container";
+  await wait(map);
+  const [x, y] = await point(map);
+  await sample("Atlante · spostamento", () => touch(x, y, x + 65, y - 45));
+  await sample("Atlante · zoom", () => tap(map + " .leaflet-control-zoom-in"));
+} finally {
+  if (session) await request(session, "DELETE").catch(() => {});
+  service.kill();
+}
