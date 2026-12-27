@@ -1,11 +1,14 @@
 import { lazy, Suspense, useEffect } from "react";
 import { useSearch } from "wouter";
 import { ArrowLeft } from "lucide-react";
-import { GeoLibreAtlasPilot } from "@/components/atlas/GeoLibreAtlasPilot";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { isGeoLibrePilotEnabled } from "@/lib/spatial/geoLibrePilot";
 import { AtlanteTerritoriale as LeafletAtlanteTerritoriale } from "./AtlanteTerritorialeExplorer";
 
+// The experimental viewer is not needed to use Leaflet or the thematic maps.
+const GeoLibreAtlasPilot = lazy(async () => ({
+  default: (await import("@/components/atlas/GeoLibreAtlasPilot")).GeoLibreAtlasPilot,
+}));
 const Environment = lazy(() => import("@/components/atlas/environment/Explorer"));
 const Changes = lazy(() => import("@/components/atlas/changes/Explorer"));
 const Roads = lazy(() => import("@/components/atlas/roads/Explorer"));
@@ -78,7 +81,9 @@ export function AtlanteTerritoriale() {
         </a>
         <span className="text-muted-foreground">GeoLibre sperimentale</span>
       </div>
-      <GeoLibreAtlasPilot />
+      <Suspense fallback={<MapSkeleton className="h-[calc(100svh-4rem)] rounded-none" />}>
+        <GeoLibreAtlasPilot />
+      </Suspense>
     </>
   );
 }

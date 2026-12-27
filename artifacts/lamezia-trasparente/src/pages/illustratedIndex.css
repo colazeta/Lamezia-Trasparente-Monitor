@@ -387,3 +387,12 @@
     margin-top: 0;
   }
 }
+
+.lx-grid a:active .lx-art,
+.lx-list a:active {
+  opacity: 0.78;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lx-grid .lx-art, .lx-list a { transition: opacity 100ms ease-out; }
+  .lx-grid a:active .lx-art, .lx-list a:active { transition-duration: 0s; }
+}
