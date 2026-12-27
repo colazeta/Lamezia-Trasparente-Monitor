@@ -21,9 +21,12 @@ const SCOUTED_CANONICAL_20261013: Record<string, CanonicalProposalPresentation> 
       "Valutare l'istituzione del senso unico in via Indipendenza.",
       "Verificare la stabilità dei versanti nelle aree di Casturi e Calia.",
       "Comunicare al Consiglio tempi previsti di avvio e completamento degli interventi.",
+      "Rendicontare gli interventi già eseguiti per ciascuna criticità segnalata.",
+      "Indicare le risorse individuate e motivare eventuali ritardi.",
     ],
     expectedOutcome:
       "Rendere verificabile la programmazione delle manutenzioni e affrontare le condizioni di pericolo che risultino confermate, senza presumere che le criticità riferite siano tutte accertate.",
+    editorialNote: "Il resoconto consiliare del 3 novembre riferisce il voto favorevole unanime; la promotrice lo conferma nel comunicato del 18 dicembre e riferisce una successiva interrogazione. Verbale, atto originale e protocollo non acquisiti. Nessuna prova di attuazione.",
   },
   "regolamento-servizio-taxi-usb-2026": {
     proposalId: "regolamento-servizio-taxi-usb-2026",

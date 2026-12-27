@@ -129,16 +129,16 @@ export function PerformanceDetail() {
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="eyebrow text-primary">
                 <Gauge className="h-3.5 w-3.5" />
-                Performance del Comune
+                Risultati del Comune
               </span>
               {categoryName ? (
-                <Badge variant="brand" className="text-[11px] shadow-none">
+                <Badge variant="outline">
                   <Layers className="mr-1 h-3 w-3" />
                   {categoryName}
                 </Badge>
               ) : null}
               {indicator.updateMode === "automatic" ? (
-                <Badge variant="outline" className="text-[11px] shadow-none">
+                <Badge variant="outline">
                   Aggiornamento automatico
                 </Badge>
               ) : null}

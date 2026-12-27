@@ -95,8 +95,6 @@ describe("officials write auth", () => {
 
 describe("officials CRUD + profile", () => {
   it("creates an official with full profile and reads it back", async () => {
-    const deliberaId = await createDelibera();
-
     const createRes = await authedPost("/api/officials").send({
       name: "Caio Test",
       role: "consigliere",
@@ -107,7 +105,6 @@ describe("officials CRUD + profile", () => {
       activities: [{ title: "Attività A", date: "2025-01-01" }],
       remunerations: [{ year: 2025, amount: 1234.5, type: "Gettoni" }],
       declarations: [{ title: "Dichiarazione 2024", date: "2025-05-01" }],
-      votes: [{ publicationId: deliberaId, vote: "contrario" }],
     });
 
     expect(createRes.status).toBe(201);
@@ -119,13 +116,12 @@ describe("officials CRUD + profile", () => {
     expect(createRes.body.activities).toHaveLength(1);
     expect(createRes.body.remunerations[0].amount).toBe(1234.5);
     expect(createRes.body.declarations).toHaveLength(1);
-    expect(createRes.body.votes).toHaveLength(1);
-    expect(createRes.body.votes[0].vote).toBe("contrario");
+    expect(createRes.body.votes).toEqual([]);
 
     const getRes = await request(app).get(`/api/officials/${id}`);
     expect(getRes.status).toBe(200);
     expect(getRes.body.name).toBe("Caio Test");
-    expect(getRes.body.votes[0].publicationId).toBe(deliberaId);
+    expect(getRes.body.votes).toEqual([]);
   });
 
   it("replaces profile data on update", async () => {
@@ -214,36 +210,32 @@ describe("officials CRUD + profile", () => {
 });
 
 describe("delibera voting breakdown", () => {
-  it("matches per-person votes and tallies", async () => {
+  it("does not accept, disclose, count or overwrite unreviewed votes", async () => {
     const deliberaId = await createDelibera();
-
-    const a = await authedPost("/api/officials").send({
-      name: "Votante Uno",
-      role: "consigliere",
-      votes: [{ publicationId: deliberaId, vote: "favorevole" }],
-    });
-    const b = await authedPost("/api/officials").send({
-      name: "Votante Due",
-      role: "consigliere",
-      votes: [{ publicationId: deliberaId, vote: "contrario" }],
-    });
-    createdOfficialIds.push(a.body.id, b.body.id);
-
+    const input = { name: "Profilo sintetico", role: "consigliere" };
+    const vote = { publicationId: deliberaId, vote: "favorevole" };
+    const profile = await authedPost("/api/officials").send(input);
+    expect(profile.status).toBe(201);
+    const id = profile.body.id;
+    createdOfficialIds.push(id);
+    for (const path of ["/api/officials", `/api/officials/${id}`]) {
+      const res = await authedPost(path).send({ ...input, votes: [vote] });
+      expect(res.status).toBe(400);
+    }
+    await db.insert(officialVotesTable).values({ ...vote, officialId: id });
     const res = await request(app).get(`/api/delibere/${deliberaId}/votes`);
     expect(res.status).toBe(200);
-    expect(res.body.delibera.id).toBe(deliberaId);
-    expect(res.body.tally.favorevole).toBe(1);
-    expect(res.body.tally.contrario).toBe(1);
-    expect(res.body.votes).toHaveLength(2);
-
-    const breakdownVote = res.body.votes.find(
-      (v: { name: string }) => v.name === "Votante Uno",
-    );
-    const profileRes = await request(app).get(`/api/officials/${a.body.id}`);
-    const profileVote = profileRes.body.votes.find(
-      (v: { publicationId: number }) => v.publicationId === deliberaId,
-    );
-    expect(breakdownVote.vote).toBe(profileVote.vote);
+    expect(res.body).toMatchObject({
+      delibera: { id: deliberaId }, votesAvailable: false, votes: [],
+      tally: { favorevole: 0, contrario: 0, assente: 0, astenuto: 0 },
+    });
+    const getRes = await request(app).get(`/api/officials/${id}`);
+    expect(getRes.body.votes).toEqual([]);
+    const update = await authedPost(`/api/officials/${id}`).send(input);
+    expect(update.body.votes).toEqual([]);
+    const historical = await db.select().from(officialVotesTable)
+      .where(eq(officialVotesTable.officialId, id));
+    expect(historical).toHaveLength(1);
   });
 
   it("returns 404 for a non-delibera publication", async () => {

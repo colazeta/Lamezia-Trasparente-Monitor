@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { 
@@ -222,7 +223,7 @@ export function ThemeDetail() {
             <span className="block h-1.5 w-full bg-brand" />
             <div className="p-6 md:p-8 space-y-5">
               <div className="flex items-center gap-3 flex-wrap">
-                <Badge variant="outline" className="font-mono text-xs uppercase tracking-wider bg-muted/40">
+                <Badge variant="outline" className="text-sm">
                   {theme.categoryName}
                 </Badge>
                 <Badge variant={statusInfo.variant as any} className="gap-1.5 shadow-none px-3 py-1">
@@ -234,6 +235,7 @@ export function ThemeDetail() {
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight leading-[1.1] text-foreground">
                 {theme.title}
               </h1>
+              <CivicRecordLink recordId={`tema:${theme.id}`} title={theme.title} />
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground font-mono">
                 <div className="flex items-center gap-1.5">
@@ -380,7 +382,7 @@ export function ThemeDetail() {
               <Separator className="my-4" />
               <FeedSubscribeButton
                 feedPath={`/feeds/temi/${themeId}.xml`}
-                title={`Tema: ${theme.title} — Lamezia Trasparente`}
+                title={`Tema: ${theme.title} — a Lumera`}
                 label="Abbonati al feed RSS"
                 variant="ghost"
                 className="w-full justify-start text-muted-foreground"
@@ -521,7 +523,7 @@ export function ThemeDetail() {
                     <CardContent className="p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2">
-                          <Badge variant="outline" className="font-mono text-xs">{act.type}</Badge>
+                          <Badge variant="outline">{act.type}</Badge>
                           <span className="text-xs text-muted-foreground font-mono">Atto N. {act.number}</span>
                         </div>
                         <h4 className="font-display font-bold text-lg leading-tight mb-2">{act.title}</h4>
@@ -551,7 +553,7 @@ export function ThemeDetail() {
                         <div className="text-sm text-muted-foreground mb-3">{contract.description}</div>
                         <div className="flex flex-wrap gap-2 text-xs">
                           <Badge variant="secondary">{contract.procedureType}</Badge>
-                          <span className="flex items-center gap-1 px-2 py-1 bg-muted/50 rounded-md border border-border text-muted-foreground">
+                          <span className="flex items-center gap-1 text-muted-foreground">
                             <strong className="text-foreground">Fornitore:</strong> {contract.supplier}
                           </span>
                         </div>
@@ -586,7 +588,7 @@ export function ThemeDetail() {
                       <CardHeader className={`p-4 pb-2 ${email.direction === 'inviata' ? 'bg-brand/5' : 'bg-muted/30'}`}>
                         <div className="flex justify-between items-start gap-4">
                           <div>
-                            <Badge variant={email.direction === 'inviata' ? 'brand' : 'outline'} className="mb-2 uppercase text-[10px] font-mono">
+                            <Badge variant="outline" className="mb-1">
                               {email.direction === 'inviata' ? 'Inviata (Civica)' : 'Ricevuta (Comune)'}
                             </Badge>
                             <CardTitle className="text-base font-display">{email.subject}</CardTitle>

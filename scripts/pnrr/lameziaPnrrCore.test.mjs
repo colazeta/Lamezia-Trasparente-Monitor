@@ -1,8 +1,10 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
   buildAlboEvidenceArchive,
   buildOpenCupProjectUrl,
+  buildPnrrVerification,
   buildStaticPnrrDataset,
   cleanHtmlText,
   deriveMunicipalAttachmentMetadata,
@@ -11,8 +13,11 @@ import {
   findNewProjectCups,
   parseMunicipalPnrrProject,
   parseOpenCupProject,
+  pnrrFetchFailureLabel,
+  pnrrShouldRetryHttpStatus,
   reconcileOpenCupAcquisition,
   stableDatasetPayload,
+  stableStringify,
   validateCoverageRegression,
   validateStaticPnrrDataset,
 } from "./lameziaPnrrCore.mjs";
@@ -294,6 +299,50 @@ test("OpenCUP acquisition tracks fresh, stale and pending transitions", () => {
     }).opencup_acquisition,
     pending.opencup_acquisition,
   );
+});
+
+test("OpenCUP municipality permutation retains exact reviewed payload and timestamps", () => {
+  const attemptedAt = "2026-12-05T20:25:06.016Z";
+  const acquiredAt = "2026-09-03T11:10:38.924Z";
+  const before = "FALERNA, PIANOPOLI, NOCERA TIRINESE, SAN PIETRO A MAIDA, LAMEZIA TERME, CORTALE, CURINGA, PLATANIA, FEROLETO ANTICO, GIZZERIA, JACURSO";
+  const after = "LAMEZIA TERME, CORTALE, CURINGA, FALERNA, FEROLETO ANTICO, SAN PIETRO A MAIDA, JACURSO, NOCERA TIRINESE, PIANOPOLI, PLATANIA, GIZZERIA";
+  const record = (municipality, extra = {}) => {
+    const payload = {
+      cup: "C34H22000300006",
+      location: { province: "CATANZARO", municipality },
+      ...extra,
+    };
+    return {
+      ...payload,
+      source_record_hash: createHash("sha256").update(stableStringify(payload)).digest("hex"),
+    };
+  };
+  const previous = record(before);
+  const incoming = record(after);
+  const acquisition = { status: "fresh", acquired_at: acquiredAt,
+    status_observed_at: acquiredAt, fallback_used: false };
+  const reconcile = (fetchedOpenCup, previousAcquisition = acquisition) =>
+    reconcileOpenCupAcquisition({
+      attemptedAt, previousOpenCup: previous, previousAcquisition, fetchedOpenCup,
+    });
+  assert.notEqual(previous.source_record_hash, incoming.source_record_hash);
+  assert.deepEqual(reconcile(incoming), { opencup: previous, opencup_acquisition: acquisition });
+
+  for (const changed of [
+    record(after.replace("SAN PIETRO A MAIDA", "MAIDA")),
+    record(after + ", GIZZERIA"),
+    record(after + ","),
+    record(after, { planned_cost_eur: 1 }),
+    { ...incoming, source_record_hash: "0".repeat(64) },
+  ]) {
+    const result = reconcile(changed);
+    assert.equal(result.opencup, changed);
+    assert.equal(result.opencup_acquisition.acquired_at, attemptedAt);
+  }
+  const recovered = reconcile(incoming, { ...acquisition, status: "stale", fallback_used: true });
+  assert.equal(recovered.opencup, incoming);
+  assert.equal(recovered.opencup_acquisition.status, "fresh");
+  assert.equal(recovered.opencup_acquisition.acquired_at, attemptedAt);
 });
 
 test("OpenCUP provenance hashes are validated against the acquired payload", () => {
@@ -734,4 +783,50 @@ function publicRecord({ id, subject }) {
   assert.equal(allowed.archived_path, "revoked.pdf");
   assert.notEqual(allowed.evidence_hash, denied.evidence_hash);
   assert.equal(record.archived_document.storage_path, "revoked.pdf");
+});
+
+test("remote receipts distinguish the retained edition, reject partial checks and compare source data only", () => {
+  const edition = "2026-09-03T11:10:38.924Z";
+  const checkedAt = "2026-12-12T10:00:00.000Z";
+  const candidate = {
+    metadata: {
+      source_index_hash: "municipal",
+      opencup_source_hash: "opencup",
+      materialized_at: checkedAt,
+    },
+    coverage: { projects_with_opencup_fresh: 1, municipal_attachments: 2 },
+    projects: [{
+      cup: CUP, opencup: { cup: CUP },
+      opencup_acquisition: { status: "fresh", fallback_used: false },
+      albo_evidence_ids: ["a", "b"], amount_eur: 4,
+    }],
+  };
+  const published = structuredClone(candidate);
+  published.metadata.materialized_at = edition;
+  published.projects[0].canonical = { id: "local" };
+  published.projects[0].albo_evidence_ids = ["a"];
+  const receipt = buildPnrrVerification(candidate, published, checkedAt);
+  assert.equal(receipt.edition, edition);
+  assert.equal(receipt.checkedAt, checkedAt);
+  assert.equal(receipt.attachments, 2);
+  assert.throws(() => buildPnrrVerification(candidate, published, "2024-01-01T00:00:00Z"), /date/);
+  const stale = structuredClone(candidate);
+  stale.projects[0].opencup_acquisition.status = "stale";
+  assert.throws(() => buildPnrrVerification(stale, published, checkedAt), /successful OpenCUP/);
+  const changed = structuredClone(candidate);
+  changed.projects[0].amount_eur = 5;
+  assert.throws(() => buildPnrrVerification(changed, published, checkedAt), /differ/);
+});
+
+test("PNRR fetch diagnostics distinguish safe failure classes without raw messages", () => {
+  const hidden = "sensitive network details";
+  assert.equal(pnrrFetchFailureLabel(new TypeError(hidden, { cause: { code: "ENOTFOUND" } })), "DNS name not found (ENOTFOUND)");
+  assert.equal(pnrrFetchFailureLabel({ name: "TimeoutError", message: hidden }), "request timed out");
+  assert.equal(pnrrFetchFailureLabel({ cause: { code: "CERT_HAS_EXPIRED", message: hidden } }), "TLS certificate expired (CERT_HAS_EXPIRED)");
+  assert.equal(pnrrFetchFailureLabel({ code: hidden, message: hidden }), "unclassified fetch failure");
+});
+
+test("PNRR fetch only retries explicitly transient HTTP outcomes", () => {
+  for (const status of [401, 403, 404, 410, 418]) assert.equal(pnrrShouldRetryHttpStatus(status), false);
+  for (const status of [408, 429, 500, 503]) assert.equal(pnrrShouldRetryHttpStatus(status), true);
 });

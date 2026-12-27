@@ -1,0 +1,13 @@
+{
+  "name": "@workspace/civic-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "pnpm --filter @workspace/scripts exec node --import tsx --test ../lib/civic-atlas/src/*.test.ts ../artifacts/lamezia-trasparente/scripts/civic-*.test.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./query": "./src/query.ts"
+  }
+}

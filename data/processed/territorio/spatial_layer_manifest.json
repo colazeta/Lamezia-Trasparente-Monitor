@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-09-01T19:08:35.895Z",
+  "generated_at": "2026-12-12T08:40:48.670Z",
   "scope": {
     "municipality": "Lamezia Terme",
     "istat_code": "079160"
@@ -33,10 +33,10 @@
       "content_status": "populated",
       "feature_count": 317,
       "excluded_feature_count": 0,
-      "sha256": "9f236f542d803f9c9e900e19b285fa2c7e20ea565c78163f40c17d7101b35476",
-      "source_label": "ISTAT — Basi territoriali 2021 e dati per sezioni di censimento 2023",
+      "sha256": "07d63c4fdbb31df58c26b649fc82d4d7d4f5f4bf706554c788c5301be6de7042",
+      "source_label": "ISTAT — Basi territoriali 2021 e dati per sezioni di censimento 2021 e 2023",
       "licence": "CC BY 4.0 unless otherwise indicated by ISTAT",
-      "source_modified": "geometrie 2021; indicatori 2023",
+      "source_modified": "geometrie 2021; indicatori 2021 e 2023",
       "publication_note": "I valori mancanti restano distinti dallo zero; la copertura degli indicatori è documentata nei metadati associati."
     },
     {
