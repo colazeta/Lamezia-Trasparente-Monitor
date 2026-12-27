@@ -87,7 +87,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261126 = [
         "evidenceLevel": "fonte_ufficiale"
       },
       {
-        "id": "approdo-turistico-leggero-gruppo-pd-2026-calendarizzazione-20261223",
+        "id": "approdo-turistico-leggero-gruppo-pd-2026-calendarizzazione-2026-12-23",
         "date": "2026-12-23",
         "type": "calendarizzazione",
         "title": "Iscritta all’ordine del giorno del 30 dicembre",
