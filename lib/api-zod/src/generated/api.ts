@@ -9,6 +9,150 @@ import * as zod from 'zod';
 
 
 /**
+ * Private no-store metadata. Row estimates are nullable and are not exact counts. This operation does not certify complete ingestion or schema equivalence.
+ * @summary Inspect the live PostgreSQL catalog as the sole database owner
+ */
+export const GetDatabaseInspectionCatalogResponse = zod.object({
+  "capturedAt": zod.string(),
+  "database": zod.string(),
+  "version": zod.string(),
+  "bytes": zod.number(),
+  "migrationCount": zod.number().nullable(),
+  "tables": zod.array(zod.object({
+  "name": zod.string(),
+  "schema": zod.string(),
+  "estimatedRows": zod.number().nullable(),
+  "bytes": zod.number(),
+  "rls": zod.boolean(),
+  "registered": zod.boolean(),
+  "columns": zod.array(zod.object({
+  "name": zod.string(),
+  "type": zod.string(),
+  "nullable": zod.boolean(),
+  "default": zod.string().nullable(),
+  "ordinal": zod.number(),
+  "primaryKey": zod.boolean(),
+  "redacted": zod.boolean()
+})),
+  "relations": zod.array(zod.object({
+  "name": zod.string(),
+  "columns": zod.array(zod.string()),
+  "targetSchema": zod.string(),
+  "targetTable": zod.string(),
+  "targetColumns": zod.array(zod.string()),
+  "definition": zod.string(),
+  "validated": zod.boolean()
+})),
+  "indexes": zod.array(zod.object({
+  "name": zod.string(),
+  "definition": zod.string(),
+  "valid": zod.boolean()
+})),
+  "constraints": zod.array(zod.object({
+  "name": zod.string(),
+  "type": zod.string(),
+  "definition": zod.string(),
+  "validated": zod.boolean()
+})),
+  "issues": zod.array(zod.string())
+})),
+  "missingTables": zod.array(zod.string()),
+  "projectReconciliation": zod.object({
+  "status": zod.enum(['verified', 'review_required', 'not_materialized']),
+  "sourceSnapshotAt": zod.string().nullable(),
+  "sourceRecords": zod.number(),
+  "projectRecords": zod.number(),
+  "canonicalProjects": zod.number(),
+  "resolvedCandidates": zod.number(),
+  "unresolvedCandidates": zod.number(),
+  "unprocessedRecords": zod.number(),
+  "currentFieldDecisions": zod.number(),
+  "fieldsWithAlternatives": zod.number(),
+  "typedValueMismatches": zod.number(),
+  "unmappedLegacyRows": zod.number(),
+  "legacyValueMismatches": zod.number()
+}).optional().describe('Exact PNRR reconciliation counts for registered source snapshots. Does not certify the completeness of external sources or CUP validity with the issuer.')
+})
+
+
+/**
+ * Repeatable-read read-only transaction. Values are text or null; list cells are limited to 2048 characters, with truncation declared. Sensitive credential columns are redacted. Search values are parameterised; table and column names are allowlisted. Query timeout is three seconds per statement.
+ * @summary Read a bounded page from a registered application table
+ */
+export const getDatabaseInspectionRowsPathNameRegExp = new RegExp('^[a-z_][a-z0-9_]\*$');
+
+
+export const GetDatabaseInspectionRowsParams = zod.object({
+  "name": zod.coerce.string().regex(getDatabaseInspectionRowsPathNameRegExp)
+})
+
+export const getDatabaseInspectionRowsQueryPageDefault = 1;
+export const getDatabaseInspectionRowsQueryPageMax = 1000;
+
+export const getDatabaseInspectionRowsQueryPageSizeDefault = 50;
+export const getDatabaseInspectionRowsQueryPageSizeMax = 100;
+
+export const getDatabaseInspectionRowsQueryValueMax = 200;
+
+export const getDatabaseInspectionRowsQueryMatchDefault = `contains`;
+export const getDatabaseInspectionRowsQueryDirectionDefault = `asc`;
+
+export const GetDatabaseInspectionRowsQueryParams = zod.object({
+  "page": zod.coerce.number().min(1).max(getDatabaseInspectionRowsQueryPageMax).default(getDatabaseInspectionRowsQueryPageDefault),
+  "pageSize": zod.coerce.number().min(1).max(getDatabaseInspectionRowsQueryPageSizeMax).default(getDatabaseInspectionRowsQueryPageSizeDefault),
+  "column": zod.coerce.string().optional(),
+  "value": zod.coerce.string().max(getDatabaseInspectionRowsQueryValueMax).optional(),
+  "match": zod.enum(['contains', 'equals']).default(getDatabaseInspectionRowsQueryMatchDefault),
+  "sort": zod.coerce.string().optional(),
+  "direction": zod.enum(['asc', 'desc']).default(getDatabaseInspectionRowsQueryDirectionDefault)
+})
+
+export const GetDatabaseInspectionRowsResponse = zod.object({
+  "table": zod.string(),
+  "capturedAt": zod.string(),
+  "rows": zod.array(zod.object({
+  "values": zod.record(zod.string(), zod.string().nullable()),
+  "truncated": zod.array(zod.string())
+})),
+  "total": zod.number(),
+  "page": zod.number(),
+  "pageSize": zod.number()
+})
+
+
+/**
+ * The key is a JSON object mapping every primary-key column to its textual value. Each key value is limited to 512 characters. Detail cells are limited to 65536 characters with explicit truncation. A missing record returns an empty rows array.
+ * @summary Read one internal record by its complete primary key
+ */
+export const getDatabaseInspectionRecordPathNameRegExp = new RegExp('^[a-z_][a-z0-9_]\*$');
+
+
+export const GetDatabaseInspectionRecordParams = zod.object({
+  "name": zod.coerce.string().regex(getDatabaseInspectionRecordPathNameRegExp)
+})
+
+export const getDatabaseInspectionRecordQueryKeyMax = 4096;
+
+
+
+export const GetDatabaseInspectionRecordQueryParams = zod.object({
+  "key": zod.coerce.string().max(getDatabaseInspectionRecordQueryKeyMax)
+})
+
+export const GetDatabaseInspectionRecordResponse = zod.object({
+  "table": zod.string(),
+  "capturedAt": zod.string(),
+  "rows": zod.array(zod.object({
+  "values": zod.record(zod.string(), zod.string().nullable()),
+  "truncated": zod.array(zod.string())
+})),
+  "total": zod.number(),
+  "page": zod.number(),
+  "pageSize": zod.number()
+})
+
+
+/**
  * Returns server health status
  * @summary Health check
  */
@@ -1658,7 +1802,7 @@ export const ListConvocazioniResponse = zod.array(ListConvocazioniResponseItem)
 
 
 /**
- * @summary Get a single seduta with its stenographic report
+ * @summary Get meeting metadata without unverified reports, speeches or votes
  */
 export const GetSedutaParams = zod.object({
   "id": zod.coerce.number()
@@ -1755,153 +1899,7 @@ export const GetSedutaResponse = zod.object({
   "source_fingerprint_verified": zod.boolean()
 })
 }).and(zod.object({
-  "hasReport": zod.boolean(),
-  "summary": zod.string().nullable(),
-  "interventions": zod.array(zod.object({
-  "id": zod.number(),
-  "speakerName": zod.string(),
-  "speakerRole": zod.string().nullish(),
-  "content": zod.string(),
-  "position": zod.number()
-})),
-  "organo": zod.union([zod.object({
-  "id": zod.number(),
-  "type": zod.string().describe('consiglio | giunta | commissione'),
-  "name": zod.string(),
-  "slug": zod.string()
-}),zod.null()]),
-  "votes": zod.array(zod.object({
-  "officialId": zod.number(),
-  "name": zod.string(),
-  "slug": zod.string(),
-  "vote": zod.enum(['favorevole', 'contrario', 'astenuto', 'assente'])
-})),
-  "odgPoints": zod.array(zod.object({
-  "index": zod.number().describe('Numero progressivo del punto ODG'),
-  "text": zod.string().describe('Testo del punto all\'ordine del giorno'),
-  "macrotema": zod.string().describe('Ambito tematico classificato automaticamente'),
-  "outcomes": zod.array(zod.object({
-  "type": zod.enum(['delibera', 'albo', 'contract']).describe('Tipo di atto collegato'),
-  "id": zod.number(),
-  "title": zod.string(),
-  "matchedBy": zod.enum(['keywords', 'position']).describe('Come è stato trovato il collegamento')
-})).describe('Atti\/contratti collegati a questo specifico punto ODG')
-})).describe('Punti all\'ordine del giorno estratti dal testo della convocazione, con macrotema per punto.')
-}))
-
-
-/**
- * @summary Create or replace the stenographic report of a seduta
- */
-export const UpsertSedutaReportParams = zod.object({
-  "id": zod.coerce.number()
-})
-
-
-
-
-
-export const UpsertSedutaReportBody = zod.object({
-  "summary": zod.string().optional(),
-  "interventions": zod.array(zod.object({
-  "speakerName": zod.string().min(1),
-  "speakerRole": zod.string().optional(),
-  "content": zod.string().min(1)
-}))
-})
-
-export const UpsertSedutaReportResponse = zod.object({
-  "id": zod.number(),
-  "publicId": zod.string().describe('Stable cross-surface identifier derived from progressivo.'),
-  "progressivo": zod.string(),
-  "tipologia": zod.string(),
-  "category": zod.string(),
-  "subcategory": zod.string().nullish(),
-  "provenienza": zod.string().nullish(),
-  "oggetto": zod.string(),
-  "dataAtto": zod.string().nullish(),
-  "pubStart": zod.string().nullish(),
-  "pubEnd": zod.string().nullish(),
-  "numRegSet": zod.string().nullish(),
-  "numRegGen": zod.string().nullish(),
-  "cups": zod.array(zod.string()),
-  "pnrrMission": zod.string().nullish(),
-  "isPnrr": zod.boolean(),
-  "attachments": zod.array(zod.object({
-  "name": zod.string(),
-  "tipo": zod.string(),
-  "officialUrl": zod.string().describe('Direct download link to the specific document on the official portal'),
-  "storagePath": zod.string().nullable().describe('Path of the locally-archived copy, or null if not archived'),
-  "contentType": zod.string().nullable(),
-  "size": zod.number().nullable()
-})).optional(),
-  "isNew": zod.boolean(),
-  "firstSeenAt": zod.string(),
-  "macrotema": zod.enum(['ambiente', 'scuole', 'strade', 'sociale', 'cultura', 'mobilita', 'altro']).describe('Spending area automatically classified from the act text'),
-  "brief": zod.string().nullish().describe('AI-generated plain-language summary (\"In breve\")'),
-  "briefManual": zod.boolean().optional().describe('True when the \"In breve\" summary was written\/curated by hand; the automatic batch never overwrites it.'),
-  "briefGeneratedAt": zod.string().nullish().describe('When the \"In breve\" summary was last generated or edited (ISO 8601).'),
-  "odgMacrotemi": zod.array(zod.string()).optional().describe('Per convocazioni — macrotemi aggregati dai punti ODG (può coprire più temi). Vuoto per gli altri tipi di atti.'),
-  "presentation": zod.object({
-  "display_title": zod.string(),
-  "action_id": zod.string().nullable(),
-  "action_label": zod.string().nullable(),
-  "search_text": zod.string(),
-  "area_theme": zod.object({
-  "schema_version": zod.string(),
-  "taxonomy_id": zod.string(),
-  "taxonomy_version": zod.string(),
-  "theme_id": zod.string().nullable(),
-  "theme_label": zod.string().nullable(),
-  "confidence": zod.union([zod.literal('high'),zod.literal('medium'),zod.literal(null)]).nullable(),
-  "basis": zod.enum(['deterministic_rule', 'manual_override', 'fallback']),
-  "rule_id": zod.string().nullable(),
-  "evidence": zod.array(zod.object({
-  "rule_id": zod.string(),
-  "input_field": zod.string(),
-  "matched_terms": zod.array(zod.string())
-})),
-  "null_reason": zod.union([zod.literal('input_withheld_for_privacy'),zod.literal('input_missing'),zod.literal('not_classified'),zod.literal('ambiguous_match'),zod.literal(null)]).nullable(),
-  "override": zod.object({
-  "id": zod.string(),
-  "theme_id": zod.string(),
-  "confidence": zod.enum(['high', 'medium']),
-  "rationale": zod.string(),
-  "previous_theme_id": zod.string().nullable(),
-  "previous_rule_id": zod.string().nullable()
-}).nullable()
-}),
-  "standardisation": zod.object({
-  "schema_version": zod.string(),
-  "profile_id": zod.string(),
-  "profile_version": zod.string(),
-  "input_field": zod.string(),
-  "input_field_preserved": zod.boolean(),
-  "status": zod.enum(['unchanged', 'standardised_automatically', 'review_required']),
-  "transformations": zod.array(zod.string()),
-  "layout_flags": zod.array(zod.string()),
-  "review_reasons": zod.array(zod.string())
-})
-}),
-  "publicSafety": zod.object({
-  "policy_id": zod.string(),
-  "policy_version": zod.string(),
-  "standardisation_profile_id": zod.string(),
-  "standardisation_profile_version": zod.string(),
-  "public_visibility": zod.enum(['publishable', 'publishable_with_minimisation', 'metadata_only']),
-  "privacy_risk": zod.enum(['low', 'medium', 'high']),
-  "reason": zod.string().nullable(),
-  "projection_schema_version": zod.string(),
-  "attachments_attested": zod.boolean(),
-  "markdown_attested": zod.boolean(),
-  "attestation_status": zod.enum(['valid', 'legacy_missing', 'invalid', 'stale', 'source_changed']),
-  "attestation_reason": zod.union([zod.literal(null),zod.literal('missing'),zod.literal('invalid_schema'),zod.literal('invalid_timestamp'),zod.literal('invalid_source'),zod.literal('invalid_fingerprint'),zod.literal('stale_policy'),zod.literal('stale_profile'),zod.literal('invalid_decision'),zod.literal('invalid_presentation'),zod.literal('source_changed')]).nullable(),
-  "attestation_source": zod.union([zod.literal('albo_ingestion'),zod.literal(null)]).nullable(),
-  "attested_at": zod.coerce.date().nullable(),
-  "source_fingerprint_verified": zod.boolean()
-})
-}).and(zod.object({
-  "hasReport": zod.boolean(),
+  "hasReport": zod.boolean().describe('Always false here. Summary is null and both interventions and votes are empty.'),
   "summary": zod.string().nullable(),
   "interventions": zod.array(zod.object({
   "id": zod.number(),
@@ -2021,7 +2019,7 @@ export const GetOrganoResponse = zod.object({
   "type": zod.string().describe('consiglio | giunta | commissione'),
   "date": zod.string().nullable(),
   "agenda": zod.string().nullable(),
-  "hasReport": zod.boolean(),
+  "hasReport": zod.boolean().describe('Always false on this legacy endpoint, independent of the signed archive.'),
   "publicationId": zod.number().nullable(),
   "organo": zod.union([zod.object({
   "id": zod.number(),
@@ -2048,7 +2046,7 @@ export const ListSeduteResponseItem = zod.object({
   "type": zod.string().describe('consiglio | giunta | commissione'),
   "date": zod.string().nullable(),
   "agenda": zod.string().nullable(),
-  "hasReport": zod.boolean(),
+  "hasReport": zod.boolean().describe('Always false on this legacy endpoint, independent of the signed archive.'),
   "publicationId": zod.number().nullable(),
   "organo": zod.union([zod.object({
   "id": zod.number(),
@@ -2355,6 +2353,8 @@ export const ListOfficialsResponse = zod.array(ListOfficialsResponseItem)
 
 
 
+export const createOfficialBodyVotesMax = 0;
+
 
 
 export const CreateOfficialBody = zod.object({
@@ -2385,7 +2385,7 @@ export const CreateOfficialBody = zod.object({
   "votes": zod.array(zod.object({
   "publicationId": zod.number(),
   "vote": zod.enum(['favorevole', 'contrario', 'astenuto', 'assente'])
-})).optional()
+})).max(createOfficialBodyVotesMax).optional().describe('Legacy field. Non-empty input is rejected.')
 })
 
 
@@ -2464,6 +2464,8 @@ export const UpdateOfficialParams = zod.object({
 
 
 
+export const updateOfficialBodyVotesMax = 0;
+
 
 
 export const UpdateOfficialBody = zod.object({
@@ -2494,7 +2496,7 @@ export const UpdateOfficialBody = zod.object({
   "votes": zod.array(zod.object({
   "publicationId": zod.number(),
   "vote": zod.enum(['favorevole', 'contrario', 'astenuto', 'assente'])
-})).optional()
+})).max(updateOfficialBodyVotesMax).optional().describe('Legacy field. Non-empty input is rejected.')
 })
 
 export const UpdateOfficialResponse = zod.object({
@@ -2554,13 +2556,14 @@ export const UpdateOfficialResponse = zod.object({
 
 
 /**
- * @summary Voting breakdown for a single delibera
+ * @summary Get the act and availability of validated votes
  */
 export const GetDeliberaVotesParams = zod.object({
   "id": zod.coerce.number()
 })
 
 export const GetDeliberaVotesResponse = zod.object({
+  "votesAvailable": zod.boolean().describe('False means counts are placeholders for compatibility, not evidence that no vote took place.'),
   "delibera": zod.object({
   "id": zod.number(),
   "publicId": zod.string().describe('Stable cross-surface identifier derived from progressivo.'),

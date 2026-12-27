@@ -10,6 +10,8 @@ import type { DeliberaVotesTally } from './deliberaVotesTally';
 import type { Publication } from './publication';
 
 export interface DeliberaVotes {
+  /** False means counts are placeholders for compatibility, not evidence that no vote took place. */
+  votesAvailable: boolean;
   delibera: Publication;
   tally: DeliberaVotesTally;
   votes: DeliberaVoteEntry[];

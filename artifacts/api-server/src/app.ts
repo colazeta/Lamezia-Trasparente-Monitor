@@ -18,20 +18,29 @@ import router from "./routes";
 import changeSentinelRouter from "./routes/changeSentinel";
 import mcpRouter from "./routes/mcp";
 import { logger } from "./lib/logger";
+import { getMigrationHealth } from "./lib/migrationStatus";
+import { sourceSnapshotStartup } from "./lib/sourceSnapshotRuntime";
+import { createOperationalHealthRouter } from "./routes/operationalHealth";
+import { guardLegacySedute, legacySedutePath } from "./middlewares/guardLegacySedute";
+import { requireClerkConfiguration } from "./middlewares/requireClerkConfiguration";
 
 const app: Express = express();
 
 app.set("trust proxy", true);
+
+// The retired report endpoint must run before request logging and body parsers.
+app.use(guardLegacySedute);
 
 app.use(
   pinoHttp({
     logger,
     serializers: {
       req(req) {
+        const path = req.url?.split("?")[0];
         return {
           id: req.id,
           method: req.method,
-          url: req.url?.split("?")[0],
+          url: path && legacySedutePath(path) ? "[percorso riservato]" : path,
         };
       },
       res(res) {
@@ -47,6 +56,16 @@ app.get("/api/healthz", (_req: Request, res: Response) => {
   const data = HealthCheckResponse.parse({ status: "ok" });
   res.json(data);
 });
+
+// Operational readiness must remain observable while private auth is missing.
+app.use(
+  "/api/healthz",
+  createOperationalHealthRouter({
+    migrations: getMigrationHealth,
+    snapshots: sourceSnapshotStartup.getState,
+    logError: () => logger.error("Failed to read database migration readiness"),
+  }),
+);
 
 // Clerk proxy must be before body parsers (streams raw bytes)
 app.use(CLERK_PROXY_PATH, clerkProxyMiddleware());
@@ -67,6 +86,7 @@ app.use("/api", changeSentinelRouter);
 app.use("/api/mcp", mcpRouter);
 
 // Clerk session middleware — resolves key from host for multi-domain support
+app.use(requireClerkConfiguration);
 app.use(
   clerkMiddleware((req) => ({
     publishableKey: publishableKeyFromHost(
@@ -78,14 +98,17 @@ app.use(
 
 app.use("/api", router);
 
-app.use(
-  (err: unknown, req: Request, res: Response, _next: NextFunction) => {
+app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
+  // JSON parsing and DB errors can carry the original body or SQL values.
+  if (legacySedutePath(req.path)) {
+    req.log?.error("Errore nella consultazione istituzionale");
+  } else {
     req.log?.error({ err }, "Unhandled request error");
-    if (res.headersSent) {
-      return;
-    }
-    res.status(500).json({ error: "Errore interno del server" });
-  },
-);
+  }
+  if (res.headersSent) {
+    return;
+  }
+  res.status(500).json({ error: "Errore interno del server" });
+});
 
 export default app;

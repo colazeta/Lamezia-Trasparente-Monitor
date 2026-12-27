@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { checkCivicPublicSnapshot } from "./check-civic-public-snapshot.mjs";
+import { assertMultiSourceContractsDataset } from "./lib/contractsDatasetValidation.mjs";
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import { constants } from "node:fs";
 import path from "node:path";
@@ -42,7 +44,7 @@ const SOURCE_HEALTH_FORBIDDEN_TEXT = [
   '"tMean"',
 ];
 const REQUIRED_PUBLIC_TEXT = [
-  "rendiamoLameziaTrasparente",
+  "a Lumera",
   "Osservatorio Civico Indipendente",
 ];
 const REQUIRED_CONTRACT_BUNDLE_TEXT = [
@@ -202,87 +204,6 @@ function assertHealthzMarker(healthz, healthzPath) {
   }
 }
 
-function assertStaticContractsDataset(dataset, datasetPath) {
-  if (
-    !dataset ||
-    typeof dataset !== "object" ||
-    Array.isArray(dataset) ||
-    dataset.schemaVersion !== "lamezia-contracts-current.v1" ||
-    !Array.isArray(dataset.contracts) ||
-    dataset.anacConnection?.schemaVersion !== "anac-bdncp-connection.v1" ||
-    !dataset.storylines ||
-    typeof dataset.storylines !== "object"
-  ) {
-    throw new Error(
-      `Static contracts dataset has an invalid schema: ${datasetPath}`,
-    );
-  }
-
-  if (
-    dataset.source?.scope !== "current-albo-window" ||
-    dataset.source?.publicClaim !== "atti correnti con CIG" ||
-    !Array.isArray(dataset.source?.limitations) ||
-    dataset.source.limitations.length === 0
-  ) {
-    throw new Error(
-      `Static contracts dataset must declare its current-Albo scope and limitations: ${datasetPath}`,
-    );
-  }
-
-  if (
-    !["pending", "current", "stale", "degraded"].includes(
-      dataset.anacConnection.status,
-    ) ||
-    !Number.isInteger(dataset.anacConnection.coverage?.directCigLinks) ||
-    !Number.isInteger(dataset.anacConnection.coverage?.structuredMatches) ||
-    dataset.anacConnection.coverage.directCigLinks < 0 ||
-    dataset.anacConnection.coverage.structuredMatches < 0 ||
-    dataset.anacConnection.coverage?.directCigLinks >
-      dataset.contracts.length ||
-    dataset.anacConnection.coverage?.structuredMatches >
-      dataset.anacConnection.coverage?.directCigLinks
-  ) {
-    throw new Error(
-      `Static contracts dataset has an invalid ANAC/BDNCP connection status: ${datasetPath}`,
-    );
-  }
-
-  if (
-    dataset.coverage?.contracts !== dataset.contracts.length ||
-    dataset.coverage?.cigBearingItems !== dataset.contracts.length ||
-    dataset.feedStatus?.itemsTotal !== dataset.contracts.length
-  ) {
-    throw new Error(
-      `Static contracts coverage and feed totals are inconsistent: ${datasetPath}`,
-    );
-  }
-
-  for (const contract of dataset.contracts) {
-    if (
-      !Number.isInteger(contract.id) ||
-      !/^[A-Z0-9]{10}$/u.test(contract.cig ?? "") ||
-      typeof contract.title !== "string" ||
-      !contract.title.trim() ||
-      typeof contract.amount !== "number" ||
-      contract.amount < 0 ||
-      contract.withoutMepa !== false ||
-      !dataset.storylines[String(contract.id)]
-    ) {
-      throw new Error(
-        `Static contracts dataset contains an invalid or unsupported contract record: ${datasetPath}`,
-      );
-    }
-  }
-
-  return {
-    schemaVersion: dataset.schemaVersion,
-    contracts: dataset.contracts.length,
-    withCup: dataset.coverage.withCup,
-    withExplicitAmount: dataset.coverage.withExplicitAmount,
-    source: dataset.source.id,
-  };
-}
-
 async function readJsonFile(filePath, label) {
   await assertReadableFile(filePath, label);
   const content = await readFile(filePath, "utf8");
@@ -437,7 +358,11 @@ function assertEdgeFallback(workerText, workerPath) {
   }
 }
 
-async function assertEdgeFallbackBehavior(workerPath, contractsDataset) {
+async function assertEdgeFallbackBehavior(
+  workerPath,
+  contractsDataset,
+  civicSnapshot,
+) {
   const workerModule = await import(
     `${pathToFileURL(workerPath).href}?smoke=${Date.now()}`
   );
@@ -466,6 +391,13 @@ async function assertEdgeFallbackBehavior(workerPath, contractsDataset) {
             headers: { "Content-Type": "application/json; charset=utf-8" },
           });
         }
+        if (
+          new URL(assetRequest.url).pathname ===
+          "/data/public/canonical/civic-snapshot.json"
+        )
+          return new Response(JSON.stringify(civicSnapshot), {
+            headers: { "Content-Type": "application/json" },
+          });
         assetRequests += 1;
         return new Response("asset-fallback", {
           headers: { "Content-Type": "text/html; charset=utf-8" },
@@ -473,6 +405,49 @@ async function assertEdgeFallbackBehavior(workerPath, contractsDataset) {
       },
     },
   };
+
+  const civicUrl = "https://public.example/api/public/v1/civic-snapshot";
+  const civicResponse = await workerFetch(new Request(civicUrl), env);
+  const civicResult = await checkCivicPublicSnapshot(
+    await civicResponse.json(),
+  );
+  if (
+    civicResponse.status !== 200 ||
+    civicResult.body_hash !== civicSnapshot.body_hash ||
+    civicResponse.headers.get("X-Civic-Projection-Origin") !==
+      "published-snapshot"
+  )
+    throw new Error("Invalid civic edge projection");
+  const civicHead = await workerFetch(
+    new Request(civicUrl, { method: "HEAD" }),
+    env,
+  );
+  if (
+    civicHead.status !== 200 ||
+    (await civicHead.text()) !== "" ||
+    civicHead.headers.get("ETag") !== `"${civicSnapshot.body_hash}"`
+  )
+    throw new Error("Invalid civic HEAD response");
+  const civicWrite = await workerFetch(
+    new Request(civicUrl, { method: "POST" }),
+    env,
+  );
+  if (civicWrite.status !== 405)
+    throw new Error("Civic snapshot accepts writes");
+  const corruptModule = await import(
+    `${pathToFileURL(workerPath).href}?corrupt-civic=${Date.now()}`
+  );
+  const corrupt = structuredClone(civicSnapshot);
+  corrupt.pnrr.projects[0].title += " drift";
+  const corruptResponse = await corruptModule.default.fetch(
+    new Request(civicUrl),
+    { ASSETS: { fetch: async () => new Response(JSON.stringify(corrupt)) } },
+  );
+  if (
+    corruptResponse.status !== 503 ||
+    (await corruptResponse.json()).pnrr !== undefined
+  )
+    throw new Error("Corrupt civic export did not fail closed");
 
   const contractsResponse = await workerFetch(
     new Request("https://public.example/api/contracts"),
@@ -486,6 +461,85 @@ async function assertEdgeFallbackBehavior(workerPath, contractsDataset) {
   ) {
     throw new Error(
       "Cloudflare worker contracts API must return the generated static dataset.",
+    );
+  }
+
+  if (
+    JSON.stringify(contracts.map((row) => row.cig).sort()) !==
+    JSON.stringify(contractsDataset.contracts.map((row) => row.cig).sort())
+  ) {
+    throw new Error("Cloudflare worker must preserve the census identities.");
+  }
+  const publicResponse = await workerFetch(
+    new Request("https://public.example/api/public/v1/contracts"),
+    env,
+  );
+  if (
+    publicResponse.status !== 200 ||
+    JSON.stringify(await publicResponse.json()) !== JSON.stringify(contracts)
+  ) {
+    throw new Error("Public v1 contracts must match the contracts API.");
+  }
+  const headResponse = await workerFetch(
+    new Request("https://public.example/api/contracts", { method: "HEAD" }),
+    env,
+  );
+  if (headResponse.status !== 200 || (await headResponse.text()) !== "") {
+    throw new Error("Contracts HEAD must have an empty response body.");
+  }
+  const writeResponse = await workerFetch(
+    new Request("https://public.example/api/contracts", { method: "POST" }),
+    env,
+  );
+  if (
+    writeResponse.status !== 405 ||
+    writeResponse.headers.get("allow") !== "GET, HEAD"
+  ) {
+    throw new Error("Contracts API must remain read-only.");
+  }
+  if (contracts.length) {
+    const cig = contracts[0].cig;
+    const filtered = await workerFetch(
+      new Request(
+        `https://public.example/api/contracts?search=${encodeURIComponent(cig)}`,
+      ),
+      env,
+    );
+    const matches = await filtered.json();
+    if (
+      filtered.status !== 200 ||
+      !Array.isArray(matches) ||
+      !matches.some((row) => row.cig === cig)
+    ) {
+      throw new Error("Contracts search must preserve the matching CIG.");
+    }
+  }
+  // Use a fresh module to exercise failure without the valid isolate cache.
+  const invalidWorker = await import(
+    `${pathToFileURL(workerPath).href}?invalid=${Date.now()}`
+  );
+  const invalidEnv = {
+    ASSETS: {
+      fetch: async () =>
+        new Response(
+          JSON.stringify({
+            ...contractsDataset,
+            schemaVersion: "unsupported.v0",
+          }),
+          { headers: { "Content-Type": "application/json" } },
+        ),
+    },
+  };
+  const invalidResponse = await invalidWorker.default.fetch(
+    new Request("https://public.example/api/contracts"),
+    invalidEnv,
+  );
+  if (
+    invalidResponse.status !== 503 ||
+    invalidResponse.headers.get("cache-control") !== "no-store"
+  ) {
+    throw new Error(
+      "Invalid contract artifacts must fail closed without caching.",
     );
   }
 
@@ -702,6 +756,7 @@ async function main() {
   const healthzPath = path.join(absoluteDistDir, STATIC_HEALTHZ_MARKER);
   const redirectsPath = path.join(absoluteDistDir, CLOUDFLARE_REDIRECTS_FILE);
   const workerPath = path.join(absoluteDistDir, CLOUDFLARE_WORKER_FILE);
+  const invocationPath = path.join(absoluteDistDir, "_routes.json");
   const headersPath = path.join(absoluteDistDir, CLOUDFLARE_HEADERS_FILE);
   const sitemapPath = path.join(absoluteDistDir, "sitemap.xml");
   const provenancePath = path.join(absoluteDistDir, DEPLOY_PROVENANCE_FILE);
@@ -731,7 +786,7 @@ async function main() {
     contractsDatasetPath,
     "Static contracts dataset",
   );
-  const staticContracts = assertStaticContractsDataset(
+  const staticContracts = assertMultiSourceContractsDataset(
     contractsDataset,
     contractsDatasetPath,
   );
@@ -748,11 +803,23 @@ async function main() {
       canonicalSource,
     );
   }
+  const invocation = await readJsonFile(invocationPath, "Cloudflare Pages _routes.json");
+  if (invocation.version !== 1 ||
+      JSON.stringify(invocation.include) !== JSON.stringify(["/*"]) ||
+      JSON.stringify(invocation.exclude) !== JSON.stringify(["/assets/*", "/data/*"])) {
+    throw new Error("Cloudflare routing must exempt only public static assets/data and retain API, feeds and Archive protections.");
+  }
   const workerText = await readFile(workerPath, "utf8");
   assertEdgeFallback(workerText, workerPath);
   const edgeFallback = await assertEdgeFallbackBehavior(
     workerPath,
     contractsDataset,
+    await checkCivicPublicSnapshot(
+      await readJsonFile(
+        path.join(absoluteDistDir, "data/public/canonical/civic-snapshot.json"),
+        "Canonical civic snapshot",
+      ),
+    ),
   );
 
   for (const route of ["/albo", "/contratti", "/organi", "/amministratori"]) {

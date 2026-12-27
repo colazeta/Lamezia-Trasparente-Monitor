@@ -1,0 +1,249 @@
+import { returnToList } from "@/components/layout/useListReturn";
+import { ArrowLeft, ArrowRight, ExternalLink, FileText } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "wouter";
+import { useHistoryState } from "wouter/use-browser-location";
+
+import { PublicationRow } from "@/components/acts/PublicationRow";
+import { CivicRecordLink } from "@/components/CivicRecordLink";
+import { PageMeta } from "@/components/seo/PageMeta";
+import {
+  ALBO_ARCHIVED_DOCUMENTS_BY_ID,
+  ALBO_PUBLIC_RUN_ITEMS,
+} from "@/data/alboPublicRun";
+import { REVIEWED_DECISIONS } from "@/data/delibereRecenti";
+import {
+  familyOf,
+  isPersonal,
+  kindName,
+  officeName,
+  officialRecordHref,
+  publicationHref,
+  publicationId,
+  publicationLinks,
+  publicationTitle,
+  relatedPublications,
+  sessionsOf,
+  themeName,
+  themeOf,
+  topicOf,
+  type AlboRecord,
+} from "@/lib/alboRegister";
+import "@/components/layout/civicDirectory.css";
+import "@/components/acts/acts.css";
+import "./alboRegistro.css";
+import { ActDossier, dossierFor } from "./ActDossier";
+
+const longDate = (day: string) =>
+  new Intl.DateTimeFormat("it-IT", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${day}T00:00:00Z`));
+
+/** Le sedute pesano: si caricano solo per una convocazione. */
+function useSessions(record: AlboRecord) {
+  const [ids, setIds] = useState<string[]>([]);
+  useEffect(() => {
+    if (familyOf(record) !== "convocazioni_istituzionali") return;
+    let live = true;
+    void import("@/data/councilSessionV0Reviewed").then((module) => {
+      if (live)
+        setIds(
+          sessionsOf(
+            record,
+            module.councilSessionV0ReviewedRecords.map(({ id }) => id),
+          ),
+        );
+    });
+    return () => {
+      live = false;
+    };
+  }, [record]);
+  return ids;
+}
+
+/** Una pubblicazione dell’Albo, con ciò che la collega al resto del sito. */
+export function AlboPublication({ record }: { record: AlboRecord }) {
+  const search = useHistoryState<{ alboSearch?: string } | null>()?.alboSearch;
+  const id = publicationId(record.number);
+  const edition = ALBO_PUBLIC_RUN_ITEMS.find((item) => item.id === id);
+  const subject =
+    edition?.public_visibility === "publishable"
+      ? edition.presentation.display_title
+      : null;
+  const pdf = edition?.retained_archival_edition
+    ? ALBO_ARCHIVED_DOCUMENTS_BY_ID.get(id)
+    : undefined;
+  const dossier = dossierFor(id);
+  const evidence = dossier?.evidence;
+  const title =
+    evidence?.heading ??
+    publicationTitle(record, REVIEWED_DECISIONS.get(id) ?? subject);
+  const topic = topicOf(record);
+  const theme = themeOf(record);
+  const official = officialRecordHref(record);
+  const related = isPersonal(record) ? [] : relatedPublications(record);
+  const sessions = useSessions(record);
+  const links = [
+    ...sessions.map((session) => ({
+      href: `/convocazioni/${session}`,
+      label: "La seduta",
+      detail: longDate(/\d{4}-\d\d-\d\d$/.exec(session)?.[0] ?? record.start),
+    })),
+    ...publicationLinks(record).filter(
+      (l) => !dossier?.cigs.length || !l.href.startsWith("/contratti?"),
+    ),
+  ];
+  const facts: [string, ReactNode][] = [
+    [
+      "Registro generale",
+      evidence && evidence.general + " del " + longDate(evidence.registered),
+    ],
+    ["Data atto", record.act && longDate(record.act.date)],
+    [
+      "CIG",
+      !isPersonal(record) && record.cig && (
+        <Link href={"/contratti?q=" + encodeURIComponent(record.cig)}>
+          {record.cig}
+        </Link>
+      ),
+    ],
+    [
+      "Pubblicato il",
+      <Link
+        href={`/albo/?giorno=${record.start}`}
+        aria-label={`Pubblicazioni del ${longDate(record.start)}`}
+        className="inline-flex min-h-11 items-center gap-2"
+      >
+        <time dateTime={record.start}>{longDate(record.start)}</time>
+        <ArrowRight aria-hidden="true" />
+      </Link>,
+    ],
+    ["Numero all’Albo", record.number],
+    ["Fine pubblicazione", longDate(record.end)],
+    ["Ufficio", officeName(record)],
+    [
+      "Tema",
+      theme && <Link href={`/albo/?tema=${theme}`}>{themeName(theme)}</Link>,
+    ],
+  ];
+
+  return (
+    <div className="civic-wrap civic-directory acts-page albo-sheet">
+      <PageMeta
+        title={`${title} · Albo ${record.number}`}
+        description={`${kindName(record)} pubblicata all’Albo Pretorio di Lamezia Terme il ${longDate(record.start)}.`}
+        path={publicationHref(record)}
+        noIndex
+      />
+      <Link className="acts-back" onClickCapture={returnToList} href={search ? "/albo/?" + search : "/albo/"}>
+        <ArrowLeft aria-hidden="true" /> Albo Pretorio
+      </Link>
+      <header className="acts-head">
+        <div>
+          <span>
+            {title === kindName(record)
+              ? "Albo · " + record.number
+              : kindName(record)}{" "}
+            {record.act && <>n. {evidence?.sector ?? record.act.number}</>}
+          </span>
+          <h1 className="civic-title">{title}</h1>
+          {evidence && <p>{evidence.summary}</p>}
+        </div>
+      </header>
+
+      {dossier && <ActDossier key={id} d={dossier} sessions={sessions} />}
+      {subject && subject !== title && !isPersonal(record) ? (
+        <p className="acts-subject">{subject}</p>
+      ) : null}
+      {isPersonal(record) ? (
+        <p className="acts-subject">
+          Può riguardare una persona: qui restano solo il tipo e la data.
+        </p>
+      ) : null}
+
+      <dl className="acts-facts">
+        {facts.map(([label, value]) =>
+          value ? (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ) : null,
+        )}
+      </dl>
+
+      {isPersonal(record) ? null : (
+        <div className="acts-read">
+          {official ? (
+            <a href={official} target="_blank" rel="noreferrer noopener">
+              Leggi l’atto sul sito del Comune{" "}
+              <ExternalLink aria-hidden="true" />
+            </a>
+          ) : null}
+          {pdf ? (
+            <a
+              href={pdf.platform_path}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Apri il documento <FileText aria-hidden="true" />
+            </a>
+          ) : null}
+          {!official && !pdf ? (
+            <>
+              <p>Il testo non è disponibile qui. Si può chiedere al Comune.</p>
+              <Link href="/accesso-civico">
+                Chiedi il documento <ArrowRight aria-hidden="true" />
+              </Link>
+            </>
+          ) : null}
+          {edition ? (
+            <CivicRecordLink recordId={`albo:${id}`} title={title} />
+          ) : null}
+        </div>
+      )}
+
+      {!isPersonal(record) && links.length > 0 ? (
+        <section aria-labelledby="albo-collegati">
+          <h2 id="albo-collegati">Collegato a</h2>
+          <ul className="acts-links">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>
+                  <span>
+                    <strong>{link.label}</strong>
+                    <small>{link.detail}</small>
+                  </span>
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {related.length > 0 && topic ? (
+        <section aria-labelledby="albo-argomento">
+          <h2 id="albo-argomento">Altri atti: {topic.nome.toLowerCase()}</h2>
+          <ul>
+            {related.map((other) => (
+              <PublicationRow
+                key={other.number}
+                record={other}
+                sameTopic
+                returnSearch={search}
+              />
+            ))}
+          </ul>
+          <Link
+            className="acts-back"
+            href={`/albo/?q=${encodeURIComponent(topic.nome)}`}
+          >
+            Vedi tutti <ArrowRight aria-hidden="true" />
+          </Link>
+        </section>
+      ) : null}
+    </div>
+  );
+}

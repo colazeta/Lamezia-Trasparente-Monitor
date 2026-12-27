@@ -14,7 +14,7 @@ const MULTI_SOURCE_SCHEMA = "lamezia-contracts-multisource.v1";
 const AUTHORITY_SCHEMA = "anac-authority-discovery.v1";
 const REQUIRED_DEPLOYMENT_CONTRACT = "contracts-anac-bdncp-resilient-v4";
 const REQUIRED_PUBLIC_TEXT = [
-  "rendiamoLameziaTrasparente",
+  "a Lumera",
   "Osservatorio Civico Indipendente",
 ];
 const REQUIRED_CONTRACT_BUNDLE_TEXT = [
@@ -125,6 +125,7 @@ async function fetchText(url, label, method = "GET") {
     method,
     headers: { "cache-control": "no-cache", pragma: "no-cache" },
     redirect: "follow",
+    signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) {
     throw new Error(`${label} returned HTTP ${response.status}: ${response.url}`);
@@ -142,6 +143,7 @@ async function fetchProbe(url, label) {
     method: "HEAD",
     headers: { "cache-control": "no-cache", pragma: "no-cache" },
     redirect: "follow",
+    signal: AbortSignal.timeout(30_000),
   });
   if (response.status >= 500 && response.status !== 503) {
     throw new Error(`${label} returned HTTP ${response.status}: ${response.url}`);
@@ -174,7 +176,7 @@ async function fetchGitHubJson(path, label) {
     "x-github-api-version": "2022-11-28",
   };
   if (token) headers.authorization = `Bearer ${token}`;
-  const response = await fetch(`https://api.github.com${path}`, { headers });
+  const response = await fetch(`https://api.github.com${path}`, { headers, signal: AbortSignal.timeout(30_000) });
   if (!response.ok) {
     throw new Error(`${label} returned HTTP ${response.status}: ${response.url}`);
   }
@@ -423,6 +425,33 @@ function assertMultiSourceStaticDataset(dataset) {
     ...reconciliation.anacOnlyCigs,
   ]);
   const union = new Set([...local, ...authority]);
+  // The discovery also requests the open year. Historical coverage counts
+  // only years closed at the time of this snapshot, even after a rollover.
+  const discovery = dataset.authorityDiscovery;
+  const referenceYear = new Date(discovery.generatedAt).getUTCFullYear();
+  const validYears = (years) =>
+    Array.isArray(years) &&
+    new Set(years).size === years.length &&
+    years.every(
+      (year) => Number.isInteger(year) && year >= 2000 && year <= referenceYear,
+    );
+  if (
+    typeof discovery.generatedAt !== "string" ||
+    !Number.isInteger(referenceYear) ||
+    !validYears(discovery.requestedYears) ||
+    !validYears(discovery.completedYears) ||
+    discovery.completedYears.some(
+      (year) => !discovery.requestedYears.includes(year),
+    ) ||
+    discovery.requestedYears.filter((year) => year < referenceYear).length !==
+      reconciliation.requestedYears ||
+    discovery.completedYears.filter((year) => year < referenceYear).length !==
+      reconciliation.completedYears
+  ) {
+    throw new Error(
+      "ANAC authority discovery and reconciliation disagree on closed years.",
+    );
+  }
   if (
     dataset.contracts.length !== coverage.multiSourceContracts ||
     dataset.contracts.length !== reconciliation.unionCigs ||
@@ -443,8 +472,6 @@ function assertMultiSourceStaticDataset(dataset) {
     coverage.unionInvariantSatisfied !== true ||
     reconciliation.sourceResolutionInvariantSatisfied !== true ||
     dataset.authorityDiscovery.records?.length !== reconciliation.anacAuthorityCigs ||
-    dataset.authorityDiscovery.requestedYears?.length !== reconciliation.requestedYears ||
-    dataset.authorityDiscovery.completedYears?.length !== reconciliation.completedYears ||
     coverage.anacAuthorityWithTenderAmount !==
       dataset.authorityDiscovery.records.filter(
         (record) => record.tenderAmount !== null,

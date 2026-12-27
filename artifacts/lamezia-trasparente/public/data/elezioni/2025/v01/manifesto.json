@@ -1,0 +1,50 @@
+{
+  "titolo": "Comunali 2025 di Lamezia Terme",
+  "versione": "LT079160-2025-v01",
+  "istat": "079160",
+  "dati_elettorali": "ufficiosi",
+  "territori": "stime non certificate",
+  "sezioni": 78,
+  "geometrie": 77,
+  "sezioni_senza_territorio": [
+    78
+  ],
+  "fonte_voti": "Comune di Lamezia Terme",
+  "fonti_geografiche": [
+    "Stradario comunale OTT2020",
+    "ANNCSU 01-12-2026",
+    "ISTAT 01-01-2025"
+  ],
+  "sha256": {
+    "controlli_geometrie.json": "c17bdb9220a17af36cb7fc2f24494a75f25c705511d92cb4c0bf14440ca3256e",
+    "fonti.csv": "a9d32220215654e674e9137963e528faa4739e789bbaefa42e6f8f1c370d54ed",
+    "fuori_150m.geojson": "8813056db79409cdbe6288eda249037adc4eebd6e78c9e1c7eca93a8a843dba7",
+    "liste_2025.csv": "1e15aea995da2e19b9359df0c57be09059c9eb941467460468850de67833ebae",
+    "metodo.md": "fa3cdbeab93e57eab22ae171211a4425dbb002acc50679e169d4cb803a27fafb",
+    "risultati_2025.csv": "bcfce218336ec8376d08ed88c2b278eccc0c528d1c54cf853b79afa53a8762a7",
+    "sezioni_2025.geojson": "729969ae87da6f4ec49b893d3c8013b99f9a22000be362a04bf87ade0e5d4c8a",
+    "sezioni_2025.zip": "fc77d1f896e2e2841f866efe94a236a03bc22f646d09f6b01de4395cee1bc243",
+    "totali_2025.csv": "9848216a2ac632855674866edcd5d56de26dbe4a2bda3df1374c00642164e919",
+    "vie.json": "333ec6c3ce2d6a4ee2daad46f188b57e18b2d697d0e6faeec2a76c8aca685da7"
+  },
+  "voci_stradario": 1293,
+  "soglie_liste_pct": [
+    2,
+    5,
+    10,
+    15
+  ],
+  "fonti_sha256": {
+    "dati/geografia/fuori_150m.geojson": "b89d9e19ad9d60f266c82f57cb65b814e16e644193b38c491250708b162c5385",
+    "dati/stradario/stradario.csv": "d27897ecd332c741a8041abd8ab8fa86638e11ac972f2299910193471afd175d",
+    "integrazione/elezioni/2025/v01/controlli_geometrie.json": "c17bdb9220a17af36cb7fc2f24494a75f25c705511d92cb4c0bf14440ca3256e",
+    "integrazione/elezioni/2025/v01/fonti.csv": "a9d32220215654e674e9137963e528faa4739e789bbaefa42e6f8f1c370d54ed",
+    "integrazione/elezioni/2025/v01/liste_2025.csv": "1e15aea995da2e19b9359df0c57be09059c9eb941467460468850de67833ebae",
+    "integrazione/elezioni/2025/v01/manifesto.json": "2e3e07fe8682c4bb41594ed6be9e7056013ed947d6225bc83044908e401e895f",
+    "integrazione/elezioni/2025/v01/metodo.md": "2f49b57e179878403c05d5c7fd4a9426fefb3f3cda31e24ccf60be1ab7bc6541",
+    "integrazione/elezioni/2025/v01/risultati_2025.csv": "bcfce218336ec8376d08ed88c2b278eccc0c528d1c54cf853b79afa53a8762a7",
+    "integrazione/elezioni/2025/v01/sezioni_2025.geojson": "5cb632891424616546c0f562fe8a6e7562884846277abe50e1c7115f761ba16d",
+    "integrazione/elezioni/2025/v01/sezioni_2025.zip": "fc77d1f896e2e2841f866efe94a236a03bc22f646d09f6b01de4395cee1bc243",
+    "integrazione/elezioni/2025/v01/totali_2025.csv": "9848216a2ac632855674866edcd5d56de26dbe4a2bda3df1374c00642164e919"
+  }
+}
