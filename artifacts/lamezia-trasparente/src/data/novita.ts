@@ -44,7 +44,7 @@ export const RELEASES: readonly NewsItem[] = [
     kind: "revision",
     title: "Voti in Consiglio",
     text: "Segui le decisioni del 21 luglio e consulta i voti individuali nei tre appelli documentati.",
-    href: "/convocazioni/albo-2026-2491-consiglio-comunale-2026-07-21",
+    href: "/convocazioni?q=21%20luglio%202026",
     ref: 2604,
   },
   {
