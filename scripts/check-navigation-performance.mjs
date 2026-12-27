@@ -106,6 +106,7 @@ try {
     `, [selector]);
   };
   const tap = async selector => touch(...await point(selector));
+  const worstGaps = new Map();
   const sample = async (label, action) => {
     await run(`
       window.framesLab = { last: performance.now(), gaps: [], active: true };
@@ -126,6 +127,13 @@ try {
         maxGapMs: Math.round(Math.max(0, ...gaps)), scrollY, ...lab };
     `);
     await report(label, metrics);
+    // Require two slow passes through the same interaction before failing.
+    const route = label.replace(/ [12]$/, "");
+    const previous = worstGaps.get(route);
+    if (previous !== undefined) {
+      assert.ok(Math.min(previous, metrics.maxGapMs) < 250, route + ": repeated frame stalls");
+    }
+    worstGaps.set(route, metrics.maxGapMs);
     assert.ok(metrics.frames > 0 && metrics.maxGapMs < 3000, label + ": stalled rendering");
     assert.ok(metrics.longestTask < 3000, label + ": main thread blocked for 3s");
   };
@@ -238,6 +246,23 @@ try {
   }
   await go("/esplora");
   const search = 'main input[aria-label="Cerca una sezione"]';
+  // A slow connection must not interfere with returning to already loaded content.
+  await cdp("Network.emulateNetworkConditions", {
+    offline: false, latency: 150, downloadThroughput: 200000, uploadThroughput: 64000,
+    connectionType: "cellular3g",
+  });
+  const slowStart = Date.now();
+  await tap(decisions);
+  await wait(albo);
+  const collectionMs = Date.now() - slowStart;
+  await request(session + "/back", "POST", {});
+  await wait(decisions);
+  await until("Slow network: selected collection", () =>
+    run("return document.activeElement.matches(arguments[0])", [decisions]));
+  await report("Rete simulata", { latencyMs: 150, collectionMs });
+  await cdp("Network.emulateNetworkConditions", {
+    offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
+  });
   await tap(search);
   await cdp("Input.insertText", { text: "albo" });
   await tap(albo);
@@ -248,6 +273,34 @@ try {
   const retained = await run("return document.querySelector(arguments[0]).value === 'albo'", [search]);
   await report("Ricerca Esplora", { retained });
   assert.ok(retained, "Lost search after history traversal");
+  // Stay within the same tab. No service worker, private data or persistent cache.
+  const network = offline => cdp("Network.emulateNetworkConditions", {
+    offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
+  });
+  await network(true);
+  try {
+    await until("Offline", () => run("return !navigator.onLine"));
+    await tap(albo);
+    await wait(rows);
+    await request(session + "/back", "POST", {});
+    await wait(search);
+    assert.ok(await run("return document.querySelector(arguments[0]).value === 'albo'", [search]));
+    // This route was never loaded. Even a failed import must permit Back.
+    const favourite = 'main a[href="/preferiti"]';
+    await tap(favourite);
+    await until("Offline destination", () => run(`
+      return location.pathname === "/preferiti" && !document.querySelector(arguments[0]) &&
+        !!document.querySelector("main h1");
+    `, [search]));
+    const recoveredFromError = await run("return document.body.innerText.includes('Sei offline')");
+    await request(session + "/back", "POST", {});
+    await wait(search);
+    assert.ok(await run("return document.querySelector(arguments[0]).value === 'albo'", [search]));
+    await report("Offline", { warmReturn: true, recoveredFromError });
+  } finally {
+    await network(false);
+  }
+  await until("Online", () => run("return navigator.onLine"));
   await go("/atlante-territoriale/");
   const map = "main .leaflet-container";
   await wait(map);
@@ -256,6 +309,41 @@ try {
   await sample("Atlante · zoom", () => tap(map + " .leaflet-control-zoom-in"));
   const { checkAtlas } = await import("./check-statistical-atlas.mjs");
   await checkAtlas({ run, until, go, cdp });
+  // Exercise keyboard activation and Back at desktop width as well.
+  // ChromeDriver reapplies mobileEmulation on navigation. Start desktop independently.
+  await request(session, "DELETE");
+  session = null;
+  const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
+    browserName: "chrome",
+    "goog:chromeOptions": {
+      args: ["--headless=new", "--disable-background-networking", "--window-size=1366,900"],
+    },
+  } } });
+  assert.ok(desktop.sessionId);
+  session = "/session/" + desktop.sessionId;
+  await cdp("Network.enable", {});
+  await cdp("Network.setBlockedURLs", { urls: ["https://*"] });
+  await go("/esplora");
+  await wait(search);
+  await run("document.querySelector(arguments[0]).focus()", [search]);
+  await cdp("Input.insertText", { text: "albo" });
+  await wait(albo);
+  await run("document.querySelector(arguments[0]).focus()", [albo]);
+  for (const type of ["keyDown", "keyUp"])
+    await cdp("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+  await wait(rows);
+  await request(session + "/back", "POST", {});
+  await wait(search);
+  await sleep(350);
+  await report("Desktop state", await run(`
+    return { width: innerWidth, retained: document.querySelector(arguments[0]).value === "albo",
+      focus: document.activeElement.tagName, selected: document.activeElement.matches(arguments[1]) };
+  `, [search, albo]));
+  await until("Desktop focus and query", () => run(`
+    return innerWidth >= 1200 && document.querySelector(arguments[0]).value === "albo" &&
+      document.activeElement.matches(arguments[1]);
+  `, [search, albo]));
+  await report("Desktop", { keyboardReturn: true });
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();

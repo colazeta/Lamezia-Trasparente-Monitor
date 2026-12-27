@@ -284,3 +284,15 @@
 }
 .civic-explore a[aria-current],
 .civic-explore details[open] summary { color: hsl(var(--primary)); }
+
+/* Feedback on contact, including the current tab. Never resize the hit area. */
+.civic-bar > a {
+  touch-action: manipulation;
+}
+.civic-bar > a:active,
+.civic-bar > a[aria-current]:active {
+  background: hsl(var(--primary) / 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .civic-bar .civic-participate:active { transform: none; }
+}

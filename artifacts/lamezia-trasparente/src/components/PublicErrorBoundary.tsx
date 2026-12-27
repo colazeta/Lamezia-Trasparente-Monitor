@@ -24,6 +24,24 @@ export class PublicErrorBoundary extends Component<
   PublicErrorBoundaryState
 > {
   state: PublicErrorBoundaryState = { errorKind: "none" };
+  private failedPath = "";
+  private updateNetwork = () => this.forceUpdate();
+
+  private stopWatching() {
+    window.removeEventListener("popstate", this.recoverOnTraversal);
+    window.removeEventListener("online", this.updateNetwork);
+    window.removeEventListener("offline", this.updateNetwork);
+  }
+
+  private recoverOnTraversal = () => {
+    if (window.location.pathname + window.location.search === this.failedPath) return;
+    this.stopWatching();
+    this.setState({ errorKind: "none" });
+  };
+
+  componentWillUnmount() {
+    this.stopWatching();
+  }
 
   static getDerivedStateFromError(error: unknown): PublicErrorBoundaryState {
     // A cached page can request a versioned module that the new release no
@@ -35,12 +53,19 @@ export class PublicErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    // The failed lazy component is cached. A different history entry can still
+    // render from memory, even without a connection or a full page reload.
+    this.failedPath = window.location.pathname + window.location.search;
+    window.addEventListener("popstate", this.recoverOnTraversal);
+    window.addEventListener("online", this.updateNetwork);
+    window.addEventListener("offline", this.updateNetwork);
     console.error("Public preview render error", error, errorInfo);
   }
 
   render() {
     if (this.state.errorKind !== "none") {
-      const canReloadPage = this.state.errorKind === "page-module";
+      const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+      const canReloadPage = offline || this.state.errorKind === "page-module";
       const returnToSessions = typeof window !== "undefined" &&
         isSessionDetail(window.location.pathname);
       return (
@@ -50,17 +75,19 @@ export class PublicErrorBoundary extends Component<
               Questa sezione non è disponibile al momento
             </h1>
             <p className="mt-4 text-muted-foreground">
-              {canReloadPage
+              {offline
+                ? "Sei offline. Usa Indietro per tornare alla pagina precedente o ricarica quando torna la connessione."
+                : canReloadPage
                 ? "Non è stato possibile caricare la pagina. Ricaricala per riprovare senza perdere l’indirizzo o i filtri salvati nel link."
                 : "Questa pagina ha un errore. Il resto del sito resta consultabile."}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {canReloadPage && (
-                <Button type="button" className="min-h-11" onClick={() => window.location.reload()}>
+                <Button type="button" disabled={offline} className="min-h-11" onClick={() => window.location.reload()}>
                   Ricarica la pagina
                 </Button>
               )}
-              {returnToSessions ? (
+              {offline ? null : returnToSessions ? (
                 <Button asChild variant={canReloadPage ? "outline" : "default"} className="min-h-11">
                   <a href={sessionsArchivePath}>Torna all’archivio delle sedute</a>
                 </Button>
