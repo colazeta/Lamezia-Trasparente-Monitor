@@ -76,6 +76,21 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Check public page layouts in Chrome
+        timeout-minutes: 12
+        run: |
+          pnpm --filter @workspace/lamezia-trasparente exec vite preview --configLoader runner --host 127.0.0.1 --port 4175 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          node scripts/check-public-layout.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('layout-report/*') != ''
+        with:
+          name: public-layout
+          path: layout-report/
+          retention-days: 7
+
       - name: Verify the civic dossier journey on a mobile browser
         timeout-minutes: 3
         run: |

@@ -299,6 +299,16 @@ async function parseSuccessBody(
     return null;
   }
 
+  // Static hosting may return the SPA document with status 200 for a missing
+  // API endpoint. Never pass that document to React as typed civic data.
+  if (
+    responseType === "auto" &&
+    getMediaType(response.headers) === "text/html" &&
+    new URL(requestInfo.url, "https://local.invalid").pathname.startsWith("/api/")
+  ) {
+    throw new ResponseParseError(response, "", new TypeError("Unexpected HTML from API"), requestInfo);
+  }
+
   const effectiveType =
     responseType === "auto" ? inferResponseType(response) : responseType;
 
