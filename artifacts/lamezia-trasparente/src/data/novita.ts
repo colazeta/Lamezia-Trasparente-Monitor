@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
+    branch: "mappe",
+    kind: "addition",
+    title: "Lamezia in 3D",
+    text: "Esplora il rilievo comunale e confronta Piazza Mazzini con un’ipotesi di riqualificazione.",
+    href: "/atlante-territoriale?tema=plastico",
+    ref: 2609,
+  },
+  {
+    on: "2026-12-27",
     branch: "legalita",
     kind: "revision",
     title: "Luoghi della cronaca",
