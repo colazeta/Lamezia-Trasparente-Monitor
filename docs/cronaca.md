@@ -237,3 +237,46 @@ Da riaprire con nuove fonti il danneggiamento della panchina (2 pubblicazioni,
 data del ripristino soltanto), il controllo sull’arma modificata (2, luogo e
 periodo), il sequestro sulla A2 (1, periodo) e il deposito GPL (2, comune).
 Non estendere questi risultati alle altre esclusioni o alle notizie non indicizzate.
+
+### Controllo dei testi residui dal 29 ottobre al 27 dicembre 2026
+
+Nell’indice audit60 del 27 dicembre ci sono 3.765 chiavi distinte. Tolte le
+193 selezionate dal catalogo, una variante geografica e le 480 già esaminate,
+restano 3.091 pubblicazioni. Confronto sui testi pubblici delle quattro
+testate, in ambiente di lavoro, senza pubblicare i corpi né la coda privata.
+
+Per replicare il controllo su testi legittimamente accessibili, passare a
+`corpo.confronta(riga, url, data, titolo, estratto, corpo)` la riga audit60,
+l’URL originale, il giorno locale ISO e i testi ripuliti dai tag. Verificare
+chiave e data e tenere separati i mancati accessi. Usare l’output solo per
+scegliere i passaggi da leggere. Controllare anche titoli e varianti fuori
+catalogo, resoconti cumulativi, omonimie, competenza dell’autorità e cronache
+precedenti. Una chiave identica non garantisce che il testo sia rimasto invariato.
+
+| Primo segnale nel corpo | Con riferimento geografico nel corpo o nell’indice | Senza riferimento | Totale |
+| --- | ---: | ---: | ---: |
+| Termine del catalogo | 257 | 254 | 511 |
+| Solo indizio supplementare | 66 | 70 | 136 |
+| Nessuno dei due | 1.463 | 981 | 2.444 |
+
+I 511 testi hanno almeno un codice assente da titolo ed estratto.
+Un indizio supplementare può invece comparire già nell’indice. Lo screening
+automatico è seguito da lettura mirata, senza stima del richiamo.
+
+Tre riprese della stessa proposta politica descrivono una presunta occupazione
+in corso presso l’ex opificio. La data riguarda la segnalazione. Separatamente,
+la verifica sulle notizie di edilizia pubblica ha portato a riesaminare le due
+cronache del 14 novembre già collegate al primo incendio. Distinguono un secondo
+rogo nello stesso alloggio. Il limite inferiore è il giorno del primo intervento,
+quello superiore la pubblicazione. Non assegnare il secondo incendio a un mese
+specifico. La diversa evacuazione di settembre riguarda un alloggio abitato.
+Entrambe le nuove schede rimangono nella vista generale, senza ipotesi penale.
+Le minacce riferite in municipio integrano la stessa aggressione. LameziaInforma
+è usata anche per il riscontro puntuale di dichiarazioni pubbliche, con verifica
+manuale della data e delle rettifiche. Non cambia la serie dei quattro archivi.
+
+Le contestazioni amministrative sui trasferimenti di denaro sono cumulative
+e riguardano operazioni su scala nazionale. Non identificano singoli episodi
+di riciclaggio in città. Il riferimento a rifiuti sui marciapiedi di Capizzaglie
+non permette di isolare singoli abbandoni. Un allarme tecnico in aeroporto
+non documenta un incendio.
