@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
 import { GeoJSON, ImageOverlay, MapContainer, useMap, useMapEvents, Pane, Polyline, SVGOverlay } from "react-leaflet";
 import { latLngBounds, type LatLngTuple } from "leaflet";
@@ -108,7 +109,9 @@ function Etichette({ zone, scegli }: { zone: Zona[]; scegli: (id: string) => voi
   const map = useMapEvents({ move: refresh, zoomend: refresh, resize: refresh });
   const occupati: { x:number; y:number }[] = [];
   const size = map.getSize();
-  return <>{[...zone].sort((a,b) => b.n-a.n).map(({ luogo, n }) => {
+  const layer = map.getContainer().parentElement;
+  if (!layer) return null;
+  return createPortal(<>{[...zone].sort((a,b) => b.n-a.n).map(({ luogo, n }) => {
     const centro = map.latLngToContainerPoint(latLngBounds(luogo.bounds).getCenter());
     if (centro.x < 0 || centro.y < 0 || centro.x > size.x || centro.y > size.y) return null;
     const x = Math.max(70, Math.min(size.x - 70, centro.x));
@@ -119,7 +122,7 @@ function Etichette({ zone, scegli }: { zone: Zona[]; scegli: (id: string) => voi
       style={{left:x,top:y}} title={luogo.nome} onClick={() => scegli(luogo.id)}>
       <b>{n}</b><span>{luogo.nome}</span>
     </button>;
-  })}</>;
+  })}</>, layer);
 }
 
 function Profilo({ items, fino, filtro }: { items:Episodio[]; fino:string; filtro:string }) {
