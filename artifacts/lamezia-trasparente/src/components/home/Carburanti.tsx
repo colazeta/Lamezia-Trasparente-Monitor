@@ -19,7 +19,7 @@ export default function Carburanti() {
     </div>
     <p>{old ? "Archivio · " : ""}{day(data.date)} · ore 8 · €/l</p>
     <div style={{position:"relative"}}><span aria-hidden="true" style={{position:"absolute",right:16,top:"50%",transform:"translateY(-50%)",pointerEvents:"none"}}>⌄</span><select aria-label="Carburante e modalità" style={{appearance:"none",height:48, padding:"0 12px"}} className="my-3 w-full rounded-lg border bg-transparent" value={key} onChange={e=>choose(e.target.value as Choice)}>
-      {Object.keys(groups).map(k=><option key={k} className="bg-white text-black">{k}</option>)}
+      {Object.keys(groups).map(k=><option key={k} className="bg-background text-foreground">{k}</option>)}
     </select></div>
     <div aria-live="polite">
       <div className="grid grid-cols-3 gap-2 text-center">
