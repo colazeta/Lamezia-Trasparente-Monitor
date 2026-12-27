@@ -86,8 +86,6 @@ function Scene() {
       <Layer name="auto-rossa" className="na-car" />
       <Layer name="auto-verde" className="na-car na-car-late" />
       <Layer name="primo-piano" className="na-front" />
-      <span className="na-snow" aria-hidden />
-      <span className="na-snow na-snow-near" aria-hidden />
       <button type="button" onClick={() => setPlaying(!playing)}>
         {playing ? (
           <Pause size={18} aria-hidden />
