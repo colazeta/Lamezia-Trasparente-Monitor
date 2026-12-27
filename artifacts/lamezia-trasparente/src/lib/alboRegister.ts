@@ -85,7 +85,10 @@ const NAMED_BY_KIND = new Set([
   "ordinanza-cimiteriale",
 ]);
 
-export function publicationTitle(record: AlboRecord) {
+export function publicationTitle(record: AlboRecord, approved?: string | null) {
+  if (isPersonal(record)) return kindName(record);
+  const subject = approved?.trim().replace(/\s+/g, " ");
+  if (subject) return subject;
   return (
     (!NAMED_BY_KIND.has(record.kind) && topicOf(record)?.nome) ||
     kindName(record)

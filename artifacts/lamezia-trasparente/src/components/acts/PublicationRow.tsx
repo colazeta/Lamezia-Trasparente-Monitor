@@ -38,16 +38,48 @@ const dayName = new Intl.DateTimeFormat("it-IT", {
 /** `sameTopic`: l’argomento è già nel titolo della lista, qui conta l’atto. */
 export function PublicationRow({
   record,
+  register = false,
   sameTopic = false,
   returnSearch,
   title = publicationTitle(record),
 }: {
   record: AlboRecord;
+  register?: boolean;
   sameTopic?: boolean;
   returnSearch?: string;
   /** Una sintesi controllata, quando c’è. */
   title?: string;
 }) {
+  if (register)
+    return (
+      <li className="register-entry">
+        <Link
+          href={publicationHref(record)}
+          state={returnSearch ? { alboSearch: returnSearch } : undefined}
+        >
+          <span>
+            {kindName(record)}
+            <b>
+              {record.act
+                ? "n. " + record.act.number
+                : "Pub. " + record.number.split("/").pop()}
+            </b>
+          </span>
+          <span>
+            <strong>
+              {isPersonal(record) ? "Oggetto non pubblicato" : title}
+            </strong>
+            <small>
+              {isPersonal(record)
+                ? "Dati personali"
+                : [officeName(record), record.cig && "CIG " + record.cig]
+                    .filter(Boolean)
+                    .join(" · ")}
+            </small>
+          </span>
+        </Link>
+      </li>
+    );
   return (
     <li className="acts-row">
       <Link
@@ -58,7 +90,8 @@ export function PublicationRow({
         <span>
           <strong>
             {sameTopic
-              ? kindName(record) + (record.act ? ` n. ${record.act.number}` : "")
+              ? kindName(record) +
+                (record.act ? ` n. ${record.act.number}` : "")
               : title}
           </strong>
           <small>
