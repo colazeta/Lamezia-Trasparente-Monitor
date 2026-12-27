@@ -630,7 +630,7 @@ function AirTrafficPeriodSummary({
           <time dateTime={record.month}>{formatMonth(record.month)}</time>
         </h3>
         <p id="airport-monthly-summary-source" className="text-xs text-muted-foreground">
-          Dati mensili Assaeroporti
+          {LAMEZIA_AIR_TRAFFIC_DATA.metadata.source}
         </p>
       </div>
       <dl className="grid grid-cols-3 gap-2 text-sm">
@@ -757,7 +757,7 @@ function MethodDisclosure({
           mensile riprende il dato della fonte; i riepiloghi cumulati sono
           ricalcolati sui totali dei mesi allineati.
         </MethodBox>
-        <MethodBox title="Limiti">{metadata.caveat}</MethodBox>
+        <MethodBox title="Limiti">{metadata.caveat} {metadata.licence_or_terms_note}</MethodBox>
       </div>
     </details>
   );

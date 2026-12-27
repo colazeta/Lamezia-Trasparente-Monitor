@@ -4,12 +4,12 @@ set -euo pipefail
 kind="$1"
 title="$2"
 shift 2
-case "$kind" in albo|jcitygov|jcitygov-delibere|jcitygov-registro|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsupported refresh kind" >&2; exit 1 ;; esac
+case "$kind" in albo|jcitygov|jcitygov-delibere|jcitygov-registro|pnrr|anac|civic|climate|opendata|airport) ;; *) echo "Unsupported refresh kind" >&2; exit 1 ;; esac
 : "${GH_TOKEN:?GitHub token required}"
 : "${GITHUB_REPOSITORY:?Repository required}"
 : "${GITHUB_RUN_ID:?Workflow run required}"
 exact_recovery=false
-case "$kind" in opendata|climate|pnrr|anac|jcitygov-delibere|jcitygov-registro) exact_recovery=true ;; esac
+case "$kind" in airport|opendata|climate|pnrr|anac|jcitygov-delibere|jcitygov-registro) exact_recovery=true ;; esac
 prefix="data/refresh-${kind}-"
 delivery_note=""
 
@@ -18,6 +18,7 @@ for snapshot_path in "$@"; do
     jcitygov:data/public/albo/jcitygov-current.json) ;;
     jcitygov-delibere:data/public/albo/delibere-jcitygov.json) ;;
     jcitygov-registro:data/public/albo/registro.json) ;;
+    airport:artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly.delta.json|airport:artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly.metadata.json|airport:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json) ;;
     opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaDemographicTrend.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaIstatResidentsReference.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.metadata.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|albo:data/public/albo|albo:data/public/albo/*|pnrr:artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json|anac:data/public/contracts/anac-bdncp/latest.json|anac:data/public/contracts/anac-authority/latest.json|civic:data/public/canonical/civic-snapshot.json|civic:artifacts/lamezia-trasparente/src/data/generated/canonicalAlboSupport.json|civic:architecture/current-data-inventory.json) ;;
     *) echo "Unexpected refresh path: $snapshot_path" >&2; exit 1 ;;
   esac
@@ -274,7 +275,7 @@ trap 'rm -f "$body_file"' EXIT
 issue_number=1649
 if [[ "$kind" == "jcitygov-delibere" ]]; then issue_number=768; fi
 if [[ "$kind" == "civic" ]]; then issue_number=1655; fi
-if [[ "$kind" == "climate" || "$kind" == "opendata" ]]; then issue_number=1803; fi
+if [[ "$kind" == "airport" || "$kind" == "climate" || "$kind" == "opendata" ]]; then issue_number=1803; fi
 cat > "$body_file" <<EOF
 Related to #$issue_number.$delivery_note
 
