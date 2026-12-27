@@ -1800,6 +1800,8 @@ try {
       .every(s => document.querySelector(s+' .oggi-page a'));
   `));
   await checkLayout('.oggi-city .civic-row');
+  assert.equal(await run('return getComputedStyle(document.getElementById("oggi-data")).color'),
+    "rgb(255, 255, 255)", "The data heading stays white against the navy background");
   const nextMemory = '.oggi-memory .oggi-pages button:last-child';
   await checkLayout(nextMemory);
   async function captureHome(view, width, height) {

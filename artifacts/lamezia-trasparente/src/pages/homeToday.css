@@ -127,3 +127,11 @@
  .oggi-week .civic-row:nth-child(2){border:0}
  .home-days strong{width:3rem;height:3rem}
 }
+
+.civic-service-home .home-today .home-today-head h2{color:inherit}
+.civic-service-home .home-today .oggi-numbers .home-today-head h2{color:#fff}
+.oggi-numbers .oggi-page p{color:inherit}
+@media(min-width:60rem){
+ .home-today .oggi-city,.home-today .oggi-comune{display:flex;flex-direction:column;align-self:stretch}
+ .oggi-city .oggi-pages,.oggi-comune .oggi-pages{margin-top:auto}
+}
