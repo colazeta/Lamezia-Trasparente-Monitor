@@ -41,7 +41,33 @@ export async function checkAtlas({ run, until, go, cdp }) {
       `);
       assert.ok(result.visible && result.fits, width + " " + id + JSON.stringify(result));
       assert.deepEqual(result.headers.slice(1,1+expected[id].length), expected[id]);
+      const controls = await run(`
+        const root = document.querySelector(".sa");
+        return {
+          selects: Array.from(root.querySelectorAll("select"), s => s.getAttribute("aria-label")),
+          plot: !!root.querySelector(".sa-plot[role=slider]"),
+          link: !!root.querySelector("#atlas-more, a[href$='/opendata/carburanti']"),
+          filters: !!root.querySelector("input[inputmode=numeric]") && !!root.querySelector("input[type=checkbox]"),
+          bands: root.querySelectorAll(".sa-side .sa-tabs button").length,
+          categories: root.querySelectorAll(".sa-bars button").length,
+        };
+      `);
+      assert.ok(controls.link, id);
+      if (id === "lamezia-demographic-trend") {
+        assert.equal(controls.bands, 3);
+        assert.ok(controls.selects.includes("Anno di confronto"));
+      }
+      if (["lamezia-air-traffic-monthly","lamezia-climate-daily","carburanti"].includes(id))
+        assert.ok(controls.selects.includes("Periodo della serie"));
+      if (["lamezia-demographic-trend","lamezia-air-traffic-monthly","lamezia-climate-daily","carburanti","lamezia-tourist-stays-2025"].includes(id)) {
+        assert.ok(controls.plot, id);
+        await run('document.querySelector(".sa-plot").dispatchEvent(new KeyboardEvent("keydown",{key:"Home",bubbles:true}))');
+        await until("Primo periodo", () => run('return document.querySelector(".sa-plot").getAttribute("aria-valuenow") === "0"'));
+        await run('document.querySelector(".sa-plot").dispatchEvent(new KeyboardEvent("keydown",{key:"End",bubbles:true}))');
+        await until("Ultimo periodo", () => run('const p = document.querySelector(".sa-plot"); return p.getAttribute("aria-valuenow") === p.getAttribute("aria-valuemax")'));
+      } else assert.ok(controls.categories > 0, id);
       if (id === "istat-census-sections-lamezia-2023") {
+        assert.ok(controls.filters);
         await until("Geometrie ISTAT", () => run('return document.querySelectorAll(".sa figure svg path").length > 300'));
         assert.ok(result.headers.includes("Residenti 2021"));
       }
