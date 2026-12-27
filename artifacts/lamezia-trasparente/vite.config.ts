@@ -1,3 +1,4 @@
+import { notificationDigest } from "./src/lib/notificationDigest";
 import { gunzipSync } from "node:zlib";
 import { zoneContext } from "./scripts/zone-context";
 import { busPoints, nightPoints } from "./src/lib/spatial/atlasPoints";
@@ -279,6 +280,7 @@ function repoPublicDataPlugin(): Plugin {
       this.emitFile({ type: "asset", fileName: signalsPath, source: monitorSignals(index) });
       this.emitFile({ type: "asset", fileName: CONTRACT_INDEX_PATH, source: JSON.stringify(index.register) });
       this.emitFile({ type: "asset", fileName: CONTRACT_NEWS_PATH, source: JSON.stringify(index.news) });
+      this.emitFile({ type: "asset", fileName: "data/aggiornamenti.json", source: JSON.stringify(notificationDigest(index, contracts)) });
       this.emitFile({
         type: "asset",
         fileName: STATIC_CONTRACTS_DATA_PATH,
