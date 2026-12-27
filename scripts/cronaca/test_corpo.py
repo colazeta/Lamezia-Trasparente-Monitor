@@ -11,6 +11,12 @@ class Corpo(unittest.TestCase):
         self.data = "2026-11-13"
         self.r = indice(dict(url=self.url, pubblicata=self.data, gia_citata=False))
 
+    def test_incidente_non_equivale_a_reato(self):
+        for testo in ("Scontro tra auto sulla SP 113", "Demolizioni a Scordovillo"):
+            out = confronta(self.r, self.url, self.data, "Aggiornamento", "", testo)
+            self.assertIn("altri_fatti", out["nuove_piste"])
+            self.assertFalse(out["nuovi_codici"])
+
     def test_solo_corpo_e_minimizzazione(self):
         out = confronta(self.r, self.url, self.data, "Proposta", "Lavori previsti",
                         "A Lamezia un capannone risulta occupato abusivamente.")
