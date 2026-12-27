@@ -69,7 +69,7 @@ try {
     ["/performance/confronta", "/performance"], ["/roadmap", "/novita"],
   ]);
   const links = new Set(), rows = [], failures = [];
-  const sizes = [[1366,768],[1280,720],[1536,864],[1920,1080],[2560,1440],[3840,2160],[390,844]];
+  const sizes = [[1366,768],[1280,720],[1536,864],[1920,1080],[2560,1440],[3840,2160],[390,844],[768,1024],[1024,768]];
   await mkdir("layout-report", { recursive: true });
   async function visit(path) {
     await request(session + "/url", "POST", { url: app + path });
@@ -117,7 +117,7 @@ try {
     if (!metrics.content) errors.push("empty main");
     rows.push({ path, height, ...metrics, errors });
     if (errors.length) failures.push({path,width,errors});
-    if (errors.length || (["/","/esplora","/contratti","/cronaca","/vocabolario"].includes(path) && [1366,390,1920].includes(width))) {
+    if (errors.length || (["/","/esplora","/contratti","/cronaca","/vocabolario"].includes(path) && [1366,390,768,1024,1920].includes(width))) {
       const shot = await request(session + "/screenshot");
       await writeFile("layout-report/" + rows.length + "-" + width + ".png", Buffer.from(shot,"base64"));
     }
