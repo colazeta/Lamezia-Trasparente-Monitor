@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useSearch } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { GeoLibreAtlasPilot } from "@/components/atlas/GeoLibreAtlasPilot";
@@ -15,8 +15,15 @@ const pilot = isGeoLibrePilotEnabled(
   import.meta.env.VITE_ATLAS_GEOLIBRE_ENABLED,
 );
 
+function Plastico() {
+  const url = import.meta.env.BASE_URL + "plastico/index.html";
+  useEffect(() => window.location.replace(url), [url]);
+  return <a href={url}>Apri Lamezia in 3D</a>;
+}
+
 export function AtlanteTerritoriale() {
   const params = new URLSearchParams(useSearch());
+  if (params.get("tema") === "plastico") return <Plastico />;
   if (params.get("tema") === "ambiente") {
     return (
       <Suspense fallback={<p role="status" className="p-6">Caricamento delle osservazioni ambientali…</p>}>

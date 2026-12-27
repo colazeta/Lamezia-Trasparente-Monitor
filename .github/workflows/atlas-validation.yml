@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - "artifacts/lamezia-trasparente/public/plastico/**"
       - ".github/workflows/atlas-validation.yml"
       - "artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale*.tsx"
       - "artifacts/lamezia-trasparente/src/components/atlas/**"
