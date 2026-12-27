@@ -4283,15 +4283,21 @@
             "source_type": "press_secondary",
             "url": "https://www.lametino.it/cronaca/lamezia-allarme-bomba-evacuate-diverse-scuole-in-citta.html",
             "published_at": "2026-11-11"
+          },
+          {
+            "source_id": "01a2b74c-e898-7fd6-a233-baed9f82586f",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/11/11/allarme-bomba-scuole-lamezia-mail-minacce-campanella/",
+            "published_at": "2026-11-11"
           }
         ],
         "quality": {
-          "source_count": 6,
+          "source_count": 7,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-27T10:42:51+00:00"
+        "updated_at": "2026-12-27T11:40:00+00:00"
       }
     },
     {
@@ -5100,7 +5106,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Furto in un’abitazione durante la Novena",
-        "summary": "La comunità parrocchiale riferisce un furto in casa nella serata del 18 dicembre. Le due testate riportano lo stesso appello. L’indirizzo della chiesa non localizza l’abitazione.",
+        "summary": "La comunità parrocchiale riferisce un furto in casa nella serata del 18 dicembre. Le tre testate riportano lo stesso appello. L’indirizzo della chiesa non localizza l’abitazione.",
         "temporal": {
           "start": "2026-12-18",
           "precision": "exact_date"
@@ -5135,20 +5141,27 @@
             "source_type": "press_secondary",
             "url": "https://www.lametino.it/ultimora/lamezia-furto-in-casa-durante-la-novena-di-natale-dalla-parrocchia-santa-maria-goretti-appello-per-una-maggiore-sicurezza.html",
             "published_at": "2026-12-21"
+          },
+          {
+            "source_id": "01a2b74c-e85a-7f3f-a2d1-737dba2259c4",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/12/21/icurezza-e-bene-comune-la-comunita-di-santa-maria-goretti-propone-un-dialogo-con-le-istituzioni/",
+            "published_at": "2026-12-21"
           }
         ],
         "quality": {
-          "source_count": 2,
+          "source_count": 3,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-27T10:19:48+00:00"
+        "updated_at": "2026-12-27T11:40:00+00:00"
       }
     },
     {
       "codici": [
-        "V01"
+        "V01",
+        "V02"
       ],
       "evento": {
         "event_id": "01a2b703-da76-7810-9243-e5c8c277f3fe",
@@ -5156,7 +5169,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Aggressione nella sede del Comune",
-        "summary": "Il sindaco ha riferito di un’aggressione avvenuta in municipio il 13 novembre. Le due cronache riprendono la stessa dichiarazione. I successivi messaggi di solidarietà riguardano il medesimo episodio.",
+        "summary": "Il sindaco ha riferito di un’aggressione avvenuta in municipio il 13 novembre. Il giorno dopo la persona aggredita ha riferito anche minacce nello stesso episodio. Le dichiarazioni di solidarietà non costituiscono fatti distinti.",
         "temporal": {
           "start": "2026-11-13",
           "precision": "exact_date"
@@ -5177,6 +5190,11 @@
             "offence_instance_id": "01a2b703-da76-7432-8137-6b132515aad2",
             "classification_basis": "behavioural_manual",
             "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a2b74c-e911-72b3-8507-8ef3fd382bbf",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
           }
         ],
         "sources": [
@@ -5191,15 +5209,21 @@
             "source_type": "press_secondary",
             "url": "https://www.quotidianodelsud.it/calabria/catanzaro/cronache/politica/2026/11/13/aggredito-assessore-al-welfare-del-comune-di-lamezia-terme",
             "published_at": "2026-11-13"
+          },
+          {
+            "source_id": "01a2b74c-e911-7d5c-b004-b6d6184efb16",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziainforma.it/politica/2026/11/14/non-mi-faccio-intimidire-e-continuero-a-lavorare-per-lamezia-e-per-il-superamento-del-campo-rom/70280/",
+            "published_at": "2026-11-14"
           }
         ],
         "quality": {
-          "source_count": 2,
+          "source_count": 3,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-27T10:20:12+00:00"
+        "updated_at": "2026-12-27T11:40:00+00:00"
       }
     },
     {
@@ -5254,15 +5278,21 @@
             "source_type": "press_secondary",
             "url": "https://www.lametino.it/cronaca/lamezia-controlli-straordinari-nel-weekend-sequestri-alimentari-sanzioni-e-scoperti-lavoratori-in-nero-video.html",
             "published_at": "2026-03-25"
+          },
+          {
+            "source_id": "01a2b74c-e8d1-700b-97c7-f5c094d1f45e",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/attualita/2026_12_17/i-carabinieri-del-comando-provinciale-di-catanzaro-presentano-il-bilancio-delle-attivita-del-2026_69293/",
+            "published_at": "2026-12-17"
           }
         ],
         "quality": {
-          "source_count": 3,
+          "source_count": 4,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-27T10:42:51+00:00"
+        "updated_at": "2026-12-27T11:40:00+00:00"
       }
     },
     {
@@ -5389,6 +5419,125 @@
           "privacy_review": "passed"
         },
         "updated_at": "2026-12-27T10:42:51+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T08"
+      ],
+      "evento": {
+        "event_id": "01a2b74c-e79f-7ba6-81f0-6e82fd19933d",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "continuous_episode",
+        "title": "Segnalata un’occupazione nell’ex opificio",
+        "summary": "Il 13 novembre una proposta di riqualificazione descrive come occupato senza titolo l’ex opificio per l’olio, vicino all’ex zuccherificio. Le tre testate riprendono la stessa dichiarazione politica. La data indica la segnalazione. Restano da verificare il titolo di occupazione e la data di inizio.",
+        "temporal": {
+          "start": "2026-11-13",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b74c-e79f-791c-b2a8-5c6ee6916eed",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b74c-e79f-774a-98df-875ec309f9c6",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/11/13/lamezia-una-cittadella-multifunzionale-nellarea-ex-zuccherificio-la-proposta-di-forza-italia/",
+            "published_at": "2026-11-13"
+          },
+          {
+            "source_id": "01a2b74c-e79f-7a1f-9e49-a88d477ef6c3",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/politica/2026_11_13/lamezia-una-cittadella-multifunzionale-nel-cuore-della-calabria-forza-italia-rilancia-la-rigenerazione-dellarea-ex-zuccherificio-ed-ex-opificio_68279/",
+            "published_at": "2026-11-13"
+          },
+          {
+            "source_id": "01a2b74c-e79f-73a0-90e3-24830b037f4f",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/ex-zuccherificio-forza-italia-propone-una-cittadella-multifunzionale/",
+            "published_at": "2026-11-13"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T11:40:00+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a2b74c-e81f-7cf3-b42e-d1569ecbf7c8",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Secondo incendio in un alloggio di edilizia pubblica",
+        "summary": "Due cronache del 14 novembre distinguono un nuovo incendio da quello già documentato il 23 luglio nello stesso alloggio. Le date delimitano il periodo possibile tra il primo intervento e la notizia del secondo. Giorno preciso e origine delle fiamme restano incerti.",
+        "temporal": {
+          "start": "2026-07-23",
+          "end": "2026-11-14",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b74c-e81f-72fc-afe5-e7eb9afe04c9",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a297de-79ff-74dc-b578-0b5dcd022f0b",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/11/14/lamezia-nuovo-incendio-in-un-alloggio-aterp-di-via-miceli-e-lo-stesso-gia-danneggiato-a-luglio/",
+            "published_at": "2026-11-14"
+          },
+          {
+            "source_id": "01a297de-79ff-73f0-90aa-37c001417daa",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-incendio-in-un-appartamento-in-via-miceli-intervenuti-i-carabinieri.html",
+            "published_at": "2026-11-14"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T11:40:00+00:00"
       }
     }
   ]
