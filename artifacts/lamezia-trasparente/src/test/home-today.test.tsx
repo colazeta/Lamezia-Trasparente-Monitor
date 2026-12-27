@@ -120,7 +120,7 @@ describe("the Comune today", () => {
       "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
     );
     expect(
-      screen.getByText("Svolgimento da verificare"),
+      screen.getByText("Fonti collegate · 4 articoli · 0 video"),
     ).toBeVisible();
   });
 
