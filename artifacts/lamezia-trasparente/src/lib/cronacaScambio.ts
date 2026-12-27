@@ -13,6 +13,7 @@ import {
 type Filtri = typeof vuoti;
 const parametri: [string, keyof Filtri][] = [
   ["q", "q"],
+  ["catalogo", "catalogo"],
   ["giorno", "giorno"],
   ["periodo", "mese"],
   ["famiglia", "famiglia"],
@@ -25,6 +26,7 @@ export const sviluppiAmmessi = ["noti", ...fasi.map((f) => f.id), "nessuno"];
 
 const ammessi: Record<keyof Filtri, (valore: string) => boolean> = {
   q: (v) => v.length <= 120,
+  catalogo: (v) => ["generale", "criminologico"].includes(v),
   giorno: (v) => !!archivio?.some(e => !e.temporal.end && e.temporal.start === v),
   mese: (v) => !!archivio?.some((e) => periodo(e) === v || annoDelFatto(e) === v),
   famiglia: (v) => famiglie.includes(v),
@@ -67,6 +69,7 @@ const AVVERTENZA =
   "Rassegna stampa parziale. Non misura i reati e non accerta responsabilità.";
 const colonne: [string, (e: Episodio, pagina: string) => string][] = [
   ["id", (e) => e.event_id],
+  ["catalogo", (e) => e.catalogo],
   ["dal", (e) => e.temporal.start],
   ["al", (e) => e.temporal.end ?? e.temporal.start],
   ["titolo", (e) => e.title],
