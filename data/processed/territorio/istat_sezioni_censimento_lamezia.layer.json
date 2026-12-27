@@ -5,10 +5,12 @@
   "sourceInstitution": "ISTAT",
   "sourceDataset": {
     "geometries": "Basi territoriali 2021 - Calabria, sezioni di censimento",
+    "variables2021": "Censimento permanente 2021, P1/PF1/A8/E3 verificati con POP21/FAM21/ABI21/EDI21",
     "variables": "Dati per sezioni di censimento - Censimento permanente della popolazione e delle abitazioni 2023"
   },
   "sourceYear": {
     "geometries": 2021,
+    "variables2021": 2021,
     "variables": 2023
   },
   "sourcePages": {
@@ -18,14 +20,15 @@
   },
   "downloadUrls": {
     "geometriesZip": "https://www.istat.it/storage/cartografia/basi_territoriali/2021/R18_21.zip",
-    "variablesZip": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip"
+    "variablesZip": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip",
+    "variables2021Zip": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip"
   },
   "territorialLevel": "sezione di censimento",
   "municipality": "Lamezia Terme",
   "istatMunicipalCode": "079160",
-  "processingDate": "2026-06-20",
-  "verificationStatus": "official ISTAT GeoJSON produced; population indicator validated from field P1 for 246 sections out of 317 Lamezia census-section geometries",
-  "frontendStatus": "public Atlante page can load the processed GeoJSON; explicit demo fallback remains for development or missing data",
+  "processingDate": "2026-12-12",
+  "verificationStatus": "ISTAT, quattro conteggi 2021 su 249 sezioni e 15 indicatori pubblici del 2023 su 246 sezioni abbinate. 242 sezioni ordinarie comuni.",
+  "frontendStatus": "The web layer retains the 2023 fields and provides four explicitly dated 2021 counts.",
   "publicMapRole": "primary census-section base for Atlante territoriale",
   "rawFilesCommitted": false,
   "processedOutputCommitted": true,
@@ -35,14 +38,20 @@
   "qaReportPath": "docs/data-sources/istat-sezioni-censimento-lamezia-qa.md",
   "indicatorDictionaryPath": "data/processed/territorio/istat_indicator_dictionary.json",
   "knownLimits": [
-    "Raw ISTAT ZIPs are intentionally not committed because they are reproducible and heavy.",
-    "The web-ready processed GeoJSON is intentionally committed because it is about 0.2 MiB.",
-    "The public geometry is generalized for browser delivery; raw ISTAT files remain the source of full-detail geometry.",
-    "The 2023 variables join covers 246 sections out of 317 Lamezia census-section geometries; the remaining 71 geometries keep null indicator values.",
-    "Null indicator values are preserved as null and are separate from 22 sections where P1 is a true zero.",
-    "Fictitious sections 888888x and 999999x are excluded by default or reported separately.",
-    "Only the population indicator mapped from ISTAT field P1 is enabled; other indicator families remain in preparation.",
-    "This layer must not be confused with Zornade cadastral urban sections."
+    "Le sezioni fittizie ISTAT 888888x e 999999x sono escluse dall'output pubblico predefinito.",
+    "Il file ISTAT 2023 copre 246 sezioni su 317. Le restanti sezioni non hanno valori statistici per il 2023.",
+    "I campi geografici 2021 restano null in assenza della riga statistica, anche se il DBF riporta quattro zeri.",
+    "Confrontare solo sezioni abbinate nei due anni. Anche la geocodifica è cambiata fra il 2021 e il 2023.",
+    "Cartografia web da mosaico ISTAT, tolleranza 2 m. Per analisi spaziali usare la fonte originale.",
+    "La quota 0-14 anni non identifica i minori <18 perché ISTAT non isola la fascia 15-17.",
+    "Le percentuali restano null quando il denominatore è zero o mancante.",
+    "Per la densità si usa la superficie cartografica calcolata prima della semplificazione, senza valore catastale.",
+    "I rapporti per 100 residenti o per 100 famiglie sono indicatori divulgativi derivati dai campi ISTAT pubblicati e non introducono fonti esterne.",
+    "Le sezioni urbane catastali Zornade non sono sezioni censuarie e non sono usate come base di questa mappa."
   ],
-  "warning": "Non confondere con sezioni urbane catastali; non usare layer catastali per indicatori censuari ISTAT"
+  "warning": "Non confondere con sezioni urbane catastali; non usare layer catastali per indicatori censuari ISTAT",
+  "licence": "CC BY 4.0 unless otherwise indicated by ISTAT",
+  "status": "Validated against both regional workbooks and the 2021 geographic data. Review revisions before updating.",
+  "updatePolicy": "Refresh after a new or revised ISTAT release. Verify input hashes and comparability before publication.",
+  "method": "docs/data-sources/istat-sezioni-censimento-lamezia.md"
 }

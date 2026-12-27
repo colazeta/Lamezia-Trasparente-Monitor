@@ -1,3 +1,4 @@
+import type { MunicipalActs } from "./municipalContractEvents";
 import {
   createPendingAnacBdncpSnapshot,
   type AnacBdncpSyncSnapshot,
@@ -37,11 +38,13 @@ export function buildStaticContractsDataset(
   anacSnapshot: AnacBdncpSyncSnapshot = createPendingAnacBdncpSnapshot(),
   authoritySnapshot: AnacAuthorityDiscoverySnapshot =
     createPendingAnacAuthorityDiscoverySnapshot(),
+  municipal?: MunicipalActs,
 ): StaticContractsDataset {
   return buildMultiSourceContractsDataset(
     snapshot,
     anacSnapshot,
     authoritySnapshot,
+    municipal,
   );
 }
 

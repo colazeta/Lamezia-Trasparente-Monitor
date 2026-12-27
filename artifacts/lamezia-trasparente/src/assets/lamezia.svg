@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 300" fill="none">
+  <!-- A decorative view of the gulf, the Bastione and the hill towns. -->
+  <defs>
+    <linearGradient id="sea" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#b6defb"/><stop offset="1" stop-color="#75bcf7"/>
+    </linearGradient>
+    <g id="cypress">
+      <path d="M-1 0v-7C-10-10-3-49 0-58 4-42 9-12 1-7v7Z" fill="currentColor"/>
+    </g>
+    <g id="grove" fill="currentColor">
+      <path d="M-2 0v-11c-8 1-12-7-6-10 0-9 12-10 15-3 9 2 7 15-6 13V0Z"/>
+    </g>
+    <g id="house">
+      <path d="M0 0v-26l17-7 16 7V0" fill="#fffdf3"/>
+      <path d="M33 0v-26l13-3V0" fill="#8fc2ff"/>
+      <path d="m-2-26 19-9 16-1 15 7-16 4-15-6-13 6Z" fill="currentColor"/>
+      <path d="M8-21v6m8-6v6m8-6v6M8-9v5m16-5v5" stroke="#3268cc" stroke-width="3"/>
+      <path d="M14 0v-7a3 3 0 0 1 6 0v7" fill="#1d51bc"/>
+    </g>
+    <g id="roofline">
+      <use xlink:href="#house" transform="translate(0 1) scale(.8 1.1)" color="#1e59c0"/>
+      <use xlink:href="#house" transform="translate(32 1) scale(.65 .75)" color="#fb774b"/>
+      <use xlink:href="#house" transform="translate(58 1) scale(.77 .9)" color="#4581ed"/>
+      <use xlink:href="#house" transform="translate(84 1) scale(.49 1.3)" color="#2767dc"/>
+      <use xlink:href="#house" transform="translate(102 1) scale(1 .8)" color="#255fcd"/>
+      <use xlink:href="#house" transform="translate(141 1) scale(.86 1)" color="#fa7647"/>
+    </g>
+    <path id="gull" d="M0 0q8-1 13 6 2-7 12-9" stroke="#1b5acd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <circle cx="1282" cy="106" r="63" fill="#ff8750"/>
+  <g fill="#fff" opacity=".92">
+    <path d="M60 75q6-7 31-7c7-13 21-16 31-12q34-37 64 6 16-3 26 6 34-1 39 7Z"/>
+    <path d="M1072 142q9-7 36-8c8-13 21-14 32-13q23-34 56 1 16-3 26 11 19 1 27 9Z"/>
+    <path d="M1421 42q5-6 24-5 12-21 34-13c20-26 39-15 51 3 9-4 17 4 22 9l26 6Z"/>
+  </g>
+  <use xlink:href="#gull" transform="translate(270 104) rotate(-12)"/>
+  <use xlink:href="#gull" transform="translate(311 85) scale(.72) rotate(6)"/>
+  <use xlink:href="#gull" transform="translate(331 112) scale(.6) rotate(-9)"/>
+  <use xlink:href="#gull" transform="translate(1152 73) scale(.7) rotate(7)"/>
+  <use xlink:href="#gull" transform="translate(1183 53) rotate(10)"/>
+  <!-- Distant ridges and the open water -->
+  <path d="M0 109q37-15 66 8c34 7 60 31 92 33 70 0 105 53 161 44 31-5 44-23 84-17 72 9 110 43 171 43 70 0 107 14 199-11 38-10 109-35 161-30 51 6 85-24 134-21 37 2 75 28 127 17 41-9 64-46 97-40 57 11 108-35 180-32l128-33v207H0Z" fill="#c7e4ff"/>
+  <path d="M0 140q78-10 172 42c60 35 108 2 167 15s68 27 190 36H0m673 1c179-11 225-30 296-30 62 0 80-25 122-22 52 4 81 21 148-16 65-37 93-20 142-40 72-30 143-24 219-49v180H673" fill="#91c5fb"/>
+  <path d="M0 230h1600v70H0Z" fill="url(#sea)"/>
+  <path d="M0 181c129-14 155 17 239 34 31 6 64 7 102 7l76 10H0M705 231c89-16 140-5 214-15 86-12 168 1 274-29 94-27 210-63 407-65v120Z" fill="#649fed"/>
+  <path d="M929 218q88-2 174-21 98-21 148-33l80-19 108-20 67-28 94 18v132c-200-8-394 3-582-10l-119-10Z" fill="#4689ed"/>
+  <g fill="#fbfcff">
+    <path d="m542 259 23-38v38Zm26-32 13 30h-13Zm-12 41h28l-8 2h-31Z"/>
+    <path d="m679 250 9-17v17Zm11-13 5 13h-5Z"/>
+  </g>
+  <path d="M537 261h49l-6 5h-36Zm139-9h22l-5 3h-14Z" fill="#1550c2"/>
+  <path stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".86" d="M342 243h71m12 0h46m29-6h36m70 9h44m-290 6h98m142 13h36m-143 9h28m-63 10h120m14-5h40m95-38h122m-68 8h125m-142 10h76m-122 17h82m-66 16h-97m201-25h113m2-18h37"/>
+  <!-- Bastione di Malta -->
+  <path d="M0 213q70-16 125 3t92 6c78-5 135 12 168 19H0" fill="#387ce4"/>
+  <g transform="translate(150 218)">
+    <path d="M0 0 11-68l-3-7v-13h9v6h6v-6h10v6h7v-6h9v6h9v-6h11v13l-3 7 9 68Z" fill="#fff9e6"/>
+    <path d="M75 0 66-68l3-7v-13l9 4v7l6 2v-6l9 4v6l7 3v-6l9 4v12l-4 6 9 52Z" fill="#8cbbff"/>
+    <path d="M8-75h61l40 17-3 6-40-16H11Zm12 24h6v10h-6Zm32 0h6v10h-6Zm28 4 5 2v10l-5-2Zm15 6 5 2v9l-5-2ZM30 0v-21a8 8 0 0 1 16 0V0Z" fill="#1953c3"/>
+    <path d="M10-80h58m-28 15V-53" stroke="#b6d5f3" stroke-width="2"/>
+  </g>
+  <g color="#2163d7">
+    <use xlink:href="#cypress" transform="translate(117 220) scale(1.1)"/>
+    <use xlink:href="#cypress" transform="translate(99 222) scale(.7)"/>
+    <use xlink:href="#grove" x="262" y="221"/>
+    <use xlink:href="#grove" x="284" y="226"/>
+    <use xlink:href="#grove" x="64" y="222"/>
+  </g>
+  <path d="M0 210q127-7 229 4c89 9 89 28 155 37l62 18H0Z" fill="#205edb"/>
+  <path d="M0 236c93-30 158-15 237 24 61 30 157 19 226 40H0" fill="#123d9b"/>
+  <path d="M0 270c187-35 216-27 345-25 38 1 108 14 167 55H0Z" fill="#3c82ed"/>
+  <path d="M0 264q71-6 159 13t134 23H0Z" fill="#103db0"/>
+  <g color="#133b99">
+    <use xlink:href="#cypress" transform="translate(27 267) scale(1.8)"/>
+    <use xlink:href="#cypress" transform="translate(52 274) scale(1.26)"/>
+    <use xlink:href="#grove" transform="translate(95 281) scale(1.78)"/>
+    <use xlink:href="#grove" transform="translate(128 286) scale(1.35)"/>
+  </g>
+  <path d="M245 290q98-35 195-12m-69 11 70 4" stroke="#8ac4ff" stroke-width="2" stroke-linecap="round"/>
+  <!-- Castle and hillside -->
+  <path d="M1364 167 1382 120l29-14 21-2 24-10 27-21 15 3 33-14 33 6 36 23v86Z" fill="#4685de"/>
+  <path d="M1416 116V91l7-1v-8l14-4v8l18-4V65l9-1 7 4v-6l11-3v-9l7-2 12 4 2 17 16-1v8h6V60l12-1v10l15-3v30Z" fill="#1f54b5"/>
+  <path d="M1442 106V92l7-1v13m34-15V70a4 4 0 0 1 8 0v16m38-3v-8h4v8" fill="#bbe0fe"/>
+  <path d="M1151 211c62-22 121-7 184-48 54-35 99-92 206-84l59 17v161l-456 1Z" fill="#2a66ce"/>
+  <use xlink:href="#roofline" transform="translate(1402 150) scale(.95 .85)"/>
+  <use xlink:href="#roofline" transform="translate(1322 171) scale(.76 .96)"/>
+  <use xlink:href="#roofline" transform="translate(1463 186) scale(1.1 1.1)"/>
+  <use xlink:href="#roofline" transform="translate(1177 218) scale(.86 .8)"/>
+  <use xlink:href="#roofline" transform="translate(1309 205) scale(1.04 1.03)"/>
+  <g color="#113eab">
+    <use xlink:href="#cypress" transform="translate(1542 149) scale(1.25)"/>
+    <use xlink:href="#cypress" transform="translate(1563 149) scale(.92)"/>
+    <use xlink:href="#cypress" transform="translate(1228 214) scale(.92)"/>
+    <use xlink:href="#cypress" transform="translate(1209 222) scale(.65)"/>
+  </g>
+  <!-- Dome and bell tower -->
+  <g transform="translate(1274 211)">
+    <path d="M0 0v-56h55V0M25-90v-11h6v11Z" fill="#fffcf0"/>
+    <path d="M0-57q0-24 27-37 28 12 28 37Z" fill="#245fdd"/>
+    <path d="M0-57q0-24 27-37-15 18-14 37Z" fill="#659ffc"/>
+    <path d="M28-102v-13m-5 5h10M-2-55h60" stroke="#1650b6" stroke-width="2.5"/>
+    <path d="M39 0v-53h16V0" fill="#b4d8ff"/>
+    <path d="M9-38v-9m11 9v-9m11 9v-9" stroke="#306bd4" stroke-width="4"/>
+    <path d="M59-5v-82h18v82M-36 0v-23L3-42l39 19V0" fill="#fffbed"/>
+    <path d="M77-5v-82l8 3v79m-43 0v-18l15 4V0" fill="#8ab8fc"/>
+    <path d="M56-87h29L70-112Zm-95 65L3-44l40 21H36L3-38l-31 16Z" fill="#ff7945"/>
+    <path d="M65-70v-8a3 3 0 0 1 6 0v8Zm-7 4h27v4H58M-3 0v-14a6 6 0 0 1 12 0V0Zm-17-2v-12h5v12m37 0v-12h5v12" fill="#235bc6"/>
+    <circle cx="3" cy="-27" r="4" fill="#2c67cf"/>
+  </g>
+  <use xlink:href="#roofline" transform="translate(1369 223) scale(1.2 1.15)"/>
+  <use xlink:href="#roofline" transform="translate(1060 230) scale(.72 .62)"/>
+  <path d="M859 254c114-21 223-16 301-36 63-17 166-17 235-22 99-7 122-44 205-38v142H716Z" fill="#2361db"/>
+  <use xlink:href="#roofline" transform="translate(1180 259) scale(1.22 1.14)"/>
+  <use xlink:href="#roofline" transform="translate(983 269) scale(1.14 1)"/>
+  <path d="M584 300q142-42 310-43c125-2 233 18 372-9 193-36 249-46 334-20v72" fill="#3f86ef"/>
+  <path d="M792 300q127-26 265-18c276 15 329-126 543-114v132" fill="#154ac4"/>
+  <g color="#0e358f">
+    <use xlink:href="#cypress" transform="translate(1488 262) scale(1.78)"/>
+    <use xlink:href="#cypress" transform="translate(1453 260) scale(1.2)"/>
+    <use xlink:href="#cypress" transform="translate(1520 258) scale(1.35)"/>
+    <use xlink:href="#grove" transform="translate(1550 255) scale(1.7)"/>
+    <use xlink:href="#grove" transform="translate(1568 250) scale(1.15)"/>
+  </g>
+  <path d="M1600 198q-71 65-224 67-95 1-194 35h418Z" fill="#0e358f"/>
+  <path d="M894 274q35-8 113-7m113 18q-15 0-40 6m302-33q25-4 48-13m-57-14q-40 6-79 22" stroke-width="2" stroke="#8ac4ff" stroke-linecap="round"/>
+</svg>

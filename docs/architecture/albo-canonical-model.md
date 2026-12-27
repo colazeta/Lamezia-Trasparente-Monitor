@@ -80,3 +80,30 @@ allegati binari, atti/pareri del modello legacy, riconciliazione ANAC/parti,
 equivalenza delle API e cessazione degli scrittori legacy richiedono ulteriori
 prove. Le letture pubbliche esistenti restano operative; questa migrazione non
 certifica un'esportazione RDF universale o un cutover già compiuto.
+
+## Il registro dell'Albo
+
+`data/public/albo/registro.json` ha una riga per ogni pubblicazione vista, senza
+oggetto né nomi: numero, date, tipo, ufficio, atto, argomento, CIG. I valori
+vengono da un vocabolario chiuso, `registro-voci.json`. Una riga non esce mai.
+
+`scripts/albo-registro.mjs` legge l'Albo corrente e aggiunge ciò che è nuovo. Il
+workflow `albo-registro.yml` lo esegue tre volte al giorno e propone una pull
+request. `scripts/albo-registro-storia.mjs` ricostruisce il passato dalla storia
+git delle edizioni pubbliche.
+
+`scripts/albo-registro-grafo.mjs` scrive `/data/albo-registro.jsonld` a ogni
+build. L'indirizzo di un nodo è quello della sua pagina, `/albo/albo-2026-4294`:
+
+| Relazione | Verso |
+|---|---|
+| `lt:hasPublicationType` | tipo di pubblicazione |
+| `dct:subject` | argomento |
+| `lt:publishesAdministrativeDecision` | l'atto, con `#atto` |
+| `lt:hasActTheme` | tema dell'atto, gli stessi undici del sito |
+| `dct:creator` | ufficio |
+| `dct:relation` | contratto con lo stesso CIG, seduta convocata |
+
+L'argomento viene dalle parole dell'oggetto, non da una lettura dell'atto.
+Notifiche, stato civile e voci non riconosciute hanno solo numero, date e tipo.
+`scripts/semantic/validate.py` controlla il grafo con le forme SHACL del profilo.

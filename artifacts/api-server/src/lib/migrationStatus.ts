@@ -109,7 +109,7 @@ export function buildMigrationAlertEmail(
       `L'ingestione e le funzioni che dipendono dallo schema potrebbero non ` +
       `funzionare finché il database non viene aggiornato.`;
     return {
-      subject: `[Lamezia Trasparente] Database non aggiornato dopo il deploy (${pending.length} migrazione/i in sospeso)`,
+      subject: `[a Lumera] Database non aggiornato dopo il deploy (${pending.length} migrazione/i in sospeso)`,
       html: `
         <div style="font-family: Arial, sans-serif; color: #1a1a1a; line-height: 1.6;">
           <h2 style="margin-bottom: 8px;">Database non aggiornato dopo il deploy</h2>
@@ -148,7 +148,7 @@ export function buildMigrationAlertEmail(
       `applicata: il database è rimasto allo stato precedente. L'ingestione non ` +
       `verrà avviata finché il problema non è risolto.`;
     return {
-      subject: `[Lamezia Trasparente] Aggiornamento database interrotto dopo il deploy (fase ${error.phase})`,
+      subject: `[a Lumera] Aggiornamento database interrotto dopo il deploy (fase ${error.phase})`,
       html: `
         <div style="font-family: Arial, sans-serif; color: #1a1a1a; line-height: 1.6;">
           <h2 style="margin-bottom: 8px;">Aggiornamento database interrotto dopo il deploy</h2>
@@ -182,7 +182,7 @@ export function buildMigrationAlertEmail(
     `di un errore imprevisto. L'ingestione non verrà avviata finché il problema ` +
     `non è risolto.`;
   return {
-    subject: `[Lamezia Trasparente] Aggiornamento database non riuscito dopo il deploy`,
+    subject: `[a Lumera] Aggiornamento database non riuscito dopo il deploy`,
     html: `
       <div style="font-family: Arial, sans-serif; color: #1a1a1a; line-height: 1.6;">
         <h2 style="margin-bottom: 8px;">Aggiornamento database non riuscito dopo il deploy</h2>
