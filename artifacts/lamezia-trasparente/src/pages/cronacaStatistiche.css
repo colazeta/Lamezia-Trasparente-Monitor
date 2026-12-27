@@ -170,8 +170,8 @@
   }
 }
 .cr-sintesi {
-  background: #092f3c;
-  color: #fff;
+  background: hsl(193 74% 14%);
+  color: hsl(0 0% 100%);
   padding: 1.2rem;
   border-radius: 0.8rem;
   margin-bottom: 1.3rem;
@@ -183,10 +183,10 @@
 }
 .cr-sintesi strong {
   font: bold 2.5rem Georgia;
-  color: #f5d399;
+  color: hsl(38 82% 78%);
 }
 .cr-sintesi b {
-  color: #f5d399;
+  color: hsl(38 82% 78%);
   font-size: 1.12rem;
 }
 .cr-sintesi small {
@@ -240,7 +240,7 @@
   width: 35%;
   max-width: 1.4rem;
   margin: 0;
-  background: #16867e;
+  background: hsl(var(--chart-3));
   border-radius: 3px 3px 0 0;
 }
 .cr-readout {
@@ -340,10 +340,10 @@
 .cr-sintesi select {
   width: 100%;
   min-height: 44px;
-  background: #092f3c;
+  background: hsl(193 74% 14%);
   color: white;
   border: 0;
-  border-bottom: 1px solid #ffffff66;
+  border-bottom: 1px solid hsl(var(--primary-foreground) / 0.4);
   font-weight: 650;
   font-size: 1rem;
   margin-bottom: 0.6rem;

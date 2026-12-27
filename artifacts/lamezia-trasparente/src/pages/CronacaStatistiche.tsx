@@ -162,9 +162,10 @@ function Confronto({
               "Episodi in più o in meno rispetto al " + (anno - 1)
             ) : (
               <>
-                <b style={{ color: "#b59b70" }}>■</b> {anno - 1}
+                <b style={{ color: "hsl(var(--chart-5) / .8)" }}>■</b>{" "}
+                {anno - 1}
                 {" · "}
-                <b style={{ color: "#16867e" }}>■</b> {anno}
+                <b style={{ color: "hsl(var(--chart-3))" }}>■</b> {anno}
               </>
             )}
           </small>
@@ -191,7 +192,16 @@ function Confronto({
                     ": " +
                     (i < fine || (anno === oggi && i === fine) ? b : "—")
                   }
-                  onClick={() => seleziona(i)}
+                  onClick={() => {
+                    if (giorno || filtro.length === 7) {
+                      if (b > 0)
+                        scegli?.({
+                          mese:
+                            !giorno && filtro === mese ? String(anno) : mese,
+                        });
+                    }
+                    seleziona(i);
+                  }}
                 >
                   <span className="cr-columns">
                     {varia ? (
@@ -202,7 +212,10 @@ function Confronto({
                             bottom: n >= 0 ? "50%" : "auto",
                             top: n < 0 ? "50%" : "auto",
                             height: (Math.abs(n) * 48) / max + "%",
-                            background: n < 0 ? "#ba562b" : "#16867e",
+                            background:
+                              n < 0
+                                ? "hsl(var(--brand))"
+                                : "hsl(var(--chart-3))",
                           }}
                         />
                       )
@@ -211,7 +224,7 @@ function Confronto({
                         <i
                           style={{
                             height: (96 * a) / max + "%",
-                            background: "#c7b694",
+                            background: "hsl(var(--chart-5) / .55)",
                           }}
                         />
                         {(i < fine || (anno === oggi && i === fine)) && (
@@ -238,6 +251,18 @@ function Confronto({
               </>
             )}
           </div>
+          {!giorno && filtro.length !== 7 && serie[1][indice] > 0 && scegli && (
+            <button
+              type="button"
+              onClick={() =>
+                scegli({
+                  mese: anno + "-" + String(indice + 1).padStart(2, "0"),
+                })
+              }
+            >
+              Filtra per {mesi[indice]} {anno}
+            </button>
+          )}
           {anno === oggi && (
             <small>
               {mesi[fine]} {anno} parziale
@@ -360,7 +385,7 @@ function Matrice({ items, famiglia, tipo, scegli }: Props) {
                         disabled={!scegli}
                         style={{
                           background:
-                            "rgba(16,125,119," +
+                            "hsl(var(--chart-3) / " +
                             (0.08 + (0.27 * n) / max) +
                             ")",
                         }}
@@ -514,6 +539,28 @@ export function Statistiche(props: Props) {
               <small>Le condanne possono essere di primo grado.</small>
             </details>
           )}
+        </>
+      )}
+      <details>
+        <summary>Copertura delle fonti</summary>
+        <dl className="cr-figures-total">
+          <div>
+            <dt>episodi</dt>
+            <dd>{items.length}</dd>
+          </div>
+          <div>
+            <dt>articoli distinti</dt>
+            <dd>{numeroArticoli(items)}</dd>
+          </div>
+          <div>
+            <dt>testate</dt>
+            <dd>{fonti.size}</dd>
+          </div>
+        </dl>
+        <CoperturaArchivi />
+      </details>
+      {items.length > 0 && (
+        <>
           <details>
             <summary>Serie e confronti</summary>
             {confronto}
@@ -577,14 +624,6 @@ export function Statistiche(props: Props) {
           </details>
         </>
       )}
-      <details>
-        <summary>Fonti della rassegna</summary>
-        <p>
-          {numeroArticoli(items)} articoli · {fonti.size} testate. Più testate
-          possono riprendere lo stesso comunicato.
-        </p>
-        <CoperturaArchivi />
-      </details>
       <details>
         <summary>Come leggere i dati</summary>
         <p>
