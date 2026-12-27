@@ -24,7 +24,7 @@ describe("Open Data discovery surface", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
-        name: /mobilita e collegamenti: 1 dataset/i,
+        name: /mobilita e collegamenti: 2 dataset/i,
       }),
     ).toBeInTheDocument();
     expect(
