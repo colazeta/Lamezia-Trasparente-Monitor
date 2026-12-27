@@ -1,3 +1,4 @@
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { 
   useGetStatsOverview, 
   useGetTopThemes, 
@@ -5,7 +6,7 @@ import {
   useGetRecentActivity,
   useGetPublicationsTimeline
 } from "@workspace/api-client-react";
-import { BarChart3, TrendingUp, HandCoins, Share2, Activity, PieChart, Users, FileClock } from "lucide-react";
+import { TrendingUp, HandCoins, Share2, Activity, PieChart, Users, FileClock } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format, parseISO } from "date-fns";
@@ -39,33 +40,24 @@ export function Statistics() {
   const timelineTotal = timelineData.reduce((sum, p) => sum + p.count, 0);
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12">
-      <div className="mb-8">
-        <span className="eyebrow text-primary">
-          <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-          Osservatorio in cifre
-        </span>
-        <h1 className="mt-2 text-3xl md:text-4xl font-display font-bold tracking-tight">
-          Dati & Statistiche
-        </h1>
-        <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
-          Quadro riassuntivo dell'attività dell'osservatorio civico e del coinvolgimento della cittadinanza.
-        </p>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Fonte: API dell'osservatorio. I conteggi riguardano i record acquisiti e le interazioni registrate;
-          non costituiscono un censimento completo dell'attività comunale né una misura rappresentativa della partecipazione.
-          I dati mancanti non sono trattati come zero.
-        </p>
+    <CivicDirectory
+      section="Osservatorio in cifre"
+      illustration="dati"
+      title="Dati & Statistiche"
+      description="Attività dell’osservatorio, non di tutto il Comune. I dati mancanti non valgono zero."
+      related={{ href: "/opendata", label: "Atlante statistico" }}
+    >
+      <div className="mb-5">
         {(statsError || themesError || shareError || activityError || timelineError) && (
           <p role="status" className="mt-4 rounded-lg border border-border bg-muted p-4 text-sm">
-            Alcune statistiche non sono disponibili: il collegamento alla fonte non ha risposto correttamente.
-            Eventuali valori già caricati possono riferirsi a un controllo precedente.
+            Alcune statistiche non sono disponibili. I valori già visibili
+            possono venire da un controllo precedente.
           </p>
         )}
       </div>
 
       {/* Main KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 mb-6">
         <KpiCard 
           title="Totale Rilevanze" 
           value={stats?.totalRelevance} 
@@ -78,7 +70,7 @@ export function Statistics() {
           value={stats?.totalShares} 
           loading={statsLoading} 
           icon={Share2}
-          desc="Volano di informazione"
+          desc="Condivisioni registrate"
         />
         <KpiCard 
           title="Appalti Monitorati" 
@@ -89,10 +81,10 @@ export function Statistics() {
         />
         <KpiCard 
           title="Valore Sotto Lente" 
-          value={stats ? `€ ${(stats.monitoredAmount / 1000000).toFixed(2)}M` : undefined} 
+          value={stats && Number.isFinite(stats.monitoredAmount) ? `€ ${(stats.monitoredAmount / 1000000).toFixed(2)}M` : undefined} 
           loading={statsLoading} 
           icon={TrendingUp}
-          desc="Soldi pubblici seguiti"
+          desc="Valore dei contratti"
           highlight
         />
       </div>
@@ -194,7 +186,7 @@ export function Statistics() {
         </CardContent>
       </Card>
 
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid lg:grid-cols-3 gap-5">
         {/* Left Column - Rankings */}
         <div className="lg:col-span-2 space-y-8">
           
@@ -336,7 +328,7 @@ export function Statistics() {
           </Card>
         </div>
       </div>
-    </div>
+    </CivicDirectory>
   );
 }
 
@@ -344,19 +336,19 @@ function KpiCard({ title, value, loading, icon: Icon, desc, highlight = false }:
   return (
     <Card className={`relative overflow-hidden ${highlight ? 'border-brand/40 bg-brand/5' : ''}`}>
       {highlight && <span className="absolute left-0 top-0 h-full w-1 bg-brand" />}
-      <CardContent className="p-6">
-        <div className="flex justify-between items-start mb-4">
+      <CardContent className="p-3 sm:p-5">
+        <div className="flex justify-between items-start mb-3 gap-2">
           <div className="space-y-1">
             <p className="eyebrow text-muted-foreground">{title}</p>
             {loading ? (
               <Skeleton className="h-9 w-24" />
             ) : (
-              <p className={`text-3xl font-display font-bold tracking-tight tabular-nums ${highlight ? 'text-brand' : 'text-foreground'}`}>
+              <p className={`text-xl sm:text-2xl font-display font-bold tracking-tight tabular-nums ${highlight ? 'text-brand' : 'text-foreground'}`}>
                 {value ?? "Non disponibile"}
               </p>
             )}
           </div>
-          <div className={`p-2 rounded-lg ${highlight ? 'bg-brand/15 text-brand' : 'bg-muted text-muted-foreground'}`}>
+          <div className={`hidden xl:block p-2 rounded-lg ${highlight ? 'bg-brand/15 text-brand' : 'bg-muted text-muted-foreground'}`}>
             <Icon className="h-5 w-5" aria-hidden="true" />
           </div>
         </div>

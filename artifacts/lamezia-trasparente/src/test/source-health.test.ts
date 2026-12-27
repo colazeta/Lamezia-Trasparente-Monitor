@@ -4,7 +4,7 @@ import { assessSourceHealth, SOURCE_HEALTH } from "@/data/sourceHealth";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(10);
+    expect(SOURCE_HEALTH.sources).toHaveLength(12);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -34,8 +34,8 @@ describe("SOURCE_HEALTH", () => {
 
   it("covers every dataset published in the Open Data archive", () => {
     expect(SOURCE_HEALTH.openDataCoverage).toEqual({
-      published: 9,
-      monitored: 9,
+      published: 11,
+      monitored: 11,
       percentage: 100,
       missingDatasetIds: [],
     });
@@ -43,7 +43,7 @@ describe("SOURCE_HEALTH", () => {
     const datasetIds = SOURCE_HEALTH.sources
       .map((source) => source.openDataDatasetId)
       .filter(Boolean);
-    expect(new Set(datasetIds).size).toBe(9);
+    expect(new Set(datasetIds).size).toBe(11);
   });
 
   it("keeps household verification separate from the ISTAT source update", () => {
@@ -56,6 +56,25 @@ describe("SOURCE_HEALTH", () => {
       lastUpdatedAt: "2026-06-09",
     });
     expect(household?.lastCheckedAt).not.toBe(household?.lastUpdatedAt);
+  });
+
+  it("registers the tourism edition separately from the manual source check", () => {
+    const source = SOURCE_HEALTH.sources.find((item) => item.openDataDatasetId === "lamezia-tourist-stays-2025");
+    expect(source).toMatchObject({
+      lastCheckedAt: "2026-12-09",
+      lastUpdatedAt: "2026-07-15",
+      expectedRefresh: expect.stringMatching(/manuale/i),
+      cautionNote: expect.stringMatching(/non sono direttamente confrontabili/i),
+    });
+  });
+
+  it("distinguishes recent Forecast coverage from ERA5 in the climate caution", () => {
+    const source = SOURCE_HEALTH.sources.find(
+      (item) => item.openDataDatasetId === "lamezia-climate-daily",
+    );
+    expect(source?.cautionNote).toMatch(/Forecast/);
+    expect(source?.cautionNote).toMatch(/ERA5/);
+    expect(source?.cautionNote).toMatch(/non sostituiscono.*misurazioni certificate.*allerte/i);
   });
 
   it("explains missing, stale and warning states without substantive claims", () => {

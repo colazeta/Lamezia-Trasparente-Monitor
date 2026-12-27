@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import {
   Baby,
+  ExternalLink,
   Gauge,
   ShieldCheck,
   Users,
@@ -24,6 +25,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import structureReference from "@/data/generated/lameziaIstatPopulationStructureReference.json";
+
+export const POPULATION_STRUCTURE_ANCHOR = "chi-vive";
+const CRUSCOTTO_ITALIA_AGE_DATA_URL = "https://cruscotto-italia.dati.gov.it/data/demografia/079160.json";
 
 type SourceStatus =
   | "final"
@@ -155,7 +160,7 @@ export function PopulationStructurePanel() {
 
   if (isLoading && !data) {
     return (
-      <section className="space-y-4" aria-label="Caricamento struttura demografica">
+      <section id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 space-y-4" aria-label="Caricamento struttura demografica">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-96 w-full rounded-xl" />
       </section>
@@ -163,12 +168,70 @@ export function PopulationStructurePanel() {
   }
 
   if (isError || !data) {
+    if (selectedPeriod !== "latest") {
+      return (
+        <Card id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 border-dashed">
+          <CardContent className="space-y-2 p-6 text-sm text-muted-foreground">
+            <p>La struttura per il periodo richiesto non è disponibile nell’archivio.</p>
+            <button type="button" className="text-primary underline" onClick={() => setSelectedPeriod("latest")}>
+              Torna all’ultimo periodo disponibile
+            </button>
+          </CardContent>
+        </Card>
+      );
+    }
+    const { counts, bands, year, retrievedDate } = structureReference;
+    const retrievedLabel = new Intl.DateTimeFormat("it-IT", {
+      dateStyle: "long", timeZone: "UTC",
+    }).format(new Date(retrievedDate));
     return (
-      <Card className="border-dashed">
-        <CardContent className="p-6 text-sm text-muted-foreground">
-          La struttura per età e sesso non è ancora disponibile nell'archivio
-          demografico versionato. Il pannello comparirà dopo il primo ciclo di
-          acquisizione ISTAT della nuova serie.
+      <Card id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 border-dashed">
+        <CardHeader>
+          <CardTitle>Residenti per età e sesso al 1° gennaio {year}</CardTitle>
+          <CardDescription>
+            Estratto ISTAT per Lamezia Terme. Un solo anno; la fonte non indica se il dato è definitivo.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm">Totale: <strong>{formatPeople(counts.total)} residenti</strong></p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm tabular-nums">
+              <caption className="sr-only">Residenti per fascia d’età e sesso, estratto ISTAT {year}</caption>
+              <thead>
+                <tr className="border-b">
+                  <th scope="col" className="py-2 pr-2">Età</th>
+                  <th scope="col" className="py-2 pr-2">Maschi</th>
+                  <th scope="col" className="py-2 pr-2">Femmine</th>
+                  <th scope="col" className="py-2">Totale</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bands.map((band) => (
+                  <tr className="border-b" key={band.label}>
+                    <th scope="row" className="py-2 pr-2">{band.label}</th>
+                    <td className="py-2 pr-2">{formatPeople(band.male)}</td>
+                    <td className="py-2 pr-2">{formatPeople(band.female)}</td>
+                    <td className="py-2">{formatPeople(band.total)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <a
+            href={CRUSCOTTO_ITALIA_AGE_DATA_URL}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Dati per singola età · Cruscotto Italia (JSON)
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Fonte: <a className="underline" href={structureReference.metadataUrl}>{structureReference.dataSource}</a>.{" "}
+            Estratto consultato il <time dateTime={retrievedDate}>{retrievedLabel}</time>.{" "}
+            {structureReference.methodology}{" "}
+            <a className="underline" href={structureReference.licenceUrl}>{structureReference.licence}</a>.
+          </p>
         </CardContent>
       </Card>
     );
@@ -178,7 +241,7 @@ export function PopulationStructurePanel() {
     data.bands.find((item) => item.key === key)!;
 
   return (
-    <section id="chi-vive" className="space-y-6">
+    <section id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="eyebrow text-primary">
@@ -189,10 +252,8 @@ export function PopulationStructurePanel() {
             Chi vive a Lamezia
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">
-            La popolazione residente viene letta per singola età e sesso. Le
-            classi sintetiche e gli indici sono calcolati direttamente sulle
-            osservazioni ISTAT, senza stimare età mancanti o trasformare la
-            classe aperta 100+ in un'età convenzionale.
+            Residenti per età e sesso, dai dati ISTAT. Nessuna età è stimata;
+            100+ resta una classe aperta.
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
