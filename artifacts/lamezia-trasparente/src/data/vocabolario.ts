@@ -1,7 +1,7 @@
 import { spoglio } from "./vocabolario-spoglio";
 
 // One entry per sense. The exact spelling and geographical scope belong to the citation.
-export const checked = "2026-12-21";
+export const checked = "2026-12-27";
 export const localities = {
   nicastro: { name: "Nicastro", atlas: "quartiere:nicastro" },
   sambiase: { name: "Sambiase", atlas: "quartiere:sambiase" },
@@ -12,6 +12,18 @@ export type Area = Locality | "lametino";
 
 const newspaper = "https://www.lameziaterme.it/";
 export const sources = {
+  polAmici: {
+    author: "Francesco Polopoli",
+    title: "L’amico che saluta da lontano · due massime lametine",
+    publication: "LameziaTerme.it, 8 agosto 2020 · titolo redazionale",
+    url: "https://www.lameziaterme.it/amicu-ti-po-bidari-quandhai-e-ti-salut-e-ciantu-miglia-i-via/",
+  },
+  lumini1890: {
+    author: "Apollo Lumini (raccoglitore)",
+    title: "Studi calabresi · Il Natale nei canti popolari calabresi",
+    publication: "Cosenza, L. Aprea, 1890, pp. 106–107",
+    url: "https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf",
+  },
   mercuriPoeta: {"author": "Cesare Teodoro Mercuri", "title": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta", "publication": "Corriere di Lamezia", "url": "https://www.corrieredilamezia.it/ilpunto/2025_08_29/il-punto-di-marco-foti-la-poesia-incontra-il-territorio-il-dialettofono-e-lingegnere-lamezia-termi-bbona-pinzata-mala-ndirizzata_55196/"},
   agatone: {"author": "Antonio Agatone", "title": "Poesie di Antonio Agatone", "publication": "Sambiase.com", "url": "https://www.sambiase.com/index.php?Itemid=24&catid=57%3Al-angolo-della-poesia&id=98%3Aantonio-agatone&option=com_content&view=article"},
   ippolito: {"author": "Aurelio d’Ippolito", "title": "‘A vita è ‘na passata", "publication": "Sambiase.com", "url": "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=99%3Adippolito-aurelio&option=com_content&view=article"},
@@ -770,6 +782,7 @@ export const entries: Entry[] = [
         "Canto biografico, infanzia del santo",
         "Altra grafia",
       ),
+      {"spelling":"piccirilli","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 23 · piccolini","kind":"Testo","readingId":"lumini-ix"},
     ],
     compare: "ninnu",
   },
@@ -995,6 +1008,7 @@ export const entries: Entry[] = [
       {"spelling": "juri", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 3 della trascrizione", "kind": "Testo", "readingId": "ligea"},
       {"spelling": "juri", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 48 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75},
       {"spelling": "juri", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 23 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
+      {"spelling":"xiuri","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 25","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -1612,6 +1626,7 @@ export const entries: Entry[] = [
       {"spelling": "dinari", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, incipit «Veni Natali e»", "kind": "Testo", "readingId": "natale-pipa", "page": 4},
       {"spelling": "dinaru", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 51 della trascrizione", "kind": "Testo", "readingId": "vita-passata"},
       {"spelling": "dinari", "area": "nicastro", "source": "festa", "locator": "Una preghiera per le vigne · p. 65 · riga 11 della trascrizione", "kind": "Testo", "readingId": "vigne-nicastro", "page": 65},
+      {"spelling":"dinari","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 8 contando dall’alto","kind":"Testo","readingId":"comprare-giustizia"},
     ],
   },
   {
@@ -1647,6 +1662,7 @@ export const entries: Entry[] = [
       {"spelling": "fhesta", "area": "lametino", "source": "bella", "locator": "Titolo, apertura e ritorno della statua", "kind": "Testo"},
       {"spelling": "festa", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · v. 1", "kind": "Testo"},
       {"spelling": "festa", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 50 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75},
+      {"spelling":"festa","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 26","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -2779,6 +2795,7 @@ export const entries: Entry[] = [
     forms: [
       {"spelling": "mbambiniallu", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · v. 25", "kind": "Testo"},
       {"spelling": "Bambiniallu", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 13 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"Bambiniallu","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 1","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -3076,6 +3093,7 @@ export const entries: Entry[] = [
       {"spelling": "muartu", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 23 dall’alto", "kind": "Testo", "detail": "Grafia senza accento", "page": 1, "readingId": "conti-mercante"},
       {"spelling": "muartu", "area": "sambiase", "source": "scene", "locator": "Filosofia, p. 3, incipit «U cani d'a»", "kind": "Testo", "readingId": "cane-macelleria", "page": 3},
       {"spelling": "muartu", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 15 della trascrizione", "kind": "Testo", "readingId": "vita-passata"},
+      {"spelling":"muarti","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 25 contando dall’alto","kind":"Testo","readingId":"morti-posto"},
     ],
   },
   {
@@ -3185,6 +3203,7 @@ export const entries: Entry[] = [
         ),
         readingId: "soccorso",
       },
+      {"spelling":"bisuagnu","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 9 contando dall’alto","kind":"Testo","readingId":"amico-bisogno"},
     ],
   },
   {
@@ -3271,6 +3290,7 @@ export const entries: Entry[] = [
       {"spelling": "puarcu", "area": "sambiase", "source": "scene", "locator": "Scene di vita · p. 1, detto 10 dall’alto", "kind": "Testo", "readingId": "truogolo", "page": 1},
       {"spelling": "puarcu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 23 contando dall’alto", "kind": "Testo", "readingId": "conti-mercante", "page": 1},
       {"spelling": "puarcu", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 47 contando dall’alto", "kind": "Testo", "readingId": "mondo-frittuli", "page": 1},
+      {"spelling":"puarcu","source":"polAmici","area":"lametino","locator":"Primo capoverso, seconda massima","kind":"Testo","readingId":"amici-maiale"},
     ],
   },
   {
@@ -3863,6 +3883,7 @@ export const entries: Entry[] = [
       {"spelling": "vuci", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 47 della trascrizione", "kind": "Testo", "readingId": "vita-passata"},
       {"spelling": "vuci", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 1 della trascrizione", "kind": "Testo", "readingId": "ligea"},
       {"spelling": "vuci", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 28 della trascrizione", "kind": "Testo", "readingId": "festa-bella"},
+      {"spelling":"vuci","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 9","kind":"Testo","readingId":"lumini-x"},
     ],
   },
   {
@@ -4431,6 +4452,7 @@ export const entries: Entry[] = [
       {"spelling": "pathri", "area": "lametino", "source": "mamma", "locator": "v. 5", "kind": "Testo", "readingId": "mamma-muraca"},
       {"spelling": "patri", "area": "sambiase", "source": "agatone", "locator": "I juachi \"i\" 'na vota · riga 7 della trascrizione", "kind": "Testo", "readingId": "juachi"},
       {"spelling": "pathri", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 5 della trascrizione", "kind": "Testo", "readingId": "vendemmia"},
+      {"spelling":"patri","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 29 contando dall’alto","kind":"Testo","readingId":"fratello-padre"},
     ],
   },
   {
@@ -4587,6 +4609,7 @@ export const entries: Entry[] = [
     forms: [
       {"spelling": "jucàvamu", "area": "sambiase", "source": "boreSaveru", "locator": "v. 16", "kind": "Testo", "readingId": "saveru-borelli"},
       {"spelling": "jucavamu", "area": "sambiase", "source": "agatone", "locator": "Sambiase.com · Antonio Agatone, seconda poesia · I juachi \"i\" 'na vota", "kind": "Testo", "readingId": "juachi"},
+      {"spelling":"jucavanu","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 24 · giocavano","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -6168,6 +6191,7 @@ export const entries: Entry[] = [
     forms: [
       {"spelling": "accattari", "area": "lametino", "source": "termini", "locator": "Sezione francese, voce «accattari»", "kind": "Repertorio", "page": 8},
       {"spelling": "accattari", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 61 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68},
+      {"spelling":"accatta","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 8 contando dall’alto","kind":"Testo","readingId":"comprare-giustizia"},
     ],
   },
   {
@@ -6787,6 +6811,7 @@ export const entries: Entry[] = [
       {"spelling": "cani", "area": "sambiase", "source": "scene", "locator": "Filosofia, p. 3, incipit «U cani d'a»", "kind": "Testo", "readingId": "cane-macelleria", "page": 3},
       {"spelling": "cani", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 63 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
       {"spelling": "cani", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 26 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
+      {"spelling":"cani","source":"scene","area":"sambiase","page":2,"locator":"Consigli, p. 2, detto 46 contando dall’alto","kind":"Testo","readingId":"cane-padrone"},
     ]
   },
   {
@@ -6804,6 +6829,10 @@ export const entries: Entry[] = [
       {"spelling": "amicu", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 26 della trascrizione", "kind": "Testo", "readingId": "vita-passata"},
       {"spelling": "amici", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 20 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
       {"spelling": "amicu", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 71 · riga 43 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 71},
+      {"spelling":"Amici","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 4 contando dall’alto","kind":"Testo","readingId":"amici-fedeli"},
+      {"spelling":"amicu","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 9 contando dall’alto","kind":"Testo","readingId":"amico-bisogno"},
+      {"spelling":"Amicu","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 10 contando dall’alto","kind":"Testo","readingId":"amicizia-distanza"},
+      {"spelling":"amici","source":"polAmici","area":"lametino","locator":"Primo capoverso, seconda massima","kind":"Testo","readingId":"amici-maiale"},
     ]
   },
   {
@@ -6826,6 +6855,7 @@ export const entries: Entry[] = [
       {"spelling": "casa", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 17 della trascrizione", "kind": "Testo", "readingId": "festa-bella"},
       {"spelling": "casa", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 18 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
       {"spelling": "casa", "area": "sambiase", "source": "bore", "locator": "Quandu vinia Natali · riga 14 della trascrizione", "kind": "Testo", "readingId": "natale-borelli"},
+      {"spelling":"casa","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 5","kind":"Testo","readingId":"lumini-x"},
     ]
   },
   {
@@ -6867,6 +6897,7 @@ export const entries: Entry[] = [
       {"spelling": "via", "area": "sambiase", "source": "agatone", "locator": "Sambiase.com · Antonio Agatone, prima poesia · I vii e lli casi ancora i Sambiasii", "kind": "Testo", "readingId": "vii-sambiasii"},
       {"spelling": "via", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 23 della trascrizione", "kind": "Testo", "readingId": "festa-bella"},
       {"spelling": "via", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 70 · riga 30 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 70},
+      {"spelling":"via","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 10 contando dall’alto","kind":"Testo","readingId":"amicizia-distanza"},
     ]
   },
   {
@@ -7094,7 +7125,8 @@ export const entries: Entry[] = [
         "kind": "Testo",
         "readingId": "sciocco-sindaco",
         "page": 5
-      }
+      },
+      {"spelling":"fissa","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 42 contando dall’alto","kind":"Testo","readingId":"sciocco-mille"},
     ]
   },
   {
@@ -7522,7 +7554,8 @@ export const entries: Entry[] = [
         "kind": "Testo",
         "readingId": "mani-amicizia",
         "page": 4
-      }
+      },
+      {"spelling":"amicizzia","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 8 contando dall’alto","kind":"Testo","readingId":"comprare-giustizia"},
     ]
   },
   {
@@ -7573,6 +7606,7 @@ export const entries: Entry[] = [
       {"spelling": "Santi", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 58 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
       {"spelling": "Santi", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 5 della trascrizione", "kind": "Testo", "readingId": "borelli"},
       {"spelling": "Santi", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 69 · riga 24 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 69},
+      {"spelling":"Santi","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 20","kind":"Testo","readingId":"lumini-ix"},
     ]
   },
   {
@@ -8188,17 +8222,556 @@ export const entries: Entry[] = [
   {"id": "cassa", "lemma": "cassa", "category": "nome", "italian": "cassa", "definition": "Il denaro amministrato dal Comune, evocato nella satira sull’offerta del cero.", "forms": [{"spelling": "cassa", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 72 · riga 63 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 72}]},
   {"id": "puru", "lemma": "puru", "category": "avverbio", "italian": "anche, pure", "definition": "Aggiunge una persona, un fatto o un luogo a quelli già nominati.", "forms": [{"spelling": "pùru", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 12 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "Puru", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 13 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"}, {"spelling": "puru", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 3 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "puru", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 22 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "puru", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 3 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "puru", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 28 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75}, {"spelling": "puru", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 1 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"}, {"spelling": "puru", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 58 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68}, {"spelling": "puru", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 4 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "puru", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 13 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "puru", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 13 della trascrizione", "kind": "Testo", "readingId": "festa-bella"}, {"spelling": "puru", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 26 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"}, {"spelling": "Puru", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 72 · riga 58 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 72}, {"spelling": "Puru", "area": "nicastro", "source": "festa", "locator": "Una preghiera per le vigne · p. 65 · riga 5 della trascrizione", "kind": "Testo", "readingId": "vigne-nicastro", "page": 65}]},
   {"id": "cumu", "lemma": "cumu", "category": "avverbio", "italian": "come", "definition": "Introduce un confronto o indica il modo in cui accade qualcosa.", "forms": [{"spelling": "cumu", "area": "sambiase", "source": "agatone", "locator": "I juachi \"i\" 'na vota · riga 1 della trascrizione", "kind": "Testo", "readingId": "juachi"}, {"spelling": "cumu", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 21 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "cumu", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 18 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "Cumu", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 1 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "cumu", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 39 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75}, {"spelling": "Cumu", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 16 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "cumu", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 24 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "cumu", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 7 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"}, {"spelling": "cumu", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 29 della trascrizione", "kind": "Testo", "readingId": "festa-bella"}, {"spelling": "cumu", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 4 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"}, {"spelling": "cumu", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 69 · riga 18 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 69}, {"spelling": "cumu", "area": "sambiase", "source": "bore", "locator": "Quandu vinia Natali · riga 26 della trascrizione", "kind": "Testo", "readingId": "natale-borelli"}, {"spelling": "cumu", "area": "nicastro", "source": "festa", "locator": "Un marito in segreto · p. 64 · riga 2 della trascrizione", "kind": "Testo", "readingId": "sposo-nicastro", "page": 64}, {"spelling": "Cumu", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 4 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"}]},
-  {"id": "quandu", "lemma": "quandu", "category": "avverbio", "italian": "quando", "definition": "Introduce il momento o la circostanza in cui si svolge un’azione.", "forms": [{"spelling": "quandu", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 2 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"}, {"spelling": "quandu", "area": "sambiase", "source": "agatone", "locator": "I juachi \"i\" 'na vota · riga 27 della trascrizione", "kind": "Testo", "readingId": "juachi"}, {"spelling": "quandu", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 29 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "quandu", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 2 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "Quandu", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 17 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"}, {"spelling": "quandu", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 55 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"}, {"spelling": "quandu", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 1 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "quandu", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 1 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"}, {"spelling": "quandu", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 22 della trascrizione", "kind": "Testo", "readingId": "vigilia"}]},
+  {"id": "quandu", "lemma": "quandu", "category": "avverbio", "italian": "quando", "definition": "Introduce il momento o la circostanza in cui si svolge un’azione.", "forms": [{"spelling": "quandu", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 2 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"}, {"spelling": "quandu", "area": "sambiase", "source": "agatone", "locator": "I juachi \"i\" 'na vota · riga 27 della trascrizione", "kind": "Testo", "readingId": "juachi"}, {"spelling": "quandu", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 29 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "quandu", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 2 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "Quandu", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 17 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"}, {"spelling": "quandu", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 55 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"}, {"spelling": "quandu", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 1 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "quandu", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 1 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"}, {"spelling": "quandu", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 22 della trascrizione", "kind": "Testo", "readingId": "vigilia"}, {"spelling":"quandu","source":"polAmici","area":"lametino","locator":"Primo capoverso, seconda massima","kind":"Testo","readingId":"amici-maiale"}]},
   {"id": "assai", "lemma": "assai", "category": "avverbio", "italian": "molto", "definition": "Esprime una quantità o un grado elevato.", "forms": [{"spelling": "assài", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 7 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "assai", "area": "sambiase", "source": "agatone", "locator": "I juachi \"i\" 'na vota · riga 6 della trascrizione", "kind": "Testo", "readingId": "juachi"}, {"spelling": "assai", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 5 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"}, {"spelling": "assai", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 67 · riga 34 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 67}, {"spelling": "assai", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 53 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "assai", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 3 della trascrizione", "kind": "Testo", "readingId": "festa-bella"}, {"spelling": "assai", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 71 · riga 44 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 71}, {"spelling": "assai", "area": "nicastro", "source": "festa", "locator": "Un marito in segreto · p. 64 · riga 3 della trascrizione", "kind": "Testo", "readingId": "sposo-nicastro", "page": 64}]},
   {"id": "mancu", "lemma": "mancu", "category": "avverbio", "italian": "neanche, nemmeno", "definition": "Estende una negazione anche al caso che sembrava più probabile.", "forms": [{"spelling": "Mancu", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 49 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "mancu", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 44 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "mancu", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 38 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"}, {"spelling": "màncu", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 48 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "Mancu", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 22 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"}]},
-  {"id": "duci", "lemma": "duci", "category": "aggettivo", "italian": "dolce", "definition": "Può descrivere un sapore, uno sguardo o il suono di un canto.", "forms": [{"spelling": "duci", "area": "sambiase", "source": "agatone", "locator": "Misteru · riga 19 della trascrizione", "kind": "Testo", "readingId": "misteru"}, {"spelling": "duci", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 6 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "duci", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 3 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "duci", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 72 · riga 60 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 72}, {"spelling": "duci", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 25 della trascrizione", "kind": "Testo", "readingId": "vigilia"}]},
+  {"id": "duci", "lemma": "duci", "category": "aggettivo", "italian": "dolce", "definition": "Può descrivere un sapore, uno sguardo o il suono di un canto.", "forms": [{"spelling": "duci", "area": "sambiase", "source": "agatone", "locator": "Misteru · riga 19 della trascrizione", "kind": "Testo", "readingId": "misteru"}, {"spelling": "duci", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 6 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "duci", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 3 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "duci", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 72 · riga 60 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 72}, {"spelling": "duci", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 25 della trascrizione", "kind": "Testo", "readingId": "vigilia"}, {"spelling":"duci","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 10","kind":"Testo","readingId":"lumini-x"}]},
   {"id": "luntanu", "lemma": "luntanu", "category": "avverbio", "italian": "lontano", "definition": "Indica la distanza da persone o luoghi, anche nel ricordo.", "forms": [{"spelling": "luntanu", "area": "sambiase", "source": "agatone", "locator": "Misteru · riga 3 della trascrizione", "kind": "Testo", "readingId": "misteru"}, {"spelling": "luntanu", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 15 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"}]},
   {"id": "simu", "lemma": "simu", "category": "verbo", "italian": "siamo", "definition": "Prima persona plurale del presente del verbo essere.", "forms": [{"spelling": "simu", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 41 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "simu", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 45 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "simu", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 4 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "Simu", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 76 · riga 60 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 76}]},
   {"id": "spiranza", "lemma": "spiranza", "category": "nome", "italian": "speranza", "definition": "La fiducia riposta in qualcosa che si desidera per il futuro.", "forms": [{"spelling": "spirànza", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 65 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "spiranza", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 37 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"}, {"spelling": "spiranza", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 29 della trascrizione", "kind": "Testo", "readingId": "vigilia"}]},
-  {"id": "tutti", "lemma": "tutti", "category": "aggettivo e pronome", "italian": "tutti", "definition": "Indica le persone o le cose di un insieme senza escluderne nessuna.", "forms": [{"spelling": "tùtti", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 33 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "tutti", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 41 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"}, {"spelling": "tutti", "area": "sambiase", "source": "agatone", "locator": "I juachi \"i\" 'na vota · riga 13 della trascrizione", "kind": "Testo", "readingId": "juachi"}, {"spelling": "tutti", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 4 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "tutti", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 12 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "tutti", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 2 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "tutti", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 74 · riga 13 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 74}, {"spelling": "tutti", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 28 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"}, {"spelling": "tutti", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 67 · riga 35 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 67}, {"spelling": "Tutti", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 2 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "tutti", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 8 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "tutti", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 6 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"}, {"spelling": "tutti", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 18 della trascrizione", "kind": "Testo", "readingId": "festa-bella"}, {"spelling": "Tutti", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 72 · riga 57 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 72}, {"spelling": "tutti", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 6 della trascrizione", "kind": "Testo", "readingId": "vigilia"}, {"spelling": "tutti", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 6 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"}]},
+  {"id": "tutti", "lemma": "tutti", "category": "aggettivo e pronome", "italian": "tutti", "definition": "Indica le persone o le cose di un insieme senza escluderne nessuna.", "forms": [{"spelling": "tùtti", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 33 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "tutti", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 41 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"}, {"spelling": "tutti", "area": "sambiase", "source": "agatone", "locator": "I juachi \"i\" 'na vota · riga 13 della trascrizione", "kind": "Testo", "readingId": "juachi"}, {"spelling": "tutti", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 4 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "tutti", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 12 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "tutti", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 2 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "tutti", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 74 · riga 13 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 74}, {"spelling": "tutti", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 28 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"}, {"spelling": "tutti", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 67 · riga 35 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 67}, {"spelling": "Tutti", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 2 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "tutti", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 8 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "tutti", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 6 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"}, {"spelling": "tutti", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 18 della trascrizione", "kind": "Testo", "readingId": "festa-bella"}, {"spelling": "Tutti", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 72 · riga 57 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 72}, {"spelling": "tutti", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 6 della trascrizione", "kind": "Testo", "readingId": "vigilia"}, {"spelling": "tutti", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 6 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"}, {"spelling":"tutti","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 4 contando dall’alto","kind":"Testo","readingId":"amici-fedeli"}]},
   {"id": "terra", "lemma": "terra", "category": "nome", "italian": "terra", "definition": "Il mondo terreno, contrapposto al cielo nei versi sulla nascita di Lamezia.", "forms": [{"spelling": "Tèrra", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 25 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"}, {"spelling": "terra", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 34 della trascrizione", "kind": "Testo", "readingId": "borelli"}]},
-  {"id": "fhari", "lemma": "fhari", "category": "verbo", "italian": "fare", "definition": "Compiere un’azione. Le poesie riportano sia la grafia con h sia quella senza h.", "forms": [{"spelling": "fhari", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 25 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "fari", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 7 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "fari", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 2 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 29 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 55 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68}, {"spelling": "fhari", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 20 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "fhari", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 22 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 69 · riga 2 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 69}, {"spelling": "fhàri", "area": "sambiase", "source": "bore", "locator": "Quandu vinia Natali · riga 17 della trascrizione", "kind": "Testo", "readingId": "natale-borelli"}, {"spelling": "fhari", "area": "nicastro", "source": "festa", "locator": "Un marito in segreto · p. 65 · riga 30 della trascrizione", "kind": "Testo", "readingId": "sposo-nicastro", "page": 65}]},
+  {"id": "fhari", "lemma": "fhari", "category": "verbo", "italian": "fare", "definition": "Compiere un’azione. Le poesie riportano sia la grafia con h sia quella senza h.", "forms": [{"spelling": "fhari", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 25 della trascrizione", "kind": "Testo", "readingId": "vita-passata"}, {"spelling": "fari", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 7 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "fari", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 2 della trascrizione", "kind": "Testo", "readingId": "ligea"}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 29 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 55 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68}, {"spelling": "fhari", "area": "sambiase", "source": "riti", "locator": "Unn' era ppi lla mamma chi ciangia · riga 20 della trascrizione", "kind": "Testo", "readingId": "borelli"}, {"spelling": "fhari", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 22 della trascrizione", "kind": "Testo", "readingId": "vendemmia"}, {"spelling": "fari", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 69 · riga 2 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 69}, {"spelling": "fhàri", "area": "sambiase", "source": "bore", "locator": "Quandu vinia Natali · riga 17 della trascrizione", "kind": "Testo", "readingId": "natale-borelli"}, {"spelling": "fhari", "area": "nicastro", "source": "festa", "locator": "Un marito in segreto · p. 65 · riga 30 della trascrizione", "kind": "Testo", "readingId": "sposo-nicastro", "page": 65}, {"spelling":"Fa","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 26 contando dall’alto","kind":"Testo","readingId":"possibile-desiderato"}, {"spelling":"Facimu","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 26 · facciamo","kind":"Testo","readingId":"lumini-ix"}, {"spelling":"fattu","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 3 · fatto","kind":"Testo","readingId":"lumini-x"}]},
   {"id": "anticu", "lemma": "anticu", "category": "aggettivo", "italian": "antico", "definition": "Appartenente al passato, detto di un tempo o di un modo di vivere.", "forms": [{"spelling": "anticu", "area": "sambiase", "source": "agatone", "locator": "I vii e lli casi ancora i Sambiasii · riga 34 della trascrizione", "kind": "Testo", "readingId": "vii-sambiasii"}, {"spelling": "anticu", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 49 della trascrizione", "kind": "Testo", "readingId": "ritrattu"}, {"spelling": "anticu", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 71 · riga 45 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 71}]},
+  {
+    "id": "patruni-animale",
+    "lemma": "patruni",
+    "category": "nome maschile",
+    "italian": "padrone",
+    "definition": "La persona cui appartiene il cane. Il rispetto di cui gode si estende all’animale.",
+    "forms": [
+      {
+        "spelling": "patruni",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 2,
+        "locator": "Consigli, p. 2, detto 46 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "cane-padrone"
+      }
+    ]
+  },
+  {
+    "id": "levanu",
+    "lemma": "levanu",
+    "category": "verbo",
+    "italian": "si alzano",
+    "definition": "Con si indica l’atto di lasciare il posto alzandosi, qui negato per scherzo perfino ai morti.",
+    "forms": [
+      {
+        "spelling": "levanu",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 3,
+        "locator": "Filosofia, p. 3, detto 25 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "morti-posto"
+      }
+    ]
+  },
+  {
+    "id": "perdari",
+    "lemma": "perdari",
+    "category": "verbo",
+    "italian": "perdere",
+    "definition": "Rimanere privi del posto occupato, anche solo per essersi alzati.",
+    "forms": [
+      {
+        "spelling": "perdari",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 3,
+        "locator": "Filosofia, p. 3, detto 25 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "morti-posto"
+      }
+    ]
+  },
+  {
+    "id": "primu",
+    "lemma": "Primu",
+    "category": "aggettivo numerale",
+    "italian": "primo",
+    "definition": "Indica la precedenza fra fratelli in ordine di nascita.",
+    "forms": [
+      {
+        "spelling": "Primu",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 3,
+        "locator": "Filosofia, p. 3, detto 29 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "fratello-padre"
+      }
+    ]
+  },
+  {
+    "id": "sicundu",
+    "lemma": "sicundu",
+    "category": "aggettivo numerale",
+    "italian": "secondo",
+    "definition": "Accosta la funzione del fratello maggiore a quella di un altro padre.",
+    "forms": [
+      {
+        "spelling": "sicundu",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 3,
+        "locator": "Filosofia, p. 3, detto 29 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "fratello-padre"
+      }
+    ]
+  },
+  {
+    "id": "milli",
+    "lemma": "milli",
+    "category": "numerale",
+    "italian": "mille",
+    "definition": "Moltiplicatore usato per esagerare la stoltezza di chi giudica gli altri.",
+    "forms": [
+      {
+        "spelling": "milli",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 3,
+        "locator": "Filosofia, p. 3, detto 42 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "sciocco-mille"
+      }
+    ]
+  },
+  {
+    "id": "forti-resistenza",
+    "lemma": "forti",
+    "category": "aggettivo",
+    "italian": "forte, resistente",
+    "definition": "Detto di un ostacolo che oppone più resistenza del ferro.",
+    "forms": [
+      {
+        "spelling": "forti",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 3,
+        "locator": "Filosofia, p. 3, detto 48 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "limite-ferro"
+      }
+    ]
+  },
+  {
+    "id": "fideli",
+    "lemma": "fideli",
+    "category": "aggettivo plurale",
+    "italian": "fedeli",
+    "definition": "Persone che mantengono gli impegni presi con gli amici. Il detto ne mette in dubbio la lealtà.",
+    "forms": [
+      {
+        "spelling": "fideli",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 4,
+        "locator": "Amicizia, p. 4, detto 4 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "amici-fedeli"
+      }
+    ]
+  },
+  {
+    "id": "giustizzia",
+    "lemma": "giustizzia",
+    "category": "nome femminile",
+    "italian": "giustizia",
+    "definition": "L’equità del giudizio che il proverbio immagina provocatoriamente in vendita.",
+    "forms": [
+      {
+        "spelling": "giustizzia",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 4,
+        "locator": "Amicizia, p. 4, detto 8 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "comprare-giustizia"
+      }
+    ]
+  },
+  {
+    "id": "veru",
+    "lemma": "veru",
+    "category": "aggettivo",
+    "italian": "vero, autentico",
+    "definition": "Qualifica l’amico che si mostra tale nei momenti difficili.",
+    "forms": [
+      {
+        "spelling": "veru",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 4,
+        "locator": "Amicizia, p. 4, detto 9 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "amico-bisogno"
+      }
+    ]
+  },
+  {
+    "id": "piri",
+    "lemma": "piri",
+    "category": "nome maschile",
+    "italian": "pera",
+    "definition": "Il frutto che si stacca dall’albero. L’articolo e l’accordo mostrano che qui il nome è singolare.",
+    "forms": [
+      {
+        "spelling": "piri",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 4,
+        "locator": "Tempo, p. 4, detto 23 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "pera-matura"
+      }
+    ]
+  },
+  {
+    "id": "maturu",
+    "lemma": "maturu",
+    "category": "aggettivo",
+    "italian": "maturo",
+    "definition": "Pronto a staccarsi dal ramo. Concorda con il nome del frutto.",
+    "forms": [
+      {
+        "spelling": "maturu",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 4,
+        "locator": "Tempo, p. 4, detto 23 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "pera-matura"
+      }
+    ]
+  },
+  {
+    "id": "assaggiasti",
+    "lemma": "assaggiasti",
+    "category": "verbo",
+    "italian": "provasti, sperimentasti",
+    "definition": "Il freddo della nascita è descritto come qualcosa di cui si è fatto esperienza diretta.",
+    "forms": [
+      {
+        "spelling": "assaggiasti",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 124,
+        "locator": "Canto IX, p. 106, v. 4",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      }
+    ]
+  },
+  {
+    "id": "litania",
+    "lemma": "litania",
+    "category": "nome femminile",
+    "italian": "litania",
+    "definition": "Preghiera intonata da una giovane e poi chiamata in aiuto come se potesse rispondere.",
+    "forms": [
+      {
+        "spelling": "litania",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 124,
+        "locator": "Canto IX, p. 106, v. 8",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      }
+    ]
+  },
+  {
+    "id": "seggia",
+    "lemma": "seggia",
+    "category": "nome femminile",
+    "italian": "sedia",
+    "definition": "Seduta destinata a ciascuna figura della scena sacra. A ogni ripresa cambia la materia di cui è fatta.",
+    "forms": [
+      {
+        "spelling": "seggia",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 124,
+        "locator": "Canto IX, p. 106, v. 15",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      }
+    ]
+  },
+  {
+    "id": "cuttuni",
+    "lemma": "cuttuni",
+    "category": "nome maschile",
+    "italian": "cotone",
+    "definition": "Materia soffice di cui è immaginata la prima sedia del canto.",
+    "forms": [
+      {
+        "spelling": "cuttuni",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 124,
+        "locator": "Canto IX, p. 106, v. 15",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      }
+    ]
+  },
+  {
+    "id": "assetta",
+    "lemma": "assetta",
+    "category": "verbo",
+    "italian": "si siede",
+    "definition": "Con si e una particella di luogo indica il prendere posto. Al plurale il soggetto è un gruppo di santi o di angioletti.",
+    "forms": [
+      {
+        "spelling": "assetta",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 124,
+        "locator": "Canto IX, p. 106, v. 16",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      },
+      {
+        "spelling": "assetta",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 124,
+        "locator": "Canto IX, p. 106, v. 18",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      },
+      {
+        "spelling": "assettanu",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto IX, p. 107, v. 20 · si siedono",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      },
+      {
+        "spelling": "assettanu",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto IX, p. 107, v. 22 · si siedono",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      }
+    ]
+  },
+  {
+    "id": "ancilicchj",
+    "lemma": "ancilicchj",
+    "category": "nome plurale",
+    "italian": "angioletti",
+    "definition": "Piccoli angeli intenti a giocare. Due grafie consecutive designano lo stesso gruppo.",
+    "forms": [
+      {
+        "spelling": "ancilicchj",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto IX, p. 107, v. 22",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      },
+      {
+        "spelling": "Angilicchj",
+        "area": "sambiase",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto IX, p. 107, v. 23",
+        "kind": "Testo",
+        "readingId": "lumini-ix"
+      }
+    ]
+  },
+  {
+    "id": "figliatu",
+    "lemma": "figliatu",
+    "category": "participio passato",
+    "italian": "partorito",
+    "definition": "Con l’ausiliare alla terza persona annuncia il parto di Maria.",
+    "forms": [
+      {
+        "spelling": "figliatu",
+        "area": "nicastro",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto X, p. 107, v. 2",
+        "kind": "Testo",
+        "readingId": "lumini-x"
+      }
+    ]
+  },
+  {
+    "id": "piglia-prendere",
+    "lemma": "piglia",
+    "category": "verbo",
+    "italian": "prende",
+    "definition": "La madre prende con sé il bambino prima di baciarlo.",
+    "forms": [
+      {
+        "spelling": "piglia",
+        "area": "nicastro",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto X, p. 107, v. 6",
+        "kind": "Testo",
+        "readingId": "lumini-x"
+      }
+    ]
+  },
+  {
+    "id": "ataru",
+    "lemma": "atàru",
+    "category": "nome maschile",
+    "italian": "altare",
+    "definition": "Il piano sacro su cui la madre posa il bambino. La seconda nota di Lumini conferma il significato.",
+    "forms": [
+      {
+        "spelling": "atàru",
+        "area": "nicastro",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto X, p. 107, v. 7 · altare, nota 2",
+        "kind": "Testo",
+        "readingId": "lumini-x"
+      }
+    ]
+  },
+  {
+    "id": "angili",
+    "lemma": "Angili",
+    "category": "nome plurale",
+    "italian": "angeli",
+    "definition": "Il gruppo celeste che intona il canto rivolto alla madre.",
+    "forms": [
+      {
+        "spelling": "Angili",
+        "area": "nicastro",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto X, p. 107, v. 8",
+        "kind": "Testo",
+        "readingId": "lumini-x"
+      }
+    ]
+  },
+  {
+    "id": "inzuccarata",
+    "lemma": "inzuccarata",
+    "category": "aggettivo",
+    "italian": "zuccherata, dolcissima",
+    "definition": "L’immagine dello zucchero intensifica la lode della dolcezza di Maria.",
+    "forms": [
+      {
+        "spelling": "inzuccarata",
+        "area": "nicastro",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto X, p. 107, v. 11",
+        "kind": "Testo",
+        "readingId": "lumini-x"
+      }
+    ]
+  },
+  {
+    "id": "asiniallu",
+    "lemma": "asiniallu",
+    "category": "nome maschile",
+    "italian": "asinello",
+    "definition": "Il piccolo asino che appare accanto alla Madonna nella scena della nascita.",
+    "forms": [
+      {
+        "spelling": "asiniallu",
+        "area": "nicastro",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto X, p. 107, v. 13",
+        "kind": "Testo",
+        "readingId": "lumini-x"
+      }
+    ]
+  },
+  {
+    "id": "vecchiarellu",
+    "lemma": "vecchiarellu",
+    "category": "nome maschile",
+    "italian": "vecchietto",
+    "definition": "Appellativo affettuoso che presenta san Giuseppe come un uomo anziano.",
+    "forms": [
+      {
+        "spelling": "vecchiarellu",
+        "area": "nicastro",
+        "source": "lumini1890",
+        "page": 125,
+        "locator": "Canto X, p. 107, v. 14",
+        "kind": "Testo",
+        "readingId": "lumini-x"
+      }
+    ]
+  },
+  {
+    "id": "miglia",
+    "lemma": "miglia",
+    "category": "nome plurale",
+    "italian": "miglia",
+    "definition": "Misura di distanza ingigantita per descrivere da quanto lontano arrivi il saluto interessato.",
+    "forms": [
+      {
+        "spelling": "miglia",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 4,
+        "locator": "Amicizia, p. 4, detto 10 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "amicizia-distanza"
+      }
+    ]
+  },
+  {
+    "id": "saluta",
+    "lemma": "saluta",
+    "category": "verbo",
+    "italian": "saluta",
+    "definition": "Rivolge un segno di riguardo a chi gode di una certa agiatezza.",
+    "forms": [
+      {
+        "spelling": "saluta",
+        "source": "scene",
+        "area": "sambiase",
+        "page": 4,
+        "locator": "Amicizia, p. 4, detto 10 contando dall’alto",
+        "kind": "Testo",
+        "readingId": "amicizia-distanza"
+      }
+    ]
+  },
+  {
+    "id": "ammazzanu",
+    "lemma": "ammàzzanu",
+    "category": "verbo",
+    "italian": "ammazzano, macellano",
+    "definition": "Nel detto indica la macellazione del maiale, occasione per condividere il cibo.",
+    "forms": [
+      {
+        "spelling": "ammàzzanu",
+        "source": "polAmici",
+        "area": "lametino",
+        "locator": "Primo capoverso, seconda massima",
+        "kind": "Testo",
+        "readingId": "amici-maiale"
+      }
+    ]
+  },
   ...spoglio,
 ];
 
@@ -12640,5 +13213,347 @@ export const readings: Reading[] = [
     page: 6,
     locator: "Salute, p. 6, incipit «L'uacchji se toccanu»",
     words: ["guvitu", "uacchji"],
+  },
+  {
+    "id": "cane-padrone",
+    "genre": "Proverbio",
+    "title": "Il rispetto per il padrone",
+    "excerpt": "Si rispetta llu cani ppi lu patruni.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Si rispetta il cane per il padrone.",
+      "example": "Accogli con premura un ospite perché è amico di tuo padre."
+    },
+    "meaning": "Una cortesia può dipendere dal riguardo per chi è vicino al destinatario.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 2,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Consigli, p. 2, detto 46 contando dall’alto",
+    "words": [
+      "rispittari",
+      "cani",
+      "patruni-animale"
+    ]
+  },
+  {
+    "id": "morti-posto",
+    "genre": "Proverbio",
+    "title": "La paura di perdere il posto",
+    "excerpt": "I muarti un si levanu ppi un perdari u postu.",
+    "saying": {
+      "topic": "Battute",
+      "translation": "I morti non si alzano per non perdere il posto.",
+      "example": "Alla festa nessuno si alza per ballare, per timore di perdere la sedia."
+    },
+    "meaning": "La battuta esagera la paura di lasciare anche per poco una posizione conquistata.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 25 contando dall’alto",
+    "words": [
+      "muartu",
+      "levanu",
+      "perdari",
+      "postu"
+    ]
+  },
+  {
+    "id": "possibile-desiderato",
+    "genre": "Proverbio",
+    "title": "Il limite del possibile",
+    "excerpt": "Fa cumu pua e nno cumu vua.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Fa’ come puoi e non come vuoi.",
+      "example": "Per la festa si usano i tavoli di casa e si rinuncia al noleggio."
+    },
+    "meaning": "Invita a misurare un progetto sui mezzi disponibili.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 26 contando dall’alto",
+    "words": [
+      "fhari",
+      "puazzu",
+      "buagghjiu"
+    ]
+  },
+  {
+    "id": "fratello-padre",
+    "genre": "Proverbio",
+    "title": "Il fratello maggiore",
+    "excerpt": "Primu frati sicundu patri.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Primo fratello, secondo padre.",
+      "example": "Il maggiore accompagna a scuola i piccoli ogni mattina."
+    },
+    "meaning": "Al maggiore dei fratelli viene riconosciuto un ruolo di cura verso gli altri.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 29 contando dall’alto",
+    "words": [
+      "primu",
+      "frati",
+      "sicundu",
+      "pathri"
+    ]
+  },
+  {
+    "id": "sciocco-mille",
+    "genre": "Proverbio",
+    "title": "Il giudizio che si ritorce",
+    "excerpt": "Chi pensa ca n'autru è fissa, c'è illu milli voti.",
+    "saying": {
+      "topic": "Battute",
+      "translation": "Chi pensa che un altro sia sciocco lo è lui mille volte.",
+      "example": "Si credeva più furbo di tutti e ha sbagliato proprio il suo conto."
+    },
+    "meaning": "L’esagerazione prende di mira chi sottovaluta gli altri.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 42 contando dall’alto",
+    "words": [
+      "fissa",
+      "milli",
+      "vota"
+    ]
+  },
+  {
+    "id": "limite-ferro",
+    "genre": "Proverbio",
+    "title": "Più forte del ferro",
+    "excerpt": "Chillu chi un si po è cchjiù forti du fhìarru.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Quello che non si può fare è più forte del ferro.",
+      "example": "Chiedono di finire in giornata un lavoro che richiede due asciugature."
+    },
+    "meaning": "Anche insistendo si può incontrare un limite che nessuno riesce a piegare.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 3,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Filosofia, p. 3, detto 48 contando dall’alto",
+    "words": [
+      "puazzu",
+      "forti-resistenza",
+      "fhiarru"
+    ]
+  },
+  {
+    "id": "amici-fedeli",
+    "genre": "Proverbio",
+    "title": "Amicizia e fedeltà",
+    "excerpt": "Amici ccu tutti e fideli ccu nissunu.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Amici con tutti e fedeli a nessuno.",
+      "example": "Saluta tutti con entusiasmo ma si tira indietro quando un amico va difeso."
+    },
+    "meaning": "La facilità nel fare amicizia non garantisce lealtà quando occorre prendere posizione.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 4,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Amicizia, p. 4, detto 4 contando dall’alto",
+    "words": [
+      "amicu",
+      "tutti",
+      "fideli",
+      "nissunu"
+    ]
+  },
+  {
+    "id": "comprare-giustizia",
+    "genre": "Proverbio",
+    "title": "Denaro e conoscenze",
+    "excerpt": "Ccu dinari e amicizzia s'accatta lla giustizzia.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Con denaro e amicizia si compra la giustizia.",
+      "example": "In una favola il ricco porta doni all’arbitro prima della contesa."
+    },
+    "meaning": "Critica proverbiale del peso attribuito a ricchezza e conoscenze nei giudizi.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 4,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Amicizia, p. 4, detto 8 contando dall’alto",
+    "words": [
+      "dinari",
+      "amicizza",
+      "accattari",
+      "giustizzia"
+    ]
+  },
+  {
+    "id": "amico-bisogno",
+    "genre": "Proverbio",
+    "title": "Alla prova del bisogno",
+    "excerpt": "'U veru amicu si canusci allu bisuagnu.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Il vero amico si riconosce nel bisogno.",
+      "example": "Quando si rompe il furgone, un amico fa due viaggi per completare il trasloco."
+    },
+    "meaning": "La disponibilità a dare aiuto rende visibile la sincerità di un legame.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 4,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Amicizia, p. 4, detto 9 contando dall’alto",
+    "words": [
+      "veru",
+      "amicu",
+      "canusci",
+      "bbisuagnu"
+    ]
+  },
+  {
+    "id": "pera-matura",
+    "genre": "Proverbio",
+    "title": "Il tempo della pera",
+    "excerpt": "U piri quandu è maturu cadi sulu.",
+    "saying": {
+      "topic": "Tempo",
+      "translation": "La pera, quando è matura, cade da sola.",
+      "example": "Dopo settimane di discussioni, la proposta viene accolta appena si libera una sala."
+    },
+    "meaning": "Per ottenere un risultato a volte conviene aspettare che si creino le condizioni adatte.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 4,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Tempo, p. 4, detto 23 contando dall’alto",
+    "words": [
+      "piri",
+      "maturu",
+      "cadiri",
+      "sula"
+    ]
+  },
+  {
+    "id": "amicizia-distanza",
+    "genre": "Proverbio",
+    "title": "Il saluto da lontano",
+    "excerpt": "Amicu ti pò vidari quand'hai e ti saluta di ciantu miglia i via.",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "L’amico ti vede di buon occhio quando hai mezzi e ti saluta da cento miglia di distanza.",
+      "example": "Dopo una vincita ricompaiono conoscenti di cui non avevi più notizie."
+    },
+    "meaning": "Il saluto che arriva da lontano mette in ridicolo la premura di chi si fa vivo solo nella prosperità.",
+    "source": "scene",
+    "area": "sambiase",
+    "page": 4,
+    "byline": "Raccolta di Santo Sesto",
+    "locator": "Amicizia, p. 4, detto 10 contando dall’alto",
+    "words": [
+      "amicu",
+      "puazzu",
+      "vidiri",
+      "saluta",
+      "ciantu",
+      "miglia",
+      "via"
+    ]
+  },
+  {
+    "id": "amici-maiale",
+    "genre": "Proverbio",
+    "title": "Amici al momento della festa",
+    "excerpt": "simu amici quandu ammàzzanu ‘u puarcu!",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Siamo amici quando ammazzano il maiale!",
+      "example": "Un conoscente si presenta in cucina proprio mentre si preparano le porzioni da portare a casa."
+    },
+    "meaning": "Si scherza sui rapporti che si riaccendono soltanto quando c’è qualcosa da spartire.",
+    "source": "polAmici",
+    "area": "lametino",
+    "byline": "Francesco Polopoli · raccolta e commento",
+    "locator": "Primo capoverso, seconda massima",
+    "words": [
+      "amicu",
+      "quandu",
+      "ammazzanu",
+      "puarcu"
+    ]
+  },
+  {
+    "id": "lumini-ix",
+    "genre": "Canto popolare",
+    "title": "Le sedie del Bambinello",
+    "meaning": "Il ricordo del freddo della nascita lascia il posto a una litania. Si preparano sedie di materiali diversi per le figure sacre, fino ai ciottoli degli angioletti che giocano.",
+    "area": "sambiase",
+    "byline": "Tradizione orale · Apollo Lumini, ed. 1890",
+    "source": "lumini1890",
+    "page": 124,
+    "locator": "Canto IX, pp. 106–107 · titolo redazionale",
+    "words": [
+      "mbambiniallu",
+      "caru",
+      "biallu",
+      "notti",
+      "niasci",
+      "fhriddu",
+      "assaggiasti",
+      "povaru",
+      "cantari",
+      "litania",
+      "paradisu",
+      "purtava",
+      "cantu-voce",
+      "seggia",
+      "cuttuni",
+      "assetta",
+      "signuri",
+      "santi",
+      "cuticchji",
+      "ancilicchj",
+      "picirillo",
+      "jucavamu",
+      "rosi",
+      "juri",
+      "fhari",
+      "fhesta"
+    ]
+  },
+  {
+    "id": "lumini-x",
+    "genre": "Canto popolare",
+    "title": "Il bacio e l’altare",
+    "meaning": "Maria prende il neonato, lo bacia e lo posa sull’altare. Gli angeli celebrano la dolcezza della madre. Il canto nomina anche l’asinello e Giuseppe.",
+    "area": "nicastro",
+    "byline": "Tradizione orale · Apollo Lumini, ed. 1890",
+    "source": "lumini1890",
+    "page": 125,
+    "locator": "Canto X, p. 107 · titolo redazionale",
+    "words": [
+      "figliatu",
+      "fhari",
+      "biallu",
+      "bambinu",
+      "casa",
+      "piglia-prendere",
+      "bbasatu",
+      "mintiri",
+      "ataru",
+      "angili",
+      "cantari",
+      "vuci",
+      "duci",
+      "inzuccarata",
+      "asiniallu",
+      "vecchiarellu"
+    ]
   },
 ];

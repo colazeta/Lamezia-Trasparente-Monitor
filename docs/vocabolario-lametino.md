@@ -4,6 +4,10 @@
 
 La ricerca parte da una domanda familiare. Come si diceva a casa tua e in quale occasione? Una scheda raccoglie le forme documentate di una parola in una particolare accezione. Si può partire anche dall’italiano, da una grafia senza accenti oppure dai testi in cui la parola compare.
 
+## Consistenza al 27 dicembre 2026
+
+1.251 voci, 2.209 registrazioni, 269 letture, 70 riferimenti. Restano 26 voci con note etimologiche. Le consistenze datate più sotto sono fotografie delle singole revisioni.
+
 ## Consultazione
 
 La home introduce il confronto tra *atu* e *autu*. Nella pagina del Vocabolario si può scegliere una voce o un testo a caso fra i risultati filtrati. I nomi dei centri aprono le rispettive schede nell’Atlante. Il pulsante «Fonti» porta ai criteri di lettura e alla bibliografia senza perdere la ricerca.
@@ -14,9 +18,9 @@ Le letture illustrate sono scelte dalla redazione tramite gli identificativi `ro
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 161 proverbi, 4 detti e 17 modi di dire hanno tutti la frase dialettale in apertura. Le 182 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 187 proverbi, 10 detti e 17 modi di dire hanno tutti la frase dialettale in apertura. Le 214 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
-Al 26 dicembre 2026 la raccolta comprende 18 schede di Nicastro, 124 di Sambiase e 40 riferite al Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
+Al 27 dicembre 2026 la raccolta comprende 18 schede di Nicastro, 155 di Sambiase e 41 riferite al Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
 | Fonte | Passi controllati |
 | --- | --- |
@@ -245,3 +249,17 @@ Le 23 poesie sono state esaminate sulle trascrizioni pubbliche associate alle sc
 Le righe partono da 1 per opera e seguono la trascrizione consultata, esclusi titolo, spazi vuoti e note separate. La distribuzione dei versi può cambiare nelle versioni web. In particolare, la pagina della ninna nanna a Ligea raggruppa molti versi in pochi paragrafi. Per ritrovare una forma usare anche titolo, grafia e, per Materazzo, pagina del PDF. Per *Catini* resta da confrontare l’edizione a stampa.
 
 La corrispondenza grafica serve a trovare candidati. Il contesto distingue le trottole in Agatone dagli sgombri e impedisce di leggere come dialetto il latino «cani» nella satira dell’Africano. Restano confronti separati Sant’Eufemia nella poesia di Mercuri, il verbo nascondere nei giochi di Agatone e il sindaco nel titolo della preghiera. Per estendere il lavoro, verificare le altre flessioni e le forme con articolo eliso direttamente nei versi. Registrare la forma con la grafia della fonte e l’identificativo dell’opera prima di aggiungere il rimando inverso.
+
+## 27 dicembre · L’amicizia alla prova e le voci del Natale
+
+Rispetto alla revisione con 1.223 lemmi e 202 espressioni si aggiungono 28 schede lessicali e 93 registrazioni. Si arricchiscono 52 voci già presenti. I rimandi delle espressioni ai lemmi passano da 505 a 552 e quelli dei canti popolari da 9 a 51. Ogni coppia testo–lemma conta una volta.
+
+- [Santo Sesto](https://www.sambiase.com/documenti/proverbi.pdf#page=2), Consigli 46, Filosofia 25, 26, 29, 42, 48, Amicizia 4, 8, 9, 10 e Tempo 23. Le righe si contano per sezione, senza titolo. Formule tradizionali brevi, con spiegazione e scene redazionali. Resta in sospeso Filosofia 15 per l’interpretazione della negazione.
+- [Francesco Polopoli](https://www.lameziaterme.it/amicu-ti-po-bidari-quandhai-e-ti-salut-e-ciantu-miglia-i-via/), 8 agosto 2020. Il saluto dell’amico interessato nel titolo è una variante di Amicizia 10 (*bìdari* rispetto a *vidari*, *salùt’* rispetto a *saluta*). Una sola scheda, nella grafia della raccolta sambiasina. La seconda massima nel primo capoverso riguarda invece la macellazione del maiale e rimane di area lametina. Nessuna derivazione dai paralleli latini. In tutto 12 nuovi proverbi distinti.
+- [Apollo Lumini](https://www.anticabibliotecacoriglianorossano.it/wp-content/uploads/2018/12/Lumini-Apollo.-Studi-calabresi_-Le-sacre-rappresentazioni.-Il-natale-nei-canti-popolari-.-Le-reputatrici.pdf#page=124), *Studi calabresi*, Cosenza, 1890. Verificati frontespizio e pp. 106–107 (fogli digitali 124–125). Canto IX, Sambiase, e X, Nicastro. Si conta dal primo verso dopo il numero romano, continuando sulla pagina seguente. I nomi di luogo chiudono i rispettivi canti e non si estendono ai contigui. Il 1890 è l’anno dell’edizione. Si riportano forme isolate, senza ricavare pronunce o riprodurre canti e registrazioni. In IX i ciottoli della nota 1 precisano il confronto con *cuticchji* nelle murature. In X la nota 2 documenta il bacio e l’altare. Confrontare i §§ 3.5, 4.5, 5.6 e 6.4 del [manuale](/grammatica/).
+
+### Verifiche territoriali e seguito
+
+- Centro ferroviario, già Biforcazione. Il [DLF di Lamezia](https://www.magazine.dlf.it/cultura-e-spettacolo/canta-miarulu-ca.html) documenta la presentazione del libro di Antonio Cuda, senza dimostrare la provenienza linguistica del testo. Cercare l’edizione e un’indicazione esplicita sul parlante. Il catalogo Falcone non era accessibile per la verifica del punto sonoro.
+- Sant’Eufemia Vetere. La [scheda dell’abbazia](https://fondoambiente.it/luoghi/abbazia-sant-eufemia-vetere) offre storia del luogo, senza formule localizzate. Cercare testimonianze sul lavoro alla piana distinguendo Trigna, Marinella e il borgo.
+- Nicastro. La [recensione di De Fazio](https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/) documenta l’apertura già censita e la fotografia delle pp. 14–15. Non è emersa una nuova pagina verificabile. Cercare le pp. 16–17. Per il canto IX confrontare la grafia di *nucilli* con un glossario locale prima di assegnare il referente del gioco.

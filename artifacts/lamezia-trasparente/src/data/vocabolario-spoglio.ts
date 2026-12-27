@@ -197,6 +197,7 @@ export const spoglio: Entry[] = [
     definition: "Introduce il desiderio di mantenere il segreto.",
     forms: [
       { spelling: "bùagghjiu", area: "nicastro", source: "festa", locator: "Materazzo, p. 64 · A Sbumba, 1904", page: 64, kind: "Testo", readingId: "sposo-nicastro" },
+      {"spelling":"vua","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 26 contando dall’alto","kind":"Testo","readingId":"possibile-desiderato"},
     ],
   },
   {
@@ -546,6 +547,9 @@ export const spoglio: Entry[] = [
       {"spelling": "puazzu", "area": "nicastro", "source": "festa", "locator": "Materazzo, p. 65 · A Sbumba, 1906", "page": 65, "kind": "Testo", "readingId": "vigne-nicastro"},
       {"spelling": "puazzu", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 35 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"},
       {"spelling": "puazzu", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 63 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"pua","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 26 contando dall’alto","kind":"Testo","readingId":"possibile-desiderato"},
+      {"spelling":"po","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 48 contando dall’alto","kind":"Testo","readingId":"limite-ferro"},
+      {"spelling":"pò","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 10 contando dall’alto","kind":"Testo","readingId":"amicizia-distanza"},
     ],
   },
   {
@@ -612,6 +616,8 @@ export const spoglio: Entry[] = [
       {"spelling": "bìallu", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 7 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"},
       {"spelling": "bìallu", "area": "nicastro", "source": "festa", "locator": "Un marito in segreto · p. 64 · riga 7 della trascrizione", "kind": "Testo", "readingId": "sposo-nicastro", "page": 64},
       {"spelling": "biallu", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 49 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"biallu","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 2","kind":"Testo","readingId":"lumini-ix"},
+      {"spelling":"biallu","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 3","kind":"Testo","readingId":"lumini-x"},
     ],
   },
   {
@@ -785,6 +791,7 @@ export const spoglio: Entry[] = [
       {"spelling": "rosi", "area": "nicastro", "source": "festa", "locator": "Materazzo, p. 66 · Invocazione di Cianflone", "page": 66, "kind": "Testo", "readingId": "santo"},
       {"spelling": "rosi", "area": "sambiase", "source": "riti", "locator": "Poesia riportata da Ruberto, nota 9", "kind": "Testo", "readingId": "borelli"},
       {"spelling": "rosi", "area": "lametino", "source": "bella", "locator": "M’arricuardu a fhesta da Bella · riga 24 della trascrizione", "kind": "Testo", "readingId": "festa-bella"},
+      {"spelling":"rosi","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 25","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -837,6 +844,7 @@ export const spoglio: Entry[] = [
     definition: "Gesù nell’immagine di sant’Antonio.",
     forms: [
       { spelling: "bambinu", area: "nicastro", source: "festa", locator: "Materazzo, p. 66 · Invocazione di Cianflone", page: 66, kind: "Testo", readingId: "santo" },
+      {"spelling":"’mbambinu","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 3","kind":"Testo","readingId":"lumini-x"},
     ],
   },
   {
@@ -888,6 +896,7 @@ export const spoglio: Entry[] = [
     definition: "Il santo sa che cosa provano i devoti.",
     forms: [
       { spelling: "canusci", area: "nicastro", source: "festa", locator: "Materazzo, p. 66 · Invocazione di Cianflone", page: 66, kind: "Testo", readingId: "santo" },
+      {"spelling":"canusci","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 9 contando dall’alto","kind":"Testo","readingId":"amico-bisogno"},
     ],
   },
   {
@@ -1737,6 +1746,7 @@ export const spoglio: Entry[] = [
     forms: [
       {"spelling": "povaru", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 2", "page": 1, "kind": "Testo"},
       {"spelling": "pòvaru", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 57 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
+      {"spelling":"povira","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 7 · povera","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -1861,6 +1871,7 @@ export const spoglio: Entry[] = [
       {"spelling": "vota", "area": "sambiase", "source": "agatone", "locator": "Misteru · riga 1 della trascrizione", "kind": "Testo", "readingId": "misteru"},
       {"spelling": "vota", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 12 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
       {"spelling": "vota", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 24 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"voti","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 42 contando dall’alto","kind":"Testo","readingId":"sciocco-mille"},
     ],
   },
   {
@@ -1884,6 +1895,7 @@ export const spoglio: Entry[] = [
       {"spelling": "ciantu", "area": "nicastro", "source": "proverbi", "locator": "Cumu dicia Mammama!, p. 15, proverbio 9 dall’alto · fotografia nella recensione", "kind": "Testo", "readingId": "madre-cento"},
       {"spelling": "ciantu", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 20 contando dall’alto", "kind": "Testo", "readingId": "rossore-unico", "page": 2},
       {"spelling": "ciantu", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 48 contando dall’alto", "kind": "Testo", "readingId": "cento-lepri", "page": 2},
+      {"spelling":"ciantu","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 10 contando dall’alto","kind":"Testo","readingId":"amicizia-distanza"},
     ],
   },
   {
@@ -2007,6 +2019,7 @@ export const spoglio: Entry[] = [
     definition: "Qui indica una parentela fra figli della stessa famiglia.",
     forms: [
       { spelling: "frati", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 22", page: 1, kind: "Testo" },
+      {"spelling":"frati","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 29 contando dall’alto","kind":"Testo","readingId":"fratello-padre"},
     ],
   },
   {
@@ -2251,6 +2264,7 @@ export const spoglio: Entry[] = [
       {"spelling": "minti", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 11 contando dall’alto", "kind": "Testo", "readingId": "togliere-rimettere", "page": 2},
       {"spelling": "minti", "area": "sambiase", "source": "scene", "locator": "Scene di vita, p. 1, detto 14 contando dall’alto", "kind": "Testo", "readingId": "pepe-cavoli", "page": 1},
       {"spelling": "minti", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 34 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75},
+      {"spelling":"minti","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 7 · mette","kind":"Testo","readingId":"lumini-x"},
     ],
   },
   {
@@ -2468,6 +2482,7 @@ export const spoglio: Entry[] = [
       {"spelling": "nissunu", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · riga 46 della trascrizione", "kind": "Testo", "readingId": "vita-passata"},
       {"spelling": "Nissunu", "area": "lametino", "source": "lascala", "locator": "A ninna a Ligea · riga 1 della trascrizione", "kind": "Testo", "readingId": "ligea"},
       {"spelling": "nissùnu", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 58 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
+      {"spelling":"nissunu","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 4 contando dall’alto","kind":"Testo","readingId":"amici-fedeli"},
     ],
   },
   {
@@ -2611,6 +2626,7 @@ export const spoglio: Entry[] = [
     definition: "Venire al mondo in un luogo diverso.",
     forms: [
       { spelling: "niasci", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 15", page: 2, kind: "Testo" },
+      {"spelling":"nascisti","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 3 · nascesti","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -2653,6 +2669,7 @@ export const spoglio: Entry[] = [
     definition: "Il metallo da battere finché conserva il calore.",
     forms: [
       { spelling: "fhiarru", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 23", page: 2, kind: "Testo" },
+      {"spelling":"fhìarru","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 48 contando dall’alto","kind":"Testo","readingId":"limite-ferro"},
     ],
   },
   {
@@ -2969,6 +2986,7 @@ export const spoglio: Entry[] = [
     forms: [
       {"spelling": "paradisu", "area": "sambiase", "source": "scene", "locator": "Consigli, p. 2, detto 45", "page": 2, "kind": "Testo"},
       {"spelling": "paradisu", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 35 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
+      {"spelling":"Mparadisu","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 12","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -3143,6 +3161,7 @@ export const spoglio: Entry[] = [
     forms: [
       {"spelling": "purtava", "area": "lametino", "source": "bella", "locator": "Riga 2", "kind": "Testo", "readingId": "festa-bella"},
       {"spelling": "purtava", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 38 della trascrizione", "kind": "Testo", "readingId": "vendemmia"},
+      {"spelling":"purtatu","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 12 · portato","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -3330,6 +3349,7 @@ export const spoglio: Entry[] = [
       {"spelling": "pòstu", "area": "sambiase", "source": "mercuriPoeta", "locator": "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta · riga 46 della trascrizione", "kind": "Testo", "readingId": "tre-paesi"},
       {"spelling": "pòstu", "area": "sambiase", "source": "boreSaveru", "locator": "Ha turnatu ’u zzu Saveru · riga 15 della trascrizione", "kind": "Testo", "readingId": "saveru-borelli"},
       {"spelling": "postu", "area": "lametino", "source": "vindigna", "locator": "‘A vindigna · riga 8 della trascrizione", "kind": "Testo", "readingId": "vendemmia"},
+      {"spelling":"postu","source":"scene","area":"sambiase","page":3,"locator":"Filosofia, p. 3, detto 25 contando dall’alto","kind":"Testo","readingId":"morti-posto"},
     ],
   },
   {
@@ -3466,6 +3486,7 @@ export const spoglio: Entry[] = [
     definition: "Seguire una consuetudine tramandata in famiglia.",
     forms: [
       { spelling: "rispittari", area: "lametino", source: "bella", locator: "Riga 19", kind: "Testo", readingId: "festa-bella" },
+      {"spelling":"rispetta","source":"scene","area":"sambiase","page":2,"locator":"Consigli, p. 2, detto 46 contando dall’alto","kind":"Testo","readingId":"cane-padrone"},
     ],
   },
   {
@@ -3552,6 +3573,7 @@ export const spoglio: Entry[] = [
       {"spelling": "Signuri", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 34 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"},
       {"spelling": "Signùri", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 9 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"},
       {"spelling": "Signuri", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 30 della trascrizione", "kind": "Testo", "readingId": "vigilia"},
+      {"spelling":"Signuri","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 16","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -4515,6 +4537,7 @@ export const spoglio: Entry[] = [
       {"spelling": "vidi", "area": "sambiase", "source": "ippolito", "locator": "U tiampu passa e puru a vanità · riga 35 della trascrizione", "kind": "Testo", "readingId": "ritrattu"},
       {"spelling": "vidi", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 3 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"},
       {"spelling": "Vidi", "area": "sambiase", "source": "ninnaScala", "locator": "Ninna allu Bambiniallu · riga 58 della trascrizione", "kind": "Testo", "readingId": "ninna-bambiniallu"},
+      {"spelling":"vidari","source":"scene","area":"sambiase","page":4,"locator":"Amicizia, p. 4, detto 10 contando dall’alto","kind":"Testo","readingId":"amicizia-distanza"},
     ],
   },
   {
@@ -4703,6 +4726,7 @@ export const spoglio: Entry[] = [
     forms: [
       {"spelling": "cantu", "area": "lametino", "source": "corvo", "locator": "Riga 17", "kind": "Testo", "readingId": "favola-corvo"},
       {"spelling": "cantu", "area": "lametino", "source": "lascala", "locator": "Sambiase.com · Francesco La Scala, dopo i versi natalizi · A ninna a Ligea", "kind": "Testo", "readingId": "ligea"},
+      {"spelling":"canti","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 13 · canti","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -4715,6 +4739,7 @@ export const spoglio: Entry[] = [
       {"spelling": "cadiri", "area": "lametino", "source": "corvo", "locator": "Riga 18", "kind": "Testo", "readingId": "favola-corvo"},
       {"spelling": "cadi", "area": "sambiase", "source": "scene", "locator": "Varie, p. 5, voce 11 dall’alto", "kind": "Testo", "readingId": "cadere-rialzarsi", "page": 5},
       {"spelling": "cadi", "area": "nicastro", "source": "festa", "locator": "U Ceriu a Sant’Antoni · p. 71 · riga 51 della trascrizione", "kind": "Testo", "readingId": "cerio", "page": 71},
+      {"spelling":"cadi","source":"scene","area":"sambiase","page":4,"locator":"Tempo, p. 4, detto 23 contando dall’alto","kind":"Testo","readingId":"pera-matura"},
     ],
   },
   {
@@ -5021,6 +5046,7 @@ export const spoglio: Entry[] = [
     definition: "Il gesto di affetto e rispetto rivolto alla mano.",
     forms: [
       { spelling: "bbasatu", area: "lametino", source: "mamma", locator: "Riga 30", kind: "Testo", readingId: "mamma-muraca" },
+      {"spelling":"vasa","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 6 · bacia, nota 2","kind":"Testo","readingId":"lumini-x"},
     ],
   },
   {
@@ -5319,6 +5345,7 @@ export const spoglio: Entry[] = [
       {"spelling": "fhriddu", "area": "sambiase", "source": "ninnaScala", "locator": "Riga 5 · Ninna allu Bambiniallu", "kind": "Testo", "readingId": "ninna-bambiniallu"},
       {"spelling": "friddu", "area": "lametino", "source": "einaudi", "locator": "Scuola e territorio, diapositiva 4, formula 1 nella trascrizione", "kind": "Testo", "readingId": "natale-freddo"},
       {"spelling": "friddu", "area": "sambiase", "source": "scene", "locator": "Tempo, p. 4, incipit «U friddu i»", "kind": "Testo", "readingId": "freddo-corno", "page": 4},
+      {"spelling":"friddu","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 4","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -5448,6 +5475,7 @@ export const spoglio: Entry[] = [
       {"spelling": "notti", "area": "lametino", "source": "davoli", "locator": "U patruni ‘i Sambiasi · riga 11 della trascrizione", "kind": "Testo", "readingId": "patrono-davoli"},
       {"spelling": "notti", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 32 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
       {"spelling": "notti", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 26 della trascrizione", "kind": "Testo", "readingId": "vigilia"},
+      {"spelling":"notti","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 3","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -5480,6 +5508,7 @@ export const spoglio: Entry[] = [
       {"spelling": "sula", "area": "sambiase", "source": "ninnaScala", "locator": "Riga 35 · Ninna allu Bambiniallu", "kind": "Testo", "readingId": "ninna-bambiniallu"},
       {"spelling": "sula", "area": "lametino", "source": "mamma", "locator": "Mammà · riga 29 della trascrizione", "kind": "Testo", "readingId": "mamma-muraca"},
       {"spelling": "sula", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 35 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
+      {"spelling":"sulu","source":"scene","area":"sambiase","page":4,"locator":"Tempo, p. 4, detto 23 contando dall’alto","kind":"Testo","readingId":"pera-matura"},
     ],
   },
   {
@@ -5595,6 +5624,8 @@ export const spoglio: Entry[] = [
       {"spelling": "cantari", "area": "sambiase", "source": "ninnaScala", "locator": "Riga 61 · Ninna allu Bambiniallu", "kind": "Testo", "readingId": "ninna-bambiniallu"},
       {"spelling": "cantari", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 77 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68},
       {"spelling": "cantari", "area": "lametino", "source": "vij", "locator": "A Vijilia i Natali · riga 23 della trascrizione", "kind": "Testo", "readingId": "vigilia"},
+      {"spelling":"cantava","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 8 · cantava","kind":"Testo","readingId":"lumini-ix"},
+      {"spelling":"cantari","area":"nicastro","source":"lumini1890","page":125,"locator":"Canto X, p. 107, v. 8","kind":"Testo","readingId":"lumini-x"},
     ],
   },
   {
@@ -6664,6 +6695,7 @@ export const spoglio: Entry[] = [
     definition: "Frammenti incorporati nella malta per ricoprire le pareti di terra cruda.",
     forms: [
       { spelling: "cuticchji", area: "lametino", source: "edilizia", locator: "Composizione della cuticchjatura", kind: "Testo", readingId: "muro-garzoni" },
+      {"spelling":"cuticchj","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 21 · ciottoli arrotondati di fiume, nota 1","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
@@ -6760,6 +6792,7 @@ export const spoglio: Entry[] = [
       {"spelling": "caru", "area": "nicastro", "source": "festa", "locator": "Santu miraculusu e giuviniallu · p. 68 · riga 68 della trascrizione", "kind": "Testo", "readingId": "santo", "page": 68},
       {"spelling": "caru", "area": "nicastro", "source": "festa", "locator": "Una preghiera sulle tasse comunali · p. 69 · riga 13 della trascrizione", "kind": "Testo", "readingId": "tasse", "page": 69},
       {"spelling": "caru", "area": "nicastro", "source": "festa", "locator": "Un marito in segreto · p. 64 · riga 7 della trascrizione", "kind": "Testo", "readingId": "sposo-nicastro", "page": 64},
+      {"spelling":"caru","area":"sambiase","source":"lumini1890","page":124,"locator":"Canto IX, p. 106, v. 2","kind":"Testo","readingId":"lumini-ix"},
     ],
   },
   {
