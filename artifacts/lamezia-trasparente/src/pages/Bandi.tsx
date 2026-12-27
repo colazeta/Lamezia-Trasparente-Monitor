@@ -111,7 +111,7 @@ function EsitoBadge({ esito }: { esito: BandoEsito }) {
   const Icon = meta.icon;
   return (
     <Badge
-      variant="outline"
+      variant="status"
       className={`gap-1 text-[10px] ${meta.className}`}
       data-testid={`badge-esito-${esito}`}
     >

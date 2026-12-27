@@ -1,0 +1,40 @@
+name: Delibere del Comune
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 17 * * *"
+      timezone: "Europe/Rome"
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: delibere-ingestion
+  cancel-in-progress: false
+
+jobs:
+  delibere:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify the readers and the retained index
+        run: |
+          node --test scripts/albo-jcitygov-current.test.mjs scripts/delibere-jcitygov.test.mjs
+          node scripts/delibere-jcitygov.mjs --validate
+      - name: Read current municipal decisions
+        run: node scripts/delibere-jcitygov.mjs
+      - name: Propose new administrative references for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          bash scripts/submit-data-refresh-pr.sh jcitygov-delibere
+          "Delibere · nuovi estremi dall’Albo comunale"
+          data/public/albo/delibere-jcitygov.json
