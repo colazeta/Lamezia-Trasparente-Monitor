@@ -6,7 +6,7 @@ import "./esplora.css";
 import type { CSSProperties } from "react";
 import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
-import { ChevronLeft, ChevronRight, Heart, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, GitBranch, Heart, Search } from "lucide-react";
 import {
   PROJECT,
   findBranch,
@@ -107,6 +107,9 @@ export function Esplora() {
         <h1>
           Esplora<em aria-hidden="true">.</em>
         </h1>
+        <Link href="/novita">
+          <GitBranch size={18} aria-hidden /> Novità
+        </Link>
         <Link href="/preferiti">
           <Heart size={20} aria-hidden /> Preferiti
         </Link>
@@ -152,7 +155,7 @@ export function Esplora() {
       )}
       <details>
         <summary>Il progetto</summary>
-        <Rows items={PROJECT.items} />
+        <Rows items={PROJECT.items.filter((item) => item.href !== "/novita")} />
       </details>
     </div>
   );
