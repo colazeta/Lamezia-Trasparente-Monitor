@@ -5,6 +5,7 @@ import { NEWS_BRANCHES, RELEASES, UPCOMING } from "@/data/novita";
 import { PERSONAL_PATHS, PUBLIC_INDEXABLE_PATHS } from "@/data/publicRoutes";
 import { newsLanes } from "@/lib/newsLanes";
 import { DATED_CHECK_DAYS, daysAfter } from "@/lib/scadenze";
+import { matches } from "@/pages/exploreIndex";
 import { Novita } from "@/pages/Novita";
 
 const day = (on: string) => new Date(on + "T12:00:00Z");
@@ -17,6 +18,12 @@ const today = day(
 
 describe("l’elenco delle novità", () => {
   const all = [...UPCOMING, ...RELEASES];
+
+  it("trova la cronologia in Esplora anche con i sinonimi", () => {
+    for (const term of ["novità", "timeline", "aggiornamenti"]) {
+      expect(matches(term).filter(item => item.href === "/novita")).toHaveLength(1);
+    }
+  });
 
   it("va dalla più recente alla più vecchia", () => {
     for (const list of [UPCOMING, RELEASES]) {

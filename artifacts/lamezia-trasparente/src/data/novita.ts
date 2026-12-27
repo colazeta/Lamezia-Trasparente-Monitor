@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
+    branch: "sito",
+    kind: "revision",
+    title: "Novità in Esplora",
+    text: "Segui le funzioni già online, quelle in lavorazione e le proposte per il futuro.",
+    href: "/novita",
+    ref: 2616,
+  },
+  {
+    on: "2026-12-27",
     branch: "decisioni",
     kind: "revision",
     title: "Voti in Consiglio",

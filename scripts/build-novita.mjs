@@ -40,6 +40,22 @@ export async function collect(entries, get, sha, known) {
   return result;
 }
 
+// Le normali PR del sito includono già una riga redazionale.
+// Leggiamo solo righe aggiunte, senza importare né eseguire il codice del ramo.
+export function preview(pr, files) {
+  const patch = files.find(file => file.filename === "artifacts/lamezia-trasparente/src/data/novita.ts")?.patch;
+  const added = patch?.split("\n").filter(line => line.startsWith("+")).map(line => line.slice(1)).join("\n");
+  for (const match of added?.matchAll(/\{([^{}]*)\}/g) ?? []) {
+    const block = match[1];
+    if (Number(block.match(/\bref:\s*(\d+)\s*,/)?.[1]) !== pr.number) continue;
+    const title = block.match(/\btitle:\s*"([^"\n]{1,120})"/)?.[1];
+    if (!title || title.trim().split(/\s+/).length > 20) continue;
+    const branch = block.match(/\bbranch:\s*"(sito|oggi|mappe|dati|osservatorio|decisioni|spesa|chi-governa|tradizioni|legalita|partecipa)"/)?.[1];
+    const kind = block.match(/\bkind:\s*"(addition|revision|section)"/)?.[1];
+    return { ref: pr.number, title, branch: branch ?? "sito", kind: kind ?? "addition" };
+  }
+}
+
 async function generate() {
   const signal = AbortSignal.timeout(25000);
   async function get(path) {
@@ -61,10 +77,26 @@ async function generate() {
     }
     if (rows.length < 100) break;
   }
+  // Solo PR interne di manutentori. I fork non partecipano alla pubblicazione.
+  const open = await get("pulls?state=open&base=main&sort=updated&direction=desc&per_page=100");
+  const cache = new Map(open.map(pr => ["pulls/" + pr.number, pr]));
+  const candidates = open.filter(pr =>
+    pr.head?.repo?.full_name === "colazeta/Lamezia-Trasparente-Monitor" &&
+    ["OWNER", "MEMBER", "COLLABORATOR"].includes(pr.author_association) &&
+    !entries.some(entry => entry.ref === pr.number)
+  ).slice(0, 20);
+  for (let i = 0; i < candidates.length; i += 4) {
+    const previews = await Promise.allSettled(candidates.slice(i, i + 4).map(async pr =>
+      preview(pr, await get("pulls/" + pr.number + "/files?per_page=100"))));
+    for (const result of previews) {
+      if (result.status === "rejected") console.warn("::warning::Anteprima non disponibile");
+      else if (result.value) entries.push(result.value);
+    }
+  }
   const data = new URL("../artifacts/lamezia-trasparente/src/data/", import.meta.url);
   const source = (await readFile(new URL("novita.ts", data), "utf8")).split("export const RELEASES")[1];
   const known = Array.from(source.matchAll(/\bref:\s*(\d+)/g), m => Number(m[1]));
-  const snapshot = await collect(entries, get, process.env.GITHUB_SHA, known);
+  const snapshot = await collect(entries, path => cache.get(path) ?? get(path), process.env.GITHUB_SHA, known);
   await writeFile(new URL("novita-build.json", data), JSON.stringify(snapshot) + "\n");
   console.log("Novità GitHub", snapshot.pending.length, snapshot.published.length);
 }
