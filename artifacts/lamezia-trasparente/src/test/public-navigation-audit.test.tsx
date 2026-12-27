@@ -9,6 +9,7 @@ import {
   BRANCHES,
   OFF_MENU,
   PARTICIPATION,
+  PROJECT,
 } from "../components/layout/branches";
 import {
   currentTab,
@@ -127,6 +128,8 @@ describe("public navigation audit", () => {
       expect(menu.querySelector(".lx-detail h1")).not.toBeNull();
       for (const path of links(menu)) direct.add(path);
       fireEvent.click(view.getByRole("link", { name: "Torna a Esplora" }));
+      await view.findByRole("searchbox");
+      expect(window.location.pathname).toBe("/esplora");
     }
     const input = view.getByRole("searchbox");
     for (const branch of BRANCHES)
@@ -229,6 +232,15 @@ describe("public navigation audit", () => {
       uniqueLinks(frame);
       expect(archive.container.querySelectorAll(".lx-grid a")).toHaveLength(9);
       const archiveLinks = new Set(frame);
+      expect(archive.queryByText("Il progetto")).toBeNull();
+      expect(archiveLinks.has("/novita")).toBe(true);
+      const search = archive.getByRole("searchbox", { name: "Cerca una sezione" });
+      for (const { href, label } of PROJECT.items) {
+        fireEvent.change(search, { target: { value: label } });
+        const results = links(archive.container.querySelector<HTMLElement>(".lx-list")!);
+        expect(results, label).toContain(href);
+        for (const result of results) archiveLinks.add(result);
+      }
       archive.unmount();
 
       window.history.replaceState(null, "", "/opendata");

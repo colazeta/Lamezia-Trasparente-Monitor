@@ -66,10 +66,10 @@ async function main() {
         materialisedAt: airport.generated_at,
         sourceCadence: "monthly",
         sourceCadenceLabel: "Fonte mensile",
-        monitoringCadence: "paused",
-        monitoringCadenceLabel: "Nessun prelievo automatico dalla fonte",
-        automationStatus: "paused",
-        automationStatusLabel: "Aggiornamento manuale dopo verifica della fonte",
+        monitoringCadence: "monthly",
+        monitoringCadenceLabel: "Controllo mensile il 28",
+        automationStatus: "active",
+        automationStatusLabel: "Controllo mensile il 28",
         updatePolicy: airport.update_policy,
       }),
       buildSeries({
@@ -157,7 +157,7 @@ async function main() {
   const checkLabels = {
     checked: "Fonte verificata; aggiornamento automatico previsto",
     failed: "Controllo non riuscito; ultimo dato verificato conservato",
-    integrity_only: "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte",
+    integrity_only: "Controllo mensile il 28 · copia verificata",
   };
   if (!reports || typeof reports !== "object" || Array.isArray(reports) ||
       Object.entries(reports).some(([id, state]) =>

@@ -1,0 +1,71 @@
+name: Lamezia airport monthly
+on:
+  schedule:
+    - cron: "35 11 28 * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/lamezia-airport-monthly.yml"
+      - "scripts/*air-traffic*.mjs"
+      - "artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly*.json"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/lamezia-airport-monthly.yml"
+      - "scripts/refresh-lamezia-air-traffic-data.mjs"
+
+permissions:
+  contents: read
+concurrency:
+  group: airport-monthly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --test scripts/refresh-lamezia-air-traffic-data.test.mjs
+          node scripts/check-lamezia-air-traffic-delta.mjs
+      - name: Reconcile the stored month with the official workbook on initial review
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'data/refresh-airport-')
+        run: node scripts/refresh-lamezia-air-traffic-data.mjs --verify-workbook
+
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Append only new verified SUF months
+        run: |
+          node scripts/check-lamezia-air-traffic-delta.mjs
+          node scripts/refresh-lamezia-air-traffic-data.mjs
+          node scripts/check-lamezia-air-traffic-delta.mjs
+          dir=artifacts/lamezia-trasparente/src/data/generated
+          if ! git diff --quiet -- "$dir/lameziaAirTrafficMonthly.delta.json"; then
+            node scripts/build-lamezia-opendata-series-status.mjs
+          fi
+      - name: Propose only validated airport files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir=artifacts/lamezia-trasparente/src/data/generated
+          bash scripts/submit-data-refresh-pr.sh airport "Aeroporto di Lamezia · dati mensili Assaeroporti" \
+            "$dir/lameziaAirTrafficMonthly.delta.json" "$dir/lameziaAirTrafficMonthly.metadata.json" \
+            "$dir/lameziaOpenDataSeriesStatus.json"

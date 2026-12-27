@@ -55,7 +55,16 @@ describe("the page of the day", () => {
       expect(fact.getAttribute("href")?.startsWith("/cronaca#fatto-")).toBe(true);
       expect(fact.querySelector("time")).toHaveAttribute("datetime");
     }
-    for(const key of ["climate-daily","air-traffic-monthly","demographic-trend"]){
+    for (const [name, key, source] of [
+      ["Clima", "climate-daily", "Open-Meteo"],
+      ["Aeroporto", "air-traffic-monthly", "Fonte: Assaeroporti, Associazione Italiana Gestori Aeroporti"],
+      ["Popolazione", "demographic-trend", "ISTAT"],
+    ] as const) {
+      const tab = screen.getByRole("button", { name });
+      fireEvent.click(tab);
+      expect(tab).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByText(source)).toBeVisible();
+      expect(container.querySelector(".oggi-numbers [download]")).toBeNull();
       expect(container.querySelector('a[href="/opendata?dataset=lamezia-'+key+'"]')).not.toBeNull();
     }
     expect(screen.getByText(/Copertura parziale/)).toBeInTheDocument();

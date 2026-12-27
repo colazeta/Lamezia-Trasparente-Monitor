@@ -39,6 +39,19 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("parte dalla prima pagina e conserva la ricerca al rientro dalla scheda", () => {
+    const { container } = show();
+    const list = container.querySelector<HTMLElement>("#voc-index")!;
+    expect(within(list).queryByText("← Precedenti")).toBeNull();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "autu" } });
+    fireEvent.click(within(list).getByText("atu · autu"));
+    expect(screen.queryByRole("button", { name: "Scheda successiva" })).toBeNull();
+    expect(container.querySelector(".voc-form u")).toHaveTextContent("u");
+    fireEvent.click(screen.getByRole("button", { name: "Torna all’indice" }));
+    expect(screen.getByRole("searchbox")).toHaveValue("autu");
+    expect(container.querySelector(".voc")).toHaveAttribute("data-detail", "false");
+  });
+
   it("distingue la veste dalla coda dell’animale e le due fogge del costume", () => {
     expect(view("area=nicastro&q=maccaturu").selected?.id).toBe("maccaturu");
     expect(view("area=sambiase&q=spalliari").selected?.id).toBe("spalliari");
@@ -114,7 +127,8 @@ describe("Vocabolario lametino", () => {
     const rows = view("area=nicastro").results;
     const { container } = show("area=nicastro");
     const list = container.querySelector<HTMLElement>("#voc-index")!;
-    expect(list.querySelectorAll("button").length).toBeLessThanOrEqual(42);
+    expect(list.querySelectorAll("button:not(.save-button)").length).toBeLessThanOrEqual(42);
+    expect(list.querySelectorAll(".save-button")).toHaveLength(40);
     fireEvent.click(within(list).getByText("Successivi →"));
     expect(view(location.search).selected).toBe(rows[40].item);
     expect(new URLSearchParams(location.search).get("area")).toBe("nicastro");
@@ -733,3 +747,5 @@ describe("Vocabolario lametino", () => {
     15000,
   );
 });
+
+

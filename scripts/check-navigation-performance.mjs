@@ -168,21 +168,94 @@ try {
     await request(session + "/back", "POST", {});
     await wait(albo);
     assert.equal(await run("return location.pathname"), before);
-    await tap(bar + ' a[href="/"]');
+    // After history restoration a tap during momentum scrolling can just stop the scroll.
+    const today = bar + ' a[href="/"]';
+    let previous;
+    let stable = 0;
+    await until("Oggi tappable after back", async () => {
+      const position = await run(`
+        const a = [...document.querySelectorAll(arguments[0])].find(el => el.getClientRects().length);
+        if (!a) return null;
+        const r = a.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        return a.contains(document.elementFromPoint(x, y)) ? [scrollY, x, y].join(":") : null;
+      `, [today]);
+      stable = position && position === previous ? stable + 1 : 0;
+      previous = position;
+      return stable >= 3;
+    });
+    await tap(today);
     await until("Oggi", () => run('return location.pathname === "/" && !!document.querySelector("main h1")'));
     await sleep(500);
+    assert.equal(await run('return document.querySelectorAll("canvas.snow, .hn-snow, .na-snow").length'), 0, "Snow on home");
     await cdp("HeapProfiler.collectGarbage", {});
     const { usedSize } = await cdp("Runtime.getHeapUsage", {});
     heaps.push(usedSize);
     await report("Ritorno " + pass, { heapBytes: usedSize, ...await cdp("Memory.getDOMCounters", {}) });
   }
   assert.ok(heaps[1] - heaps[0] < 64 * 1024 * 1024, "Repeated journey retained over 64 MiB");
+  // Exercise an expanded register beyond the first 40 entries.
+  const filters = 'main button[aria-label="Filtri"]';
+  const registerLink = 'main a.acts-back[href^="/albo/"]';
+  await go("/albo/?q=2026&mostra=2");
+  await wait(rows);
+  await tap(filters);
+  await wait('main button[aria-label="Filtri"][aria-expanded="true"]');
+  const target = await run(`
+    const link = document.querySelectorAll(arguments[0])[44];
+    if (!link) throw Error("Need an expanded register");
+    return 'main a[href="' + link.getAttribute("href") + '"]';
+  `, [rows]);
+  for (const mode of ["history", "link"]) {
+    if (!await visible(filters + '[aria-expanded="true"]')) await tap(filters);
+    const coords = await point(target);
+    const origin = await run(`
+      return { top: document.querySelector(arguments[0]).getBoundingClientRect().top,
+        path: location.pathname + location.search, y: scrollY };
+    `, [target]);
+    assert.ok(origin.y > 0);
+    await touch(...coords);
+    await wait(registerLink);
+    const start = Date.now();
+    if (mode === "history") await request(session + "/back", "POST", {});
+    else await tap(registerLink);
+    await wait(target);
+    const readyMs = Date.now() - start;
+    await sleep(350);
+    const result = await run(`
+      const link = document.querySelector(arguments[0]);
+      const origin = arguments[1];
+      return {
+        deltaPx: Math.round(Math.abs(link.getBoundingClientRect().top - origin.top)),
+        sameURL: location.pathname + location.search === origin.path,
+        samePanel: document.querySelector(arguments[2]).getAttribute("aria-expanded") === "true",
+        focused: document.activeElement === link,
+      };
+    `, [target, origin, filters]);
+    await report("Registro " + mode, { readyMs, ...result });
+    assert.ok(result.sameURL && result.samePanel && result.focused, "Lost list context: " + mode);
+    assert.ok(result.deltaPx <= 2, "Row moved after " + mode + ": " + result.deltaPx);
+  }
+  await go("/esplora");
+  const search = 'main input[aria-label="Cerca una sezione"]';
+  await tap(search);
+  await cdp("Input.insertText", { text: "albo" });
+  await tap(albo);
+  await wait(rows);
+  await request(session + "/back", "POST", {});
+  await wait(search);
+  await sleep(350);
+  const retained = await run("return document.querySelector(arguments[0]).value === 'albo'", [search]);
+  await report("Ricerca Esplora", { retained });
+  assert.ok(retained, "Lost search after history traversal");
   await go("/atlante-territoriale/");
   const map = "main .leaflet-container";
   await wait(map);
   const [x, y] = await point(map);
   await sample("Atlante · spostamento", () => touch(x, y, x + 65, y - 45));
   await sample("Atlante · zoom", () => tap(map + " .leaflet-control-zoom-in"));
+  const { checkAtlas } = await import("./check-statistical-atlas.mjs");
+  await checkAtlas({ run, until, go, cdp });
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();

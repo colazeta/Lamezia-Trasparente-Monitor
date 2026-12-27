@@ -13,9 +13,9 @@ type Row = [
 type Days = Record<string, Record<string, [number, number, Row[]]>>;
 const fmt = (v: number) => v.toFixed(3).replace(".", ",");
 const stamp = (d: string) => d.split("-").reverse().join("/");
-const median = (r: Row[]) =>
+export const median = (r: Row[]) =>
   (r[Math.floor(r.length / 2)]![5] + r[Math.floor((r.length - 1) / 2)]![5]) / 2;
-async function read(name: string): Promise<Days> {
+export async function read(name: string): Promise<Days> {
   const response = await fetch("/fuel/" + name + ".bin", { cache: "no-cache" });
   if (!response.ok) throw Error(name);
   const bytes = new Uint8Array(await response.arrayBuffer());
@@ -77,20 +77,35 @@ function MapView({ rows, open }: { rows: Row[]; open: (id: string) => void }) {
     </>
   );
 }
-function save(data: Days, n: number, date: string, year: string) {
+type Sources = Record<string, string>;
+function save(
+  data: Days,
+  sources: Sources,
+  n: number,
+  date: string,
+  year: string,
+) {
   const lines = [
     n
-      ? "data,prodotto_modalita,impianti,minimo,mediana,massimo,mediana_cz,mediana_calabria"
-      : "data,id_mimit,prodotto_modalita,euro_litro,comunicazione,bandiera,indirizzo,lat,lon",
+      ? "data,prodotto_modalita,impianti,minimo,mediana,massimo,mediana_cz,mediana_calabria,fonte"
+      : "data,id_mimit,prodotto_modalita,euro_litro,comunicazione,bandiera,indirizzo,lat,lon,fonte",
   ];
   const points = new Map();
   for (const d of Object.keys(data).sort())
     for (const [k, [cz, cal, r]] of Object.entries(data[d]!)) {
       if (n === 1) {
         lines.push(
-          [d, k, r.length, r[0]![5], median(r), r.at(-1)![5], cz, cal].join(
-            ",",
-          ),
+          [
+            d,
+            k,
+            r.length,
+            r[0]![5],
+            median(r),
+            r.at(-1)![5],
+            cz,
+            cal,
+            sources[d],
+          ].join(","),
         );
         continue;
       }
@@ -100,11 +115,11 @@ function save(data: Days, n: number, date: string, year: string) {
             points.set(id, {
               type: "Feature",
               geometry: { type: "Point", coordinates: [lon, lat] },
-              properties: { id, name, address, date },
+              properties: { id, name, address, date, fonte: sources[d] },
             });
         } else
           lines.push(
-            [d, id, k, p, time, name, address, lat, lon]
+            [d, id, k, p, time, name, address, lat, lon, sources[d]]
               .map(
                 (v) =>
                   '"' +
@@ -143,6 +158,9 @@ function save(data: Days, n: number, date: string, year: string) {
 }
 export function Fuel() {
   const [index, setIndex] = useState<string[]>([]),
+    [sources, setSources] = useState<Sources>({}),
+    [withApi, setWithApi] = useState(false),
+    [hasApi, setHasApi] = useState(false),
     [year, Y] = useState(""),
     [data, D] = useState<Days>({}),
     [error, E] = useState(false);
@@ -169,16 +187,33 @@ export function Fuel() {
     E(false);
     A("");
     H("");
-    Promise.all(index.filter((n) => n.startsWith(year)).map(read))
+    const names = index.filter((n) => n.startsWith(year));
+    Promise.all(names.map(read))
       .then((parts) => {
-        if (active)
-          D(
-            Object.fromEntries(
-              parts
-                .flatMap((p) => Object.entries(p))
-                .filter(([d]) => d.startsWith(year)),
-            ),
-          );
+        if (!active) return;
+        const result: Days = {},
+          origins: Sources = {};
+        parts.forEach((part, i) => {
+          const source =
+            names[i] === "2026_0api"
+              ? "API Osservaprezzi via Pieno Giusto"
+              : names[i] === "2026_0"
+                ? "MIMIT via benzina-data"
+                : "MIMIT";
+          for (const [d, values] of Object.entries(part)) {
+            if (d.startsWith(year)) {
+              result[d] = values;
+              origins[d] = source;
+            }
+          }
+        });
+        const extra = Object.keys(origins).filter((d) =>
+          origins[d]!.startsWith("API"),
+        );
+        setHasApi(extra.length > 0);
+        if (!withApi) for (const d of extra) delete result[d];
+        setSources(origins);
+        D(result);
       })
       .catch(() => {
         if (active) E(true);
@@ -186,7 +221,7 @@ export function Fuel() {
     return () => {
       active = false;
     };
-  }, [year, index]);
+  }, [year, index, withApi]);
   const key = fuel + " " + mode,
     dates = Object.keys(data)
       .filter((d) => data[d]![key])
@@ -431,6 +466,24 @@ export function Fuel() {
             </button>
           ))}
         </nav>
+        {hasApi && year === "2026" && (
+          <div className="note">
+            <label className="flex min-h-11 items-center gap-2">
+              <input
+                type="checkbox"
+                checked={withApi}
+                onChange={(e) => setWithApi(e.target.checked)}
+              />{" "}
+              Includi rilevazioni API integrative
+            </label>
+            {withApi && (
+              <p>
+                Orario variabile e anagrafica ricostruita. Le rilevazioni API
+                entrano anche nei download.
+              </p>
+            )}
+          </div>
+        )}
         <div className="filters">
           {["Benzina", "Gasolio", "GPL"].map((f) => (
             <button
@@ -457,6 +510,11 @@ export function Fuel() {
             <option value="servito">Servito</option>
           </select>
         </div>
+        {day && sources[day] !== "MIMIT" && (
+          <p className="note">
+            {stamp(day)} · {sources[day]}
+          </p>
+        )}
         {id && (
           <button className="go" onClick={() => I("")}>
             ← Torna al confronto · MIMIT {id}
@@ -541,7 +599,9 @@ export function Fuel() {
                         </p>
                         {station(day) && (
                           <small>
-                            Comunicazione del{" "}
+                            {sources[day]?.startsWith("API")
+                              ? "Data riportata dal servizio"
+                              : "Comunicazione del"}{" "}
                             {stamp(station(day)![6].slice(0, 10))} alle{" "}
                             {station(day)![6].slice(11)}
                           </small>
@@ -651,7 +711,7 @@ export function Fuel() {
                   <button
                     key={l}
                     className="row"
-                    onClick={() => save(data, i, day, year)}
+                    onClick={() => save(data, sources, i, day, year)}
                   >
                     {l}
                     <em>{i === 2 ? "GeoJSON" : "CSV"} ↓</em>
@@ -672,7 +732,17 @@ export function Fuel() {
             comunicati fino a otto giorni prima. Una riga per codice MIMIT,
             giorno, prodotto e modalità. Esclusi i prodotti premium. Mediane
             senza pesi per volume. Provincia e regione includono Lamezia. La
-            copertura varia nel tempo. Indirizzi e coordinate indicativi.
+            copertura varia nel tempo. Per il quarto trimestre 2026 usiamo anche
+            copie MIMIT di{" "}
+            <a href="https://github.com/LucaDDDD/benzina-data">benzina-data</a>.
+            Le rilevazioni facoltative di{" "}
+            <a href="https://github.com/francesco-cerulli/pieno-giusto">
+              Pieno Giusto
+            </a>{" "}
+            provengono dall’API Osservaprezzi, con impianti invariati nelle due
+            anagrafiche disponibili ai lati del periodo. L’orario può differire
+            dalle ore 8. Il trimestre ministeriale ha precedenza su entrambe le
+            integrazioni. Indirizzi e coordinate indicativi.
           </details>
         </footer>
       </main>
