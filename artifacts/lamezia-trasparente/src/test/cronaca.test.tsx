@@ -430,6 +430,12 @@ describe("Sviluppi, collegamenti e riuso", () => {
     expect(archivio!.indexOf(prosciolto)).toBeGreaterThan(15);
     expect(scheda.querySelector("details")!.open).toBe(true);
     expect(document.activeElement).toBe(scheda);
+    expect(scheda.querySelector(".cr-dossier aside")?.textContent).toContain(prosciolto.procedural_summary!);
+    expect(scheda.querySelectorAll(".cr-papers a")).toHaveLength(prosciolto.sources.length);
+    const dateFonti = [...new Set(prosciolto.sources.map(s => s.published_at))].sort();
+    if (dateFonti.length > 1) {
+      expect([...scheda.querySelectorAll(".cr-dossier ol time")].map(t => t.getAttribute("datetime"))).toEqual(dateFonti);
+    }
     expect(episodioDa("#fatto-inesistente")).toBeUndefined();
     expect(episodioDa("#statistiche")).toBeUndefined();
   });
