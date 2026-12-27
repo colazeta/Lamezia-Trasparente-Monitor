@@ -70,7 +70,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "sito",
     kind: "addition",
     title: "Prezzi dei carburanti",
-    text: "Confronta benzina, gasolio e GPL a Lamezia e calcola la differenza sul pieno.",
+    text: "Trova il distributore più conveniente, calcola il risparmio sul pieno e consulta lo storico.",
     href: "/",
     ref: 2561,
   },
