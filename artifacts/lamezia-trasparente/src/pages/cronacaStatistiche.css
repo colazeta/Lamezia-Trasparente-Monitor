@@ -337,3 +337,21 @@
     font-size: 3rem;
   }
 }
+.cr-sintesi select {
+  width: 100%;
+  min-height: 44px;
+  background: #092f3c;
+  color: white;
+  border: 0;
+  border-bottom: 1px solid #ffffff66;
+  font-weight: 650;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+.cr-stat .cr-duo[data-change="true"] .cr-columns {
+  background: linear-gradient(
+    transparent 49.5%,
+    currentColor 49.5% 50.5%,
+    transparent 50.5%
+  );
+}

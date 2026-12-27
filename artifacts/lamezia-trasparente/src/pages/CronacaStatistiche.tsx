@@ -21,6 +21,7 @@ type Props = {
   famiglia?: string;
   tipo?: string;
   scegli?: Scegli;
+  categorie?: string[];
   mappa?: ReactNode;
   confronto?: ReactNode;
   senzaPeriodo?: Episodio[];
@@ -41,6 +42,7 @@ const differenza = (n: number) =>
   n === 0 ? "Stesso numero" : Math.abs(n) + (n > 0 ? " in più" : " in meno");
 
 function Confronto({
+  categorie = [],
   items,
   fino,
   filtro,
@@ -71,7 +73,11 @@ function Confronto({
         t.start.startsWith(y + "-") &&
         (t.end || t.start).slice(0, 7) <= y + "-" + limite,
     );
-  const ora = completo ? estrai(anno) : items,
+  const ora = completo
+      ? estrai(anno)
+      : fine === 0 && !giorno && !filtro
+        ? items.filter((e) => e.temporal.start.startsWith(anno + "-"))
+        : items,
     prima = estrai(anno - 1);
   const diff = ora.length - prima.length;
   const serie = [anno - 1, anno].map((y) =>
@@ -103,6 +109,22 @@ function Confronto({
   return (
     <>
       <div className="cr-sintesi" aria-live="polite">
+        {categorie.length > 0 && (
+          <select
+            aria-label="Categoria della rassegna"
+            value={
+              famiglia || voci.find((v) => v.codice === tipo)?.famiglia || ""
+            }
+            onChange={(e) => scegli?.({ famiglia: e.target.value, tipo: "" })}
+          >
+            <option value="">Tutte le categorie</option>
+            {categorie.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        )}
         <div>
           <strong>{ora.length}</strong>{" "}
           {ora.length === 1 ? "episodio" : "episodi"}
@@ -140,7 +162,8 @@ function Confronto({
               "Episodi in più o in meno rispetto al " + (anno - 1)
             ) : (
               <>
-                <b style={{ color: "#b59b70" }}>■</b> {anno - 1}　
+                <b style={{ color: "#b59b70" }}>■</b> {anno - 1}
+                {" · "}
                 <b style={{ color: "#16867e" }}>■</b> {anno}
               </>
             )}
@@ -203,10 +226,12 @@ function Confronto({
             })}
           </div>
           <div aria-live="polite" className="cr-readout">
-            {mesi[indice]} {anno - 1} · {serie[0][indice]}　
+            {mesi[indice]} {anno - 1} · {serie[0][indice]}
             {indice <= fine && (
               <>
-                {anno} · {serie[1][indice]}　
+                {" · "}
+                {anno} · {serie[1][indice]}
+                {" · "}
                 {indice === fine
                   ? "Parziale"
                   : differenza(serie[1][indice] - serie[0][indice])}

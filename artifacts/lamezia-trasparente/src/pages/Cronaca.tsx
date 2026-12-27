@@ -417,7 +417,7 @@ export function Cronaca() {
   const senzaPeriodo = filtra(base, { ...f, mese: "", giorno: "" });
   const mappa = (vista === "Statistiche" || vista === "Mappa") && (
           <Suspense fallback={<MapSkeleton className="cr-map" />}>
-            <Mappa fino={aggiornato} filtro={f.giorno.slice(0,7) || f.mese} items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo}
+            <Mappa mostraLuoghi={vista === "Statistiche"} fino={aggiornato} filtro={f.giorno.slice(0,7) || f.mese} items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo}
               tutta={tutta} cambia={valore => {
                 setTutta(valore);
                 modifica({ luogo: "" });
@@ -687,7 +687,7 @@ export function Cronaca() {
           </div>
         )}
         {vista === "Statistiche" && (
-          <Statistiche mappa={mappa} items={risultati} fino={aggiornato} filtro={f.mese} giorno={f.giorno}
+          <Statistiche categorie={famiglie} mappa={mappa} items={risultati} fino={aggiornato} filtro={f.mese} giorno={f.giorno}
             famiglia={f.famiglia} tipo={f.tipo} scegli={modifica} senzaPeriodo={senzaPeriodo}
             confronto={<ConfrontoAnnuale items={senzaPeriodo} fino={aggiornato}
               titolo={confrontabili || (tutta ? "Intero archivio" : "Ipotesi di reato")} />} />
