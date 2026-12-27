@@ -1,14 +1,28 @@
 import assert from "node:assert/strict";
 
 export async function checkAtlas({ run, until, go, cdp }) {
-  for (const width of [390, 1280]) {
+  for (const width of [320, 390, 430, 1280]) {
     await cdp("Emulation.setDeviceMetricsOverride", {
       width, height: 850, mobile: width < 600, deviceScaleFactor: 1,
     });
     await go("/opendata");
     await until("Atlante", () => run('return !!document.querySelector(".sa-table")'));
     const ids = await run('return Array.from(document.querySelector(".sa select").options, o => o.value)');
-    assert.equal(new Set(ids).size, 12);
+    const expected = {
+      "lamezia-demographic-trend": ["Residenti"],
+      "lamezia-air-traffic-monthly": ["Passeggeri","Nazionali","Internazionali","Transiti diretti","Movimenti","Merci (t)"],
+      "lamezia-climate-daily": ["Media °C","Minima °C","Massima °C","Normale °C","Anomalia °C","Pioggia mm"],
+      "lamezia-tourist-stays-2025": ["Pernottamenti","Arrivi","Permanenza media (notti)","Quota pernottamenti annui (%)"],
+      carburanti: ["Mediana €/l","Minimo €/l","Massimo €/l","Impianti","Mediana CZ €/l","Mediana Calabria €/l"],
+      "lamezia-household-composition-2023": ["Famiglie"],
+      "lamezia-families-children": ["Famiglie"],
+      "lamezia-foreign-residents-age-sex": ["Residenti stranieri","Maschi","Femmine"],
+      "istat-census-sections-lamezia-2023": ["Residenti","Famiglie","Abitazioni"],
+      "ibmdr-donazione-midollo-2025": ["Reclutamento","Donazione"],
+      "lamezia-pnrr-projects": ["Progetti","Importi comunali noti (€)","Pagamenti confrontabili (€)","Finanziamenti confrontabili (€)","Avanzamento (%)","CUP confrontabili"],
+      "beni-confiscati-lamezia-documentati": ["Siti"],
+    };
+    assert.deepEqual([...ids].sort(), Object.keys(expected).sort());
     for (const id of ids) {
       await run(`
         const s = document.querySelector(".sa select");
@@ -26,6 +40,23 @@ export async function checkAtlas({ run, until, go, cdp }) {
         return { headers, visible, fits: bounds.left >= -1 && bounds.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1 };
       `);
       assert.ok(result.visible && result.fits, width + " " + id + JSON.stringify(result));
+      assert.deepEqual(result.headers.slice(1,1+expected[id].length), expected[id]);
+      if (id === "istat-census-sections-lamezia-2023") {
+        await until("Geometrie ISTAT", () => run('return document.querySelectorAll(".sa figure svg path").length > 300'));
+        assert.ok(result.headers.includes("Residenti 2021"));
+      }
+      if (id === "lamezia-pnrr-projects")
+        assert.ok(await run('return !!document.querySelector(".sa-side details:not(.sa-table)")'));
+      if (id !== "lamezia-demographic-trend") {
+        for (let j = expected[id].length-1; j >= 0; j--) {
+          await run('document.querySelectorAll(".sa-measure")[arguments[0]].click()', [j]);
+          await until(id + " " + j, () => run(`
+            const button = document.querySelectorAll(".sa-measure")[arguments[0]];
+            return button.getAttribute("aria-pressed") === "true" &&
+              button.querySelector("b").textContent === document.querySelector(".sa output").textContent;
+          `, [j]));
+        }
+      }
       if (id === "lamezia-air-traffic-monthly") {
         assert.ok(result.headers.length >= 13);
         await run('document.querySelectorAll(".sa-measure")[2].click()');
