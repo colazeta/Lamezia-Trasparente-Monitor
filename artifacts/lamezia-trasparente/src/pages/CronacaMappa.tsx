@@ -259,7 +259,7 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
     </div>
   );
   const conteggio = (
-    <div className="cr-map-status">
+    <div className="cr-map-status" key={selezione}>
       {attivo && attivo.livello !== "Comune" && <div className="cr-sheet">
         <button type="button" aria-label="Chiudi profilo" onClick={() => scegli("")}>×</button>
         <h3>{attivo.nome}</h3>
