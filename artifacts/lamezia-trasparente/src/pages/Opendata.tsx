@@ -411,7 +411,13 @@ export function Opendata() {
 
   const isMobilityTheme = selectedTheme?.id === "mobility-connections";
   const isClimateTheme = selectedTheme?.id === "climate-territory";
-  const datasetList = (
+  const showFuel = (!selectedTheme || isMobilityTheme) &&
+    ["", "csv", "geojson"].includes(fileFormat.toLowerCase()) &&
+    normaliseSearch(query).split(" ").every(word =>
+      "prezzi carburanti benzina gasolio diesel gpl distributori impianti lamezia terme mimit mobilita serie storiche csv geojson".includes(word)
+    );
+
+  const datasetList = showFuel && !visibleArchiveItems.length ? null : (
     <CuratedDatasetList
       items={visibleArchiveItems}
       onOpenDataset={selectDataset}
@@ -529,6 +535,15 @@ export function Opendata() {
             </div>
           </div>
 
+          {showFuel && (
+            <Link href="/opendata/carburanti" className="my-4 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-foreground hover:border-primary">
+              <span>
+                <strong className="block font-display text-xl">Carburanti</strong>
+                <span className="text-sm text-muted-foreground">Prezzi per distributore · Serie storiche e mappa</span>
+              </span>
+              <span aria-hidden="true" className="text-xl text-primary">→</span>
+            </Link>
+          )}
           <div className="od-browser">
             {resultsFirst && (
               <div className="od-list">
