@@ -377,6 +377,17 @@
       ],
       "precision": "sede",
       "geoSource": "https://www.openstreetmap.org/way/338161326"
+    },
+    "vizio-di-vivere": {
+      "name": "Sede dell’associazione Il Vizio di Vivere",
+      "area": "Nicastro",
+      "address": "Salita Fratelli Maruca",
+      "point": [
+        38.975469,
+        16.3186969
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/262226663"
     }
   },
   "events": [
@@ -1541,6 +1552,20 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "il-sacco-della-calabria-2026-12-28",
+      "title": "Il sacco della Calabria",
+      "category": "Incontri",
+      "place": "vizio-di-vivere",
+      "start": "2026-12-28T17:30",
+      "cost": "unknown",
+      "sources": [
+        "https://cityonelamezia.it/2026/12/27/incontro-pubblico-il-sacco-della-calabria/",
+        "https://i0.wp.com/cityonelamezia.it/wp-content/uploads/2026/12/1000393726-1-e1798381802907-300x271.jpg?resize=654%2C591&ssl=1"
+      ],
+      "checked": "2026-12-27",
+      "note": "Incontro pubblico su sanità regionale e autonomia differenziata."
     },
     {
       "id": "visita-28-1730",
