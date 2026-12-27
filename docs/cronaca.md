@@ -57,7 +57,7 @@ La griglia locale di 100 m usa Mercatore con scala calibrata a 38,93° N. Il fil
 
 Usare pagine pubbliche nel rispetto delle condizioni di accesso. Non si presume licenza aperta per testi, foto, video o banche dati. Conservare solo riferimenti bibliografici e formulazioni proprie limitate ai fatti essenziali. Le pagine esterne possono contenere particolari personali assenti dalla rassegna. Scartare URL con nomi di privati o informazioni identificative sensibili. Non riprodurre dettagli che rendano riconoscibili vittime, persone indagate o minori. Sospendere i casi ad alto rischio per revisione umana.
 
-[GitHub Actions](../.github/workflows/cronaca-lamezia.yml) controlla i quattro feed ogni sei ore, al minuto 37 UTC, e a ogni nuova edizione integrata. L’esito in `cronaca-indice` resta disponibile per 14 giorni. Conserva testata, data di pubblicazione, impronta del collegamento e presenza in archivio. Omette titoli, URL e classificazioni proposte. La chiave stabile consente il confronto con altri spogli. Il processo ha permessi di sola lettura sul repository. Un risultato positivo richiede di consultare il feed o l’archivio della testata per quella data.
+[GitHub Actions](../.github/workflows/cronaca-lamezia.yml) controlla i quattro feed ogni tre ore, al minuto 37 UTC, e a ogni nuova edizione integrata. L’esito in `cronaca-indice` resta disponibile per 14 giorni. Conserva testata, data di pubblicazione, impronta del collegamento e presenza in archivio. Omette titoli, URL e classificazioni proposte. La chiave stabile consente il confronto con altri spogli. Il processo ha permessi di sola lettura sul repository. Un risultato positivo richiede di consultare il feed o l’archivio della testata per quella data.
 
 Lo spoglio redazionale completa i feed con le novità e il recupero dei mesi meno coperti. Il sito distribuisce l’ultima edizione integrata dopo il passaggio in pull request e la distribuzione. La revisione esposta in pagina è quella delle schede, mai l’ora di un tentativo di connessione.
 
@@ -174,3 +174,28 @@ python3 "$OLDPWD/scripts/cronaca/indicatori.py" campione.csv lettura_A.csv --sec
 ```
 
 Omettere `--seconda` finché B non è completa. Il rapporto distingue conteggi grezzi, quota ponderata Y, quota U e sensibilità all’inclusione di tutti gli U. Per ciascuno dei due gruppi P ed E, l’intervallo al 95% combina i limiti ipergeometrici esatti degli strati con correzione di Bonferroni, assumendo equiprobabilità del sorteggio. Misura l’incertezza del campionamento delle etichette Y. Non copre errori di lettura, variazioni degli indici o notizie mancanti. Su B si calcolano accordo osservato, matrice A × B e kappa di Cohen non ponderato, lasciato nullo se indefinito. Risolvere a parte i disaccordi. Per confronti con Caivano usare la stessa unità documentale e distinguere sempre testate, periodo e protocollo. Le quote non stimano l’incidenza dei reati o la quota di tutti i fatti intercettati.
+
+### Verifica mobile dei 60 giorni
+
+Il controllo giornaliero delle 03:17 UTC e gli avvii manuali producono anche
+`audit60` per sette giorni. Il file include le impronte delle pubblicazioni
+escluse. Le verifiche di completezza riguardano mesi interi fino al giorno
+di esecuzione, le righe soltanto 60 date di pubblicazione, estremi inclusi
+in ora italiana. Confrontare per chiave con la coda privata. Riesaminare
+anche le esclusioni prive di indicatori e leggere i testi prima di decidere.
+Un errore di copertura lascia consultabile l'esito parziale.
+Il Quotidiano del Sud entra fra i riscontri supplementari su singoli articoli
+pubblici, da verificare a ogni sviluppo. Solo collegamenti e sintesi originali.
+Non si aggiunge agli archivi del confronto. Due testate possono riprendere
+lo stesso comunicato. Verificare separatamente data, luogo e rettifiche.
+
+Prima verifica, dal 29 ottobre al 27 dicembre 2026. Su 3.765 chiavi distinte,
+193 superano il filtro ordinario. La seconda ricerca trova una variante
+geografica relativa a una rotatoria, insufficiente a documentare un episodio.
+Restano da leggere anche le segnalazioni senza luogo esplicito (442) e con
+termini procedurali senza tema (38). Non è una misura del richiamo.
+Due recuperi redazionali dalla coda di verifica, già intercettati dallo spoglio,
+riguardano il municipio il 13 novembre e il furto del 18 dicembre.
+Ricontrollare le date dei controlli su pneumatici, A2 e arma modificata,
+i disordini nel locale e il secondo riscontro per Savutano. Per la SP 113
+verificare eventuali sviluppi senza dedurre reati dalla gravità del sinistro.

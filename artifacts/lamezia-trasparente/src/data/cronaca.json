@@ -5065,6 +5065,118 @@
         },
         "updated_at": "2026-12-21T10:11:39+01:00"
       }
+    },
+    {
+      "codici": [
+        "T02"
+      ],
+      "evento": {
+        "event_id": "01a2b703-7aeb-7060-99ab-743099bf10a7",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Furto in un’abitazione durante la Novena",
+        "summary": "La comunità parrocchiale riferisce un furto in casa nella serata del 18 dicembre. Le due testate riportano lo stesso appello. L’indirizzo della chiesa non localizza l’abitazione.",
+        "temporal": {
+          "start": "2026-12-18",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b703-7aeb-7ebf-9fe9-460f4774d048",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b703-7aea-7fac-863c-eca5fa4d4c31",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-furto-durante-la-novena-di-natale-appello-della-comunita-di-santa-maria-goretti/",
+            "published_at": "2026-12-21"
+          },
+          {
+            "source_id": "01a2b703-7aea-760a-a05d-f55d8058279d",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/ultimora/lamezia-furto-in-casa-durante-la-novena-di-natale-dalla-parrocchia-santa-maria-goretti-appello-per-una-maggiore-sicurezza.html",
+            "published_at": "2026-12-21"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T10:19:48+00:00"
+      }
+    },
+    {
+      "codici": [
+        "V01"
+      ],
+      "evento": {
+        "event_id": "01a2b703-da76-7810-9243-e5c8c277f3fe",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Aggressione nella sede del Comune",
+        "summary": "Il sindaco ha riferito di un’aggressione avvenuta in municipio il 13 novembre. Le due cronache riprendono la stessa dichiarazione. I successivi messaggi di solidarietà riguardano il medesimo episodio.",
+        "temporal": {
+          "start": "2026-11-13",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2b703-da76-7432-8137-6b132515aad2",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2b703-da76-7f59-8ebe-c192a2a5f47c",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/11/13/aggredito-nella-sede-del-comune-lassessore-al-welfare-di-lamezia-terme_a57528d9-35a9-426a-8bc6-30b27f38053b.html",
+            "published_at": "2026-11-13"
+          },
+          {
+            "source_id": "01a2b703-da76-7583-b1e7-248a8e046e96",
+            "source_type": "press_secondary",
+            "url": "https://www.quotidianodelsud.it/calabria/catanzaro/cronache/politica/2026/11/13/aggredito-assessore-al-welfare-del-comune-di-lamezia-terme",
+            "published_at": "2026-11-13"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-27T10:20:12+00:00"
+      }
     }
   ]
 }
