@@ -194,7 +194,7 @@ export async function getSeries(id: string): Promise<Series> {
   if (id === census) {
     const { withPublicBasePath } = await import("@/lib/publicBasePath");
     const response = await fetch(
-      withPublicBasePath("/ricerca/" + id + "/data.json"),
+      withPublicBasePath(`/ricerca/${id}/data.json`),
     );
     if (!response.ok) throw Error("sections");
     const sections: Record<string, number | string | null>[] =
