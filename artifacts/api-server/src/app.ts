@@ -1,3 +1,4 @@
+import { devicePush } from "./routes/devicePush";
 import express, {
   type Express,
   type Request,
@@ -78,6 +79,7 @@ app.use(express.urlencoded({ extended: true }));
 // must not depend on editorial Clerk credentials. Keeping this single route
 // before clerkMiddleware also lets the fail-closed receiver operate in worker/
 // integration environments where Clerk is intentionally not configured.
+app.use("/api/device-push", devicePush);
 app.use("/api", changeSentinelRouter);
 
 // The public MCP surface is deliberately independent of editorial Clerk state.

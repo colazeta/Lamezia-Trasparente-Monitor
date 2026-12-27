@@ -42,8 +42,9 @@ function extractPgTables(source) {
     .map((match) => match[1]).sort((a, b) => a.localeCompare(b));
 }
 function extractMigrationTables(source) {
-  return Array.from(source.matchAll(/CREATE TABLE(?: IF NOT EXISTS)?\s+["']([^"']+)["']/giu))
-    .map((match) => match[1]);
+  // Retain schema qualification for private tables, distinct from public relations.
+  return Array.from(source.matchAll(/CREATE TABLE(?: IF NOT EXISTS)?\s+(?:["']([^"']+)["']|([a-z_]\w*\.[a-z_]\w*))\s*\(/giu))
+    .map((match) => match[1] ?? match[2]);
 }
 function uniqueSorted(values) { return Array.from(new Set(values)).sort((a, b) => a.localeCompare(b)); }
 function duplicates(values) {
