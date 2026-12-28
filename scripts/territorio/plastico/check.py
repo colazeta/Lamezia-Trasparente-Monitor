@@ -7,6 +7,7 @@ from pathlib import Path
 from collections import defaultdict
 
 import shapely as s
+from progress import verify
 from model import OUT, municipality, height, classify
 
 
@@ -42,6 +43,7 @@ def check(old=None):
         polygon = s.Polygon(ring)
         if confidence < .8 or not polygon.is_valid or not margin.covers(polygon):
             raise ValueError('Sagoma da verificare '+str(index))
+    verify(report,ms,json.loads(Path(old).read_text()) if old else None)
     if old:
         prev=json.loads(Path(old).read_text())
         if report['osm']<prev['osm'] or any(len(ids[k])<.98*v for k,v in prev['ids'].items() if v>=30):

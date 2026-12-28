@@ -40,6 +40,24 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-27",
+    branch: "sito",
+    kind: "revision",
+    title: "Statistiche, pareri, atti e risultati",
+    text: "Puoi azzerare i filtri dei pareri e passare dagli obiettivi del Comune ai documenti e agli indicatori.",
+    href: "/performance",
+    ref: 2638,
+  },
+  {
+    on: "2026-12-27",
+    branch: "mappe",
+    kind: "revision",
+    title: "Lamezia 3D",
+    text: "Esplora le 202 celle del comune e consulta il confronto tra 1.280 sagome e la mappa catastale.",
+    href: "/atlante-territoriale?tema=plastico",
+    ref: 2632,
+  },
+  {
+    on: "2026-12-27",
     branch: "decisioni",
     kind: "revision",
     title: "Profili dei consiglieri",

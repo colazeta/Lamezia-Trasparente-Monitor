@@ -52,7 +52,6 @@ const Picture=memo(function Picture({scene}:{scene:Scene}){
         </g>
       }))}
       <path d="M0 238L82 200 166 248 218 230 303 270H0M312 270L385 215 420 237V270" fill="var(--oggi-art-foreground)" stroke="var(--oggi-art-trim)" strokeWidth="3"/>
-      {scene==="winter"&&range(74).map(i=><circle key={i} className="flake" style={{animationDelay:-(i*1.13%8)+"s"}} cx={i*83%423} cy="0" r={1+i%3*.45} fill="white"/>)}
     </>}
   </svg>;
 });

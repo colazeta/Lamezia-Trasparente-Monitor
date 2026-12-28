@@ -383,7 +383,7 @@ export function CouncilProfile({
               Presenze agli appelli
             </span>
             <button type="button" onClick={() => navigate(1)}>
-              <b>{counts.known ? counts.present : "—"}</b>Voti noti
+              <b>{counts.known ? counts.present : "—"}</b>Voti espressi
             </button>
             <button type="button" onClick={() => navigate(2)}>
               <b>{initiatives.length || "—"}</b>Iniziative
