@@ -236,6 +236,7 @@
 .home-today .od-switch .od-choice{flex:1 1 5.5rem}
 @media(min-width:60rem){
  .home-today :is(.oggi-numbers,.oggi-memory){align-self:stretch;display:flex;flex-direction:column}
+ .home-today .oggi-numbers .od-plot{width:100%}
  .home-today :is(.oggi-numbers,.oggi-memory) .home-today-head{min-height:44px}
  .home-today .oggi-numbers .od-source,.home-today .oggi-memory .oggi-pages{margin-top:auto}
  .home-today .oggi-memory{border-radius:1rem;background:color-mix(in srgb,currentColor 4%,transparent)}
