@@ -6,7 +6,10 @@ import "./esplora.css";
 import type { CSSProperties } from "react";
 import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
-import { ArrowLeft, ChevronLeft, ChevronRight, GitBranch, Heart, Search } from "lucide-react";
+import {
+  ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight,
+  ClipboardList, FileCheck, GitBranch, Heart, Search, UsersRound,
+} from "lucide-react";
 import {
   findBranch,
   type BranchItem,
@@ -16,24 +19,20 @@ import NotFound from "./not-found";
 import { collections, groups, matches } from "./exploreIndex";
 import "./illustratedIndex.css";
 import "./spesa.css";
+import "./decisioni.css";
 import { Memorie } from "./Memorie";
 
-const HomeSessions = lazy(() => import("./HomeSessions"));
+const DecisionAgenda = lazy(() => import("./DecisionAgenda"));
+const decisionIcons = new Map([
+  ["/convocazioni", UsersRound],
+  ["/delibere", FileCheck],
+  ["/albo/", ClipboardList],
+  ["/regolamenti", BookOpen],
+]);
 const HomeContracts = lazy(async () => ({
   default: (await import("@/components/home/HomeContracts")).HomeContracts,
 }));
 
-function Extra({ slug }: { slug: string }) {
-  if (slug === "decisioni")
-    return (
-      <Suspense fallback={<ListSkeleton label="Carico le sedute…" />}>
-        <div className="branch-extra civic-bulletin">
-          <HomeSessions />
-        </div>
-      </Suspense>
-    );
-  return null;
-}
 function art(i: number): CSSProperties {
   const stops = [0.5, 50, 99.5];
   return {
@@ -139,12 +138,56 @@ export function Esplora() {
   );
 }
 export function Raccolta() {
-  const { root, remember } = useListReturn();
+  const { root, remember, value, setValue } = useListReturn();
   const { ramo = "" } = useParams<{ ramo: string }>();
   const c = collections.find((b) => b.slug === ramo);
   const branch = c ?? findBranch(ramo);
   if (!branch) return <NotFound />;
   const { label, items } = branch;
+  if (ramo === "decisioni")
+    return (
+      <div ref={root} onClickCapture={remember} className="lx lx-detail decision-calendar">
+        <PageMeta
+          title="Decisioni — a Lumera"
+          description="Convocazioni e ordini del giorno del Consiglio comunale e delle commissioni di Lamezia Terme, delibere, Albo Pretorio e regolamenti."
+          path="/esplora/decisioni"
+        />
+        <header className="dc-hero">
+          <span className="dc-art" aria-hidden />
+          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
+            <ArrowLeft size={17} aria-hidden /> Esplora
+          </Link>
+          <h1>Decisioni<em aria-hidden>.</em></h1>
+        </header>
+        <div className="dc-column">
+          <Suspense
+            fallback={
+              <div className="dc-loading">
+                <ListSkeleton label="Carico le convocazioni…" rows={3} />
+              </div>
+            }
+          >
+            <DecisionAgenda picked={value} onPick={setValue} />
+          </Suspense>
+          <nav className="lx-list dc-paths" aria-label="Decisioni">
+            {items.map((item) => {
+              const Icon = decisionIcons.get(item.href);
+              return (
+                <Link key={item.href} href={item.href}>
+                  {Icon && <Icon aria-hidden />}
+                  <strong>{item.label}</strong>
+                  <ChevronRight size={16} aria-hidden />
+                </Link>
+              );
+            })}
+          </nav>
+          <section className="dc-archive" aria-label="Dall’archivio delle sedute">
+            <Link href="/convocazioni">Tutte le convocazioni <ArrowRight size={18} aria-hidden /></Link>
+            <p>Possono mancare date o variazioni. Una convocazione non prova che la seduta si sia svolta.</p>
+          </section>
+        </div>
+      </div>
+    );
   if (ramo === "tradizioni")
     return (
       <div ref={root} onClickCapture={remember} className="lx lx-detail mem-page">
@@ -233,9 +276,7 @@ export function Raccolta() {
           )}
         </div>
       </div>
-      <div className="civic-wrap branch-body">
-        <Extra slug={ramo} />
-      </div>
+      <div className="civic-wrap branch-body" />
     </>
   );
 }
