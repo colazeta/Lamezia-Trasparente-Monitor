@@ -91,3 +91,11 @@ The shared script `scripts/check-public-contracts-page.mjs` enforces this public
 smoke. Pass `--expected-commit <full-sha>` when the check must prove a specific
 deployment. The `deploy smoke` workflow and the Cloudflare deploy workflow both
 use the shared contract checks.
+
+## Confronto manuale tra Git e pubblicazione · #2590
+
+Dal repository con Node 24.2 o successivo, eseguire `node --test scripts/check-public-parity.test.mjs` senza rete e poi `node scripts/check-public-parity.mjs` in lettura sul dominio configurato. Non richiede chiavi, scritture, installazione di dipendenze o un nuovo scheduler. Affianca lo smoke di rilascio. Per verificare che sia uscita la versione attesa confrontare separatamente lo SHA del rapporto con quello del deploy e della PR integrata.
+
+Il comando legge `deploy-provenance.json` prima e dopo otto risorse. Se il commit cambia scarta le misure. Se manca localmente, recuperare la cronologia di main da origin e riprovare dopo la fine del deploy. Per ogni file usa il contenuto Git del commit pubblicato anche con modifiche locali. Confronta robots e sitemap ignorando CRLF e un solo a capo finale, i dati di mappe, orari e manifesto elettorale, lo snapshot civico e le sue due proiezioni PNRR definite in `vite.config.ts`. Nei JSON contano tipi, valori e ordine delle liste, non l'ordine delle chiavi.
+
+Solo `match` complessivo termina con codice zero. Per `different` verificare trasformazioni di build e cache. Per `unverified` controllare risposta, formato, disponibilità del file e rete. Un fallback HTML con HTTP 200 non è un JSON valido. Non pubblicare righe dei dataset nel tracker. Registrare su #2590 solo variazioni sostanziali con data UTC, SHA, PR, run, percorso, esito e prossima azione. Non avviare riacquisizioni durante la diagnosi. Il confronto non certifica tempestività delle fonti, API, contenuto visualizzato o percorsi fuori campione.
