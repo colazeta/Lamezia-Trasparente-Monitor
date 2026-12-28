@@ -24,20 +24,21 @@ it("distingue la consultazione 2027–2029 dall'analisi 2026–2028", () => {
   expect(screen.getAllByRole("article")).toHaveLength(12);
 });
 
-it("chiude l'avviso al termine italiano senza perdere la fonte ufficiale", () => {
+it("rimuove l'avviso e il link al termine italiano", () => {
   vi.setSystemTime(new Date("2027-01-05T10:59:59Z"));
   render(<LetturaPiao />);
   expect(screen.getByText(/Osservazioni via PEC entro/)).toBeTruthy();
   act(() => vi.advanceTimersByTime(1000));
   expect(screen.queryByText(/Osservazioni via PEC entro/)).toBeNull();
-  expect(screen.getByText(/Termine scaduto il 5 gennaio 2027, ore 12:00/)).toBeTruthy();
-  expect(screen.getByRole("link", { name: "Avviso e modulo del Comune" }).getAttribute("href")).toBe(notice);
+  expect(screen.queryByText("Consultazione comunale PIAO 2027–2029")).toBeNull();
+  expect(screen.queryByRole("link", { name: "Avviso e modulo del Comune" })).toBeNull();
 });
 
 it("non annuncia un termine già scaduto all'apertura della pagina", () => {
   vi.setSystemTime(new Date("2027-01-06T00:00:00Z"));
   render(<LetturaPiao />);
   expect(screen.queryByText(/Osservazioni via PEC entro/)).toBeNull();
-  expect(screen.getByText(/Termine scaduto/)).toBeTruthy();
+  expect(screen.queryByText("Consultazione comunale PIAO 2027–2029")).toBeNull();
+  expect(screen.queryByRole("link", { name: "Avviso e modulo del Comune" })).toBeNull();
   expect(screen.getAllByRole("article")).toHaveLength(12);
 });
