@@ -1,6 +1,6 @@
 {
   "schema_version": "contracts-source-manifest.v1",
-  "updated_at": "2026-09-01",
+  "updated_at": "2026-12-28",
   "scope": "Source-family manifest for public contracts and public-works links. It documents the current Albo projection, official CIG links and the bounded ANAC open-data synchronisation without claiming complete BDNCP coverage.",
   "manual_verification_phrase": "URL ufficiale da verificare manualmente prima dell'ingestione",
   "sources": [
@@ -307,7 +307,7 @@
       "id": "comune-lamezia-amministrazione-trasparente",
       "label": "Comune di Lamezia Terme Amministrazione Trasparente",
       "authority": "Comune di Lamezia Terme",
-      "official_url": "https://trasparenza.tinnvision.cloud/traspamm/00301390795/2/home.html",
+      "official_url": "https://comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente",
       "access_type": "portal_search",
       "source_axis": "publication",
       "primary_identifiers": ["publication_id", "CIG", "CUP"],
@@ -324,11 +324,11 @@
       "ingestion_status": "not_implemented",
       "public_claim_level": "none",
       "limitations": [
-        "Usare con URL, sezione e data di acquisizione quando una pagina specifica viene collegata.",
-        "Non inferire completezza o assenza di atti da una pagina non ancora parserizzata.",
-        "Parser contratti non implementato in questa PR."
+        "Pagina ufficiale comunale verificata il 28 dicembre 2026: il Comune segnala la migrazione alla nuova piattaforma e mantiene la precedente per i contenuti non ancora trasferiti.",
+        "Le sezioni specifiche delle due piattaforme non sono state validate in questa verifica; usare URL, sezione e data di acquisizione per ogni atto.",
+        "Non inferire completezza o assenza di atti da una pagina non ancora parserizzata; nessun parser contratti implementato."
       ],
-      "next_action": "Mappare sezioni rilevanti di Amministrazione Trasparente e definire parser documentale prudente."
+      "next_action": "Mappare separatamente sezioni nuove e storiche; riconciliare per CIG, CUP ed estremi dell’atto prima di definire un parser documentale prudente."
     },
     {
       "id": "lmt-local-derived-contract-data",
