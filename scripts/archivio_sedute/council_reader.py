@@ -43,6 +43,12 @@ def compile_book(data, date, rows, authority="079160", organ="CC"):
     video = re.fullmatch(r"https://www.youtube.com/watch\?v=([\w-]{11})", data["url"], re.ASCII)
     if not video:
         raise ValueError("Invalid source")
+    if not re.fullmatch(r"[0-9]{6}", authority) or organ not in {"CC", "GC"}:
+        raise ValueError("Invalid authority or organ")
+    gaps = data.get("gapsMs", [])
+    if len(gaps) > 500 or any(type(a) is not int or type(b) is not int
+                             or not 0 <= a < b <= 86400000 for a, b in gaps):
+        raise ValueError("Invalid gap ranges")
     chapters = []
     last = -1
     agenda = data.get("agenda", {})
@@ -50,8 +56,11 @@ def compile_book(data, date, rows, authority="079160", organ="CC"):
     for segment in data["segments"]:
         ms = segment["start"]
         text = segment["text"].strip()
-        if type(ms) is not int or ms < last or ms < 0 or not text:
+        if type(ms) is not int or ms < last or not 0 <= ms <= 86400000 or not text:
             raise ValueError("Invalid or unordered segment")
+        if (len(text) > 32000 or len(segment.get("label", "")) > 200
+                or len(segment.get("evidence", "")) > 1500):
+            raise ValueError("Block exceeds reader limits")
         last = ms
         point = str(segment.get("point", ms // 900000))
         if not chapters or point != chapters[-1]["key"]:
@@ -76,10 +85,26 @@ def compile_book(data, date, rows, authority="079160", organ="CC"):
                                evidence=segment.get("evidence", "")))
     if set(agenda) - seen:
         raise ValueError("Point without text")
+    # Continue long turns without creating fictitious agenda items or acts.
+    pages = []
+    for chapter in chapters:
+        if not (1 <= len(chapter["title"]) <= 200 and 1 <= len(chapter["key"]) <= 40):
+            raise ValueError("Chapter exceeds reader limits")
+        blocks = chapter["blocks"]
+        pages.append(dict(chapter, blocks=blocks[:2000]))
+        for offset in range(2000, len(blocks), 2000):
+            key = f"continuation-{len(pages)}"
+            if key in seen:
+                raise ValueError("Reserved continuation key")
+            pages.append(dict(key=key, type=None, decision=None,
+                              title=chapter["title"][:176] + f" · parte {offset // 2000 + 1}",
+                              blocks=blocks[offset:offset + 2000]))
+    if len(pages) > 500:
+        raise ValueError("Split the source into smaller volumes")
     return dict(version="lt-reading-1", type="lt:InstitutionalSession",
                 authority=authority, organ=organ, date=date, video=video[1],
                 mode="editorial" if agenda else "automatic", publish=False,
-                gaps=data.get("gapsMs", []), chapters=chapters)
+                gaps=data.get("gapsMs", []), chapters=pages)
 
 
 def semantic_draft(book):
@@ -133,8 +158,11 @@ if __name__ == "__main__":
                         json.loads(args.register.read_bytes()) if args.register else [],
                         args.authority, args.organ)
     book["inputHash"] = hashlib.sha256(raw).hexdigest()
-    with args.output.open("x", encoding="utf8") as out:
-        json.dump(book, out, ensure_ascii=False, indent=2)
+    payload = json.dumps(book, ensure_ascii=False, indent=2).encode()
+    if len(payload) > 4000000:
+        cli.error("Split the source into smaller volumes (4 MB maximum)")
+    with args.output.open("xb") as out:
+        out.write(payload)
     if args.graph:
         with args.graph.open("x", encoding="utf8") as out:
             json.dump(semantic_draft(book), out, ensure_ascii=False, indent=2)

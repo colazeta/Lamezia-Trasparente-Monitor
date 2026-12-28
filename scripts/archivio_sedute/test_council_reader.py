@@ -26,6 +26,16 @@ class TestReading(unittest.TestCase):
         self.assertEqual([x["text"] for x in lines], ["Uno", "Due", "Tre"])
         self.assertEqual(lines[-1]["evidence"], "Incerto")
 
+    def test_long_agenda_point(self):
+        self.data["agenda"] = {"1": dict(title="Bilancio")}
+        self.data["segments"] = [dict(point=1, start=i*3000, text=str(i)) for i in range(2400)]
+        first, rest = self.build()["chapters"]
+        self.assertEqual(len(first["blocks"]), 2000)
+        self.assertEqual(len(rest["blocks"]), 400)
+        self.assertEqual(rest["blocks"][0]["text"], "2000")
+        self.assertIsNone(rest["type"])
+        self.assertIsNone(rest["decision"])
+
     def test_invalid_times(self):
         self.data["segments"].reverse()
         with self.assertRaises(ValueError):

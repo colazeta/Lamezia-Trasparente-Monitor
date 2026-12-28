@@ -22,3 +22,5 @@ Le etichette lt:InstitutionalSession, lt:SessionItem e lt:AdministrativeDecision
 ## Esportazione JSON-LD riservata
 
 Con --graph copia.jsonld il convertitore produce anche un grafo locale con nodi anonimi. Impostare onAgenda a false per capitoli editoriali come la chiusura. Le finestre automatiche non diventano punti dell’ordine del giorno. I collegamenti candidati tra seduta e decisione sono descritti da rdf:Statement, senza asserire la relazione. Non importare direttamente nel grafo pubblico. La convalida documentale, la risoluzione delle identità e i controlli sulla pubblicazione restano separati.
+
+Oltre 2.000 blocchi, il lettore riceve più pagine per lo stesso punto. Solo la prima rappresenta il punto e la sua eventuale decisione. Limiti per volume: 500 capitoli e 4 MB.
