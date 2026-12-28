@@ -43,8 +43,8 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "decisioni",
     kind: "addition",
     title: "Lettura locale delle sedute",
-    text: "Apri una trascrizione sul dispositivo, sfoglia i capitoli e cerca gli interventi o le delibere.",
-    href: "/archivio-sedute",
+    text: "Da Convocazioni apri l’Archivio consiliare per sfogliare una trascrizione sul dispositivo e cercare interventi o delibere.",
+    href: "/convocazioni",
     ref: 2670,
   },
   {
