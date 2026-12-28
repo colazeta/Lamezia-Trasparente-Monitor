@@ -1,4 +1,6 @@
 import { CivicRecordLink } from "@/components/CivicRecordLink";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { 
@@ -71,7 +73,7 @@ export function ThemeDetail() {
   const themeId = id ? parseInt(id, 10) : 0;
   
   const queryClient = useQueryClient();
-  const { data: theme, isLoading, error } = useGetTheme(themeId, { 
+  const { data: theme, isLoading, error, refetch } = useGetTheme(themeId, { 
     query: { enabled: !!themeId, queryKey: getGetThemeQueryKey(themeId) } 
   });
   
@@ -193,17 +195,13 @@ export function ThemeDetail() {
 
   if (error || !theme) {
     return (
-      <div className="container mx-auto px-4 py-20">
-        <div className="mx-auto max-w-md text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
-            <AlertTriangle className="h-8 w-8" />
-          </div>
-          <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight mb-2">Tema non trovato</h1>
-          <p className="text-muted-foreground mb-6">Il tema richiesto non esiste o è stato rimosso.</p>
-          <Link href="/temi">
-            <Button variant="brand">Torna ai Temi</Button>
-          </Link>
-        </div>
+      <div className="civic-wrap py-8 md:py-12">
+        <RecordUnavailable
+          error={error}
+          missing="Tema non trovato"
+          back={{ href: "/temi", label: "Tutti i temi" }}
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }
@@ -213,6 +211,11 @@ export function ThemeDetail() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
+      <PageMeta
+        title={theme.title}
+        description="Tema seguito dal monitoraggio civico: stato, cronistoria, documenti e atti collegati."
+        path={`/temi/${theme.id}`}
+      />
       <Link href="/temi" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors">
         <ChevronLeft className="h-4 w-4 mr-1" /> Torna ai Temi
       </Link>

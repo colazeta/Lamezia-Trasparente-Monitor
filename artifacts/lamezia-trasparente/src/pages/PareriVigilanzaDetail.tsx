@@ -6,7 +6,6 @@ import {
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
 import {
-  AlertTriangle,
   ChevronLeft,
   Calendar,
   CalendarRange,
@@ -17,7 +16,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -35,6 +35,7 @@ export function PareriVigilanzaDetail() {
     data: opinion,
     isLoading,
     error,
+    refetch,
   } = useGetOversightOpinion(opinionId, {
     query: {
       enabled: !!opinionId,
@@ -65,27 +66,24 @@ export function PareriVigilanzaDetail() {
 
   if (error || !opinion) {
     return (
-      <div className="container mx-auto px-4 py-20">
-        <div className="mx-auto max-w-md text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
-            <AlertTriangle className="h-8 w-8" />
-          </div>
-          <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight mb-2">
-            Parere non trovato
-          </h1>
-          <p className="text-muted-foreground mb-6">
-            Il parere richiesto non esiste o non è più disponibile.
-          </p>
-          <Link href="/pareri">
-            <Button variant="brand">Torna ai Pareri</Button>
-          </Link>
-        </div>
+      <div className="civic-wrap py-8 md:py-12">
+        <RecordUnavailable
+          error={error}
+          missing="Parere non trovato"
+          back={{ href: "/pareri", label: "Tutti i pareri" }}
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
+      <PageMeta
+        title={opinion.title}
+        description={`${opinion.opinionType}, ${opinion.issuingBody}.`}
+        path={`/pareri/${opinion.id}`}
+      />
       <Link
         href="/pareri"
         className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors"

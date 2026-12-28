@@ -1,4 +1,6 @@
 import { CivicRecordLink } from "@/components/CivicRecordLink";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { useMemo, useState, type ComponentType } from "react";
 import { Link, useRoute } from "wouter";
 import "./contractRegister.css";
@@ -18,7 +20,6 @@ import {
   Euro,
   ExternalLink,
   FileSearch,
-  FileText,
   Gavel,
   History,
   Landmark,
@@ -49,13 +50,6 @@ import {
   ContractWorkAxisCard,
 } from "@/components/contracts";
 import { Badge } from "@/components/ui/badge";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buildContractDossier } from "@/lib/contractDossier";
 import { quartiereLabel } from "@/lib/gis";
@@ -140,7 +134,7 @@ function ContractReturnLink() {
 export function ContractStoryline() {
   const [, params] = useRoute("/contratti/:id");
   const id = params?.id ? Number(params.id) : NaN;
-  const { data, isLoading, isError } = useGetContractStoryline(id, {
+  const { data, isLoading, isError, error, refetch } = useGetContractStoryline(id, {
     query: {
       enabled: !Number.isNaN(id),
       queryKey: getGetContractStorylineQueryKey(id),
@@ -162,15 +156,11 @@ export function ContractStoryline() {
           <Skeleton className="h-96 w-full rounded-2xl" />
         </div>
       ) : isError || !data ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon"><FileText className="h-6 w-6" /></EmptyMedia>
-            <EmptyTitle>Contratto non trovato</EmptyTitle>
-            <EmptyDescription>
-              Il contratto richiesto non esiste o non è disponibile nel perimetro corrente.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          missing="Contratto non trovato"
+          onRetry={() => void refetch()}
+        />
       ) : (
         <StorylineContent contract={data.contract} timeline={data.timeline} indicators={data.indicators} />
       )}
@@ -220,6 +210,12 @@ function StorylineContent({
 
   return (
     <div className="space-y-8">
+      <PageMeta
+        title={process?.title || contract.title}
+        description={`Contratto pubblico del Comune di Lamezia Terme${contract.cig ? `, CIG ${contract.cig}` : ""}. Fasi, importi e fonti documentate.`}
+        path={`/contratti/${contract.id}`}
+        type="article"
+      />
       <header data-tour="contract-detail" className="contract-cover">
         {process ? (
           <p className="contract-scope">
