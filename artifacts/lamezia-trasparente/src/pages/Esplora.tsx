@@ -23,6 +23,7 @@ import "./decisioni.css";
 import "./chiGoverna.css";
 import { Memorie } from "./Memorie";
 
+const Osservatorio = lazy(() => import("./obs/Osservatorio"));
 const ChiGoverna = lazy(() => import("./ChiGoverna"));
 const governmentIcons = new Map([
   ["/organi", Landmark],
@@ -151,6 +152,19 @@ export function Raccolta() {
   const branch = c ?? findBranch(ramo);
   if (!branch) return <NotFound />;
   const { label, items } = branch;
+  if (ramo === "osservatorio")
+    return (
+      <div ref={root} onClickCapture={remember}>
+        <PageMeta
+          title="Osservatorio — a Lumera"
+          description="Cerca tra gli impegni del sindaco, i fascicoli civici, i risultati del Comune e gli indicatori del territorio di Lamezia Terme."
+          path="/esplora/osservatorio"
+        />
+        <Suspense fallback={<ListSkeleton label="Carico l’Osservatorio…" rows={7} />}>
+          <Osservatorio />
+        </Suspense>
+      </div>
+    );
   if (ramo === "chi-governa")
     return (
       <div ref={root} onClickCapture={remember} className="lx lx-detail cg-page">
@@ -300,11 +314,6 @@ export function Raccolta() {
         </header>
         <div>
           <Rows items={items} />
-          {ramo === "osservatorio" && (
-            <Link className="lx-clear" href="/opendata#ricerca">
-              Turismo a Lamezia
-            </Link>
-          )}
           {ramo === "legalita" && (
             <Link className="lx-clear" href="/legalita">
               Guida alle verifiche
