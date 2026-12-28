@@ -65,6 +65,14 @@ describe("le scene di Decisioni e Spesa", () => {
       "dati",
     ]) {
       const { container, unmount } = open("/esplora/" + slug);
+      if (slug === "spesa") {
+        const cover = container.querySelector(".spesa-hero .spesa-art");
+        expect(cover).toHaveAttribute("aria-hidden", "true");
+        expect(container.querySelector(".lx-art")).toBeNull();
+        positions.add("spesa-art");
+        unmount();
+        continue;
+      }
       const art = container.querySelector<HTMLElement>(".lx-banner .lx-art");
       expect(art).toHaveAttribute("aria-hidden", "true");
       expect(art?.style.backgroundPosition).toBeTruthy();
