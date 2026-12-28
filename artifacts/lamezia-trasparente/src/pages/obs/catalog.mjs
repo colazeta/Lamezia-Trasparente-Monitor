@@ -214,5 +214,5 @@ root.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target===q){e.preventDefault();q.blur();const a=matches.findIndex(m=>m.length);if(a!==-1)$('.match').focus({preventScroll:true})}
 });
  draw();
- return ()=>{observer.disconnect();sheet.close();shadow.replaceChildren()};
+ return ()=>{observer.disconnect();if(sheet.open)sheet.close();shadow.replaceChildren()};
 }
