@@ -882,7 +882,7 @@
 .cr-stamp { background:var(--ink); border-bottom:1px solid hsl(195 28% 35%); }
 .cr-page .cr-stamp button { text-align:left; font-size:.9375rem; line-height:1.25; color:var(--paper); overflow-wrap:anywhere; position:relative; z-index:1; min-height:2rem; }
 .cr-stamp time { color:var(--gold); font-size:1.05rem; text-transform:uppercase; }
-.cr-stamp small { font-size:.7rem; letter-spacing:.08em; }
+.cr-entry .cr-stamp small { color:inherit; font-size:.7rem; letter-spacing:.08em; }
 .cr-entry .cr-story { background:var(--paper); border-bottom:1px solid hsl(36 20% 79%); }
 .cr-page .cr-entry .cr-story h3,.cr-page .cr-entry .cr-story button { font:700 1rem/1.3 system-ui,sans-serif; letter-spacing:-.02em; text-align:left; color:var(--ink); }
 .cr-page .cr-entry .cr-sources { grid-column:1/-1; }
