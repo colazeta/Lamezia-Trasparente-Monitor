@@ -147,7 +147,7 @@ export function Raccolta() {
   const { label, items } = branch;
   if (ramo === "tradizioni")
     return (
-      <div ref={root} onClickCapture={remember} className="mem-page">
+      <div ref={root} onClickCapture={remember} className="lx lx-detail mem-page">
         <Memorie />
       </div>
     );

@@ -1,4 +1,4 @@
-.mem-page {
+.lx.mem-page {
   --mem-ink: 207 42% 15%;
   --mem-panel: 43 58% 95%;
   --mem-accent: 16 72% 35%;
@@ -7,7 +7,9 @@
   width: min(100%, 42.5rem);
   margin: auto;
   color: hsl(var(--mem-ink));
-  padding-bottom: 1.5rem;
+  display: block;
+  max-width: none;
+  padding: 0 0 1.5rem;
   overflow-wrap: anywhere;
 }
 .dark .mem-page {
@@ -50,6 +52,7 @@
   font: italic 1.04em/.99 Georgia, serif;
   letter-spacing: -.059em;
 }
+.mem-heading em { font-style: italic; }
 .mem-heading em, .mem-heading div, .mem-category, .mem-category b,
 .mem-controls a, .mem-index i, .mem-index svg { color: hsl(var(--mem-accent)); }
 .mem-feature { display: grid; background: hsl(var(--mem-panel)); }
@@ -133,7 +136,7 @@
 .mem-index a + a { border-top: 1px solid hsl(var(--mem-rule)); }
 .mem-page .calendar-today { margin-inline: var(--mem-pad); }
 @media (width > 880px) {
-  .mem-page { width: min(100% - 2 * var(--civic-gutter), 75rem); --mem-pad: 0px; }
+  .lx.mem-page { width: min(100% - 2 * var(--civic-gutter), 75rem); --mem-pad: 0px; }
   .mem-heading {
     grid-template-columns: 1fr auto 1fr;
     padding: clamp(22px, 3.7vh, 46px) 0;
