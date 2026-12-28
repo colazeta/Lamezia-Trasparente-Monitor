@@ -4,6 +4,10 @@
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
+.od-page > h1:not(.sr-only) {
+  font: 650 clamp(1.9rem, 3vw, 2.5rem)/1.12 var(--app-font-sans);
+  letter-spacing: -.05em;
+}
 .od-head, .od-links, .od-links a, .od-list-heading,
 .od-lookup, .od-topic, .od-freshness summary, .od-tools,
 .od-files, .od-file, .od-formats {
