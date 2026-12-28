@@ -23,6 +23,7 @@
   color: hsl(var(--primary));
 }
 .od-links a, .od-inline-link { gap: .4rem; min-height: 2.75rem; }
+.od-links :is(a, button) { font-size: inherit; font-weight: inherit; }
 .od-inline-link { display: inline-flex; align-items: center; }
 .od-links a:hover, .od-inline-link:hover, .od-freshness summary:hover,
 .od-empty button:hover {
@@ -309,6 +310,7 @@
 .od-detail > header p { line-height: 1.6; }
 /* Senza un tema scelto i filtri stanno in testa: la raccolta usa tutta la larghezza. */
 @media (min-width: 50.01rem) {
+  .od-page { padding-top: 1.25rem; }
   .od-page > .od-themes {
     display: flex;
     align-items: baseline;

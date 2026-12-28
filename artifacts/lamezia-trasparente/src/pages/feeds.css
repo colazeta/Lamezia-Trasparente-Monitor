@@ -12,10 +12,11 @@
 }
 .fd-page h2 + p { margin-top: .25rem; }
 .fd-page section > p { color: hsl(var(--muted-foreground)); font-size: .94rem; line-height: 1.5; }
-.fd-list { margin-top: .9rem; border-top: var(--fd-rule); }
+.fd-list, .fd-page .loading { margin-top: .9rem; }
+.fd-list { border-top: var(--fd-rule); }
 .fd-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem) 11.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) 10.5rem;
   align-items: center;
   gap: .35rem 1.5rem;
   min-height: 5rem;
