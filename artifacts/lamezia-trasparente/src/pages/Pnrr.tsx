@@ -546,11 +546,9 @@ export function Pnrr() {
                   rel="noopener noreferrer"
                 >
                   Dati ReGiS su Lamezia (JSON)
-                </a>
-                <span className="block">
-                  AgID, CC BY 4.0. Fonte separata, con una propria data: non
-                  aggiorna le schede OpenCUP.
-                </span>
+                </a>{" "}
+                · AgID, CC BY 4.0. Fonte separata, con una propria data: non
+                aggiorna le schede OpenCUP.
               </p>
             )}
             {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
