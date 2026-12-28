@@ -1,0 +1,411 @@
+{
+  "dates": {
+    "executive": "2026-09-25",
+    "council": "2026-11-03",
+    "checked": "2026-12-28"
+  },
+  "executive": [
+    {
+      "name": "Mario Murone",
+      "role": "Sindaco",
+      "profile": "https://comune.lamezia-terme.cz.it/it/persone/murone-mario",
+      "deleghe": [
+        "Protezione civile",
+        "Affari legali",
+        "Partecipate",
+        "Decoro urbano",
+        "Patrimonio e beni confiscati"
+      ]
+    },
+    {
+      "name": "Michelangelo Cardamone",
+      "role": "Vicesindaco",
+      "profile": "https://comune.lamezia-terme.cz.it/it/persone/cardamone-michelangelo",
+      "deleghe": [
+        "Cooperazione internazionale e internazionalizzazione",
+        "Ambiente e sicurezza ambientale",
+        "Lavori pubblici",
+        "Polizia locale"
+      ]
+    },
+    {
+      "name": "Tranquillo Paradiso",
+      "role": "Assessore",
+      "profile": "https://comune.lamezia-terme.cz.it/it/persone/paradiso-tranquillo-56341",
+      "deleghe": [
+        "Rapporti con il Consiglio",
+        "Sistemi informativi e transizione al digitale",
+        "Spettacolo",
+        "Politiche giovanili",
+        "Attività produttive",
+        "Agricoltura"
+      ]
+    },
+    {
+      "name": "Salvatore Pirelli",
+      "role": "Assessore",
+      "profile": "https://comune.lamezia-terme.cz.it/it/persone/pirelli-salvatore",
+      "deleghe": ["Sport", "Personale"]
+    },
+    {
+      "name": "Annalisa Spinelli",
+      "role": "Assessora",
+      "profile": "https://comune.lamezia-terme.cz.it/it/persone/spinelli-annalisa",
+      "deleghe": [
+        "Cultura",
+        "Turismo",
+        "Promozione del territorio",
+        "Beni culturali",
+        "Musei e biblioteche",
+        "Pari opportunità",
+        "Salute e benessere",
+        "Pubblica istruzione",
+        "Comunicazione istituzionale"
+      ]
+    },
+    {
+      "name": "Maria Nardo",
+      "role": "Assessora",
+      "profile": "https://comune.lamezia-terme.cz.it/it/persone/nardo-maria",
+      "deleghe": [
+        "Bilancio",
+        "Tributi",
+        "Programmazione finanziaria",
+        "Controllo analogo"
+      ]
+    },
+    {
+      "name": "Gennaro Gianturco",
+      "role": "Assessore",
+      "profile": "https://comune.lamezia-terme.cz.it/it/persone/gianturco-gennaro",
+      "deleghe": [
+        "Welfare e politiche sociali",
+        "Politiche abitative e social housing",
+        "Cimiteri",
+        "Benessere animale"
+      ]
+    },
+    {
+      "name": "Rachele Vanessa Gatto",
+      "role": "Assessora",
+      "profile": "https://comune.lamezia-terme.cz.it/it/persone/gatto-rachele-vanessa",
+      "deleghe": [
+        "Urbanistica",
+        "Mobilità urbana",
+        "Programmazione strategica e programmi complessi"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "label": "Forza Italia",
+      "sources": ["fi", "fi2"],
+      "members": [
+        {
+          "name": "Titina Caruso",
+          "role": "Consigliera comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/caruso-titina",
+          "origin2025": "FORZA ITALIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L12.xml"
+        },
+        {
+          "name": "Maria Grandinetti",
+          "role": "Presidente del Consiglio",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/grandinetti-maria",
+          "origin2025": "FORZA ITALIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L12.xml"
+        },
+        {
+          "name": "Antonio Mastroianni",
+          "role": "Vicepresidente del Consiglio",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/mastroianni-antonio",
+          "origin2025": "LEGA SALVINI CALABRIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L13.xml"
+        },
+        {
+          "name": "Davide Mastroianni",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/mastroianni-davide",
+          "origin2025": "FORZA ITALIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L12.xml"
+        }
+      ]
+    },
+    {
+      "label": "Noi Moderati",
+      "sources": ["nm", "isa"],
+      "members": [
+        {
+          "name": "Adelaide Colosimo",
+          "role": "Consigliera comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/colosimo-adelaide",
+          "origin2025": "NOI MODERATI",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L10.xml"
+        },
+        {
+          "name": "Matteo Folino",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/folino-matteo",
+          "origin2025": "NOI MODERATI",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L10.xml"
+        },
+        {
+          "name": "Carmelina Isa Muraca",
+          "role": "Consigliera comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/muraca-carmelina-isa",
+          "origin2025": "GIANPAOLO BEVILACQUA SINDACO DEL POPOLO",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L6.xml"
+        },
+        {
+          "name": "Michele Rosato",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/rosato-michele",
+          "origin2025": "NOI MODERATI",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L10.xml"
+        }
+      ]
+    },
+    {
+      "label": "Partito Democratico",
+      "sources": ["pd", "az", "cs"],
+      "members": [
+        {
+          "name": "Doris Lo Moro",
+          "role": "Consigliera comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/lo-moro-doris",
+          "origin2025": "CANDIDATA SINDACA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/TOT_1_79160.xml"
+        },
+        {
+          "name": "Gennarino Masi",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/masi-gennarino",
+          "origin2025": "PARTITO DEMOCRATICO",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L1.xml"
+        },
+        {
+          "name": "Fabrizio Muraca",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/muraca-fabrizio",
+          "origin2025": "PARTITO DEMOCRATICO",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L1.xml"
+        },
+        {
+          "name": "Lidia Vescio",
+          "role": "Consigliera comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/vescio-lidia",
+          "origin2025": "PARTITO DEMOCRATICO",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L1.xml"
+        }
+      ]
+    },
+    {
+      "label": "Fratelli d’Italia",
+      "sources": ["fdi"],
+      "members": [
+        {
+          "name": "Antonio Lorena",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/lorena-antonio",
+          "origin2025": "FRATELLI D'ITALIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L14.xml"
+        },
+        {
+          "name": "Giovanni Manuel Raso",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/raso-giovanni-manuel",
+          "origin2025": "FRATELLI D'ITALIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L14.xml"
+        },
+        {
+          "name": "Alessandro Saullo",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/saullo-alessandro",
+          "origin2025": "FRATELLI D'ITALIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L14.xml"
+        }
+      ]
+    },
+    {
+      "label": "Bevilacqua Sindaco",
+      "sources": ["cb", "isa", "udc"],
+      "members": [
+        {
+          "name": "Oscar Branca",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/branca-oscar",
+          "origin2025": "GIANPAOLO BEVILACQUA SINDACO DEL POPOLO",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L6.xml"
+        },
+        {
+          "name": "Maria Lucia Raso",
+          "role": "Consigliera comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/raso-maria-lucia",
+          "origin2025": "GIANPAOLO BEVILACQUA SINDACO DEL POPOLO",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L6.xml"
+        }
+      ]
+    },
+    {
+      "label": "Futuro Nazionale",
+      "sources": ["fn", "udc"],
+      "members": [
+        {
+          "name": "Massimo Cristiano",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/cristiano-massimo",
+          "origin2025": "LEGA SALVINI CALABRIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L13.xml"
+        },
+        {
+          "name": "Carmine Villella",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/villella-carmine",
+          "origin2025": "LEGA SALVINI CALABRIA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L13.xml"
+        }
+      ]
+    },
+    {
+      "label": "Lamezia Domani",
+      "sources": ["ld", "sub"],
+      "members": [
+        {
+          "name": "Francesco Caruso",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/caruso-francesco",
+          "origin2025": "LAMEZIA DOMANI",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L9.xml"
+        },
+        {
+          "name": "Salvatore Gennaro Vescio",
+          "role": "Consigliere comunale",
+          "profile": null,
+          "origin2025": "LAMEZIA DOMANI",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L9.xml"
+        }
+      ]
+    },
+    {
+      "label": "Azione",
+      "sources": ["az", "cs"],
+      "members": [
+        {
+          "name": "Annita Vitale",
+          "role": "Consigliera comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/vitale-annita",
+          "origin2025": "AZIONE",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L3.xml"
+        }
+      ]
+    },
+    {
+      "label": "Per Vivere Bene",
+      "sources": ["az", "cs"],
+      "members": [
+        {
+          "name": "Bernadette Serratore",
+          "role": "Consigliera comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/serratore-bernadette",
+          "origin2025": "PER VIVERE BENE",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L4.xml"
+        }
+      ]
+    },
+    {
+      "label": "UDC",
+      "sources": ["udc"],
+      "members": [
+        {
+          "name": "Giancarlo Nicotera",
+          "role": "Consigliere comunale",
+          "profile": "https://www.comune.lamezia-terme.cz.it/it/persone/nicotera-giancarlo",
+          "origin2025": "CALABRIA AZZURRA",
+          "originSource": "https://elezionilameziaterme.maggiolicloud.it/web250506/comunali/SEZ_3_79160_L11.xml"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "giunta": {
+      "name": "Comune · Giunta comunale · 25 settembre 2026",
+      "url": "https://comune.lamezia-terme.cz.it/it/unita_organizzative/giunta-comunale"
+    },
+    "politici": {
+      "name": "Comune · Elenco delle cariche",
+      "url": "https://comune.lamezia-terme.cz.it/it/page/politici"
+    },
+    "comune": {
+      "name": "Comune · Consiglio comunale · 1° giugno 2026",
+      "url": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/consiglio-comunale"
+    },
+    "appello": {
+      "name": "Delibo · Appello della delibera n. 91 · 3 novembre 2026",
+      "url": "https://www.delibo.it/lamezia-terme-079160/consiglio/2026-11-03"
+    },
+    "anagrafe": {
+      "name": "Delibo · Anagrafe degli amministratori del Ministero dell’Interno · 24 agosto 2026",
+      "url": "https://www.delibo.it/lamezia-terme-079160/giunta-e-consiglio"
+    },
+    "sub": {
+      "name": "City One · Subentro di Salvatore Vescio · 17 luglio 2026",
+      "url": "https://cityonelamezia.it/2026/07/17/lamezia-salvatore-vescio-subentra-in-consiglio-comunale/"
+    },
+    "elezioni": {
+      "name": "Comune · Candidature alle elezioni del 2025",
+      "url": "https://www.comune.lamezia-terme.cz.it/it/page/elezioni-comunali-del-25-e-26-maggio-2025"
+    },
+    "proclamazione": {
+      "name": "City One · Proclamazione degli eletti nel 2025",
+      "url": "https://www.cityonelamezia.it/il-comune-ufficializza-gli-eletti/"
+    },
+    "fi": {
+      "name": "Il Lametino · Forza Italia · 18 maggio 2026",
+      "url": "https://www.lametino.it/ultime/gruppo-consiliare-fi-da-lamezia-un-segnale-di-unita-e-rilancio-del-partito.html"
+    },
+    "fi2": {
+      "name": "Il Dispaccio · Forza Italia · 11 dicembre 2026",
+      "url": "https://ildispaccio.it/calabria/catanzaro/2026/12/11/forza-italia-lamezia-terme-lavvocato-antonello-bevilacqua-e-il-nuovo-segretario-cittadino/"
+    },
+    "nm": {
+      "name": "Corriere di Lamezia · Noi Moderati · 17 giugno 2026",
+      "url": "https://www.corrieredilamezia.it/politica/2026_06_17/lamezia-noi-moderati-finanziamento-regionale-per-mobilita-sostenibile-e-sicurezza-urbana-focus-su-sicurezza-corso-eroi-di-sapri-e-collegamento-con-laeroporto_63823/"
+    },
+    "isa": {
+      "name": "Il Lametino · Adesione di Isa Muraca a Noi Moderati · 10 aprile 2026",
+      "url": "https://www.lametino.it/ultime/lamezia-la-consigliera-comunale-isa-muraca-aderisce-a-noi-moderati.html"
+    },
+    "pd": {
+      "name": "Il Lametino · Partito Democratico · 28 luglio 2025",
+      "url": "https://www.lametino.it/ultime/lamezia-gruppo-consiliare-pd-fabrizio-muraca-nominato-capogruppo.html"
+    },
+    "az": {
+      "name": "Il Lametino · Interrogazione delle opposizioni · 17 settembre 2025",
+      "url": "https://www.lametino.it/ultime/lamezia-interrogazione-dei-consiglieri-di-opposizione-su-affidamento-parcheggi-aeroportuali-serve-trasparenza.html"
+    },
+    "cs": {
+      "name": "Il Lametino · Consiglio aperto su Scordovillo · 10 novembre 2026",
+      "url": "https://www.lametino.it/ultime/lamezia-il-19-novembre-consiglio-comunale-aperto-sul-superamento-del-campo-rom-di-scordovillo.html"
+    },
+    "fdi": {
+      "name": "Il Lametino · Fratelli d’Italia · 24 ottobre 2026",
+      "url": "https://www.lametino.it/ultime/lamezia-fratelli-ditalia-bene-progetto-per-palestra-e-refettorio-nord-istituto-borrello-avanti-sulla-sicurezza-delle-scuole.html"
+    },
+    "cb": {
+      "name": "LameziaTerme.it · Gruppo Bevilacqua · 11 giugno 2026",
+      "url": "https://www.lameziaterme.it/lamezia-gruppo-bevilacqua-errore-dire-no-isola-pedonale/"
+    },
+    "udc": {
+      "name": "Il Lametino · Cronaca del Consiglio · 3 novembre 2026",
+      "url": "https://www.lametino.it/ultime/lamezia-il-consiglio-comunale-approva-il-piano-di-riequilibrio-10-anni-per-risanare-lente.html"
+    },
+    "fn": {
+      "name": "ANSA · Futuro Nazionale · 9 giugno 2026",
+      "url": "https://www.ansa.it/amp/calabria/notizie/2026/06/09/a-lamezia-nasce-gruppo-consiliare-futuro-nazionale-di-vannacci_b7b197bf-fe77-4bfa-80f9-a221685ad57e.html"
+    },
+    "ld": {
+      "name": "LameziaTerme.it · Lamezia Domani · 13 novembre 2026",
+      "url": "https://www.lameziaterme.it/aggressione-gianturco-lamezia-domani-avanti-sul-percorso-legalita/"
+    }
+  }
+}

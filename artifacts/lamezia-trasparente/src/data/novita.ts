@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-28",
+    branch: "chi-governa",
+    kind: "revision",
+    title: "Seggi del Consiglio e deleghe della Giunta",
+    text: "Esplora i seggi del Consiglio comunale o cerca un tema per scoprire chi ha la delega in Giunta.",
+    href: "/esplora?raccolta=chi-governa",
+    ref: 2662,
+  },
+  {
+    on: "2026-12-28",
     branch: "decisioni",
     kind: "revision",
     title: "Calendario delle convocazioni",
