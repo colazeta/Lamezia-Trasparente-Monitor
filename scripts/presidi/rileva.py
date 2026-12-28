@@ -170,7 +170,7 @@ class SenzaRinvii(HTTPRedirectHandler):
         return None
 
 
-def scarica(url):
+def scarica(url, *, pagina=Pagina):
     richiesta = Request(url, headers={"User-Agent": "LameziaTrasparente/1.0 (conteggi pubblici AT)"})
     with build_opener(SenzaRinvii).open(richiesta, timeout=20) as risposta:
         if risposta.status != 200 or risposta.headers.get_content_type() != "text/html":
@@ -178,7 +178,7 @@ def scarica(url):
         dati = risposta.read(LIMIT + 1)
         if len(dati) > LIMIT:
             raise ValueError("Pagina troppo grande")
-        return Pagina(dati.decode("utf-8"))
+        return pagina(dati.decode("utf-8"))
 
 
 def raccogli(fonti=FONTI, leggi=scarica, *, controllo=None):

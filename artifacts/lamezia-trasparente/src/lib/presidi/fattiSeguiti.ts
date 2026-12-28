@@ -1,3 +1,4 @@
+import { linkFonte } from "../piao/fonti";
 import documenti from "./documenti.json";
 import { andamento, type Serie } from "./tipi";
 import type { ProvaFattuale } from "./fatto";
@@ -37,9 +38,10 @@ const domande = [
     fatto: "Il piano è richiamato in una determina. Mappatura da reperire.",
     regola:
       "Richiedere la mappa dei processi allegata al piano approvato dalla Giunta con delibera 241/2026.",
-    limite: "La citazione del piano non misura quanti processi siano coperti.",
+    limite:
+      "La disponibilità della mappa non dimostra copertura integrale o attuazione.",
     prossimo:
-      "Confrontare processi censiti, responsabili e misure con il riesame precedente.",
+      "Raccordare gli allegati 5 e 6 e verificare la validazione del modello unico.",
   },
   {
     id: "seguito-accessi",
@@ -111,6 +113,8 @@ export function fattiSeguiti(
       (ritorno.tipo !== "documento" ||
         ritorno.livello !== "atto" ||
         ritorno.data < d.dal ||
+        (d.id === "seguito-piao" &&
+          (ritorno.data !== d.dal || ritorno.url !== linkFonte("a6"))) ||
         avvio.some((a) => a.url.split("#")[0] === ritorno.url.split("#")[0]))
     )
       throw Error("Seguito senza prova autonoma");
@@ -147,13 +151,37 @@ export function fattiSeguiti(
           titolo: d.titolo,
           stato: ritorno ? "riscontrato" : "non_osservabile",
           fatto: ritorno?.fatto ?? d.fatto,
-          atti: [...avvio, ...(ritorno ? [ritorno] : [])].map(
-            ({ titolo, url, data, copia }) => ({
-              titolo,
-              url: copia ?? url,
-              data,
-            }),
-          ),
+          atti: [
+            ...avvio,
+            ...(ritorno ? [ritorno] : []),
+            ...(ritorno && d.id === "seguito-piao"
+              ? [
+                  {
+                    titolo: "Giunta 241 · approvazione, p. 5",
+                    data: d.dal,
+                    url: linkFonte("approvazione", 5),
+                    copia: undefined,
+                  },
+                  {
+                    titolo:
+                      "Piano iniziale · conferma e sperimentazione, p. 17",
+                    data: d.dal,
+                    url: linkFonte("origine", 17),
+                    copia: undefined,
+                  },
+                  {
+                    titolo: "Allegato 5 · ufficio anticorruzione",
+                    data: d.dal,
+                    url: linkFonte("a5"),
+                    copia: undefined,
+                  },
+                ]
+              : []),
+          ].map(({ titolo, url, data, copia }) => ({
+            titolo,
+            url: copia ?? url,
+            data,
+          })),
         },
       ],
     } satisfies ProvaFattuale;

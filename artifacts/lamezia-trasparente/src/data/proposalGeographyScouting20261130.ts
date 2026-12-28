@@ -1,5 +1,24 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+"isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026": {
+  "label": "Centro comunale di raccolta rifiuti, contrada Rotoli",
+  "scope": "area",
+  "areas": [
+    "nicastro"
+  ],
+  "points": [],
+  "note": "Contrada Rotoli identificata nella scheda comunale https://comune.lamezia-terme.cz.it/it/news/1645668; tag Nicastro coerente con il mapping del filone esistente. Nessun punto o perimetro WGS84 verificato."
+},
+"zona-industriale-san-pietro-lametino-illuminazione-cristiano-villella-2026": {
+  "label": "Zona industriale di San Pietro Lametino, contrada Ficarelli",
+  "scope": "area",
+  "areas": [
+    "sant_eufemia"
+  ],
+  "points": [],
+  "note": "Area descritta nella nota; tag territoriale coerente con il filone esistente. Nessun punto o perimetro WGS84 verificato. Fonte: https://www.lametino.it/ultime/lamezia-cristiano-e-villella-su-incidente-mortale-in-contrada-ficarelli-da-settimane-denunciamo-pericolo-e-ritardo-nel-ripristino-dellilluminazione.html"
+},
+
 "urbanistica-tavoli-tecnici-partecipazione-masi-2026": {
   "label": "Intero territorio comunale di Lamezia Terme",
   "scope": "citywide",

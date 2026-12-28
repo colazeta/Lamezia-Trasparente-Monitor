@@ -39,6 +39,42 @@ export const UPCOMING: readonly NewsItem[] = [];
 /** Ciò che è online, dalla novità più recente. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    on: "2026-12-28",
+    branch: "chi-governa",
+    kind: "revision",
+    title: "Seggi del Consiglio e deleghe della Giunta",
+    text: "Esplora i seggi del Consiglio comunale o cerca un tema per scoprire chi ha la delega in Giunta.",
+    href: "/esplora?raccolta=chi-governa",
+    ref: 2662,
+  },
+  {
+    on: "2026-12-28",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Calendario delle convocazioni",
+    text: "Scegli una data in Decisioni per leggere i temi in programma e aprire l’ordine del giorno con le fonti.",
+    href: "/esplora?raccolta=decisioni",
+    ref: 2659,
+  },
+  {
+    on: "2026-12-28",
+    branch: "tradizioni",
+    kind: "revision",
+    title: "Memorie di Lamezia",
+    text: "Ogni giorno puoi sfogliare tre letture illustrate e scegliere fra nove percorsi sulla lingua e sulla storia della città.",
+    href: "/esplora?raccolta=tradizioni",
+    ref: 2655,
+  },
+  {
+    on: "2026-12-28",
+    branch: "spesa",
+    kind: "revision",
+    title: "Spesa pubblica",
+    text: "Puoi confrontare gli importi dei contratti recenti e aprire la programmazione o i progetti PNRR.",
+    href: "/esplora?raccolta=spesa",
+    ref: 2650,
+  },
+  {
     on: "2026-12-27",
     branch: "sito",
     kind: "revision",

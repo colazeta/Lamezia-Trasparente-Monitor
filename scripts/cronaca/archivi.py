@@ -44,10 +44,14 @@ def pagina_archivio(host, mese, pagina, oggi, *, osserva=None, fino=None):
     # City One ha restituito pagine di età diversa nel mese ancora aperto.
     # Leggiamo dal primo ID: i nuovi post in coda non spostano i precedenti.
     # Il limite giornaliero mantiene una sola finestra per tutte le pagine.
-    # Lo spoglio privato deve mantenere il proprio ordine di campionamento.
-    progressivo = (host == "cityonelamezia.it" and osserva is None and fino is None
-                   and mese == oggi.strftime("%Y-%m"))
-    return endpoint(host, mese, pagina, fino=oggi if progressivo else fino,
+    # LameziaTerme.it richiede lo stesso ordine anche per audit e letture del corpo.
+    # City One conserva l'ordine di campionamento delle letture con osservatore.
+    mese_corrente = mese == oggi.strftime("%Y-%m")
+    progressivo = mese_corrente and (
+        host == "www.lameziaterme.it"
+        or (host == "cityonelamezia.it" and osserva is None and fino is None)
+    )
+    return endpoint(host, mese, pagina, fino=(fino or oggi) if progressivo else fino,
                    progressivo=progressivo)
 
 
@@ -185,7 +189,9 @@ def acquisisci(host, periodi, oggi, *, osserva=None, fino=None, corpo=False):
             raise PermissionError("robots")
         pausa = max(1.05, robots.crawl_delay(AGENTE) or 0)
         time.sleep(pausa)
-        if osserva is not None:
+        if osserva is not None or (
+            host == "www.lameziaterme.it" and mese == oggi.strftime("%Y-%m")
+        ):
             dati, intestazioni = ritenta(lambda: scarica(url, 12000000 if corpo else 3000000), pausa)
         else:
             dati, intestazioni = scarica(url, 3000000)

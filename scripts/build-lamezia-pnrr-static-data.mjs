@@ -114,13 +114,6 @@ if (reconcileLocal) {
   validateStaticPnrrDataset(candidate, { minimumProjects: minimumProjectCount });
   validateCoverageRegression(candidate, existing);
 
-// Emit evidence for this live attempt even when the versioned payload is stable.
-if (!verifyPublic && !reconcileLocal && process.env.GITHUB_OUTPUT) {
-  const { complete, summary } = acquisitionSummary(candidate.coverage);
-  await appendFile(process.env.GITHUB_OUTPUT, "opencup_complete=" + complete + "\n");
-  if (process.env.GITHUB_STEP_SUMMARY)
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
-}
   await writeFile(outputPath, `${JSON.stringify(candidate, null, 2)}\n`, "utf8");
   console.log("Reconciled local PNRR evidence; source acquisition timestamps were preserved.");
   process.exit(0);
@@ -237,6 +230,15 @@ if (verifyPublic) {
   await writeFile(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, "utf8");
   console.log(`Verified ${receipt.projects} municipal projects and ${receipt.openCup} OpenCUP records against the published edition.`);
   process.exit(0);
+}
+
+// Emit evidence for this live attempt even when the versioned payload is stable.
+// Both the local reconciliation and verification-only branches have returned.
+if (process.env.GITHUB_OUTPUT) {
+  const { complete, summary } = acquisitionSummary(candidate.coverage);
+  await appendFile(process.env.GITHUB_OUTPUT, "opencup_complete=" + complete + "\n");
+  if (process.env.GITHUB_STEP_SUMMARY)
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
 }
 
 if (

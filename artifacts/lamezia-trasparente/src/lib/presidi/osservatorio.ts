@@ -211,6 +211,20 @@ export function daSeguire(tutte: Quadro[]) {
     .flatMap((q) => {
       const { s, documenti, misure } = q;
       const atto = documenti.find((f) => f.seguito);
+      const raccordo = q.prove.find(
+        (p) =>
+          p.id === "piao-conteggio" &&
+          p.casi.some((c) => c.stato === "da_verificare"),
+      );
+      if (raccordo)
+        return [
+          {
+            id: s.id,
+            titolo: "Mappatura dei processi",
+            tipo: "Da chiarire",
+            riga: raccordo.domanda,
+          },
+        ];
       if (
         q.prove.some(
           (p) =>
