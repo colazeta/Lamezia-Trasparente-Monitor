@@ -622,8 +622,8 @@ const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
 const DECEMBER_26_SESSION_CHECKED_AT = "2026-12-26T05:34:00+01:00";
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-28T10:53:00+01:00",
-  searchNote: "Ricerca con Parallel Search e riscontro diretto di Albo, Comune, testate e canale YouTube originale. Il 28 dicembre, al primo controllo dopo l’orario programmato, YouTube mostrava in diretta il video di City One. Titolo, organo e data coincidono con l’avviso Albo 2026/4260; il video non espone nel titolo o nei metadati consultati un numero Albo o un punto distintivo. È copertura editoriale e non documenta stato ufficiale, completezza, votazioni o esiti. La finestra resta aperta per controllare la disponibilità della replica.",
+  checkedAt: "2026-12-28T16:53:00+01:00",
+  searchNote: "Parallel Search per la scoperta, poi riscontro diretto di Albo, Comune e fonti originali. Il resoconto del Lametino, pubblicato il 28 dicembre alle 16:42, identifica la seduta attraverso organo, data e punti su tributi 2027, variazioni di bilancio e debiti fuori bilancio. Resta una fonte editoriale: non aggiorna stato, votazioni o esiti ufficiali. Al controllo pomeridiano YouTube indicava ancora in corso il flusso di City One; non è stato verificato un replay separato. La finestra resta aperta.",
   articles: [
     {
       title: "LameziaEuropa, atteso il Cda con la probabile nomina di Angelo Ferraro alla presidenza",
@@ -678,6 +678,15 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
       relationship: "same_session",
       relevanceNote: "Sala Luisi, orari e 28 punti coincidono con l’avviso del 28 dicembre. Non documenta lo svolgimento o gli esiti.",
       reviewedAt: "2026-12-27T11:34:00+01:00"
+    },
+    {
+      title: "Consiglio comunale di Lamezia conferma aliquote Irpef, Imu e Tari. Approvate anche alcune variazioni di Bilancio",
+      url: "https://www.lametino.it/ultime/consiglio-comunale-di-lamezia-conferma-aliquote-irpef-imu-e-tari-approvate-anche-alcune-variazioni-di-bilancio.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-28T16:42:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "Il resoconto del 28 dicembre identifica il Consiglio di Lamezia e più punti distintivi dell’avviso 2026/4260: Irpef, Imu, Tari, variazioni di bilancio e debiti fuori bilancio. Non è un verbale e non certifica svolgimento, votazioni o esiti.",
+      reviewedAt: "2026-12-28T16:53:00+01:00",
     }
   ],
   media: [
