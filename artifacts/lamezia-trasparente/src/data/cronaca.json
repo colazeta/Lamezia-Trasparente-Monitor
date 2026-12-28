@@ -4097,7 +4097,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Incendio a Marinella, interrotta la ferrovia",
-        "summary": "Le fiamme lungo la statale 18 hanno coinvolto anche alcune serre. Le cronache riferiscono la chiusura temporanea della strada e della linea ferroviaria.",
+        "summary": "Le fiamme lungo la statale 18 hanno coinvolto anche alcune serre. Le cronache riferiscono la chiusura temporanea della strada e della linea ferroviaria. L’ANSA ha poi riferito lo spegnimento dell’incendio e la riapertura della statale nel pomeriggio.",
         "temporal": {
           "start": "2026-07-16",
           "precision": "exact_date"
@@ -4150,15 +4150,21 @@
             "source_type": "press_secondary",
             "url": "https://www.lameziaterme.it/vasto-incendio-lamezia-fiamme-lungo-ss18-coinvolte-serre-strutture-aziendali/",
             "published_at": "2026-07-16"
+          },
+          {
+            "source_id": "01a2b8b2-bca8-72fb-baf0-707b4d831b8c",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/07/16/incendio-in-azienda-in-calabria-fiamme-spente-e-circolazione-ripresa_f56854f7-903e-4840-b636-fbfc5d44459d.html",
+            "published_at": "2026-07-16"
           }
         ],
         "quality": {
-          "source_count": 5,
+          "source_count": 6,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T21:51:22+00:00"
+        "updated_at": "2026-12-27T18:07:38+00:00"
       }
     },
     {
@@ -4923,7 +4929,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Incendio di vegetazione a Sant’Eufemia",
-        "summary": "Le cronache descrivono due fronti dello stesso incendio, lungo la statale 18 e verso la stazione. Il fuoco ha lambito le abitazioni e la linea ferroviaria. La circolazione dei treni è stata temporaneamente sospesa. Le fonti non precisano la causa.",
+        "summary": "Le cronache descrivono due fronti dello stesso incendio, lungo la statale 18 e verso la stazione. Il fuoco ha lambito le abitazioni e la linea ferroviaria. La circolazione dei treni è stata sospesa e poi riattivata con limiti di velocità dopo le verifiche di RFI. Le fonti non precisano la causa.",
         "temporal": {
           "start": "2026-07-20",
           "precision": "exact_date"
@@ -4978,7 +4984,7 @@
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-21T10:11:39+01:00"
+        "updated_at": "2026-12-27T18:07:38+00:00"
       }
     },
     {

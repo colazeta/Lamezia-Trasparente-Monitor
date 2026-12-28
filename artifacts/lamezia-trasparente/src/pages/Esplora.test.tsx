@@ -72,6 +72,7 @@ describe("Esplora", () => {
 
   it.each([
     ["mappe", "/esplora/mappe"],
+    ["spesa", "/esplora/spesa"],
     ["tradizioni", "/esplora/tradizioni"],
     ["legalita", "/esplora/legalita"],
     ["dati", "/opendata"],
@@ -126,12 +127,15 @@ describe("pages of the collections", () => {
           ? "Memorie di Lamezia"
           : slug === "oggi"
             ? "Vivere Lamezia"
-            : branch.label;
+            : slug === "spesa"
+              ? "Spesa pubblica"
+              : branch.label;
       expect(
         screen.getByRole("heading", { level: 1, name: title }),
       ).toBeVisible();
       const links = hrefs(document.body);
-      const secondary = ["/preferiti", "/metodologia", "/beni-confiscati"];
+      const secondary = ["/metodologia", "/beni-confiscati"];
+      if (slug !== "tradizioni") secondary.push("/preferiti");
       for (const item of branch.items) {
         if (secondary.includes(item.href))
           expect(links).not.toContain(item.href);
@@ -145,6 +149,21 @@ describe("pages of the collections", () => {
       ).toHaveAttribute("href", "/esplora");
     },
   );
+  it("keeps all three spending destinations usable when recent contracts fail", async () => {
+    const { container } = visit("/esplora");
+    fireEvent.click(screen.getByRole("link", { name: "Spesa" }));
+    const nav = screen.getByRole("navigation", { name: "Spesa pubblica" });
+    expect(hrefs(nav)).toEqual(["/programmazione", "/contratti", "/pnrr"]);
+    expect(
+      await screen.findByText("Contratti recenti non disponibili.", {}, { timeout: 5000 }),
+    ).toBeVisible();
+    expect((await axe.run(container, {
+      rules: { "color-contrast": { enabled: false }, region: { enabled: false } },
+    })).violations).toEqual([]);
+    fireEvent.click(screen.getByRole("link", { name: "Torna a Esplora" }));
+    expect(await screen.findByRole("link", { name: "Spesa" })).toHaveFocus();
+  });
+
   it("does not invent a page for an unknown name", () => {
     visit("/esplora/inventata");
     expect(
@@ -166,13 +185,13 @@ describe("pages of the collections", () => {
     ).toBeInTheDocument();
     unmount();
     visit("/esplora/tradizioni");
-    for (const name of ["La lingua", "I racconti", "La storia"])
+    for (const name of ["La lingua", "I racconti", "La città nel tempo"])
       expect(screen.getByRole("heading", { name, level: 2 })).toBeVisible();
     expect(
       screen.getByRole("link", { name: "Natale lametino" }),
     ).toHaveAttribute("href", "/natale");
     expect(
-      await screen.findByRole("link", { name: "Proverbi e modi di dire" }),
+      screen.getByRole("link", { name: "Proverbi" }),
     ).toHaveAttribute("href", "/vocabolario?vista=proverbi");
   });
 });

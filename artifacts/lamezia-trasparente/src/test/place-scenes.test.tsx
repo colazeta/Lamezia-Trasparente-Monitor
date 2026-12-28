@@ -51,7 +51,7 @@ describe("le scene di Decisioni e Spesa", () => {
     }
   });
 
-  it("assegna una diversa illustrazione decorativa a ciascuna raccolta", () => {
+  it("assegna una diversa illustrazione a ciascuna raccolta", () => {
     const positions = new Set<string>();
     for (const slug of [
       "oggi",
@@ -65,6 +65,39 @@ describe("le scene di Decisioni e Spesa", () => {
       "dati",
     ]) {
       const { container, unmount } = open("/esplora/" + slug);
+      if (slug === "tradizioni") {
+        // La scena accompagna il racconto e ha una descrizione accessibile.
+        const image = screen.getByRole("img", { name: /illustrazione/i });
+        expect(image.closest(".mem-feature")).not.toBeNull();
+        expect(image.getAttribute("src")).toBeTruthy();
+        expect(container.querySelector(".lx-art")).toBeNull();
+        positions.add(image.getAttribute("src")!);
+        unmount();
+        continue;
+      }
+      if (slug === "chi-governa") {
+        const cover = container.querySelector(".cg-hero .cg-art");
+        expect(cover).toHaveAttribute("aria-hidden", "true");
+        expect(container.querySelector(".lx-art")).toBeNull();
+        positions.add("chi-governa-emiciclo");
+        unmount();
+        continue;
+      }
+      if (slug === "decisioni") {
+        expect(container.querySelector(".dc-hero .dc-art")).toHaveAttribute("aria-hidden", "true");
+        expect(container.querySelector(".lx-art")).toBeNull();
+        positions.add("decisioni-calendario");
+        unmount();
+        continue;
+      }
+      if (slug === "spesa") {
+        const cover = container.querySelector(".spesa-hero .spesa-art");
+        expect(cover).toHaveAttribute("aria-hidden", "true");
+        expect(container.querySelector(".lx-art")).toBeNull();
+        positions.add("spesa-art");
+        unmount();
+        continue;
+      }
       const art = container.querySelector<HTMLElement>(".lx-banner .lx-art");
       expect(art).toHaveAttribute("aria-hidden", "true");
       expect(art?.style.backgroundPosition).toBeTruthy();

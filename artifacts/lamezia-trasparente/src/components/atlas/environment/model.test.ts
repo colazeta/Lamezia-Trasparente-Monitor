@@ -16,6 +16,7 @@ import {
   visibleReadings,
   sourceFor,
   sources,
+  satelliteCycleLabel,
   validUpdate,
   type Reading,
 } from "./model";
@@ -171,5 +172,17 @@ describe("Casi e aggiornamenti", () => {
         validUpdate({ ...initial, ...diff }, initial, now),
       ).toThrow();
     }
+  });
+});
+
+
+describe("Aggiornamento delle fonti ambientali", () => {
+  it("attribuisce il ritardo esclusivamente al ciclo Meteosat", () => {
+    const now = Date.parse("2026-12-28T11:00:00Z");
+    expect(satelliteCycleLabel("updated", "2026-12-28T07:20:00Z", now)).toBe("Ciclo Meteosat in ritardo");
+    expect(satelliteCycleLabel("updated", "2026-12-28T10:20:00Z", now)).toBe("Ultimo ciclo Meteosat");
+    expect(satelliteCycleLabel("offline", "2026-12-28T07:20:00Z", now)).toBe("Ultimo ciclo Meteosat in archivio");
+    expect(satelliteCycleLabel("updated", undefined, now)).toBe("Ciclo Meteosat non disponibile");
+    expect(satelliteCycleLabel("loading", undefined, now)).toBe("Verifica Meteosat…");
   });
 });

@@ -1,5 +1,31 @@
 [
   {
+    "giorno": "2026-12-25",
+    "titolo": "Disagi idrici in viale San Bruno e a Bosco Amatello",
+    "testo": "Un calo di pressione ha interrotto la fornitura in parte delle due zone. Il 26 dicembre Sorical ha comunicato di avere individuato la perdita e di essere al lavoro per completare la riparazione.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/ultimora/lamezia-problemi-alla-rete-idrica-disagi-nella-zona-di-viale-san-bruno-e-bosco-amatello.html",
+        "pubblicata": "2026-12-25",
+        "id": "862cc6bb-cb4e-5652-8852-1889f9f391d5"
+      },
+      {
+        "url": "https://www.lameziaterme.it/bosco-amatello-senzacqua-a-natale-carito-attacca-sorical-e-comune/",
+        "pubblicata": "2026-12-25",
+        "id": "f16c3efe-ce63-585b-b853-24a07b409c97"
+      },
+      {
+        "url": "https://www.lametino.it/ultimora/lamezia-in-via-di-ultimazione-riparazione-della-condotta-a-servizio-di-viale-san-bruno-e-localita-bosco-amatello.html",
+        "pubblicata": "2026-12-26",
+        "id": "c57dc614-e2dc-5aab-ab06-7a526444b133"
+      }
+    ],
+    "codice": "CG05",
+    "id": "2e2132de-9161-5bee-82ed-1a7f04b289df",
+    "verifica": "2026-12-27",
+    "luogo": "comune"
+  },
+  {
     "giorno": "2026-12-23",
     "titolo": "Scontro mortale sulla SP 113 a San Pietro Lametino",
     "testo": "Due auto si sono scontrate in serata. Una persona è morta e un’altra è rimasta ferita. La polizia locale ha effettuato i rilievi.",
@@ -71,6 +97,27 @@
     "id": "eeaa6aec-8cd8-4fed-8354-9ec53f4a42ff",
     "verifica": "2026-12-27",
     "luogo": "comune"
+  },
+  {
+    "giorno": "2026-11-26",
+    "titolo": "Scontro tra auto e furgone in via dei Bizantini",
+    "testo": "Un’auto e un furgone si sono scontrati in mattinata a Lamezia Terme. Una persona è rimasta ferita ed è stata soccorsa.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-scontro-frontale-tra-furgone-e-auto-in-via-dei-bizantini-un-ferito.html",
+        "pubblicata": "2026-11-26",
+        "id": "01a2b8cb-8201-7c1a-b9f8-5af546b8d18a"
+      },
+      {
+        "url": "https://www.lameziaterme.it/via-dei-bizantini-ennesimo-incidente-chiesta-messa-in-sicurezza-della-rotatoria/",
+        "pubblicata": "2026-11-26",
+        "id": "01a2b8cb-8201-71c2-b607-0186f770a51d"
+      }
+    ],
+    "codice": "CG01",
+    "id": "01a2b8cb-8201-7c99-b1c6-779fb98f69a5",
+    "verifica": "2026-12-27",
+    "luogo": "bizantini"
   },
   {
     "giorno": "2026-11-17",
@@ -285,6 +332,48 @@
     ],
     "id": "a1dc26f6-a7d9-4051-96c1-639d7ca29646",
     "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2025-08-18",
+    "titolo": "Due auto si scontrano in via delle Rose",
+    "testo": "Due auto si sono scontrate in serata. Quattro persone sono state soccorse e portate in ospedale.",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-incidente-stradale-su-via-delle-rose-quattro-feriti/",
+        "pubblicata": "2025-08-18",
+        "id": "0222b891-3ef9-5d80-9bad-4a10ab0dbfd6"
+      },
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-incidente-tra-due-auto-nella-notte-in-via-delle-rose-feriti.html",
+        "pubblicata": "2025-08-19",
+        "id": "4cf61b11-3e04-5e2b-9ba1-7a39fe8ae1dc"
+      }
+    ],
+    "codice": "CG01",
+    "id": "01a2bb43-f036-7122-ae23-d7eaa188b5ef",
+    "verifica": "2026-12-28",
+    "luogo": "rose"
+  },
+  {
+    "giorno": "2025-08-14",
+    "titolo": "Scontro tra auto e moto in via delle Terme",
+    "testo": "Un’auto e una moto si sono scontrate. I soccorritori hanno assistito la persona ferita che viaggiava sulla moto.",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-incidente-tra-auto-moto-centauro-ferito-su-via-delle-terme/",
+        "pubblicata": "2025-08-14",
+        "id": "c4b40bf2-4d9d-5253-bf9c-bd4b291754dd"
+      },
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-incidente-tra-auto-e-moto-in-via-delle-terme-due-feriti.html",
+        "pubblicata": "2025-08-14",
+        "id": "9b7119b8-dfa2-51da-b4c3-3f884c5e882e"
+      }
+    ],
+    "codice": "CG01",
+    "id": "01a2bb43-f036-77fc-9da6-5f6eac49ee15",
+    "verifica": "2026-12-28",
+    "luogo": "terme"
   },
   {
     "giorno": "2025-03-14",
