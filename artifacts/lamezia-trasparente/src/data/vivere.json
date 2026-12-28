@@ -424,21 +424,45 @@
     },
     "addolorata-sambiase": {
       "name": "Chiesa dell’Addolorata",
-      "area": "Sambiase"
+      "area": "Sambiase",
+      "address": "Via Addolorata",
+      "point": [
+        38.970803,
+        16.28125
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.italiamappe.it/stradario/lamezia-terme/via-addolorata/"
     },
     "area-mercatale-pino-cosentino": {
       "name": "Area mercatale Pino Cosentino",
       "area": "Sambiase",
-      "address": "Via Vercillo"
+      "point": [
+        38.967044,
+        16.276845
+      ],
+      "precision": "sede",
+      "geoSource": "https://italy-streets.openalfa.com/streets/via-padre-giovanni-vercillo-lamezia-terme-province-of-catanzaro"
     },
     "via-della-liberta-sambiase": {
-      "name": "Via della Libertà",
-      "area": "Sambiase"
+      "name": "Viale della Libertà",
+      "area": "Sambiase",
+      "point": [
+        38.966482,
+        16.279743
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     },
     "largo-edificio-scolastico": {
       "name": "Largo Edificio Scolastico",
       "area": "Nicastro",
-      "address": "Corso Giovanni Nicotera"
+      "address": "Corso Giovanni Nicotera",
+      "point": [
+        38.971663,
+        16.319198
+      ],
+      "precision": "strada",
+      "geoSource": "https://icperripitagoradonmilani.edu.it/indirizzo-di-studio/maggiore-perri/"
     }
   },
   "events": [
