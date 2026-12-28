@@ -1104,6 +1104,382 @@
           "misure": {}
         }
       ]
+    },
+    {
+      "data": "2026-12-28",
+      "schede": [
+        {
+          "scheda": "AML-01",
+          "documenti": [
+            "24f789566cbdf233a838a94c8f9beacb",
+            "d5c2e91a4fc47fc587efd8e49391de91"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "AML-02",
+          "documenti": [
+            "104395cf832aba1fe8fe99e2a2f83dd6"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "AML-03",
+          "documenti": [
+            "24f789566cbdf233a838a94c8f9beacb"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "APP-03",
+          "documenti": [],
+          "misure": {
+            "0f36fb5fceb93d04c80139cda9724a56": 1,
+            "e57463c3179db21b3275cb71361ce58a": 3
+          },
+          "prove": {
+            "451b411b7df71c85bb144e1939cdb2c2": {
+              "base": "baa0fa94c00f71165d28c75374889e36",
+              "casi": {
+                "2f7a56055c53b4c2d9009069f797c7c1": {
+                  "stato": "non_osservabile",
+                  "evidenza": "754d4785f59efa2b33635148394eaa24"
+                },
+                "426c39e459beb9b87d6b297bc81e92fe": {
+                  "stato": "non_osservabile",
+                  "evidenza": "8f778042726e3e0648d67dda4184dfc9"
+                },
+                "4a7eea838f452359db32aa670353a7ea": {
+                  "stato": "non_osservabile",
+                  "evidenza": "12471cda3b6e2558d6a98b35e14d740d"
+                },
+                "8ca59cf1c62e001c7709882f9b7ee7b3": {
+                  "stato": "riscontrato",
+                  "evidenza": "656c50b2a7763052599e827493364a65"
+                },
+                "a53c2893ec49572a2ce6fb131922833f": {
+                  "stato": "non_osservabile",
+                  "evidenza": "d72eff5c9b30aec019619c37fa38c25e"
+                },
+                "fd8663cddf8073b1583b894b2a1ac79b": {
+                  "stato": "non_osservabile",
+                  "evidenza": "ed91ddaf866c42c07ac51806f2fcb454"
+                }
+              }
+            }
+          }
+        },
+        {
+          "scheda": "APP-05",
+          "documenti": [
+            "19f9e5994780c773ac1845ffc04bb261"
+          ],
+          "misure": {
+            "64fe20a836ecd9e7e3891aecc2e9988a": 6,
+            "98f1c2a056fd8f7540f4deb7649e4d3f": 3,
+            "bf7dc7251272c3bf47c69744a7c11427": 4
+          }
+        },
+        {
+          "scheda": "APP-11",
+          "documenti": [],
+          "misure": {
+            "2c9896c5ace279dbbdcc7cd617d49a45": 30,
+            "3a8042c4214a985ccc9ce42979fad273": 31,
+            "9f1495ee048fe26a2c0d0ab0f210817c": 35
+          }
+        },
+        {
+          "scheda": "APP-13",
+          "documenti": [],
+          "misure": {
+            "f8bd9144900f216894bc0b223cd8e391": 35
+          },
+          "prove": {
+            "4367976b92efccd9f3e3bf4c656f904f": {
+              "base": "8c662f4ae839de81e786be88f681ca2c",
+              "casi": {
+                "a6c18308426be4aa43fc4768b8eb05e8": {
+                  "stato": "riscontrato",
+                  "evidenza": "b7dfc7870586815c0877d6c704d3ddd5"
+                },
+                "aa267e2f3cbe46a8301d42d5d79f3ac2": {
+                  "stato": "da_verificare",
+                  "evidenza": "bf0f832ee8d1b8425a80996b9f4ab105"
+                }
+              }
+            }
+          }
+        },
+        {
+          "scheda": "APP-15",
+          "documenti": [],
+          "misure": {
+            "5c4ab4d2e3413031f43818ac92e1fb2a": 2
+          },
+          "prove": {
+            "b5831c5bf4b3af9f257510d898f76af6": {
+              "base": "7d94c033b6ad869a97d450a38ce4362a",
+              "casi": {
+                "81efc416262d428b23d8e57f117db3be": {
+                  "stato": "riscontrato",
+                  "evidenza": "cbc24f9eb71a61c131bc38bdb504dd80"
+                },
+                "a381b2646e8d0d7a6c5b396657c67f27": {
+                  "stato": "riscontrato",
+                  "evidenza": "062ed7e02406271aaab14d3677fa4ead"
+                },
+                "c858197ca65b869ff151d0c70b7c7e6f": {
+                  "stato": "riscontrato",
+                  "evidenza": "41aef7018c1afe28d94e50ae99d8376e"
+                }
+              }
+            }
+          }
+        },
+        {
+          "scheda": "APP-17",
+          "documenti": [],
+          "misure": {
+            "8f5dfa3cd297ad401a322d05a19f6c06": 4,
+            "aeaf147c821a36b59db01f57145ea15c": 15
+          },
+          "prove": {
+            "0ae77313a40a311404701c58feab74a8": {
+              "base": "e2356081c02ed5186878d4a8aac1365d",
+              "casi": {
+                "3160b1cf07e5f0cf4e7b2aa7e90c671b": {
+                  "stato": "riscontrato",
+                  "evidenza": "0e73e80d03b43d7e536bf7d6baa42053"
+                }
+              }
+            },
+            "5d9c439819f78a194a69f771cf1c6214": {
+              "base": "204cb7765920931daa68b34b2fc4f42a",
+              "casi": {
+                "3e158ac8a57839cf56046463b39c3fbd": {
+                  "stato": "riscontrato",
+                  "evidenza": "7fa5c692ad3f7b5c35b8e1f535eba8c6"
+                },
+                "55784a9a936b4be49d0600cc9e4dbb8d": {
+                  "stato": "riscontrato",
+                  "evidenza": "54e747596cb8b11b579eeb8ecdcf9872"
+                },
+                "68b569d20eab8fcb9b3f24f79022bc20": {
+                  "stato": "riscontrato",
+                  "evidenza": "d9f902b5a5b69c344b94fc3d8af0287a"
+                },
+                "7315efffca99a9d3aa670c0f4f38d3e6": {
+                  "stato": "non_osservabile",
+                  "evidenza": "2fa62640e94413e879b8cf22752f30d8"
+                },
+                "96aeb196055551a0540ed77aa76b365f": {
+                  "stato": "non_osservabile",
+                  "evidenza": "5ae109e0654bf593f2133ab4fa3f8e9d"
+                },
+                "b361b9eceb4e21b1b4cf5afcb0a459c0": {
+                  "stato": "non_osservabile",
+                  "evidenza": "e44207df1e681795eaacb64476237106"
+                },
+                "c60d13d268f96628547d6c420f5955e9": {
+                  "stato": "riscontrato",
+                  "evidenza": "f741890e25643762ef486b2e4dfc635e"
+                },
+                "cbde0a09521880137f930f3f1c06b277": {
+                  "stato": "riscontrato",
+                  "evidenza": "86f6c8e9af381b73e586852fe11e9481"
+                },
+                "cbffa706e53577cf9daa5d35dab76c87": {
+                  "stato": "riscontrato",
+                  "evidenza": "6c73579f53485089754e84c19d4b5687"
+                },
+                "d83e7ab244290cbfa935c167593696c2": {
+                  "stato": "non_osservabile",
+                  "evidenza": "4f50d70a738bd4e4d6e218d5fab80b46"
+                },
+                "f36de4d9510f73b84c0991ea91889fec": {
+                  "stato": "riscontrato",
+                  "evidenza": "914e04b999075457a34f973227a7098f"
+                },
+                "fb6906c6e8e7fb4954859ce9b68ab20d": {
+                  "stato": "non_osservabile",
+                  "evidenza": "7783972a0e55dbe74bd5f22106f8a6f7"
+                }
+              }
+            }
+          }
+        },
+        {
+          "scheda": "APP-18",
+          "documenti": [],
+          "misure": {
+            "0b784be8b78ca026c18569db28fea46b": 1,
+            "4c781a512fe0bbf7283ee858177852c3": 5
+          },
+          "prove": {
+            "747313ca715c096c0a7fc5f278a57d97": {
+              "base": "47a191f00a27f2a747bcaaf8d1133ac6",
+              "casi": {
+                "21859c8aee01d5065cbef2e7400298bd": {
+                  "stato": "non_osservabile",
+                  "evidenza": "26d32e312bff1a85eb9b4629567711ea"
+                },
+                "24ecdd250705a38dd3c4d6f57bc22b50": {
+                  "stato": "riscontrato",
+                  "evidenza": "01c5e65c8129a11e5e40e9d9c6e06cb0"
+                },
+                "465af90c1944c15a741a9df06ac9a802": {
+                  "stato": "riscontrato",
+                  "evidenza": "99ad8dd3d4ac820256b66001b466db80"
+                },
+                "85ff5e37e39fa8a3cb14eeee465f8b41": {
+                  "stato": "non_osservabile",
+                  "evidenza": "173af34da025efb6ad0e21d1895d5387"
+                },
+                "a691e8dad20cde6d12d457633fbc580e": {
+                  "stato": "non_osservabile",
+                  "evidenza": "f1229c695069e387eeff764c68ff7043"
+                },
+                "b52b1f40d083e757f4809d0236374245": {
+                  "stato": "non_osservabile",
+                  "evidenza": "f8dcb9dadd0092c361081943a0b8e1b3"
+                },
+                "e90be51ce83de15a6eff2244b5e12a17": {
+                  "stato": "non_osservabile",
+                  "evidenza": "612fa53c95061f7005807cfd84d8e523"
+                },
+                "faef8246ad0c0c4908bd367fcdf17b69": {
+                  "stato": "non_osservabile",
+                  "evidenza": "869ed9acb59c2cb7ab2820201562ad42"
+                },
+                "fd20f18e1cc067d3efdb64f26423755d": {
+                  "stato": "non_osservabile",
+                  "evidenza": "6bbb1bd07610ebbca3eabb9dfaa30a17"
+                }
+              }
+            }
+          }
+        },
+        {
+          "scheda": "BEN-01",
+          "documenti": [
+            "61c2edb2aa2e68fde2d20e7c8169ab8d",
+            "8ca9d08e55a4f326d7b55d62ccf566e2"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "BEN-02",
+          "documenti": [
+            "08833878dda3a3d4de307e4ab630c889",
+            "203b9b98e72d93889ae7169a49ee73bf",
+            "90ec9f1bb46cc4a07d4ad6ddc0530ec7",
+            "e69ceca75d55b837e0b9e5a8e5f14224"
+          ],
+          "misure": {},
+          "prove": {
+            "90fefd1239ce5b60c87aaf0f23b73c77": {
+              "base": "80a405e6d709af27090b38d1b9b0b776",
+              "casi": {
+                "240e3b22734247920ae31dc3cb5e1a58": {
+                  "stato": "riscontrato",
+                  "evidenza": "86fb0353ab1a3a592607967d0a27d34a"
+                },
+                "b7bfb25d0da153e96c1ecc9b05dcda62": {
+                  "stato": "riscontrato",
+                  "evidenza": "d1eb1cdfe341d908df9c58088d00052b"
+                },
+                "e56ef0a5695a187b09ace36abf66678f": {
+                  "stato": "riscontrato",
+                  "evidenza": "fd8ee7d155d0ca1de579cdda4c316617"
+                }
+              }
+            }
+          }
+        },
+        {
+          "scheda": "CTL-01",
+          "documenti": [
+            "d7d353026f6fd0f5c545f48f1da205b1"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "DAT-01",
+          "documenti": [],
+          "misure": {
+            "8e5b2bf2832eb8c27e3c2c1ef56b0ddd": 232
+          },
+          "prove": {
+            "d16b615bf19dd98236eac6f77a1880df": {
+              "base": "be9ce4bb20b334a4c39b76703227b41e",
+              "casi": {
+                "925d885b0352e58da9fa660ee0ec6577": {
+                  "stato": "da_verificare",
+                  "evidenza": "07290a987c1e75571c5178eacf58a7f3"
+                }
+              }
+            }
+          }
+        },
+        {
+          "scheda": "FOI-01",
+          "documenti": [
+            "01bed6c5188d66dacdf8b7857956b482",
+            "c3685c502a1201de3efcaf5ea5228f2c",
+            "d5c2e91a4fc47fc587efd8e49391de91"
+          ],
+          "misure": {},
+          "prove": {
+            "9b047161b6ec27cc1356671d1a30e8c7": {
+              "base": "e29bcfca723d4ec7440c9a99cb63b7d1",
+              "casi": {
+                "3f468c8312a51153700426b589c25505": {
+                  "stato": "non_osservabile",
+                  "evidenza": "bbd3685aae916a7cce28aecb68552eb8"
+                }
+              }
+            }
+          }
+        },
+        {
+          "scheda": "GOV-02",
+          "documenti": [
+            "01bed6c5188d66dacdf8b7857956b482",
+            "1a3bd65629967f572c331e61409561b0",
+            "1e1b6c193c0f2168695760fcb4e5b879",
+            "233e66bc5164305235663384d21c5304",
+            "315ad7798be2fab6116c183eb7649e8d",
+            "492a8a13979d3be96c1d6c74c9504cfb",
+            "5045dc65fa37eb97ddbfe631556c6409",
+            "a3e3bbed251f4acd1640c0edea014857",
+            "d1287a269fe7efdebf884c223921cf90",
+            "d5c2e91a4fc47fc587efd8e49391de91",
+            "e21693095b30097bf83285e5752f45ad"
+          ],
+          "misure": {},
+          "prove": {
+            "3d91eef8d74abcedf0e09625ae2aaf6a": {
+              "base": "0fe17b80f08bf6adc33528d28c6a0386",
+              "casi": {
+                "92a6a19aa74630cc1df8346257ca55d3": {
+                  "stato": "riscontrato",
+                  "evidenza": "f356897dee1289c0a8f08079e7edfd10"
+                }
+              }
+            },
+            "a8c07fc5bc45b2ac23aa505831850abe": {
+              "base": "c5b8b5f87d0b483687d03433e04ab224",
+              "casi": {
+                "ae0ff18a9b6d5ceb17dc2f4d89244c67": {
+                  "stato": "da_verificare",
+                  "evidenza": "f1b8cce9772c6f4d1801f98356f3c9e2"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

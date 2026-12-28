@@ -169,14 +169,14 @@ const tracce = new Map<string, Traccia>([
   [
     "GOV-02",
     {
-      titolo: "Mappatura dei processi nel PIAO",
+      titolo: "Raccordo fra le mappe del PIAO",
       documento:
-        "Allegato sulla mappatura dei processi e delle misure di prevenzione della corruzione del PIAO comunale, se adottato",
+        "Eventuale prospetto di raccordo fra i 905 processi del riepilogo e gli allegati 5 e 6, con gli atti di validazione dello standard della misura 3, se già formati",
       periodo: "PIAO 2026–2028, ultima versione approvata",
       ufficio:
         "Responsabile della prevenzione della corruzione e della trasparenza",
       dettagli:
-        "Si richiede la mappatura già predisposta, anche se inclusa nella sezione rischi corruttivi e trasparenza. Sono esclusi fascicoli individuali e contenuti riservati.",
+        "Solo documenti esistenti, senza elaborazioni aggiuntive, nominativi, fascicoli individuali o contenuti riservati.",
     },
   ],
   [
