@@ -1,14 +1,12 @@
 import db from './index-2026-12-28.json';
 import css from './catalog.css?raw';
 import view from './view.html?raw';
-import art from './telescope.webp';
 
 const {rows,ev,cc,piao,perf,tourism,tenders}=db;
 export function mount(host) {
  const shadow=host.shadowRoot || host.attachShadow({mode:'open'});
  const root=document.createElement('div');
  root.className='D2';
- root.style.setProperty('--art','url("'+art+'")');
  root.innerHTML=view;
  const style=document.createElement('style');
  style.textContent=css;

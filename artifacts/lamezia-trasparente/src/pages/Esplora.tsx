@@ -3,6 +3,7 @@ import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import "./home.css";
 import "./homeMotion.css";
 import "./esplora.css";
+import "./obs/layout.css";
 import type { CSSProperties } from "react";
 import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
@@ -154,15 +155,30 @@ export function Raccolta() {
   const { label, items } = branch;
   if (ramo === "osservatorio")
     return (
-      <div ref={root} onClickCapture={remember}>
+      <div ref={root} onClickCapture={remember} className="lx lx-detail obs-page">
         <PageMeta
           title="Osservatorio — a Lumera"
           description="Cerca tra gli impegni del sindaco, i fascicoli civici, i risultati del Comune e gli indicatori del territorio di Lamezia Terme."
           path="/esplora/osservatorio"
         />
-        <Suspense fallback={<ListSkeleton label="Carico l’Osservatorio…" rows={7} />}>
-          <Osservatorio />
-        </Suspense>
+        <header className="lx-banner">
+          {c && <div aria-hidden className="lx-art" style={art(c.index)} />}
+          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
+            <ArrowLeft size={17} aria-hidden /> Esplora
+          </Link>
+          <h1>Osservatorio<em aria-hidden>.</em></h1>
+        </header>
+        <div>
+          <Suspense fallback={<ListSkeleton label="Carico l’Osservatorio…" rows={7} />}>
+            <Osservatorio />
+          </Suspense>
+          <nav aria-label="Accesso diretto agli strumenti">
+            {items.map((item) => (
+              <Link key={item.href} href={item.href}>{item.label}</Link>
+            ))}
+            <Link href="/opendata#ricerca">Turismo a Lamezia</Link>
+          </nav>
+        </div>
       </div>
     );
   if (ramo === "chi-governa")
