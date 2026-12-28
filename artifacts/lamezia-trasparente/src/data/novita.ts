@@ -76,6 +76,15 @@ export const RELEASES: readonly NewsItem[] = [
   },
   {
     on: "2026-12-28",
+    branch: "dati",
+    kind: "revision",
+    title: "Dati, feed e API riordinati",
+    text: "I dataset usano tutta la larghezza. Feed e indirizzi dell’API stanno in righe da copiare.",
+    href: "/opendata",
+    ref: 2691,
+  },
+  {
+    on: "2026-12-28",
     branch: "tradizioni",
     kind: "revision",
     title: "Memorie di Lamezia",
