@@ -1,4 +1,5 @@
 import { CivicRecordLink } from "@/components/CivicRecordLink";
+import { PageMeta } from "@/components/seo/PageMeta";
 import { useMemo, useState, type ComponentType } from "react";
 import { Link, useRoute } from "wouter";
 import "./contractRegister.css";
@@ -163,6 +164,12 @@ export function ContractStoryline() {
         </div>
       ) : isError || !data ? (
         <Empty>
+          <PageMeta
+            title="Contratto non trovato"
+            description="Il contratto richiesto non è disponibile nel perimetro corrente."
+            path="/contratti"
+            noIndex
+          />
           <EmptyHeader>
             <EmptyMedia variant="icon"><FileText className="h-6 w-6" /></EmptyMedia>
             <EmptyTitle>Contratto non trovato</EmptyTitle>
@@ -220,6 +227,12 @@ function StorylineContent({
 
   return (
     <div className="space-y-8">
+      <PageMeta
+        title={process?.title || contract.title}
+        description={`Contratto pubblico del Comune di Lamezia Terme${contract.cig ? `, CIG ${contract.cig}` : ""}. Fasi, importi e fonti documentate.`}
+        path={`/contratti/${contract.id}`}
+        type="article"
+      />
       <header data-tour="contract-detail" className="contract-cover">
         {process ? (
           <p className="contract-scope">

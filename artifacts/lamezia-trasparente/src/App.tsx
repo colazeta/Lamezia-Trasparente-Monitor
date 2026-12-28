@@ -9,6 +9,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { isProtectedAppPath } from "@/lib/authRouteMode";
 import { WebMcpBridge } from "@/lib/webmcp";
 import { databaseAdminDeployment } from "@/lib/databaseAdminDeployment";
+import { retryOnce } from "@/lib/queryRetry";
 import { Router } from "./Router";
 
 const ClerkApp = lazy(() => import("./ClerkApp"));
@@ -16,7 +17,7 @@ const ClerkApp = lazy(() => import("./ClerkApp"));
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      retry: 1,
+      retry: retryOnce,
       refetchOnWindowFocus: false,
     },
   },
