@@ -1,0 +1,31 @@
+{
+  "id": "vivere-lamezia-a",
+  "path": "/esplora/oggi",
+  "source": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2684",
+  "approval": "approvata",
+  "approvedAt": "2026-12-28",
+  "mode": "FEDELE",
+  "implementation": "da verificare",
+  "decision": "Variante A, Agenda. Affiancare agenda e illustrazione della piazza su desktop e disporle in colonna su mobile.",
+  "reference": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/tree/73ee6ed9a44b2d62e2536b5a5ac9a329e7ec1e17/docs/design/vivere-lamezia-a",
+  "responsibility": "Codex cura l’implementazione della raccolta. Work cura lo studio grafico delle altre sezioni.",
+  "dependencies": [
+    "artifacts/lamezia-trasparente/src/pages/Esplora.tsx",
+    "artifacts/lamezia-trasparente/src/pages/VivereLamezia.tsx",
+    "artifacts/lamezia-trasparente/src/pages/Avvisi.tsx",
+    "artifacts/lamezia-trasparente/src/pages/Stagioni.tsx",
+    "artifacts/lamezia-trasparente/src/pages/TerzoSettore.tsx"
+  ],
+  "rules": [
+    "Conservare copertina, ricerca, tema e navigazione. Usare l’illustrazione della piazza ed escludere il selettore del prototipo.",
+    "Aprire con gli eventi, tre date selezionabili e fino a tre appuntamenti ordinati per ora. Mostrare luogo, dettaglio, fonte e accesso all’agenda completa.",
+    "Proseguire con Avvisi, Clima di stagione e Terzo settore. Indicare il periodo di riferimento delle medie storiche.",
+    "Usare le fonti della piattaforma e il fuso Europe/Rome. Distinguere date senza eventi, orari da confermare e fonti mancanti o obsolete."
+  ],
+  "steps": [
+    "Verificare il passaggio al mese e all’anno successivo, la ricerca per luogo, la selezione delle date e il ritorno dai dettagli.",
+    "Confrontare con le pagine 5–6 e 11 del dossier a 320 px, 390 × 844 e 1440 × 900 in entrambi i temi.",
+    "Verificare tastiera, focus, contrasto e i quattro accessi sopra la barra nel caso di riferimento a 390 px.",
+    "Dopo il rilascio verificare sul dominio pubblico la raccolta e i collegamenti alle pagine interne."
+  ]
+}

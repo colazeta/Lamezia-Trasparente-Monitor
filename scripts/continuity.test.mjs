@@ -5,6 +5,8 @@ import {
   actionsReader,
   overlaps,
   routingSummary,
+  monitorSummary,
+  trackerSummary,
 } from "./continuity.mjs";
 
 const now = Date.parse("2026-01-03T08:00:00Z");
@@ -102,4 +104,113 @@ test("expanded file pages are kept only for the same open revisions", () => {
     }),
     pr,
   );
+});
+
+test("monitor distinguishes failures, pending runs and last success on main", () => {
+  const run = {
+    id: 1,
+    event: "schedule",
+    head_branch: "main",
+    status: "completed",
+    conclusion: "success",
+    created_at: "2026-01-03T02:00:00Z",
+  };
+  const failed = {
+    ...run,
+    id: 2,
+    conclusion: "failure",
+    created_at: "2026-01-03T04:00:00Z",
+  };
+  const result = monitorSummary(
+    [
+      run,
+      failed,
+      { ...failed, head_branch: "topic", conclusion: "success" },
+      { ...failed, event: "push", conclusion: "success" },
+    ],
+    now,
+  );
+  assert.match(result, /failure .*runs\/2\)/);
+  assert.match(result, /Ultimo successo .*runs\/1\)/);
+  assert.match(result, /Verificare la coda/);
+  const pending = monitorSummary(
+    [{ ...failed, status: "queued", conclusion: null }],
+    now,
+  );
+  assert.match(pending, /queued/);
+  assert.match(pending, /non osservato/);
+  assert.match(monitorSummary([], now), /Nessun avvio/);
+  assert.throws(() => monitorSummary([{ ...run, created_at: "bad" }], now));
+  assert.throws(() => monitorSummary([{ ...run, conclusion: null }], now));
+});
+
+test("tracker checks only latest run IDs by feed within the automated section", () => {
+  const row = (label, id) =>
+    "| " +
+    label +
+    " | Stato | [ora](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/" +
+    id +
+    ") | [ora](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/2) | — |";
+  const current = [
+    row("Albo pretorio", 2),
+    row("PNRR", 3),
+    row("Clima", 4),
+  ].join("\n");
+  const body =
+    current +
+    "\n<!-- scheduled-health:start -->\n" +
+    [
+      row("PNRR", 3),
+      row("Albo pretorio", 1),
+      row("Clima", 4).replace("github.com", "example.org"),
+    ].join("\n") +
+    "\n<!-- scheduled-health:end -->";
+  const result = trackerSummary(body, current);
+  assert.match(result, /1\/2 confrontabili/);
+  assert.match(result, /Avvii diversi · 1 · Albo pretorio/);
+  assert.match(result, /Non confrontabili .*Clima/);
+  assert.doesNotMatch(result, /example.org/);
+  assert.throws(() => trackerSummary(body + body, current));
+  assert.throws(() => trackerSummary(current, current));
+  assert.throws(() => trackerSummary(body, ""));
+});
+
+test("the tracker accepts the shared report format and excludes absent cycles", async () => {
+  const { report, replaceReport, feeds } =
+    await import("./scheduledSourceHealth.ts");
+  const { markdown } = await report(
+    now,
+    async (path) => {
+      const index = feeds.findIndex(([id]) =>
+        path.startsWith("workflows/" + id + ".yml/"),
+      );
+      if (index < 0) throw new Error("No other metadata");
+      const time = new Date(now).toISOString();
+      return {
+        workflow_runs:
+          index === 0
+            ? []
+            : [
+                {
+                  id: index + 1,
+                  created_at: time,
+                  updated_at: time,
+                  event: "schedule",
+                  head_branch: "main",
+                  status: "completed",
+                  conclusion: "success",
+                },
+              ],
+      };
+    },
+    async () => "—",
+  );
+  const body = replaceReport(
+    "<!-- scheduled-health:start --><!-- scheduled-health:end -->",
+    markdown,
+  );
+  const result = trackerSummary(body, markdown);
+  const comparable = feeds.length - 1;
+  assert.ok(result.includes(comparable + "/" + comparable + " confrontabili"));
+  assert.match(result, /Non confrontabili · 1 · Albo pretorio/);
 });
