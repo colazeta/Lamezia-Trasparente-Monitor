@@ -89,6 +89,19 @@ export const hour = (t: string) => localHour.format(new Date(t));
 export const shortDate = (t: string) => day(t).split("-").reverse().join("/");
 export const when = (t: string | undefined) =>
   t ? shortDate(t) + (t.length > 10 ? " · " + hour(t) : "") : "dato assente";
+/** This indicator describes the satellite cycle only, not the air or wind feed. */
+export function satelliteCycleLabel(
+  status: "loading" | "updated" | "offline",
+  cycle: Feed["cycle"],
+  now = Date.now(),
+) {
+  if (status === "loading") return "Verifica Meteosat…";
+  if (status === "offline") return "Ultimo ciclo Meteosat in archivio";
+  if (!cycle) return "Ciclo Meteosat non disponibile";
+  return now - Date.parse(cycle) > 2 * 3600000
+    ? "Ciclo Meteosat in ritardo"
+    : "Ultimo ciclo Meteosat";
+}
 export const fmt = (n: number, digits = 1) =>
   n.toLocaleString("it-IT", { maximumFractionDigits: digits });
 export function distance(a: XY, b: XY) {
