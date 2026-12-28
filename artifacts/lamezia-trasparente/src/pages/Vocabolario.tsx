@@ -1,6 +1,5 @@
 import {
   useLayoutEffect,
-  useEffect,
   useRef,
   useState,
   type FormEvent,
@@ -23,7 +22,6 @@ import {
   Shuffle,
   Check,
   ChevronLeft,
-  ChevronRight,
   Download,
   Link2,
   SlidersHorizontal,
@@ -126,33 +124,6 @@ function AtlasLink({
   );
 }
 
-// These illustrations identify specific readings. The texts and credits always
-// come from the same register as the alphabetical index.
-const suggestions = ["rosa-costabile", "vendemmia", "trottole"].flatMap((id) =>
-  readings.filter((t) => t.id === id),
-);
-
-function ReadingShelf({ open }: { open: Open }) {
-  return (
-    <section className="voc-shelf" aria-labelledby="voc-shelf-title">
-      <h2 id="voc-shelf-title">Dalle parole ai testi</h2>
-      <div>
-        {suggestions.map((t) => (
-          <button key={t.id} onClick={() => open(t)}>
-            <span className="voc-engraving" data-reading={t.id} aria-hidden />
-            <span>
-              <small>{readingLabel(t)}</small>
-              <strong>{t.title}</strong>
-              {t.byline}
-            </span>
-            <ArrowRight size={17} aria-hidden />
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 // Only mark a single insertion in an explicitly attested local variant.
 function Variant({ base, spelling }: { base: string; spelling: string }) {
   const letters = Array.from(spelling);
@@ -193,11 +164,9 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const specific = entry.forms.some((f) => f.area !== "lametino");
   return (
     <>
-      <div className="voc-lemma">
-        <h2 aria-label={displayForms(entry)}>{entry.lemma}</h2>
-        <p className="voc-italian">{entry.italian}</p>
-      </div>
-      <p className="voc-prose">{entry.definition}</p>
+      <h2 className="voc-accessible" aria-label={displayForms(entry)}>
+        {entry.lemma}
+      </h2>
       {senses.map((sense) => (
         <button
           className="voc-cross"
@@ -221,8 +190,10 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
         </button>
       )}
       {entry.placeNamed && <AtlasLink place={entry.placeNamed} />}
-      <section>
-        <h3>{specific ? "Varianti locali" : "Forme e grafie"}</h3>
+      <section
+        className="voc-variants"
+        aria-label={specific ? "Varianti locali" : "Forme e grafie"}
+      >
         <dl className="voc-attestations">
           {areas.map((area) => {
             const matches = entry.forms.filter((f) => f.area === area);
@@ -252,28 +223,29 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
                       )}
                     </span>
                   ) : (
-                    matches.map((form, i) => (
-                      <div className="voc-form" key={i}>
-                        <span>
-                          <b>
-                            {form.detail === "Variante locale" ? (
-                              <Variant
-                                base={entry.lemma}
-                                spelling={form.spelling}
-                              />
-                            ) : (
-                              form.spelling
-                            )}
-                          </b>{" "}
-                          <small>
-                            {[form.kind, form.detail]
-                              .filter(Boolean)
-                              .join(" · ")}
-                          </small>
-                        </span>
-                        <Citation cite={form} />
-                      </div>
-                    ))
+                    matches
+                      .filter(
+                        (f, i) =>
+                          matches.findIndex(
+                            (other) => other.spelling === f.spelling,
+                          ) === i,
+                      )
+                      .map((form, i) => (
+                        <div className="voc-form" key={i}>
+                          <span>
+                            <b>
+                              {form.detail === "Variante locale" ? (
+                                <Variant
+                                  base={entry.lemma}
+                                  spelling={form.spelling}
+                                />
+                              ) : (
+                                form.spelling
+                              )}
+                            </b>{" "}
+                          </span>
+                        </div>
+                      ))
                   )}
                 </dd>
               </div>
@@ -286,31 +258,58 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           </p>
         )}
       </section>
-      <section>
-        <h3>Etimologia</h3>
-        {entry.origins?.length ? (
-          entry.origins.map((o, i) => (
-            <div className="voc-origin" key={i}>
-              <p>
-                <span className="voc-muted">{o.status} · </span>
-                {o.language} <em>{o.term}</em>
-              </p>
-              {o.note && <p>{o.note}</p>}
-              <Citation cite={o} />
-            </div>
-          ))
-        ) : (
-          <p className="voc-note">
-            Etimo da documentare. Le fonti citate riguardano la forma o il
-            significato.
+      {!entry.origins?.length && (
+        <p className="voc-prose">{entry.definition}</p>
+      )}
+      <section className="voc-etymology" aria-label="Etimologia">
+        {entry.origins?.map((o, i) => (
+          <p key={i}>
+            {o.status} · {o.language} <em>{o.term}</em>
+            {o.note && <>. {o.note}</>}
           </p>
-        )}
+        ))}
         {layer && (
           <a className="voc-cite" href={"/tracce/#" + layer.id}>
             Tracce del Lametino · {layer.name} →
           </a>
         )}
       </section>
+      <details className="voc-references" key={entry.id}>
+        <summary>Fonti e attestazioni</summary>
+        {!!entry.origins?.length && <p>{entry.definition}</p>}
+        {!entry.origins?.length && <p>Etimo da documentare.</p>}
+        <ul className="voc-biblio">
+          {bibliography.map((id) => (
+            <li key={id}>
+              <a
+                href={sources[id].url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {sources[id].author}, <i>{sources[id].title}</i>{" "}
+                <ArrowUpRight size={14} aria-hidden />
+              </a>
+              <small>{sources[id].publication}</small>
+              {entry.forms
+                .filter((f) => f.source === id)
+                .map((f, i) => (
+                  <p key={i}>
+                    {f.spelling} · {nameOf(f.area)} ·{" "}
+                    {[f.kind, f.detail].filter(Boolean).join(" · ")} ·{" "}
+                    <Citation cite={f} />
+                  </p>
+                ))}
+              {entry.origins
+                ?.filter((o) => o.source === id)
+                .map((o, i) => (
+                  <p key={"origin" + i}>
+                    Etimologia · <Citation cite={o} />
+                  </p>
+                ))}
+            </li>
+          ))}
+        </ul>
+      </details>
       {tracesLinkedTo("/vocabolario/?voce=" + entry.id).map(({ sight }) => (
         <a key={sight.id} className="voc-cite" href={traceHref(sight.id)}>
           Traccia storica · {sight.title} →
@@ -395,24 +394,6 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           ))}
         </section>
       )}
-      <section>
-        <h3>Fonti della voce</h3>
-        <ul className="voc-biblio">
-          {bibliography.map((id) => (
-            <li key={id}>
-              <a
-                href={sources[id].url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {sources[id].author}, <i>{sources[id].title}</i>{" "}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <small>{sources[id].publication}</small>
-            </li>
-          ))}
-        </ul>
-      </section>
     </>
   );
 }
@@ -431,7 +412,7 @@ function TextCard({ reading, open }: { reading: Reading; open: Open }) {
             <h2 className="voc-text-title">{reading.title}</h2>
             <p className="voc-byline">{reading.byline}</p>
           </div>
-          {suggestions.includes(reading) && (
+          {["rosa-costabile", "vendemmia", "trottole"].includes(reading.id) && (
             <span
               className="voc-engraving"
               data-reading={reading.id}
@@ -740,62 +721,36 @@ export function Vocabolario() {
     !unavailable &&
     params.has(itemKey(selected)) &&
     !params.has("indice");
-  // Only pop a history entry created by this mounted index. Direct links
-  // and cross-references must also work in a fresh tab.
-  const origin = useRef<{
-    query: string;
-    top: number;
-    row: HTMLElement | null;
-    expanded: boolean;
-  } | null>(null);
-  const mobile = () => window.matchMedia?.("(max-width: 46rem)").matches;
-  useLayoutEffect(() => {
-    const saved = origin.current;
-    if (detail || !saved) return;
-    origin.current = null;
-    if (saved.query !== queryString || !mobile()) return;
-    setExpanded(saved.expanded);
-    const frame = requestAnimationFrame(() => {
-      saved.row?.focus({ preventScroll: true });
-      window.scrollTo({ top: saved.top, behavior: "instant" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [detail, queryString]);
-
-  function backToList() {
-    if (origin.current && mobile()) {
-      window.history.back();
-      return;
-    }
-    const next = new URLSearchParams(params);
-    next.set("indice", "1");
-    go(next, true);
-    requestAnimationFrame(() => {
-      const active = index.current?.querySelector<HTMLButtonElement>(
-        '[aria-current="true"]',
-      );
-      active?.focus({ preventScroll: true });
-      if (mobile()) active?.scrollIntoView?.({ block: "center" });
-    });
-  }
   const proposal = useRef<HTMLDialogElement>(null);
   const openProposal = () => proposal.current?.showModal();
   const method = useRef<HTMLDetailsElement>(null);
   const search = useRef<HTMLInputElement>(null);
-  const card = useRef<HTMLElement>(null);
   const index = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const list = index.current;
-    const active = list?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!active || !list) return;
-    if (
-      active.offsetTop < list.scrollTop ||
-      active.offsetTop + active.offsetHeight >
-        list.scrollTop + list.clientHeight
-    )
-      list.scrollTop = active.offsetTop - list.clientHeight / 3;
-  }, [selected, detail, queryString]);
+  const anchor = useRef<number | null>(null);
+  // Keep the touched row in place when an earlier expansion closes.
+  useLayoutEffect(() => {
+    if (!detail) return;
+    const trigger = index.current?.querySelector<HTMLButtonElement>(
+      '[aria-expanded="true"]',
+    );
+    if (!trigger) return;
+    const before = anchor.current;
+    anchor.current = null;
+    const top = trigger.getBoundingClientRect().top;
+    const target = Math.max(
+      84,
+      Math.min(before ?? top, Math.max(84, window.innerHeight - 340)),
+    );
+    if (trigger.offsetHeight && Math.abs(top - target) > 1) {
+      window.scrollBy({ top: top - target, behavior: "instant" });
+    }
+    trigger.focus({ preventScroll: true });
+  }, [detail, selected]);
+  function collapse() {
+    const next = new URLSearchParams(params);
+    next.set("indice", "1");
+    go(next, true);
+  }
 
   function go(p: URLSearchParams, replace = false) {
     navigate(path + (p.size ? "?" + p : ""), { replace });
@@ -821,31 +776,7 @@ export function Vocabolario() {
       next.set("vista", "proverbi");
     next.delete("indice");
     next.set(itemKey(item), item.id);
-    if (mobile() && !detail) {
-      origin.current = {
-        query: queryString,
-        top: window.scrollY,
-        expanded,
-        row:
-          index.current?.querySelector<HTMLElement>(
-            '[data-item="' + CSS.escape(item.id) + '"]',
-          ) ?? null,
-      };
-    } else if (!keep) origin.current = null;
     go(next, detail && keep);
-    setExpanded(false);
-    requestAnimationFrame(() => {
-      card.current?.focus({ preventScroll: true });
-      if (mobile()) {
-        card.current
-          ?.closest(".voc")
-          ?.scrollIntoView?.({ block: "start", behavior: "instant" });
-        return;
-      }
-      const top = card.current?.getBoundingClientRect().top;
-      if (top !== undefined && (top < 76 || top > window.innerHeight - 120))
-        card.current?.scrollIntoView?.({ block: "start" });
-    });
   }
   function jumpTo(start: number) {
     const item = results[start]?.item;
@@ -854,7 +785,7 @@ export function Vocabolario() {
     next.set(itemKey(item), item.id);
     next.set("indice", "1");
     go(next);
-    if (index.current) index.current.scrollTop = 0;
+
     requestAnimationFrame(() =>
       index.current
         ?.querySelector<HTMLButtonElement>('[aria-current="true"]')
@@ -885,21 +816,15 @@ export function Vocabolario() {
     <div
       className="voc"
       data-texts={texts}
-      data-detail={detail}
+
       data-expanded={expanded}
       data-proverbs={proverbs}
     >
       <div className="civic-wrap">
         <header className="voc-cover">
-          {detail ? (
-            <button aria-label="Torna all’indice" onClick={backToList}>
-              <ChevronLeft aria-hidden />
-            </button>
-          ) : (
-            <Link href="/esplora/tradizioni" aria-label="Torna a Memorie">
-              <ChevronLeft aria-hidden />
-            </Link>
-          )}
+          <Link href="/esplora/tradizioni" aria-label="Torna a Memorie">
+            <ChevronLeft aria-hidden />
+          </Link>
           <h1>
             {proverbs ? (
               <>
@@ -991,7 +916,9 @@ export function Vocabolario() {
               onClick={() => setExpanded(!expanded)}
             >
               <SlidersHorizontal size={17} aria-hidden /> Filtri
-              {filters ? " · attivi" : ""}
+              {comparisons || area || letter || genre || topic || italian
+                ? " · attivi"
+                : ""}
             </button>
           </div>
           <div id="voc-filters">
@@ -1098,95 +1025,109 @@ export function Vocabolario() {
           </p>
         )}
         {selected ? (
-          <div className="voc-layout">
-            <div className="voc-index">
-              <div id="voc-index" className="voc-list" ref={index}>
-                {pageStart > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => jumpTo(pageStart - pageSize)}
-                  >
-                    <span>← Precedenti</span>
-                    <small>
-                      {pageStart - pageSize + 1}–{pageStart}
-                    </small>
-                  </button>
-                )}
-                {results
-                  .slice(pageStart, pageEnd)
-                  .map(({ item, label, sub }) => (
-                    <div className="voc-row" key={item.id}>
-                      <button
-                        data-item={item.id}
-                        aria-current={item === selected}
-                        onClick={() => open(item, true)}
-                      >
-                        <span>{label}</span>
-                        <small>{sub}</small>
-                      </button>
-                      <SaveButton
-                        item={favoriteKeyOf(item)}
-                        name={label + " · " + sub}
-                      />
-                    </div>
-                  ))}
-                {pageEnd < results.length && (
-                  <button type="button" onClick={() => jumpTo(pageEnd)}>
-                    <span>Successivi →</span>
-                    <small>
-                      {pageEnd + 1}–
-                      {Math.min(pageEnd + pageSize, results.length)}
-                    </small>
-                  </button>
-                )}
-              </div>
-            </div>
-            <article
-              className="voc-card"
-              tabIndex={-1}
-              ref={card}
-              aria-label="Scheda selezionata"
-            >
-              <div className="voc-bar">
-                <p className="voc-label">
-                  {"genre" in selected
-                    ? readingLabel(selected)
-                    : selected.category}
-                </p>
-                <SaveButton item={favoriteKeyOf(selected)} />
-                <CopyLink
-                  key={selected.id + String(proverbs)}
-                  item={selected}
-                  proverbs={proverbs}
-                />
-                {results.length > 1 && (
-                  <div className="voc-step">
+          <div id="voc-index" className="voc-results" ref={index}>
+            {pageStart > 0 && (
+              <button
+                type="button"
+                onClick={() => jumpTo(pageStart - pageSize)}
+              >
+                <span>← Precedenti</span>
+                <small>
+                  {pageStart - pageSize + 1}–{pageStart}
+                </small>
+              </button>
+            )}
+            {results
+              .slice(pageStart, pageEnd)
+              .flatMap(({ item, label, sub }) => {
+                const active = detail && item === selected;
+                const word = !("genre" in item);
+                const row = (
+                  <div className="voc-row" key={itemKey(item) + ":" + item.id}>
                     <button
-                      disabled={position <= 0}
-                      aria-label="Scheda precedente"
-                      onClick={() => open(results[position - 1].item, true)}
+                      type="button"
+                      className="voc-trigger"
+                      aria-expanded={active}
+                      aria-controls={active ? "voc-panel" : undefined}
+                      aria-current={item === selected}
+                      onClick={(event) => {
+                        if (active) {
+                          collapse();
+                          return;
+                        }
+                        anchor.current =
+                          event.currentTarget.getBoundingClientRect().top;
+                        open(item, true);
+                      }}
                     >
-                      <ChevronLeft size={17} aria-hidden="true" />
+                      <span>
+                        {active && !word
+                          ? "Chiudi testo"
+                          : active && word && !area && !italian
+                            ? item.lemma
+                            : label}
+                      </span>
+                      {(!active || word) && (
+                        <span>
+                          {sub}
+                          {active && word && <i>{item.category}</i>}
+                        </span>
+                      )}
                     </button>
-                    <span>
-                      {position + 1} di {results.length}
-                    </span>
-                    <button
-                      disabled={position === results.length - 1}
-                      aria-label="Scheda successiva"
-                      onClick={() => open(results[position + 1].item, true)}
-                    >
-                      <ChevronRight size={17} aria-hidden="true" />
-                    </button>
+                    <SaveButton
+                      item={favoriteKeyOf(item)}
+                      name={label + " · " + sub}
+                    />
                   </div>
-                )}
-              </div>
-              {"genre" in selected ? (
-                <TextCard reading={selected} open={open} />
-              ) : (
-                <WordCard entry={selected} open={open} />
-              )}
-            </article>
+                );
+                if (!active) return [row];
+                return [
+                  row,
+                  <article
+                    key="panel"
+                    id="voc-panel"
+                    className="voc-card"
+                    aria-label={label}
+                  >
+                    {"genre" in item ? (
+                      <>
+                        <p className="voc-label">{readingLabel(item)}</p>
+                        <TextCard reading={item} open={open} />
+                      </>
+                    ) : (
+                      <WordCard entry={item} open={open} />
+                    )}
+                    <div className="voc-footer">
+                      <CopyLink
+                        key={item.id + String(proverbs)}
+                        item={item}
+                        proverbs={proverbs}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          index.current
+                            ?.querySelector<HTMLButtonElement>(
+                              '[aria-expanded="true"]',
+                            )
+                            ?.focus();
+                          collapse();
+                        }}
+                      >
+                        Chiudi
+                      </button>
+                    </div>
+                  </article>,
+                ];
+              })}
+            {pageEnd < results.length && (
+              <button type="button" onClick={() => jumpTo(pageEnd)}>
+                <span>Successivi →</span>
+                <small>
+                  {pageEnd + 1}–{Math.min(pageEnd + pageSize, results.length)}
+                </small>
+              </button>
+            )}
           </div>
         ) : (
           <div className="voc-empty">
@@ -1268,7 +1209,7 @@ export function Vocabolario() {
             onOpen={openProposal}
           />{" "}
         </div>
-        {!proverbs && <ReadingShelf open={open} />}
+
         <details id="voc-method" ref={method} className="voc-method">
           <summary>
             <BookOpen size={18} aria-hidden="true" /> Come leggere il

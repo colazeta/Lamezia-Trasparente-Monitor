@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Publication } from "@workspace/api-client-react";
 
 import vocabulary from "../../../../data/public/albo/registro-voci.json";
-import { ALBO_RECORDS } from "@/lib/alboRegister";
+import { ALBO_RECORDS, officialRecordHref } from "@/lib/alboRegister";
 import { delibereRecenti } from "@/data/delibereRecenti";
 import {
   DELIBERE_ARCHIVE_ITEMS,
@@ -49,6 +49,24 @@ it("makes Giunta 310 searchable without republishing the underlying act", () => 
     publicVisibility: "publishable_with_minimisation",
     attachments: [],
   });
+});
+
+it("preserves safe official links when observed Giunta 323–330 enter the cumulative index", () => {
+  for (let n = 4283; n <= 4290; n++) {
+    const registration = `2026/${n}`;
+    const record = ALBO_RECORDS.find((r) => r.number === registration);
+    expect(record?.kind).toBe("delibera-giunta");
+    const rows = delibereRecenti.filter((r) => r.publicationNumber === registration);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      actNumber: String(n - 3960),
+      actDate: "2026-12-24",
+      publicationEnd: "2027-01-08",
+      sourceUrl: officialRecordHref(record!),
+      publicVisibility: "publishable_with_minimisation",
+      attachments: [],
+    });
+  }
 });
 
 function publicIdFromProgressivo(progressivo: string): string {

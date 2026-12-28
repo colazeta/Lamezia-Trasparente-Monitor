@@ -174,7 +174,7 @@ function Sheet({
             rel="noreferrer"
             className="sv-person"
           >
-            Testo della delibera su Delibo{" "}
+            Testo della delibera{" "}
             <ArrowUpRight size={17} aria-hidden />
           </a>
         )}
