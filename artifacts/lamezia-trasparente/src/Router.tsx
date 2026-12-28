@@ -124,17 +124,24 @@ function AdminRedirect() {
   return <Redirect to="/redazione" />;
 }
 
+// Keep the raw query (including repeated keys) and fragment on old bookmarks.
+function RetiredPage({ target }: { target: string }) {
+  const suffix = typeof window === "undefined"
+    ? ""
+    : window.location.search + window.location.hash;
+  return <Redirect replace to={target + suffix} />;
+}
+
 function BandiRedirect() {
-  return <Redirect to="/contratti" />;
+  return <RetiredPage target="/contratti" />;
 }
 
 function ProposteLegacyRedirect() {
-  return <Redirect to="/proposte-civiche" />;
+  return <RetiredPage target="/proposte-civiche" />;
 }
 
 function RoadmapLegacyRedirect() {
-  const search = useSearch();
-  return <Redirect to={search ? "/novita?" + search : "/novita"} />;
+  return <RetiredPage target="/novita" />;
 }
 
 function NewsRoute() {
@@ -143,11 +150,11 @@ function NewsRoute() {
 }
 
 function LegalitaTimelineRedirect() {
-  return <Redirect to="/legalita" />;
+  return <RetiredPage target="/legalita" />;
 }
 
 function PerformanceCompareRedirect() {
-  return <Redirect to="/performance" />;
+  return <RetiredPage target="/performance" />;
 }
 
 type PublicRouteWithMetaProps = {

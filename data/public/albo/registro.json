@@ -1,8 +1,9 @@
 {
   "schemaVersion": "albo-registro.v1",
-  "observedAt": "2026-12-25T11:11:47.015Z",
+  "observedAt": "2026-12-26T13:44:32.917Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {"number":"2026/4295","start":"2026-12-26","end":"2027-01-10","kind":"ordinanza-dirigenziale","office":"polizia-locale","act":{"number":"338","date":"2026-12-26"},"topic":"circolazione","detail":298504,"source":"jcitygov"},
     {"number":"2026/4294","start":"2026-12-24","end":"2027-01-08","kind":"ordinanza-dirigenziale","office":"polizia-locale","act":{"number":"337","date":"2026-12-24"},"topic":"circolazione","detail":298343,"source":"jcitygov"},
     {"number":"2026/4293","start":"2026-12-24","end":"2027-01-08","kind":"determina","office":"tecnico","act":{"number":"2174","date":"2026-12-24"},"topic":"asilo","detail":298298,"source":"jcitygov"},
     {"number":"2026/4292","start":"2026-12-24","end":"2027-01-08","kind":"ordinanza-dirigenziale","office":"polizia-locale","act":{"number":"336","date":"2026-12-24"},"topic":"circolazione","detail":298294,"source":"jcitygov"},

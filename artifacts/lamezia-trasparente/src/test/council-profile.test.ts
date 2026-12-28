@@ -7,13 +7,20 @@ import {
   groups,
   totals,
 } from "../lib/councilProfile";
-import { participants } from "../data/sessionVotes";
+import { decisions, participants } from "../data/sessionVotes";
 import { getStaticOfficial } from "../lib/institutionalStaticData";
 it("keeps all nominal participants distinct and treats missing counts separately", () => {
   for (const [slug, name] of Object.entries(participants)) {
     const rows = ballots({ slug, name, votes: [] });
-    expect(totals(rows).known).toBe(3);
-    expect(totals(rows).missing).toBe(1);
+    // The documented roll can grow when a missing decision is verified.
+    // Never force an unknown vote merely to preserve a historic test count.
+    const knownDecisions = decisions.filter((d) => d.roll !== undefined);
+    expect(rows).toHaveLength(decisions.length);
+    expect(knownDecisions.map((d) => d.number)).toEqual(
+      expect.arrayContaining([60, 61, 63]),
+    );
+    expect(totals(rows).known).toBe(knownDecisions.length);
+    expect(totals(rows).missing).toBe(decisions.length - knownDecisions.length);
   }
   expect(
     totals(ballots(getStaticOfficial("davide-mastroianni")!)).present,

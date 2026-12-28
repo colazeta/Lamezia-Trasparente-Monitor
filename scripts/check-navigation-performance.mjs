@@ -256,6 +256,8 @@ try {
   await sample("Atlante · zoom", () => tap(map + " .leaflet-control-zoom-in"));
   const { checkAtlas } = await import("./check-statistical-atlas.mjs");
   await checkAtlas({ run, until, go, cdp });
+  const { checkHomeCharts } = await import("./check-home-charts.mjs");
+  await checkHomeCharts({ run, until, go, cdp });
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();

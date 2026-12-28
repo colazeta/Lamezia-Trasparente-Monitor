@@ -47,9 +47,13 @@ describe("Vocabolario lametino", () => {
     fireEvent.click(within(list).getByText("atu · autu"));
     expect(screen.queryByRole("button", { name: "Scheda successiva" })).toBeNull();
     expect(container.querySelector(".voc-form u")).toHaveTextContent("u");
-    fireEvent.click(screen.getByRole("button", { name: "Torna all’indice" }));
+    const trigger = list.querySelector<HTMLButtonElement>('[aria-expanded="true"]')!;
+    expect(trigger.parentElement?.nextElementSibling).toBe(screen.getByRole("article"));
+    fireEvent.click(screen.getByText("Fonti e attestazioni"));
+    expect(screen.getByText("Fonti e attestazioni").closest("details")).toHaveAttribute("open");
+    fireEvent.click(trigger);
     expect(screen.getByRole("searchbox")).toHaveValue("autu");
-    expect(container.querySelector(".voc")).toHaveAttribute("data-detail", "false");
+    expect(screen.queryByRole("article")).toBeNull();
   });
 
   it("distingue la veste dalla coda dell’animale e le due fogge del costume", () => {
@@ -253,6 +257,7 @@ describe("Vocabolario lametino", () => {
     fireEvent.change(screen.getByRole("searchbox"), {
       target: { value: "licerti" },
     });
+    fireEvent.keyDown(screen.getByRole("searchbox"), {key:"Enter"});
     const card = within(screen.getByRole("article"));
     expect(card.getByRole("heading", { level: 2 })).toHaveTextContent(
       "licèrti",
@@ -492,6 +497,7 @@ describe("Vocabolario lametino", () => {
     fireEvent.change(screen.getByRole("searchbox"), {
       target: { value: "tuselli" },
     });
+    fireEvent.keyDown(screen.getByRole("searchbox"), {key:"Enter"});
     const article = within(screen.getByRole("article"));
     fireEvent.click(article.getByRole("button", { name: /Santu miraculusu/ }));
     expect(window.location.search).toBe("?testo=santo");
@@ -711,18 +717,21 @@ describe("Vocabolario lametino", () => {
     expect(screen.getByRole("searchbox")).toHaveFocus();
     expect(window.location.search).toBe("?voce=atu");
   });
-  it("opens all illustrated readings from their catalogue entries even when the previous search is empty", () => {
-    show("area=eufemia&q=nessunrisultato");
-    const shelf = within(
-      screen.getByRole("region", { name: "Dalle parole ai testi" }),
-    );
-    for (const id of ["rosa-costabile", "vendemmia", "trottole"]) {
-      const reading = readings.find((t) => t.id === id)!;
-      fireEvent.click(shelf.getByText(reading.title));
-      expect(window.location.search).toBe("?testo=" + id);
-      expect(
-        within(screen.getByRole("article")).getByRole("heading", { level: 2 }),
-      ).toHaveTextContent(reading.title);
+  it("espande una sola riga e mantiene accessibili le letture dalla scheda Testi", () => {
+    const {container}=show();
+    expect(screen.queryByText("Dalle parole ai testi")).toBeNull();
+    const rows=container.querySelectorAll<HTMLButtonElement>(".voc-trigger");
+    fireEvent.click(rows[0]);
+    fireEvent.click(rows[1]);
+    expect(rows[0]).toHaveAttribute("aria-expanded","false");
+    expect(rows[1]).toHaveAttribute("aria-expanded","true");
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button",{name:/^Testi/}));
+    for(const id of ["rosa-costabile","vendemmia","trottole"]){
+      const reading=readings.find(t=>t.id===id)!;
+      fireEvent.change(screen.getByRole("searchbox"),{target:{value:reading.title}});
+      fireEvent.click(within(container.querySelector<HTMLElement>("#voc-index")!).getByText(reading.title));
+      expect(within(screen.getByRole("article")).getByRole("heading",{level:2})).toHaveTextContent(reading.title);
     }
   });
   it.each([
@@ -747,5 +756,6 @@ describe("Vocabolario lametino", () => {
     15000,
   );
 });
+
 
 
