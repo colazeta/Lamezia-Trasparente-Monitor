@@ -622,8 +622,8 @@ const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
 const DECEMBER_26_SESSION_CHECKED_AT = "2026-12-26T05:34:00+01:00";
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-27T11:34:00+01:00",
-  searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti.",
+  checkedAt: "2026-12-28T10:53:00+01:00",
+  searchNote: "Ricerca con Parallel Search e riscontro diretto di Albo, Comune, testate e canale YouTube originale. Il 28 dicembre, al primo controllo dopo l’orario programmato, YouTube mostrava in diretta il video di City One. Titolo, organo e data coincidono con l’avviso Albo 2026/4260; il video non espone nel titolo o nei metadati consultati un numero Albo o un punto distintivo. È copertura editoriale e non documenta stato ufficiale, completezza, votazioni o esiti. La finestra resta aperta per controllare la disponibilità della replica.",
   articles: [
     {
       title: "LameziaEuropa, atteso il Cda con la probabile nomina di Angelo Ferraro alla presidenza",
@@ -680,7 +680,19 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
       reviewedAt: "2026-12-27T11:34:00+01:00"
     }
   ],
-  media: []
+  media: [
+    {
+      title: "Diretta consiglio comunale del 28 dicembre 2026",
+      url: "https://www.youtube.com/watch?v=R51NsBJswlo",
+      publisher: "City One",
+      publishedAt: "2026-12-28",
+      relationship: "possible_same_session",
+      mediaType: "live_stream",
+      availability: "live",
+      relevanceNote: "Il titolo di City One indica organo e data, coerenti con l’avviso Albo 2026/4260; il collegamento editoriale non identifica la pubblicazione o un punto dell’agenda. YouTube mostrava il flusso attivo al controllo; non è una diretta istituzionale né prova di completezza, votazioni o esiti.",
+      reviewedAt: "2026-12-28T10:53:00+01:00",
+    },
+  ]
 };
 const december30CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",

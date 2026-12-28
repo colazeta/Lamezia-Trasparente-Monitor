@@ -1103,6 +1103,19 @@ describe("councilSessionV0", () => {
       documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
     });
     expect(first?.contextResearch.articles).toHaveLength(6);
+    expect(first?.contextResearch.media).toEqual([
+      expect.objectContaining({
+        title: "Diretta consiglio comunale del 28 dicembre 2026",
+        publisher: "City One",
+        url: "https://www.youtube.com/watch?v=R51NsBJswlo",
+        publishedAt: "2026-12-28",
+        relationship: "possible_same_session",
+        mediaType: "live_stream",
+        availability: "live",
+        reviewedAt: "2026-12-28T10:53:00+01:00",
+      }),
+    ]);
+    expect(last?.contextResearch.media).toEqual([]);
     const lameziaInforma = first?.contextResearch.articles.filter((item) => item.url.endsWith("/71041/"));
     expect(lameziaInforma).toHaveLength(1);
     expect(lameziaInforma?.[0]).toMatchObject({
@@ -1147,7 +1160,6 @@ describe("councilSessionV0", () => {
       expect(session?.sessionStatus.value).toBe("non_verificata");
       expect(session?.recording.value).toBeNull();
       expect(session?.liveStreaming.value).toBeNull();
-      expect(session?.contextResearch.media).toEqual([]);
     }
   });
 
