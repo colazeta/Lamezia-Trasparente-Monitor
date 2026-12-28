@@ -25,15 +25,9 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
 import { AlboLink } from "@/components/AlboLink";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import {
   MacrotemaBadge,
   macrotemaColors,
@@ -160,6 +154,8 @@ export function SedutaDetail() {
     data: seduta,
     isLoading,
     isError,
+    error,
+    refetch,
   } = useGetSeduta(id, {
     query: {
       enabled: !Number.isNaN(id) && !isStaticRoute,
@@ -243,19 +239,20 @@ export function SedutaDetail() {
           <Skeleton className="h-4 w-1/2" />
         </div>
       ) : isError || !seduta ? (
-        <Empty className="border bg-muted/20">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <FileText />
-            </EmptyMedia>
-            <EmptyTitle className="font-display">Seduta non trovata</EmptyTitle>
-            <EmptyDescription>
-              La convocazione richiesta non esiste o non è più disponibile.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          missing="Seduta non trovata"
+          unpublished="Non è fra le sedute raccolte dal sito. Il calendario è parziale."
+          onRetry={() => void refetch()}
+        />
       ) : (
         <>
+          <PageMeta
+            title={seduta.oggetto}
+            description="Convocazione, ordine del giorno e atti collegati, quando disponibili."
+            path={`/convocazioni/${routeId}`}
+            type="article"
+          />
           <header className="session-masthead mb-10">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">

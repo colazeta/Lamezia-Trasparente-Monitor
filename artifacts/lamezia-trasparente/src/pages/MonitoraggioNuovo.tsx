@@ -242,7 +242,7 @@ function MonitoraggioNuovoConnesso() {
             </EmptyMedia>
             <h1 className="text-lg font-medium tracking-tight">Progetto non trovato</h1>
             <EmptyDescription>
-              Il progetto da monitorare non esiste o non è più disponibile.
+              Il progetto da monitorare non è fra quelli consultabili qui.
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

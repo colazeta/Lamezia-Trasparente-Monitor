@@ -72,7 +72,7 @@ export function Performance() {
         <PerformanceProcessChainPanel />
 
         {missing.length > 0 ? (
-          <section aria-labelledby="ris-manca">
+          <section className="ris-part" aria-labelledby="ris-manca">
             <h2 id="ris-manca">Che cosa manca</h2>
             <p className="ris-note">
               I campi mancanti restano vuoti: non valgono zero.
@@ -92,7 +92,7 @@ export function Performance() {
 
         {indicators.length > 0 ? (
           <>
-            <section aria-labelledby="ris-indicatori">
+            <section className="ris-part" aria-labelledby="ris-indicatori">
               <h2 id="ris-indicatori">
                 {indicators.length === 1
                   ? "1 indicatore"

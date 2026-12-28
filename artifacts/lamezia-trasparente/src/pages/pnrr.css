@@ -4,6 +4,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* La copertina parte alla stessa quota delle altre sezioni. */
+.pnrr-page:has(> .pnrr-heading > .lumera-cover) {
+  padding-top: clamp(.85rem, 1.6vw, 1.5rem);
+}
+
 .pnrr-heading,
 .pnrr-feedback,
 .pnrr-project-head {

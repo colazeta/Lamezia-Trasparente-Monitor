@@ -20,9 +20,15 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
+/** Le graffe di un modello restano graffe, non «%7Bid%7D». */
+function readable(url: string) {
+  return url.replace(/%7B/gi, "{").replace(/%7D/gi, "}");
+}
+
 /**
  * Un indirizzo da copiare, sempre in una riga. Se manca spazio si accorcia il
  * dominio, uguale per tutti, e resta leggibile il percorso che li distingue.
+ * Un modello con le graffe si copia ma non si apre: da solo non risponde.
  */
 export function AddressField({
   url,
@@ -34,17 +40,19 @@ export function AddressField({
   name: string;
   open?: boolean;
 }) {
-  const address = url.replace(/^https?:\/\//, "");
+  const text = readable(url);
+  const template = text.includes("{");
+  const address = text.replace(/^https?:\/\//, "");
   const split = address.indexOf("/");
   const host = split < 0 ? address : address.slice(0, split);
   return (
-    <div className="addr">
-      <code title={url}>
+    <div className={open && template ? "addr addr-template" : "addr"}>
+      <code title={text}>
         <span>{host}</span>
         <span>{address.slice(host.length)}</span>
       </code>
-      <CopyButton text={url} label={`Copia indirizzo: ${name}`} />
-      {open && (
+      <CopyButton text={text} label={`Copia indirizzo: ${name}`} />
+      {open && !template && (
         <a
           className="addr-command"
           href={url}

@@ -268,7 +268,7 @@ export function Convocazioni() {
         archiveLink={
           <Link
             href="/archivio-sedute"
-            className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary/5 px-3 text-sm font-semibold text-primary hover:underline"
+            className="mb-3 mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
           >
             <BookOpen size={18} aria-hidden="true" />
             Archivio consiliare · verbali e interventi

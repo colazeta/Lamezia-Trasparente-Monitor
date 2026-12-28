@@ -34,7 +34,7 @@ function formatDate(value: string) {
 
 export function PerformanceProcessChainPanel() {
   return (
-    <section aria-labelledby="ris-percorso">
+    <section className="ris-part" aria-labelledby="ris-percorso">
       <h2 id="ris-percorso">A che punto è il ciclo 2024</h2>
       <p className="ris-note">
         Un passaggio senza documento non equivale a un esito negativo.
