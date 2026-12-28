@@ -1,0 +1,221 @@
+.lx.decision-calendar {
+  --dc-night: 218 88% 11%;
+  --dc-accent: 16 84% 38%;
+  display: block;
+  max-width: 42.5rem;
+  padding: 0;
+  gap: 0;
+  overflow-wrap: anywhere;
+}
+.dark .decision-calendar { --dc-accent: 18 100% 74%; }
+.decision-calendar :is(a, button) { scroll-margin-block: calc(var(--civic-header) + 1rem) calc(var(--civic-bar) + 1rem); }
+.decision-calendar svg { flex: none; stroke-width: 1.8; }
+.dc-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(141px,40vw,216px);
+  background: hsl(var(--dc-night));
+  color: hsl(var(--lx-paper));
+  padding: 7px clamp(16px,5vw,36px) 15px;
+}
+.dc-art, .dc-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.dc-art {
+  background: url("../assets/raccolte/decisioni-calendario.webp") right 46% / 65% auto no-repeat;
+}
+.dark .dc-art { filter: brightness(.84) saturate(.94); }
+.dc-hero::after {
+  background: linear-gradient(90deg, hsl(var(--dc-night)) 0 35%, hsl(var(--dc-night)/.88) 43%, hsl(var(--dc-night)/.38) 58%, transparent 74%);
+}
+.dc-hero a,.dc-archive a,.dc-more,.dc-scroll a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-align: left;
+  letter-spacing: -.01em;
+  font-size: .875rem;
+  font-weight: 665;
+  color: hsl(var(--primary));
+}
+.dc-hero a { color: inherit; gap: 5px; font-size: .8125rem; }
+.lx .dc-hero a:focus-visible { outline-color: hsl(var(--lx-light)); }
+.dc-hero a:hover, .dc-archive a:hover, .dc-more:hover,
+.dc-paths a:hover strong, .dc-organ a:hover, .dc-scroll a:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.dc-hero h1 {
+  margin-top: 2vw;
+  font-size: clamp(2.1875rem,10.7vw,3.9375rem);
+  font-weight: 785;
+  letter-spacing: -.067em;
+  line-height: 1;
+  color: inherit;
+}
+.dc-hero h1 em { color: hsl(17 100% 64%); }
+.dc-column { padding: 20px clamp(16px,5vw,36px) 1rem; }
+.dc-loading { min-height: 21rem; }
+.dc-top,.dc-organ,.dc-organ > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dc-top,.dc-organ { justify-content: space-between; flex-wrap: wrap; }
+.dc-top h2,.dc-organ h2 { margin: 0; line-height: 1.15; font-weight: 710; }
+.dc-top h2 { font-size: clamp(1.125rem,5.25vw,1.5rem); }
+.dc-top > span,.dc-entry > p,.dc-archive p,.dc-scroll p {
+  color: hsl(var(--muted-foreground));
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.dc-top > span { font-weight: 560; letter-spacing: -.015em; }
+.dc-dates {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  margin: 12px 0 16px;
+  border: 1px solid hsl(var(--border));
+}
+.dc-dates button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 67px;
+  padding: 5px 2px 8px;
+  font-size: .75rem;
+  line-height: 1.3;
+  font-weight: 595;
+  letter-spacing: -.018em;
+  color: hsl(var(--muted-foreground));
+  text-transform: capitalize;
+}
+.dc-dates button + button { border-inline-start: 1px solid hsl(var(--border)); }
+.dc-dates b { color: hsl(var(--foreground)); font: 1.875rem/1 Georgia,serif; letter-spacing: -.055em; }
+.dc-dates button[aria-pressed=false]:hover { background: hsl(var(--muted)); }
+.dc-dates button[aria-pressed=true] {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  box-shadow: inset 0 -4px hsl(var(--dc-accent));
+}
+.dc-dates [aria-pressed=true] b { color: inherit; }
+.dc-organ h2 { font-size: clamp(1.25rem,5.78vw,1.75rem); }
+.dc-organ > span { color: hsl(var(--primary)); font-size: .9375rem; letter-spacing: -.025em; }
+.dc-entry > p { margin-top: 3px; }
+.dc-entry + .dc-entry { margin-top: 14px; padding-top: 20px; border-top: 1px solid hsl(var(--border)); }
+.dc-entry ol { margin: 14px 0 0; list-style: none; padding: 0; counter-reset: item; }
+.dc-entry li {
+  border-top: 1px solid hsl(var(--border));
+  padding-block: 9px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: .90625rem;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  counter-increment: item;
+}
+.dc-entry li::before {
+  content: counter(item,decimal-leading-zero);
+  flex: none;
+  white-space: nowrap;
+  color: hsl(var(--dc-accent));
+  font: italic 1.0625rem/1 Georgia,serif;
+  letter-spacing: -.055em;
+}
+.dc-paths {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: 6%;
+  margin-top: 11px;
+  border-top: 1px solid hsl(var(--border));
+}
+.dc-paths a { min-height: 56px; gap: 10px; padding-block: 12px; border-bottom: 1px solid hsl(var(--border)); }
+.dc-paths strong { font-size: clamp(.84375rem,3.8vw,1.125rem); font-weight: 655; letter-spacing: -.03em; }
+.dc-paths svg:first-child { width: 20px; height: 20px; }
+.dc-paths svg:last-child { margin-left: auto; }
+.dc-archive { margin-top: 9px; }
+.dc-archive a { font-size: .8125rem; }
+.dc-archive p { margin-top: 8px; }
+/* Keep both layers above the persistent mobile navigation. */
+body > [data-state]:has(+ .dc-dialog) { z-index: 170; }
+.dc-dialog[role=dialog] {
+  z-index: 171;
+  width: min(94vw,41rem);
+  max-width: none;
+  max-height: 90dvh;
+  grid-template-rows: auto auto minmax(0,1fr);
+  gap: 10px;
+  padding: 20px;
+  border-radius: 14px;
+}
+.dc-dialog h2 { padding-inline-end: 30px; letter-spacing: -.04em; font-size: 1.375rem; }
+.dc-dialog button { position: absolute; top: 9px; right: 9px; width: 44px; height: 44px; display: grid; place-items: center; }
+.dc-scroll { overflow: auto; overscroll-behavior: contain; }
+.dc-scroll ol { padding-left: 1.75rem; list-style: decimal; margin-bottom: 12px; }
+.dc-scroll li { border-top: 1px solid hsl(var(--border)); padding: 11px 0 11px 4px; font-size: .9375rem; line-height: 1.55; }
+.dc-scroll li::marker { color: hsl(var(--brand)); font-weight: 685; }
+@media (width <= 365px) {
+  .dc-paths a { gap: 7px; }
+  .dc-paths svg:last-child { display: none; }
+}
+@media (width <= 880px) and (height <= 700px) {
+  .dc-hero { min-height: 124px; }
+  .dc-column { padding-top: 14px; }
+  .dc-dates button { min-height: 57px; gap: 1px; }
+  .dc-dates b { font-size: 1.625rem; }
+  .dc-entry ol { margin-top: 10px; }
+  .dc-entry li { padding-block: 7px; }
+}
+@media (width > 880px) {
+  .lx.decision-calendar { display: grid; grid-template-columns: 40% minmax(0,1fr); max-width: 120rem; }
+  .dc-hero {
+    position: sticky;
+    top: var(--civic-header);
+    align-self: start;
+    height: calc(100dvh - var(--civic-header));
+    min-height: 320px;
+    padding: clamp(16px,4.5vh,66px) 9%;
+  }
+  .dc-art { background-size: cover; background-position: center; }
+  .dc-hero::after { background: linear-gradient(hsl(var(--dc-night)/.76), hsl(var(--dc-night)/.62) 16%, transparent 34%); }
+  .dc-hero h1 { font-size: clamp(3.25rem,min(6.7vw,10.6vh),7.5rem); margin-top: 1.4vh; }
+  .dc-hero a, .dc-archive a { font-size: .875rem; }
+  .dc-column { padding: clamp(28px,4.7vh,65px) clamp(35px,5.1vw,94px) 2rem; }
+  .dc-loading { min-height: 28rem; }
+  .dc-top h2 { font-size: clamp(1.6875rem,2.45vw,2.5rem); }
+  .dc-top > span { font-size: 1.0625rem; }
+  .dc-dates { margin: 23px 0 30px; }
+  .dc-dates button { flex-flow: row wrap; min-height: 80px; gap: 4px 12px; font-size: .9375rem; padding: 8px 4px; }
+  .dc-dates b { font-size: 2.75rem; }
+  .dc-entry > p { margin-top: 5px; font-size: .9375rem; }
+  .dc-organ h2 { font-size: clamp(1.5625rem,2.14vw,2.125rem); }
+  .dc-organ > span { font-size: 1.0625rem; }
+  .dc-entry ol { margin: 19px 0 5px; }
+  .dc-entry li { padding-block: 13px; font-size: 1.0625rem; gap: 15px; }
+  .dc-entry li::before { font-size: 1.3125rem; }
+  .dc-more { font-size: .96875rem; }
+  .dc-paths { margin-top: 24px; column-gap: 5%; }
+  .dc-paths a { gap: 15px; min-height: 64px; }
+  .dc-paths strong { font-size: 1.1875rem; }
+  .dc-paths svg:first-child { width: 23px; height: 23px; }
+  .dc-archive { margin-top: 14px; }
+}
+@media (880px < width <= 1160px) {
+  .dc-column { padding-inline: 3.65vw; }
+  .dc-dates button { gap: 7px; font-size: .875rem; }
+  .dc-dates b { font-size: 2.375rem; }
+  .dc-paths strong { font-size: 1.0625rem; }
+  .dc-paths a { gap: 10px; }
+}
+@media (width > 880px) and (height <= 780px) {
+  .dc-hero { padding-top: 1.7vh; }
+  .dc-art { background-position: center 25%; }
+  .dc-hero h1 { margin-top: .8vh; }
+}

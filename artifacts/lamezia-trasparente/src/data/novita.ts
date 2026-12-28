@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-28",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Calendario delle convocazioni",
+    text: "Scegli una data in Decisioni per leggere i temi in programma e aprire l’ordine del giorno con le fonti.",
+    href: "/esplora?raccolta=decisioni",
+    ref: 2659,
+  },
+  {
+    on: "2026-12-28",
     branch: "tradizioni",
     kind: "revision",
     title: "Memorie di Lamezia",

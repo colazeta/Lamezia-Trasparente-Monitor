@@ -75,6 +75,13 @@ describe("le scene di Decisioni e Spesa", () => {
         unmount();
         continue;
       }
+      if (slug === "decisioni") {
+        expect(container.querySelector(".dc-hero .dc-art")).toHaveAttribute("aria-hidden", "true");
+        expect(container.querySelector(".lx-art")).toBeNull();
+        positions.add("decisioni-calendario");
+        unmount();
+        continue;
+      }
       if (slug === "spesa") {
         const cover = container.querySelector(".spesa-hero .spesa-art");
         expect(cover).toHaveAttribute("aria-hidden", "true");
