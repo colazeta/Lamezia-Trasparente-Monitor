@@ -1,0 +1,84 @@
+.council-reader {
+  margin: 1rem auto 2rem;
+  max-width: 48rem;
+  padding: clamp(0.85rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.council-reader label {
+  display: block;
+  font-weight: 600;
+  margin: 0.6rem 0;
+}
+.council-reader :is(input, select, button) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  max-width: 100%;
+}
+.council-reader :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.council-reader option {
+  background: Canvas;
+  color: CanvasText;
+}
+.council-reader :is(button, input[type="file"], summary) {
+  cursor: pointer;
+}
+.council-reader button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.council-reader :is(button:not(:disabled):hover, summary:hover) {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.council-reader h3 {
+  font:
+    500 clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia,
+    serif;
+  scroll-margin-top: 9rem;
+  margin: 1.2em 0 0.55em;
+}
+.council-reader article {
+  padding: 1.25rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.council-reader :is(summary, p, details) {
+  font-size: 0.92rem;
+  margin: 0.5rem 0;
+}
+.council-reader summary {
+  display: list-item;
+  padding: 0.45rem 0;
+}
+.council-reader a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+.council-reader .cr-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.95rem;
+}
+.council-reader .cr-text {
+  white-space: pre-line;
+  font:
+    1.17rem/1.72 Georgia,
+    serif;
+  margin-top: 0.7rem;
+}
