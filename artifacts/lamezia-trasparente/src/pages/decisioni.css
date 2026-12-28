@@ -123,6 +123,8 @@
 }
 .dc-entry li::before {
   content: counter(item,decimal-leading-zero);
+  flex: none;
+  white-space: nowrap;
   color: hsl(var(--dc-accent));
   font: italic 1.0625rem/1 Georgia,serif;
   letter-spacing: -.055em;
