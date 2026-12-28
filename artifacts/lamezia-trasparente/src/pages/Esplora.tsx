@@ -8,7 +8,7 @@ import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
 import {
   ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight,
-  ClipboardList, FileCheck, GitBranch, Heart, Search, UsersRound,
+  BriefcaseBusiness, ClipboardList, FileCheck, GitBranch, Heart, Landmark, Search, UsersRound,
 } from "lucide-react";
 import {
   findBranch,
@@ -20,8 +20,15 @@ import { collections, groups, matches } from "./exploreIndex";
 import "./illustratedIndex.css";
 import "./spesa.css";
 import "./decisioni.css";
+import "./chiGoverna.css";
 import { Memorie } from "./Memorie";
 
+const ChiGoverna = lazy(() => import("./ChiGoverna"));
+const governmentIcons = new Map([
+  ["/organi", Landmark],
+  ["/amministratori", UsersRound],
+  ["/macchina-comunale", BriefcaseBusiness],
+]);
 const DecisionAgenda = lazy(() => import("./DecisionAgenda"));
 const decisionIcons = new Map([
   ["/convocazioni", UsersRound],
@@ -144,6 +151,39 @@ export function Raccolta() {
   const branch = c ?? findBranch(ramo);
   if (!branch) return <NotFound />;
   const { label, items } = branch;
+  if (ramo === "chi-governa")
+    return (
+      <div ref={root} onClickCapture={remember} className="lx lx-detail cg-page">
+        <PageMeta
+          title="Chi governa — a Lumera"
+          description="Consiglio comunale e Giunta di Lamezia Terme. Esplora i seggi, cerca una delega e consulta le schede degli amministratori."
+          path="/esplora/chi-governa"
+        />
+        <header className="cg-hero">
+          <span className="cg-art" aria-hidden />
+          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
+            <ArrowLeft size={17} aria-hidden /> Esplora
+          </Link>
+          <h1>Chi governa<em aria-hidden>.</em></h1>
+        </header>
+        <div className="cg-column">
+          <Suspense fallback={<div className="cg-loading"><ListSkeleton label="Carico il Consiglio e le deleghe…" rows={4} /></div>}>
+            <ChiGoverna query={value} setQuery={setValue} />
+          </Suspense>
+          <nav className="cg-paths" aria-label="Chi governa">
+            {items.map(({ href, label }) => {
+              const Icon = governmentIcons.get(href);
+              return (
+                <Link key={href} href={href} aria-label={label}>
+                  {Icon && <Icon aria-hidden />}
+                  <strong>{href === "/macchina-comunale" ? <>Personale<span> e assunzioni</span></> : label}</strong>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+    );
   if (ramo === "decisioni")
     return (
       <div ref={root} onClickCapture={remember} className="lx lx-detail decision-calendar">
@@ -251,10 +291,6 @@ export function Raccolta() {
             {ramo === "oggi" ? (
               <>
                 Vivere <i>Lamezia</i>
-              </>
-            ) : ramo === "chi-governa" ? (
-              <>
-                Chi <i>governa</i>
               </>
             ) : (
               label
