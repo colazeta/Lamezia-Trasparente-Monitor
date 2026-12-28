@@ -52,7 +52,9 @@ export const readingSchema = z
     authority: z.string().regex(/^\d{6}$/),
     organ: z.enum(["CC", "GC"]),
     date: z.string().date(),
-    video: z.string().regex(/^[a-zA-Z0-9_-]{11}$/),
+    video: z
+      .string()
+      .regex(/^(?:[a-zA-Z0-9_-]{11}|facebook:[1-9][0-9]{5,19})$/),
     mode: z.enum(["automatic", "editorial"]),
     publish: z.literal(false),
     inputHash: digest,
@@ -81,6 +83,12 @@ export const readingSchema = z
     return true;
   });
 type Book = z.infer<typeof readingSchema>;
+export function sourceLink(video: string, ms: number) {
+  const seconds = Math.floor(ms / 1000);
+  return video.startsWith("facebook:")
+    ? "https://www.facebook.com/watch/?v=" + video.slice(9) + "&t=" + seconds
+    : "https://www.youtube.com/watch?v=" + video + "&t=" + seconds + "s";
+}
 function clock(n: number) {
   return [
     Math.floor(n / 3600000),
@@ -133,14 +141,14 @@ function Reading({ book, close }: { book: Book; close: () => void }) {
       <p>
         {book.mode === "automatic"
           ? "Sottotitoli automatici per intervalli di tempo."
-          : "Rielaborazione in prima persona. Attribuzioni provvisorie."}{" "}
+          : "Testo organizzato per capitoli. Attribuzioni provvisorie."}{" "}
         Bozza locale, senza valore di verbale.
       </p>
       {book.gaps.length > 0 && (
-        <p>
-          Intervalli senza testo ·{" "}
+        <details>
+          <summary>Intervalli senza testo ({book.gaps.length})</summary>
           {book.gaps.map(([a, b]) => clock(a) + "–" + clock(b)).join(", ")}
-        </p>
+        </details>
       )}
       <label>
         Cerca nel testo o negli atti
@@ -197,13 +205,7 @@ function Reading({ book, close }: { book: Book; close: () => void }) {
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href={
-                "https://www.youtube.com/watch?v=" +
-                book.video +
-                "&t=" +
-                Math.floor(b.ms / 1000) +
-                "s"
-              }
+              href={sourceLink(book.video, b.ms)}
             >
               Video · {clock(b.ms)}
             </a>

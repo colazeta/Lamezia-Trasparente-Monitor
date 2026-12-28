@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readingSchema } from "./CouncilReader";
+import { readingSchema, sourceLink } from "./CouncilReader";
 
 const draft = {
   version: "lt-reading-1",
@@ -37,4 +37,18 @@ describe("Local council reading", () => {
       );
     }
   });
+});
+
+it("keeps local Facebook readings distinct from YouTube", () => {
+  const video = "facebook:12345678";
+  expect(readingSchema.safeParse({ ...draft, video }).success).toBe(true);
+  expect(
+    readingSchema.safeParse({ ...draft, video: video + "&x=1" }).success,
+  ).toBe(false);
+  expect(sourceLink(video, 12345)).toBe(
+    "https://www.facebook.com/watch/?v=12345678&t=12",
+  );
+  expect(sourceLink(draft.video, 12345)).toBe(
+    "https://www.youtube.com/watch?v=abcdefghijk&t=12s",
+  );
 });

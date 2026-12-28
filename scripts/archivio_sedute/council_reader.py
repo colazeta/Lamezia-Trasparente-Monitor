@@ -41,7 +41,11 @@ def compile_book(data, date, rows, authority="079160", organ="CC"):
     if data.get("timingUnit") != "ms" or not data["segments"]:
         raise ValueError("Expected non-empty millisecond segments")
     video = re.fullmatch(r"https://www.youtube.com/watch\?v=([\w-]{11})", data["url"], re.ASCII)
-    if not video:
+    fb = re.fullmatch(
+        r"https://(?:www[.]|m[.]|[a-z]{2}-[a-z]{2}[.])?facebook[.]com/"
+        r"(?:[A-Za-z0-9._-]+/videos/(?:[A-Za-z0-9_-]+/)?|watch/[?]v=)([1-9][0-9]{5,19})/?",
+        data["url"])
+    if not (video or fb):
         raise ValueError("Invalid source")
     if not re.fullmatch(r"[0-9]{6}", authority) or organ not in {"CC", "GC"}:
         raise ValueError("Invalid authority or organ")
@@ -102,7 +106,7 @@ def compile_book(data, date, rows, authority="079160", organ="CC"):
     if len(pages) > 500:
         raise ValueError("Split the source into smaller volumes")
     return dict(version="lt-reading-1", type="lt:InstitutionalSession",
-                authority=authority, organ=organ, date=date, video=video[1],
+                authority=authority, organ=organ, date=date, video=video[1] if video else "facebook:" + fb[1],
                 mode="editorial" if agenda else "automatic", publish=False,
                 gaps=data.get("gapsMs", []), chapters=pages)
 
@@ -112,7 +116,9 @@ def semantic_draft(book):
     context = {"lt": "https://lamezia-trasparente.pages.dev/ontology#",
                "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
                "dct": "http://purl.org/dc/terms/", "prov": "http://www.w3.org/ns/prov#"}
-    source = "https://www.youtube.com/watch?v=" + book["video"]
+    video = book["video"]
+    source = ("https://www.facebook.com/watch/?v=" + video.split(":")[1]
+              if video.startswith("facebook:") else "https://www.youtube.com/watch?v=" + video)
     session = {"@id": "_:session", "@type": book["type"], "dct:date": book["date"],
                "dct:identifier": "/".join(book[k] for k in ("authority", "organ", "date", "video")),
                "dct:source": {"@id": source}}

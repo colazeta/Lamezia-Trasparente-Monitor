@@ -10,6 +10,22 @@ class TestReading(unittest.TestCase):
     def build(self, *rows):
         return compile_book(self.data, "2026-03-15", rows)
 
+    def test_facebook(self):
+        for path in ("www.facebook.com/watch/?v=12345678",
+                     "en-gb.facebook.com/example/videos/test/12345678/",
+                     "facebook.com/example/videos/12345678/"):
+            self.data["url"] = "https://" + path
+            b = self.build()
+            self.assertEqual(b["video"], "facebook:12345678")
+            self.assertFalse(b["publish"])
+            b["inputHash"] = "f"*64
+            self.assertEqual(semantic_draft(b)["@graph"][0]["dct:source"]["@id"],
+                             "https://www.facebook.com/watch/?v=12345678")
+        for path in ("facebook.com.evil/test/videos/12345678", "facebook.com/watch/?v=12345678&x=1"):
+            self.data["url"] = "https://" + path
+            with self.assertRaises(ValueError):
+                self.build()
+
     def test_raw(self):
         b = self.build()
         self.assertFalse(b["publish"])
