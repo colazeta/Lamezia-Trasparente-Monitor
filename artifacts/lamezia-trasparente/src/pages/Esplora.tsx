@@ -16,14 +16,11 @@ import NotFound from "./not-found";
 import { collections, groups, matches } from "./exploreIndex";
 import "./illustratedIndex.css";
 import "./spesa.css";
+import { Memorie } from "./Memorie";
 
-const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
 const HomeSessions = lazy(() => import("./HomeSessions"));
 const HomeContracts = lazy(async () => ({
   default: (await import("@/components/home/HomeContracts")).HomeContracts,
-}));
-const HomeVocabolario = lazy(async () => ({
-  default: (await import("@/components/home/HomeVocabolario")).HomeVocabolario,
 }));
 
 function Extra({ slug }: { slug: string }) {
@@ -33,13 +30,6 @@ function Extra({ slug }: { slug: string }) {
         <div className="branch-extra civic-bulletin">
           <HomeSessions />
         </div>
-      </Suspense>
-    );
-  if (slug === "tradizioni")
-    return (
-      <Suspense fallback={null}>
-        <AccaddeOggi index={false} />
-        <HomeVocabolario />
       </Suspense>
     );
   return null;
@@ -148,49 +138,6 @@ export function Esplora() {
     </div>
   );
 }
-const sections = [
-  ["La lingua", ["/vocabolario", "/grammatica", "/poesie"]],
-  ["I racconti", ["/leggende", "/sapori"]],
-  ["La storia", ["/tracce", "/calendario-civico"]],
-] as const;
-function Memories({ items }: { items: readonly BranchItem[] }) {
-  return (
-    <div className="lx-memory">
-      {sections.map(([title, paths]) => (
-        <section key={title}>
-          <h2>{title}</h2>
-          <div>
-            {paths.map((path) => {
-              const item = items.find((i) => i.href === path);
-              return (
-                item && (
-                  <Link key={path} href={path}>
-                    <span aria-hidden className={"stamp " + path.slice(1)}>
-                      {path === "/grammatica" && (
-                        <>
-                          <b>atu</b>
-                          <b>
-                            a<u>u</u>tu
-                          </b>
-                        </>
-                      )}
-                    </span>
-                    {item.label}
-                  </Link>
-                )
-              );
-            })}
-          </div>
-        </section>
-      ))}
-      <Link href="/natale">
-        <span aria-hidden className="stamp natale" />
-        Natale lametino
-        <ChevronRight aria-hidden size={18} />
-      </Link>
-    </div>
-  );
-}
 export function Raccolta() {
   const { root, remember } = useListReturn();
   const { ramo = "" } = useParams<{ ramo: string }>();
@@ -198,6 +145,12 @@ export function Raccolta() {
   const branch = c ?? findBranch(ramo);
   if (!branch) return <NotFound />;
   const { label, items } = branch;
+  if (ramo === "tradizioni")
+    return (
+      <div ref={root} onClickCapture={remember} className="lx lx-detail mem-page">
+        <Memorie />
+      </div>
+    );
   if (ramo === "spesa")
     return (
       <div ref={root} onClickCapture={remember} className="lx lx-detail spesa-page">
@@ -238,13 +191,7 @@ export function Raccolta() {
     );
   return (
     <>
-      <div
-        ref={root}
-        onClickCapture={remember}
-        className={
-          ramo === "tradizioni" ? "lx lx-detail lx-mem" : "lx lx-detail"
-        }
-      >
+      <div ref={root} onClickCapture={remember} className="lx lx-detail">
         <PageMeta
           title={label + " — a Lumera"}
           description={
@@ -258,11 +205,7 @@ export function Raccolta() {
             <ChevronLeft size={22} aria-hidden />
           </Link>
           <h1>
-            {ramo === "tradizioni" ? (
-              <>
-                Memorie <i>di Lamezia</i>
-              </>
-            ) : ramo === "oggi" ? (
+            {ramo === "oggi" ? (
               <>
                 Vivere <i>Lamezia</i>
               </>
@@ -277,11 +220,7 @@ export function Raccolta() {
           </h1>
         </header>
         <div>
-          {ramo === "tradizioni" ? (
-            <Memories items={items} />
-          ) : (
-            <Rows items={items} />
-          )}
+          <Rows items={items} />
           {ramo === "osservatorio" && (
             <Link className="lx-clear" href="/opendata#ricerca">
               Turismo a Lamezia
