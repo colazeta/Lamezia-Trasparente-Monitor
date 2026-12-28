@@ -85,3 +85,36 @@ class GuardTests(unittest.TestCase):
                 guard.check_index(root)
             subprocess.run(["git", "-C", tmp, "add", "note.txt"], check=True)
             self.assertEqual(guard.check_index(root), 1)
+
+    def test_local_editorial_exports_even_when_renamed(self):
+        for data in (
+            json.dumps(dict(segments=[], turns=[], paragraphs=[], calls=[])).encode(),
+            json.dumps(dict(version="lt-review-1", publish=False, sessionId="TEST")).encode(),
+            b'<script>const d={"sessionId":"TEST","audioSHA256":"","srtSHA256":""}</script>',
+            b"Consigliere;1;2;3", b"\xef\xbb\xbf" + guard.EXPORT_HEADERS[0],
+        ):
+            for build in (False, True):
+                with self.assertRaises(ValueError):
+                    check("copy.dat", data, build=build)
+        check("app.js", b'{"version":"lt-review-1"}', build=True)
+
+    def test_office_and_package_signatures(self):
+        from zipfile import ZIP_DEFLATED, ZipFile
+
+        def pack(files):
+            stream = BytesIO()
+            with ZipFile(stream, "w", ZIP_DEFLATED) as archive:
+                for name, value in files.items():
+                    archive.writestr(name, value)
+            return stream.getvalue()
+
+        key = "xl/workbook.xml"
+        check("copy.zip", pack({key: b'<sheet name="Matrice"/>'}), build=True)
+        for data in (
+            pack({key: b'<sheet name="Matrice"/><sheet name="Appelli"/><sheet name="Riascolto"/>'}),
+            pack({name.decode(): b"TEST" for name in guard.BUNDLE}),
+            pack({key: b"A" * (256 * 1024 + 1)}),
+        ):
+            for build in (False, True):
+                with self.assertRaises(ValueError):
+                    check("copy.dat", data, build=build)
