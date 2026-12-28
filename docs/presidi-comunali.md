@@ -82,6 +82,14 @@ Impronte SHA-256 delle fonti PIAO riesaminate. Le chiavi sono quelle di `src/lib
 | a7 | `4e022980c651446501c280d1692c9774f1539035fd73d030562c60f1df91f52c` |
 | p24 | `0c6f527f5148d35c354909b13792db6aaf36ac002e360962741e1c64834bc9e8` |
 
+### Seconda lettura del 28 dicembre 2026
+
+Nella [rubrica 4732](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pab-s/-/pab/igrid/4732) il totale passa da 25 a 26. La prima lettura del giorno è conservata nella [PR #2646](https://github.com/colazeta/Lamezia-Trasparente-Monitor/pull/2646). La serie mantiene una sola osservazione per data e rubrica. Il totale precedente non conteneva identificativi, quindi non consente di stabilire quale riga abbia determinato la variazione né quando sia comparsa.
+
+**BEN-02.** La scheda AT 18408 indica la determina 2043 del 14 dicembre 2026. Tipo, numero e data corrispondono alla pubblicazione 2026/4105 del registro Albo osservato il 26 dicembre. La data di inizio esposta dal portale è quella del 14 dicembre. La lettura è del 28. Per la consultazione si rinvia alla rubrica, senza rilanciare dati dei destinatari. La voce «mandato di pagamento» e il contatore a zero allegati non attestano un esborso né l’assenza del mandato. Occorrono gli estremi contabili pertinenti e pubblicabili. L’atto non riguarda gli impegni 2112, 2121 e 2124.
+
+Il controllo in `concessioni.py` legge soltanto i metadati necessari della scheda già esaminata, entro il termine esposto del 31 dicembre 2031. Una risposta incompleta, un cambio di stato o un collegamento ambiguo con l’Albo richiedono riesame. Non si aggiunge una seconda osservazione ai casi sui patrocini.
+
 ## Quattro livelli di osservazione
 
 | Livello | Fonte e unità | Aggiornamento e limite |
@@ -144,6 +152,7 @@ python -B scripts/presidi/rileva.py
 python -B scripts/presidi/inventario.py
 python -B scripts/presidi/rinvii.py
 python -B scripts/presidi/patrocini.py
+python -B scripts/presidi/concessioni.py
 python -B -m unittest discover -s scripts/presidi
 pnpm --filter @workspace/lamezia-trasparente run presidi:registra
 pnpm --filter @workspace/lamezia-trasparente run test src/lib/presidi src/pages/Presidi.test.tsx src/pages/AccessoCivico.test.tsx
