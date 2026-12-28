@@ -156,7 +156,8 @@ function Profilo({ items, fino, filtro }: { items:Episodio[]; fino:string; filtr
   </div>;
 }
 
-export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, onLeggi, fino, filtro }: {
+export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, onLeggi, fino, filtro, mostraLuoghi = false }: {
+  mostraLuoghi?: boolean;
   fino: string;
   filtro: string;
   items: Episodio[];
@@ -166,7 +167,7 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
   tutta: boolean;
   cambia: (valore: boolean) => void;
 }) {
-  const [calore, setCalore] = useState(true);
+  const [calore, setCalore] = useState(!mostraLuoghi);
   const [estesa, setEstesa] = useState(false);
   const [reset, setReset] = useState(0);
   const dialogo = useRef<HTMLDialogElement>(null);

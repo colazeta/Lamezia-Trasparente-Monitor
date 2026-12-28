@@ -1,8 +1,13 @@
-import { type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import {
-  annoDelFatto, distribuzione, fasi, numeroArticoli, serieStorica, voci,
-  type Episodio, type vuoti,
+  annoDelFatto,
+  distribuzione,
+  fasi,
+  numeroArticoli,
+  voci,
+  type Episodio,
+  type vuoti,
 } from "@/lib/cronaca";
 import { SerieEpisodi, CoperturaArchivi } from "./CronacaSerie";
 import "./cronacaStatistiche.css";
@@ -16,58 +21,398 @@ type Props = {
   famiglia?: string;
   tipo?: string;
   scegli?: Scegli;
+  categorie?: string[];
+  mappa?: ReactNode;
   confronto?: ReactNode;
   senzaPeriodo?: Episodio[];
 };
 
-const mesi = new Intl.DateTimeFormat("it-IT", { month: "long", timeZone: "UTC" });
-const giorni = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
+const giorni = [
+  "Lunedì",
+  "Martedì",
+  "Mercoledì",
+  "Giovedì",
+  "Venerdì",
+  "Sabato",
+  "Domenica",
+];
 
-function PerMese({ items, fino, filtro, scegli, giorno }: Props) {
-  // A selected month keeps its annual context, without clearing the other filters.
-  const anno = (giorno || filtro).slice(0, 4);
-  const { righe, esclusi } = serieStorica(
-    anno ? items.filter(e => annoDelFatto(e) === anno) : items, fino, 1, anno,
+const mesi = "Gen Feb Mar Apr Mag Giu Lug Ago Set Ott Nov Dic".split(" ");
+const differenza = (n: number) =>
+  n === 0 ? "Stesso numero" : Math.abs(n) + (n > 0 ? " in più" : " in meno");
+
+function Confronto({
+  categorie = [],
+  items,
+  fino,
+  filtro,
+  giorno,
+  famiglia,
+  tipo,
+  scegli,
+  senzaPeriodo = items,
+}: Props) {
+  const [varia, setVaria] = useState(false);
+  const [tutte, setTutte] = useState(false);
+  const [scelto, seleziona] = useState<number>();
+  const oggi = Number(fino.slice(0, 4)),
+    corrente = Number(fino.slice(5, 7));
+  const anno = Number((giorno || filtro).slice(0, 4)) || oggi;
+  const fine = anno === oggi ? corrente - 1 : 12;
+  const completo = !giorno && filtro.length !== 7 && fine > 0;
+  const limite = String(fine).padStart(2, "0");
+  const periodo =
+    fine === 12
+      ? "Gen–dic"
+      : fine === 1
+        ? "Gen"
+        : "Gen–" + mesi[fine - 1]?.toLowerCase();
+  const estrai = (y: number) =>
+    senzaPeriodo.filter(
+      ({ temporal: t }) =>
+        t.start.startsWith(y + "-") &&
+        (t.end || t.start).slice(0, 7) <= y + "-" + limite,
+    );
+  const ora = completo
+      ? estrai(anno)
+      : fine === 0 && !giorno && !filtro
+        ? items.filter((e) => e.temporal.start.startsWith(anno + "-"))
+        : items,
+    prima = estrai(anno - 1);
+  const diff = ora.length - prima.length;
+  const serie = [anno - 1, anno].map((y) =>
+    mesi.map((_, i) => {
+      const m = y + "-" + String(i + 1).padStart(2, "0");
+      return senzaPeriodo.filter(
+        ({ temporal: t }) =>
+          t.start.startsWith(m) && (!t.end || t.end.startsWith(m)),
+      ).length;
+    }),
   );
-  const anni = [...new Set(righe.map(r => r.mese.slice(0, 4)))].reverse();
-  const max = Math.max(1, ...righe.map(r => r.eventi.length));
+  const max = Math.max(1, ...serie.flat());
+  const indice =
+    scelto ?? (Number((giorno || filtro).slice(5, 7)) || fine || 1) - 1;
+  const chiavi = (e: Episodio) =>
+    e.tipi
+      .filter(
+        (t) =>
+          (!famiglia || t.famiglia === famiglia) &&
+          (!tipo || tipo === t.codice),
+      )
+      .map((t) => (famiglia || tipo ? t.codice : t.famiglia));
+  const attuali = new Map(distribuzione(ora, chiavi)),
+    precedenti = new Map(distribuzione(prima, chiavi));
+  const righe = [
+    ...new Set([...attuali.keys(), ...(completo ? precedenti.keys() : [])]),
+  ];
+  const confronto = completo && prima.length > 0;
   return (
-    <div className="cr-month-section">
-      <h3>Episodi per mese</h3>
-      <p>Data del fatto o del riscontro. Il periodo in corso è parziale.</p>
-      {giorno && <p>Scegli un mese per sostituire il filtro giornaliero.</p>}
-      {anni.map(y => (
-        <div key={y} role="group" aria-label={"Episodi nel " + y}>
-          <div className="cr-year-label">
-            <strong>{y}</strong>
-            {(giorno || filtro.length === 7) && scegli && (
-              <button type="button" onClick={() => scegli({ mese: y })}>Tutto l’anno</button>
-            )}
+    <>
+      <div className="cr-sintesi" aria-live="polite">
+        {categorie.length > 0 && (
+          <select
+            aria-label="Categoria della rassegna"
+            value={
+              famiglia || voci.find((v) => v.codice === tipo)?.famiglia || ""
+            }
+            onChange={(e) => scegli?.({ famiglia: e.target.value, tipo: "" })}
+          >
+            <option value="">Tutte le categorie</option>
+            {categorie.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        )}
+        <div>
+          <strong>{ora.length}</strong>{" "}
+          {ora.length === 1 ? "episodio" : "episodi"}
+        </div>
+        {confronto && (
+          <b>
+            {differenza(diff)}
+            {prima.length >= 10 && diff !== 0
+              ? " · " +
+                (diff > 0 ? "+" : "") +
+                ((100 * diff) / prima.length).toLocaleString("it-IT", {
+                  maximumFractionDigits: 1,
+                }) +
+                "%"
+              : ""}
+          </b>
+        )}
+        <small>
+          {completo ? periodo + " " + anno : giorno || filtro || anno}
+          {completo
+            ? " · " + prima.length + " nello stesso periodo del " + (anno - 1)
+            : ""}
+        </small>
+      </div>
+      <div className="cr-stat-main">
+        <div className="cr-month-section">
+          <div className="cr-pair">
+            <h3>Episodi per mese</h3>
+            <button type="button" onClick={() => setVaria(!varia)}>
+              {varia ? "Per anno" : "Differenze"}
+            </button>
           </div>
-          <div className="cr-month-grid">
-            {righe.filter(r => r.mese.startsWith(y)).map(({ mese, eventi }) => {
-              const nome = mesi.format(new Date(mese + "-01"));
-              const n = eventi.length;
+          <small>
+            {varia ? (
+              "Episodi in più o in meno rispetto al " + (anno - 1)
+            ) : (
+              <>
+                <b style={{ color: "hsl(var(--chart-5) / .8)" }}>■</b>{" "}
+                {anno - 1}
+                {" · "}
+                <b style={{ color: "hsl(var(--chart-3))" }}>■</b> {anno}
+              </>
+            )}
+          </small>
+          <div className="cr-month-grid cr-duo" data-change={varia}>
+            {mesi.map((m, i) => {
+              const a = serie[0][i],
+                b = serie[1][i],
+                n = b - a;
+              const mese = anno + "-" + String(i + 1).padStart(2, "0");
               return (
-                <button key={mese} type="button" data-month={mese} aria-pressed={!giorno && filtro === mese}
-                  aria-label={nome + " " + y + ", " + (n === 1 ? "un episodio" : n + " episodi")}
-                  disabled={!n || !scegli} onClick={() => scegli?.({ mese: !giorno && filtro === mese ? y : mese })}>
-                  <b>{n || "–"}</b>
-                  <i style={{ height: (n / max) * 62 + "%" }} />
-                  <span>{nome.slice(0, 3)}</span>
+                <button
+                  type="button"
+                  key={m}
+                  data-month={mese}
+                  aria-pressed={i === indice}
+                  aria-label={
+                    m +
+                    " " +
+                    (anno - 1) +
+                    ": " +
+                    a +
+                    ", " +
+                    anno +
+                    ": " +
+                    (i < fine || (anno === oggi && i === fine) ? b : "—")
+                  }
+                  onClick={() => {
+                    if (giorno || filtro.length === 7) {
+                      if (b > 0)
+                        scegli?.({
+                          mese:
+                            !giorno && filtro === mese ? String(anno) : mese,
+                        });
+                    }
+                    seleziona(i);
+                  }}
+                >
+                  <span className="cr-columns">
+                    {varia ? (
+                      i < fine && (
+                        <i
+                          style={{
+                            position: "absolute",
+                            bottom: n >= 0 ? "50%" : "auto",
+                            top: n < 0 ? "50%" : "auto",
+                            height: (Math.abs(n) * 48) / max + "%",
+                            background:
+                              n < 0
+                                ? "hsl(var(--brand))"
+                                : "hsl(var(--chart-3))",
+                          }}
+                        />
+                      )
+                    ) : (
+                      <>
+                        <i
+                          style={{
+                            height: (96 * a) / max + "%",
+                            background: "hsl(var(--chart-5) / .55)",
+                          }}
+                        />
+                        {(i < fine || (anno === oggi && i === fine)) && (
+                          <i style={{ height: (96 * b) / max + "%" }} />
+                        )}
+                      </>
+                    )}
+                  </span>
+                  <span>{m}</span>
                 </button>
               );
             })}
           </div>
+          <div aria-live="polite" className="cr-readout">
+            {mesi[indice]} {anno - 1} · {serie[0][indice]}
+            {indice <= fine && (
+              <>
+                {" · "}
+                {anno} · {serie[1][indice]}
+                {" · "}
+                {indice === fine
+                  ? "Parziale"
+                  : differenza(serie[1][indice] - serie[0][indice])}
+              </>
+            )}
+          </div>
+          {!giorno && filtro.length !== 7 && serie[1][indice] > 0 && scegli && (
+            <button
+              type="button"
+              onClick={() =>
+                scegli({
+                  mese: anno + "-" + String(indice + 1).padStart(2, "0"),
+                })
+              }
+            >
+              Filtra per {mesi[indice]} {anno}
+            </button>
+          )}
+          {anno === oggi && (
+            <small>
+              {mesi[fine]} {anno} parziale
+            </small>
+          )}
         </div>
-      ))}
-      <p>Il trattino indica mesi senza schede nella selezione. La rassegna non misura la criminalità.</p>
-      {esclusi > 0 && <p>Schede a cavallo di più mesi escluse dal grafico: {esclusi}.</p>}
-    </div>
+        <div>
+          <div className="cr-pair">
+            <h3>{famiglia || tipo ? "Tipologie" : "Categorie"}</h3>
+            <small>{completo ? periodo : "Selezione"}</small>
+          </div>
+          <div className="cr-counts">
+            <span />
+            {completo && <small>{anno - 1}</small>}
+            <small>{anno}</small>
+          </div>
+          <ul className="cr-rank">
+            {righe.slice(0, tutte ? undefined : 4).map((k) => {
+              const n = attuali.get(k) ?? 0;
+              return (
+                <li key={k}>
+                  <button
+                    type="button"
+                    className="cr-counts"
+                    disabled={!scegli || !!tipo}
+                    onClick={() =>
+                      scegli?.(
+                        famiglia ? { tipo: k } : { famiglia: k, tipo: "" },
+                      )
+                    }
+                  >
+                    <span>
+                      {famiglia || tipo
+                        ? (voci.find((v) => v.codice === k)?.tipologia ?? k)
+                        : k}
+                    </span>
+                    {completo && <span>{precedenti.get(k) ?? 0}</span>}
+                    <b>{n}</b>
+                    <i>
+                      <span
+                        style={{
+                          width:
+                            (100 * n) / Math.max(1, ...attuali.values()) + "%",
+                        }}
+                      />
+                    </i>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          {righe.length > 4 && (
+            <button type="button" onClick={() => setTutte(!tutte)}>
+              {tutte ? "Riduci" : "Mostra tutto"}
+            </button>
+          )}
+        </div>
+      </div>
+    </>
   );
 }
 
-function Barre({ titolo, righe, totale, etichetta = nome => nome, seleziona }: {
+function Matrice({ items, famiglia, tipo, scegli }: Props) {
+  const locali = items.filter((e) => e.luogo.livello !== "Comune");
+  const nomi = new Map(locali.map((e) => [e.luogo.id, e.luogo.nome]));
+  const categorie = (e: Episodio) =>
+    e.tipi
+      .filter(
+        (t) =>
+          (!famiglia || t.famiglia === famiglia) &&
+          (!tipo || t.codice === tipo),
+      )
+      .map((t) => t.famiglia);
+  const righe = distribuzione(locali, categorie);
+  const colonne = distribuzione(locali, (e) => [e.luogo.id]).map(([id]) => ({
+    id,
+    valori: new Map(
+      distribuzione(
+        locali.filter((e) => e.luogo.id === id),
+        categorie,
+      ),
+    ),
+  }));
+  const max = Math.max(
+    1,
+    ...colonne.flatMap((c) => Array.from(c.valori.values())),
+  );
+  if (!locali.length) return null;
+  return (
+    <div
+      className="cr-cross"
+      tabIndex={0}
+      role="region"
+      aria-label="Categorie e luoghi"
+    >
+      <table>
+        <caption>Categorie e luoghi</caption>
+        <thead>
+          <tr>
+            <th scope="col">Categoria</th>
+            {colonne.map((c) => (
+              <th key={c.id} scope="col">
+                {nomi.get(c.id)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {righe.map(([k]) => (
+            <tr key={k}>
+              <th scope="row">{k}</th>
+              {colonne.map(({ id, valori }) => {
+                const n = valori.get(k) ?? 0;
+                return (
+                  <td key={id}>
+                    {n ? (
+                      <button
+                        type="button"
+                        aria-label={k + ", " + nomi.get(id) + ": " + n}
+                        disabled={!scegli}
+                        style={{
+                          background:
+                            "hsl(var(--chart-3) / " +
+                            (0.08 + (0.27 * n) / max) +
+                            ")",
+                        }}
+                        onClick={() => scegli?.({ famiglia: k, luogo: id })}
+                      >
+                        {n}
+                      </button>
+                    ) : (
+                      "–"
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+function Barre({
+  titolo,
+  righe,
+  totale,
+  etichetta = (nome) => nome,
+  seleziona,
+}: {
   titolo: string;
   righe: [string, number][];
   totale: number;
@@ -77,21 +422,32 @@ function Barre({ titolo, righe, totale, etichetta = nome => nome, seleziona }: {
   if (!righe.length) return null;
   return (
     <div>
-      <h3>{titolo}</h3>
+      {titolo && <h3>{titolo}</h3>}
       <ul className="cr-rank">
         {righe.map(([nome, n]) => {
           const riga = (
             <>
-              <span>{etichetta(nome)}</span><b>{n}</b>
+              <span>{etichetta(nome)}</span>
+              <b>{n}</b>
               {seleziona && <ChevronRight size={16} aria-hidden="true" />}
-              <i aria-hidden="true"><span style={{ width: (100 * n) / totale + "%" }} /></i>
+              <i aria-hidden="true">
+                <span style={{ width: (100 * n) / totale + "%" }} />
+              </i>
             </>
           );
           return (
             <li key={nome}>
               {seleziona ? (
-                <button type="button" data-value={nome} onClick={() => seleziona(nome)}>{riga}</button>
-              ) : <div>{riga}</div>}
+                <button
+                  type="button"
+                  data-value={nome}
+                  onClick={() => seleziona(nome)}
+                >
+                  {riga}
+                </button>
+              ) : (
+                <div>{riga}</div>
+              )}
             </li>
           );
         })}
@@ -100,81 +456,183 @@ function Barre({ titolo, righe, totale, etichetta = nome => nome, seleziona }: {
   );
 }
 
-export function Statistiche({ items, fino, filtro, famiglia, tipo, scegli, confronto, senzaPeriodo, giorno }: Props) {
-  const fonti = new Set(items.flatMap(e => e.sources.map(s => s.testata)));
-  const locali = items.filter(e => e.luogo.livello !== "Comune").length;
-  const luoghi = new Map(items.map(e => [e.luogo.id, e.luogo.livello === "Comune" ? "Solo comune" : e.luogo.nome]));
-  const sviluppi = distribuzione(items, e => [e.fase?.id ?? "nessuno"]);
-  const anni = distribuzione(items, e => [annoDelFatto(e)]).sort(([a], [b]) => a.localeCompare(b));
-  const precisi = items.filter(e => e.temporal.precision === "exact_date");
+export function Statistiche(props: Props) {
+  const { items, fino, filtro, famiglia, tipo, scegli, confronto, mappa } =
+    props;
+  const fonti = new Set(items.flatMap((e) => e.sources.map((s) => s.testata)));
+  const locali = items.filter((e) => e.luogo.livello !== "Comune").length;
+  const luoghi = new Map(
+    items.map((e) => [
+      e.luogo.id,
+      e.luogo.livello === "Comune" ? "Solo comune" : e.luogo.nome,
+    ]),
+  );
+  const sviluppi = distribuzione(items, (e) => [e.fase?.id ?? "nessuno"]);
+  const anni = distribuzione(items, (e) => [annoDelFatto(e)]).sort(([a], [b]) =>
+    a.localeCompare(b),
+  );
+  const precisi = items.filter((e) => e.temporal.precision === "exact_date");
   const settimana = giorni.map<[string, number]>((giorno, i) => [
-    giorno, precisi.filter(e => new Date(e.temporal.start).getUTCDay() === (i + 1) % 7).length,
+    giorno,
+    precisi.filter(
+      (e) => new Date(e.temporal.start).getUTCDay() === (i + 1) % 7,
+    ).length,
   ]);
-  const famiglie = distribuzione(items, e => e.tipi.map(t => t.famiglia));
-  const tipologie = distribuzione(items, e => e.tipi
-    .filter(t => (!famiglia || t.famiglia === famiglia) && (!tipo || t.codice === tipo))
-    .map(t => t.codice));
+
+  const tipologie = distribuzione(items, (e) =>
+    e.tipi
+      .filter(
+        (t) =>
+          (!famiglia || t.famiglia === famiglia) &&
+          (!tipo || t.codice === tipo),
+      )
+      .map((t) => t.codice),
+  );
   const mostraFamiglie = !famiglia && !tipo;
-  const nomeTipo = (codice: string) => voci.find(v => v.codice === codice)?.tipologia ?? codice;
+  const nomeTipo = (codice: string) =>
+    voci.find((v) => v.codice === codice)?.tipologia ?? codice;
   return (
-    <section className="cr-panel cr-stat" aria-label="Statistiche della selezione">
+    <section
+      className="cr-panel cr-stat"
+      aria-label="Statistiche della selezione"
+    >
       <h2 className="sr-only">Statistiche della selezione</h2>
-      <dl className="cr-figures-total" aria-live="polite">
-        <div><dt>{items.length === 1 ? "episodio" : "episodi"}</dt><dd>{items.length}</dd></div>
-        <div><dt>articoli distinti</dt><dd>{numeroArticoli(items)}</dd></div>
-      </dl>
+      {filtro !== "intervallo" ? (
+        <Confronto key={props.giorno || filtro} {...props} />
+      ) : (
+        <p>{items.length} episodi tra più mesi</p>
+      )}
       {items.length > 0 && (
         <>
-          <div className="cr-stat-main">
-            {filtro !== "intervallo" ? (
-              <PerMese items={senzaPeriodo ?? items} fino={fino} filtro={filtro} scegli={scegli} giorno={giorno} />
-            ) : <p>Gli episodi selezionati attraversano più mesi. Non è possibile attribuirli a un mese preciso.</p>}
+          <div className="cr-territori">
             <div>
-              {mostraFamiglie ? (
-                <Barre titolo="Famiglie" righe={famiglie} totale={items.length}
-                  seleziona={scegli && (nome => scegli({ famiglia: nome, tipo: "" }))} />
-              ) : (
-                <Barre titolo="Tipologie" righe={tipologie} totale={items.length} etichetta={nomeTipo}
-                  seleziona={scegli && !tipo ? codice => scegli({ tipo: codice }) : undefined} />
-              )}
-              <p>Ogni episodio conta una volta per voce. Può rientrare in più famiglie o tipologie.</p>
+              <div className="cr-pair">
+                <h3>Episodi localizzati</h3>
+                <b>
+                  {locali} su {items.length}
+                </b>
+              </div>
+              <small>
+                {props.giorno ||
+                  filtro ||
+                  anni
+                    .map(([a]) => a)
+                    .filter((a) => /^\d{4}$/.test(a))
+                    .join(" · ")}
+              </small>
+              {locali > 0 && mappa}
             </div>
+            <Matrice {...props} />
           </div>
+          {sviluppi.some(([k]) => k !== "nessuno") && (
+            <details open>
+              <summary>Sviluppi giudiziari</summary>
+              <Barre
+                titolo=""
+                righe={sviluppi.filter(([k]) => k !== "nessuno")}
+                totale={items.length}
+                etichetta={(id) => fasi.find((f) => f.id === id)?.nome ?? id}
+                seleziona={
+                  scegli ? (id) => scegli({ sviluppi: id }) : undefined
+                }
+              />
+              <small>Le condanne possono essere di primo grado.</small>
+            </details>
+          )}
+        </>
+      )}
+      <details>
+        <summary>Copertura delle fonti</summary>
+        <dl className="cr-figures-total">
+          <div>
+            <dt>episodi</dt>
+            <dd>{items.length}</dd>
+          </div>
+          <div>
+            <dt>articoli distinti</dt>
+            <dd>{numeroArticoli(items)}</dd>
+          </div>
+          <div>
+            <dt>testate</dt>
+            <dd>{fonti.size}</dd>
+          </div>
+        </dl>
+        <CoperturaArchivi />
+      </details>
+      {items.length > 0 && (
+        <>
           <details>
             <summary>Serie e confronti</summary>
             {confronto}
             <SerieEpisodi items={items} fino={fino} filtro={filtro} />
           </details>
           <details>
-            <summary>Date, luoghi e sviluppi</summary>
+            <summary>Date e luoghi</summary>
             <div className="cr-charts">
               <div>
-                <Barre titolo="Anno del fatto" righe={anni} totale={items.length} />
-                <Barre titolo="Giorno della settimana" righe={precisi.length ? settimana : []} totale={precisi.length} />
-                <p>Date esatte del fatto o del riscontro: {precisi.length} su {items.length}.</p>
+                <Barre
+                  titolo="Anno del fatto"
+                  righe={anni}
+                  totale={items.length}
+                />
+                <Barre
+                  titolo="Giorno della settimana"
+                  righe={precisi.length ? settimana : []}
+                  totale={precisi.length}
+                />
+                <p>
+                  Date esatte del fatto o del riscontro: {precisi.length} su{" "}
+                  {items.length}.
+                </p>
               </div>
               <div>
-                <Barre titolo="Precisione del luogo" righe={distribuzione(items, e => [e.luogo.livello])} totale={items.length} />
-                <p>Per {locali} schede su {items.length} è indicata una zona, una strada o una piazza.</p>
-                <Barre titolo="Sviluppi riferiti dalla stampa" righe={sviluppi} totale={items.length}
-                  etichetta={id => fasi.find(f => f.id === id)?.nome ?? "Nessuno raccolto"}
-                  seleziona={scegli && sviluppi.length > 1 ? id => scegli({ sviluppi: id }) : undefined} />
-                <p>Indagini e misure non accertano responsabilità. Gli esiti possono cambiare nei gradi successivi.</p>
+                <Barre
+                  titolo="Precisione del luogo"
+                  righe={distribuzione(items, (e) => [e.luogo.livello])}
+                  totale={items.length}
+                />
+                <p>
+                  Per {locali} schede su {items.length} è indicata una zona, una
+                  strada o una piazza.
+                </p>
               </div>
-              <Barre titolo="Luoghi indicati" righe={distribuzione(items, e => [e.luogo.id])} totale={items.length}
-                etichetta={id => luoghi.get(id)!}
-                seleziona={scegli && luoghi.size > 1 ? id => scegli({ luogo: id }) : undefined} />
-              {mostraFamiglie && <Barre titolo="Tipologie" righe={tipologie} totale={items.length} etichetta={nomeTipo}
-                seleziona={scegli && (codice => scegli({ tipo: codice }))} />}
+              <Barre
+                titolo="Luoghi indicati"
+                righe={distribuzione(items, (e) => [e.luogo.id])}
+                totale={items.length}
+                etichetta={(id) => luoghi.get(id)!}
+                seleziona={
+                  scegli && luoghi.size > 1
+                    ? (id) => scegli({ luogo: id })
+                    : undefined
+                }
+              />
+              {mostraFamiglie && (
+                <Barre
+                  titolo="Tipologie"
+                  righe={tipologie}
+                  totale={items.length}
+                  etichetta={nomeTipo}
+                  seleziona={scegli && ((codice) => scegli({ tipo: codice }))}
+                />
+              )}
             </div>
-            <p>Le barre mostrano quote sul totale selezionato. Per i giorni della settimana contano solo le date esatte.</p>
+            <p>
+              Le barre mostrano quote sul totale selezionato. Per i giorni della
+              settimana contano solo le date esatte.
+            </p>
           </details>
         </>
       )}
       <details>
-        <summary>Copertura delle fonti</summary>
-        <p>Testate citate nella selezione: {fonti.size}. Più testate possono riprendere lo stesso comunicato.</p>
-        <CoperturaArchivi />
+        <summary>Come leggere i dati</summary>
+        <p>
+          La rassegna descrive le notizie raccolte, non il rischio di reato. Il
+          confronto annuale usa i mesi conclusi. Il grafico mensile esclude gli
+          intervalli tra più mesi. I luoghi e gli sviluppi riguardano tutta la
+          selezione. Ogni episodio conta una volta per categoria. Per gli
+          sviluppi compare solo la fase più recente.
+        </p>
       </details>
     </section>
   );

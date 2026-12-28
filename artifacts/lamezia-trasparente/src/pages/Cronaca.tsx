@@ -415,13 +415,23 @@ export function Cronaca() {
   const confrontabili = [!tutta && "Ipotesi di reato", ...attivi.filter(({ key }) => key !== "mese" && key !== "giorno").map(({ label }) => label), f.q.trim()]
     .filter(Boolean).join(" · ");
   const senzaPeriodo = filtra(base, { ...f, mese: "", giorno: "" });
+  const mappa = (vista === "Statistiche" || vista === "Mappa") && (
+          <Suspense fallback={<MapSkeleton className="cr-map" />}>
+            <Mappa mostraLuoghi={vista === "Statistiche"} fino={aggiornato} filtro={f.giorno.slice(0,7) || f.mese} items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo}
+              tutta={tutta} cambia={valore => {
+                setTutta(valore);
+                modifica({ luogo: "" });
+              }}
+              onLeggi={vaiAiRisultati} scegli={luogo => modifica({ luogo })} />
+          </Suspense>
+  );
   const filtrata = Object.values(f).some(Boolean) || !tutta;
   return (
     <div className="cr-page" data-view={vista}>
       <div className="civic-wrap cr-mast">
         <header className="cr-edizione">
           <h1>Cronache <em>di Lamezia</em></h1>
-          <p>{archivio.length} episodi · {numeroArticoli(archivio)} articoli</p>
+          {vista !== "Statistiche" && <p>{archivio.length} episodi · {numeroArticoli(archivio)} articoli</p>}
           <img src={edicola} alt="" width="960" height="480" />
           <button type="button" aria-label="Informazioni sulla rassegna" aria-expanded={nota} onClick={() => setNota(!nota)}><Info size={18} /></button>
         </header>
@@ -474,7 +484,7 @@ export function Cronaca() {
           }}><Search size={19} /></button>
           <button type="button" className="cr-tool" aria-label="Mostra o nascondi strumenti" aria-expanded={strumenti} onClick={() => setStrumenti(!strumenti)}><SlidersHorizontal size={19} /></button>
         </div>
-        <section data-tools={strumenti || vista === "Statistiche" || (filtrata && vista === "Episodi")}
+        <section data-tools={strumenti || (filtrata && vista === "Episodi")}
           tabIndex={-1}
           ref={filtri}
           aria-label="Filtri della rassegna"
@@ -677,7 +687,7 @@ export function Cronaca() {
           </div>
         )}
         {vista === "Statistiche" && (
-          <Statistiche items={risultati} fino={aggiornato} filtro={f.mese} giorno={f.giorno}
+          <Statistiche categorie={famiglie} mappa={mappa} items={risultati} fino={aggiornato} filtro={f.mese} giorno={f.giorno}
             famiglia={f.famiglia} tipo={f.tipo} scegli={modifica} senzaPeriodo={senzaPeriodo}
             confronto={<ConfrontoAnnuale items={senzaPeriodo} fino={aggiornato}
               titolo={confrontabili || (tutta ? "Intero archivio" : "Ipotesi di reato")} />} />
@@ -724,16 +734,7 @@ export function Cronaca() {
             </div>
           </details>
         )}
-        {vista === "Mappa" && (
-          <Suspense fallback={<MapSkeleton className="cr-map" />}>
-            <Mappa fino={aggiornato} filtro={f.giorno.slice(0,7) || f.mese} items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo}
-              tutta={tutta} cambia={valore => {
-                setTutta(valore);
-                modifica({ luogo: "" });
-              }}
-              onLeggi={vaiAiRisultati} scegli={luogo => modifica({ luogo })} />
-          </Suspense>
-        )}
+        {vista === "Mappa" && mappa}
         <section tabIndex={-1} aria-labelledby="cr-list">
           <div className="cr-result" data-compact={!filtrata && vista === "Episodi"}>
             <h2 id="cr-list" ref={resultTitle} tabIndex={-1} aria-live="polite" aria-atomic="true">
