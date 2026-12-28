@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-28",
+    branch: "decisioni",
+    kind: "addition",
+    title: "Lettura locale delle sedute",
+    text: "Apri una trascrizione sul dispositivo, sfoglia i capitoli e cerca gli interventi o le delibere.",
+    href: "/archivio-sedute",
+    ref: 2670,
+  },
+  {
+    on: "2026-12-28",
     branch: "chi-governa",
     kind: "revision",
     title: "Seggi del Consiglio e deleghe della Giunta",
