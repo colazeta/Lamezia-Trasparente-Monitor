@@ -1,8 +1,78 @@
 {
   "schemaVersion": "albo-current-contracts.v1",
-  "observedAt": "2026-12-24T15:46:59.553Z",
+  "observedAt": "2026-12-28T19:36:11.325Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {
+      "cig": "BE538DDC98",
+      "publicationNumber": "2026/4315",
+      "actDate": "2026-12-28",
+      "publicationDate": "2026-12-28",
+      "expiresOn": "2027-01-12",
+      "kind": "liquidation",
+      "direct": true,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BE47FA1063",
+      "publicationNumber": "2026/4314",
+      "actDate": "2026-12-28",
+      "publicationDate": "2026-12-28",
+      "expiresOn": "2027-01-12",
+      "kind": "liquidation",
+      "direct": true,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "B10F05AA17",
+      "publicationNumber": "2026/4311",
+      "actDate": "2026-12-28",
+      "publicationDate": "2026-12-28",
+      "expiresOn": "2027-01-12",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "B24820344C",
+      "publicationNumber": "2026/4309",
+      "actDate": "2026-12-28",
+      "publicationDate": "2026-12-28",
+      "expiresOn": "2027-01-12",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE307C22A7",
+      "publicationNumber": "2026/4282",
+      "actDate": "2026-12-23",
+      "publicationDate": "2026-12-24",
+      "expiresOn": "2027-01-08",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BC601A2A2A",
+      "publicationNumber": "2026/4278",
+      "actDate": "2026-12-23",
+      "publicationDate": "2026-12-23",
+      "expiresOn": "2027-01-07",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Fornitura"
+    },
+    {
+      "cig": "BE3B37DA0F",
+      "publicationNumber": "2026/4271",
+      "actDate": "2026-12-23",
+      "publicationDate": "2026-12-23",
+      "expiresOn": "2027-01-07",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Organizzazione di un evento"
+    },
     {
       "cig": "BE246E7C67",
       "publicationNumber": "2026/4257",
@@ -12,6 +82,46 @@
       "kind": "liquidation",
       "direct": false,
       "subject": "Determina comunale"
+    },
+    {
+      "cig": "BDD1D88E57",
+      "publicationNumber": "2026/4256",
+      "actDate": "2026-12-21",
+      "publicationDate": "2026-12-22",
+      "expiresOn": "2027-01-06",
+      "kind": "liquidation",
+      "direct": true,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE4793A7D5",
+      "publicationNumber": "2026/4255",
+      "actDate": "2026-12-21",
+      "publicationDate": "2026-12-22",
+      "expiresOn": "2027-01-06",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Lavori"
+    },
+    {
+      "cig": "BE58505536",
+      "publicationNumber": "2026/4254",
+      "actDate": "2026-12-21",
+      "publicationDate": "2026-12-22",
+      "expiresOn": "2027-01-06",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BE5A38E800",
+      "publicationNumber": "2026/4242",
+      "actDate": "2026-12-22",
+      "publicationDate": "2026-12-22",
+      "expiresOn": "2027-01-06",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
     },
     {
       "cig": "B6203B7834",
