@@ -468,11 +468,23 @@ export const delibereRecenti: DeliberaListItem[] = [
   ...index.records.map((r): DeliberaListItem => {
     if (r.organ !== "giunta" && r.organ !== "consiglio")
       throw new Error("Organo sconosciuto");
-    const { id, title, theme, visibility } = described(
+    const { id, title, theme, visibility, record } = described(
       r.registration,
       r.organ === "giunta" ? r.number : "",
     );
     const detail = reviewed[r.registration]?.detail;
+    // Moving an observed act into the cumulative index must not remove its
+    // already safe, unexpired municipal link. Match the exact public record.
+    const matchingRecord =
+      record?.source === "jcitygov" &&
+      record.kind === `delibera-${r.organ}` &&
+      record.act &&
+      record.act.number === r.number &&
+      record.act.date === r.actDate &&
+      record.start === r.start &&
+      record.end === r.end
+        ? record
+        : null;
     return {
       ...base(id, r.organ, title, theme),
       origin: "jcitygov",
@@ -485,7 +497,9 @@ export const delibereRecenti: DeliberaListItem[] = [
         detail && visibility !== "metadata_only"
           ? "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/" +
             detail
-          : null,
+          : matchingRecord && visibility !== "metadata_only"
+            ? officialRecordHref(matchingRecord)
+            : null,
       verificationStatus: "official_source_acquired",
       lastObservedAt: r.observedOn,
       publicVisibility: visibility,
