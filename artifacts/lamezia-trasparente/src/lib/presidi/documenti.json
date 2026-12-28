@@ -128,12 +128,13 @@
     "url": "https://piao.dfp.gov.it/data/documents/129469/PIAO_2024_2026.pdf#page=58",
     "data": "2024-08-09",
     "fatto": "Nel riesame del 2023 il Comune riferisce un’attuazione ampia del piano. Tra le difficoltà per il responsabile della prevenzione segnala carenza di personale e cumulo di adempimenti. La mappatura dei processi è indicata come parziale.",
-    "limite": "È una valutazione organizzativa storica dell’ente. Occorre confrontarla con le misure e i risultati dei cicli successivi. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
+    "limite": "È una valutazione organizzativa storica dell’ente. Occorre confrontarla con le misure e i risultati dei cicli successivi. Copia del Portale PIAO verificata il 28 dicembre 2026.",
     "osservata": "2026-12-13",
     "tipo": "organizzazione",
     "seguito": "Nel PIAO successivo quali processi sono entrati nella mappatura e quali risorse sono state assegnate al responsabile della prevenzione?",
     "livello": "resoconto",
-    "passaggio": "riesame-2023"
+    "passaggio": "riesame-2023",
+    "copia": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2F2024-2026%2F9065%2F9065_23017_82b55fa20b4ae6b4b94e2ce88de04426_PIAO_2024_2026.pdf#page=58"
   },
   {
     "scheda": "CTL-02",
@@ -163,10 +164,11 @@
     "url": "https://piao.dfp.gov.it/data/documents/129469/PIAO_2024_2026.pdf#page=46",
     "data": "2024-08-09",
     "fatto": "Il piano comunale attribuisce il ruolo di gestore alla dirigenza del settore economico-finanziario.",
-    "limite": "Il documento descrive il ruolo in quel ciclo. Non consente di verificarne l’attuale operatività o di conoscere singole comunicazioni. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
+    "limite": "Il documento descrive il ruolo in quel ciclo. Non consente di verificarne l’attuale operatività o di conoscere singole comunicazioni. Copia del Portale PIAO verificata il 28 dicembre 2026.",
     "osservata": "2026-12-13",
     "tipo": "documento",
-    "livello": "piano"
+    "livello": "piano",
+    "copia": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2F2024-2026%2F9065%2F9065_23017_82b55fa20b4ae6b4b94e2ce88de04426_PIAO_2024_2026.pdf#page=46"
   },
   {
     "scheda": "FOI-01",
@@ -174,11 +176,12 @@
     "url": "https://piao.dfp.gov.it/data/documents/129469/PIAO_2024_2026.pdf#page=60",
     "data": "2024-08-09",
     "fatto": "Nel riesame il Comune riferisce di aver istituito il registro degli accessi per tutti i settori e le unità organizzative autonome, con indicazione degli esiti.",
-    "limite": "Per valutare la tempestività occorrono le date delle singole fasi e le eventuali sospensioni, senza dati dei richiedenti. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
+    "limite": "Per valutare la tempestività occorrono le date delle singole fasi e le eventuali sospensioni, senza dati dei richiedenti. Copia del Portale PIAO verificata il 28 dicembre 2026.",
     "osservata": "2026-12-13",
     "tipo": "documento",
     "livello": "resoconto",
-    "passaggio": "registro-dichiarato"
+    "passaggio": "registro-dichiarato",
+    "copia": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2F2024-2026%2F9065%2F9065_23017_82b55fa20b4ae6b4b94e2ce88de04426_PIAO_2024_2026.pdf#page=60"
   },
   {
     "scheda": "WHB-01",
@@ -314,25 +317,27 @@
   },
   {
     "scheda": "ORG-03",
-    "titolo": "PIAO 2024–2026, controlli sugli incarichi dirigenziali, pp. 148–149",
+    "titolo": "PIAO 2024–2026, controlli sugli incarichi dirigenziali, pp. 149–150",
     "url": "https://piao.dfp.gov.it/data/documents/129469/PIAO_2024_2026.pdf#page=148",
     "data": "2024-08-09",
     "fatto": "Il piano prevede un controllo prima del conferimento e l’aggiornamento annuale della dichiarazione. Distingue il rapporto tra dichiarazioni e incarichi da quello tra verifiche e dichiarazioni.",
-    "limite": "I valori indicati sono obiettivi. Per verificarne il raggiungimento occorre il consuntivo, chiarendo il perimetro dei controlli a campione. Copia storica indicizzata, collegamento originario non disponibile all’ultima verifica.",
+    "limite": "I valori indicati sono obiettivi. Per verificarne il raggiungimento occorre il consuntivo, chiarendo il perimetro dei controlli a campione. Copia del Portale PIAO verificata il 28 dicembre 2026.",
     "osservata": "2026-12-13",
     "tipo": "documento",
-    "livello": "piano"
+    "livello": "piano",
+    "copia": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2F2024-2026%2F9065%2F9065_23017_82b55fa20b4ae6b4b94e2ce88de04426_PIAO_2024_2026.pdf#page=149"
   },
   {
     "scheda": "ORG-02",
-    "titolo": "PIAO 2024–2026, composizione delle commissioni, pp. 150–151",
+    "titolo": "PIAO 2024–2026, composizione delle commissioni, pp. 151",
     "url": "https://piao.dfp.gov.it/data/documents/129469/PIAO_2024_2026.pdf#page=150",
     "data": "2024-08-09",
     "fatto": "Il piano include la formazione delle commissioni tra le attività per cui acquisire la dichiarazione sulle cause ostative. Individua come indicatore il rapporto tra controlli e nomine o conferimenti.",
-    "limite": "La misura comprende anche altri incarichi. Occorre isolare le nomine nelle commissioni di concorso e documentare le verifiche in forma aggregata. Copia storica indicizzata, collegamento originario non disponibile all’ultima verifica.",
+    "limite": "La misura comprende anche altri incarichi. Occorre isolare le nomine nelle commissioni di concorso e documentare le verifiche in forma aggregata. Copia del Portale PIAO verificata il 28 dicembre 2026.",
     "osservata": "2026-12-13",
     "tipo": "documento",
-    "livello": "piano"
+    "livello": "piano",
+    "copia": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2F2024-2026%2F9065%2F9065_23017_82b55fa20b4ae6b4b94e2ce88de04426_PIAO_2024_2026.pdf#page=151"
   },
   {
     "scheda": "ORG-02",
@@ -614,5 +619,105 @@
     "osservata": "2026-12-21",
     "tipo": "documento",
     "livello": "piano"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "Giunta n. 241 · approvazione del PIAO, p. 5",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_b9132c0a2804790647748318a6bda35d_copia_Delibera_n_241_Prop_2026_2504_2.pdf#page=5",
+    "data": "2026-09-30",
+    "fatto": "La Giunta approva il piano 2026–2028 con gli allegati.",
+    "limite": "L’approvazione non dimostra l’attuazione delle misure.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "decisione"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "PIAO · allegato 6, mappatura dei processi",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_0f3265cf97bbceada86b6ae3f92bc9cd_06._2026_2028_Contesto_interno_gestionale_-_Mappatura_dei_processi._Conferma_2025_2027.xlsx",
+    "data": "2026-09-30",
+    "fatto": "Consultabili 901 schede nella mappa generale. L’ufficio anticorruzione ha un allegato distinto.",
+    "limite": "È confermata la mappatura precedente, salvo la sperimentazione. La copertura complessiva resta da verificare.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "atto",
+    "passaggio": "mappa-piao-2026"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "PIAO · allegato 5, foglio Mappatura Processi-Attività",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_76c18f2d5dbb0dbbb03928afce09f68a_05._2026_2028_Allegato_unico_alla_sottosezione_2.3__-_Mappatura_ufficioRPCT.xlsx",
+    "data": "2026-09-30",
+    "fatto": "Il foglio dell’ufficio anticorruzione distingue attività, responsabilità e misure.",
+    "limite": "Senza una chiave comune non si sommano queste voci alle schede dell’allegato 6.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "piano"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "PIAO aggiornato · evidenze della mappatura, p. 16",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=PIAO%2Fc_m208%2F2026-2028%2FPIAO_COMUNE_LAMEZIA_TERME_2026_2028_agg_10-12-2026_15_52_45.pdf#page=16",
+    "data": "2026-12-04",
+    "fatto": "Il riepilogo indica 905 processi. La variazione di dicembre riguarda il fabbisogno di personale.",
+    "limite": "Resta da raccordare il perimetro del riepilogo con gli allegati 5 e 6.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "piano"
+  },
+  {
+    "scheda": "CTL-01",
+    "titolo": "Piano della performance · Segreteria, obiettivo 5, p. 9",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_03a92692a6cdbb65361ecca21cd721a5_01._Piano_della_Performance_2026.pdf#page=9",
+    "data": "2026-09-30",
+    "fatto": "Previsto l’invio del rapporto 2025 entro ottobre e la preparazione dei controlli 2026 entro dicembre.",
+    "limite": "Date previste nel piano iniziale. Servono protocollo, rilievi e risposte degli uffici per verificare il seguito.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "piano"
+  },
+  {
+    "scheda": "BEN-01",
+    "titolo": "Determina 2136 · avviso locazioni, pp. 1–5",
+    "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/display/295886?p_p_state=pop_up",
+    "data": "2026-12-21",
+    "fatto": "Il Comune pubblica l’avviso con i criteri e tre modelli nella scheda della determina.",
+    "limite": "L’avviso non prova come siano state istruite le domande.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "avviso"
+  },
+  {
+    "scheda": "BEN-02",
+    "titolo": "Patrocinio · R.G. 2112/2026, dispositivo p. 2 e visto p. 1",
+    "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/display/297468?p_p_state=pop_up",
+    "data": "2026-12-17",
+    "fatto": "La determina impegna la spesa e rinvia la liquidazione alla rendicontazione.",
+    "limite": "Il visto riguarda l’impegno. Restano da verificare il rendiconto e l’eventuale pagamento.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "atto"
+  },
+  {
+    "scheda": "BEN-02",
+    "titolo": "Patrocinio · R.G. 2121/2026, dispositivo p. 2 e visto p. 1",
+    "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/display/297467?p_p_state=pop_up",
+    "data": "2026-12-17",
+    "fatto": "La determina impegna la spesa e rinvia la liquidazione alla rendicontazione.",
+    "limite": "Il visto riguarda l’impegno. Restano da verificare il rendiconto e l’eventuale pagamento.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "atto"
+  },
+  {
+    "scheda": "BEN-02",
+    "titolo": "Patrocinio · R.G. 2124/2026, dispositivo p. 2 e visto p. 1",
+    "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/display/297157?p_p_state=pop_up",
+    "data": "2026-12-18",
+    "fatto": "La determina impegna la spesa e rinvia la liquidazione alla rendicontazione.",
+    "limite": "Il visto riguarda l’impegno. Restano da verificare il rendiconto e l’eventuale pagamento.",
+    "osservata": "2026-12-28",
+    "tipo": "documento",
+    "livello": "atto"
   }
 ]
