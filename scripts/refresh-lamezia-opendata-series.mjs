@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -41,14 +42,74 @@ const MUNICIPAL_SERIES = [
   },
 ];
 
+// The same publisher exposes a CKAN catalogue and a public CSV. The two
+// catalogues have distinct ingestion clocks. Never copy a timestamp between
+// them or publish a changed edition without the primary metadata and builder.
+export async function confirmMunicipalCopy(series, local, request = fetch) {
+  const { metadata: m } = local;
+  const dataset = new URL(series.detailUrl).pathname.split("/").at(-1);
+  const ckan = "https://www.opendata.maggioli.cloud";
+  const portal = "https://opendata.comune.lamezia-terme.cz.it";
+  const path = "/dataset/" + dataset + "/resource/" + series.resourceId + "/download/";
+  const csv = new URL(m.source_csv_url);
+  if (m.dataset_id !== dataset || m.resource_id !== series.resourceId ||
+      m.organization !== "comune-di-lamezia-terme" || csv.href !== portal + csv.pathname ||
+      !csv.pathname.startsWith(path) || !/^[a-z0-9-]+\.csv$/.test(csv.pathname.slice(path.length)))
+    throw new Error("Unrecognised municipal distribution");
+  async function bytes(url, mime, limit) {
+    const response = await request(url, {
+      redirect: "error", signal: AbortSignal.timeout(20000),
+      headers: { Accept: mime, "User-Agent": USER_AGENT },
+    });
+    if (response.status !== 200 || !response.body ||
+        response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== mime ||
+        Number(response.headers.get("content-length")) > limit) {
+      await response.body?.cancel();
+      throw new Error("Municipal verification unavailable: HTTP " + response.status);
+    }
+    const parts = [];
+    let length = 0;
+    for await (const chunk of response.body) {
+      length += chunk.length;
+      if (length > limit) throw new Error("Municipal verification exceeded size limit");
+      parts.push(chunk);
+    }
+    return Buffer.concat(parts);
+  }
+  const payload = JSON.parse((await bytes(ckan + "/api/3/action/package_show?id=" + dataset,
+    "application/json", 512 * 1024)).toString("utf8"));
+  const catalog = payload.result;
+  const rows = catalog?.resources?.filter(x => x.id === series.resourceId) ?? [];
+  const row = rows[0];
+  const license = "Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)";
+  if (payload.success !== true || catalog?.state !== "active" || catalog.private !== false ||
+      catalog.organization?.name !== m.organization || catalog.organization?.state !== "active" ||
+      catalog.id !== dataset || catalog.name !== m.dataset_name ||
+      catalog.license_id !== license || catalog.license_title !== license ||
+      m.license_id !== license || m.license_title !== license || m.license_type !== LICENSE_CCBY40 ||
+      rows.length !== 1 || row.package_id !== dataset || row.state !== "active" ||
+      row.license_type !== LICENSE_CCBY40 || row.format !== "CSV" || row.mimetype !== "text/csv" ||
+      row.url !== ckan + csv.pathname || !Number.isSafeInteger(row.size) || row.size <= 0 ||
+      !/^[a-f0-9]{32}$/.test(row.hash) || row.hash !== m.resource_hash ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(row.last_modified) ||
+      row.last_modified.slice(0, 19) + ".000Z" !== m.resource_last_modified)
+    throw new Error("CKAN cannot confirm the exact retained municipal edition");
+  const content = await bytes(csv.href, "text/csv", 2 * 1024 * 1024);
+  // Compare the publisher's CKAN checksum, never use it to authenticate a source.
+  if (content.length !== row.size || createHash("md5").update(content).digest("hex") !== row.hash)
+    throw new Error("Municipal CSV differs from the checked edition");
+}
+
 // Keep failures independent, but never stage the failed lane's output or cache.
 export async function refreshOpenData({
   root = REPO_ROOT,
   run = runNodeScript,
   getJson = fetchJson,
+  request = fetch,
 } = {}) {
   const states = {};
   const failures = [];
+  const confirmedCopies = [];
   try {
     run("scripts/check-lamezia-air-traffic-delta.mjs", { root });
     // A data-reuse authorization is not authorization for scheduled retrieval.
@@ -70,7 +131,16 @@ export async function refreshOpenData({
     try {
       await withRollback(root, paths, async () => {
         const local = await readGeneratedJson(root, series.output);
-        const remote = await getJson(series.detailUrl);
+        let remote;
+        try {
+          remote = await getJson(series.detailUrl);
+        } catch (error) {
+          if (error?.status !== 403) throw error;
+          await confirmMunicipalCopy(series, local, request);
+          confirmedCopies.push(series.id);
+          console.warn("::warning::" + series.id + ": metadata HTTP 403. Identical edition verified via public CKAN and municipal CSV. No new edition accepted.");
+          return;
+        }
         const resource = remote.resources?.find(
           (candidate) => candidate.id === series.resourceId,
         );
@@ -128,7 +198,7 @@ export async function refreshOpenData({
     root,
     env: { ...process.env, LAMEZIA_OPENDATA_CHECK_RESULTS: JSON.stringify(publicStates) },
   });
-  return { states, failures };
+  return { states, failures, confirmedCopies };
 }
 
 class RollbackError extends AggregateError {}
@@ -223,8 +293,8 @@ function runNodeScript(relativePath, { root, env = process.env }) {
   }
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url, {
+export async function fetchJson(url, request = fetch, pause = ms => new Promise(resolve => setTimeout(resolve, ms))) {
+  const read = () => request(url, {
     headers: {
       Accept: "application/json",
       "User-Agent": USER_AGENT,
@@ -232,8 +302,15 @@ async function fetchJson(url) {
     signal: AbortSignal.timeout(30_000),
   });
 
+  let response = await read();
+  if ([500, 502, 503, 504].includes(response.status) && !response.headers.has("retry-after")) {
+    await response.body?.cancel();
+    await pause(1500);
+    response = await read();
+  }
   if (!response.ok) {
-    throw new Error(`HTTP ${response.status} while checking ${url}`);
+    await response.body?.cancel();
+    throw Object.assign(new Error(`HTTP ${response.status} while checking ${url}`), { status: response.status });
   }
 
   return response.json();
@@ -242,6 +319,8 @@ async function fetchJson(url) {
 async function main() {
   const result = await refreshOpenData();
   const lines = Object.entries(result.states).map(([id, status]) => `- ${id}: ${status}`);
+  for (const id of result.confirmedCopies)
+    lines.push("- " + id + ": API HTTP 403 · edizione invariata confermata su CKAN e CSV comunale");
   console.log(`Open Data source checks (not deployment):\n${lines.join("\n")}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
     const { appendFile } = await import("node:fs/promises");

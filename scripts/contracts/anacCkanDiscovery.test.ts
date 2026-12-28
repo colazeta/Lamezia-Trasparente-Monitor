@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  AnacSourceRefusal,
+  checkAnacDataResponse,
   buildAnacCigPackageIds,
   selectAnacCigArchiveCandidates,
 } from "./anacCkanDiscovery";
@@ -207,5 +209,37 @@ describe("ANAC CKAN CIG discovery", () => {
       ),
       [],
     );
+  });
+});
+
+describe("ANAC responses before JSON or ZIP parsing", () => {
+  for (const [status, type, retryAfter] of [
+    [200, "Text/HTML; charset=UTF-8", false],
+    [200, "application/xhtml+xml", false],
+    [401, "application/json", false],
+    [403, "text/html", false],
+    [429, "text/plain", false],
+    [503, "text/plain", true],
+  ] as const) {
+    it(`does not retry or disclose ${status} ${type}`, async () => {
+      const headers = new Headers({ "content-type": type });
+      if (retryAfter) headers.set("retry-after", "3600");
+      const response = new Response("sensitive diagnostic", { status, headers });
+      await assert.rejects(checkAnacDataResponse(response), (error) =>
+        error instanceof AnacSourceRefusal && error.message.includes(String(status)) &&
+        !error.message.includes("sensitive"));
+      assert.equal(response.bodyUsed, true);
+    });
+  }
+
+  it("leaves data and transient errors to the existing validators and retry budget", async () => {
+    for (const [status, type] of [
+      [200, "application/zip"], [200, "application/json"], [200, "application/octet-stream"],
+      [503, "text/html"], [408, "text/plain"],
+    ] as const) {
+      const response = new Response("payload", { status, headers: { "content-type": type } });
+      await checkAnacDataResponse(response);
+      assert.equal(await response.text(), "payload");
+    }
   });
 });
