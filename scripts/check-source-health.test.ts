@@ -743,3 +743,44 @@ test("scheduled inventory includes every other cron workflow and real snapshot e
   assert.match(state.markdown, /Ultimo mese · \d{4}-\d{2}/);
   assert.doesNotMatch(state.markdown, /Copia non leggibile|Data assente/);
 });
+
+test("acquisition, observation and release dates remain independent", async () => {
+  const { evidenceTimes, chronology } = await import("./sourceChronology");
+  const derived = evidenceTimes("municipal", { metadata: {
+    resource_last_modified: "2026-12-21T18:17:23+01:00", generated_at: "2026-12-22",
+  } });
+  assert.equal(derived.modified, "2026-12-21 17:17");
+  assert.equal(derived.acquired, undefined);
+  assert.equal(derived.read, undefined);
+  assert.equal(derived.generated, "2026-12-22");
+  assert.equal(evidenceTimes("observedAt", {observedAt:"2026-02-31"}).read, undefined);
+  assert.equal(evidenceTimes("lastSuccessAt", {lastAttemptAt:"2026-12-27"}).acquired, undefined);
+  const stale = evidenceTimes("acquired_at", { projects: [
+    { opencup_acquisition: { acquired_at: "2026-12-17", status_observed_at: "2026-12-27" } },
+    { opencup_acquisition: { acquired_at: "2026-09-01" } },
+  ] });
+  assert.equal(stale.acquired, "2026-12-17");
+  const view = await chronology();
+  assert.match(view, /OpenCUP/);
+  assert.doesNotMatch(view, /Copia illeggibile/);
+  assert.equal(view.split("\n").filter(x => x.startsWith("| ") && x.endsWith("— |")).length, 14);
+});
+
+test("publish confirmation requires live SHA, successful Pages and complete comparison", async () => {
+  const { verifiedRelease, chronology } = await import("./sourceChronology");
+  const live = "a".repeat(40), local = "b".repeat(40);
+  const run = { head_sha: live, conclusion: "success", updated_at: "2026-12-26T21:40:00Z",
+    head_branch: "main", path: ".github/workflows/cloudflare-pages-deploy.yml" };
+  const diff = { status: "ahead", behind_by: 0, base_commit: {sha:live},
+    files: [{filename:"new", previous_filename:"data/public/albo/registro.json"}] };
+  assert.equal(verifiedRelease(live, local, {...run, conclusion:"cancelled"}, diff), undefined);
+  assert.equal(verifiedRelease(live, local, {...run, head_sha:local}, diff), undefined);
+  assert.equal(verifiedRelease(live, local, run, {...diff, behind_by:1}), undefined);
+  assert.equal(verifiedRelease(live, local, run, {...diff, files:Array(300).fill(diff.files[0])}), undefined);
+  const proof = verifiedRelease(live, local, run, diff);
+  assert.ok(proof);
+  const view = await chronology(proof);
+  assert.match(view, /Registro Albo .*Copia diversa/);
+  assert.match(view, /Aeroporto .*2026-12-26 21:40/);
+  assert.equal(verifiedRelease(live, live, run, undefined)?.changed.size, 0);
+});
