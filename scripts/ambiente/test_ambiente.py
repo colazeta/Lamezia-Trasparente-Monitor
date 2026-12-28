@@ -81,3 +81,42 @@ class TestEnvironment(unittest.TestCase):
             new = monitor.poll(prior, T)
         self.assertEqual(scan.call_count, 36)
         self.assertEqual(new["gaps"],[["2026-06-28T03:30:00Z","2026-06-28T06:20:00Z"]])
+
+    def test_upstream_reversion_preserves_observations_and_reports_failure(self):
+        old_air = {name: dict(name=name, t="2026-06-27" if name.startswith("PM") else stamp(T),
+                              v=10, n=20, median=8) for name in monitor.GASES}
+        prior = dict(schema=1, checked=stamp(T-timedelta(hours=2)), cycle=stamp(T),
+                     problems=[], missing=[], gaps=[], points=[], N20=stamp(T), N21=stamp(T),
+                     airChecked=stamp(T-timedelta(hours=7)), air=list(old_air.values()),
+                     wind={"t":stamp(T), "deg":270, "km":24})
+
+        def source(name, *_):
+            result = dict(old_air[name], v=11)
+            if name == "NO2":
+                result["t"] = stamp(T-timedelta(hours=1))
+            if name == "PM10":
+                result["t"] = "2026-06-26"
+            return result
+
+        with patch("meteosat.latest", return_value=T), patch("monitor.air", side_effect=source), \
+                patch("monitor.wind", return_value={"t":stamp(T-timedelta(hours=1)), "deg":80, "km":5}):
+            new = monitor.poll(prior, T)
+        air = {v["name"]:v for v in new["air"]}
+        self.assertEqual(air["NO2"], old_air["NO2"])
+        self.assertEqual(air["PM10"], old_air["PM10"])
+        self.assertEqual(air["CO"]["v"], 11)  # correction at the same observation time
+        self.assertEqual(new["wind"], prior["wind"])
+        self.assertEqual(new["airChecked"], stamp(T))  # check date is not observation date
+        self.assertEqual(set(new["problems"]), {"NO2","PM10","LICA"})
+
+        # A later successful acquisition with a newer observation clears the hold.
+        later = T+timedelta(hours=6)
+        next_prior = dict(new, cycle=stamp(later), N20=stamp(later), N21=stamp(later))
+        def restored(name, *_):
+            return dict(air[name], t="2026-06-28" if name.startswith("PM") else stamp(later))
+        with patch("meteosat.latest", return_value=later), patch("monitor.air", side_effect=restored), \
+                patch("monitor.wind", return_value={"t":stamp(later), "deg":90, "km":10}):
+            recovered = monitor.poll(next_prior, later)
+        self.assertEqual(recovered["problems"], [])
+        self.assertEqual(recovered["wind"]["t"], stamp(later))
+        self.assertEqual({v["name"]:v for v in recovered["air"]}["NO2"]["t"], stamp(later))
