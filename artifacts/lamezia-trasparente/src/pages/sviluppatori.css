@@ -1,0 +1,121 @@
+/* API e riuso: righe da aprire e indirizzi da copiare, come Fonti e Feed. */
+.dv-page {
+  --dv-rule: 1px solid hsl(var(--border));
+  --dv-copy: hsl(var(--muted-foreground));
+  padding-block: clamp(1.75rem, 3.6vw, 3.5rem) 4rem;
+  overflow-wrap: anywhere;
+}
+.dv-page > section { margin-top: 2.5rem; }
+.dv-page h2 {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.3;
+}
+.dv-page h3 { font-size: 1.05rem; font-weight: 650; letter-spacing: -.025em; line-height: 1.32; }
+.dv-page p { max-width: 74ch; font-size: .94rem; line-height: 1.5; color: var(--dv-copy); }
+.dv-page h2 + p { margin-top: .3rem; }
+.dv-page p code { font: 600 .88em var(--app-font-sans); color: hsl(var(--foreground)); }
+.dv-list { margin-top: .9rem; border-top: var(--dv-rule); }
+.dv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+  align-items: center;
+  gap: .5rem 2rem;
+  min-height: 5rem;
+  padding-block: .8rem;
+  border-bottom: var(--dv-rule);
+}
+.dv-row > * { min-width: 0; }
+.dv-row h3 + p { margin-top: .15rem; font-size: .9rem; }
+.dv-row .dv-note { margin-top: .15rem; font-size: .83rem; }
+.dv-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.dv-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  font-size: .9rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.dv-links a:hover { text-decoration: underline; text-underline-offset: .22em; }
+
+.dv-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: .5rem;
+}
+.dv-example { display: flex; flex-direction: column; min-width: 0; }
+.dv-example > div { display: flex; align-items: center; justify-content: space-between; }
+.dv-example p { font-size: .9rem; }
+.dv-example pre { margin-top: auto; }
+.dv-page pre {
+  max-width: 100%;
+  max-height: 24rem;
+  overflow: auto;
+  overflow-wrap: normal;
+  padding: .9rem 1rem;
+  border-radius: .7rem;
+  background: hsl(var(--primary) / .055);
+  font: 500 .83rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: hsl(var(--foreground));
+}
+.dv-example p + pre { margin-top: .75rem; }
+.dv-page pre:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
+
+.dv-line { border-bottom: var(--dv-rule); }
+.dv-line > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem) auto;
+  align-items: center;
+  gap: .25rem 1.25rem;
+  min-height: 4rem;
+  padding-block: .7rem;
+  list-style: none;
+}
+.dv-line > summary::-webkit-details-marker { display: none; }
+.dv-line > summary > svg { color: hsl(var(--primary)); }
+.dv-line[open] > summary > svg { transform: rotate(180deg); }
+.dv-line:is([open], :hover) > summary :is(h3, code) { color: hsl(var(--primary)); }
+.dv-line > summary code { font: 600 .94rem/1.4 var(--app-font-sans); }
+.dv-line > summary code span { margin-right: .5rem; color: var(--dv-copy); font-weight: 500; }
+.dv-kind { font-size: .89rem; color: var(--dv-copy); }
+.dv-body { padding-bottom: 1.25rem; }
+.dv-definition > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: .25rem 1.5rem;
+  padding-block: .5rem;
+  font-size: .94rem;
+  line-height: 1.55;
+}
+.dv-definition dt { font-weight: 600; }
+.dv-definition dd { max-width: 74ch; color: var(--dv-copy); }
+.dv-kinds { margin-block: 1.25rem .5rem; }
+.dv-group { margin-top: 1.75rem; }
+.dv-group > h3::first-letter { text-transform: uppercase; }
+.dv-params {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem 1rem;
+  margin-block: .75rem;
+}
+.dv-params span { display: block; margin-bottom: .25rem; font-size: .83rem; color: var(--dv-copy); }
+.dv-params span code { font: 600 1em var(--app-font-sans); color: hsl(var(--foreground)); }
+.dv-params input { min-height: 2.75rem; font-size: 1rem; }
+.dv-run { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-block: .75rem; }
+.dv-run button { min-height: 2.75rem; }
+.dv-run [data-failed] { color: hsl(var(--destructive)); font-weight: 600; }
+
+@media (max-width: 56rem) {
+  .dv-row, .dv-examples { grid-template-columns: minmax(0, 1fr); }
+  .dv-row { padding-block: 1rem; }
+  .dv-line > summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .dv-line > summary > .dv-kind { grid-row: 2; }
+  .dv-line > summary > svg { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-width: 43rem) {
+  .dv-definition > div { grid-template-columns: minmax(0, 1fr); }
+}

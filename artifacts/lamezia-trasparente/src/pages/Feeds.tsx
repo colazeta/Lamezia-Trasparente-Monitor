@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "wouter";
-import { Check, Copy } from "lucide-react";
 import { useListThemes } from "@workspace/api-client-react";
 
+import { AddressField } from "@/components/AddressField";
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { SectionCover } from "@/components/layout/SectionCover";
@@ -44,34 +44,6 @@ function absoluteFeedUrl(path: string): string {
   return absoluteApiUrl(`/api${clean}`);
 }
 
-function CopyableUrl({ path, title }: { path: string; title: string }) {
-  const [copied, setCopied] = useState(false);
-  const url = absoluteFeedUrl(path);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
-
-  return (
-    <div className="fd-url">
-      <code title={url}>{url.replace(/^https?:\/\//, "")}</code>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={copied ? "Copiato" : `Copia indirizzo del feed: ${title}`}
-      >
-        {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-      </button>
-    </div>
-  );
-}
-
 function FeedRow({
   heading,
   description,
@@ -93,7 +65,7 @@ function FeedRow({
       </div>
       {children ?? (
         <>
-          <CopyableUrl path={path} title={title} />
+          <AddressField url={absoluteFeedUrl(path)} name={title} />
           <FeedSubscribeButton feedPath={path} title={title} />
         </>
       )}
