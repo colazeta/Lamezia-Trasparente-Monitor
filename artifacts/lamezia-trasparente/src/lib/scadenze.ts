@@ -26,6 +26,29 @@ export function isCurrent({ from, until }: Validity, now?: Date) {
   return (!from || from <= today) && today <= until;
 }
 
+/**
+ * Un atto era nella finestra di pubblicazione alla data della lettura
+ * dell’archivio. Non prova che sia ancora online oggi.
+ */
+export function isPublicationAtReading(
+  { start, end }: { start: string; end: string },
+  observedAt: string,
+) {
+  function validDay(value: string) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(value + "T00:00:00Z");
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }
+  const observation = new Date(observedAt);
+  return (
+    Number.isFinite(observation.getTime()) &&
+    validDay(start) &&
+    validDay(end) &&
+    start <= end &&
+    isCurrent({ from: start, until: end }, observation)
+  );
+}
+
 /** Il giorno civile che cade un certo numero di giorni dopo. */
 export function daysAfter(day: string, days: number) {
   const date = new Date(day + "T00:00:00Z");
