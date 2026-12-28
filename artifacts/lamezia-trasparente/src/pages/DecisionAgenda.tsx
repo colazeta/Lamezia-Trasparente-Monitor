@@ -127,8 +127,8 @@ function Session({ record, date, shared }: Entry) {
       : [];
   const href = "/convocazioni/" + record.id;
   return (
-    <article className="dc-entry">
-      <div className="dc-organ">
+    <article className="ap-entry">
+      <div className="ap-organ">
         <h2>{items.length ? <Link href={href}>{title}</Link> : title}</h2>
         {date.includes("T") && (
           <span>
@@ -147,13 +147,13 @@ function Session({ record, date, shared }: Entry) {
             ))}
           </ol>
           <Dialog>
-            <DialogTrigger className="dc-more">
+            <DialogTrigger className="ap-more">
               {items.length === 1
                 ? "Leggi il punto all’ordine del giorno"
                 : "Vedi tutti i " + items.length + " punti"}
               <ArrowRight size={18} aria-hidden />
             </DialogTrigger>
-            <DialogContent className="dc-dialog" withCloseButton={false}>
+            <DialogContent className="ap-dialog" withCloseButton={false}>
               <DialogTitle>Ordine del giorno</DialogTitle>
               <DialogClose aria-label="Chiudi">
                 <X size={20} aria-hidden />
@@ -162,7 +162,7 @@ function Session({ record, date, shared }: Entry) {
                 {title} · {formatSessionDate(date)}
               </DialogDescription>
               <div
-                className="dc-scroll"
+                className="ap-scroll"
                 tabIndex={0}
                 role="region"
                 aria-label="Punti e fonti"
@@ -182,7 +182,7 @@ function Session({ record, date, shared }: Entry) {
           </Dialog>
         </>
       ) : (
-        <Link className="dc-more" href={href}>
+        <Link className="ap-more" href={href}>
           {shared
             ? "L’avviso riguarda più date. Apri la scheda"
             : "Apri la convocazione"}
@@ -220,12 +220,12 @@ export default function DecisionAgenda({
   if (!active) return null;
   const multipleMonths = days[0].slice(0, 7) !== days.at(-1)!.slice(0, 7);
   return (
-    <section aria-labelledby="home-upcoming-sessions" className="dc-agenda">
-      <div className="dc-top">
+    <section aria-labelledby="home-upcoming-sessions" className="ap-agenda">
+      <div className="ap-top">
         <h2 id="home-upcoming-sessions">Convocazioni</h2>
         <span>{labelForMonth(active.slice(0, 7))}</span>
       </div>
-      <div className="dc-dates" role="group" aria-label="Scegli una data">
+      <div className="ap-dates" role="group" aria-label="Scegli una data">
         {days.map((day) => {
           const stamp = new Date(day + "T00:00:00Z");
           return (
@@ -235,7 +235,7 @@ export default function DecisionAgenda({
               onClick={() => onPick(day)}
               aria-pressed={day === active}
               aria-label={formatSessionDate(day)}
-              aria-controls="dc-selected"
+              aria-controls="ap-selected"
             >
               <b>{stamp.getUTCDate()}</b>
               <span>
@@ -247,7 +247,7 @@ export default function DecisionAgenda({
           );
         })}
       </div>
-      <div id="dc-selected" aria-live="polite">
+      <div id="ap-selected" aria-live="polite">
         {groups.get(active)!.map((item) => (
           <Session key={item.record.id} {...item} />
         ))}
