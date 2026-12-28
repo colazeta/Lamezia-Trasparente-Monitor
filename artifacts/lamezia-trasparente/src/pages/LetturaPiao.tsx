@@ -1,9 +1,37 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { categorie, rilievi, type Categoria } from "../lib/piao/rilievi";
 import { fonti, linkFonte } from "../lib/piao/fonti";
 import "./letturaPiao.css";
+
+const termineConsultazione = Date.parse("2027-01-05T12:00:00+01:00");
+const avvisoConsultazione = "https://www.comune.lamezia-terme.cz.it/it/news/avviso-pubblico-per-la-consultazione-sul-piao-2027-2029";
+
+function ConsultazionePiao() {
+  const [chiusa, setChiusa] = useState(() => Date.now() >= termineConsultazione);
+  useEffect(() => {
+    if (chiusa) return;
+    let timer: ReturnType<typeof setTimeout>;
+    function aggiorna() {
+      const residuo = termineConsultazione - Date.now();
+      if (residuo <= 0) setChiusa(true);
+      else timer = setTimeout(aggiorna, Math.min(residuo, 6 * 60 * 60 * 1000));
+    }
+    aggiorna();
+    return () => clearTimeout(timer);
+  }, [chiusa]);
+  return (
+    <p className="pi-consultazione">
+      <strong>Consultazione comunale PIAO 2027–2029</strong> · {chiusa
+        ? "Termine scaduto il 5 gennaio 2027, ore 12:00 (ora italiana)."
+        : "Osservazioni via PEC entro il 5 gennaio 2027, ore 12:00 (ora italiana)."}{" "}
+      <a href={avvisoConsultazione} target="_blank" rel="noopener noreferrer">
+        Avviso e modulo del Comune <ArrowUpRight size={14} aria-hidden />
+      </a>
+    </p>
+  );
+}
 
 export function LetturaPiao() {
   const params = new URLSearchParams(useSearch());
@@ -36,6 +64,7 @@ export function LetturaPiao() {
           Dove i conti non tornano, cosa misurano gli indicatori e quali atti
           servono per chiarire i dubbi.
         </p>
+        <ConsultazionePiao />
       </header>
       <div
         role="group"
