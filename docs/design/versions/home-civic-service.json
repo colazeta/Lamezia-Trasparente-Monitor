@@ -1,0 +1,23 @@
+{
+  "id": "home-civic-service",
+  "path": "/",
+  "source": "design-qa.md",
+  "approval": "riferimento storico",
+  "mode": "non assegnata",
+  "implementation": "verifica desktop storica documentata",
+  "commit": "88b15f016a5fe06c34901b3a69e44549ec827cda",
+  "decision": "Documentare la gerarchia della ricerca, dei tre percorsi e dell’archivio nella versione Civic Service.",
+  "dependencies": [
+    "docs/design/civic-service-home-desktop.webp",
+    "docs/design/civic-service-comparison.webp",
+    "docs/design/civic-service-focused.webp"
+  ],
+  "rules": [
+    "La prova riguarda il tema chiaro desktop e lo stato iniziale a pannelli chiusi. Non certifica la home corrente o la resa mobile.",
+    "Conservare le avvertenze editoriali e i titoli completi nelle pagine di destinazione."
+  ],
+  "steps": [
+    "Leggere il confronto storico e distinguere il riferimento grafico dalla cattura dell’implementazione.",
+    "Prima di riutilizzare il riferimento verificare le decisioni successive sulla home e le attività di Work."
+  ]
+}

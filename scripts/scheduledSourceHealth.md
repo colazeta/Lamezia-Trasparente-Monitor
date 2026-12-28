@@ -28,7 +28,7 @@ Si cerca un deploy concluso con successo per lo SHA restituito da Pages. L’ora
 
 ## Ripresa indipendente e passaggio di consegne · #2590
 
-Per ricostruire il quadro anche quando le letture anonime di Actions non riescono, usare un checkout aggiornato, Node 24, dipendenze del workspace installate e GitHub CLI autenticata in lettura su repository, PR e Actions. Dalla radice eseguire in locale
+Per ricostruire il quadro anche quando le letture anonime di Actions non riescono, usare un checkout aggiornato, Node 24, dipendenze del workspace installate e GitHub CLI autenticata in lettura su repository, issue, PR e Actions. Dalla radice eseguire in locale
 
 ```sh
 (cd scripts && node --import tsx continuity.test.mjs)
@@ -41,6 +41,8 @@ Il secondo comando produce Markdown tecnico su stdout. Conservare il risultato f
 - Leggere separatamente esiti per evento nelle ultime 30 esecuzioni del routing. Un push riuscito non prova l'avvio su PR. Per verificare l'automerge seguire [la policy](../docs/automation/trusted-auto-merge.md) e i check obbligatori sulla testa corrente. Non inferire l'integrabilità dalla sola assenza di conflitti.
 - L'inventario pagina le PR aperte e mostra i primi 15 percorsi per numero di rami sovrapposti, bozze incluse. Oltre 100 file integra l'elenco via REST se le revisioni coincidono. Segnala risultati parziali anche oltre il limite di 3.000 file. Le rinomine contano sul percorso nuovo. Le sovrapposizioni indicano dove coordinarsi, non dimostrano un conflitto. Confrontare anche import, generatori e destinazioni comuni.
 - Per le fonti riutilizza le soglie, le pause e le date del registro. Il campione di dieci cicli è distinto dalla finestra di [schedule-health](../docs/automation/schedule-health.md). I dati sono del checkout locale. Una lettura indisponibile non dimostra l'assenza di aggiornamenti. Il comando esce con errore se una sezione non è verificabile o mancano metadati di un flusso. Gli avvisi operativi e gli elenchi parziali sono informativi. Leggere il rapporto anche con codice zero.
+- Il controllo locale osserva anche le ultime dieci esecuzioni programmate di `source-health.yml` su main. Distingue ultimo avvio e ultimo successo. Dopo tre ore senza avvii invita a verificare la coda, perché GitHub può ritardare un ciclo.
+- Per ciascuna fonte confronta gli identificativi della colonna «Ultimo avvio» del rapporto locale e del riquadro automatico di [#2289](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2289). I commenti manuali e la data di modifica della issue non attestano un nuovo ciclo. Gli avvii diversi possono dipendere anche da una lettura intervenuta fra i due controlli. Verificare le esecuzioni prima di intervenire. Il denominatore include solo le righe con un riferimento valido da entrambi i lati. Righe mancanti, duplicate o senza riferimento sono elencate a parte. Se mancano delimitatori univoci o tutti i confronti, la sezione risulta non verificabile.
 - La ricevuta confronta main con la produzione nel momento osservato. Per la verifica dei contenuti applicare anche [il confronto Git](../docs/deploy/cloudflare-pages.md) e ripetere il percorso utente. Le letture non sono atomiche. Ricontrollare prima del merge.
 
 ### Procedura per la prossima sessione
