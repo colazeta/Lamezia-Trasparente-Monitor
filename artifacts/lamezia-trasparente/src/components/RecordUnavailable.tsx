@@ -1,29 +1,30 @@
 import type { ReactNode } from "react";
+import { onlineManager } from "@tanstack/react-query";
 import { Link } from "wouter";
 
 import { PageMeta } from "@/components/seo/PageMeta";
-import { isUnpublishedService } from "@/lib/queryRetry";
-
-const MISSING_STATUS = new Set([400, 404, 410]);
+import { isMissingRecord, isUnpublishedService } from "@/lib/queryRetry";
 
 /** «Non c’è», «non è collegata» e «non risponde» sono tre risposte diverse. */
 export function recordState(error: unknown) {
-  if (!error) return "missing";
+  // Senza rete la richiesta resta in pausa e non produce un errore.
+  if (!error) return onlineManager.isOnline() ? "missing" : "failed";
   if (isUnpublishedService(error)) return "unpublished";
-  return MISSING_STATUS.has(Number((error as { status?: unknown }).status)) ? "missing" : "failed";
+  return isMissingRecord(error) ? "missing" : "failed";
 }
 
 const REASONS = {
-  missing: "Controlla l’indirizzo o cercala nell’elenco.",
+  missing: "Controlla l’indirizzo o torna all’elenco.",
   unpublished:
     "Il suo archivio non è collegato a questa edizione del sito. Non vuol dire che la scheda non esista.",
-  failed: "Il servizio non ha risposto. Non vuol dire che la scheda non esista.",
+  failed: "La richiesta non è riuscita. Non vuol dire che la scheda non esista.",
 };
 
 /** Al posto di una scheda che non si può mostrare, con il motivo corretto. */
 export function RecordUnavailable({
   error,
   missing,
+  unpublished = REASONS.unpublished,
   back,
   onRetry,
   children,
@@ -32,6 +33,8 @@ export function RecordUnavailable({
   error?: unknown;
   /** Titolo quando la scheda non c’è, per esempio «Tema non trovato». */
   missing: string;
+  /** Motivo proprio, quando il sito pubblica una parte dell’archivio. */
+  unpublished?: string;
   /** Solo se la pagina non ha già un collegamento all’elenco. */
   back?: { href: string; label: string };
   onRetry?: () => void;
@@ -44,12 +47,15 @@ export function RecordUnavailable({
       : state === "unpublished"
         ? "Scheda non consultabile"
         : "Scheda non disponibile";
+  const reason = state === "unpublished" ? unpublished : REASONS[state];
 
   return (
     <div data-record-state={state}>
-      <PageMeta title={title} description={REASONS[state]} noIndex />
+      <PageMeta title={title} description={reason} noIndex={state !== "failed"} />
       <h1 className="civic-title">{title}</h1>
-      <p className="civic-intro-text">{REASONS[state]}</p>
+      <p className="civic-intro-text" role={state === "failed" ? "alert" : undefined}>
+        {reason}
+      </p>
       <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 font-medium text-primary">
         {state === "failed" && onRetry && (
           <button

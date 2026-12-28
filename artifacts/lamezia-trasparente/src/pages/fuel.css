@@ -31,9 +31,7 @@
     margin: 0;
     color: var(--fuel-ink);
     background: var(--fuel-surface);
-    font:
-      16px/1.35 Arial,
-      sans-serif;
+    font: 16px/1.35 var(--app-font-sans);
     --r: var(--fuel-rust);
     --n: var(--fuel-night);
     --l: var(--fuel-rule);
@@ -108,7 +106,7 @@
     color: var(--r);
   }
   h1 {
-    font: normal 46px/1 Georgia;
+    font: normal 46px/1 Georgia, serif;
     letter-spacing: -2.3px;
     margin: 9px 0;
   }
@@ -177,11 +175,11 @@
     color: var(--fuel-minimum);
   }
   .big {
-    font: 44px/1.25 Georgia;
+    font: 44px/1.25 Georgia, serif;
     letter-spacing: -2px;
   }
   .big i {
-    font: 16px Arial;
+    font: 16px var(--app-font-sans);
     letter-spacing: 0;
   }
   .panel select {

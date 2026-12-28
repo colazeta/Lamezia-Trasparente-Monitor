@@ -540,7 +540,7 @@ export function Pnrr() {
             {openCupStaleCount > 0 && (
               <p className="funds-verified">
                 <a
-                  className="inline-flex min-h-11 items-center underline underline-offset-2"
+                  className="py-3.5 underline underline-offset-2"
                   href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"
                   target="_blank"
                   rel="noopener noreferrer"
