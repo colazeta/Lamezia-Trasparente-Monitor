@@ -56,7 +56,7 @@ test("projects only public collections and separates polling sites from electora
   assert.ok(
     rows("linee").every(
       (r) =>
-        new URL(r.href, "https://lameziatrasparente.it").searchParams.get(
+        new URL(r.href, "https://lamezia-trasparente.pages.dev").searchParams.get(
           "vista",
         ) === "schema",
     ),

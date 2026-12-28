@@ -1,3 +1,4 @@
+import production from "../../../config/production.json";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -778,7 +779,7 @@ export default function Changes() {
   async function share() {
     const link =
       (location.protocol === "file:"
-        ? "https://lamezia-trasparente.pages.dev/atlante-territoriale/"
+        ? `${production.origin}/atlante-territoriale/`
         : location.origin + location.pathname) + url;
     try {
       await navigator.clipboard.writeText(link);
