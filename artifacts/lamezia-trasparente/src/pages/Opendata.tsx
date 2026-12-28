@@ -555,25 +555,23 @@ export function Opendata() {
           </div>
 
 
-          <div className="od-browser">
-            {resultsFirst && (
-              <div className="od-list">
-                {datasetList}
-                {isMobilityTheme && (
-                  <nav aria-label="Scorciatoie Mobilità" className="od-links">
-                    {[
-                      ["#opendata-travel-information", "Vai agli orari e avvisi di viaggio"],
-                      ["#opendata-airport-terminal-works", "Vai alla scheda del nuovo terminal"],
-                    ].map(([href, label]) => (
-                      <a key={href} className="min-h-11" href={href}>
-                        <ArrowDown aria-hidden="true" size={16} />
-                        {label}
-                      </a>
-                    ))}
-                  </nav>
-                )}
-              </div>
-            )}
+          <div className="od-browser" data-overview={!selectedTheme || undefined}>
+            <div className="od-list">
+              {datasetList}
+              {isMobilityTheme && (
+                <nav aria-label="Scorciatoie Mobilità" className="od-links">
+                  {[
+                    ["#opendata-travel-information", "Vai agli orari e avvisi di viaggio"],
+                    ["#opendata-airport-terminal-works", "Vai alla scheda del nuovo terminal"],
+                  ].map(([href, label]) => (
+                    <a key={href} className="min-h-11" href={href}>
+                      <ArrowDown aria-hidden="true" size={16} />
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </div>
 
             <OpenDataThemeLibrary
               filtersAbove={!selectedTheme}
@@ -583,8 +581,6 @@ export function Opendata() {
               statusOpen={statusOpen}
               selectedThemeId={selectedThemeId}
             />
-
-            {!resultsFirst && <div className="od-list">{datasetList}</div>}
           </div>
 
           {!resultsFirst && (
@@ -738,12 +734,10 @@ function CuratedDatasetList({
         </span>
       </div>
           {showFuel && (
-            <Link href="/opendata/carburanti" className="my-4 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-foreground hover:border-primary">
-              <span>
-                <strong className="block font-display text-xl">Carburanti</strong>
-                <span className="text-sm text-muted-foreground">Prezzi per distributore · Serie storiche e mappa</span>
-              </span>
-              <span aria-hidden="true" className="text-xl text-primary">→</span>
+            <Link href="/opendata/carburanti" className="od-fuel">
+              <strong>Carburanti</strong>
+              <span>Prezzi per distributore · Serie storiche e mappa</span>
+              <ChevronRight className="od-arrow" size={18} aria-hidden="true" />
             </Link>
           )}
       {items.length === 0 && !showFuel && (

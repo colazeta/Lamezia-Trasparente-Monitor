@@ -1,0 +1,68 @@
+/* Un feed per riga: che cosa segue, l’indirizzo da copiare, il comando. */
+.fd-page {
+  --fd-rule: 1px solid hsl(var(--border));
+  padding-block: clamp(1.75rem, 3.6vw, 3.5rem) 4rem;
+}
+.fd-page > section { margin-top: 2.25rem; }
+.fd-page h2 {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.3;
+}
+.fd-page h2 + p { margin-top: .25rem; }
+.fd-page section > p { color: hsl(var(--muted-foreground)); font-size: .94rem; line-height: 1.5; }
+.fd-list, .fd-page .loading { margin-top: .9rem; }
+.fd-list { border-top: var(--fd-rule); }
+.fd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) 10.5rem;
+  align-items: center;
+  gap: .35rem 1.5rem;
+  min-height: 5rem;
+  padding-block: .8rem;
+  border-bottom: var(--fd-rule);
+}
+.fd-row > * { min-width: 0; }
+.fd-row h3 { font-size: 1.05rem; font-weight: 650; letter-spacing: -.025em; line-height: 1.32; }
+.fd-row h3 a:hover { color: hsl(var(--primary)); }
+.fd-row h3 + p { margin-top: .15rem; font-size: .9rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
+.fd-url {
+  display: flex;
+  align-items: center;
+  border-radius: .7rem;
+  background: hsl(var(--primary) / .055);
+}
+.fd-url code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: .9rem;
+  font: 500 .83rem/1.4 var(--app-font-sans);
+  color: hsl(var(--muted-foreground));
+}
+.fd-url button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .7rem;
+  color: hsl(var(--primary));
+}
+.fd-url button:hover { background: hsl(var(--primary) / .08); }
+.fd-row > a { min-height: 2.75rem; justify-self: end; }
+.fd-still { grid-column: 2 / -1; font-size: .9rem; color: hsl(var(--muted-foreground)); }
+.fd-still a { color: hsl(var(--primary)); font-weight: 600; }
+.fd-still a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.fd-wait { grid-column: 2 / -1; height: 2.75rem; }
+@media (max-width: 60rem) {
+  .fd-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .fd-row > :first-child, .fd-still, .fd-wait { grid-column: 1 / -1; }
+}
+@media (max-width: 30rem) {
+  .fd-row { grid-template-columns: minmax(0, 1fr); gap: .6rem; padding-block: 1rem; }
+  .fd-row > a { justify-self: stretch; }
+}
