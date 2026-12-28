@@ -19,6 +19,7 @@ import {
   recurrence,
   registry,
   shortDate,
+  satelliteCycleLabel,
   when,
   type Episode,
 } from "./model";
@@ -111,8 +112,6 @@ export default function Explorer() {
       Date.now() - Date.parse(e.repeat) < 3 * 3600000 &&
       Date.parse(e.repeat) <= Date.now(),
   );
-  const stale =
-    !feed.cycle || Date.now() - Date.parse(feed.cycle) > 2 * 3600000;
   const zoneList = mode === "zones" && !cell;
   const downloadable = zoneList ? cells.flatMap((c) => c.list) : list;
   useEffect(() => {
@@ -202,13 +201,7 @@ export default function Explorer() {
         <div className="oa-state">
           <div>
             <Satellite size={16} aria-hidden />{" "}
-            {status === "loading"
-              ? "Verifica del flusso…"
-              : status === "offline"
-                ? "Ultima copia disponibile"
-                : stale
-                  ? "Dati in ritardo"
-                  : "Ultimo ciclo Meteosat"}
+            {satelliteCycleLabel(status, feed.cycle)}
           </div>
           <strong>{when(feed.cycle)}</strong>
           <small>Ora italiana · Servizio sperimentale</small>

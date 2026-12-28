@@ -3,6 +3,27 @@ import type { AnacArchiveCandidate } from "./anacBdncpSyncCore";
 export const ANAC_CKAN_PACKAGE_SHOW_URL =
   "https://dati.anticorruzione.it/opendata/api/3/action/package_show";
 
+/** A denial or an HTML landing page is not a dataset, even on HTTP 200.
+ * Do not retry it within the job or put the returned document in CI logs.
+ * Callers handle legitimate "not published" responses before this check. */
+export class AnacSourceRefusal extends Error {}
+
+export async function checkAnacDataResponse(response: Response): Promise<void> {
+  const media = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  const html = media === "text/html" || media === "application/xhtml+xml";
+  const { status } = response;
+  if (
+    (status >= 400 && status < 500 && status !== 408) ||
+    (!response.ok && response.headers.has("retry-after")) ||
+    (response.ok && html)
+  ) {
+    await response.body?.cancel().catch(() => undefined);
+    throw new AnacSourceRefusal(
+      response.ok ? "HTTP " + status + " con pagina HTML, dati non acquisiti" : "HTTP " + status,
+    );
+  }
+}
+
 const MONTHS: Record<string, string> = {
   gennaio: "01",
   febbraio: "02",

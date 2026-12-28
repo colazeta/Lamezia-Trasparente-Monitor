@@ -30,6 +30,8 @@ import {
 } from "./anacBdncpSyncCore";
 import {
   ANAC_CKAN_PACKAGE_SHOW_URL,
+  checkAnacDataResponse,
+  AnacSourceRefusal,
   buildAnacCigPackageIds,
   selectAnacCigArchiveCandidates,
 } from "./anacCkanDiscovery";
@@ -145,7 +147,8 @@ async function main(): Promise<void> {
           console.warn(`ANAC ${candidate.period}: formato non utilizzabile.`);
         } else {
           sourceUnavailable = true;
-          console.warn(`ANAC ${candidate.period}: fonte non raggiungibile.`);
+          const reason = error instanceof AnacSourceRefusal ? " (" + error.message + ")" : "";
+          console.warn(`ANAC ${candidate.period}: fonte non raggiungibile${reason}.`);
         }
       } finally {
         await rm(archivePath, { force: true });
@@ -250,6 +253,7 @@ async function fetchCkanPackage(packageId: string): Promise<unknown | null> {
         await response.body?.cancel();
         return null;
       }
+      await checkAnacDataResponse(response);
       if (!response.ok) {
         await response.body?.cancel();
         throw new Error(`HTTP ${response.status}`);
@@ -267,7 +271,7 @@ async function fetchCkanPackage(packageId: string): Promise<unknown | null> {
       return JSON.parse(text) as unknown;
     } catch (error) {
       lastError = error;
-      if (attempt === 2) throw error;
+      if (error instanceof AnacSourceRefusal || attempt === 2) throw error;
     } finally {
       clearTimeout(timeout);
     }
@@ -296,6 +300,7 @@ async function downloadArchive(
         await response.body?.cancel();
         return "not-published";
       }
+      await checkAnacDataResponse(response);
       if (!response.ok || !response.body) {
         await response.body?.cancel();
         throw new Error(`HTTP ${response.status}`);
@@ -345,7 +350,11 @@ async function downloadArchive(
     } catch (error) {
       await rm(destination, { force: true });
       lastError = error;
-      if (error instanceof UnexpectedArchiveError || attempt === 2) throw error;
+      if (
+        error instanceof UnexpectedArchiveError ||
+        error instanceof AnacSourceRefusal ||
+        attempt === 2
+      ) throw error;
     } finally {
       clearTimeout(timeout);
     }
