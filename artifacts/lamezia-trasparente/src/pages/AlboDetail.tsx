@@ -195,6 +195,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
         <RecordUnavailable
           error={error}
           missing="Atto non trovato"
+          unpublished="Non è nel registro raccolto dal sito, che è parziale. Può essere sull’Albo comunale."
           onRetry={() => void refetch()}
         />
       ) : (

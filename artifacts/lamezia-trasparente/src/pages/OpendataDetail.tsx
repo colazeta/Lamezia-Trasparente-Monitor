@@ -43,7 +43,7 @@ export function OpendataDetail() {
           description="Prezzi comunicati dai distributori di Lamezia Terme, con mappa e andamento."
           path="/opendata/carburanti"
         />
-        <Suspense fallback={<p role="status">Caricamento prezzi…</p>}>
+        <Suspense fallback={<p role="status" className="civic-wrap py-8 text-muted-foreground">Caricamento prezzi…</p>}>
           <Fuel />
         </Suspense>
       </>

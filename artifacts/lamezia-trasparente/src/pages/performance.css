@@ -192,6 +192,7 @@
 }
 .ris-sources li {
   display: grid;
+  align-content: start;
   gap: 0.375rem;
   padding-block: 1rem;
 }
@@ -208,6 +209,52 @@
   gap: 0.75rem;
   margin-bottom: 0.375rem;
   font-size: 0.9375rem;
+}
+
+/* Su schermi larghi titolo e cautele stanno a sinistra, le righe a destra. */
+@media (min-width: 64rem) {
+  .ris {
+    gap: 2.5rem;
+    max-width: none;
+  }
+  .ris-part {
+    display: grid;
+    grid-template: auto auto auto 1fr / minmax(16rem, 22rem) minmax(0, 1fr);
+    column-gap: 3rem;
+    border-top: 1px solid hsl(var(--border));
+  }
+  .ris-part:first-child {
+    border-top: 0;
+  }
+  .ris-part > h2 {
+    padding-top: 0.78rem;
+  }
+  .ris-part:has(> .ris-chain) > h2 {
+    padding-top: 0.5rem;
+  }
+  .ris-part > :is(.ris-list, .ris-missing, .ris-coverage) {
+    grid-area: 1 / 2 / 5 / 3;
+    margin-top: 0;
+  }
+  .ris-part > .ris-list {
+    border-bottom: 0;
+  }
+  .ris-part > .ris-list > li:first-child {
+    border-top: 0;
+  }
+  .ris-part > :is(.ris-missing, .ris-coverage) {
+    align-content: start;
+    padding-top: 1.125rem;
+  }
+  .ris-missing {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    column-gap: 2rem;
+  }
+  .ris-sources .ris-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ris summary > svg {

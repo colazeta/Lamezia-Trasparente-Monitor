@@ -15,6 +15,15 @@ describe("retryOnce", () => {
     expect(retryOnce(0, { status: 503, data: { status: "source-unavailable" } })).toBe(false);
   });
 
+  it("non riprova una scheda che manca", () => {
+    expect(retryOnce(0, { status: 404, data: null })).toBe(false);
+  });
+
+  it("riprova i contratti, che l’edge pubblica", () => {
+    const data = { status: "source-unavailable", path: "/api/contracts/7/storyline" };
+    expect(retryOnce(0, { status: 503, data })).toBe(true);
+  });
+
   it("usa lo stesso stato restituito dal worker", () => {
     const worker = readFileSync(
       path.resolve(import.meta.dirname, "../../public/_worker.js"),
