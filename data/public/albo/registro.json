@@ -1,8 +1,15 @@
 {
   "schemaVersion": "albo-registro.v1",
-  "observedAt": "2026-12-28T14:31:00.593Z",
+  "observedAt": "2026-12-28T15:07:05.969Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {"number":"2026/4313","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2192","date":"2026-12-28"},"topic":"acquisti","detail":299039,"source":"jcitygov"},
+    {"number":"2026/4312","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2190","date":"2026-12-28"},"topic":"teatro","detail":299037,"source":"jcitygov"},
+    {"number":"2026/4311","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"digitale","act":{"number":"2191","date":"2026-12-28"},"topic":"digitale","cig":"B10F05AA17","detail":299035,"source":"jcitygov"},
+    {"number":"2026/4310","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2194","date":"2026-12-28"},"topic":"acquisti","detail":299033,"source":"jcitygov"},
+    {"number":"2026/4309","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"digitale","act":{"number":"2193","date":"2026-12-28"},"topic":"digitale","cig":"B24820344C","detail":299031,"source":"jcitygov"},
+    {"number":"2026/4308","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2195","date":"2026-12-28"},"topic":"acquisti","detail":299029,"source":"jcitygov"},
+    {"number":"2026/4307","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2188","date":"2026-12-28"},"topic":"assistenza","source":"jcitygov"},
     {"number":"2026/4306","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"finanze","act":{"number":"2185","date":"2026-12-28"},"detail":299011,"source":"jcitygov"},
     {"number":"2026/4305","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2182","date":"2026-12-28"},"topic":"assicurazioni","detail":299009,"source":"jcitygov"},
     {"number":"2026/4304","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2184","date":"2026-12-28"},"topic":"assistenza","source":"jcitygov"},
