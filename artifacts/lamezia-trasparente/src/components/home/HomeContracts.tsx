@@ -1,20 +1,32 @@
+import { useState } from "react";
 import { ArrowRight, ChevronRight, Scale } from "lucide-react";
 import { Link } from "wouter";
-import { RollingAmount } from "@/components/home/motion/reveal";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { useContractIndex } from "@/lib/useContractIndex";
-import { formatDate, formatEuro } from "@/pages/contracts/contractValues";
+import { formatDate } from "@/pages/contracts/contractValues";
+
+// Centesimi allineati anche quando il valore è un numero intero.
+const euro = new Intl.NumberFormat("it-IT", {
+  style: "currency",
+  currency: "EUR",
+  useGrouping: "always",
+});
 
 export function HomeContracts() {
-  const news = useContractIndex("news");
-  if (!news?.latest.length) return null;
+  const [settled, setSettled] = useState(false);
+  const news = useContractIndex("news", () => setSettled(true));
+  if (!settled && !news)
+    return <ListSkeleton label="Carico i contratti…" rows={3} />;
+  if (!news?.latest.length)
+    return <p role="status">Contratti recenti non disponibili.</p>;
   return (
-    <section className="home-contracts" aria-labelledby="latest-contracts">
-      <div className="home-contracts-head">
+    <section className="spesa-recent" aria-labelledby="latest-contracts">
+      <div className="spesa-head">
         <h2 id="latest-contracts">Contratti recenti</h2>
         {!configuredApiBaseUrl && (
           <Link href="/contratti?vista=gara">
-            <Scale aria-hidden="true" size={18} /> Con o senza gara
+            <Scale aria-hidden size={16} /> Con o senza gara
           </Link>
         )}
       </div>
@@ -28,39 +40,35 @@ export function HomeContracts() {
                   : `/contratti/${row.id}`
               }
             >
-              <span className="home-contract-meta">
+              <span className="spesa-detail">
                 <time dateTime={row.day}>{formatDate(row.day, "short")}</time>
-                {row.categoryLabel && <span>{row.categoryLabel}</span>}
+                <strong>{row.title}</strong>
+                <small>
+                  {row.categoryLabel}
+                  {row.categoryLabel && row.stageLabel && <span aria-hidden> · </span>}
+                  {row.stageLabel}
+                </small>
               </span>
-              <strong>{row.title}</strong>
-              <small>
-                {row.stageLabel && <span>{row.stageLabel}</span>}
-                {row.awardAmount != null && row.awardAmount > 0 ? (
-                  <span>
-                    Aggiudicazione{" "}
-                    <RollingAmount>{formatEuro(row.awardAmount)}</RollingAmount>
-                  </span>
-                ) : row.tender != null && row.tender > 0 ? (
-                  <span>
-                    Valore del lotto{" "}
-                    <RollingAmount>{formatEuro(row.tender)}</RollingAmount>
-                  </span>
-                ) : null}
-                <span className={row.stageLabel ? "sr-only" : undefined}>
-                  CIG {row.cig}
+              {row.awardAmount != null && row.awardAmount > 0 ? (
+                <span className="spesa-value">
+                  Aggiudicazione <b>{euro.format(row.awardAmount)}</b>
                 </span>
-              </small>
-              <ChevronRight aria-hidden="true" size={18} />
+              ) : row.tender != null && row.tender > 0 ? (
+                <span className="spesa-value">
+                  Valore del lotto <b>{euro.format(row.tender)}</b>
+                </span>
+              ) : null}
+              <span className={row.stageLabel ? "sr-only" : "spesa-cig"}>
+                CIG {row.cig}
+              </span>
+              <ChevronRight aria-hidden size={16} />
             </Link>
           </li>
         ))}
       </ul>
-      <Link
-        href="/contratti"
-        className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
-      >
-        Tutti i contratti{configuredApiBaseUrl ? "" : ` (${news.count})`}{" "}
-        <ArrowRight aria-hidden="true" size={17} />
+      <Link href="/contratti">
+        Tutti i contratti{configuredApiBaseUrl ? "" : ` (${news.count})`}
+        <ArrowRight aria-hidden size={17} />
       </Link>
     </section>
   );

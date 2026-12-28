@@ -92,7 +92,7 @@ describe("home procurement links", () => {
     );
     expect(
       section.getByRole("link", {
-        name: /26 nov 2026 Sport Lavori allo stadio Esecuzione Aggiudicazione 28\.900\s€ CIG B123456789/,
+        name: /26 nov 2026 Lavori allo stadio Sport Esecuzione Aggiudicazione 28\.900,00\s€ CIG B123456789/,
       }),
     ).toHaveAttribute("href", "/contratti/44");
     expect(section.getByText("26 nov 2026")).toHaveAttribute(
@@ -102,7 +102,7 @@ describe("home procurement links", () => {
     expect(section.queryByText(/Albo|ANAC|lotto/i)).not.toBeInTheDocument();
     expect(
       section.getByRole("link", {
-        name: "25 nov 2026 Scuola Mensa scolastica Procedura CIG B123456788",
+        name: "25 nov 2026 Mensa scolastica Scuola Procedura CIG B123456788",
       }),
     ).toHaveAttribute("href", "/contratti/45");
     expect(
