@@ -234,9 +234,9 @@
   .spesa-hero h1 { font-size: 2.375rem; }
 }
 .spesa-page a { scroll-margin-bottom: calc(var(--civic-bar) + 1rem); }
-/* Su Spesa la barra chiude il foglio e copre la parte che le scorre dietro. */
+/* Sulle aperture illustrate la barra copre la parte che le scorre dietro. */
 @media (width <= 880px) {
-  .civic-service-shell:has(.spesa-page) .civic-bar {
+  .civic-service-shell:has(.spesa-page, .mem-page) .civic-bar {
     inset: auto 0 0;
     max-width: none;
     height: calc(4.625rem + env(safe-area-inset-bottom));
