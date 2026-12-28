@@ -1,0 +1,17 @@
+Lamezia 3D · elaborazione sperimentale 28 dicembre 2026
+
+Confine statistico ISTAT 01/01/2026, estratto e riproiettato, sezioni 2021 da ’a Lumera.
+https://www.istat.it/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Terreno da TINITALY 1.1, Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023), INGV.
+https://doi.org/10.13127/tinitaly/1.1 · CC BY 4.0. Ritaglio, riproiezione, campionamento e triangolazione.
+
+Inventario e volumi derivati da EUBUCCO v0.2 (https://eubucco.com/), Regione Calabria BDT 2008 (IODL 2.0),
+Microsoft e © OpenStreetMap contributors. Dati derivati disponibili in inventory.parquet e comparison.csv.
+Reti e punti di studio © OpenStreetMap contributors https://www.openstreetmap.org/copyright
+Banche dati derivate sotto ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/
+Confronto separato Microsoft Global ML Building Footprints https://github.com/microsoft/GlobalMLBuildingFootprints
+CDLA Permissive 2.0, vedere CDLA-Permissive-2.0.txt.
+Three.js r170, licenza MIT in vendor/LICENSE.
+
+Le geometrie sono candidate. Altezze indicative, anche stimate. Nessuna verifica catastale.
+I colori descrivono il rilievo in modo illustrativo. La luce è simulata.

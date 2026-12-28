@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Esplora il rilievo comunale di Lamezia Terme e controlla la copertura dei volumi edilizi preliminari.">
+  <title>Lamezia 3D · ’a Lumera</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js"}}</script>
+  <script type="module" src="viewer.mjs"></script>
+</head>
+<body>
+  <main>
+    <canvas id="scene" aria-label="Modello di Lamezia. Trascina per ruotare, usa due dita o il tasto destro per spostarti."></canvas>
+    <header>
+      <div>
+        <span class="kicker">’a Lumera &nbsp; / &nbsp; Atlante</span>
+        <h1>Lamezia <span>3D</span></h1>
+      </div>
+      <nav aria-label="Esplora">
+        <select id="lab" aria-label="Scegli un laboratorio territoriale"><option value="">Intero comune</option></select>
+        <button id="dashboard" aria-expanded="false" aria-controls="panel">Copertura</button>
+      </nav>
+    </header>
+    <aside id="panel" hidden>
+      <div class="row"><h2>Volumi generati</h2><button id="close" aria-label="Chiudi copertura">×</button></div>
+      <p>Quota delle sagome candidate per cella di un chilometro. I margini seguono il confine nei conteggi.</p>
+      <svg id="map" role="group" aria-label="Griglia comunale orientata a nord"></svg>
+      <div class="legend"><span>Grigio · nessuna sagoma</span><i></i><span>0–100%</span></div>
+      <select id="cell" aria-label="Seleziona una cella"><option value="">Intero comune</option></select>
+      <output id="metrics"></output>
+      <p>La copertura misura i volumi prodotti. Sagome e altezze restano da verificare.</p>
+    </aside>
+    <div id="status" role="status">Caricamento del terreno…</div>
+    <div id="tools" aria-label="Controlli della vista" role="group">
+      <button id="north" title="Orienta a nord" aria-label="Orienta a nord"><span id="needle">▲</span>N</button>
+      <button id="plus" aria-label="Avvicina">+</button>
+      <button id="minus" aria-label="Allontana">−</button>
+      <button id="top" title="Vista dall’alto" aria-label="Vista dall’alto">2D</button>
+      <button id="reset" title="Torna al comune" aria-label="Torna al comune">⌂</button>
+      <button id="full" title="Schermo intero" aria-label="Schermo intero">⛶</button>
+    </div>
+    <footer>
+      <output id="feature" aria-live="polite"></output>
+      <div class="layers">
+        <label><input id="show" type="checkbox" checked> Volumi anche stimati</label>
+        <label><input id="white" type="checkbox"> Plastico bianco</label>
+      </div>
+      <p id="credits">ISTAT 2026 · TINITALY 1.1, Tarquini et al., INGV (CC BY 4.0) · EUBUCCO v0.2 · © OpenStreetMap contributors · <a href="credits.txt" target="_blank" rel="noopener">Fonti</a></p>
+    </footer>
+  </main>
+</body>
+</html>
