@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Piazza Giuseppe Mazzini",
+    "osm": "way 262540462",
+    "lon": 16.31654,
+    "lat": 38.97318
+  },
+  {
+    "name": "Corso Numistrano",
+    "osm": "way 263121975",
+    "lon": 16.3197069,
+    "lat": 38.9755249
+  },
+  {
+    "name": "Cattedrale dei Santi Pietro e Paolo",
+    "osm": "way 308263822",
+    "lon": 16.320398,
+    "lat": 38.97638
+  },
+  {
+    "name": "Castello Normanno",
+    "osm": "way 264774159",
+    "lon": 16.3238824,
+    "lat": 38.9816445
+  },
+  {
+    "name": "Complesso monumentale di San Domenico",
+    "osm": "way 263859774",
+    "lon": 16.3188764,
+    "lat": 38.9744502
+  },
+  {
+    "name": "Piazza Francesco Fiorentino",
+    "osm": "way 342341347",
+    "lon": 16.2832706,
+    "lat": 38.9667446
+  },
+  {
+    "name": "Terme Caronte",
+    "osm": "node 376994388",
+    "lon": 16.2598678,
+    "lat": 38.9740422
+  },
+  {
+    "name": "Bastione di Malta",
+    "osm": "way 274577332",
+    "lon": 16.2215427,
+    "lat": 38.9303683
+  },
+  {
+    "name": "Scavi Archeologici Terina",
+    "osm": "way 274565909",
+    "lon": 16.2339188,
+    "lat": 38.9393138
+  },
+  {
+    "name": "Abbazia Benedettina",
+    "osm": "way 355283848",
+    "lon": 16.2344643,
+    "lat": 38.9338638
+  },
+  {
+    "name": "Lamezia Terme Centrale",
+    "osm": "way 135056237",
+    "lon": 16.2555644,
+    "lat": 38.9211025
+  },
+  {
+    "name": "Aeroporto Internazionale di Lamezia Terme",
+    "osm": "way 86940311",
+    "lon": 16.2461821,
+    "lat": 38.9063441
+  },
+  {
+    "name": "Lungomare Falcone e Borsellino",
+    "osm": "way 264308803",
+    "lon": 16.2194558,
+    "lat": 38.9194978
+  },
+  {
+    "name": "Lungomare Ginepri",
+    "osm": "way 588618092",
+    "lon": 16.2216298,
+    "lat": 38.9004578
+  },
+  {
+    "name": "Marinella",
+    "osm": "node 2700136370",
+    "lon": 16.2244595,
+    "lat": 38.9266135
+  },
+  {
+    "name": "Sant'Eufemia Vetere",
+    "osm": "node 3446930710",
+    "lon": 16.2381632,
+    "lat": 38.9439979
+  },
+  {
+    "name": "Sant'Eufemia Lamezia",
+    "osm": "node 1769504053",
+    "lon": 16.2525097,
+    "lat": 38.9202313
+  },
+  {
+    "name": "Sambiase",
+    "osm": "node 1210423156",
+    "lon": 16.2847257,
+    "lat": 38.9653632
+  }
+]
