@@ -1102,7 +1102,17 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4260",
       documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
     });
-    expect(first?.contextResearch.articles).toHaveLength(6);
+    expect(first?.contextResearch.articles).toHaveLength(7);
+    const reportUrl = "https://www.lametino.it/ultime/consiglio-comunale-di-lamezia-conferma-aliquote-irpef-imu-e-tari-approvate-anche-alcune-variazioni-di-bilancio.html";
+    expect(first?.contextResearch.articles.filter(({ url }) => url === reportUrl)).toEqual([
+      expect.objectContaining({
+        publisher: "il Lametino",
+        publishedAt: "2026-12-28T16:42:00+01:00",
+        relationship: "same_session",
+        reviewedAt: "2026-12-28T16:53:00+01:00",
+      }),
+    ]);
+    expect(last?.contextResearch.articles.some(({ url }) => url === reportUrl)).toBe(false);
     expect(first?.contextResearch.media).toEqual([
       expect.objectContaining({
         title: "Diretta consiglio comunale del 28 dicembre 2026",
