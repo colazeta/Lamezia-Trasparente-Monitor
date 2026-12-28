@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-28",
+    branch: "legalita",
+    kind: "revision",
+    title: "Cronaca e presìdi comunali",
+    text: "Confronta gli episodi della rassegna e consulta le informazioni disponibili sui controlli del Comune.",
+    href: "/esplora/legalita",
+    ref: 2688,
+  },
+  {
+    on: "2026-12-28",
     branch: "decisioni",
     kind: "addition",
     title: "Atti in pubblicazione",
