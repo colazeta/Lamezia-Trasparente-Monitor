@@ -49,6 +49,15 @@ export const RELEASES: readonly NewsItem[] = [
   },
   {
     on: "2026-12-28",
+    branch: "decisioni",
+    kind: "addition",
+    title: "Lettura locale delle sedute",
+    text: "Da Convocazioni apri l’Archivio consiliare per sfogliare una trascrizione sul dispositivo e cercare interventi o delibere.",
+    href: "/convocazioni",
+    ref: 2670,
+  },
+  {
+    on: "2026-12-28",
     branch: "chi-governa",
     kind: "revision",
     title: "Seggi del Consiglio e deleghe della Giunta",
