@@ -156,6 +156,43 @@ export const decisions: readonly Decision[] = [
     publication: "2026/2503",
     published: "28 lug",
     title: "Modifica del regolamento TARI",
+    // Final substantive vote (pp. 4–5), not the separate amendment
+    // at 19:09 or immediate enforceability at p. 6.
+    time: "19:21",
+    copy: "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/download_lib.php?key=0900f23080cea2a0&nome=466300_CIMUNIC-03cz26m208d.pdf#page=4",
+    roll: {
+      Favorevole: [
+        "mario-murone",
+        "francesco-caruso",
+        "titina-caruso",
+        "adelaide-colosimo",
+        "massimo-cristiano",
+        "maria-grandinetti",
+        "antonio-lorena",
+        "antonio-mastroianni",
+        "carmelina-isa-muraca",
+        "giovanni-manuel-raso",
+        "michele-rosato",
+        "alessandro-saullo",
+        "salvatore-gennaro-vescio",
+        "carmine-villella",
+      ],
+      Contrario: [
+        "gennarino-masi",
+        "bernadette-serratore",
+        "lidia-vescio",
+        "annita-vitale",
+      ],
+      Astenuto: ["oscar-branca"],
+      Assente: [
+        "matteo-folino",
+        "doris-lo-moro",
+        "davide-mastroianni",
+        "fabrizio-muraca",
+        "giancarlo-nicotera",
+        "maria-lucia-raso",
+      ],
+    },
   },
 ];
 export function voteFor(d: Decision, slug: string) {
