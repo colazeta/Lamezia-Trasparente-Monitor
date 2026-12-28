@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-28",
+    branch: "tradizioni",
+    kind: "revision",
+    title: "Memorie di Lamezia",
+    text: "Ogni giorno puoi sfogliare tre letture illustrate e scegliere fra nove percorsi sulla lingua e sulla storia della città.",
+    href: "/esplora?raccolta=tradizioni",
+    ref: 2655,
+  },
+  {
+    on: "2026-12-28",
     branch: "spesa",
     kind: "revision",
     title: "Spesa pubblica",
