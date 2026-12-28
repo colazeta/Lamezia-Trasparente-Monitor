@@ -1,6 +1,78 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026",
+  "title": "Associazione Pro Sant'Eufemia Lamezia 1935: \"Ancora code e disagi all'isola ecologica\"",
+  "summary": "L’associazione chiede di rivedere le modalità di accesso al centro di raccolta e individuare soluzioni organizzative per ridurre le attese nel rispetto delle condizioni di sicurezza.",
+  "promoterId": "pro-sant-eufemia-lamezia-1935",
+  "promoter": "Associazione Pro Sant’Eufemia Lamezia 1935",
+  "promoterType": "associazione",
+  "periodLabel": "22 dicembre 2026",
+  "theme": "Organizzazione del centro comunale di raccolta rifiuti a Rotoli",
+  "threadId": "rotoli-isola-ecologica-organizzazione-servizio",
+  "threadLabel": "Isola ecologica di Rotoli: accessi e organizzazione del servizio",
+  "territorialArea": "Centro comunale di raccolta rifiuti, contrada Rotoli",
+  "institutionalRecipient": "Direzione della Lamezia Multiservizi S.p.A.",
+  "sourceLabel": "Il Lametino — nota dell’associazione",
+  "sourceUrl": "https://www.lametino.it/ultimora/associazione-pro-santeufemia-lamezia-1935-ancora-code-e-disagi-allisola-ecologica.html",
+  "verificationNote": "La nota attribuisce le attese alla gestione degli ingressi: durata, frequenza ed effetti sul conferimento non verificati indipendentemente. Il Comune identifica Multiservizi quale gestore del centro; non acquisiti contratto o procedure di accesso. Nessun deposito, risposta o attuazione documentati. Distinto promotore rispetto a Masi, stesso filone.",
+  "firstSeen": "2026-12-22",
+  "year": "2026",
+  "channel": "comunicato",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "evidenceLevel": "fonte_stampa",
+  "lastUpdated": "2026-12-22",
+  "events": [
+    {
+      "id": "isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026-emersione",
+      "date": "2026-12-22",
+      "type": "emersione",
+      "title": "Riorganizzazione degli accessi all’isola ecologica di Rotoli",
+      "summary": "L’associazione chiede di rivedere le modalità di accesso al centro di raccolta e individuare soluzioni organizzative per ridurre le attese nel rispetto delle condizioni di sicurezza.",
+      "sourceLabel": "Il Lametino — nota dell’associazione",
+      "sourceUrl": "https://www.lametino.it/ultimora/associazione-pro-santeufemia-lamezia-1935-ancora-code-e-disagi-allisola-ecologica.html",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "zona-industriale-san-pietro-lametino-illuminazione-cristiano-villella-2026",
+  "title": "Lamezia, Cristiano e Villella su incidente mortale in contrada Ficarelli: \"Da settimane denunciamo pericolo e ritardo nel ripristino dell’illuminazione\"",
+  "summary": "I consiglieri chiedono il ripristino urgente dell’illuminazione in contrada Ficarelli e un riscontro sulle ragioni del ritardo, sulla natura degli interventi necessari e sugli ostacoli alla loro esecuzione.",
+  "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+  "promoter": "Massimo Cristiano e Carmine Villella (Futuro Nazionale)",
+  "promoterType": "consigliere",
+  "periodLabel": "24 dicembre 2026",
+  "theme": "Illuminazione pubblica della zona industriale di San Pietro Lametino",
+  "threadId": "san-pietro-lametino-zona-industriale-illuminazione",
+  "threadLabel": "Zona industriale di San Pietro Lametino: illuminazione",
+  "territorialArea": "Zona industriale di San Pietro Lametino, contrada Ficarelli",
+  "institutionalRecipient": "Sindaco, assessore competente e dirigente del settore del Comune di Lamezia Terme",
+  "sourceLabel": "Il Lametino — nota dei consiglieri",
+  "sourceUrl": "https://www.lametino.it/ultime/lamezia-cristiano-e-villella-su-incidente-mortale-in-contrada-ficarelli-da-settimane-denunciamo-pericolo-e-ritardo-nel-ripristino-dellilluminazione.html",
+  "verificationNote": "La nota riferisce segnalazioni del 30 novembre e 7 dicembre, non acquisite direttamente; preannuncia una nota istituzionale e il passaggio in Consiglio, senza attestare deposito o calendarizzazione. Nessun nesso causale con l’incidente, responsabilità o attuazione accertati. L’avviso comunale sull’illuminazione non documenta la titolarità del tratto specifico: competenza non valutata. Distinto promotore rispetto ai lavoratori, stesso filone.",
+  "firstSeen": "2026-12-24",
+  "year": "2026",
+  "channel": "comunicato",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "evidenceLevel": "fonte_stampa",
+  "lastUpdated": "2026-12-24",
+  "events": [
+    {
+      "id": "zona-industriale-san-pietro-lametino-illuminazione-cristiano-villella-2026-emersione",
+      "date": "2026-12-24",
+      "type": "emersione",
+      "title": "Ripristino dell’illuminazione in contrada Ficarelli",
+      "summary": "I consiglieri chiedono il ripristino urgente dell’illuminazione in contrada Ficarelli e un riscontro sulle ragioni del ritardo, sulla natura degli interventi necessari e sugli ostacoli alla loro esecuzione.",
+      "sourceLabel": "Il Lametino — nota dei consiglieri",
+      "sourceUrl": "https://www.lametino.it/ultime/lamezia-cristiano-e-villella-su-incidente-mortale-in-contrada-ficarelli-da-settimane-denunciamo-pericolo-e-ritardo-nel-ripristino-dellilluminazione.html",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
   "id": "urbanistica-tavoli-tecnici-partecipazione-masi-2026",
   "title": "Lamezia, urbanistica e PSC: Masi interroga l’Amministrazione sui tavoli tecnici",
   "summary": "Il consigliere chiede di mettere a disposizione gli atti dei tavoli urbanistici del 24 ottobre e del 10 dicembre, riferire sulle direttive agli uffici e coinvolgere il Consiglio prima di eventuali modifiche del PSC e del REU, con un raccordo periodico anche mediante audizioni.",

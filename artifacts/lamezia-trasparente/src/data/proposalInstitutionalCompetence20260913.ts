@@ -146,6 +146,17 @@ export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   },
   "note": "L’avviso ufficiale documenta il ruolo del Comune e del Settore Servizi alla Persona nella procedura di potenziamento del trasporto scolastico tramite voucher. Non stabilisce il riparto delle responsabilità per un diverso modello di erogazione diretta o personalizzata del servizio. L’avviso precede il comunicato e non costituisce risposta o recepimento; nessuna inferenza dal destinatario."
 },
+  "isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "lamezia-multiservizi",
+    "label": "Lamezia Multiservizi S.p.A.",
+    "level": "other",
+    "sourceLabel": "Comune di Lamezia Terme — Isola ecologica",
+    "sourceUrl": "https://comune.lamezia-terme.cz.it/it/news/1645668"
+  },
+  "note": "La scheda ufficiale identifica Multiservizi quale gestore del centro comunale di raccolta in contrada Rotoli; il ruolo gestionale è documentato. Non acquisiti contratto di servizio e riparto delle responsabilità sulle procedure di accesso; nessuna competenza esclusiva o inferenza dal destinatario."
+},
   "isola-ecologica-rotoli-organizzazione-masi-2026": {
   "status": "partially_verified",
   "primaryAuthority": {
