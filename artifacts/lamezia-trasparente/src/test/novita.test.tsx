@@ -5,6 +5,7 @@ import { NEWS_BRANCHES, RELEASES, UPCOMING } from "@/data/novita";
 import { PERSONAL_PATHS, PUBLIC_INDEXABLE_PATHS } from "@/data/publicRoutes";
 import { newsLanes } from "@/lib/newsLanes";
 import { DATED_CHECK_DAYS, daysAfter } from "@/lib/scadenze";
+import { matches } from "@/pages/exploreIndex";
 import { Novita } from "@/pages/Novita";
 
 const day = (on: string) => new Date(on + "T12:00:00Z");
@@ -17,6 +18,12 @@ const today = day(
 
 describe("l’elenco delle novità", () => {
   const all = [...UPCOMING, ...RELEASES];
+
+  it("trova la cronologia in Esplora anche con i sinonimi", () => {
+    for (const term of ["novità", "timeline", "aggiornamenti"]) {
+      expect(matches(term).filter(item => item.href === "/novita")).toHaveLength(1);
+    }
+  });
 
   it("va dalla più recente alla più vecchia", () => {
     for (const list of [UPCOMING, RELEASES]) {
@@ -111,6 +118,18 @@ describe("la pagina Novità", () => {
       .map(({ textContent }) => textContent);
     expect(headings).toEqual(["In arrivo", "Online adesso"]);
     expect(screen.getByText(/possono cambiare prima di uscire/)).toBeVisible();
+  });
+
+  it("distingue le previsioni dal lavoro in corso e apre la fonte corretta", () => {
+    render(<Novita now={day(sample[0].on)} proposals={[
+      ...sample, { ...sample[0], ref: 99998, title: "Progetto futuro", phase: "planned" },
+    ]} />);
+    expect(screen.getByText("Prevista")).toBeVisible();
+    expect(screen.getByText("In lavorazione")).toBeVisible();
+    const button = screen.getByRole("button", { name: "Progetto futuro" });
+    fireEvent.click(button);
+    expect(within(button.closest("li")!).getByRole("link", { name: "Vedi su GitHub" }))
+      .toHaveAttribute("href", expect.stringContaining("/issues/99998"));
   });
 
   it("toglie una proposta ferma da oltre trenta giorni", () => {

@@ -44,7 +44,12 @@ test("Manifest, downloads, ZIP contents and versions agree across builds", (t) =
       assert.ok(readFileSync(local(entry[field])).length > 0);
     }
     const table = read(local(entry.csv));
-    const { data, xlsx, ...edition } = entry;
+    const { data, xlsx, distributionSha256, ...edition } = entry;
+    const fields = ["csv", "zip", "data", "xlsx", "dictionary", "quality", "metadata"];
+    assert.deepEqual(Object.keys(distributionSha256).sort(), fields.sort());
+    for (const field of fields) {
+      assert.equal(distributionSha256[field], createHash("sha256").update(readFileSync(local(entry[field]))).digest("hex"));
+    }
     assert.deepEqual(JSON.parse(read(local(entry.metadata))), edition);
     assert.equal(entry.licence, "CC BY 4.0");
     assert.equal(table.trim().split("\n").length, entry.rows + 1);
@@ -152,6 +157,14 @@ test("Reject a missing or substituted distribution in the static build", (t) => 
     assert.throws(() => checkBuild(dir), { code: "ENOENT" });
     cpSync(join(dir, "public", datasets.at(-1)[field]), file);
   }
+  // Equal bytes in both directories are not enough: both must agree with the
+  // manifest created at generation time, even if copied after corruption.
+  const altered = datasets[0].csv;
+  const original = readFileSync(join(dir, "public", altered));
+  for (const root of [join(dir, "public"), output]) writeFileSync(join(root, altered), "substituted");
+  assert.throws(() => checkBuild(dir), /origine/);
+  for (const root of [join(dir, "public"), output]) writeFileSync(join(root, altered), original);
+  checkBuild(dir);
   const zip = join(output, datasets[0].zip);
   writeFileSync(zip, "<html>Fallback</html>");
   assert.throws(() => checkBuild(dir), assert.AssertionError);

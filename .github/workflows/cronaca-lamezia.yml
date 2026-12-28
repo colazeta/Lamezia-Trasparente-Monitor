@@ -3,7 +3,7 @@ name: Cronaca di Lamezia · controllo fonti
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 */6 * * *"
+    - cron: "37 */3 * * *"
     - cron: "17 3 * * *"
   push:
     branches: [main]
@@ -48,7 +48,7 @@ jobs:
           retention-days: 14
 
   archivi:
-    if: github.event.schedule != '37 */6 * * *'
+    if: github.event.schedule != '37 */3 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -88,3 +88,25 @@ jobs:
             ${{ runner.temp }}/archivi/lametino.json
           if-no-files-found: error
           retention-days: 14
+
+  audit60:
+    if: github.event.schedule == '17 3 * * *' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cronaca
+            artifacts/lamezia-trasparente/src/data/cronaca.json
+            artifacts/lamezia-trasparente/src/data/cronacaCatalogo.json
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/cronaca/audit60.py "$RUNNER_TEMP/audit60.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit60
+          path: ${{ runner.temp }}/audit60.json
+          retention-days: 7
+          if-no-files-found: error

@@ -51,19 +51,26 @@ describe("le scene di Decisioni e Spesa", () => {
     }
   });
 
-  it("aprono solo le loro raccolte", async () => {
-    for (const [slug, scene] of [
-      ["decisioni", ".hs-comune"],
-      ["spesa", ".hs-cantiere"],
+  it("assegna una diversa illustrazione decorativa a ciascuna raccolta", () => {
+    const positions = new Set<string>();
+    for (const slug of [
+      "oggi",
+      "mappe",
+      "tradizioni",
+      "chi-governa",
+      "decisioni",
+      "spesa",
+      "osservatorio",
+      "legalita",
+      "dati",
     ]) {
-      const { container, unmount } = open(`/esplora/${slug}`);
-      await expect
-        .poll(() => container.querySelector(scene), { timeout: 10000 })
-        .not.toBeNull();
+      const { container, unmount } = open("/esplora/" + slug);
+      const art = container.querySelector<HTMLElement>(".lx-banner .lx-art");
+      expect(art).toHaveAttribute("aria-hidden", "true");
+      expect(art?.style.backgroundPosition).toBeTruthy();
+      positions.add(art!.style.backgroundPosition);
       unmount();
     }
-    const { container } = open("/esplora/dati");
-    expect(container.querySelector(".home-scene")).toBeNull();
-    expect(container.querySelector(".branch-head img")).not.toBeNull();
+    expect(positions.size).toBe(9);
   });
 });

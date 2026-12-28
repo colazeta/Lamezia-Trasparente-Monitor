@@ -1,0 +1,119 @@
+.act-dossier {
+  color: hsl(var(--albo-ink));
+  background: white;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.act-dossier nav,
+.ad-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.act-dossier nav {
+  position: sticky;
+  top: var(--header-height, 0);
+  background: white;
+  z-index: 2;
+  padding: 0 0.7rem;
+  border-bottom: 1px solid hsl(var(--albo-line));
+  font-size: clamp(0.75rem, 3.55vw, 1rem);
+}
+.act-dossier section {
+  scroll-margin-top: 9rem;
+  padding: 1.15rem;
+  border-bottom: 1px solid hsl(var(--albo-line));
+}
+.act-dossier section:nth-of-type(odd) {
+  background: hsl(var(--albo-cream));
+}
+.act-dossier :is(a, button, summary) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  cursor: pointer;
+  text-align: left;
+  color: hsl(var(--albo-link));
+}
+.act-dossier summary {
+  display: list-item;
+  padding: 0.65rem 0;
+}
+.act-dossier strong {
+  font-size: clamp(1.9rem, 6vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+.act-dossier meter {
+  display: block;
+  width: 100%;
+  height: 1.2rem;
+  accent-color: hsl(var(--albo-petrol));
+}
+.ad-line {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid hsl(var(--albo-line));
+  font-variant-numeric: tabular-nums;
+  font-size: 0.925rem;
+}
+.ad-line b {
+  white-space: nowrap;
+}
+.act-dossier p,
+.act-dossier small,
+.act-dossier time {
+  display: block;
+  font-size: 0.9rem;
+  color: hsl(var(--albo-secondary));
+  margin-top: 0.45rem;
+}
+.act-dossier iframe {
+  width: 100%;
+  height: 17rem;
+  border: 0;
+}
+.act-dossier ol {
+  list-style: none;
+  padding-left: 0.5rem;
+}
+.act-dossier li {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 1px solid hsl(var(--albo-rule));
+  margin-top: 1rem;
+}
+.act-dossier li:before {
+  content: "";
+  position: absolute;
+  left: -0.35rem;
+  top: 0.3rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: hsl(var(--albo-petrol));
+}
+.albo-sheet .acts-head p {
+  color: white;
+  font-weight: 400;
+  margin-top: 0.85rem;
+  line-height: 1.45;
+}
+@media (min-width: 55rem) {
+  .act-dossier section {
+    padding: 1.6rem 2rem;
+  }
+  .act-dossier nav {
+    justify-content: start;
+    gap: 2rem;
+    padding-inline: 2rem;
+  }
+  .act-dossier ol {
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .act-dossier li {
+    break-inside: avoid;
+  }
+}

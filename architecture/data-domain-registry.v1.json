@@ -3559,7 +3559,10 @@
           "docs/geo/osservatorio-ambientale.md"
         ],
         "note": "Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica.",
-        "staticPaths": []
+        "staticPaths": [
+          "/plastico/",
+          "/plastico/vista.html"
+        ]
       },
       {
         "id": "/atlante-elettorale",

@@ -1,3 +1,4 @@
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { useListOversightOpinions } from "@workspace/api-client-react";
@@ -69,7 +70,7 @@ export function PareriVigilanza() {
     ).sort((a, b) => b - a);
   }, [allOpinions]);
 
-  const { data: opinions, isLoading } = useListOversightOpinions({
+  const { data: opinions, isLoading, isError, refetch } = useListOversightOpinions({
     issuingBody: issuingBody !== ALL_BODIES ? issuingBody : undefined,
     year: year !== ALL_YEARS ? Number(year) : undefined,
     search: debouncedSearch || undefined,
@@ -77,22 +78,14 @@ export function PareriVigilanza() {
   });
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-      <div className="mb-8">
-        <span className="eyebrow text-primary">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          Controllo e vigilanza
-        </span>
-        <h1 className="mt-2 text-3xl md:text-4xl font-display font-bold tracking-tight">
-          Pareri degli Organi di Vigilanza
-        </h1>
-        <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
-          Pareri e atti di controllo sul Comune: Collegio dei Revisori, OIV /
-          Nucleo di Valutazione, Corte dei Conti e ANAC.
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-4 mb-8">
+    <CivicDirectory
+      section="Controllo e vigilanza"
+      illustration="decisioni"
+      title="Pareri degli Organi di Vigilanza"
+      description="Pareri e atti di controllo sul Comune del Collegio dei Revisori, OIV, Nucleo di Valutazione, Corte dei Conti e ANAC."
+      related={{ href: "/performance", label: "Risultati del Comune" }}
+    >
+      <div className="flex flex-col gap-3 mb-5">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -103,11 +96,11 @@ export function PareriVigilanza() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="flex-1">
+        <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_11rem_14rem]">
+          <div className="min-w-0">
             <Select value={issuingBody} onValueChange={setIssuingBody}>
               <SelectTrigger
-                className="h-11 bg-background"
+                className="h-11 w-full min-w-0 bg-background [&_span]:truncate"
                 aria-label="Filtra per organo emittente"
               >
                 <span className="flex items-center gap-2 min-w-0">
@@ -125,10 +118,10 @@ export function PareriVigilanza() {
               </SelectContent>
             </Select>
           </div>
-          <div className="sm:w-44">
+          <div className="min-w-0">
             <Select value={year} onValueChange={setYear}>
               <SelectTrigger
-                className="h-11 bg-background"
+                className="h-11 w-full min-w-0 bg-background [&_span]:truncate"
                 aria-label="Filtra per anno"
               >
                 <span className="flex items-center gap-2 min-w-0">
@@ -146,7 +139,7 @@ export function PareriVigilanza() {
               </SelectContent>
             </Select>
           </div>
-          <div className="sm:w-56">
+          <div className="min-w-0">
             <Select
               value={sort}
               onValueChange={(v) =>
@@ -154,7 +147,7 @@ export function PareriVigilanza() {
               }
             >
               <SelectTrigger
-                className="h-11 bg-background"
+                className="h-11 w-full min-w-0 bg-background [&_span]:truncate"
                 aria-label="Ordina i pareri"
               >
                 <span className="flex items-center gap-2 min-w-0">
@@ -174,8 +167,26 @@ export function PareriVigilanza() {
         </div>
       </div>
 
-      <div className="grid gap-4">
-        {isLoading ? (
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3 text-sm">
+        <span role="status" className="text-muted-foreground">
+          {opinions && !isError && (opinions.length === 1 ? "1 parere" : opinions.length + " pareri")}
+        </span>
+        {(search || year !== ALL_YEARS || issuingBody !== ALL_BODIES) && (
+          <button type="button" className="min-h-11 font-semibold text-primary underline" onClick={() => {
+            setSearch("");
+            setDebouncedSearch("");
+            setYear(ALL_YEARS);
+            setIssuingBody(ALL_BODIES);
+          }}>Azzera filtri</button>
+        )}
+      </div>
+      <div className="grid gap-3">
+        {isError && !opinions?.length ? (
+          <div role="status" className="rounded-xl border border-border p-5">
+            <p>Impossibile caricare i pareri.</p>
+            <button type="button" className="min-h-11 text-primary font-semibold underline" onClick={() => void refetch()}>Riprova</button>
+          </div>
+        ) : isLoading ? (
           Array(4)
             .fill(0)
             .map((_, i) => (
@@ -197,7 +208,7 @@ export function PareriVigilanza() {
             <Link
               key={o.id}
               href={`/pareri/${o.id}`}
-              className="group flex items-start gap-4 p-5 rounded-xl border border-border bg-card shadow-sm hover-elevate transition-all hover:shadow-lg hover:-translate-y-0.5 hover:border-brand/40"
+              className="group flex items-start gap-3 py-4 sm:px-3 border-b border-border hover:bg-muted/40 focus-visible:ring-2"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
                 <ShieldCheck className="h-5 w-5" />
@@ -255,6 +266,6 @@ export function PareriVigilanza() {
           </Empty>
         )}
       </div>
-    </div>
+    </CivicDirectory>
   );
 }

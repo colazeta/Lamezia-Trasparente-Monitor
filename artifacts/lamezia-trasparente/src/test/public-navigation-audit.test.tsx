@@ -1,15 +1,15 @@
 import { fireEvent, render, renderHook } from "@testing-library/react";
 import ts from "typescript";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { matchRoute, Router, useRouter } from "wouter";
+import { matchRoute, Router, Route, useRouter } from "wouter";
 import routerSource from "../Router.tsx?raw";
 import { BottomBar } from "../components/layout/BottomBar";
 import { BranchStrip } from "../components/layout/BranchStrip";
 import {
-  ARCHIVE,
   BRANCHES,
   OFF_MENU,
   PARTICIPATION,
+  PROJECT,
 } from "../components/layout/branches";
 import {
   currentTab,
@@ -27,7 +27,7 @@ import {
   PUBLIC_INDEXABLE_PATHS,
 } from "../data/publicRoutes";
 import sessions from "../pages/Convocazioni.tsx?raw";
-import { Esplora } from "../pages/Esplora";
+import { Esplora, Raccolta } from "../pages/Esplora";
 import { SITE_SECTIONS } from "../pages/Guida";
 import checks from "../pages/Monitoraggio.tsx?raw";
 
@@ -95,9 +95,8 @@ function uniqueLinks(hrefs: string[]) {
 }
 
 const links = (scope: HTMLElement) =>
-  Array.from(
-    scope.querySelectorAll("a[href]"),
-    (link) => link.getAttribute("href")!,
+  Array.from(scope.querySelectorAll("a[href]"), (link) =>
+    link.getAttribute("href")!,
   );
 
 afterEach(() => {
@@ -107,15 +106,40 @@ afterEach(() => {
 
 describe("public navigation audit", () => {
   it("exposes all public sections from the mobile explorer", async () => {
-    const view = render(<Router><BottomBar /></Router>);
-    fireEvent.click(view.getByRole("button", { name: "Esplora" }));
-    const menu = await view.findByRole("dialog", { name: "Esplora" });
+    window.history.replaceState(null, "", "/");
+    const view = render(
+      <Router>
+        <BottomBar />
+        <Route path="/esplora" component={Esplora} />
+        <Route path="/esplora/:ramo" component={Raccolta} />
+      </Router>,
+    );
+    fireEvent.click(view.getByRole("link", { name: "Esplora" }));
+    await view.findByRole("searchbox");
+    const menu = view.container;
     const direct = new Set(links(menu));
-    for (const branch of BRANCHES) {
-      expect(direct.has(branch.href), branch.href).toBe(true);
-      for (const { href } of branch.items) expect(direct.has(href), href).toBe(true);
+    const tiles = Array.from(
+      menu.querySelectorAll<HTMLAnchorElement>(".lx-grid a"),
+      (a) => a.getAttribute("href")!,
+    );
+    expect(tiles).toHaveLength(9);
+    for (const href of tiles) {
+      fireEvent.click(menu.querySelector('a[href="' + href + '"]')!);
+      expect(menu.querySelector(".lx-detail h1")).not.toBeNull();
+      for (const path of links(menu)) direct.add(path);
+      fireEvent.click(view.getByRole("link", { name: "Torna a Esplora" }));
+      await view.findByRole("searchbox");
+      expect(window.location.pathname).toBe("/esplora");
     }
     const input = view.getByRole("searchbox");
+    for (const branch of BRANCHES)
+      for (const { href, label } of branch.items) {
+        if (!direct.has(href)) {
+          fireEvent.change(input, { target: { value: label } });
+          expect(links(menu), href).toContain(href);
+          direct.add(href);
+        }
+      }
     for (const href of Object.keys(OFF_MENU)) {
       const entry = searchSections.find((item) => item.href === href)!;
       fireEvent.change(input, { target: { value: entry.label } });
@@ -123,7 +147,8 @@ describe("public navigation audit", () => {
       direct.add(href);
     }
     const reached = new Set([...direct].map(normalizePath));
-    for (const { path, parent } of contextual) if (reached.has(parent)) reached.add(path);
+    for (const { path, parent } of contextual)
+      if (reached.has(parent)) reached.add(path);
     expect(pages.filter((path) => !reached.has(path))).toEqual([]);
   });
 
@@ -203,21 +228,18 @@ describe("public navigation audit", () => {
           <Esplora />
         </Router>,
       );
-      const archiveLinks = new Set<string>();
-      const controls = archive.container.querySelectorAll(
-        "button[aria-expanded]",
-      );
-      for (const [index, branch] of ARCHIVE.entries()) {
-        if (wide) fireEvent.click(controls[index]);
-        else if (index)
-          fireEvent.click(
-            archive.getByRole("button", { name: "Raccolta successiva" }),
-          );
-        const frame = links(archive.container);
-        uniqueLinks(frame);
-        expect(frame).toContain(branch.href);
-        for (const { href } of branch.items) expect(frame).toContain(href);
-        for (const href of frame) archiveLinks.add(href);
+      const frame = links(archive.container);
+      uniqueLinks(frame);
+      expect(archive.container.querySelectorAll(".lx-grid a")).toHaveLength(9);
+      const archiveLinks = new Set(frame);
+      expect(archive.queryByText("Il progetto")).toBeNull();
+      expect(archiveLinks.has("/novita")).toBe(true);
+      const search = archive.getByRole("searchbox", { name: "Cerca una sezione" });
+      for (const { href, label } of PROJECT.items) {
+        fireEvent.change(search, { target: { value: label } });
+        const results = links(archive.container.querySelector<HTMLElement>(".lx-list")!);
+        expect(results, label).toContain(href);
+        for (const result of results) archiveLinks.add(result);
       }
       archive.unmount();
 
@@ -234,7 +256,7 @@ describe("public navigation audit", () => {
       const collections = BRANCHES.filter(({ href }) => href !== "/").map(
         ({ href }) => href,
       );
-      const targets = new Set([...pages, ...collections]);
+      const targets = new Set([...pages, ...collections, "/esplora/oggi"]);
       const reached = new Set<string>();
       function follow(href: string) {
         const path = normalizePath(href);
@@ -250,11 +272,16 @@ describe("public navigation audit", () => {
       for (const href of dataLinks) follow(href);
       data.unmount();
       expect(reached.has("/guida")).toBe(true);
-      expect(collections.filter((href) => !reached.has(href))).toEqual([]);
+      expect(collections.filter((href) => !reached.has(href))).toEqual([
+        "/esplora/progetto",
+      ]);
       // Guida.test and Esplora.test check that these inventories are rendered.
       // Only expand a collection after a matching entry was actually found.
       for (const branch of BRANCHES) {
-        expect(reached.has(branch.href), branch.href).toBe(true);
+        if (branch.slug === "progetto")
+          for (const item of branch.items)
+            expect(reached.has(item.href)).toBe(true);
+        else expect(reached.has(branch.href), branch.href).toBe(true);
         for (const item of branch.items) follow(item.href);
       }
       for (const entry of guide) if (entry.listed) follow(entry.href);

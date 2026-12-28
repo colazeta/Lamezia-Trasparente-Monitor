@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# Supersede obsolete PR revisions only. Keep every integrated revision.
+concurrency:
+  group: lumera-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate:
     name: Install, typecheck, build and test
@@ -78,7 +83,22 @@ jobs:
           pnpm --filter @workspace/lamezia-trasparente exec vite preview --configLoader runner --host 127.0.0.1 --port 4173 --strictPort &
           preview_pid=$!
           trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
-          node scripts/check-proposal-mobile.mjs
+          OGGI_PREVIEW=1 node scripts/check-proposal-mobile.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('oggi-*.png') != ''
+        with:
+          name: oggi-preview
+          path: oggi-*.png
+          retention-days: 3
+
+      - name: Measure public navigation on mobile Chrome
+        timeout-minutes: 2
+        run: |
+          pnpm --filter @workspace/lamezia-trasparente exec vite preview --configLoader runner --host 127.0.0.1 --port 4174 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          node scripts/check-navigation-performance.mjs
 
       - name: Test stable workspace suites
         run: pnpm -r --if-present run test

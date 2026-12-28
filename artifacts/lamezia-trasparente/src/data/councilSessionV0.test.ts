@@ -1102,7 +1102,15 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4260",
       documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
     });
-    expect(first?.contextResearch.articles).toHaveLength(5);
+    expect(first?.contextResearch.articles).toHaveLength(6);
+    const lameziaInforma = first?.contextResearch.articles.filter((item) => item.url.endsWith("/71041/"));
+    expect(lameziaInforma).toHaveLength(1);
+    expect(lameziaInforma?.[0]).toMatchObject({
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-22T18:33:00+01:00",
+      relationship: "same_session",
+    });
+    expect(last?.contextResearch.articles.some((item) => item.url.endsWith("/71041/"))).toBe(false);
     expect(councilSessionV0ReviewedRecords.filter((item) => item.provenance?.publicationNumber === "2026/4260")).toEqual([first]);
 
     expect(last?.scheduledAt.value).toBe("2026-12-30T10:00:00+01:00");

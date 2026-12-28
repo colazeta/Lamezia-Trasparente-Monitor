@@ -85,7 +85,10 @@ const NAMED_BY_KIND = new Set([
   "ordinanza-cimiteriale",
 ]);
 
-export function publicationTitle(record: AlboRecord) {
+export function publicationTitle(record: AlboRecord, approved?: string | null) {
+  if (isPersonal(record)) return kindName(record);
+  const subject = approved?.trim().replace(/\s+/g, " ");
+  if (subject) return subject;
   return (
     (!NAMED_BY_KIND.has(record.kind) && topicOf(record)?.nome) ||
     kindName(record)
@@ -118,6 +121,28 @@ const fold = (text: string) =>
 const stem = (word: string) =>
   /^\p{L}{5,}$/u.test(word) ? word.replace(/[aeio]$/, "") : word;
 
+// The bundled register and vocabulary are static for the lifetime of the page.
+// Cache only register fields, never queries or separately authorised titles.
+const registerTexts = new WeakMap<AlboRecord, string>();
+
+function registerText(record: AlboRecord) {
+  const cached = registerTexts.get(record);
+  if (cached !== undefined) return cached;
+  const text = fold(
+    [
+      kindName(record),
+      topicOf(record)?.nome,
+      themeName(themeOf(record)),
+      officeName(record),
+      record.number,
+      record.act?.number,
+      record.cig,
+    ].filter(Boolean).join(" "),
+  );
+  registerTexts.set(record, text);
+  return text;
+}
+
 /** `titles` porta gli oggetti già autorizzati nell’edizione pubblica. */
 export function searchPublications(
   { q = "", family = "", theme = "" },
@@ -128,21 +153,15 @@ export function searchPublications(
     if (family && familyOf(record) !== family) return false;
     if (theme && themeOf(record) !== theme) return false;
     if (!words.length) return true;
-    const text = fold(
-      [
-        kindName(record),
-        topicOf(record)?.nome,
-        themeName(themeOf(record)),
-        officeName(record),
-        record.number,
-        record.act?.number,
-        record.cig,
-        titles?.get(publicationId(record.number)),
-      ]
-        .filter(Boolean)
-        .join(" "),
-    );
-    return words.every((word) => text.includes(word));
+    const text = registerText(record);
+    let title: string | undefined;
+    return words.every((word) => {
+      if (text.includes(word)) return true;
+      if (!titles || isPersonal(record)) return false;
+      // Only consult the authorised titles supplied for this specific call.
+      title ??= fold(titles.get(publicationId(record.number)) ?? "");
+      return title.includes(word);
+    });
   });
 }
 
