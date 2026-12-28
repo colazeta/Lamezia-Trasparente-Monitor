@@ -99,10 +99,12 @@ describe("the heart in the dictionary", () => {
       `/vocabolario?vista=proverbi&testo=${saying.id}`,
     );
     render(<Vocabolario />);
-    fireEvent.click(screen.getByRole("button", { name: "Salva nei preferiti" }));
+    const panel = screen.getByRole("article", { name: saying.excerpt! });
+    const row = within(panel.previousElementSibling as HTMLElement);
+    fireEvent.click(row.getByRole("button", { name: /^Salva nei preferiti:/ }));
     expect(stored()).toEqual([favoriteKeyOf(saying)]);
     fireEvent.click(
-      screen.getByRole("button", { name: "Salvato. Togli dai preferiti" }),
+      row.getByRole("button", { name: /^Salvato\. Togli dai preferiti:/ }),
     );
     expect(stored()).toEqual([]);
   });
