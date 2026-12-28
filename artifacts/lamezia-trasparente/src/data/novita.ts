@@ -39,6 +39,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 /** Ciò che è online, dalla novità più recente. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    on: "2026-12-28",
+    branch: "spesa",
+    kind: "revision",
+    title: "Spesa pubblica",
+    text: "Puoi confrontare gli importi dei contratti recenti e aprire la programmazione o i progetti PNRR.",
+    href: "/esplora?raccolta=spesa",
+    ref: 2650,
+  },
+  {
     on: "2026-12-27",
     branch: "sito",
     kind: "revision",
