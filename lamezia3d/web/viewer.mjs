@@ -41,6 +41,9 @@ function dashboard({tiles,labs}) {
     const area = fmt(items.reduce((n,t) => n + t.area, 0) / 1e6);
     el("metrics").textContent = area + " km² (UTM 33N) · " + sum("volumes") + " volumi su " +
       sum("count") + " sagome · " + sum("estimated") + " stime EUBUCCO";
+    if (tiles[0]?.adapted != null) {
+      el("metrics").textContent += " · " + sum("adapted") + " basi adattate · " + sum("review") + " da rivedere";
+    }
     for (const [key,rect] of rects) rect.classList.toggle("selected", id === key);
     return id ? items[0] : null;
   }
@@ -225,11 +228,21 @@ async function start() {
   el("plus").onclick = () => zoom(1.6);
   el("minus").onclick = () => zoom(1/1.6);
   let buildings;
+  const diagnostic = new T.MeshLambertMaterial({vertexColors:true, flatShading:true});
+  const foundation = {
+    adapted:"Base adattata alla mesh",
+    within:"Scarto iniziale entro 1 m",
+    clearance:"Da verificare · terreno vicino o sopra la sommità",
+    missing:"Da verificare · terreno incompleto",
+    topology:"Da verificare · topologia",
+    precision:"Da verificare · precisione della mesh"
+  };
   const updateLayers = () => {
     if (buildings) buildings.visible = el("show").checked;
     if (!el("show").checked) clearSelection();
     paint(land,el("white").checked ? neutral : colored);
-    paint(buildings,el("white").checked ? neutral : brick);
+    paint(buildings,el("contact").checked ? diagnostic : el("white").checked ? neutral : brick);
+    el("key").hidden = !el("contact").checked;
     draw();
   };
   el("show").onchange = el("white").onchange = updateLayers;
@@ -244,6 +257,36 @@ async function start() {
     // Read the face table only when a user taps a building. The GLB and table
     // must come from the same model.py run. No semantic join is inferred.
     let startPoint, table, highlight, sequence = 0;
+    if (data.foundations) {
+      el("diagnostic").hidden = false;
+      const toggle = el("contact");
+      toggle.onchange = async () => {
+        toggle.disabled = true;
+        try {
+          table ??= fetch("pick.json").then(res => res.json());
+          const lookup = await table;
+          buildings.traverse(obj => {
+            if (!obj.isMesh || obj.geometry.attributes.color) return;
+            const geom = obj.geometry;
+            const rgb = new Float32Array(geom.attributes.position.count * 3);
+            const records = lookup[obj.name];
+            records.forEach(([first,,,,state], i) => {
+              const end = records[i+1]?.[0] ?? geom.index.count / 3;
+              const tint = new T.Color(state === "adapted" ? 0x008889 : state === "within" ? 0xdddcd6 : 0xfb641c);
+              for (let j=first*3; j<end*3; j++) tint.toArray(rgb,geom.index.getX(j)*3);
+            });
+            geom.setAttribute("color",new T.BufferAttribute(rgb,3));
+          });
+        } catch {
+          toggle.checked=false;
+          table=null;
+          feature.textContent="Diagnostica non disponibile";
+        } finally {
+          toggle.disabled=false;
+          updateLayers();
+        }
+      };
+    }
     const accent = new T.MeshBasicMaterial({
       color:0xb54a21, side:T.DoubleSide, polygonOffset:true,
       polygonOffsetFactor:-1, polygonOffsetUnits:-2
@@ -277,7 +320,7 @@ async function start() {
         if (sequence !== request) return;
         if (!records) throw Error("Tassello sconosciuto");
         const index = records.findLastIndex(row => row[0] <= hit.faceIndex);
-        const [first,id,height,source] = records[index];
+        const [first,id,height,source,state] = records[index];
         const original = hit.object.geometry;
         const end = records[index+1]?.[0] ?? original.index.count / 3;
         const subset = new T.BufferGeometry();
@@ -289,7 +332,7 @@ async function start() {
         scene.add(highlight);
         draw();
         feature.textContent = id + " · Altezza indicativa " + fmt(Math.round(height*10)/10) +
-          " m · " + (source === "estimated" ? "Stima EUBUCCO" : source + " via EUBUCCO");
+          " m · " + (source === "estimated" ? "Stima EUBUCCO" : source + " via EUBUCCO") + (state ? " · " + foundation[state] : "");
       } catch {
         table = null;
         if (sequence === request) feature.textContent = "Scheda non disponibile";
