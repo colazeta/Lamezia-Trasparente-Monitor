@@ -169,7 +169,9 @@ export function Feeds() {
 
       <section aria-labelledby="feed-temi">
         <h2 id="feed-temi">Feed per tema di monitoraggio</h2>
-        <p>Documenti, atti, corrispondenza e cronistoria di un solo tema.</p>
+        {(isLoading || sortedThemes.length > 0) && (
+          <p>Documenti, atti, corrispondenza e cronistoria di un solo tema.</p>
+        )}
         {isLoading ? (
           <ListSkeleton label="Caricamento dei feed tematici…" rows={3} />
         ) : sortedThemes.length > 0 ? (
