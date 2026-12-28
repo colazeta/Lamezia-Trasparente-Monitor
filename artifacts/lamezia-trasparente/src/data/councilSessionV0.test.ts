@@ -1102,7 +1102,18 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4260",
       documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
     });
-    expect(first?.contextResearch.articles).toHaveLength(7);
+    expect(first?.contextResearch.articles).toHaveLength(8);
+    const secondReport = first?.contextResearch.articles.filter(({ url }) => url.endsWith("/71127/"));
+    expect(secondReport).toEqual([
+      expect.objectContaining({
+        publisher: "LameziaInforma",
+        publishedAt: "2026-12-28T17:10:41+01:00",
+        relationship: "same_session",
+        reviewedAt: "2026-12-28T18:23:00+01:00",
+        relevanceNote: expect.stringMatching(/non attesta tariffe TARI definitive/),
+      }),
+    ]);
+    expect(last?.contextResearch.articles.some(({ url }) => url.endsWith("/71127/"))).toBe(false);
     const reportUrl = "https://www.lametino.it/ultime/consiglio-comunale-di-lamezia-conferma-aliquote-irpef-imu-e-tari-approvate-anche-alcune-variazioni-di-bilancio.html";
     expect(first?.contextResearch.articles.filter(({ url }) => url === reportUrl)).toEqual([
       expect.objectContaining({
