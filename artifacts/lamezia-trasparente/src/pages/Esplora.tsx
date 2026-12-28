@@ -200,7 +200,7 @@ export function Raccolta() {
   const { label, items } = branch;
   if (ramo === "spesa")
     return (
-      <div ref={root} onClickCapture={remember} className="spesa-page">
+      <div ref={root} onClickCapture={remember} className="lx lx-detail spesa-page">
         <PageMeta
           title="Spesa pubblica — a Lumera"
           description={"Spesa pubblica a Lamezia Terme. " + items.map((i) => i.label).join(", ")}

@@ -1,12 +1,17 @@
 /* Due ritagli della stessa scena. Il titolo e le tre destinazioni
    restano nello stesso ordine anche quando cambia la larghezza. */
+.lx.spesa-page {
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
 .spesa-hero {
   position: relative;
   isolation: isolate;
   min-height: clamp(188px, 53vw, 285px);
   padding: 6px clamp(16px, 5vw, 34px) 18px;
-  background: #032630;
-  color: #fff4db;
+  background: hsl(var(--lx-night));
+  color: hsl(var(--lx-paper));
 }
 .spesa-art,
 .spesa-hero::after {
@@ -20,7 +25,7 @@
 }
 .dark .spesa-art { filter: brightness(.85) saturate(.9); }
 .spesa-hero::after {
-  background: linear-gradient(115deg, #001c2bf0, #001c2bc7 33%, transparent 71%);
+  background: linear-gradient(115deg, hsl(var(--lx-night) / .94), hsl(var(--lx-night) / .78) 33%, transparent 71%);
 }
 .spesa-hero a,
 .spesa-head a,
@@ -32,7 +37,7 @@
   font-size: .8125rem;
   font-weight: 650;
 }
-.spesa-hero a:focus-visible { outline-color: #ffbe57; }
+.spesa-page .spesa-hero a:focus-visible { outline-color: hsl(var(--lx-light)); }
 .spesa-hero h1 {
   margin: 0;
   color: inherit;
@@ -46,7 +51,7 @@
   font: italic 1.07em/.96 Georgia, serif;
   letter-spacing: -.055em;
 }
-.spesa-hero em { color: #ffbe57; }
+.spesa-hero em { color: hsl(var(--lx-light)); font-style: italic; }
 .spesa-body {
   padding: 0 clamp(16px, 5vw, 34px) 1rem;
   overflow-wrap: anywhere;
@@ -102,6 +107,8 @@
   border-bottom: 1px solid hsl(var(--border));
 }
 .spesa-head h2 {
+  margin: 0;
+  line-height: 1.5;
   font-size: clamp(1.0625rem, 5.13vw, 1.25rem);
   font-weight: 750;
   letter-spacing: -.045em;
@@ -166,7 +173,7 @@
     background-position: center 46%;
   }
   .spesa-hero::after {
-    background: linear-gradient(180deg, #001c2ad6, #001c2988 30%, transparent 51%);
+    background: linear-gradient(180deg, hsl(var(--lx-night) / .84), hsl(var(--lx-night) / .53) 30%, transparent 51%);
   }
   .spesa-hero a,
   .spesa-head a { font-size: .875rem; }
