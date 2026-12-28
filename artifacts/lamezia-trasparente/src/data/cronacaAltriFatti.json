@@ -167,6 +167,32 @@
     "luogo": "comune"
   },
   {
+    "giorno": "2026-08-20",
+    "titolo": "Incendio di un autotreno sull’A2",
+    "testo": "Nella notte un autotreno ha preso fuoco sulla carreggiata nord dell’A2 in prossimità dello svincolo di Lamezia Terme. I vigili del fuoco hanno spento le fiamme. La rimozione del carico e la pulizia della carreggiata hanno rallentato il traffico.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/cronaca/autotreno-carico-di-pellet-prende-fuoco-su-a2-tra-lamezia-e-falerna.html",
+        "pubblicata": "2026-08-20",
+        "id": "e0f461df-94c2-5379-a7d0-3256c0eb6239"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_08_20/a2-traffico-rallentato-in-direzione-nord-a-lamezia-terme-operazioni-di-pulizia-dopo-lincendio-di-un-camion-si-transita-solo-in-corsia-di-sorpasso_65850/",
+        "pubblicata": "2026-08-20",
+        "id": "546ecbe6-7972-54e0-811c-d04e958e1d79"
+      },
+      {
+        "url": "https://cityonelamezia.it/2026/08/20/a2-incendio-nella-notte-autotreno-carico-di-pellet-in-fiamme-tra-lamezia-e-falerna/",
+        "pubblicata": "2026-08-20",
+        "id": "c24dab4d-d04a-5499-b202-30920db54164"
+      }
+    ],
+    "codice": "CG04",
+    "id": "3cc869e7-5a04-56d0-ab69-59d889da5112",
+    "verifica": "2026-12-28",
+    "luogo": "comune"
+  },
+  {
     "giorno": "2026-06-05",
     "titolo": "Soccorso lungo la linea ferroviaria per Reggio Calabria",
     "testo": "Nella notte i vigili del fuoco sono intervenuti nel territorio comunale per soccorrere una persona ferita lungo i binari dopo il passaggio di un treno merci.",
