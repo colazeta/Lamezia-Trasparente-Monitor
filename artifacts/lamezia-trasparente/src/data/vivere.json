@@ -421,6 +421,48 @@
       ],
       "precision": "sede",
       "geoSource": "https://www.openstreetmap.org/way/1350502264"
+    },
+    "addolorata-sambiase": {
+      "name": "Chiesa dell’Addolorata",
+      "area": "Sambiase",
+      "address": "Via Addolorata",
+      "point": [
+        38.970803,
+        16.28125
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.italiamappe.it/stradario/lamezia-terme/via-addolorata/"
+    },
+    "area-mercatale-pino-cosentino": {
+      "name": "Area mercatale Pino Cosentino",
+      "area": "Sambiase",
+      "point": [
+        38.967044,
+        16.276845
+      ],
+      "precision": "sede",
+      "geoSource": "https://italy-streets.openalfa.com/streets/via-padre-giovanni-vercillo-lamezia-terme-province-of-catanzaro"
+    },
+    "via-della-liberta-sambiase": {
+      "name": "Viale della Libertà",
+      "area": "Sambiase",
+      "point": [
+        38.966482,
+        16.279743
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
+    },
+    "largo-edificio-scolastico": {
+      "name": "Largo Edificio Scolastico",
+      "area": "Nicastro",
+      "address": "Corso Giovanni Nicotera",
+      "point": [
+        38.971663,
+        16.319198
+      ],
+      "precision": "strada",
+      "geoSource": "https://icperripitagoradonmilani.edu.it/indirizzo-di-studio/maggiore-perri/"
     }
   },
   "events": [
@@ -1604,6 +1646,37 @@
       "reservation": "Prenotazione obbligatoria"
     },
     {
+      "id": "costabile-sui-passi-di-franco-2026-12-28",
+      "title": "Sui passi di Franco",
+      "category": "Tradizioni",
+      "place": "addolorata-sambiase",
+      "start": "2026-12-28T16:00",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/costabile-futuro-i-luoghi",
+        "https://www.lametino.it/eventi/costabile-futuro-la-prima-giornata-tra-scuole-e-letture-continua-percorso-verso-i-luoghi-del-poeta.html"
+      ],
+      "series": "Costabile Futuro",
+      "note": "Trekking urbano nei luoghi di Franco Costabile.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "costabile-poesia-in-viaggio-2026-12-28",
+      "title": "La poesia in viaggio",
+      "category": "Incontri",
+      "place": "area-mercatale-pino-cosentino",
+      "start": "2026-12-28T17:00",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/costabile-futuro-i-luoghi",
+        "https://www.lametino.it/eventi/costabile-futuro-la-prima-giornata-tra-scuole-e-letture-continua-percorso-verso-i-luoghi-del-poeta.html",
+        "https://www.lametino.it/ultimora/lamezia-vedova-cosentino-ringrazio-intitolazione-area-mercatale-a-mio-marito.html"
+      ],
+      "series": "Costabile Futuro",
+      "note": "Partenze ogni 15 minuti. Prenotazione sul posto per chi partecipa al trekking.",
+      "checked": "2026-12-28"
+    },
+    {
       "id": "il-sacco-della-calabria-2026-12-28",
       "title": "Il sacco della Calabria",
       "category": "Incontri",
@@ -1645,6 +1718,21 @@
       "booking": "https://www.diyticket.it/events/teatro/34900/soundtrack-to-a-coup-detat",
       "checked": "2026-12-18",
       "series": "Tempo nostro"
+    },
+    {
+      "id": "costabile-sapore-delle-radici-2026-12-28",
+      "title": "Il sapore delle radici",
+      "category": "Tradizioni",
+      "place": "via-della-liberta-sambiase",
+      "start": "2026-12-28T18:00",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/costabile-futuro-i-luoghi",
+        "https://www.lametino.it/eventi/costabile-futuro-la-prima-giornata-tra-scuole-e-letture-continua-percorso-verso-i-luoghi-del-poeta.html"
+      ],
+      "series": "Costabile Futuro",
+      "note": "Conversazione e crispellata.",
+      "checked": "2026-12-28"
     },
     {
       "id": "porcaro",
@@ -1765,6 +1853,19 @@
       "series": "Tempo nostro"
     },
     {
+      "id": "incontro-solidarieta-cuba-2026-12-29",
+      "title": "Presidio di solidarietà con il popolo cubano",
+      "category": "Incontri",
+      "place": "largo-edificio-scolastico",
+      "start": "2026-12-29T18:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/eventi/lamezia-scende-in-piazza-per-sostenere-il-popolo-cubano.html"
+      ],
+      "note": "Iniziativa pubblica promossa dal gruppo Lamezia per Cuba.",
+      "checked": "2026-12-28"
+    },
+    {
       "id": "scalise",
       "title": "L’urtimi dua righi · Ciccio Scalise",
       "category": "Libri",
@@ -1790,6 +1891,22 @@
       "end": "2026-12-29T19:45",
       "checked": "2026-12-25",
       "note": "Dal libro di Flavio Pagano sull’Alzheimer. Promuove l’Associazione per la Ricerca Neurogenetica."
+    },
+    {
+      "id": "costabile-restituzione-alla-citta-2026-12-29",
+      "title": "La restituzione alla città",
+      "category": "Incontri",
+      "place": "chiostro",
+      "start": "2026-12-29T19:00",
+      "end": "2026-12-29T20:00",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/costabile-futuro-il-futuro",
+        "https://www.lametino.it/eventi/costabile-futuro-la-prima-giornata-tra-scuole-e-letture-continua-percorso-verso-i-luoghi-del-poeta.html"
+      ],
+      "series": "Costabile Futuro",
+      "note": "Incontro pubblico di chiusura del progetto dedicato a Franco Costabile.",
+      "checked": "2026-12-28"
     },
     {
       "id": "a156a53bde36e169",
@@ -2322,6 +2439,20 @@
       "series": "Divisione regionale 1"
     },
     {
+      "id": "calcio-sambiase-digiesse-praiatortora-2027-01-10",
+      "title": "Sambiase – Digiesse PraiaTortora",
+      "category": "Sport",
+      "place": "stadio-dippolito",
+      "start": "2027-01-10T14:30",
+      "cost": "unknown",
+      "sources": [
+        "https://lnd.it/wp-content/uploads/2026/08/Tabellone-Girone-I.pdf",
+        "https://www.lameziainforma.it/sport/2026/08/10/il-6-settembre-esordio-a-caltanissetta-per-la-vigor-lamezia-sambiase-in-casa-contro-il-gela/68828/"
+      ],
+      "checked": "2026-12-28",
+      "note": "19ª giornata di Serie D, girone I."
+    },
+    {
       "id": "lamezia-futsal-lady-mondragone-2027-01-10",
       "title": "Lamezia Futsal – Lady Mondragone",
       "category": "Sport",
@@ -2377,6 +2508,21 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "calcio-vigor-lamezia-ragusa-2027-01-17",
+      "title": "Vigor Lamezia – Ragusa",
+      "category": "Sport",
+      "place": "stadio-dippolito",
+      "start": "2027-01-17T14:30",
+      "cost": "unknown",
+      "sources": [
+        "https://lnd.it/wp-content/uploads/2026/08/Tabellone-Girone-I.pdf",
+        "https://www.lameziainforma.it/sport/2026/08/10/il-6-settembre-esordio-a-caltanissetta-per-la-vigor-lamezia-sambiase-in-casa-contro-il-gela/68828/",
+        "https://www.sportjonico.it/joomsport_match/serie-d-girone-i-2026-27-vigor-lamezia-vs-ragusa-calcio/"
+      ],
+      "checked": "2026-12-28",
+      "note": "20ª giornata di Serie D, girone I."
+    },
+    {
       "id": "7261a7610ea711f1",
       "title": "Vorrei morire non so come fare",
       "category": "Teatro",
@@ -2428,6 +2574,21 @@
       ],
       "end": "2027-01-23T22:00",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "calcio-sambiase-milazzo-2027-01-24",
+      "title": "Sambiase – Milazzo",
+      "category": "Sport",
+      "place": "stadio-dippolito",
+      "start": "2027-01-24T14:30",
+      "cost": "unknown",
+      "sources": [
+        "https://lnd.it/wp-content/uploads/2026/08/Tabellone-Girone-I.pdf",
+        "https://www.lameziainforma.it/sport/2026/08/10/il-6-settembre-esordio-a-caltanissetta-per-la-vigor-lamezia-sambiase-in-casa-contro-il-gela/68828/",
+        "https://www.sportjonico.it/joomsport_match/serie-d-girone-i-2026-27-sambiase-2023-vs-milazzo/"
+      ],
+      "checked": "2026-12-28",
+      "note": "21ª giornata di Serie D, girone I."
     },
     {
       "id": "40634d2c1a5de290",
