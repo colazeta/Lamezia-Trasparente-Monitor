@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowDownToLine, ArrowLeft, FilePenLine } from "lucide-react";
 import { Link, useSearch } from "wouter";
+import { PageMeta } from "../../components/seo/PageMeta";
 import { configuredApiBaseUrl } from "../../lib/apiBaseUrl";
 import { withPublicBasePath } from "../../lib/publicBasePath";
 import { cronologie } from "./cronologie";
@@ -51,6 +52,12 @@ export function ReportLocali() {
 export function DettaglioLocale() {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-8">
+      <PageMeta
+        title="Report civico"
+        description="Il singolo report non è consultabile in questa edizione del sito."
+        path="/monitoraggio"
+        noIndex
+      />
       <h1 className="font-display text-2xl font-bold">Report civico</h1>
       <p className="my-3">
         Questa edizione non consente di consultare il singolo report. Puoi verificare le fonti nelle

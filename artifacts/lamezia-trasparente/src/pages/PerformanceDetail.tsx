@@ -14,7 +14,6 @@ import {
   Minus,
   Layers,
   CalendarRange,
-  AlertTriangle,
 } from "lucide-react";
 import {
   Area,
@@ -26,7 +25,8 @@ import {
   YAxis,
 } from "recharts";
 
-import { Button } from "@/components/ui/button";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -51,6 +51,8 @@ export function PerformanceDetail() {
     data: indicator,
     isLoading,
     isError,
+    error,
+    refetch,
   } = useGetPerformanceIndicator(id);
   const { data: categories } = useListPerformanceCategories();
 
@@ -109,22 +111,18 @@ export function PerformanceDetail() {
           <Skeleton className="h-64 w-full rounded-xl" />
         </div>
       ) : isError || !indicator ? (
-        <div className="mx-auto max-w-md py-16 text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
-            <AlertTriangle className="h-8 w-8" />
-          </div>
-          <h1 className="mb-2 text-2xl md:text-3xl font-display font-bold tracking-tight">
-            Indicatore non trovato
-          </h1>
-          <p className="mb-6 text-muted-foreground">
-            L'indicatore richiesto non esiste o è stato rimosso.
-          </p>
-          <Link href="/performance">
-            <Button variant="brand">Torna agli indicatori</Button>
-          </Link>
-        </div>
+        <RecordUnavailable
+          error={error}
+          missing="Indicatore non trovato"
+          onRetry={() => void refetch()}
+        />
       ) : (
         <>
+          <PageMeta
+            title={indicator.title}
+            description="Indicatore del Comune di Lamezia Terme: valori, andamento e fonte."
+            path={`/performance/${indicator.id}`}
+          />
           <div className="mb-8">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="eyebrow text-primary">

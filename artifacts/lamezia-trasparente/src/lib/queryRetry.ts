@@ -1,5 +1,5 @@
 /** Risposta dell’edge quando un servizio non fa parte della pubblicazione. */
-function isUnpublishedService(error: unknown) {
+export function isUnpublishedService(error: unknown) {
   const data = (error as { data?: unknown } | null)?.data;
   return (
     typeof data === "object" &&

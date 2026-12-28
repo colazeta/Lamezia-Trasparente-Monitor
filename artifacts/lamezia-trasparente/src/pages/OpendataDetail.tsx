@@ -5,7 +5,6 @@ import {
   type OpendataResource,
 } from "@workspace/api-client-react";
 import {
-  Database,
   ExternalLink,
   Download,
   ChevronLeft,
@@ -27,13 +26,8 @@ import "./opendata.css";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { ResourceTable } from "@/components/opendata/ResourceTable";
 import { apiUrl } from "@/lib/apiBaseUrl";
 
@@ -43,9 +37,16 @@ export function OpendataDetail() {
   const [, params] = useRoute("/opendata/:id");
   if (params?.id === "carburanti") {
     return (
-      <Suspense fallback={<p role="status">Caricamento prezzi…</p>}>
-        <Fuel />
-      </Suspense>
+      <>
+        <PageMeta
+          title="Prezzi dei carburanti"
+          description="Prezzi comunicati dai distributori di Lamezia Terme, con mappa e andamento."
+          path="/opendata/carburanti"
+        />
+        <Suspense fallback={<p role="status">Caricamento prezzi…</p>}>
+          <Fuel />
+        </Suspense>
+      </>
     );
   }
   return <MunicipalDatasetDetail />;
@@ -61,14 +62,6 @@ function MunicipalDatasetDetail() {
     error,
     refetch,
   } = useGetOpendataDataset(id);
-  const missing =
-    !Number.isSafeInteger(id) ||
-    id < 1 ||
-    (error &&
-      typeof error === "object" &&
-      "status" in error &&
-      error.status === 404);
-
   return (
     <div className="civic-wrap od-page">
       <Link
@@ -88,40 +81,27 @@ function MunicipalDatasetDetail() {
           <Skeleton className="h-40 w-full mt-6" />
         </div>
       ) : isError || !dataset ? (
-        <Empty className="border border-dashed border-border bg-muted/20">
-          <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-              <Database className="h-6 w-6" />
-            </EmptyMedia>
-            <EmptyTitle className="font-display">
-              {missing
-                ? "Dataset non trovato"
-                : "Scheda comunale non disponibile"}
-            </EmptyTitle>
-            <EmptyDescription>
-              {missing
-                ? "Verifica l’indirizzo o cerca il titolo nel catalogo."
-                : "Non è stato possibile recuperare la scheda. Puoi riprovare o cercarla sul portale comunale."}
-            </EmptyDescription>
-            <div className="flex flex-wrap justify-center gap-3">
-              {!missing && (
-                <Button className="min-h-11" onClick={() => void refetch()}>
-                  Riprova
-                </Button>
-              )}
-              <a
-                className="od-inline-link"
-                href="https://opendata.comune.lamezia-terme.cz.it"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Portale comunale <ExternalLink size={16} aria-hidden="true" />
-              </a>
-            </div>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          missing="Dataset non trovato"
+          onRetry={() => void refetch()}
+        >
+          <a
+            className="inline-flex min-h-11 items-center gap-1.5 hover:underline"
+            href="https://opendata.comune.lamezia-terme.cz.it"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portale comunale <ExternalLink size={16} aria-hidden="true" />
+          </a>
+        </RecordUnavailable>
       ) : (
         <>
+          <PageMeta
+            title={dataset.title}
+            description="Dataset del Comune di Lamezia Terme: risorse, formati e aggiornamento."
+            path={`/opendata/${dataset.id}`}
+          />
           {/* Header */}
           <div className="mb-6">
             <div className="mb-3 flex flex-wrap items-center gap-1.5">

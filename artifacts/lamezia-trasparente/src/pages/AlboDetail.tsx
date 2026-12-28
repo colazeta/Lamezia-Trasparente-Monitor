@@ -1,4 +1,6 @@
 import { CivicPublicationLink } from "@/components/CivicPublicationLink";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { useState, type ReactNode } from "react";
 import { useRoute, Link } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
@@ -156,7 +158,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
     (typeof id === "string" &&
       /^albo-(?:\d{4}-[1-9]\d*|raw-(?:[a-f0-9]{4})+)$/u.test(id));
 
-  const { data: publication, isLoading, isError } = useGetPublication(id, {
+  const { data: publication, isLoading, isError, error, refetch } = useGetPublication(id, {
     query: {
       enabled: hasValidId,
       queryKey: getGetPublicationQueryKey(id),
@@ -190,19 +192,19 @@ function ApiPublication({ routeId }: { routeId: string }) {
           <Skeleton className="h-32 w-full rounded-2xl" />
         </div>
       ) : isError || !publication ? (
-        <Empty className="border bg-muted/20">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <FileText aria-hidden="true" />
-            </EmptyMedia>
-            <EmptyTitle>Atto non trovato</EmptyTitle>
-            <EmptyDescription>
-              L'atto richiesto non esiste o non è più disponibile.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          missing="Atto non trovato"
+          onRetry={() => void refetch()}
+        />
       ) : (
         <div className="space-y-8">
+          <PageMeta
+            title={publication.oggetto}
+            description={`${publication.tipologia}, Albo pretorio del Comune di Lamezia Terme.`}
+            path={`/albo/${routeId}`}
+            noIndex
+          />
           {/* Header */}
           <header className="overflow-hidden rounded-2xl border border-border bg-muted/30">
             <span className="block h-1.5 w-full bg-brand" />
