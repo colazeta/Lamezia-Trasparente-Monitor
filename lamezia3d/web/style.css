@@ -75,3 +75,7 @@ aside { background: #fffef9 }
 @media (max-width: 370px) {
   label { padding-inline: 5px; font-size: 11px }
 }
+#diagnostic { max-width: 100%; margin-bottom: 6px; flex-wrap: wrap; align-items: center }
+#key { padding: 6px 12px; font-size: 12px }
+#key b { color: #006466 }
+#key em { font-style: normal; color: #9c3d00 }

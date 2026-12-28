@@ -15,3 +15,6 @@ Three.js r170, licenza MIT in vendor/LICENSE.
 
 Le geometrie sono candidate. Altezze indicative, anche stimate. Nessuna verifica catastale.
 I colori descrivono il rilievo in modo illustrativo. La luce è simulata.
+
+Iterazione 2 · Basi adattate per intersezione con la mesh del terreno.
+Nessuna nuova quota rilevata. Le chiusure superiori restano convenzionali.

@@ -49,3 +49,41 @@ Il [plastico pubblico](../docs/geo/plastico.md) include già visualizzatore, cru
 atlas.py verifica i digest e inverte la convenzione di coordinate del plastico. Confronta in EPSG:32633 l'inventario iniziale EUBUCCO con le due raccolte già pubblicate. Al 26 dicembre 2026 risultano 5.649 ID OSM (39 altezze positive, 220 convenzionali da piani, restanti ignote) e 12.784 parti candidate Microsoft dell'Atlante. Con gli stessi criteri esplorativi di buildings.md, atlas-osm.csv contiene 6.025 coppie e 1.286 proposte, atlas-ms_row.csv 13.638 coppie e 3.263 proposte. La chiave ms_row vale solo per la tessera e l'edizione del plastico. Nessuna somma, fusione o promozione. Valori da riesaminare a ogni nuova edizione. Il confronto non costituisce una validazione indipendente.
 
 atlas-grid.csv indica entrambe le celle solo quando il punto è coperto. 19.325 candidati su 19.406 ricevono il codice della griglia storica. La differenza simmetrica fra il confine serializzato nel plastico e ISTAT 2026 è di circa 5,255 km², misurata in UTM 33N. Verificare i margini prima di ogni migrazione. locations.csv aggrega invece le sezioni 2021 su 69 località nominate e tre codici di case sparse senza inventare nomi. Nicastro-Sambiase ha un solo codice statistico. Questi legami non implicano appartenenza amministrativa certificata.
+
+## Seconda iterazione · appoggi e confronto comunale
+
+Dal ramo principale della prima iterazione (#2678) conservare una cartella completa generata da generate.sh. Lavorare su un nuovo percorso esterno. Il controllo finale dipende anche da atlas.py e sections.py. Il primo modello resta disponibile per il confronto.
+
+```bash
+bash iteration2.sh /tmp/lamezia-01 /tmp/lamezia-02
+test -f /tmp/lamezia-02/VERIFIED
+blender -b --factory-startup --python-exit-code 1 -P blender_import.py -- /tmp/lamezia-02/model
+python -m http.server 3000 --bind 127.0.0.1 --directory /tmp/lamezia-02/model
+```
+
+Dopo un errore conservare la cartella per diagnosi, ripartire su un percorso nuovo. Il marcatore VERIFIED riguarda controlli interni della generazione. Tenere separati revisioni e rilievi. Per sorgenti aggiornate rivedere le regressioni congelate dei test, i digest e i criteri di confronto prima della promozione. Per le acquisizioni indipendenti seguire [LiDAR](lidar.md) e [DBT](dbt.md). Non distribuire l'estratto idrografico regionale finché le condizioni di riuso non sono accertate.
+
+### Appoggio geometrico
+
+foundations.py interseca le impronte, inclusi i cortili, con le facce del terreno GLB a passo 20 m. Triangola i ritagli vincolando il bordo e calcola le quote sui piani dei triangoli. Conserva l'impronta canonica, la quota di riferimento base e la chiusura superiore a base + height. La facciata visibile varia sul pendio. Non rappresenta muri di sostegno, ingressi o fondazioni osservate. Nessuna correzione altimetrica esterna. Il volume geometrico può cambiare e non è una misura edilizia ufficiale. Per il derivato usare check_foundations.py, per il modello piatto validate.py.
+
+La soglia operativa è 1 m sull'intera superficie. Restano piatte 12.465 basi entro soglia. Se lo spazio minimo fra terreno e sommità è inferiore a 25 cm si rinvia la correzione, per evitare pareti quasi nulle o invertite. Il margine è prudenziale, non una misura. Altri motivi di rinvio sono terreno incompleto, precisione float32 o incongruenza dei bordi. Tre volumi piatti richiedono una diversa triangolazione dei coperchi dopo arrotondamento per evitare quattro facce invertite. Il visualizzatore distingue gli esiti con l'opzione Appoggi al terreno e nella scheda della singola sagoma.
+
+check_foundations.py riapre il GLB, controlla gruppi chiusi, orientamento, aree proiettate, quota superiore e indici di selezione. Campiona separatamente dal raster i tre vertici, tre punti medi e baricentro di ogni faccia inferiore adattata. Limite di tolleranza numerica 2 mm. Il residuo massimo di 0,325 mm esprime coerenza di calcolo con il medesimo terreno. Non misura precisione sul campo. Restano necessari rilievi indipendenti, in particolare sui pendii.
+
+### Riscontri del 28 dicembre 2026
+
+| Esito | 4.574 casi originari | Tutti i 17.053 volumi |
+|---|---:|---:|
+| Adattati | 4.477 | 4.481 |
+| Entro soglia | 0 | 12.465 |
+| Spazio verticale insufficiente | 78 | 78 |
+| Terreno incompleto | 10 | 20 |
+| Precisione | 8 | 8 |
+| Topologia | 1 | 1 |
+
+La priorità riproduce il test sui soli vertici esterni della prima edizione. Il controllo esteso trova quattro adattamenti ulteriori e dieci casi con copertura incompleta fuori dal gruppo iniziale. Il totale da verificare è 107. contact.csv distingue i massimi sui vertici originari, sulle intersezioni disponibili e sui campioni dopo l'adattamento. I valori assenti non sono zeri.
+
+[Confronto delle sagome](reconcile.md) e review.py collegano gli ID alle proposte OSM già disponibili e ai gruppi Microsoft, senza modificare le geometrie. Dei 4.059 record ad alta concordanza Microsoft, 449 hanno anche una proposta OSM con le regole della prima edizione. Nessuna conferma indipendente. review.csv contiene ID, relazione, decisione e località. exceptions.geojson raccoglie le 107 impronte da rivedere. In locations.csv, labs.csv e tiles.csv, priority e solved contano i casi originari e quelli adattati fra loro, adapted include i quattro ulteriori, review riguarda le basi rinviate, high_ms e both contano le proposte su tutti i candidati. I 18 laboratori si sovrappongono. La riga senza codice di località conserva il caso privo di associazione univoca.
+
+Riprendere dai 78 casi di spazio verticale insufficiente e dalle 191 componenti multiple con IoU aggregata almeno 0,8. Controllare ingressi, epoca, quote di gronda e corpi secondari. Non usare il DSM satellitare come altezza edilizia diretta. Nessuna modifica alle procedure pubbliche del plastico #2606.
