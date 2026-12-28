@@ -1,3 +1,5 @@
+import "./LegalitaC8"; // Carica il modulo prima di misurare le interazioni asincrone.
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import axe from "axe-core";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -14,10 +16,12 @@ function visit(path: string, wide = false) {
   vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
   window.history.replaceState(null, "", path);
   return render(
+    <QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}>
     <Router>
       <Route path="/esplora" component={Esplora} />
       <Route path="/esplora/:ramo" component={Raccolta} />
-    </Router>,
+    </Router>
+    </QueryClientProvider>,
   );
 }
 const hrefs = (scope: HTMLElement) =>
@@ -120,7 +124,7 @@ describe("Esplora", () => {
 describe("pages of the collections", () => {
   it.each(BRANCHES.map((b) => [b.slug, b] as const))(
     "/esplora/%s shows its sections and a way back",
-    (slug, branch) => {
+    async (slug, branch) => {
       visit("/esplora/" + slug);
       const title =
         slug === "tradizioni"
@@ -133,6 +137,18 @@ describe("pages of the collections", () => {
       expect(
         screen.getByRole("heading", { level: 1, name: title }),
       ).toBeVisible();
+      if (slug === "legalita") {
+        const press = await screen.findByRole("button", { name: /Cronaca, confronta/ }, {timeout: 5000});
+        expect(hrefs(document.body)).toEqual(["/esplora", "/presidi"]);
+        expect(await screen.findByText(/Schede non disponibili/)).toHaveAttribute("role", "status");
+        fireEvent.click(press);
+        const dialog = await screen.findByRole("dialog");
+        expect(within(dialog).getByRole("link")).toHaveAttribute("href", "/cronaca/?catalogo=criminologico");
+        expect(dialog).toHaveTextContent("non i reati denunciati");
+        fireEvent.keyDown(dialog, { key: "Escape" });
+        expect(screen.getByRole("link", { name: "Torna a Esplora" })).toHaveAttribute("href", "/esplora");
+        return;
+      }
       const links = hrefs(document.body);
       const secondary = ["/metodologia", "/beni-confiscati"];
       if (slug !== "tradizioni") secondary.push("/preferiti");

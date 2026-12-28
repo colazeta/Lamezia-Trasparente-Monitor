@@ -4,6 +4,7 @@ import "./home.css";
 import "./homeMotion.css";
 import "./esplora.css";
 import "./obs/layout.css";
+import "./legalitaC8.css";
 import type { CSSProperties } from "react";
 import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
@@ -24,6 +25,7 @@ import "./decisioni.css";
 import "./chiGoverna.css";
 import { Memorie } from "./Memorie";
 
+const LegalitaC8 = lazy(() => import("./LegalitaC8"));
 const Osservatorio = lazy(() => import("./obs/Osservatorio"));
 const ChiGoverna = lazy(() => import("./ChiGoverna"));
 const governmentIcons = new Map([
@@ -153,6 +155,22 @@ export function Raccolta() {
   const branch = c ?? findBranch(ramo);
   if (!branch) return <NotFound />;
   const { label, items } = branch;
+  if (ramo === "legalita")
+    return (
+      <div ref={root} onClickCapture={remember} className="legal-c8">
+        <PageMeta title="Legalità — a Lumera" path="/esplora/legalita"
+          description="Confronta gli episodi della rassegna criminologica e consulta le informazioni disponibili sui controlli del Comune di Lamezia Terme." />
+        <header className="c8-cover">
+          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
+            <ArrowLeft size={17} aria-hidden /> Esplora
+          </Link>
+          <h1>Legalità<em aria-hidden>.</em></h1>
+        </header>
+        <Suspense fallback={<ListSkeleton label="Carico Cronaca e Presìdi…" rows={4} />}>
+          <LegalitaC8 />
+        </Suspense>
+      </div>
+    );
   if (ramo === "osservatorio")
     return (
       <div ref={root} onClickCapture={remember} className="lx lx-detail obs-page">
@@ -330,11 +348,7 @@ export function Raccolta() {
         </header>
         <div>
           <Rows items={items} />
-          {ramo === "legalita" && (
-            <Link className="lx-clear" href="/legalita">
-              Guida alle verifiche
-            </Link>
-          )}
+
         </div>
       </div>
       <div className="civic-wrap branch-body" />
