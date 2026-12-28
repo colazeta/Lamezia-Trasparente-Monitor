@@ -35,12 +35,12 @@ Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions
 | `/esplora/spesa` | A su mobile, B su desktop | #2650 | Online |
 | `/esplora/chi-governa` | D | #2662 | Online |
 | `/esplora/decisioni` | C, modello delle altre aperture | #2659, approvata il 29 dicembre 2026 | Online |
-| `/esplora/tradizioni` | Impianto comune. Restano le tre letture del giorno e i tre gruppi della B | #2655 | In questa PR |
+| `/esplora/tradizioni` | Impianto comune. Restano le tre letture del giorno e i tre gruppi della B | #2655 | #2696 |
 | `/esplora/osservatorio` | D2 | #2674, [scheda](versions/osservatorio-d2.json) | Online |
 | `/esplora/legalita` | C8 | #2682, [scheda](versions/legalita-c8.json) | PR #2688 |
-| `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | In questa PR |
-| `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura in questa PR, livelli da implementare |
-| `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | In questa PR |
+| `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | #2696 |
+| `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura #2696, livelli da implementare |
+| `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | #2696 |
 
 **Materiali assenti dal repository.** I prototipi di Spesa, Memorie, Decisioni, Chi governa e Osservatorio D2 sono citati nelle PR ma non archiviati. La fedeltà si può verificare solo per C8, Vivere A e B5, che hanno un ramo `design/`.
 

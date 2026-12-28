@@ -45,7 +45,7 @@ export const RELEASES: readonly NewsItem[] = [
     title: "Nuove aperture per le raccolte",
     text: "Vivere Lamezia, Memorie, Atlante, Dati e Partecipa si aprono su eventi dei prossimi giorni, letture, numeri e proposte recenti.",
     href: "/esplora",
-    ref: 9999,
+    ref: 2696,
   },
   {
     on: "2026-12-28",
