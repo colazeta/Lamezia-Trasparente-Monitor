@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { CouncilReader } from "./CouncilReader";
 import { Link } from "wouter";
 import {
   BookOpen,
@@ -625,6 +626,7 @@ export function ArchivioSedute() {
         path="/archivio-sedute"
         noIndex
       />
+      <CouncilReader />
       <Archive key={feed.revision} {...feed} />
     </CivicDirectory>
   );
