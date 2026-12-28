@@ -1,8 +1,10 @@
 {
   "schemaVersion": "albo-registro.v1",
-  "observedAt": "2026-12-28T15:07:05.969Z",
+  "observedAt": "2026-12-28T15:42:03.231Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {"number":"2026/4315","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"patrimonio","act":{"number":"2197","date":"2026-12-28"},"topic":"natale","cig":"BE538DDC98","detail":299055,"source":"jcitygov"},
+    {"number":"2026/4314","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"patrimonio","act":{"number":"2189","date":"2026-12-28"},"topic":"natale","cig":"BE47FA1063","detail":299051,"source":"jcitygov"},
     {"number":"2026/4313","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2192","date":"2026-12-28"},"topic":"acquisti","detail":299039,"source":"jcitygov"},
     {"number":"2026/4312","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"servizi-persona","act":{"number":"2190","date":"2026-12-28"},"topic":"teatro","detail":299037,"source":"jcitygov"},
     {"number":"2026/4311","start":"2026-12-28","end":"2027-01-12","kind":"determina","office":"digitale","act":{"number":"2191","date":"2026-12-28"},"topic":"digitale","cig":"B10F05AA17","detail":299035,"source":"jcitygov"},
