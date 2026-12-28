@@ -33,6 +33,8 @@ export const luoghi: Record<string, Luogo> = {
   litorale: { id: "area:litorale-lametino", nome: "Litorale lametino", livello: "Zona", bounds: [[38.847, 16.212], [38.93, 16.225]] },
   progresso: { id: "anncsu:1245251", nome: "Via del Progresso", livello: "Strada", bounds: [[38.90795, 16.32247], [38.96781, 16.33526]] },
   bizantini: { id: "anncsu:1245223", nome: "Via dei Bizantini", livello: "Strada", bounds: [[38.93618, 16.28967], [38.96393, 16.31107]] },
+  rose: { id: "anncsu:1245266", nome: "Via delle Rose", livello: "Strada", bounds: [[38.92621, 16.27112], [38.96285, 16.27921]] },
+  terme: { id: "anncsu:1245267", nome: "Via delle Terme", livello: "Strada", bounds: [[38.95816, 16.26199], [38.96656, 16.28289]] },
   bruno: { id: "anncsu:1245330", nome: "Viale San Bruno", livello: "Strada", bounds: [[38.92468, 16.24208], [38.959, 16.262]] },
   manfredi: { id: "anncsu:1245103", nome: "Via Capitano Manfredi", livello: "Strada", bounds: [[38.97, 16.312], [38.974, 16.317]] },
   gorizia: { id: "anncsu:1245445", nome: "Via Gorizia", livello: "Strada", bounds: [[38.964, 16.28], [38.968, 16.285]] },
