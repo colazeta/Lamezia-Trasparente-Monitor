@@ -7,14 +7,19 @@
 }
 .addr code {
   flex: 1;
+  display: flex;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   padding-left: .9rem;
   font: 500 .83rem/1.4 var(--app-font-sans);
   color: hsl(var(--muted-foreground));
 }
+.addr code span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.addr code span:first-child { flex: 0 1000 auto; min-width: 2.5rem; }
 .addr-command {
   flex: none;
   display: grid;

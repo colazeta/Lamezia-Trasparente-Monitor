@@ -62,6 +62,7 @@
   font: 500 .83rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: hsl(var(--foreground));
 }
+.dv-page pre code { font: inherit; }
 .dv-example p + pre { margin-top: .75rem; }
 .dv-page pre:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
 

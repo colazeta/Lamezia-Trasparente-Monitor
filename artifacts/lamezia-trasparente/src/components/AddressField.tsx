@@ -20,7 +20,10 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
-/** Un indirizzo da copiare. Sta sempre in una riga, anche a 320 px. */
+/**
+ * Un indirizzo da copiare, sempre in una riga. Se manca spazio si accorcia il
+ * dominio, uguale per tutti, e resta leggibile il percorso che li distingue.
+ */
 export function AddressField({
   url,
   name,
@@ -31,9 +34,15 @@ export function AddressField({
   name: string;
   open?: boolean;
 }) {
+  const address = url.replace(/^https?:\/\//, "");
+  const split = address.indexOf("/");
+  const host = split < 0 ? address : address.slice(0, split);
   return (
     <div className="addr">
-      <code title={url}>{url.replace(/^https?:\/\//, "")}</code>
+      <code title={url}>
+        <span>{host}</span>
+        <span>{address.slice(host.length)}</span>
+      </code>
       <CopyButton text={url} label={`Copia indirizzo: ${name}`} />
       {open && (
         <a
