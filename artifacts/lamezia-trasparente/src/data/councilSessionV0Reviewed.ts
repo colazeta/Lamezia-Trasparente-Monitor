@@ -622,8 +622,8 @@ const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
 const DECEMBER_26_SESSION_CHECKED_AT = "2026-12-26T05:34:00+01:00";
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-28T16:53:00+01:00",
-  searchNote: "Parallel Search per la scoperta, poi riscontro diretto di Albo, Comune e fonti originali. Il resoconto del Lametino, pubblicato il 28 dicembre alle 16:42, identifica la seduta attraverso organo, data e punti su tributi 2027, variazioni di bilancio e debiti fuori bilancio. Resta una fonte editoriale: non aggiorna stato, votazioni o esiti ufficiali. Al controllo pomeridiano YouTube indicava ancora in corso il flusso di City One; non è stato verificato un replay separato. La finestra resta aperta.",
+  checkedAt: "2026-12-28T18:23:00+01:00",
+  searchNote: "Ricerca e riscontro diretto delle fonti originali. I resoconti del Lametino e di LameziaInforma del 28 dicembre concordano sui punti relativi ai tributi e alle variazioni di bilancio. Sono fonti editoriali, non verbali: non aggiornano stato, votazioni o esiti ufficiali. La TARI resta oggetto di determinazione provvisoria in attesa di PEF e tariffe definitive. L’ultimo riscontro disponibile della diretta City One non certifica una replica; la finestra resta aperta.",
   articles: [
     {
       title: "LameziaEuropa, atteso il Cda con la probabile nomina di Angelo Ferraro alla presidenza",
@@ -687,7 +687,16 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
       relationship: "same_session",
       relevanceNote: "Il resoconto del 28 dicembre identifica il Consiglio di Lamezia e più punti distintivi dell’avviso 2026/4260: Irpef, Imu, Tari, variazioni di bilancio e debiti fuori bilancio. Non è un verbale e non certifica svolgimento, votazioni o esiti.",
       reviewedAt: "2026-12-28T16:53:00+01:00",
-    }
+    },
+    {
+      title: "Il consiglio comunale celebra le epifanie delle conferme 2026 sul bilancio 2027 che verrà",
+      url: "https://www.lameziainforma.it/politica/2026/12/28/il-consiglio-comunale-celebra-le-epifanie-delle-conferme-2026-sul-bilancio-2027-che-verra/71127/",
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-28T17:10:41+01:00",
+      relationship: "same_session",
+      relevanceNote: "Il resoconto successivo alla seduta richiama i tributi, le variazioni di bilancio e altri punti dell’avviso 2026/4260. Corrobora il contesto editoriale, ma non costituisce un verbale o una delibera; non attesta tariffe TARI definitive o istruzioni di pagamento.",
+      reviewedAt: "2026-12-28T18:23:00+01:00",
+    },
   ],
   media: [
     {
