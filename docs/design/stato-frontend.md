@@ -2,7 +2,7 @@
 
 Punto di ripresa per chi lavora sull’aspetto e sull’esperienza di ’a Lumera. Dice che cosa è deciso, che cosa è stato guardato e che cosa manca. Le singole scelte grafiche stanno nel [registro](README.md), le regole in [interfaccia](../interfaccia.md) e [leggerezza](../leggerezza.md), il coordinamento in [#2590](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2590) e gli obiettivi in [#2413](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2413). Qui non si copiano.
 
-Ultimo aggiornamento: 28 dicembre 2026, base di #2692.
+Ultimo aggiornamento: 29 dicembre 2026, base `d9535d1`.
 
 ## Chi fa che cosa
 
@@ -61,22 +61,25 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 | `/feeds` | ✓ | ✓ | ✓ 320 | — | Da schede a righe, #2691 |
 | `/sviluppatori` | ✓ | ✓ | ✓ 320 | — | Da schede a righe, #2693. Prova degli endpoint non verificabile senza servizio |
 | `/fonti-dati`, `/stato-monitoraggio` | ✓ | — | — | — | Coerenti, impianto di riferimento |
-| `/albo`, `/delibere` | ✓ | — | — | — | Coerenti |
+| `/albo` | ✓ | — | — | — | Coerente |
+| `/delibere` | ✓ | ✓ | — | — | In scuro le righe restano color crema |
 | `/contratti` | ✓ | — | — | — | Coerente. Importi, vedi sotto |
 | `/contratti/:id` | ✓ | — | — | — | Titolo del browser aggiunto, #2692 |
 | `/temi/:id`, `/performance/:id`, `/opendata/:id` | ✓ | — | ✓ | — | Solo lo stato senza servizio. Le prime due dichiaravano inesistente la scheda, #2692 |
-| `/monitoraggio`, `/piao`, `/organi`, `/stagioni`, `/proposte-civiche`, `/segnalazioni`, `/legalita` | ✓ | — | — | — | Coerenti |
+| `/monitoraggio`, `/piao`, `/organi`, `/proposte-civiche`, `/segnalazioni`, `/legalita` | ✓ | — | — | — | Coerenti |
+| `/stagioni` | ✓ | ✓ | — | — | Coerente |
+| `/atlante-mobilita` | — | ✓ parziale | — | — | Vista solo durante l’attesa: riquadro bianco sul fondo scuro |
 | `/promessometro` | ✓ | — | ✓ | — | Coerente |
 | `/performance` | ✓ | ✓ | — | — | Impianto a due colonne, #2694 |
-| `/beni-confiscati` | ✓ | ✓ | — | — | Schede allineate riga per riga, #2694 |
-| `/pnrr` | ✓ | — | ✓ | — | Copertina alla quota delle altre, #2694 |
+| `/beni-confiscati` | ✓ | ✓ | — | ✓ | Schede allineate riga per riga, #2694 |
+| `/pnrr` | ✓ | ✓ | ✓ | ✓ | Copertina alla quota delle altre, #2694 |
 | `/convocazioni` | ✓ | — | ✓ | — | Collegamento all’archivio staccato dall’elenco, #2694 |
 | `/amministratori`, `/presidi` | ✓ | — | ✓ | — | Coerenti |
 | `/vocabolario` | ✓ | — | — | — | Coerente. Elenco più stretto della ricerca, scelta della variante |
-| `/opendata/carburanti`, caso di `/opendata/:id` | ✓ | ✓ | — | — | Titolo del browser #2692. Tema scuro assente e titoli invisibili, #2694 |
+| `/opendata/carburanti`, caso di `/opendata/:id` | ✓ | ✓ | — | ✓ | Titolo del browser #2692. Tema scuro assente e titoli invisibili, #2694 |
 | `/temi`, `/atti-fondamentali` | ✓ parziale | — | — | — | Viste solo durante l’attesa |
 
-33 percorsi su 86 guardati in almeno una configurazione, contando una volta sola `/esplora/:ramo`. Nessuno ancora in tutte e quattro. Mobile vuol dire 500 px nel browser, 320 px dove indicato. Firefox, Safari, lettore di schermo e telefoni reali non sono stati provati.
+34 percorsi su 86 guardati in almeno una configurazione, contando una volta sola `/esplora/:ramo`. Solo `/pnrr` in tutte e quattro. Mobile vuol dire 500 px nel browser, 320 px dove indicato. Firefox, Safari, lettore di schermo e telefoni reali non sono stati provati.
 
 ## Problemi aperti
 
@@ -85,7 +88,10 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 | P2 | Caratteri con grazie scritti a mano come Georgia, senza riserva comune: su Android il disegno cambia | Circa 40 dichiarazioni in 20 fogli di stile | Un solo token e una riserva ospitata dal sito |
 | P2 | Inter e Space Grotesk caricati da Google Fonts prima della prima schermata | Tutte le pagine | Ospitarli sul sito, con misure prima e dopo. Vedi #2581 |
 | P2 | «4500 €» accanto a «61.874,64 €» nella stessa colonna: separatore e decimali non uniformi | Contratti e Open Data. 94 file formattano i numeri per conto proprio | Proposta: separatore sempre presente nelle colonne numeriche |
-| P2 | Fogli di stile con molti colori fissi e nessuna regola per il tema scuro, da guardare uno per uno | `/atlante-mobilita`, `/stagioni`, `/atlante-notturno`, `/delibere` | Da verificare |
+| P2 | Righe color crema in tema scuro | `/delibere` | Decidere se è una scelta della variante, poi intervenire |
+| P2 | Riquadri bianchi in tema scuro | `/atlante-mobilita` | Con l’Atlante B5 di Codex |
+| P2 | «0 giorni rilevati» mentre i prezzi si caricano: uno zero che non è un dato | `/opendata/carburanti` | Da fare |
+| P2 | Molti colori fissi e nessuna regola per il tema scuro | `/atlante-notturno` | Da guardare |
 | P3 | Dopo «Riprova» il pulsante sparisce e il fuoco si perde | Schede di dettaglio | Da fare, con prova da tastiera |
 | P3 | Elenco attaccato alla ricerca | `/cronaca` | Dopo #2624 e #2633 |
 | P3 | Fino a otto sagome di attesa per una mappa che poi non c’è | `/beni-confiscati` | Da fare |
@@ -104,7 +110,7 @@ Nessuna misura nuova in questo ciclo. I test con axe girano in CI su componenti 
 ## Prossimo passo
 
 1. Completare tema scuro e mobile per le pagine già viste su desktop.
-2. Guardare i 53 percorsi mancanti, cominciando da Programmazione, Regolamenti, Macchina comunale, Fornitori, Note legali.
+2. Guardare i 52 percorsi mancanti, cominciando da Programmazione, Regolamenti, Macchina comunale, Fornitori, Note legali.
 3. Un solo carattere con grazie e font ospitati dal sito, con misure prima e dopo.
 
 ## Come aggiornare
