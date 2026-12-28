@@ -18,6 +18,7 @@ python buildings.py --fetch "$raw"
 python buildings.py "$raw/calabria.parquet" "$out" "$raw/122010132.gz" "$raw/122010133.gz"
 python model.py "$out"
 python sections.py "$out"
+python atlas.py "$out"
 LAMEZIA_OUTPUT="$out" python -m unittest -v test_buildings
 python validate.py "$out"
 curl -fsSL https://raw.githubusercontent.com/Community-Data-License-Agreements/Releases/main/CDLA-Permissive-2.0.txt -o "$out/CDLA-Permissive-2.0.txt"

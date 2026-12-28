@@ -23,7 +23,7 @@ fase|attività|stato|risultato|evidenza|copertura|qualità|dipendenze|difficolt�
 22|Blender bidirezionale|Parziale|Import Blender verificato|blender_import.py|180 mesh|sola andata|Blender 4.3.2|A|Registro modifiche|2026-12-28
 23|Libreria procedurale|Da avviare|Nessun tipo calibrato|README.md|0|assente|rilievi|A|Classificare tipologie|2026-12-28
 24|Fotogrammetria|Da avviare|Nessuna ricostruzione|README.md|0|assente|immagini|A|Prova COLMAP|2026-12-28
-25|Ontologia|Parziale|19405 legami spaziali|links.csv|317 sezioni|statistica|ISTAT 2021|M|Controllare caso residuo|2026-12-28
+25|Ontologia|Parziale|19405 legami e 19325 celle storiche|links.csv e atlas-grid.csv|317 sezioni|statistica|ISTAT 2021|M|Controllare caso residuo|2026-12-28
 26|Tempo|Parziale|Versioni delle fonti|terrain.md e buildings.md|1 snapshot|epoche diverse|serie storiche|A|Validità per attributo|2026-12-28
 27|Scenari|Da avviare|Nessuna simulazione|README.md|0|assente|modello verificato|A|Definire scenario|2026-12-28
 28|Digital twin|Da avviare|Base statica|README.md|0 flussi|assente|serie temporali|A|Definire aggiornamenti|2026-12-28
