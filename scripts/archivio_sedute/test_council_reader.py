@@ -1,5 +1,8 @@
+import os
+import tempfile
+from pathlib import Path
 import unittest
-from council_reader import compile_book, semantic_draft
+from council_reader import compile_book, semantic_draft, private_export
 
 
 class TestReading(unittest.TestCase):
@@ -25,6 +28,17 @@ class TestReading(unittest.TestCase):
             self.data["url"] = "https://" + path
             with self.assertRaises(ValueError):
                 self.build()
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions")
+    def test_private_export(self):
+        with tempfile.TemporaryDirectory() as root:
+            for name in ("reading.json", "graph.jsonld"):
+                dest = Path(root) / name
+                private_export(dest, b"{}")
+                self.assertEqual(dest.stat().st_mode & 0o077, 0)
+                with self.assertRaises(FileExistsError):
+                    private_export(dest, b"replacement")
+                self.assertEqual(dest.read_bytes(), b"{}")
 
     def test_raw(self):
         b = self.build()
@@ -79,3 +93,4 @@ class TestReading(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -3,8 +3,15 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
+
+
+def private_export(path, payload):
+    """Exclusive creation, restricted before writing even with permissive umask."""
+    with open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600)) as stream:
+        stream.write(payload)
 
 
 def words(s):
@@ -167,8 +174,6 @@ if __name__ == "__main__":
     payload = json.dumps(book, ensure_ascii=False, indent=2).encode()
     if len(payload) > 4000000:
         cli.error("Split the source into smaller volumes (4 MB maximum)")
-    with args.output.open("xb") as out:
-        out.write(payload)
+    private_export(args.output, payload)
     if args.graph:
-        with args.graph.open("x", encoding="utf8") as out:
-            json.dump(semantic_draft(book), out, ensure_ascii=False, indent=2)
+        private_export(args.graph, json.dumps(semantic_draft(book), ensure_ascii=False, indent=2).encode())
