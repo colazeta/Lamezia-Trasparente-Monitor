@@ -25,3 +25,29 @@ Per ogni nuovo flusso programmato aggiungere la relativa voce in `feeds` e valut
 Sotto gli avvii dei flussi, il registro mostra le date attestabili per 14 copie. La modifica di una risorsa comunale proviene da `resource_last_modified`. La generazione di un file e l’ultimo giorno misurato restano separati dalla data di acquisizione. Per OpenCUP si considera la più recente acquisizione effettiva di una scheda, anche se la verifica della copia è successiva. Una rilettura senza modifica può essere documentata nei log senza cambiare questi metadati.
 
 Si cerca un deploy concluso con successo per lo SHA restituito da Pages. L’ora indicata è quella di completamento della verifica del rilascio, non la prima pubblicazione del contenuto. Solo per i file identici tra revisione online e checkout è riportata questa conferma. Se il confronto è incompleto, divergente o non disponibile, la conferma rimane assente. Le altre sezioni del monitor restano disponibili. Il controllo delle pagine resta distinto dalla presenza dei file nel commit.
+
+## Ripresa indipendente e passaggio di consegne · #2590
+
+Per ricostruire il quadro anche quando le letture anonime di Actions non riescono, usare un checkout aggiornato, Node 24, dipendenze del workspace installate e GitHub CLI autenticata in lettura su repository, PR e Actions. Dalla radice eseguire in locale
+
+```sh
+(cd scripts && node --import tsx continuity.test.mjs)
+(cd scripts && node --import tsx continuity.mjs)
+node scripts/check-public-parity.mjs
+```
+
+Il secondo comando produce Markdown tecnico su stdout. Conservare il risultato fuori dal repository. Può contenere percorsi e numeri di PR. Non pubblicarlo in blocco. La CLI interroga solo GitHub.com per questo repository. Il controllo della ricevuta Pages usa separatamente il dominio verificato, senza credenziali GitHub. Non usare il token del workflow delle issue. Nessun aggiornamento di #2289, riavvio di acquisizioni o secondo scheduler. Il controllo non gira in GitHub Actions.
+
+- Leggere separatamente esiti per evento nelle ultime 30 esecuzioni del routing. Un push riuscito non prova l'avvio su PR. Per verificare l'automerge seguire [la policy](../docs/automation/trusted-auto-merge.md) e i check obbligatori sulla testa corrente. Non inferire l'integrabilità dalla sola assenza di conflitti.
+- L'inventario pagina le PR aperte e mostra i primi 15 percorsi per numero di rami sovrapposti, bozze incluse. Oltre 100 file integra l'elenco via REST se le revisioni coincidono. Segnala risultati parziali anche oltre il limite di 3.000 file. Le rinomine contano sul percorso nuovo. Le sovrapposizioni indicano dove coordinarsi, non dimostrano un conflitto. Confrontare anche import, generatori e destinazioni comuni.
+- Per le fonti riutilizza le soglie, le pause e le date del registro. Il campione di dieci cicli è distinto dalla finestra di [schedule-health](../docs/automation/schedule-health.md). I dati sono del checkout locale. Una lettura indisponibile non dimostra l'assenza di aggiornamenti. Il comando esce con errore se una sezione non è verificabile o mancano metadati di un flusso. Gli avvisi operativi e gli elenchi parziali sono informativi. Leggere il rapporto anche con codice zero.
+- La ricevuta confronta main con la produzione nel momento osservato. Per la verifica dei contenuti applicare anche [il confronto Git](../docs/deploy/cloudflare-pages.md) e ripetere il percorso utente. Le letture non sono atomiche. Ricontrollare prima del merge.
+
+### Procedura per la prossima sessione
+
+Mantenere ’a Lumera gratuita, accessibile e documentale. Conservare fonti, date, grado di verifica e ultima versione valida. Non trasformare lacune in zeri o segnali in accuse. Il [catalogo architetturale](../docs/architecture/README.md) collega modelli, database e decisioni. Per la pubblicazione usare il runbook Cloudflare, per l'interfaccia [le convenzioni condivise](../docs/interfaccia.md). Non sostituire i registri settoriali con un file di stato comune.
+
+1. Partire da AGENTS.md e dal checkpoint #2590. Verificare anche #2413 e [i confini di competenza](../docs/automation/schedule-health.md). Confrontare branch, run attive, PR e modifiche recenti. L'assenza di PR non libera un'attività esterna.
+2. Dare precedenza a perdita di dati, pubblicazione errata o interrotta e conflitti tra processi. Poi riprendere controlli falliti, qualità delle fonti, integrazione semantica e accessibilità. Per studi e proposte, confrontare ID e versioni prima della deduplicazione. Isolare i contributi e validarli uno alla volta sul nuovo main.
+3. Per ogni passaggio registrare nella PR modulo, responsabile, ora UTC, obiettivo, branch, base e testa, percorsi, test, blocchi, risultato e prossima azione. Non rilevare uno scheduler attivo. Riprodurre prima il risultato in lettura, poi verificare il recupero su copia isolata.
+4. Verificare i controlli richiesti, il commit integrato, la CI su main e la versione servita. Riportare una sola variazione sostanziale nel tracker con i collegamenti alle prove. Per regressioni usare una PR di ripristino verificata e preservare le copie valide.
