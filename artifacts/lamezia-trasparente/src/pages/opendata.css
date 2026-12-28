@@ -155,6 +155,25 @@
 }
 .od-library > :is(.od-list-heading, .od-empty) { grid-column: 1 / -1; }
 .od-family, .od-family > ul { display: contents; }
+/* Carburanti ha una pagina propria: una riga, non una scheda senza grafico. */
+.od-fuel {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1rem .9rem;
+  min-height: 3.25rem;
+  padding: .85rem 2.6rem .85rem 1rem;
+  position: relative;
+  border: var(--od-rule);
+  border-radius: 1rem;
+  background: hsl(var(--card));
+}
+.od-fuel strong { font-weight: 625; letter-spacing: -.022em; }
+.od-fuel span { font-size: .83rem; color: hsl(var(--muted-foreground)); }
+.od-fuel .od-arrow { position: absolute; right: 1rem; top: calc(50% - 9px); }
+.od-fuel:hover { border-color: hsl(var(--primary) / .64); }
+.od-fuel:hover strong { color: hsl(var(--primary)); }
 .od-entry {
   --od-ink: var(--chart-1);
   display: flex;
@@ -274,11 +293,42 @@
   margin-right: 1.25rem;
   font-weight: 550;
 }
+.od-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin-bottom: .75rem;
+  font-size: .9rem;
+  color: hsl(var(--muted-foreground));
+}
 .od-municipal { border-block: var(--od-rule); }
 .od-figures { margin-top: 1.5rem; }
 .od-figures h2 { font-size: 1.2rem; font-weight: 620; letter-spacing: -.03em; }
 .od-detail > header h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -.035em; }
 .od-detail > header p { line-height: 1.6; }
+/* Senza un tema scelto i filtri stanno in testa: la raccolta usa tutta la larghezza. */
+@media (min-width: 50.01rem) {
+  .od-page > .od-themes {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem 1.5rem;
+    margin-block: .25rem 1.25rem;
+  }
+  .od-page > .od-themes > h2 { flex: none; padding: 0; border: 0; }
+  .od-page > .od-themes .od-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem;
+    padding: 0;
+  }
+  .od-page > .od-themes .od-topic { min-height: 2.75rem; gap: .45rem; padding-inline: .75rem; }
+  .od-page > .od-themes .od-symbol { display: none; }
+  .od-page > .od-themes .od-amount { margin-left: 0; }
+  .od-browser[data-overview] { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+  .od-browser[data-overview] > .od-list { grid-area: 1 / 1; }
+  .od-browser[data-overview] > .od-themes { grid-area: 2 / 1; }
+}
 @media (max-width: 50rem) {
   .od-browser { display: flex; flex-direction: column; gap: 1.25rem; }
   .od-list, .od-themes, .od-formats { width: 100%; }

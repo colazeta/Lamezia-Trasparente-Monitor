@@ -1,29 +1,20 @@
-import { SectionCover } from "@/components/layout/SectionCover";
-import { absoluteApiUrl, apiFetch } from "@/lib/apiBaseUrl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "wouter";
+import { Check, Copy } from "lucide-react";
 import { useListThemes } from "@workspace/api-client-react";
-import {
-  Rss,
-  Check,
-  Copy,
-  ShieldAlert,
-  Gavel,
-  FileText,
-  FileSearch,
-  ExternalLink,
-} from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
+import { SectionCover } from "@/components/layout/SectionCover";
+import { Skeleton } from "@/components/ui/skeleton";
+import { absoluteApiUrl, apiFetch } from "@/lib/apiBaseUrl";
+import "./feeds.css";
 
 type StaticFeed = {
   section: string;
   path: string;
   title: string;
   description: string;
-  icon: typeof Rss;
 };
 
 const STATIC_FEEDS: StaticFeed[] = [
@@ -31,25 +22,19 @@ const STATIC_FEEDS: StaticFeed[] = [
     section: "/albo",
     path: "/feeds/albo.xml",
     title: "Albo Pretorio",
-    description:
-      "Tutti gli atti pubblicati più recenti all'Albo Pretorio del Comune: delibere, determine, ordinanze e convocazioni.",
-    icon: ShieldAlert,
+    description: "Gli atti più recenti: delibere, determine, ordinanze e convocazioni.",
   },
   {
     section: "/delibere",
     path: "/feeds/delibere.xml",
     title: "Delibere",
-    description:
-      "Solo le delibere comunali più recenti, man mano che vengono pubblicate all'Albo Pretorio.",
-    icon: Gavel,
+    description: "Solo le delibere di Giunta e Consiglio più recenti.",
   },
   {
     section: "/contratti",
     path: "/feeds/contratti.xml",
     title: "Appalti e contratti",
-    description:
-      "Contratti e affidamenti pubblici nel perimetro locale dichiarato, con limiti di fonte e collegamenti documentali.",
-    icon: FileText,
+    description: "Contratti e affidamenti, con i limiti delle fonti e i documenti collegati.",
   },
 ];
 
@@ -59,7 +44,7 @@ function absoluteFeedUrl(path: string): string {
   return absoluteApiUrl(`/api${clean}`);
 }
 
-function CopyableUrl({ path }: { path: string }) {
+function CopyableUrl({ path, title }: { path: string; title: string }) {
   const [copied, setCopied] = useState(false);
   const url = absoluteFeedUrl(path);
 
@@ -74,35 +59,49 @@ function CopyableUrl({ path }: { path: string }) {
   };
 
   return (
-    <div className="flex items-center gap-2 rounded-md border border-border bg-muted/40 px-2.5 py-1.5">
-      <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
-        {url}
-      </code>
-      <Button
+    <div className="fd-url">
+      <code title={url}>{url.replace(/^https?:\/\//, "")}</code>
+      <button
         type="button"
-        variant="ghost"
-        size="icon"
         onClick={copy}
-        aria-label={copied ? "Copiato" : "Copia indirizzo del feed"}
-        className="h-7 w-7 shrink-0 text-muted-foreground"
+        aria-label={copied ? "Copiato" : `Copia indirizzo del feed: ${title}`}
       >
-        {copied ? (
-          <Check className="h-3.5 w-3.5 text-primary" />
-        ) : (
-          <Copy className="h-3.5 w-3.5" />
-        )}
-      </Button>
+        {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+      </button>
     </div>
   );
 }
 
 function FeedRow({
-  section,
-  title,
+  heading,
   description,
   path,
-  icon: Icon,
-}: StaticFeed) {
+  title,
+  children,
+}: {
+  heading: ReactNode;
+  description?: string;
+  path: string;
+  title: string;
+  children?: ReactNode;
+}) {
+  return (
+    <li className="fd-row">
+      <div>
+        <h3>{heading}</h3>
+        {description && <p>{description}</p>}
+      </div>
+      {children ?? (
+        <>
+          <CopyableUrl path={path} title={title} />
+          <FeedSubscribeButton feedPath={path} title={title} />
+        </>
+      )}
+    </li>
+  );
+}
+
+function StaticFeedRow({ section, title, description, path }: StaticFeed) {
   const [available, setAvailable] = useState<boolean | null>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -124,35 +123,17 @@ function FeedRow({
       controller.abort();
     };
   }, [path]);
+
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5 shadow-sm">
-      <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <Icon className="h-5 w-5" />
-        </span>
-        <div className="min-w-0">
-          <h3 className="font-display font-bold leading-snug text-foreground">
-            {title}
-          </h3>
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-        </div>
-      </div>
+    <FeedRow heading={title} title={title} description={description} path={path}>
       {available === null ? (
-        <Skeleton className="h-20" />
-      ) : available ? (
-        <>
-          <CopyableUrl path={path} />
-          <div className="flex">
-            <FeedSubscribeButton feedPath={path} title={title} />
-          </div>
-        </>
-      ) : (
-        <p role="status" className="text-sm text-muted-foreground">
-          Feed non disponibile.{" "}
-          <Link className="underline" href={section}>Apri la sezione</Link>
+        <Skeleton className="fd-wait" />
+      ) : available ? null : (
+        <p role="status" className="fd-still">
+          Feed non disponibile. <Link href={section}>Apri la sezione</Link>
         </p>
       )}
-    </div>
+    </FeedRow>
   );
 }
 
@@ -168,119 +149,48 @@ export function Feeds() {
   );
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
+    <div className="civic-wrap fd-page">
       <SectionCover section="dati" title="Feed e abbonamenti">
         <p>Atti, delibere, contratti e temi nel tuo lettore RSS, appena escono.</p>
       </SectionCover>
-      <details className="method mb-4">
-        <summary>Cos'è un feed RSS?</summary>
+      <details className="method">
+        <summary>Cos’è un feed RSS?</summary>
         <p>Un indirizzo che segnala le novità. Copialo in un lettore RSS oppure usa «Abbonati al feed».</p>
       </details>
 
-      <section className="mb-10">
-        <h2 className="mb-4 font-display text-xl font-bold tracking-tight">
-          Feed principali
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {STATIC_FEEDS.map((f) => (
-            <FeedRow
-              key={f.path}
-              section={f.section}
-              title={f.title}
-              description={f.description}
-              path={f.path}
-              icon={f.icon}
-            />
+      <section aria-labelledby="feed-principali">
+        <h2 id="feed-principali">Feed principali</h2>
+        <ul role="list" className="fd-list">
+          {STATIC_FEEDS.map((feed) => (
+            <StaticFeedRow key={feed.path} {...feed} />
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Feed per tema */}
-      <section>
-        <h2 className="mb-2 font-display text-xl font-bold tracking-tight">
-          Feed per tema di monitoraggio
-        </h2>
-        <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
-          Documenti, atti, corrispondenza e cronistoria di un solo tema.
-        </p>
-
+      <section aria-labelledby="feed-temi">
+        <h2 id="feed-temi">Feed per tema di monitoraggio</h2>
+        <p>Documenti, atti, corrispondenza e cronistoria di un solo tema.</p>
         {isLoading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array(6)
-              .fill(0)
-              .map((_, i) => (
-                <div
-                  key={i}
-                  className="rounded-xl border border-card-border bg-card p-5 shadow-sm"
-                >
-                  <Skeleton className="mb-3 h-6 w-2/3" />
-                  <Skeleton className="mb-2 h-8 w-full" />
-                  <Skeleton className="h-8 w-32" />
-                </div>
-              ))}
-          </div>
+          <ListSkeleton label="Caricamento dei feed tematici…" rows={3} />
         ) : sortedThemes.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {sortedThemes.map((theme) => {
-              const path = `/feeds/temi/${theme.id}.xml`;
-              return (
-                <div
-                  key={theme.id}
-                  className="flex flex-col gap-3 rounded-xl border border-card-border bg-card p-5 shadow-sm"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <FileSearch className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <Link
-                        href={`/temi/${theme.id}`}
-                        className="font-display font-bold leading-snug text-foreground hover:text-primary"
-                      >
-                        {theme.title}
-                      </Link>
-                    </div>
-                  </div>
-                  <CopyableUrl path={path} />
-                  <div className="flex">
-                    <FeedSubscribeButton
-                      feedPath={path}
-                      title={`Tema: ${theme.title}`}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <ul role="list" className="fd-list">
+            {sortedThemes.map((theme) => (
+              <FeedRow
+                key={theme.id}
+                heading={<Link href={`/temi/${theme.id}`}>{theme.title}</Link>}
+                title={`Tema: ${theme.title}`}
+                path={`/feeds/temi/${theme.id}.xml`}
+              />
+            ))}
+          </ul>
         ) : (
-          <p className="rounded-xl border border-dashed border-border bg-muted/20 p-6 text-sm text-muted-foreground">
+          <p role="status">
             {isError || !Array.isArray(themes) || themes.length > 0
               ? "Il servizio dei feed tematici non è disponibile."
               : "Al momento non ci sono temi di monitoraggio attivi."}
           </p>
         )}
       </section>
-
-      {/* Link alle altre risorse aperte */}
-      <div className="mt-10 flex flex-col gap-2 rounded-xl border border-card-border bg-muted/30 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <span>
-          Cerchi dati strutturati o un'API? Esplora il catalogo aperto e la
-          documentazione per sviluppatori.
-        </span>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/opendata">
-            <Button variant="outline" size="sm">
-              Catalogo Opendata
-            </Button>
-          </Link>
-          <Link href="/sviluppatori">
-            <Button variant="outline" size="sm">
-              API e sviluppatori
-              <ExternalLink className="ml-1.5 h-3.5 w-3.5 opacity-60" />
-            </Button>
-          </Link>
-        </div>
-      </div>
     </div>
   );
 }
