@@ -1916,10 +1916,16 @@ try {
   await until("Esplora shows Legalità", () => has(groupLegal));
   await checkLayout(groupLegal);
   await tap(groupLegal);
-  const guide = '.lx-detail a[href="/legalita"]';
-  await until("Legalità from Esplora", () => has(guide));
-  await checkLayout(guide);
-  await tap(guide);
+  const presidiLink = '.c8-content a[href="/presidi"]';
+  await until("Legalità C8 from Esplora", async () =>
+    await has(".c8-press") && await has(".c8-matrix") && await has(presidiLink));
+  await checkLayout(".c8-press");
+  await checkLayout(presidiLink);
+  await tap(presidiLink);
+  await checkSectionCover("presidi");
+
+  // C8 has two destinations. The guide remains available by its permanent URL.
+  await request(`${session}/url`, "POST", { url: app + "/legalita/" });
   await checkSectionCover("legalita");
   const checks = 'nav[aria-label="Percorsi di verifica"] a[href="/legalita?percorso=riuso"]';
   await checkLayout(checks);

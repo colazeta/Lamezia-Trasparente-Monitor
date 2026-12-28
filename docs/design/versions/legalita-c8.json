@@ -5,7 +5,7 @@
   "approval": "approvata",
   "approvedAt": "2026-12-28",
   "mode": "FEDELE",
-  "implementation": "in verifica",
+  "implementation": "Implementata e testata in locale. Per integrazione e rilascio verificare PR e registro #2590.",
   "decision": "Mantenere la copertina con l’edicola e presentare due accessi, Cronaca e Presìdi comunali.",
   "reference": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/tree/10179e4c5ce60f3c37246364816410cf026d1762/docs/design/legalita-c8",
   "responsibility": "Codex cura l’implementazione di C8. Work cura lo studio grafico delle altre sezioni.",
@@ -13,7 +13,10 @@
     "artifacts/lamezia-trasparente/src/pages/Esplora.tsx",
     "artifacts/lamezia-trasparente/src/pages/Cronaca.tsx",
     "artifacts/lamezia-trasparente/src/pages/Presidi.tsx",
-    "artifacts/lamezia-trasparente/src/Router.tsx"
+    "artifacts/lamezia-trasparente/src/Router.tsx",
+    "artifacts/lamezia-trasparente/src/lib/legalitaC8.ts",
+    "artifacts/lamezia-trasparente/src/pages/LegalitaC8.tsx",
+    "artifacts/lamezia-trasparente/src/pages/legalitaC8.css"
   ],
   "rules": [
     "Estrarre l’illustrazione approvata. Conservare ricerca, tema, titolo e navigazione condivisa. Tenere il ramo design fuori dal rilascio.",
@@ -26,5 +29,7 @@
     "Verificare tastiera, ricerca, legenda, dettagli, ritorno e rotte preesistenti.",
     "Confrontare con le pagine 4–8 del dossier a 320, 390 e 1440 px in chiaro e scuro. Allegare le prove alla PR.",
     "Dopo il rilascio verificare sul dominio pubblico entrambi i percorsi e registrare la revisione osservata."
-  ]
+  ],
+  "pr": 2688,
+  "evidence": "docs/design/legalita-c8.jpg"
 }
