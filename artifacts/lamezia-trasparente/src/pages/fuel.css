@@ -23,6 +23,7 @@
   --fuel-fog: hsl(216.9 31.7% 92%);
   --fuel-border: hsl(215.6 26.2% 79.8%);
   --fuel-overlay: hsl(216.6 69.5% 11.6% / 0.6);
+  --fuel-panel-ink: hsl(0 0% 100%);
 
   * {
     box-sizing: border-box;
@@ -105,6 +106,9 @@
     text-transform: uppercase;
     color: var(--r);
   }
+  :is(h1, h2, h3) {
+    color: inherit;
+  }
   h1 {
     font: normal 46px/1 Georgia, serif;
     letter-spacing: -2.3px;
@@ -164,7 +168,7 @@
   }
   .panel {
     background: var(--n);
-    color: var(--fuel-surface);
+    color: var(--fuel-panel-ink);
     padding: 19px;
     border-radius: 14px;
   }
@@ -296,7 +300,7 @@
     border-radius: 100%;
   }
   .leaflet-popup-content button {
-    color: var(--b);
+    color: hsl(223.6 84.4% 47.6%);
   }
   .leaflet-control button {
     min-height: 0;
@@ -323,6 +327,7 @@
     padding: 20px;
     width: min(94vw, 510px);
     color: inherit;
+    background: var(--fuel-surface);
   }
   dialog::backdrop {
     background: var(--fuel-overlay);
@@ -491,5 +496,29 @@
     .grid {
       display: grid;
     }
+  }
+}
+
+.dark .fuel {
+  --fuel-vermillion: hsl(14 92% 60%);
+  --fuel-accent: hsl(var(--primary));
+  --fuel-ink: hsl(var(--foreground));
+  --fuel-rust: hsl(14 80% 70%);
+  --fuel-surface: hsl(var(--background));
+  --fuel-rule: hsl(220 22% 24%);
+  --fuel-paper: hsl(24 22% 13%);
+  --fuel-umber: hsl(36 48% 93%);
+  --fuel-muted: hsl(var(--muted-foreground));
+  --fuel-caption: hsl(30 22% 76%);
+  --fuel-wash: hsl(220 40% 17%);
+  --fuel-accent-deep: hsl(216 94% 80%);
+  --fuel-fog: hsl(220 22% 20%);
+  --fuel-border: hsl(220 18% 42%);
+
+  /* La pompa resta la stessa: cambia solo il tratto, che sul fondo scuro sparirebbe. */
+  .pump {
+    --fuel-ink: hsl(212 30% 56%);
+    --fuel-rust: hsl(11.2 72.8% 33.1%);
+    --fuel-vermillion: hsl(10.4 77.7% 42.2%);
   }
 }

@@ -73,7 +73,7 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 | `/convocazioni` | ✓ | — | ✓ | — | Collegamento all’archivio staccato dall’elenco, #2694 |
 | `/amministratori`, `/presidi` | ✓ | — | ✓ | — | Coerenti |
 | `/vocabolario` | ✓ | — | — | — | Coerente. Elenco più stretto della ricerca, scelta della variante |
-| `/opendata/carburanti`, caso di `/opendata/:id` | ✓ | — | — | — | Titolo del browser #2692, caratteri del sito #2694 |
+| `/opendata/carburanti`, caso di `/opendata/:id` | ✓ | ✓ | — | — | Titolo del browser #2692. Tema scuro assente e titoli invisibili, #2694 |
 | `/temi`, `/atti-fondamentali` | ✓ parziale | — | — | — | Viste solo durante l’attesa |
 
 33 percorsi su 86 guardati in almeno una configurazione, contando una volta sola `/esplora/:ramo`. Nessuno ancora in tutte e quattro. Mobile vuol dire 500 px nel browser, 320 px dove indicato. Firefox, Safari, lettore di schermo e telefoni reali non sono stati provati.
@@ -85,12 +85,13 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 | P2 | Caratteri con grazie scritti a mano come Georgia, senza riserva comune: su Android il disegno cambia | Circa 40 dichiarazioni in 20 fogli di stile | Un solo token e una riserva ospitata dal sito |
 | P2 | Inter e Space Grotesk caricati da Google Fonts prima della prima schermata | Tutte le pagine | Ospitarli sul sito, con misure prima e dopo. Vedi #2581 |
 | P2 | «4500 €» accanto a «61.874,64 €» nella stessa colonna: separatore e decimali non uniformi | Contratti e Open Data. 94 file formattano i numeri per conto proprio | Proposta: separatore sempre presente nelle colonne numeriche |
+| P2 | Fogli di stile con molti colori fissi e nessuna regola per il tema scuro, da guardare uno per uno | `/atlante-mobilita`, `/stagioni`, `/atlante-notturno`, `/delibere` | Da verificare |
 | P3 | Dopo «Riprova» il pulsante sparisce e il fuoco si perde | Schede di dettaglio | Da fare, con prova da tastiera |
 | P3 | Elenco attaccato alla ricerca | `/cronaca` | Dopo #2624 e #2633 |
 | P3 | Fino a otto sagome di attesa per una mappa che poi non c’è | `/beni-confiscati` | Da fare |
 | P3 | Collegamenti ripetuti sotto i sette strumenti | `/esplora/osservatorio` | Da valutare con la scheda D2 |
 
-**Risolti.** Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
+**Risolti.** Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
 
 ## Revisione indipendente
 
