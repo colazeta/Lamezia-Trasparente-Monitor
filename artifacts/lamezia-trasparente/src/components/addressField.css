@@ -1,0 +1,27 @@
+.addr {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-radius: .7rem;
+  background: hsl(var(--primary) / .055);
+}
+.addr code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: .9rem;
+  font: 500 .83rem/1.4 var(--app-font-sans);
+  color: hsl(var(--muted-foreground));
+}
+.addr-command {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .7rem;
+  color: hsl(var(--primary));
+}
+.addr-command:hover { background: hsl(var(--primary) / .08); }
