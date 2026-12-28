@@ -362,3 +362,51 @@
 .register-entry a:focus-visible strong {
   display: block;
 }
+
+
+/* La finestra attiva e l’archivio sono due viste distinte anche su telefono. */
+.albo-window {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block: 0.6rem 1rem;
+}
+.albo-window button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 4.25rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.7rem;
+  text-align: left;
+  min-width: 0;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+.albo-window button[aria-pressed="true"] {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.albo-window button strong {
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.albo-window p {
+  grid-column: 1 / -1;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+@media (min-width: 60rem) {
+  .albo-window {
+    grid-template-columns: repeat(2, minmax(10rem, 14rem)) 1fr;
+    align-items: center;
+  }
+  .albo-window p {
+    grid-column: auto;
+  }
+}

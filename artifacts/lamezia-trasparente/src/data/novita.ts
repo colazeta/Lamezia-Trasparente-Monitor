@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-28",
+    branch: "decisioni",
+    kind: "addition",
+    title: "Atti in pubblicazione",
+    text: "Distingui l’archivio dagli atti nella finestra di pubblicazione all’ultima lettura, poi cerca e filtra i risultati.",
+    href: "/albo/?attivi=1",
+    ref: 2673,
+  },
+  {
+    on: "2026-12-28",
     branch: "chi-governa",
     kind: "revision",
     title: "Seggi del Consiglio e deleghe della Giunta",
