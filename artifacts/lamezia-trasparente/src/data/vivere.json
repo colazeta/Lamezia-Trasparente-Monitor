@@ -378,6 +378,17 @@
       "precision": "sede",
       "geoSource": "https://www.openstreetmap.org/way/338161326"
     },
+    "palazzo-niccoli": {
+      "name": "Palazzo Niccoli",
+      "area": "Nicastro",
+      "address": "Via Garibaldi 47",
+      "point": [
+        38.9774894,
+        16.3218071
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.exibart.com/museo-galleria-arte/arte-e-antichita-passato-prossimo/"
+    },
     "vizio-di-vivere": {
       "name": "Sede dell’associazione Il Vizio di Vivere",
       "area": "Nicastro",
@@ -1123,6 +1134,21 @@
       "end": "2026-12-22T22:00",
       "booking": "https://www.ticketone.it/event/concerto-di-natale-2026-teatro-grandinetti-22166847/",
       "checked": "2026-12-19"
+    },
+    {
+      "id": "frammenti-di-memoria-2026-12-23",
+      "title": "Frammenti di Memoria",
+      "category": "Arte",
+      "place": "palazzo-niccoli",
+      "start": "2026-12-23",
+      "end": "2027-01-02",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/ultimora/lamezia-al-via-il-23-dicembre-la-mostra-frammenti-di-memoria-presso-arte-antichita-passato-prossimo.html",
+        "https://lanuovacalabria.it/frammenti-di-memoria-a-lamezia-terme-la-nuova-personale-di-maria-teresa-sorbara"
+      ],
+      "checked": "2026-12-28",
+      "note": "Mostra personale. Orario annunciato 17–20. Gli orari festivi vanno verificati con la sede."
     },
     {
       "id": "5c01ff7810a3863a",
