@@ -54,6 +54,34 @@ Il [registro](https://lamezia-trasparente.pages.dev/presidi/?vista=casi) copre 2
 - **CONF-01.** Il passaggio da due a tre righe della [rubrica 4893](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4893) dipende dalla [scheda 293672](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/display/293672?p_p_state=pop_up), determina 2066 del 15 dicembre su un servizio. Le due registrazioni dell’elenco di novembre indicano zero allegati. L’effettiva consistenza dell’inventario rimane da verificare.
 - **Fonti e limiti.** Per APP-09 e ORG-03 `copia` affianca il collegamento iniziale con l’allegato sul deposito comunale Municipium, verificato alle pagine citate. Impronte rispettive `d6c746715856785dbca3f98b3f5054b4b43f41488af116dc1ddb74b208eb8be0` e `b1d5e79072c1eb232fa01996f6342f3fd41ec160e05f932c9ccb814a745a3bb2`. Per SPL-03 è disponibile la lettura indicizzata della relazione storica, con accesso diretto instabile. Il richiamo nell’avviso di progressione del personale non chiude GOV-02. Si riportano solo sintesi ed estremi pubblici necessari alla verifica, senza fascicoli, dati personali o informazioni riservate. Restano aperti i seguiti APP-09, GOV-02, FOI-01 e CTL-03.
 
+### Lettura del 28 dicembre 2026
+
+Il [registro](https://lamezia-trasparente.pages.dev/presidi/?vista=casi) contiene 48 verifiche attuali (21 con antecedenti), 22 precedenti e 31 incerte. Al 21 dicembre erano 95 complessive. Nel confronto a parità di regola entrano due varianti, nessun caso esce e due casi cambiano. Solo la disponibilità della mappa ottiene un nuovo riscontro. Per FOI-01 cambia il rinvio storico. Le quattro osservazioni di BEN-02 e del conteggio PIAO aprono due basi distinte. Otto misure escono e otto entrano nel confronto generale per variazioni delle basi. Varia una misura comparabile, relativa alla finestra Albo. Le date delle fonti restano distinte dalla generazione.
+
+- **GOV-02.** La [mappa](https://lamezia-trasparente.pages.dev/presidi/?scheda=GOV-02&prova=seguito-piao&caso=riesame-2023) è allegata al piano approvato dalla Giunta 241, p. 5. Il testo iniziale a p. 17 e quello aggiornato a p. 16 riportano 905 processi, di cui 557 nelle due classi superiori, 325 medi e 23 nelle due inferiori. La variazione 301 di dicembre riguarda la sottosezione 3.3. Per il [confronto](https://lamezia-trasparente.pages.dev/presidi/?scheda=GOV-02&prova=piao-conteggio&caso=piao-301-2026) si riusano le chiavi del Portale PIAO e il calcolo di `src/lib/piao/confronto.ts`. Ripetere `python -B scripts/piao/confronta.py allegato6.xlsx allegato7.xlsx` con i file della pubblicazione 43099 e confrontare con `piao/aree.json`. Risultato identico, 553 + 325 + 23 schede nel foglio generale, 902 righe nel registro e 896 corrispondenze. Non aggiungere le cinque voci numerate dell’allegato 5 senza verificare le sovrapposizioni. La validazione dello standard della misura 3 è prevista entro il 31 dicembre. La pubblicazione non la dimostra.
+- **CTL-01.** Obiettivo 5, allegato 1 p. 9. Cercare gli estremi di invio del rapporto 2025 e le correzioni documentate. Le date presunte nel piano iniziale non accertano ritardi e non soddisfano la domanda CTL-03 sul campione di fine mandato.
+- **BEN-02.** Dopo il recupero della rubrica 4726 al secondo tentativo, 37 griglie leggibili. La [rubrica 4729](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4729) passa da 7 a 11 righe. Esaminate quattro pubblicazioni, fra cui l’avviso 2136 (BEN-01, allegato 4096895). Per i tre patrocini la data di riferimento è la pubblicazione, con termine esposto al 31 dicembre 2031. Le determine oscurate richiamano a p. 1 la Giunta 306 del 10 dicembre. Leggere a p. 2 l’impegno e la condizione per liquidare. Confrontare con la prima pagina del visto separato, abbinato per registro generale e data. Il numero di settore può avere una data diversa. Nessun giudizio su destinatari, soglie o pagamenti.
+- **Ripetibilità.** `python -B scripts/presidi/patrocini.py` verifica i sei PDF pubblici già selezionati in `patrocini.json`, controllando SHA-256 prima di usare pdftotext. Non salva PDF o nominativi. Un errore richiede riesame e conserva le letture del 28 dicembre. Per nuovi casi verificare i metadati della scheda e le copie oscurate prima di includerli. La build confronta i centesimi senza rete.
+- **APP-03.** Albo 2849/2026 p. 5 per A0187A63A4 e 2725/2026 pp. 2–3 per B5E1FED7EA. Le varianti del 4 agosto e del 3 marzo 2026 hanno antecedenti rispettivamente nel 2023 e 2025. Manca la data di confronto ANAC. In gara 7 il CIG si legge alle pp. 1 e 5, la proposta a p. 4.
+- **Copie storiche.** Documento 14683 del Portale PIAO, pagine fisiche 46, 58–60, 149–151. I vecchi URL restano registrati. I collegamenti Tinn limitati e le pagine di riuso non raggiungibili non costituiscono prove negative.
+
+Impronte SHA-256 delle fonti PIAO riesaminate. Le chiavi sono quelle di `src/lib/piao/fonti.ts`.
+
+| Fonte | SHA-256 |
+|---|---|
+| a6 | `6bd75d7a5a8760b3fb371b08edd7f78f9eb9fe4e49d855bd4ad7dc4583419076` |
+| approvazione | `1dc9bf7552f4f1de9604016bbdae14b288708011906171430764ed149f1aeec7` |
+| origine | `3c77ef58e1a2cbd2ece7e703f75d2b95eaf29300f30c6b63ef2199d1ec5b46bb` |
+| a5 | `3623ec8954e87f0f7c9178b141d8518c4f89f6f002223e26825916b7127651cd` |
+| a9 | `3841f4a601b9ac4580c65b889686a687a8cbbbfbd4cd38d91e43be2f6a112dcf` |
+| a8 | `764ee1b0751abfac93b5d56ffa85582c2ec969b12694e3cab18e4f03ae02dd44` |
+| piano | `3ccdb599462050d44ebb3880c4ffedf754716b57455f4195e185b414e1126765` |
+| a2 | `d5264f391b2b3a459888feecc0843390bd9611be211463a5d1adcc590eb7f279` |
+| variazione | `1280f0ab30821e923d0e1d543fd817f654cb675228e0a73ddbeaec82470b5574` |
+| a1 | `f449db68e022b4dd6c0545119e8acf63ee0c9f13bc55d8843ad876d10dd9a3ec` |
+| a7 | `4e022980c651446501c280d1692c9774f1539035fd73d030562c60f1df91f52c` |
+| p24 | `0c6f527f5148d35c354909b13792db6aaf36ac002e360962741e1c64834bc9e8` |
+
 ## Quattro livelli di osservazione
 
 | Livello | Fonte e unità | Aggiornamento e limite |
@@ -115,6 +143,7 @@ La raccolta è separata dalla build. Il ciclo programmato avvia il raccoglitore 
 python -B scripts/presidi/rileva.py
 python -B scripts/presidi/inventario.py
 python -B scripts/presidi/rinvii.py
+python -B scripts/presidi/patrocini.py
 python -B -m unittest discover -s scripts/presidi
 pnpm --filter @workspace/lamezia-trasparente run presidi:registra
 pnpm --filter @workspace/lamezia-trasparente run test src/lib/presidi src/pages/Presidi.test.tsx src/pages/AccessoCivico.test.tsx
