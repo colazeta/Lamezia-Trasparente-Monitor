@@ -4,7 +4,7 @@ import { mount } from "./catalog.mjs";
 export default function Osservatorio() {
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (host.current) return mount(host.current);
+    return host.current ? mount(host.current) : undefined;
   }, []);
   return <div ref={host} data-osservatorio="D2" />;
 }
