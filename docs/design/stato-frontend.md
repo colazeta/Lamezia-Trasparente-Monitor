@@ -2,7 +2,7 @@
 
 Punto di ripresa per chi lavora sull’aspetto e sull’esperienza di ’a Lumera. Dice che cosa è deciso, che cosa è stato guardato e che cosa manca. Le singole scelte grafiche stanno nel [registro](README.md), le regole in [interfaccia](../interfaccia.md) e [leggerezza](../leggerezza.md), il coordinamento in [#2590](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2590) e gli obiettivi in [#2413](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2413). Qui non si copiano.
 
-Ultimo aggiornamento: 28 dicembre 2026, base `5e59aa3`.
+Ultimo aggiornamento: 28 dicembre 2026, base `67df76d`.
 
 ## Chi fa che cosa
 
@@ -52,13 +52,14 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 |---|---|---|---|---|---|
 | `/` | ✓ | — | — | — | Coerente |
 | `/esplora/osservatorio` | ✓ | — | — | ✓ | Titolo illeggibile in chiaro, #2690 |
+| `/esplora/oggi` | ✓ | — | — | — | Titolo corretto con #2690, osservato in anteprima |
 | `/esplora/mappe` | ✓ | — | — | — | Titolo illeggibile in chiaro, #2690 |
 | `/esplora/dati` | ✓ | — | — | — | Titolo illeggibile in chiaro, #2690 |
 | `/cronaca` | ✓ | — | — | — | Titolo e mese illeggibili in chiaro, #2690 |
 | `/vivere-lamezia` | — | — | ✓ | ✓ | Titolo illeggibile in scuro, #2690 |
-| `/opendata` | ✓ | ✓ | — | ✓ | Impianto desktop da rifare, #2691 |
-| `/feeds` | ✓ | ✓ | ✓ 320 | — | Schede e overflow, #2691 |
-| `/sviluppatori` | ✓ | — | — | — | Venti schede e overflow, #2294 |
+| `/opendata` | ✓ | ✓ | — | ✓ | Rifatta su desktop, #2691. Verificata in produzione |
+| `/feeds` | ✓ | ✓ | ✓ 320 | — | Da schede a righe, #2691 |
+| `/sviluppatori` | ✓ | — | ✓ 320 | — | Da schede a righe, #2693. Prova degli endpoint non verificabile senza servizio |
 | `/fonti-dati`, `/stato-monitoraggio` | ✓ | — | — | — | Coerenti, impianto di riferimento |
 | `/albo`, `/delibere` | ✓ | — | — | — | Coerenti |
 | `/contratti` | ✓ | — | — | — | Coerente. Importi, vedi sotto |
@@ -77,9 +78,6 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 |---|---|---|---|
 | P0 | Titoli dello stesso tono del fondo | Raccolte, Osservatorio, Cronache, Open Data, Vivere | #2690 |
 | P1 | Segnala disallineato e alto 26 px | Testata desktop di tutte le pagine | #2690 |
-| P1 | Filtri a tutta altezza e colonna vuota | `/opendata` desktop | #2691 |
-| P1 | Scorrimento orizzontale | `/feeds` a 320–390 px | #2691 |
-| P1 | Scorrimento orizzontale, pagina a schede, note interne visibili | `/sviluppatori` | #2294 |
 | P1 | Nessun titolo proprio della pagina | `/contratti/:id` | Corretto insieme a questo documento |
 | P2 | Stesso difetto su `/temi/:id`, `/monitoraggio/:id`, `/opendata/:id`, `/performance/:id`, `/pareri/:id`, `/beni-confiscati/:slug` | Schede senza dati in produzione | Da fare |
 | P2 | Attesa inutile quando il servizio non è collegato | Temi, Atti fondamentali, Legalità, Feed, Beni confiscati | Corretto insieme a questo documento |
@@ -89,13 +87,15 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 | P3 | Schede affiancate con piedi a quote diverse | `/beni-confiscati` | Da fare |
 | P3 | Collegamenti ripetuti sotto i sette strumenti | `/esplora/osservatorio` | Da valutare con la scheda D2 |
 
+**Risolti.** Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294).
+
 ## Accessibilità e prestazioni
 
 Nessuna misura nuova in questo ciclo. I test con axe girano in CI su componenti e pagine simulate. Le misure di laboratorio e gli obiettivi di campo sono in [#2581](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2581). Non esistono dati reali degli utenti: i Core Web Vitals non sono dichiarati raggiunti.
 
 ## Prossimo passo
 
-1. Integrare #2690 e #2691, poi la pagina API, e verificarle sul dominio.
+1. Integrare #2690 e verificarla sul dominio in entrambi i temi.
 2. Completare tema scuro e mobile per le pagine già viste su desktop.
 3. Guardare i 61 percorsi mancanti, cominciando da Vocabolario, Sedute, Amministratori, PNRR e Presìdi.
 
