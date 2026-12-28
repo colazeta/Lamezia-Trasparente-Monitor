@@ -134,7 +134,8 @@ describe("pages of the collections", () => {
         screen.getByRole("heading", { level: 1, name: title }),
       ).toBeVisible();
       const links = hrefs(document.body);
-      const secondary = ["/preferiti", "/metodologia", "/beni-confiscati"];
+      const secondary = ["/metodologia", "/beni-confiscati"];
+      if (slug !== "tradizioni") secondary.push("/preferiti");
       for (const item of branch.items) {
         if (secondary.includes(item.href))
           expect(links).not.toContain(item.href);
@@ -184,13 +185,13 @@ describe("pages of the collections", () => {
     ).toBeInTheDocument();
     unmount();
     visit("/esplora/tradizioni");
-    for (const name of ["La lingua", "I racconti", "La storia"])
+    for (const name of ["La lingua", "I racconti", "La città nel tempo"])
       expect(screen.getByRole("heading", { name, level: 2 })).toBeVisible();
     expect(
       screen.getByRole("link", { name: "Natale lametino" }),
     ).toHaveAttribute("href", "/natale");
     expect(
-      await screen.findByRole("link", { name: "Proverbi e modi di dire" }),
+      screen.getByRole("link", { name: "Proverbi" }),
     ).toHaveAttribute("href", "/vocabolario?vista=proverbi");
   });
 });
