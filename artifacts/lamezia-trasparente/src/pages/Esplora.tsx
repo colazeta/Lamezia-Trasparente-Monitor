@@ -6,7 +6,7 @@ import "./esplora.css";
 import type { CSSProperties } from "react";
 import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
-import { ChevronLeft, ChevronRight, GitBranch, Heart, Search } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, GitBranch, Heart, Search } from "lucide-react";
 import {
   findBranch,
   type BranchItem,
@@ -15,6 +15,7 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import NotFound from "./not-found";
 import { collections, groups, matches } from "./exploreIndex";
 import "./illustratedIndex.css";
+import "./spesa.css";
 
 const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
 const HomeSessions = lazy(() => import("./HomeSessions"));
@@ -31,14 +32,6 @@ function Extra({ slug }: { slug: string }) {
       <Suspense fallback={<ListSkeleton label="Carico le sedute…" />}>
         <div className="branch-extra civic-bulletin">
           <HomeSessions />
-        </div>
-      </Suspense>
-    );
-  if (slug === "spesa")
-    return (
-      <Suspense fallback={<ListSkeleton label="Carico i contratti…" />}>
-        <div className="branch-extra civic-bulletin">
-          <HomeContracts />
         </div>
       </Suspense>
     );
@@ -205,6 +198,44 @@ export function Raccolta() {
   const branch = c ?? findBranch(ramo);
   if (!branch) return <NotFound />;
   const { label, items } = branch;
+  if (ramo === "spesa")
+    return (
+      <div ref={root} onClickCapture={remember} className="spesa-page">
+        <PageMeta
+          title="Spesa pubblica — a Lumera"
+          description={"Spesa pubblica a Lamezia Terme. " + items.map((i) => i.label).join(", ")}
+          path="/esplora/spesa"
+        />
+        <header className="spesa-hero">
+          <span className="spesa-art" aria-hidden />
+          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
+            <ArrowLeft size={17} aria-hidden /> Esplora
+          </Link>
+          <h1>
+            Spesa <i>pubblica<em aria-hidden>.</em></i>
+          </h1>
+        </header>
+        <div className="spesa-body">
+          <nav aria-label="Spesa pubblica">
+            {items.map((item, index) => (
+              <Link key={item.href} href={item.href}>
+                <span aria-hidden className="spesa-stamp">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <strong>{item.label}</strong>
+                  <small>{item.description}</small>
+                </span>
+                <ChevronRight size={18} aria-hidden />
+              </Link>
+            ))}
+          </nav>
+          <Suspense fallback={<ListSkeleton label="Carico i contratti…" rows={3} />}>
+            <HomeContracts />
+          </Suspense>
+        </div>
+      </div>
+    );
   return (
     <>
       <div
