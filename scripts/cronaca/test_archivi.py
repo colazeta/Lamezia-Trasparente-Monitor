@@ -38,6 +38,15 @@ class Archivi(unittest.TestCase):
         self.assertEqual(pagina_archivio(host, "2026-12", 1, OGGI, osserva=print, fino=OGGI),
                          endpoint(host, "2026-12", 1, fino=OGGI))
 
+    def test_mese_aperto_lameziaterme_anche_nell_audit(self):
+        host = "www.lameziaterme.it"
+        for pagina in (1, 5, 9):
+            attesa = endpoint(host, "2026-12", pagina, fino=OGGI, progressivo=True)
+            self.assertEqual(pagina_archivio(host, "2026-12", pagina, OGGI), attesa)
+            self.assertEqual(pagina_archivio(host, "2026-12", pagina, OGGI, osserva=print, fino=OGGI), attesa)
+        storico = "2026-11"
+        self.assertEqual(pagina_archivio(host, storico, 1, OGGI), endpoint(host, storico, 1))
+
     def test_totali_variabili_restano_parziali_anche_con_id_univoci(self):
         def leggi(host, mese, pagina):
             ids = range(100) if pagina == 1 else [100, 101]
