@@ -49,7 +49,10 @@ def parse(raw):
             previous = ""
     if not rows:
         raise ValueError("Empty captions")
-    return dict(cues=len(blocks)-1, segments=rows, gapsMs=gaps,
+    # A rolling cue can stay on screen throughout a suspension.
+    starts = [0] + [row["start"] for row in rows] + [cursor]
+    stalls = [[a, b] for a, b in zip(starts, starts[1:]) if b - a >= 30000]
+    return dict(noNewLineIntervalsMs=stalls, cues=len(blocks)-1, segments=rows, gapsMs=gaps,
                 lastCueMs=cursor, sha256=hashlib.sha256(raw).hexdigest())
 
 
