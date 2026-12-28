@@ -15,8 +15,8 @@ class PublicRouteTests(unittest.TestCase):
 
     def test_internal_links_count_routes_separately_from_assets_and_api(self):
         paths = ["/", "/pnrr/", "/pnrr", "/pnrr/example", "/api/feeds/albo.xml",
-                 "/assets/example.js", "/pnrr/example/extra"]
-        self.assertEqual(link_summary(paths), dict(route=3, api=1, resource=1, unmatched=1))
+                 "/assets/example.js", "/semantic/", "/pnrr/example/extra"]
+        self.assertEqual(link_summary(paths), dict(route=3, api=1, resource=2, unmatched=1))
 
     def test_script_fallback(self):
         self.assertEqual(script_problem(200, "text/html; charset=UTF-8"),

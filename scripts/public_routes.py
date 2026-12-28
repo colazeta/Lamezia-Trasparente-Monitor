@@ -41,6 +41,10 @@ def route_pattern():
 
 
 ROUTER = route_pattern()
+STATIC_DIRECTORIES = {
+    "/" + file.parent.relative_to(WEB / "public").as_posix()
+    for file in (WEB / "public").rglob("index.html")
+}
 
 
 def link_summary(paths):
@@ -50,7 +54,7 @@ def link_summary(paths):
             counts["route"] += 1
         elif path.startswith("/api/"):
             counts["api"] += 1
-        elif "." in path.rsplit("/", 1)[-1]:
+        elif path in STATIC_DIRECTORIES or "." in path.rsplit("/", 1)[-1]:
             counts["resource"] += 1
         else:
             counts["unmatched"] += 1
