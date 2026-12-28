@@ -30,3 +30,5 @@
   color: hsl(var(--primary));
 }
 .addr-command:hover { background: hsl(var(--primary) / .08); }
+/* Il comando «copia» resta in colonna con le altre righe. */
+.addr-template { padding-right: 2.75rem; }

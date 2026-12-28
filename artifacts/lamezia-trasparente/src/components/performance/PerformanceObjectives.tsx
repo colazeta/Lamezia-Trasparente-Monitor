@@ -13,7 +13,7 @@ const isDone = (phase: PerformanceObjectivePhase) =>
 /** Gli obiettivi con la pagina della fonte: prima il nome, poi quanto è stato fatto. */
 export function PerformanceObjectives() {
   return (
-    <section aria-labelledby="ris-obiettivi">
+    <section className="ris-part" aria-labelledby="ris-obiettivi">
       <h2 id="ris-obiettivi">
         Primi {performanceObjectiveRecords.length} obiettivi verificati
       </h2>
