@@ -75,6 +75,14 @@ describe("le scene di Decisioni e Spesa", () => {
         unmount();
         continue;
       }
+      if (slug === "chi-governa") {
+        const cover = container.querySelector(".cg-hero .cg-art");
+        expect(cover).toHaveAttribute("aria-hidden", "true");
+        expect(container.querySelector(".lx-art")).toBeNull();
+        positions.add("chi-governa-emiciclo");
+        unmount();
+        continue;
+      }
       if (slug === "decisioni") {
         expect(container.querySelector(".dc-hero .dc-art")).toHaveAttribute("aria-hidden", "true");
         expect(container.querySelector(".lx-art")).toBeNull();
