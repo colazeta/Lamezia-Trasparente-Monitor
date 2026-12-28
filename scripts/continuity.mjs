@@ -1,6 +1,6 @@
 // Local, read-only companion to the scheduled report. Run from scripts with node --import tsx.
 import { execFileSync } from "node:child_process";
-import { feeds, report, repository } from "./scheduledSourceHealth.ts";
+import { feeds, report, repository, tracker } from "./scheduledSourceHealth.ts";
 import { productionStatus, queueStatus } from "./sourceOperations.ts";
 import { fetchSite, origin } from "./production-site.mjs";
 
@@ -54,6 +54,91 @@ export function routingSummary(runs) {
         " · " +
         [...counts].map(([state, count]) => state + " " + count).join(", "),
     )
+    .join("\n");
+}
+
+// Compare only the "Ultimo avvio" cell. The next cell and the issue comments
+// may refer to a different attempt, or even to another workflow.
+function latestId(markdown, label) {
+  const rows = markdown
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith("| " + label + " |"));
+  if (rows.length !== 1) return;
+  const cell = rows[0].split("|")[3]?.trim();
+  const link = cell?.match(/^\[[^\]]+\]\(([^)]+)\/([1-9]\d*)\)$/);
+  if (link && link[1] === "https://github.com/" + repository + "/actions/runs")
+    return link[2];
+}
+
+export function trackerSummary(body, current) {
+  const pieces = body.split(/<!-- scheduled-health:(start|end) -->/);
+  if (pieces.length !== 5 || pieces[1] !== "start" || pieces[3] !== "end")
+    throw new Error("Invalid tracker delimiters");
+  const different = [],
+    missing = [];
+  let matches = 0;
+  for (const [, label] of feeds) {
+    const observed = latestId(current, label);
+    const recorded = latestId(pieces[2], label);
+    if (!observed || !recorded) missing.push(label);
+    else if (observed !== recorded) different.push(label);
+    else matches++;
+  }
+  if (!matches && !different.length) throw new Error("No comparable runs");
+  return [
+    "Ultimi avvii coincidenti · " +
+      matches +
+      "/" +
+      (matches + different.length) +
+      " confrontabili.",
+    different.length &&
+      "Avvii diversi · " + different.length + " · " + different.join(", "),
+    missing.length &&
+      "Non confrontabili · " + missing.length + " · " + missing.join(", "),
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+export function monitorSummary(runs, now) {
+  const scheduled = runs
+    .filter((r) => r.event === "schedule" && r.head_branch === "main")
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  const last = scheduled[0];
+  if (!last) return "Nessun avvio programmato del monitor osservato.";
+  for (const r of scheduled) {
+    if (
+      !Number.isSafeInteger(r.id) ||
+      r.id <= 0 ||
+      !Number.isFinite(Date.parse(r.created_at)) ||
+      Date.parse(r.created_at) > now + 60000 ||
+      !/^[a-z_]+$/.test(
+        (r.status === "completed" ? r.conclusion : r.status) ?? "",
+      )
+    )
+      throw new Error("Invalid monitor run");
+  }
+  const ok = scheduled.find(
+    (r) => r.status === "completed" && r.conclusion === "success",
+  );
+  const describe = (r) =>
+    "[" +
+    new Date(r.created_at).toISOString() +
+    "](https://github.com/" +
+    repository +
+    "/actions/runs/" +
+    r.id +
+    ")";
+  return [
+    "Monitor su main · " +
+      (last.status === "completed" ? last.conclusion : last.status) +
+      " · " +
+      describe(last),
+    "Ultimo successo · " + (ok ? describe(ok) : "non osservato nel campione"),
+    now - Date.parse(last.created_at) > 3 * 3600000 &&
+      "È trascorso più di un intervallo nominale di tre ore dall’ultimo avvio. Verificare la coda.",
+  ]
+    .filter(Boolean)
     .join("\n");
 }
 
@@ -161,6 +246,7 @@ if (import.meta.main) {
   if (process.env.GITHUB_ACTIONS) throw new Error("Local diagnostic only");
   const now = Date.now();
   console.log("# Continuità · " + new Date(now).toISOString());
+  let current;
   for (const [title, run] of [
     ["Produzione", deployment],
     [
@@ -181,8 +267,24 @@ if (import.meta.main) {
       async () => {
         const result = await report(now, actionsReader());
         if (result.alerts.some((row) => row.unavailable)) process.exitCode = 1;
-        return result.markdown;
+        current = result.markdown;
+        return current;
       },
+    ],
+    [
+      "Monitor · source-health",
+      () =>
+        monitorSummary(
+          gh(
+            api +
+              "/actions/workflows/source-health.yml/runs?event=schedule&branch=main&per_page=10",
+          ).workflow_runs,
+          Date.now(),
+        ),
+    ],
+    [
+      "Registro #2289 · confronto con le fonti",
+      () => trackerSummary(gh(tracker).body, current),
     ],
   ]) {
     console.log("\n## " + title + "\n");
