@@ -1,0 +1,78 @@
+.lx-detail.obs-page {
+  display: grid;
+  padding: 0;
+  gap: 0;
+  grid-template-columns: 36% minmax(0, 1fr);
+  max-width: 1920px;
+  margin: auto;
+  align-items: start;
+}
+.obs-page .lx-banner {
+  position: sticky;
+  top: 72px;
+  height: calc(100dvh - 72px);
+  min-height: 500px;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  padding: clamp(30px, 4.6vh, 70px) 8.3%;
+  background: hsl(193 100% 10%);
+  color: hsl(var(--lx-paper));
+}
+.obs-page .lx-banner .lx-art {
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+  background: none;
+}
+.obs-page .lx-banner .lx-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./telescope.webp") center 52% / cover no-repeat;
+}
+.obs-page .lx-banner a {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  background: none;
+  color: inherit;
+  font-size: 15px;
+}
+.obs-page .lx-banner h1 {
+  padding: 0;
+  text-align: left;
+  font: 775 min(4.35vw, 84px)/1.06 Inter, sans-serif;
+  letter-spacing: -.075em;
+  margin: 2vh 0 0;
+}
+.obs-page nav {
+  display: flex;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 12px 6% calc(6rem + env(safe-area-inset-bottom));
+  font-size: 14px;
+  text-decoration: underline;
+}
+@media (max-width: 880px) {
+  .lx-detail.obs-page { display: block; }
+  .obs-page .lx-banner {
+    position: relative;
+    top: 0;
+    height: clamp(114px, 32vw, 200px);
+    min-height: 0;
+    padding: 5px 5vw 12px;
+  }
+  .obs-page .lx-banner .lx-art::before {
+    background-size: 61% auto;
+    background-position: calc(100% + 3vw) 55%;
+    mask-image: linear-gradient(90deg, transparent 40%, black 65%);
+  }
+  .obs-page .lx-banner h1 {
+    font-size: clamp(26px, 7.9vw, 54px);
+    margin-top: 6px;
+  }
+}

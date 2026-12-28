@@ -3,6 +3,7 @@ import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import "./home.css";
 import "./homeMotion.css";
 import "./esplora.css";
+import "./obs/layout.css";
 import type { CSSProperties } from "react";
 import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
@@ -23,6 +24,7 @@ import "./decisioni.css";
 import "./chiGoverna.css";
 import { Memorie } from "./Memorie";
 
+const Osservatorio = lazy(() => import("./obs/Osservatorio"));
 const ChiGoverna = lazy(() => import("./ChiGoverna"));
 const governmentIcons = new Map([
   ["/organi", Landmark],
@@ -151,6 +153,34 @@ export function Raccolta() {
   const branch = c ?? findBranch(ramo);
   if (!branch) return <NotFound />;
   const { label, items } = branch;
+  if (ramo === "osservatorio")
+    return (
+      <div ref={root} onClickCapture={remember} className="lx lx-detail obs-page">
+        <PageMeta
+          title="Osservatorio — a Lumera"
+          description="Cerca tra gli impegni del sindaco, i fascicoli civici, i risultati del Comune e gli indicatori del territorio di Lamezia Terme."
+          path="/esplora/osservatorio"
+        />
+        <header className="lx-banner">
+          {c && <div aria-hidden className="lx-art" style={art(c.index)} />}
+          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
+            <ArrowLeft size={17} aria-hidden /> Esplora
+          </Link>
+          <h1>Osservatorio<em aria-hidden>.</em></h1>
+        </header>
+        <div>
+          <Suspense fallback={<ListSkeleton label="Carico l’Osservatorio…" rows={7} />}>
+            <Osservatorio />
+          </Suspense>
+          <nav aria-label="Accesso diretto agli strumenti">
+            {items.map((item) => (
+              <Link key={item.href} href={item.href}>{item.label}</Link>
+            ))}
+            <Link href="/opendata#ricerca">Turismo a Lamezia</Link>
+          </nav>
+        </div>
+      </div>
+    );
   if (ramo === "chi-governa")
     return (
       <div ref={root} onClickCapture={remember} className="lx lx-detail cg-page">
@@ -300,11 +330,6 @@ export function Raccolta() {
         </header>
         <div>
           <Rows items={items} />
-          {ramo === "osservatorio" && (
-            <Link className="lx-clear" href="/opendata#ricerca">
-              Turismo a Lamezia
-            </Link>
-          )}
           {ramo === "legalita" && (
             <Link className="lx-clear" href="/legalita">
               Guida alle verifiche
