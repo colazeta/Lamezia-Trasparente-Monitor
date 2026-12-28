@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import { useState } from "react";
 import axe from "axe-core";
 import {
@@ -82,6 +85,33 @@ describe("Chi governa", () => {
       screen.getByRole("heading", { name: "Il Consiglio comunale" }),
     ).toBeVisible();
   });
+  it("keeps the active council in the grid but inert when a search has no matches", () => {
+    const folder = dirname(fileURLToPath(import.meta.url));
+    const styles = readFileSync(join(folder, "chiGoverna.css"), "utf8");
+    const { container } = render(
+      <>
+        <style>{styles}</style>
+        <Panel />
+      </>,
+    );
+    const input = screen.getByRole("searchbox");
+    const council = container.querySelector<HTMLElement>(".cg-council")!;
+    for (const tab of [/Elezioni 2025/, /Appartenenze 2026/]) {
+      click(tab);
+      fireEvent.change(input, { target: { value: "inesistente" } });
+      expect(screen.getByText("Nessuna delega trovata")).toBeVisible();
+      expect(council).toHaveAttribute("inert");
+      expect(getComputedStyle(council).visibility).toBe("hidden");
+      expect(getComputedStyle(council).display).not.toBe("none");
+      click(/Cancella la ricerca/);
+      expect(council).not.toHaveAttribute("inert");
+      expect(screen.getByRole("button", { name: tab })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    }
+  });
+
   it("navigates from seats to a member and back in a single dialog", () => {
     render(<Panel />);
     click(/Mario Murone/);
