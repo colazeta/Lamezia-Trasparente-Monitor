@@ -1,0 +1,25 @@
+{
+  "id": "osservatorio-d2",
+  "path": "/esplora/osservatorio",
+  "source": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/pull/2674",
+  "approval": "approvata",
+  "mode": "non assegnata",
+  "implementation": "implementata",
+  "commit": "327ad176767e6e3178198284d147bbadf1341eba",
+  "decision": "Riunire ricerca, grafici e dettagli dei sette strumenti dell’Osservatorio mantenendo la navigazione condivisa.",
+  "dependencies": [
+    "artifacts/lamezia-trasparente/src/pages/Esplora.tsx",
+    "artifacts/lamezia-trasparente/src/pages/obs/Osservatorio.tsx",
+    "artifacts/lamezia-trasparente/src/pages/obs/catalog.mjs",
+    "artifacts/lamezia-trasparente/src/pages/obs/index-2026-12-28.json"
+  ],
+  "rules": [
+    "Conservare il caricamento differito, i rinvii alle fonti e i limiti espliciti degli indicatori.",
+    "La PR documenta un indice statico del 28 dicembre 2026. Non presumere aggiornamenti successivi in assenza di riconciliazione."
+  ],
+  "steps": [
+    "Confrontare gli indicatori con i registri effettivi prima di dichiarare la sincronizzazione.",
+    "Ripetere ricerca, apertura dei dettagli, ritorno e ricerca senza risultati su mobile e desktop.",
+    "Per il riscontro storico consultare la prova online della ricerca illuminazione nella PR. Registrare separatamente le nuove verifiche."
+  ]
+}
