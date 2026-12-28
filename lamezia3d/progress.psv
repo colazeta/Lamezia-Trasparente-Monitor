@@ -1,26 +1,26 @@
 fase|attività|stato|risultato|evidenza|copertura|qualità|dipendenze|difficoltà|prossimo intervento|aggiornamento
 1|Ricognizione e prove iniziali|Verificata|Audit di main e risorse|README.md|monorepo|locale|#2590|B|Rivedere a ogni ciclo|2026-12-28
-2|Registro delle fonti e licenze|Parziale|Fonti e condizioni|buildings.md, terrain.md|Comune|licenze da riconfermare|produttori|M|Verificare derivati AGEA|2026-12-28
+2|Registro delle fonti e licenze|Parziale|Registro aggiornato|dbt.md e lidar.md|Comune|licenze regionali da verificare|produttori|M|Verificare derivati AGEA|2026-12-28
 3|Confine e griglia di lavoro|Verificata|209 celle ritagliate|grid.geojson|160,923 km² LAEA|statistica|ISTAT 2026|B|Confronto annuale|2026-12-28
 4|Terreno comunale continuo|Parziale|DTM e mesh|dtm-qa.json|1622735/1623804|lacune costiere|INGV|A|Rilievo della costa|2026-12-28
 5|Inventario edilizio regionale|Acquisita|19406 candidati|buildings.parquet|Comune|pluriepoca|ITF6|M|Verificare DBT aggiornato|2026-12-28
-6|Confronto delle sagome e dei corpi|Parziale|4430 proposte|comparison.csv|17549 ID a contatto|0 convalidate|Microsoft|A|Rivedere relazioni multiple|2026-12-28
+6|Confronto delle sagome e dei corpi|Parziale|4059 alte concordanze|reconcile.py e review.py|18799 gruppi|0 convalidate|Microsoft|A|Rivedere relazioni multiple|2026-12-28
 7|Ortofoto e cambiamento temporale|Ricognizione|WMTS HTTP 200|README.md|servizio|nessun pixel riusato|AGEA|A|Verificare licenza e date|2026-12-28
-8|Quote e copertura LiDAR|Parziale|Confronto DSM e DTM|surface.py|178574 campioni|LiDAR HTTP 403|datum|A|Richiedere copertura MASE|2026-12-28
-9|Grafo stradale e acqua|Parziale|4151 tracciati|routes.geojson e Reti.blend|3820 appoggiati|quote modellate|OSM|M|Topologia e ponti|2026-12-28
-10|Altezze preliminari e volumi|Parziale|17053 volumi|inventory.parquet|19406 candidati|preliminare|quote e altezze|A|Verificare basi in pendenza|2026-12-28
+8|Quote e copertura LiDAR|Parziale|Metadati MASE e NASA|lidar.py|6 prodotti nazionali|0 punti acquisiti|datum|A|Richiedere copertura MASE|2026-12-28
+9|Grafo stradale e acqua|Parziale|624 tracciati regionali|dbt.py|178543,92 m|prossimità 2D|OSM|M|Topologia e ponti|2026-12-28
+10|Altezze preliminari e volumi|Parziale|17053 volumi conservati|inventory.parquet|19406 candidati|107 appoggi in revisione|quote e altezze|A|Verificare altezza e gronda|2026-12-28
 11|Streaming e prima vista mobile|Parziale|Viewer WebGL2|web/|2 viewport|due GLB|Three.js|A|Streaming per cella|2026-12-28
-12|Cruscotto e denominatori|Parziale|Griglia selezionabile|index.json|209 celle|denominatore candidati|inventario|M|Aggiungere incertezza|2026-12-28
+12|Cruscotto e denominatori|Parziale|Griglia e appoggi|index.json|209 celle|esiti per cella|inventario|M|Aggiungere incertezza|2026-12-28
 13|Laboratori multicentrici|Parziale|Dischi di 250 m|labs.json|18 punti|indicativi|OSM|M|Perimetri PSC|2026-12-28
 14|Rilievo fotografico e gestione privata|Predisposta|Indicazioni di acquisizione|README.md|0 foto|nessuna posa|consenso|M|Catalogo privato|2026-12-28
-15|Aggancio al terreno e tetti|Parziale|Quota baricentrica sul triangolo|model.py|17053 basi|0 tetti|DSM locale|A|Campionare perimetri|2026-12-28
+15|Aggancio al terreno e tetti|Parziale|4481 basi adattate|check_foundations.py|4477 su 4574 prioritari|0 tetti ricostruiti|DSM locale|A|Verificare 78 margini verticali|2026-12-28
 16|Suolo pubblico, verde e agricoltura|Da avviare|Solo riferimenti di rete|routes.geojson|0 superfici|assente|uso suolo|A|Classificare aree|2026-12-28
 17|Facciate e fontana a scala locale|Da avviare|Nessuna facciata|README.md|0|assente|foto|A|Rilevare fronti|2026-12-28
 18|Luoghi identitari e confini|Parziale|Ancore OSM|labs.json|18|nessun perimetro ufficiale|PSC|A|Confrontare fonti|2026-12-28
-19|Campione scientifico e regressioni|Parziale|Regressioni e campione|validate.py e quality|196 casi in 73 strati|interna|campione esterno|A|Stratificare rilievi|2026-12-28
+19|Campione scientifico e regressioni|Parziale|Campione decisioni|review/sample.geojson|45 casi|9 classi|campione esterno|A|Stratificare rilievi|2026-12-28
 20|Pubblicazione incrementale e costi|Parziale|Artefatti fuori Git|generate.sh|locale|nessun deploy|hosting|M|Budget e versioni|2026-12-28
 21|Contributi e aggiornamento continuo|Parziale|Cache e nuove uscite|generate.sh|snapshot|manuale|hash|M|Differenze tra edizioni|2026-12-28
-22|Blender bidirezionale|Parziale|Import Blender verificato|blender_import.py|180 mesh|sola andata|Blender 4.3.2|A|Registro modifiche|2026-12-28
+22|Blender bidirezionale|Parziale|Import aggiornato|blender_import.py|180 mesh|sola andata|Blender 4.3.2|A|Registro modifiche|2026-12-28
 23|Libreria procedurale|Da avviare|Nessun tipo calibrato|README.md|0|assente|rilievi|A|Classificare tipologie|2026-12-28
 24|Fotogrammetria|Da avviare|Nessuna ricostruzione|README.md|0|assente|immagini|A|Prova COLMAP|2026-12-28
 25|Ontologia|Parziale|19405 legami e 19325 celle storiche|links.csv e atlas-grid.csv|317 sezioni|statistica|ISTAT 2021|M|Controllare caso residuo|2026-12-28
