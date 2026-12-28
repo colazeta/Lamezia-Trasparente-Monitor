@@ -7,7 +7,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowLeft,
-  Telescope,
   FileText,
   Landmark,
   ThumbsUp,
@@ -26,13 +25,8 @@ import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 
 const ASSESSMENT_META: Record<
   MonitoringReport["overallAssessment"],
@@ -73,7 +67,7 @@ function MonitoraggioDetailConnesso() {
   const [, params] = useRoute("/monitoraggio/:id");
   const id = params?.id ? Number(params.id) : NaN;
 
-  const { data, isLoading, isError } = useGetMonitoringReport(id, {
+  const { data, isLoading, isError, error, refetch } = useGetMonitoringReport(id, {
     query: {
       enabled: !Number.isNaN(id),
       queryKey: getGetMonitoringReportQueryKey(id),
@@ -97,17 +91,11 @@ function MonitoraggioDetailConnesso() {
           <Skeleton className="h-32 w-full rounded-2xl" />
         </div>
       ) : isError || !data ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Telescope className="h-6 w-6" />
-            </EmptyMedia>
-            <EmptyTitle>Report non trovato</EmptyTitle>
-            <EmptyDescription>
-              Il report richiesto non esiste o non è ancora stato pubblicato.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          missing="Report non trovato"
+          onRetry={() => void refetch()}
+        />
       ) : (
         <ReportContent report={data} />
       )}
@@ -127,6 +115,11 @@ function ReportContent({ report }: { report: MonitoringReport }) {
 
   return (
     <div className="space-y-8">
+      <PageMeta
+        title={report.title}
+        description="Report civico: analisi, valutazione di efficacia e risultati."
+        path={`/monitoraggio/${report.id}`}
+      />
       <header className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
         <div className="flex flex-wrap items-center gap-1.5">
           <Badge className={`gap-1 text-xs shadow-none ${assessment.className}`}>
