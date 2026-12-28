@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import process from "node:process";
 
-const DEFAULT_PUBLIC_URL = "https://lamezia-trasparente.pages.dev";
+import { origin as DEFAULT_PUBLIC_URL, fetchSite } from "./production-site.mjs";
 const DEFAULT_ATTEMPTS = 1;
 const DEFAULT_DELAY_MS = 10_000;
 const REPOSITORY = "colazeta/Lamezia-Trasparente-Monitor";
@@ -121,10 +121,9 @@ function routeUrl(publicUrl, route) {
 }
 
 async function fetchText(url, label, method = "GET") {
-  const response = await fetch(url, {
+  const response = await fetchSite(url, {
     method,
     headers: { "cache-control": "no-cache", pragma: "no-cache" },
-    redirect: "follow",
     signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) {
@@ -139,10 +138,9 @@ async function fetchText(url, label, method = "GET") {
 }
 
 async function fetchProbe(url, label) {
-  const response = await fetch(url, {
+  const response = await fetchSite(url, {
     method: "HEAD",
     headers: { "cache-control": "no-cache", pragma: "no-cache" },
-    redirect: "follow",
     signal: AbortSignal.timeout(30_000),
   });
   if (response.status >= 500 && response.status !== 503) {
