@@ -2430,6 +2430,20 @@
       "end": "2027-01-30T22:30"
     },
     {
+      "id": "calcio-vigor-lamezia-sambiase-2027-01-31",
+      "title": "Vigor Lamezia – Sambiase",
+      "category": "Sport",
+      "place": "stadio-dippolito",
+      "start": "2027-01-31T14:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.sportjonico.it/joomsport_match/serie-d-girone-i-2026-27-vigor-lamezia-vs-sambiase-2023/",
+        "https://lnd.it/wp-content/uploads/2026/08/Tabellone-Girone-I.pdf"
+      ],
+      "checked": "2026-12-28",
+      "note": "Derby della 22ª giornata di Serie D, girone I."
+    },
+    {
       "id": "2525b0e3b5f0d4ef",
       "title": "Lu cunto de li cunti",
       "category": "Teatro",
