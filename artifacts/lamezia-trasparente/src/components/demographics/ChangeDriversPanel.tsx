@@ -168,7 +168,8 @@ function reconciliationMeta(status: ChangeDriverPoint["reconciliation"]) {
   return { label: "Quadratura parziale", Icon: CircleHelp, className: "text-muted-foreground" };
 }
 
-export function ChangeDriversPanel() {
+/** `quiet`: senza dati non occupa spazio e non annuncia l’assenza. */
+export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) {
   const [granularity, setGranularity] = useState<Granularity>("annual");
   const [summaryWindow, setSummaryWindow] = useState<SummaryWindow>("last5");
   const {
@@ -246,6 +247,7 @@ export function ChangeDriversPanel() {
       </div>
   );
 
+  if (quiet && !liveData?.current.length) return null;
   if (!data?.current.length) {
     return (
       <section id="perche-cambia" className="space-y-6">

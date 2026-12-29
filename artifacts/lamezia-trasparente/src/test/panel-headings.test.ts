@@ -19,6 +19,7 @@ const PANELS = [
   ["sa-main", "components/opendata/statistical-atlas.css"],
   ["lumera-cover", "components/layout/sectionCover.css"],
   ["cr-rhythm", "pages/cronaca.css"],
+  ["ds-night", "components/opendata/sheet/sheet.css"],
 ] as const;
 
 describe("Titoli nei pannelli con fondo proprio", () => {

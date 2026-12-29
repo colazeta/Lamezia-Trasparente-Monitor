@@ -342,7 +342,7 @@ try {
   const municipalHouseholds = 'section[aria-labelledby="municipal-households-reference"]';
   await until("Municipal 2025 household number with separate historical scope", () => run(`
     const reference = document.querySelector(arguments[0]);
-    const census = document.querySelector("#famiglie-componenti-title");
+    const census = document.querySelector("#opendata-dataset-detail-title");
     return reference?.innerText.includes("28.885 famiglie") &&
       reference.innerText.includes("Non è una misura della variazione dal 2023") &&
       census?.innerText.includes("Famiglie per numero di componenti 2023") &&
@@ -352,7 +352,7 @@ try {
   console.log("Mobile Chrome 390px: municipal households in 2025 are sourced and separate from the ISTAT 2023 composition.");
 
   const touristId = "lamezia-tourist-stays-2025";
-  const tourist = 'section[aria-labelledby="tourist-stays-heading"]';
+  const tourist = `[data-dataset="${touristId}"]`;
   const months = `${tourist} summary`;
   await request(`${session}/url`, "POST", { url: app + "/opendata/" });
   const tourismFilter = 'button[aria-label="Turismo: 1 dataset"]';
@@ -1485,15 +1485,14 @@ try {
   await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society&dataset=lamezia-demographic-trend",
   });
-  const structureJump = 'a[href="#chi-vive"]';
   const singleAge = '#chi-vive a[href="https://cruscotto-italia.dati.gov.it/data/demografia/079160.json"]';
-  await until("Demographic fallback and age-section shortcut", async () =>
-    await has(structureJump) && await has(singleAge));
-  await checkLayout(structureJump);
-  await tap(structureJump);
-  await until("Age structure anchor", () => run(`return location.hash === "#chi-vive"`));
+  await until("Dated age structure", () => has(singleAge));
   await checkLayout(singleAge);
-  console.log("Mobile Chrome 390px: opens the age structure from Open Data and exposes the verified single-age JSON.");
+  assert.equal(await run(`
+    const sheet = document.querySelector('[data-dataset="lamezia-demographic-trend"]');
+    return sheet.innerText.includes("67.020") && !/non sono ancora disponibili|non è raggiungibile/.test(sheet.innerText);
+  `), true, "The population sheet opens on dated ISTAT values and does not announce missing archives");
+  console.log("Mobile Chrome 390px: dated population and age structure, with the verified single-age JSON.");
 
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
@@ -1664,7 +1663,8 @@ try {
     return innerWidth === 390 && navigator.maxTouchPoints > 0 &&
       document.documentElement.scrollWidth <= innerWidth + 1 &&
       Boolean(summary.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-      !card.querySelector('details').open && values.length === 3 && values.every(value => {
+      [...card.closest('[data-dataset]').querySelectorAll('details')].every(item => !item.open) &&
+      chart.getBoundingClientRect().right <= innerWidth + 1 && values.length === 3 && values.every(value => {
         const rect = value.getBoundingClientRect();
         return rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth + 1 &&
           /°C|mm/.test(value.textContent);
@@ -1688,45 +1688,48 @@ try {
   console.log("Mobile Chrome 390px: October regional comparison with distinct grid and ARPACAL sources.");
 
   const rainRegion = 'section[aria-labelledby="precipitation-series-title"]';
-  const rainMonths = rainRegion + ' ul[aria-label="Totali mensili delle precipitazioni"]';
-  const rainDays = rainRegion + ' ul[aria-label="Precipitazioni giornaliere del mese"]';
-  const rainDaily = rainRegion + ' button:nth-of-type(2)';
-  const rainMonthly = rainRegion + ' button:first-of-type';
+  const rainChart = rainRegion + " .ds-steps";
+  const rainDaily = rainRegion + ' .ds-choice button:nth-of-type(2)';
+  const rainMonthly = rainRegion + ' .ds-choice button:first-of-type';
+  const rainMode = (steps) => run(`
+    const chart = document.querySelector(arguments[0]);
+    return chart?.querySelectorAll(".ds-col").length === arguments[1];
+  `, [rainChart, steps]);
   async function checkRainLayout(expectedViewport) {
-    await until("Monthly precipitation chart", () => has(rainMonths));
+    await until("Monthly precipitation chart", () => rainMode(12));
     const metrics = await run(`
       const root = document.querySelector(arguments[0]);
-      const list = document.querySelector(arguments[1]);
-      const widths = [...list.querySelectorAll('[data-precipitation-track]')]
-        .map(bar => bar.getBoundingClientRect().width);
-      const labels = [...list.querySelectorAll('li span')];
+      const plot = root.querySelector(".ds-plot").getBoundingClientRect();
+      const columns = [...root.querySelectorAll(".ds-col")];
+      const labels = [...root.querySelectorAll(".ds-axis > *")];
+      const rows = [...root.querySelectorAll("tbody tr")];
       return {
         viewport: innerWidth,
         overflow: document.documentElement.scrollWidth - innerWidth,
-        rows: list.children.length,
-        observed: list.querySelectorAll('[data-precipitation-track="observed"]').length,
-        reference: list.querySelectorAll('[data-precipitation-track="normal"]').length,
-        width: Math.min(...widths),
-        widthDifference: Math.max(...widths) - Math.min(...widths),
-        labelsVisible: labels.every(label => {
+        columns: columns.length,
+        observed: columns.filter(column => column.querySelector("input")).length,
+        reference: root.querySelectorAll(".ds-before").length,
+        inside: [...root.querySelectorAll(".ds-stack i, .ds-before")].every(mark => {
+          const r = mark.getBoundingClientRect();
+          return r.width > 0 && r.top >= plot.top - 2 && r.bottom <= plot.bottom + 2;
+        }),
+        labelsVisible: labels.length === 12 && labels.every(label => {
           const r = label.getBoundingClientRect();
-          return r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1 &&
-            label.scrollWidth <= label.clientWidth + 1;
+          return r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1 && label.scrollWidth <= label.clientWidth + 1;
         }),
         partial: root.innerText.includes("Totale parziale"),
-        expectedPartial: [...list.children].some(row => {
-          const coverage = row.querySelector("span.block")?.textContent.match(/(\\d+)\\s*\\/\\s*(\\d+) giorni/);
+        expectedPartial: rows.some(row => {
+          const coverage = row.lastElementChild.textContent.match(/(\\d+)\\s*\\/\\s*(\\d+)/);
           return coverage && Number(coverage[1]) < Number(coverage[2]);
         }),
         source: root.innerText.includes("non misure di un pluviometro locale")
       };
-    `, [rainRegion, rainMonths]);
+    `, [rainRegion]);
     assert.ok(expectedViewport === "mobile" ? metrics.viewport === 390 : metrics.viewport >= 1200);
     assert.ok(metrics.overflow <= 1 && metrics.labelsVisible, "Rainfall labels must fit without horizontal overflow");
-    assert.equal(metrics.rows, 12);
-    assert.equal(metrics.observed, 12);
-    assert.ok(metrics.reference > 0 && metrics.width > 0 && metrics.widthDifference <= 1,
-      "All rainfall bars, including the climate normal, must use the same physical track width");
+    assert.equal(metrics.columns, 12);
+    assert.ok(metrics.observed > 0 && metrics.reference > 0 && metrics.inside,
+      "Rain and the climate normal must share the same plot and scale");
     assert.equal(metrics.partial, metrics.expectedPartial, "Partial coverage must match the month counts");
     assert.ok(metrics.source, "Source limits must remain visible");
     console.log("Precipitation monthly layout " + expectedViewport + ": " + JSON.stringify(metrics));
@@ -1735,7 +1738,7 @@ try {
   await checkLayout(rainDaily);
   await checkLayout(rainMonthly);
   await tap(rainDaily);
-  await until("Daily rainfall on mobile", () => has(rainDays));
+  await until("Daily rainfall on mobile", () => rainMode(31));
   await checkLayout(rainRegion + " select");
   assert.equal(await run(`
     const select = document.querySelector(arguments[0] + " select");
@@ -1744,11 +1747,11 @@ try {
     return select.value;
   `, [rainRegion]), "2");
   await until("February daily rainfall", () => run(`
-    const list = document.querySelector(arguments[0]);
-    return list?.children.length === 28 &&
-      list.querySelector("time")?.dateTime === "2026-02-01" &&
+    const chart = document.querySelector(arguments[0]);
+    return chart?.querySelectorAll(".ds-col").length === 28 &&
+      chart.querySelector("input")?.value === "2026-02-01" &&
       document.documentElement.scrollWidth <= innerWidth + 1;
-  `, [rainDays]));
+  `, [rainChart]));
   await tap(rainMonthly);
   await checkRainLayout("mobile");
   console.log("Mobile Chrome 390px: precipitation monthly/daily touch navigation, month selection and equal chart scale.");
@@ -2083,7 +2086,7 @@ try {
   await until("Desktop rainfall 2026", () => run('return document.getElementById("precipitation-series-title")?.textContent.includes("2026")'));
   await checkRainLayout("desktop");
   await clickDesktop(rainDaily);
-  await until("Daily rainfall on desktop", () => has(rainDays));
+  await until("Daily rainfall on desktop", () => rainMode(31));
   assert.equal(await run(`
     const select = document.querySelector(arguments[0] + " select");
     select.value = "2";
@@ -2091,11 +2094,11 @@ try {
     return select.value;
   `, [rainRegion]), "2");
   await until("February daily rainfall on desktop", () => run(`
-    const list = document.querySelector(arguments[0]);
-    return list?.children.length === 28 &&
-      list.querySelector("time")?.dateTime === "2026-02-01" &&
+    const chart = document.querySelector(arguments[0]);
+    return chart?.querySelectorAll(".ds-col").length === 28 &&
+      chart.querySelector("input")?.value === "2026-02-01" &&
       document.documentElement.scrollWidth <= innerWidth + 1;
-  `, [rainDays]));
+  `, [rainChart]));
   await clickDesktop(rainMonthly);
   await checkRainLayout("desktop");
   await request(session + "/refresh", "POST", {});

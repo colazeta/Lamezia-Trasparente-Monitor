@@ -16,23 +16,11 @@ vi.mock("@workspace/api-client-react", () => ({
 }));
 
 describe("HouseholdCompositionDatasetCard", () => {
-  it("renders the real counts, chart, QA and canonical JSON download", () => {
+  it("renders the real counts, the bars and the separate municipal reference", () => {
     render(<HouseholdCompositionDatasetCard />);
 
-    expect(
-      screen.getByRole("heading", {
-        name: "Distribuzione 2023 per numero di componenti",
-      }),
-    ).toBeInTheDocument();
-    const total = screen.getByText("Famiglie totali").closest("dl");
-    expect(total).not.toBeNull();
-    expect(
-      within(total as HTMLElement).getByText("27.591"),
-    ).toBeInTheDocument();
-
-    const municipal = screen.getByRole("region", {
-      name: "Famiglie nel 2025 · fonte comunale",
-    });
+    expect(screen.getByText("27.591", { selector: "strong" })).toBeVisible();
+    const municipal = screen.getByRole("region", { name: "Il conteggio del Comune, 2025" });
     expect(within(municipal).getByText("28.885 famiglie.")).toBeVisible();
     expect(within(municipal).getByText(/Non è una misura della variazione dal 2023/)).toBeVisible();
     expect(within(municipal).getByRole("link", { name: /Fonte: Comune.*CC BY 4.0/ })).toHaveAttribute(
@@ -41,52 +29,22 @@ describe("HouseholdCompositionDatasetCard", () => {
     );
     expect(within(municipal).queryByText("27.591")).not.toBeInTheDocument();
 
-    const chart = screen.getByRole("img", {
-      name: /Famiglie di Lamezia Terme per numero di componenti nel 2023/i,
+    const bars = screen.getByRole("list", {
+      name: "Famiglie di Lamezia Terme per numero di componenti nel 2023",
     });
-    expect(
-      within(chart).getByRole("group", {
-        name: /1 componente: 8\.713 famiglie, 31,6%/i,
-      }),
-    ).toBeInTheDocument();
-    expect(
-      within(chart).getByRole("group", {
-        name: /6 o più componenti: 340 famiglie, 1,2%/i,
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/I conteggi interi tornano/i),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Dato di riferimento/i)).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /Apri la fonte comunale/i }),
-    ).toHaveAttribute(
-      "href",
-      "/opendata?tema=population-society&dataset=lamezia-families-children",
-    );
+    const rows = within(bars).getAllByRole("listitem");
+    expect(rows).toHaveLength(6);
+    expect(rows[0]).toHaveTextContent(/1 persona.*8\.713.*31,6%/);
+    expect(rows[5]).toHaveTextContent(/6 o più.*340.*1,2%/);
 
-    const download = screen.getByRole("link", { name: /Scarica JSON/i });
-    expect(download).toHaveAttribute(
-      "href",
-      LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA_URL,
-    );
-    expect(download).toHaveAttribute(
-      "download",
-      "lamezia-famiglie-componenti-2023.json",
-    );
-
-    fireEvent.click(screen.getByText("Fonte, controlli e limiti del dato"));
-    expect(screen.getByText("Sezioni reali incluse")).toBeInTheDocument();
-    expect(screen.getByText("246")).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Pagina fonte ISTAT" }),
-    ).toHaveAttribute(
+    fireEvent.click(screen.getByText("Copertura e metodo"));
+    expect(screen.getByText(/I conteggi interi tornano/i)).toBeInTheDocument();
+    expect(screen.getByText(/Sommiamo le 246 sezioni/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Pagina fonte ISTAT" })).toHaveAttribute(
       "href",
       "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
     );
-    expect(
-      screen.getByText(/Famiglia anagrafica.*nucleo familiare/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Famiglia anagrafica.*nucleo familiare/i)).toBeInTheDocument();
   });
 });
 
@@ -104,18 +62,20 @@ describe("Open Data household-composition deep-link", () => {
     render(<Opendata />);
 
     await screen.findByRole(
-      "img",
-      {
-        name: /Famiglie di Lamezia Terme per numero di componenti nel 2023/i,
-      },
+      "list",
+      { name: "Famiglie di Lamezia Terme per numero di componenti nel 2023" },
       { timeout: 5_000 },
     );
 
     expect(
-      screen.getAllByRole("heading", {
-        name: /Famiglie per numero di componenti 2023.*Lamezia Terme/i,
-      }).length,
-    ).toBeGreaterThan(0);
+      screen.getByRole("heading", { level: 1, name: "Famiglie per numero di componenti 2023" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
+      "href", LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA_URL,
+    );
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
+      "download", "lamezia-famiglie-componenti-2023.json",
+    );
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(window.location.search).toContain(
       "dataset=lamezia-household-composition-2023",

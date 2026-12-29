@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Download, MapPinned } from "lucide-react";
+import { ChevronDown, Download, MapPinned } from "lucide-react";
 import tourism from "@/data/lameziaTouristStays2025.json";
 import population from "@/data/generated/lameziaIstatResidentsReference.json";
 import { researchFile } from "@/data/openDataPrimaryDownload";
@@ -48,17 +48,17 @@ export function ResearchPreview({ id }: { id: string }) {
   const [open, setOpen] = useState(false);
   if (!item) return null;
   return (
-    <div className="min-w-0">
+    <div className="ds-explore min-w-0">
       {item.kind === "section" && (
         <p id="census-comparison-limit" className="mt-1 text-sm text-muted-foreground">
           La geocodifica è cambiata. Confronta solo le {census.counts.matchedBoth} sezioni con dati in entrambi gli anni.
         </p>
       )}
-      <button type="button" className="od-inline-link font-medium" aria-expanded={open}
+      <button type="button" aria-expanded={open}
         aria-describedby={item.kind === "section" ? "census-comparison-limit" : undefined}
         aria-controls={`preview-${id}`} onClick={() => setOpen(!open)}>
-        {open ? "Chiudi anteprima" : "Anteprima e filtri"}
-        <span className="sr-only"> · {item.title}</span>
+        <span>{open ? "Chiudi i filtri" : "Filtra i dati"}<span className="sr-only"> · {item.title}</span></span>
+        <ChevronDown size={18} aria-hidden="true" />
       </button>
       <div id={`preview-${id}`} hidden={!open}>
         {open && (
