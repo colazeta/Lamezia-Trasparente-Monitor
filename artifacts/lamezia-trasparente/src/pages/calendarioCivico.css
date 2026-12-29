@@ -8,7 +8,7 @@
   --album: color-mix(in srgb, hsl(var(--warning)) 6%, var(--paper));
   --book: Georgia, "Times New Roman", serif;
   color: var(--ink);
-  padding-block: clamp(1.3rem, 3vw, 2.7rem) 4rem;
+  padding-bottom: 4rem;
 }
 .calendar-page :where(button, summary, a, select, input):focus-visible,
 .memory-zoom :where(a, button):focus-visible {
@@ -33,13 +33,11 @@
   outline: none;
   scroll-margin-top: calc(var(--civic-header) + 1rem);
 }
-.memory-top h1,
 .memory-toolbar h2 {
   font: 685 clamp(2.1rem, 4vw, 3.8rem)/1.07 var(--app-font-sans);
   letter-spacing: -0.061em;
   text-wrap: balance;
 }
-.memory-top em,
 .memory-toolbar em {
   font: italic 400 1.05em/1.05 var(--book);
   letter-spacing: -0.05em;
@@ -66,7 +64,7 @@
   font-size: 0.86rem;
   font-weight: 650;
   border: 1px solid var(--line);
-  border-radius: 100px;
+  border-radius: var(--radius);
 }
 .memory-links button:hover,
 .memory-more:hover {
@@ -385,7 +383,7 @@
   font-weight: 600;
   min-height: 2.35rem;
   padding: 0.35rem 0.85rem;
-  border-radius: 2rem;
+  border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--paper);
 }
@@ -634,12 +632,6 @@
   }
 }
 @media (max-width: 38rem) {
-  .calendar-page .civic-wrap {
-    width: calc(100% - 2rem);
-  }
-  .memory-top h1 {
-    font-size: clamp(2rem, 8vw, 2.8rem);
-  }
   .memory-links button {
     font-size: 0.82rem;
     min-height: 2.55rem;
