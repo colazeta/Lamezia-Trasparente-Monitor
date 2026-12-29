@@ -66,8 +66,9 @@
 }
 .lumera-caption a { text-decoration: underline; text-underline-offset: .2em; }
 .lumera-caption svg { flex: none; }
-/* Un rinvio dentro una frase scorre con la frase. */
-.lumera-caption p > a { display: inline; min-height: 0; }
+/* Un rinvio dentro una frase scorre con la frase. Il margine verticale lo rende
+   toccabile (44px) senza allargare la riga. */
+.lumera-caption p > a { display: inline; min-height: 0; padding-block: .85rem; }
 .lumera-caption p > a > svg { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; }
 .civic-service-shell .lumera-cover :focus-visible { outline-color: currentColor; }
 .pnrr-heading:has(> .lumera-cover) { display: block; }
