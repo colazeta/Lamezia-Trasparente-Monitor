@@ -50,6 +50,7 @@ const MONTH_LABELS = [
 ];
 
 const formatNumber = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   maximumFractionDigits: 1,
 });
 
@@ -803,7 +804,7 @@ function InsightItem({
 
   return (
     <dl
-      className={`rounded-lg border border-border bg-background p-4 shadow-sm ${className}`}
+      className={`rounded-lg border border-border bg-background p-4 ${className}`}
     >
       <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
         <span
@@ -1281,5 +1282,5 @@ function formatPercent(value: number | null) {
 }
 
 function formatInteger(value: number | null) {
-  return value === null ? "n.d." : new Intl.NumberFormat("it-IT").format(value);
+  return value === null ? "n.d." : new Intl.NumberFormat("it-IT", { useGrouping: "always" }).format(value);
 }

@@ -59,8 +59,9 @@ export type MapData = {
   geo: GeoJSON.FeatureCollection<Area, Evidence>;
   far: GeoJSON.Feature<Area>;
 };
-const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 });
 const percentage = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });

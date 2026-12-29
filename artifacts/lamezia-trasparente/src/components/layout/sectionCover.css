@@ -6,9 +6,9 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  align-content: center;
+  align-content: start;
   margin: 0 calc(50% - 50vw) clamp(1.1rem, 2vw, 1.75rem);
-  padding: 1.1rem max(var(--civic-gutter), calc(50vw - 50%));
+  padding: clamp(1.5rem, 2.6vw, 2.4rem) max(var(--civic-gutter), calc(50vw - 50%)) 1.25rem;
   min-height: clamp(9.25rem, 15.5vw, 15rem);
   background: hsl(var(--night));
   color: hsl(41 100% 93%);
@@ -51,7 +51,7 @@
 .lumera-caption :is(p, .civic-intro-text) {
   margin-top: 0;
   max-width: 48ch;
-  font-size: 1rem;
+  font-size: var(--type-16);
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -60,11 +60,16 @@
   align-items: center;
   gap: .45rem;
   min-height: 2.75rem;
-  font-size: .94rem;
+  margin-right: 1.25rem;
+  font-size: var(--type-15);
   font-weight: 600;
 }
 .lumera-caption a { text-decoration: underline; text-underline-offset: .2em; }
 .lumera-caption svg { flex: none; }
+/* Un rinvio dentro una frase scorre con la frase. Il margine verticale lo rende
+   toccabile (44px) senza allargare la riga. */
+.lumera-caption p > a { display: inline; min-height: 0; padding-block: .85rem; }
+.lumera-caption p > a > svg { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; }
 .civic-service-shell .lumera-cover :focus-visible { outline-color: currentColor; }
 .pnrr-heading:has(> .lumera-cover) { display: block; }
 /* La scheda che non si può mostrare tiene la fascia della sua raccolta. */
@@ -95,7 +100,12 @@
       linear-gradient(90deg, hsl(var(--night)), hsl(var(--night) / .62) 30%, transparent 62%),
       linear-gradient(0deg, hsl(var(--night)), transparent 22%);
   }
-  .lumera-caption :is(p, .civic-intro-text) { max-width: 62ch; font-size: .94rem; }
+  .lumera-caption :is(p, .civic-intro-text) { max-width: 62ch; font-size: var(--type-15); }
+}
+/* Se il rinvio va a capo, la freccia segue l’ultima parola. */
+@media (max-width: 24rem) {
+  .lumera-caption > a { display: inline-block; padding-block: .7rem; line-height: 1.35; }
+  .lumera-caption > a > svg { display: inline-block; margin-left: .15rem; vertical-align: -.2em; }
 }
 /* Ogni scheda ha la stessa larghezza e comincia sotto la barra. */
 .civic-service-shell main .civic-wrap:has(.lumera-cover[data-scheda]) { max-width: 66rem; padding-top: 0; }
@@ -109,12 +119,12 @@
   min-height: 2.75rem;
   margin: 0;
   color: inherit;
-  font-size: .94rem;
+  font-size: var(--type-15);
   font-weight: 600;
 }
 .lumera-back a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .lumera-back svg { width: 1.05rem; height: 1.05rem; flex: none; }
-.lumera-kicker { max-width: min(56%, 44rem); margin-bottom: .5rem; font-size: .94rem; font-weight: 600; line-height: 1.4; }
+.lumera-kicker { max-width: min(56%, 44rem); margin-bottom: .5rem; font-size: var(--type-15); font-weight: 600; line-height: 1.4; }
 .lumera-cover[data-scheda] .lumera-kicker, .lumera-cover[data-scheda] .lumera-kicker :is(p, span, div, time) { color: hsl(37 100% 72%); }
 .lumera-cover[data-scheda] > :is(.civic-title, .lumera-kicker, .lumera-caption) { max-width: min(60%, 46rem); }
 .lumera-cover[data-scheda] > .civic-title { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.07; letter-spacing: -.05em; }
@@ -130,7 +140,7 @@
   background: none;
   box-shadow: none;
   color: inherit;
-  font-size: .94rem;
+  font-size: var(--type-15);
   font-weight: 600;
   text-decoration: none;
 }

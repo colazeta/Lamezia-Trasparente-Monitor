@@ -305,18 +305,13 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
           }
         >
           {items.length ? "Cerca nei testi" : "Cerca negli avvisi"}
-          <span className="relative mt-1 block">
-            <Search
-              size={18}
-              aria-hidden="true"
-              className="absolute left-3 top-4 text-muted-foreground"
-            />
+          <span className="civic-search mt-1">
+              <Search aria-hidden="true" />
             <input
               type="search"
               autoComplete="off"
               spellCheck={false}
               maxLength={140}
-              className={control + " pl-10"}
               value={query}
               onChange={(e) => filter({ query: e.target.value })}
               placeholder={

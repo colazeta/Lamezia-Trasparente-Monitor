@@ -1,5 +1,8 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { findPlace } from "./navState";
+import "./branches.css";
+import "./sectionCover.css";
 import "./loadingSkeleton.css";
 
 /*
@@ -50,27 +53,33 @@ export function MapSkeleton({ className }: { className: string }) {
 }
 
 /**
- * Una pagina intera. La pagina iniziale e gli atlanti hanno un impianto
- * proprio: lì resta riservato solo lo spazio, senza righe che poi spariscono.
+ * Una pagina intera. La fascia ha subito il colore e l'altezza di quella che
+ * arriva: passando da una sezione all'altra lo schermo non lampeggia di bianco.
+ * La pagina iniziale, le aperture, gli atlanti e le pagine con un'opera propria
+ * hanno un impianto diverso: lì resta riservato solo lo spazio.
  */
+const OWN =
+  /^\/(?:$|esplora|atlante-|lamezia-ciclabile|programmazione|promessometro|natale|stagioni|vocabolario|leggende|grammatica|poesie|tracce)/;
+const PLAIN = /^\/opendata/;
+
 export function PageSkeleton({ path }: { path: string }) {
-  const blank = /^\/(?:$|atlante-|lamezia-ciclabile)/.test(path);
+  const own = OWN.test(path);
+  const root = `/${path.split("/")[1] ?? ""}`;
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="loading loading-page civic-wrap"
-    >
+    <div role="status" aria-live="polite" className="loading-page civic-wrap">
+      {!own && !PLAIN.test(path) && (
+        <div
+          aria-hidden="true"
+          className="lumera-cover"
+          data-ramo={findPlace(root)?.branch.slug ?? "progetto"}
+        />
+      )}
       <span className="sr-only">Caricamento sezione…</span>
-      {!blank && (
-        <>
-          <div aria-hidden="true">
-            <Skeleton className="loading-title" />
-            <Skeleton className="loading-line loading-short" />
-            <Skeleton className="loading-search" />
-          </div>
+      {!own && (
+        <div className="loading">
+          <Skeleton aria-hidden="true" className="loading-search" />
           <Rows rows={4} />
-        </>
+        </div>
       )}
     </div>
   );

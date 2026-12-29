@@ -178,7 +178,7 @@ export function PareriVigilanzaDetail() {
                             {doc.title}
                           </p>
                           <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                            <span className="uppercase font-mono bg-muted px-1.5 py-0.5 rounded">
+                            <span className="uppercase">
                               {doc.type}
                             </span>
                             <span className="font-mono">
@@ -197,7 +197,7 @@ export function PareriVigilanzaDetail() {
                         href={doc.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block rounded-lg border border-border p-3 hover-elevate transition-all hover:border-brand/40"
+                        className="group block rounded-lg border border-border p-3 hover-elevate"
                       >
                         {inner}
                       </a>

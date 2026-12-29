@@ -84,7 +84,7 @@ function formatPeople(value: number | null) {
 function formatPercent(value: number | null) {
   return value === null
     ? "—"
-    : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value)}%`;
+    : `${new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value)}%`;
 }
 
 function statusLabel(status: SourceStatus) {
@@ -263,6 +263,7 @@ export function PopulationCitizenshipPanel() {
             shareDelta === null
               ? "—"
               : `${shareDelta >= 0 ? "+" : ""}${new Intl.NumberFormat("it-IT", {
+                  useGrouping: "always",
                   maximumFractionDigits: 1,
                 }).format(shareDelta)} p.p.`
           }

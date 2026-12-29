@@ -1,3 +1,4 @@
+import { PageSkeleton } from "@/components/layout/LoadingSkeleton";
 import { lazy, Suspense, useState } from "react";
 import { Link, useRoute } from "wouter";
 import {
@@ -43,7 +44,7 @@ export function OpendataDetail() {
           description="Prezzi comunicati dai distributori di Lamezia Terme, con mappa e andamento."
           path="/opendata/carburanti"
         />
-        <Suspense fallback={<p role="status" className="civic-wrap py-8 text-muted-foreground">Caricamento prezzi…</p>}>
+        <Suspense fallback={<PageSkeleton path="/opendata/carburanti" />}>
           <Fuel />
         </Suspense>
       </>

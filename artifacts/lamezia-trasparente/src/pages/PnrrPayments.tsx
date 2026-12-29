@@ -97,7 +97,7 @@ export function PaymentSummary({
         <span>{paymentPeriod}</span>
       </div>
       <div
-        className="funds-switch"
+        className="funds-switch civic-switch"
         role="group"
         aria-label="Soggetto attuatore dei pagamenti"
       >

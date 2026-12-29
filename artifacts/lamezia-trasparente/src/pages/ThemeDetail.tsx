@@ -497,7 +497,7 @@ export function ThemeDetail() {
                       <div className="flex-1 min-w-0">
                         <h4 className="font-semibold text-foreground line-clamp-2 mb-1 group-hover:text-brand transition-colors">{doc.title}</h4>
                         <div className="flex items-center justify-between text-xs text-muted-foreground mt-2">
-                          <span className="bg-muted px-2 py-0.5 rounded uppercase font-mono">{doc.type}</span>
+                          <span className="uppercase">{doc.type}</span>
                           <span className="font-mono">{format(new Date(doc.date), 'dd/MM/yyyy')}</span>
                         </div>
                       </div>
