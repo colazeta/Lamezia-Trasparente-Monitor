@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import axe from "axe-core";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -14,10 +15,12 @@ function visit(path: string, wide = false) {
   vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
   window.history.replaceState(null, "", path);
   return render(
-    <Router>
-      <Route path="/esplora" component={Esplora} />
-      <Route path="/esplora/:ramo" component={Raccolta} />
-    </Router>,
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <Router>
+        <Route path="/esplora" component={Esplora} />
+        <Route path="/esplora/:ramo" component={Raccolta} />
+      </Router>
+    </QueryClientProvider>,
   );
 }
 const hrefs = (scope: HTMLElement) =>
@@ -72,6 +75,7 @@ describe("Esplora", () => {
 
   it.each([
     ["mappe", "/esplora/mappe"],
+    ["spesa", "/esplora/spesa"],
     ["tradizioni", "/esplora/tradizioni"],
     ["legalita", "/esplora/legalita"],
     ["dati", "/opendata"],
@@ -126,12 +130,16 @@ describe("pages of the collections", () => {
           ? "Memorie di Lamezia"
           : slug === "oggi"
             ? "Vivere Lamezia"
-            : branch.label;
+            : slug === "spesa"
+              ? "Spesa pubblica"
+              : branch.label;
       expect(
         screen.getByRole("heading", { level: 1, name: title }),
       ).toBeVisible();
       const links = hrefs(document.body);
-      const secondary = ["/preferiti", "/metodologia", "/beni-confiscati"];
+      // La guida resta al suo indirizzo: C8 apre su due soli accessi.
+      const secondary = ["/metodologia", "/beni-confiscati", "/legalita"];
+      if (slug !== "tradizioni") secondary.push("/preferiti");
       for (const item of branch.items) {
         if (secondary.includes(item.href))
           expect(links).not.toContain(item.href);
@@ -145,6 +153,42 @@ describe("pages of the collections", () => {
       ).toHaveAttribute("href", "/esplora");
     },
   );
+  it("keeps all three spending destinations usable when recent contracts fail", async () => {
+    const { container } = visit("/esplora");
+    fireEvent.click(screen.getByRole("link", { name: "Spesa" }));
+    const nav = screen.getByRole("navigation", { name: "Spesa pubblica" });
+    expect(hrefs(nav)).toEqual(["/programmazione", "/contratti", "/pnrr"]);
+    expect(
+      await screen.findByText("Contratti recenti non disponibili.", {}, { timeout: 5000 }),
+    ).toBeVisible();
+    expect((await axe.run(container, {
+      rules: { "color-contrast": { enabled: false }, region: { enabled: false } },
+    })).violations).toEqual([]);
+    fireEvent.click(screen.getByRole("link", { name: "Torna a Esplora" }));
+    expect(await screen.findByRole("link", { name: "Spesa" })).toHaveFocus();
+  });
+
+  it("opens Legalità on the press comparison and keeps both ways in when the records fail", async () => {
+    const { container } = visit("/esplora/legalita");
+    expect(hrefs(document.body)).toEqual(["/esplora", "/cronaca", "/presidi"]);
+    expect(
+      await screen.findByText(/Schede non disponibili/, {}, { timeout: 5000 }),
+    ).toHaveAttribute("role", "status");
+    // Il limite della rassegna sta accanto ai numeri, prima di aprire il dettaglio.
+    expect(screen.getByText(/non i reati denunciati/)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Confronta mese per mese" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByRole("link")).toHaveAttribute(
+      "href",
+      "/cronaca/?catalogo=criminologico",
+    );
+    expect(within(dialog).getByRole("rowheader", { name: "Su più mesi" })).toBeInTheDocument();
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    expect((await axe.run(container, {
+      rules: { "color-contrast": { enabled: false }, region: { enabled: false } },
+    })).violations).toEqual([]);
+  });
+
   it("does not invent a page for an unknown name", () => {
     visit("/esplora/inventata");
     expect(
@@ -166,13 +210,13 @@ describe("pages of the collections", () => {
     ).toBeInTheDocument();
     unmount();
     visit("/esplora/tradizioni");
-    for (const name of ["La lingua", "I racconti", "La storia"])
+    for (const name of ["La lingua", "I racconti", "La città nel tempo"])
       expect(screen.getByRole("heading", { name, level: 2 })).toBeVisible();
     expect(
       screen.getByRole("link", { name: "Natale lametino" }),
     ).toHaveAttribute("href", "/natale");
     expect(
-      await screen.findByRole("link", { name: "Proverbi e modi di dire" }),
+      screen.getByRole("link", { name: "Proverbi" }),
     ).toHaveAttribute("href", "/vocabolario?vista=proverbi");
   });
 });
