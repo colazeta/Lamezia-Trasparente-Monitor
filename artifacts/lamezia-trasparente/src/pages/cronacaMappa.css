@@ -31,7 +31,7 @@
 }
 .cr-heat-frame .atlas-canvas { position: relative; inset: auto; --edge: .75rem; border-radius: .85rem; }
 .cr-heat-frame .atlas-canvas .cr-map { height: 100%; border-radius: 0; background: var(--cr-map-land); }
-.cr-cartografia .atlas-canvas, .cr-map-panel .cr-places { height: clamp(27rem, 68vh, 42rem); }
+.cr-cartografia .atlas-canvas, .cr-map-panel .cr-places { height: clamp(27rem, 74vh, 46rem); }
 .cr-heat-frame[data-calore=true] .atlas-place { color: var(--cr-map-label); --halo: var(--cr-map-shadow); }
 .cr-heat-frame[data-calore=false] .atlas-place { color: hsl(205 32% 22%); --halo: var(--cr-map-land); }
 .cr-heat-frame .leaflet-control-attribution {
@@ -175,7 +175,7 @@
 
 /* Il profilo di un luogo prende il posto dell'elenco. */
 .cr-sheet { padding: .4rem 1.25rem 1.25rem; background: var(--paper); color: var(--ink); }
-.cr-map-panel .cr-geo > .cr-sheet { max-height: clamp(27rem, 68vh, 42rem); overflow: auto; }
+.cr-map-panel .cr-geo > .cr-sheet { max-height: clamp(27rem, 74vh, 46rem); overflow: auto; }
 .cr-page .cr-sheet > button { display: flex; align-items: center; gap: .3rem; min-height: 44px; margin-left: -.3rem; font-size: .9rem; }
 .cr-page .cr-sheet h3 { margin: .2rem 0 .3rem; font: 700 1.7rem/1.1 Georgia, serif; letter-spacing: -.02em; overflow-wrap: anywhere; color: inherit; }
 .cr-sheet h4 { margin: 1.1rem 0 .35rem; font-weight: 700; }
@@ -209,8 +209,8 @@
 .cr-map-dialog .cr-sheet { max-height: 45dvh; overflow: auto; }
 body:has(.cr-map-dialog[open]) { overflow: hidden; }
 
-.cr-compatta .atlas-canvas { height: clamp(20rem, 46vh, 27rem); }
-.cr-compatta > button { min-height: 44px; font-size: .9rem; }
+.cr-page .cr-fatto button { color: inherit; font: inherit; text-align: left; line-height: inherit; }
+.cr-page .cr-tutti { display: flex; align-items: center; gap: .35rem; min-height: 44px; margin-top: .4rem; font-size: .92rem; }
 
 @media (max-width: 800px) {
   .cr-map-panel .cr-geo { grid-template-columns: minmax(0, 1fr); margin-top: 0; }

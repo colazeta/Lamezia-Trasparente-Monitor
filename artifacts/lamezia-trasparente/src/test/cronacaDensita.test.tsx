@@ -69,10 +69,18 @@ describe("Densità della rassegna", () => {
       expect(screen.getByRole("button", { name: /^Tutti i luoghi\b/ }).textContent).toContain(String(casi.length));
       fireEvent.click(screen.getByText("Tutta la cronaca"));
       expect(screen.getByRole("button", { name: /^Tutti i luoghi\b/ }).textContent).toContain(String(archivio!.length));
+      expect(screen.queryAllByRole("article")).toHaveLength(0);
       fireEvent.click(screen.getByRole("button", { name: /^Solo comune/ }));
       expect(screen.getByText(/Nessuna posizione precisa in mappa/)).toBeTruthy();
       fireEvent.click(iniziale);
       expect(screen.getByRole("button", { name: /^Tutti i luoghi\b/ }).getAttribute("aria-pressed")).toBe("true");
+      // Dal profilo di un luogo si apre direttamente la scheda dell’episodio.
+      fireEvent.click(document.querySelectorAll<HTMLButtonElement>(".cr-places button")[1]);
+      const fatto = document.querySelector(".cr-fatto button")!;
+      const titolo = fatto.textContent!;
+      fireEvent.click(fatto);
+      expect(document.querySelector(".cr-map-panel")).toBeNull();
+      expect(screen.getAllByRole("article").some(e => e.textContent?.includes(titolo))).toBe(true);
     } finally {
       history.replaceState(null, "", precedente);
       if (svg) Object.defineProperty(SVGSVGElement.prototype, "createSVGRect", svg);

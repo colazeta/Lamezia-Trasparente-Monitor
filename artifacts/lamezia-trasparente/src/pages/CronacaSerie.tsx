@@ -103,13 +103,11 @@ export function SerieEpisodi({ items, fino, filtro }: { items: Episodio[]; fino:
   const { righe, esclusi } = serieStorica(items, fino, periodo, filtro);
   const asse = righe.map(r => (periodo === 1 ? mese(r.mese) :
     "T" + Math.ceil(Number(r.mese.slice(-2)) / 3)) + " " + r.mese.slice(0, 4));
-  const valori = (codici?: string[]) => righe.map(r => {
-    if (!r.eventi.length) return null;
-    return codici ? r.eventi.filter(e => e.tipi.some(t => codici.includes(t.codice))).length : r.eventi.length;
-  });
+  const valori = (codici: string[]) => righe.map(r => r.eventi.length
+    ? r.eventi.filter(e => e.tipi.some(t => codici.includes(t.codice))).length : null);
   const principali = temi.filter(t => t.nome === tema || t.nome === "Incendi" || t.nome === "Aggressioni e risse");
   return (
-    <>
+    <div className="cr-fenomeni">
       <div className="cr-series-controls">
         <label>Intervallo
           <select value={periodo} disabled={filtro.length === 7} onChange={e => cadenza(e.target.value === "1" ? 1 : 3)}>
@@ -122,17 +120,14 @@ export function SerieEpisodi({ items, fino, filtro }: { items: Episodio[]; fino:
           </select>
         </label>
       </div>
-      <Grafico key={asse.join()} titolo="Episodi nel tempo" asse={asse}
-        serie={[{ nome: "Tutta la selezione", valori: valori() }]}
-        nota="Per data del fatto o del riscontro. Il tratto si interrompe nei periodi senza schede selezionate. Il periodo in corso è parziale." />
       <Grafico key={"temi" + asse.join()} titolo="Confronto tra fenomeni" asse={asse}
         serie={principali.map(t => ({ nome: t.nome, valori: valori(t.codici) }))}
-        nota="Lo zero indica che fra le schede disponibili in quel periodo nessuna rientra nella voce. Lo stesso fatto può comparire in più serie. Le cause degli incendi possono essere ignote." />
+        nota="Lo zero indica che fra le schede disponibili in quel periodo nessuna rientra nella voce. Lo stesso fatto può comparire in più serie. Il periodo in corso è parziale. Le cause degli incendi possono essere ignote." />
       <details><summary>Codici ed esclusioni ({esclusi})</summary>
         <p>Intervalli che attraversano più periodi e restano fuori dai grafici delle schede: {esclusi}.
         {" "}{principali.map(t => t.nome + " (" + t.codici.join(", ") + ")").join(" · ")}.</p>
       </details>
-    </>
+    </div>
   );
 }
 

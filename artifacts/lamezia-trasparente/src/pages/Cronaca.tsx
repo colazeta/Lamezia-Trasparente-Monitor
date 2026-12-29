@@ -429,20 +429,30 @@ export function Cronaca() {
         : fasi.find(v => v.id === f.sviluppi)?.nome,
     },
   ].filter((filtro) => filtro.label);
+  // Mappa e statistiche mostrano già periodo, luogo e categoria nei propri comandi.
+  const propri = vista === "Mappa" ? ["mese", "luogo"] : vista === "Statistiche" ? ["mese", "famiglia"] : [];
+  const inVista = attivi.filter(({ key }) => !propri.includes(key));
   // The comparison sets its own period and follows every other choice.
   const confrontabili = [!tutta && "Ipotesi di reato", ...attivi.filter(({ key }) => key !== "mese" && key !== "giorno").map(({ label }) => label), f.q.trim()]
     .filter(Boolean).join(" · ");
   const senzaPeriodo = filtra(base, { ...f, mese: "", giorno: "" });
-  const mappa = (vista === "Statistiche" || vista === "Mappa") && (
+  /** Dalla mappa e dalle statistiche si torna al registro, con gli stessi filtri. */
+  function leggi(item?: Episodio) {
+    setVista("Episodi");
+    setCollegata("");
+    if (item) setLimite(Math.ceil((risultati.indexOf(item) + 1) / vociPerPagina) * vociPerPagina);
+    requestAnimationFrame(() => item ? setCollegata(item.event_id) : vaiAiRisultati());
+  }
+  const mappa = vista === "Mappa" && (
     <Suspense fallback={<MapSkeleton className="cr-map" />}>
-      <Mappa key={vista} compatta={vista === "Statistiche"} fino={aggiornato} filtro={f.giorno.slice(0,7) || f.mese}
+      <Mappa fino={aggiornato} filtro={f.giorno.slice(0,7) || f.mese}
         items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo}
         anni={anni} cambiaPeriodo={mese => modifica({ mese, giorno: "" })}
         tutta={tutta} cambia={valore => {
           setTutta(valore);
           modifica({ luogo: "" });
         }}
-        onLeggi={vaiAiRisultati} scegli={luogo => modifica({ luogo })} />
+        onLeggi={() => leggi()} apri={leggi} scegli={luogo => modifica({ luogo })} />
     </Suspense>
   );
   const filtrata = Object.values(f).some(Boolean) || !tutta;
@@ -450,7 +460,7 @@ export function Cronaca() {
     <div className="cr-page" data-view={vista}>
       <div className="civic-wrap cr-mast">
         <SectionCover section="legalita" title="Cronache" accent="di Lamezia">
-          {vista !== "Statistiche" && <p>{archivio.length} episodi · {numeroArticoli(archivio)} articoli</p>}
+          <p>{archivio.length} episodi · {numeroArticoli(archivio)} articoli</p>
           <div className="lumera-tools">
             <button type="button" aria-label="Informazioni sulla rassegna" aria-expanded={nota} onClick={() => setNota(!nota)}>
               <Info size={18} /> Come leggerle
@@ -486,9 +496,9 @@ export function Cronaca() {
             </p>
           </details>
         </>}
-        <button type="button" className="cr-jump" onClick={vaiAiRisultati}>
+        {vista === "Episodi" && <button type="button" className="cr-jump" onClick={vaiAiRisultati}>
           Vai agli episodi <ArrowDown size={16} aria-hidden="true" />
-        </button>
+        </button>}
         <div id={vista.toLowerCase()} ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
           {([["Episodi", List], ["Mappa", MapPin], ["Statistiche", BarChart3]] as const).map(([label, Icon]) => (
             <button type="button" key={label} aria-pressed={vista === label}
@@ -500,13 +510,14 @@ export function Cronaca() {
               <Icon size={17} aria-hidden="true" />{label === "Episodi" ? "Ultime" : label}
             </button>
           ))}
-          <button type="button" className="cr-tool" aria-label="Cerca episodi" aria-expanded={strumenti} onClick={() => {
+          {vista === "Episodi" && <><button type="button" className="cr-tool" aria-label="Cerca episodi" aria-expanded={strumenti} onClick={() => {
             setStrumenti(true);
             requestAnimationFrame(() => filtri.current?.querySelector("input")?.focus());
           }}><Search size={19} /></button>
-          <button type="button" className="cr-tool" aria-label="Mostra o nascondi strumenti" aria-expanded={strumenti} onClick={() => setStrumenti(!strumenti)}><SlidersHorizontal size={19} /></button>
+          <button type="button" className="cr-tool" aria-label="Mostra o nascondi strumenti" aria-expanded={strumenti} onClick={() => setStrumenti(!strumenti)}><SlidersHorizontal size={19} /></button></>}
         </div>
         <section data-tools={strumenti || (filtrata && vista === "Episodi")}
+          hidden={vista !== "Episodi"}
           tabIndex={-1}
           ref={filtri}
           aria-label="Filtri della rassegna"
@@ -685,21 +696,22 @@ export function Cronaca() {
             </div>
           </div>
         </section>
-        {(attivi.length > 0 || (!tutta && vista !== "Mappa")) && (
+        {(inVista.length > 0 || (!tutta && vista !== "Mappa")) && (
           <div className="cr-active">
             {!tutta && vista !== "Mappa" && (
               <button type="button" onClick={() => setTutta(true)}>
                 Ipotesi di reato <X size={15} aria-hidden="true" />
               </button>
             )}
-            {attivi.map(({ key, label }) => (
+            {inVista.map(({ key, label }) => (
               <button
                 type="button"
                 key={key}
                 aria-label={"Rimuovi filtro " + label}
                 onClick={() => {
                   modifica({ [key]: "" });
-                  filtri.current?.focus({ preventScroll: true });
+                  (vista === "Episodi" ? filtri.current : viste.current?.querySelector<HTMLElement>("[aria-pressed=true]"))
+                    ?.focus({ preventScroll: true });
                 }}
               >
                 {label}
@@ -709,55 +721,61 @@ export function Cronaca() {
           </div>
         )}
         {vista === "Statistiche" && (
-          <Statistiche categorie={famiglie} mappa={mappa} items={risultati} fino={aggiornato} filtro={f.mese} giorno={f.giorno}
+          <Statistiche categorie={famiglie} items={risultati} fino={aggiornato} filtro={f.mese} giorno={f.giorno}
             famiglia={f.famiglia} tipo={f.tipo} scegli={modifica} senzaPeriodo={senzaPeriodo}
-            confronto={<ConfrontoAnnuale items={senzaPeriodo} fino={aggiornato}
-              titolo={confrontabili || (tutta ? "Intero archivio" : "Ipotesi di reato")} />} />
+            periodi={[
+              ...anni.map(anno => [anno, "Anno " + anno] as const),
+              ...(f.mese && !anni.includes(f.mese)
+                ? [[f.mese, f.mese === "intervallo" ? "Tra più mesi" : mese.format(new Date(f.mese + "-01"))] as const] : []),
+            ]}
+            leggi={() => leggi()}
+            apriMappa={() => {
+              setVista("Mappa");
+              viste.current?.scrollIntoView?.({ block: "start" });
+            }}
+            copertura={
+              <details className="cr-method cr-coverage" ref={quadro}>
+                <summary>Copertura mensile e qualità delle date</summary>
+                <p>
+                  Schede con un intervallo di date nell’intero archivio:{" "}
+                  {conIntervallo} su {archivio.length}. Schede con fonti discordanti:{" "}
+                  {discordanti}. I mesi senza schede indicano lacune nella raccolta.
+                </p>
+                <p>
+                  Seleziona un periodo per vedere tutte le sue schede e azzerare gli
+                  altri filtri. Ogni articolo si conta una sola volta per periodo.
+                </p>
+                <div className="cr-months">
+                  {copertura.map(({ chiave, schede, articoli }) => (
+                    <button
+                      key={chiave}
+                      type="button"
+                      disabled={!schede}
+                      onClick={() => {
+                        if (quadro.current) quadro.current.open = false;
+                        setTutta(true);
+                        modifica({ ...vuoti, mese: chiave });
+                        leggi();
+                      }}
+                    >
+                      <span>
+                        {chiave === "intervallo"
+                          ? "Tra più mesi"
+                          : mese.format(new Date(chiave + "-01"))}
+                      </span>
+                      <small>
+                        {schede
+                          ? `${schede} ${schede === 1 ? "scheda" : "schede"} · ${articoli} articoli`
+                          : "Senza schede"}
+                      </small>
+                    </button>
+                  ))}
+                </div>
+              </details>
+            } />
         )}
-        {vista === "Statistiche" && (
-          <details className="cr-method cr-coverage" ref={quadro}>
-            <summary>Copertura mensile e qualità delle date</summary>
-            <p>
-              Schede con un intervallo di date nell’intero archivio:{" "}
-              {conIntervallo} su {archivio.length}. Schede con fonti discordanti:{" "}
-              {discordanti}. I mesi senza schede indicano lacune nella raccolta.
-            </p>
-            <p>
-              Seleziona un periodo per vedere tutte le sue schede e azzerare gli
-              altri filtri. Ogni articolo si conta una sola volta per periodo.
-            </p>
-            <div className="cr-months">
-              {copertura.map(({ chiave, schede, articoli }) => (
-                <button
-                  key={chiave}
-                  type="button"
-                  disabled={!schede}
-                  onClick={() => {
-                    if (quadro.current) quadro.current.open = false;
-                    setVista("Episodi");
-                    setTutta(true);
-                    modifica({ ...vuoti, mese: chiave });
-                    filtri.current?.focus({ preventScroll: true });
-                    filtri.current?.scrollIntoView?.({ block: "start" });
-                  }}
-                >
-                  <span>
-                    {chiave === "intervallo"
-                      ? "Tra più mesi"
-                      : mese.format(new Date(chiave + "-01"))}
-                  </span>
-                  <small>
-                    {schede
-                      ? `${schede} ${schede === 1 ? "scheda" : "schede"} · ${articoli} articoli`
-                      : "Senza schede"}
-                  </small>
-                </button>
-              ))}
-            </div>
-          </details>
-        )}
-        {vista === "Mappa" && mappa}
-        <section tabIndex={-1} aria-labelledby="cr-list">
+        {mappa}
+        {vista === "Episodi" && <section tabIndex={-1} aria-labelledby="cr-list">
           <div className="cr-result" data-compact={!filtrata && vista === "Episodi"}>
             <h2 id="cr-list" ref={resultTitle} tabIndex={-1} aria-live="polite" aria-atomic="true">
               {risultati.length}{" "}
@@ -827,7 +845,7 @@ export function Cronaca() {
                 }}>{prev ? "‹" : next ? "›" : pos}</button>;
             })}
           </nav>}
-        </section>
+        </section>}
       </div>
     </div>
   );

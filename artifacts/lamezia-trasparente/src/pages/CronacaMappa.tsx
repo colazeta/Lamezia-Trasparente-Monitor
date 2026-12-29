@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react
 import { GeoJSON, ImageOverlay, MapContainer, useMap, useMapEvents, Pane, Polyline, SVGOverlay } from "react-leaflet";
 import { latLngBounds, type LatLngTuple } from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { ArrowDown, ChevronLeft, Focus, Maximize, Minimize } from "lucide-react";
+import { ArrowRight, ChevronLeft, Focus, Maximize, Minimize } from "lucide-react";
 import { AtlasContext } from "@/components/atlas/AtlasContext";
 import "./atlasExplorer.css";
 import "./cronacaMappa.css";
@@ -139,7 +139,9 @@ function Etichette({ zone, scegli }: { zone: Zona[]; scegli: (id: string) => voi
   })}</>, layer);
 }
 
-function Profilo({ items, fino, filtro }: { items:Episodio[]; fino:string; filtro:string }) {
+function Profilo({ items, fino, filtro, apri, tutti }: {
+  items:Episodio[]; fino:string; filtro:string; apri?: (item: Episodio) => void; tutti?: () => void;
+}) {
   const {righe, esclusi} = serieStorica(items, fino, 1, filtro);
   const massimo = Math.max(1,...righe.map(r => r.eventi.length));
   const categorie = distribuzione(items, e => e.tipi.map(t => t.tipologia));
@@ -164,29 +166,32 @@ function Profilo({ items, fino, filtro }: { items:Episodio[]; fino:string; filtr
     <h4>{corrente ? new Date(corrente.mese + "-01T12:00:00").toLocaleDateString("it-IT", {month:"long",year:"numeric"}) : "Ultimi episodi"}</h4>
     {corrente && !corrente.eventi.length && <small>Nessuna scheda nel mese.</small>}
     {(corrente?.eventi ?? items.slice(0,3)).map(e => <div key={e.event_id} className="cr-fatto">
-      <time>{e.temporal.start.split("-").reverse().join("/")}</time>
-      <span>{e.title}{e.procedural_summary && <small>{e.procedural_summary}</small>}</span>
+      <time dateTime={e.temporal.start}>{e.temporal.start.split("-").reverse().join("/")}</time>
+      <span>{apri ? <button type="button" onClick={() => apri(e)}>{e.title}</button> : e.title}
+        {e.procedural_summary && <small>{e.procedural_summary}</small>}</span>
     </div>)}
+    {tutti && items.length > 3 && <button type="button" className="cr-tutti" onClick={tutti}>
+      Leggi tutti i {items.length} episodi <ArrowRight size={16} aria-hidden="true" />
+    </button>}
   </div>;
 }
 
 const primiLuoghi = 7;
 
-export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, onLeggi, fino, filtro, compatta = false, anni = [], cambiaPeriodo }: {
-  /** Inside the statistics: place counts only, without a second set of tools. */
-  compatta?: boolean;
+export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, onLeggi, apri, fino, filtro, anni = [], cambiaPeriodo }: {
   fino: string;
   filtro: string;
   items: Episodio[];
   selezione: string;
   scegli: (id: string) => void;
   onLeggi?: () => void;
+  apri?: (item: Episodio) => void;
   tutta: boolean;
   cambia: (valore: boolean) => void;
   anni?: string[];
   cambiaPeriodo?: (periodo: string) => void;
 }) {
-  const [calore, setCalore] = useState(!compatta);
+  const [calore, setCalore] = useState(true);
   const [estesa, setEstesa] = useState(false);
   const [reset, setReset] = useState(0);
   const [tuttiLuoghi, setTuttiLuoghi] = useState(false);
@@ -226,7 +231,7 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
   const carte = (
     <div className="cr-heat-frame atlas-explorer" data-calore={calore}>
       <div className="atlas-canvas">
-        {!compatta && <div className="cr-map-tools">
+        <div className="cr-map-tools">
           <div role="group" aria-label="Rappresentazione geografica">
             <button type="button" className="cr-heat-mode" aria-pressed={calore} onClick={() => setCalore(true)}>Densità</button>
             <button type="button" className="cr-places-mode" aria-pressed={!calore} onClick={() => setCalore(false)}>Luoghi</button>
@@ -243,7 +248,7 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
               <Maximize aria-hidden="true" size={19} />
             </button>
           )}
-        </div>}
+        </div>
         <MapContainer
           className="cr-map"
           bounds={area}
@@ -278,13 +283,8 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
     <div className="cr-sheet">
       <button type="button" onClick={() => scegli("")}><ChevronLeft size={17} aria-hidden="true" /> Tutti i luoghi</button>
       <h3>{attivo.nome}</h3>
-      <Profilo key={attivo.id + filtro} items={items.filter(e => e.luogo.id === attivo.id)} fino={fino} filtro={filtro} />
-    </div>
-  );
-  if (compatta) return (
-    <div className="cr-compatta">
-      {carte}
-      {attivo && <button type="button" onClick={() => scegli("")}>{attivo.nome} · Mostra tutti i luoghi</button>}
+      <Profilo key={attivo.id + filtro} items={items.filter(e => e.luogo.id === attivo.id)} fino={fino} filtro={filtro}
+        apri={apri && (e => { setEstesa(false); apri(e); })} tutti={onLeggi && (() => { setEstesa(false); onLeggi(); })} />
     </div>
   );
   const conteggio = (
@@ -297,7 +297,7 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
           if (estesa) setEstesa(false);
           requestAnimationFrame(onLeggi);
         }}>
-          {totale === 1 ? "Leggi l’episodio" : "Leggi gli episodi"} <ArrowDown size={16} aria-hidden="true" />
+          {totale === 1 ? "Leggi l’episodio" : "Leggi gli episodi"} <ArrowRight size={16} aria-hidden="true" />
         </button>
       )}
       <progress max={totale || 1} value={localizzati} aria-label="Copertura territoriale" />
