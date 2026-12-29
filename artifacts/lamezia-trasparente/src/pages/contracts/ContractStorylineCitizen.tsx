@@ -143,7 +143,7 @@ export function ContractStoryline() {
 
   return (
     <div className="civic-wrap contract-detail">
-      {!data && <ContractReturnLink key={params?.id} />}
+      {isLoading && <ContractReturnLink key={params?.id} />}
       {isLoading ? (
         <div className="space-y-6">
           <Skeleton className="h-56 w-full rounded-3xl" />
@@ -157,6 +157,7 @@ export function ContractStoryline() {
       ) : isError || !data ? (
         <RecordUnavailable
           error={error}
+          back={<ContractReturnLink key={params?.id} />}
           missing="Contratto non trovato"
           onRetry={() => void refetch()}
         />

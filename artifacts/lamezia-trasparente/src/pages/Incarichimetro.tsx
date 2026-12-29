@@ -165,7 +165,7 @@ export function Incarichimetro() {
             description="Trova i fornitori più ricorrenti del Comune, consulta le aggiudicazioni e verifica incarichi e consulenze."
             path="/incarichimetro"
           />
-          <SectionCover section="spesa" title="Incarichi e consulenze">
+          <SectionCover section="spesa" title="Fornitori e incarichi">
             <p>
               {section === "fornitori"
                 ? "Confronta le gare e apri un fornitore per verificarne i dati."

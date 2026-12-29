@@ -55,7 +55,7 @@ describe("the tree of the site", () => {
       "Decisioni",
       "Spesa",
       "Chi governa",
-      "Tradizioni",
+      "Memorie",
       "Legalità",
     ]);
     const archived = ARCHIVE.flatMap(({ items }) => items.map(({ href }) => href));

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowDownToLine, ArrowLeft, FilePenLine } from "lucide-react";
 import { Link, useSearch } from "wouter";
+import { SectionCover } from "../../components/layout/SectionCover";
 import { PageMeta } from "../../components/seo/PageMeta";
 import { configuredApiBaseUrl } from "../../lib/apiBaseUrl";
 import { withPublicBasePath } from "../../lib/publicBasePath";
@@ -51,23 +52,31 @@ export function ReportLocali() {
 
 export function DettaglioLocale() {
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-8">
+    <div className="civic-wrap pb-12">
       <PageMeta
         title="Report civico"
         description="Il singolo report non è consultabile in questa edizione del sito."
         path="/monitoraggio"
         noIndex
       />
-      <h1 className="font-display text-2xl font-bold">Report civico</h1>
-      <p className="my-3">
-        Questa edizione non consente di consultare il singolo report. Puoi verificare le fonti nelle
-        cronologie del Monitor.
-      </p>
+      <SectionCover
+        section="partecipa"
+        title="Report civico"
+        back={
+          <Link href="/monitoraggio">
+            <ArrowLeft aria-hidden /> Monitor civico
+          </Link>
+        }
+      >
+        <p>
+          Questa edizione non consente di consultare il singolo report. Puoi verificare le fonti
+          nelle cronologie del Monitor.
+        </p>
+      </SectionCover>
       <Link
         href="/monitoraggio?verifica=cronologie"
         className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
       >
-        <ArrowLeft size={16} aria-hidden />
         Apri le cronologie
       </Link>
     </div>
@@ -165,20 +174,22 @@ export function SchedaLocale() {
     window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-6">
-      <Link
-        href="/monitoraggio"
-        className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
+    <div className="civic-wrap pb-12">
+      <SectionCover
+        section="partecipa"
+        title="Scheda personale di verifica"
+        back={
+          <Link href="/monitoraggio">
+            <ArrowLeft aria-hidden /> Monitor civico
+          </Link>
+        }
       >
-        <ArrowLeft size={16} aria-hidden />
-        Monitor civico
-      </Link>
-      <h1 className="mt-4 font-display text-3xl font-bold">Scheda personale di verifica</h1>
-      <p className="mt-2 text-muted-foreground">
-        Nessun invio o salvataggio automatico. Scarica la scheda prima di uscire. Evita dati
-        personali.
-      </p>
-      <div className="mt-6 grid gap-5 font-medium">
+        <p>
+          Nessun invio o salvataggio automatico. Scarica la scheda prima di uscire. Evita dati
+          personali.
+        </p>
+      </SectionCover>
+      <div className="grid max-w-3xl gap-5 font-medium">
         <label className="min-w-0">
           Cronologia di partenza
           <select className={field} value={id} onChange={(e) => scegli(e.target.value)}>

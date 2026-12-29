@@ -469,16 +469,16 @@ try {
   const afterStaffingActs = await onOpenActsDay("/macchina-comunale");
   await request(`${session}/url`, "POST", { url: app + "/macchina-comunale" });
   const planLink = '#piano-assunzioni a[href$="/display/289887"]';
-  await until("Official hiring plan is separate from the illustrative staffing table", () => run(`
+  await until("Official hiring plan is shown without sample staffing figures", () => run(`
     const plan = document.querySelector("#piano-assunzioni");
-    const summary = document.querySelector('[aria-label="Sintesi degli indicatori"]');
-    return Boolean(plan && summary &&
+    const page = document.querySelector("main")?.innerText ?? "";
+    return Boolean(plan &&
       plan.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
       plan.innerText.includes("nei totali sono inclusi 4 posti da agente nel 2027 e 4 nel 2028") &&
       plan.innerText.includes("un ispettore e un funzionario di vigilanza esperto informatico") &&
       plan.innerText.includes("9 nel 2028") &&
       plan.innerText.includes("non bandi aperti o assunzioni concluse") &&
-      !summary.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      !/dimostrativo|dati di esempio|simulazione/i.test(page) &&
       document.querySelector(arguments[0]));
   `, [planLink]));
   await checkLayout(planLink);

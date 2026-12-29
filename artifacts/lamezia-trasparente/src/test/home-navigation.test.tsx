@@ -167,7 +167,7 @@ describe("Section shortcuts alongside civic records", () => {
     ],
     ["Programma del sindaco", "Programma del sindaco", "/promessometro"],
     ["PNRR", "PNRR", "/pnrr"],
-    ["fornitori", "Incarichi e consulenze", "/incarichimetro"],
+    ["fornitori", "Fornitori e incarichi", "/incarichimetro"],
     ["delibere", "Delibere e atti", "/delibere"],
   ])(
     "offers a direct, keyboard-accessible link for %s",
@@ -222,7 +222,7 @@ describe("Section shortcuts alongside civic records", () => {
         await screen.findByRole("option", { name: /Contratti pubblici/ }),
       ).toBeVisible();
       expect(
-        screen.getByRole("option", { name: /Incarichi e consulenze/ }),
+        screen.getByRole("option", { name: /Fornitori e incarichi/ }),
       ).toBeVisible();
       expect(
         screen.queryByRole("option", { name: /Atlante immobiliare/ }),
