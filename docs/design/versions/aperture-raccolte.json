@@ -1,0 +1,30 @@
+{
+  "id": "aperture-raccolte",
+  "path": "/esplora/decisioni",
+  "source": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2413",
+  "approval": "approvata",
+  "approvedAt": "2026-12-29",
+  "mode": "EVOLUTIVA",
+  "implementation": "in verifica",
+  "decision": "Decisioni, proposta C (#2659), è approvata e diventa il modello delle altre aperture: manifesto a sinistra, anteprima viva a destra, poi le strade. Ogni raccolta conserva le proprie intuizioni.",
+  "reference": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/pull/2659",
+  "responsibility": "Claude, su indicazione diretta del responsabile del progetto del 29 dicembre 2026.",
+  "dependencies": [
+    "artifacts/lamezia-trasparente/src/pages/Opening.tsx",
+    "artifacts/lamezia-trasparente/src/pages/opening.css",
+    "artifacts/lamezia-trasparente/src/pages/Esplora.tsx",
+    "artifacts/lamezia-trasparente/src/pages/openings",
+    "artifacts/lamezia-trasparente/src/pages/Memorie.tsx"
+  ],
+  "rules": [
+    "Un solo impianto: cambiano manifesto, colore del cielo e anteprima, mai la gabbia. Sul telefono il manifesto diventa una fascia con il titolo a sinistra.",
+    "L’anteprima mostra dati correnti della piattaforma. Le strade restano utilizzabili anche se l’anteprima non si carica.",
+    "Il selettore ha al massimo tre voci. Filetti al posto dei riquadri. Una nota accanto a una strada solo se cambia la scelta.",
+    "Intuizioni da conservare: seggi e deleghe in Chi governa, porte numerate in Spesa, sette strumenti in Osservatorio, tre letture al giorno in Memorie, i due accessi di Legalità C8, l’agenda di Vivere A, i nove livelli di Atlante B5."
+  ],
+  "steps": [
+    "Guardare ogni apertura a 320, 390, 820, 1440 e 1920 px, in chiaro e scuro.",
+    "Provare tastiera, scelta ricordata al ritorno, servizio assente e giornate senza dati.",
+    "Dopo il rilascio verificare sul dominio pubblico e registrare la revisione osservata."
+  ]
+}

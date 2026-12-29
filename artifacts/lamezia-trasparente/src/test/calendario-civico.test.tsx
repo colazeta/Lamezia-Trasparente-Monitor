@@ -295,7 +295,7 @@ describe("Calendario civico lametino", () => {
     expect(screen.getByText("Scheda d’archivio")).toBeTruthy();
     expect(screen.queryByText("Accadde oggi")).toBeNull();
     expect(screen.queryByText(quake.title)).toBeNull();
-    fireEvent.click(screen.getByRole("link", { name: /Calendario storico/ }));
+    fireEvent.click(screen.getByRole("link", { name: "Calendario civico" }));
     expect(screen.getByText("Accadde oggi")).toBeTruthy();
     expect(screen.getByRole("heading", { name: quake.title })).toBeTruthy();
   });

@@ -1,5 +1,10 @@
 .lt-bus {
   --bus-ink: hsl(208 61% 16%);
+  --bus-deep: hsl(208 61% 16%);
+  --bus-field: hsl(203 23% 78%);
+  --bus-hover: hsl(201.2 41.5% 92%);
+  --bus-white: hsl(0 0% 100%);
+  --bus-mute: hsl(203.6 12.3% 44.7%);
   --bus-paper: hsl(60 40% 98%);
   --bus-rule: hsl(205 25% 87%);
   color-scheme: light;
@@ -7,10 +12,19 @@
   margin: auto;
   padding: 16px;
   font:
-    16px/1.35 Arial,
-    Helvetica,
-    sans-serif;
+    16px/1.35 var(--app-font-sans);
   container-type: inline-size;
+}
+.dark .lt-bus {
+  --bus-ink: hsl(200 30% 93%);
+  --bus-deep: hsl(208 52% 20%);
+  --bus-paper: hsl(218 48% 11%);
+  --bus-rule: hsl(212 28% 27%);
+  --bus-field: hsl(210 22% 42%);
+  --bus-hover: hsl(210 36% 22%);
+  --bus-white: hsl(212 40% 15%);
+  --bus-mute: hsl(205 16% 66%);
+  color-scheme: dark;
 }
 .lt-bus * {
   box-sizing: border-box;
@@ -18,7 +32,7 @@
 .lt-bus .bus-sheet {
   color: var(--bus-ink);
   background: var(--bus-paper);
-  border: 1px solid hsl(202.9 24.7% 83.3%);
+  border: 1px solid var(--bus-rule);
   border-radius: 14px;
   overflow: hidden;
 }
@@ -37,7 +51,7 @@
   gap: 10px;
 }
 .lt-bus header {
-  background: var(--bus-ink);
+  background: var(--bus-deep);
   color: white;
   justify-content: space-between;
   padding: 22px 2.5%;
@@ -45,14 +59,12 @@
 .lt-bus header p {
   font-size: 12px;
   letter-spacing: 2px;
-  text-transform: uppercase;
   color: hsl(203.3 62.8% 83.1%);
   margin: 0 0 5px;
 }
 .lt-bus h1 {
   font:
-    bold clamp(28px, 3.8cqw, 52px)/1.05 Arial,
-    sans-serif;
+    bold clamp(28px, 3.8cqw, 52px)/1.05 var(--app-font-sans);
   letter-spacing: -0.04em;
   margin: 0;
   color: white;
@@ -88,7 +100,7 @@
 }
 .lt-bus button:hover,
 .lt-bus button[aria-pressed="true"] {
-  background: hsl(201.2 41.5% 92%);
+  background: var(--bus-hover);
 }
 .lt-bus :focus-visible {
   outline: 3px solid hsl(35.5 86.7% 47.1%);
@@ -106,10 +118,10 @@
   flex: 1;
   min-width: 0;
   height: 42px;
-  border: 1px solid hsl(203.1 23.2% 78%);
+  border: 1px solid var(--bus-field);
   border-radius: 7px;
   padding: 0 10px;
-  background: white;
+  background: var(--bus-white);
 }
 .bus-tools input {
   width: 100%;
@@ -199,13 +211,12 @@
   padding: 0 5px;
   height: 29px;
   font:
-    bold 16px/1 Arial,
-    sans-serif;
+    bold 16px/1 var(--app-font-sans);
   border-radius: 6px;
   color: white;
 }
 .bus-grid button.bus-muted {
-  color: hsl(203.6 12.3% 44.7%);
+  color: var(--bus-mute);
 }
 .bus-muted b {
   background: hsl(205.5 14% 46.1%) !important;
@@ -213,8 +224,7 @@
 .lt-bus .bus-source,
 .bus-detail p {
   font:
-    400 14px/1.6 system-ui,
-    sans-serif;
+    400 14px/1.6 var(--app-font-sans);
   margin: 12px 0;
 }
 .lt-bus a {
@@ -268,7 +278,7 @@
   border: 3px solid;
   border-color: inherit;
   border-radius: 50%;
-  background: white;
+  background: var(--bus-white);
   box-sizing: border-box;
 }
 @container (max-width:1260px) {
@@ -294,7 +304,7 @@
     padding: 18px;
   }
   .lt-bus header p {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1px;
   }
   .bus-grid {
@@ -351,12 +361,12 @@
     padding: 6px;
   }
   .lt-bus .bus-grid button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 2px;
     min-height: 22px;
   }
   .lt-bus b {
-    font-size: 10px;
+    font-size: 12px;
     min-width: 21px;
     height: 18px;
   }
@@ -365,7 +375,7 @@
   }
   .lt-bus .bus-source,
   .bus-key {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 .lt-bus .bus-detail li {

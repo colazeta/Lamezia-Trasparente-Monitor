@@ -115,7 +115,7 @@ export function AreaDetail({
           >
             {getSectionPublicLabel(feature)}
           </h2>
-          <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+          <p className="mt-1 text-xs leading-4 text-muted-foreground">
             {name && name + " · "}
             <span className="whitespace-nowrap">
               {official ? "ISTAT" : "Esempio"} {sectionId}

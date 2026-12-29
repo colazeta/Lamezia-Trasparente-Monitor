@@ -1,0 +1,39 @@
+/* Memorie: la lettura scelta con la sua illustrazione, poi le nove raccolte. */
+.mem-reading { display: grid; grid-template-columns: minmax(0,1fr) 38%; gap: 16px; align-items: start; }
+.mem-reading img { order: 1; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 35%; }
+.mem-reading h2 {
+  margin: 0;
+  color: hsl(var(--foreground));
+  font: 400 clamp(1.625rem,7.4vw,2.25rem)/1.06 Georgia,serif;
+  letter-spacing: -.045em;
+}
+.mem-reading p { margin-top: 9px; color: hsl(var(--muted-foreground)); font-size: .9375rem; line-height: 1.5; }
+.mem-reading .ap-more { margin-top: 3px; }
+.mem-index { display: grid; gap: 22px; margin-top: 22px; padding-top: 18px; border-top: 1px solid hsl(var(--border)); }
+.mem-index h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font-size: 1.0625rem; font-weight: 690; letter-spacing: -.03em; }
+.mem-index h2 i { flex: none; white-space: nowrap; color: hsl(var(--ap-accent)); font: italic 1.0625rem/1 Georgia,serif; letter-spacing: -.055em; }
+.mem-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  border-top: 1px solid hsl(var(--border));
+  font-size: .96875rem;
+  font-weight: 560;
+  letter-spacing: -.02em;
+}
+.mem-index a svg { color: hsl(var(--primary)); }
+.mem-index + .calendar-today { margin-top: 26px; }
+@media (width > 480px) { .mem-index { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 5%; } }
+@media (width > 880px) {
+  .mem-reading { grid-template-columns: minmax(0,1fr) 46%; gap: clamp(20px,2.6vw,44px); align-items: center; }
+  .mem-reading img { aspect-ratio: 4/3; object-position: 50% 45%; }
+  .mem-reading h2 { font-size: clamp(2rem,2.9vw,3.25rem); }
+  .mem-reading p { margin-top: 14px; font-size: 1.0625rem; }
+  .mem-reading .ap-more { margin-top: 10px; }
+  .mem-index { margin-top: 30px; padding-top: 24px; }
+  .mem-index h2 { font-size: 1.1875rem; margin-bottom: 8px; }
+  .mem-index h2 i { font-size: 1.3125rem; }
+  .mem-index a { min-height: 52px; font-size: 1rem; }
+}

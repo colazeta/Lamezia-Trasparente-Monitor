@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { feasts, products, type Product } from "@/data/sapori";
 import "./sapori.css";
@@ -36,7 +37,7 @@ const drawings: Record<Product["id"], React.ReactNode> = {
 export function Sapori() {
   return (
     <div className="sp-page">
-      <h1>Sapori del Lametino</h1>
+      <SectionCover section="tradizioni" title="Sapori" accent="del Lametino" />
 
       <section aria-labelledby="sp-prodotti">
         <h2 id="sp-prodotti">Prodotti</h2>
@@ -79,7 +80,7 @@ export function Sapori() {
         </section>
       ))}
 
-      <p className="sp-note">Raccolta parziale, senza fini commerciali.</p>
+      <p className="sapori-nota">Raccolta parziale, senza fini commerciali.</p>
     </div>
   );
 }

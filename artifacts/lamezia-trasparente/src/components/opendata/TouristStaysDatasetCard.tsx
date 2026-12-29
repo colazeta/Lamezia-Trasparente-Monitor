@@ -85,11 +85,11 @@ export function TouristStaysDatasetCard() {
   return (
     <section
       aria-labelledby="tourist-stays-heading"
-      className="space-y-4 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="space-y-4 border-t border-border py-4 sm:py-5"
     >
       <h2
         id="tourist-stays-heading"
-        className="font-display text-2xl font-bold"
+        className="title-section"
       >
         Arrivi e pernottamenti nel 2025
       </h2>
@@ -118,7 +118,7 @@ export function TouristStaysDatasetCard() {
         Dal 2025 Istat conta anche gli affitti privati senza impresa: i totali non
         sono direttamente confrontabili con gli anni precedenti.
       </p>
-      <details className="rounded-lg border border-border px-3">
+      <details className="border-t border-border">
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
           Dati mese per mese
         </summary>

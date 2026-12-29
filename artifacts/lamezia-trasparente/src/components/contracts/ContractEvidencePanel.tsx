@@ -12,14 +12,14 @@ export function ContractEvidencePanel({
   const evidence = dossier.evidence;
 
   return (
-    <details className="group rounded-2xl border border-card-border bg-card shadow-sm">
+    <details className="group border-t border-border">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 marker:content-none">
         <div>
           <span className="eyebrow text-primary">
             <ShieldCheck className="h-3.5 w-3.5" />
             Fonti e metodo
           </span>
-          <h2 className="mt-2 font-display text-lg font-bold tracking-tight">
+          <h2 className="title-block mt-2">
             Verifica le fonti del fascicolo
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -41,7 +41,7 @@ export function ContractEvidencePanel({
 
         {dossier.officialLinks.length > 0 ? (
           <div className="mt-5 border-t border-border pt-4">
-            <div className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">
+            <div className="mb-2 text-xs text-muted-foreground">
               Collegamenti ufficiali
             </div>
             <div className="flex flex-wrap gap-2">
@@ -70,7 +70,7 @@ function EvidenceItem({ evidence }: { evidence: ContractEvidence }) {
   const isExternal = evidence.sourceUrl?.startsWith("http");
 
   return (
-    <article className="rounded-xl border border-border bg-muted/25 p-4">
+    <article className="border-t border-border py-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">

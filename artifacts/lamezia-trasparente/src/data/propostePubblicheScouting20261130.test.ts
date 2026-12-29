@@ -1011,3 +1011,54 @@ describe("Scouting 20 dicembre — tavoli urbanistici e ampliamento cimiteri", (
     expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(c.id)).toBe(false);
   });
 });
+
+describe("Scouting 27 dicembre: Rotoli e Ficarelli", () => {
+  const cases = [
+    {id:"isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026", promoter:"pro-sant-eufemia-lamezia-1935", date:"2026-12-22", thread:"rotoli-isola-ecologica-organizzazione-servizio", primary:"11", secondary:[], area:"nicastro", competence:"partially_verified", measures:2},
+    {id:"zona-industriale-san-pietro-lametino-illuminazione-cristiano-villella-2026", promoter:"massimo-cristiano-carmine-villella-futuro-nazionale", date:"2026-12-24", thread:"san-pietro-lametino-zona-industriale-illuminazione", primary:"4", secondary:["8"], area:"sant_eufemia", competence:"not_assessed", measures:3},
+  ];
+  it("verifica il catalogo ufficiale e la catena completa per ciascun ID", () => {
+    const catalogue=getAllPaPublicServiceSubjects();
+    expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x=>x.code)).size).toBe(15);
+    catalogue.forEach(x=>expect(x.label&&x.uri&&x.schemeUri&&x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(x=>x.id)).size).toBe(PUBLIC_PROPOSALS.length);
+    for(const c of cases){
+      const matches=PUBLIC_PROPOSALS.filter(p=>p.id===c.id);
+      expect(matches).toHaveLength(1);
+      const p=matches[0]!;
+      expect(p.promoterId).toBe(c.promoter);
+      expect(p.threadId).toBe(c.thread);
+      expect(p.firstSeen).toBe(c.date);
+      expect(p.lastUpdated).toBe(c.date);
+      expect(p.status).toBe("proposta_emersa");
+      expect(p.events.map(e=>e.type)).toEqual(["emersione"]);
+      expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl);
+      expect(getCanonicalProposalPresentationIds()).toContain(c.id);
+      const canonical=getCanonicalProposalPresentation(p);
+      expect(canonical.request).toBeTruthy();
+      expect(canonical.measures).toHaveLength(c.measures);
+      const primary=getProposalPrimaryPaSubject(p);
+      expect(primary.code).toBe(c.primary);
+      expect(primary.source).toBe("schema.gov.it / AgID");
+      expect(getProposalSecondaryPaSubjects(p).map(s=>s.code)).toEqual(c.secondary);
+      const a=getProposalInstitutionalCompetence(p);
+      expect(a.sourceAddressee).toBe(p.institutionalRecipient);
+      expect(a.publicAddressee).toBeTruthy();
+      expect(a.assessmentStatus).toBe(c.competence);
+      expect(getProposalInstitutionalCompetence({id:"unrelated-"+c.id,institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");
+      if(c.competence==="partially_verified") expect(a.primaryAuthority?.sourceUrl).toBe("https://comune.lamezia-terme.cz.it/it/news/1645668");
+      const state=getProposalInstitutionalState(p);
+      expect(state.publicState).toBe("segnalata");
+      expect(state.hasFormalization).toBe(false);
+      expect(state.implementation).toBe("none");
+      expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+      expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+      const geo=getProposalGeography(c.id)!;
+      expect(geo.scope).toBe("area");
+      expect(geo.areas).toEqual([c.area]);
+      expect(geo.points).toHaveLength(0);
+      expect(isProposalGeoreferenced(c.id)).toBe(false);
+    }
+  });
+});

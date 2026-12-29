@@ -19,6 +19,7 @@ from shapely.geometry import mapping, shape
 BASE = "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/zoneomi.php?richiesta="
 CREDIT = "Agenzia delle Entrate - OMI"
 LICENCE = "https://creativecommons.org/licenses/by/4.0/"
+SITE = json.loads((Path(__file__).resolve().parents[4] / "artifacts/lamezia-trasparente/src/config/production.json").read_text(encoding="utf-8"))["origin"]
 TO_METRES = pyproj.Transformer.from_crs(4326, 32633, always_xy=True).transform
 TO_WGS = pyproj.Transformer.from_crs(32633, 4326, always_xy=True).transform
 
@@ -43,7 +44,7 @@ def url(s):
 
 
 def download(address):
-    request = Request(address, headers={"User-Agent": "LameziaTrasparente/1.0 (+https://lameziatrasparente.it)"})
+    request = Request(address, headers={"User-Agent": f"LameziaTrasparente/1.0 (+{SITE})"})
     with urlopen(request, timeout=90) as f:
         return f.read()
 

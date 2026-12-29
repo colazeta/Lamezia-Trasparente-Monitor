@@ -100,11 +100,10 @@ describe("Contract detail by spending and process", () => {
     expect(header).toHaveTextContent("Servizi");
     expect(header).toHaveTextContent(journey.headline!);
     expect(header).toHaveTextContent("Servizi (tipo stimato)");
-    expect(
-      within(header).getByRole("region", { name: "Dati di gara" }),
-    ).toHaveTextContent("B123456780");
-    expect(within(header).getByText("Non disponibile")).toBeVisible();
     expect(within(header).queryByRole("tab")).toBeNull();
+    const codes = screen.getByRole("region", { name: "Dati di gara" });
+    expect(codes).toHaveTextContent("B123456780");
+    expect(within(codes).getByText("Non disponibile")).toBeVisible();
     const summary = screen.getByRole("region", {
       name: "Spesa e ultimo passaggio",
     });
@@ -161,7 +160,7 @@ describe("Contract detail by spending and process", () => {
     expect(codes.getByText(/3 lotti/)).toBeVisible();
     expect(codes.getByText(/ha delegato la gara/)).toBeVisible();
     expect(
-      within(header).getByRole("link", {
+      screen.getByRole("link", {
         name: "Da verificare: Le fonti non concordano",
       }),
     ).toHaveAttribute("href", "#da-verificare");

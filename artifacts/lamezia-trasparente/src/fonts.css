@@ -1,0 +1,52 @@
+/* Caratteri ospitati dal sito. Licenze in assets/fonts/OFL.txt. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter.woff2") format("woff2");
+}
+
+/* Stesso ingombro di Inter mentre il file arriva: il testo non salta. */
+@font-face {
+  font-family: "Inter riserva";
+  src: local("Arial"), local("Roboto");
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 107.06%;
+}
+
+/* Georgia dove il sistema la possiede. Altrove, come su Android, Gelasio: stesse larghezze. */
+@font-face {
+  font-family: "Georgia";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Georgia"),
+    url("./assets/fonts/gelasio.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Georgia";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Georgia Bold"), local("Georgia-Bold"),
+    url("./assets/fonts/gelasio.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Georgia";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Georgia Italic"), local("Georgia-Italic"),
+    url("./assets/fonts/gelasio-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Georgia";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"),
+    url("./assets/fonts/gelasio-italic.woff2") format("woff2");
+}

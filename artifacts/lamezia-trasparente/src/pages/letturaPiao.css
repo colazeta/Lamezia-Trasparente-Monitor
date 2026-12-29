@@ -19,28 +19,28 @@
   color: var(--pi-blue);
   border-bottom-color: currentColor;
 }
-.pi-review header {
-  padding: clamp(1.2rem, 4vw, 3rem);
-  background: var(--pi-tint);
-  border-radius: 1rem;
-}
-.pi-review header span,
 .pi-review h3 {
   color: var(--pi-blue);
 }
-.pi-page .pi-review h1 {
-  font-size: clamp(2rem, 4.4vw, 4.4rem);
-  line-height: 1.04;
-  font-weight: 670;
-  letter-spacing: -0.05em;
-  margin: 0.65rem 0 0.85rem;
-  color: var(--pi-ink);
-  text-wrap: balance;
+.pi-period {
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
+  margin-top: 0.5rem;
 }
-.pi-review header p {
-  max-width: 65ch;
-  font-size: clamp(1rem, 1.5vw, 1.14rem);
+.pi-consultazione {
+  margin-bottom: 0.9rem;
+  font-size: 0.94rem;
+  line-height: 1.45;
 }
+.pi-consultazione strong {
+  font-weight: 650;
+}
+.pi-consultazione a {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+  max-width: 100%;
+}
+
 .pi-review-filters {
   margin-top: 1rem;
 }

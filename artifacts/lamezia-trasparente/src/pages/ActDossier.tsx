@@ -32,7 +32,7 @@ export function dossierFor(id: string) {
 }
 const money = (n: number) =>
   n.toLocaleString("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
   });

@@ -16,7 +16,6 @@ import {
   FileSignature,
   Gavel,
   GitBranch,
-  History,
   ShieldAlert,
   TrendingUp,
 } from "lucide-react";
@@ -28,7 +27,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 
@@ -64,7 +62,7 @@ export function ContractTimeline({
       data-tour="contract-timeline"
     >
       <div className="border-b border-border pb-6">
-        <h2 id="contract-timeline-title" className="text-2xl font-semibold tracking-tight md:text-3xl">
+        <h2 id="contract-timeline-title" className="title-section">
           La storia del contratto, atto per atto
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -81,9 +79,8 @@ export function ContractTimeline({
 
       <div className="py-5">
         {orderedTimeline.length === 0 ? (
-          <Empty className="rounded-2xl border border-dashed border-border bg-muted/20">
+          <Empty>
             <EmptyHeader>
-              <EmptyMedia variant="icon"><History className="h-6 w-6" /></EmptyMedia>
               <EmptyTitle>Nessun atto collegato</EmptyTitle>
               <EmptyDescription>
                 Non risultano ancora atti collegabili a questo contratto nel
@@ -107,7 +104,7 @@ export function ContractTimeline({
 function TimelineMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
       <dd className="mt-1 font-display font-bold text-foreground">{value}</dd>
     </div>
   );
@@ -131,7 +128,7 @@ function TimelineItem({
     <li className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 pb-5 last:pb-0 sm:grid-cols-[8rem_3rem_minmax(0,1fr)] sm:gap-4" data-testid="timeline-event">
       <time dateTime={event.date ?? undefined} className="hidden pt-2 text-right sm:block">
         <span className="block font-display text-sm font-bold leading-snug text-foreground">{formatDate(event.date)}</span>
-        <span className="mt-1 block text-[11px] uppercase tracking-wide text-muted-foreground">{index + 1} di {total}</span>
+        <span className="mt-1 block text-xs text-muted-foreground">{index + 1} di {total}</span>
       </time>
 
       <div className="relative flex justify-center">
@@ -144,7 +141,7 @@ function TimelineItem({
       <article className="min-w-0 py-2">
         <div className="mb-3 flex items-start justify-between gap-3 sm:hidden">
           <time dateTime={event.date ?? undefined} className="font-display text-sm font-bold">{formatDate(event.date)}</time>
-          <span className="text-[10px] uppercase tracking-wide text-muted-foreground">{index + 1} di {total}</span>
+          <span className="text-xs text-muted-foreground">{index + 1} di {total}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline">{meta.label}</Badge>
@@ -153,7 +150,7 @@ function TimelineItem({
             {retrievable ? "Documento disponibile" : "Solo riferimento"}
           </Badge>
         </div>
-        <div className="mt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">{event.tipologia}</div>
+        <div className="mt-3 text-xs font-medium text-muted-foreground">{event.tipologia}</div>
         <h3 className="mt-1 font-display text-base font-semibold leading-snug text-foreground">{event.oggetto}</h3>
         {event.estimatedAmount != null && (!event.progressivo?.startsWith("ANAC:") || event.estimatedAmount > 0) ? (
           <div className="mt-2 text-sm font-medium text-foreground">
@@ -196,7 +193,7 @@ export function ProgressSection({
     <section aria-labelledby="contract-progress-title">
       <div className="mb-4">
         <span className="eyebrow text-primary">Avanzamento</span>
-        <h2 id="contract-progress-title" className="mt-1 font-display text-2xl font-bold tracking-tight">Dove siamo</h2>
+        <h2 id="contract-progress-title" className="title-section mt-1">Dove siamo</h2>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <IndicatorCard
@@ -280,7 +277,7 @@ function IndicatorCard({
         <Icon className="h-4 w-4" />
       </div>
       <div className="mt-4 font-display text-xl font-bold tracking-tight tabular-nums text-foreground">{value}</div>
-      <div className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="mt-1 text-xs font-semibold text-muted-foreground">{label}</div>
       {sub ? <div className="mt-1 text-xs text-muted-foreground">{sub}</div> : null}
     </div>
   );

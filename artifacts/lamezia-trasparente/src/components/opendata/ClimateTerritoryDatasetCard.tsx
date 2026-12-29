@@ -135,7 +135,7 @@ export function ClimateTerritoryDatasetCard() {
     <section
       aria-labelledby="clima-territorio-title"
       id="clima-territorio"
-      className="mb-8 overflow-hidden rounded-xl border border-card-border bg-card shadow-sm"
+      className="mb-8 border-t border-border overflow-hidden"
     >
       <div className="border-b border-border p-5 md:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -146,7 +146,7 @@ export function ClimateTerritoryDatasetCard() {
             </span>
             <h2
               id="clima-territorio-title"
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
             >
               Anomalie climatiche · Lamezia Terme
             </h2>
@@ -184,7 +184,7 @@ export function ClimateTerritoryDatasetCard() {
         {latestRecord ? (
           <section
             aria-labelledby="clima-ultimo-dato"
-            className="mb-5 rounded-lg border border-border bg-muted/20 p-4"
+            className="mb-5 border-t border-border py-4"
           >
             <h3 id="clima-ultimo-dato" className="text-sm font-semibold text-foreground">
               {isLatestYear ? "Ultimo giorno completo" : "Ultimo dato dell’anno selezionato"}
@@ -225,7 +225,7 @@ export function ClimateTerritoryDatasetCard() {
 
         {selectedYear === OCTOBER_CASE_YEAR ? <OctoberRainfallContext /> : null}
 
-        <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+        <details className="mt-5 border-t border-border text-sm leading-6">
           <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
             Dettagli del dataset
           </summary>
@@ -363,7 +363,7 @@ function ClimateInsightBoard({
             : "n.d."
         }
       />
-      <div className="rounded-lg border border-border bg-background p-4 lg:col-span-6">
+      <div className="border-t border-border py-4 lg:col-span-6">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <h4 className="text-sm font-semibold text-foreground">
@@ -449,7 +449,7 @@ function ClimateAnomalyChart({
         : latestMarkerX + 10;
 
   return (
-    <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-background p-3 shadow-sm">
+    <div className="mt-5 border-t border-border overflow-x-auto py-3">
       <svg
         aria-describedby="climate-chart-desc"
         aria-labelledby="climate-chart-title"
@@ -944,7 +944,7 @@ function MethodDisclosure({
   metadata: typeof LAMEZIA_CLIMATE_DATA.metadata;
 }) {
   return (
-    <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+    <details className="mt-5 border-t border-border text-sm leading-6">
       <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
         Fonte, metodo e limiti del dato
       </summary>

@@ -12,13 +12,8 @@ import {
 import {
   ArrowUpRight,
   ExternalLink,
-  FileText,
-  Landmark,
-  MapPinned,
-  MapPin,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import {
   getInstitutionalProposalEvents,
   type ProposalTimelineMode,
@@ -49,23 +44,7 @@ import {
   getProposalInstitutionalCompetence,
   getProposalInstitutionalState,
   type PublicProposal,
-  type ProposalPublicState,
 } from "@/data/propostePubbliche";
-
-function statusBadgeVariant(status: ProposalPublicState) {
-  switch (status) {
-    case "presentata":
-    case "con_seguito":
-      return "default" as const;
-    case "in_attuazione":
-      return "secondary" as const;
-    case "da_verificare":
-    case "nessun_seguito_noto":
-      return "outline" as const;
-    default:
-      return "secondary" as const;
-  }
-}
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("it-IT", {
@@ -84,10 +63,10 @@ function MetadataItem({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <dt className="text-sm text-muted-foreground">
         {label}
       </dt>
-      <dd className="mt-0.5 text-xs leading-snug text-foreground">
+      <dd className="mt-0.5 text-sm leading-snug text-foreground">
         {children}
       </dd>
     </div>
@@ -100,36 +79,30 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
 
   if (!isProposalGeoreferenced(proposal.id)) {
     return (
-      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/15 px-3 py-2 text-xs">
-        <Landmark
-          className="h-3.5 w-3.5 text-muted-foreground"
-          aria-hidden="true"
-        />
+      <div className="border-t border-border flex flex-wrap items-baseline gap-x-3 gap-y-1 py-4 text-sm">
         <span className="font-semibold text-foreground">Ambito cittadino</span>
-        <Badge variant="outline">Non georeferenziata</Badge>
+        <span>Non georeferenziata</span>
         <span className="text-muted-foreground">{geography.label}</span>
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-primary/20 bg-primary/[0.025] px-3 py-2">
-      <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <MapPinned className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+    <div className="border-t border-border py-4">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
         <span className="font-semibold text-foreground">Georeferenziata</span>
-        <Badge variant="outline">
+        <span>
           {PROPOSAL_GEO_SCOPE_LABELS[geography.scope]}
-        </Badge>
+        </span>
         {geography.areas.map((area) => (
-          <Badge key={area} variant="outline">
-            <MapPin className="mr-1 h-3 w-3" aria-hidden="true" />
+          <span key={area}>
             {PROPOSAL_GEO_AREA_LABELS[area]}
-          </Badge>
+          </span>
         ))}
         <span className="text-muted-foreground">{geography.label}</span>
       </div>
 
-      <details className="mt-2 text-xs">
+      <details className="mt-2 text-sm">
         <summary className="cursor-pointer font-semibold text-primary">
           {geography.points.length === 1
             ? "Coordinate e fonte"
@@ -139,13 +112,13 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
           {geography.points.map((point) => (
             <div
               key={point.id}
-              className="rounded-md border border-border bg-background p-2.5"
+              className="border-t border-border py-2.5"
             >
               <p className="font-semibold text-foreground">{point.label}</p>
-              <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+              <p className="mt-0.5 font-mono text-sm text-muted-foreground">
                 {point.latitude.toFixed(5)}, {point.longitude.toFixed(5)}
               </p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 {PROPOSAL_GEO_PRECISION_LABELS[point.precision]}
               </p>
               {point.sourceUrl ? (
@@ -159,7 +132,7 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               ) : (
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {point.sourceLabel}
                 </p>
               )}
@@ -182,15 +155,14 @@ function InstitutionalPath({ proposal }: { proposal: PublicProposal }) {
   const state = getProposalInstitutionalState(proposal);
 
   return (
-    <div className="rounded-lg border border-border px-3 py-2">
-      <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <Landmark className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+    <div className="border-t border-border py-4">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
         <span className="font-semibold text-foreground">
           Percorso istituzionale
         </span>
-        <Badge variant="outline">
+        <span>
           {PROPOSAL_PUBLIC_STATE_LABELS[state.publicState]}
-        </Badge>
+        </span>
         {institutionalEvents.length > 0 ? (
           <span className="text-muted-foreground">
             {institutionalEvents.length}{" "}
@@ -200,20 +172,20 @@ function InstitutionalPath({ proposal }: { proposal: PublicProposal }) {
           </span>
         ) : (
           <span className="text-muted-foreground">
-            nessun passaggio istituzionale documentato
+            Nessun passaggio istituzionale documentato
           </span>
         )}
         {latestInstitutionalEvent ? (
           <span className="text-muted-foreground">
-            · ultimo: {PROPOSAL_EVENT_LABELS[latestInstitutionalEvent.type]}{" "}
+            Ultimo: {PROPOSAL_EVENT_LABELS[latestInstitutionalEvent.type]}{" "}
             {formatDate(latestInstitutionalEvent.date)}
           </span>
         ) : null}
         {proposal.linkedActs.length > 0 ? (
-          <Badge variant="secondary">
+          <span>
             {proposal.linkedActs.length}{" "}
             {proposal.linkedActs.length === 1 ? "atto" : "atti"}
-          </Badge>
+          </span>
         ) : null}
       </div>
     </div>
@@ -224,12 +196,12 @@ function CanonicalRequestBlock({ proposal }: { proposal: PublicProposal }) {
   const canonical = getCanonicalProposalPresentation(proposal);
 
   return (
-    <div className="rounded-lg border border-primary/20 bg-primary/[0.025] px-3 py-2.5">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <p className="text-xs font-semibold text-foreground">Misure proposte</p>
-        <Badge variant="secondary">Standard LT v{canonical.version}</Badge>
+    <div className="border-t border-border py-4">
+      <div className="flex flex-wrap items-baseline gap-x-3 text-sm">
+        <p className="font-semibold text-foreground">Misure proposte</p>
+        <span className="text-muted-foreground">Standard LT v{canonical.version}</span>
       </div>
-      <ul className="mt-2 grid gap-2 text-sm leading-6 text-muted-foreground md:grid-cols-2">
+      <ul className="mt-2 grid gap-2 text-sm leading-6 text-muted-foreground gap-x-8 md:grid-cols-2">
         {canonical.measures.map((measure) => (
           <li key={measure} className="flex gap-1.5">
             <span aria-hidden="true">•</span>
@@ -238,7 +210,7 @@ function CanonicalRequestBlock({ proposal }: { proposal: PublicProposal }) {
         ))}
       </ul>
       {canonical.expectedOutcome ? (
-        <p className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground">
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">
           <span className="font-semibold text-foreground">
             Risultato atteso:
           </span>{" "}
@@ -258,7 +230,7 @@ function SemanticAudit({ proposal }: { proposal: PublicProposal }) {
   const competence = getProposalInstitutionalCompetence(proposal);
 
   return (
-    <details className="rounded-md border border-border bg-background px-2.5 py-2">
+    <details className="border-t border-border py-2">
       <summary className="cursor-pointer font-semibold text-foreground">
         Metadati semantici e di percorso
       </summary>
@@ -349,11 +321,14 @@ function SemanticAudit({ proposal }: { proposal: PublicProposal }) {
 export function ProposalDossierCard({
   proposal,
   focused = false,
+  headingId,
   archiveDate,
   archiveMode = "events",
 }: {
   proposal: PublicProposal;
   focused?: boolean;
+  /** Il titolo è già nella testata della pagina. */
+  headingId?: string;
   archiveDate?: string;
   archiveMode?: ProposalTimelineMode;
 }) {
@@ -446,7 +421,7 @@ export function ProposalDossierCard({
       id={proposal.id}
       className="proposal-story scroll-mt-24"
       data-focused={focused}
-      aria-labelledby={`${proposal.id}-title`}
+      aria-labelledby={headingId ?? `${proposal.id}-title`}
     >
       <div>
         <div className="proposal-lead">
@@ -458,9 +433,11 @@ export function ProposalDossierCard({
                 {primarySubject.label}
               </span>
             </div>
-            <h2 id={`${proposal.id}-title`} className="proposal-heading">
-              {canonical.title}
-            </h2>
+            {!headingId && (
+              <h2 id={`${proposal.id}-title`} className="proposal-heading">
+                {canonical.title}
+              </h2>
+            )}
             <p className="mt-1 text-sm font-medium">{proposal.promoter}</p>
           </div>
         </div>
@@ -469,9 +446,7 @@ export function ProposalDossierCard({
             {canonical.request}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-            <Badge variant={statusBadgeVariant(institutionalState.publicState)}>
-              {statusLabel}
-            </Badge>
+            <strong className="proposal-state">{statusLabel}</strong>
             <span>{locationLabel}</span>
             {proposal.sourceUrl && proposal.evidenceLevel !== "fonte_interna_documentale" && (
               <CivicRecordLink
@@ -487,7 +462,7 @@ export function ProposalDossierCard({
             </span>
           </div>
         </div>
-        <ProposalSessionLinks proposalId={proposal.id} />
+        <ProposalSessionLinks proposalId={proposal.id} heading={headingId ? "h2" : "h4"} />
 
         {costabileContext?.sourceUrl && (
           <section
@@ -530,13 +505,13 @@ export function ProposalDossierCard({
               : ""}
           </summary>
 
-          <div className="mt-3 space-y-4">
+          <div className="mt-1">
             <CanonicalRequestBlock proposal={proposal} />
 
-            <dl className="grid gap-x-4 gap-y-2 rounded-lg border border-border bg-muted/10 p-3 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="border-t border-border grid gap-x-6 gap-y-4 py-4 sm:grid-cols-2 lg:grid-cols-4">
               <MetadataItem label="Promotore">
                 <span className="font-semibold">{proposal.promoter}</span>
-                <span className="block text-xs text-muted-foreground">
+                <span className="block text-sm text-muted-foreground">
                   {PROPOSAL_PROMOTER_TYPE_LABELS[proposal.promoterType]}
                 </span>
               </MetadataItem>
@@ -551,7 +526,7 @@ export function ProposalDossierCard({
             </dl>
 
             {proposal.coPromoters?.length ? (
-              <p className="text-xs text-muted-foreground">
+              <p className="pb-4 text-sm text-muted-foreground">
                 <span className="font-semibold text-foreground">
                   Altri soggetti citati:
                 </span>{" "}
@@ -626,13 +601,12 @@ export function ProposalDossierCard({
               )}
             </details>
 
-            <details className="rounded-lg border border-border bg-muted/10 px-3 py-2">
-              <summary className="cursor-pointer text-xs font-semibold text-foreground">
+            <details className="border-t border-border py-2">
+              <summary className="cursor-pointer text-sm font-semibold text-foreground">
                 Fonti, record di acquisizione e verifica
               </summary>
-              <div className="mt-2 space-y-2 text-xs text-muted-foreground">
+              <div className="mt-2 max-w-3xl space-y-3 text-sm text-muted-foreground">
                 <div className="flex flex-wrap items-center gap-2">
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Fonte principale</span>
                   {proposal.sourceUrl ? (
                     <SourceLink
@@ -651,7 +625,7 @@ export function ProposalDossierCard({
                   )}
                 </div>
 
-                <div className="rounded-md border border-border bg-background px-2.5 py-2">
+                <div className="border-t border-border py-2">
                   <p className="font-semibold text-foreground">
                     Testo della raccolta
                   </p>
@@ -659,7 +633,7 @@ export function ProposalDossierCard({
                     {proposal.title}
                   </p>
                   <p className="mt-0.5 leading-relaxed">{proposal.summary}</p>
-                  <p className="mt-1 text-xs leading-relaxed">
+                  <p className="mt-1 leading-relaxed">
                     Tema originario:{" "}
                     <span className="font-semibold">{proposal.theme}</span>.
                   </p>

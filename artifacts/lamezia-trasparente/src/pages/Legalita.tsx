@@ -114,7 +114,7 @@ function Guide() {
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
         <section aria-labelledby="guide-title">
           <div aria-live="polite" aria-atomic="true">
-            <h2 id="guide-title" className="text-2xl font-bold tracking-tight">{route.titolo}</h2>
+            <h2 id="guide-title" className="title-section">{route.titolo}</h2>
             <p className="mt-1 text-muted-foreground">{route.intro}</p>
           </div>
           <ol className="mt-4 grid gap-x-6 lg:grid-cols-2">
@@ -141,7 +141,7 @@ function Guide() {
           </p>
         </section>
         <section aria-labelledby="guide-references">
-          <h2 id="guide-references" className="text-2xl font-bold tracking-tight">Dove cercare</h2>
+          <h2 id="guide-references" className="title-section">Dove cercare</h2>
           <ul className="mt-2">
             {references.map(([href, title, caption]) => (
               <li key={href}>
@@ -218,11 +218,11 @@ function OverallJudgment({
   return (
     <section
       data-tour="legality-overview"
-      className="rounded-2xl border border-brand/30 bg-brand/5 p-6 md:p-8"
+      className="border-t border-border py-6 md:py-8"
     >
       <div className="flex items-center gap-2 text-brand">
         <ShieldCheck className="h-5 w-5" />
-        <h2 className="font-display text-lg font-bold tracking-tight">
+        <h2 className="title-block">
           Giudizio complessivo della Redazione
         </h2>
       </div>
@@ -245,7 +245,7 @@ function AreaSection({ area }: { area: LegalityAreaWithRequirements }) {
   return (
     <section>
       <div className="mb-4">
-        <h2 className="flex items-center gap-2 text-xl font-display font-bold tracking-tight">
+        <h2 className="title-block flex items-center gap-2">
           <Scale className="h-5 w-5 text-brand" />
           {area.title}
         </h2>
@@ -263,13 +263,13 @@ function AreaSection({ area }: { area: LegalityAreaWithRequirements }) {
           ))}
         </div>
       ) : (
-        <p className="rounded-lg border border-dashed border-border bg-muted/20 p-4 text-sm text-muted-foreground">
+        <p className="border-t border-border py-4 text-sm text-muted-foreground">
           Nessun requisito ancora pubblicato per quest'area.
         </p>
       )}
 
       {area.finalJudgment.trim() ? (
-        <div className="mt-4 rounded-xl border border-card-border bg-muted/30 p-5">
+        <div className="mt-4 border-t border-border py-5">
           <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
             <Quote className="h-4 w-4 text-brand" />
             Giudizio della Redazione su quest'area
@@ -292,7 +292,7 @@ function RequirementCard({
   const StatusIcon = meta.icon;
 
   return (
-    <div className="flex flex-col rounded-xl border border-card-border bg-card p-5 shadow-sm">
+    <div className="border-t border-border flex flex-col py-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h3 className="font-display font-bold leading-snug text-foreground">
           {requirement.title}
@@ -320,7 +320,7 @@ function RequirementCard({
 
       {requirement.linkedActs.length > 0 ? (
         <div className="mt-4 space-y-1.5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          <div className="text-xs font-bold text-muted-foreground">
             Atti collegati
           </div>
           <ul className="space-y-1">

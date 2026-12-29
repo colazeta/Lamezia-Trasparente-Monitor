@@ -128,7 +128,7 @@
   box-shadow: var(--lift);
 }
 .atlas-canvas .leaflet-control-attribution {
-  font-size: 10px;
+  font-size: 12px;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -141,7 +141,7 @@
   border-width: 0 1.5px 1.5px;
   text-align: center;
   background: none;
-  font-size: 10px;
+  font-size: 12px;
 }
 .dark .atlas-canvas .leaflet-control-scale-line {
   color: white;
@@ -355,7 +355,7 @@
   margin-block: 8px;
 }
 .atlas-legend summary > span:last-child {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 550;
 }
 .atlas-launch {
@@ -721,7 +721,7 @@
   background: var(--blue);
 }
 .atlas-coverage {
-  font-size: 11px;
+  font-size: 12px;
   gap: 8px;
   justify-content: space-between;
 }
@@ -763,7 +763,7 @@
   margin-bottom: 9px;
 }
 .atlas-kicker span {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 530;
   letter-spacing: 0;
   color: var(--dim);
@@ -1069,7 +1069,7 @@
     top: 68px;
     left: var(--edge);
     max-width: calc(100% - 86px);
-    font-size: 11px;
+    font-size: 12px;
     max-height: 27%;
     overflow: auto;
   }
@@ -1160,7 +1160,7 @@
     width: 15px;
   }
   .atlas-coverage {
-    font-size: 10px;
+    font-size: 12px;
   }
   .atlas-name {
     font-size: 17px;
@@ -1270,11 +1270,11 @@
   .atlas-tier-2,
   .atlas-tier-3,
   .atlas-tier-4 {
-    font-size: 11px;
+    font-size: 12px;
   }
   .atlas-coverage {
     gap: 3px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 .atlas-picker + .atlas-key:not([open]) summary:hover {
@@ -1293,7 +1293,7 @@
 }
 @media (max-width: 365px) {
   .atlas-coverage {
-    font-size: 10px;
+    font-size: 12px;
     flex-wrap: wrap;
   }
   .atlas-key summary {

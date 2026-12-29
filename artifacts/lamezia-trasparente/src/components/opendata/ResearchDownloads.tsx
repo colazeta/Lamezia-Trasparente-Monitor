@@ -83,7 +83,7 @@ export function ResearchDownloads() {
     <section ref={section} id="ricerca" tabIndex={-1} aria-labelledby="ricerca-title"
       className="my-8 scroll-mt-24 border-y border-border py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h2 id="ricerca-title" className="font-display text-2xl font-bold">Dati per la ricerca</h2>
+        <h2 id="ricerca-title" className="title-section">Dati per la ricerca</h2>
         <span className="text-sm text-muted-foreground">Lamezia Terme · ISTAT · CC BY 4.0 salvo diversa indicazione</span>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">Ogni ZIP contiene dati, dizionario, fonti, metodo, controlli e citazione.</p>
@@ -105,7 +105,7 @@ export function ResearchDownloads() {
             {id === stays ? (
               <>
                 <p className="text-sm">Da giugno ad agosto il <strong>{summerShare}</strong> delle notti registrate nel {tourism.year}.</p>
-                <p className="mt-1 text-muted-foreground">Nel 2025 rientrano anche gli affitti privati non imprenditoriali. Il confronto con gli anni precedenti è limitato.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Nel 2025 rientrano anche gli affitti privati non imprenditoriali. Il confronto con gli anni precedenti è limitato.</p>
                 <details className="text-sm">
                   <summary className="min-h-11 cursor-pointer py-3 font-medium text-primary">Come si calcola</summary>
                   <p>{number.format(summer)} pernottamenti estivi divisi per {number.format(tourism.totals.nights)} pernottamenti annui, in percentuale.</p>

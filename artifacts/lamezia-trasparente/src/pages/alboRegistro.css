@@ -11,6 +11,19 @@
   --albo-rule: 199 29% 30%;
   --albo-secondary: 201 14% 36%;
   --albo-link: 212 76% 30%;
+  --albo-on: 39 100% 97%;
+}
+/* Di sera la carta si spegne: stessa griglia, inchiostro chiaro. */
+.dark :is(.albo-register, .albo-sheet) {
+  --albo-petrol: 196 64% 17%;
+  --albo-day: 206 32% 19%;
+  --albo-ink: 41 60% 93%;
+  --albo-muted: 210 20% 74%;
+  --albo-cream: 216 42% 13%;
+  --albo-highlight: 212 44% 20%;
+  --albo-line: 212 27% 25%;
+  --albo-secondary: 210 20% 74%;
+  --albo-link: 213 100% 80%;
 }
 .acts-row.register-entry {
   border: 0;
@@ -242,26 +255,59 @@
 .register-stats meter {
   width: 100%;
 }
-.albo-sheet .acts-head {
-  display: block;
-  background: hsl(var(--albo-petrol));
-  color: hsl(var(--albo-amber));
-  padding: 1.4rem;
-  border-radius: 1rem 1rem 0 0;
-  font-weight: 650;
-  overflow-wrap: anywhere;
+/* La scheda di un atto: il foglio con l’atto e i suoi dati, accanto ciò che lo collega al resto. */
+.albo-body {
+  display: grid;
+  gap: 2rem;
 }
-.albo-sheet .acts-head .civic-title {
-  color: hsl(var(--albo-cream));
-  font-size: clamp(1.55rem, 4vw, 2.4rem);
-  line-height: 1.16;
-  margin: 0.45rem 0 0;
+.albo-body > * {
+  min-width: 0;
 }
-.albo-sheet .acts-facts {
-  background: hsl(var(--albo-cream));
+.albo-paper {
+  padding: 1.15rem;
   color: hsl(var(--albo-ink));
+  background: hsl(var(--albo-cream));
+}
+.albo-paper .acts-subject {
   margin: 0;
-  padding: 0 1rem;
+}
+.albo-paper .acts-read {
+  gap: 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+.albo-paper .acts-subject + .acts-read {
+  margin-top: 1rem;
+}
+.albo-paper .acts-read p {
+  color: hsl(var(--albo-secondary));
+}
+.albo-paper .acts-read a:not(:first-child) {
+  color: hsl(var(--albo-link));
+}
+.albo-paper .acts-facts {
+  margin-top: 1rem;
+}
+.albo-body > * > * + * {
+  margin-top: 1.75rem;
+}
+@media (max-width: 47.99rem) {
+  .albo-paper {
+    margin-inline: calc(-1 * var(--civic-gutter));
+    padding-inline: var(--civic-gutter);
+  }
+}
+@media (min-width: 48rem) {
+  .albo-body {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+  }
+  .albo-body > :only-child {
+    grid-column: 1 / -1;
+  }
+  .albo-paper {
+    padding: 2rem;
+  }
 }
 .albo-sheet .acts-facts dt {
   color: hsl(var(--albo-secondary));
@@ -338,7 +384,7 @@
   min-height: 48px;
   width: 100%;
   background: hsl(var(--albo-petrol));
-  color: hsl(var(--albo-cream));
+  color: hsl(var(--albo-on));
   border-radius: 0.7rem;
   padding: 0.5rem;
 }
@@ -361,4 +407,52 @@
 }
 .register-entry a:focus-visible strong {
   display: block;
+}
+
+
+/* La finestra attiva e l’archivio sono due viste distinte anche su telefono. */
+.albo-window {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block: 0.6rem 1rem;
+}
+.albo-window button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 4.25rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.7rem;
+  text-align: left;
+  min-width: 0;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+.albo-window button[aria-pressed="true"] {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.albo-window button strong {
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.albo-window p {
+  grid-column: 1 / -1;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+@media (min-width: 60rem) {
+  .albo-window {
+    grid-template-columns: repeat(2, minmax(10rem, 14rem)) 1fr;
+    align-items: center;
+  }
+  .albo-window p {
+    grid-column: auto;
+  }
 }

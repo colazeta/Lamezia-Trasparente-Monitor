@@ -1,4 +1,5 @@
-import { feeds, inspect, openCupCoverage, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
+import { productionStatus, queueStatus } from "./sourceOperations";
+import { feeds, snapshotAlert, inspect, openCupCoverage, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -624,10 +625,10 @@ test("metadata failures are isolated, private error text never reaches the regis
         ],
       };
     return { workflow_runs: [success] };
-  });
+  }, async () => "—");
   assert.equal(result.alerts.length, 1);
   assert.doesNotMatch(result.markdown, /sensitive content/);
-  assert.match(result.markdown, /1 su 7/);
+  assert.match(result.markdown, /1 su 17/);
   assert.equal(result.unavailable, false);
 });
 
@@ -671,7 +672,7 @@ test("manual reports never sync issues and an all-source outage is visible", asy
     throw new Error("offline");
   });
   assert.equal(result.unavailable, true);
-  assert.equal(result.alerts.length, 7);
+  assert.equal(result.alerts.length, feeds.length);
 });
 
 test("OpenCUP coverage distinguishes stale copies from successful jobs", () => {
@@ -686,4 +687,100 @@ test("OpenCUP coverage distinguishes stale copies from successful jobs", () => {
   assert.match(openCupCoverage({ ...valid, projects_with_opencup_fresh: 1 }), /non verificabile/);
   assert.match(openCupCoverage({ ...valid, projects_with_cup: "30" }), /non verificabile/);
   assert.match(openCupCoverage(null), /non verificabile/);
+});
+
+test("control register flags partial or absent OpenCUP evidence even after a successful run", async () => {
+  const snapshot = (fresh: number) => openCupCoverage({
+    projects_with_cup: 30, projects_with_opencup_fresh: fresh,
+    projects_with_opencup_stale: 30 - fresh, projects_pending_opencup: 0,
+  });
+  assert.equal(snapshotAlert(snapshot(30)), false);
+  assert.equal(snapshotAlert(snapshot(29)), true);
+  assert.equal(snapshotAlert(openCupCoverage(null)), true);
+  const state = await report(moment, async () => ({ workflow_runs: [success] }),
+    async id => id === "lamezia-pnrr-static-data" ? snapshot(0) : "—");
+  assert.ok(state.alerts.some(row => row.label === "PNRR" && row.state.includes("copia da verificare")));
+});
+
+test("recurring failures remain visible behind the latest success", async () => {
+  const state = await report(moment, async () => ({ workflow_runs: [success,
+    { ...failed, created_at: at(10) }, { ...failed, id: 25, created_at: at(11) }] }),
+    async () => "—");
+  assert.match(state.markdown, /errori ricorrenti 2\/3/);
+});
+
+test("draft inactivity, unresolved conflicts and unknown mergeability remain distinct", () => {
+  const first = { number: 10, isDraft: true, updatedAt: at(100), mergeable: "CONFLICTING" };
+  const msg = queueStatus([first, { ...first, number: 11, isDraft: false, mergeable: "UNKNOWN" }], moment);
+  assert.match(msg, /Conflitti 1 \(#10\)/);
+  assert.match(msg, /incerto 1 \(#11\)/);
+  assert.match(msg, /72 ore 1 \(#11\)/);
+  assert.throws(() => queueStatus([first, first], moment));
+});
+
+test("deployment identity checks the repository, origin and full revision", () => {
+  const url = "https://lamezia-trasparente.pages.dev";
+  const sample = { publicUrl: url, repository: "colazeta/Lamezia-Trasparente-Monitor",
+    commitSha: "a".repeat(40), createdAt: at(1) };
+  assert.match(productionStatus(sample, sample.commitSha, url), /Allineata/);
+  assert.match(productionStatus(sample, "b".repeat(40), url), /Divergenza/);
+  assert.throws(() => productionStatus({ ...sample, publicUrl: "https://example.org" }, sample.commitSha, url));
+  assert.throws(() => productionStatus({ ...sample, repository: "wrong" }, sample.commitSha, url));
+});
+
+test("scheduled inventory includes every other cron workflow and real snapshot evidence", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const workflows = new URL("../.github/workflows/", import.meta.url);
+  const items = [];
+  for (const name of await readdir(workflows)) {
+    if (!/\.ya?ml$/.test(name) || name === "source-health.yml") continue;
+    if (/^  schedule:/m.test(await readFile(new URL(name, workflows), "utf8")))
+      items.push(name.replace(/\.ya?ml$/, ""));
+  }
+  assert.deepEqual([...feeds.map(([id]) => id)].sort(), items.sort());
+  const state = await report(moment, async () => ({ workflow_runs: [success] }));
+  assert.match(state.markdown, /OpenCUP nella copia: \d+\/\d+ aggiornate/);
+  assert.match(state.markdown, /Ultimo mese · \d{4}-\d{2}/);
+  assert.doesNotMatch(state.markdown, /Copia non leggibile|Data assente/);
+});
+
+test("acquisition, observation and release dates remain independent", async () => {
+  const { evidenceTimes, chronology } = await import("./sourceChronology");
+  const derived = evidenceTimes("municipal", { metadata: {
+    resource_last_modified: "2026-12-21T18:17:23+01:00", generated_at: "2026-12-22",
+  } });
+  assert.equal(derived.modified, "2026-12-21 17:17");
+  assert.equal(derived.acquired, undefined);
+  assert.equal(derived.read, undefined);
+  assert.equal(derived.generated, "2026-12-22");
+  assert.equal(evidenceTimes("observedAt", {observedAt:"2026-02-31"}).read, undefined);
+  assert.equal(evidenceTimes("lastSuccessAt", {lastAttemptAt:"2026-12-27"}).acquired, undefined);
+  const stale = evidenceTimes("acquired_at", { projects: [
+    { opencup_acquisition: { acquired_at: "2026-12-17", status_observed_at: "2026-12-27" } },
+    { opencup_acquisition: { acquired_at: "2026-09-01" } },
+  ] });
+  assert.equal(stale.acquired, "2026-12-17");
+  const view = await chronology();
+  assert.match(view, /OpenCUP/);
+  assert.doesNotMatch(view, /Copia illeggibile/);
+  assert.equal(view.split("\n").filter(x => x.startsWith("| ") && x.endsWith("— |")).length, 14);
+});
+
+test("publish confirmation requires live SHA, successful Pages and complete comparison", async () => {
+  const { verifiedRelease, chronology } = await import("./sourceChronology");
+  const live = "a".repeat(40), local = "b".repeat(40);
+  const run = { head_sha: live, conclusion: "success", updated_at: "2026-12-26T21:40:00Z",
+    head_branch: "main", path: ".github/workflows/cloudflare-pages-deploy.yml" };
+  const diff = { status: "ahead", behind_by: 0, base_commit: {sha:live},
+    files: [{filename:"new", previous_filename:"data/public/albo/registro.json"}] };
+  assert.equal(verifiedRelease(live, local, {...run, conclusion:"cancelled"}, diff), undefined);
+  assert.equal(verifiedRelease(live, local, {...run, head_sha:local}, diff), undefined);
+  assert.equal(verifiedRelease(live, local, run, {...diff, behind_by:1}), undefined);
+  assert.equal(verifiedRelease(live, local, run, {...diff, files:Array(300).fill(diff.files[0])}), undefined);
+  const proof = verifiedRelease(live, local, run, diff);
+  assert.ok(proof);
+  const view = await chronology(proof);
+  assert.match(view, /Registro Albo .*Copia diversa/);
+  assert.match(view, /Aeroporto .*2026-12-26 21:40/);
+  assert.equal(verifiedRelease(live, live, run, undefined)?.changed.size, 0);
 });

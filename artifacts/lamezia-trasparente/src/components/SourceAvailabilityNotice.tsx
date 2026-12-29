@@ -15,7 +15,7 @@ export function SourceAvailabilityNotice({
 }: SourceAvailabilityNoticeProps) {
   return (
     <section
-      className="mb-8 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100"
+      className="mb-8 border-t border-border py-5 text-amber-950 dark:text-amber-100"
       aria-labelledby="source-availability-title"
       role="status"
     >
@@ -24,7 +24,7 @@ export function SourceAvailabilityNotice({
         <div>
           <h2
             id="source-availability-title"
-            className="font-display text-lg font-bold"
+            className="title-block"
           >
             {title}
           </h2>

@@ -339,6 +339,7 @@ function Explorer({ data, map, streets }: Sources) {
               <>
                 <AtlasNavigation shell={shell} />
                 <div className="atlas-panel-body" ref={panelBody} key={tab}>
+                  <h2 className="sr-only">{tab}</h2>
                   {tab === "Esplora" && (
                     <>
                       {picker}
@@ -660,7 +661,7 @@ export function AtlanteElettorale() {
       ) : (
         <div className="vote-loader" role="status">
           <MapIcon size={28} aria-hidden />
-          <h2 className="text-xl font-semibold">Atlante elettorale</h2>
+          <h2 className="title-block">Atlante elettorale</h2>
           <p>Risultati ufficiosi e confini stimati.</p>
           {data === null ? (
             <>

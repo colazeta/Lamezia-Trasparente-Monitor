@@ -13,10 +13,8 @@
 }
 .body-feature h2,
 .body-commissions h2 {
-  font-size: clamp(1.28rem, 2.2vw, 1.85rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.04em;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .body-feature p {
   grid-column: 1 / -1;
@@ -168,6 +166,9 @@
 .people-line:hover {
   background: hsl(var(--primary) / 0.045);
 }
+.people-group + .people-group { margin-top: 2.25rem; }
+.people-group > h2 { margin-bottom: .8rem; }
+.people-group > h2 span { font-weight: 450; color: hsl(var(--muted-foreground)); }
 .people-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -194,8 +195,8 @@
 }
 .people-line h2,
 .people-line h3 {
-  font: 600 clamp(1.05rem, 1.65vw, 1.22rem)/1.2 var(--app-font-sans);
-  letter-spacing: -0.025em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .people-line:hover :is(h2, h3) {
   color: hsl(var(--primary));
@@ -261,8 +262,8 @@
 }
 .people-section h2,
 .people-heading {
-  font: 600 clamp(1.27rem, 2.4vw, 1.55rem)/1.2 var(--app-font-sans);
-  letter-spacing: -0.035em;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .people-section h2 {
   display: flex;
@@ -331,7 +332,7 @@
   }
   .people-roles {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
   }
   .people-roles button {
     padding-inline: 0.1rem;

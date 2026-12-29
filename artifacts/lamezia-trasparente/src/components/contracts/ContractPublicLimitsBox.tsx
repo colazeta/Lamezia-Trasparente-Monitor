@@ -6,7 +6,7 @@ export function ContractPublicLimitsBox({ limits }: { limits: string[] }) {
   }
 
   return (
-    <details className="rounded-2xl border border-border bg-muted/20 text-foreground shadow-sm">
+    <details className="border-t border-border text-foreground">
       <summary className="flex cursor-pointer list-none items-start gap-3 p-5 marker:content-none">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
         <div>

@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { AlertTriangle, ExternalLink, MapPin, RotateCcw } from "lucide-react";
 
+import { BRANCHES } from "@/components/layout/branches";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import {
@@ -25,10 +26,17 @@ function sourceTypeLabel(type: CivicPractice["sources"][number]["type"]) {
   }
 }
 
+function routeLabel(href: string) {
+  return (
+    BRANCHES.flatMap((branch) => branch.items).find((item) => item.href === href)?.label ??
+    href.slice(1)
+  );
+}
+
 export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
   return (
     <article
-      className="rounded-3xl border border-border bg-card p-5 shadow-sm"
+      className="border-t border-border py-5"
       aria-labelledby={`${practice.id}-title`}
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -56,7 +64,7 @@ export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
             {practice.summary}
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-muted/30 p-3 text-sm lg:min-w-64">
+        <div className="border-t border-border py-3 text-sm lg:min-w-64">
           <p className="flex items-center gap-1.5 font-semibold text-foreground">
             <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
             Comune osservato
@@ -72,19 +80,19 @@ export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
       </div>
 
       <div className="mt-5 grid gap-4 text-sm lg:grid-cols-3">
-        <div className="rounded-2xl border border-border bg-background p-4">
+        <div className="border-t border-border py-4">
           <p className="font-semibold text-foreground">Problema osservato</p>
           <p className="mt-2 leading-relaxed text-muted-foreground">
             {practice.observedProblem}
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-background p-4">
+        <div className="border-t border-border py-4">
           <p className="font-semibold text-foreground">Pratica descritta</p>
           <p className="mt-2 leading-relaxed text-muted-foreground">
             {practice.practiceDescription}
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-background p-4">
+        <div className="border-t border-border py-4">
           <p className="font-semibold text-foreground">Attori pubblici</p>
           <p className="mt-2 leading-relaxed text-muted-foreground">
             {practice.publicActors.join(", ")}
@@ -97,7 +105,7 @@ export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
         </div>
       </div>
 
-      <div className="mt-5 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+      <div className="mt-5 border-t border-border py-4">
         <p className="flex items-center gap-2 font-display text-base font-bold text-foreground">
           <RotateCcw className="h-4 w-4 text-primary" aria-hidden="true" />
           Domande civiche per Lamezia
@@ -107,14 +115,14 @@ export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
             <li key={question}>{question}</li>
           ))}
         </ul>
-        <div className="mt-4 flex flex-wrap gap-2 text-xs">
+        <div className="mt-3 flex flex-wrap gap-x-5 text-sm">
           {practice.relatedInternalRoutes.map((href) => (
             <Link
               key={href}
               href={href}
-              className="rounded-full border border-primary/20 bg-background px-3 py-1 font-semibold text-primary hover:bg-primary/10"
+              className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline"
             >
-              {href.replace("/", "") || "home"}
+              {routeLabel(href)}
             </Link>
           ))}
         </div>
@@ -122,7 +130,7 @@ export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <Card className="p-4 shadow-none">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-semibold text-muted-foreground">
             Condizioni minime di replicabilità
           </p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
@@ -132,7 +140,7 @@ export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
           </ul>
         </Card>
         <Card className="border-amber-500/30 bg-amber-500/5 p-4 shadow-none">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-200">
+          <p className="flex items-center gap-2 text-xs font-semibold text-amber-800 dark:text-amber-200">
             <AlertTriangle className="h-4 w-4" aria-hidden="true" />
             Rischi di lettura
           </p>
@@ -144,14 +152,14 @@ export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
         </Card>
       </div>
 
-      <div className="mt-5 rounded-2xl border border-border bg-background p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className="mt-5 border-t border-border py-4">
+        <p className="text-xs font-semibold text-muted-foreground">
           Fonti e caveat
         </p>
         <div className="mt-3 space-y-3">
           {practice.sources.map((source) => (
             <div key={`${practice.id}-${source.label}`} className="text-sm leading-relaxed">
-              <Badge variant="outline" className="mb-1 text-[10px]">
+              <Badge variant="outline" className="mb-1 text-xs">
                 {sourceTypeLabel(source.type)}
               </Badge>
               <p className="text-muted-foreground">
@@ -173,7 +181,7 @@ export function CivicPracticeCard({ practice }: { practice: CivicPractice }) {
             </div>
           ))}
         </div>
-        <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100">
+        <p className="mt-4 border-t border-border py-3 text-sm leading-6 text-amber-950 dark:text-amber-100">
           {practice.caveat}
         </p>
       </div>

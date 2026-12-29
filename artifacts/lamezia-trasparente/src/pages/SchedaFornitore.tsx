@@ -32,7 +32,7 @@ type Supplier = ReturnType<typeof groupSuppliers>[number];
 export { supplierPath };
 
 const euro = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
 });
 const day = (value: string) => value.split("-").reverse().join("/");

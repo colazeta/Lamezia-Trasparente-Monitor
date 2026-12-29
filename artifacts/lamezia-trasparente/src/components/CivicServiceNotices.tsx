@@ -55,7 +55,7 @@ function CartaDedicataNotice() {
   return (
     <section aria-labelledby="civic-service-notice" className="service-notice">
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
-      <h2 id={SERVICE_FRAGMENT_IDS.card} className="mt-2 text-lg font-bold text-foreground">
+      <h2 id={SERVICE_FRAGMENT_IDS.card} className="title-block mt-2 text-foreground">
         Carta Dedicata a te: primo acquisto entro il 16 dicembre
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -89,7 +89,7 @@ function SchoolTransportVoucherNotice() {
       className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
-      <h2 id="voucher-trasporto-scolastico-title" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id="voucher-trasporto-scolastico-title" className="title-block mt-2 text-foreground">
         Voucher per il trasporto scolastico degli alunni con disabilità
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -128,7 +128,7 @@ function ImuBalanceNotice() {
   return (
     <section id={SERVICE_FRAGMENT_IDS.imu} aria-labelledby="saldo-imu-2026-title" className="service-notice">
       <p className="eyebrow text-primary">Scadenza tributaria</p>
-      <h2 id="saldo-imu-2026-title" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id="saldo-imu-2026-title" className="title-block mt-2 text-foreground">
         Saldo IMU 2026: 16 dicembre
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -149,7 +149,7 @@ function StreetTrafficNotice() {
   return (
     <section id={SERVICE_FRAGMENT_IDS.salvatore} aria-labelledby="viabilita-via-ss-salvatore-title" className="service-notice">
       <p className="eyebrow text-primary">Viabilità temporanea · ordinanza comunale</p>
-      <h2 id="viabilita-via-ss-salvatore-title" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id="viabilita-via-ss-salvatore-title" className="title-block mt-2 text-foreground">
         Via SS. Salvatore e via Trento: divieti del 15 e 16 dicembre
       </h2>
       <h3 className="mt-3 text-sm font-bold text-foreground">Via SS. Salvatore · divieto di transito e sosta</h3>
@@ -186,7 +186,7 @@ function RottamazioneNotice() {
       className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
-      <h2 id="rottamazione-quinquies-title" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id="rottamazione-quinquies-title" className="title-block mt-2 text-foreground">
         Rottamazione quinquies: domande entro il 15 dicembre
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -220,7 +220,7 @@ function HolidayProposalsNotice() {
       className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
-      <h2 id="natale-insieme-proposte-title" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id="natale-insieme-proposte-title" className="title-block mt-2 text-foreground">
         Natale Insieme: proponi un evento
       </h2>
       <a className={sourceClass} href={MUNICIPAL_EVENTS}>
@@ -248,7 +248,7 @@ function HolidayOfficeHoursNotice() {
       className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
-      <h2 id="orari-uffici-natale-2026-title" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id="orari-uffici-natale-2026-title" className="title-block mt-2 text-foreground">
         Uffici comunali: orari del 23, 24, 30 e 31 dicembre
       </h2>
       <ul className="mt-2 max-w-3xl space-y-2 text-sm leading-6 text-muted-foreground">
@@ -280,7 +280,7 @@ function BusinessDamageContributionNotice() {
       className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · Comune e Regione</p>
-      <h2 id="contributi-attivita-ottobre-2024-title" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id="contributi-attivita-ottobre-2024-title" className="title-block mt-2 text-foreground">
         Danni di ottobre 2024: contributi alle attività economiche
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -315,7 +315,7 @@ function HousingRentUpdate() {
   return (
     <section id={SERVICE_FRAGMENT_IDS.housing} aria-labelledby="housing-rent-title" className="service-notice">
       <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={HOUSING_UPDATE_DATE}>15 dicembre 2026</time></p>
-      <h2 id="housing-rent-title" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id="housing-rent-title" className="title-block mt-2 text-foreground">
         Una Casa per Tutti: prime mensilità del contributo affitto
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Heart, Share2 } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
 import { SaveButton } from "@/components/favorites/SaveButton";
+import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
 import {
   favoriteGroups,
@@ -168,9 +169,7 @@ export function Preferiti() {
         path="/preferiti"
         noIndex
       />
-      <h1 className="civic-title">
-        {shared.length ? "Elenco condiviso" : "Preferiti"}
-      </h1>
+      <SectionCover section="tradizioni" title={shared.length ? "Elenco condiviso" : "Preferiti"} />
       {shared.length ? <SharedList keys={shared} /> : <OwnList />}
     </div>
   );

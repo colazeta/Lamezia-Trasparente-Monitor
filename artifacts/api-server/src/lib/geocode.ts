@@ -15,7 +15,7 @@ import { logger } from "./logger";
 
 const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
 const USER_AGENT =
-  "LameziaTrasparente/1.0 (civic monitoring; +https://lameziatrasparente.it)";
+  "LameziaTrasparente/1.0 (civic monitoring; +https://lamezia-trasparente.pages.dev)";
 
 // Bounding box del territorio comunale (lon/lat) per vincolare la ricerca.
 // Ordine viewbox Nominatim: left,top,right,bottom (lon_min,lat_max,lon_max,lat_min).

@@ -39,13 +39,27 @@ Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a un
 
 Per la rappresentazione si riusano il livello comunale dell’Atlante con attribuzione dai metadati, il fondo locale e i tracciati di `components/atlas/roads` (© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL). Finestre WGS84 in ordine latitudine e longitudine tratte da `lib/civic-atlas/src/geo-data.generated.ts`, `geo-frames.generated.ts` e riferimenti di `geo-frames.ts`. Per Sambiase e Nicastro sono viste ampie attorno ai riferimenti di quartiere, per San Teodoro si usa il riferimento della zona di via Santissimo Salvatore. Per la zona industriale si combinano le due finestre ISTAT dell’Atlante. Per via D’Ippolito il rione citato nelle due cronache disambigua il nome ([riscontro toponomastico](https://www.waze.com/live-map/directions/it/calabria/lamezia-terme/rione-ciampa-di-cavallo?to=place.ChIJGTKoGfzlPxMRdL8rebGaBuw), solo per il nome, inquadratura dall’Atlante). Per le strade presenti nello stradario cartografico l’inquadratura comprende i segmenti rappresentati. I riquadri servono per orientarsi e non delimitano quartieri o superfici di rischio. Verificare nuovamente identificatori e inquadrature quando cambiano le basi territoriali. La selezione per luogo è esatta, senza aggregazione spaziale tra livelli sovrapposti.
 
-### Mappa di calore
+### Densità degli episodi
 
 La scheda Mappa si apre anche da `/cronaca/#mappa`. La vista iniziale considera gli episodi della rassegna che suggeriscono una possibile fattispecie di reato. Per ogni nuova scheda e a ogni rettifica, leggere le fonti e aggiornare `src/data/cronacaIpotesi.json` con l’identificativo e il motivo sintetico di inclusione. Occorre un atto descritto dalle fonti (per esempio un furto), una specifica ipotesi o un riscontro investigativo pertinente. Il solo verificarsi di un incendio o di un incidente non basta. In caso di dubbio lasciare la scheda nella sola vista «Tutta la cronaca». La selezione editoriale è distinta dalla classificazione giudiziaria e non modifica il catalogo o le schede.
 
-Ogni evento distinto contribuisce con peso uno, indipendentemente da articoli, testate e tipologie. I casi noti solo a livello comunale contano in elenco, senza posizione sulla mappa. Il peso viene distribuito lungo il tracciato disponibile in proporzione alla lunghezza oppure, in assenza del tracciato, uniformemente nella finestra indicativa del luogo. Le finestre approssimano l’incertezza del riferimento geografico e non sono confini reali. Riferimenti ampi diluiscono il colore, quelli sovrapposti sommano i contributi e la sfumatura può superare i confini. Non si può dedurre la posizione del singolo fatto.
+Su richiesta del titolare la mappa di calore è stata sostituita dal motore dell’[Atlante unico](geo/atlante-unico.md). Ogni evento distinto contribuisce con peso uno, indipendentemente da articoli, testate e tipologie. Il peso si divide per la superficie del luogo: il perimetro della zona, le celle con i civici della via, l’intorno di un punto. Nessun filtro gaussiano e nessuna sfumatura oltre il perimetro. I luoghi sovrapposti si sommano.
 
-La griglia locale di 100 m usa Mercatore con scala calibrata a 38,93° N. Il filtro gaussiano normalizzato ha deviazione standard di 500 m e troncamento a 1.500 m per asse. La legenda indica una densità stimata di episodi per km² nel periodo selezionato, con colore saturo da 3 in su. Scala e raggio restano invariati a ogni zoom e con i filtri. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità.
+I casi noti solo a livello comunale si dividono su tutti i 161 km² del comune. Il contributo è uguale ovunque e non indica una posizione. La nota sotto la mappa ne riporta il numero.
+
+La griglia è di 25 m, Mercatore con scala calibrata a 38,93° N. Le classi sono fisse, da 0,5 a oltre 8 episodi per km², e non cambiano con lo zoom o con i filtri. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità. Non si può dedurre la posizione del singolo fatto.
+
+Un luogo nuovo in `cronacaLuoghi.ts` richiede di rigenerare le forme con `node scripts/build-atlante.mjs`. Il comando si ferma se il luogo non ha un perimetro nel repertorio. Le finestre `bounds` restano solo per l’inquadratura.
+
+### Forma delle tre viste
+
+(#2713, [confronto](design/confronti/cronache.webp)) Seguono i prototipi in `design/riferimenti-2026-12-28`: registro v2, mappa v3, scheda, statistiche v3. Le statistiche riprendono la logica della PR #2624.
+
+- **Ultime.** Data e categoria sul petrolio, titolo sulla carta. Sotto il titolo il luogo, se è più preciso del comune, e il numero di articoli. Dal computer si legge anche l’inizio del racconto. La riga aperta diventa la testata della scheda, con l’episodio più recente e il precedente in fondo.
+- **Mappa.** I comandi stanno sulla carta. Sopra, che cosa si conta e l’anno. Sotto, quanti episodi hanno una zona e quanti no. Il profilo di un luogo prende il posto dell’elenco.
+- **Statistiche.** Stesso periodo dei due anni, mesi conclusi. Il 2025 non ha un anno di confronto perché l’archivio comincia lì. Sabbia l’anno prima, verde petrolio l’anno scelto, in ogni grafico.
+
+La palette (`--stamp`, `--paper`, `--teal`, `--sand`, `--rust`) sta in testa a `cronaca.css`. Dentro la pagina i comandi usano il petrolio, di sera la sabbia, al posto del blu del sito.
 
 ## Fonti e aggiornamenti
 

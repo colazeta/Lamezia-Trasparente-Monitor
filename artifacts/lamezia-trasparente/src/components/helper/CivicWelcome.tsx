@@ -78,7 +78,7 @@ export function CivicWelcome() {
           <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <Bot className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h2 className="font-display text-lg font-bold leading-tight">
+          <h2 className="title-block">
             Benvenuto/a su Lumera
           </h2>
           <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">

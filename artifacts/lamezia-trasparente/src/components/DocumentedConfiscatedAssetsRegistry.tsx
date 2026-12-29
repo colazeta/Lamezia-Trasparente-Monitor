@@ -25,7 +25,7 @@ const SOURCE_KIND_LABEL: Record<
 };
 
 const euroFormatter = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
   maximumFractionDigits: 0,
 });
@@ -47,14 +47,14 @@ export function DocumentedConfiscatedAssetsRegistry() {
   return (
     <section
       id="censimento-documentato"
-      className="mb-12 space-y-6"
+      className="mb-12 mt-4 space-y-6"
       aria-labelledby="censimento-documentato-title"
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="max-w-3xl space-y-2">
           <h2
             id="censimento-documentato-title"
-            className="font-display text-2xl font-bold tracking-tight"
+            className="title-section"
           >
             Primi siti di riuso documentati
           </h2>
@@ -66,37 +66,25 @@ export function DocumentedConfiscatedAssetsRegistry() {
         <a
           href={withPublicBasePath(DOCUMENTED_CONFISCATED_ASSETS_DATA_PATH)}
           download
-          className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-primary hover:underline"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Scarica il registro JSON
         </a>
       </div>
 
-      <div className="text-sm leading-6">
-        <div className="flex items-start gap-3">
-          <Database
-            className="mt-0.5 h-5 w-5 shrink-0 text-sky-700 dark:text-sky-300"
-            aria-hidden="true"
-          />
-          <div>
-            <p className="text-muted-foreground">
-              L’indirizzo non basta: finché manca la prova del collegamento
-              all’inventario ANBSC, il sito non compare sulla mappa.
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Fonti ricontrollate il {formatIsoDate(registry.last_verified_at)}.
-            </p>
-          </div>
-        </div>
-      </div>
+      <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
+        L’indirizzo non basta: finché manca la prova del collegamento
+        all’inventario ANBSC, il sito non compare sulla mappa. Fonti
+        ricontrollate il {formatIsoDate(registry.last_verified_at)}.
+      </p>
 
       <div className="grid gap-x-12 gap-y-7 lg:grid-cols-2">
         {registry.records.map((record) => (
           <article
             key={record.id}
             id={record.slug}
-            className="flex h-full scroll-mt-24 flex-col gap-4 border-t pt-5 [overflow-wrap:anywhere]"
+            className="grid scroll-mt-24 gap-4 border-t pt-5 [overflow-wrap:anywhere] lg:row-span-5 lg:grid-rows-subgrid"
             data-testid={`documented-asset-${record.slug}`}
           >
             <div className="space-y-3">
@@ -115,34 +103,34 @@ export function DocumentedConfiscatedAssetsRegistry() {
               </p>
             </div>
 
-            <dl className="grid gap-3 border-y py-4 text-sm sm:grid-cols-2">
+            <dl className="grid content-start gap-3 border-y py-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Gestore documentato
                 </dt>
-                <dd className="mt-1 font-medium">{record.manager}</dd>
+                <dd className="font-medium">{record.manager}</dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Finanziamento
                 </dt>
-                <dd className="mt-1 font-medium">
+                <dd className="font-medium">
                   {euroFormatter.format(record.refunctionalization.amount_eur)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Protocollo progetto
                 </dt>
-                <dd className="mt-1 font-mono text-xs">
+                <dd className="font-mono">
                   {record.refunctionalization.protocol}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <dt className="text-muted-foreground">
                   CUP
                 </dt>
-                <dd className="mt-1 font-mono text-xs">
+                <dd className="font-mono">
                   {record.refunctionalization.cup}
                 </dd>
               </div>
@@ -153,7 +141,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
               <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
                 {record.public_uses.map((use) => (
                   <li key={use} className="flex gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground" />
                     <span>{use}</span>
                   </li>
                 ))}
@@ -163,7 +151,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
             <div className="space-y-2 text-sm">
               <p className="flex items-start gap-2">
                 <FileCheck2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
                   aria-hidden="true"
                 />
                 <span>
@@ -172,7 +160,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
               </p>
               <p className="flex items-start gap-2">
                 <MapPinOff
-                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
                   aria-hidden="true"
                 />
                 <span>
@@ -182,7 +170,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
               </p>
               <p className="flex items-start gap-2">
                 <Database
-                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
                   aria-hidden="true"
                 />
                 <span>
@@ -192,7 +180,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
               </p>
             </div>
 
-            <div className="mt-auto border-t pt-4">
+            <div className="border-t pt-4">
               <a
                 href={withPublicBasePath(`/contratti?q=${encodeURIComponent(record.refunctionalization.cup)}`)}
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
@@ -209,14 +197,14 @@ export function DocumentedConfiscatedAssetsRegistry() {
                       rel="noopener noreferrer"
                       className="group block text-sm"
                     >
-                      <span className="font-medium text-foreground underline decoration-border underline-offset-4 group-hover:text-brand group-hover:decoration-brand">
+                      <span className="font-medium text-foreground underline decoration-border underline-offset-4 group-hover:text-primary group-hover:decoration-primary">
                         {source.title}
                         <ExternalLink
                           className="ml-1 inline h-3.5 w-3.5"
                           aria-hidden="true"
                         />
                       </span>
-                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                      <span className="mt-0.5 block text-muted-foreground">
                         {SOURCE_KIND_LABEL[source.source_kind]} ·{" "}
                         {source.publisher}
                       </span>
@@ -224,7 +212,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs leading-5 text-muted-foreground">
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">
                 Riferimento all'atto citato dalle fonti:{" "}
                 {record.refunctionalization.municipal_act_reference}.
               </p>

@@ -4,6 +4,7 @@ Run before committing and again in a clean checkout. A failed CI check
 cannot recall a file already pushed. No filenames or excerpts in output.
 This checks known formats and signals, not every possible disclosure.
 """
+from io import BytesIO
 import os
 from pathlib import Path
 import re
@@ -11,6 +12,7 @@ import stat
 import subprocess
 import sys
 import unicodedata
+import zipfile
 
 CHUNK = 1024 * 1024
 MAGIC = b"LT-SEDUTE-" + b"VAULT-1"
@@ -29,10 +31,14 @@ SECRET = re.compile(
     rb"\"?\s{0,6}[:=]\s{0,6}[\"']?[^\s\"']+", re.I
 )
 FIELD = re.compile(
-    rb'"(version|expires|items|payload|signature|session|related|organ|origin|context|'
+    rb'"(segments|turns|paragraphs|calls|srtSHA256|audioSHA256|sessionId|publish|'
+    rb'version|expires|items|payload|signature|session|related|organ|origin|context|'
     rb'visibility|provenance|basis|sha256|targets|due|reference|state|phase|scope|evidence|revoked)"\s{0,32}:'
 )
 PRIVATE_SHAPES = (
+    {b"local-review", b"sessionId", b"publish"},
+    {b"segments", b"turns", b"paragraphs", b"calls"},
+    {b"sessionId", b"srtSHA256", b"audioSHA256"},
     {b"version", b"expires", b"items"},
     {b"payload", b"signature"},
     {b"session", b"related", b"organ", b"origin", b"context"},
@@ -40,6 +46,26 @@ PRIVATE_SHAPES = (
     {b"targets", b"due", b"reference", b"state"},
     {b"phase", b"scope", b"evidence", b"revoked"},
 )
+
+# Match local exports by content, even after renaming. Never extract files.
+EXPORT_HEADERS = (
+    b"Punto;Tempo indicativo;ID;Nome;Voto;Evidenza", b"Da SRT;A SRT;Punto;Voce",
+    b"Punto;Oggetto;Favorevoli;Contrari;Astenuti;SRT",
+    b"Scrutinio;F ricostruiti;C ricostruiti", b"Da;A;SRT;Fine SRT;Motivo;Originale",
+    "Priorità;Da;A;Motivo".encode(),
+)
+BUNDLE = (b"appelli.csv", b"interventi.csv", b"riascolto.csv")
+MAX_OFFICE = 8 * 1024 * 1024
+
+
+def check_workbook(data):
+    with zipfile.ZipFile(BytesIO(data)) as book:
+        with book.open("xl/workbook.xml") as source:
+            xml = source.read(256 * 1024 + 1)
+        if len(xml) > 256 * 1024 or all(
+            tag in xml for tag in (b'name="Appelli"', b'name="Matrice"', b'name="Riascolto"')
+        ):
+            raise ValueError
 
 
 def check_name(name, build):
@@ -78,12 +104,32 @@ def scan(stream, size, name, build):
                                     or ".test." in name and name.endswith((".ts", ".tsx", ".mjs")))
     carry = b""
     fields = set()
+    members = set()
+    packed = None
+    workbook = False
+    first = True
     while size:
         block = stream.read(min(size, CHUNK))
         if not block:
             raise ValueError
         size -= len(block)
         data = carry + block
+        if first:
+            first = False
+            header = block.removeprefix(b"\xef\xbb\xbf")
+            if header.startswith(EXPORT_HEADERS) or re.match(rb"Consigliere;\d+(?:;\d+){2}", header):
+                raise ValueError
+            if block.startswith(b"PK\x03\x04"):
+                packed = bytearray()
+        if packed is not None:
+            members.update(key for key in BUNDLE if key in data)
+            if len(members) == len(BUNDLE):
+                raise ValueError
+            workbook |= b"xl/workbook.xml" in data
+            if len(packed) <= MAX_OFFICE:
+                packed.extend(block)
+        if b'"lt-review-1"' in data:
+            fields.add(b"local-review")
         if KEY_MAGIC in data or (MAGIC in data and (build or name != "scripts/archivio_sedute/vault.py"
                               or MAGIC + b"\0" in data)):
             raise ValueError
@@ -96,6 +142,10 @@ def scan(stream, size, name, build):
         # Recognise a renamed import, extract, projection or signed envelope.
         fields.update(FIELD.findall(data))
         carry = data[-256:]
+    if workbook:
+        if len(packed) > MAX_OFFICE:
+            raise ValueError
+        check_workbook(packed)
     if not synthetic_test and any(shape <= fields for shape in PRIVATE_SHAPES):
         raise ValueError
 

@@ -96,11 +96,11 @@ describe("Scouting 18 novembre: gate sui medesimi quattro proposal ID", () => {
       expect(p.institutionalRecipient).toBeTruthy();
       expect(p.channel).toBe("comunicato");
       expect(p.firstSeen).toBe("2026-11-17");
-      expect(p.lastUpdated).toBe(entry.id === "coordinamento-sport-impianti-associazioni-2026" ? "2026-11-27" : "2026-11-17");
+      expect(p.lastUpdated).toBe(entry.id === "luminarie-frazioni-contrade-raso-2026" ? "2026-12-28" : entry.id === "coordinamento-sport-impianti-associazioni-2026" ? "2026-11-27" : "2026-11-17");
       expect(p.status).toBe("proposta_emersa");
       expect(p.sourceUrl?.startsWith("https://")).toBe(true);
       expect(p.linkedActs).toHaveLength(0);
-      expect(p.events).toHaveLength(entry.id === "coordinamento-sport-impianti-associazioni-2026" ? 3 : 1);
+      expect(p.events).toHaveLength(entry.id === "luminarie-frazioni-contrade-raso-2026" ? 2 : entry.id === "coordinamento-sport-impianti-associazioni-2026" ? 3 : 1);
       expect(p.events[0]?.date).toBe("2026-11-17");
       expect(p.events[0]?.type).toBe("emersione");
       expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl);
@@ -136,6 +136,13 @@ describe("Scouting 18 novembre: gate sui medesimi quattro proposal ID", () => {
         expect(p.events.map(e=>e.type)).toEqual(["emersione","risposta_istituzionale","aggiornamento"]);
         expect(state.progressStage).toBe("risposta_ricevuta");
         expect(c.measures.some(m=>m.includes("entro Natale"))).toBe(true);
+      }
+      if (entry.id === "luminarie-frazioni-contrade-raso-2026") {
+        expect(p.events.map(e => e.type)).toEqual(["emersione", "aggiornamento"]);
+        expect(p.events[1]?.id).toBe("raso-luminarie-frazioni-aggiornamento-2026-12-28");
+        expect(p.events[1]?.date).toBe("2026-12-28");
+        expect(p.events[1]?.sourceUrl).toContain("lameziaterme.it/capodanno-lamezia-raso");
+        expect(state.progressStage).toBe("emersa");
       }
       expect(state.implementation).toBe("none");
       const g=getProposalGeography(entry.id)!;

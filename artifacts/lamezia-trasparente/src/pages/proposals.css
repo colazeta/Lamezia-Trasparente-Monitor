@@ -1,6 +1,6 @@
 .proposal-archive h2, .proposal-heading {
-  font: 700 1.55rem/1.15 var(--civic-serif, Georgia, serif);
-  letter-spacing: -.025em;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .proposal-tools, .proposal-switch, .proposal-tool, .proposal-calendar-year {
   display: flex;
@@ -82,9 +82,9 @@
 .proposal-months button[aria-pressed="true"] { background: hsl(var(--primary)); color: hsl(var(--background)); }
 .proposal-months strong { font-size: 1.1rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .proposal-month-bar { position: absolute; height: 3px; bottom: 0; left: 0; background: currentColor; border-radius: .25rem; }
-.proposal-detail { max-width: 57rem; padding-block: 1.5rem 5rem; overflow-wrap: anywhere; }
+.proposal-detail { padding-block: 0 5rem; overflow-wrap: anywhere; }
 .proposal-story { min-width: 0; padding-block: 1.5rem .55rem; border-top: 1px solid hsl(var(--border)); }
-.proposal-story[data-focused="true"] { border: 0; }
+.proposal-story[data-focused="true"] { border: 0; padding-top: 0; }
 .proposal-lead, .proposal-events li {
   display: grid;
   grid-template-columns: auto minmax(0,1fr);
@@ -92,17 +92,10 @@
   gap: 1.125rem;
 }
 .proposal-heading { margin-top: .375rem; font-size: clamp(1.4rem, 2.1vw, 1.8rem); }
-.proposal-detail .proposal-heading { font-size: clamp(1.85rem, 4vw, 3rem); }
 .proposal-intro { margin-block: .8rem; }
 .proposal-detail .proposal-intro { font-size: 1.1rem; margin-block: 1.25rem; }
 .proposal-story summary { min-height: 2.75rem; padding-block: .75rem; }
-.proposal-story [aria-label="Sedute collegate"] {
-  border-radius: .5rem;
-  background-color: hsl(var(--primary) / .04);
-  border: 0;
-  padding: 1rem;
-}
-.proposal-history { border-block: 1px solid hsl(var(--border)); }
+.proposal-history { border-top: 1px solid hsl(var(--border)); }
 .proposal-history > summary { font: 700 1.5rem/1.25 var(--civic-serif, Georgia, serif); }
 .proposal-history > summary::marker { color: hsl(var(--brand)); }
 .proposal-events { margin-block: 1.25rem; }
@@ -129,7 +122,6 @@
 }
 @media (max-width: 39.99rem) {
   .proposal-lead, .proposal-events li { gap: .85rem; }
-  .proposal-detail .proposal-heading { font-size: 1.6rem; }
   .proposal-heading { font-size: 1.35rem; }
   .proposal-filters { grid-template-columns: minmax(0,1fr); }
 }

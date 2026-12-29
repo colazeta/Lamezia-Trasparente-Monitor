@@ -44,7 +44,7 @@ export function FamiliesChildrenDatasetCard() {
   return (
     <section
       aria-labelledby="famiglie-figli-title"
-      className="mb-8 overflow-hidden rounded-xl border border-card-border bg-card shadow-sm"
+      className="mb-8 border-t border-border overflow-hidden"
       id="famiglie-figli-lamezia"
     >
       <div className="border-b border-border p-5 md:p-6">
@@ -55,7 +55,7 @@ export function FamiliesChildrenDatasetCard() {
               Popolazione e società
             </span>
             <h2
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
               id="famiglie-figli-title"
             >
               Famiglie per numero di figli - Lamezia Terme
@@ -80,11 +80,11 @@ export function FamiliesChildrenDatasetCard() {
 
         <section
           aria-labelledby="famiglie-figli-benchmark-title"
-          className="mt-5 rounded-xl border border-primary/25 bg-primary/5 p-4 md:p-5"
+          className="mt-5 border-t border-border py-4 md:py-5"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              <p className="text-xs font-semibold text-primary">
                 Benchmark strutturale 2023
               </p>
               <h3
@@ -129,7 +129,7 @@ export function FamiliesChildrenDatasetCard() {
           </p>
         </section>
 
-        <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+        <details className="mt-5 border-t border-border text-sm leading-6">
           <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
             Dettagli del dataset
           </summary>
@@ -208,7 +208,7 @@ export function FamiliesChildrenDatasetCard() {
               </span>
             </div>
 
-            <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+            <details className="mt-5 border-t border-border text-sm leading-6">
               <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
                 Fonte, metodo e limiti del dato
               </summary>
@@ -243,7 +243,7 @@ function FamiliesChildrenChart({
   const rowHeight = plotHeight / records.length;
 
   return (
-    <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-background p-3 shadow-sm">
+    <div className="mt-5 border-t border-border overflow-x-auto py-3">
       <svg
         aria-describedby="families-children-chart-desc"
         aria-labelledby="families-children-chart-title"
@@ -345,7 +345,7 @@ function BenchmarkItem({
   value: string;
 }) {
   return (
-    <dl className="rounded-lg border border-primary/20 bg-background p-3.5 shadow-sm">
+    <dl className="border-t border-border py-3.5">
       <dt className="flex items-center gap-2 text-xs font-semibold text-foreground">
         <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-primary/10 text-primary ring-1 ring-primary/20">
           {icon}

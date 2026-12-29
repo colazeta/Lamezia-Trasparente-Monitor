@@ -14,7 +14,6 @@ import {
   FileText,
   BookOpen,
   Building2,
-  Layers,
   GitMerge,
   ChevronRight,
   Link2,
@@ -25,15 +24,9 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
 import { AlboLink } from "@/components/AlboLink";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import {
   MacrotemaBadge,
   macrotemaColors,
@@ -160,6 +153,8 @@ export function SedutaDetail() {
     data: seduta,
     isLoading,
     isError,
+    error,
+    refetch,
   } = useGetSeduta(id, {
     query: {
       enabled: !Number.isNaN(id) && !isStaticRoute,
@@ -200,19 +195,9 @@ export function SedutaDetail() {
 
   return (
     <div className="session-detail-page civic-wrap">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      {!staticSession && (isLoading || (!isError && seduta)) && (
         <SessionReturnLink key={routeId} />
-        {hasPublicReference && (
-          <CivicRecordLink
-            recordId={`seduta:${reviewedSession.id}`}
-            title={reviewedSession.title.value ?? "la seduta"}
-          />
-        )}
-        {reviewedSession?.provenance && (
-          <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
-        )}
-      </div>
-
+      )}
       {staticSession ? (
         <>
           <PageMeta
@@ -232,30 +217,50 @@ export function SedutaDetail() {
             path={`/convocazioni/${staticSession.id}`}
             type="article"
           />
-          <CouncilSessionV0Detail session={staticSession} />
+          <CouncilSessionV0Detail
+            session={staticSession}
+            back={<SessionReturnLink key={routeId} />}
+            tools={
+              reviewedSession && (hasPublicReference || reviewedSession.provenance) ? (
+                <>
+                  {hasPublicReference && (
+                    <CivicRecordLink
+                      recordId={`seduta:${reviewedSession.id}`}
+                      title={reviewedSession.title.value ?? "la seduta"}
+                    />
+                  )}
+                  {reviewedSession.provenance && (
+                    <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
+                  )}
+                </>
+              ) : null
+            }
+          />
           {reviewedSession?.provenance && <ArchiveLink session={reviewedSession.id} />}
           <SessionProposalLinks sessionId={staticSession.id} />
         </>
       ) : isLoading ? (
-        <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-4">
+        <div className="border-t border-border py-6 md:py-8 space-y-4">
           <Skeleton className="h-5 w-40" />
           <Skeleton className="h-9 w-3/4" />
           <Skeleton className="h-4 w-1/2" />
         </div>
       ) : isError || !seduta ? (
-        <Empty className="border bg-muted/20">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <FileText />
-            </EmptyMedia>
-            <EmptyTitle className="font-display">Seduta non trovata</EmptyTitle>
-            <EmptyDescription>
-              La convocazione richiesta non esiste o non è più disponibile.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          back={<SessionReturnLink key={routeId} />}
+          missing="Seduta non trovata"
+          unpublished="Non è fra le sedute raccolte dal sito. Il calendario è parziale."
+          onRetry={() => void refetch()}
+        />
       ) : (
         <>
+          <PageMeta
+            title={seduta.oggetto}
+            description="Convocazione, ordine del giorno e atti collegati, quando disponibili."
+            path={`/convocazioni/${routeId}`}
+            type="article"
+          />
           <header className="session-masthead mb-10">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -313,10 +318,7 @@ export function SedutaDetail() {
           {sedutaOdgPoints.length > 0 && (
             <>
               <div className="mb-6 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <Layers className="h-4 w-4" />
-                </span>
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   Ordine del giorno
                 </h2>
               </div>
@@ -324,7 +326,7 @@ export function SedutaDetail() {
                 {sedutaOdgPoints.map((punto) => (
                   <li
                     key={punto.index}
-                    className="rounded-xl border border-border bg-card p-4"
+                    className="border-t border-border py-4"
                   >
                     <div className="flex items-start gap-3">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand">
@@ -336,7 +338,7 @@ export function SedutaDetail() {
                         </p>
                         {punto.macrotema && punto.macrotema !== "altro" && (
                           <span
-                            className={`mt-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${macrotemaColors(punto.macrotema)}`}
+                            className={`mt-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${macrotemaColors(punto.macrotema)}`}
                           >
                             {macrotemaLabel(punto.macrotema)}
                           </span>
@@ -354,9 +356,9 @@ export function SedutaDetail() {
                                   ? `/contratti/${out.id}`
                                   : `/albo/${out.id}`
                               }
-                              className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:border-brand/40 hover:text-brand transition-colors"
+                              className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-brand transition-colors"
                             >
-                              <span className="shrink-0 rounded border px-1 py-0.5 text-[9px] font-bold uppercase tracking-wide">
+                              <span className="shrink-0 rounded border px-1 py-0.5 text-xs font-bold uppercase tracking-wide">
                                 {out.type === "contract"
                                   ? "Contratto"
                                   : out.type === "delibera"
@@ -383,10 +385,7 @@ export function SedutaDetail() {
           {hasStoria && (
             <>
               <div className="mt-10 mb-6 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <GitMerge className="h-4 w-4" />
-                </span>
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   Storia collegata
                 </h2>
               </div>
@@ -397,7 +396,7 @@ export function SedutaDetail() {
               <div className="space-y-6">
                 {storiaContracts.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <Building2 className="h-3.5 w-3.5" />
                       Appalti collegati ({storiaContracts.length})
                     </h3>
@@ -408,7 +407,7 @@ export function SedutaDetail() {
                           href={`/contratti/${c.id}`}
                           className="block"
                         >
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <div className="flex items-start justify-between gap-2">
                               <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2 flex-1">
                                 {c.title}
@@ -429,13 +428,13 @@ export function SedutaDetail() {
 
                 {storiaPnrrProjects.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       Progetti PNRR collegati ({storiaPnrrProjects.length})
                     </h3>
                     <div className="space-y-2">
                       {storiaPnrrProjects.map((p) => (
                         <Link key={p.id} href="/pnrr" className="block">
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors">
                               {p.title}
                             </p>
@@ -452,7 +451,7 @@ export function SedutaDetail() {
                 {/* Delibere: esiti della seduta */}
                 {storiaDelibere.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <FileText className="h-3.5 w-3.5" />
                       Delibere approvate ({storiaDelibere.length})
                     </h3>
@@ -463,7 +462,7 @@ export function SedutaDetail() {
                           href={`/albo/${s.publicId}`}
                           className="block"
                         >
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <div className="flex items-start justify-between gap-2">
                               <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2 flex-1">
                                 {s.oggetto}
@@ -480,7 +479,7 @@ export function SedutaDetail() {
                 {/* Altri atti collegati */}
                 {storiaAltriAtti.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <GitMerge className="h-3.5 w-3.5" />
                       Altri atti collegati ({storiaAltriAtti.length})
                     </h3>
@@ -491,7 +490,7 @@ export function SedutaDetail() {
                           href={`/albo/${s.publicId}`}
                           className="block"
                         >
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <div className="flex items-start justify-between gap-2">
                               <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2 flex-1">
                                 {s.oggetto}

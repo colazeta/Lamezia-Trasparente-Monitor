@@ -1,11 +1,18 @@
 .lt-iso {
   --iso-navy: hsl(207.6 58.1% 16.9%);
+  --iso-deep: hsl(207.6 58.1% 16.9%);
+  --iso-tint: hsl(180 17.6% 96.7%);
+  --iso-hover: hsl(180 24% 92%);
+  --iso-track: hsl(163.6 15.5% 86.1%);
   --iso-line: hsl(195 18.2% 87.1%);
+  --iso-field: hsl(200 20% 78%);
+  --iso-warn: hsl(44.2 100% 92.5%);
+  --iso-warn-ink: hsl(37.4 72.6% 22.9%);
   --iso-mute: hsl(203.1 20.9% 36.7%);
   --iso-paper: hsl(0 0% 100%);
   --iso-link: hsl(201 90% 28%);
   --iso-reach: hsl(168 87% 21%);
-  background: hsl(180 20% 98%);
+  background: var(--iso-paper);
   border-radius: 12px;
   container-type: inline-size;
   margin: 0 auto 34px;
@@ -13,11 +20,26 @@
   max-width: 1220px;
   font:
     15px/1.45 "Inter",
-    system-ui,
-    sans-serif;
+    var(--app-font-sans);
   color: var(--iso-navy);
   text-align: left;
   color-scheme: light;
+}
+.dark .lt-iso {
+  --iso-navy: hsl(200 30% 93%);
+  --iso-deep: hsl(208 52% 20%);
+  --iso-tint: hsl(212 40% 15%);
+  --iso-hover: hsl(210 36% 22%);
+  --iso-track: hsl(210 26% 28%);
+  --iso-line: hsl(212 28% 27%);
+  --iso-field: hsl(210 22% 42%);
+  --iso-warn: hsl(38 52% 17%);
+  --iso-warn-ink: hsl(44 90% 82%);
+  --iso-mute: hsl(205 22% 74%);
+  --iso-paper: hsl(218 48% 11%);
+  --iso-link: hsl(200 90% 74%);
+  --iso-reach: hsl(162 60% 62%);
+  color-scheme: dark;
 }
 .lt-iso * {
   box-sizing: border-box;
@@ -90,7 +112,7 @@
   line-height: 1.2;
   font-weight: 560;
   border-radius: 7px;
-  border: 1px solid hsl(201.8 20% 78.4%);
+  border: 1px solid var(--iso-field);
 }
 .lt-iso input[type="checkbox"] {
   accent-color: hsl(173.1 94.6% 21.8%);
@@ -99,7 +121,7 @@
   flex-shrink: 0;
 }
 .lt-iso .iso-title {
-  background: var(--iso-navy);
+  background: var(--iso-deep);
   color: white;
   justify-content: space-between;
   padding: 20px 24px;
@@ -125,8 +147,6 @@
 .lt-iso .iso-title p {
   font-size: 12px;
   color: hsl(182 30% 80.4%);
-  letter-spacing: 0.085em;
-  text-transform: uppercase;
   font-weight: 680;
 }
 .lt-iso .iso-title h1 {
@@ -155,7 +175,7 @@
 .lt-iso .iso-drawer {
   border: 1px solid var(--iso-line);
   border-top: 0;
-  background: white;
+  background: var(--iso-paper);
 }
 .iso-settings,
 .iso-tools {
@@ -168,7 +188,7 @@
 .lt-iso .iso-ribbon {
   justify-content: space-between;
   flex-wrap: wrap;
-  background: hsl(180 17.6% 96.7%);
+  background: var(--iso-tint);
   padding: 10px 20px;
   color: var(--iso-mute);
   font-size: 13px;
@@ -180,11 +200,11 @@
   border-radius: 8px;
   padding: 7px 12px;
   color: var(--iso-navy);
-  background: white;
+  background: var(--iso-paper);
   gap: 4px;
   font-size: 14px;
   font-weight: 700;
-  border: 1px solid hsl(195 18.6% 83.1%);
+  border: 1px solid var(--iso-field);
 }
 .lt-iso .iso-ribbon button i,
 .iso-key i {
@@ -210,8 +230,8 @@
   font-weight: 450;
 }
 .lt-iso .iso-warn {
-  background: hsl(44.2 100% 92.5%);
-  color: hsl(37.4 72.6% 22.9%);
+  background: var(--iso-warn);
+  color: var(--iso-warn-ink);
   padding: 9px 20px;
   font-size: 13px;
 }
@@ -257,7 +277,7 @@
   position: absolute;
   z-index: 1;
   line-height: 1.2;
-  background: hsl(0 0% 100% / 0.961);
+  background: var(--iso-paper);
 }
 .lt-iso button.iso-fit {
   right: 12px;
@@ -272,8 +292,7 @@
   bottom: 0;
   right: 0;
   font:
-    11px/1.45 Arial,
-    sans-serif;
+    11px/1.45 var(--app-font-sans);
   padding: 1px 5px;
 }
 .lt-iso button.iso-note {
@@ -283,7 +302,7 @@
   width: max-content;
   max-width: 90%;
   padding: 10px 15px;
-  background: hsl(207.5 60% 15.7%);
+  background: var(--iso-deep);
   color: white;
   border-radius: 8px;
   font-size: 13px;
@@ -311,7 +330,7 @@
 }
 .iso-side {
   border-left: 1px solid var(--iso-line);
-  background: hsl(120 20% 99%);
+  background: var(--iso-paper);
 }
 .iso-summary,
 .iso-trip {
@@ -320,7 +339,7 @@
 }
 .iso-summary {
   border-bottom: 1px solid var(--iso-line);
-  background: hsl(156 26.3% 96.3%);
+  background: var(--iso-tint);
 }
 .iso-summary > span {
   font-weight: 650;
@@ -347,8 +366,7 @@
   align-items: center;
   grid-template-columns: 33px 1fr 52px;
   font:
-    13px/1.9 Arial,
-    sans-serif;
+    13px/1.9 var(--app-font-sans);
   width: 100%;
   text-align: left;
   border-radius: 4px;
@@ -356,7 +374,7 @@
 }
 .lt-iso .iso-bars button[aria-pressed="true"],
 .lt-iso .iso-bars button:hover {
-  background: hsl(160 23.1% 89.8%);
+  background: var(--iso-hover);
   font-weight: 750;
 }
 .iso-bars button b {
@@ -366,7 +384,7 @@
 .iso-bars button span:nth-child(2) {
   height: 8px;
   border-radius: 3px;
-  background: hsl(163.6 15.5% 86.1%);
+  background: var(--iso-track);
 }
 .iso-bars button span i {
   display: block;
@@ -430,7 +448,7 @@
   font-size: 14px;
 }
 .lt-iso button.iso-demo {
-  background: hsl(206.2 57.9% 18.6%);
+  background: var(--iso-deep);
   color: white;
   padding: 10px;
   border-radius: 8px;
@@ -448,7 +466,7 @@
 }
 .lt-iso .iso-drawer > summary:hover,
 .lt-iso .iso-drawer[open] > summary {
-  background: hsl(187.5 28.6% 94.5%);
+  background: var(--iso-hover);
 }
 .lt-iso .iso-drawer > p {
   margin: 12px 20px;
@@ -470,7 +488,7 @@
   align-items: center;
   justify-content: space-between;
   text-align: left;
-  background: hsl(192 23.8% 95.9%);
+  background: var(--iso-tint);
   border-radius: 6px;
   padding: 10px;
   font-size: 14px;
@@ -495,14 +513,14 @@
   min-height: 34px;
   border: 1px solid var(--iso-line);
   border-radius: 6px;
-  background: white;
+  background: var(--iso-paper);
   font: inherit;
   color: inherit;
   cursor: pointer;
 }
 .iso-table button[aria-expanded="true"],
 .iso-table button:hover {
-  background: hsl(192 24% 93%);
+  background: var(--iso-hover);
   border-color: currentColor;
 }
 .iso-table li a {
@@ -551,7 +569,7 @@
     padding: 15px;
   }
   .lt-iso .iso-title p {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.04em;
   }
   .lt-iso .iso-title button {
@@ -619,7 +637,7 @@
     font-size: 12px;
   }
   .iso-credit {
-    font-size: 10px;
+    font-size: 12px;
   }
   .lt-iso .iso-mapbox .leaflet-control-scale {
     margin-bottom: 20px;
@@ -663,7 +681,7 @@
     grid-template-columns: 1fr;
   }
   .iso-key {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 .lt-iso .iso-section {

@@ -36,7 +36,7 @@ const marketNoticeUrl = "https://comune.lamezia-terme.cz.it/it/news/2090550";
 
 function MarketScheduleNotice() {
   return (
-    <section aria-labelledby="market-schedule-notice" className="mt-4 rounded-md border border-card-border p-3">
+    <section aria-labelledby="market-schedule-notice" className="mt-4 border-t border-border py-3">
       <h3 id="market-schedule-notice" className="break-words text-sm font-bold text-foreground">
         Mercato di via Cataldi/Vercillo: anticipato a lunedì 7 dicembre
       </h3>
@@ -71,7 +71,7 @@ export function TemporaryRoadNotices({ now = new Date() }: { now?: Date } = {}) 
         {items.map((item) => {
           const canLinkToNotice = today <= item.publicationEnds;
           return (
-            <li key={item.number} className="min-w-0 rounded-md border border-card-border p-3">
+            <li key={item.number} className="border-t border-border min-w-0 py-3">
               <h4 className="break-words text-sm font-bold text-foreground">{item.place}</h4>
               <p className="mt-1 break-words text-sm text-muted-foreground">
                 <time dateTime={item.starts}>{item.month}</time> · {item.hours}

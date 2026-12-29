@@ -22,6 +22,7 @@ import {
 } from "../../artifacts/lamezia-trasparente/src/lib/anacAuthorityDiscovery";
 import {
   ANAC_CKAN_PACKAGE_SHOW_URL,
+  checkAnacDataResponse,
   selectAnacCigArchiveCandidates,
 } from "./anacCkanDiscovery";
 import { AnacAuthorityCsvMatcher } from "./anacAuthorityCsv";
@@ -238,6 +239,7 @@ async function fetchCkanPackage(packageId: string): Promise<unknown | null> {
     await response.body?.cancel();
     return null;
   }
+  await checkAnacDataResponse(response);
   if (!response.ok) {
     await response.body?.cancel();
     throw new Error(`HTTP ${response.status}`);
@@ -263,6 +265,7 @@ async function downloadArchive(url: string, destination: string): Promise<void> 
       "User-Agent": userAgent,
     },
   });
+  await checkAnacDataResponse(response);
   if (!response.ok || !response.body) {
     await response.body?.cancel();
     throw new Error(`HTTP ${response.status}`);

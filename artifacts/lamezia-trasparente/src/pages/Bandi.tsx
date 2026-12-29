@@ -10,7 +10,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   Megaphone,
-  Info,
   TrendingDown,
   Target,
   Trophy,
@@ -38,7 +37,6 @@ import {
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -100,7 +98,7 @@ function formatCurrency(value: number | string | null | undefined) {
   const n = typeof value === "string" ? Number(value) : value;
   if (!Number.isFinite(n)) return "—";
   return new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(n);
@@ -112,7 +110,7 @@ function EsitoBadge({ esito }: { esito: BandoEsito }) {
   return (
     <Badge
       variant="status"
-      className={`gap-1 text-[10px] ${meta.className}`}
+      className={`gap-1 text-xs ${meta.className}`}
       data-testid={`badge-esito-${esito}`}
     >
       <Icon className="h-3 w-3" />
@@ -217,7 +215,7 @@ export function Bandi() {
       <div className="mb-8 max-w-3xl space-y-3">
         <div className="flex items-center gap-2 text-brand">
           <Megaphone className="h-5 w-5" />
-          <span className="font-mono text-xs uppercase tracking-wider">
+          <span className="text-xs">
             Opportunità di finanziamento
           </span>
         </div>
@@ -301,9 +299,6 @@ export function Bandi() {
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Info className="h-6 w-6" />
-            </EmptyMedia>
             <EmptyTitle>Nessun bando trovato</EmptyTitle>
             <EmptyDescription>
               Non ci sono bandi che corrispondono ai filtri selezionati.
@@ -324,13 +319,13 @@ function BandoCard({ bando }: { bando: Bando }) {
       >
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-xs">
               {STATUS_LABELS[bando.status]}
             </Badge>
             <EsitoBadge esito={bando.esito} />
           </div>
           {bando.settore && (
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" className="text-xs">
               {SETTORE_LABELS[bando.settore] ?? bando.settore}
             </Badge>
           )}

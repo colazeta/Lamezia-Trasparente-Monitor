@@ -19,6 +19,8 @@ import {
 import type { Atto, Norma, Versione } from "@/lib/norme/tipi";
 import NotFound from "@/pages/not-found";
 import "./regolamenti.css";
+import { SectionCover } from "@/components/layout/SectionCover";
+import { ArrowLeft } from "lucide-react";
 
 const NORME: Record<string, Norma> = { tari: tari as Norma };
 
@@ -440,13 +442,17 @@ export function Regolamento() {
         description={`${norma.descrizione} Tutte le versioni pubblicate dal Comune a confronto, con gli atti che le hanno cambiate.`}
         path={percorso}
       />
-      <header className="norma-testata">
-        <Link className="norma-link" href="/regolamenti">
-          Regolamenti
-        </Link>
-        <h1 className="civic-title">{norma.titolo}</h1>
-        <p className="civic-intro-text">{norma.descrizione}</p>
-      </header>
+      <SectionCover
+        section="decisioni"
+        back={
+          <Link href="/regolamenti">
+            <ArrowLeft aria-hidden="true" /> Regolamenti
+          </Link>
+        }
+        title={norma.titolo}
+      >
+        <p>{norma.descrizione}</p>
+      </SectionCover>
       <nav className="norma-viste" aria-label="Viste del regolamento">
         <Link href={percorso} aria-current={testo ? undefined : "page"}>
           Modifiche

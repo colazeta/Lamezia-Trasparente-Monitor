@@ -166,7 +166,7 @@
 .bike-credit {
   bottom: 10px;
   padding: 3px 6px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .bike-legend {
   flex-wrap: wrap;
@@ -200,8 +200,8 @@
   scrollbar-width: thin;
 }
 .bike-panel h2 {
-  font: 670 1.38rem/1.18 var(--app-font-display);
-  letter-spacing: -0.03em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
   margin: 4px 0 10px;
 }
 .bike-atlas h3 {
@@ -378,7 +378,7 @@
   .bike-tabs button {
     flex-direction: column;
     gap: 2px;
-    font-size: clamp(0.71rem, 3vw, 0.84rem);
+    font-size: clamp(.75rem, 3vw, 0.84rem);
     line-height: 1.3;
     min-height: 48px;
     padding: 3px 0;
@@ -438,7 +438,7 @@
   .bike-credit {
     left: 4px;
     bottom: 4px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .bike-header .atlas-choices {
     top: 100%;
@@ -467,4 +467,7 @@
 .bike-gradients :is(th, td):last-child {
   text-align: right;
   font-weight: 650;
+}
+@media (pointer: coarse) {
+  .bike-sources a, .bike-notes section > a { display: inline-flex; align-items: center; min-height: 2.25rem; }
 }

@@ -1,3 +1,5 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
+import production from "../../../config/production.json";
 import { lazy, Suspense, useState, useRef, useEffect, useMemo } from "react";
 import type { Map as LeafletMap } from "leaflet";
 import {
@@ -92,7 +94,11 @@ export default function Explorer() {
   }
   return (
     <Suspense
-      fallback={<p role="status">Calcolo delle variazioni per foglio…</p>}
+      fallback={
+        <div className="civic-wrap py-6">
+          <ListSkeleton label="Calcolo delle variazioni per foglio…" rows={6} />
+        </div>
+      }
     >
       <Changes />
     </Suspense>
@@ -231,7 +237,7 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
     });
     const href =
       (location.protocol === "file:"
-        ? "https://lameziatrasparente.it/atlante-territoriale"
+        ? `${production.origin}/atlante-territoriale/`
         : location.origin + location.pathname) +
       "?" +
       params;

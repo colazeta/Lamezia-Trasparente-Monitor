@@ -24,16 +24,16 @@ export function AirportTerminalWorks({ now = new Date() }: { now?: Date } = {}) 
   return (
     <section
       aria-labelledby="opendata-airport-terminal-works"
-      className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="mb-6 border-t border-border py-4 sm:py-5"
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+      <p className="text-xs font-semibold text-primary">
         Lavori aeroportuali · contratto
       </p>
       <h2
         id="opendata-airport-terminal-works"
         ref={heading}
         tabIndex={-1}
-        className="mt-1 scroll-mt-24 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 scroll-mt-24 text-foreground"
       >
         Aeroporto di Lamezia: aerostazione e impianti
       </h2>

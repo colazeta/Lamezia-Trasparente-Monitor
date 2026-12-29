@@ -1,0 +1,32 @@
+{
+  "id": "legalita-c8",
+  "path": "/esplora/legalita",
+  "source": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2682",
+  "approval": "approvata",
+  "approvedAt": "2026-12-28",
+  "mode": "FEDELE",
+  "implementation": "in verifica",
+  "decision": "Mantenere la copertina con l’edicola e presentare due accessi, Cronaca e Presìdi comunali.",
+  "reference": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/tree/10179e4c5ce60f3c37246364816410cf026d1762/docs/design/legalita-c8",
+  "responsibility": "Codex ha scritto confronto e raggruppamento (#2688). Claude li integra nell’impianto comune delle aperture, su indicazione del responsabile del 29 dicembre 2026.",
+  "dependencies": [
+    "artifacts/lamezia-trasparente/src/pages/Esplora.tsx",
+    "artifacts/lamezia-trasparente/src/pages/Cronaca.tsx",
+    "artifacts/lamezia-trasparente/src/pages/Presidi.tsx",
+    "artifacts/lamezia-trasparente/src/Router.tsx",
+    "artifacts/lamezia-trasparente/src/pages/openings/LegalityPreview.tsx"
+  ],
+  "rules": [
+    "Estrarre l’illustrazione approvata. Conservare ricerca, tema, titolo e navigazione condivisa. Tenere il ramo design fuori dal rilascio.",
+    "Mantenere le rotte interne. Escludere Guida alle verifiche e Beni confiscati solo dalla raccolta C8.",
+    "Usare dati correnti. Confrontare episodi distinti della rassegna a parità di periodo e separare i casi plurimensili nel dettaglio. La copertura della stampa non misura le denunce.",
+    "Una casella per scheda. Usare nell’ordine Casi esaminati, Fonti senza esempi, Dati insufficienti e Dati interni. I colori descrivono la disponibilità delle informazioni.",
+    "Dal 29 dicembre 2026 la composizione segue l’impianto di Decisioni (aperture-raccolte): filetti al posto della scheda di fondo, cautela sulla copertura della stampa accanto ai numeri."
+  ],
+  "steps": [
+    "Riconciliare i totali con le fonti e provare copertura assente, base zero e periodi parziali.",
+    "Verificare tastiera, ricerca, legenda, dettagli, ritorno e rotte preesistenti.",
+    "Confrontare con le pagine 4–8 del dossier a 320, 390 e 1440 px in chiaro e scuro. Allegare le prove alla PR.",
+    "Dopo il rilascio verificare sul dominio pubblico entrambi i percorsi e registrare la revisione osservata."
+  ]
+}

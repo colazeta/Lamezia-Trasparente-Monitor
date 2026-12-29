@@ -12,14 +12,14 @@ export function RegionalRailSample() {
   return (
     <section
       aria-labelledby="opendata-regional-rail-sample"
-      className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="mb-8 border-t border-border py-4 sm:py-5"
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+      <p className="text-xs font-semibold text-primary">
         Dati storici · novembre 2023
       </p>
       <h2
         id="opendata-regional-rail-sample"
-        className="mt-1 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 text-foreground"
       >
         Salite e discese dai treni regionali
       </h2>

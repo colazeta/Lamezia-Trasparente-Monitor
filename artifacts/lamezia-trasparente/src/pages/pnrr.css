@@ -63,8 +63,8 @@
 }
 .pnrr-notes h2,
 .pnrr-works h2 {
-  font-size: 1.15rem;
-  font-weight: 650;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .pnrr-measure {
   display: inline-flex;
@@ -196,7 +196,7 @@
   border-top: 1px solid hsl(var(--border));
   padding: 1.25rem 0 0.65rem;
 }
-.pnrr-project-head > div:first-child {
+.pnrr-project-head > div:first-child:not(.pnrr-money) {
   flex: 1 1 32rem;
   min-width: 0;
 }
@@ -253,15 +253,14 @@
 .pnrr-permalink {
   max-width: 62rem;
 }
-.pnrr-permalink .pnrr-title {
-  font-size: clamp(1.55rem, 3vw, 2.38rem);
-  letter-spacing: -0.045em;
-  line-height: 1.15;
-}
+.pnrr-permalink .pnrr-row { padding-top: 0; }
 .pnrr-permalink .pnrr-project-head {
+  justify-content: start;
+  gap: 0.75rem 3rem;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid hsl(var(--border));
 }
+.pnrr-permalink .pnrr-money { text-align: left; }
 .pnrr-permalink .pnrr-money strong {
   font-size: 1.6rem;
   color: hsl(var(--primary));
@@ -282,7 +281,7 @@
 .pnrr-details > details > summary {
   padding-inline: 0;
 }
-.pnrr-details > section h4 {
+.pnrr-details > section :is(h2, h4) {
   font-size: 1rem;
   letter-spacing: -0.02em;
   text-transform: none;
@@ -492,7 +491,7 @@
   .pnrr-project-head {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .pnrr-project-head > div:first-child {
+  .pnrr-project-head > div:first-child:not(.pnrr-money) {
     grid-column: 1/-1;
   }
   .pnrr-money {
@@ -573,9 +572,8 @@
   gap: 0.45rem 1rem;
 }
 .funds-top :is(h2, h3, h4) {
-  font-size: 1.15rem;
-  font-weight: 650;
-  letter-spacing: -0.025em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .funds-ring-grid {
   display: grid;
@@ -935,7 +933,7 @@
     grid-template-columns: 23% minmax(0, 1fr);
   }
   .funds-ring div {
-    font-size: 0.69rem;
+    font-size: .75rem;
   }
   .funds-ring strong {
     font-size: 1.24rem;
@@ -958,7 +956,7 @@
     font-size: 0.78rem;
   }
   .funds-slice b {
-    font-size: 0.72rem;
+    font-size: .75rem;
     padding: 0.12rem 0.27rem;
   }
   .funds-ledger dd {
@@ -976,7 +974,7 @@
   }
   .funds-project table,
   .funds-project thead th {
-    font-size: clamp(0.72rem, 3.35vw, 0.92rem);
+    font-size: clamp(.75rem, 3.35vw, 0.92rem);
     letter-spacing: -0.02em;
   }
   .funds-project :is(th, td) + :is(th, td) {
@@ -1026,7 +1024,7 @@
     font-size: 0.83rem;
   }
   .funds-ring div {
-    font-size: 0.63rem;
+    font-size: .75rem;
   }
 }
 

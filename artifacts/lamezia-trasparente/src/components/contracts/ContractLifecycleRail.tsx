@@ -117,10 +117,10 @@ export function ContractLifecycleRail({
   const priorityMeta = priorityPhase ? STATUS_META[priorityPhase.status] : null;
 
   return (
-    <section className="rounded-2xl border border-card-border bg-card p-5 shadow-sm md:p-6">
+    <section className="border-t border-border py-5 md:py-6">
       <div className="grid gap-5 lg:grid-cols-[1fr_18rem]">
         <div>
-          <h2 className="font-display text-xl font-bold tracking-tight md:text-2xl">
+          <h2 className="title-block">
             Copertura documentale delle fasi
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -132,7 +132,7 @@ export function ContractLifecycleRail({
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-muted/25 p-4">
+        <div className="border-t border-border py-4">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-background text-primary">
               <StatusIcon className="h-5 w-5" />
@@ -167,12 +167,12 @@ export function ContractLifecycleRail({
         />
       </dl>
 
-      <div className="mt-5 rounded-xl border border-border bg-muted/20 p-4">
+      <div className="mt-5 border-t border-border py-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <div className="text-xs font-semibold text-muted-foreground">
             Stato grafico delle fasi
           </div>
-          <div className="flex flex-wrap gap-2 text-[10px] text-muted-foreground">
+          <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
             <PhaseLegendItem status="documented" />
             <PhaseLegendItem status="partial" />
             <PhaseLegendItem status="missing" />
@@ -182,13 +182,13 @@ export function ContractLifecycleRail({
       </div>
 
       {priorityPhase && priorityMeta ? (
-        <div className="mt-4 rounded-xl border border-border bg-muted/25 px-4 py-3">
+        <div className="mt-4 border-t border-border py-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="text-xs font-semibold text-muted-foreground">
               Prossima priorità del dossier
             </span>
             <Badge
-              className={`text-[10px] shadow-none ${priorityMeta.className}`}
+              className={`text-xs shadow-none ${priorityMeta.className}`}
             >
               {priorityMeta.label}
             </Badge>
@@ -212,7 +212,7 @@ export function ContractLifecycleRail({
           return (
             <li
               key={phase.key}
-              className="rounded-xl border border-border bg-muted/25 p-4"
+              className="border-t border-border py-4"
             >
               <div className="flex items-start gap-3">
                 <div
@@ -222,11 +222,11 @@ export function ContractLifecycleRail({
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       Fase {index + 1}
                     </span>
                     <Badge
-                      className={`text-[10px] shadow-none ${meta.className}`}
+                      className={`text-xs shadow-none ${meta.className}`}
                     >
                       {meta.label}
                     </Badge>
@@ -238,7 +238,7 @@ export function ContractLifecycleRail({
                     {phase.summary}
                   </p>
                   {phase.missing.length > 0 ? (
-                    <p className="mt-2 text-[11px] text-muted-foreground">
+                    <p className="mt-2 text-xs text-muted-foreground">
                       Da integrare: {phase.missing.join(", ")}
                     </p>
                   ) : null}
@@ -292,7 +292,7 @@ function DossierPhaseStrip({ dossier }: { dossier: ContractDossier }) {
             />
             <span
               aria-hidden="true"
-              className="mt-1 block truncate text-center text-[10px] font-medium text-muted-foreground"
+              className="mt-1 block truncate text-center text-xs font-medium text-muted-foreground"
             >
               {PHASE_SHORT_LABELS[phase.key]}
             </span>
@@ -327,8 +327,8 @@ function StatusMetric({
   tone: string;
 }) {
   return (
-    <div className="rounded-xl border border-border bg-muted/25 px-4 py-3">
-      <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+    <div className="border-t border-border py-3">
+      <dt className="text-xs font-medium text-muted-foreground">
         {label}
       </dt>
       <dd

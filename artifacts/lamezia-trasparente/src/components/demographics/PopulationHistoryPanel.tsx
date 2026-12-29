@@ -244,7 +244,7 @@ export function PopulationHistoryPanel() {
           <Archive className="h-3.5 w-3.5" />
           Archivio demografico
         </span>
-        <h2 className="mt-2 text-2xl md:text-3xl font-display font-bold tracking-tight">
+        <h2 className="title-section mt-2">
           Lamezia nel tempo
         </h2>
         <p className="mt-2 max-w-3xl text-muted-foreground">
@@ -255,7 +255,7 @@ export function PopulationHistoryPanel() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               Ultimo valore
             </p>
             <p className="mt-1 text-3xl font-display font-bold tabular-nums">
@@ -270,7 +270,7 @@ export function PopulationHistoryPanel() {
         <ChangeCard label="Variazione 10 anni" change={change10} />
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               Release conservate
             </p>
             <p className="mt-1 text-3xl font-display font-bold tabular-nums">
@@ -350,7 +350,7 @@ export function PopulationHistoryPanel() {
                 <div key={`${point.period}-${point.releaseId}`} className="grid grid-cols-[1fr_auto] gap-3 px-5 py-3 text-sm sm:grid-cols-[90px_1fr_auto]">
                   <span className="font-mono text-muted-foreground">{point.period}</span>
                   <div className="hidden items-center gap-2 sm:flex">
-                    <Badge variant="outline" className="text-[10px] shadow-none">
+                    <Badge variant="outline" className="text-xs shadow-none">
                       {statusLabel(point.sourceStatus)}
                     </Badge>
                     {point.revisionCount > 0 ? (
@@ -444,7 +444,7 @@ function ChangeCard({
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         {change ? (

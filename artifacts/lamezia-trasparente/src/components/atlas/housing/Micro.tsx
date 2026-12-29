@@ -1,3 +1,4 @@
+import production from "../../../config/production.json";
 import { useState, useRef, useMemo, useEffect } from "react";
 import {
   ArrowLeft,
@@ -443,7 +444,7 @@ export default function Micro({ back }: Props) {
     });
     const href =
       (location.protocol === "file:"
-        ? "https://lamezia-trasparente.pages.dev/atlante-territoriale/"
+        ? `${production.origin}/atlante-territoriale/`
         : location.origin + location.pathname) +
       "?" +
       params;

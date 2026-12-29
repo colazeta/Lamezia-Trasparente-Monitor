@@ -82,7 +82,7 @@
 /* =========================================================================
    a Lumera — civic brand identity, the oil lamp shaped like the Bastione di Malta
    Civic Trust Blue base + Activist Vermilion accent.
-   Display: Space Grotesk · Body: Inter
+   Un solo carattere, Inter. Georgia per gli accenti, dichiarata nelle pagine.
    ========================================================================= */
 
 /* LIGHT MODE */
@@ -168,7 +168,7 @@
   --brand: 14 88% 44%;
   --brand-foreground: 0 0% 100%;
 
-  --success: 152 62% 34%;
+  --success: 152 66% 28%;
   --success-foreground: 0 0% 100%;
 
   --warning: 36 96% 47%;
@@ -186,9 +186,9 @@
   --chart-4: 266 70% 58%;
   --chart-5: 36 92% 48%;
 
-  --app-font-sans: 'Inter', system-ui, sans-serif;
-  --app-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --app-font-mono: 'Space Grotesk', Menlo, monospace;
+  --app-font-sans: 'Inter', 'Inter riserva', system-ui, sans-serif;
+  --app-font-display: var(--app-font-sans);
+  --app-font-mono: var(--app-font-sans);
 
   --radius: 0.5rem;
   --tracking-normal: 0em;
@@ -291,6 +291,12 @@
   html {
     scroll-padding-top: 5rem;
   }
+  /* La barra in basso galleggia: chi scorre con Tab deve vedere dove si trova. */
+  @media (max-width: 63.99rem) {
+    html {
+      scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    }
+  }
 
   body {
     @apply font-sans antialiased leading-relaxed bg-background text-foreground selection:bg-brand/25 selection:text-foreground;
@@ -301,6 +307,12 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight text-foreground;
     text-wrap: balance;
+  }
+
+  /* Un pannello con fondo proprio decide anche il colore dei suoi titoli:
+     altrimenti resta quello della pagina, scuro su scuro o chiaro su chiaro. */
+  :is(.sa-main, .lumera-cover, .cr-rhythm) :is(h1, h2, h3) {
+    color: inherit;
   }
 }
 
@@ -319,7 +331,7 @@
     text-wrap: balance;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em];
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold;
   }
   .text-gradient-brand {
     background-image: linear-gradient(100deg, hsl(var(--brand)), hsl(14 92% 62%));

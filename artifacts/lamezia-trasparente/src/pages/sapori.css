@@ -2,33 +2,24 @@
   --sp-olive: hsl(78 34% 38%);
   --sp-wine: hsl(335 38% 38%);
   --sp-citrus: hsl(26 78% 54%);
-  max-width: 920px;
+  width: min(100% - 2 * var(--civic-gutter, 1rem), 57.5rem);
   margin: auto;
-  padding: 32px 20px 64px;
+  padding-bottom: 64px;
   color: hsl(var(--foreground));
 }
 .dark .sp-page {
   --sp-olive: hsl(78 34% 56%);
   --sp-wine: hsl(335 42% 62%);
 }
-.sp-page h1 {
-  margin: 0 0 40px;
-  font-size: clamp(36px, 6vw, 56px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  text-wrap: balance;
-}
 .sp-page section {
   margin-bottom: 44px;
 }
 .sp-page h2 {
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
   margin: 0;
   padding-bottom: 12px;
   border-bottom: 2px solid hsl(var(--foreground));
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
 }
 .sp-page ul {
   margin: 0;
@@ -85,7 +76,7 @@
   outline: 3px solid hsl(var(--primary));
   outline-offset: 2px;
 }
-.sp-note {
+.sapori-nota {
   margin: 0;
   color: hsl(var(--muted-foreground));
   font-size: 15px;

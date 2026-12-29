@@ -2,6 +2,41 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+"isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026": {
+  "proposalId": "isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026",
+  "version": "1.0",
+  "title": "Riorganizzazione degli accessi all’isola ecologica di Rotoli",
+  "request": "Rivedere l’accesso al centro di raccolta per ridurre le attese nel rispetto della sicurezza.",
+  "actionTypes": [
+    "organizzazione",
+    "rafforzamento_servizio"
+  ],
+  "measures": [
+    "Rivedere le modalità di ingresso dei veicoli.",
+    "Individuare soluzioni organizzative per ridurre le attese nel rispetto delle condizioni di sicurezza."
+  ],
+  "expectedOutcome": "Ridurre i tempi di attesa degli utenti senza compromettere la sicurezza.",
+  "editorialNote": "La nota attribuisce le attese alla gestione degli ingressi: durata, frequenza ed effetti sul conferimento non verificati indipendentemente. Il Comune identifica Multiservizi quale gestore del centro; non acquisiti contratto o procedure di accesso. Nessun deposito, risposta o attuazione documentati. Distinto promotore rispetto a Masi, stesso filone."
+},
+"zona-industriale-san-pietro-lametino-illuminazione-cristiano-villella-2026": {
+  "proposalId": "zona-industriale-san-pietro-lametino-illuminazione-cristiano-villella-2026",
+  "version": "1.0",
+  "title": "Ripristino dell’illuminazione in contrada Ficarelli",
+  "request": "Ripristinare urgentemente l’illuminazione e chiarire gli interventi necessari.",
+  "actionTypes": [
+    "manutenzione",
+    "trasparenza",
+    "messa_in_sicurezza"
+  ],
+  "measures": [
+    "Ripristinare l’illuminazione pubblica nel tratto segnalato.",
+    "Chiarire le cause del ritardo e gli ostacoli all’intervento.",
+    "Accertare se siano necessari interventi ordinari o straordinari."
+  ],
+  "expectedOutcome": "Ripristinare la funzionalità dell’illuminazione nel tratto interessato.",
+  "editorialNote": "La nota riferisce segnalazioni del 30 novembre e 7 dicembre, non acquisite direttamente; preannuncia una nota istituzionale e il passaggio in Consiglio, senza attestare deposito o calendarizzazione. Nessun nesso causale con l’incidente, responsabilità o attuazione accertati. L’avviso comunale sull’illuminazione non documenta la titolarità del tratto specifico: competenza non valutata. Distinto promotore rispetto ai lavoratori, stesso filone."
+},
+
 "urbanistica-tavoli-tecnici-partecipazione-masi-2026": {
   "proposalId": "urbanistica-tavoli-tecnici-partecipazione-masi-2026",
   "version": "1.0",

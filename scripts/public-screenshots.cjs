@@ -62,7 +62,7 @@ async function capture(browser,path,pattern,kind='linked') {
       if (await page.getByRole('heading',{level:1,name:errorTitle}).count())
         result.error = 'Error page';
       result.heading = (await page.locator('h1').first().textContent({timeout:500}).catch(()=>''))?.trim().slice(0,120);
-      result.empty = await page.getByText(/^(tema|dataset|indicatore|report|bene|parere) non trovat[oa]$/i).count() > 0;
+      result.empty = await page.locator('[data-record-state]').count() > 0 || await page.getByText(/^(tema|dataset|indicatore|report|bene|parere) non trovat[oa]$/i).count() > 0;
       if (kind==='probe' && result.empty) result.state='empty';
     } catch (e) {
       item.results[view] = {error:e.message.slice(0,250)};

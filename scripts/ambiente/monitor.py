@@ -141,7 +141,12 @@ def poll(old, now):
             for name, result in jobs.items():
                 sample = capture(name, result.result)
                 if sample is not None:
-                    previous[name] = sample
+                    # An upstream cache can temporarily serve an older edition.
+                    # Retain the latest observation, not merely the latest check.
+                    if name in previous and sample["t"] < previous[name]["t"]:
+                        problems.add(name)
+                    else:
+                        previous[name] = sample
         out.update(air=list(previous.values()), airChecked=stamp(now))
     if (points == old.get("points") and not due(read_epoch(old, "checked"), now, 1)
             and not update_air and problems == set(old["problems"])
@@ -149,7 +154,10 @@ def poll(old, now):
         return old
     metar = capture("LICA", lambda: wind(now))
     if metar:
-        out["wind"] = metar
+        if old.get("wind") and metar["t"] < old["wind"]["t"]:
+            problems.add("LICA")
+        else:
+            out["wind"] = metar
     out["problems"] = sorted(problems)
     return out
 

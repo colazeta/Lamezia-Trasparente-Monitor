@@ -40,7 +40,7 @@ export function MunicipalSoil() {
     >
       <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-10">
         <div>
-          <h2 id="titolo-suolo" className="font-display text-xl font-bold">
+          <h2 id="titolo-suolo" className="title-block">
             Il consumo di suolo a Lamezia
           </h2>
           <p className="mt-2 text-sm leading-6">
@@ -122,7 +122,7 @@ export function MunicipalSoil() {
           </p>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-3 text-xs font-semibold text-primary underline-offset-2">
+      <div className="mt-4 flex flex-wrap gap-x-4 border-t border-border pt-2 text-xs [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center font-semibold text-primary underline-offset-2">
         <a className="underline" href={soil.url}>
           {soil.source} · Edizione {soil.edition}
         </a>

@@ -153,7 +153,7 @@ export function PopulationHouseholdsPanel() {
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
-          <span className="mb-1.5 block text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="mb-1.5 block text-xs text-muted-foreground">
             Anno
           </span>
           <select
@@ -274,7 +274,7 @@ export function PopulationHouseholdsPanel() {
               )}`}
               detail="componenti per famiglia"
             />
-            <div className="rounded-lg border border-border bg-muted/20 p-4 text-sm leading-6 text-muted-foreground">
+            <div className="border-t border-border py-4 text-sm leading-6 text-muted-foreground">
               <Home className="mb-2 h-4 w-4 text-primary" />
               La famiglia anagrafica può essere composta anche da una sola
               persona. Non coincide necessariamente con un nucleo familiare.
@@ -368,7 +368,7 @@ export function PopulationHouseholdsPanel() {
                   detail={`${formatPercent(data.composition.indicators.fivePlusShare)} del totale censuario`}
                 />
               </div>
-              <div className="rounded-lg border border-border bg-muted/20 p-4 text-sm leading-6 text-muted-foreground">
+              <div className="border-t border-border py-4 text-sm leading-6 text-muted-foreground">
                 <p>
                   Totale di controllo:{" "}
                   {formatInteger(data.composition.totalHouseholds)} famiglie;
@@ -499,7 +499,7 @@ function MetricCard({
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         <p className="mt-2 text-2xl font-display font-bold tabular-nums text-foreground">

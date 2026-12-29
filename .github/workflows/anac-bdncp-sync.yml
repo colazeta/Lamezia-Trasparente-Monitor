@@ -62,7 +62,6 @@ jobs:
         if: github.event_name == 'push'
         run: >-
           node scripts/check-public-contracts-page.mjs
-          --url https://lamezia-trasparente.pages.dev
           --expected-commit "${{ github.sha }}"
           --attempts 30
           --delay-ms 10000

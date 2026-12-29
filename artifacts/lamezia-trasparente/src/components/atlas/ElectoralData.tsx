@@ -92,7 +92,7 @@ export function ElectoralTable({
         <div>
           <h2
             id="titolo-confronto"
-            className="font-display text-xl font-bold tracking-tight"
+            className="title-block"
           >
             Confronta le 78 sezioni
           </h2>
@@ -194,7 +194,7 @@ export function ElectoralTable({
                       <span className="hidden sm:inline">Sezione </span>
                       {r.id}
                       {r.id === 78 && (
-                        <span className="block text-[11px] font-medium text-muted-foreground">
+                        <span className="block text-xs font-medium text-muted-foreground">
                           Ospedale
                         </span>
                       )}
@@ -264,7 +264,7 @@ export function ElectoralSources({ back }: { back: () => void }) {
       <div className="flex flex-wrap items-center justify-between gap-x-3">
         <h2
           id="titolo-fonti-elettorali"
-          className="font-display text-xl font-bold tracking-tight"
+          className="title-block"
         >
           Fonti, metodo e dati
         </h2>

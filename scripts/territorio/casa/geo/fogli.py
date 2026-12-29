@@ -17,6 +17,7 @@ from shapely.geometry import shape, mapping
 
 CATALOG = "https://www.dati.gov.it/node/view-dataset/dataset?id=71aeb3d2-499d-4fa8-b4ef-91ff7e5d66e4"
 URL = "https://cruscotto-italia.dati.gov.it/data/catasto_full/079160_map.geojson.gz"
+SITE = json.loads((Path(__file__).resolve().parents[4] / "artifacts/lamezia-trasparente/src/config/production.json").read_text(encoding="utf-8"))["origin"]
 TO_UTM = pyproj.Transformer.from_crs(4326, 32633, always_xy=True).transform
 TO_WGS = pyproj.Transformer.from_crs(32633, 4326, always_xy=True).transform
 
@@ -29,7 +30,7 @@ def read_source(cache):
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / URL.split("/")[-1]
     if not path.exists():
-        req = urllib.request.Request(URL, headers={"User-Agent": "LameziaTrasparente/1.0 (+https://lameziatrasparente.it)"})
+        req = urllib.request.Request(URL, headers={"User-Agent": f"LameziaTrasparente/1.0 (+{SITE})"})
         with urllib.request.urlopen(req, timeout=90) as response:
             payload = response.read()
         if not payload.startswith(b"\x1f\x8b"):

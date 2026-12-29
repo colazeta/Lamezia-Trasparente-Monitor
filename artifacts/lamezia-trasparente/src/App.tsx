@@ -9,6 +9,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { isProtectedAppPath } from "@/lib/authRouteMode";
 import { WebMcpBridge } from "@/lib/webmcp";
 import { databaseAdminDeployment } from "@/lib/databaseAdminDeployment";
+import { retryOnce } from "@/lib/queryRetry";
 import { Router } from "./Router";
 
 const ClerkApp = lazy(() => import("./ClerkApp"));
@@ -16,7 +17,7 @@ const ClerkApp = lazy(() => import("./ClerkApp"));
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      retry: 1,
+      retry: retryOnce,
       refetchOnWindowFocus: false,
     },
   },
@@ -33,7 +34,7 @@ function RedazioneUnavailablePage() {
   return (
     <main className="flex min-h-[100dvh] items-center justify-center bg-sidebar px-4 py-10">
       <section className="w-full max-w-xl rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <p className="text-sm font-semibold text-muted-foreground">
           Area redazione
         </p>
         <h1 className="mt-3 text-2xl font-bold">

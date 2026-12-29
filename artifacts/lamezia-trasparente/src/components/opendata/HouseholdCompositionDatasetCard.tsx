@@ -41,7 +41,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
   return (
     <section
       aria-labelledby="famiglie-componenti-title"
-      className="mb-8 overflow-hidden rounded-xl border border-card-border bg-card shadow-sm"
+      className="mb-8 border-t border-border overflow-hidden"
       id="famiglie-componenti-2023-lamezia"
     >
       <div className="border-b border-border p-5 md:p-6">
@@ -52,7 +52,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
               Popolazione e società
             </span>
             <h2
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
               id="famiglie-componenti-title"
             >
               {title}
@@ -108,7 +108,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
 
         <section
           aria-labelledby="municipal-households-reference"
-          className="mt-4 rounded-lg border border-border bg-muted/20 p-4"
+          className="mt-4 border-t border-border py-4"
         >
           <h3 id="municipal-households-reference" className="text-sm font-bold text-foreground">
             Famiglie nel {municipalHouseholds.referenceYear} · fonte comunale
@@ -142,7 +142,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
           </span>
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 rounded-lg border border-border bg-muted/20 p-4 text-sm leading-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-5 border-t border-border flex flex-col gap-3 py-4 text-sm leading-6 md:flex-row md:items-center md:justify-between">
           <p className="max-w-3xl text-muted-foreground">
             <strong className="font-semibold text-foreground">
               Dato di riferimento.
@@ -158,7 +158,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
           </Button>
         </div>
 
-        <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+        <details className="mt-5 border-t border-border text-sm leading-6">
           <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
             Fonte, controlli e limiti del dato
           </summary>
@@ -212,7 +212,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
               </span>
             </div>
 
-            <div className="mt-5 grid overflow-hidden rounded-lg border border-border md:grid-cols-3 md:divide-x md:divide-border">
+            <div className="mt-5 border-t border-border grid overflow-hidden md:grid-cols-3 md:divide-x md:divide-border">
               <MethodBox title="Fonte">
                 {data.source.institution}, {data.source.dataset}. Il profilo usa
                 l’edizione 2023 con riferimento al 31 dicembre.
@@ -247,7 +247,7 @@ function HouseholdCompositionChart({
   const rowHeight = plotHeight / records.length;
 
   return (
-    <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-background p-3 shadow-sm">
+    <div className="mt-6 border-t border-border overflow-x-auto py-3">
       <svg
         aria-describedby="household-composition-chart-desc"
         aria-labelledby="household-composition-chart-title"
@@ -361,7 +361,7 @@ function InsightItem({
   };
 
   return (
-    <dl className="rounded-lg border border-border bg-background p-4 shadow-sm">
+    <dl className="border-t border-border py-4">
       <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
         <span
           className={`inline-flex h-7 w-7 items-center justify-center rounded-md ring-1 ${toneClasses[tone]}`}
@@ -380,7 +380,7 @@ function InsightItem({
 
 function QualityItem({ label, value }: { label: string; value: string }) {
   return (
-    <dl className="rounded-lg border border-border bg-background px-3 py-2.5">
+    <dl className="border-t border-border py-2.5">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="mt-1 font-display text-lg font-bold tabular-nums text-foreground">
         {value}

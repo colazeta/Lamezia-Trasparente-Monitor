@@ -60,6 +60,7 @@ import {
   type ProposalPublicState,
   type PublicProposal,
 } from "@/data/propostePubbliche";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const ProposalMap = lazy(() =>
   import("@/components/ProposalMap").then(({ ProposalMap }) => ({
@@ -165,30 +166,35 @@ function ProposalDetail({
         description="Dossier civico e fonti documentate."
         path={proposal ? proposalDossierHref(proposal.id) : "/proposte-civiche"}
       />
-      <Link
-        href={
-          returnPage > 1
-            ? "/proposte-civiche?pagina=" + returnPage
-            : "/proposte-civiche"
+      <SectionCover
+        section="partecipa"
+        titleId="proposal-detail-heading"
+        back={
+          <Link
+            href={
+              returnPage > 1
+                ? "/proposte-civiche?pagina=" + returnPage
+                : "/proposte-civiche"
+            }
+          >
+            <ArrowLeft size={17} aria-hidden="true" />
+            Torna all’archivio delle proposte
+          </Link>
         }
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-      >
-        <ArrowLeft size={17} aria-hidden="true" />
-        Torna all’archivio delle proposte
-      </Link>
-      <h1
-        id="proposal-detail-heading"
-        tabIndex={-1}
-        className="civic-directory-section mt-5 border-b border-border pb-4"
-      >
-        Dossier della proposta
-      </h1>
+        kicker={proposal && "Dossier della proposta"}
+        title={proposal ? getCanonicalProposalPresentation(proposal).title : "Dossier della proposta"}
+      />
       {proposal ? (
-        <ProposalDossierCard key={proposal.id} proposal={proposal} focused />
+        <ProposalDossierCard
+          key={proposal.id}
+          proposal={proposal}
+          headingId="proposal-detail-heading"
+          focused
+        />
       ) : (
         <p
           role="status"
-          className="rounded-lg border border-border p-4 text-sm"
+          className="border-t border-border py-4 text-sm"
         >
           Proposta non trovata nell’archivio disponibile. Consulta l’archivio
           completo.

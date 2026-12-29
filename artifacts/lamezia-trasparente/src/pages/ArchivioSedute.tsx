@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from "react";
+import { CouncilReader } from "./CouncilReader";
+import { RecordedSessions } from "@/components/launch/SessionReplay";
 import { Link } from "wouter";
 import {
   BookOpen,
@@ -68,7 +70,7 @@ function Activity({ items, person }: { items: ArchiveItem[]; person: string }) {
           <h2
             id="archive-activity"
             tabIndex={-1}
-            className="text-xl font-semibold tracking-tight"
+            className="title-block"
           >
             {person || "Attività documentata"}
           </h2>
@@ -108,7 +110,7 @@ function Extract({
     <>
       <article
         aria-label="Testo validato"
-        className="mt-3 rounded-lg border border-border p-4 sm:p-6"
+        className="mt-3 border-t border-border py-4 sm:py-6"
       >
         <div className="mb-3 text-sm font-semibold text-primary">
           {archiveKinds[current.kind]} · {archiveOrigins[current.origin]}
@@ -526,7 +528,7 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
               id="archive-reader"
               ref={reader}
               tabIndex={-1}
-              className="text-2xl font-semibold tracking-tight"
+              className="title-section"
             >
               {heading(selected.record.title.value)}
             </h2>
@@ -625,7 +627,14 @@ export function ArchivioSedute() {
         path="/archivio-sedute"
         noIndex
       />
+      <RecordedSessions />
       <Archive key={feed.revision} {...feed} />
+      <section className="mt-8 border-t border-border pt-6" aria-labelledby="archive-local">
+        <h2 id="archive-local" className="title-section">
+          Leggi una trascrizione tua
+        </h2>
+        <CouncilReader />
+      </section>
     </CivicDirectory>
   );
 }
