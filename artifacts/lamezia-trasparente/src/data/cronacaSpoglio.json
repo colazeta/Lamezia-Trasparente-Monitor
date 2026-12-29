@@ -1,5 +1,5 @@
 {
-  "al": "2026-12-28",
+  "al": "2026-12-29",
   "verifiche": [
     {
       "testata": "cityonelamezia.it",
@@ -1384,9 +1384,9 @@
     {
       "testata": "cityonelamezia.it",
       "mese": "2026-12",
-      "attese": 427,
+      "attese": 441,
       "pagine": 5,
-      "lette": 427,
+      "lette": 441,
       "selezionate": 27,
       "stato": "riscontro",
       "errori": [],
@@ -1399,9 +1399,9 @@
     {
       "testata": "www.corrieredellacalabria.it",
       "mese": "2026-12",
-      "attese": 147,
+      "attese": 150,
       "pagine": 2,
-      "lette": 147,
+      "lette": 150,
       "selezionate": 14,
       "stato": "riscontro",
       "errori": [],
@@ -1414,9 +1414,9 @@
     {
       "testata": "www.corrieredilamezia.it",
       "mese": "2026-12",
-      "attese": 343,
+      "attese": 348,
       "pagine": 4,
-      "lette": 343,
+      "lette": 348,
       "selezionate": 15,
       "stato": "riscontro",
       "errori": [],
@@ -1429,9 +1429,9 @@
     {
       "testata": "www.lameziaterme.it",
       "mese": "2026-12",
-      "attese": 851,
+      "attese": 854,
       "pagine": 9,
-      "lette": 851,
+      "lette": 854,
       "selezionate": 21,
       "stato": "riscontro",
       "errori": [],
