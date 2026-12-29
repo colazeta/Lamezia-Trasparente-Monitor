@@ -302,21 +302,7 @@
     padding-inline: 0;
   }
 }
-/* Una pubblicazione dell’Albo: icona del tema, argomento, atto e ufficio. */
-.acts-icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.75rem;
-  background: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
-}
-.acts-icon > svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
+/* Un atto in elenco: argomento, poi atto, data e ufficio. */
 .acts-row {
   border-top: 1px solid hsl(var(--border));
 }

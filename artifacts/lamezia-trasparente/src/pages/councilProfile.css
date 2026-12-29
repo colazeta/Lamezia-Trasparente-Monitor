@@ -2,25 +2,26 @@
   margin-bottom: 1.5rem;
   overflow-wrap: anywhere;
 }
-.cp nav,
 .cp-stats,
 .cp-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.cp nav {
+  display: flex;
+  gap: 0.25rem clamp(1rem, 4vw, 2rem);
+  border-bottom: 1px solid hsl(var(--border));
+}
 .cp nav button {
-  display: grid;
-  place-items: center;
-  grid-template-rows: 23px 20px;
-  gap: 4px;
+  margin-bottom: -1px;
   padding: 0.65rem 0;
-  font-size: clamp(0.75rem, 3.3vw, 0.98rem);
+  font-size: clamp(0.875rem, 3.6vw, 1rem);
   font-weight: 600;
-  border-bottom: 3px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 .cp nav button[aria-pressed="true"] {
-  border-color: hsl(16 80% 47%);
-  background: hsl(22 85% 50%/0.08);
+  border-color: currentColor;
+  color: hsl(var(--primary));
 }
 .cp button,
 .cp select,
@@ -46,7 +47,6 @@
 .cp-entry > a,
 .cp-topic,
 .cp-vote,
-.cp-calendar strong,
 .cp-area,
 .cp-event {
   display: flex;
@@ -78,9 +78,13 @@
   margin: 1rem 0 1.4rem;
 }
 .cp-stats > * {
-  font-size: 0.8rem;
-  text-align: center;
-  padding: 0 0.2rem;
+  align-self: start;
+  text-align: left;
+  font-size: 0.875rem;
+  padding: 0 0.75rem;
+}
+.cp-stats > :first-child {
+  padding-left: 0;
 }
 .cp-stats > * + * {
   border-left: 1px solid hsl(var(--border));
@@ -138,37 +142,32 @@
   transform: rotate(90deg);
 }
 .cp-calendar {
-  background: hsl(195 66% 16%);
-  color: white;
-  border-radius: 0.8rem;
-  padding: 0.95rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.5rem;
 }
 .cp-calendar > div {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 3px;
+  gap: 4px;
   margin: 0.45rem 0;
 }
 .cp-calendar button {
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
 }
 .cp-calendar button i {
   display: block;
-  height: 14px;
-  border-radius: 3px;
-  background: hsl(39 98% 70%);
+  height: 1.25rem;
   margin-top: 0.3rem;
+  background: hsl(var(--primary));
+}
+.cp-calendar button:disabled {
+  color: hsl(var(--muted-foreground));
 }
 .cp-calendar button:disabled i {
-  background: hsl(193 28% 36%);
+  background: hsl(var(--border));
 }
 .cp-calendar button[aria-pressed="true"] {
-  outline: 1px solid white;
-}
-.cp-calendar small {
-  color: hsl(180 20% 91%);
-  font-size: 0.78rem;
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
 }
 .cp-entry > a,
 .cp-vote,
@@ -179,15 +178,12 @@
 .cp-entry .cp-area,
 .cp-area,
 .cp-controls summary,
-.cp button[aria-pressed="true"],
+.cp-controls button[aria-pressed="true"],
 .cp-vote b,
 .cp-grid > section > button {
   color: hsl(var(--primary));
   font-size: 0.86rem;
   font-weight: 630;
-}
-.cp .cp-calendar button[aria-pressed="true"] {
-  color: white;
 }
 .cp-entry .cp-area {
   justify-content: start;
@@ -217,45 +213,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.4rem;
   }
-  .cp nav button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-  }
   .cp-stats b {
     font-size: 2rem;
   }
-}
-@media (max-width: 420px) {
-  .people-head.cp-hero .people-initials {
-    width: 3.5rem;
-    height: 3.5rem;
-    font-size: 1.35rem;
-  }
-  .cp-hero .mt-3 {
-    margin-top: 0.3rem;
-  }
-  .cp-hero h1.civic-title {
-    font-size: 1.6rem;
-  }
-  .cp nav button[aria-pressed="true"] {
-    font-size: 0.75rem;
-  }
-}
-.people-head.cp-hero .people-initials {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.people-head.cp-hero .people-initials img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.cp-hero > div {
-  min-width: 0;
-}
-.cp nav button[aria-pressed="true"] {
-  font-size: clamp(0.75rem, 3.3vw, 0.98rem);
 }

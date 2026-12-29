@@ -385,7 +385,9 @@ export function Fuel() {
           <div className="cap">Lamezia Terme</div>
           <h1>Carburanti</h1>
           <small>
-            {year} · {Object.keys(data).length} giorni rilevati
+            {year}
+            {Object.keys(data).length > 0 &&
+              ` · ${Object.keys(data).length} giorni rilevati`}
           </small>
           <svg className="pump" viewBox="0 0 130 145" aria-hidden="true">
             <circle cx="67" cy="82" r="60" fill="var(--fuel-sun)" />
@@ -450,7 +452,7 @@ export function Fuel() {
           </svg>
         </div>
       </div>
-      <main>
+      <div className="body">
         <nav>
           {["Andamento", "Impianti", "Mappa", "Dataset"].map((v, i) => (
             <button
@@ -745,7 +747,7 @@ export function Fuel() {
             integrazioni. Indirizzi e coordinate indicativi.
           </details>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }

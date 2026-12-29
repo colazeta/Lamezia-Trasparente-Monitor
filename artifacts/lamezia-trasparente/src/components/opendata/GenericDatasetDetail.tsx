@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import {
-  BarChart3,
   Download,
   ExternalLink,
-  FileJson,
   Loader2,
   MapPinned,
 } from "lucide-react";
@@ -106,9 +104,6 @@ export function GenericDatasetDetail({
         className="border-t border-border pt-5"
       >
         <div className="flex items-start gap-3">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <FileJson className="h-5 w-5" />
-          </span>
           <div>
             <h3
               className="font-display text-xl font-bold text-foreground"
@@ -216,9 +211,6 @@ function GenericDatasetChart({ dataset }: { dataset: OpenDataThemeDataset }) {
   return (
     <section className="pt-2">
       <div className="flex items-start gap-3">
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <BarChart3 className="h-5 w-5" />
-        </span>
         <div>
           <p className="text-xs font-semibold text-primary">
             Vista rapida

@@ -138,12 +138,6 @@
 .decision-entry > a:hover strong {
   color: var(--dr-text);
 }
-.decision-sheet .acts-icon {
-  color: var(--dr-gold);
-  background: transparent;
-  width: 1.6rem;
-  height: 1.8rem;
-}
 .decision-sheet .acts-facts,
 .decision-sheet .acts-subject {
   background: var(--dr-paper);

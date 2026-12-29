@@ -6,7 +6,6 @@ import { format } from "date-fns";
 import { it } from "date-fns/locale";
 import {
   Search,
-  ShieldCheck,
   ChevronRight,
   Calendar,
   Building2,
@@ -24,6 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { focusContent } from "@/components/layout/focusContent";
 import { ListUnavailable } from "@/components/ListUnavailable";
 import {
   Empty,
@@ -205,7 +205,7 @@ export function PareriVigilanza() {
         {isError && !opinions?.length ? (
           <div role="status" className="border-t border-border py-5">
             <p>Impossibile caricare i pareri.</p>
-            <button type="button" className="min-h-11 text-primary font-semibold underline" onClick={() => void refetch()}>Riprova</button>
+            <button type="button" className="min-h-11 text-primary font-semibold underline" onClick={() => { focusContent(); void refetch(); }}>Riprova</button>
           </div>
         ) : isLoading ? (
           Array(4)
@@ -231,9 +231,6 @@ export function PareriVigilanza() {
               href={`/pareri/${o.id}`}
               className="group flex items-start gap-3 py-4 sm:px-3 border-b border-border hover:bg-muted/40 focus-visible:ring-2"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <Badge variant="secondary" className="text-xs">

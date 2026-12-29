@@ -41,6 +41,10 @@ const longDate = (day: string) =>
     timeZone: "UTC",
   }).format(new Date(`${day}T00:00:00Z`));
 
+/** Un argomento dentro una frase: minuscola iniziale, nomi propri e sigle intatti. */
+const inText = (name: string) =>
+  /^\p{Lu}\p{Ll}/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
+
 /** Le sedute pesano: si caricano solo per una convocazione. */
 function useSessions(record: AlboRecord) {
   const [ids, setIds] = useState<string[]>([]);
@@ -129,35 +133,9 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
     ],
   ];
 
-  return (
-    <div className="civic-wrap civic-directory acts-page albo-sheet">
-      <PageMeta
-        title={`${title} · Albo ${record.number}`}
-        description={`${kindName(record)} pubblicata all’Albo Pretorio di Lamezia Terme il ${longDate(record.start)}.`}
-        path={publicationHref(record)}
-        noIndex
-      />
-      <SectionCover
-        section="albo"
-        back={
-          <Link className="acts-back" onClickCapture={returnToList} href={search ? "/albo/?" + search : "/albo/"}>
-            <ArrowLeft aria-hidden="true" /> Albo Pretorio
-          </Link>
-        }
-        kicker={
-          <>
-            {title === kindName(record)
-              ? "Albo · " + record.number
-              : kindName(record)}{" "}
-            {record.act && <>n. {evidence?.sector ?? record.act.number}</>}
-          </>
-        }
-        title={title}
-      >
-        {evidence && <p>{evidence.summary}</p>}
-      </SectionCover>
-
-      {dossier && <ActDossier key={id} d={dossier} sessions={sessions} />}
+  // L’atto e i suoi dati aprono la scheda. Se è stato letto per intero, apre il dossier.
+  const sheet = (
+    <div className="albo-paper">
       {subject && subject !== title && !isPersonal(record) ? (
         <p className="acts-subject">{subject}</p>
       ) : null}
@@ -166,17 +144,6 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
           Può riguardare una persona: qui restano solo il tipo e la data.
         </p>
       ) : null}
-
-      <dl className="acts-facts">
-        {facts.map(([label, value]) =>
-          value ? (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ) : null,
-        )}
-      </dl>
 
       {isPersonal(record) ? null : (
         <div className="acts-read">
@@ -209,28 +176,80 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
         </div>
       )}
 
-      {!isPersonal(record) && links.length > 0 ? (
-        <section aria-labelledby="albo-collegati">
-          <h2 id="albo-collegati">Collegato a</h2>
-          <ul className="acts-links">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>
-                  <span>
-                    <strong>{link.label}</strong>
-                    <small>{link.detail}</small>
-                  </span>
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <dl className="acts-facts">
+        {facts.map(([label, value]) =>
+          value ? (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ) : null,
+        )}
+      </dl>
+    </div>
+  );
+  const file = dossier && <ActDossier key={id} d={dossier} sessions={sessions} />;
+  const linked = !isPersonal(record) && links.length > 0 && (
+    <section aria-labelledby="albo-collegati">
+      <h2 id="albo-collegati">Collegato a</h2>
+      <ul className="acts-links">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href}>
+              <span>
+                <strong>{link.label}</strong>
+                <small>{link.detail}</small>
+              </span>
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
+  return (
+    <div className="civic-wrap civic-directory acts-page albo-sheet">
+      <PageMeta
+        title={`${title} · Albo ${record.number}`}
+        description={`${kindName(record)} pubblicata all’Albo Pretorio di Lamezia Terme il ${longDate(record.start)}.`}
+        path={publicationHref(record)}
+        noIndex
+      />
+      <SectionCover
+        section="albo"
+        back={
+          <Link className="acts-back" onClickCapture={returnToList} href={search ? "/albo/?" + search : "/albo/"}>
+            <ArrowLeft aria-hidden="true" /> Albo Pretorio
+          </Link>
+        }
+        kicker={
+          <>
+            {title === kindName(record)
+              ? "Albo · " + record.number
+              : kindName(record)}{" "}
+            {record.act && <>n. {evidence?.sector ?? record.act.number}</>}
+          </>
+        }
+        title={title}
+      >
+        {evidence && <p>{evidence.summary}</p>}
+      </SectionCover>
+
+      <div className="albo-body">
+        <div>{evidence ? file : sheet}</div>
+        {(dossier || linked) && (
+          <div>
+            {evidence && sheet}
+            {linked}
+            {!evidence && file}
+          </div>
+        )}
+      </div>
 
       {related.length > 0 && topic ? (
         <section aria-labelledby="albo-argomento">
-          <h2 id="albo-argomento">Altri atti: {topic.nome.toLowerCase()}</h2>
+          <h2 id="albo-argomento">Altri atti: {inText(topic.nome)}</h2>
           <ul>
             {related.map((other) => (
               <PublicationRow

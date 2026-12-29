@@ -14,7 +14,6 @@ import {
   FileText,
   BookOpen,
   Building2,
-  Layers,
   GitMerge,
   ChevronRight,
   Link2,
@@ -316,9 +315,6 @@ export function SedutaDetail() {
           {sedutaOdgPoints.length > 0 && (
             <>
               <div className="mb-6 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <Layers className="h-4 w-4" />
-                </span>
                 <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
                   Ordine del giorno
                 </h2>
@@ -357,7 +353,7 @@ export function SedutaDetail() {
                                   ? `/contratti/${out.id}`
                                   : `/albo/${out.id}`
                               }
-                              className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:border-brand/40 hover:text-brand transition-colors"
+                              className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-brand transition-colors"
                             >
                               <span className="shrink-0 rounded border px-1 py-0.5 text-xs font-bold uppercase tracking-wide">
                                 {out.type === "contract"
@@ -386,9 +382,6 @@ export function SedutaDetail() {
           {hasStoria && (
             <>
               <div className="mt-10 mb-6 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <GitMerge className="h-4 w-4" />
-                </span>
                 <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
                   Storia collegata
                 </h2>
@@ -411,7 +404,7 @@ export function SedutaDetail() {
                           href={`/contratti/${c.id}`}
                           className="block"
                         >
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <div className="flex items-start justify-between gap-2">
                               <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2 flex-1">
                                 {c.title}
@@ -438,7 +431,7 @@ export function SedutaDetail() {
                     <div className="space-y-2">
                       {storiaPnrrProjects.map((p) => (
                         <Link key={p.id} href="/pnrr" className="block">
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors">
                               {p.title}
                             </p>
@@ -466,7 +459,7 @@ export function SedutaDetail() {
                           href={`/albo/${s.publicId}`}
                           className="block"
                         >
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <div className="flex items-start justify-between gap-2">
                               <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2 flex-1">
                                 {s.oggetto}
@@ -494,7 +487,7 @@ export function SedutaDetail() {
                           href={`/albo/${s.publicId}`}
                           className="block"
                         >
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <div className="flex items-start justify-between gap-2">
                               <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2 flex-1">
                                 {s.oggetto}

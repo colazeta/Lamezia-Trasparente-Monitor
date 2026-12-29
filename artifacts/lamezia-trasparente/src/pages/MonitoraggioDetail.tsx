@@ -14,9 +14,6 @@ import {
   ThumbsDown,
   Paperclip,
   ExternalLink,
-  Search,
-  Gauge,
-  Sparkles,
 } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
@@ -188,21 +185,18 @@ function ReportContent({ report }: { report: MonitoringReport }) {
       </header>
 
       <Phase
-        icon={Search}
         index={1}
         title="Analisi desk"
         description="Cosa prevedeva il progetto e cosa risulta dai documenti ufficiali."
         body={report.deskAnalysis}
       />
       <Phase
-        icon={Gauge}
         index={2}
         title="Valutazione di efficacia"
         description="Il progetto sta rispondendo ai bisogni per cui era stato pensato?"
         body={report.effectivenessEvaluation}
       />
       <Phase
-        icon={Sparkles}
         index={3}
         title="Impatto e risultati"
         description="Quali effetti concreti si vedono sul territorio e sulle persone."
@@ -237,13 +231,11 @@ function ReportContent({ report }: { report: MonitoringReport }) {
 }
 
 function Phase({
-  icon: Icon,
   index,
   title,
   description,
   body,
 }: {
-  icon: typeof Search;
   index: number;
   title: string;
   description: string;
@@ -252,9 +244,6 @@ function Phase({
   return (
     <section className="border-t border-border py-6 md:py-8">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-          <Icon className="h-5 w-5" />
-        </div>
         <div>
           <div className="text-xs text-muted-foreground">
             Fase {index}

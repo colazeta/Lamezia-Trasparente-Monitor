@@ -74,9 +74,6 @@
 .decision-side .acts-links a > span {
   flex: 1;
 }
-.decision-side .acts-links a > svg:first-child {
-  color: hsl(172 70% 31%);
-}
 .decision-side .acts-links li:first-child a {
   border: 0;
 }

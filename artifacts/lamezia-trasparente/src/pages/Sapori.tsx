@@ -80,7 +80,7 @@ export function Sapori() {
         </section>
       ))}
 
-      <p className="sp-note">Raccolta parziale, senza fini commerciali.</p>
+      <p className="sapori-nota">Raccolta parziale, senza fini commerciali.</p>
     </div>
   );
 }

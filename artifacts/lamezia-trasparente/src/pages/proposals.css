@@ -95,13 +95,7 @@
 .proposal-intro { margin-block: .8rem; }
 .proposal-detail .proposal-intro { font-size: 1.1rem; margin-block: 1.25rem; }
 .proposal-story summary { min-height: 2.75rem; padding-block: .75rem; }
-.proposal-story [aria-label="Sedute collegate"] {
-  border-radius: .5rem;
-  background-color: hsl(var(--primary) / .04);
-  border: 0;
-  padding: 1rem;
-}
-.proposal-history { border-block: 1px solid hsl(var(--border)); }
+.proposal-history { border-top: 1px solid hsl(var(--border)); }
 .proposal-history > summary { font: 700 1.5rem/1.25 var(--civic-serif, Georgia, serif); }
 .proposal-history > summary::marker { color: hsl(var(--brand)); }
 .proposal-events { margin-block: 1.25rem; }

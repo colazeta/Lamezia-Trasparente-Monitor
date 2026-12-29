@@ -30,7 +30,6 @@ import {
   ChevronDown,
   ChevronLeft,
   Copy,
-  History,
   Share2,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -2375,9 +2374,6 @@ function ProjectEvidenceTimeline({
       data-testid={`pnrr-evidence-timeline-${project.id}`}
     >
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-          <History className="h-5 w-5" aria-hidden="true" />
-        </span>
         <div className="min-w-0">
           <PartTitle
             id={`pnrr-timeline-title-${project.id}`}

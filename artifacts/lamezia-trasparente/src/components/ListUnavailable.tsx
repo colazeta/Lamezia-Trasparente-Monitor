@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { focusContent } from "@/components/layout/focusContent";
 import { isUnpublishedService } from "@/lib/queryRetry";
 
 /**
@@ -34,7 +35,14 @@ export function ListUnavailable({
         Non vuol dire che {subject} non esistano.
       </p>
       {!unpublished && (
-        <button type="button" className="min-h-11 font-semibold text-primary underline" onClick={onRetry}>
+        <button
+          type="button"
+          className="min-h-11 font-semibold text-primary underline"
+          onClick={() => {
+            focusContent();
+            onRetry();
+          }}
+        >
           Riprova
         </button>
       )}
