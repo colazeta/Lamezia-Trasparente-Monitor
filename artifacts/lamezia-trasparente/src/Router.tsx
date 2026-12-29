@@ -10,7 +10,6 @@ function lazyNamed<
   return lazy(async () => ({ default: (await loader())[exportName] }));
 }
 
-const Aggiornamenti = lazyNamed(() => import("./pages/Aggiornamenti"), "Aggiornamenti");
 const Home = lazyNamed(() => import("./pages/Home"), "Home");
 const Domande = lazyNamed(() => import("./pages/Domande"), "Domande");
 const Themes = lazyNamed(() => import("./pages/Themes"), "Themes");
@@ -103,7 +102,7 @@ const Redazione = lazyNamed(() => import("./pages/Redazione"), "Redazione");
 const AdminDatabase = lazyNamed(() => import("./pages/AdminDatabase"), "AdminDatabase");
 const NotFound = lazy(() => import("./pages/not-found"));
 import { PageMeta } from "./components/seo/PageMeta";
-import { PublicErrorBoundary } from "./components/PublicErrorBoundary";
+import { PageErrorBoundary, PublicErrorBoundary } from "./components/PublicErrorBoundary";
 
 function RouteLoading() {
   const [location] = useLocation();
@@ -125,17 +124,24 @@ function AdminRedirect() {
   return <Redirect to="/redazione" />;
 }
 
+// Keep the raw query (including repeated keys) and fragment on old bookmarks.
+function RetiredPage({ target }: { target: string }) {
+  const suffix = typeof window === "undefined"
+    ? ""
+    : window.location.search + window.location.hash;
+  return <Redirect replace to={target + suffix} />;
+}
+
 function BandiRedirect() {
-  return <Redirect to="/contratti" />;
+  return <RetiredPage target="/contratti" />;
 }
 
 function ProposteLegacyRedirect() {
-  return <Redirect to="/proposte-civiche" />;
+  return <RetiredPage target="/proposte-civiche" />;
 }
 
 function RoadmapLegacyRedirect() {
-  const search = useSearch();
-  return <Redirect to={search ? "/novita?" + search : "/novita"} />;
+  return <RetiredPage target="/novita" />;
 }
 
 function NewsRoute() {
@@ -144,11 +150,11 @@ function NewsRoute() {
 }
 
 function LegalitaTimelineRedirect() {
-  return <Redirect to="/legalita" />;
+  return <RetiredPage target="/legalita" />;
 }
 
 function PerformanceCompareRedirect() {
-  return <Redirect to="/performance" />;
+  return <RetiredPage target="/performance" />;
 }
 
 type PublicRouteWithMetaProps = {
@@ -188,6 +194,7 @@ export function Router() {
       <Route>
         <PublicErrorBoundary>
           <MainLayout>
+            <PageErrorBoundary>
             <Suspense fallback={<RouteLoading />}>
               <Switch>
               <Route path="/" component={Home} />
@@ -212,7 +219,6 @@ export function Router() {
               />
               <Route path="/incarichimetro" component={Incarichimetro} />
               <Route path="/contratti/:id" component={ContractStoryline} />
-              <Route path="/aggiornamenti" component={Aggiornamenti} />
               <Route path="/albo" component={Albo} />
               <Route path="/avvisi">
                 <Avvisi />
@@ -297,8 +303,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/macchina-comunale"
                 component={MacchinaComunale}
-                title="Macchina comunale"
-                description="Modulo prudente sulla capacità amministrativa, organico, scoperture e stato delle fonti, senza valutazioni individuali."
+                title="Personale e assunzioni"
+                description="Posti coperti e vacanti nel Comune di Lamezia Terme e assunzioni programmate, con gli atti."
               />
               <Route path="/monitoraggio/:id" component={MonitoraggioDetail} />
               <PublicRouteWithMeta
@@ -532,7 +538,7 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/stato-monitoraggio"
                 component={StatoMonitoraggio}
-                title="Stato del monitoraggio"
+                title="Stato delle fonti"
                 description="Dashboard prudente sulla freschezza e copertura operativa delle fonti censite dal monitoraggio civico."
               />
               <PublicRouteWithMeta
@@ -586,6 +592,7 @@ export function Router() {
               <Route component={NotFound} />
               </Switch>
             </Suspense>
+            </PageErrorBoundary>
           </MainLayout>
         </PublicErrorBoundary>
       </Route>

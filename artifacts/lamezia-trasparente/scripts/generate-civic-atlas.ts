@@ -237,6 +237,34 @@ emit("plastico.json", index.records.flatMap((record) => {
       label: place.label, bounds: place.bounds }];
   });
 }));
+// L’Atlante unico legge titolo, data e luoghi, non l’intero indice. Un luogo
+// citato insieme a ciò che lo contiene conta una volta, nel più preciso.
+const precisi = (ids: string[]) =>
+  ids.filter((id) => !ids.some((altro) => altro !== id &&
+    [index.places[altro]?.parentId, index.places[altro]?.street?.id].includes(id)));
+const atti = index.records.filter((r) => r.placeIds.length)
+  .map((r) => [precisi(r.placeIds), r.kind, r.title, r.date ?? "", r.href] as const);
+const cronacaStradale: { id: string; month: string; kind: string; place: string }[] = JSON.parse(
+  readFileSync(new URL("../src/components/atlas/roads/reports.json", import.meta.url), "utf8"),
+);
+const luoghiIncidenti = new Map(index.archiveIndex.references
+  .filter((r) => r.archive === "incidenti")
+  .map((r) => [r.id, precisi(r.links.map(({ id }) => id))]));
+// L’incrocio o il tratto già tracciato è più preciso dell’intera via.
+const tracciate = new Set((JSON.parse(readFileSync(
+  new URL("../src/components/atlas/roads/streets.json", import.meta.url), "utf8",
+)) as { place: string }[]).map(({ place }) => place));
+const incidenti = cronacaStradale.map((r) => [
+  tracciate.has(r.place) ? ["strada:" + r.place] : (luoghiIncidenti.get(r.id) ?? []), "incidente", r.kind + ", " + r.place, r.month,
+  "/atlante-territoriale?tema=incidenti&episodio=" + r.id + "#inventario",
+] as const);
+emit("fatti.json", {
+  esaminati: index.records.length,
+  nomi: Object.fromEntries([...atti, ...incidenti]
+    .flatMap(([ids]) => ids.map((id) => [id, index.places[id]?.label ?? id.slice(7)]))),
+  atti,
+  incidenti,
+});
 const knowledge = federateKnowledge(
   civicGraph(index),
   index,

@@ -1,4 +1,3 @@
-import { dispatchPush } from "./routes/devicePush";
 import app from "./app";
 import { logger } from "./lib/logger";
 import { startIngestionScheduler } from "./lib/ingestion";
@@ -82,9 +81,6 @@ app.listen(port, (err) => {
         logger.info({ snapshots }, "Source snapshot startup checkpoint");
       }
       if (ok) {
-        const tick = () => dispatchPush().catch(() => logger.warn("Web Push unavailable"));
-        void tick();
-        setInterval(tick, 300_000).unref();
         const schedulerConfig = resolveEmbeddedIngestionSchedulerConfig();
         if (schedulerConfig.enabled) {
           logger.info(
