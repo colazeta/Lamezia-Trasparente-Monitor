@@ -1,7 +1,6 @@
 import {
   Archive,
   BarChart3,
-  Bell,
   Beaker,
   Bike,
   BookA,
@@ -224,7 +223,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       },
       {
         href: "/macchina-comunale",
-        label: "Macchina comunale",
+        label: "Personale e assunzioni",
         description:
           "Organico, capacità amministrativa, scoperture e stato delle fonti disponibili.",
         icon: Network,
@@ -309,7 +308,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       },
       {
         href: "/incarichimetro",
-        label: "Incarichi e consulenze",
+        label: "Fornitori e incarichi",
         description:
           "Scopri quali fornitori e consulenti ricevono più incarichi dal Comune e per quali importi.",
         icon: ClipboardList,
@@ -697,16 +696,6 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "api sviluppatori json endpoint",
       },
       {
-        href: "/aggiornamenti",
-        label: "Notifiche",
-        description: "Segui gli aggiornamenti di Albo e contratti su questo dispositivo.",
-        icon: Bell,
-        state: "in_progress",
-        visibility: "search_only",
-        hasUsefulPage: true,
-        keywords: "avvisi push telefono seguiti aggiornamenti",
-      },
-      {
         href: "/feeds",
         label: "Feed e aggiornamenti",
         description:
@@ -925,7 +914,7 @@ export const COMMAND_PALETTE_GROUPS: NavSection[] = ALL_NAV_GROUPS.map(
 const sectionLabels: Record<string, string> = {
   "/promessometro": "Programma del sindaco",
   "/amministratori": "Profili degli amministratori",
-  "/interventi-locali": "Interventi locali valutati",
+  "/interventi-locali": "Che cosa funziona altrove",
   "/macchina-comunale": "Personale e assunzioni",
   "/performance": "Risultati del Comune",
   "/stato-monitoraggio": "Stato delle fonti",

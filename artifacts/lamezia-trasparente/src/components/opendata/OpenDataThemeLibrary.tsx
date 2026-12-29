@@ -41,14 +41,6 @@ const THEME_ICONS: Record<string, ReactNode> = {
   "population-society": <Users className="h-4 w-4" />,
 };
 
-export function OpenDataTopicMark({ themeId }: { themeId: string }) {
-  return (
-    <span className="od-topic-mark" data-theme-id={themeId} aria-hidden="true">
-      {THEME_ICONS[themeId] ?? <Database />}
-    </span>
-  );
-}
-
 export const statusDatasetButtonId = (id: string) => `opendata-status-open-${id}`;
 
 interface OpenDataThemeLibraryProps {
@@ -223,7 +215,7 @@ export function OpenDataCatalogOverview() {
     <section aria-labelledby="opendata-catalog-statistics-title" className="od-figures">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 className="mt-2 font-display text-2xl font-bold text-foreground" id="opendata-catalog-statistics-title">
+          <h2 className="title-section mt-2 text-foreground" id="opendata-catalog-statistics-title">
             Una vista unica sui dataset pubblicati
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
@@ -348,7 +340,7 @@ function DistributionBlock({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h3 className="text-xs font-semibold text-muted-foreground">
         {title}
       </h3>
       <ul className="mt-2 space-y-2">

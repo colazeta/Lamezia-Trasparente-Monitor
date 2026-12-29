@@ -26,7 +26,7 @@ export function OpenDataDashboard() {
   return (
     <section
       aria-labelledby="opendata-dashboard-title"
-      className="mb-8 overflow-hidden rounded-xl border border-card-border bg-card shadow-sm"
+      className="mb-8 border-t border-border overflow-hidden"
     >
       <div className="border-b border-border p-5 md:p-6">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -37,7 +37,7 @@ export function OpenDataDashboard() {
             </span>
             <h2
               id="opendata-dashboard-title"
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
             >
               Dataset con lettura visuale
             </h2>
@@ -160,7 +160,7 @@ function DashboardStat({
   value: string;
 }) {
   return (
-    <div className="rounded-md border border-border bg-card p-3">
+    <div className="border-t border-border py-3">
       <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
         {icon}
         {label}
