@@ -50,9 +50,9 @@
 }
 .civic-date-stamp[data-compact="true"] > span:first-child {
   padding: 0.23rem 0;
-  font-size: 0.69rem;
+  font-size: .75rem;
 }
 .civic-date-stamp[data-compact="true"] > span:last-child {
   padding-bottom: 0.35rem;
-  font-size: 0.69rem;
+  font-size: .75rem;
 }

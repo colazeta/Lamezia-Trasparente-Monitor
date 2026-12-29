@@ -84,7 +84,7 @@ function MetadataItem({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <dt className="text-xs font-semibold text-muted-foreground">
         {label}
       </dt>
       <dd className="mt-0.5 text-xs leading-snug text-foreground">
@@ -100,7 +100,7 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
 
   if (!isProposalGeoreferenced(proposal.id)) {
     return (
-      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/15 px-3 py-2 text-xs">
+      <div className="border-t border-border flex flex-wrap items-center gap-2 py-2 text-xs">
         <Landmark
           className="h-3.5 w-3.5 text-muted-foreground"
           aria-hidden="true"
@@ -113,7 +113,7 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
   }
 
   return (
-    <div className="rounded-lg border border-primary/20 bg-primary/[0.025] px-3 py-2">
+    <div className="border-t border-border py-2">
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <MapPinned className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
         <span className="font-semibold text-foreground">Georeferenziata</span>
@@ -139,7 +139,7 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
           {geography.points.map((point) => (
             <div
               key={point.id}
-              className="rounded-md border border-border bg-background p-2.5"
+              className="border-t border-border py-2.5"
             >
               <p className="font-semibold text-foreground">{point.label}</p>
               <p className="mt-0.5 font-mono text-xs text-muted-foreground">
@@ -182,7 +182,7 @@ function InstitutionalPath({ proposal }: { proposal: PublicProposal }) {
   const state = getProposalInstitutionalState(proposal);
 
   return (
-    <div className="rounded-lg border border-border px-3 py-2">
+    <div className="border-t border-border py-2">
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <Landmark className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
         <span className="font-semibold text-foreground">
@@ -224,7 +224,7 @@ function CanonicalRequestBlock({ proposal }: { proposal: PublicProposal }) {
   const canonical = getCanonicalProposalPresentation(proposal);
 
   return (
-    <div className="rounded-lg border border-primary/20 bg-primary/[0.025] px-3 py-2.5">
+    <div className="border-t border-border py-2.5">
       <div className="flex flex-wrap items-center gap-1.5">
         <p className="text-xs font-semibold text-foreground">Misure proposte</p>
         <Badge variant="secondary">Standard LT v{canonical.version}</Badge>
@@ -258,7 +258,7 @@ function SemanticAudit({ proposal }: { proposal: PublicProposal }) {
   const competence = getProposalInstitutionalCompetence(proposal);
 
   return (
-    <details className="rounded-md border border-border bg-background px-2.5 py-2">
+    <details className="border-t border-border py-2">
       <summary className="cursor-pointer font-semibold text-foreground">
         Metadati semantici e di percorso
       </summary>
@@ -533,7 +533,7 @@ export function ProposalDossierCard({
           <div className="mt-3 space-y-4">
             <CanonicalRequestBlock proposal={proposal} />
 
-            <dl className="grid gap-x-4 gap-y-2 rounded-lg border border-border bg-muted/10 p-3 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="border-t border-border grid gap-x-4 gap-y-2 py-3 sm:grid-cols-2 lg:grid-cols-4">
               <MetadataItem label="Promotore">
                 <span className="font-semibold">{proposal.promoter}</span>
                 <span className="block text-xs text-muted-foreground">
@@ -626,7 +626,7 @@ export function ProposalDossierCard({
               )}
             </details>
 
-            <details className="rounded-lg border border-border bg-muted/10 px-3 py-2">
+            <details className="border-t border-border py-2">
               <summary className="cursor-pointer text-xs font-semibold text-foreground">
                 Fonti, record di acquisizione e verifica
               </summary>
@@ -651,7 +651,7 @@ export function ProposalDossierCard({
                   )}
                 </div>
 
-                <div className="rounded-md border border-border bg-background px-2.5 py-2">
+                <div className="border-t border-border py-2">
                   <p className="font-semibold text-foreground">
                     Testo della raccolta
                   </p>

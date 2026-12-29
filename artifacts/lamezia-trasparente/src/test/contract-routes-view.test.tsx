@@ -66,7 +66,7 @@ it("answers in plain words, opens a column and filters by route", () => {
     "href",
     "/contratti/1",
   );
-  expect(screen.getByText(/^1000\s€ sotto il limite$/)).toBeVisible();
+  expect(screen.getByText(/^1\.000\s€ sotto il limite$/)).toBeVisible();
   expect(screen.getByRole("link", { name: "Acquisto 2" })).toBeVisible();
   expect(screen.getByText("1,4 volte il limite")).toBeVisible();
 

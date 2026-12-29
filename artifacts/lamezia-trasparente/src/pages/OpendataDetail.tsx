@@ -157,7 +157,7 @@ function MunicipalDatasetDetail() {
             </dl>
             {dataset.tags && dataset.tags.length > 0 ? (
               <div className="sm:col-span-2">
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <div className="mb-2 text-xs font-semibold text-muted-foreground">
                   Tag
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -165,7 +165,7 @@ function MunicipalDatasetDetail() {
                     <Badge
                       key={t}
                       variant="outline"
-                      className="text-[11px] shadow-none"
+                      className="text-xs shadow-none"
                     >
                       {t}
                     </Badge>
@@ -232,7 +232,7 @@ function ResourceItem({ resource }: { resource: OpendataResource }) {
             {resource.format ? (
               <Badge
                 variant="outline"
-                className="font-mono text-[10px] shadow-none"
+                className="font-mono text-xs shadow-none"
               >
                 <FileSpreadsheet className="mr-1 h-3 w-3" />
                 {resource.format.toUpperCase()}
@@ -345,7 +345,7 @@ function MetaRow({
     <div className="flex items-start gap-2">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
       <div className="flex flex-col">
-        <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <dt className="text-xs font-semibold text-muted-foreground">
           {label}
         </dt>
         <dd className="text-sm text-foreground">{value}</dd>

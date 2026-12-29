@@ -31,6 +31,7 @@ const editions = {
   dati: ["dati", "fonti-dati"],
   partecipa: ["partecipa", "proposte-civiche"],
   oggi: ["oggi", "avvisi"],
+  tradizioni: ["tradizioni", "sapori"],
   presidi: ["legalita", "presidi"],
   beni: ["legalita", "beni-confiscati"],
   progetto: ["progetto", "chi-siamo"],
@@ -41,13 +42,15 @@ export type CoverSection = keyof typeof editions;
 interface CoverProps {
   section: CoverSection;
   title: string;
+  /** La parte del titolo in corsivo, come nelle aperture. */
+  accent?: string;
   titleId?: string;
   "data-tour"?: string;
   children?: ReactNode;
 }
 
 /** Title first, with the caption and actions in normal reading order. */
-export function SectionCover({ section, title, titleId, children, ...attributes }: CoverProps) {
+export function SectionCover({ section, title, accent, titleId, children, ...attributes }: CoverProps) {
   const [path] = useLocation();
   const [branch, reserve] = editions[section];
   const own = details.get(path.split("/")[1] ?? "");
@@ -58,7 +61,9 @@ export function SectionCover({ section, title, titleId, children, ...attributes 
       data-ramo={(own && findPlace(path)?.branch.slug) || branch}
       {...attributes}
     >
-      <h1 className="civic-title" id={titleId} tabIndex={titleId ? -1 : undefined}>{title}</h1>
+      <h1 className="civic-title" id={titleId} tabIndex={titleId ? -1 : undefined}>
+        {title}{accent && <> <i>{accent}</i></>}
+      </h1>
       <div className="lumera-art" aria-hidden="true">
         <img src={own ?? details.get(reserve)} alt="" decoding="async" />
       </div>

@@ -44,7 +44,7 @@
 .calendar-today small {
   display: block;
   color: hsl(var(--muted-foreground));
-  font-size: 0.72rem;
+  font-size: .75rem;
   margin-top: 0.4rem;
 }
 .calendar-today-more {

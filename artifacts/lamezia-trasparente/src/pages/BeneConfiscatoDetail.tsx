@@ -126,7 +126,7 @@ export function BeneConfiscatoDetail() {
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-brand">
               <ShieldOff className="h-5 w-5" />
-              <span className="font-mono text-xs uppercase tracking-wider">
+              <span className="text-xs">
                 Bene confiscato alle mafie
               </span>
             </div>

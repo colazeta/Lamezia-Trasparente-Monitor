@@ -83,7 +83,7 @@
   place-content: center;
   text-align: center;
   border-radius: 6px;
-  font: 650 10px/12px var(--app-font-sans, system-ui);
+  font: 650 12px/12px var(--app-font-sans, system-ui);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   pointer-events: auto;
@@ -177,7 +177,7 @@
     gap: 1px;
   }
   .hm .vc-zoom button {
-    font-size: clamp(10px, 2.95vw, 12px);
+    font-size: clamp(12px, 2.95vw, 12px);
     padding: 4px 5px;
   }
   .hm .vc-zoom svg {
@@ -186,7 +186,7 @@
   .hm .vc-legend {
     gap: 12px;
     padding: 11px 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .hm .vc-canvas .vc-fit {
     top: 92px;

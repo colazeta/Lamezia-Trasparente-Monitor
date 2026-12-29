@@ -87,7 +87,7 @@ export function AirTrafficDatasetCard() {
   return (
     <section
       aria-labelledby="trasporto-aereo-title"
-      className="mb-8 overflow-hidden rounded-xl border border-card-border bg-card shadow-sm"
+      className="mb-8 border-t border-border overflow-hidden"
       id="trasporto-aereo-lamezia"
     >
       <header className="border-b border-border p-4 sm:p-6">
@@ -221,7 +221,7 @@ export function AirTrafficDatasetCard() {
           />
         )}
 
-        <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+        <details className="mt-5 border-t border-border text-sm leading-6">
           <summary className="cursor-pointer px-4 py-3 font-semibold text-foreground">
             Dettagli del dataset
           </summary>
@@ -298,7 +298,7 @@ function AirTrafficChart({
   return (
     <div
       aria-label="Grafico mensile, scorribile orizzontalmente se necessario"
-      className="mt-5 overflow-x-auto rounded-xl border border-border bg-background p-3 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      className="mt-5 border-t border-border overflow-x-auto py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       role="region"
       tabIndex={0}
     >
@@ -621,7 +621,7 @@ function AirTrafficPeriodSummary({
   const cargo = record.cargo_tons.total;
   return (
     <section
-      className="mt-4 rounded-lg border border-border bg-muted/20 p-3 sm:p-4"
+      className="mt-4 border-t border-border py-3 sm:py-4"
       aria-label="Ultimo mese dell’anno selezionato"
       aria-describedby="airport-monthly-summary-source"
     >
@@ -679,7 +679,7 @@ function AirTrafficMonthlyTable({
   );
 
   return (
-    <div className="mt-4 overflow-hidden rounded-lg border border-border">
+    <div className="mt-4 border-t border-border overflow-hidden">
       <table className="w-full table-fixed text-xs sm:text-sm">
         <caption className="p-3 text-left font-semibold text-foreground">
           Passeggeri per mese · {year}
@@ -739,7 +739,7 @@ function MethodDisclosure({
   metadata: typeof LAMEZIA_AIR_TRAFFIC_DATA.metadata;
 }) {
   return (
-    <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+    <details className="mt-5 border-t border-border text-sm leading-6">
       <summary className="cursor-pointer px-4 py-3 font-semibold text-foreground">
         Fonte, metodo e limiti del dato
       </summary>

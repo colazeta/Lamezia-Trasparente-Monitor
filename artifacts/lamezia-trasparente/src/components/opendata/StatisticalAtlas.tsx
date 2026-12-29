@@ -29,7 +29,7 @@ function AgeBands() {
   return (
     <>
       <div className="sa-line">
-        <h3>Età e sesso</h3>
+        <h2>Età e sesso</h2>
         <small>ISTAT · 1° gen {ages.year}</small>
       </div>
       <div className="sa-tabs">

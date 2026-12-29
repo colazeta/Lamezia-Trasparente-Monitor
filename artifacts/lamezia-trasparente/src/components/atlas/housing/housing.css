@@ -69,7 +69,7 @@
   line-height: 1.52;
 }
 .hm .hm-credit {
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
   padding: 0 12px 9px;
 }
@@ -349,7 +349,7 @@
   justify-content: center;
   padding: 10px 12px;
   border-bottom: 1px solid var(--hair);
-  font-size: 11px;
+  font-size: 12px;
 }
 .hm-legend b,
 .hm-keys b {
@@ -411,7 +411,7 @@
   background: hsl(219 81% 34%);
 }
 .hm-time .hm-between {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--dim);
 }
 .hm-time .hm-between button {
@@ -759,7 +759,7 @@
     gap: 2px;
   }
   .hm-time .hm-between button {
-    font-size: 11px;
+    font-size: 12px;
   }
   .hm-quick button {
     white-space: normal;
@@ -777,7 +777,7 @@
     font-size: 13px;
   }
   .hm .hm-credit {
-    font-size: 10px;
+    font-size: 12px;
   }
   .hm :is(td, th, caption) {
     font-size: 12px;
@@ -828,17 +828,17 @@
     font-size: 13px;
   }
   .hm .hm-head button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 4px;
   }
   .hm-timehead label {
     font-size: 0;
   }
   .hm-time .hm-between button {
-    font-size: 10px;
+    font-size: 12px;
   }
   .hm-time .hm-between {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 @media print {
@@ -929,13 +929,13 @@
 }
 .hm .hm-credit button {
   color: var(--blue);
-  font-size: 11px;
+  font-size: 12px;
   min-height: 24px;
 }
 @media (max-width: 380px) {
   .hm .hm-timehead select {
     min-width: 72px;
-    font-size: 11px;
+    font-size: 12px;
     padding: 0;
   }
   .hm .hm-timehead button {

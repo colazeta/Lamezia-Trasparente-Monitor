@@ -436,7 +436,7 @@
     padding-inline: 10px;
   }
   .rs-stats dt {
-    font-size: 0.74rem;
+    font-size: .75rem;
   }
   .rs-modes {
     gap: 6px;
@@ -516,13 +516,13 @@
     margin-bottom: 4px;
   }
   .rs-stats dt {
-    font-size: 0.73rem;
+    font-size: .75rem;
     line-height: 1.26;
   }
   .rs-legend {
     gap: 6px 11px;
     padding: 9px;
-    font-size: 0.74rem;
+    font-size: .75rem;
   }
   .rs-legend i {
     width: 14px;
@@ -608,4 +608,7 @@
     gap: 4px 12px;
     margin-top: 6px;
   }
+}
+@media (pointer: coarse) {
+  .rs-source, .rs td button, .rs td li a, .rs-header a { display: inline-flex; align-items: center; min-height: 2rem; }
 }

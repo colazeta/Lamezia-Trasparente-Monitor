@@ -170,7 +170,7 @@ export function ThemeDetail() {
         <Skeleton className="h-4 w-28 mb-6" />
         <div className="flex flex-col lg:flex-row gap-8 items-start">
           <div className="flex-1 w-full space-y-6">
-            <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-5">
+            <div className="border-t border-border py-6 md:py-8 space-y-5">
               <div className="flex gap-3">
                 <Skeleton className="h-6 w-24" />
                 <Skeleton className="h-6 w-28" />
@@ -222,7 +222,7 @@ export function ThemeDetail() {
       
       <div className="flex flex-col lg:flex-row gap-8 items-start mb-12">
         <div className="flex-1 space-y-6">
-          <div className="overflow-hidden rounded-2xl border border-border bg-muted/30">
+          <div className="border-t border-border overflow-hidden">
             <span className="block h-1.5 w-full bg-brand" />
             <div className="p-6 md:p-8 space-y-5">
               <div className="flex items-center gap-3 flex-wrap">
@@ -443,7 +443,7 @@ export function ThemeDetail() {
                     <div className="absolute -left-[35px] top-1 h-6 w-6 rounded-full border-4 border-background bg-primary flex items-center justify-center"></div>
                     <Card className="border-primary/20">
                       <CardHeader className="p-4 pb-3 bg-primary/5">
-                        <div className="flex items-center gap-1.5 text-xs text-primary font-mono uppercase tracking-wider mb-1">
+                        <div className="flex items-center gap-1.5 text-xs text-primary mb-1">
                           <Calendar className="h-3.5 w-3.5" />
                           {format(new Date(post.eventDate), 'dd MMMM yyyy', { locale: it })}
                         </div>
@@ -533,7 +533,7 @@ export function ThemeDetail() {
                         <p className="text-sm text-muted-foreground line-clamp-2">{act.summary}</p>
                       </div>
                       <div className="shrink-0 sm:text-right border-t sm:border-t-0 border-border pt-3 sm:pt-0">
-                        <div className="text-xs text-muted-foreground font-mono mb-1 uppercase tracking-wider">Pubblicazione</div>
+                        <div className="text-xs text-muted-foreground mb-1">Pubblicazione</div>
                         <div className="font-medium font-mono">{format(new Date(act.publishDate), 'dd MMM yyyy', { locale: it })}</div>
                       </div>
                     </CardContent>
@@ -561,8 +561,8 @@ export function ThemeDetail() {
                           </span>
                         </div>
                       </div>
-                      <div className="shrink-0 sm:text-right bg-brand/5 p-4 rounded-lg border border-brand/20">
-                        <div className="text-xs text-muted-foreground font-mono mb-1 uppercase tracking-wider">Importo</div>
+                      <div className="border-t border-border shrink-0 sm:text-right py-4">
+                        <div className="text-xs text-muted-foreground mb-1">Importo</div>
                         <div className="text-2xl font-display font-bold tabular-nums text-brand mb-2">
                           € {contract.amount.toLocaleString('it-IT')}
                         </div>
@@ -626,7 +626,7 @@ export function ThemeDetail() {
 
 function EmptyState({ icon: Icon, text }: { icon: any, text: string }) {
   return (
-    <div className="flex flex-col items-center text-center py-16 bg-muted/20 border border-dashed border-border rounded-xl">
+    <div className="border-t border-border flex flex-col items-center text-center py-16">
       <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-muted text-muted-foreground">
         <Icon className="h-6 w-6" />
       </span>

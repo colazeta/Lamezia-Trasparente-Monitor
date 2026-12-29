@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpenCheck,
   CalendarDays,
   ExternalLink,
 } from "lucide-react";
@@ -15,7 +14,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import {
@@ -59,7 +57,7 @@ export function TrameFestival() {
     <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
       <Link
         href="/legalita"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+        className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Torna a Legalità
@@ -99,11 +97,8 @@ export function TrameFestival() {
             ))}
           </div>
         ) : (
-          <Empty className="border border-dashed border-border bg-muted/20">
+          <Empty>
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-                <BookOpenCheck className="h-6 w-6" aria-hidden="true" />
-              </EmptyMedia>
               <EmptyTitle>Nessuna scheda pubblica approvata</EmptyTitle>
               <EmptyDescription>
                 Ogni idea avrà il nome di chi parla e il minuto del video, dopo

@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useRef, useState } from "react";
 import {
   SEZIONI,
@@ -258,12 +259,13 @@ export function TerzoSettore() {
     oggi.importo;
   return (
     <div className="ets-page">
-      <h1>Terzo settore a Lamezia</h1>
-      <p className="ets-sintesi">
-        <b>{registro.length}</b> enti nel RUNTS con sede in città. Il 5 per mille
-        2025 porta <b>{euro(oggi.importo)}</b>, <b>{variazione < 0 ? "−" : "+"}
-        {numero(1).format(Math.abs(variazione))}%</b> sul 2024.
-      </p>
+      <SectionCover section="partecipa" title="Terzo settore">
+        <p>
+          <b>{registro.length}</b> enti nel RUNTS con sede in città. Il 5 per mille
+          2025 porta <b>{euro(oggi.importo)}</b>, <b>{variazione < 0 ? "−" : "+"}
+          {numero(1).format(Math.abs(variazione))}%</b> sul 2024.
+        </p>
+      </SectionCover>
 
       <section aria-labelledby="ets-registro">
         <h2 id="ets-registro">Un quadrato, un ente</h2>

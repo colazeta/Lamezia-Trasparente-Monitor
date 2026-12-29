@@ -166,7 +166,7 @@ export function CouncilSessionV0Notice({
 }) {
   if (session.isDemoFixture) {
     return (
-      <div className="rounded-2xl border border-amber-300/50 bg-amber-50 p-4 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+      <div className="border-t border-border py-4 text-amber-950 dark:text-amber-100">
         <div className="flex gap-3">
           <AlertTriangle
             className="mt-0.5 h-5 w-5 shrink-0"
@@ -192,7 +192,7 @@ export function CouncilSessionV0Notice({
 
   if (!session.provenance) {
     return (
-      <div className="rounded-2xl border border-amber-300/50 bg-amber-50 p-4 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+      <div className="border-t border-border py-4 text-amber-950 dark:text-amber-100">
         <div className="flex gap-3">
           <AlertTriangle
             className="mt-0.5 h-5 w-5 shrink-0"
@@ -220,7 +220,7 @@ export function CouncilSessionV0Notice({
   }
 
   return (
-    <div className="rounded-2xl border border-brand/30 bg-brand/5 p-4">
+    <div className="border-t border-border py-4">
       <div className="flex gap-3">
         <ShieldCheck
           className="mt-0.5 h-5 w-5 shrink-0 text-brand"
@@ -884,7 +884,7 @@ export function CouncilSessionV0Detail({
                   {session.provenance.supplementalEvidence.map((evidence) => (
                     <li
                       key={evidence.publicationNumber}
-                      className="rounded-xl border border-border p-3"
+                      className="border-t border-border py-3"
                     >
                       <SourceLink
                         href={evidence.sourceUrl}

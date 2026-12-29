@@ -109,7 +109,7 @@ function Extract({
     <>
       <article
         aria-label="Testo validato"
-        className="mt-3 rounded-lg border border-border p-4 sm:p-6"
+        className="mt-3 border-t border-border py-4 sm:py-6"
       >
         <div className="mb-3 text-sm font-semibold text-primary">
           {archiveKinds[current.kind]} · {archiveOrigins[current.origin]}
@@ -626,8 +626,8 @@ export function ArchivioSedute() {
         path="/archivio-sedute"
         noIndex
       />
-      <CouncilReader />
       <Archive key={feed.revision} {...feed} />
+      <CouncilReader />
     </CivicDirectory>
   );
 }

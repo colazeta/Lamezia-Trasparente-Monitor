@@ -78,7 +78,7 @@ function MonitoraggioDetailConnesso() {
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-3xl">
       <Link
         href="/monitoraggio"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+        className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
       >
         <ArrowLeft className="h-4 w-4" />
         Torna ai report
@@ -120,7 +120,7 @@ function ReportContent({ report }: { report: MonitoringReport }) {
         description="Report civico: analisi, valutazione di efficacia e risultati."
         path={`/monitoraggio/${report.id}`}
       />
-      <header className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+      <header className="border-t border-border py-6 md:py-8">
         <div className="flex flex-wrap items-center gap-1.5">
           <Badge className={`gap-1 text-xs shadow-none ${assessment.className}`}>
             <AssessmentIcon className="h-3 w-3" />
@@ -159,8 +159,8 @@ function ReportContent({ report }: { report: MonitoringReport }) {
           )}
 
         {/* Progetto monitorato, con link bidirezionale alla scheda. */}
-        <div className="mt-5 rounded-xl border border-border bg-muted/40 p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className="mt-5 border-t border-border py-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             {report.subjectType === "pnrr" ? (
               <Landmark className="h-3.5 w-3.5" />
             ) : (
@@ -210,7 +210,7 @@ function ReportContent({ report }: { report: MonitoringReport }) {
       />
 
       {report.attachments.length > 0 && (
-        <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+        <section className="border-t border-border py-6">
           <h2 className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
             <Paperclip className="h-5 w-5 text-brand" />
             Allegati
@@ -250,13 +250,13 @@ function Phase({
   body: string;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+    <section className="border-t border-border py-6 md:py-8">
       <div className="flex items-start gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
           <Icon className="h-5 w-5" />
         </div>
         <div>
-          <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+          <div className="text-xs text-muted-foreground">
             Fase {index}
           </div>
           <h2 className="font-display text-xl font-bold tracking-tight">

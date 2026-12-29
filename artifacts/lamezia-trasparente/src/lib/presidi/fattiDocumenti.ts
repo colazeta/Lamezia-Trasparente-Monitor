@@ -36,7 +36,7 @@ const lettura = z
 
 export function fattiPatrocini(oggi: string, righe = patrocini): ProvaFattuale {
   const euro = new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
   });
   const usati = new Set<string>();

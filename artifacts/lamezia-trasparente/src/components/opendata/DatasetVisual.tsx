@@ -78,7 +78,7 @@ function PreviewPlot({ kind, points }: DatasetPreview) {
               fill="currentColor"
             >
               <title>
-                {label} · {n.toLocaleString("it-IT")}
+                {label} · {n.toLocaleString("it-IT", { useGrouping: "always" })}
               </title>
             </circle>
           </g>
@@ -93,7 +93,7 @@ function PreviewPlot({ kind, points }: DatasetPreview) {
             fill={n < 0 ? "hsl(var(--chart-1))" : "currentColor"}
           >
             <title>
-              {label} · {n.toLocaleString("it-IT")}
+              {label} · {n.toLocaleString("it-IT", { useGrouping: "always" })}
             </title>
           </rect>
         );

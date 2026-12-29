@@ -371,7 +371,7 @@ export function VoteDetail({
           >
             {section(id)}
           </h2>
-          <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+          <p className="mt-1 text-xs leading-4 text-muted-foreground">
             Comunali 2025 · {turn === 1 ? "Primo turno" : "Ballottaggio"}
           </p>
         </div>

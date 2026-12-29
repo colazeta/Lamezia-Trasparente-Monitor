@@ -17,7 +17,7 @@ import {
 } from "@/lib/incarichiConsulenze";
 
 const euro = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
 });
 const day = (value: string) => value.split("-").reverse().join("/");

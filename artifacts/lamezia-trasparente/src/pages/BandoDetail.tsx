@@ -17,7 +17,6 @@ import {
   FileText,
   FileSignature,
   Landmark,
-  Info,
   Link2,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -30,7 +29,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -100,7 +98,7 @@ function formatCurrency(value: number | string | null | undefined) {
   const n = typeof value === "string" ? Number(value) : value;
   if (!Number.isFinite(n)) return "—";
   return new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(n);
@@ -146,9 +144,6 @@ export function BandoDetail() {
       <div className="container mx-auto px-4 py-8 md:py-12">
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Info className="h-6 w-6" />
-            </EmptyMedia>
             <EmptyTitle>Bando non trovato</EmptyTitle>
             <EmptyDescription>
               Il bando richiesto non esiste o non è più disponibile.
@@ -175,7 +170,7 @@ export function BandoDetail() {
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-brand">
               <Megaphone className="h-5 w-5" />
-              <span className="font-mono text-xs uppercase tracking-wider">
+              <span className="text-xs">
                 Bando / Finanziamento
               </span>
             </div>
@@ -232,7 +227,7 @@ export function BandoDetail() {
                 ))}
               </div>
             ) : (
-              <div className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
+              <div className="border-t border-border py-4 text-sm text-muted-foreground">
                 Nessun riscontro di partecipazione confermato per questo bando.
               </div>
             )}
@@ -314,11 +309,11 @@ function MatchRow({ match }: { match: BandoMatch }) {
       </div>
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary" className="text-[10px]">
+          <Badge variant="secondary" className="text-xs">
             {meta.label}
           </Badge>
           {match.reference && (
-            <span className="font-mono text-[10px] text-muted-foreground">
+            <span className="font-mono text-xs text-muted-foreground">
               {match.reference}
             </span>
           )}

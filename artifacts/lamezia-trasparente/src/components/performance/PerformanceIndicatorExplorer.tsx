@@ -8,7 +8,6 @@ import {
   Building2,
   ChevronRight,
   Filter,
-  Gauge,
   Layers,
   Minus,
   TrendingDown,
@@ -21,7 +20,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -52,7 +50,7 @@ export function PerformanceIndicatorExplorer({
     <section aria-labelledby="indicator-explorer-heading">
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+          <p className="text-xs font-semibold text-brand">
             Esplora
           </p>
           <h2
@@ -122,11 +120,8 @@ export function PerformanceIndicatorExplorer({
           ))}
         </div>
       ) : (
-        <Empty className="border border-dashed border-border bg-muted/20">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-              <Gauge className="h-6 w-6" />
-            </EmptyMedia>
             <EmptyTitle className="font-display">
               Nessun indicatore disponibile
             </EmptyTitle>
@@ -304,7 +299,7 @@ function IndicatorCard({ indicator }: { indicator: PerformanceIndicator }) {
           {indicator.title}
         </h4>
         {indicator.updateMode === "automatic" ? (
-          <Badge variant="outline" className="shrink-0 text-[10px] shadow-none">
+          <Badge variant="outline" className="shrink-0 text-xs shadow-none">
             Auto
           </Badge>
         ) : null}

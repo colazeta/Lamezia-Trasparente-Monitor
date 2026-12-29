@@ -9,7 +9,6 @@ import {
   type MonitoringReport,
 } from "@workspace/api-client-react";
 import {
-  Telescope,
   Plus,
   FileText,
   Landmark,
@@ -35,7 +34,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -260,9 +258,6 @@ function ReportConnessi() {
         ) : reports.length === 0 ? (
           <Empty>
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <Telescope className="h-6 w-6" />
-              </EmptyMedia>
               <EmptyTitle>Ancora nessun report pubblicato</EmptyTitle>
               <EmptyDescription>
                 Sii il primo a monitorare un progetto: scegli un appalto o un
