@@ -42,7 +42,9 @@ export type Series = {
 };
 export const ages = structure;
 export const fmt = (n: Value) =>
-  n == null ? "n.d." : n.toLocaleString("it-IT", { maximumFractionDigits: 4 });
+  n == null
+    ? "n.d."
+    : n.toLocaleString("it-IT", { maximumFractionDigits: 4, useGrouping: "always" });
 export const sign = (n: number) => (n > 0 ? "+" : "") + fmt(+n.toFixed(2));
 export const rate = (v: Value, b: Value) =>
   v == null || !b ? "n.d." : sign(+((v / b - 1) * 100).toFixed(1)) + "%";
