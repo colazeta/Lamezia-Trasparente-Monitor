@@ -45,7 +45,7 @@ export const RELEASES: readonly NewsItem[] = [
     title: "Ogni pagina nella sua scena",
     text: "Trentotto pagine mostrano un particolare del manifesto della loro raccolta. Albo, Delibere e Cronache si leggono meglio anche di sera.",
     href: "/esplora",
-    ref: NUMERO,
+    ref: 2698,
   },
   {
     on: "2026-12-29",
