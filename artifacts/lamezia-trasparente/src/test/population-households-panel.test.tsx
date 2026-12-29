@@ -166,7 +166,7 @@ describe("PopulationHouseholdsPanel", () => {
       within(onePersonCard as HTMLElement).getByText("8.713"),
     ).toBeInTheDocument();
     expect(
-      within(fivePlusCard as HTMLElement).getByText("1603"),
+      within(fivePlusCard as HTMLElement).getByText("1.603"),
     ).toBeInTheDocument();
     expect(within(composition).getByText(/PF3–PF8 = PF1/i)).toBeInTheDocument();
     expect(
