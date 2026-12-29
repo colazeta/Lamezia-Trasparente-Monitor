@@ -138,22 +138,6 @@
 .decision-entry > a:hover strong {
   color: var(--dr-text);
 }
-.decision-sheet .acts-head {
-  background: var(--dr-sea);
-  color: var(--dr-gold);
-  border-radius: 1rem 1rem 0 0;
-  padding: 1.25rem;
-  font-weight: 650;
-  font-size: 0.9rem;
-  align-items: start;
-}
-.decision-sheet .acts-head .civic-title {
-  color: var(--dr-on);
-  font-size: clamp(1.38rem, 4vw, 2.4rem);
-  line-height: 1.16;
-  margin-top: 0.45rem;
-  letter-spacing: -0.04em;
-}
 .decision-sheet .acts-icon {
   color: var(--dr-gold);
   background: transparent;

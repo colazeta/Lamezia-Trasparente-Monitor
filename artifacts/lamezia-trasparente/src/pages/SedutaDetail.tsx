@@ -196,19 +196,7 @@ export function SedutaDetail() {
 
   return (
     <div className="session-detail-page civic-wrap">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <SessionReturnLink key={routeId} />
-        {hasPublicReference && (
-          <CivicRecordLink
-            recordId={`seduta:${reviewedSession.id}`}
-            title={reviewedSession.title.value ?? "la seduta"}
-          />
-        )}
-        {reviewedSession?.provenance && (
-          <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
-        )}
-      </div>
-
+      {!staticSession && <SessionReturnLink key={routeId} />}
       {staticSession ? (
         <>
           <PageMeta
@@ -228,7 +216,25 @@ export function SedutaDetail() {
             path={`/convocazioni/${staticSession.id}`}
             type="article"
           />
-          <CouncilSessionV0Detail session={staticSession} />
+          <CouncilSessionV0Detail
+            session={staticSession}
+            back={<SessionReturnLink key={routeId} />}
+            tools={
+              reviewedSession && (hasPublicReference || reviewedSession.provenance) ? (
+                <>
+                  {hasPublicReference && (
+                    <CivicRecordLink
+                      recordId={`seduta:${reviewedSession.id}`}
+                      title={reviewedSession.title.value ?? "la seduta"}
+                    />
+                  )}
+                  {reviewedSession.provenance && (
+                    <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
+                  )}
+                </>
+              ) : null
+            }
+          />
           {reviewedSession?.provenance && <ArchiveLink session={reviewedSession.id} />}
           <SessionProposalLinks sessionId={staticSession.id} />
         </>

@@ -23,6 +23,7 @@ import {
   EmptyDescription,
 } from "@/components/ui/empty";
 import { getStaticOrgano, isOrganoDetail } from "@/lib/institutionalStaticData";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const displayDate = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "long",
@@ -79,18 +80,21 @@ export function OrganoDetail() {
     !organo?.members.length &&
     !organo?.terms.length;
 
+  const back = (
+    <Link href="/organi" className="people-return">
+      <ArrowLeft className="h-4 w-4" />
+      Torna agli organi
+    </Link>
+  );
+
   return (
     <div className="civic-wrap people-profile">
+      {!organo && back}
       <PageMeta
         title={organo?.name ?? "Organo del Comune"}
         description="Componenti, mandati, fonti e sedute collegate all’organo comunale."
         path={`/organi/${encodeURIComponent(slug)}`}
       />
-      <Link href="/organi" className="people-return">
-        <ArrowLeft className="h-4 w-4" />
-        Torna agli organi
-      </Link>
-
       {showLoading ? (
         <div className="border-t border-border py-6 md:py-8 space-y-4">
           <Skeleton className="h-5 w-40" />
@@ -108,18 +112,13 @@ export function OrganoDetail() {
         </Empty>
       ) : (
         <>
-          <header className="people-head">
-            <div>
-              <h1 className="civic-title">
-                {organo.name.replace(/\b(sanit|attivit)a'/g, "$1à")}
-              </h1>
-              {organo.description && (
-                <p className="max-w-3xl leading-relaxed text-muted-foreground">
-                  {organo.description}
-                </p>
-              )}
-            </div>
-          </header>
+          <SectionCover
+            section="chi-governa"
+            back={back}
+            title={organo.name.replace(/\b(sanit|attivit)a'/g, "$1à")}
+          >
+            {organo.description && <p>{organo.description}</p>}
+          </SectionCover>
           {overview ? (
             <CommissionDirectory />
           ) : (

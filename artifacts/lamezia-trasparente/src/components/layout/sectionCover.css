@@ -8,7 +8,7 @@
   display: grid;
   align-content: center;
   margin: 0 calc(50% - 50vw) clamp(1.1rem, 2vw, 1.75rem);
-  padding: 1.1rem calc(50vw - 50%);
+  padding: 1.1rem max(var(--civic-gutter), calc(50vw - 50%));
   min-height: clamp(9.25rem, 15.5vw, 15rem);
   background: hsl(var(--night));
   color: hsl(41 100% 93%);
@@ -91,6 +91,69 @@
       linear-gradient(0deg, hsl(var(--night)), transparent 22%);
   }
   .lumera-caption :is(p, .civic-intro-text) { max-width: 62ch; font-size: .94rem; }
+}
+/* Ogni scheda ha la stessa larghezza e comincia sotto la barra. */
+.civic-service-shell main .civic-wrap:has(.lumera-cover[data-scheda]) { max-width: 66rem; padding-top: 0; }
+/* La scheda di un singolo atto: stessa fascia, titolo più piccolo perché può essere lungo. */
+.lumera-cover[data-scheda] { align-content: start; min-height: 0; padding-block: .6rem 1.6rem; }
+.lumera-back { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-bottom: clamp(.75rem, 2.4vw, 2.1rem); }
+.lumera-cover .lumera-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  margin: 0;
+  color: inherit;
+  font-size: .94rem;
+  font-weight: 600;
+}
+.lumera-back a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.lumera-back svg { width: 1.05rem; height: 1.05rem; flex: none; }
+.lumera-kicker { max-width: min(56%, 44rem); margin-bottom: .5rem; font-size: .94rem; font-weight: 600; line-height: 1.4; }
+.lumera-cover[data-scheda] .lumera-kicker, .lumera-cover[data-scheda] .lumera-kicker :is(p, span, div, time) { color: hsl(37 100% 72%); }
+.lumera-cover[data-scheda] > :is(.civic-title, .lumera-kicker, .lumera-caption) { max-width: min(60%, 46rem); }
+.lumera-cover[data-scheda] > .civic-title { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.07; letter-spacing: -.05em; }
+.lumera-cover[data-scheda] .civic-title i { white-space: normal; }
+.lumera-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-top: .35rem; }
+.lumera-cover .lumera-tools :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.lumera-tools :is(a, button):hover { text-decoration: underline; text-underline-offset: .2em; }
+.lumera-portrait {
+  position: absolute;
+  right: max(var(--civic-gutter), calc(50vw - 50%));
+  bottom: 1.6rem;
+  width: clamp(6rem, 9vw, 8.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 3px solid hsl(41 100% 93%);
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (max-width: 54.99rem) {
+  .lumera-portrait { bottom: auto; top: 1rem; width: clamp(4.5rem, 19vw, 7rem); }
+  .lumera-cover[data-scheda] { padding-block: 0 1rem; }
+  .lumera-back { min-height: clamp(6.25rem, 27vw, 10rem); margin: 0; align-content: start; }
+  .lumera-cover[data-scheda] > .civic-title { min-height: 0; padding-block: 0; font-size: clamp(1.625rem, 6.9vw, 2.75rem); hyphens: manual; }
+  .lumera-cover[data-scheda] > :is(.civic-title, .lumera-kicker, .lumera-caption) { max-width: none; }
+  .lumera-cover[data-scheda] > .lumera-caption { margin-top: .6rem; }
+  .lumera-cover[data-scheda] .lumera-art { width: 100%; }
+  .lumera-cover[data-scheda] .lumera-art::after {
+    background:
+      linear-gradient(0deg, hsl(var(--night)), transparent 45%),
+      linear-gradient(180deg, hsl(var(--night) / .84) 2.6rem, transparent 4.6rem);
+  }
 }
 @media (forced-colors: active) {
   .lumera-cover[data-ramo] { border-block: 1px solid CanvasText; }

@@ -36,11 +36,6 @@
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-.norma-testata .norma-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-}
 
 .norma-viste {
   display: flex;

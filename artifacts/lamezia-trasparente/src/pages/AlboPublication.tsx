@@ -33,6 +33,7 @@ import "@/components/layout/civicDirectory.css";
 import "@/components/acts/acts.css";
 import "./alboRegistro.css";
 import { ActDossier, dossierFor } from "./ActDossier";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const longDate = (day: string) =>
   new Intl.DateTimeFormat("it-IT", {
@@ -136,21 +137,25 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
         path={publicationHref(record)}
         noIndex
       />
-      <Link className="acts-back" onClickCapture={returnToList} href={search ? "/albo/?" + search : "/albo/"}>
-        <ArrowLeft aria-hidden="true" /> Albo Pretorio
-      </Link>
-      <header className="acts-head">
-        <div>
-          <span>
+      <SectionCover
+        section="albo"
+        back={
+          <Link className="acts-back" onClickCapture={returnToList} href={search ? "/albo/?" + search : "/albo/"}>
+            <ArrowLeft aria-hidden="true" /> Albo Pretorio
+          </Link>
+        }
+        kicker={
+          <>
             {title === kindName(record)
               ? "Albo · " + record.number
               : kindName(record)}{" "}
             {record.act && <>n. {evidence?.sector ?? record.act.number}</>}
-          </span>
-          <h1 className="civic-title">{title}</h1>
-          {evidence && <p>{evidence.summary}</p>}
-        </div>
-      </header>
+          </>
+        }
+        title={title}
+      >
+        {evidence && <p>{evidence.summary}</p>}
+      </SectionCover>
 
       {dossier && <ActDossier key={id} d={dossier} sessions={sessions} />}
       {subject && subject !== title && !isPersonal(record) ? (

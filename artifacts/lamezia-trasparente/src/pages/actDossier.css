@@ -94,12 +94,6 @@
   border-radius: 50%;
   background: hsl(var(--albo-petrol));
 }
-.albo-sheet .acts-head p {
-  color: white;
-  font-weight: 400;
-  margin-top: 0.85rem;
-  line-height: 1.45;
-}
 @media (min-width: 55rem) {
   .act-dossier section {
     padding: 1.6rem 2rem;

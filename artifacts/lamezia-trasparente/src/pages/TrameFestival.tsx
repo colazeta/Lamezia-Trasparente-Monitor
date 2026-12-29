@@ -22,6 +22,7 @@ import {
   trameFestivalQualityCriteria,
   type TramePublicCard,
 } from "@/content/trameFestival";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const CONTENT_TYPE_LABELS: Record<TramePublicCard["content_type"], string> = {
   proposta: "Proposta",
@@ -54,23 +55,19 @@ export function TrameFestival() {
   const publicCards = getPublishedTrameFestivalCards();
 
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-      <Link
-        href="/legalita"
-        className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+    <div className="civic-wrap pb-12">
+      <SectionCover
+        section="legalita"
+        back={
+          <Link href="/legalita">
+            <ArrowLeft aria-hidden="true" />
+            Torna a Legalità
+          </Link>
+        }
+        title="Trame - Festival"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Torna a Legalità
-      </Link>
-
-      <header className="mb-8 max-w-4xl space-y-3">
-        <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
-          Trame - Festival
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          {trameFestivalMethodology.subtitle}
-        </p>
-      </header>
+        <p>{trameFestivalMethodology.subtitle}</p>
+      </SectionCover>
 
       <section aria-labelledby="trame-public-cards" className="space-y-4">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">

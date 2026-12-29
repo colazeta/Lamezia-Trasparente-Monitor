@@ -1781,9 +1781,9 @@ try {
   const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
-  await until("Cronache artwork, date and six stories", () => run(`
-    const art = document.querySelector(".cr-edizione img");
-    return art?.naturalWidth > 0 && document.querySelector(".cr-edizione h1")?.textContent.includes("Lamezia") &&
+  await checkSectionCover("legalita");
+  await until("Cronache title, date and six stories", () => run(`
+    return document.querySelector(".lumera-cover h1")?.textContent.includes("Lamezia") &&
       document.querySelectorAll(".cr-entry .cr-stamp time").length === 6 &&
       document.documentElement.scrollWidth <= innerWidth + 1;
   `));

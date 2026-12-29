@@ -29,12 +29,19 @@ function RelationEvidence({ relation }: { relation: ProposalSessionRelation }) {
   );
 }
 
-export function ProposalSessionLinks({ proposalId }: { proposalId: string }) {
+export function ProposalSessionLinks({
+  proposalId,
+  heading: Heading = "h4",
+}: {
+  proposalId: string;
+  /** h2 nella pagina del dossier, h4 dentro una riga dell’archivio. */
+  heading?: "h2" | "h4";
+}) {
   const relations = getProposalSessionRelations(proposalId);
   if (!relations.length) return null;
   return (
     <section aria-label="Sedute collegate" className="mt-3 border-t border-border py-3">
-      <h3 className="text-sm font-semibold">Sedute collegate</h3>
+      <Heading className="text-sm font-semibold">Sedute collegate</Heading>
       <ul className="mt-2 space-y-3">
         {relations.map((relation) => (
           <li key={relation.id}>
