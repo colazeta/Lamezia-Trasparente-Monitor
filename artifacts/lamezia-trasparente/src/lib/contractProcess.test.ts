@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Contract } from "@workspace/api-client-react";
-import type { ContractReference } from "./contractIndex";
+import { alboSubjects, type ContractReference } from "./contractIndex";
 import type { Journey, JourneyEvent } from "./contractJourney";
 import { buildJourneys } from "./buildJourneys";
 import type { StaticContractsDataset } from "./staticContractsDataset";
@@ -123,6 +123,36 @@ describe("Oggetto e procedura", () => {
       ).toMatchObject({ title, titleSource });
     },
   );
+
+  it("usa l’argomento dell’Albo solo se nessuna fonte dice che cosa si compra", () => {
+    const albo = { ...ref, cpvDescription: null, subject: "Eventi di Natale" };
+    expect(contractProcess(contract, journey({ headline: "Servizi" }), albo)).toMatchObject({
+      title: "Eventi di Natale",
+      titleSource: "albo",
+    });
+    expect(
+      contractProcess(contract, journey({ headline: "Asilo nido" }), albo).title,
+    ).toBe("Asilo nido");
+    expect(
+      contractProcess(contract, journey({ headline: "Servizi" }), { ...albo, cpvDescription: "SERVIZI INFORMATICI" }).title,
+    ).toBe("Servizi informatici");
+  });
+
+  it("lascia senza argomento un CIG con atti discordi", () => {
+    const topics = [{ id: "natale", nome: "Eventi di Natale" }, { id: "fiere", nome: "Fiere e mercati" }];
+    const found = alboSubjects(
+      [
+        { cig: "A", topic: "natale" },
+        { cig: "A", topic: "natale" },
+        { cig: "B", topic: "natale" },
+        { cig: "B", topic: "fiere" },
+        { cig: "C" },
+        { topic: "fiere" },
+      ],
+      topics,
+    );
+    expect([...found]).toEqual([["A", "Eventi di Natale"]]);
+  });
 
   it("mostra lo stesso processo a prescindere dall'archivio di provenienza", () => {
     const from = (source: string) =>

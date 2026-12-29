@@ -360,6 +360,8 @@ function StorylineContent({
                 : process?.type !== "altro" && " Il tipo di contratto è stimato dal CPV o dall’oggetto."}
               {process?.titleSource === "cpv"
                 ? " Il titolo riprende la voce CPV del lotto."
+                : process?.titleSource === "albo"
+                ? " Il titolo riprende l’argomento dell’atto nel registro dell’Albo."
                 : journey.tenderTitle
                 ? " Il titolo riassume l’oggetto del lotto indicato negli atti di gara."
                 : nationalTitle
