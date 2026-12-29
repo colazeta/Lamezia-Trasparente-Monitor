@@ -56,7 +56,7 @@ I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di
 | `/esplora/osservatorio` | D2, con filetti al posto dei riquadri | #2674, [scheda](versions/osservatorio-d2.json) | Online |
 | `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | Online |
 | `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | Online |
-| `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura online, livelli da implementare |
+| `/esplora/mappe` | B5 rivista il 29 dicembre 2026 su indicazione del responsabile: nove temi, una statistica alla volta, un secondo tema come cerchi o linee | #2687, [metodo](../geo/atlante-unico.md) | In revisione |
 | `/cronaca/` | Registro v2, Mappa v3, Scheda, Statistiche v3 | [prototipi](riferimenti-2026-12-28/README.md), #2713 | Online |
 | `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | Online |
 
@@ -87,7 +87,7 @@ Le pagine già verificate in produzione: aperture delle raccolte, Cronache, Open
 
 | Priorità | Problema | Dove | Seguito |
 |---|---|---|---|
-| P2 | Nove livelli sovrapponibili dell’atlante da realizzare | `/atlante-territoriale` | #2687, a Codex |
+| P2 | Perimetri documentati per Timpone, i torrenti e le piste in progetto, oggi senza una forma sulla mappa | `/esplora/mappe` | #2687 |
 | P2 | Le mappe si cambiano da un menu a tendina, tutte le altre sezioni da una fila di nomi | Atlanti, salvo `/temi` | Con #2687 |
 | P3 | Cinque righe di comandi sopra la mappa sul telefono | `/atlante-territoriale?tema=casa` | Con #2687 |
 

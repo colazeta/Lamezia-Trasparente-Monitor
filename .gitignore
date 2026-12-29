@@ -111,3 +111,4 @@ archivio-riservato/
 # Research extracts generated during frontend dev and build.
 /artifacts/lamezia-trasparente/public/ricerca/
 /artifacts/lamezia-trasparente/public/data/atlante-civico.plastico.json
+/artifacts/lamezia-trasparente/public/data/atlante-civico.fatti.json

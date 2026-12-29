@@ -35,6 +35,7 @@ import vivere from "@/assets/raccolte/vivere-piazza.webp";
 const Osservatorio = lazy(() => import("./obs/Osservatorio"));
 const ChiGoverna = lazy(() => import("./ChiGoverna"));
 const DecisionAgenda = lazy(() => import("./DecisionAgenda"));
+const AtlanteUnico = lazy(() => import("./atlante/AtlanteUnico"));
 const CityAgenda = lazy(() => import("./openings/CityAgenda"));
 const CityNote = lazy(() => import("./openings/CityNote"));
 const CityNumbers = lazy(() => import("./openings/CityNumbers"));
@@ -278,16 +279,21 @@ export function Raccolta() {
         list={list}
         slug={ramo}
         title={label}
-        description={"Le mappe di Lamezia Terme: " + items.map((i) => i.label.toLowerCase()).join(", ") + "."}
+        description="Una sola mappa di Lamezia Terme per residenti, case, ambiente, mobilità, incidenti, luce, atti, cronaca ed elezioni, con la distribuzione di ogni dato."
         heading={label}
         poster={atlante}
         focus="80%"
         anchor="100%"
       >
-        <div className="ap-top">
-          <h2>Scegli una mappa</h2>
-        </div>
-        <Paths label={label} items={described(items)} wide />
+        <Suspense fallback={<Waiting label="Carico l’Atlante…" />}>
+          <AtlanteUnico />
+        </Suspense>
+        <section aria-labelledby="approfondimenti" style={{ marginTop: "2rem" }}>
+          <div className="ap-top">
+            <h2 id="approfondimenti">Approfondimenti</h2>
+          </div>
+          <Paths label={label} items={bare(items)} />
+        </section>
       </Opening>
     );
   if (ramo === "dati")
