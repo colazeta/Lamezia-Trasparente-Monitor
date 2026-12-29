@@ -1,3 +1,4 @@
+import { RecordedSessions } from "@/components/launch/SessionReplay";
 import { useMemo, useState } from "react";
 import { ReviewedSessionsArchive } from "@/components/launch/ReviewedSessionsArchive";
 import { Link } from "wouter";
@@ -261,6 +262,7 @@ export function Convocazioni() {
         label: "Chi siede in Consiglio e nelle commissioni",
       }}
     >
+      <RecordedSessions />
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
         programme

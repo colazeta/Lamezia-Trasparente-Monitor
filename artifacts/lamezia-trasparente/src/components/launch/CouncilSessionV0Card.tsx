@@ -1,5 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { SessionCoverage, SessionPlayer } from "./SessionCoverage";
+import { SessionReplay } from "./SessionReplay";
+import { recordingsFor } from "@/data/sessionRecordings";
 import { Link } from "wouter";
 import {
   AlertTriangle,
@@ -560,6 +562,7 @@ export function CouncilSessionV0Detail({
     : [];
   const hasDocuments = decisionSources.length > 0 || availableFollowUpDocuments.length > 0;
   const withVotes = session.id === sittingId && !isDemo && !!decisionProvenance && session.agenda.sourceStatus === "verificato";
+  const hasRecording = !isDemo && recordingsFor(session.id).length > 0;
   const sectionLinkClass = "session-jump";
 
   const documents = (
@@ -711,6 +714,9 @@ export function CouncilSessionV0Detail({
         className="session-index sv-index"
       >
         <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
+          {hasRecording && (
+            <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Che cosa si è detto</a>
+          )}
           {agendaAvailable && (
             <a href="#ordine-del-giorno" className={sectionLinkClass} aria-label="Ordine del giorno"><ListOrdered aria-hidden size={20}/>{withVotes?"Agenda":"Ordine del giorno"}</a>
           )}
@@ -732,6 +738,8 @@ export function CouncilSessionV0Detail({
           {!withVotes && <a href="#fonti-limiti-v0" className={sectionLinkClass}><BookOpen aria-hidden size={20}/>Fonti</a>}
         </div>
       </nav>
+
+      {hasRecording && <SessionReplay key={session.id} session={session.id} />}
 
       {agendaAvailable && (
         <section
