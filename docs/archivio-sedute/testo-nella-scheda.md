@@ -13,7 +13,8 @@ pubblicazione di testi reali: valgono le [schede G01–G10](governance.md).
 | **Che cosa si è detto** | Registrazione e, accanto, il testo. Oggi il testo si legge dai sottotitoli, sul dispositivo di chi legge. |
 | **Testo incorporato** | Costruito e spento. Si accende da solo quando l'edizione firmata contiene passaggi di quella seduta: chi parla, a che minuto, ricerca, salto nel video. |
 
-L'aspetto, con frasi inventate: `docs/design/confronti/seduta-testo-di-prova.webp`.
+Per vederlo con frasi inventate basta la prova «mette nella scheda il testo
+approvato» in `SessionReplay.test.tsx`.
 
 ## Da dove può venire il testo
 
