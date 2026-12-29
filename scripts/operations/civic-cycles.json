@@ -238,7 +238,7 @@
   "technicalIssues": [
     {
       "code": "public-origin-connector-unreachable",
-      "action": "Il connettore non raggiunge lameziatrasparente.it; Cloudflare Pages e deploy-provenance restano la fonte tecnica verificata."
+      "action": "Il connettore non raggiunge l'origin personalizzato; Cloudflare Pages e deploy-provenance restano la fonte tecnica verificata."
     },
     {
       "code": "actions-metadata-without-main-file",
