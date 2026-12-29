@@ -10,7 +10,7 @@ function buildPreviews(): Record<string, DatasetPreview> {
     JSON.parse(readFileSync(path.resolve(import.meta.dirname, file), "utf8"));
   const generated = (file: string) => read(`src/data/generated/${file}.json`);
   const count = (value: number | null) =>
-    value == null ? "n.d." : value.toLocaleString("it-IT");
+    value == null ? "n.d." : value.toLocaleString("it-IT", { useGrouping: "always" });
   const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
   const monthLabel = (month: string) =>
     new Date(month + "-01T00:00:00Z").toLocaleDateString("it-IT", {

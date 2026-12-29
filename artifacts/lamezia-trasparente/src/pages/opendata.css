@@ -314,6 +314,7 @@
   .od-browser[data-overview] > .od-themes { grid-area: 2 / 1; }
 }
 @media (max-width: 50rem) {
+  .od-page { padding-top: .5rem; }
   .od-browser { display: flex; flex-direction: column; gap: 1.25rem; }
   .od-list, .od-themes, .od-formats { width: 100%; }
   .od-list-heading { flex-wrap: wrap; gap: .3rem .6rem; }
