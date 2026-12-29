@@ -246,11 +246,12 @@ try {
   await checkLayout(bar);
   assert.equal(await run(`
     const nav = document.querySelector(arguments[0]).closest("nav");
-    const plus = nav.querySelector('a[href="/segnalazioni"]').getBoundingClientRect();
+    const search = nav.querySelector("button").getBoundingClientRect();
     return nav.children.length === 3 && nav.firstElementChild.textContent.trim() === "Oggi" &&
       nav.lastElementChild.textContent.trim() === "Esplora" &&
-      plus.width >= 44 && plus.height >= 44 && Math.abs(plus.left + plus.width / 2 - innerWidth / 2) <= 1;
-  `, [bar]), true, "Oggi, centred participation action and Esplora at 390px");
+      nav.children[1].textContent.trim() === "Cerca" &&
+      search.width >= 44 && search.height >= 44 && Math.abs(search.left + search.width / 2 - innerWidth / 2) <= 1;
+  `, [bar]), true, "Oggi, centred search and Esplora at 390px");
   await tap(bar);
   const decisionsTile = '.lx-grid a[href="/esplora/decisioni"]';
   await until("Nine distinct illustrated collections", () => run(`
@@ -258,6 +259,7 @@ try {
     return links.length === 9 && new Set(links.map(a => a.href)).size === 9 &&
       links.every(a => a.querySelector(".lx-art")?.offsetWidth > 0);
   `));
+  await checkLayout('.lx-list a[href="/esplora/partecipa"]');
   await checkLayout(decisionsTile);
   await tap(decisionsTile);
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
@@ -1496,7 +1498,7 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
   const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;
-  await until("Mobile header search is available on Home", async () =>
+  await until("Mobile search is available on Home", async () =>
     await has(trigger) && await has(bar));
   await checkLayout(trigger);
   await tap(trigger);
@@ -1510,7 +1512,7 @@ try {
   await tap(proposalResult);
   await until("Dossier opened from the search result", async () =>
     (await request(`${session}/url`)) === app + proposalPath && await has(first));
-  console.log("Mobile Chrome 390px: one tap on header search without opening the menu, then open the labeled 44px proposal result.");
+  console.log("Mobile Chrome 390px: one tap on the search in the bar without opening the menu, then open the labeled 44px proposal result.");
 
   // Reproduce an unavailable compiled route module in this Chrome session only.
   // Block it for the entire failed navigation, including nested preloads; do
