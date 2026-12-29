@@ -45,7 +45,7 @@ export const RELEASES: readonly NewsItem[] = [
     title: "Cronaca e presìdi comunali",
     text: "Confronta gli episodi della rassegna con lo stesso periodo del 2025 e guarda che cosa sappiamo dei controlli del Comune.",
     href: "/esplora/legalita",
-    ref: 9999,
+    ref: 2697,
   },
   {
     on: "2026-12-29",

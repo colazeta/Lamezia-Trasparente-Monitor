@@ -32,12 +32,12 @@ Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions
 | Pagina | Variante | Prova | Stato |
 |---|---|---|---|
 | `/` | Home animata | Approvata nel dicembre 2026, [regole](../home-animata.md) | Online |
-| `/esplora/spesa` | A su mobile, B su desktop, sull’impianto comune | #2650 | #9998 |
-| `/esplora/chi-governa` | D, sull’impianto comune | #2662 | #9998 |
+| `/esplora/spesa` | A su mobile, B su desktop, sull’impianto comune | #2650 | #2697 |
+| `/esplora/chi-governa` | D, sull’impianto comune | #2662 | #2697 |
 | `/esplora/decisioni` | C, modello delle altre aperture | #2659, approvata il 29 dicembre 2026 | Online |
 | `/esplora/tradizioni` | Impianto comune. Restano le tre letture del giorno e i tre gruppi della B | #2655 | #2696 |
-| `/esplora/osservatorio` | D2, con filetti al posto dei riquadri | #2674, [scheda](versions/osservatorio-d2.json) | #9998 |
-| `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | #9999 |
+| `/esplora/osservatorio` | D2, con filetti al posto dei riquadri | #2674, [scheda](versions/osservatorio-d2.json) | #2697 |
+| `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | #2697 |
 | `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | #2696 |
 | `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura #2696, livelli da implementare |
 | `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | #2696 |
