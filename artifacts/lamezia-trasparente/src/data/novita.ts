@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-29",
+    branch: "legalita",
+    kind: "revision",
+    title: "Cronache sulla mappa dell’Atlante",
+    text: "La mappa è quella dell’Atlante, con le vie vere e solo zone ufficiali. Le statistiche contano, senza ripetere l’elenco.",
+    href: "/cronaca/#mappa",
+    ref: 2746,
+  },
+  {
+    on: "2026-12-29",
     branch: "sito",
     kind: "revision",
     title: "Cerca a portata di pollice",
