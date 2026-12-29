@@ -157,6 +157,7 @@
   }
 }
 .cr-sintesi {
+  --select-arrow: var(--select-arrow-light);
   background: var(--stamp);
   color: var(--on-stamp);
   padding: .35rem 1.25rem 1.1rem;
