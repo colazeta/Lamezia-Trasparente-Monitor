@@ -65,28 +65,11 @@ describe("le scene di Decisioni e Spesa", () => {
       "dati",
     ]) {
       const { container, unmount } = open("/esplora/" + slug);
-      if (slug === "tradizioni") {
-        // La scena accompagna il racconto e ha una descrizione accessibile.
-        const image = screen.getByRole("img", { name: /illustrazione/i });
-        expect(image.closest(".mem-feature")).not.toBeNull();
-        expect(image.getAttribute("src")).toBeTruthy();
-        expect(container.querySelector(".lx-art")).toBeNull();
-        positions.add(image.getAttribute("src")!);
-        unmount();
-        continue;
-      }
       if (slug === "chi-governa") {
         const cover = container.querySelector(".cg-hero .cg-art");
         expect(cover).toHaveAttribute("aria-hidden", "true");
         expect(container.querySelector(".lx-art")).toBeNull();
         positions.add("chi-governa-emiciclo");
-        unmount();
-        continue;
-      }
-      if (slug === "decisioni") {
-        expect(container.querySelector(".dc-hero .dc-art")).toHaveAttribute("aria-hidden", "true");
-        expect(container.querySelector(".lx-art")).toBeNull();
-        positions.add("decisioni-calendario");
         unmount();
         continue;
       }
@@ -98,10 +81,21 @@ describe("le scene di Decisioni e Spesa", () => {
         unmount();
         continue;
       }
-      const art = container.querySelector<HTMLElement>(".lx-banner .lx-art");
-      expect(art).toHaveAttribute("aria-hidden", "true");
-      expect(art?.style.backgroundPosition).toBeTruthy();
-      positions.add(art!.style.backgroundPosition);
+      if (slug === "osservatorio") {
+        const art = container.querySelector<HTMLElement>(".lx-banner .lx-art");
+        expect(art).toHaveAttribute("aria-hidden", "true");
+        positions.add("telescopio");
+        unmount();
+        continue;
+      }
+      // Le altre raccolte condividono l’impianto e cambiano solo il manifesto.
+      expect(container.querySelector(".ap-hero .ap-art")).toHaveAttribute("aria-hidden", "true");
+      expect(container.querySelector(".lx-art")).toBeNull();
+      const poster = container
+        .querySelector<HTMLElement>(".lx.ap")!
+        .style.getPropertyValue("--ap-poster");
+      expect(poster).toMatch(/^url\(/);
+      positions.add(poster);
       unmount();
     }
     expect(positions.size).toBe(9);

@@ -8,8 +8,7 @@ import type { CSSProperties } from "react";
 import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
 import {
-  ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight,
-  BriefcaseBusiness, ClipboardList, FileCheck, GitBranch, Heart, Landmark, Search, UsersRound,
+  ArrowLeft, ArrowRight, ChevronRight, BriefcaseBusiness, GitBranch, Heart, Landmark, Search, UsersRound,
 } from "lucide-react";
 import {
   findBranch,
@@ -20,9 +19,17 @@ import NotFound from "./not-found";
 import { collections, groups, matches } from "./exploreIndex";
 import "./illustratedIndex.css";
 import "./spesa.css";
-import "./decisioni.css";
 import "./chiGoverna.css";
 import { Memorie } from "./Memorie";
+import { Opening, Paths, type Path } from "./Opening";
+import atlante from "@/assets/raccolte/atlante-golfo.webp";
+import dati from "@/assets/raccolte/dati-grafico.webp";
+import decisioni from "@/assets/raccolte/decisioni-calendario.webp";
+import legalita from "@/assets/raccolte/legalita-edicola.webp";
+import memorie from "@/assets/raccolte/memorie-vicolo.webp";
+import partecipa from "@/assets/raccolte/partecipa-assemblea.webp";
+import progetto from "@/assets/raccolte/progetto-lumera.webp";
+import vivere from "@/assets/raccolte/vivere-piazza.webp";
 
 const Osservatorio = lazy(() => import("./obs/Osservatorio"));
 const ChiGoverna = lazy(() => import("./ChiGoverna"));
@@ -32,12 +39,11 @@ const governmentIcons = new Map([
   ["/macchina-comunale", BriefcaseBusiness],
 ]);
 const DecisionAgenda = lazy(() => import("./DecisionAgenda"));
-const decisionIcons = new Map([
-  ["/convocazioni", UsersRound],
-  ["/delibere", FileCheck],
-  ["/albo/", ClipboardList],
-  ["/regolamenti", BookOpen],
-]);
+const CityAgenda = lazy(() => import("./openings/CityAgenda"));
+const CityNote = lazy(() => import("./openings/CityNote"));
+const CityNumbers = lazy(() => import("./openings/CityNumbers"));
+const LatestNews = lazy(() => import("./openings/LatestNews"));
+const LatestProposals = lazy(() => import("./openings/LatestProposals"));
 const HomeContracts = lazy(async () => ({
   default: (await import("@/components/home/HomeContracts")).HomeContracts,
 }));
@@ -146,8 +152,20 @@ export function Esplora() {
     </div>
   );
 }
+const Waiting = ({ label }: { label: string }) => (
+  <div className="ap-loading">
+    <ListSkeleton label={label} rows={3} />
+  </div>
+);
+/** Dove il nome basta, le strade restano senza descrizione. */
+const bare = (items: readonly BranchItem[]): Path[] => items.map(({ href, label }) => ({ href, label }));
+const described = (items: readonly BranchItem[]): Path[] =>
+  items.map(({ href, label, description }) => ({ href, label, note: description }));
+const branchOnly = (slug: string, href: string) => findBranch(slug)!.items.filter((item) => item.href === href);
+
 export function Raccolta() {
-  const { root, remember, value, setValue } = useListReturn();
+  const list = useListReturn();
+  const { root, remember, value, setValue } = list;
   const { ramo = "" } = useParams<{ ramo: string }>();
   const c = collections.find((b) => b.slug === ramo);
   const branch = c ?? findBranch(ramo);
@@ -216,53 +234,160 @@ export function Raccolta() {
     );
   if (ramo === "decisioni")
     return (
-      <div ref={root} onClickCapture={remember} className="lx lx-detail decision-calendar">
-        <PageMeta
-          title="Decisioni — a Lumera"
-          description="Convocazioni e ordini del giorno del Consiglio comunale e delle commissioni di Lamezia Terme, delibere, Albo Pretorio e regolamenti."
-          path="/esplora/decisioni"
+      <Opening
+        list={list}
+        slug={ramo}
+        title={label}
+        description="Convocazioni e ordini del giorno del Consiglio comunale e delle commissioni di Lamezia Terme, delibere, Albo Pretorio e regolamenti."
+        heading={label}
+        poster={decisioni}
+        night="218 88% 11%"
+        focus="46%"
+      >
+        <Suspense fallback={<Waiting label="Carico le convocazioni…" />}>
+          <DecisionAgenda picked={value} onPick={setValue} />
+        </Suspense>
+        <Paths label={label} items={bare(items)} />
+        <section className="ap-archive" aria-label="Dall’archivio delle sedute">
+          <Link href="/convocazioni">Tutte le convocazioni <ArrowRight size={18} aria-hidden /></Link>
+          <p>Possono mancare date o variazioni. Una convocazione non prova che la seduta si sia svolta.</p>
+        </section>
+      </Opening>
+    );
+  if (ramo === "oggi")
+    return (
+      <Opening
+        list={list}
+        slug={ramo}
+        title="Vivere Lamezia"
+        description="Gli eventi dei prossimi giorni a Lamezia Terme, gli avvisi del Comune, il tempo che fa di solito e gli enti del Terzo settore."
+        heading={<>Vivere <i>Lamezia</i></>}
+        poster={vivere}
+        focus="58%"
+      >
+        <Suspense fallback={<Waiting label="Carico gli eventi…" />}>
+          <CityAgenda picked={value} onPick={setValue} />
+        </Suspense>
+        <Paths
+          label="Vivere Lamezia"
+          items={items.map(({ href, label, description }) =>
+            href === "/vivere-lamezia"
+              ? { href, label: "Agenda", note: description }
+              : { href, label, note: <Suspense fallback={description}><CityNote of={href} /></Suspense> },
+          )}
         />
-        <header className="dc-hero">
-          <span className="dc-art" aria-hidden />
-          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
-            <ArrowLeft size={17} aria-hidden /> Esplora
-          </Link>
-          <h1>Decisioni<em aria-hidden>.</em></h1>
-        </header>
-        <div className="dc-column">
-          <Suspense
-            fallback={
-              <div className="dc-loading">
-                <ListSkeleton label="Carico le convocazioni…" rows={3} />
-              </div>
-            }
-          >
-            <DecisionAgenda picked={value} onPick={setValue} />
-          </Suspense>
-          <nav className="lx-list dc-paths" aria-label="Decisioni">
-            {items.map((item) => {
-              const Icon = decisionIcons.get(item.href);
-              return (
-                <Link key={item.href} href={item.href}>
-                  {Icon && <Icon aria-hidden />}
-                  <strong>{item.label}</strong>
-                  <ChevronRight size={16} aria-hidden />
-                </Link>
-              );
-            })}
-          </nav>
-          <section className="dc-archive" aria-label="Dall’archivio delle sedute">
-            <Link href="/convocazioni">Tutte le convocazioni <ArrowRight size={18} aria-hidden /></Link>
-            <p>Possono mancare date o variazioni. Una convocazione non prova che la seduta si sia svolta.</p>
-          </section>
-        </div>
-      </div>
+        <p className="ap-note">Orari e costi possono cambiare: verifica con chi organizza.</p>
+      </Opening>
     );
   if (ramo === "tradizioni")
     return (
-      <div ref={root} onClickCapture={remember} className="lx lx-detail mem-page">
+      <Opening
+        list={list}
+        slug={ramo}
+        title="Memorie di Lamezia"
+        description="Parole del dialetto, poesie, leggende, sapori e storia di Lamezia Terme. Tre letture al giorno e le raccolte della città."
+        heading={<>Memorie <i>di Lamezia</i></>}
+        poster={memorie}
+        night="24 45% 11%"
+        focus="44%"
+      >
         <Memorie />
-      </div>
+      </Opening>
+    );
+  if (ramo === "mappe")
+    return (
+      <Opening
+        list={list}
+        slug={ramo}
+        title={label}
+        description={"Le mappe di Lamezia Terme: " + items.map((i) => i.label.toLowerCase()).join(", ") + "."}
+        heading={label}
+        poster={atlante}
+        focus="80%"
+        anchor="100%"
+      >
+        <div className="ap-top">
+          <h2>Scegli una mappa</h2>
+        </div>
+        <Paths label={label} items={described(items)} wide />
+      </Opening>
+    );
+  if (ramo === "dati")
+    return (
+      <Opening
+        list={list}
+        slug={ramo}
+        title={label}
+        description="Residenti, passeggeri dell’aeroporto e clima di Lamezia Terme, con il catalogo dei dati aperti, le fonti, i feed e le API."
+        heading={label}
+        poster={dati}
+        focus="78%"
+        anchor="100%"
+      >
+        <Suspense fallback={<Waiting label="Carico i numeri…" />}>
+          <CityNumbers picked={value} onPick={setValue} />
+        </Suspense>
+        <Paths
+          label={label}
+          items={bare(items).map((item) => (item.href === "/opendata" ? { ...item, label: "Dati aperti" } : item))}
+        />
+      </Opening>
+    );
+  if (ramo === "partecipa")
+    return (
+      <Opening
+        list={list}
+        slug={ramo}
+        title={label}
+        description="Prepara una segnalazione o una richiesta di accesso civico, leggi le proposte civiche di Lamezia Terme e a che punto sono."
+        heading={label}
+        poster={partecipa}
+        night="223 70% 12%"
+        focus="52%"
+      >
+        <Suspense fallback={<Waiting label="Carico le proposte…" />}>
+          <LatestProposals />
+        </Suspense>
+        <Link className="ap-more" href="/proposte-civiche">
+          Leggi tutte le proposte <ArrowRight size={18} aria-hidden />
+        </Link>
+        <Paths label={label} items={described(items.filter((item) => item.href !== "/proposte-civiche"))} />
+      </Opening>
+    );
+  if (ramo === "progetto")
+    return (
+      <Opening
+        list={list}
+        slug={ramo}
+        title={label}
+        description="’a Lumera, progetto civico indipendente su Lamezia Terme: chi siamo, contatti, note legali, mappa del sito e novità."
+        heading={label}
+        poster={progetto}
+        night="222 80% 9%"
+        focus="62%"
+      >
+        <Suspense fallback={<Waiting label="Carico le novità…" />}>
+          <LatestNews />
+        </Suspense>
+        <Link className="ap-more" href="/novita">
+          Tutte le novità <ArrowRight size={18} aria-hidden />
+        </Link>
+        <Paths label={label} items={bare(items.filter((item) => item.href !== "/novita"))} />
+      </Opening>
+    );
+  if (ramo === "legalita")
+    return (
+      <Opening
+        list={list}
+        slug={ramo}
+        title={label}
+        description="La rassegna di cronaca di Lamezia Terme, i controlli che spettano al Comune e la guida alle verifiche."
+        heading={label}
+        poster={legalita}
+        focus="62%"
+      >
+        <Paths label={label} items={described([...items, ...branchOnly(ramo, "/legalita")])} wide />
+      </Opening>
     );
   if (ramo === "spesa")
     return (
@@ -302,42 +427,5 @@ export function Raccolta() {
         </div>
       </div>
     );
-  return (
-    <>
-      <div ref={root} onClickCapture={remember} className="lx lx-detail">
-        <PageMeta
-          title={label + " — a Lumera"}
-          description={
-            label + " a Lamezia Terme. " + items.map((i) => i.label).join(", ")
-          }
-          path={"/esplora/" + ramo}
-        />
-        <header className="lx-banner">
-          {c && <div aria-hidden className="lx-art" style={art(c.index)} />}
-          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
-            <ChevronLeft size={22} aria-hidden />
-          </Link>
-          <h1>
-            {ramo === "oggi" ? (
-              <>
-                Vivere <i>Lamezia</i>
-              </>
-            ) : (
-              label
-            )}
-            <em aria-hidden="true">.</em>
-          </h1>
-        </header>
-        <div>
-          <Rows items={items} />
-          {ramo === "legalita" && (
-            <Link className="lx-clear" href="/legalita">
-              Guida alle verifiche
-            </Link>
-          )}
-        </div>
-      </div>
-      <div className="civic-wrap branch-body" />
-    </>
-  );
+  return <NotFound />;
 }

@@ -16,12 +16,12 @@ const hasColour = (body: string) => /(?:^|[;\s])color\s*:/.test(body);
 // prenderebbe quello della pagina e sparirebbe in uno dei due temi.
 const PANELS = [
   ["lx-banner", "pages/illustratedIndex.css"],
+  ["ap-hero", "pages/opening.css"],
   ["sa-main", "components/opendata/statistical-atlas.css"],
   ["cr-edizione", "pages/cronaca.css"],
   ["cr-rhythm", "pages/cronaca.css"],
   ["vl-head", "pages/vivere.css"],
   ["spesa-hero", "pages/spesa.css"],
-  ["dc-hero", "pages/decisioni.css"],
   ["cg-hero", "pages/chiGoverna.css"],
 ] as const;
 

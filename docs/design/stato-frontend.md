@@ -2,18 +2,18 @@
 
 Punto di ripresa per chi lavora sull’aspetto e sull’esperienza di ’a Lumera. Dice che cosa è deciso, che cosa è stato guardato e che cosa manca. Le singole scelte grafiche stanno nel [registro](README.md), le regole in [interfaccia](../interfaccia.md) e [leggerezza](../leggerezza.md), il coordinamento in [#2590](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2590) e gli obiettivi in [#2413](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2413). Qui non si copiano.
 
-Ultimo aggiornamento: 29 dicembre 2026, base `d9535d1`.
+Ultimo aggiornamento: 29 dicembre 2026, base `b2ad53b1`.
 
 ## Chi fa che cosa
 
 | Ambito | Cura |
 |---|---|
 | Qualità visiva, componenti comuni, archivi, schede, temi, mobile | Claude, su mandato del responsabile del 28 dicembre 2026 |
-| Legalità C8 (#2682, PR #2688), Vivere Lamezia A (#2684), Atlante B5 (#2687) | Codex, in quest’ordine perché condividono `Esplora.tsx` |
-| Studio grafico di Memorie di Lamezia | Work |
+| Aperture delle raccolte, compresi Vivere Lamezia A (#2684) e Legalità C8 (#2682) | Claude, su indicazione diretta del responsabile del 29 dicembre 2026 |
+| I nove livelli dell’Atlante B5 (#2687) | Codex |
 | Acquisizione dei dati, pubblicazione, automazioni | Codex, #2590 e #2289 |
 
-Finché quelle PR sono aperte non si interviene su `Esplora.tsx` e sulle quattro raccolte.
+La logica di confronto di Legalità C8 viene dalla PR #2688 di Codex e si riusa così com’è.
 
 ## Direzione artistica
 
@@ -23,6 +23,10 @@ Finché quelle PR sono aperte non si interviene su `Esplora.tsx` e sulle quattro
 - Un colore per ramo (`branches.css`), blu per le azioni, vermiglio per Segnala e per le eccezioni.
 - Righe apribili come impianto comune degli elenchi: Fonti, Stato delle fonti, Feed, API.
 
+## Aperture delle raccolte
+
+Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions/aperture-raccolte.json)). L’impianto sta in `pages/Opening.tsx` e `pages/opening.css`, le anteprime in `pages/openings/`. Manifesto a sinistra, anteprima viva a destra, poi le strade. Una raccolta nuova sceglie manifesto, colore del cielo e anteprima, senza ridisegnare la gabbia.
+
 ## Scelte approvate
 
 | Pagina | Variante | Prova | Stato |
@@ -30,13 +34,13 @@ Finché quelle PR sono aperte non si interviene su `Esplora.tsx` e sulle quattro
 | `/` | Home animata | Approvata nel dicembre 2026, [regole](../home-animata.md) | Online |
 | `/esplora/spesa` | A su mobile, B su desktop | #2650 | Online |
 | `/esplora/chi-governa` | D | #2662 | Online |
-| `/esplora/tradizioni` | B | #2655 | Online, nuovo studio in corso a cura di Work |
+| `/esplora/decisioni` | C, modello delle altre aperture | #2659, approvata il 29 dicembre 2026 | Online |
+| `/esplora/tradizioni` | Impianto comune. Restano le tre letture del giorno e i tre gruppi della B | #2655 | #2696 |
 | `/esplora/osservatorio` | D2 | #2674, [scheda](versions/osservatorio-d2.json) | Online |
 | `/esplora/legalita` | C8 | #2682, [scheda](versions/legalita-c8.json) | PR #2688 |
-| `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | Da implementare |
-| `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Da implementare |
-
-**Da confermare.** `/esplora/decisioni` è online con la «proposta C» (#2659), ma la PR non riporta un’approvazione esplicita. Per `/esplora/dati` e `/esplora/partecipa` non risulta una variante scelta: restano sull’impianto comune di #2565.
+| `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | #2696 |
+| `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura #2696, livelli da implementare |
+| `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | #2696 |
 
 **Materiali assenti dal repository.** I prototipi di Spesa, Memorie, Decisioni, Chi governa e Osservatorio D2 sono citati nelle PR ma non archiviati. La fedeltà si può verificare solo per C8, Vivere A e B5, che hanno un ramo `design/`.
 
