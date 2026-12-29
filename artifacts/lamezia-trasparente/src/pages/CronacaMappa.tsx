@@ -10,7 +10,7 @@ import "./cronacaMappa.css";
 import context from "@/components/atlas/roads/context.json";
 import strade from "@/components/atlas/roads/streets.json";
 import { loadMunicipalBoundarySpatialLayer, type MunicipalBoundarySpatialCollection } from "@/data/spatialLayers";
-import { calcolaCalore, colora, lato, limiti } from "@/lib/cronacaCalore";
+import { calcolaDensita, colora, lato, limiti, tinte } from "@/lib/cronacaDensita";
 import { luoghi } from "@/lib/cronacaLuoghi";
 import { serieStorica, distribuzione, type Episodio } from "@/lib/cronaca";
 
@@ -93,7 +93,7 @@ function Inquadratura({ area, reset }: { area: LatLngTuple[]; reset: number }) {
   return null;
 }
 
-function immagine(valori: Float64Array) {
+function immagine(valori: Float32Array) {
   const tela = document.createElement("canvas");
   tela.width = tela.height = lato;
   const ctx = tela.getContext("2d");
@@ -216,9 +216,9 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
   const nord = finestra.getNorth(), est = finestra.getEast();
   const area = useMemo<LatLngTuple[]>(() => [[sud, ovest], [nord, est]], [sud, ovest, nord, est]);
   const { url, localizzati, soloComune } = useMemo(() => {
-    const dati = calcolaCalore(items.filter(e => !selezione || e.luogo.id === selezione), tracciati);
+    const dati = calcolaDensita(items.filter(e => !selezione || e.luogo.id === selezione));
     return {
-      url: calore && dati.localizzati && typeof document !== "undefined" ? immagine(dati.valori) : null,
+      url: calore && dati.localizzati + dati.soloComune && typeof document !== "undefined" ? immagine(dati.valori) : null,
       localizzati: dati.localizzati, soloComune: dati.soloComune,
     };
   }, [items, selezione, calore]);
@@ -228,7 +228,7 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
       <div className="atlas-canvas">
         {!compatta && <div className="cr-map-tools">
           <div role="group" aria-label="Rappresentazione geografica">
-            <button type="button" className="cr-heat-mode" aria-pressed={calore} onClick={() => setCalore(true)}>Calore</button>
+            <button type="button" className="cr-heat-mode" aria-pressed={calore} onClick={() => setCalore(true)}>Densità</button>
             <button type="button" className="cr-places-mode" aria-pressed={!calore} onClick={() => setCalore(false)}>Luoghi</button>
           </div>
           <button type="button" aria-label="Inquadra i risultati" onClick={() => setReset(v => v + 1)}>
@@ -264,10 +264,12 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
         </MapContainer>
         {(!localizzati || (calore && !url)) && <div role="status" className="cr-heat-empty">
           {localizzati ? "Grafico non disponibile. Consulta i luoghi in elenco."
-            : soloComune ? "È noto solo il comune. Nessuna posizione in mappa." : "Nessun episodio per questa selezione."}
+            : soloComune ? "È noto solo il comune. Nessuna posizione precisa in mappa." : "Nessun episodio per questa selezione."}
         </div>}
         {url && <div className="cr-heat-key">
-          <span>0</span><i aria-hidden="true" /><span>4+ episodi/km² · stima</span>
+          <span>0</span>
+          {tinte.map((c, i) => <i key={i} aria-hidden="true" style={{ background: `rgb(${c.join(" ")})` }} />)}
+          <span>8+ episodi/km²</span>
         </div>}
       </div>
     </div>
@@ -300,14 +302,14 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
       )}
       <progress max={totale || 1} value={localizzati} aria-label="Copertura territoriale" />
       <p id="cr-map-note" className="cr-map-note">
-        Copertura della stampa. Non misura il rischio.{soloComune > 0 && ` ${soloComune} senza zona.`}
+        Copertura della stampa. Non misura il rischio.{soloComune > 0 && ` ${soloComune} noti solo nel comune, divisi su tutto il territorio.`}
       </p>
     </div>
   );
   return (
     <section className="cr-panel cr-map-panel" aria-label="Mappa degli episodi">
       <div className="cr-heat-head">
-        <h2>{calore ? "Mappa di calore" : "Luoghi degli episodi"}</h2>
+        <h2>{calore ? "Dove si concentra la cronaca" : "Luoghi degli episodi"}</h2>
         <div className="cr-scope" role="group" aria-label="Episodi da visualizzare">
           <button type="button" aria-pressed={!tutta} onClick={() => tutta && cambia(false)}>Ipotesi di reato</button>
           <button type="button" aria-pressed={tutta} onClick={() => !tutta && cambia(true)}>Tutta la cronaca</button>
@@ -354,14 +356,14 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
       </div>
       <details>
         <summary>Come leggere la mappa</summary>
-        <p>Il giallo indica la maggiore concentrazione di episodi riportati dalla stampa.</p>
+        <p>Il chiaro indica dove ci sono più episodi per km².</p>
+        <p>Ogni episodio pesa una volta e si divide per la superficie del suo luogo.</p>
+        <p>Un quartiere occupa tutto il suo perimetro, una via i suoi civici. Fuori non c’è sfumatura.</p>
         <p>«Ipotesi di reato» raccoglie i fatti per cui le fonti suggeriscono un possibile reato.</p>
         <p>«Tutta la cronaca» include anche gli incendi di origine incerta.</p>
-        <p>Ogni episodio pesa una volta. La sfumatura è di 400 m sui tracciati e 650–1.400 m nelle aree indicative.</p>
-        <p>Griglia di 50 m. Senza tracciato, il peso diminuisce dal centro della finestra ellittica verso il bordo.</p>
         <p>I colori mantengono la stessa scala con lo zoom e con i filtri.</p>
-        <p>Le aree possono sovrapporsi. Selezionando un luogo si leggono le sole schede associate a quel nome.</p>
-        <p>I casi con luogo riservato, incerto o noto solo a livello comunale restano in elenco senza generare calore.</p>
+        <p>Gli episodi noti solo a livello comunale si dividono su tutto il comune: nessuna posizione.</p>
+        <p>Nicastro e Sambiase seguono le sezioni ISTAT del centro abitato. Non sono confini ufficiali di quartiere.</p>
       </details>
     </section>
   );

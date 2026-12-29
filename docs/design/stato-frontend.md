@@ -54,7 +54,7 @@ I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di
 | `/esplora/osservatorio` | D2, con filetti al posto dei riquadri | #2674, [scheda](versions/osservatorio-d2.json) | Online |
 | `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | Online |
 | `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | Online |
-| `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura online, livelli da implementare |
+| `/esplora/mappe` | B5 rivista il 29 dicembre 2026 su indicazione del responsabile: nove temi, una statistica alla volta, un secondo tema come cerchi o linee | #2687, [metodo](../geo/atlante-unico.md) | In revisione |
 | `/cronaca/` | Registro v2, Mappa v3, Scheda, Statistiche v3 | [prototipi](riferimenti-2026-12-28/README.md), #2713 | Online |
 | `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | Online |
 
@@ -83,7 +83,7 @@ Le pagine già verificate in produzione: aperture delle raccolte, Cronache, Open
 
 | Priorità | Problema | Dove | Seguito |
 |---|---|---|---|
-| P2 | Nove livelli sovrapponibili dell’atlante da realizzare | `/atlante-territoriale` | #2687, a Codex |
+| P2 | Perimetri documentati per Timpone, i torrenti e le piste in progetto, oggi senza una forma sulla mappa | `/esplora/mappe` | #2687 |
 
 **Risolti.** Con #2717: numeri a quattro cifre senza separatore accanto a numeri che lo hanno, in Open Data e in «Lamezia in numeri», e vuoto in testa a Open Data sul telefono. Con #2713: titolo della scheda di Cronache scuro su fondo scuro, mappa e statistiche attaccate al bordo dello schermo sul telefono, aree chiare illeggibili di sera nel profilo dei luoghi, colori dei comandi estranei alla palette della sezione. Con #2702: «0 giorni rilevati» durante il caricamento, fuoco perso dopo «Riprova», otto sagome di attesa in `/beni-confiscati`, due elementi `main` in `/opendata/carburanti`, salto da H1 a H3 in `/atlante-elettorale`, doppio punto nei titoli che ne avevano già uno, «eventi di natale» in minuscolo, barra in basso che copriva il comando raggiunto con Tab, grafico della Home coperto dagli anni per chi arrivava da Open Data, elenco di Open Data che saltava in basso all’arrivo dell’atlante. Con #2701: caratteri ospitati dal sito e Gelasio dove manca Georgia. Con #2699: testo sotto 12 px, etichette in maiuscoletto spaziato, 189 riquadri annidati, bersagli piccoli al tocco, importi senza separatore, tema scuro dell’atlante della mobilità, tre pagine che ripetevano «Non disponibile», salti nei livelli dei titoli. Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
 

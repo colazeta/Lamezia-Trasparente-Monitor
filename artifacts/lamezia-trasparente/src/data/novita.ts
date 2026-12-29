@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-29",
+    branch: "mappe",
+    kind: "revision",
+    title: "Un solo Atlante",
+    text: "Una mappa per nove temi. Ogni fatto si divide sulla superficie del suo luogo: quartiere, via o punto.",
+    href: "/esplora/mappe",
+    ref: 2687,
+  },
+  {
+    on: "2026-12-29",
     branch: "legalita",
     kind: "revision",
     title: "Cronache, confronto fra due anni",
