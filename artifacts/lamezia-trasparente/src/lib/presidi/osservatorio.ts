@@ -5,10 +5,10 @@ import { nature, type Edizione, type Scheda } from "./tipi";
 // Gli insiemi descrivono cosa si riesce a osservare. La valutazione resta
 // indipendente, anche su schede con riscontri pubblici soltanto parziali.
 export const livelli = {
-  fatti: "Casi osservati",
-  fonti: "Altre fonti",
-  lacune: "Da documentare",
-  interne: "Solo interne",
+  fatti: "Casi esaminati",
+  fonti: "Fonti senza esempi",
+  lacune: "Dati insufficienti",
+  interne: "Dati interni",
 } as const;
 export type Livello = keyof typeof livelli;
 export function copertura(q: Quadro): Livello {
@@ -18,10 +18,10 @@ export function copertura(q: Quadro): Livello {
 }
 export const colori = Object.keys(livelli) as Livello[];
 export const gruppi = {
-  fatti: "Casi osservati",
-  fonti: "Altre fonti",
-  lacune: "Da documentare",
-  interne: "Solo verifiche interne",
+  fatti: livelli.fatti,
+  fonti: livelli.fonti,
+  lacune: livelli.lacune,
+  interne: livelli.interne,
   aperte: "Casi da chiarire",
   eredita: "Passaggi attuali su pratiche precedenti",
   insufficienti: "Casi con dati insufficienti",

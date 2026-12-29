@@ -270,7 +270,7 @@ export function StatoMonitoraggio() {
         </h2>
         <dl className="src-stats">
           <div>
-            <dt>Fonti integrate</dt>
+            <dt>Fonti seguite</dt>
             <dd>{sources.length}</dd>
           </div>
           <div>
@@ -278,17 +278,17 @@ export function StatoMonitoraggio() {
             <dd>{needsReview}</dd>
           </div>
           <div>
-            <dt>Tracciabilità</dt>
+            <dt>Campi compilati</dt>
             <dd>{SOURCE_HEALTH.traceabilityScore}%</dd>
           </div>
           <div>
-            <dt>Freschezza controlli</dt>
+            <dt>Controlli recenti</dt>
             <dd>{SOURCE_HEALTH.freshnessScore}%</dd>
           </div>
         </dl>
         <div className="src-links src-latest">
           <p>
-            Ultima evidenza integrata ·{" "}
+            Ultimo aggiornamento ·{" "}
             {formatDateTime(SOURCE_HEALTH.generatedAt)}
           </p>
           <a href={`#${JCITYGOV_ALBO_HEADING_ID}`}>
@@ -304,10 +304,11 @@ export function StatoMonitoraggio() {
             <ChevronDown size={18} aria-hidden="true" />
           </summary>
           <p>
-            La tracciabilità misura quanti campi minimi sono compilati, come
-            fonte, data, cadenza e limiti. La freschezza dipende dalla data del
-            controllo rispetto alla frequenza attesa. I valori complessivi
-            riguardano tutte le fonti, anche quando si filtra l’elenco.
+            «Campi compilati» misura quante informazioni minime ci sono, come
+            fonte, data, cadenza e limiti. «Controlli recenti» confronta la data
+            del controllo con la frequenza attesa. Una fonte è in ritardo quando
+            la supera. Le percentuali riguardano tutte le fonti, anche quando si
+            filtra l’elenco.
           </p>
           <p>
             Tra le fonti da verificare rientrano tutti i flussi senza evidenza

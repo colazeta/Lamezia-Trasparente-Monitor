@@ -39,7 +39,6 @@
 .pr-esiti,
 .po-note,
 .po-heading p,
-.po-tip,
 .po-itinerary p {
   font-size: 0.9rem;
   color: var(--dim);
@@ -82,8 +81,7 @@
 .po-legend,
 .po-entry,
 .po-find,
-.po-kicker,
-.po-name {
+.po-kicker {
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -219,11 +217,6 @@
   justify-content: space-between;
   gap: 1.2rem;
   background: var(--coverage-surface);
-  background-image: radial-gradient(
-    ellipse at 10% 110%,
-    var(--coverage-highlight) 0%,
-    transparent 68%
-  );
   color: hsl(var(--coverage-text));
   border-radius: 1.2rem;
   padding: clamp(1.35rem, 2.4vw, 2rem);
@@ -377,7 +370,6 @@
 }
 .po-open button:hover strong,
 .po-paths button:hover strong,
-.po-name:hover,
 .po-openitem:hover b {
   color: var(--blue);
 }
@@ -426,12 +418,6 @@
 .po-switch {
   margin-bottom: 0.55rem;
 }
-.po-tip {
-  min-height: 1.7rem;
-}
-.po-tip b {
-  color: var(--blue);
-}
 .po-map,
 .po-paths {
   display: grid;
@@ -441,56 +427,73 @@
   border-top: 1px solid var(--rule);
 }
 .po-area {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.2rem minmax(0, 1fr) auto 1.6rem 1rem;
   align-items: center;
   gap: 0.7rem;
-  justify-content: space-between;
-  padding: 0.64rem 0;
+  min-height: 3.35rem;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--rule);
-}
-.po-area.po-wide {
-  grid-column: 1/-1;
-}
-.po-name {
-  flex: 1;
   text-align: left;
-  font-weight: 600;
   font-size: 0.95rem;
-  min-height: 2.55rem;
   line-height: 1.35;
+}
+.po-area > span:nth-child(2) {
+  font-weight: 600;
   letter-spacing: -0.014em;
 }
-.po-name svg {
+.po-area > svg:first-child {
   width: 1.2rem;
   height: 1.2rem;
   color: var(--blue);
 }
-.po-name svg:last-child {
-  width: 1rem;
-  height: 1rem;
+.po-area > svg:last-child {
   color: var(--dim);
 }
-.po-cells {
-  display: flex;
-  gap: 0.24rem;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.po-cells button {
-  font-size: 0.8rem;
-  border-radius: 0.38rem;
-  width: 2.18rem;
-  height: 2.18rem;
+.po-area > b {
+  text-align: right;
   font-variant-numeric: tabular-nums;
-  font-weight: 640;
 }
-.po-cells button:hover {
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
+.po-area:hover > span:nth-child(2) {
+  color: var(--blue);
 }
-.po-tag,
-.po-legend span,
-.po-cells button {
+/* Le tinte della matrice di Legalità (C8), con la luminosità adatta al fondo. */
+.presidi :is(.po-squares, .po-legend) .fatti { --tone: hsl(176 100% 25%); }
+.presidi :is(.po-squares, .po-legend) .fonti { --tone: hsl(218 48% 52%); }
+.presidi :is(.po-squares, .po-legend) .lacune { --tone: hsl(36 67% 48%); }
+.presidi :is(.po-squares, .po-legend) .interne { --tone: hsl(214 18% 66%); }
+.dark .presidi :is(.po-squares, .po-legend) .fatti { --tone: hsl(168 64% 59%); }
+.dark .presidi :is(.po-squares, .po-legend) .fonti { --tone: hsl(220 98% 75%); }
+.dark .presidi :is(.po-squares, .po-legend) .lacune { --tone: hsl(36 91% 65%); }
+.dark .presidi :is(.po-squares, .po-legend) .interne { --tone: hsl(216 18% 52%); }
+/* Dieci caselle per riga: la quantità si legge a colpo d’occhio. */
+.po-squares {
+  display: grid;
+  grid-auto-flow: row dense;
+  grid-template-columns: repeat(10, 0.7rem);
+  gap: 3px;
+  direction: rtl;
+}
+.po-squares i {
+  aspect-ratio: 1;
+  background: var(--tone);
+}
+@media (max-width: 40rem) {
+  .po-area {
+    row-gap: 0.4rem;
+    padding: 0.75rem 0;
+  }
+  .po-squares {
+    grid-area: 2 / 2;
+    direction: ltr;
+  }
+  .po-area > :is(b, svg:last-child) {
+    grid-row: 1;
+  }
+  .po-area > b { grid-column: 4; }
+  .po-area > svg:last-child { grid-column: 5; }
+}
+.po-tag {
   color: var(--tone);
   background: var(--wash);
 }
@@ -512,11 +515,18 @@
 }
 .po-legend {
   flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
   margin-top: 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 570;
+  font-size: 0.875rem;
 }
-.po-legend span,
+.po-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.45rem;
+  background: var(--tone);
+}
 .po-tag {
   font-size: 0.78rem;
   padding: 0.25rem 0.55rem;
@@ -1042,21 +1052,11 @@
   .po-cover-body {
     gap: 1rem;
   }
-  .po-area.po-wide {
-    flex-wrap: wrap;
-  }
-  .po-wide .po-cells {
-    justify-content: flex-start;
-  }
   .po-cover {
     padding: 1.25rem;
   }
   .po-wheel span {
     font-size: 0.78rem;
-  }
-  .po-cells button {
-    width: 1.98rem;
-    height: 1.98rem;
   }
   .po-filters {
     grid-template-columns: 1fr 1fr;
@@ -1105,10 +1105,6 @@
   }
   .po-open strong {
     font-size: 1.07rem;
-  }
-  .po-area {
-    flex-wrap: wrap;
-    gap: 0.2rem 0.7rem;
   }
   .po-map {
     grid-template-columns: 1fr;
@@ -1244,6 +1240,9 @@
     background: var(--ring-a);
     margin-right: 0.45rem;
   }
+  .po-key button:has(.fonti) span::before {
+    background: hsl(var(--coverage-text));
+  }
   .po-key button:has(.lacune) span::before {
     background: var(--ring-b);
   }
@@ -1269,25 +1268,8 @@
     padding: 0.42rem 0.3rem;
     min-height: 2.5rem;
   }
-  .po-name {
-    min-width: 9rem;
-    font-size: 0.9rem;
-  }
-  .po-name svg:first-child {
-    display: none;
-  }
   .po-map {
     margin-top: 0.7rem;
-  }
-  .po-cells {
-    gap: 0.32rem;
-  }
-  .po-cells button {
-    width: 2.16rem;
-    height: 2.16rem;
-  }
-  .po-wide .po-name {
-    flex-basis: 100%;
   }
   .po-responses {
     grid-template-columns: 1fr;
@@ -1455,13 +1437,6 @@
   }
   .po-pick svg {
     display: none;
-  }
-  .po-name {
-    min-width: 8rem;
-  }
-  .po-cells button {
-    width: 1.85rem;
-    height: 2.1rem;
   }
   .po-key button span::before {
     margin-right: 0.25rem;
