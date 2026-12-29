@@ -142,6 +142,9 @@
 }
 @media (max-width: 40rem) {
   .civic-service-shell .civic-views {
+    gap: 1.5rem;
+  }
+  .civic-service-shell .civic-views:has(> :nth-child(3)) {
     justify-content: space-between;
     gap: 0.6rem;
   }

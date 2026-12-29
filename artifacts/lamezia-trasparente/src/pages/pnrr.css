@@ -966,3 +966,6 @@
 .civic-service-shell .funds-tabs > .civic-views {
   border-bottom-color: transparent;
 }
+@media (max-width: 23rem) {
+  .funds-ring-grid { grid-template-columns: 28% minmax(0, 1fr); gap: 4%; }
+}

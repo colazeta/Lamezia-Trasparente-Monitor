@@ -274,7 +274,7 @@ td.ledger-price { font-size: var(--type-17); font-weight: 650; }
 }
 @media (max-width: 38rem) {
   .contract-results { width: 100%; margin-left: 0; padding-block: 0; }
-  .contract-results select { order: -1; margin-left: -.25rem; }
+  .contract-results select { order: -1; }
   .contract-toolbar { margin-bottom: 0; }
   .contract-query > div { flex-basis: 10rem; }
   .contract-query { justify-content: space-between; }

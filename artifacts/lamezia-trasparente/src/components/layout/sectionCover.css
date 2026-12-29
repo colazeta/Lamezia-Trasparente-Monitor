@@ -56,15 +56,19 @@
   text-wrap: pretty;
 }
 .lumera-caption > a {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  min-height: 2.75rem;
+  display: inline-block;
+  margin-right: 1.25rem;
+  padding-block: .7rem;
   font-size: var(--type-15);
   font-weight: 600;
+  line-height: 1.35;
 }
+.lumera-caption > a > svg { display: inline-block; margin-left: .3rem; vertical-align: -.2em; }
 .lumera-caption a { text-decoration: underline; text-underline-offset: .2em; }
 .lumera-caption svg { flex: none; }
+/* Un rinvio dentro una frase scorre con la frase. */
+.lumera-caption p > a { display: inline; min-height: 0; }
+.lumera-caption p > a > svg { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; }
 .civic-service-shell .lumera-cover :focus-visible { outline-color: currentColor; }
 .pnrr-heading:has(> .lumera-cover) { display: block; }
 /* La scheda che non si può mostrare tiene la fascia della sua raccolta. */

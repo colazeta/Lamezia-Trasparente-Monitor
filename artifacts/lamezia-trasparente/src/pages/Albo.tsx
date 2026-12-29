@@ -223,7 +223,6 @@ export function Albo() {
           <a className="acts-official" href={alboRegister.officialUrl}>
             Albo ufficiale <ExternalLink aria-hidden="true" />
           </a>
-          .
         </p>
       </SectionCover>
 

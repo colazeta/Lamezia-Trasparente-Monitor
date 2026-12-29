@@ -82,6 +82,7 @@
 }
 
 @media (max-width: 43.99rem) {
+  .albo-register .acts-count { margin-top: 0.6rem; }
   .albo-register .acts-count:has(button) > span {
     order: 1;
     flex-basis: 100%;

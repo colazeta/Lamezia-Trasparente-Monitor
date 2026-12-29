@@ -105,3 +105,7 @@
   .replay-list svg { align-self: center; }
   .replay-list span { grid-column: 2; margin: 0; text-align: left; }
 }
+@media (max-width: 24rem) {
+  .replay-list a { display: grid; grid-template-columns: auto 1fr; gap: .1rem .75rem; }
+  .replay-list span { grid-column: 2; margin: 0; text-align: left; }
+}

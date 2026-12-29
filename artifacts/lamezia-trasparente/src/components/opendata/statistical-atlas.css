@@ -281,7 +281,7 @@
 @media (max-width: 520px) {
   .sa-main {
     border-radius: 0;
-    margin-inline: -16px;
+    margin-inline: calc(-1 * var(--civic-gutter));
   }
   .sa-side {
     padding-inline: 0;
@@ -293,7 +293,7 @@
     font-size: var(--type-12);
   }
   .sa-main {
-    padding-inline: 16px;
+    padding-inline: var(--civic-gutter);
   }
 }
 @media (min-width: 840px) {
