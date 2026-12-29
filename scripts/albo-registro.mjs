@@ -182,6 +182,32 @@ export function mergeRegister(observedAt, ...readings) {
   });
 }
 
+const romeDay = (instant) => {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date(instant)).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+};
+const idsAt = (records, day) => records
+  .filter((r) => r.start <= day && day <= r.end)
+  .map((r) => r.number).sort();
+const sameIds = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/** A verified expiry-only change must advance the public reading, not the history. */
+export function shouldReplaceRegister(saved, next, activeRecords) {
+  if (Date.parse(next.observedAt) <= Date.parse(saved.observedAt))
+    fail("lettura non successiva");
+  if (JSON.stringify(next.records) !== JSON.stringify(saved.records)) return true;
+  const previous = idsAt(saved.records, romeDay(saved.observedAt));
+  const current = idsAt(next.records, romeDay(next.observedAt));
+  if (sameIds(previous, current)) return false;
+  // The UI derives the active window from the retained dates and observedAt.
+  // Advance the clock only when the checked official export has exactly those IDs.
+  const observed = activeRecords.map((record) => record.number).sort();
+  if (!sameIds(current, observed)) fail("finestra non riconciliata");
+  return true;
+}
+
 export function serialise(register) {
   const { records, ...head } = register;
   const lines = Object.entries(head).map(
@@ -242,8 +268,7 @@ async function run(args) {
     return projectRow(row);
   });
   const next = mergeRegister(observedAt, queued, saved.records, records);
-  const changed =
-    JSON.stringify(next.records) !== JSON.stringify(saved.records);
+  const changed = shouldReplaceRegister(saved, next, records);
   if (changed) {
     const temporary = new URL(`${randomUUID()}.tmp`, file);
     try {
