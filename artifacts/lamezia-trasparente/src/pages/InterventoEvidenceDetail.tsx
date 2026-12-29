@@ -98,23 +98,25 @@ export function InterventoEvidenceDetail() {
           description="Archivio degli interventi locali valutati."
           path="/interventi-locali"
         />
-        {returnLink}
-        <h1 className="civic-title" aria-live="polite">
-          {title}
-        </h1>
-        {error ? (
-          <p className="civic-intro-text">
-            Riprova tra poco o torna all’elenco per consultare le altre schede.
-          </p>
-        ) : (
-          !loading && (
-            <p className="civic-intro-text">
-              La scheda non esiste oppure è ancora in verifica. In questo
-              archivio pubblichiamo solo gli interventi con una valutazione
-              documentata.
+        <SectionCover
+          section="partecipa"
+          back={returnLink}
+          title={<span aria-live="polite">{title}</span>}
+        >
+          {error ? (
+            <p>
+              Riprova tra poco o torna all’elenco per consultare le altre schede.
             </p>
-          )
-        )}
+          ) : (
+            !loading && (
+              <p>
+                La scheda non esiste oppure è ancora in verifica. In questo
+                archivio pubblichiamo solo gli interventi con una valutazione
+                documentata.
+              </p>
+            )
+          )}
+        </SectionCover>
       </div>
     );
   }

@@ -79,8 +79,8 @@ const HUB_MODULES = [
   },
   {
     id: "criticita-pubbliche",
-    title: "Quali problemi sono stati segnalati?",
-    links: [{ href: "/criticita-pubbliche", label: "Criticità pubbliche" }],
+    title: "Che cosa chiede la città?",
+    links: [{ href: "/proposte-civiche", label: "Proposte civiche" }],
     icon: MessageSquareWarning,
   },
   {
@@ -108,7 +108,7 @@ const HUB_MODULES = [
     title: "Come vengono spesi i fondi pubblici?",
     links: [
       { href: "/contratti", label: "Contratti" },
-      { href: "/incarichimetro", label: "Incarichi e consulenze" },
+      { href: "/incarichimetro", label: "Fornitori e incarichi" },
       { href: "/pnrr", label: "PNRR" },
     ],
     icon: ClipboardList,
@@ -144,7 +144,7 @@ function formatDate(value: string | null | undefined) {
 
 export function Monitoraggio() {
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-5 md:py-8">
+    <div className="civic-wrap pb-12">
       <SectionCover section="partecipa" title="Monitor civico" data-tour="monitoring-intro">
         <p className="mt-2 max-w-3xl text-muted-foreground">
           Segui atti e risposte del Comune. Verifica le segnalazioni sulle fonti

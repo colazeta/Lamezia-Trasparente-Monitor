@@ -195,7 +195,9 @@ export function SedutaDetail() {
 
   return (
     <div className="session-detail-page civic-wrap">
-      {!staticSession && <SessionReturnLink key={routeId} />}
+      {!staticSession && (isLoading || (!isError && seduta)) && (
+        <SessionReturnLink key={routeId} />
+      )}
       {staticSession ? (
         <>
           <PageMeta
@@ -246,6 +248,7 @@ export function SedutaDetail() {
       ) : isError || !seduta ? (
         <RecordUnavailable
           error={error}
+          back={<SessionReturnLink key={routeId} />}
           missing="Seduta non trovata"
           unpublished="Non è fra le sedute raccolte dal sito. Il calendario è parziale."
           onRetry={() => void refetch()}

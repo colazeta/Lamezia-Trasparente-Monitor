@@ -93,15 +93,17 @@ export function PerformanceDetail() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-      <div className="mb-6 flex items-center justify-between gap-3">
-        <Link
-          href="/performance"
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-        >
-          <ChevronLeft className="h-4 w-4" />
-          Torna agli indicatori
-        </Link>
-      </div>
+      {!(isError || (!isLoading && !indicator)) && (
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <Link
+            href="/performance"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Torna agli indicatori
+          </Link>
+        </div>
+      )}
 
       {isLoading ? (
         <div className="space-y-6">
@@ -113,6 +115,7 @@ export function PerformanceDetail() {
       ) : isError || !indicator ? (
         <RecordUnavailable
           error={error}
+          back={{ href: "/performance", label: "Torna agli indicatori" }}
           missing="Indicatore non trovato"
           onRetry={() => void refetch()}
         />

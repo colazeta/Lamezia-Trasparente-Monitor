@@ -166,6 +166,9 @@
 .people-line:hover {
   background: hsl(var(--primary) / 0.045);
 }
+.people-group + .people-group { margin-top: 2.25rem; }
+.people-group > h2 { margin-bottom: .8rem; }
+.people-group > h2 span { font-weight: 450; color: hsl(var(--muted-foreground)); }
 .people-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -329,7 +332,7 @@
   }
   .people-roles {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
   }
   .people-roles button {
     padding-inline: 0.1rem;

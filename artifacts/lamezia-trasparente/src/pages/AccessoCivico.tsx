@@ -1006,10 +1006,10 @@ export function AccessoCivico() {
         path="/accesso-civico"
       />
       <div className="civic-wrap foia-page">
-        <SectionCover section="partecipa" title="Accesso civico" data-tour="accesso-civico-intro">
+        <SectionCover section="partecipa" title="Chiedi un documento" data-tour="accesso-civico-intro">
           <p>
-            Prepara una bozza per chiedere dati o documenti al Comune di Lamezia
-            Terme.
+            Prepara la bozza di una richiesta di accesso civico al Comune di
+            Lamezia Terme.
           </p>
           <p className="foia-local">
             <LockKeyhole aria-hidden="true" size={16} />{" "}

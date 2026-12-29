@@ -1,44 +1,15 @@
 import { SectionCover } from "@/components/layout/SectionCover";
-import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import "./civicWorkforce.css";
 import {
   MACCHINA_COMUNALE_SECONDARY_SOURCE_APPLICATION,
-  SECONDARY_SOURCES_POLICY,
 } from "@/content/secondarySourcesPolicy";
 
-import {
-  DATA_STATUS,
-  MACCHINA_COMUNALE_DATASET_NOTE,
-  getVacancyRate,
-  getVacantPositions,
-  macchinaComunaleRecords,
-  publicAdministrativeSignals,
-  summarizeMacchinaComunale,
-  type DataStatus,
-} from "@/data/macchinaComunale";
+import { publicAdministrativeSignals } from "@/data/macchinaComunale";
 import dotazioneComunale from "@/data/macchinaComunaleDotazione.json";
 import { SourceLink } from "@/components/civic/SourceLink";
 import { daysAfter, isCurrent, UNCONFIRMED_SIGNAL_DAYS } from "@/lib/scadenze";
-
-const ALL_AREAS = "__all_areas__";
-const ALL_STATUSES = "__all_statuses__";
-
-type AreaFilter = typeof ALL_AREAS | string;
-type StatusFilter = typeof ALL_STATUSES | DataStatus;
-
-const STATUS_LABELS: Record<DataStatus, string> = {
-  ufficiale: "Ufficiale",
-  estratto: "Estratto",
-  arricchito: "Arricchito",
-  "da verificare": "Da verificare",
-  "non rintracciato": "Non rintracciato",
-};
-
-function formatNumber(value: number | null) {
-  return value == null ? "—" : value.toLocaleString("it-IT");
-}
 
 function formatDate(value: string | null) {
   if (!value) return "—";
@@ -50,14 +21,6 @@ function formatDate(value: string | null) {
     year: "numeric",
     timeZone: "Europe/Rome",
   }).format(date);
-}
-
-function formatRate(value: number | null) {
-  if (value == null) return "Non calcolabile";
-  return new Intl.NumberFormat("it-IT", {
-    style: "percent",
-    maximumFractionDigits: 1,
-  }).format(value);
 }
 
 function OrganicoComunale() {
@@ -226,190 +189,16 @@ function AdministrativeSources() {
   );
 }
 
-const areas = Array.from(
-  new Set(macchinaComunaleRecords.map((record) => record.area)),
-);
-const summary = summarizeMacchinaComunale(macchinaComunaleRecords);
-
-function SampleStaffing() {
-  const [areaFilter, setAreaFilter] = useState<AreaFilter>(ALL_AREAS);
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>(ALL_STATUSES);
-  const filteredRecords = macchinaComunaleRecords.filter(
-    (record) =>
-      (areaFilter === ALL_AREAS || record.area === areaFilter) &&
-      (statusFilter === ALL_STATUSES || record.dataStatus === statusFilter),
-  );
-
-  return (
-    <section aria-label="Sintesi degli indicatori" className="work-block">
-      <h2>Dataset dimostrativo</h2>
-      <p>
-        Simulazione con dati di esempio, non comunali. Gli indicatori sono
-        aggregati: non valutano persone, responsabilità o correttezza degli
-        uffici.
-      </p>
-      <details className="work-fold">
-        <summary id="tabella-organico">
-          Organico, scoperture e stato delle fonti
-        </summary>
-        <p>{MACCHINA_COMUNALE_DATASET_NOTE}</p>
-        <dl className="work-totals">
-          {[
-            [
-              "Aree censite",
-              formatNumber(summary.totalAreas),
-              "Conteggio delle aree presenti nell’esempio, non elenco ufficiale completo.",
-            ],
-            [
-              "Servizi con scopertura",
-              formatNumber(summary.servicesWithDocumentedGap),
-              "Calcolato solo dove posti vacanti o dati equivalenti sono disponibili.",
-            ],
-            [
-              "Scopertura media",
-              formatRate(summary.averageVacancyRate),
-              "Media dei soli record con numeratore e denominatore presenti.",
-            ],
-            [
-              "Dati incompleti",
-              formatNumber(summary.missingOrIncompleteData),
-              "Dato non rintracciato o campo necessario mancante. Richiede verifica della fonte.",
-            ],
-          ].map(([label, value, note]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>
-                {value}
-                <small>{note}</small>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <h3>Filtra gli esempi</h3>
-        <p>
-          I filtri restringono l’elenco, lasciando invariata la sintesi. Il
-          tasso di scopertura è mostrato solo quando il dato previsto e i posti
-          vacanti sono disponibili.
-        </p>
-        <div className="work-filters">
-          <label htmlFor="area-filter">
-            Area / settore
-            <select
-              id="area-filter"
-              aria-label="Filtra per area"
-              value={areaFilter}
-              onChange={(event) => setAreaFilter(event.currentTarget.value)}
-            >
-              <option value={ALL_AREAS}>Tutte le aree</option>
-              {areas.map((area) => (
-                <option key={area} value={area}>
-                  {area}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label htmlFor="status-filter">
-            Stato del dato
-            <select
-              id="status-filter"
-              aria-label="Filtra per stato del dato"
-              value={statusFilter}
-              onChange={(event) =>
-                setStatusFilter(event.currentTarget.value as StatusFilter)
-              }
-            >
-              <option value={ALL_STATUSES}>Tutti gli stati</option>
-              {DATA_STATUS.map((status) => (
-                <option key={status} value={status}>
-                  {STATUS_LABELS[status]}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <div className="work-links">
-          <p role="status">
-            {filteredRecords.length}{" "}
-            {filteredRecords.length === 1 ? "esempio" : "esempi"} su{" "}
-            {summary.totalServices}
-          </p>
-          {(areaFilter !== ALL_AREAS || statusFilter !== ALL_STATUSES) && (
-            <button
-              type="button"
-              onClick={() => {
-                setAreaFilter(ALL_AREAS);
-                setStatusFilter(ALL_STATUSES);
-                document
-                  .getElementById("area-filter")
-                  ?.focus({ preventScroll: true });
-              }}
-            >
-              Azzera filtri
-            </button>
-          )}
-        </div>
-        {filteredRecords.length === 0 && (
-          <p>Nessun esempio corrisponde ai filtri scelti.</p>
-        )}
-        {filteredRecords.map((record) => (
-          <article key={record.id} className="work-sample">
-            <div>
-              <h4>{record.area}</h4>
-              <p>{record.service}</p>
-            </div>
-            <dl className="work-figures">
-              <div>
-                <dt>Previsto</dt>
-                <dd>{formatNumber(record.plannedStaff)}</dd>
-              </div>
-              <div>
-                <dt>Disponibile</dt>
-                <dd>{formatNumber(record.availableStaff)}</dd>
-              </div>
-              <div>
-                <dt>Vacanti</dt>
-                <dd>{formatNumber(getVacantPositions(record))}</dd>
-              </div>
-              <div>
-                <dt>Tasso</dt>
-                <dd>{formatRate(getVacancyRate(record))}</dd>
-              </div>
-            </dl>
-            <details className="work-fold">
-              <summary>
-                {STATUS_LABELS[record.dataStatus]} · Fonte e limiti
-              </summary>
-              <p>{record.caveat}</p>
-              <p>
-                {record.source.url ? (
-                  <a href={record.source.url} target="_blank" rel="noreferrer">
-                    {record.source.label}
-                    <ExternalLink size={16} aria-hidden="true" />
-                  </a>
-                ) : (
-                  record.source.label
-                )}
-                . {record.source.note}
-              </p>
-              <p>Aggiornamento · {formatDate(record.lastUpdated)}</p>
-            </details>
-          </article>
-        ))}
-      </details>
-    </section>
-  );
-}
-
 export function MacchinaComunale() {
   return (
     <div className="civic-wrap civic-workforce">
-      <SectionCover section="chi-governa" title="Macchina comunale">
+      <SectionCover section="chi-governa" title="Personale e assunzioni">
         <p>
           Quanti posti sono coperti e quali assunzioni ha programmato il
           Comune?
         </p>
         <Link href="/incarichimetro">
-          Incarichi e consulenze <ArrowRight size={17} aria-hidden="true" />
+          Fornitori e incarichi <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </SectionCover>
       <div className="work-split work-official">
@@ -417,7 +206,6 @@ export function MacchinaComunale() {
         <HiringPlan />
       </div>
       <AdministrativeSources />
-      <SampleStaffing />
       <section
         aria-labelledby="metodologia-macchina-comunale"
         className="work-block"
@@ -428,31 +216,27 @@ export function MacchinaComunale() {
           </summary>
           <div className="max-w-prose">
             <p>
-              Il modulo descrive capacità amministrativa, organico e stato delle
-              fonti a livello aggregato. Un dato mancante, non rintracciato o da
+              La pagina descrive organico e assunzioni a livello di tutto il
+              Comune. Un dato mancante, non rintracciato o da
               verificare indica una esigenza di documentazione e non costituisce
               prova di negligenza, illecito, inefficienza individuale o
               responsabilità personale.
             </p>
             <p>
-              Il tasso di scopertura è calcolato come posti vacanti diviso
-              organico previsto solo quando entrambi i dati sono presenti. In
-              assenza di campi necessari, l'indicatore resta non calcolabile per
-              evitare inferenze non supportate.
+              La percentuale di posti vacanti è la differenza fra dotazione e
+              posti coperti, divisa per la dotazione. Le due cifre hanno date
+              diverse, indicate accanto.
             </p>
             <p>
-              La sostituzione dei dati di esempio dovrà documentare fonte, data
-              di aggiornamento, metodo di estrazione e limiti d'uso pubblico per
-              ogni dato, privilegiando PIAO, dotazione organica, piano dei
-              fabbisogni, Amministrazione Trasparente e atti ufficiali
-              pubblicati. Fonti giornalistiche o segnalazioni pubbliche possono
+              I dati vengono da PIAO, dotazione organica, piano dei fabbisogni e
+              atti ufficiali pubblicati. Fonti giornalistiche o segnalazioni pubbliche possono
               orientare verifiche e richieste di accesso, ma restano escluse dai
               conteggi finché non sono riscontrate con documenti primari e vanno
               riesaminate, ritirate o declassate in caso di rettifiche, nuove
               fonti ufficiali o riscontro insufficiente.
             </p>
 
-            <h3>Applicazione al modulo Macchina comunale</h3>
+            <h3>Applicazione a questa pagina</h3>
             <ul>
               {MACCHINA_COMUNALE_SECONDARY_SOURCE_APPLICATION.map((item) => (
                 <li key={item}>{item}</li>
@@ -466,7 +250,7 @@ export function MacchinaComunale() {
         aria-label="Strumenti per verificare le fonti"
       >
         <Link href="/accesso-civico">
-          FOIA / Accesso civico <ArrowRight size={16} aria-hidden="true" />
+          Chiedi un documento <ArrowRight size={16} aria-hidden="true" />
         </Link>
         <Link href="/monitoraggio">
           Monitor civico <ArrowRight size={16} aria-hidden="true" />
