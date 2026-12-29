@@ -45,7 +45,7 @@ export const RELEASES: readonly NewsItem[] = [
     title: "Un solo Atlante",
     text: "Una mappa per nove temi. Ogni fatto si divide sulla superficie del suo luogo: quartiere, via o punto.",
     href: "/esplora/mappe",
-    ref: 2687,
+    ref: 2722,
   },
   {
     on: "2026-12-29",
