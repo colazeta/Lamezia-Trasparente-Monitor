@@ -1,7 +1,7 @@
 import { useState } from "react";
 import snapshot from "@/data/donazioneMidollo2025.json";
 
-const fmt = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+const fmt = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 });
 type Metric = "recruitment_index" | "donation_index";
 
 export function BoneMarrowDonationDatasetCard() {

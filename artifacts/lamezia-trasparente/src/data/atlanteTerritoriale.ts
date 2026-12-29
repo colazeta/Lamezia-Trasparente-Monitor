@@ -971,6 +971,7 @@ function formatDistributionRange(min: number, max: number) {
     !Number.isInteger(max) ||
     Math.abs(max - min) < 10;
   const formatter = new Intl.NumberFormat("it-IT", {
+    useGrouping: "always",
     maximumFractionDigits: needsDecimals ? 1 : 0,
   });
 
@@ -996,8 +997,8 @@ export function getAvailableIndicators(collection: AtlanteFeatureCollection) {
   );
 }
 
-const percentageFormat = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
-const valueFormat = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 });
+const percentageFormat = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 });
+const valueFormat = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 2 });
 
 export function formatAtlanteValue(value: number | null, unitLabel: string) {
   if (value === null) {

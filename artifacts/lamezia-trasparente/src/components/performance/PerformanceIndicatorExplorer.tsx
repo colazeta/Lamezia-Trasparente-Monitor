@@ -154,7 +154,7 @@ function CategoryChip({
       variant={active ? "brand" : "outline"}
       onClick={onClick}
       aria-pressed={active}
-      className="h-9 rounded-full"
+      className="min-h-11 rounded-lg"
     >
       {label}
       {count !== undefined ? (
@@ -292,7 +292,7 @@ function IndicatorCard({ indicator }: { indicator: PerformanceIndicator }) {
   return (
     <Link
       href={`/performance/${indicator.id}`}
-      className="group flex flex-col rounded-xl border border-card-border bg-card p-5 shadow-sm transition-colors hover-elevate hover:border-brand/40"
+      className="group flex flex-col rounded-lg border border-border bg-card p-5 hover-elevate"
     >
       <div className="flex items-start justify-between gap-3">
         <h4 className="line-clamp-2 font-display font-bold leading-snug text-foreground">

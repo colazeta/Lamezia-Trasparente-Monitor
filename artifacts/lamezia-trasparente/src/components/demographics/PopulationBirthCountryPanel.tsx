@@ -72,13 +72,13 @@ type BirthCountryResponse = {
 function formatPeople(value: number | null) {
   return value === null
     ? "—"
-    : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(value);
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(value);
 }
 
 function formatPercent(value: number | null) {
   return value === null
     ? "—"
-    : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value)}%`;
+    : `${new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value)}%`;
 }
 
 function statusLabel(status: SourceStatus) {
@@ -252,6 +252,7 @@ export function PopulationBirthCountryPanel() {
             shareDelta === null
               ? "—"
               : `${shareDelta >= 0 ? "+" : ""}${new Intl.NumberFormat("it-IT", {
+                  useGrouping: "always",
                   maximumFractionDigits: 1,
                 }).format(shareDelta)} p.p.`
           }

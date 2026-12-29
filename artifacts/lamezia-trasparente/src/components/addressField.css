@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  border-radius: .7rem;
+  border-radius: var(--corner-panel);
   background: hsl(var(--primary) / .055);
 }
 .addr code {
@@ -10,7 +10,7 @@
   display: flex;
   min-width: 0;
   padding-left: .9rem;
-  font: 500 .83rem/1.4 var(--app-font-sans);
+  font: 500 var(--type-13)/1.4 var(--app-font-sans);
   color: hsl(var(--muted-foreground));
 }
 .addr code span {
@@ -26,7 +26,7 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: .7rem;
+  border-radius: var(--corner-panel);
   color: hsl(var(--primary));
 }
 .addr-command:hover { background: hsl(var(--primary) / .08); }

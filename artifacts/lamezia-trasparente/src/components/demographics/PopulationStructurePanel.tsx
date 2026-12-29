@@ -84,19 +84,19 @@ type StructureResponse = {
 };
 
 function formatPeople(value: number) {
-  return new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(value);
 }
 
 function formatPercent(value: number | null) {
   return value === null
     ? "—"
-    : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value)}%`;
+    : `${new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value)}%`;
 }
 
 function formatIndex(value: number | null) {
   return value === null
     ? "—"
-    : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value);
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value);
 }
 
 function statusLabel(status: SourceStatus) {

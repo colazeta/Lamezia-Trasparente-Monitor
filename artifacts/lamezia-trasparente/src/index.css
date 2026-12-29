@@ -177,7 +177,7 @@
   --destructive: 0 75% 48%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 220 16% 88%;
+  --input: 218 15% 58%;
   --ring: 219 89% 46%;
 
   --chart-1: 219 89% 50%;
@@ -191,6 +191,31 @@
   --app-font-mono: var(--app-font-sans);
 
   --radius: 0.5rem;
+  /* Raggi: segno in un grafico, comando o campo, riquadro o immagine, foglio in primo piano. */
+  --corner-mark: 4px;
+  --corner-panel: 0.75rem;
+  --corner-sheet: 1rem;
+  /* Scala del testo. Il numero è il corpo in pixel con il carattere predefinito del browser.
+     12 note e chiavi · 13 didascalie · 14 dati secondari · 15 comandi · 16 testo
+     17 testo in evidenza · 18–24 voci e titoli interni · 28–32 cifre. */
+  --type-12: 0.75rem;
+  --type-13: 0.8125rem;
+  --type-14: 0.875rem;
+  --type-15: 0.9375rem;
+  --type-16: 1rem;
+  --type-17: 1.0625rem;
+  --type-18: 1.125rem;
+  --type-20: 1.25rem;
+  --type-22: 1.375rem;
+  --type-24: 1.5rem;
+  --type-28: 1.75rem;
+  --type-32: 2rem;
+  /* Il nome accanto alla lampada, fuori dalla scala. */
+  --brand-size: 1.6rem;
+  /* Movimento dei comandi: risposta al puntatore, apertura di un pannello. */
+  --motion-quick: 0.14s;
+  --motion-panel: 0.22s;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -273,7 +298,7 @@
   --destructive: 0 72% 56%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 222 28% 22%;
+  --input: 216 16% 50%;
   --ring: 216 94% 62%;
 
   --chart-1: 216 94% 64%;
@@ -290,6 +315,16 @@
 
   html {
     scroll-padding-top: 5rem;
+    /* Una pagina corta non sposta la griglia di quella lunga. */
+    scrollbar-gutter: stable;
+  }
+  /* Le mappe arrivano al bordo: lì la barra non c’è mai. */
+  html:has([data-atlas="true"]) {
+    scrollbar-gutter: auto;
+  }
+  /* Con lo spazio già riservato, le finestre non devono compensarlo. */
+  html:not(:has([data-atlas="true"])) body[data-scroll-locked] {
+    margin-right: 0 !important;
   }
   /* La barra in basso galleggia: chi scorre con Tab deve vedere dove si trova. */
   @media (max-width: 63.99rem) {
@@ -302,6 +337,11 @@
     @apply font-sans antialiased leading-relaxed bg-background text-foreground selection:bg-brand/25 selection:text-foreground;
     background-image: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted) / 0.45) 100%);
     min-height: 100dvh;
+  }
+
+  /* Dentro un testo già marcato `bolder` arriva a 900: qui il grassetto è uno. */
+  b, strong {
+    font-weight: 700;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -358,7 +398,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 0.3rem;
+    border-radius: var(--corner-mark);
   }
   .row-target :is(a, button, summary, details[open]):not(.row-open) {
     position: relative;
@@ -439,7 +479,7 @@
   display: inline-block;
   padding-block: 0.375rem;
   color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   line-height: 1.4;
 }
 .source-closed svg {

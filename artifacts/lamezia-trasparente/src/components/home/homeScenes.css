@@ -84,7 +84,7 @@
   gap: .4rem;
   min-height: 2.75rem;
   color: var(--cream);
-  font-size: .95rem;
+  font-size: var(--type-15);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: hsl(38 82% 66% / .7);
@@ -218,10 +218,10 @@
   padding-top: .42rem;
 }
 .civic-bulletin .civic-date-stamp[data-tone="brand"] > span:first-child { background-color: var(--brick); }
-.civic-bulletin .civic-date-stamp > strong { font: 400 1.75rem/1.12 Georgia, "Times New Roman", serif; }
+.civic-bulletin .civic-date-stamp > strong { font: 400 var(--type-28)/1.12 Georgia, "Times New Roman", serif; }
 .civic-bulletin .civic-date-stamp > span:last-child { color: hsl(28 24% 27%); }
 .civic-bulletin .home-leaf { border-radius: .5rem; background: var(--page); color: hsl(28 24% 27%); }
-.civic-bulletin .home-leaf > strong { font: 400 1.75rem/1.12 Georgia, "Times New Roman", serif; color: hsl(20 32% 12%); }
+.civic-bulletin .home-leaf > strong { font: 400 var(--type-28)/1.12 Georgia, "Times New Roman", serif; color: hsl(20 32% 12%); }
 
 .civic-bulletin .home-contracts li:first-child { border-top: 0; }
 .civic-bulletin .home-contracts li a { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .3rem 1.1rem; align-content: center; }

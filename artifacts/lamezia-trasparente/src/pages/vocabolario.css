@@ -12,7 +12,7 @@
   color: var(--ink);
   padding-block: 0 3rem;
   background: var(--parchment);
-  font-size: 1rem;
+  font-size: var(--type-16);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -68,7 +68,7 @@
 .voc-places,
 .voc-label {
   color: var(--rust);
-  font-size: .75rem;
+  font-size: var(--type-12);
   font-weight: 700;
 }
 .voc-places {
@@ -122,8 +122,8 @@
 .voc-tabs span {
   padding: 0.07rem 0.48rem;
   background: color-mix(in srgb, currentColor 8%, var(--paper));
-  font-size: 0.78rem;
-  border-radius: 0.32rem;
+  font-size: var(--type-12);
+  border-radius: var(--corner-mark);
   font-variant-numeric: tabular-nums;
 }
 .voc-tabs button:hover,
@@ -135,7 +135,7 @@
 }
 .voc-propose {
   min-height: 2.6rem;
-  font-size: 0.92rem;
+  font-size: var(--type-15);
   font-weight: 600;
 }
 .voc-propose svg {
@@ -155,14 +155,14 @@
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--field);
-  border-radius: 0.55rem;
+  border-radius: var(--radius);
   min-height: 3rem;
-  font-size: 0.95rem;
+  font-size: var(--type-15);
 }
 .voc .voc-outline,
 .voc .voc-shuffle {
   justify-content: center;
-  font-size: 0.92rem;
+  font-size: var(--type-15);
   font-weight: 600;
 }
 .voc .voc-shuffle {
@@ -208,7 +208,7 @@
   height: 100%;
 }
 .voc .voc-search input {
-  font-size: 1rem;
+  font-size: var(--type-16);
 }
 .voc .voc-select select {
   cursor: pointer;
@@ -229,14 +229,14 @@
   min-width: 2.25rem;
   min-height: 2.25rem;
   padding: 0.2rem 0.48rem;
-  font: bold 1.02rem/1.1 var(--serif);
-  border-radius: 0.38rem;
+  font: bold var(--type-16)/1.1 var(--serif);
+  border-radius: var(--radius);
 }
 .voc-alphabet button:first-child,
 .voc-alphabet .voc-clear {
   font-weight: 600;
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: var(--type-14);
 }
 .voc-alphabet button:first-child {
   margin-right: 0.55rem;
@@ -254,7 +254,7 @@
   color: var(--rust);
 }
 .voc-bar {
-  font-size: 0.86rem;
+  font-size: var(--type-14);
   font-variant-numeric: tabular-nums;
   color: var(--soft);
   min-height: 2.7rem;
@@ -265,14 +265,14 @@
 .voc-linked-words b,
 .voc-cross span b {
   display: block;
-  font: bold 1.28rem/1.24 var(--serif);
+  font: bold var(--type-20)/1.24 var(--serif);
 }
 .voc small,
 .voc-note,
 .voc-muted,
 .voc-method p {
   color: var(--soft);
-  font-size: 0.88rem;
+  font-size: var(--type-14);
 }
 .voc-biblio small {
   display: block;
@@ -284,7 +284,7 @@
   outline: none;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 0.85rem;
+  border-radius: var(--corner-panel);
   box-shadow:
     0 3px 6px hsl(var(--foreground) / 0.025),
     0 14px 36px hsl(var(--foreground) / 0.04);
@@ -335,7 +335,7 @@
 }
 .voc-prose {
   text-wrap: pretty;
-  font-size: 1.05rem;
+  font-size: var(--type-17);
   line-height: 1.7;
   margin: 0.85rem 0 0.6rem;
   max-width: 66ch;
@@ -346,7 +346,7 @@
   padding-top: 1.2rem;
 }
 .voc-card h3 {
-  font: bold 1.35rem/1.24 var(--serif);
+  font: bold var(--type-22)/1.24 var(--serif);
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
 }
@@ -362,7 +362,7 @@
 }
 .voc-form b {
   display: block;
-  font: bold 1.45rem/1.25 var(--serif);
+  font: bold var(--type-24)/1.25 var(--serif);
 }
 .voc-form small {
   display: block;
@@ -372,7 +372,7 @@
 .voc-biblio a,
 .voc form a {
   color: var(--link);
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
@@ -385,7 +385,7 @@
   margin-top: 1rem;
 }
 .voc-origin em {
-  font: italic 1.24rem var(--serif);
+  font: italic var(--type-20) var(--serif);
 }
 .voc-origin p + p {
   margin-top: 0.25rem;
@@ -404,7 +404,7 @@
   color: var(--ink);
   padding: 0.75rem;
   border: 1px solid var(--line);
-  border-radius: 0.45rem;
+  border-radius: var(--radius);
 }
 .voc-cross {
   margin-top: 0.7rem;
@@ -436,8 +436,8 @@
   margin: 1.8rem 0 1.2rem;
   padding: 1.3rem 1.5rem;
   background: var(--wash);
-  border-radius: 0.5rem;
-  font: italic 1.6rem/1.45 var(--serif);
+  border-radius: var(--radius);
+  font: italic var(--type-24)/1.45 var(--serif);
 }
 .voc-empty {
   max-width: 40rem;
@@ -450,7 +450,7 @@
 }
 .voc-empty h2,
 .voc dialog h2 {
-  font: 600 1.75rem/1.2 var(--serif);
+  font: 600 var(--type-28)/1.2 var(--serif);
   color: var(--ink);
 }
 .voc-method {
@@ -461,16 +461,9 @@
 .voc-method summary {
   font-weight: 600;
 }
-.voc-method summary::after {
-  content: "+";
-  margin-left: auto;
-}
-.voc-method[open] summary::after {
-  content: "−";
-}
 .voc-method p {
   max-width: 76ch;
-  font-size: 1rem;
+  font-size: var(--type-16);
 }
 .voc-atlas {
   flex-wrap: wrap;
@@ -484,7 +477,7 @@
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: var(--corner-panel);
 }
 .voc dialog::backdrop {
   background: hsl(var(--foreground) / 0.48);
@@ -499,7 +492,7 @@
 .voc dialog label {
   margin-bottom: 0.8rem;
   font-weight: 600;
-  font-size: 0.93rem;
+  font-size: var(--type-15);
 }
 .voc dialog :is(input, textarea, select) {
   margin-top: 0.2rem;
@@ -507,7 +500,7 @@
 }
 .voc dialog p {
   color: var(--soft);
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   margin: 0.8rem 0;
 }
 .voc-atlas {
@@ -572,7 +565,7 @@
   }
   .voc .voc-tools select,
   .voc dialog :is(input, textarea, select) {
-    font-size: 1rem;
+    font-size: var(--type-16);
   }
 }
 @media (max-width: 56rem) {
@@ -583,7 +576,7 @@
     font-size: 5.6vw;
   }
   .voc-places {
-    font-size: .75rem;
+    font-size: var(--type-12);
   }
   .voc-tools {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -598,7 +591,7 @@
     min-width: 2rem;
   }
   .voc-form b {
-    font-size: 1.22rem;
+    font-size: var(--type-20);
   }
   .voc-card > .voc-bar {
     flex-wrap: wrap;
@@ -626,7 +619,7 @@
   .voc-places {
     justify-content: center;
     letter-spacing: 0.09em;
-    font-size: clamp(.75rem, 2.75vw, .75rem);
+    font-size: var(--type-12);
   }
   .voc-places::before {
     display: none;
@@ -648,12 +641,12 @@
     gap: clamp(0.85rem, 3.85vw, 1.3rem);
   }
   .voc-tabs button {
-    font-size: 0.9rem;
+    font-size: var(--type-14);
     gap: 0.27rem;
     min-height: 2.9rem;
   }
   .voc-tabs span {
-    font-size: .75rem;
+    font-size: var(--type-12);
     padding: 0.04rem 0.28rem;
   }
   .voc-tabs svg,
@@ -678,7 +671,7 @@
     clip-path: inset(50%);
   }
   .voc-propose {
-    font-size: 0.85rem;
+    font-size: var(--type-13);
     gap: 0.3rem;
   }
   .voc-tools {
@@ -730,19 +723,19 @@
   }
   .voc-card > .voc-bar {
     margin-bottom: 0.55rem;
-    font-size: 0.81rem;
+    font-size: var(--type-13);
     row-gap: 0.52rem;
   }
   .voc-label {
-    font-size: .75rem;
+    font-size: var(--type-12);
   }
   .voc-prose {
-    font-size: 1rem;
+    font-size: var(--type-16);
     line-height: 1.6;
     margin-top: 0.62rem;
   }
   .voc-card blockquote {
-    font-size: 1.35rem;
+    font-size: var(--type-22);
     margin: 1.15rem 0;
     padding: 1rem;
   }
@@ -767,7 +760,7 @@
   }
   .voc-alphabet button {
     min-width: 1.65rem;
-    font-size: 0.92rem;
+    font-size: var(--type-14);
     padding-inline: 0.2rem;
   }
   .voc-alphabet button:first-child {
@@ -806,7 +799,7 @@
 
 .voc[data-proverbs="true"] .voc-alphabet button {
   font-family: inherit;
-  font-size: 0.89rem;
+  font-size: var(--type-14);
   font-weight: 600;
   padding-inline: 0.78rem;
 }
@@ -821,12 +814,12 @@
 }
 .voc-saying > p {
   margin-top: 0.65rem;
-  font: bold 1.25rem/1.3 var(--serif);
+  font: bold var(--type-20)/1.3 var(--serif);
 }
 .voc-example {
   padding: 1rem 1.25rem;
   background: var(--wash);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   margin-top: 1.15rem;
 }
 .voc-example h3 {
@@ -838,7 +831,7 @@
   font-weight: 400;
 }
 .voc-example p {
-  font: 1.24rem/1.4 var(--serif);
+  font: var(--type-20)/1.4 var(--serif);
 }
 @media (max-width: 53rem) {
   .voc-tabs svg,
@@ -867,7 +860,7 @@
     padding-inline: 0.52rem;
   }
   .voc-saying h2 {
-    font-size: 1.95rem;
+    font-size: var(--type-28);
   }
 }
 
@@ -878,7 +871,7 @@
 .voc-cover {
   position: relative;
   isolation: isolate;
-  border-radius: 20px;
+  border-radius: var(--corner-sheet);
   overflow: hidden;
   background: hsl(195 100% 11%);
   color: hsl(41 100% 93%);
@@ -929,7 +922,7 @@
   height: 50px;
 }
 .voc .voc-search input {
-  border-radius: 14px;
+  border-radius: var(--corner-panel);
 }
 .voc-controls .voc-nav {
   margin: 0;
@@ -947,7 +940,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.92rem;
+  font-size: var(--type-15);
 }
 .voc-actions {
   justify-content: space-between;
@@ -979,7 +972,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  font: 700 1.22rem/1.3 var(--app-font-sans, sans-serif);
+  font: 700 var(--type-20)/1.3 var(--app-font-sans, sans-serif);
 }
 .voc .voc-card h3::after {
   content: "";
@@ -1048,7 +1041,7 @@
     grid-area: auto;
     justify-self: stretch;
     width: auto;
-    font-size: 0.95rem;
+    font-size: var(--type-15);
     gap: 0.5rem;
   }
   .voc .voc-controls .voc-tools .voc-select {
@@ -1140,7 +1133,7 @@ body:has(.voc-cover) .civic-strip {
   scroll-margin-block: 6rem;
 }
 .voc-trigger span:first-child {
-  font: bold 1.28rem/1.2 var(--serif);
+  font: bold var(--type-20)/1.2 var(--serif);
 }
 .voc-trigger span {
   min-width: 0;
@@ -1149,7 +1142,7 @@ body:has(.voc-cover) .civic-strip {
 .voc-trigger i {
   display: block;
   color: var(--soft);
-  font: italic 1rem var(--serif);
+  font: italic var(--type-16) var(--serif);
 }
 .voc-trigger:hover span:first-child {
   text-decoration: underline;
@@ -1159,7 +1152,7 @@ body:has(.voc-cover) .civic-strip {
   font-size: clamp(1.7rem, 6.6vw, 2.4rem);
 }
 .voc-trigger[aria-expanded="true"] span + span {
-  font-size: 1.25rem;
+  font-size: var(--type-20);
   border-left: 1px solid var(--line);
   padding-left: 1rem;
 }
@@ -1173,12 +1166,12 @@ body:has(.voc-cover) .civic-strip {
   display: block;
   color: var(--soft);
   margin-top: 0.25rem;
-  font-size: 1rem;
+  font-size: var(--type-16);
   border: none;
   padding: 0;
 }
 .voc[data-texts="true"] .voc-trigger[aria-expanded="true"] span:first-child {
-  font: 600 0.92rem var(--app-font-sans, sans-serif);
+  font: 600 var(--type-15) var(--app-font-sans, sans-serif);
   color: var(--rust);
 }
 .voc-results .voc-card {
@@ -1193,7 +1186,7 @@ body:has(.voc-cover) .civic-strip {
 }
 .voc-variants .voc-attestations {
   background: hsl(var(--muted));
-  border-radius: 14px;
+  border-radius: var(--corner-panel);
   padding: 4px 15px;
   margin: 0;
 }
@@ -1212,10 +1205,10 @@ body:has(.voc-cover) .civic-strip {
   margin: 0;
 }
 .voc-attestations dt {
-  font-size: 1rem;
+  font-size: var(--type-16);
 }
 .voc-attestations .voc-form b {
-  font-size: 1.26rem;
+  font-size: var(--type-20);
 }
 .voc-attestations .voc-form + .voc-form {
   margin-top: 0.25rem;
@@ -1227,25 +1220,12 @@ body:has(.voc-cover) .civic-strip {
 .voc-references {
   margin: 0.5rem 0;
 }
-.voc-references summary {
-  list-style: none;
-}
-.voc-references summary::-webkit-details-marker {
-  display: none;
-}
-.voc-references summary::after {
-  content: "+";
-  font-size: 1.4rem;
-}
-.voc-references[open] summary::after {
-  content: "−";
-}
 .voc-references p {
   margin-block: 0.45rem;
 }
 .voc-footer {
   border-top: 1px solid var(--line);
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   margin-top: 0.75rem;
 }
 .voc-footer button {
@@ -1261,7 +1241,7 @@ body:has(.voc-cover) .civic-strip {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
   .voc-trigger span:first-child {
-    font-size: 1.45rem;
+    font-size: var(--type-24);
   }
   .voc-results .voc-card {
     padding-inline: 0.75rem;
@@ -1287,7 +1267,7 @@ body:has(.voc-cover) .civic-strip {
     margin-top: 0.35rem;
   }
   .voc-attestations .voc-form b {
-    font-size: 1.55rem;
+    font-size: var(--type-24);
   }
   .voc-card p {
     max-width: 72ch;

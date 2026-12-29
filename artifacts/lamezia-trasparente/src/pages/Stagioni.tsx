@@ -28,7 +28,7 @@ const MODES: { id: Mode; label: string; week: number }[] = [
 ];
 const modes = weeks.map(modeOf);
 
-const whole = (n: number) => Math.round(n).toLocaleString("it-IT");
+const whole = (n: number) => Math.round(n).toLocaleString("it-IT", { useGrouping: "always" });
 const longDate = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "long",
   timeZone: "UTC",
@@ -90,7 +90,7 @@ function Years({ week, mode }: { week: Week; mode: Mode }) {
     setPicked(Math.max(0, Math.min(week.years.length - 1, selected + move)));
   };
   const reading = wet
-    ? `${rain.toLocaleString("it-IT")} mm`
+    ? `${rain.toLocaleString("it-IT", { useGrouping: "always" })} mm`
     : `da ${whole(min)}° a ${whole(max)}°`;
 
   return (
