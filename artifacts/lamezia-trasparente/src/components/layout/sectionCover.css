@@ -83,7 +83,10 @@
     min-height: clamp(6.75rem, 28vw, 11rem);
     padding-block: .8rem;
     font-size: clamp(1.875rem, 8.4vw, 3.25rem);
-    hyphens: auto;
+    /* Una parola lunga prende lo spazio che le serve, senza andare a capo a metà. */
+    min-width: min-content;
+    overflow-wrap: break-word;
+    hyphens: manual;
   }
   .lumera-cover > .lumera-caption { max-width: none; margin-top: 0; }
   .lumera-art { width: 66%; height: clamp(6.75rem, 28vw, 11rem); bottom: auto; }

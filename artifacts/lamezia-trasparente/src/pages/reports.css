@@ -79,7 +79,7 @@
   color: hsl(var(--primary-foreground));
   padding-inline: 1.2rem;
   justify-content: center;
-  border-radius: 2rem;
+  border-radius: var(--radius);
 }
 .reports-primary:hover { background: hsl(var(--primary) / .9); }
 .reports-sources, .reports-row { border-block: var(--report-rule); }
