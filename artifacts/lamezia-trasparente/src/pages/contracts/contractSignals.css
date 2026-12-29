@@ -51,7 +51,7 @@
   min-height: 2.75rem;
   padding-inline: .9rem;
   border: 1px solid hsl(var(--border));
-  border-radius: 2rem;
+  border-radius: var(--radius);
   background: hsl(var(--card));
   font-size: .9375rem;
   font-weight: 600;
