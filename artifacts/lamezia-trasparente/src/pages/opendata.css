@@ -110,6 +110,7 @@
 .od-themes { grid-area: 1 / 1; }
 .od-list { grid-area: 1 / 2; }
 .od-themes, .od-list { min-width: 0; }
+.od-page > .od-themes { margin-top: .75rem; }
 .od-list-heading, .od-themes > h2 {
   padding-bottom: 1.05rem;
   border-bottom: var(--od-rule);
@@ -295,7 +296,7 @@
     display: flex;
     align-items: baseline;
     gap: .5rem 1.5rem;
-    margin-block: .25rem 1.25rem;
+    margin-block: .85rem 1.25rem;
   }
   .od-page > .od-themes > h2 { flex: none; padding: 0; border: 0; }
   .od-page > .od-themes .od-topics {
