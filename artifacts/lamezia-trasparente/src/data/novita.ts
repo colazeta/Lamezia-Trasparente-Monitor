@@ -43,7 +43,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "legalita",
     kind: "revision",
     title: "Cronache, confronto fra due anni",
-    text: "Mesi e categorie del 2026 accanto al 2025. La mappa si filtra per anno, le schede si sfogliano una dopo l’altra.",
+    text: "Mesi e categorie del 2026 accanto al 2025. La mappa si filtra per anno, le schede si sfogliano.",
     href: "/cronaca",
     ref: 2713,
   },

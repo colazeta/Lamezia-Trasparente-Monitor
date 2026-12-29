@@ -95,7 +95,8 @@ function Confronto({
       ).length;
     }),
   );
-  const max = Math.max(1, ...serie.flat());
+  // One or two episodes must not fill the whole height.
+  const max = Math.max(4, ...serie.flat());
   const indice =
     scelto ?? (Number((giorno || filtro).slice(5, 7)) || fine || 1) - 1;
   const chiavi = (e: Episodio) =>
@@ -235,7 +236,7 @@ function Confronto({
                       </>
                     )}
                   </span>
-                  <span>{m}</span>
+                  <span>{m[0]}<span className="cr-resto">{m.slice(1)}</span></span>
                 </button>
               );
             })}
@@ -486,6 +487,9 @@ export function Statistiche(props: Props) {
       )
       .map((t) => t.codice),
   );
+  const intervalli = items.filter(
+    ({ temporal: t }) => t.end && t.end.slice(0, 7) !== t.start.slice(0, 7),
+  ).length;
   const mostraFamiglie = !famiglia && !tipo;
   const nomeTipo = (codice: string) =>
     voci.find((v) => v.codice === codice)?.tipologia ?? codice;
@@ -627,7 +631,7 @@ export function Statistiche(props: Props) {
         <p>
           La rassegna descrive le notizie raccolte, non il rischio di reato. Il
           confronto annuale usa i mesi conclusi. Il grafico mensile esclude gli
-          intervalli tra più mesi. I luoghi e gli sviluppi riguardano tutta la
+          intervalli tra più mesi, {intervalli} in questa selezione. I luoghi e gli sviluppi riguardano tutta la
           selezione. Ogni episodio conta una volta per categoria. Per gli
           sviluppi compare solo la fase più recente.
         </p>

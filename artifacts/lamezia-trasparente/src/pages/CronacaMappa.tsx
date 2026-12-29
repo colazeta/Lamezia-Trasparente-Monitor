@@ -107,6 +107,14 @@ function immagine(valori: Float64Array) {
 const nomePeriodo = (p: string) => p === "intervallo" ? "Tra più mesi"
   : new Date(p + "-01T12:00:00").toLocaleDateString("it-IT", { month: "long", year: "numeric" });
 
+// The full name stays in the list and in the button title.
+const breve: Record<string, string> = {
+  "Area industriale Papa Benedetto XVI": "Area industriale",
+  "Zona dell’ospedale Giovanni Paolo II": "Ospedale",
+  "Litorale lametino": "Litorale",
+  "Corso Giovanni Nicotera": "Corso Nicotera",
+};
+
 type Zona = { luogo: Episodio["luogo"]; n: number };
 
 function Etichette({ zone, scegli }: { zone: Zona[]; scegli: (id: string) => void }) {
@@ -122,11 +130,11 @@ function Etichette({ zone, scegli }: { zone: Zona[]; scegli: (id: string) => voi
     if (centro.x < 0 || centro.y < 0 || centro.x > size.x || centro.y > size.y) return null;
     const x = Math.max(70, Math.min(size.x - 70, centro.x));
     const y = Math.max(92, Math.min(size.y - 48, centro.y));
-    if (occupati.some(p => Math.abs(x-p.x)<140 && Math.abs(y-p.y)<48)) return null;
+    if (occupati.some(p => Math.abs(x-p.x)<158 && Math.abs(y-p.y)<46)) return null;
     occupati.push({ x,y });
     return <button type="button" className="cr-local" key={luogo.id}
-      style={{left:x,top:y}} title={luogo.nome} onClick={() => scegli(luogo.id)}>
-      <b>{n}</b><span>{luogo.nome}</span>
+      style={{left:x,top:y}} title={luogo.nome} aria-label={`${luogo.nome}, ${n} ${n === 1 ? "episodio" : "episodi"}`} onClick={() => scegli(luogo.id)}>
+      <b>{n}</b><span>{breve[luogo.nome] ?? luogo.nome}</span>
     </button>;
   })}</>, layer);
 }

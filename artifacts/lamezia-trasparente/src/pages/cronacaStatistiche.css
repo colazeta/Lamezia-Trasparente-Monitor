@@ -144,6 +144,9 @@
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
 }
+@container (width < 20rem) {
+  .cr-duo .cr-resto { display: none; }
+}
 @container (width < 18rem) {
   .cr-month-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -279,6 +282,7 @@
 }
 .cr-cross {
   overflow: auto;
+  scroll-padding: 7rem 1rem 1rem 8rem;
   max-height: 30rem;
   isolation: isolate;
 }

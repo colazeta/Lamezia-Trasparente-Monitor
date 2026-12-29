@@ -68,6 +68,7 @@
   font-size: .92rem;
   color: hsl(var(--foreground));
 }
+.cr-page .cr-map-tools button:enabled:hover, .cr-page .cr-scope button:enabled:hover { text-decoration: none; }
 .cr-map-tools > div button { min-height: 44px; padding-inline: .9rem; border-radius: .55rem; }
 .cr-page .cr-map-tools button[aria-pressed=true],
 .cr-page .cr-scope button[aria-pressed=true] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
@@ -112,7 +113,7 @@
   align-items: center;
   gap: .35rem;
   padding: .35rem .65rem .35rem .35rem;
-  max-width: 137px;
+  max-width: 168px;
   min-height: 40px;
   color: hsl(196 73% 14%);
   background: white;

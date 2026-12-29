@@ -15,6 +15,7 @@
   --sand: hsl(30 62% 50%);
   --rust: hsl(19 76% 34%);
   --note: hsl(40 73% 88%);
+  --accent: 38 48% 91%;
 }
 .dark .cr-page {
   --primary: 38 88% 78%;
@@ -27,6 +28,7 @@
   --sand: hsl(33 72% 62%);
   --rust: hsl(28 88% 72%);
   --note: hsl(36 30% 20%);
+  --accent: 200 34% 20%;
 }
 .cr-page a,
 .cr-page summary,
@@ -387,7 +389,7 @@
   padding: .55rem .8rem;
   max-width: 70ch;
   border-radius: .4rem;
-  background: hsl(var(--muted));
+  background: var(--note);
   font-size: .92rem;
   line-height: 1.5;
 }
@@ -715,6 +717,7 @@
 .cr-entry .cr-stamp small { display:inline; color:inherit; font-size:.78rem; font-weight:650; letter-spacing:.08em; }
 .cr-entry .cr-story { background:var(--paper); border-bottom:1px solid var(--leaf); }
 .cr-page .cr-entry .cr-story h3,.cr-page .cr-entry .cr-story button { font:700 1.2rem/1.28 var(--app-font-sans); letter-spacing:-.022em; text-align:left; color:var(--ink); }
+.cr-stamp abbr { text-decoration:none; }
 .cr-lead { max-width:78ch; font-size:.95rem; line-height:1.5; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .cr-where { display:flex; flex-wrap:wrap; gap:.1rem .9rem; margin-top:.45rem; font-size:.84rem; line-height:1.35; color:hsl(var(--muted-foreground)); }
 .cr-where span:first-child:not(:last-child) { font-weight:600; color:var(--rust); }
