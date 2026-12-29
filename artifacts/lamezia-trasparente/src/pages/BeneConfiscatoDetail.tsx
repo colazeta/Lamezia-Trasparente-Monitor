@@ -10,7 +10,6 @@ import {
   Building2,
   Landmark,
   ExternalLink,
-  Info,
   FileText,
   Home,
 } from "lucide-react";
@@ -21,13 +20,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import {
   ConfiscatedAssetsMap,
   STATUS_LABEL,
@@ -76,7 +70,7 @@ function formatDate(value: string | null | undefined) {
 export function BeneConfiscatoDetail() {
   const params = useParams();
   const slug = params.slug ?? "";
-  const { data: asset, isLoading, error } = useGetConfiscatedAsset(slug);
+  const { data: asset, isLoading, error, refetch } = useGetConfiscatedAsset(slug);
 
   if (isLoading) {
     return (
@@ -89,18 +83,13 @@ export function BeneConfiscatoDetail() {
 
   if (error || !asset) {
     return (
-      <div className="container mx-auto px-4 py-8 md:py-12">
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Info className="h-6 w-6" />
-            </EmptyMedia>
-            <EmptyTitle>Bene non trovato</EmptyTitle>
-            <EmptyDescription>
-              Il bene confiscato richiesto non esiste o non è più disponibile.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+      <div className="civic-wrap py-8 md:py-12">
+        <RecordUnavailable
+          error={error}
+          missing="Bene non trovato"
+          back={{ href: "/beni-confiscati", label: "Tutti i beni confiscati" }}
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }
@@ -117,6 +106,11 @@ export function BeneConfiscatoDetail() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
+      <PageMeta
+        title={asset.denominazione}
+        description="Bene sequestrato o confiscato a Lamezia Terme: stato, posizione e fonti."
+        path={`/beni-confiscati/${asset.slug}`}
+      />
       <Link href="/beni-confiscati">
         <Button
           variant="ghost"
@@ -132,7 +126,7 @@ export function BeneConfiscatoDetail() {
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-brand">
               <ShieldOff className="h-5 w-5" />
-              <span className="font-mono text-xs uppercase tracking-wider">
+              <span className="text-xs">
                 Bene confiscato alle mafie
               </span>
             </div>

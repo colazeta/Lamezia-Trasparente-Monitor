@@ -1,6 +1,5 @@
 .session-list-item,
-.session-next,
-.session-masthead-grid {
+.session-next {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: clamp(.85rem, 2vw, 1.5rem);
@@ -106,9 +105,7 @@
   padding-block: 1.25rem 4rem;
   overflow-wrap: anywhere;
 }
-.session-masthead { padding-block: 1.1rem 1.4rem; }
-.session-masthead-grid { align-items: center; }
-.session-masthead h1 { margin-top: .35rem; }
+.session-masthead { padding-bottom: 1.4rem; }
 .session-masthead .session-when { font-size: 1rem; }
 .session-review {
   margin-top: 1.4rem;
@@ -172,8 +169,7 @@
 .session-footnotes { padding-top: 0; }
 @media (max-width: 47.99rem) {
   .session-detail-page { padding-top: .75rem; }
-  .session-masthead { padding-block: .55rem 1rem; }
-  .session-masthead h1.civic-title { font-size: clamp(1.65rem, 6vw, 2.4rem); }
+  .session-masthead { padding-bottom: 1rem; }
   .session-masthead .session-when { font-size: .9rem; }
   .session-review { grid-template-columns: 1fr; gap: .5rem; margin-top: 1rem; }
   .session-review dd { font-size: .9rem; }

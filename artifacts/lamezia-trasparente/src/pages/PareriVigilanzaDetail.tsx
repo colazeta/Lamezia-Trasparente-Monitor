@@ -6,7 +6,6 @@ import {
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
 import {
-  AlertTriangle,
   ChevronLeft,
   Calendar,
   CalendarRange,
@@ -17,7 +16,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -35,6 +35,7 @@ export function PareriVigilanzaDetail() {
     data: opinion,
     isLoading,
     error,
+    refetch,
   } = useGetOversightOpinion(opinionId, {
     query: {
       enabled: !!opinionId,
@@ -46,7 +47,7 @@ export function PareriVigilanzaDetail() {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
         <Skeleton className="h-4 w-44 mb-6" />
-        <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-5">
+        <div className="border-t border-border py-6 md:py-8 space-y-5">
           <div className="flex gap-3">
             <Skeleton className="h-6 w-40" />
             <Skeleton className="h-6 w-28" />
@@ -65,27 +66,24 @@ export function PareriVigilanzaDetail() {
 
   if (error || !opinion) {
     return (
-      <div className="container mx-auto px-4 py-20">
-        <div className="mx-auto max-w-md text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
-            <AlertTriangle className="h-8 w-8" />
-          </div>
-          <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight mb-2">
-            Parere non trovato
-          </h1>
-          <p className="text-muted-foreground mb-6">
-            Il parere richiesto non esiste o non è più disponibile.
-          </p>
-          <Link href="/pareri">
-            <Button variant="brand">Torna ai Pareri</Button>
-          </Link>
-        </div>
+      <div className="civic-wrap py-8 md:py-12">
+        <RecordUnavailable
+          error={error}
+          missing="Parere non trovato"
+          back={{ href: "/pareri", label: "Tutti i pareri" }}
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
+      <PageMeta
+        title={opinion.title}
+        description={`${opinion.opinionType}, ${opinion.issuingBody}.`}
+        path={`/pareri/${opinion.id}`}
+      />
       <Link
         href="/pareri"
         className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors"
@@ -93,7 +91,7 @@ export function PareriVigilanzaDetail() {
         <ChevronLeft className="h-4 w-4 mr-1" /> Torna ai Pareri di Vigilanza
       </Link>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-muted/30 mb-8">
+      <div className="border-t border-border overflow-hidden mb-8">
         <span className="block h-1.5 w-full bg-brand" />
         <div className="p-6 md:p-8 space-y-5">
           <div className="flex items-center gap-2 flex-wrap">
@@ -137,7 +135,7 @@ export function PareriVigilanzaDetail() {
       <div className="grid lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2 space-y-8">
           <section>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+            <h2 className="text-sm font-semibold text-muted-foreground mb-3 flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-brand" /> Oggetto
             </h2>
             <p className="text-lg text-foreground leading-relaxed">
@@ -147,7 +145,7 @@ export function PareriVigilanzaDetail() {
 
           {opinion.body && (
             <section>
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-muted-foreground mb-3 flex items-center gap-2">
                 <FileText className="h-4 w-4 text-brand" /> Testo / Sintesi
               </h2>
               <div className="prose prose-slate dark:prose-invert max-w-none">
@@ -206,7 +204,7 @@ export function PareriVigilanzaDetail() {
                     ) : (
                       <div
                         key={doc.id}
-                        className="rounded-lg border border-border p-3 opacity-90"
+                        className="border-t border-border py-3 opacity-90"
                       >
                         {inner}
                       </div>

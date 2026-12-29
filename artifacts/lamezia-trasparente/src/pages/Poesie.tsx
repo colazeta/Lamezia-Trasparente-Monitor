@@ -29,12 +29,12 @@ const areaLabel = (area: Poem["area"]) =>
 
 function Reading({ poem }: { poem: Poem }) {
   return (
-    <div className="po-page">
+    <div className="pz-page">
       {poem.area === "lametino" ? (
-        <p className="po-label">{areaLabel(poem.area)}</p>
+        <p className="pz-label">{areaLabel(poem.area)}</p>
       ) : (
         <a
-          className="po-label inline-flex min-h-11 items-center gap-1"
+          className="pz-label inline-flex min-h-11 items-center gap-1"
           href={"/atlante-territoriale/?luogo=" + encodeURIComponent(localities[poem.area].atlas)}
           aria-label={nameOf(poem.area) + " nell’Atlante"}
         >
@@ -42,37 +42,37 @@ function Reading({ poem }: { poem: Poem }) {
         </a>
       )}
       <h2>{poem.title}</h2>
-      <p className="po-sign">{poem.author ?? unsigned}</p>
+      <p className="pz-sign">{poem.author ?? unsigned}</p>
       <SaveButton item={`p.${poem.id}`} />
       {poem.excerpt && (
         <blockquote cite={poem.url} aria-label="Estratto" lang="it-x-lametino">
           {poem.excerpt}
         </blockquote>
       )}
-      <p className="po-note">{poem.note}</p>
-      {poem.caution && <p className="po-credit">{poem.caution}</p>}
+      <p className="pz-note">{poem.note}</p>
+      {poem.caution && <p className="pz-credit">{poem.caution}</p>}
       <a
-        className="po-source"
+        className="pz-source"
         href={poem.url}
         target="_blank"
         rel="noopener noreferrer"
       >
         Leggi nella fonte <ArrowUpRight size={17} aria-hidden />
       </a>
-      <p className="po-credit">{poem.credit}</p>
+      <p className="pz-credit">{poem.credit}</p>
       {poem.author && poems.some((other) => other.id !== poem.id && other.author === poem.author) && (
         <a
-          className="po-all inline-flex min-h-11 items-center text-sm font-semibold"
+          className="pz-all inline-flex min-h-11 items-center text-sm font-semibold"
           href={"/poesie/?firma=" + encodeURIComponent(poem.author) + "&testo=" + encodeURIComponent(poem.id)}
         >
           Sfoglia le poesie di {poem.author} →
         </a>
       )}
       <section>
-        <h3 className="po-label">
+        <h3 className="pz-label">
           {poem.dictionary ? "Parole del testo" : "Rimandi al Vocabolario"}
         </h3>
-        <div className="po-words">
+        <div className="pz-words">
           {poem.words.slice(0, 4).map((id) => {
             const word = wordById.get(id)!;
             return (
@@ -83,7 +83,7 @@ function Reading({ poem }: { poem: Poem }) {
           })}
           {poem.dictionary && (
             <a
-              className="po-all"
+              className="pz-all"
               href={"/vocabolario/?testo=" + encodeURIComponent(poem.id)}
             >
               Tutte le voci ({poem.words.length}) →
@@ -92,8 +92,8 @@ function Reading({ poem }: { poem: Poem }) {
         </div>
         {!!poem.comparisons?.length && (
           <details>
-            <summary className="po-label cursor-pointer">Per confronto</summary>
-            <div className="po-words">
+            <summary className="pz-label cursor-pointer">Per confronto</summary>
+            <div className="pz-words">
               {poem.comparisons.map((id) => {
                 const word = wordById.get(id)!;
                 return (
@@ -105,7 +105,7 @@ function Reading({ poem }: { poem: Poem }) {
             </div>
           </details>
         )}
-        <a className="po-credit inline-flex min-h-11 items-center underline" href="/vocabolario/?vista=proverbi">
+        <a className="pz-credit inline-flex min-h-11 items-center underline" href="/vocabolario/?vista=proverbi">
           Proverbi del Lametino
         </a>
       </section>
@@ -167,9 +167,9 @@ export function Poesie() {
   return (
     <div className="poetry">
       <div className="civic-wrap">
-        <header className="po-head">
+        <header className="pz-head">
           <div>
-            <p className="po-label">
+            <p className="pz-label">
               Antologia dialettale · {poems.length} poesie
             </p>
             <h1>
@@ -182,9 +182,9 @@ export function Poesie() {
           </div>
           <img src={hill} width="1380" height="460" alt="" />
         </header>
-        <div className="po-spread">
-          <div className="po-catalog">
-            <div className="po-search">
+        <div className="pz-spread">
+          <div className="pz-catalog">
+            <div className="pz-search">
               <Search size={18} aria-hidden />
               <input
                 type="search"
@@ -194,7 +194,7 @@ export function Poesie() {
                 onChange={(e) => change("q", e.target.value)}
               />
             </div>
-            <div className="po-filters">
+            <div className="pz-filters">
               <select
                 aria-label="Firma"
                 value={author}
@@ -219,12 +219,12 @@ export function Poesie() {
                 ))}
               </select>
             </div>
-            <div className="po-controls">
+            <div className="pz-controls">
               <button
                 type="button"
-                className="po-toggle"
+                className="pz-toggle"
                 aria-expanded={expanded}
-                aria-controls="po-index"
+                aria-controls="pz-index"
                 onClick={() => setExpanded(!expanded)}
               >
                 <List size={17} aria-hidden />{" "}
@@ -241,8 +241,8 @@ export function Poesie() {
             </div>
             <div
               ref={index}
-              id="po-index"
-              className="po-index"
+              id="pz-index"
+              className="pz-index"
               data-expanded={expanded}
             >
               {results.map((poem, i) => (
@@ -262,7 +262,7 @@ export function Poesie() {
           </div>
           {active ? (
             <article ref={reader} tabIndex={-1} aria-label="Lettura">
-              <div className="po-turn">
+              <div className="pz-turn">
                 <button
                   aria-label="Poesia precedente"
                   disabled={position === 0}
@@ -285,7 +285,7 @@ export function Poesie() {
               <Reading poem={active} />
             </article>
           ) : (
-            <div className="po-empty">
+            <div className="pz-empty">
               <p>
                 {requested
                   ? "Poesia non trovata nella selezione."

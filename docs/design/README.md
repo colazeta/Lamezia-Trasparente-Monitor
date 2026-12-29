@@ -1,6 +1,6 @@
 # Registro delle scelte grafiche
 
-Una scheda per versione in [versions](versions/). Per trovare la decisione relativa a una pagina cercare la rotta nel campo `path`. Una scelta approvata può essere ancora in verifica. La verifica online riguarda sempre una revisione identificabile e un percorso utente.
+Lo stato di avanzamento delle pagine è in [stato-frontend](stato-frontend.md). Una scheda per versione in [versions](versions/). Per trovare la decisione relativa a una pagina cercare la rotta nel campo `path`. Una scelta approvata può essere ancora in verifica. La verifica online riguarda sempre una revisione identificabile e un percorso utente.
 
 ## Come leggere una scheda
 

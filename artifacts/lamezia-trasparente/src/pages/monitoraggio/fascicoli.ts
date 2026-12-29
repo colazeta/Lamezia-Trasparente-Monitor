@@ -45,7 +45,7 @@ export function descriviEsito(value: string) {
 }
 export const giorno = (d?: string | null) =>
   d ? d.slice(0, 10).split("-").reverse().join("/") : "Data non disponibile";
-const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+const euro = new Intl.NumberFormat("it-IT", { style: "currency", useGrouping: "always", currency: "EUR" });
 export const valore = (n?: number | null) => (n != null && n > 0 ? euro.format(n) : "Importo n.d.");
 export const normalizza = (s: string) =>
   s

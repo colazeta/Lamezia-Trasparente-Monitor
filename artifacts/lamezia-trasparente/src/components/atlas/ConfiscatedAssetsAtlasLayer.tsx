@@ -104,7 +104,7 @@ export function ConfiscatedAssetsAtlasLayer({
             <Popup maxWidth={320} minWidth={240}>
               <article className="space-y-2 text-sm">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Bene confiscato
                   </p>
                   <h3 className="mt-1 font-semibold text-foreground">
@@ -141,7 +141,7 @@ export function ConfiscatedAssetsAtlasLayer({
                   </div>
                 </dl>
 
-                <p className="border-t border-border pt-2 text-[11px] leading-4 text-muted-foreground">
+                <p className="border-t border-border pt-2 text-xs leading-4 text-muted-foreground">
                   {properties.public_note}
                 </p>
 

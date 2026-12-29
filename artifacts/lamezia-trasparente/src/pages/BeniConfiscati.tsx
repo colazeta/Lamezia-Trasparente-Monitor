@@ -9,19 +9,13 @@ import {
   type ListConfiscatedAssetsParams,
 } from "@workspace/api-client-react";
 import {
-  ShieldOff,
-  Info,
   MapPin,
   Building2,
-  Landmark,
   ArrowRight,
-  KeyRound,
-  Sprout,
 } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -32,7 +26,6 @@ import {
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -58,7 +51,7 @@ function StatusBadge({ status }: { status: ConfiscatedAssetStatus }) {
   return (
     <Badge
       variant="status"
-      className={`text-[10px] ${STATUS_BADGE[status]}`}
+      className={`text-xs ${STATUS_BADGE[status]}`}
       data-testid={`badge-status-${status}`}
     >
       {STATUS_LABEL[status] ?? status}
@@ -67,70 +60,29 @@ function StatusBadge({ status }: { status: ConfiscatedAssetStatus }) {
 }
 
 function SummaryCards() {
-  const { data: summary, isLoading } = useGetConfiscatedAssetsSummary();
+  const { data: summary } = useGetConfiscatedAssetsSummary();
 
-  if (isLoading) {
-    return (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-28 w-full" />
-        ))}
-      </div>
-    );
-  }
   if (!summary || !summary.totale) return null;
 
-  const cards = [
-    {
-      label: "Beni mappati",
-      value: String(summary.totale),
-      hint: `${summary.geolocalizzati} geolocalizzati`,
-      icon: Landmark,
-      tone: "text-brand",
-    },
-    {
-      label: "Confiscati",
-      value: String(summary.confiscati),
-      hint: `${summary.sequestrati} ancora sequestrati`,
-      icon: ShieldOff,
-      tone: "text-sky-600 dark:text-sky-400",
-    },
-    {
-      label: "Assegnati",
-      value: String(summary.assegnati),
-      hint: "Affidati a enti o associazioni",
-      icon: KeyRound,
-      tone: "text-emerald-600 dark:text-emerald-400",
-    },
-    {
-      label: "Riutilizzati",
-      value: String(summary.riutilizzati),
-      hint: "Restituiti alla collettività",
-      icon: Sprout,
-      tone: "text-purple-600 dark:text-purple-400",
-    },
-  ];
+  const figures = [
+    ["Beni mappati", summary.totale, `${summary.geolocalizzati} geolocalizzati`],
+    ["Confiscati", summary.confiscati, `${summary.sequestrati} ancora sequestrati`],
+    ["Assegnati", summary.assegnati, "Affidati a enti o associazioni"],
+    ["Riutilizzati", summary.riutilizzati, "Restituiti alla collettività"],
+  ] as const;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {cards.map((c) => {
-        const Icon = c.icon;
-        return (
-          <Card key={c.label} className="flex flex-col gap-2 p-5">
-            <div className={`flex items-center gap-2 ${c.tone}`}>
-              <Icon className="h-4 w-4" />
-              <span className="text-xs font-medium text-muted-foreground">
-                {c.label}
-              </span>
-            </div>
-            <div className="font-display text-2xl font-bold tracking-tight">
-              {c.value}
-            </div>
-            <p className="text-xs text-muted-foreground">{c.hint}</p>
-          </Card>
-        );
-      })}
-    </div>
+    <dl className="mb-8 grid grid-cols-2 gap-x-6 border-t border-border lg:grid-cols-4">
+      {figures.map(([label, value, hint]) => (
+        <div key={label} className="border-b border-border py-4">
+          <dt className="text-sm text-muted-foreground">{label}</dt>
+          <dd className="mt-1">
+            <span className="font-display text-3xl font-bold tracking-tight">{value}</span>
+            <span className="mt-1 block text-xs text-muted-foreground">{hint}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -177,9 +129,7 @@ export function BeniConfiscati() {
         </p>
       </div>
 
-      <div className="mb-8">
-        <SummaryCards />
-      </div>
+      <SummaryCards />
 
       {assets && assets.length > 0 ? (
         <Card data-tour="beni-list" className="mb-8 overflow-hidden p-0">
@@ -243,11 +193,7 @@ export function BeniConfiscati() {
       {isError || (!isLoading && !assets) ? (
         <p role="status">Mappa temporaneamente indisponibile. Le schede documentate restano consultabili.</p>
       ) : isLoading ? (
-        <div className="grid gap-4 md:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-44 w-full" />
-          ))}
-        </div>
+        <p role="status">Caricamento della mappa…</p>
       ) : assets && assets.length > 0 ? (
         <div className="grid gap-4 md:grid-cols-2">
           {assets.map((a) => (
@@ -259,9 +205,6 @@ export function BeniConfiscati() {
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Info className="h-6 w-6" />
-            </EmptyMedia>
             <EmptyTitle>Nessun bene trovato</EmptyTitle>
             <EmptyDescription>
               Non ci sono beni confiscati che corrispondono ai filtri selezionati.
@@ -283,7 +226,7 @@ function AssetCard({ asset }: { asset: ConfiscatedAsset }) {
         <div className="flex items-start justify-between gap-2">
           <StatusBadge status={asset.status} />
           {asset.tipologia && (
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" className="text-xs">
               {asset.tipologia}
             </Badge>
           )}

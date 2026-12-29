@@ -12,7 +12,7 @@ const indice = {
   url: civico.pnrr.metadata.source_url,
 };
 const euro = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
 });
 const normalizza = (testo: string | null) => testo?.trim().toUpperCase() ?? "";

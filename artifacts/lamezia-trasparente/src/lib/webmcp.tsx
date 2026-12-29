@@ -677,7 +677,7 @@ export function WebMcpBridge() {
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-wide text-primary">
+          <p className="text-xs font-bold text-primary">
             Assistente WebMCP · sola lettura
           </p>
           <p className="mt-1 text-sm font-semibold">

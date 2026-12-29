@@ -27,7 +27,7 @@
   text-align: center;
   overflow-wrap: anywhere;
   hyphens: auto;
-  font-size: clamp(.6875rem, 3.12vw, .8125rem);
+  font-size: clamp(.75rem, 3.12vw, .8125rem);
   line-height: 1.2;
   height: 3.375rem;
   border-radius: 1.6875rem;

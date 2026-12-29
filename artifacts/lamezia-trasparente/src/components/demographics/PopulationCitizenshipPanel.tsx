@@ -210,7 +210,7 @@ export function PopulationCitizenshipPanel() {
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
-          <span className="mb-1.5 block text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="mb-1.5 block text-xs text-muted-foreground">
             Anno
           </span>
           <select
@@ -415,7 +415,7 @@ function MetricCard({
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         <p className="mt-1 text-2xl font-display font-bold tabular-nums">

@@ -1,20 +1,18 @@
-import { lazy, Suspense, useRef, useState } from "react";
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ChevronRight,
-  Heart,
-} from "lucide-react";
+import { lazy, Suspense, useState } from "react";
+import { ArrowRight, ChevronRight, Heart } from "lucide-react";
 import { Link } from "wouter";
-import { returnToList } from "@/components/layout/useListReturn";
-import { PageMeta } from "@/components/seo/PageMeta";
 import { letture } from "@/data/lettureMemorie";
 import { romeDay } from "@/lib/scadenze";
 import { useNow } from "@/lib/useNow";
 import "./memorie.css";
 
 const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
+
+const shortDay = new Intl.DateTimeFormat("it-IT", {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
 
 const sections = [
   [
@@ -54,115 +52,53 @@ export function dailyStories(day: string) {
   );
 }
 
-function Feature({ day }: { day: string }) {
+function Readings({ day }: { day: string }) {
   const [selection, select] = useState({ day, index: 0 });
   const index = selection.day === day ? selection.index : 0;
   const stories = dailyStories(day);
   const story = stories[index];
-  function move(delta: number) {
-    select({ day, index: (index + delta + stories.length) % stories.length });
-  }
-
   return (
-    <section
-      className="mem-feature"
-      aria-label="Le letture del giorno"
-      aria-roledescription="carosello"
-    >
-      <div className="mem-picture">
-        <img
-          key={story.image}
-          src={story.image}
-          alt={story.alt}
-          fetchPriority="high"
-        />
+    <section aria-label="Le letture del giorno">
+      <div className="ap-top">
+        <h2>Letture di oggi</h2>
+        <span>{shortDay.format(new Date(day))}</span>
       </div>
-      <div className="mem-story">
-        <div aria-live="polite" aria-atomic="true">
-          <div className="mem-category">
-            {story.category}
-            <span aria-hidden="true">
-              <b>0{index + 1}</b> / 0{stories.length}
-            </span>
-            <span className="sr-only">
-              Lettura {index + 1} di {stories.length}
-            </span>
-          </div>
+      <div className="ap-dates" role="group" aria-label="Scegli una lettura">
+        {stories.map((entry, i) => (
+          <button
+            type="button"
+            key={entry.href}
+            onClick={() => select({ day, index: i })}
+            aria-pressed={i === index}
+            aria-controls="mem-reading"
+          >
+            <b aria-hidden>{i + 1}</b>
+            <span>{entry.category}</span>
+          </button>
+        ))}
+      </div>
+      <article id="mem-reading" className="mem-reading" aria-live="polite" aria-atomic="true">
+        <img key={story.image} src={story.image} alt={story.alt} />
+        <div>
           <h2>
             {story.title} <i>{story.italic}</i>
           </h2>
           <p>{story.description}</p>
-        </div>
-        <div className="mem-controls">
-          <Link href={story.href}>
+          <Link className="ap-more" href={story.href}>
             {story.cta} <ArrowRight size={18} aria-hidden />
           </Link>
-          <button
-            type="button"
-            aria-label="Racconto precedente"
-            onClick={() => move(-1)}
-          >
-            <ArrowLeft size={20} aria-hidden />
-          </button>
-          <button
-            type="button"
-            aria-label="Racconto successivo"
-            onClick={() => move(1)}
-          >
-            <ArrowRight size={20} aria-hidden />
-          </button>
         </div>
-      </div>
+      </article>
     </section>
   );
 }
 
+/** Le letture del giorno e le nove raccolte, dentro l’apertura di Memorie. */
 export function Memorie() {
-  const day = romeDay(useNow());
-  const index = useRef<HTMLElement>(null);
-
-  function jumpToIndex() {
-    index.current?.focus({ preventScroll: true });
-    index.current?.scrollIntoView({ block: "start" });
-  }
-
   return (
     <>
-      <PageMeta
-        title="Memorie di Lamezia — a Lumera"
-        description="Parole del dialetto, poesie, leggende, sapori e storia di Lamezia Terme. Tre letture al giorno e le raccolte della città."
-        path="/esplora/tradizioni"
-      />
-      <header className="mem-heading">
-        <Link
-          href="/esplora"
-          onClickCapture={returnToList}
-          aria-label="Torna a Esplora"
-        >
-          <ArrowLeft size={17} aria-hidden /> Esplora
-        </Link>
-        <h1>
-          Memorie{" "}
-          <i>
-            di Lamezia<em aria-hidden>.</em>
-          </i>
-        </h1>
-        <div>
-          <button type="button" className="mem-jump" onClick={jumpToIndex}>
-            Raccolte <ArrowDown size={16} aria-hidden />
-          </button>
-          <Link href="/preferiti">
-            <Heart size={17} aria-hidden /> Preferiti
-          </Link>
-        </div>
-      </header>
-      <Feature day={day} />
-      <nav
-        className="mem-index"
-        aria-label="Raccolte di Memorie"
-        tabIndex={-1}
-        ref={index}
-      >
+      <Readings day={romeDay(useNow())} />
+      <nav className="mem-index" aria-label="Raccolte di Memorie">
         {sections.map(([title, links], i) => (
           <section key={title}>
             <h2>
@@ -172,7 +108,7 @@ export function Memorie() {
             {links.map(([label, href]) => (
               <Link key={href} href={href}>
                 {label}
-                <ChevronRight size={17} aria-hidden />
+                <ChevronRight size={16} aria-hidden />
               </Link>
             ))}
           </section>
@@ -181,6 +117,11 @@ export function Memorie() {
       <Suspense fallback={null}>
         <AccaddeOggi index={false} />
       </Suspense>
+      <section className="ap-archive" aria-label="Salvati">
+        <Link href="/preferiti">
+          <Heart size={17} aria-hidden /> Preferiti
+        </Link>
+      </section>
     </>
   );
 }

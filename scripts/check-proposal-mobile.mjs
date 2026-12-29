@@ -1781,9 +1781,9 @@ try {
   const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
-  await until("Cronache artwork, date and six stories", () => run(`
-    const art = document.querySelector(".cr-edizione img");
-    return art?.naturalWidth > 0 && document.querySelector(".cr-edizione h1")?.textContent.includes("Lamezia") &&
+  await checkSectionCover("legalita");
+  await until("Cronache title, date and six stories", () => run(`
+    return document.querySelector(".lumera-cover h1")?.textContent.includes("Lamezia") &&
       document.querySelectorAll(".cr-entry .cr-stamp time").length === 6 &&
       document.documentElement.scrollWidth <= innerWidth + 1;
   `));
@@ -1916,10 +1916,16 @@ try {
   await until("Esplora shows Legalità", () => has(groupLegal));
   await checkLayout(groupLegal);
   await tap(groupLegal);
-  const guide = '.lx-detail a[href="/legalita"]';
-  await until("Legalità from Esplora", () => has(guide));
-  await checkLayout(guide);
-  await tap(guide);
+  const presidiLink = '.lx-detail .ap-paths a[href="/presidi"]';
+  await until("Legalità opens on the press comparison and the municipal records", async () =>
+    await has(".leg-months") && await has(".leg-matrix") && await has(presidiLink));
+  await checkLayout(".leg-key");
+  await checkLayout(presidiLink);
+  await tap(presidiLink);
+  await checkSectionCover("presidi");
+
+  // The opening has two ways in. The guide keeps its permanent address.
+  await request(`${session}/url`, "POST", { url: app + "/legalita/" });
   await checkSectionCover("legalita");
   const checks = 'nav[aria-label="Percorsi di verifica"] a[href="/legalita?percorso=riuso"]';
   await checkLayout(checks);

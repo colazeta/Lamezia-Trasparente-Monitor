@@ -153,12 +153,12 @@ function SnapshotRow({
                 {formatDate(snap.capturedAt)}
               </span>
               {isLatest && (
-                <Badge variant="brand" className="text-[10px] shadow-none">
+                <Badge variant="brand" className="text-xs shadow-none">
                   Attuale
                 </Badge>
               )}
               {snap.changed && !isLatest && (
-                <Badge variant="status" className="text-[10px] text-amber-600 border-amber-300">
+                <Badge variant="status" className="text-xs text-amber-600 border-amber-300">
                   Variato
                 </Badge>
               )}
@@ -214,20 +214,20 @@ function SnapshotRow({
                   Scarica CSV
                 </Button>
               </div>
-              <div className="overflow-x-auto rounded-lg border border-border bg-card">
+              <div className="border-t border-border overflow-x-auto">
                 <Table>
                   <TableHeader className="bg-muted/40">
                     <TableRow>
                       {detail.columns.slice(0, 8).map((c) => (
                         <TableHead
                           key={c.name}
-                          className="whitespace-nowrap font-display uppercase text-[10px] tracking-wider"
+                          className="whitespace-nowrap font-display text-xs"
                         >
                           {c.name}
                         </TableHead>
                       ))}
                       {detail.columns.length > 8 && (
-                        <TableHead className="text-[10px] text-muted-foreground">
+                        <TableHead className="text-xs text-muted-foreground">
                           +{detail.columns.length - 8} colonne
                         </TableHead>
                       )}
@@ -325,14 +325,14 @@ function TrendChart({
   if (snapshots.length < 2) return null;
 
   return (
-    <div className="rounded-xl border border-card-border bg-card p-4 shadow-sm">
+    <div className="border-t border-border py-4">
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <TrendingUp className="h-4 w-4 text-brand" />
           <h4 className="text-sm font-display font-bold">
             Andamento nel tempo
           </h4>
-          <Badge variant="outline" className="text-[10px] shadow-none">
+          <Badge variant="outline" className="text-xs shadow-none">
             {snapshots.length} versioni
           </Badge>
         </div>
@@ -409,7 +409,7 @@ export function SnapshotHistory({
 
   if (!snapshots || snapshots.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-border bg-muted/20 p-6 text-center">
+      <div className="border-t border-border py-6 text-center">
         <Clock className="mx-auto mb-2 h-6 w-6 text-muted-foreground" />
         <p className="text-sm text-muted-foreground">
           Nessuno storico disponibile per questa risorsa.
@@ -431,13 +431,13 @@ export function SnapshotHistory({
       )}
 
       {/* Snapshot list */}
-      <div className="rounded-xl border border-card-border bg-card shadow-sm overflow-hidden">
+      <div className="border-t border-border overflow-hidden">
         <div className="flex items-center gap-2 border-b border-border/60 bg-muted/30 px-4 py-2.5">
           <History className="h-4 w-4 text-brand" />
           <h4 className="text-sm font-display font-bold">
             Versioni salvate
           </h4>
-          <Badge variant="outline" className="text-[10px] shadow-none">
+          <Badge variant="outline" className="text-xs shadow-none">
             {snapshots.length}
           </Badge>
         </div>

@@ -2,13 +2,8 @@ import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import type { OfficialProfile } from "@workspace/api-client-react";
 import {
-  UserRound,
-  Vote,
-  Mic,
-  Landmark,
   ChevronRight,
   MapPin,
-  CalendarDays,
   Files,
 } from "lucide-react";
 import {
@@ -158,10 +153,7 @@ function Calendar({ rows, year }: { rows: Ballot[]; year: string }) {
     <>
       {years.map((y) => (
         <div key={y} className="cp-calendar">
-          <strong>
-            <CalendarDays size={18} aria-hidden />
-            Presenze agli appelli · {y}
-          </strong>
+          <h2>Presenze agli appelli · {y}</h2>
           <div>
             {months.map((label, i) => {
               const key = y + "-" + String(i + 1).padStart(2, "0");
@@ -328,15 +320,14 @@ export function CouncilProfile({
   return (
     <div className="cp">
       <nav aria-label="Profilo del consigliere">
-        {[UserRound, Vote, Mic, Landmark].map((Icon, i) => (
+        {tabs.map((label, i) => (
           <button
             type="button"
-            key={i}
+            key={label}
             aria-pressed={tab === i}
             onClick={() => navigate(i)}
           >
-            <Icon aria-hidden size={21} />
-            {tabs[i]}
+            {label}
           </button>
         ))}
       </nav>

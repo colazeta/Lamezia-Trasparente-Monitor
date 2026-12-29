@@ -178,8 +178,8 @@ function LaunchReadinessBadge({
 
 export function CivicQuestionBlock({ question }: { question: string }) {
   return (
-    <div className="rounded-md border border-card-border bg-card/85 p-4 shadow-[var(--shadow-card)]">
-      <p className="text-[11px] font-bold uppercase text-primary">
+    <div className="border-t border-border py-4">
+      <p className="text-xs font-bold text-primary">
         Domanda civica
       </p>
       <p className="mt-2 text-sm font-semibold leading-6 text-foreground">
@@ -191,8 +191,8 @@ export function CivicQuestionBlock({ question }: { question: string }) {
 
 function WhatThisHelpsBlock({ items }: { items: readonly string[] }) {
   return (
-    <div className="rounded-md border border-card-border bg-card/85 p-4 shadow-[var(--shadow-card)]">
-      <p className="text-[11px] font-bold uppercase text-primary">
+    <div className="border-t border-border py-4">
+      <p className="text-xs font-bold text-primary">
         Aiuta a capire
       </p>
       <ul className="mt-2 space-y-1.5 text-sm leading-5 text-muted-foreground">
@@ -218,12 +218,12 @@ function PageImplementationPanel({
 
   return (
     <details
-      className="group mt-5 rounded-md border border-card-border bg-card/85 p-4 shadow-[var(--shadow-card)] [&>summary::-webkit-details-marker]:hidden"
+      className="group mt-5 border-t border-border py-4 [&>summary::-webkit-details-marker]:hidden"
       aria-label={`Struttura operativa della sezione ${section.title}`}
     >
       <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
         <span>
-          <span className="block text-[11px] font-bold uppercase text-primary">
+          <span className="block text-xs font-bold text-primary">
             Struttura della pagina
           </span>
           <span className="mt-1 block text-sm leading-5 text-muted-foreground">
@@ -237,8 +237,8 @@ function PageImplementationPanel({
       </summary>
 
       <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1.05fr)_minmax(16rem,0.95fr)_minmax(16rem,0.85fr)]">
-        <div className="rounded-md border border-border bg-muted/20 p-4">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-primary">
+        <div className="border-t border-border py-4">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-primary">
             <Database className="h-3.5 w-3.5" aria-hidden="true" />
             Dato letto
           </p>
@@ -247,7 +247,7 @@ function PageImplementationPanel({
           </p>
           <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-[11px] font-bold uppercase text-muted-foreground">
+              <dt className="text-xs font-bold text-muted-foreground">
                 Fonte, stato e limiti
               </dt>
               <dd className="mt-1 leading-5 text-muted-foreground">
@@ -255,7 +255,7 @@ function PageImplementationPanel({
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold uppercase text-muted-foreground">
+              <dt className="text-xs font-bold text-muted-foreground">
                 Azione cittadino
               </dt>
               <dd className="mt-1 leading-5 text-muted-foreground">
@@ -265,15 +265,15 @@ function PageImplementationPanel({
           </dl>
         </div>
 
-        <div className="rounded-md border border-border bg-muted/20 p-4">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-primary">
+        <div className="border-t border-border py-4">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-primary">
             <ListChecks className="h-3.5 w-3.5" aria-hidden="true" />
             Ordine di lettura
           </p>
           <ol className="mt-3 space-y-2 text-sm leading-5 text-muted-foreground">
             {blueprint.contentHierarchy.map((item, index) => (
               <li key={item} className="flex gap-2">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-bold text-primary">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                   {index + 1}
                 </span>
                 <span>{item}</span>
@@ -282,8 +282,8 @@ function PageImplementationPanel({
           </ol>
         </div>
 
-        <div className="rounded-md border border-border bg-muted/20 p-4">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-primary">
+        <div className="border-t border-border py-4">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-primary">
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             Filtri e cautele
           </p>
@@ -299,7 +299,7 @@ function PageImplementationPanel({
           </div>
           <dl className="mt-4 space-y-3 text-sm">
             <div>
-              <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-muted-foreground">
+              <dt className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
                 <Route className="h-3.5 w-3.5" aria-hidden="true" />
                 Lancio pubblico
               </dt>
@@ -308,7 +308,7 @@ function PageImplementationPanel({
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-bold uppercase text-muted-foreground">
+              <dt className="text-xs font-bold text-muted-foreground">
                 Dato ancora necessario
               </dt>
               <dd className="mt-1 leading-5 text-muted-foreground">
@@ -332,10 +332,10 @@ export function DataReadinessPanel({
   const readiness = section.dataReadiness;
 
   return (
-    <div className="rounded-md border border-card-border bg-card/85 p-4 shadow-[var(--shadow-card)]">
+    <div className="border-t border-border py-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase text-primary">
+          <p className="text-xs font-bold text-primary">
             Stato dati e fonti
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -376,7 +376,7 @@ export function DataReadinessPanel({
 function ReadinessItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-bold uppercase text-muted-foreground">
+      <dt className="text-xs font-bold text-muted-foreground">
         {label}
       </dt>
       <dd className="mt-1 text-sm leading-5 text-foreground">{value}</dd>
@@ -421,8 +421,8 @@ export function RelatedNavigationBlock({
   if (related.length === 0) return null;
 
   return (
-    <div className="rounded-md border border-card-border bg-card/85 p-4 shadow-[var(--shadow-card)]">
-      <p className="text-[11px] font-bold uppercase text-primary">
+    <div className="border-t border-border py-4">
+      <p className="text-xs font-bold text-primary">
         Prossimi passi
       </p>
       <div className="mt-3 space-y-2">

@@ -7,7 +7,6 @@ import {
   NO_SUBJECT,
   type DeliberaListItem,
 } from "@/lib/delibereView";
-import { ThemeIcon } from "./ThemeIcon";
 import "./acts.css";
 
 const dayMonth = new Intl.DateTimeFormat("it-IT", {
@@ -68,7 +67,6 @@ export function DeliberaRow({
   return (
     <li className="acts-row" data-testid="delibera-card">
       <Link href={deliberaHref(item)}>
-        <ThemeIcon theme={item.themeId} />
         <span>
           <strong className="line-clamp-3">
             {known ? item.subject : deliberaName(item)}

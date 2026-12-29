@@ -20,6 +20,7 @@ import {
   type BranchItem,
 } from "@/components/layout/branches";
 import { COMMAND_PALETTE_GROUPS } from "@/components/layout/navSections";
+import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { openCivicSearch } from "@/components/search/searchLauncher";
 import { atlases } from "@/components/atlas/editions";
@@ -28,7 +29,6 @@ import {
   normalise,
   searchSections,
 } from "@/components/search/sectionSearch";
-import mapArt from "@/assets/indice.svg";
 import "./siteMap.css";
 
 const Markdown = lazy(() => import("react-markdown"));
@@ -165,10 +165,7 @@ export function Guida() {
         description="Cerca le pagine di Lumera per argomento o in ordine alfabetico. Consulta atti, spesa, amministratori, dati e proposte."
         path="/guida"
       />
-      <header className="map-intro">
-        <h1 className="civic-title">Mappa del sito</h1>
-        <img alt="" src={mapArt} width="330" height="154" />
-      </header>
+      <SectionCover section="progetto" title="Mappa del sito" />
       <div className="map-controls">
         <div className="map-search" role="search" aria-label="Mappa del sito">
           <Search aria-hidden="true" size={20} />

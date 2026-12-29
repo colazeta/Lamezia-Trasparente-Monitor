@@ -1,4 +1,6 @@
 import { CivicRecordLink } from "@/components/CivicRecordLink";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { 
@@ -33,7 +35,6 @@ import {
   MessageCircle,
   Bell,
   Users,
-  Link as LinkIcon,
   History
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -71,7 +72,7 @@ export function ThemeDetail() {
   const themeId = id ? parseInt(id, 10) : 0;
   
   const queryClient = useQueryClient();
-  const { data: theme, isLoading, error } = useGetTheme(themeId, { 
+  const { data: theme, isLoading, error, refetch } = useGetTheme(themeId, { 
     query: { enabled: !!themeId, queryKey: getGetThemeQueryKey(themeId) } 
   });
   
@@ -168,7 +169,7 @@ export function ThemeDetail() {
         <Skeleton className="h-4 w-28 mb-6" />
         <div className="flex flex-col lg:flex-row gap-8 items-start">
           <div className="flex-1 w-full space-y-6">
-            <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-5">
+            <div className="border-t border-border py-6 md:py-8 space-y-5">
               <div className="flex gap-3">
                 <Skeleton className="h-6 w-24" />
                 <Skeleton className="h-6 w-28" />
@@ -193,17 +194,13 @@ export function ThemeDetail() {
 
   if (error || !theme) {
     return (
-      <div className="container mx-auto px-4 py-20">
-        <div className="mx-auto max-w-md text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
-            <AlertTriangle className="h-8 w-8" />
-          </div>
-          <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight mb-2">Tema non trovato</h1>
-          <p className="text-muted-foreground mb-6">Il tema richiesto non esiste o è stato rimosso.</p>
-          <Link href="/temi">
-            <Button variant="brand">Torna ai Temi</Button>
-          </Link>
-        </div>
+      <div className="civic-wrap py-8 md:py-12">
+        <RecordUnavailable
+          error={error}
+          missing="Tema non trovato"
+          back={{ href: "/temi", label: "Tutti i temi" }}
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }
@@ -213,13 +210,18 @@ export function ThemeDetail() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
+      <PageMeta
+        title={theme.title}
+        description="Tema seguito dal monitoraggio civico: stato, cronistoria, documenti e atti collegati."
+        path={`/temi/${theme.id}`}
+      />
       <Link href="/temi" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors">
         <ChevronLeft className="h-4 w-4 mr-1" /> Torna ai Temi
       </Link>
       
       <div className="flex flex-col lg:flex-row gap-8 items-start mb-12">
         <div className="flex-1 space-y-6">
-          <div className="overflow-hidden rounded-2xl border border-border bg-muted/30">
+          <div className="border-t border-border overflow-hidden">
             <span className="block h-1.5 w-full bg-brand" />
             <div className="p-6 md:p-8 space-y-5">
               <div className="flex items-center gap-3 flex-wrap">
@@ -329,7 +331,7 @@ export function ThemeDetail() {
                   </DropdownMenuItem>
                   <Separator className="my-1" />
                   <DropdownMenuItem onClick={() => handleShare('link')} className="gap-2 cursor-pointer">
-                    <LinkIcon className="h-4 w-4" /> Copia Link
+                    Copia link
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -440,7 +442,7 @@ export function ThemeDetail() {
                     <div className="absolute -left-[35px] top-1 h-6 w-6 rounded-full border-4 border-background bg-primary flex items-center justify-center"></div>
                     <Card className="border-primary/20">
                       <CardHeader className="p-4 pb-3 bg-primary/5">
-                        <div className="flex items-center gap-1.5 text-xs text-primary font-mono uppercase tracking-wider mb-1">
+                        <div className="flex items-center gap-1.5 text-xs text-primary mb-1">
                           <Calendar className="h-3.5 w-3.5" />
                           {format(new Date(post.eventDate), 'dd MMMM yyyy', { locale: it })}
                         </div>
@@ -479,7 +481,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={History} text="Nessuna cronistoria pubblicata per questo tema. Gli aggiornamenti narrativi appariranno qui." />
+              <EmptyState text="Nessuna cronistoria pubblicata per questo tema. Gli aggiornamenti narrativi appariranno qui." />
             )}
           </TabsContent>
 
@@ -487,7 +489,7 @@ export function ThemeDetail() {
             {theme.documents?.length > 0 ? (
               <div className="grid sm:grid-cols-2 gap-4">
                 {theme.documents.map(doc => (
-                  <Card key={doc.id} className="group transition-all hover-elevate hover:shadow-lg hover:border-brand/40">
+                  <Card key={doc.id}>
                     <CardContent className="p-4 flex gap-4 items-start">
                       <div className="bg-brand/10 p-3 rounded-lg text-brand shrink-0">
                         <FileText className="h-6 w-6" />
@@ -511,7 +513,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={FileText} text="Nessun documento disponibile per questo tema." />
+              <EmptyState text="Nessun documento disponibile per questo tema." />
             )}
           </TabsContent>
           
@@ -519,7 +521,7 @@ export function ThemeDetail() {
             {theme.acts?.length > 0 ? (
               <div className="space-y-4">
                 {theme.acts.map(act => (
-                  <Card key={act.id} className="transition-all hover-elevate hover:border-brand/40">
+                  <Card key={act.id}>
                     <CardContent className="p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2">
@@ -530,7 +532,7 @@ export function ThemeDetail() {
                         <p className="text-sm text-muted-foreground line-clamp-2">{act.summary}</p>
                       </div>
                       <div className="shrink-0 sm:text-right border-t sm:border-t-0 border-border pt-3 sm:pt-0">
-                        <div className="text-xs text-muted-foreground font-mono mb-1 uppercase tracking-wider">Pubblicazione</div>
+                        <div className="text-xs text-muted-foreground mb-1">Pubblicazione</div>
                         <div className="font-medium font-mono">{format(new Date(act.publishDate), 'dd MMM yyyy', { locale: it })}</div>
                       </div>
                     </CardContent>
@@ -538,7 +540,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={FileSearch} text="Nessun atto dell'albo pretorio collegato." />
+              <EmptyState text="Nessun atto dell'albo pretorio collegato." />
             )}
           </TabsContent>
           
@@ -546,7 +548,7 @@ export function ThemeDetail() {
             {theme.contracts?.length > 0 ? (
               <div className="space-y-4">
                 {theme.contracts.map(contract => (
-                  <Card key={contract.id} className="transition-all hover-elevate hover:border-brand/40">
+                  <Card key={contract.id}>
                     <CardContent className="p-5 flex flex-col sm:flex-row gap-6 sm:items-center">
                       <div className="flex-1 min-w-0">
                         <h4 className="font-display font-bold text-lg leading-tight mb-2">{contract.title}</h4>
@@ -558,8 +560,8 @@ export function ThemeDetail() {
                           </span>
                         </div>
                       </div>
-                      <div className="shrink-0 sm:text-right bg-brand/5 p-4 rounded-lg border border-brand/20">
-                        <div className="text-xs text-muted-foreground font-mono mb-1 uppercase tracking-wider">Importo</div>
+                      <div className="border-t border-border shrink-0 sm:text-right py-4">
+                        <div className="text-xs text-muted-foreground mb-1">Importo</div>
                         <div className="text-2xl font-display font-bold tabular-nums text-brand mb-2">
                           € {contract.amount.toLocaleString('it-IT')}
                         </div>
@@ -572,7 +574,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={BookOpen} text="Nessun appalto pubblico collegato a questo tema." />
+              <EmptyState text="Nessun appalto pubblico collegato a questo tema." />
             )}
           </TabsContent>
 
@@ -612,7 +614,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={Mail} text="Nessuna corrispondenza o PEC registrata per questo tema." />
+              <EmptyState text="Nessuna corrispondenza o PEC registrata per questo tema." />
             )}
           </TabsContent>
         </Tabs>
@@ -621,13 +623,10 @@ export function ThemeDetail() {
   );
 }
 
-function EmptyState({ icon: Icon, text }: { icon: any, text: string }) {
+function EmptyState({ text }: { text: string }) {
   return (
-    <div className="flex flex-col items-center text-center py-16 bg-muted/20 border border-dashed border-border rounded-xl">
-      <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-        <Icon className="h-6 w-6" />
-      </span>
-      <p className="text-muted-foreground max-w-sm">{text}</p>
+    <div className="border-t border-border py-6">
+      <p className="max-w-prose text-muted-foreground">{text}</p>
     </div>
   );
 }

@@ -36,7 +36,7 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import { asApiList } from "@/lib/apiList";
 
 const currency = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
 });
 

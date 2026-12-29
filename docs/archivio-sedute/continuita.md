@@ -72,3 +72,9 @@ Esempio sintetico minimo. I numeri delle proposte e delle deliberazioni hanno ca
     python -m unittest discover -s tools/whisperx
 
 Difficoltà alta per provenienza e confronto multitraccia. Prossimo passo prioritario, indicizzare le parti audio con hash, durata e sovrapposizioni e verificare i confini. Campionare apertura, parlato continuo, sovrapposizioni, nomi, importi e proclamazioni. Tenere separati campione di taratura e verifica, far annotare indipendentemente i casi critici, misurare WER e CER contro testo umano, errori nominali, copertura e disaccordi per strato. Nessuna soglia empirica prima di tali misure. Mantenere originali, ASR indipendente, normalizzazione, edizione, validazione e registro delle modifiche separati. Restano da implementare importazione automatica delle parti, storico reversibile e sincronizzazione. Ripristino del codice tramite PR di revert, senza cancellare il deposito.
+
+### Controllo degli elaborati locali · #2232
+
+Il controllo dell’indice Git e della build riconosce ulteriori esportazioni anche rinominate. Cerca combinazioni di campi del lettore e della revisione locale, intestazioni CSV, gruppi di nomi nel pacchetto e fogli caratteristici della cartella Excel. Per i contenitori ZIP con indice Excel il limite di ispezione è 8 MiB, con 256 KiB per il file workbook.xml. Oltre i limiti interrompe il controllo. Nessuna estrazione su disco. I test usano solo dati sintetici.
+
+Ripetere prima del push e nella build pulita. Il controllo non copre ogni formato, archivio annidato, frammento di testo o rielaborazione. Conservare i materiali fuori da Git. Una verifica superata non sostituisce le decisioni G01–G07, né autorizza il rilascio del lettore di lavoro. In caso di blocco isolare il file e verificare la copia minima prevista. Non aggiungere eccezioni per singole sedute.

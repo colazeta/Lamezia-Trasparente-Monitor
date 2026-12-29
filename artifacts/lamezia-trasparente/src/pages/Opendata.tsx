@@ -27,7 +27,6 @@ import {
   OpenDataCatalogOverview,
   OpenDataThemeLibrary,
   ThemeFilters,
-  OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
@@ -286,8 +285,8 @@ function MaggiorePerriEvidenceNotice() {
   ] as const;
 
   return (
-    <section id={MAGGIORE_PERRI_ID} aria-labelledby="maggiore-perri-title" className="mb-8 scroll-mt-24 rounded-xl border border-card-border bg-card p-4 sm:p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">Edilizia scolastica · Albo del Comune</p>
+    <section id={MAGGIORE_PERRI_ID} aria-labelledby="maggiore-perri-title" className="mb-8 border-t border-border scroll-mt-24 py-4 sm:py-5">
+      <p className="text-xs font-semibold text-primary">Edilizia scolastica · Albo del Comune</p>
       <h2 id="maggiore-perri-title" className="mt-1 font-display text-lg font-bold text-foreground">Maggiore Perri: due acconti per incentivi tecnici</h2>
       <p className="mt-2 max-w-prose text-sm text-muted-foreground">
         Le determine dell’11 dicembre riguardano il personale tecnico. Non sono nuovi stati
@@ -498,7 +497,7 @@ export function Opendata() {
       )}
       {(!selectedArchiveItem && !selectedTheme || keepAtlas) && (
         <div hidden={!!selectedArchiveItem || !!selectedTheme}>
-          <Suspense fallback={<h1>Open Data</h1>}>
+          <Suspense fallback={<div className="od-wait"><h1>Open Data</h1></div>}>
             <StatisticalAtlas catalog={atlasCatalog} open={(id) => selectDataset(id, false, true)} />
           </Suspense>
         </div>
@@ -555,25 +554,23 @@ export function Opendata() {
           </div>
 
 
-          <div className="od-browser">
-            {resultsFirst && (
-              <div className="od-list">
-                {datasetList}
-                {isMobilityTheme && (
-                  <nav aria-label="Scorciatoie Mobilità" className="od-links">
-                    {[
-                      ["#opendata-travel-information", "Vai agli orari e avvisi di viaggio"],
-                      ["#opendata-airport-terminal-works", "Vai alla scheda del nuovo terminal"],
-                    ].map(([href, label]) => (
-                      <a key={href} className="min-h-11" href={href}>
-                        <ArrowDown aria-hidden="true" size={16} />
-                        {label}
-                      </a>
-                    ))}
-                  </nav>
-                )}
-              </div>
-            )}
+          <div className="od-browser" data-overview={!selectedTheme || undefined}>
+            <div className="od-list">
+              {datasetList}
+              {isMobilityTheme && (
+                <nav aria-label="Scorciatoie Mobilità" className="od-links">
+                  {[
+                    ["#opendata-travel-information", "Vai agli orari e avvisi di viaggio"],
+                    ["#opendata-airport-terminal-works", "Vai alla scheda del nuovo terminal"],
+                  ].map(([href, label]) => (
+                    <a key={href} className="min-h-11" href={href}>
+                      <ArrowDown aria-hidden="true" size={16} />
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </div>
 
             <OpenDataThemeLibrary
               filtersAbove={!selectedTheme}
@@ -583,8 +580,6 @@ export function Opendata() {
               statusOpen={statusOpen}
               selectedThemeId={selectedThemeId}
             />
-
-            {!resultsFirst && <div className="od-list">{datasetList}</div>}
           </div>
 
           {!resultsFirst && (
@@ -604,9 +599,9 @@ export function Opendata() {
           {isMobilityTheme && (
             <section
               aria-labelledby="opendata-airport-tourism-project"
-              className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+              className="mb-6 border-t border-border py-4 sm:py-5"
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              <p className="text-xs font-semibold text-primary">
                 Progetto regionale · schema approvato
               </p>
               <h2 id="opendata-airport-tourism-project" className="mt-1 font-display text-lg font-bold text-foreground">
@@ -631,9 +626,9 @@ export function Opendata() {
           {isMobilityTheme && (
             <section
               aria-labelledby="opendata-rail-reference"
-              className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+              className="mb-8 border-t border-border py-4 sm:py-5"
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              <p className="text-xs font-semibold text-primary">
                 Fonte esterna
               </p>
               <h2
@@ -738,12 +733,10 @@ function CuratedDatasetList({
         </span>
       </div>
           {showFuel && (
-            <Link href="/opendata/carburanti" className="my-4 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-foreground hover:border-primary">
-              <span>
-                <strong className="block font-display text-xl">Carburanti</strong>
-                <span className="text-sm text-muted-foreground">Prezzi per distributore · Serie storiche e mappa</span>
-              </span>
-              <span aria-hidden="true" className="text-xl text-primary">→</span>
+            <Link href="/opendata/carburanti" className="od-fuel">
+              <strong>Carburanti</strong>
+              <span>Prezzi per distributore · Serie storiche e mappa</span>
+              <ChevronRight className="od-arrow" size={18} aria-hidden="true" />
             </Link>
           )}
       {items.length === 0 && !showFuel && (
@@ -820,7 +813,6 @@ function DatasetRow({
         onClick={() => onOpen(dataset.id)}
         type="button"
       >
-        <OpenDataTopicMark themeId={theme.id} />
         <span className="od-name">
           <strong>{title} <ChevronRight className="od-arrow" size={16} aria-hidden="true" /></strong>
         </span>
@@ -1114,7 +1106,7 @@ function MunicipalCatalogResults({
         )}
 
         {catalogUnavailable && (
-          <p role="status" className="mt-4 rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+          <p role="status" className="mt-4 border-t border-border py-4 text-sm text-muted-foreground">
             {datasets.length > 0
               ? "Il catalogo non si è aggiornato. Vedi gli ultimi risultati disponibili."
               : "Il catalogo non è consultabile da questa pagina. Puoi cercare i dataset sul portale comunale."}
@@ -1137,7 +1129,7 @@ function MunicipalCatalogResults({
             ))}
           </div>
         ) : !catalogUnavailable ? (
-          <p className="mt-4 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
+          <p className="mt-4 border-t border-border py-4 text-sm text-muted-foreground">
             {debouncedSearch ? "Nessun dataset corrisponde alla ricerca." : "Il catalogo non ha restituito dataset."}
           </p>
         ) : null}

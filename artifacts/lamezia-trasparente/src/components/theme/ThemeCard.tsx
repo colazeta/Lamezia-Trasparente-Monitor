@@ -85,7 +85,7 @@ export function ThemeCard({ theme }: ThemeCardProps) {
   const StatusIcon = statusInfo.icon;
 
   return (
-    <Card className="group flex flex-col h-full overflow-hidden transition-all hover:shadow-lg hover:-translate-y-0.5 hover:border-brand/40">
+    <Card className="group flex flex-col h-full overflow-hidden">
       <Link href={`/temi/${theme.id}`} className="flex-1 flex flex-col p-5 gap-4">
         <div className="flex justify-between items-start gap-4">
           <Badge variant="outline">

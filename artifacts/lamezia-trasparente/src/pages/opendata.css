@@ -4,6 +4,10 @@
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
+.od-page > h1:not(.sr-only) {
+  font: 650 clamp(1.9rem, 3vw, 2.5rem)/1.12 var(--app-font-sans);
+  letter-spacing: -.05em;
+}
 .od-head, .od-links, .od-links a, .od-list-heading,
 .od-lookup, .od-topic, .od-freshness summary, .od-tools,
 .od-files, .od-file, .od-formats {
@@ -23,6 +27,7 @@
   color: hsl(var(--primary));
 }
 .od-links a, .od-inline-link { gap: .4rem; min-height: 2.75rem; }
+.od-links :is(a, button) { font-size: inherit; font-weight: inherit; }
 .od-inline-link { display: inline-flex; align-items: center; }
 .od-links a:hover, .od-inline-link:hover, .od-freshness summary:hover,
 .od-empty button:hover {
@@ -35,6 +40,9 @@
   outline-offset: 3px;
   border-radius: .5rem;
 }
+/* L’atlante statistico arriva dopo: il suo posto è già occupato, l’elenco sotto non salta. */
+.od-wait { min-height: 59rem; }
+@media (min-width: 64rem) { .od-wait { min-height: 40rem; } }
 .od-list-heading h2, .od-themes > h2, .od-detail { scroll-margin-block-start: 6rem; }
 .od-tools {
   gap: .75rem 1rem;
@@ -151,27 +159,39 @@
 .od-library {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: 1rem;
+  gap: 0 clamp(1.5rem, 3.5vw, 3rem);
 }
 .od-library > :is(.od-list-heading, .od-empty) { grid-column: 1 / -1; }
 .od-family, .od-family > ul { display: contents; }
+/* Carburanti ha una pagina propria: una riga, non una scheda senza grafico. */
+.od-fuel {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1rem .9rem;
+  min-height: 3.25rem;
+  padding: .85rem 2.6rem .85rem 0;
+  position: relative;
+  border-bottom: var(--od-rule);
+}
+.od-fuel strong { font-weight: 625; letter-spacing: -.022em; }
+.od-fuel span { font-size: .83rem; color: hsl(var(--muted-foreground)); }
+.od-fuel .od-arrow { position: absolute; right: 0; top: calc(50% - 9px); }
+.od-fuel:hover strong { color: hsl(var(--primary)); }
 .od-entry {
-  --od-ink: var(--chart-1);
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: hsl(var(--card));
-  border: var(--od-rule);
-  border-radius: 1rem;
+  border-bottom: var(--od-rule);
 }
-.od-entry:is(:hover, :focus-within) { border-color: hsl(var(--od-ink) / .64); }
 .od-row {
   display: grid;
   align-items: center;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
-  gap: .9rem .7rem;
-  padding: 1rem 1rem .7rem;
+  gap: .9rem;
+  padding: 1.1rem 0 .7rem;
   flex: 1;
   text-align: left;
 }
@@ -187,35 +207,19 @@
 }
 .od-stat b {
   display: block;
-  font-size: clamp(1.55rem, 2.5vw, 2rem);
-  font-weight: 650;
+  font: clamp(2rem, 3vw, 2.5rem)/1.1 Georgia, serif;
   letter-spacing: -.05em;
   color: hsl(var(--foreground));
   margin-bottom: .15rem;
 }
 .od-graph { text-align: center; font-size: .75rem; min-width: 0; }
-.od-plot, .od-ring {
+.od-trend, .od-ring {
   display: block;
   height: 3.6rem;
   width: 100%;
   margin-bottom: .25rem;
-  color: color-mix(in srgb, hsl(var(--od-ink)) 85%, hsl(var(--foreground)));
+  color: hsl(var(--primary));
 }
-.od-topic-mark {
-  display: grid;
-  place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: .75rem;
-  background: hsl(var(--od-ink) / .1);
-  color: color-mix(in srgb, hsl(var(--od-ink)) 80%, hsl(var(--foreground)));
-}
-.od-entry[data-theme-id="climate-territory"] { --od-ink: var(--chart-3); }
-.od-entry[data-theme-id="mobility-connections"] { --od-ink: var(--chart-4); }
-.od-entry[data-theme-id="tourism-stays"] { --od-ink: var(--chart-2); }
-.od-entry[data-theme-id="investments-pnrr"] { --od-ink: var(--primary); }
-.od-entry[data-theme-id="assets-confiscated-property"] { --od-ink: var(--chart-5); }
-.od-topic-mark svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.7; }
 .od-name { min-width: 0; }
 .od-name strong {
   display: block;
@@ -240,9 +244,7 @@
   gap: .3rem;
   flex-wrap: wrap;
   justify-content: end;
-  margin-inline: 1rem;
   padding-block: .2rem;
-  border-top: var(--od-rule);
 }
 .od-provider {
   margin-right: auto;
@@ -274,11 +276,43 @@
   margin-right: 1.25rem;
   font-weight: 550;
 }
+.od-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin-bottom: .75rem;
+  font-size: .9rem;
+  color: hsl(var(--muted-foreground));
+}
 .od-municipal { border-block: var(--od-rule); }
 .od-figures { margin-top: 1.5rem; }
 .od-figures h2 { font-size: 1.2rem; font-weight: 620; letter-spacing: -.03em; }
 .od-detail > header h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -.035em; }
 .od-detail > header p { line-height: 1.6; }
+/* Senza un tema scelto i filtri stanno in testa: la raccolta usa tutta la larghezza. */
+@media (min-width: 50.01rem) {
+  .od-page { padding-top: 1.25rem; }
+  .od-page > .od-themes {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem 1.5rem;
+    margin-block: .25rem 1.25rem;
+  }
+  .od-page > .od-themes > h2 { flex: none; padding: 0; border: 0; }
+  .od-page > .od-themes .od-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem;
+    padding: 0;
+  }
+  .od-page > .od-themes .od-topic { min-height: 2.75rem; gap: .45rem; padding-inline: .75rem; }
+  .od-page > .od-themes .od-symbol { display: none; }
+  .od-page > .od-themes .od-amount { margin-left: 0; }
+  .od-browser[data-overview] { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+  .od-browser[data-overview] > .od-list { grid-area: 1 / 1; }
+  .od-browser[data-overview] > .od-themes { grid-area: 2 / 1; }
+}
 @media (max-width: 50rem) {
   .od-browser { display: flex; flex-direction: column; gap: 1.25rem; }
   .od-list, .od-themes, .od-formats { width: 100%; }
@@ -309,8 +343,8 @@
   .od-topic { font-size: .81rem; gap: .3rem; padding-inline: .35rem; overflow-wrap: anywhere; }
   .od-topic .od-amount { font-size: .76rem; }
   .od-lookup input::placeholder { font-size: .8rem; }
-  .od-files { margin-inline: .7rem; }
-  .od-row { padding-inline: .7rem; }
+
+
   .od-visual { gap: .4rem; }
   .od-file { padding-inline: .35rem; }
 }

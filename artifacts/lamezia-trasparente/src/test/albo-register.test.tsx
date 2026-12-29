@@ -304,6 +304,16 @@ describe("/albo/:id", () => {
     );
   });
 
+  it("starts from the act and closes a title with one full stop", () => {
+    const { container } = render(<AlboPublication record={record("2026/2840")} />);
+    const read = screen.getByRole("link", { name: "Apri il documento" });
+    const facts = container.querySelector(".acts-facts")!;
+    const links = container.querySelector(".act-dossier")!;
+    expect(read.compareDocumentPosition(facts) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(facts.compareDocumentPosition(links) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).not.toMatch(/\.$/);
+  });
+
   it("explains why a personal item has no details", () => {
     const item = ALBO_RECORDS.find(isPersonal)!;
     render(<AlboPublication record={item} />);

@@ -339,6 +339,7 @@ function Explorer({ data, map, streets }: Sources) {
               <>
                 <AtlasNavigation shell={shell} />
                 <div className="atlas-panel-body" ref={panelBody} key={tab}>
+                  <h2 className="sr-only">{tab}</h2>
                   {tab === "Esplora" && (
                     <>
                       {picker}

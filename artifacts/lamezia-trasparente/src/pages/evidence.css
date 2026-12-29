@@ -120,10 +120,7 @@
 .evidence-ratings { display: flex; flex-direction: column; gap: .35rem; }
 .evidence-ratings strong { font-weight: 550; color: hsl(var(--foreground)); }
 
-.evidence-detail { padding-top: 1.25rem; }
 .evidence-back { font-size: .94rem; }
-.evidence-detail header { margin-block: 1.2rem 2rem; }
-.evidence-detail .civic-title { font-size: clamp(1.85rem, 3.3vw, 2.9rem); max-width: 40ch; line-height: 1.14; margin-top: .55rem; }
 .evidence-layout {
   display: grid;
   grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);

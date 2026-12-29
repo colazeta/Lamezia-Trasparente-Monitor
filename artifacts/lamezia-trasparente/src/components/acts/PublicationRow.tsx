@@ -1,34 +1,15 @@
-import { CalendarDays, Lock } from "lucide-react";
 import { Link } from "wouter";
 
 import {
-  familyOf,
   isPersonal,
   kindName,
   officeName,
   publicationHref,
   publicationLine,
   publicationTitle,
-  themeOf,
   type AlboRecord,
 } from "@/lib/alboRegister";
-import { ThemeIcon } from "./ThemeIcon";
 import "./acts.css";
-
-export function PublicationIcon({ record }: { record: AlboRecord }) {
-  return (
-    <ThemeIcon
-      theme={themeOf(record)}
-      icon={
-        isPersonal(record)
-          ? Lock
-          : familyOf(record) === "convocazioni_istituzionali"
-            ? CalendarDays
-            : undefined
-      }
-    />
-  );
-}
 
 const dayName = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "long",
@@ -88,7 +69,6 @@ export function PublicationRow({
         href={publicationHref(record)}
         state={returnSearch ? { alboSearch: returnSearch } : undefined}
       >
-        <PublicationIcon record={record} />
         <span>
           <strong>
             {sameTopic

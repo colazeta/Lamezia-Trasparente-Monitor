@@ -27,7 +27,7 @@ export type Evidence = {
   changes?: { kind: "modifica" | "proroga"; label: string; date: string | null; source: string; url?: string }[];
 };
 
-const euros = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+const euros = new Intl.NumberFormat("it-IT", { style: "currency", useGrouping: "always", currency: "EUR" });
 const day = (r: Evidence) => Date.parse(r.day || "") / 86400000;
 const direct = (r: Evidence) => r.procedure?.toLowerCase() === "affidamento diretto";
 const group = (r: Evidence) =>

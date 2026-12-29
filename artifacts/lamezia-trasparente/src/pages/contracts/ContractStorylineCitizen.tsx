@@ -1,4 +1,6 @@
 import { CivicRecordLink } from "@/components/CivicRecordLink";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { useMemo, useState, type ComponentType } from "react";
 import { Link, useRoute } from "wouter";
 import "./contractRegister.css";
@@ -18,7 +20,6 @@ import {
   Euro,
   ExternalLink,
   FileSearch,
-  FileText,
   Gavel,
   History,
   Landmark,
@@ -48,19 +49,12 @@ import {
   ContractPublicLimitsBox,
   ContractWorkAxisCard,
 } from "@/components/contracts";
-import { Badge } from "@/components/ui/badge";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buildContractDossier } from "@/lib/contractDossier";
 import { quartiereLabel } from "@/lib/gis";
 import { MACROTEMA_LABELS } from "@/lib/macrotema";
 import { ContractTimeline, ProgressSection } from "./ContractTimelineCitizen";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const STATUS_META: Record<StorylineStatus, { label: string; className: string }> = {
   liquidato: {
@@ -129,7 +123,7 @@ function ContractReturnLink() {
   return (
     <Link
       href={backToList}
-      className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
     >
       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       Torna ai contratti
@@ -140,7 +134,7 @@ function ContractReturnLink() {
 export function ContractStoryline() {
   const [, params] = useRoute("/contratti/:id");
   const id = params?.id ? Number(params.id) : NaN;
-  const { data, isLoading, isError } = useGetContractStoryline(id, {
+  const { data, isLoading, isError, error, refetch } = useGetContractStoryline(id, {
     query: {
       enabled: !Number.isNaN(id),
       queryKey: getGetContractStorylineQueryKey(id),
@@ -149,8 +143,7 @@ export function ContractStoryline() {
 
   return (
     <div className="civic-wrap contract-detail">
-      <ContractReturnLink key={params?.id} />
-
+      {!data && <ContractReturnLink key={params?.id} />}
       {isLoading ? (
         <div className="space-y-6">
           <Skeleton className="h-56 w-full rounded-3xl" />
@@ -162,17 +155,13 @@ export function ContractStoryline() {
           <Skeleton className="h-96 w-full rounded-2xl" />
         </div>
       ) : isError || !data ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon"><FileText className="h-6 w-6" /></EmptyMedia>
-            <EmptyTitle>Contratto non trovato</EmptyTitle>
-            <EmptyDescription>
-              Il contratto richiesto non esiste o non è disponibile nel perimetro corrente.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          missing="Contratto non trovato"
+          onRetry={() => void refetch()}
+        />
       ) : (
-        <StorylineContent contract={data.contract} timeline={data.timeline} indicators={data.indicators} />
+        <StorylineContent key={params?.id} contract={data.contract} timeline={data.timeline} indicators={data.indicators} />
       )}
     </div>
   );
@@ -220,23 +209,34 @@ function StorylineContent({
 
   return (
     <div className="space-y-8">
-      <header data-tour="contract-detail" className="contract-cover">
-        {process ? (
-          <p className="contract-scope">
-            <strong title="Ambito di spesa indicativo">{process.categoryLabel}</strong>
-            <span title={source?.contractType ? "Tipo di contratto dichiarato in ANAC" : "Tipo di contratto"}>
-              {process.typeLabel}{!source?.contractType && process.type !== "altro" && " (tipo stimato)"}
-            </span>
-          </p>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge className={`text-xs shadow-none ${status.className}`}>{status.label}</Badge>
-            {macrotemaLabel && <Badge variant="outline" className="text-xs font-normal shadow-none">{macrotemaLabel}</Badge>}
-          </div>
-        )}
-        <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] md:text-[2rem]">
-          {process?.title || contract.title}
-        </h1>
+      <PageMeta
+        title={process?.title || contract.title}
+        description={`Contratto pubblico del Comune di Lamezia Terme${contract.cig ? `, CIG ${contract.cig}` : ""}. Fasi, importi e fonti documentate.`}
+        path={`/contratti/${contract.id}`}
+        type="article"
+      />
+      <SectionCover
+        section="contratti"
+        data-tour="contract-detail"
+        back={<ContractReturnLink />}
+        kicker={
+          process ? (
+            <p className="contract-scope">
+              <span title="Ambito di spesa indicativo">{process.categoryLabel}</span>
+              <span title={source?.contractType ? "Tipo di contratto dichiarato in ANAC" : "Tipo di contratto"}>
+                {process.typeLabel}{!source?.contractType && process.type !== "altro" && " (tipo stimato)"}
+              </span>
+            </p>
+          ) : (
+            <p className="contract-scope">
+              <span>{status.label}</span>
+              {macrotemaLabel && <span>{macrotemaLabel}</span>}
+            </p>
+          )
+        }
+        title={process?.title || contract.title}
+      />
+      <div>
         {flags && (
           <a href="#da-verificare" className="signal-jump">
             <SignalLines flags={flags} />
@@ -268,7 +268,7 @@ function StorylineContent({
             Monitora questo contratto
           </Link>
         </div>
-      </header>
+      </div>
 
       {process ? (
         <ContractSpendingSummary
@@ -431,7 +431,7 @@ function MetaRow({
     <div className="flex items-start gap-2">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
       <div>
-        <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
+        <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
         <dd className="mt-0.5 text-sm text-foreground">{value}</dd>
       </div>
     </div>

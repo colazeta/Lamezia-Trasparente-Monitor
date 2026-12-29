@@ -47,7 +47,7 @@ function PreviewPlot({ kind, points }: DatasetPreview) {
   const width = Math.min(20, step * 0.76);
   return (
     <svg
-      className="od-plot"
+      className="od-trend"
       viewBox="0 0 144 56"
       preserveAspectRatio="none"
       aria-hidden="true"
@@ -78,7 +78,7 @@ function PreviewPlot({ kind, points }: DatasetPreview) {
               fill="currentColor"
             >
               <title>
-                {label} · {n.toLocaleString("it-IT")}
+                {label} · {n.toLocaleString("it-IT", { useGrouping: "always" })}
               </title>
             </circle>
           </g>
@@ -93,7 +93,7 @@ function PreviewPlot({ kind, points }: DatasetPreview) {
             fill={n < 0 ? "hsl(var(--chart-1))" : "currentColor"}
           >
             <title>
-              {label} · {n.toLocaleString("it-IT")}
+              {label} · {n.toLocaleString("it-IT", { useGrouping: "always" })}
             </title>
           </rect>
         );

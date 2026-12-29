@@ -197,7 +197,7 @@
   margin-bottom: 10px;
 }
 .oa-tag {
-  font-size: 0.74rem;
+  font-size: .75rem;
   min-height: 0;
   padding: 4px 8px;
   font-weight: 600;
@@ -594,11 +594,11 @@
     gap: 4px;
   }
   .oa-list .oa-tag {
-    font-size: 0.7rem;
+    font-size: .75rem;
     padding: 3px 4px;
   }
   .oa-maptools button {
-    font-size: 0.74rem;
+    font-size: .75rem;
   }
   .oa-air table,
   .oa table {
@@ -607,7 +607,7 @@
   .oa th,
   .oa td small,
   .oa-stats dt {
-    font-size: 0.7rem;
+    font-size: .75rem;
   }
   .oa .oa-stats dd {
     font-size: 0.95rem;

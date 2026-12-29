@@ -194,7 +194,7 @@ export function ElectoralTable({
                       <span className="hidden sm:inline">Sezione </span>
                       {r.id}
                       {r.id === 78 && (
-                        <span className="block text-[11px] font-medium text-muted-foreground">
+                        <span className="block text-xs font-medium text-muted-foreground">
                           Ospedale
                         </span>
                       )}

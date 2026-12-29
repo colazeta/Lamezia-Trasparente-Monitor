@@ -339,7 +339,7 @@ function ChartControls({
   const numericCols = columns.filter((c) => c.type === "number");
 
   return (
-    <div className="rounded-xl border border-card-border bg-muted/30 p-3 space-y-3">
+    <div className="border-t border-border py-3 space-y-3">
       <div className="flex items-center gap-2 flex-wrap">
         <div className="flex items-center gap-2">
           <Settings2 className="h-4 w-4 text-brand" />
@@ -367,7 +367,7 @@ function ChartControls({
         <div className="grid gap-2 sm:grid-cols-3">
           {/* Chart type */}
           <div>
-            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1 block">
+            <label className="text-xs font-semibold text-muted-foreground mb-1 block">
               Tipo
             </label>
             <Select value={chartType} onValueChange={(v) => setChartType(v as ChartType)}>
@@ -385,7 +385,7 @@ function ChartControls({
 
           {/* X axis */}
           <div>
-            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1 block">
+            <label className="text-xs font-semibold text-muted-foreground mb-1 block">
               Asse X / etichetta
             </label>
             <Select value={xKey} onValueChange={setXKey}>
@@ -404,7 +404,7 @@ function ChartControls({
 
           {/* Y axis */}
           <div>
-            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1 block">
+            <label className="text-xs font-semibold text-muted-foreground mb-1 block">
               Asse Y (valore)
             </label>
             <Select
@@ -440,7 +440,7 @@ function ResourceChart({ chart }: { chart: ChartSpec }) {
 
   if (chart.isPie && chart.pieData) {
     return (
-      <div className="rounded-xl border border-card-border bg-card p-4 shadow-sm">
+      <div className="border-t border-border py-4">
         <div className="mb-3 flex items-center gap-2">
           <BarChart3 className="h-4 w-4 text-brand" />
           <h4 className="text-sm font-display font-bold">
@@ -481,7 +481,7 @@ function ResourceChart({ chart }: { chart: ChartSpec }) {
   const isTruncated = chart.data.length === MAX_CHART_POINTS;
 
   return (
-    <div className="rounded-xl border border-card-border bg-card p-4 shadow-sm">
+    <div className="border-t border-border py-4">
       <div className="mb-3 flex items-center gap-2 flex-wrap">
         <BarChart3 className="h-4 w-4 text-brand" />
         <h4 className="text-sm font-display font-bold">
@@ -497,7 +497,7 @@ function ResourceChart({ chart }: { chart: ChartSpec }) {
           )}
         </h4>
         {isTruncated && (
-          <Badge variant="outline" className="text-[10px] shadow-none">
+          <Badge variant="outline" className="text-xs shadow-none">
             primi {MAX_CHART_POINTS} valori
           </Badge>
         )}
@@ -689,7 +689,7 @@ export function ResourceTable({ resourceId }: { resourceId: number }) {
 
   if (isError || !data) {
     return (
-      <div className="flex items-center gap-3 rounded-lg border border-amber-300/60 bg-amber-50/60 p-4 text-sm text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400">
+      <div className="border-t border-border flex items-center gap-3 py-4 text-sm text-amber-700 dark:text-amber-400">
         <AlertTriangle className="h-5 w-5 shrink-0" />
         <span>
           Impossibile caricare l'anteprima di questa risorsa. Puoi comunque
@@ -701,7 +701,7 @@ export function ResourceTable({ resourceId }: { resourceId: number }) {
 
   if (columns.length === 0 || rows.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-border bg-muted/20 p-6 text-center text-sm text-muted-foreground">
+      <div className="border-t border-border py-6 text-center text-sm text-muted-foreground">
         Nessun dato tabellare disponibile per l'anteprima di questa risorsa.
       </div>
     );
@@ -771,7 +771,7 @@ export function ResourceTable({ resourceId }: { resourceId: number }) {
       </div>
 
       {data.truncated ? (
-        <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+        <div className="border-t border-border flex items-center gap-2 py-2 text-xs text-muted-foreground">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-brand" />
           L'anteprima mostra le prime {numberFormatter.format(data.rowCount)}{" "}
           righe del file. Scarica la risorsa originale per il dataset completo.
@@ -795,7 +795,7 @@ export function ResourceTable({ resourceId }: { resourceId: number }) {
           {activeChart ? (
             <ResourceChart chart={activeChart} />
           ) : (
-            <div className="rounded-lg border border-dashed border-border bg-muted/20 p-6 text-center text-sm text-muted-foreground">
+            <div className="border-t border-border py-6 text-center text-sm text-muted-foreground">
               Impossibile generare un grafico automatico per questa risorsa.
               Seleziona manualmente le colonne da visualizzare.
             </div>
@@ -812,7 +812,7 @@ export function ResourceTable({ resourceId }: { resourceId: number }) {
 
       {activeTab === "table" && (
         <>
-          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div className="border-t border-border overflow-hidden">
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader className="bg-muted/40">
@@ -822,7 +822,7 @@ export function ResourceTable({ resourceId }: { resourceId: number }) {
                       return (
                         <TableHead
                           key={c.name}
-                          className={`whitespace-nowrap font-display uppercase text-[11px] tracking-wider ${
+                          className={`whitespace-nowrap font-display text-xs ${
                             c.type === "number" ? "text-right" : ""
                           }`}
                         >

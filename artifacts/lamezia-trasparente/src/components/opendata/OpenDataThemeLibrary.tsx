@@ -41,14 +41,6 @@ const THEME_ICONS: Record<string, ReactNode> = {
   "population-society": <Users className="h-4 w-4" />,
 };
 
-export function OpenDataTopicMark({ themeId }: { themeId: string }) {
-  return (
-    <span className="od-topic-mark" data-theme-id={themeId} aria-hidden="true">
-      {THEME_ICONS[themeId] ?? <Database />}
-    </span>
-  );
-}
-
 export const statusDatasetButtonId = (id: string) => `opendata-status-open-${id}`;
 
 interface OpenDataThemeLibraryProps {
@@ -348,7 +340,7 @@ function DistributionBlock({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h3 className="text-xs font-semibold text-muted-foreground">
         {title}
       </h3>
       <ul className="mt-2 space-y-2">

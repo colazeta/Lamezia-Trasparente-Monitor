@@ -22,7 +22,6 @@ import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -268,7 +267,7 @@ export function Convocazioni() {
         archiveLink={
           <Link
             href="/archivio-sedute"
-            className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary/5 px-3 text-sm font-semibold text-primary hover:underline"
+            className="mb-3 mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
           >
             <BookOpen size={18} aria-hidden="true" />
             Archivio consiliare · verbali e interventi
@@ -444,9 +443,6 @@ export function Convocazioni() {
           {groups.map((g) => (
             <section key={g.slug ?? g.name}>
               <div className="mb-4 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <Building2 className="h-4 w-4" />
-                </span>
                 {g.slug ? (
                   <Link
                     href={`/organi/${g.slug}`}
@@ -525,11 +521,8 @@ export function Convocazioni() {
           ))}
         </div>
       ) : hasSupplementarySessions ? (
-        <Empty className="border bg-muted/20">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <CalendarClock />
-            </EmptyMedia>
             <EmptyTitle>Nessuna convocazione disponibile</EmptyTitle>
             <EmptyDescription>
               {hasActiveFilters

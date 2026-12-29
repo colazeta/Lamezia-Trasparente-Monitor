@@ -17,12 +17,12 @@ export function BoneMarrowDonationDatasetCard() {
         <p className="text-sm text-muted-foreground mt-1">Registro IBMDR: confronto territoriale, non numero di soci ADMO.</p>
       </div>
       <dl className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-border p-3">
+        <div className="border-t border-border py-3">
           <dt className="text-sm text-muted-foreground">Reclutamento · Calabria / Italia</dt>
           <dd className="text-2xl font-bold">{fmt.format(calabria.recruitment_index)} / {fmt.format(snapshot.national.recruitment_index)}</dd>
           <dd className="text-xs text-muted-foreground">per 10.000 residenti 18–35 anni</dd>
         </div>
-        <div className="rounded-lg border border-border p-3">
+        <div className="border-t border-border py-3">
           <dt className="text-sm text-muted-foreground">Donazione · Calabria / Italia</dt>
           <dd className="text-2xl font-bold">{fmt.format(calabria.donation_index)} / {fmt.format(snapshot.national.donation_index)}</dd>
           <dd className="text-xs text-muted-foreground">per 10.000 donatori selezionabili</dd>
@@ -45,13 +45,13 @@ export function BoneMarrowDonationDatasetCard() {
           ))}
         </ul>
       </div>
-      <section className="rounded-lg border border-border p-4" aria-labelledby="donazione-midollo-local">
+      <section className="border-t border-border py-4" aria-labelledby="donazione-midollo-local">
         <h4 id="donazione-midollo-local" className="font-bold">Lamezia Terme</h4>
         <p className="mt-1 text-sm">Donatori attivi, nuove iscrizioni e donazioni dei residenti: <strong>dato comunale non disponibile</strong>.</p>
         <p className="mt-2 text-sm text-muted-foreground">Polo di reclutamento: {snapshot.local.recruitment_site.name}, {snapshot.local.recruitment_site.address}.</p>
         <a className="inline-flex min-h-11 items-center text-sm text-primary underline" href={snapshot.local.recruitment_site.source_url}>Elenco ufficiale dei poli IBMDR</a>
       </section>
-      <details className="rounded-lg border border-border px-4">
+      <details className="border-t border-border">
         <summary className="min-h-11 cursor-pointer content-center font-semibold">Iniziative locali rintracciate ({snapshot.local.campaigns.length})</summary>
         <p className="text-sm text-muted-foreground">Inventario parziale di eventi annunciati o documentati; nessun conteggio di nuovi iscritti pubblicato nelle fonti citate.</p>
         <ul className="divide-y divide-border">

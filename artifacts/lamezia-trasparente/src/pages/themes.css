@@ -444,6 +444,9 @@
   }
   .ct-bars button {
     min-width: 1.95rem;
-    font-size: 0.74rem;
+    font-size: .75rem;
   }
+}
+@media (pointer: coarse) {
+  .ct-actions a, .ct-method a, .ct-head button { display: inline-flex; align-items: center; min-height: 2.5rem; }
 }

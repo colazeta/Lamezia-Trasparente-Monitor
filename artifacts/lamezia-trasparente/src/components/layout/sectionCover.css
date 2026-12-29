@@ -1,58 +1,56 @@
-/* Each chapter opens in its collection colour. The text always has its
-   own solid background, even at 200% zoom or with images disabled. */
+/* La fascia di una pagina di sezione: un particolare del manifesto della sua
+   raccolta, da bordo a bordo. Il testo sta sempre sul fondo pieno, anche al
+   200% o con le immagini spente. */
 .lumera-cover[data-ramo] {
-  --inset: clamp(1rem, 2.4vw, 2rem);
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(39%, 26rem);
-  grid-template-rows: auto auto;
-  align-content: center;
+  --night: 193 88% 10%;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  border-radius: 1.125rem;
-  margin-bottom: 1.25rem;
-  min-height: clamp(9rem, 16vw, 12.5rem);
-  padding-block: 1.15rem;
-  color: hsl(43 94% 95%);
-  background-color: var(--ramo);
+  display: grid;
+  align-content: center;
+  margin: 0 calc(50% - 50vw) clamp(1.1rem, 2vw, 1.75rem);
+  padding: 1.1rem max(var(--civic-gutter), calc(50vw - 50%));
+  min-height: clamp(9.25rem, 15.5vw, 15rem);
+  background: hsl(var(--night));
+  color: hsl(41 100% 93%);
   overflow-wrap: anywhere;
 }
-.lumera-cover .civic-title,
-.lumera-caption {
-  grid-column: 1;
-  padding-inline: var(--inset) .5rem;
-}
+.lumera-cover[data-ramo="decisioni"] { --night: 218 88% 11%; }
+.lumera-cover[data-ramo="chi-governa"] { --night: 227 76% 10%; }
+.lumera-cover[data-ramo="partecipa"] { --night: 223 70% 12%; }
+.lumera-cover[data-ramo="progetto"] { --night: 222 80% 9%; }
+.lumera-cover[data-ramo="tradizioni"] { --night: 24 45% 11%; }
+/* Il particolare arriva al bordo destro dello schermo, il testo resta in griglia. */
+.civic-service-shell main:has(.lumera-cover) { overflow-x: clip; }
+.lumera-cover > :is(.civic-title, .lumera-caption) { max-width: min(56%, 44rem); }
 .lumera-cover .civic-title {
   color: inherit;
-  font: 710 clamp(2rem, 3.6vw, 3.25rem)/1.07 var(--app-font-sans);
-  letter-spacing: -.055em;
+  font: 780 clamp(2.375rem, 4.4vw, 4rem)/1 var(--app-font-sans);
+  letter-spacing: -.062em;
   text-wrap: balance;
 }
+.lumera-cover .civic-title i { white-space: nowrap; font: italic 400 1.03em/1 Georgia, serif; letter-spacing: -.055em; }
+.lumera-cover .civic-title::after { content: "."; content: "." / ""; color: hsl(17 100% 64%); }
 .lumera-art {
   position: absolute;
   inset: 0 0 0 auto;
-  width: min(39%, 26rem);
-  mask-image: linear-gradient(90deg, transparent, black 27%);
+  width: 60%;
+  overflow: hidden;
   pointer-events: none;
   z-index: -1;
 }
-.lumera-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 55% 56%;
+.lumera-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, hsl(var(--night)), hsl(var(--night) / .55) 22%, transparent 48%);
 }
-.lumera-cover[data-section="legalita"] img { object-position: 62% 70%; }
-.lumera-cover[data-section="albo"] img { object-position: 63% 55%; }
-.lumera-cover[data-section="presidi"] img { object-position: 50% 80%; }
-.lumera-caption { margin-top: .55rem; }
-.lumera-cover .lumera-caption :is(p, h2, a, button, .po-meta, .od-links, span) {
-  color: inherit;
-}
+.lumera-art img { width: 100%; height: 100%; object-fit: cover; }
+.dark .lumera-art img { filter: brightness(.84) saturate(.94); }
+.lumera-caption { margin-top: .7rem; }
+.lumera-cover .lumera-caption :is(p, h2, a, button, .po-meta, .od-links, span) { color: inherit; }
 .lumera-caption :is(p, .civic-intro-text) {
   margin-top: 0;
-  max-width: 62ch;
+  max-width: 48ch;
   font-size: 1rem;
   line-height: 1.45;
   text-wrap: pretty;
@@ -68,46 +66,95 @@
 .lumera-caption a { text-decoration: underline; text-underline-offset: .2em; }
 .lumera-caption svg { flex: none; }
 .civic-service-shell .lumera-cover :focus-visible { outline-color: currentColor; }
-.civic-service-shell .civic-wrap:has(> .lumera-cover:first-of-type) {
-  padding-top: clamp(.85rem, 1.6vw, 1.5rem);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .lumera-art[data-lit] img { animation: lumera-light 1.25s ease-out; }
-  @keyframes lumera-light {
-    from { filter: brightness(.73); }
-    to { filter: brightness(1); }
-  }
-}
-@media (max-width: 43.99rem) {
+.pnrr-heading:has(> .lumera-cover) { display: block; }
+/* Tocca la riga delle sezioni vicine: nessuno stacco bianco sopra la notte. */
+.civic-service-shell :has(> .lumera-cover:first-child, > .pnrr-heading > .lumera-cover) { padding-top: 0; }
+@media (max-width: 54.99rem) {
   .lumera-cover[data-ramo] {
-    grid-template-columns: minmax(0, 1fr) 38%;
-    padding-block: 0 .75rem;
+    align-content: start;
     min-height: 0;
-    border-radius: .875rem;
-    margin-bottom: .85rem;
+    padding-block: 0 .9rem;
   }
-  .lumera-cover .civic-title {
-    display: flex;
-    align-items: center;
-    font-size: clamp(1.62rem, 7vw, 2.2rem);
-    min-height: clamp(5.5rem, 24vw, 7rem);
+  .lumera-cover > .civic-title {
+    align-content: center;
+    max-width: 68%;
+    min-height: clamp(6.75rem, 28vw, 11rem);
     padding-block: .8rem;
-    padding-inline-end: 0;
+    font-size: clamp(1.875rem, 8.4vw, 3.25rem);
     hyphens: auto;
   }
-  .lumera-art {
-    width: 38%;
-    height: clamp(5.5rem, 24vw, 7rem);
-    mask-image: linear-gradient(90deg, transparent, black 24%), linear-gradient(0deg, transparent, black 17%);
-    mask-composite: intersect;
+  .lumera-cover > .lumera-caption { max-width: none; margin-top: 0; }
+  .lumera-art { width: 66%; height: clamp(6.75rem, 28vw, 11rem); bottom: auto; }
+  .lumera-art::after {
+    background:
+      linear-gradient(90deg, hsl(var(--night)), hsl(var(--night) / .62) 30%, transparent 62%),
+      linear-gradient(0deg, hsl(var(--night)), transparent 22%);
   }
-  .lumera-caption {
-    grid-column: 1/-1;
-    padding-inline-end: var(--inset);
-    margin-top: .12rem;
+  .lumera-caption :is(p, .civic-intro-text) { max-width: 62ch; font-size: .94rem; }
+}
+/* Ogni scheda ha la stessa larghezza e comincia sotto la barra. */
+.civic-service-shell main .civic-wrap:has(.lumera-cover[data-scheda]) { max-width: 66rem; padding-top: 0; }
+/* La scheda di un singolo atto: stessa fascia, titolo più piccolo perché può essere lungo. */
+.lumera-cover[data-scheda] { align-content: start; min-height: 0; padding-block: .6rem 1.6rem; }
+.lumera-back { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-bottom: clamp(.75rem, 2.4vw, 2.1rem); }
+.lumera-cover .lumera-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  margin: 0;
+  color: inherit;
+  font-size: .94rem;
+  font-weight: 600;
+}
+.lumera-back a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.lumera-back svg { width: 1.05rem; height: 1.05rem; flex: none; }
+.lumera-kicker { max-width: min(56%, 44rem); margin-bottom: .5rem; font-size: .94rem; font-weight: 600; line-height: 1.4; }
+.lumera-cover[data-scheda] .lumera-kicker, .lumera-cover[data-scheda] .lumera-kicker :is(p, span, div, time) { color: hsl(37 100% 72%); }
+.lumera-cover[data-scheda] > :is(.civic-title, .lumera-kicker, .lumera-caption) { max-width: min(60%, 46rem); }
+.lumera-cover[data-scheda] > .civic-title { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.07; letter-spacing: -.05em; }
+.lumera-cover[data-scheda] .civic-title i { white-space: normal; }
+.lumera-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-top: .35rem; }
+.lumera-cover .lumera-tools :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.lumera-tools :is(a, button):hover { text-decoration: underline; text-underline-offset: .2em; }
+.lumera-portrait {
+  position: absolute;
+  right: max(var(--civic-gutter), calc(50vw - 50%));
+  bottom: 1.6rem;
+  width: clamp(6rem, 9vw, 8.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 3px solid hsl(41 100% 93%);
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (max-width: 54.99rem) {
+  .lumera-portrait { bottom: auto; top: 1rem; width: clamp(4.5rem, 19vw, 7rem); }
+  .lumera-cover[data-scheda] { padding-block: 0 1rem; }
+  .lumera-back { min-height: clamp(6.25rem, 27vw, 10rem); margin: 0; align-content: start; }
+  .lumera-cover[data-scheda] > .civic-title { min-height: 0; padding-block: 0; font-size: clamp(1.625rem, 6.9vw, 2.75rem); hyphens: manual; }
+  .lumera-cover[data-scheda] > :is(.civic-title, .lumera-kicker, .lumera-caption) { max-width: none; }
+  .lumera-cover[data-scheda] > .lumera-caption { margin-top: .6rem; }
+  .lumera-cover[data-scheda] .lumera-art { width: 100%; }
+  .lumera-cover[data-scheda] .lumera-art::after {
+    background:
+      linear-gradient(0deg, hsl(var(--night)), transparent 45%),
+      linear-gradient(180deg, hsl(var(--night) / .84) 2.6rem, transparent 4.6rem);
   }
-  .lumera-caption :is(p, .civic-intro-text) { font-size: .94rem; }
 }
 @media (forced-colors: active) {
-  .lumera-cover[data-ramo] { border: 1px solid CanvasText; }
+  .lumera-cover[data-ramo] { border-block: 1px solid CanvasText; }
 }

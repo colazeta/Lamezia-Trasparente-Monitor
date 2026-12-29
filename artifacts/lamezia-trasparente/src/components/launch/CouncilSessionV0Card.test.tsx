@@ -27,7 +27,7 @@ describe("CouncilSessionV0Card", () => {
     expect(screen.getByText("00:15")).toBeVisible();
 
     rerender(<CouncilSessionV0Detail session={session} />);
-    expect(container.querySelector(".civic-date-stamp")).toHaveAttribute("datetime", "2026-12-10");
+    expect(container.querySelector(".session-masthead time")).toHaveTextContent("giovedì");
     expect(screen.getByText("10 dicembre 2026 alle ore 00:15")).toBeVisible();
   });
 
@@ -42,7 +42,7 @@ describe("CouncilSessionV0Card", () => {
       const session = { ...source, scheduledAt: { ...source.scheduledAt, value } };
       rerender(<CouncilSessionV0Detail session={session} />);
       expect(container.querySelector(".session-masthead time")).toBeNull();
-      expect(screen.getByText("Senza data")).toHaveClass("sr-only");
+      expect(screen.getByText("Senza data")).not.toHaveClass("sr-only");
     }
   });
 
