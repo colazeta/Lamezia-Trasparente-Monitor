@@ -114,8 +114,12 @@ const notes: Record<number, Note> = {
   },
 };
 export const decisions: readonly Decision[] = voti.acts.map((act) => {
-  const note = notes[act.number];
-  if (!note) throw Error("Manca il titolo della delibera " + act.number);
+  // A new act needs its line above. A test asks for it, the page never breaks.
+  const note = notes[act.number] ?? {
+    title: "Delibera del Consiglio",
+    topic: "Altri atti",
+    published: "",
+  };
   const votes = act.votes.map(({ stage, time, roll }) => ({
     stage: stage as Vote["stage"],
     time,

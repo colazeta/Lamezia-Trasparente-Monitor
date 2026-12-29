@@ -45,11 +45,13 @@ it("matches the notice by proposal and the roll calls by decision", () => {
 
 it("names every member once in every roll call of every act", () => {
   const all = Object.keys(participants).sort();
-  for (const d of decisions)
+  for (const d of decisions) {
+    expect(d.published, "manca il titolo breve della delibera " + d.number).not.toBe("");
     for (const vote of d.votes) {
       expect(choices.flatMap((c) => vote.roll[c]).sort()).toEqual(all);
       expect(vote.time).toMatch(/^\d{2}:\d{2}$/);
     }
+  }
 });
 
 it("keeps the amendment apart from the vote on the text", () => {

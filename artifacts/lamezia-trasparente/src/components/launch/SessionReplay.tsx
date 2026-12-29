@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
 import { CouncilReader, sourceLink } from "@/pages/CouncilReader";
-import { useSessionArchive } from "@/lib/sessionArchive";
+import { useSessionText } from "@/lib/sessionText";
 import {
   recordingLength,
   recordingsFor,
@@ -29,20 +29,23 @@ export function SessionReplay({ session }: { session: string }) {
   });
   const [from, play] = useState<number | null>(null);
   const [wanted, read] = useState(false);
-  // I testi firmati e approvati entrano da soli nella scheda. Senza, resta la lettura sul dispositivo.
-  const texts = useSessionArchive().items.filter((item) => item.session === session);
-  const reading = wanted || texts.length > 0;
+  // Il testo pubblicato entra da solo nella scheda. Senza, resta la lettura sul dispositivo.
+  const text = useSessionText(session);
   useEffect(() => {
     if (window.location.hash === "#rivedi") section.current?.scrollIntoView?.();
   }, [session]);
   const recording = recordings[chosen];
   if (!recording)
-    return texts.length ? (
+    return text ? (
       <section id="rivedi" ref={section} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo">
         <h2 id="rivedi-titolo">Che cosa si è detto</h2>
-        <SessionText items={texts} />
+        {text.days.map(({ day }) => (
+          <SessionText key={day} text={text} day={day} />
+        ))}
       </section>
     ) : null;
+  const words = text?.days.some((d) => d.day === recording.day) ? text : null;
+  const reading = wanted || words !== null;
   const video = youtubeId(recording.url);
   const length = recordingLength(recording);
   const seek = video ? (ms: number) => play(Math.floor(ms / 1000)) : undefined;
@@ -104,8 +107,8 @@ export function SessionReplay({ session }: { session: string }) {
           )}
         </div>
         <div className="replay-words">
-          {texts.length > 0 ? (
-            <SessionText items={texts} seek={seek} />
+          {words ? (
+            <SessionText key={recording.day} text={words} day={recording.day} seek={seek} />
           ) : reading ? (
             <>
               <p role="status">

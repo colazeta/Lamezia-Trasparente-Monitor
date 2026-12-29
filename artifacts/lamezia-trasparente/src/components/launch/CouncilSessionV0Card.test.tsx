@@ -188,7 +188,7 @@ describe("CouncilSessionV0Card", () => {
     expect(
       within(screen.getByRole("list", { name: "Nella scheda" }))
         .getAllByRole("listitem").map((li) => li.textContent),
-    ).toEqual(["Riassunto", "3 video", "7 articoli"]);
+    ).toEqual(["Riassunto", "3 video", "Voti", "7 articoli"]);
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 

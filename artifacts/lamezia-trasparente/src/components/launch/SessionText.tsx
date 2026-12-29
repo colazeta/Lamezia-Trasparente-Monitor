@@ -1,10 +1,15 @@
 import { useState } from "react";
-import { Search } from "lucide-react";
-import { archiveKinds, archiveOrigins, type ArchiveItem } from "@/lib/sessionArchive";
+import { Link } from "wouter";
+import { ChevronDown, PencilLine, Search } from "lucide-react";
+import { decisions } from "@/data/sessionVotes";
+import { correctionLink, type SessionDocument, type SessionTurn } from "@/lib/sessionText";
 import { clock } from "@/lib/sessionWords";
+import { VoteResult } from "./SessionVotes";
 import "./sessionBrief.css";
+import "./sessionVotes.css";
 
-const PRIMI = 12;
+const PRIMI = 30;
+const IGNOTA = "?";
 const piega = (s: string) =>
   s.toLocaleLowerCase("it").normalize("NFD").replace(/\p{M}/gu, "");
 
@@ -23,28 +28,44 @@ function Evidenzia({ testo, cerca }: { testo: string; cerca: string }) {
   return [...pezzi, testo.slice(da)];
 }
 
+const passaggi = (n: number) => (n === 1 ? "1 passaggio" : `${n} passaggi`);
+
 /**
- * Il testo della seduta dentro la scheda.
+ * Il testo della seduta dentro la scheda, un punto alla volta.
  *
- * Compare solo con un’edizione firmata e approvata: chi parla, a che minuto e
- * che cosa dice, nell’ordine in cui è successo. Il minuto porta al video.
+ * Ogni punto porta il voto scritto nella delibera e chi ha parlato. Il minuto
+ * sposta il video. Un errore si segnala dal passaggio stesso.
  */
-export function SessionText({ items, seek }: {
-  items: readonly ArchiveItem[];
+export function SessionText({ text, day, seek }: {
+  text: SessionDocument;
+  day: string;
   seek?: (ms: number) => void;
 }) {
+  const parte = text.days.find((d) => d.day === day)!;
   const [cerca, setCerca] = useState("");
-  const [tutto, setTutto] = useState(false);
-  const ordinati = [...items].sort(
-    (a, b) => (a.start ?? Infinity) - (b.start ?? Infinity) || (a.page ?? 0) - (b.page ?? 0),
-  );
+  const [voce, setVoce] = useState("");
+  const [aperto, apri] = useState<string | null>(parte.chapters[0].key);
+  const [tutti, setTutti] = useState<string[]>([]);
+  const nomi = new Map(text.people);
+  const nome = (who: string | null) =>
+    who === null ? "Voce da riconoscere" : who === "presidenza" ? "Presidenza" : nomi.get(who)!;
   const parole = piega(cerca).split(/\s+/).filter(Boolean);
-  const trovati = ordinati.filter((i) => {
-    const testo = piega([i.person, i.topic, i.text].join(" "));
+  const filtro = parole.length > 0 || voce !== "";
+  const passa = (t: SessionTurn) => {
+    if (!filtro) return true;
+    if (t.text === null || (voce && (t.who ?? IGNOTA) !== voce)) return false;
+    const testo = piega(t.text);
     return parole.every((p) => testo.includes(p));
-  });
-  const visti = tutto || parole.length ? trovati : trovati.slice(0, PRIMI);
-  const origini = [...new Set(items.map((i) => archiveOrigins[i.origin]))].join(", ");
+  };
+  const punti = parte.chapters
+    .map((c) => ({ ...c, visti: c.turns.filter(passa) }))
+    .filter((c) => c.visti.length > 0);
+  const turni = parte.chapters.flatMap((c) => c.turns);
+  const riletti = turni.filter((t) => t.read).length;
+  const voci = [...new Set(turni.flatMap((t) => (t.text === null ? [] : [t.who ?? IGNOTA])))].sort(
+    (a, b) => Number(!nomi.has(a)) - Number(!nomi.has(b)) || a.localeCompare(b),
+  );
+  const giorni = text.days.map((d) => d.day);
   return (
     <div className="session-text">
       <label>
@@ -59,42 +80,114 @@ export function SessionText({ items, seek }: {
           onChange={(e) => setCerca(e.target.value)}
         />
       </label>
-      <p role="status">
-        {parole.length
-          ? trovati.length === 1
-            ? "1 passaggio"
-            : `${trovati.length} passaggi`
-          : `${origini}. Può contenere omissioni.`}
-      </p>
-      <ol>
-        {visti.map((i) => (
-          <li key={i.id}>
-            {i.start === null ? (
-              <span>{i.page === null ? "" : `p. ${i.page}`}</span>
-            ) : seek ? (
-              <button type="button" onClick={() => seek(i.start! * 1000)}
-                aria-label={`Ascolta da ${clock(i.start * 1000)}`}>
-                {clock(i.start * 1000)}
-              </button>
-            ) : (
-              <time>{clock(i.start * 1000)}</time>
-            )}
-            <div>
-              <h3>
-                {i.person ?? archiveKinds[i.kind]} <span>{i.topic}</span>
-              </h3>
-              <p>
-                <Evidenzia testo={i.text} cerca={cerca} />
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      {visti.length < trovati.length && (
-        <button type="button" onClick={() => setTutto(true)}>
-          Tutto il testo, {trovati.length} passaggi
-        </button>
+      {voci.length > 1 && (
+        <select aria-label="Chi parla" value={voce} onChange={(e) => setVoce(e.target.value)}>
+          <option value="">Tutte le voci</option>
+          {voci.map((v) => (
+            <option key={v} value={v}>
+              {nome(v === IGNOTA ? null : v)}
+            </option>
+          ))}
+        </select>
       )}
+      <p role="status">
+        {filtro
+          ? passaggi(punti.reduce((n, c) => n + c.visti.length, 0))
+          : riletti === turni.length
+            ? "Testo automatico, riletto per intero."
+            : `Testo automatico, può contenere errori. Passaggi riletti: ${riletti} su ${turni.length}.`}
+      </p>
+      <ol className="session-points">
+        {punti.map((c) => {
+          const visibile = filtro || aperto === c.key || parte.chapters.length === 1;
+          const intero = filtro || tutti.includes(c.key);
+          const mostrati = intero ? c.visti : c.visti.slice(0, PRIMI);
+          const voto = decisions.find((d) => d.number === c.act && giorni.includes(d.date));
+          return (
+            <li key={c.key} id={"punto-" + c.key}>
+              <button
+                type="button"
+                aria-expanded={visibile}
+                disabled={filtro}
+                onClick={() => apri(aperto === c.key ? null : c.key)}
+              >
+                <span>
+                  {/^\d+$/.test(c.key) && <b>{c.key}</b>} {c.title}
+                  <small>
+                    {clock(c.turns[0].ms)} · {passaggi(c.visti.length)}
+                    {voto && ` · Delibera ${voto.number}`}
+                  </small>
+                </span>
+                <ChevronDown size={18} aria-hidden="true" />
+              </button>
+              {visibile && (
+                <>
+                  {voto && !filtro && (
+                    <div className="session-vote">
+                      <VoteResult d={voto} />
+                    </div>
+                  )}
+                  <ol>
+                    {mostrati.map((t, i) => (
+                      <li key={t.ms + "-" + i}>
+                        {t.text === null ? (
+                          <span />
+                        ) : seek ? (
+                          <button type="button" onClick={() => seek(t.ms)} aria-label={`Ascolta da ${clock(t.ms)}`}>
+                            {clock(t.ms)}
+                          </button>
+                        ) : (
+                          <time>{clock(t.ms)}</time>
+                        )}
+                        {t.text === null ? (
+                          <p className="session-gap">Passaggio in attesa di rilettura.</p>
+                        ) : (
+                          <div>
+                            {(i === 0 || mostrati[i - 1].text === null || mostrati[i - 1].who !== t.who) && (
+                              <h3 data-known={t.who !== null}>
+                                {t.who && t.who !== "presidenza" ? (
+                                  <Link href={"/amministratori/" + t.who}>{nome(t.who)}</Link>
+                                ) : (
+                                  nome(t.who)
+                                )}
+                              </h3>
+                            )}
+                            <p>
+                              <Evidenzia testo={t.text} cerca={cerca} />
+                            </p>
+                            <a
+                              className="session-fix"
+                              href={correctionLink(text.session, day, t)}
+                              aria-label={`Correggi il passaggio al minuto ${clock(t.ms)}`}
+                            >
+                              <PencilLine size={14} aria-hidden="true" />
+                              {t.read ? "Riletto · Correggi" : "Correggi"}
+                            </a>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                  {mostrati.length < c.visti.length && (
+                    <button type="button" className="session-more" onClick={() => setTutti([...tutti, c.key])}>
+                      Continua, altri {passaggi(c.visti.length - mostrati.length)}
+                    </button>
+                  )}
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <details>
+        <summary>Come nasce questo testo</summary>
+        <p>
+          Lo scrive un programma dall’audio della registrazione ({text.maker}). Aggiornato il{" "}
+          {text.updated.split("-").reverse().join("/")}.
+        </p>
+        <p>Il nome di chi parla viene dalle parole della presidenza o da chi ha riletto, mai dalla voce.</p>
+        <p>I voti vengono dalle delibere. Restano fuori i passaggi su persone private, finché qualcuno non li rilegge.</p>
+      </details>
     </div>
   );
 }

@@ -7,6 +7,8 @@ import {
   readWords,
   wordsChapters,
 } from "@/lib/sessionWords";
+import { SessionText } from "@/components/launch/SessionText";
+import { readSessionText, type SessionDocument } from "@/lib/sessionText";
 import "./councilReader.css";
 
 const ms = z.number().int().min(0).max(86400000);
@@ -316,6 +318,8 @@ export function CouncilReader({ day, video = null, seek }: {
   seek?: (ms: number) => void;
 }) {
   const [page, set] = useState<Page | null>(null);
+  // Il testo preparato per la firma, da guardare com’è prima di pubblicarlo.
+  const [draft, preview] = useState<SessionDocument | null>(null);
   const [error, fail] = useState(false);
   const seq = useRef(0);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -323,6 +327,7 @@ export function CouncilReader({ day, video = null, seek }: {
     const clear = () => {
       seq.current++;
       set(null);
+      preview(null);
       fail(false);
     };
     window.addEventListener("pagehide", clear);
@@ -331,9 +336,12 @@ export function CouncilReader({ day, video = null, seek }: {
       window.removeEventListener("pagehide", clear);
     };
   }, []);
-  function read(raw: string): Page {
+  function read(raw: string): Page | SessionDocument {
     if (raw.trimStart().startsWith("{")) {
-      const book = readingSchema.parse(JSON.parse(raw));
+      const data = JSON.parse(raw);
+      const ready = readSessionText(data);
+      if (ready) return ready;
+      const book = readingSchema.parse(data);
       return {
         ...book,
         title: (book.organ === "CC" ? "Consiglio" : "Giunta") + " · " + longDate(book.date),
@@ -355,14 +363,32 @@ export function CouncilReader({ day, video = null, seek }: {
     try {
       if (typeof source !== "string" && source.size > maxWords) throw Error();
       const next = read(typeof source === "string" ? source : await source.text());
-      if (request === seq.current) set(next);
+      if (request !== seq.current) return;
+      if ("format" in next) preview(next);
+      else set(next);
     } catch {
       if (request === seq.current) fail(true);
     }
   }
   return (
     <section className="council-reader" aria-label="Lettura sul dispositivo">
-      {page ? (
+      {draft ? (
+        <>
+          <div className="cr-row">
+            <p role="status">
+              Anteprima sul tuo dispositivo. Non è pubblicata.
+            </p>
+            <button type="button" onClick={() => preview(null)}>
+              Chiudi testo
+            </button>
+          </div>
+          {draft.days
+            .filter((d, _, all) => !all.some((x) => x.day === day) || d.day === day)
+            .map((d) => (
+              <SessionText key={d.day} text={draft} day={d.day} seek={seek} />
+            ))}
+        </>
+      ) : page ? (
         <Reading page={page} close={() => set(null)} seek={seek} />
       ) : (
         <>
