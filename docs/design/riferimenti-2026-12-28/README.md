@@ -28,7 +28,6 @@ Leggere [il registro](../README.md) e le schede in versions prima di intervenire
 | [Lumera-Spesa-ABC.html](Lumera-Spesa-ABC.html) | A mobile e B desktop |
 | [Lumera-Spesa.html](Lumera-Spesa.html) | Anteprima combinata della Spesa |
 | [Memorie-v3.html](Memorie-v3.html) | Precedente per incisioni e Castello di Nicastro. Prevale B per la composizione |
-| [Seduta-v2.html](Seduta-v2.html) | Scheda seduta v2, voti e collegamenti ai profili |
 | [Statistiche-v3.html](Statistiche-v3.html) | Cronache, direzione statistica v3. Fonti separate |
 | [Vocabolario-atu.html](Vocabolario-atu.html) | Studio di supporto per il vocabolario bilingue |
 | [Lumera-Oggi-v8.html](Lumera-Oggi-v8.html) | Home storica v8. Prevalgono le revisioni successive, inclusa la rimozione dei carburanti |
@@ -44,13 +43,13 @@ Leggere [il registro](../README.md) e le schede in versions prima di intervenire
 
 ## Lettore delle sedute
 
-Lettura per capitoli con oratore e gruppo, navigazione per intervento, testo editoriale distinto dall'originale e confronto delle revisioni. Segnalare le attribuzioni incerte. Le bozze del 19 maggio restano fuori da questa consegna.
+Lettura per capitoli con oratore e gruppo, navigazione per intervento, testo editoriale distinto dall'originale e confronto delle revisioni. Segnalare le attribuzioni incerte. Il prototipo della scheda seduta v2 e le bozze del 19 maggio restano fuori da questa consegna: devono seguire il distinto percorso di revisione dell'archivio sedute. Non rinominare o pubblicare quei materiali per eludere il controllo.
 
 Per i moduli già implementati confrontare anche la pagina attuale. Le proposte non selezionate nei confronti servono a documentare le alternative. Nessuna attestazione di rilascio o di verifica visiva è implicita in questo archivio.
 
 ## Conservazione e collegamenti canonici
 
-I cinque HTML elencati qui sotto sono copie con il solo host dei collegamenti aggiornato al dominio pubblico canonico `https://lamezia-trasparente.pages.dev`. L'impaginazione, i dati dimostrativi, le risorse incorporate e gli altri contenuti sono invariati; i percorsi interni restano quelli del prototipo, non una certificazione che ogni percorso sia ancora valido. Le copie originali, prima della normalizzazione dei 18 collegamenti, sono recuperabili nel commit immutabile [`5235fa5`](https://github.com/colazeta/Lamezia-Trasparente-Monitor/tree/5235fa5bb4d8dee0e920ef0ac5cdc9a4be5371a4/docs/design/riferimenti-2026-12-28).
+I quattro HTML elencati qui sotto sono copie con il solo host dei collegamenti aggiornato al dominio pubblico canonico `https://lamezia-trasparente.pages.dev`. L'impaginazione, i dati dimostrativi, le risorse incorporate e gli altri contenuti sono invariati; i percorsi interni restano quelli del prototipo, non una certificazione che ogni percorso sia ancora valido. I 17 collegamenti aggiornati e i soli originali ammessi a questo archivio sono tracciati individualmente qui sotto. Il controllo dell'archivio sedute rimane invariato.
 
 | Originale | Impronta Git del blob originale | Collegamenti aggiornati |
 | --- | --- | ---: |
@@ -58,4 +57,3 @@ I cinque HTML elencati qui sotto sono copie con il solo host dei collegamenti ag
 | [Consigliere-v2.html](https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/5235fa5bb4d8dee0e920ef0ac5cdc9a4be5371a4/docs/design/riferimenti-2026-12-28/Consigliere-v2.html) | `73711656b0e088346ed4521cd65b15de8d334684` | 2 |
 | [Delibera-327.html](https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/5235fa5bb4d8dee0e920ef0ac5cdc9a4be5371a4/docs/design/riferimenti-2026-12-28/Delibera-327.html) | `4493443113b47fc53353fe90189c59a672a4e7d7` | 8 |
 | [Lumera-Numeri-v3.html](https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/5235fa5bb4d8dee0e920ef0ac5cdc9a4be5371a4/docs/design/riferimenti-2026-12-28/Lumera-Numeri-v3.html) | `8bcf6e85da3510cd92551d05dae06f06eb7b587a` | 1 |
-| [Seduta-v2.html](https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/5235fa5bb4d8dee0e920ef0ac5cdc9a4be5371a4/docs/design/riferimenti-2026-12-28/Seduta-v2.html) | `b43a75929acb4370d4adf1f50c0053e91fb82905` | 1 |
