@@ -42,9 +42,15 @@ describe("RecordUnavailable", () => {
 
   it("offre un nuovo tentativo solo dopo un errore temporaneo", () => {
     const retry = vi.fn();
-    render(<RecordUnavailable error={new Error("rete")} missing="Tema non trovato" onRetry={retry} />);
+    render(
+      <main id="contenuto-principale" tabIndex={-1}>
+        <RecordUnavailable error={new Error("rete")} missing="Tema non trovato" onRetry={retry} />
+      </main>,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Riprova" }));
     expect(retry).toHaveBeenCalledOnce();
+    // Il pulsante sparisce durante l’attesa: il fuoco resta nella pagina.
+    expect(screen.getByRole("main")).toHaveFocus();
   });
 
   it("ogni scheda pubblica ha un titolo e non dichiara inesistente ciò che non legge", () => {

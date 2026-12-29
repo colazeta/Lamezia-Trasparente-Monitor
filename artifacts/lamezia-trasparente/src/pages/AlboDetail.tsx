@@ -20,18 +20,15 @@ import {
   FileText,
   ExternalLink,
   Building2,
-  BookOpen,
   GitMerge,
   ChevronRight,
   Vote,
-  Sparkles,
   Pencil,
   Loader2,
   Save,
   X,
   RotateCw,
   ShieldCheck,
-  Hash,
   Landmark,
   BadgeEuro,
   UserRound,
@@ -261,9 +258,6 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {publication.brief && (
             <section>
               <div className="mb-3 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <BookOpen className="h-4 w-4" aria-hidden="true" />
-                </span>
                 <h2 className="text-xl font-display font-bold tracking-tight">
                   In breve
                 </h2>
@@ -284,9 +278,6 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {/* Allegati e link */}
           <section>
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-              </span>
               <h2 className="text-xl font-display font-bold tracking-tight">
                 Documenti e allegati
               </h2>
@@ -299,9 +290,6 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {/* Storia collegata */}
           <section>
             <div className="mb-4 flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                <GitMerge className="h-4 w-4" aria-hidden="true" />
-              </span>
               <h2 className="text-xl font-display font-bold tracking-tight">
                 Storia collegata
               </h2>
@@ -334,7 +322,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                       Seduta di origine
                     </h3>
                     <Link href={`/convocazioni/${storia.originatingSeduta.id}`} className="block">
-                      <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                      <Card className="group p-4">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex-1 min-w-0">
                             <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2">
@@ -371,7 +359,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                     <div className="space-y-2">
                       {storia.contracts.map((c) => (
                         <Link key={c.id} href={`/contratti/${c.id}`} className="block">
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <div className="flex flex-wrap items-start justify-between gap-2">
                               <div className="flex-1 min-w-0">
                                 <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2">
@@ -408,7 +396,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                     <div className="space-y-2">
                       {storia.pnrrProjects.map((p) => (
                         <Link key={p.id} href="/pnrr" className="block">
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors">
                               {p.title}
                             </p>
@@ -438,7 +426,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                         .filter((s) => s.category === "delibera")
                         .map((s) => (
                           <Link key={s.publicId} href={`/albo/${s.publicId}`} className="block">
-                            <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                            <Card className="group p-4">
                               <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div className="flex-1 min-w-0">
                                   <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2">
@@ -472,7 +460,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                         .filter((s) => s.category !== "delibera")
                         .map((s) => (
                           <Link key={s.publicId} href={`/albo/${s.publicId}`} className="block">
-                            <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                            <Card className="group p-4">
                               <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div className="flex-1 min-w-0">
                                   <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2">
@@ -535,9 +523,6 @@ function StructuredActProfile({ publication }: { publication: Publication }) {
   return (
     <section>
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-          <Hash className="h-4 w-4" aria-hidden="true" />
-        </span>
         <h2 className="text-xl font-display font-bold tracking-tight">
           Scheda strutturata dell'atto
         </h2>

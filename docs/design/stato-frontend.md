@@ -21,6 +21,7 @@ La logica di confronto di Legalità C8 viene dalla PR #2688 di Codex e si riusa 
 - Inter per testi e titoli. Georgia per gli accenti in corsivo delle testate (*a Lamezia*, *di Lamezia*, *del sindaco*), per i numeri grandi e per le pagine di Memorie. Dove il sistema non ha Georgia, come su Android, il sito fornisce Gelasio, che ha le stesse larghezze. I file stanno in `src/assets/fonts`, le dichiarazioni in `src/fonts.css`.
 - Gerarchia affidata a filetti, allineamenti e peso del carattere. Le schede con bordo servono quando contengono un grafico da confrontare, come in Open Data.
 - Un colore per ramo (`branches.css`), blu per le azioni, vermiglio per Segnala e per le eccezioni.
+- Un foglio di stile per pagina, con nomi che nessun’altra pagina usa: i fogli restano caricati quando si passa dall’una all’altra. `fogli-stile.test.ts` controlla le coppie che si sono già scontrate.
 - Righe apribili come impianto comune degli elenchi: Fonti, Stato delle fonti, Feed, API.
 
 ## Aperture delle raccolte
@@ -34,6 +35,8 @@ Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions
 Sotto la fascia i blocchi si separano con filetti: `Card` nel sito pubblico è una sezione, non un riquadro, e gli stati vuoti (`Empty`) non hanno icone. Le etichette sono in minuscolo, 12 px almeno. Un elenco che non si può mostrare dice il motivo una volta e propone altre pagine (`ListUnavailable`).
 
 **Schede (#2700, [confronto](confronti/schede-dettaglio.webp)).** Un atto, una seduta, un contratto, un progetto, una persona usano la stessa fascia con `back` e `kicker`: il ritorno all’elenco in alto, che cosa si legge in oro, poi il titolo, più piccolo perché può essere lungo. Tutte le schede sono larghe 66rem. Le azioni sulla scheda stanno in `lumera-tools`.
+
+**Corpo delle schede (#2702, [confronto](confronti/corpo-schede.webp)).** Prima l’atto e i suoi dati, poi ciò che lo collega al resto. In Albo e Delibere il foglio sta a sinistra, i collegamenti accanto. Se il sito ha letto l’atto per intero, apre il dossier con gli importi. Nessuna icona accanto a un titolo se non dice qualcosa che il titolo non dice. Lo stato di una proposta è una parola in grassetto, non un’etichetta colorata. `SectionCover` toglie il punto finale dal titolo, perché aggiunge il suo.
 
 I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di giorno, blu notte con inchiostro chiaro di sera. La colonna petrolio resta in entrambe.
 
@@ -71,17 +74,16 @@ I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di
 | Riquadri chiari in tema scuro | Solo le mappe con tasselli OpenStreetMap |
 | Impaginazione e gerarchia | Guardate su tavole a 1440 px, una per una |
 
-Le pagine già verificate in produzione: aperture delle raccolte, Cronache, Open Data, PNRR, Risultati, Beni confiscati, Carburanti. Restano da provare Firefox, Safari, un telefono vero e un lettore di schermo.
+Le pagine già verificate in produzione: aperture delle raccolte, Cronache, Open Data, PNRR, Risultati, Beni confiscati, Carburanti. Da tastiera: 30 pagine percorse con Tab a 1440 e 390 px, il punto in cui ci si trova è sempre visibile. Restano da provare Firefox, Safari, un telefono vero e un lettore di schermo.
 
 ## Problemi aperti
 
 | Priorità | Problema | Dove | Seguito |
 |---|---|---|---|
-| P2 | «0 giorni rilevati» mentre i prezzi si caricano: uno zero che non è un dato | `/opendata/carburanti` | Da fare |
-| P3 | Dopo «Riprova» il pulsante sparisce e il fuoco si perde | Schede di dettaglio | Da fare, con prova da tastiera |
-| P3 | Fino a otto sagome di attesa per una mappa che poi non c’è | `/beni-confiscati` | Da fare |
+| P2 | Nove livelli sovrapponibili dell’atlante da realizzare | `/atlante-territoriale` | #2687, a Codex |
+| P3 | Totali di «Età e sesso» senza separatore delle migliaia | `/opendata` | Da concordare: un test confronta il formato della serie |
 
-**Risolti.** Con #2701: caratteri ospitati dal sito e Gelasio dove manca Georgia. Con #2699: testo sotto 12 px, etichette in maiuscoletto spaziato, 189 riquadri annidati, bersagli piccoli al tocco, importi senza separatore, tema scuro dell’atlante della mobilità, tre pagine che ripetevano «Non disponibile», salti nei livelli dei titoli. Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
+**Risolti.** Con #2702: «0 giorni rilevati» durante il caricamento, fuoco perso dopo «Riprova», otto sagome di attesa in `/beni-confiscati`, due elementi `main` in `/opendata/carburanti`, salto da H1 a H3 in `/atlante-elettorale`, doppio punto nei titoli che ne avevano già uno, «eventi di natale» in minuscolo, barra in basso che copriva il comando raggiunto con Tab, grafico della Home coperto dagli anni per chi arrivava da Open Data, elenco di Open Data che saltava in basso all’arrivo dell’atlante. Con #2701: caratteri ospitati dal sito e Gelasio dove manca Georgia. Con #2699: testo sotto 12 px, etichette in maiuscoletto spaziato, 189 riquadri annidati, bersagli piccoli al tocco, importi senza separatore, tema scuro dell’atlante della mobilità, tre pagine che ripetevano «Non disponibile», salti nei livelli dei titoli. Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
 
 ## Revisione indipendente
 
@@ -93,7 +95,7 @@ Nessuna misura nuova in questo ciclo. I test con axe girano in CI su componenti 
 
 ## Prossimo passo
 
-1. Prova da tastiera e con lettore di schermo sulle pagine principali.
+1. Prova con lettore di schermo sulle pagine principali.
 2. Misure di laboratorio su `/`, `/contratti` e `/esplora/decisioni` prima e dopo i caratteri ospitati, in #2581.
 
 ## Come aggiornare

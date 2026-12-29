@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRoute } from "wouter";
 
 import { DeliberaRow } from "@/components/acts/DeliberaRow";
-import { Archive, CalendarDays, Leaf, MapPinned, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import "./decisionStory.css";
 
 import { PageMeta } from "@/components/seo/PageMeta";
@@ -198,7 +198,6 @@ function Delibera({
         <div className="decision-lead">
           {day && (
             <time dateTime={day}>
-              <CalendarDays aria-hidden="true" />
               {!item.actDate && "Pubblicazione · "}
               {longDate(day)}
             </time>
@@ -263,7 +262,6 @@ function Delibera({
         <div className="decision-side">
           <details className="decision-data">
             <summary>
-              <FileText aria-hidden="true" />
               Dati dell’atto
               <Plus aria-hidden="true" />
             </summary>
@@ -284,11 +282,6 @@ function Delibera({
               {links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
-                    {link.href.startsWith("/albo/") ? (
-                      <Archive aria-hidden="true" />
-                    ) : (
-                      <FileText aria-hidden="true" />
-                    )}
                     <span>
                       <strong>{link.label}</strong>
                       <small>{link.detail}</small>
@@ -303,7 +296,6 @@ function Delibera({
                     href={"/delibere?tema=" + encodeURIComponent(item.themeId)}
                     aria-label={item.themeLabel ?? "Delibere sullo stesso tema"}
                   >
-                    <Leaf aria-hidden="true" />
                     <span>
                       <strong>Delibere sullo stesso tema</strong>
                       <small>{item.themeLabel}</small>
@@ -319,7 +311,6 @@ function Delibera({
                     encodeURIComponent("delibera:" + item.publicId)
                   }
                 >
-                  <MapPinned aria-hidden="true" />
                   <span>
                     <strong>Atlante civico</strong>
                     <small>Temi e luoghi collegati</small>

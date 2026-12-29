@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { onlineManager } from "@tanstack/react-query";
 import { Link } from "wouter";
 
+import { focusContent } from "@/components/layout/focusContent";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { isMissingRecord, isUnpublishedService } from "@/lib/queryRetry";
 
@@ -61,7 +62,10 @@ export function RecordUnavailable({
           <button
             type="button"
             className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-primary-foreground"
-            onClick={onRetry}
+            onClick={() => {
+              focusContent();
+              onRetry();
+            }}
           >
             Riprova
           </button>

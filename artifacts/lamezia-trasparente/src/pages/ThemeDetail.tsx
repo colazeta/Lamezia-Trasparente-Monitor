@@ -35,7 +35,6 @@ import {
   MessageCircle,
   Bell,
   Users,
-  Link as LinkIcon,
   History
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -332,7 +331,7 @@ export function ThemeDetail() {
                   </DropdownMenuItem>
                   <Separator className="my-1" />
                   <DropdownMenuItem onClick={() => handleShare('link')} className="gap-2 cursor-pointer">
-                    <LinkIcon className="h-4 w-4" /> Copia Link
+                    Copia link
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -482,7 +481,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={History} text="Nessuna cronistoria pubblicata per questo tema. Gli aggiornamenti narrativi appariranno qui." />
+              <EmptyState text="Nessuna cronistoria pubblicata per questo tema. Gli aggiornamenti narrativi appariranno qui." />
             )}
           </TabsContent>
 
@@ -490,7 +489,7 @@ export function ThemeDetail() {
             {theme.documents?.length > 0 ? (
               <div className="grid sm:grid-cols-2 gap-4">
                 {theme.documents.map(doc => (
-                  <Card key={doc.id} className="group transition-all hover-elevate hover:shadow-lg hover:border-brand/40">
+                  <Card key={doc.id}>
                     <CardContent className="p-4 flex gap-4 items-start">
                       <div className="bg-brand/10 p-3 rounded-lg text-brand shrink-0">
                         <FileText className="h-6 w-6" />
@@ -514,7 +513,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={FileText} text="Nessun documento disponibile per questo tema." />
+              <EmptyState text="Nessun documento disponibile per questo tema." />
             )}
           </TabsContent>
           
@@ -522,7 +521,7 @@ export function ThemeDetail() {
             {theme.acts?.length > 0 ? (
               <div className="space-y-4">
                 {theme.acts.map(act => (
-                  <Card key={act.id} className="transition-all hover-elevate hover:border-brand/40">
+                  <Card key={act.id}>
                     <CardContent className="p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2">
@@ -541,7 +540,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={FileSearch} text="Nessun atto dell'albo pretorio collegato." />
+              <EmptyState text="Nessun atto dell'albo pretorio collegato." />
             )}
           </TabsContent>
           
@@ -549,7 +548,7 @@ export function ThemeDetail() {
             {theme.contracts?.length > 0 ? (
               <div className="space-y-4">
                 {theme.contracts.map(contract => (
-                  <Card key={contract.id} className="transition-all hover-elevate hover:border-brand/40">
+                  <Card key={contract.id}>
                     <CardContent className="p-5 flex flex-col sm:flex-row gap-6 sm:items-center">
                       <div className="flex-1 min-w-0">
                         <h4 className="font-display font-bold text-lg leading-tight mb-2">{contract.title}</h4>
@@ -575,7 +574,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={BookOpen} text="Nessun appalto pubblico collegato a questo tema." />
+              <EmptyState text="Nessun appalto pubblico collegato a questo tema." />
             )}
           </TabsContent>
 
@@ -615,7 +614,7 @@ export function ThemeDetail() {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={Mail} text="Nessuna corrispondenza o PEC registrata per questo tema." />
+              <EmptyState text="Nessuna corrispondenza o PEC registrata per questo tema." />
             )}
           </TabsContent>
         </Tabs>
@@ -624,13 +623,10 @@ export function ThemeDetail() {
   );
 }
 
-function EmptyState({ icon: Icon, text }: { icon: any, text: string }) {
+function EmptyState({ text }: { text: string }) {
   return (
-    <div className="border-t border-border flex flex-col items-center text-center py-16">
-      <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-        <Icon className="h-6 w-6" />
-      </span>
-      <p className="text-muted-foreground max-w-sm">{text}</p>
+    <div className="border-t border-border py-6">
+      <p className="max-w-prose text-muted-foreground">{text}</p>
     </div>
   );
 }

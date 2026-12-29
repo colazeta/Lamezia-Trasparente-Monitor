@@ -255,11 +255,59 @@
 .register-stats meter {
   width: 100%;
 }
-.albo-sheet .acts-facts {
-  background: hsl(var(--albo-cream));
+/* La scheda di un atto: il foglio con l’atto e i suoi dati, accanto ciò che lo collega al resto. */
+.albo-body {
+  display: grid;
+  gap: 2rem;
+}
+.albo-body > * {
+  min-width: 0;
+}
+.albo-paper {
+  padding: 1.15rem;
   color: hsl(var(--albo-ink));
+  background: hsl(var(--albo-cream));
+}
+.albo-paper .acts-subject {
   margin: 0;
-  padding: 0 1rem;
+}
+.albo-paper .acts-read {
+  gap: 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+.albo-paper .acts-subject + .acts-read {
+  margin-top: 1rem;
+}
+.albo-paper .acts-read p {
+  color: hsl(var(--albo-secondary));
+}
+.albo-paper .acts-read a:not(:first-child) {
+  color: hsl(var(--albo-link));
+}
+.albo-paper .acts-facts {
+  margin-top: 1rem;
+}
+.albo-body > * > * + * {
+  margin-top: 1.75rem;
+}
+@media (max-width: 47.99rem) {
+  .albo-paper {
+    margin-inline: calc(-1 * var(--civic-gutter));
+    padding-inline: var(--civic-gutter);
+  }
+}
+@media (min-width: 48rem) {
+  .albo-body {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+  }
+  .albo-body > :only-child {
+    grid-column: 1 / -1;
+  }
+  .albo-paper {
+    padding: 2rem;
+  }
 }
 .albo-sheet .acts-facts dt {
   color: hsl(var(--albo-secondary));

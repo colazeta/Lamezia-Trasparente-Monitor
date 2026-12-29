@@ -77,7 +77,7 @@
   outline: 3px solid hsl(var(--primary));
   outline-offset: 2px;
 }
-.sp-note {
+.sapori-nota {
   margin: 0;
   color: hsl(var(--muted-foreground));
   font-size: 15px;

@@ -1,4 +1,4 @@
-import { Building2, HardHat } from "lucide-react";
+
 
 import { Badge } from "@/components/ui/badge";
 import type { ContractDossier } from "@/lib/contractDossier";
@@ -9,14 +9,10 @@ export function ContractWorkAxisCard({
   dossier: ContractDossier;
 }) {
   const { workAxis } = dossier;
-  const Icon = workAxis.isPublicWork ? HardHat : Building2;
 
   return (
     <section className="border-t border-border py-5">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-          <Icon className="h-5 w-5" />
-        </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="font-display text-lg font-bold tracking-tight">

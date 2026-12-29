@@ -443,9 +443,6 @@ export function Convocazioni() {
           {groups.map((g) => (
             <section key={g.slug ?? g.name}>
               <div className="mb-4 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <Building2 className="h-4 w-4" />
-                </span>
                 {g.slug ? (
                   <Link
                     href={`/organi/${g.slug}`}

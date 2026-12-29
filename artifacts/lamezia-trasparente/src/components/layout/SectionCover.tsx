@@ -68,7 +68,7 @@ export function SectionCover({ section, title, accent, titleId, back, kicker, ch
       {back && <div className="lumera-back">{back}</div>}
       {kicker && <div className="lumera-kicker">{kicker}</div>}
       <h1 className="civic-title" id={titleId} tabIndex={titleId ? -1 : undefined}>
-        {title}{accent && <> <i>{accent}</i></>}
+        {typeof title === "string" ? title.replace(/\.$/, "") : title}{accent && <> <i>{accent}</i></>}
       </h1>
       <div className="lumera-art" aria-hidden="true">
         <img src={own ?? details.get(reserve)} alt="" decoding="async" />
