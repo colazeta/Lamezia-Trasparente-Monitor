@@ -5,16 +5,15 @@ import "./homeMotion.css";
 import "./esplora.css";
 import "./obs/layout.css";
 import type { CSSProperties } from "react";
-import { returnToList, useListReturn } from "@/components/layout/useListReturn";
+import { useListReturn } from "@/components/layout/useListReturn";
 import { Link, Redirect, useParams, useSearch } from "wouter";
 import {
-  ArrowLeft, ArrowRight, ChevronRight, BriefcaseBusiness, GitBranch, Heart, Landmark, Search, UsersRound,
+  ArrowRight, ChevronRight, GitBranch, Heart, Search,
 } from "lucide-react";
 import {
   findBranch,
   type BranchItem,
 } from "@/components/layout/branches";
-import { PageMeta } from "@/components/seo/PageMeta";
 import NotFound from "./not-found";
 import { collections, groups, matches } from "./exploreIndex";
 import "./illustratedIndex.css";
@@ -22,6 +21,9 @@ import "./spesa.css";
 import "./chiGoverna.css";
 import { Memorie } from "./Memorie";
 import { Opening, Paths, type Path } from "./Opening";
+import chiGoverna from "@/assets/raccolte/chi-governa-emiciclo.webp";
+import osservatorio from "./obs/telescope.webp";
+import spesa from "@/assets/raccolte/spesa-laterale.webp";
 import atlante from "@/assets/raccolte/atlante-golfo.webp";
 import dati from "@/assets/raccolte/dati-grafico.webp";
 import decisioni from "@/assets/raccolte/decisioni-calendario.webp";
@@ -33,16 +35,12 @@ import vivere from "@/assets/raccolte/vivere-piazza.webp";
 
 const Osservatorio = lazy(() => import("./obs/Osservatorio"));
 const ChiGoverna = lazy(() => import("./ChiGoverna"));
-const governmentIcons = new Map([
-  ["/organi", Landmark],
-  ["/amministratori", UsersRound],
-  ["/macchina-comunale", BriefcaseBusiness],
-]);
 const DecisionAgenda = lazy(() => import("./DecisionAgenda"));
 const CityAgenda = lazy(() => import("./openings/CityAgenda"));
 const CityNote = lazy(() => import("./openings/CityNote"));
 const CityNumbers = lazy(() => import("./openings/CityNumbers"));
 const LatestNews = lazy(() => import("./openings/LatestNews"));
+const LegalityPreview = lazy(() => import("./openings/LegalityPreview"));
 const LatestProposals = lazy(() => import("./openings/LatestProposals"));
 const HomeContracts = lazy(async () => ({
   default: (await import("@/components/home/HomeContracts")).HomeContracts,
@@ -161,11 +159,10 @@ const Waiting = ({ label }: { label: string }) => (
 const bare = (items: readonly BranchItem[]): Path[] => items.map(({ href, label }) => ({ href, label }));
 const described = (items: readonly BranchItem[]): Path[] =>
   items.map(({ href, label, description }) => ({ href, label, note: description }));
-const branchOnly = (slug: string, href: string) => findBranch(slug)!.items.filter((item) => item.href === href);
 
 export function Raccolta() {
   const list = useListReturn();
-  const { root, remember, value, setValue } = list;
+  const { value, setValue } = list;
   const { ramo = "" } = useParams<{ ramo: string }>();
   const c = collections.find((b) => b.slug === ramo);
   const branch = c ?? findBranch(ramo);
@@ -173,64 +170,46 @@ export function Raccolta() {
   const { label, items } = branch;
   if (ramo === "osservatorio")
     return (
-      <div ref={root} onClickCapture={remember} className="lx lx-detail obs-page">
-        <PageMeta
-          title="Osservatorio — a Lumera"
-          description="Cerca tra gli impegni del sindaco, i fascicoli civici, i risultati del Comune e gli indicatori del territorio di Lamezia Terme."
-          path="/esplora/osservatorio"
+      <Opening
+        list={list}
+        slug={ramo}
+        title={label}
+        description="Cerca tra gli impegni del sindaco, i fascicoli civici, i risultati del Comune e gli indicatori del territorio di Lamezia Terme."
+        heading={label}
+        poster={osservatorio}
+        night="193 100% 10%"
+        focus="50%"
+        scale={0.77}
+        className="obs-page"
+      >
+        <Suspense fallback={<ListSkeleton label="Carico l’Osservatorio…" rows={7} />}>
+          <Osservatorio />
+        </Suspense>
+        <Paths
+          label="Accesso diretto agli strumenti"
+          items={[...bare(items), { href: "/opendata#ricerca", label: "Turismo a Lamezia" }]}
         />
-        <header className="lx-banner">
-          {c && <div aria-hidden className="lx-art" style={art(c.index)} />}
-          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
-            <ArrowLeft size={17} aria-hidden /> Esplora
-          </Link>
-          <h1>Osservatorio<em aria-hidden>.</em></h1>
-        </header>
-        <div>
-          <Suspense fallback={<ListSkeleton label="Carico l’Osservatorio…" rows={7} />}>
-            <Osservatorio />
-          </Suspense>
-          <nav aria-label="Accesso diretto agli strumenti">
-            {items.map((item) => (
-              <Link key={item.href} href={item.href}>{item.label}</Link>
-            ))}
-            <Link href="/opendata#ricerca">Turismo a Lamezia</Link>
-          </nav>
-        </div>
-      </div>
+      </Opening>
     );
   if (ramo === "chi-governa")
     return (
-      <div ref={root} onClickCapture={remember} className="lx lx-detail cg-page">
-        <PageMeta
-          title="Chi governa — a Lumera"
-          description="Consiglio comunale e Giunta di Lamezia Terme. Esplora i seggi, cerca una delega e consulta le schede degli amministratori."
-          path="/esplora/chi-governa"
-        />
-        <header className="cg-hero">
-          <span className="cg-art" aria-hidden />
-          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
-            <ArrowLeft size={17} aria-hidden /> Esplora
-          </Link>
-          <h1>Chi governa<em aria-hidden>.</em></h1>
-        </header>
-        <div className="cg-column">
-          <Suspense fallback={<div className="cg-loading"><ListSkeleton label="Carico il Consiglio e le deleghe…" rows={4} /></div>}>
-            <ChiGoverna query={value} setQuery={setValue} />
-          </Suspense>
-          <nav className="cg-paths" aria-label="Chi governa">
-            {items.map(({ href, label }) => {
-              const Icon = governmentIcons.get(href);
-              return (
-                <Link key={href} href={href} aria-label={label}>
-                  {Icon && <Icon aria-hidden />}
-                  <strong>{href === "/macchina-comunale" ? <>Personale<span> e assunzioni</span></> : label}</strong>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
+      <Opening
+        list={list}
+        slug={ramo}
+        title={label}
+        description="Consiglio comunale e Giunta di Lamezia Terme. Esplora i seggi, cerca una delega e consulta le schede degli amministratori."
+        heading={label}
+        poster={chiGoverna}
+        night="227 76% 10%"
+        focus="52%"
+        scale={0.86}
+        className="cg-page"
+      >
+        <Suspense fallback={<div className="cg-loading"><ListSkeleton label="Carico il Consiglio e le deleghe…" rows={4} /></div>}>
+          <ChiGoverna query={value} setQuery={setValue} />
+        </Suspense>
+        <Paths label={label} items={bare(items)} />
+      </Opening>
     );
   if (ramo === "decisioni")
     return (
@@ -381,51 +360,47 @@ export function Raccolta() {
         list={list}
         slug={ramo}
         title={label}
-        description="La rassegna di cronaca di Lamezia Terme, i controlli che spettano al Comune e la guida alle verifiche."
+        description="Confronta gli episodi della rassegna di cronaca e consulta le informazioni disponibili sui controlli del Comune di Lamezia Terme."
         heading={label}
         poster={legalita}
         focus="62%"
       >
-        <Paths label={label} items={described([...items, ...branchOnly(ramo, "/legalita")])} wide />
+        <Suspense fallback={<Waiting label="Carico Cronaca e Presìdi…" />}>
+          <LegalityPreview />
+        </Suspense>
+        <Paths label={label} items={bare(items)} />
       </Opening>
     );
   if (ramo === "spesa")
     return (
-      <div ref={root} onClickCapture={remember} className="lx lx-detail spesa-page">
-        <PageMeta
-          title="Spesa pubblica — a Lumera"
-          description={"Spesa pubblica a Lamezia Terme. " + items.map((i) => i.label).join(", ")}
-          path="/esplora/spesa"
-        />
-        <header className="spesa-hero">
-          <span className="spesa-art" aria-hidden />
-          <Link href="/esplora" onClickCapture={returnToList} aria-label="Torna a Esplora">
-            <ArrowLeft size={17} aria-hidden /> Esplora
-          </Link>
-          <h1>
-            Spesa <i>pubblica<em aria-hidden>.</em></i>
-          </h1>
-        </header>
-        <div className="spesa-body">
-          <nav aria-label="Spesa pubblica">
-            {items.map((item, index) => (
-              <Link key={item.href} href={item.href}>
-                <span aria-hidden className="spesa-stamp">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <strong>{item.label}</strong>
-                  <small>{item.description}</small>
-                </span>
-                <ChevronRight size={18} aria-hidden />
-              </Link>
-            ))}
-          </nav>
-          <Suspense fallback={<ListSkeleton label="Carico i contratti…" rows={3} />}>
-            <HomeContracts />
-          </Suspense>
-        </div>
-      </div>
+      <Opening
+        list={list}
+        slug={ramo}
+        title="Spesa pubblica"
+        description={"Spesa pubblica a Lamezia Terme. " + items.map((i) => i.label).join(", ")}
+        heading={<>Spesa <i>pubblica</i></>}
+        poster={spesa}
+        focus="42%"
+        className="spesa-page"
+      >
+        <nav className="spesa-doors" aria-label="Spesa pubblica">
+          {items.map((item, index) => (
+            <Link key={item.href} href={item.href}>
+              <span aria-hidden className="spesa-stamp">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>
+                <strong>{item.label}</strong>
+                <small>{item.description}</small>
+              </span>
+              <ChevronRight size={16} aria-hidden />
+            </Link>
+          ))}
+        </nav>
+        <Suspense fallback={<ListSkeleton label="Carico i contratti…" rows={3} />}>
+          <HomeContracts />
+        </Suspense>
+      </Opening>
     );
   return <NotFound />;
 }

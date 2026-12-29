@@ -55,7 +55,8 @@
 }
 .ap-hero h1 {
   margin-top: 2vw;
-  font-size: clamp(2.1875rem,10.7vw,3.9375rem);
+  font-size: calc(clamp(2.1875rem,10.7vw,3.9375rem) * var(--ap-scale, 1));
+  overflow-wrap: normal;
   font-weight: 785;
   letter-spacing: -.067em;
   line-height: 1;
@@ -144,7 +145,7 @@
   border-top: 1px solid hsl(var(--border));
 }
 .ap-paths a { min-height: 56px; gap: 10px; padding-block: 12px; border-bottom: 1px solid hsl(var(--border)); }
-.ap-paths strong { font-size: clamp(.84375rem,3.8vw,1.125rem); font-weight: 655; letter-spacing: -.03em; }
+.ap-paths strong { overflow-wrap: break-word; font-size: clamp(.84375rem,3.8vw,1.125rem); font-weight: 655; letter-spacing: -.03em; }
 .ap-paths svg:first-child { width: 20px; height: 20px; }
 .ap-paths svg:last-child { margin-left: auto; }
 .ap-archive { margin-top: 9px; }
@@ -193,7 +194,7 @@ body > [data-state]:has(+ .ap-dialog) { z-index: 170; }
   .ap-art { background-size: cover; background-position: center var(--ap-anchor, 50%); }
   .ap-hero::after { background: linear-gradient(hsl(var(--ap-night)/.76), hsl(var(--ap-night)/.62) 16%, transparent 34%); }
   .ap-hero:has(h1 i)::after { background: linear-gradient(hsl(var(--ap-night)/.8), hsl(var(--ap-night)/.68) 27%, transparent 48%); }
-  .ap-hero h1 { font-size: clamp(3.25rem,min(6.7vw,10.6vh),7.5rem); margin-top: 1.4vh; }
+  .ap-hero h1 { font-size: calc(clamp(3.25rem,min(6.7vw,10.6vh),7.5rem) * var(--ap-scale, 1)); margin-top: 1.4vh; }
   .ap-hero a, .ap-archive a { font-size: .875rem; }
   .ap-column { padding: clamp(28px,4.7vh,65px) clamp(35px,5.1vw,94px) 2rem; }
   .ap-loading { min-height: 28rem; }
@@ -216,6 +217,7 @@ body > [data-state]:has(+ .ap-dialog) { z-index: 170; }
   .ap-archive { margin-top: 14px; }
 }
 @media (880px < width <= 1160px) {
+  .ap-paths:has(> :nth-child(3):last-child) svg:last-child { display: none; }
   .ap-column { padding-inline: 3.65vw; }
   .ap-dates button { gap: 7px; font-size: .875rem; }
   .ap-dates b { font-size: 2.375rem; }
@@ -273,7 +275,7 @@ body > [data-state]:has(+ .ap-dialog) { z-index: 170; }
   .ap-rows a { grid-template-columns: 4.6rem minmax(0,1fr) auto; min-height: 72px; padding-block: 12px; }
   .ap-rows a > :first-child { font-size: 1.4375rem; }
   .ap-rows strong { font-size: 1.125rem; }
-  .ap-rows small, #opening-number > p { font-size: .9375rem; }
+  .ap-rows small, .ap-column > section > p, #opening-number > p { font-size: .9375rem; }
   .ap-paths small { font-size: .875rem; }
   .ap-doors, .ap-paths:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 5%; }
   .ap-paths:has(> :nth-child(3):last-child) a:first-child { grid-column: auto; }
@@ -287,4 +289,18 @@ body > [data-state]:has(+ .ap-dialog) { z-index: 170; }
   /* Una nota ha bisogno di tutta la riga. */
   .ap-paths:has(small) { grid-template-columns: minmax(0,1fr); }
   .ap-paths:has(small) a { min-height: 60px; }
+}
+/* La barra in basso copre ciò che le scorre dietro, come nei disegni approvati. */
+@media (width <= 880px) {
+  .civic-service-shell:has(.lx-detail) .civic-bar {
+    inset: auto 0 0;
+    max-width: none;
+    height: calc(4.625rem + env(safe-area-inset-bottom));
+    padding: 0 max(.5rem, (100% - 33.75rem) / 2) env(safe-area-inset-bottom);
+    border: 0;
+    border-top: 1px solid hsl(var(--border));
+    border-radius: 0;
+    background: hsl(var(--background));
+    box-shadow: none;
+  }
 }

@@ -1,0 +1,78 @@
+/* Legalità C8. I colori dicono quali informazioni ci sono, senza giudizi.
+   Restano gli stessi in ogni tema, con la luminosità adatta al fondo. */
+.leg-compare, .leg-controls, .leg-key {
+  --leg-now: 176.5 100% 23.5%;
+  --leg-before: 215 23% 61%;
+  --leg-0: 176 100% 25%;
+  --leg-1: 218 48% 52%;
+  --leg-2: 36 67% 48%;
+  --leg-3: 214 18% 66%;
+}
+.dark :is(.leg-compare, .leg-controls, .leg-key) {
+  --leg-now: 170 64% 59%;
+  --leg-before: 216 25% 48%;
+  --leg-0: 168 64% 59%;
+  --leg-1: 220 98% 75%;
+  --leg-2: 36 91% 65%;
+  --leg-3: 216 18% 52%;
+}
+.leg-compare { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: end; gap: 12px 20px; margin: 14px 0 12px; }
+.leg-compare dl { display: flex; gap: 18px; margin: 0; }
+.leg-compare dt { display: flex; align-items: center; gap: 6px; font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+.leg-compare dt::before { content: ""; width: 10px; height: 10px; background: hsl(var(--leg-now)); }
+.leg-compare dl > :last-child dt::before { background: hsl(var(--leg-before)); }
+.leg-compare dd { margin: 0; font: 2.625rem/1.05 Georgia,serif; letter-spacing: -.055em; font-variant-numeric: lining-nums; }
+.leg-months { display: flex; gap: 2.4%; font-size: .75rem; text-align: center; color: hsl(var(--muted-foreground)); }
+.leg-months > span { flex: 1; min-width: 0; }
+.leg-months > span > span { display: flex; align-items: flex-end; gap: 1px; height: 58px; margin-bottom: 4px; border-bottom: 1px solid hsl(var(--border)); }
+.leg-months i { flex: 1; background: hsl(var(--leg-now)); }
+.leg-months i + i { background: hsl(var(--leg-before)); }
+.leg-controls { margin-top: 20px; padding-top: 20px; border-top: 1px solid hsl(var(--border)); }
+.leg-grid { display: grid; grid-template-columns: 34% minmax(0,1fr); align-items: center; gap: 6%; margin: 10px 0 18px; }
+.leg-matrix { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 3px; }
+.leg-matrix i, .leg-key i { display: block; aspect-ratio: 1; background: hsl(var(--leg-3)); }
+.leg-controls [data-group="0"] { background: hsl(var(--leg-0)); }
+.leg-controls [data-group="1"] { background: hsl(var(--leg-1)); }
+.leg-controls [data-group="2"] { background: hsl(var(--leg-2)); }
+.leg-key {
+  display: grid;
+  grid-template-columns: 10px 1.75rem minmax(0,1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  letter-spacing: -.02em;
+  font-size: .90625rem;
+}
+.leg-key + .leg-key { border-top: 1px solid hsl(var(--border)); }
+.leg-key b { font: 1.375rem/1 Georgia,serif; letter-spacing: -.055em; font-variant-numeric: lining-nums; }
+.leg-key svg { color: hsl(var(--primary)); }
+.leg-key:hover span { text-decoration: underline; text-underline-offset: .22em; }
+.leg-scroll table { width: 100%; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.leg-scroll caption { padding-bottom: 8px; text-align: left; font-size: .8125rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
+.leg-scroll :is(th,td) { padding: 7px 4px; border-top: 1px solid hsl(var(--border)); text-align: right; font-weight: 450; }
+.leg-scroll :is(th:first-child) { text-align: left; }
+.leg-scroll tr:last-child > * { font-weight: 680; }
+.leg-scroll table + p { margin: 12px 0 4px; }
+.ap-scroll.leg-scroll ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.ap-scroll.leg-scroll li { padding: 0; }
+.leg-scroll li a { display: flex; justify-content: space-between; width: 100%; padding-block: 11px; color: inherit; font-weight: 560; }
+.leg-scroll li small { display: block; margin-top: 2px; font-size: .8125rem; font-weight: 450; color: hsl(var(--muted-foreground)); }
+.leg-scroll li svg { flex: none; color: hsl(var(--primary)); }
+@media (width <= 365px) {
+  .leg-key { grid-template-columns: 9px 1.5rem minmax(0,1fr); gap: 6px; font-size: .84375rem; }
+  .leg-key svg { display: none; }
+}
+@media (width > 880px) {
+  .leg-compare { gap: 24px 9%; margin: 22px 0 16px; }
+  .leg-compare dl { gap: 34px; }
+  .leg-compare dt { font-size: .9375rem; }
+  .leg-compare dd { font-size: clamp(3.25rem,4.4vw,4.75rem); }
+  .leg-months > span > span { height: clamp(76px,11vh,116px); gap: 2px; }
+  .leg-controls { margin-top: 26px; padding-top: 28px; }
+  .leg-grid { grid-template-columns: 30% minmax(0,1fr); gap: 9%; margin: 18px 0 26px; }
+  .leg-matrix { grid-template-columns: repeat(10,minmax(0,1fr)); gap: 4px; }
+  .leg-key { grid-template-columns: 13px 2.5rem minmax(0,1fr) auto; gap: 12px; min-height: 52px; font-size: 1.0625rem; }
+  .leg-key b { font-size: 1.75rem; }
+}
