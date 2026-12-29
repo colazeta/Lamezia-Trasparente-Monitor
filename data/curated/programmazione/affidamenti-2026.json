@@ -15,6 +15,11 @@
       "url": "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/lavori-pubblici/piano-triennale-oo-pp/lp003013907952024001.pdf"
     },
     {
+      "label": "Piano acquisti 2024-2026, Giunta 93 del 21/03/2024 (versione adottata)",
+      "url": "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup-2024-26/93-delibera-piano-degli-acquisti.zip",
+      "path": "data/curated/programmazione/acquisti-2024-2026-originale.json"
+    },
+    {
       "label": "Programma lavori 2025-2027, Giunta 36 del 11/02/2025",
       "url": "https://cloud.municipiumapp.it/s3/3458/allegati/lavori-pubblici/piano-triennale-oo-pp/piano-triennale-2025-2027/lp003013907952025001.pdf"
     },
@@ -25,6 +30,18 @@
     {
       "label": "Programma 2026-2028",
       "path": "data/curated/programmazione/programmazione-2026-2028.json"
+    },
+    {
+      "label": "Albo comunale, determina 2117 del 17/12/2026, CUP/CIG e SAL 2",
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/295103"
+    },
+    {
+      "label": "Consip SIE 4 ID 1615, lotto 15, CIG 6478551D66",
+      "url": "https://www.consip.it/bandi/gara-sie-4"
+    },
+    {
+      "label": "DUP 2026–2028, servizio integrato energia, p. 127",
+      "url": "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup/2026-2028/dup-2026-2028.pdf#page=127"
     }
   ],
   "thresholds": {
@@ -35,7 +52,7 @@
     "I dati ANAC letti dal sito non coprono tutti gli affidamenti del Comune.",
     "L’assenza dal programma non prova un’irregolarità.",
     "Un affidamento piccolo può dipendere da una voce più grande senza dichiararlo.",
-    "Il piano acquisti 2024-2026 non è stato letto.",
+    "Letta la versione adottata del piano acquisti 2024-2026 (Giunta 93/2024, 21 voci), non tutte le eventuali variazioni né il testo consiliare finale. Nei dati conservati non sono emersi collegamenti esatti per CUI o CUP con le 65 voci fuori programma; l’assenza di un collegamento non prova che il contratto non fosse programmato.",
     "lotValue è il valore del lotto o dell’affidamento, non la spesa pagata.",
     "title, field e group sono classificazioni redazionali."
   ],
@@ -700,7 +717,7 @@
       "procedure": "Affidamento diretto",
       "awarded": true,
       "cup": null,
-      "note": "Non è fra i 22 acquisti programmati. Il DUP 2026-2028 descrive la prosecuzione di un servizio integrato energia."
+      "note": "CIG derivato dalla gara Consip SIE 4, lotto 15. Non identificata una voce programmata corrispondente; il DUP cita un diverso affidamento."
     },
     {
       "cig": "BB554A58BD",
@@ -712,8 +729,8 @@
       "lotValue": 242500,
       "procedure": "Procedura ristretta",
       "awarded": false,
-      "cup": null,
-      "note": "Nei programmi non c’è una voce per la manutenzione ordinaria delle strade. L’esito della gara non è nei dati."
+      "cup": "C86G26000050004",
+      "note": "Il Comune documenta CUP e SAL 2 approvato il 17/12/2026. Esito ANAC assente; nessuna corrispondenza certa nei programmi letti."
     },
     {
       "cig": "BDFA79F6F4",
