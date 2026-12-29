@@ -1,7 +1,8 @@
 import { Component, useEffect, useState, useSyncExternalStore, type ErrorInfo, type ReactNode } from "react";
 import { useLocation } from "wouter";
 
-import { keepDarkScene, LumeraSpenta } from "@/components/spenta/LumeraSpenta";
+import { LumeraSpenta } from "@/components/spenta/LumeraSpenta";
+import { keepOfflineScene } from "@/lib/offlineScene";
 
 const publicHomePath = import.meta.env.BASE_URL || "/";
 const sessionsPath = `${publicHomePath.replace(/\/?$/, "/")}convocazioni/`;
@@ -29,52 +30,53 @@ function useOnline() {
 
 type ErrorKind = "none" | "section" | "page-module";
 
-/** Che cosa si vede quando una pagina non si apre: errore, file mancante, rete assente. */
+/** Un titolo e un comando: errore, file mancante, rete assente. */
 function Unavailable({ kind }: { kind: ErrorKind }) {
   const online = useOnline();
   const [waited, setWaited] = useState(!online);
   if (!online && !waited) setWaited(true);
+
+  // La luce torna, poi la pagina si riapre da sola.
+  useEffect(() => {
+    if (!online || !waited) return undefined;
+    const timer = window.setTimeout(() => window.location.reload(), 2400);
+    return () => window.clearTimeout(timer);
+  }, [online, waited]);
+
   if (!online)
     return (
       <LumeraSpenta title="Non c’è rete" awake={false}>
-        <p role="status">Quando torna, la lumera si riaccende e puoi ricaricare la pagina.</p>
         <div className="sp-actions">
-          <button type="button" onClick={() => window.history.back()}>
+          <button type="button" className="sp-main" onClick={() => window.history.back()}>
             Torna indietro
           </button>
         </div>
       </LumeraSpenta>
     );
-  const canReloadPage = waited || kind === "page-module";
-  const homeStyle = canReloadPage ? undefined : "sp-main";
+  if (waited) return <LumeraSpenta title="La rete è tornata">{null}</LumeraSpenta>;
+  const reload = kind === "page-module";
   return (
-    <LumeraSpenta
-      title={waited ? "La rete è tornata" : "Questa sezione non è disponibile al momento"}
-      unsteady={!canReloadPage}
-    >
-      <p role="status">
-        {canReloadPage
-          ? "Ricarica la pagina: l’indirizzo e i filtri salvati nel link restano."
-          : "Questa pagina ha un errore. Il resto del sito resta consultabile."}
-      </p>
+    <LumeraSpenta title="Questa pagina non si apre" unsteady={!reload}>
       <div className="sp-actions">
-        {canReloadPage && (
+        {reload && (
           <button type="button" className="sp-main" onClick={() => window.location.reload()}>
             Ricarica la pagina
           </button>
         )}
         {isSessionDetail(window.location.pathname) ? (
-          <a href={sessionsArchivePath} className={homeStyle}>
+          <a href={sessionsArchivePath} className={reload ? undefined : "sp-main"}>
             Torna all’archivio delle sedute
           </a>
         ) : (
-          <button
-            type="button"
-            className={homeStyle}
-            onClick={() => window.location.assign(publicHomePath)}
-          >
-            Torna alla homepage
-          </button>
+          !reload && (
+            <button
+              type="button"
+              className="sp-main"
+              onClick={() => window.location.assign(publicHomePath)}
+            >
+              Torna alla homepage
+            </button>
+          )
         )}
       </div>
     </LumeraSpenta>
@@ -125,6 +127,6 @@ export class PublicErrorBoundary extends Component<
 /** Ferma l’errore di una pagina senza togliere testata, menu e piè di pagina. */
 export function PageErrorBoundary({ children }: { children: ReactNode }) {
   const [path] = useLocation();
-  useEffect(keepDarkScene, []);
+  useEffect(keepOfflineScene, []);
   return <PublicErrorBoundary path={path}>{children}</PublicErrorBoundary>;
 }
