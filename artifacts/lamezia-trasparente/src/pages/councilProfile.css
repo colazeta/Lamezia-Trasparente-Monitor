@@ -1,35 +1,3 @@
-.people-head.cp-hero {
-  align-items: flex-end;
-  min-height: clamp(13rem, 24vw, 18rem);
-  padding: clamp(1rem, 3vw, 2rem);
-  background:
-    linear-gradient(
-      to bottom,
-      hsl(192 70% 10%/0.05),
-      hsl(193 81% 10%/0.92) 72%
-    ),
-    url("../assets/sezioni/sala-consiglio.webp") center/cover;
-  color: white;
-  margin: 0.6rem 0 0;
-}
-.cp-hero .people-initials {
-  border: 2px solid hsl(42 83% 86%);
-  background: hsl(193 70% 18%);
-  color: hsl(42 93% 83%);
-  font-family: Georgia, serif;
-  flex: none;
-}
-.cp-hero h1.civic-title,
-.cp-hero .text-muted-foreground {
-  color: inherit;
-}
-.cp-hero h1.civic-title {
-  font-size: clamp(1.7rem, 5vw, 3rem);
-  line-height: 1.04;
-}
-.cp-hero .text-xl {
-  font-size: 1rem;
-}
 .cp {
   margin-bottom: 1.5rem;
   overflow-wrap: anywhere;

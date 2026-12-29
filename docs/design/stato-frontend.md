@@ -29,9 +29,11 @@ Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions
 
 ## Pagine di sezione
 
-(#2698, [confronto](confronti/fasce-sezioni.webp)) La fascia in testa è un particolare del manifesto della raccolta, da bordo a bordo: chi arriva da un’apertura riconosce la scena, chi cambia pagina ne vede un altro punto. Un file di 1024×430 px per percorso in `assets/particolari`, scelto da `SectionCover` con il primo tratto dell’indirizzo. Una pagina nuova aggiunge il suo ritaglio, altrimenti usa quello di riserva della raccolta. Fuori dalla regola le pagine con un’opera propria: Cronache, Programmazione, Programma del sindaco, Leggende, Vocabolario, Grammatica, Poesie, Tracce, Natale, Stagioni.
+(#2698, [confronto](confronti/fasce-sezioni.webp)) La fascia in testa è un particolare del manifesto della raccolta, da bordo a bordo: chi arriva da un’apertura riconosce la scena, chi cambia pagina ne vede un altro punto. Un file di 1024×430 px per percorso in `assets/particolari`, scelto da `SectionCover` con il primo tratto dell’indirizzo. Una pagina nuova aggiunge il suo ritaglio, altrimenti usa quello di riserva della raccolta. Fuori dalla regola le pagine con un’opera propria: Programmazione, Programma del sindaco, Leggende, Vocabolario, Grammatica, Poesie, Tracce, Natale, Stagioni.
 
 Sotto la fascia i blocchi si separano con filetti: `Card` nel sito pubblico è una sezione, non un riquadro, e gli stati vuoti (`Empty`) non hanno icone. Le etichette sono in minuscolo, 12 px almeno. Un elenco che non si può mostrare dice il motivo una volta e propone altre pagine (`ListUnavailable`).
+
+**Schede (#2700, [confronto](confronti/schede-dettaglio.webp)).** Un atto, una seduta, un contratto, un progetto, una persona usano la stessa fascia con `back` e `kicker`: il ritorno all’elenco in alto, che cosa si legge in oro, poi il titolo, più piccolo perché può essere lungo. Tutte le schede sono larghe 66rem. Le azioni sulla scheda stanno in `lumera-tools`.
 
 I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di giorno, blu notte con inchiostro chiaro di sera. La colonna petrolio resta in entrambe.
 
@@ -79,7 +81,6 @@ Le pagine già verificate in produzione: aperture delle raccolte, Cronache, Open
 | P2 | Inter e Space Grotesk caricati da Google Fonts prima della prima schermata | Tutte le pagine | Ospitarli sul sito, con misure prima e dopo. Vedi #2581 |
 | P2 | «0 giorni rilevati» mentre i prezzi si caricano: uno zero che non è un dato | `/opendata/carburanti` | Da fare |
 | P3 | Dopo «Riprova» il pulsante sparisce e il fuoco si perde | Schede di dettaglio | Da fare, con prova da tastiera |
-| P3 | Elenco attaccato alla ricerca | `/cronaca` | Dopo #2624 e #2633 |
 | P3 | Fino a otto sagome di attesa per una mappa che poi non c’è | `/beni-confiscati` | Da fare |
 
 **Risolti.** Con #2699: testo sotto 12 px, etichette in maiuscoletto spaziato, 189 riquadri annidati, bersagli piccoli al tocco, importi senza separatore, tema scuro dell’atlante della mobilità, tre pagine che ripetevano «Non disponibile», salti nei livelli dei titoli. Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
@@ -94,9 +95,8 @@ Nessuna misura nuova in questo ciclo. I test con axe girano in CI su componenti 
 
 ## Prossimo passo
 
-1. Portare la stessa fascia nelle schede di dettaglio.
-2. Prova da tastiera e con lettore di schermo sulle pagine principali.
-3. Un solo carattere con grazie e font ospitati dal sito, con misure prima e dopo.
+1. Prova da tastiera e con lettore di schermo sulle pagine principali.
+2. Un solo carattere con grazie e font ospitati dal sito, con misure prima e dopo.
 
 ## Come aggiornare
 

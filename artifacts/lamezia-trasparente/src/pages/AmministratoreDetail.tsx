@@ -16,7 +16,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowLeft,
-  CalendarClock,
   Briefcase,
   Euro,
   FileText,
@@ -26,7 +25,6 @@ import {
   History,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import {
@@ -40,6 +38,7 @@ import {
   isOfficialProfile,
   isOfficialList,
 } from "@/lib/institutionalStaticData";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 // Only approved, locally hosted portraits. No requests to third-party image servers.
 const portraits = import.meta.glob<string>("../assets/consiglieri/*.webp", {eager:true, import:"default"});
@@ -79,14 +78,6 @@ function formatAmount(value: number | null | undefined) {
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(value);
-}
-
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p.charAt(0).toUpperCase())
-    .join("");
 }
 
 function Section({
@@ -218,6 +209,20 @@ function ProfilePage() {
       <CouncilProfile person={{name:"Salvatore Gennaro Vescio",slug:routeId,organi:[],activities:[],votes:[],declarations:[],remunerations:[]}} year={year} setYear={setYear} tab={tab} setTab={setTab}/>
     </div>
   }
+  const back = (
+    <>
+      <Link href={`/amministratori${fromList}`} className="people-return">
+        <ArrowLeft className="h-4 w-4" />
+        Torna agli amministratori
+      </Link>
+      {typeof fromOrgano === "string" && /^[a-z0-9-]+$/.test(fromOrgano) && (
+        <Link className="people-return" href={`/organi/${fromOrgano}`}>
+          <ArrowLeft aria-hidden="true" size={16} />
+          Torna all’organo
+        </Link>
+      )}
+    </>
+  );
   return (
     <div className="civic-wrap people-profile">
       <PageMeta
@@ -225,18 +230,7 @@ function ProfilePage() {
         description="Incarichi, documenti, proposte censite e dati elettorali disponibili nel registro civico di Lamezia Terme."
         path={`/amministratori/${encodeURIComponent(routeId)}`}
       />
-      <div className="flex flex-wrap gap-x-6">
-        <Link href={`/amministratori${fromList}`} className="people-return">
-          <ArrowLeft className="h-4 w-4" />
-          Torna agli amministratori
-        </Link>
-        {typeof fromOrgano === "string" && /^[a-z0-9-]+$/.test(fromOrgano) && (
-          <Link className="people-return" href={`/organi/${fromOrgano}`}>
-            <ArrowLeft aria-hidden="true" size={16} />
-            Torna all’organo
-          </Link>
-        )}
-      </div>
+      {!official && back}
       {showLoading ? (
         <div className="border-t border-border py-6 md:py-8">
           <div className="flex flex-col sm:flex-row sm:items-start gap-5">
@@ -261,35 +255,19 @@ function ProfilePage() {
         </Empty>
       ) : (
         <>
-          <header className={council?"people-head cp-hero":"people-head"}>
-            <span className="people-initials" aria-hidden="true">
-              {portrait ? <img src={portrait} alt="" width={100} height={100}/> : initials(official.name)}
-            </span>
-            <div>
-              <h1 className="civic-title">{official.name}</h1>
-              <div className="flex flex-wrap items-baseline gap-2">
-                <p className="text-xl font-semibold">
-                  {official.roleTitle ||
-                    ROLE_LABELS[official.role] ||
-                    official.role}
-                </p>
-                {official.status === "cessato" && (
-                  <Badge variant="outline">Incarico cessato</Badge>
-                )}
-                {official.group && (
-                  <span className="text-muted-foreground">
-                    {official.group}
-                  </span>
-                )}
-              </div>
-              {civilDayKey(official.appointmentDate) && (
-                <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                  <CalendarClock className="h-4 w-4" aria-hidden="true" />
-                  Inizio incarico · {formatDate(official.appointmentDate)}
-                </div>
-              )}
-            </div>
-          </header>
+          <SectionCover
+            section="chi-governa"
+            back={back}
+            kicker={official.roleTitle || ROLE_LABELS[official.role] || official.role}
+            title={official.name}
+          >
+            {official.status === "cessato" && <p>Incarico cessato</p>}
+            {official.group && <p>{official.group}</p>}
+            {civilDayKey(official.appointmentDate) && (
+              <p>Inizio incarico · {formatDate(official.appointmentDate)}</p>
+            )}
+            {portrait && <img className="lumera-portrait" src={portrait} alt="" width={100} height={100} />}
+          </SectionCover>
 
           {council && <CouncilProfile person={official} year={year} setYear={setYear} tab={tab} setTab={setTab}/>}
           {showMandate && (!council || tab===3) && (

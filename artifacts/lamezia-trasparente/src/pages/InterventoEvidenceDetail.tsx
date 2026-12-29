@@ -11,6 +11,7 @@ import {
 } from "@/lib/evidenceDirectory";
 import { topicsForEvidence } from "@/lib/civicEvidence";
 import "./evidence.css";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const sections = {
   intervento: "L’intervento",
@@ -126,16 +127,16 @@ export function InterventoEvidenceDetail() {
         description={`${item.authority}, ${item.territory} · Misura, valutazione empirica, risultati, limiti e trasferibilità potenziale.`}
         path={`/interventi-locali/${item.id}`}
       />
-      {returnLink}
-      <header>
-        <p className="evidence-area">
-          {EVIDENCE_AREA_LABELS[item.primaryArea]}
-        </p>
-        <h1 className="civic-title">{item.title}</h1>
-        <p className="civic-intro-text">
+      <SectionCover
+        section="partecipa"
+        back={returnLink}
+        kicker={EVIDENCE_AREA_LABELS[item.primaryArea]}
+        title={item.title}
+      >
+        <p>
           {item.territory} · {item.country}
         </p>
-      </header>
+      </SectionCover>
       <div className="evidence-layout">
         <aside>
           <nav

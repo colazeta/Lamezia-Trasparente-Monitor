@@ -850,12 +850,6 @@
 /* Registro */
 .cr-page { --ink: hsl(196 73% 14%); --paper: hsl(39 100% 97%); --gold: hsl(35 100% 76%); --leaf: hsl(36 20% 79%); --stamp: hsl(196 73% 14%); --on-stamp: hsl(39 100% 97%); }
 .dark .cr-page { --ink: hsl(41 60% 93%); --paper: hsl(216 42% 13%); --leaf: hsl(212 27% 25%); --stamp: hsl(196 64% 17%); }
-.cr-edizione { background:hsl(195 78% 12%); color:var(--on-stamp); text-align:center; position:relative; padding-top:1.35rem; }
-.cr-edizione h1 { font:700 clamp(1.7rem,9vw,2.5rem)/1.15 system-ui,sans-serif; letter-spacing:-.055em; }
-.cr-edizione em { font:italic 1em Georgia,serif; }
-.cr-edizione p { margin:.4rem 0; font-size:.875rem; }
-.cr-edizione img { display:block; width:100%; max-height:18rem; object-fit:cover; mask-image:linear-gradient(transparent, black 20%); }
-.cr-page .cr-edizione button { position:absolute; bottom:.5rem; right:.5rem; background:var(--stamp); color:var(--on-stamp); padding:.55rem; border-radius:50%; }
 .cr-page .cr-entry { grid-template-columns: minmax(0,30%) minmax(0,1fr); align-items:stretch; padding:0; gap:0; border:0; }
 .cr-stamp,.cr-story { display:flex; flex-direction:column; justify-content:center; padding:1rem; min-height:6rem; }
 .cr-stamp { background:var(--stamp); border-bottom:1px solid hsl(195 28% 35%); }
@@ -913,3 +907,4 @@
 .cr-papers a time { display:block; font-size:.8rem; color:hsl(197 24% 32%); }
 .cr-papers a svg { margin-left:auto; flex:none; }
 .cr-entry:has(.cr-sources[open]) .cr-story .cr-outcome { display:none; }
+@media (min-width: 48rem) { .cr-mast > section:has(> .cr-entry) { margin-top: 1rem; } }

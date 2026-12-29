@@ -29,7 +29,6 @@ import {
 
 import { Catalogo, coloreFamiglia } from "./CronacaCatalogo";
 import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
-import edicola from "@/assets/sezioni/cronaca.webp";
 import registro from "./cronacaRegistro.json";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { withPublicBasePath } from "@/lib/publicBasePath";
@@ -37,6 +36,7 @@ import { ConfrontoAnnuale } from "./CronacaConfronto";
 import { Statistiche } from "./CronacaStatistiche";
 import ipotesi from "@/data/cronacaIpotesi.json";
 import "./cronaca.css";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const Contesto = lazy(async () => ({ default: (await import("./CronacaMappa")).ContestoEpisodio }));
 const Mappa = lazy(() => import("./CronacaMappa"));
@@ -419,12 +419,14 @@ export function Cronaca() {
   return (
     <div className="cr-page" data-view={vista}>
       <div className="civic-wrap cr-mast">
-        <header className="cr-edizione">
-          <h1>Cronache <em>di Lamezia</em></h1>
+        <SectionCover section="legalita" title="Cronache" accent="di Lamezia">
           <p>{archivio.length} episodi · {numeroArticoli(archivio)} articoli</p>
-          <img src={edicola} alt="" width="960" height="480" />
-          <button type="button" aria-label="Informazioni sulla rassegna" aria-expanded={nota} onClick={() => setNota(!nota)}><Info size={18} /></button>
-        </header>
+          <div className="lumera-tools">
+            <button type="button" aria-label="Informazioni sulla rassegna" aria-expanded={nota} onClick={() => setNota(!nota)}>
+              <Info size={18} /> Come leggerle
+            </button>
+          </div>
+        </SectionCover>
         {nota && <>
           <p className="cr-note">Aggiornato il {data(aggiornato)}. Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità. ∼ indica l’inizio di un intervallo.</p>
           <details className="cr-method">

@@ -41,16 +41,19 @@ export type CoverSection = keyof typeof editions;
 
 interface CoverProps {
   section: CoverSection;
-  title: string;
+  title: ReactNode;
   /** La parte del titolo in corsivo, come nelle aperture. */
   accent?: string;
   titleId?: string;
   "data-tour"?: string;
+  /** Solo nelle schede: il ritorno all’elenco e che cosa si sta leggendo. */
+  back?: ReactNode;
+  kicker?: ReactNode;
   children?: ReactNode;
 }
 
 /** Title first, with the caption and actions in normal reading order. */
-export function SectionCover({ section, title, accent, titleId, children, ...attributes }: CoverProps) {
+export function SectionCover({ section, title, accent, titleId, back, kicker, children, ...attributes }: CoverProps) {
   const [path] = useLocation();
   const [branch, reserve] = editions[section];
   const own = details.get(path.split("/")[1] ?? "");
@@ -59,8 +62,11 @@ export function SectionCover({ section, title, accent, titleId, children, ...att
       className="lumera-cover"
       data-section={section}
       data-ramo={(own && findPlace(path)?.branch.slug) || branch}
+      data-scheda={!!(back || kicker) || undefined}
       {...attributes}
     >
+      {back && <div className="lumera-back">{back}</div>}
+      {kicker && <div className="lumera-kicker">{kicker}</div>}
       <h1 className="civic-title" id={titleId} tabIndex={titleId ? -1 : undefined}>
         {title}{accent && <> <i>{accent}</i></>}
       </h1>

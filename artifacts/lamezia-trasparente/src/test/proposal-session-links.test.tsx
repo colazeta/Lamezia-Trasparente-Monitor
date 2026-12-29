@@ -166,7 +166,10 @@ describe("proposal dossier metadata", () => {
         <PropostePubbliche />
       </Router>,
     );
-    expect(screen.getByRole("heading", { name: "Dossier della proposta" })).toBeVisible();
+    expect(screen.getByText("Dossier della proposta")).toBeVisible();
+    const heading = screen.getByRole("heading", { level: 1 });
+    if (id === "unknown-proposal") expect(heading).toHaveTextContent("Dossier della proposta");
+    else expect(heading).toHaveTextContent(/microforesta/i);
     const expected = new URL(canonical, window.location.origin).href;
     expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", expected);
     expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute("content", expected);

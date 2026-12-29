@@ -49,12 +49,12 @@ import {
   ContractPublicLimitsBox,
   ContractWorkAxisCard,
 } from "@/components/contracts";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buildContractDossier } from "@/lib/contractDossier";
 import { quartiereLabel } from "@/lib/gis";
 import { MACROTEMA_LABELS } from "@/lib/macrotema";
 import { ContractTimeline, ProgressSection } from "./ContractTimelineCitizen";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const STATUS_META: Record<StorylineStatus, { label: string; className: string }> = {
   liquidato: {
@@ -123,7 +123,7 @@ function ContractReturnLink() {
   return (
     <Link
       href={backToList}
-      className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
     >
       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       Torna ai contratti
@@ -143,8 +143,7 @@ export function ContractStoryline() {
 
   return (
     <div className="civic-wrap contract-detail">
-      <ContractReturnLink key={params?.id} />
-
+      {!data && <ContractReturnLink key={params?.id} />}
       {isLoading ? (
         <div className="space-y-6">
           <Skeleton className="h-56 w-full rounded-3xl" />
@@ -162,7 +161,7 @@ export function ContractStoryline() {
           onRetry={() => void refetch()}
         />
       ) : (
-        <StorylineContent contract={data.contract} timeline={data.timeline} indicators={data.indicators} />
+        <StorylineContent key={params?.id} contract={data.contract} timeline={data.timeline} indicators={data.indicators} />
       )}
     </div>
   );
@@ -216,23 +215,28 @@ function StorylineContent({
         path={`/contratti/${contract.id}`}
         type="article"
       />
-      <header data-tour="contract-detail" className="contract-cover">
-        {process ? (
-          <p className="contract-scope">
-            <strong title="Ambito di spesa indicativo">{process.categoryLabel}</strong>
-            <span title={source?.contractType ? "Tipo di contratto dichiarato in ANAC" : "Tipo di contratto"}>
-              {process.typeLabel}{!source?.contractType && process.type !== "altro" && " (tipo stimato)"}
-            </span>
-          </p>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge className={`text-xs shadow-none ${status.className}`}>{status.label}</Badge>
-            {macrotemaLabel && <Badge variant="outline" className="text-xs font-normal shadow-none">{macrotemaLabel}</Badge>}
-          </div>
-        )}
-        <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] md:text-[2rem]">
-          {process?.title || contract.title}
-        </h1>
+      <SectionCover
+        section="contratti"
+        data-tour="contract-detail"
+        back={<ContractReturnLink />}
+        kicker={
+          process ? (
+            <p className="contract-scope">
+              <span title="Ambito di spesa indicativo">{process.categoryLabel}</span>
+              <span title={source?.contractType ? "Tipo di contratto dichiarato in ANAC" : "Tipo di contratto"}>
+                {process.typeLabel}{!source?.contractType && process.type !== "altro" && " (tipo stimato)"}
+              </span>
+            </p>
+          ) : (
+            <p className="contract-scope">
+              <span>{status.label}</span>
+              {macrotemaLabel && <span>{macrotemaLabel}</span>}
+            </p>
+          )
+        }
+        title={process?.title || contract.title}
+      />
+      <div>
         {flags && (
           <a href="#da-verificare" className="signal-jump">
             <SignalLines flags={flags} />
@@ -264,7 +268,7 @@ function StorylineContent({
             Monitora questo contratto
           </Link>
         </div>
-      </header>
+      </div>
 
       {process ? (
         <ContractSpendingSummary
