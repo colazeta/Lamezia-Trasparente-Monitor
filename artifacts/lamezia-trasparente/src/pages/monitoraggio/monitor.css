@@ -22,7 +22,7 @@
 .mc small{font-size:.82rem}
 .mc-line,.mc-quick,.mc-tools{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
 .mc-line{justify-content:space-between}
-.mc-overview{background:var(--coverage-surface);border-radius:20px;color:hsl(var(--coverage-text));padding:1.25rem 1.5rem}
+.mc-overview{background:var(--coverage-surface);border-radius:1.2rem;color:hsl(var(--coverage-text));padding:1.25rem 1.5rem}
 .mc-overview h2{color:hsl(var(--coverage-text))}
 .mc-context{display:block;color:var(--sub);font-size:.92rem}
 .mc-context::first-letter{text-transform:uppercase}
@@ -52,7 +52,6 @@
 .mc input::placeholder{color:var(--sub)}
 .mc textarea{padding:.75rem;min-height:6rem}
 .mc .mc-quick button,.mc-tools{font-size:.85rem}
-.mc .mc-quick button{border-radius:30px}
 .mc :is(.mc-quick,.mc-tools) button:hover{background:var(--tint)}
 .mc :is(.mc-quick,.mc-tools) button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .mc>p,.mc-alert,.mc-method p{margin:.5rem 0;font-size:.88rem}
@@ -101,8 +100,10 @@
   .mc-overview,.mc-detail{padding:1rem}
   .mc-overview small{font-size:.76rem}
   .mc-counts{margin-top:.5rem}
-  .mc-quick,.mc-tools{gap:.35rem}
-  .mc-quick button,.mc-tools button{padding:0 .6rem}
+  /* Le stesse scelte sono nel menu qui sopra. */
+  .mc-quick{display:none}
+  .mc-tools{gap:.35rem}
+  .mc-tools button{padding:0 .6rem}
   .mc .mc-list button[aria-current=true]{background:none;box-shadow:none}
   .mc-lotti{padding:.65rem}
   .mc-tools button{font-size:.81rem}
