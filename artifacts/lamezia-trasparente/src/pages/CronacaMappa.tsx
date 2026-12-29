@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react
 import { GeoJSON, ImageOverlay, MapContainer, useMap, useMapEvents, Pane, Polyline, SVGOverlay } from "react-leaflet";
 import { latLngBounds, type LatLngTuple } from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { ArrowDown, Focus, Flame, Map as MapIcon, Maximize, Minimize } from "lucide-react";
+import { ArrowDown, ChevronLeft, Focus, Maximize, Minimize } from "lucide-react";
 import { AtlasContext } from "@/components/atlas/AtlasContext";
 import "./atlasExplorer.css";
 import "./cronacaMappa.css";
@@ -74,12 +74,15 @@ const nomi = [
   { name: "Zangarona", lat: 38.97, lon: 16.348, tier: 3 },
 ];
 
+// Room for the controls above and for the key and the zoom below.
+const margini = { paddingTopLeft: [28, 74] as [number, number], paddingBottomRight: [44, 46] as [number, number] };
+
 function Inquadratura({ area, reset }: { area: LatLngTuple[]; reset: number }) {
   const map = useMap();
   useEffect(() => {
     const fit = () => {
       map.invalidateSize();
-      map.fitBounds(area, { padding: [32, 38], maxZoom: 14, animate: false });
+      map.fitBounds(area, { ...margini, maxZoom: 14, animate: false });
     };
     fit();
     if (typeof ResizeObserver === "undefined") return;
@@ -101,6 +104,17 @@ function immagine(valori: Float64Array) {
   return tela.toDataURL();
 }
 
+const nomePeriodo = (p: string) => p === "intervallo" ? "Tra più mesi"
+  : new Date(p + "-01T12:00:00").toLocaleDateString("it-IT", { month: "long", year: "numeric" });
+
+// The full name stays in the list and in the button title.
+const breve: Record<string, string> = {
+  "Area industriale Papa Benedetto XVI": "Area industriale",
+  "Zona dell’ospedale Giovanni Paolo II": "Ospedale",
+  "Litorale lametino": "Litorale",
+  "Corso Giovanni Nicotera": "Corso Nicotera",
+};
+
 type Zona = { luogo: Episodio["luogo"]; n: number };
 
 function Etichette({ zone, scegli }: { zone: Zona[]; scegli: (id: string) => void }) {
@@ -115,12 +129,12 @@ function Etichette({ zone, scegli }: { zone: Zona[]; scegli: (id: string) => voi
     const centro = map.latLngToContainerPoint(latLngBounds(luogo.bounds).getCenter());
     if (centro.x < 0 || centro.y < 0 || centro.x > size.x || centro.y > size.y) return null;
     const x = Math.max(70, Math.min(size.x - 70, centro.x));
-    const y = Math.max(30, Math.min(size.y - 42, centro.y));
-    if (occupati.some(p => Math.abs(x-p.x)<140 && Math.abs(y-p.y)<48)) return null;
+    const y = Math.max(92, Math.min(size.y - 48, centro.y));
+    if (occupati.some(p => Math.abs(x-p.x)<158 && Math.abs(y-p.y)<46)) return null;
     occupati.push({ x,y });
     return <button type="button" className="cr-local" key={luogo.id}
-      style={{left:x,top:y}} title={luogo.nome} onClick={() => scegli(luogo.id)}>
-      <b>{n}</b><span>{luogo.nome}</span>
+      style={{left:x,top:y}} title={luogo.nome} aria-label={`${luogo.nome}, ${n} ${n === 1 ? "episodio" : "episodi"}`} onClick={() => scegli(luogo.id)}>
+      <b>{n}</b><span>{breve[luogo.nome] ?? luogo.nome}</span>
     </button>;
   })}</>, layer);
 }
@@ -156,7 +170,11 @@ function Profilo({ items, fino, filtro }: { items:Episodio[]; fino:string; filtr
   </div>;
 }
 
-export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, onLeggi, fino, filtro }: {
+const primiLuoghi = 7;
+
+export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, onLeggi, fino, filtro, compatta = false, anni = [], cambiaPeriodo }: {
+  /** Inside the statistics: place counts only, without a second set of tools. */
+  compatta?: boolean;
   fino: string;
   filtro: string;
   items: Episodio[];
@@ -165,10 +183,13 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
   onLeggi?: () => void;
   tutta: boolean;
   cambia: (valore: boolean) => void;
+  anni?: string[];
+  cambiaPeriodo?: (periodo: string) => void;
 }) {
-  const [calore, setCalore] = useState(true);
+  const [calore, setCalore] = useState(!compatta);
   const [estesa, setEstesa] = useState(false);
   const [reset, setReset] = useState(0);
+  const [tuttiLuoghi, setTuttiLuoghi] = useState(false);
   const dialogo = useRef<HTMLDialogElement>(null);
   const espandi = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -184,8 +205,11 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
   const voci = distribuzione(items, e => [e.luogo.id]).map(([id, n]) => ({
     luogo: items.find(e => e.luogo.id === id)!.luogo, n,
   }));
+  const precise = voci.filter(v => v.luogo.livello !== "Comune");
+  const comune = voci.find(v => v.luogo.livello === "Comune");
+  const massimo = Math.max(1, ...precise.map(v => v.n));
   const attivo = Object.values(luoghi).find(l => l.id === selezione);
-  const zone = voci.filter(v => v.luogo.livello !== "Comune" && (!attivo || v.luogo.id === attivo.id))
+  const zone = precise.filter(v => !attivo || v.luogo.id === attivo.id)
     .sort((a,b) => (b.luogo.bounds[1][0] - b.luogo.bounds[0][0]) - (a.luogo.bounds[1][0] - a.luogo.bounds[0][0]));
   const finestra = zone.length ? latLngBounds(zone.flatMap(v => v.luogo.bounds)) : latLngBounds(luoghi.comune.bounds);
   const sud = finestra.getSouth(), ovest = finestra.getWest();
@@ -199,43 +223,31 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
     };
   }, [items, selezione, calore]);
   const totale = localizzati + soloComune;
-  const lettura = onLeggi && totale > 0 && (
-    <button className="cr-map-read" type="button" onClick={() => {
-      if (estesa) setEstesa(false);
-      requestAnimationFrame(onLeggi);
-    }}>
-      {totale === 1 ? "Leggi l’episodio" : "Leggi gli episodi"} <ArrowDown size={16} aria-hidden="true" />
-    </button>
-  );
   const carte = (
     <div className="cr-heat-frame atlas-explorer" data-calore={calore}>
-      <div className="cr-map-tools">
-        <div role="group" aria-label="Rappresentazione geografica">
-          <button type="button" className="cr-heat-mode" aria-pressed={calore} onClick={() => setCalore(true)}>
-            <Flame size={16} aria-hidden="true" /> Calore
-          </button>
-          <button type="button" className="cr-places-mode" aria-pressed={!calore} onClick={() => setCalore(false)}>
-            <MapIcon size={16} aria-hidden="true" /> Luoghi
-          </button>
-        </div>
-        <button type="button" aria-label="Inquadra i risultati" onClick={() => setReset(v => v + 1)}>
-          <Focus aria-hidden="true" size={19} />
-        </button>
-        {estesa ? (
-          <button type="button" className="cr-map-close" aria-label="Riduci mappa" onClick={chiudi}>
-            <Minimize aria-hidden="true" size={19} />
-          </button>
-        ) : (
-          <button type="button" ref={espandi} className="cr-map-expand" aria-label="Mappa a tutto schermo" onClick={() => setEstesa(true)}>
-            <Maximize aria-hidden="true" size={19} />
-          </button>
-        )}
-      </div>
       <div className="atlas-canvas">
+        {!compatta && <div className="cr-map-tools">
+          <div role="group" aria-label="Rappresentazione geografica">
+            <button type="button" className="cr-heat-mode" aria-pressed={calore} onClick={() => setCalore(true)}>Calore</button>
+            <button type="button" className="cr-places-mode" aria-pressed={!calore} onClick={() => setCalore(false)}>Luoghi</button>
+          </div>
+          <button type="button" aria-label="Inquadra i risultati" onClick={() => setReset(v => v + 1)}>
+            <Focus aria-hidden="true" size={19} />
+          </button>
+          {estesa ? (
+            <button type="button" className="cr-map-close" aria-label="Riduci mappa" onClick={chiudi}>
+              <Minimize aria-hidden="true" size={19} />
+            </button>
+          ) : (
+            <button type="button" ref={espandi} className="cr-map-expand" aria-label="Mappa a tutto schermo" onClick={() => setEstesa(true)}>
+              <Maximize aria-hidden="true" size={19} />
+            </button>
+          )}
+        </div>}
         <MapContainer
           className="cr-map"
           bounds={area}
-          boundsOptions={{ padding: [32, 38], maxZoom: 14 }}
+          boundsOptions={{ ...margini, maxZoom: 14 }}
           minZoom={9} maxZoom={15} zoomSnap={0.25}
           scrollWheelZoom={estesa}
           maxBounds={context.bounds as LatLngTuple[]}
@@ -254,31 +266,41 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
           {localizzati ? "Grafico non disponibile. Consulta i luoghi in elenco."
             : soloComune ? "È noto solo il comune. Nessuna posizione in mappa." : "Nessun episodio per questa selezione."}
         </div>}
+        {url && <div className="cr-heat-key">
+          <span>0</span><i aria-hidden="true" /><span>4+ episodi/km² · stima</span>
+        </div>}
       </div>
-      {url && <div className="cr-heat-key">
-        <span>Episodi/km² · stima</span>
-        <div>0 <i aria-hidden="true" /> 4+</div>
-      </div>}
-
+    </div>
+  );
+  const profilo = attivo && attivo.livello !== "Comune" && (
+    <div className="cr-sheet">
+      <button type="button" onClick={() => scegli("")}><ChevronLeft size={17} aria-hidden="true" /> Tutti i luoghi</button>
+      <h3>{attivo.nome}</h3>
+      <Profilo key={attivo.id + filtro} items={items.filter(e => e.luogo.id === attivo.id)} fino={fino} filtro={filtro} />
+    </div>
+  );
+  if (compatta) return (
+    <div className="cr-compatta">
+      {carte}
+      {attivo && <button type="button" onClick={() => scegli("")}>{attivo.nome} · Mostra tutti i luoghi</button>}
     </div>
   );
   const conteggio = (
-    <div className="cr-map-status" key={selezione}>
-      {attivo && attivo.livello !== "Comune" && <div className="cr-sheet">
-        <button type="button" aria-label="Chiudi profilo" onClick={() => scegli("")}>×</button>
-        <h3>{attivo.nome}</h3>
-        <Profilo key={attivo.id + filtro} items={items.filter(e => e.luogo.id === attivo.id)} fino={fino} filtro={filtro} />
-      </div>}
-      {!attivo && <progress max={totale || 1} value={localizzati} aria-label="Copertura territoriale" />}
+    <div className="cr-map-status">
       <span aria-live="polite">
-        <strong>In mappa {localizzati} su {totale}.</strong>{" "}
-        {soloComune > 0 && <span>Solo comune · {soloComune}</span>}
-        {attivo && attivo.livello !== "Comune" && <> · {attivo.nome}</>}
+        <strong>{localizzati} su {totale}</strong> in mappa
       </span>
-      {attivo?.livello === "Comune" && <button type="button" onClick={() => scegli("")}>Rimuovi luogo</button>}
-      {lettura}
+      {onLeggi && totale > 0 && (
+        <button className="cr-map-read" type="button" onClick={() => {
+          if (estesa) setEstesa(false);
+          requestAnimationFrame(onLeggi);
+        }}>
+          {totale === 1 ? "Leggi l’episodio" : "Leggi gli episodi"} <ArrowDown size={16} aria-hidden="true" />
+        </button>
+      )}
+      <progress max={totale || 1} value={localizzati} aria-label="Copertura territoriale" />
       <p id="cr-map-note" className="cr-map-note">
-        Copertura della stampa. Non misura il rischio.
+        Copertura della stampa. Non misura il rischio.{soloComune > 0 && ` ${soloComune} senza zona.`}
       </p>
     </div>
   );
@@ -290,25 +312,45 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia, 
           <button type="button" aria-pressed={!tutta} onClick={() => tutta && cambia(false)}>Ipotesi di reato</button>
           <button type="button" aria-pressed={tutta} onClick={() => !tutta && cambia(true)}>Tutta la cronaca</button>
         </div>
+        {cambiaPeriodo && (
+          <select aria-label="Periodo della mappa" value={filtro} onChange={e => cambiaPeriodo(e.target.value)}>
+            <option value="">Tutti gli anni</option>
+            {anni.map(anno => <option key={anno}>{anno}</option>)}
+            {filtro && !anni.includes(filtro) && <option value={filtro}>{nomePeriodo(filtro)}</option>}
+          </select>
+        )}
       </div>
       <div className="cr-geo">
         <div className="cr-cartografia">
           {estesa ? (
             <dialog aria-describedby="cr-map-note" ref={dialogo} aria-label="Mappa degli episodi" className="cr-map-dialog" onCancel={chiudi}>
               {carte}
-              {conteggio}
+              {profilo || conteggio}
+              {profilo && <p id="cr-map-note" className="cr-map-note">Copertura della stampa. Non misura il rischio.</p>}
             </dialog>
           ) : <>{carte}{conteggio}</>}
         </div>
-        <div className="cr-places">
+        {(!estesa && profilo) || <div className="cr-places" data-tutti={tuttiLuoghi}>
           <button type="button" aria-pressed={!selezione} onClick={() => scegli("")}>Tutti i luoghi <b>{items.length}</b></button>
-          {voci.map(({ luogo, n }) => (
-            <button type="button" key={luogo.id} aria-pressed={selezione === luogo.id}
+          {precise.map(({ luogo, n }, i) => (
+            <button type="button" key={luogo.id} aria-pressed={selezione === luogo.id} data-oltre={i >= primiLuoghi}
               onClick={() => scegli(selezione === luogo.id ? "" : luogo.id)}>
-              {luogo.livello === "Comune" ? "Solo comune" : luogo.nome} <b>{n}</b>
+              {luogo.nome} <b>{n}</b>
+              <i aria-hidden="true" style={{ width: (100 * n) / massimo + "%" }} />
             </button>
           ))}
-        </div>
+          {precise.length > primiLuoghi && (
+            <button type="button" className="cr-places-more" aria-expanded={tuttiLuoghi} onClick={() => setTuttiLuoghi(!tuttiLuoghi)}>
+              {tuttiLuoghi ? "Riduci l’elenco" : `Mostra altri ${precise.length - primiLuoghi}`}
+            </button>
+          )}
+          {comune && (
+            <button type="button" className="cr-comune" aria-pressed={selezione === comune.luogo.id}
+              onClick={() => scegli(selezione === comune.luogo.id ? "" : comune.luogo.id)}>
+              Solo comune <b>{comune.n}</b>
+            </button>
+          )}
+        </div>}
       </div>
       <details>
         <summary>Come leggere la mappa</summary>
