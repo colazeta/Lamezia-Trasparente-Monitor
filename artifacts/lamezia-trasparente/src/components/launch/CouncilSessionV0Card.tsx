@@ -23,8 +23,8 @@ import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { SourceLink } from "@/components/civic/SourceLink";
 import { isClosedAlboAct } from "@/lib/scadenze";
 import "./sessionProgramme.css";
-import { VoteAgenda } from "./SessionVotes";
-import { sittingId } from "@/data/sessionVotes";
+import { SessionVoteList, VoteAgenda } from "./SessionVotes";
+import { decisionsOf } from "@/data/sessionVotes";
 import { summaryOf } from "@/data/sessionSummaries";
 import { SessionBrief } from "./SessionBrief";
 import { ListOrdered, AudioLines, Landmark, BookOpen, Vote, ListChecks } from "lucide-react";
@@ -363,7 +363,7 @@ export function CouncilSessionV0SummaryCard({
   const inside = [
     summary && ([BookOpen, "Riassunto"] as const),
     videos > 0 && ([Video, `${videos} video`] as const),
-    session.id === sittingId && ([Vote, "Voti"] as const),
+    decisionsOf(session.id).length > 0 && ([Vote, "Voti"] as const),
     articles > 0 && ([Newspaper, articles === 1 ? "1 articolo" : `${articles} articoli`] as const),
   ].filter((entry) => !!entry);
   const archiveState = archiveQuery || archiveSearch ? {
@@ -497,7 +497,10 @@ export function CouncilSessionV0Detail({
       ]
     : [];
   const hasDocuments = decisionSources.length > 0 || availableFollowUpDocuments.length > 0;
-  const withVotes = session.id === sittingId && !isDemo && !!decisionProvenance && session.agenda.sourceStatus === "verificato";
+  const voted = isDemo ? [] : decisionsOf(session.id);
+  // Where the notice is known the votes sit inside its agenda, otherwise on their own.
+  const withVotes = voted.length > 0 && session.agenda.sourceStatus === "verificato";
+  const votesApart = voted.length > 0 && !withVotes;
   const hasRecording = !isDemo && recordingsFor(session.id).length > 0;
   const hasSummary = !isDemo && !!summaryOf(session.id);
   const sectionLinkClass = "session-jump";
@@ -655,6 +658,9 @@ export function CouncilSessionV0Detail({
           {hasRecording && (
             <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Che cosa si è detto</a>
           )}
+          {votesApart && (
+            <a href="#votazioni" className={sectionLinkClass}><Vote aria-hidden size={20}/>Votazioni</a>
+          )}
           {agendaAvailable && (
             <a href="#ordine-del-giorno" className={sectionLinkClass} ><ListOrdered aria-hidden size={20}/>Ordine del giorno</a>
           )}
@@ -676,6 +682,8 @@ export function CouncilSessionV0Detail({
       {hasSummary && <SessionBrief session={session} />}
 
       {!isDemo && <SessionReplay key={session.id} session={session.id} />}
+
+      {votesApart && <SessionVoteList session={session.id} />}
 
       {agendaAvailable && (
         <section

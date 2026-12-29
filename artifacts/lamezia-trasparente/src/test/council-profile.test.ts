@@ -12,19 +12,12 @@ import { getStaticOfficial } from "../lib/institutionalStaticData";
 it("keeps all nominal participants distinct and treats missing counts separately", () => {
   for (const [slug, name] of Object.entries(participants)) {
     const rows = ballots({ slug, name, votes: [] });
-    // The documented roll can grow when a missing decision is verified.
-    // Never force an unknown vote merely to preserve a historic test count.
-    const knownDecisions = decisions.filter((d) => d.roll !== undefined);
     expect(rows).toHaveLength(decisions.length);
-    expect(knownDecisions.map((d) => d.number)).toEqual(
-      expect.arrayContaining([60, 61, 63]),
-    );
-    expect(totals(rows).known).toBe(knownDecisions.length);
-    expect(totals(rows).missing).toBe(decisions.length - knownDecisions.length);
+    expect(totals(rows)).toMatchObject({ known: decisions.length, missing: 0 });
   }
-  expect(
-    totals(ballots(getStaticOfficial("davide-mastroianni")!)).present,
-  ).toBe(0);
+  // Absent at every roll call of 21 July, not at every roll call on record.
+  const rows = ballots(getStaticOfficial("davide-mastroianni")!);
+  expect(totals(rows.filter((r) => r.day === "2026-07-21")).present).toBe(0);
   expect(
     ballots({
       slug: "lidia-vescio",

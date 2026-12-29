@@ -91,8 +91,40 @@
   height: 100%;
   background: hsl(172 76% 32%);
 }
-.sv-bar i:nth-child(2) {
+.sv-bar i[data-choice="Contrario"] {
   background: hsl(13 71% 49%);
+}
+.sv-bar i[data-choice="Astenuto"] {
+  background: hsl(var(--muted-foreground) / 0.55);
+}
+.sv-before {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  border-top: 1px solid hsl(var(--border));
+  font-size: 0.84rem;
+  text-align: left;
+}
+.sv-before > span {
+  display: flex;
+  justify-content: space-between;
+  grid-row: 2;
+}
+.sv-before > svg {
+  grid-area: 1 / 2 / span 2;
+  color: hsl(var(--primary));
+}
+.sv-vote {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.sv-vote h2 {
+  margin-bottom: 0.6rem;
 }
 .sv-result .sv-see,
 .sv-actions > * {
@@ -187,6 +219,7 @@
 }
 .sv-person:hover,
 .sv-actions > *:hover,
+.sv-before:hover strong,
 .sv-result:hover .sv-see {
   text-decoration: underline;
 }
