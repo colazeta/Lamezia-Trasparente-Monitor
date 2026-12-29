@@ -362,7 +362,7 @@
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   background: var(--tint);
   color: var(--blue);
   font-weight: 630;

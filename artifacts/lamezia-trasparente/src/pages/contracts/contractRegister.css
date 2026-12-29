@@ -40,11 +40,11 @@
 }
 .contract-query > div { flex: 1 1 14rem; }
 .contract-query > button[aria-expanded] {
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   border: 1px solid hsl(var(--primary) / .16);
   background: hsl(var(--primary) / .055);
   padding-inline: 1rem;
-  min-height: 3rem;
+  min-height: var(--control-height);
 }
 .contract-query > button:is(:hover, [aria-expanded=true]):not(.contract-clear) {
   color: hsl(var(--primary-foreground));
@@ -57,7 +57,7 @@
   max-width: 100%;
   box-shadow: none;
   border-color: hsl(var(--muted-foreground) / .4);
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   font-size: var(--type-16);
 }
 .contract-register :is(input, [role=combobox], select):focus-visible {
@@ -318,7 +318,7 @@ td.ledger-price { font-size: var(--type-17); font-weight: 650; }
 
 #contract-criteria .grid > select {
   border: var(--register-rule);
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   background: hsl(var(--background));
   padding: 0 .85rem;
   font-size: var(--type-15);

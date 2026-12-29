@@ -210,6 +210,8 @@
   --type-24: 1.5rem;
   --type-28: 1.75rem;
   --type-32: 2rem;
+  /* Il nome accanto alla lampada, fuori dalla scala. */
+  --brand-size: 1.6rem;
   /* Movimento dei comandi: risposta al puntatore, apertura di un pannello. */
   --motion-quick: 0.14s;
   --motion-panel: 0.22s;

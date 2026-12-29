@@ -1,3 +1,4 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Download, MapPinned } from "lucide-react";
@@ -62,7 +63,7 @@ export function ResearchPreview({ id }: { id: string }) {
       </button>
       <div id={`preview-${id}`} hidden={!open}>
         {open && (
-          <Suspense fallback={<p role="status">Caricamento della tabella…</p>}>
+          <Suspense fallback={<ListSkeleton label="Caricamento della tabella…" rows={3} />}>
             <PreviewTable key={id} {...item} />
           </Suspense>
         )}

@@ -235,7 +235,7 @@
   min-height: 2.875rem;
   margin-top: .875rem;
   padding-inline: 1rem;
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   background: hsl(var(--muted));
   font-size: var(--type-16);
 }

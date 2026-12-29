@@ -217,7 +217,8 @@ export function Pnrr() {
   const verification = pnrrVerificationFor(dataset);
   const openCupStaleCount = dataset.coverage.projects_with_opencup_stale ?? 0;
   const payments = useMemo(() => matchPayments(projects), [projects]);
-  const register = useContractIndex("register");
+  const [registerSettled, setRegisterSettled] = useState(false);
+  const register = useContractIndex("register", () => setRegisterSettled(true));
   const spending = useMemo(
     () =>
       linkPnrrSpending(
@@ -581,6 +582,7 @@ export function Pnrr() {
               authorityFilter={financeFilter}
               acquired={censusLastUpdatedAt}
               registerDate={register?.observation && register.generatedAt}
+              registerPending={!register && !registerSettled}
             />
 
             <div className="pnrr-tools">

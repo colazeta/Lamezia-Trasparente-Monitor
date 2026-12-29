@@ -7,7 +7,7 @@
   min-height: 2.75rem;
   padding-inline: 0.9rem 1rem;
   border: 1px solid hsl(var(--border));
-  border-radius: var(--corner-sheet);
+  border-radius: var(--radius);
   font: 600 var(--type-14)/1 var(--app-font-sans);
   color: hsl(var(--foreground));
 }
@@ -28,7 +28,7 @@
 .civic-service-shell .save-button:focus-visible {
   outline: 3px solid hsl(var(--primary));
   outline-offset: 2px;
-  border-radius: var(--corner-sheet);
+  border-radius: var(--radius);
 }
 @media (prefers-reduced-motion: no-preference) {
   .save-button[data-saved] svg {

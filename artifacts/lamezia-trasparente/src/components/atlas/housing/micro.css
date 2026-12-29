@@ -42,7 +42,7 @@
   min-width: 0;
   background: var(--sheet);
   color: var(--dim);
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
 }
 .md-search:focus-within {
   border-color: var(--blue);

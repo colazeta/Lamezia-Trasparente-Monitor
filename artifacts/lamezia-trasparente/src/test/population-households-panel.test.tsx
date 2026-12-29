@@ -163,7 +163,7 @@ describe("PopulationHouseholdsPanel", () => {
     expect(onePersonCard).not.toBeNull();
     expect(fivePlusCard).not.toBeNull();
     expect(
-      within(onePersonCard as HTMLElement).getByText("8713"),
+      within(onePersonCard as HTMLElement).getByText("8.713"),
     ).toBeInTheDocument();
     expect(
       within(fivePlusCard as HTMLElement).getByText("1603"),

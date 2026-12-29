@@ -173,7 +173,7 @@
   margin-top: 0.25rem;
   padding-inline: 0.75rem;
   border: 1px solid hsl(var(--border));
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   font-size: var(--type-16);
   color: hsl(var(--foreground));
   background: hsl(var(--card));

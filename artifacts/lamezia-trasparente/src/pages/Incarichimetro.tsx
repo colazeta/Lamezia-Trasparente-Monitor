@@ -447,7 +447,7 @@ function ArchivioIncarichi({
           </p>
         </div>
       </section>
-      {loading && <p role="status">Caricamento delle fonti…</p>}
+      {loading && <ListSkeleton label="Caricamento delle fonti…" />}
       {!loading && unavailable && (
         <p role="status">
           Le fonti non sono disponibili in questo momento. Riprova più tardi.

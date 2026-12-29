@@ -1,3 +1,4 @@
+import { PageSkeleton } from "@/components/layout/LoadingSkeleton";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -962,17 +963,12 @@ export function Presidi() {
       return d;
     },
   });
+  if (!d && !isError) return <PageSkeleton path="/presidi" />;
   if (!d)
     return (
       <div className="civic-wrap presidi" role="status">
-        {isError ? (
-          <>
-            Dati dei presìdi non disponibili.{" "}
-            <button onClick={() => refetch()}>Riprova</button>
-          </>
-        ) : (
-          "Caricamento delle schede…"
-        )}
+        Dati dei presìdi non disponibili.{" "}
+        <button onClick={() => refetch()}>Riprova</button>
       </div>
     );
   return <Quaderno d={d} />;

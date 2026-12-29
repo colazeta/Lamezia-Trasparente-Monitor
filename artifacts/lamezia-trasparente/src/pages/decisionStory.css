@@ -40,7 +40,7 @@
 .decision-story .acts-read > a:first-of-type {
   background: var(--dr-sea);
   color: white;
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   min-height: 48px;
   justify-content: space-between;
   padding: 0.75rem 1rem;

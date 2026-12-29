@@ -13,7 +13,7 @@
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  font: 600 var(--type-24)/1.1 var(--app-font-display);
+  font: 600 var(--brand-size)/1.1 var(--app-font-display);
   letter-spacing: -.05em;
   min-height: 2.75rem;
 }
@@ -54,7 +54,7 @@
 }
 .civic-nav-tools button:first-child {
   display: inline-flex;
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   background: hsl(var(--muted));
   padding: 0 1rem;
   margin-right: .25rem;
@@ -71,7 +71,7 @@
 .civic-nav-tools button:hover { background: hsl(var(--muted)); }
 .civic-nav-tools .civic-participate {
   display: none;
-  border-radius: var(--corner-panel);
+  border-radius: var(--radius);
   color: hsl(var(--brand-foreground));
   background: hsl(var(--brand));
 }
