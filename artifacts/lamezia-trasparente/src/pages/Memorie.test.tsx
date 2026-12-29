@@ -78,7 +78,7 @@ it.each([
   ["2027-03-28T21:59:30Z", "2027-03-29"],
   ["2027-10-31T22:59:30Z", "2027-11-01"],
 ])(
-  "resets the carousel after midnight in Italy even on tab restore (%s)",
+  "returns to the first reading after midnight in Italy even on tab restore (%s)",
   (time, tomorrow) => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date(time) });
     render(<Memorie />);
@@ -88,17 +88,15 @@ it.each([
     const current = () => region.getByRole("link").getAttribute("href");
     const today = dailyStories(romeDay());
     expect(current()).toBe(today[0].href);
-    const next = region.getByRole("button", { name: "Racconto successivo" });
-    fireEvent.click(next);
-    expect(current()).toBe(today[1].href);
-    fireEvent.click(next);
-    expect(current()).toBe(today[2].href);
-    fireEvent.click(next);
-    expect(current()).toBe(today[0].href);
-    fireEvent.click(
-      region.getByRole("button", { name: "Racconto precedente" }),
-    );
-    expect(current()).toBe(today[2].href);
+    const picks = region.getAllByRole("button");
+    expect(picks).toHaveLength(3);
+    for (const i of [1, 2, 0, 2]) {
+      fireEvent.click(picks[i]);
+      expect(current()).toBe(today[i].href);
+      expect(picks.map((b) => b.getAttribute("aria-pressed"))).toEqual(
+        [0, 1, 2].map((n) => String(n === i)),
+      );
+    }
     fireEvent(window, new Event("pageshow"));
     expect(current()).toBe(today[2].href);
     vi.setSystemTime(new Date(Date.now() + 60_000));
