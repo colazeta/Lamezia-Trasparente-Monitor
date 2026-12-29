@@ -186,7 +186,7 @@
   --chart-4: 266 70% 58%;
   --chart-5: 36 92% 48%;
 
-  --app-font-sans: 'Inter', system-ui, sans-serif;
+  --app-font-sans: 'Inter', 'Inter riserva', system-ui, sans-serif;
   --app-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --app-font-mono: 'Space Grotesk', Menlo, monospace;
 

@@ -18,7 +18,7 @@ La logica di confronto di Legalità C8 viene dalla PR #2688 di Codex e si riusa 
 ## Direzione artistica
 
 - Illustrazione notturna del Lametino, una scena per raccolta. L’immagine apre la pagina, i dati la seguono.
-- Inter per testi e titoli. Georgia corsivo solo negli accenti delle aperture (*a Lamezia*, *di Lamezia*, *del sindaco*).
+- Inter per testi e titoli. Georgia per gli accenti in corsivo delle testate (*a Lamezia*, *di Lamezia*, *del sindaco*), per i numeri grandi e per le pagine di Memorie. Dove il sistema non ha Georgia, come su Android, il sito fornisce Gelasio, che ha le stesse larghezze. I file stanno in `src/assets/fonts`, le dichiarazioni in `src/fonts.css`.
 - Gerarchia affidata a filetti, allineamenti e peso del carattere. Le schede con bordo servono quando contengono un grafico da confrontare, come in Open Data.
 - Un colore per ramo (`branches.css`), blu per le azioni, vermiglio per Segnala e per le eccezioni.
 - Righe apribili come impianto comune degli elenchi: Fonti, Stato delle fonti, Feed, API.
@@ -77,13 +77,11 @@ Le pagine già verificate in produzione: aperture delle raccolte, Cronache, Open
 
 | Priorità | Problema | Dove | Seguito |
 |---|---|---|---|
-| P2 | Caratteri con grazie scritti a mano come Georgia, senza riserva comune: su Android il disegno cambia | Circa 40 dichiarazioni in 20 fogli di stile | Un solo token e una riserva ospitata dal sito |
-| P2 | Inter e Space Grotesk caricati da Google Fonts prima della prima schermata | Tutte le pagine | Ospitarli sul sito, con misure prima e dopo. Vedi #2581 |
 | P2 | «0 giorni rilevati» mentre i prezzi si caricano: uno zero che non è un dato | `/opendata/carburanti` | Da fare |
 | P3 | Dopo «Riprova» il pulsante sparisce e il fuoco si perde | Schede di dettaglio | Da fare, con prova da tastiera |
 | P3 | Fino a otto sagome di attesa per una mappa che poi non c’è | `/beni-confiscati` | Da fare |
 
-**Risolti.** Con #2699: testo sotto 12 px, etichette in maiuscoletto spaziato, 189 riquadri annidati, bersagli piccoli al tocco, importi senza separatore, tema scuro dell’atlante della mobilità, tre pagine che ripetevano «Non disponibile», salti nei livelli dei titoli. Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
+**Risolti.** Con #2701: caratteri ospitati dal sito e Gelasio dove manca Georgia. Con #2699: testo sotto 12 px, etichette in maiuscoletto spaziato, 189 riquadri annidati, bersagli piccoli al tocco, importi senza separatore, tema scuro dell’atlante della mobilità, tre pagine che ripetevano «Non disponibile», salti nei livelli dei titoli. Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
 
 ## Revisione indipendente
 
@@ -96,7 +94,7 @@ Nessuna misura nuova in questo ciclo. I test con axe girano in CI su componenti 
 ## Prossimo passo
 
 1. Prova da tastiera e con lettore di schermo sulle pagine principali.
-2. Un solo carattere con grazie e font ospitati dal sito, con misure prima e dopo.
+2. Misure di laboratorio su `/`, `/contratti` e `/esplora/decisioni` prima e dopo i caratteri ospitati, in #2581.
 
 ## Come aggiornare
 
