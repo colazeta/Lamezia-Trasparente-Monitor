@@ -318,7 +318,7 @@ export function Aggiornamenti() {
           <p role="status">
             {key
               ? "Aggiornamento non riuscito. Vedi gli ultimi dati caricati."
-              : "Feed statico disponibile. Web Push non è disponibile in questa sessione: il fallback non invia notifiche né conferma consegne."}
+              : "Puoi leggere gli ultimi dati. Gli avvisi sul telefono non sono disponibili: nessun invio né conferma di consegna."}
           </p>
         )}
         {tab === 0 ? (

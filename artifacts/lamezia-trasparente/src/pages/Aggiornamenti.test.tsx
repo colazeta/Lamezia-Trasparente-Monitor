@@ -216,7 +216,7 @@ test("cold start keeps saved local interests available without consent", async (
     await screen.findByText("Sambiase, percorso di Caronte"),
   ).toBeInTheDocument();
   expect(
-    await screen.findByText(/Feed statico disponibile/u),
+    await screen.findByText(/Gli avvisi sul telefono non sono disponibili/u),
   ).toBeInTheDocument();
   expect(staticFetch).toHaveBeenCalledWith("/data/aggiornamenti.json");
 
