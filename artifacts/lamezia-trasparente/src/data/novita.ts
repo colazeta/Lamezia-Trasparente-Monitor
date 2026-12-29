@@ -50,6 +50,15 @@ export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-29",
     branch: "decisioni",
+    kind: "addition",
+    title: "Che cosa si è detto in Consiglio",
+    text: "Riascolta le sedute, cerca una parola nella trascrizione che incolli e porta il video a quel minuto.",
+    href: "/convocazioni",
+    ref: 2716,
+  },
+  {
+    on: "2026-12-29",
+    branch: "decisioni",
     kind: "revision",
     title: "Nell’Albo prima l’atto",
     text: "Ogni pubblicazione si apre con il documento e i suoi dati. Cronologia e collegamenti stanno accanto.",
