@@ -197,15 +197,6 @@
   padding: 1rem 0;
   border-bottom: 1px solid hsl(var(--border));
 }
-.sv-support {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 1.4rem;
-  font-size: 0.93rem;
-}
-.sv-support h2 {
-  margin-bottom: 0.55rem;
-}
 @media (max-width: 380px) {
   .sv-body {
     padding-inline: 0.5rem;
@@ -230,10 +221,7 @@
   .sv-body {
     padding: 0.75rem;
   }
-  .sv-support {
-    grid-template-columns: 1fr 1fr;
-  }
-  .sv-index .session-jump {
+    .sv-index .session-jump {
     display: flex;
     align-items: center;
     justify-content: center;

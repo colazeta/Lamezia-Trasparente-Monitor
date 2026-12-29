@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import axe from "axe-core";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import { recordingLength, sessionRecordings, youtubeId } from "@/data/sessionRecordings";
-import { RecordedSessions, SessionReplay } from "./SessionReplay";
+import { SessionReplay } from "./SessionReplay";
 
 const october = "albo-2026-3221-consiglio-comunale-2026-10-09";
 
@@ -38,11 +38,7 @@ describe("Che cosa si è detto", () => {
     expect(recordingLength(sessionRecordings[0])).toBe("6 ore e 30 minuti circa");
   });
 
-  it("porta dall’elenco al giorno scelto e carica YouTube solo dopo il clic", () => {
-    render(<RecordedSessions />);
-    const link = screen.getByRole("link", { name: /12 ottobre 2026/ });
-    expect(link).toHaveAttribute("href", `/convocazioni/${october}?video=38oLusBfODw#rivedi`);
-    cleanup();
+  it("apre il giorno scelto e carica YouTube solo dopo il clic", () => {
     window.history.replaceState(null, "", "/convocazioni/x?video=38oLusBfODw#rivedi");
     const { container } = render(<SessionReplay session={october} />);
     expect(screen.getByRole("button", { name: "12 ottobre" })).toHaveAttribute("aria-pressed", "true");
@@ -58,7 +54,8 @@ describe("Che cosa si è detto", () => {
 
   it("legge il testo incollato, trova una parola e porta il video a quel minuto", async () => {
     const { container } = render(<SessionReplay session={october} />);
-    expect(fetch).not.toHaveBeenCalled();
+    // Una sola richiesta, allo stesso sito, per sapere se c’è un testo approvato.
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toEqual(["/api/archivio-sedute"]);
     fireEvent.click(screen.getByRole("button", { name: /Leggi le parole/ }));
     await screen.findByText(/non pubblica ancora il testo/);
     const box = screen.getByLabelText("Trascrizione copiata");
@@ -77,6 +74,39 @@ describe("Che cosa si è detto", () => {
     fireEvent.click(within(passage).getByRole("button", { name: /ascolta da qui/ }));
     expect(container.querySelector("iframe")!.src).toContain("36nih-4G2GA?autoplay=1&start=1205");
     expect(localStorage.length + sessionStorage.length).toBe(0);
+  });
+
+  it("mette nella scheda il testo approvato, senza altri clic, e porta il video al minuto", async () => {
+    const session = "albo-2026-297027-consiglio-comunale-2026-12-28";
+    const passage = (id: string, start: number, text: string) => ({
+      id: id.repeat(32), session, organ: "council", date: "2026-12-28", kind: "speech",
+      origin: "technical", source: "SYN/TEST", topic: "Tema sintetico", person: "Persona sintetica",
+      context: "Contesto sintetico", text, page: null, start, end: start + 5, related: [],
+    });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      headers: new Headers({
+        "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex",
+      }),
+      json: async () => ({
+        version: 1,
+        expires: new Date(Date.now() + 120000).toISOString(),
+        items: [passage("b", 95, "Seconda frase sintetica sulla viabilità"), passage("a", 0, "Prima frase sintetica")],
+      }),
+    }));
+    const { container } = render(<SessionReplay session={session} />);
+    await screen.findByText("Prima frase sintetica");
+    expect(screen.queryByRole("button", { name: /Leggi le parole/ })).toBeNull();
+    const list = container.querySelector(".session-text ol")!;
+    expect(Array.from(list.querySelectorAll("div > p"), (p) => p.textContent)).toEqual([
+      "Prima frase sintetica", "Seconda frase sintetica sulla viabilità",
+    ]);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Cerca nel testo della seduta" }), { target: { value: "VIABILITA" } });
+    expect(screen.getByRole("status")).toHaveTextContent("1 passaggio");
+    expect(list.querySelector("mark")!.textContent).toBe("viabilità");
+    expect(container.querySelector("iframe")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Ascolta da 00:01:35" }));
+    expect(container.querySelector("iframe")!.src).toContain("R51NsBJswlo?autoplay=1&start=95");
   });
 
   it("non compare senza una registrazione", () => {

@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "wouter";
 import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
 import { CouncilReader, sourceLink } from "@/pages/CouncilReader";
-import { archiveKinds, archiveOrigins, useSessionArchive } from "@/lib/sessionArchive";
-import { clock } from "@/lib/sessionWords";
+import { useSessionArchive } from "@/lib/sessionArchive";
 import {
   recordingLength,
   recordingsFor,
-  sessionRecordings,
   youtubeId,
-  type SessionRecording,
 } from "@/data/sessionRecordings";
+import { SessionText } from "./SessionText";
 import "./sessionReplay.css";
 
 const longDay = (day: string, year = true) =>
@@ -20,50 +17,6 @@ const longDay = (day: string, year = true) =>
     ...(year && { year: "numeric" }),
     timeZone: "UTC",
   });
-
-/** I testi firmati dell'archivio, se ci sono. Altrimenti la lettura sul dispositivo. */
-function Words({ session, recording, seek }: {
-  session: string;
-  recording: SessionRecording;
-  seek?: (ms: number) => void;
-}) {
-  const { items, status } = useSessionArchive();
-  const published = items.filter((item) => item.session === session);
-  if (published.length)
-    return (
-      <div className="replay-published">
-        {published.map((item) => (
-          <article key={item.id}>
-            <p>
-              {[archiveKinds[item.kind], item.person, item.start !== null && clock(item.start * 1000)]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-            <h4>{item.topic}</h4>
-            <div>{item.text}</div>
-            <p>
-              {archiveOrigins[item.origin]} · {item.source}
-            </p>
-          </article>
-        ))}
-      </div>
-    );
-  return (
-    <>
-      <p role="status">
-        {status === "loading"
-          ? "Controllo i testi pubblicati…"
-          : "Questo sito non pubblica ancora il testo della seduta. Puoi leggerlo dai sottotitoli del video."}
-      </p>
-      <CouncilReader
-        key={recording.url}
-        day={recording.day}
-        video={youtubeId(recording.url)}
-        seek={seek}
-      />
-    </>
-  );
-}
 
 export function SessionReplay({ session }: { session: string }) {
   const recordings = recordingsFor(session);
@@ -75,14 +28,24 @@ export function SessionReplay({ session }: { session: string }) {
     return asked === -1 ? recordings.length - 1 : asked;
   });
   const [from, play] = useState<number | null>(null);
-  const [reading, read] = useState(false);
+  const [wanted, read] = useState(false);
+  // I testi firmati e approvati entrano da soli nella scheda. Senza, resta la lettura sul dispositivo.
+  const texts = useSessionArchive().items.filter((item) => item.session === session);
+  const reading = wanted || texts.length > 0;
   useEffect(() => {
     if (window.location.hash === "#rivedi") section.current?.scrollIntoView?.();
   }, [session]);
   const recording = recordings[chosen];
-  if (!recording) return null;
+  if (!recording)
+    return texts.length ? (
+      <section id="rivedi" ref={section} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo">
+        <h2 id="rivedi-titolo">Che cosa si è detto</h2>
+        <SessionText items={texts} />
+      </section>
+    ) : null;
   const video = youtubeId(recording.url);
   const length = recordingLength(recording);
+  const seek = video ? (ms: number) => play(Math.floor(ms / 1000)) : undefined;
   return (
     <section id="rivedi" ref={section} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo" data-reading={reading}>
       <h2 id="rivedi-titolo">Che cosa si è detto</h2>
@@ -141,9 +104,15 @@ export function SessionReplay({ session }: { session: string }) {
           )}
         </div>
         <div className="replay-words">
-          {reading ? (
-            <Words session={session} recording={recording}
-              seek={video ? (ms) => play(Math.floor(ms / 1000)) : undefined} />
+          {texts.length > 0 ? (
+            <SessionText items={texts} seek={seek} />
+          ) : reading ? (
+            <>
+              <p role="status">
+                Questo sito non pubblica ancora il testo della seduta. Puoi leggerlo dai sottotitoli del video.
+              </p>
+              <CouncilReader key={recording.url} day={recording.day} video={video} seek={seek} />
+            </>
           ) : (
             <button type="button" className="replay-read" onClick={() => read(true)}>
               <BookOpen size={24} aria-hidden="true" />
@@ -156,33 +125,6 @@ export function SessionReplay({ session }: { session: string }) {
           )}
         </div>
       </div>
-    </section>
-  );
-}
-
-/** Le sedute che si possono riascoltare, dalla più recente. */
-export function RecordedSessions() {
-  const [all, showAll] = useState(false);
-  return (
-    <section className="replay-list" aria-labelledby="riascolta-titolo">
-      <h2 id="riascolta-titolo">Riascolta il Consiglio</h2>
-      <ul data-all={all}>
-        {sessionRecordings.map((r) => {
-          const video = youtubeId(r.url);
-          return (
-            <li key={r.url}>
-              <Link href={`/convocazioni/${r.session}${video ? "?video=" + video : ""}#rivedi`}>
-                <Play size={16} fill="currentColor" aria-hidden="true" />
-                <strong>{longDay(r.day)}</strong>
-                <span>{recordingLength(r) || "Durata non indicata"}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <button type="button" aria-expanded={all} onClick={() => showAll(!all)}>
-        {all ? "Mostra meno" : `Altre ${sessionRecordings.length - 2} registrazioni`}
-      </button>
     </section>
   );
 }

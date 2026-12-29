@@ -8,6 +8,7 @@ import {
 } from "@/components/launch/CouncilSessionV0Card";
 import { SedutaDetail } from "@/pages/SedutaDetail";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
+import { sessionSummaries } from "@/data/sessionSummaries";
 
 function reviewedRecord(id: string) {
   const session = findCouncilSessionV0ReviewedRecord(id);
@@ -107,14 +108,10 @@ describe("CouncilSessionV0Card", () => {
     const session = reviewedRecord("albo-2026-290179-commissione-vi-2026-12-10");
     const { rerender } = render(<CouncilSessionV0SummaryCard session={session} />);
 
-    expect(screen.getByText(/consultabile presso il Comune/i)).toBeInTheDocument();
     expect(screen.queryByText(/allegato ufficiale archiviato/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Fonte ufficiale" })).toHaveAttribute(
-      "href",
-      expect.stringContaining("id=748650"),
-    );
 
     rerender(<CouncilSessionV0Detail session={session} />);
+    expect(document.querySelector('.session-review a[href*="id=748650"]')).toBeInTheDocument();
     expect(screen.getByText("Regolamento per l’installazione e la gestione di infrastrutture di ricarica per veicoli elettrici ad accesso pubblico.")).toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: /copia archiviata/i, hidden: true }),
@@ -182,25 +179,17 @@ describe("CouncilSessionV0Card", () => {
         name: "Consiglio comunale — seduta del 13 agosto 2026",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("Fonte istituzionale successiva controllata"),
-    ).toBeInTheDocument();
     expect(screen.getByText("13 agosto 2026")).toBeInTheDocument();
     expect(
       screen.queryByText(/13 agosto 2026.*02:00/i),
     ).not.toBeInTheDocument();
     expect(screen.getByText("Seduta svolta")).toBeInTheDocument();
+    // La riga dice che cosa c’è dentro: fonti e verifiche stanno nella scheda.
     expect(
-      screen.getByText(
-        /7 articoli contestuali revisionati.*3 video revisionati/,
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /Fonte ufficiale/i }),
-    ).toHaveAttribute(
-      "href",
-      "https://albo.tinnvision.cloud/allegati/2026_2755_6_ALLEG?ente=00301390795",
-    );
+      within(screen.getByRole("list", { name: "Nella scheda" }))
+        .getAllByRole("listitem").map((li) => li.textContent),
+    ).toEqual(["Riassunto", "3 video", "7 articoli"]);
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
   it("prioritises essential facts and agenda without repeating every field as a card", () => {
@@ -242,7 +231,7 @@ describe("CouncilSessionV0Card", () => {
       ),
     ).toBeInTheDocument();
     expect(screen.queryByText("Stato della seduta")).not.toBeInTheDocument();
-    expect(screen.getByText("Verifica delle fonti")).toBeInTheDocument();
+    expect(screen.getByText("Verifica delle fonti:")).toBeInTheDocument();
     expect(screen.queryByText("Non verificato")).not.toBeInTheDocument();
     expect(
       screen.queryByText("Stato della seduta non verificato"),
@@ -316,16 +305,7 @@ describe("CouncilSessionV0Card", () => {
     ).not.toBeInTheDocument();
 
     rerender(<CouncilSessionV0SummaryCard session={session} />);
-    expect(
-      screen.getByText(
-        /Data, ora e ordine del giorno sono stati verificati.*fonte istituzionale successiva aggiorna lo stato/is,
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(
-        /orario e ordine del giorno completo non sono disponibili/i,
-      ),
-    ).not.toBeInTheDocument();
+    expect(screen.getByText("Seduta sospesa")).toBeInTheDocument();
   });
 
   it("keeps contextual articles separate from official session fields", () => {
@@ -379,14 +359,10 @@ describe("CouncilSessionV0Card", () => {
           link.getAttribute("href")?.includes("comune.lamezia-terme.cz.it"),
         ),
     ).toBe(true);
+    // La registrazione intera sta una volta sola, in «Che cosa si è detto».
     expect(
-      screen.getByRole("link", {
-        name: "Consiglio comunale del 13 Agosto",
-      }),
-    ).toHaveAttribute(
-      "href",
-      "https://www.cityonelamezia.it/episodio/video/consiglio-comunale-del-13-agosto-consiglio-comunale/?format=video",
-    );
+      Array.from(document.querySelectorAll('a[href*="consiglio-comunale-del-13-agosto-consiglio-comunale"]'), (a) => a.className),
+    ).toEqual(["replay-screen"]);
     expect(
       screen.getByRole("link", {
         name: "Salvatore Vescio — Consiglio comunale del 13 agosto 2026",
@@ -510,16 +486,11 @@ describe("CouncilSessionV0Card", () => {
         name: "VI Commissione consiliare permanente — seduta del 1 settembre 2026",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("Allegato ufficiale controllato"),
-    ).toBeInTheDocument();
     expect(screen.getByText(/1 settembre 2026.*12:00/i)).toBeInTheDocument();
     expect(screen.queryByText("31 agosto 2026")).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /Fonte ufficiale/i }),
-    ).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Apri scheda" })).toHaveAttribute(
       "href",
-      "https://albo.tinnvision.cloud/allegati/2026_2788_2_P?ente=00301390795",
+      "/convocazioni/albo-2026-2788-commissione-vi-2026-09-01",
     );
   });
 
@@ -551,5 +522,29 @@ describe("CouncilSessionV0Card", () => {
       expect(
         screen.queryByRole("heading", { name, hidden: true }),
       ).not.toBeInTheDocument();
+  });
+
+  it("riassume la seduta con fonti già revisionate, senza nomi né virgolettati", () => {
+    for (const summary of sessionSummaries) {
+      const session = reviewedRecord(summary.session);
+      const known = new Set(session.contextResearch.articles.map((a) => a.url));
+      expect(summary.points.length).toBeLessThanOrEqual(5);
+      const date = session.scheduledAt.value?.slice(0, 10);
+      if (session.provenance && date) expect(summary.day).toBe(date);
+      for (const { text, sources } of summary.points) {
+        expect(text.split(/\s+/).length, text).toBeLessThanOrEqual(20);
+        expect(text).not.toMatch(/[«»"“”]/);
+        expect(sources.length).toBeGreaterThan(0);
+        for (const url of sources) expect(known, url).toContain(url);
+      }
+    }
+    const session = reviewedRecord(sessionSummaries[0].session);
+    render(<CouncilSessionV0Detail session={session} />);
+    const brief = screen.getByRole("region", { name: "In breve" });
+    expect(brief).toHaveTextContent("Dai resoconti dei giornali, non dal verbale");
+    const replay = screen.getByRole("region", { name: "Che cosa si è detto" });
+    const agenda = screen.getByRole("region", { name: "Ordine del giorno" });
+    expect(brief.compareDocumentPosition(replay) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(replay.compareDocumentPosition(agenda) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

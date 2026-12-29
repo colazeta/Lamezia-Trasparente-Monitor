@@ -275,10 +275,10 @@ function ProfilePage() {
               {!council && <ProfileVotes slug={official.slug} />}
               <OfficialMandate key={official.slug} person={official} year={year} />
               <Link
-                href="/archivio-sedute"
+                href="/convocazioni"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
-                Consulta l’attività documentata nell’archivio consiliare
+                Tutte le sedute del Comune
                 <ChevronRight size={16} aria-hidden="true" />
               </Link>
             </>

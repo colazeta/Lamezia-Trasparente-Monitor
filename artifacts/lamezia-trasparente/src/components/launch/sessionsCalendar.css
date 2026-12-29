@@ -1,5 +1,8 @@
 .sessions-toolbar,
-.sessions-types,
+.sessions-choices,
+.sessions-choices > div,
+.sessions-choices button,
+.sessions-count,
 .sessions-clear,
 .sessions-selected,
 .sessions-selected button,
@@ -15,8 +18,8 @@
 }
 .sessions-toolbar {
   flex-wrap: wrap;
-  gap: .5rem 1.5rem;
-  margin-bottom: 1.65rem;
+  gap: .75rem 1.5rem;
+  margin-block: 1.25rem 1.5rem;
 }
 .sessions-search {
   position: relative;
@@ -38,8 +41,33 @@
   min-height: 3rem;
 }
 .sessions-archive button { min-height: 2.75rem; }
-.sessions-types { gap: clamp(.85rem, 2vw, 2rem); }
-.sessions-types button,
+.sessions-choices {
+  gap: .5rem 1.25rem;
+  flex-wrap: wrap;
+}
+.sessions-choices > div { gap: .4rem; }
+.sessions-choices button {
+  gap: .4rem;
+  padding-inline: .9rem;
+  border-radius: 2rem;
+  background: hsl(var(--foreground) / .055);
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sessions-choices button[aria-pressed="true"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.sessions-count { justify-content: space-between; }
+.sessions-month-name {
+  margin-top: 1.5rem;
+  padding-block: .5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.sessions-agenda > section:first-child > .sessions-month-name { margin-top: 0; }
 .sessions-clear,
 .sessions-selected button,
 .sessions-undated,
@@ -49,19 +77,6 @@
   font-size: .9rem;
   color: hsl(var(--primary));
 }
-.sessions-types button {
-  position: relative;
-  color: hsl(var(--muted-foreground));
-}
-.sessions-types button[aria-pressed="true"] { color: hsl(var(--primary)); }
-.sessions-types button[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: currentColor;
-}
-.sessions-types button:hover,
 .sessions-clear:hover,
 .sessions-selected button:hover,
 .sessions-undated:hover span,
@@ -71,29 +86,18 @@
 }
 .sessions-index {
   display: grid;
-  grid-template-columns: minmax(19.25rem, 28%) minmax(0, 1fr);
-  column-gap: clamp(1.7rem, 5vw, 4.5rem);
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(18rem, 26%) minmax(0, 1fr);
+  column-gap: clamp(1.7rem, 4vw, 3.5rem);
   align-items: start;
   padding-bottom: 1.5rem;
 }
 .sessions-results {
-  grid-column: 2;
-  grid-row: 1 / 3;
   min-width: 0;
 }
-.sessions-calendar-column,
-.sessions-extra { min-width: 0; }
-.sessions-extra {
-  margin-top: 1rem;
-  border-top: 1px solid hsl(var(--border));
-  padding-top: 1rem;
-}
-.sessions-extra h2 {
-  font-size: 1.12rem;
-  line-height: 1.3;
-  font-weight: 600;
-  letter-spacing: -.025em;
+.sessions-calendar-column {
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--civic-header) + 1rem);
 }
 .sessions-calendar-toggle { display: none; }
 .sessions-month-head { justify-content: space-between; }
@@ -234,9 +238,9 @@ button.sessions-day[aria-pressed="true"] {
     flex-direction: column;
   }
   .sessions-results,
-  .sessions-calendar-column,
-  .sessions-extra { width: 100%; }
-  .sessions-toolbar { margin-bottom: .65rem; }
+  .sessions-calendar-column { width: 100%; position: static; }
+  .sessions-toolbar { margin-block: 1rem .5rem; }
+  .sessions-index { gap: .5rem; }
   .sessions-calendar-toggle {
     display: flex;
     width: 100%;
@@ -252,21 +256,27 @@ button.sessions-day[aria-pressed="true"] {
   .sessions-calendar-toggle[aria-expanded="true"] svg:last-child {
     transform: rotate(180deg);
   }
-  /* Reuse the same buttons when switching from a week to the whole month. */
-  #sessions-month[data-expanded="false"] :is([data-in-week="false"], .sessions-month-head, .sessions-month-note),
-  #sessions-month[data-expanded="false"][data-empty="true"] { display: none; }
+  /* Sul telefono il calendario si apre solo quando serve. */
+  #sessions-month[data-expanded="false"] { display: none; }
   .sessions-calendar-column {
     max-width: 32rem;
     margin-inline: auto;
   }
   .sessions-month-grid { padding-block: 0; }
   .sessions-month-legend { padding-bottom: .25rem; }
+  .sessions-calendar:has([aria-expanded="false"]) + .sessions-undated:not([aria-pressed="true"]) { display: none; }
   .sessions-undated { margin: 0; padding-block: 0; border-top: 0; font-size: .82rem; }
 }
 @media (max-width: 44rem) {
   .sessions-search { flex-basis: 100%; }
-  .sessions-types button,
+  .sessions-choices {
+    flex-wrap: nowrap;
+    gap: .4rem;
+    width: calc(100% + 2 * var(--civic-gutter));
+    margin-inline: calc(-1 * var(--civic-gutter));
+    padding-inline: var(--civic-gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
   .sessions-clear { font-size: .83rem; }
-  .sessions-toolbar { gap: .3rem .85rem; }
-  .sessions-clear { margin-left: auto; gap: .15rem; }
 }

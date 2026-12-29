@@ -1,0 +1,61 @@
+/* In breve: la prima cosa che si legge in una seduta. */
+.session-brief { padding-bottom: 1.75rem; }
+.session-brief ul { margin: .6rem 0 0; padding: 0; list-style: none; }
+.session-brief li {
+  padding-block: .8rem .35rem;
+  border-top: 1px solid hsl(var(--border));
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+.session-brief li > span { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.session-programme .session-brief a {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  min-height: 2.75rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.session-brief a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.session-brief > p { font-size: .85rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
+
+/* Il testo della seduta, quando è pubblicato: chi, quando, che cosa. */
+.session-text > label { position: relative; display: block; }
+.session-text > label svg { position: absolute; left: .9rem; top: .95rem; color: hsl(var(--muted-foreground)); }
+.session-text input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem 0 2.6rem;
+  border-radius: .7rem;
+  background: hsl(var(--primary) / .055);
+  font-size: 1rem;
+}
+.session-text > p { margin-top: .5rem; font-size: .85rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
+.session-text ol { margin: .5rem 0 0; padding: 0; list-style: none; }
+.session-text li {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 0 .75rem;
+  padding-block: .9rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.session-text li > :first-child {
+  align-self: start;
+  min-height: 1.6rem;
+  font-size: .85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.session-text button { color: hsl(var(--primary)); font-weight: 600; }
+.session-text li > button { position: relative; }
+.session-text li > button::after { content: ""; position: absolute; inset: -.6rem -.4rem; }
+.session-text h3 { font-size: .95rem; font-weight: 700; line-height: 1.35; }
+.session-text h3 span { font-weight: 500; color: hsl(var(--muted-foreground)); }
+.session-text li div > p { margin-top: .25rem; white-space: pre-line; font: 1.08rem/1.65 Georgia, serif; }
+.session-text mark { background: hsl(45 100% 78%); color: hsl(218 50% 14%); border-radius: 2px; }
+.session-text > button { min-height: 44px; }
+@media (min-width: 60rem) {
+  .session-text ol { max-height: 34rem; overflow: auto; overscroll-behavior: contain; padding-right: .75rem; }
+}
