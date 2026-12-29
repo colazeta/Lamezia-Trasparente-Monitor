@@ -127,7 +127,7 @@
 .register-results .acts-day span {
   color: hsl(var(--albo-muted));
 }
-.register-results section ul {
+.albo-register .register-results section .acts-day + ul {
   margin: 0;
   padding: 0;
 }
@@ -143,7 +143,7 @@
   overflow-wrap: anywhere;
   text-decoration: none;
 }
-.register-entry a:after {
+.acts-row.register-entry a:after {
   content: "";
   width: 0.5rem;
   height: 0.5rem;
@@ -156,7 +156,7 @@
 .acts-row.register-entry a:focus-visible {
   background: hsl(var(--albo-highlight));
 }
-.register-entry a > span {
+.acts-row.register-entry a > span {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -165,18 +165,18 @@
   line-height: 1.32;
   border-bottom: 1px solid hsl(var(--albo-line));
 }
-.register-entry a > span:first-child {
+.acts-row.register-entry a > span:first-child {
   color: hsl(var(--albo-amber));
   background: hsl(var(--albo-petrol));
   font-size: 0.84rem;
   font-weight: 650;
   border-color: hsl(var(--albo-rule));
 }
-.register-entry b {
+.acts-row.register-entry b {
   color: white;
   font-size: 1.05rem;
 }
-.register-entry small {
+.acts-row.register-entry small {
   color: hsl(var(--albo-secondary));
   font-size: 0.875rem;
 }
@@ -317,7 +317,7 @@
   .register-panel .acts-kinds button {
     justify-content: space-between;
   }
-  .register-entry a > span:nth-child(2) {
+  .acts-row.register-entry a > span:nth-child(2) {
     display: grid;
     grid-template-columns: 1.55fr 1fr;
     align-items: center;
@@ -354,14 +354,14 @@
   }
 }
 /* L’oggetto intero resta nella scheda e nel nome accessibile del link. */
-.register-entry strong {
+.acts-row.register-entry strong {
   font-size: 1rem;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.register-entry a:focus-visible strong {
+.acts-row.register-entry a:focus-visible strong {
   display: block;
 }
 
