@@ -45,7 +45,7 @@ export const RELEASES: readonly NewsItem[] = [
     title: "Cerca a portata di pollice",
     text: "Sul telefono la ricerca sta al centro della barra in basso, uguale in ogni pagina. Le segnalazioni sono in Partecipa.",
     href: "/esplora",
-    ref: 9999,
+    ref: 2727,
   },
   {
     on: "2026-12-29",
