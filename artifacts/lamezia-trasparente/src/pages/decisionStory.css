@@ -35,8 +35,6 @@
   color: var(--dr-gold);
   font-weight: 700;
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.085em;
 }
 .decision-hero .civic-title {
   color: inherit;

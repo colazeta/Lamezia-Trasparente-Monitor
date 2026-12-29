@@ -29,7 +29,9 @@ Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions
 
 ## Pagine di sezione
 
-(#2698, [confronto](confronti/fasce-sezioni.webp)) La fascia in testa è un particolare del manifesto della raccolta, da bordo a bordo: chi arriva da un’apertura riconosce la scena, chi cambia pagina ne vede un altro punto. Un file di 1024×430 px per percorso in `assets/particolari`, scelto da `SectionCover` con il primo tratto dell’indirizzo. Una pagina nuova aggiunge il suo ritaglio, altrimenti usa quello di riserva della raccolta. Fuori dalla regola le pagine con un’opera propria: Cronache, Programmazione, Programma del sindaco, Leggende, Vocabolario, Grammatica, Poesie, Tracce, Natale, Stagioni, Vivere Lamezia.
+(#2698, [confronto](confronti/fasce-sezioni.webp)) La fascia in testa è un particolare del manifesto della raccolta, da bordo a bordo: chi arriva da un’apertura riconosce la scena, chi cambia pagina ne vede un altro punto. Un file di 1024×430 px per percorso in `assets/particolari`, scelto da `SectionCover` con il primo tratto dell’indirizzo. Una pagina nuova aggiunge il suo ritaglio, altrimenti usa quello di riserva della raccolta. Fuori dalla regola le pagine con un’opera propria: Cronache, Programmazione, Programma del sindaco, Leggende, Vocabolario, Grammatica, Poesie, Tracce, Natale, Stagioni.
+
+Sotto la fascia i blocchi si separano con filetti: `Card` nel sito pubblico è una sezione, non un riquadro, e gli stati vuoti (`Empty`) non hanno icone. Le etichette sono in minuscolo, 12 px almeno. Un elenco che non si può mostrare dice il motivo una volta e propone altre pagine (`ListUnavailable`).
 
 I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di giorno, blu notte con inchiostro chiaro di sera. La colonna petrolio resta in entrambe.
 
@@ -56,40 +58,18 @@ I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di
 
 ## Che cosa è stato guardato
 
-Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, — da fare.
+29 dicembre 2026, Chromium. 84 indirizzi: tutte le pagine fisse pubbliche e una scheda per ogni tipo che ha dati in questa edizione. Aperti in locale con il codice del ramo e le stesse risposte del servizio Cloudflare, a 1440 px (chiaro e scuro), 390 e 320 px.
 
-| Percorso | Desktop chiaro | Desktop scuro | Mobile chiaro | Mobile scuro | Esito |
-|---|---|---|---|---|---|
-| `/` | ✓ | — | — | — | Coerente |
-| `/esplora/osservatorio` | ✓ | ✓ | — | ✓ | Titolo corretto con #2690. Verificata in produzione |
-| `/esplora/oggi` | ✓ | — | — | — | Titolo corretto con #2690, osservato in anteprima |
-| `/esplora/mappe` | ✓ | — | — | — | Titolo corretto con #2690, osservato in anteprima |
-| `/esplora/dati` | ✓ | — | — | — | Titolo illeggibile in chiaro, #2690 |
-| `/cronaca` | ✓ | — | — | — | Titolo e mese corretti con #2690. Verificata in produzione |
-| `/vivere-lamezia` | ✓ | — | ✓ | ✓ | Titolo corretto con #2690 |
-| `/opendata` | ✓ | ✓ | — | ✓ | Rifatta su desktop, #2691. Verificata in produzione |
-| `/feeds` | ✓ | ✓ | ✓ 320 | — | Da schede a righe, #2691 |
-| `/sviluppatori` | ✓ | ✓ | ✓ 320 | — | Da schede a righe, #2693. Prova degli endpoint non verificabile senza servizio |
-| `/fonti-dati`, `/stato-monitoraggio` | ✓ | — | — | — | Coerenti, impianto di riferimento |
-| `/albo` | ✓ | — | — | — | Coerente |
-| `/delibere` | ✓ | ✓ | — | — | In scuro le righe restano color crema |
-| `/contratti` | ✓ | — | — | — | Coerente. Importi, vedi sotto |
-| `/contratti/:id` | ✓ | — | — | — | Titolo del browser aggiunto, #2692 |
-| `/temi/:id`, `/performance/:id`, `/opendata/:id` | ✓ | — | ✓ | — | Solo lo stato senza servizio. Le prime due dichiaravano inesistente la scheda, #2692 |
-| `/monitoraggio`, `/piao`, `/organi`, `/proposte-civiche`, `/segnalazioni`, `/legalita` | ✓ | — | — | — | Coerenti |
-| `/stagioni` | ✓ | ✓ | — | — | Coerente |
-| `/atlante-mobilita` | — | ✓ parziale | — | — | Vista solo durante l’attesa: riquadro bianco sul fondo scuro |
-| `/promessometro` | ✓ | — | ✓ | — | Coerente |
-| `/performance` | ✓ | ✓ | — | — | Impianto a due colonne, #2694 |
-| `/beni-confiscati` | ✓ | ✓ | — | ✓ | Schede allineate riga per riga, #2694 |
-| `/pnrr` | ✓ | ✓ | ✓ | ✓ | Copertina alla quota delle altre, #2694 |
-| `/convocazioni` | ✓ | — | ✓ | — | Collegamento all’archivio staccato dall’elenco, #2694 |
-| `/amministratori`, `/presidi` | ✓ | — | ✓ | — | Coerenti |
-| `/vocabolario` | ✓ | — | — | — | Coerente. Elenco più stretto della ricerca, scelta della variante |
-| `/opendata/carburanti`, caso di `/opendata/:id` | ✓ | ✓ | — | ✓ | Titolo del browser #2692. Tema scuro assente e titoli invisibili, #2694 |
-| `/temi`, `/atti-fondamentali` | ✓ parziale | — | — | — | Viste solo durante l’attesa |
+| Prova | Esito dopo le correzioni |
+|---|---|
+| Scorrimento orizzontale, errori JavaScript, un solo H1 | Nessun caso |
+| Contrasto del testo su fondo pieno | Nessun caso sotto 4,5:1. Il testo sopra immagini e mappe si guarda a occhio |
+| Testo sotto 12 px | Solo etichette dentro mappe e grafici SVG |
+| Comandi sotto 24 px di altezza al tocco | Nessuno fuori dalle righe di testo |
+| Riquadri chiari in tema scuro | Solo le mappe con tasselli OpenStreetMap |
+| Impaginazione e gerarchia | Guardate su tavole a 1440 px, una per una |
 
-34 percorsi su 86 guardati in almeno una configurazione, contando una volta sola `/esplora/:ramo`. Solo `/pnrr` in tutte e quattro. Mobile vuol dire 500 px nel browser, 320 px dove indicato. Firefox, Safari, lettore di schermo e telefoni reali non sono stati provati.
+Le pagine già verificate in produzione: aperture delle raccolte, Cronache, Open Data, PNRR, Risultati, Beni confiscati, Carburanti. Restano da provare Firefox, Safari, un telefono vero e un lettore di schermo.
 
 ## Problemi aperti
 
@@ -97,15 +77,12 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 |---|---|---|---|
 | P2 | Caratteri con grazie scritti a mano come Georgia, senza riserva comune: su Android il disegno cambia | Circa 40 dichiarazioni in 20 fogli di stile | Un solo token e una riserva ospitata dal sito |
 | P2 | Inter e Space Grotesk caricati da Google Fonts prima della prima schermata | Tutte le pagine | Ospitarli sul sito, con misure prima e dopo. Vedi #2581 |
-| P2 | «4500 €» accanto a «61.874,64 €» nella stessa colonna: separatore e decimali non uniformi | Contratti e Open Data. 94 file formattano i numeri per conto proprio | Proposta: separatore sempre presente nelle colonne numeriche |
-| P2 | Riquadri bianchi in tema scuro | `/atlante-mobilita` | Con l’Atlante B5 di Codex |
 | P2 | «0 giorni rilevati» mentre i prezzi si caricano: uno zero che non è un dato | `/opendata/carburanti` | Da fare |
-| P2 | Molti colori fissi e nessuna regola per il tema scuro | `/atlante-notturno` | Da guardare |
 | P3 | Dopo «Riprova» il pulsante sparisce e il fuoco si perde | Schede di dettaglio | Da fare, con prova da tastiera |
 | P3 | Elenco attaccato alla ricerca | `/cronaca` | Dopo #2624 e #2633 |
 | P3 | Fino a otto sagome di attesa per una mappa che poi non c’è | `/beni-confiscati` | Da fare |
 
-**Risolti.** Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
+**Risolti.** Con #2699: testo sotto 12 px, etichette in maiuscoletto spaziato, 189 riquadri annidati, bersagli piccoli al tocco, importi senza separatore, tema scuro dell’atlante della mobilità, tre pagine che ripetevano «Non disponibile», salti nei livelli dei titoli. Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
 
 ## Revisione indipendente
 
@@ -117,8 +94,8 @@ Nessuna misura nuova in questo ciclo. I test con axe girano in CI su componenti 
 
 ## Prossimo passo
 
-1. Completare tema scuro e mobile per le pagine già viste su desktop.
-2. Guardare i 52 percorsi mancanti, cominciando da Programmazione, Regolamenti, Macchina comunale, Fornitori, Note legali.
+1. Portare la stessa fascia nelle schede di dettaglio.
+2. Prova da tastiera e con lettore di schermo sulle pagine principali.
 3. Un solo carattere con grazie e font ospitati dal sito, con misure prima e dopo.
 
 ## Come aggiornare

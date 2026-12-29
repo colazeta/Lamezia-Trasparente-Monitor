@@ -19,11 +19,11 @@ const readers = {
     timeZone: "Europe/Rome",
   }),
   fractionalEuro: new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
   }),
   euro: new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,

@@ -15,7 +15,7 @@ afterEach(() => {
 it("distingue la consultazione 2027–2029 dall'analisi 2026–2028", () => {
   vi.setSystemTime(new Date("2026-12-28T08:00:00Z"));
   render(<LetturaPiao />);
-  expect(screen.getByText("Lamezia Terme · 2026–2028")).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Analisi del piano 2026–2028" })).toBeTruthy();
   expect(screen.getByText("Consultazione comunale PIAO 2027–2029")).toBeTruthy();
   expect(screen.getByText(/Osservazioni via PEC entro il 5 gennaio 2027, ore 12:00/)).toBeTruthy();
   const link = screen.getByRole("link", { name: "Avviso e modulo del Comune" });

@@ -1,15 +1,14 @@
 import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { useEffect } from "react";
 import { useListFundamentalActs } from "@workspace/api-client-react";
-import { FileText, Info } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ListUnavailable } from "@/components/ListUnavailable";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -20,7 +19,7 @@ import { getIstatActTags } from "@/data/istatPaLens";
 import { formatPublicTimeField } from "@/lib/time";
 
 export function AttiFondamentali() {
-  const { data: acts, isLoading, isError, refetch } = useListFundamentalActs();
+  const { data: acts, isLoading, isError, error, refetch } = useListFundamentalActs();
 
   // The target does not exist when the page first loads from the atlas.
   useEffect(() => {
@@ -42,8 +41,8 @@ export function AttiFondamentali() {
       description="PIAO, DUP, bilanci, rendiconto, statuto, regolamenti e opere pubbliche. Per ogni atto trovi l’ultima versione disponibile."
       related={{ href: "/programmazione", label: "Programmazione del Comune" }}
     >
-      <div className="mb-5">
-        <div className="rounded-xl bg-muted/40 p-4">
+      {!!acts?.length && (
+        <div className="mb-5">
           <p className="text-sm leading-6 text-muted-foreground">
             Le etichette ISTAT segnalano un documento utile da leggere. Non sono
             una valutazione del Comune.
@@ -59,14 +58,22 @@ export function AttiFondamentali() {
             ]}
           />
         </div>
-      </div>
+      )}
 
       {isError && !acts?.length ? (
-          <div role="status" className="rounded-xl border border-border p-5">
-            <p>Impossibile caricare gli atti fondamentali.</p>
-            <button type="button" className="min-h-11 text-primary font-semibold underline" onClick={() => void refetch()}>Riprova</button>
-          </div>
-        ) : isLoading ? (
+        <ListUnavailable
+          error={error}
+          title="Atti non disponibili"
+          subject="gli atti"
+          onRetry={() => void refetch()}
+          alternatives={[
+            { href: "/programmazione", label: "Programmazione", note: "Lavori e acquisti previsti dal Comune" },
+            { href: "/piao", label: "PIAO", note: "Il piano 2026–2028 alla prova dei numeri" },
+            { href: "/regolamenti", label: "Regolamenti", note: "Che cosa è cambiato, articolo per articolo" },
+            { href: "/delibere", label: "Delibere", note: "Giunta e Consiglio" },
+          ]}
+        />
+      ) : isLoading ? (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-44 w-full" />
@@ -88,21 +95,16 @@ export function AttiFondamentali() {
                 key={act.id}
                 id={manual ? `atto-${act.slug}` : undefined}
                 tabIndex={manual ? -1 : undefined}
-                className="flex scroll-mt-24 flex-col gap-3 p-4 shadow-none target:ring-2 target:ring-primary"
+                className="flex scroll-mt-24 flex-col gap-3 py-4 target:ring-2 target:ring-primary"
                 data-testid={`card-atto-${act.slug}`}
               >
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                    <FileText className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0 space-y-1">
-                    <h2 className="font-display text-base font-semibold leading-tight">
-                      {title}
-                    </h2>
-                    {act.title?.trim() && (
-                      <p className="text-xs text-muted-foreground">{act.label}</p>
-                    )}
-                  </div>
+                <div className="min-w-0 space-y-1">
+                  <h2 className="font-display text-lg font-semibold leading-tight">
+                    {title}
+                  </h2>
+                  {act.title?.trim() && (
+                    <p className="text-xs text-muted-foreground">{act.label}</p>
+                  )}
                 </div>
 
                 {istatTags.length > 0 ? (
@@ -126,11 +128,11 @@ export function AttiFondamentali() {
 
                 <div className="mt-auto flex flex-col gap-3 pt-2">
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="font-mono text-[10px]">
+                    <Badge variant="outline" className="font-mono text-xs">
                       Agg. {formatPublicTimeField(act.updatedAt)}
                     </Badge>
                     {act.source === "auto" && (
-                      <Badge variant="secondary" className="text-[10px]">
+                      <Badge variant="secondary" className="text-xs">
                         Da Albo / Pubblicazioni
                       </Badge>
                     )}
@@ -150,9 +152,6 @@ export function AttiFondamentali() {
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Info className="h-6 w-6" />
-            </EmptyMedia>
             <EmptyTitle>Nessun atto pubblicato</EmptyTitle>
             <EmptyDescription>
               Al momento non ci sono atti fondamentali pubblicati. Torna a

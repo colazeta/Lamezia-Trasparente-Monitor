@@ -16,7 +16,6 @@ import {
   SlidersHorizontal,
   ArrowDown,
   ArrowUpRight,
-  Landmark,
   FileText,
   Calendar,
   Layers,
@@ -43,7 +42,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -117,7 +115,7 @@ function formatDate(value: string | null | undefined) {
 function formatImporto(value: number | null | undefined): string | null {
   return value != null && !Number.isNaN(value)
     ? new Intl.NumberFormat("it-IT", {
-        style: "currency",
+        style: "currency", useGrouping: "always",
         currency: "EUR",
         maximumFractionDigits: 2,
       }).format(value)
@@ -209,6 +207,7 @@ function dataStatus(project: PnrrViewProject) {
 }
 
 import { useCanonicalCivicSnapshot } from "@/hooks/useCanonicalCivicSnapshot";
+import { PartTitle, PnrrPartLevel } from "./pnrrPart";
 
 export function Pnrr() {
   const [isProjectRoute, routeParams] = useRoute("/pnrr/:cup");
@@ -573,7 +572,7 @@ export function Pnrr() {
               .map((_, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border border-card-border bg-card p-6 shadow-sm"
+                  className="border-t border-border py-6"
                 >
                   <Skeleton className="mb-4 h-9 w-9 rounded-lg" />
                   <Skeleton className="mb-2 h-9 w-16" />
@@ -961,14 +960,8 @@ export function Pnrr() {
                     ))}
                   </div>
                 ) : (
-                  <Empty className="mb-12 border border-dashed border-border bg-muted/20">
+                  <Empty className="mb-12">
                     <EmptyHeader>
-                      <EmptyMedia
-                        variant="icon"
-                        className="bg-brand/10 text-brand"
-                      >
-                        <Search className="h-6 w-6" aria-hidden="true" />
-                      </EmptyMedia>
                       <EmptyTitle className="font-display">
                         Nessun progetto per i filtri selezionati
                       </EmptyTitle>
@@ -984,7 +977,7 @@ export function Pnrr() {
 
             {uncensored.length > 0 && (
               <section
-                className="rounded-xl border border-amber-300/60 bg-amber-50/60 p-5 dark:border-amber-500/30 dark:bg-amber-500/10"
+                className="border-t border-border py-5"
                 aria-labelledby="pnrr-uncensored"
               >
                 <h2
@@ -1002,7 +995,7 @@ export function Pnrr() {
                   {uncensored.map((doc) => (
                     <div
                       key={doc.id}
-                      className="rounded-lg border border-amber-200/60 bg-card p-3 dark:border-amber-500/20"
+                      className="border-t border-border py-3"
                     >
                       <div className="mb-1.5 flex flex-wrap items-center gap-2">
                         <Badge className="border-transparent bg-amber-100 text-amber-800 shadow-none dark:bg-amber-500/20 dark:text-amber-300">
@@ -1047,11 +1040,8 @@ export function Pnrr() {
             )}
           </>
         ) : (
-          <Empty className="border border-dashed border-border bg-muted/20">
+          <Empty>
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-                <Landmark className="h-6 w-6" aria-hidden="true" />
-              </EmptyMedia>
               <EmptyTitle className="font-display">
                 Nessuna scheda PNRR disponibile
               </EmptyTitle>
@@ -1130,7 +1120,7 @@ function PnrrProjectPermalinkPage({
             sourceLabel="Consulta la sezione PNRR del Comune"
           />
         ) : project ? (
-          <>
+          <PnrrPartLevel.Provider value={2}>
             <PnrrCard
               project={project}
               spending={spending}
@@ -1140,13 +1130,10 @@ function PnrrProjectPermalinkPage({
               register={register}
               defaultDossierOpen
             />
-          </>
+          </PnrrPartLevel.Provider>
         ) : (
-          <Empty className="border border-dashed border-border bg-muted/20">
+          <Empty>
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-                <Hash className="h-6 w-6" aria-hidden="true" />
-              </EmptyMedia>
               <EmptyTitle className="font-display">
                 CUP non trovato nel perimetro pubblicato
               </EmptyTitle>
@@ -1335,11 +1322,8 @@ function CantieriometroSection({
               ))}
             </div>
           ) : (
-            <Empty className="border border-dashed border-border bg-muted/20">
+            <Empty>
               <EmptyHeader>
-                <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-                  <Search className="h-6 w-6" aria-hidden="true" />
-                </EmptyMedia>
                 <EmptyTitle className="font-display">
                   Nessuna scheda opera per i filtri selezionati
                 </EmptyTitle>
@@ -1405,7 +1389,7 @@ export function OpenCupProjectDetails({
     if (acquisition?.status !== "pending") return null;
     return (
       <div
-        className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100"
+        className="border-t border-border py-3 text-sm leading-relaxed text-amber-950 dark:text-amber-100"
         data-testid={`pnrr-opencup-pending-${project.id}`}
       >
         <p className="font-semibold">OpenCUP in acquisizione automatica</p>
@@ -1443,7 +1427,7 @@ export function OpenCupProjectDetails({
 
   return (
     <details
-      className="group overflow-hidden rounded-lg border border-sky-200/80 bg-sky-50/40 dark:border-sky-500/30 dark:bg-sky-500/5"
+      className="group border-t border-border overflow-hidden"
       data-testid={`pnrr-opencup-${project.id}`}
     >
       <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 marker:content-none hover:bg-sky-100/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset dark:hover:bg-sky-500/10">
@@ -1474,7 +1458,7 @@ export function OpenCupProjectDetails({
       {expanded && (
         <div className="border-t border-sky-200/70 px-4 py-4 dark:border-sky-500/20">
           {acquisition?.status === "stale" && (
-            <p className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+            <p className="mb-4 border-t border-border py-2 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
               OpenCUP non era disponibile quando lo stato è stato registrato il{" "}
               {formatDate(acquisition.status_observed_at)}. È mostrato l'ultimo
               corredo valido, acquisito il{" "}
@@ -1605,7 +1589,7 @@ export function OpenCupProjectDetails({
           </dl>
 
           {amountsDiffer && (
-            <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+            <p className="mt-4 border-t border-border py-2 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
               L'importo finanziato esposto dal Comune e il finanziamento
               pubblico previsto in OpenCUP non coincidono. Sono riportati
               entrambi con la rispettiva fonte, senza stabilire automaticamente
@@ -1702,7 +1686,7 @@ function MunicipalDocumentArchive({
 
   return (
     <details
-      className="group overflow-hidden rounded-lg border border-border/70 bg-muted/10"
+      className="group border-t border-border overflow-hidden"
       data-testid={`pnrr-document-archive-${project.id}`}
     >
       <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 marker:content-none hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
@@ -1742,13 +1726,14 @@ function MunicipalDocumentArchive({
           <div className="space-y-5">
             {contextualItems.length > 0 && (
               <section aria-labelledby={`pnrr-archive-${project.id}-related`}>
-                <h5
+                <PartTitle
+                  sub
                   id={`pnrr-archive-${project.id}-related`}
                   className="text-sm font-semibold text-foreground"
                 >
                   {contextualItems[0].relation.label} · CUP{" "}
                   {contextualItems[0].relation.cup}
-                </h5>
+                </PartTitle>
                 <p className="mb-2 mt-1 text-xs leading-relaxed text-muted-foreground">
                   Il Comune include questi atti nella scheda del nido, ma i PDF
                   indicano un CUP diverso. Non fanno parte della cronologia
@@ -1770,12 +1755,13 @@ function MunicipalDocumentArchive({
                 aria-labelledby={`pnrr-archive-${project.id}-${group.phase}`}
               >
                 <div className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <h5
+                  <PartTitle
+                    sub
                     id={`pnrr-archive-${project.id}-${group.phase}`}
                     className="text-sm font-semibold text-foreground"
                   >
                     {group.label}
-                  </h5>
+                  </PartTitle>
                   <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
                     {group.items.length}
                   </span>
@@ -1806,7 +1792,7 @@ function MunicipalDocumentItem({
   attachment: PnrrViewAttachment;
 }) {
   return (
-    <li className="rounded-md border border-border/50 bg-card px-3 py-2.5">
+    <li className="border-t border-border py-2.5">
       <a
         href={attachment.url}
         target="_blank"
@@ -1817,7 +1803,7 @@ function MunicipalDocumentItem({
         <span className="break-words">{attachment.title}</span>
       </a>
       {(attachment.sequence != null || attachment.documentYear != null) && (
-        <div className="mt-1.5 flex flex-wrap gap-1.5 pl-5 text-[11px] text-muted-foreground">
+        <div className="mt-1.5 flex flex-wrap gap-1.5 pl-5 text-xs text-muted-foreground">
           {attachment.sequence != null && (
             <span className="rounded-full bg-muted px-2 py-0.5">
               n. {attachment.sequence} nel titolo
@@ -2167,16 +2153,16 @@ const PnrrCard = memo(function PnrrCard({
                   <p className="funds-original">{project.title}</p>
                 )}
                 <section
-                  className="rounded-xl border border-border/70 bg-card p-4"
+                  className="border-t border-border py-4"
                   aria-labelledby={`pnrr-overview-${project.id}`}
                 >
-                  <h4
+                  <PartTitle
                     id={`pnrr-overview-${project.id}`}
                     className="mb-3 flex items-center gap-2 text-sm font-display font-bold text-foreground"
                   >
                     <Layers className="h-4 w-4 text-brand" aria-hidden="true" />
                     Quadro del progetto
-                  </h4>
+                  </PartTitle>
                   <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
                     <MetaRow
                       label={
@@ -2272,7 +2258,7 @@ const PnrrCard = memo(function PnrrCard({
               </details>
 
               {project.dataOrigin !== "static-municipal" && (
-                <section className="rounded-xl border border-border/70 bg-card p-4">
+                <section className="border-t border-border py-4">
                   <div className="mb-4 flex flex-wrap items-center gap-3">
                     <Link
                       href={`/monitoraggio/nuovo?pnrrProjectId=${project.id}`}
@@ -2295,19 +2281,19 @@ const PnrrCard = memo(function PnrrCard({
                 project.documents,
               ).length > 0 && (
                 <section
-                  className="rounded-xl border border-border/70 bg-card p-4"
+                  className="border-t border-border py-4"
                   aria-labelledby={`pnrr-acts-${project.id}`}
                 >
-                  <h4
+                  <PartTitle
                     id={`pnrr-acts-${project.id}`}
-                    className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                    className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground"
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     Atti Albo Pretorio importati per CUP
                     <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
                       {project.documentsCount}
                     </span>
-                  </h4>
+                  </PartTitle>
                   <div className="space-y-2">
                     {asApiList<PnrrViewProject["documents"][number]>(
                       project.documents,
@@ -2371,7 +2357,7 @@ function ProjectEvidenceTimeline({
 
   return (
     <section
-      className="rounded-xl border border-border/70 bg-card p-4"
+      className="border-t border-border py-4"
       aria-labelledby={`pnrr-timeline-title-${project.id}`}
       data-testid={`pnrr-evidence-timeline-${project.id}`}
     >
@@ -2380,12 +2366,12 @@ function ProjectEvidenceTimeline({
           <History className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <h4
+          <PartTitle
             id={`pnrr-timeline-title-${project.id}`}
             className="text-sm font-display font-bold text-foreground"
           >
             Cronologia delle evidenze pubblicate
-          </h4>
+          </PartTitle>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             Le date riguardano i documenti. L’avanzamento dei lavori richiede
             una verifica separata.
@@ -2495,7 +2481,7 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
                   {title}
                 </p>
               )}
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <p className="mt-1 text-xs font-semibold text-muted-foreground">
                 {event.sourceLabel}
                 {isClosedAlboAct(event.href) && " · pubblicazione conclusa"}
               </p>
@@ -2522,16 +2508,16 @@ function SourceTraceability({ project }: { project: PnrrViewProject }) {
 
   return (
     <section
-      className="rounded-lg border border-border/60 bg-muted/20 p-3"
+      className="border-t border-border py-3"
       aria-labelledby={`pnrr-sources-${project.id}`}
     >
-      <h4
+      <PartTitle
         id={`pnrr-sources-${project.id}`}
-        className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+        className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground"
       >
         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
         Tracciabilità fonti e localizzazione
-      </h4>
+      </PartTitle>
       <div className="grid gap-2 text-sm md:grid-cols-3">
         <div className="rounded-md bg-card p-2">
           <Badge variant="outline" className="mb-1 text-xs shadow-none">
@@ -2626,19 +2612,19 @@ function LinkedContractsSection({ project }: { project: PnrrViewProject }) {
 
   return (
     <section
-      className="rounded-xl border border-border/70 bg-card p-4"
+      className="border-t border-border py-4"
       aria-labelledby={`pnrr-contracts-${project.id}`}
     >
-      <h4
+      <PartTitle
         id={`pnrr-contracts-${project.id}`}
-        className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+        className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground"
       >
         <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
         Contratti / affidamenti collegati
         <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
           {linkedContracts.length}
         </span>
-      </h4>
+      </PartTitle>
       {linkedContracts.length > 0 ? (
         <div className="space-y-2">
           {linkedContracts.map((item) => (
@@ -2719,7 +2705,7 @@ function MetaRow({
   if (!displayValue) return null;
   return (
     <div className="flex flex-col">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <dt className="text-xs font-semibold text-muted-foreground">
         {label}
       </dt>
       <dd

@@ -27,7 +27,6 @@ import {
   OpenDataCatalogOverview,
   OpenDataThemeLibrary,
   ThemeFilters,
-  OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
@@ -286,8 +285,8 @@ function MaggiorePerriEvidenceNotice() {
   ] as const;
 
   return (
-    <section id={MAGGIORE_PERRI_ID} aria-labelledby="maggiore-perri-title" className="mb-8 scroll-mt-24 rounded-xl border border-card-border bg-card p-4 sm:p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">Edilizia scolastica · Albo del Comune</p>
+    <section id={MAGGIORE_PERRI_ID} aria-labelledby="maggiore-perri-title" className="mb-8 border-t border-border scroll-mt-24 py-4 sm:py-5">
+      <p className="text-xs font-semibold text-primary">Edilizia scolastica · Albo del Comune</p>
       <h2 id="maggiore-perri-title" className="mt-1 font-display text-lg font-bold text-foreground">Maggiore Perri: due acconti per incentivi tecnici</h2>
       <p className="mt-2 max-w-prose text-sm text-muted-foreground">
         Le determine dell’11 dicembre riguardano il personale tecnico. Non sono nuovi stati
@@ -600,9 +599,9 @@ export function Opendata() {
           {isMobilityTheme && (
             <section
               aria-labelledby="opendata-airport-tourism-project"
-              className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+              className="mb-6 border-t border-border py-4 sm:py-5"
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              <p className="text-xs font-semibold text-primary">
                 Progetto regionale · schema approvato
               </p>
               <h2 id="opendata-airport-tourism-project" className="mt-1 font-display text-lg font-bold text-foreground">
@@ -627,9 +626,9 @@ export function Opendata() {
           {isMobilityTheme && (
             <section
               aria-labelledby="opendata-rail-reference"
-              className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+              className="mb-8 border-t border-border py-4 sm:py-5"
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              <p className="text-xs font-semibold text-primary">
                 Fonte esterna
               </p>
               <h2
@@ -814,7 +813,6 @@ function DatasetRow({
         onClick={() => onOpen(dataset.id)}
         type="button"
       >
-        <OpenDataTopicMark themeId={theme.id} />
         <span className="od-name">
           <strong>{title} <ChevronRight className="od-arrow" size={16} aria-hidden="true" /></strong>
         </span>
@@ -1108,7 +1106,7 @@ function MunicipalCatalogResults({
         )}
 
         {catalogUnavailable && (
-          <p role="status" className="mt-4 rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+          <p role="status" className="mt-4 border-t border-border py-4 text-sm text-muted-foreground">
             {datasets.length > 0
               ? "Il catalogo non si è aggiornato. Vedi gli ultimi risultati disponibili."
               : "Il catalogo non è consultabile da questa pagina. Puoi cercare i dataset sul portale comunale."}
@@ -1131,7 +1129,7 @@ function MunicipalCatalogResults({
             ))}
           </div>
         ) : !catalogUnavailable ? (
-          <p className="mt-4 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
+          <p className="mt-4 border-t border-border py-4 text-sm text-muted-foreground">
             {debouncedSearch ? "Nessun dataset corrisponde alla ricerca." : "Il catalogo non ha restituito dataset."}
           </p>
         ) : null}

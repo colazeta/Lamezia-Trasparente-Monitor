@@ -53,7 +53,7 @@ export function OpenDataTypeLibrary({
       </div>
 
       <div
-        className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card"
+        className="border-t border-border divide-y divide-border overflow-hidden"
         role="list"
       >
         {OPEN_DATA_TYPE_LIBRARY.map((type) => (
@@ -148,7 +148,7 @@ function DataTypeCard({
         </span>
       </button>
 
-      <details className="mt-3 rounded-md border border-border bg-muted/20">
+      <details className="mt-3 border-t border-border">
         <summary className="cursor-pointer list-none px-3 py-2 text-sm font-semibold text-foreground marker:hidden">
           Specifiche
         </summary>
@@ -166,7 +166,7 @@ function DataTypeCard({
 
 function DataPoint({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md border border-border bg-background p-3">
+    <div className="border-t border-border py-3">
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="mt-1 leading-6 text-foreground">{value}</dd>
     </div>

@@ -15,12 +15,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowLeft,
-  Telescope,
-  FileText,
-  Landmark,
-  Search,
-  Gauge,
-  Sparkles,
   Loader2,
   Send,
   FileUp,
@@ -44,9 +38,9 @@ import {
 } from "@/components/ui/card";
 import {
   Empty,
-  EmptyHeader,
-  EmptyMedia,
+  EmptyContent,
   EmptyDescription,
+  EmptyHeader,
 } from "@/components/ui/empty";
 import { apiUrl } from "@/lib/apiBaseUrl";
 
@@ -72,7 +66,6 @@ const MIN_PHASE_LENGTH = 20;
 const PHASES = [
   {
     key: "deskAnalysis" as const,
-    icon: Search,
     title: "Analisi desk",
     description:
       "Cosa prevedeva il progetto e cosa risulta dai documenti ufficiali.",
@@ -86,7 +79,6 @@ const PHASES = [
   },
   {
     key: "effectivenessEvaluation" as const,
-    icon: Gauge,
     title: "Valutazione di efficacia",
     description:
       "Il progetto sta rispondendo ai bisogni per cui era stato pensato?",
@@ -100,7 +92,6 @@ const PHASES = [
   },
   {
     key: "impactResults" as const,
-    icon: Sparkles,
     title: "Impatto e risultati",
     description:
       "Quali effetti concreti si vedono sul territorio e sulle persone.",
@@ -188,29 +179,20 @@ function MonitoraggioNuovoConnesso() {
         <BackLink />
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Telescope className="h-6 w-6" />
-            </EmptyMedia>
-            <h1 className="text-lg font-medium tracking-tight">Scegli prima un progetto da monitorare</h1>
+            <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Scegli prima un progetto da monitorare</h1>
             <EmptyDescription>
               Avvia un report dalla scheda di un appalto o dalla pagina dei
               progetti PNRR.
             </EmptyDescription>
           </EmptyHeader>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <Button asChild variant="outline" className="gap-2">
-              <Link href="/contratti">
-                <FileText className="h-4 w-4" />
-                Vai agli appalti
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="gap-2">
-              <Link href="/pnrr">
-                <Landmark className="h-4 w-4" />
-                Vai ai progetti PNRR
-              </Link>
-            </Button>
-          </div>
+          <EmptyContent className="font-semibold text-primary">
+            <Link href="/contratti" className="inline-flex min-h-11 items-center hover:underline">
+              Vai agli appalti
+            </Link>
+            <Link href="/pnrr" className="inline-flex min-h-11 items-center hover:underline">
+              Vai ai progetti PNRR
+            </Link>
+          </EmptyContent>
         </Empty>
       </div>
     );
@@ -237,10 +219,7 @@ function MonitoraggioNuovoConnesso() {
       {subjectMissing ? (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Telescope className="h-6 w-6" />
-            </EmptyMedia>
-            <h1 className="text-lg font-medium tracking-tight">Progetto non trovato</h1>
+            <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Progetto non trovato</h1>
             <EmptyDescription>
               Il progetto da monitorare non è fra quelli consultabili qui.
             </EmptyDescription>
@@ -265,7 +244,7 @@ function BackLink() {
   return (
     <Link
       href="/monitoraggio"
-      className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+      className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
     >
       <ArrowLeft className="h-4 w-4" />
       Torna ai report
@@ -424,12 +403,6 @@ function MonitoraggioForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       <header className="space-y-2">
-        <div className="flex items-center gap-2 text-brand">
-          <Telescope className="h-5 w-5" />
-          <span className="font-mono text-xs uppercase tracking-wider">
-            Nuovo report di monitoraggio
-          </span>
-        </div>
         <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
           Monitora un progetto
         </h1>
@@ -440,13 +413,8 @@ function MonitoraggioForm({
       </header>
 
       {/* Progetto monitorato */}
-      <div className="rounded-2xl border border-border bg-muted/40 p-5">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {subjectType === "pnrr" ? (
-            <Landmark className="h-3.5 w-3.5" />
-          ) : (
-            <FileText className="h-3.5 w-3.5" />
-          )}
+      <div className="border-t border-border py-5">
+        <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
           Progetto monitorato
         </div>
         {loading ? (
@@ -515,35 +483,22 @@ function MonitoraggioForm({
       </Card>
 
       {PHASES.map((phase, i) => {
-        const Icon = phase.icon;
         return (
           <Card key={phase.key}>
             <CardHeader>
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                    Fase {i + 1}
-                  </div>
-                  <CardTitle className="font-display text-xl">
-                    {phase.title}
-                  </CardTitle>
-                  <CardDescription>{phase.description}</CardDescription>
-                </div>
-              </div>
+              <CardTitle className="font-display text-xl">
+                {i + 1}. {phase.title}
+              </CardTitle>
+              <CardDescription>{phase.description}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              <ul className="space-y-1.5 rounded-lg bg-muted/40 p-3 text-sm text-muted-foreground">
+              <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
                 {phase.hints.map((hint) => (
-                  <li key={hint} className="flex items-start gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    {hint}
-                  </li>
+                  <li key={hint}>{hint}</li>
                 ))}
               </ul>
               <Textarea
+                aria-label={phase.title}
                 value={phases[phase.key]}
                 onChange={(e) =>
                   setPhases((prev) => ({
@@ -630,7 +585,7 @@ function MonitoraggioForm({
               {attachments.map((att, i) => (
                 <li
                   key={`${att.url}-${i}`}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-border p-2.5 text-sm"
+                  className="border-t border-border flex items-center justify-between gap-2 py-2.5 text-sm"
                 >
                   <span className="inline-flex min-w-0 items-center gap-2">
                     <Paperclip className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />

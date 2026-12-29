@@ -14,9 +14,9 @@ export function NurserySourceReferences() {
   return (
     <section
       aria-labelledby="opendata-nursery-sources"
-      className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="mb-8 border-t border-border py-4 sm:py-5"
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+      <p className="text-xs font-semibold text-primary">
         Fonti esterne · Verificate il 6 dicembre 2026
       </p>
       <h2

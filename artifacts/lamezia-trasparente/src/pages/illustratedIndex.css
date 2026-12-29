@@ -94,9 +94,9 @@
 .lx-art {
   display: block;
   aspect-ratio: 1;
-  background: hsl(var(--lx-night)) url("../assets/raccolte/esplora-v4.webp")
+  background: hsl(var(--lx-night)) url("../assets/raccolte/indice-quadri.webp")
     no-repeat;
-  background-size: 306% 306%;
+  background-size: 300% 300%;
 }
 .lx-grid .lx-art {
   border-radius: 13px;
@@ -178,21 +178,17 @@
   }
   .lx-grid {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 22px;
   }
   .lx-grid a {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-size: 1.12rem;
+    font-size: 1.25rem;
+    letter-spacing: -0.035em;
     text-align: left;
-    border-bottom: 1px solid hsl(var(--border));
-    padding-bottom: 15px;
   }
   .lx-grid .lx-art {
-    width: clamp(94px, 9vw, 124px);
-    flex: none;
-    margin: 0;
+    aspect-ratio: 3 / 2;
+    background-image: url("../assets/raccolte/indice-fasce.webp");
+    margin-bottom: 10px;
   }
   .lx h2 {
     font-size: 1.54rem;

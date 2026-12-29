@@ -24,7 +24,7 @@ import {
 
 function formatEuro(value: number): string {
   return new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(value);

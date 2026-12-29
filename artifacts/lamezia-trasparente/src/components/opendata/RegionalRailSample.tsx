@@ -12,9 +12,9 @@ export function RegionalRailSample() {
   return (
     <section
       aria-labelledby="opendata-regional-rail-sample"
-      className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="mb-8 border-t border-border py-4 sm:py-5"
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+      <p className="text-xs font-semibold text-primary">
         Dati storici · novembre 2023
       </p>
       <h2

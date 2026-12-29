@@ -57,85 +57,31 @@
 .pi-feature {
   --paper: hsl(var(--coverage-text));
   --faint: hsl(var(--coverage-text) / 0.2);
-  --fine: hsl(var(--coverage-text) / 0.065);
   --deep: var(--coverage-surface);
   isolation: isolate;
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1.05fr;
-  grid-template-areas: "head wheel" "key wheel";
+  grid-template-areas: "key wheel";
   align-items: center;
   column-gap: 1rem;
   padding: 1.4rem clamp(1.45rem, 3.8vw, 3.6rem);
   border-radius: 1.35rem;
   color: var(--paper);
-  background:
-    radial-gradient(
-      ellipse at 82% 25%,
-      color-mix(
-        in srgb,
-        var(--coverage-highlight) 62%,
-        hsl(var(--sidebar-primary))
-      ),
-      transparent 68%
-    ),
-    linear-gradient(118deg, var(--deep), hsl(var(--atlas-panel)));
+  background: var(--deep);
   overflow: hidden;
-}
-.pi-feature::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(to right, var(--fine) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--fine) 1px, transparent 1px);
-  background-size: 2rem 2rem;
-  background-position: center;
-  mask-image: linear-gradient(90deg, transparent 12%, black 70%);
-}
-.pi-head {
-  grid-area: head;
-  align-self: end;
 }
 .pi-eyebrow,
 .pi-body h3,
 .pi-key h2 {
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   font-weight: 710;
 }
-.pi-head .pi-eyebrow,
 .pi-key h2 {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   color: hsl(var(--coverage-text) / 0.87);
-}
-.pi-head .pi-eyebrow::before {
-  content: "";
-  height: 2px;
-  width: 1.6rem;
-  background: var(--coverage-ring-source);
-}
-.pi-head .pi-eyebrow span {
-  opacity: 0.55;
-}
-.pi-head h1 {
-  color: inherit;
-  font-size: clamp(2rem, 4.6vw, 4.35rem);
-  font-weight: 655;
-  letter-spacing: -0.061em;
-  line-height: 1.08;
-  margin: 0.75rem 0;
-}
-.pi-head p:last-child {
-  font-size: clamp(1rem, 1.37vw, 1.125rem);
-  line-height: 1.45;
-  color: hsl(var(--coverage-text) / 0.86);
-  max-width: 38ch;
-  text-wrap: pretty;
 }
 .pi-key {
   grid-area: key;
@@ -605,9 +551,6 @@
     padding: 1.65rem 1.45rem;
     grid-template-columns: 1fr 1.13fr;
   }
-  .pi-head h1 {
-    font-size: clamp(2rem, 4.35vw, 3rem);
-  }
   .pi-key button {
     font-size: 0.77rem;
   }
@@ -637,7 +580,7 @@
     padding-top: 0.45rem;
   }
   .pi-feature {
-    grid-template-areas: "head" "wheel" "key";
+    grid-template-areas: "wheel" "key";
     grid-template-columns: minmax(0, 1fr);
     padding: 1.5rem 1.05rem 1rem;
     text-align: center;
@@ -650,24 +593,10 @@
       transparent 100%
     );
   }
-  .pi-head .pi-eyebrow,
-  .pi-key h2 {
+    .pi-key h2 {
     justify-content: center;
     gap: 0.55rem;
-    font-size: 0.7rem;
-  }
-  .pi-head .pi-eyebrow::before {
-    display: none;
-  }
-  .pi-head h1 {
-    font-size: clamp(1.95rem, 8.85vw, 2.85rem);
-    margin: 0.42rem 0;
-  }
-  .pi-head p:last-child {
-    font-size: 0.93rem;
-    max-width: 39ch;
-    text-wrap: balance;
-    margin: auto;
+    font-size: .75rem;
   }
   .pi-wheel {
     width: 105%;
@@ -692,7 +621,7 @@
   }
   .pi-key button {
     align-items: center;
-    font-size: clamp(0.7rem, 3vw, 0.84rem);
+    font-size: clamp(.75rem, 3vw, 0.84rem);
   }
   .pi-key button strong {
     font-size: 1.65rem;
@@ -825,11 +754,8 @@
   .pi-key button span svg {
     display: none;
   }
-  .pi-head h1 {
-    font-size: clamp(1.75rem, 8.65vw, 2.3rem);
-  }
   .pi-key button {
-    font-size: 0.695rem;
+    font-size: .75rem;
   }
   .pi-feature {
     padding-inline: 0.6rem;

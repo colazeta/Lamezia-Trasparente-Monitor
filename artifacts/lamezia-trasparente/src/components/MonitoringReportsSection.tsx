@@ -67,7 +67,7 @@ export function MonitoringReportsSection({
   if (reports.length === 0) return null;
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <section className="border-t border-border py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
           <Telescope className="h-5 w-5 text-brand" />

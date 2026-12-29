@@ -122,7 +122,7 @@ export function MunicipalSoil() {
           </p>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-3 text-xs font-semibold text-primary underline-offset-2">
+      <div className="mt-4 flex flex-wrap gap-x-4 border-t border-border pt-2 text-xs [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center font-semibold text-primary underline-offset-2">
         <a className="underline" href={soil.url}>
           {soil.source} · Edizione {soil.edition}
         </a>

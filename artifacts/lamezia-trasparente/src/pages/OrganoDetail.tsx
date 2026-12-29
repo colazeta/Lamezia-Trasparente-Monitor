@@ -9,7 +9,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowLeft,
-  Landmark,
   CalendarClock,
   ChevronRight,
   Info,
@@ -20,7 +19,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -94,17 +92,14 @@ export function OrganoDetail() {
       </Link>
 
       {showLoading ? (
-        <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-4">
+        <div className="border-t border-border py-6 md:py-8 space-y-4">
           <Skeleton className="h-5 w-40" />
           <Skeleton className="h-9 w-3/4" />
           <Skeleton className="h-4 w-1/2" />
         </div>
       ) : (isError && !organo) || !organo ? (
-        <Empty className="border bg-muted/20">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Landmark />
-            </EmptyMedia>
             <EmptyTitle className="font-display">Organo non trovato</EmptyTitle>
             <EmptyDescription>
               La scheda richiesta non è disponibile nelle fonti consultabili.

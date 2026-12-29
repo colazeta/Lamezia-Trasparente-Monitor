@@ -33,9 +33,7 @@
   align-items: center;
   gap: 9px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
 }
 .lt-night p,
 .lt-night em,
@@ -172,8 +170,7 @@
   min-width: 0;
 }
 .lt-kind {
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
 }
 .lt-shelf h2 {
   font: normal 25px/1.1 var(--serif);
@@ -397,7 +394,7 @@
     padding: 24px 18px;
   }
   .lt-night p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .lt-night h1 {
     font-size: clamp(35px, 10.5vw, 51px);
@@ -448,7 +445,7 @@
     margin: 5px 0 9px;
   }
   .lt-kind {
-    font-size: 9px;
+    font-size: 12px;
   }
   .lt-location {
     font-size: 12px;

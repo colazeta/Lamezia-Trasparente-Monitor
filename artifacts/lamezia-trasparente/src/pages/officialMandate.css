@@ -23,9 +23,7 @@
   color: var(--quiet);
 }
 .mandate-kicker {
-  letter-spacing: 0.07em;
-  font-size: 0.74rem;
-  text-transform: uppercase;
+  font-size: .75rem;
   font-weight: 600;
 }
 .official-mandate h2 {

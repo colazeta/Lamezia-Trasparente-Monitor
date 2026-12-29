@@ -42,6 +42,10 @@
   border-radius: 0.25rem;
 }
 .civic-service-shell :where(button, summary) { cursor: pointer; }
+/* Al tocco ogni sommario ha un bersaglio pieno, salvo misure proprie della pagina. */
+@media (pointer: coarse) {
+  :where(.civic-service-shell main summary) { min-height: 2.75rem; align-content: center; }
+}
 .civic-service-shell button:disabled { cursor: not-allowed; }
 /* Metodo e limiti: sempre raggiungibili, mai davanti al dato. */
 .method > summary {
@@ -73,6 +77,17 @@
 }
 .civic-service-shell footer a:focus-visible { outline-color: hsl(var(--primary)); }
 .civic-service-shell footer .civic-identity { font-size: 1.35rem; }
+
+/* Pagine di terzo livello: le schede diventano sezioni su filetto. */
+.civic-service-shell[data-atlas="false"] main [data-slot="card"] {
+  border-width: 1px 0 0;
+  border-color: hsl(var(--border));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.civic-service-shell[data-atlas="false"] main [data-slot="card"] > * { padding-inline: 0; background: none; }
 
 .civic-title {
   font: 650 clamp(2.15rem, 3.8vw, 3.375rem)/1.07 var(--app-font-sans);

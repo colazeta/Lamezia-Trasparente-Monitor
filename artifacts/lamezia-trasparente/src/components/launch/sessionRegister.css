@@ -90,8 +90,6 @@
 }
 .sp-row small {
   color: hsl(39 95% 78%);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   font-weight: 700;
 }
 .sp-row b {

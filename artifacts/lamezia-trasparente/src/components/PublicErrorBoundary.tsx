@@ -45,7 +45,7 @@ export class PublicErrorBoundary extends Component<
         isSessionDetail(window.location.pathname);
       return (
         <main className="container mx-auto flex min-h-[60vh] items-center justify-center px-4 py-12">
-          <section className="max-w-xl rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm">
+          <section className="border-t border-border max-w-xl py-6 text-card-foreground">
             <h1 className="text-2xl font-bold">
               Questa sezione non è disponibile al momento
             </h1>

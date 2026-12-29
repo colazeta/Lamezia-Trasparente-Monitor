@@ -12,7 +12,7 @@ export function ContractWorkAxisCard({
   const Icon = workAxis.isPublicWork ? HardHat : Building2;
 
   return (
-    <section className="rounded-2xl border border-card-border bg-card p-5 shadow-sm">
+    <section className="border-t border-border py-5">
       <div className="flex items-start gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
           <Icon className="h-5 w-5" />
@@ -25,8 +25,8 @@ export function ContractWorkAxisCard({
             <Badge
               className={
                 workAxis.cupStatus === "present"
-                  ? "border-transparent bg-emerald-100 text-emerald-800 text-[10px] shadow-none dark:bg-emerald-500/20 dark:text-emerald-300"
-                  : "border-border bg-muted text-muted-foreground text-[10px] shadow-none"
+                  ? "border-transparent bg-emerald-100 text-emerald-800 text-xs shadow-none dark:bg-emerald-500/20 dark:text-emerald-300"
+                  : "border-border bg-muted text-muted-foreground text-xs shadow-none"
               }
             >
               {workAxis.cupStatus === "present"

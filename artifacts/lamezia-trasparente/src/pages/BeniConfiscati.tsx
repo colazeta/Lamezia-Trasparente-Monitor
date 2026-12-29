@@ -10,7 +10,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   ShieldOff,
-  Info,
   MapPin,
   Building2,
   Landmark,
@@ -32,7 +31,6 @@ import {
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -58,7 +56,7 @@ function StatusBadge({ status }: { status: ConfiscatedAssetStatus }) {
   return (
     <Badge
       variant="status"
-      className={`text-[10px] ${STATUS_BADGE[status]}`}
+      className={`text-xs ${STATUS_BADGE[status]}`}
       data-testid={`badge-status-${status}`}
     >
       {STATUS_LABEL[status] ?? status}
@@ -259,9 +257,6 @@ export function BeniConfiscati() {
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Info className="h-6 w-6" />
-            </EmptyMedia>
             <EmptyTitle>Nessun bene trovato</EmptyTitle>
             <EmptyDescription>
               Non ci sono beni confiscati che corrispondono ai filtri selezionati.
@@ -283,7 +278,7 @@ function AssetCard({ asset }: { asset: ConfiscatedAsset }) {
         <div className="flex items-start justify-between gap-2">
           <StatusBadge status={asset.status} />
           {asset.tipologia && (
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" className="text-xs">
               {asset.tipologia}
             </Badge>
           )}

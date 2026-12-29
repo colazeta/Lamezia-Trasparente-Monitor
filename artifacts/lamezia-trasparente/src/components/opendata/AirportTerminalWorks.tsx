@@ -24,9 +24,9 @@ export function AirportTerminalWorks({ now = new Date() }: { now?: Date } = {}) 
   return (
     <section
       aria-labelledby="opendata-airport-terminal-works"
-      className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="mb-6 border-t border-border py-4 sm:py-5"
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+      <p className="text-xs font-semibold text-primary">
         Lavori aeroportuali · contratto
       </p>
       <h2

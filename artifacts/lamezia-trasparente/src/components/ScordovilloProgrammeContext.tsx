@@ -69,7 +69,7 @@ export function ScordovilloProgrammeContext({
     <aside
       ref={programmeRef}
       aria-labelledby="scordovillo-avanzamento"
-      className="mt-3 space-y-2 rounded-xl border border-border bg-card px-4 py-3"
+      className="mt-3 space-y-2 border-t border-border py-3"
     >
       <div>
         <p className="text-xs text-muted-foreground">
