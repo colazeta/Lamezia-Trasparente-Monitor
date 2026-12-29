@@ -29,7 +29,7 @@
     ),
     url("../assets/sezioni/sala-consiglio.webp") center center/cover,
     var(--dr-sea);
-  color: var(--dr-paper);
+  color: var(--dr-on);
 }
 .decision-hero span {
   color: var(--dr-gold);

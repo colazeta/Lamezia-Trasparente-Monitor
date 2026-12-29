@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-29",
+    branch: "sito",
+    kind: "revision",
+    title: "Ogni pagina nella sua scena",
+    text: "Trentotto pagine mostrano un particolare del manifesto della loro raccolta. Albo, Delibere e Cronache si leggono meglio anche di sera.",
+    href: "/esplora",
+    ref: NUMERO,
+  },
+  {
+    on: "2026-12-29",
     branch: "legalita",
     kind: "revision",
     title: "Cronaca e presìdi comunali",
