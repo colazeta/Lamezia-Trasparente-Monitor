@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-29",
+    branch: "legalita",
+    kind: "revision",
+    title: "Cronache, confronto fra due anni",
+    text: "Mesi e categorie del 2026 accanto al 2025. La mappa si filtra per anno, le schede si sfogliano una dopo l’altra.",
+    href: "/cronaca/",
+    ref: NUMERO,
+  },
+  {
+    on: "2026-12-29",
     branch: "decisioni",
     kind: "revision",
     title: "Nell’Albo prima l’atto",

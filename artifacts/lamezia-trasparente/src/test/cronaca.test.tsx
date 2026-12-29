@@ -4,6 +4,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from "@testing-library/react";
 import axe from "axe-core";
@@ -480,6 +481,27 @@ describe("Sviluppi, collegamenti e riuso", () => {
     }
     expect(episodioDa("#fatto-inesistente")).toBeUndefined();
     expect(episodioDa("#statistiche")).toBeUndefined();
+  });
+
+  it("passa all’episodio vicino e chiude quello aperto", async () => {
+    const { container } = render(<Cronaca />);
+    const apri = (i: number) => container.querySelector<HTMLElement>(`[id="fatto-${archivio![i].event_id}"]`)!;
+    fireEvent.click(apri(5).querySelector("h3 button")!);
+    const altri = within(apri(5)).getByRole("navigation", { name: "Altri episodi" });
+    fireEvent.click(within(altri).getByRole("button", { name: /^Precedente/ }));
+    await waitFor(() => expect(document.activeElement).toBe(apri(6)));
+    expect(apri(6).querySelector("details")!.open).toBe(true);
+    expect(screen.getByRole("button", { name: "Pagina 2" })).toHaveAttribute("aria-current", "page");
+    expect(within(apri(6)).getByRole("button", { name: /^Più recente/ })).toBeTruthy();
+  });
+
+  it("non confronta il primo anno dell’archivio con quello prima", () => {
+    window.history.replaceState(null, "", "/cronaca/?periodo=2025#statistiche");
+    const { container } = render(<Cronaca />);
+    expect(container.querySelector(".cr-sintesi")!.textContent).toContain("non reati avvenuti");
+    expect(container.querySelector(".cr-sintesi")!.textContent).not.toContain("2024");
+    expect(container.querySelector(".cr-legenda")!.textContent).toBe("2025");
+    expect(screen.queryByRole("button", { name: "Differenze" })).toBeNull();
   });
 
   it("conserva i filtri in un indirizzo e ignora i valori sconosciuti", () => {

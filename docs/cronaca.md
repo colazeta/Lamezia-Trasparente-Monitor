@@ -43,9 +43,19 @@ Per la rappresentazione si riusano il livello comunale dell’Atlante con attrib
 
 La scheda Mappa si apre anche da `/cronaca/#mappa`. La vista iniziale considera gli episodi della rassegna che suggeriscono una possibile fattispecie di reato. Per ogni nuova scheda e a ogni rettifica, leggere le fonti e aggiornare `src/data/cronacaIpotesi.json` con l’identificativo e il motivo sintetico di inclusione. Occorre un atto descritto dalle fonti (per esempio un furto), una specifica ipotesi o un riscontro investigativo pertinente. Il solo verificarsi di un incendio o di un incidente non basta. In caso di dubbio lasciare la scheda nella sola vista «Tutta la cronaca». La selezione editoriale è distinta dalla classificazione giudiziaria e non modifica il catalogo o le schede.
 
-Ogni evento distinto contribuisce con peso uno, indipendentemente da articoli, testate e tipologie. I casi noti solo a livello comunale contano in elenco, senza posizione sulla mappa. Il peso viene distribuito lungo il tracciato disponibile in proporzione alla lunghezza oppure, in assenza del tracciato, uniformemente nella finestra indicativa del luogo. Le finestre approssimano l’incertezza del riferimento geografico e non sono confini reali. Riferimenti ampi diluiscono il colore, quelli sovrapposti sommano i contributi e la sfumatura può superare i confini. Non si può dedurre la posizione del singolo fatto.
+Ogni evento distinto contribuisce con peso uno, indipendentemente da articoli, testate e tipologie. I casi noti solo a livello comunale contano in elenco, senza posizione sulla mappa. Il peso viene distribuito lungo il tracciato disponibile in proporzione alla lunghezza oppure, in assenza del tracciato, nell’ellisse della finestra indicativa, dal centro verso il bordo. Le finestre approssimano l’incertezza del riferimento geografico e non sono confini reali. Riferimenti ampi diluiscono il colore, quelli sovrapposti sommano i contributi e la sfumatura può superare i confini. Non si può dedurre la posizione del singolo fatto.
 
-La griglia locale di 100 m usa Mercatore con scala calibrata a 38,93° N. Il filtro gaussiano normalizzato ha deviazione standard di 500 m e troncamento a 1.500 m per asse. La legenda indica una densità stimata di episodi per km² nel periodo selezionato, con colore saturo da 3 in su. Scala e raggio restano invariati a ogni zoom e con i filtri. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità.
+La griglia locale di 50 m usa Mercatore con scala calibrata a 38,93° N. Il filtro gaussiano normalizzato ha deviazione standard di 400 m sui tracciati e da 650 a 1.400 m nelle aree, con troncamento a tre deviazioni per asse. La legenda indica una densità stimata di episodi per km² nel periodo selezionato, con colore saturo da 4 in su. Scala e raggio restano invariati a ogni zoom e con i filtri. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità.
+
+### Forma delle tre viste
+
+(#NUMERO, [confronto](design/confronti/cronache.webp)) Seguono i prototipi in `design/riferimenti-2026-12-28`: registro v2, mappa v3, scheda, statistiche v3. Le statistiche riprendono la logica della PR #2624.
+
+- **Ultime.** Data e categoria sul petrolio, titolo sulla carta. Sotto il titolo il luogo, se è più preciso del comune, e il numero di articoli. Dal computer si legge anche l’inizio del racconto. La riga aperta diventa la testata della scheda, con l’episodio più recente e il precedente in fondo.
+- **Mappa.** I comandi stanno sulla carta. Sopra, che cosa si conta e l’anno. Sotto, quanti episodi hanno una zona e quanti no. Il profilo di un luogo prende il posto dell’elenco.
+- **Statistiche.** Stesso periodo dei due anni, mesi conclusi. Il 2025 non ha un anno di confronto perché l’archivio comincia lì. Sabbia l’anno prima, verde petrolio l’anno scelto, in ogni grafico.
+
+La palette (`--stamp`, `--paper`, `--teal`, `--sand`, `--rust`) sta in testa a `cronaca.css`. Dentro la pagina i comandi usano il petrolio, di sera la sabbia, al posto del blu del sito.
 
 ## Fonti e aggiornamenti
 
