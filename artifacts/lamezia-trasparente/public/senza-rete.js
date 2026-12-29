@@ -123,30 +123,34 @@ const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 let busy = false;
 function say(text) { title.textContent = text; document.title = text + " — a Lumera"; }
 if (navigator.onLine) say("Il sito non risponde");
+const reached = () => fetch(location.href, { method: "HEAD", cache: "no-store" }).then(() => true, () => false);
 async function tryAgain() {
   if (busy) return;
   busy = true;
   root.classList.add("try");
-  try {
-    await Promise.all([fetch(location.href, { method: "HEAD", cache: "no-store" }), wait(450)]);
-  } catch {
-    await wait(450);
-    root.classList.remove("try");
-    say(navigator.onLine ? "Il sito non risponde" : "Non c’è rete");
-    busy = false;
-    return;
-  }
+  const [found] = await Promise.all([reached(), wait(450)]);
+  if (found) return light();
+  root.classList.remove("try");
+  say(navigator.onLine ? "Il sito non risponde" : "Non c’è rete");
+  busy = false;
+}
+async function light() {
+  busy = true;
   const picture = document.querySelector(".light img"), flame = new Image();
   picture.src = "${folder}scena-media.webp";
   flame.src = "${folder}fiamma.webp";
   await Promise.race([Promise.allSettled([picture.decode(), flame.decode()]), wait(2500)]);
   document.querySelector(".flame").style.backgroundImage = "url(" + flame.src + ")";
-  say("La rete è tornata");
+  say(title.textContent.startsWith("Il sito") ? "Il sito è tornato" : "La rete è tornata");
   root.classList.add("lit");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) await wait(1500);
   location.reload();
 }
 document.querySelector("button").onclick = tryAgain;
 addEventListener("online", tryAgain);
+// Un Wi-Fi senza internet non avvisa quando la rete torna: si guarda ogni tanto, a pagina visibile.
+setInterval(async () => {
+  if (!busy && !document.hidden && (await reached()) && !busy) light();
+}, 7000);
 </script>
 </html>`;

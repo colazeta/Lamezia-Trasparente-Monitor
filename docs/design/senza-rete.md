@@ -1,6 +1,6 @@
 # Il sito senza rete
 
-Chi apre o ricarica una pagina senza rete trova la lumera spenta: «Non c’è rete» e «Riprova». Quando la rete torna, la fiamma si accende e la pagina si apre da sola.
+Chi apre o ricarica una pagina senza rete trova la lumera spenta: «Non c’è rete» e «Riprova». Quando la rete torna, la fiamma si accende e la pagina si apre da sola. Un Wi-Fi senza internet non segnala il ritorno, quindi a pagina visibile si controlla ogni sette secondi.
 
 Lo fa `public/senza-rete.js`, un service worker che resta sul dispositivo del visitatore.
 
