@@ -39,6 +39,16 @@ describe("PNRR page static feed", () => {
     vi.useRealTimers();
     window.history.replaceState({}, "", "/pnrr");
   });
+  it("shows the separately dated AgID edition without treating states as payments", () => {
+    window.history.replaceState({}, "", "/pnrr");
+    renderCivic(<Router><Pnrr /></Router>);
+    const edition = screen.getByRole("link", { name: "Dati ReGiS su Lamezia (JSON)" });
+    expect(edition).toHaveAttribute("href", "https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json");
+    expect(edition.parentElement).toHaveTextContent(/16 nov\.? 2026/i);
+    expect(edition.parentElement).toHaveTextContent("20 CUP, 5 indicati come conclusi dalla fonte");
+    expect(edition.parentElement).toHaveTextContent("Non aggiorna le schede OpenCUP né i pagamenti ReGiS");
+  });
+
   it("separates regional and municipal payments, keeps the query shareable and opens the right CUP", () => {
     window.history.replaceState({}, "", "/pnrr?vista=pagamenti&spesa=regione");
     renderCivic(<Router><Pnrr /></Router>);
