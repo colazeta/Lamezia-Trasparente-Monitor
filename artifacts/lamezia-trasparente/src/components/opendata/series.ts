@@ -14,7 +14,6 @@ export const pop = "lamezia-demographic-trend",
   air = "lamezia-air-traffic-monthly",
   weather = "lamezia-climate-daily",
   fuel = "carburanti",
-  census = "istat-census-sections-lamezia-2023",
   marrow = "ibmdr-donazione-midollo-2025";
 export const topics = [
   pop,
@@ -25,7 +24,6 @@ export const topics = [
   "lamezia-household-composition-2023",
   "lamezia-families-children",
   "lamezia-foreign-residents-age-sex",
-  census,
   marrow,
   "lamezia-pnrr-projects",
   "beni-confiscati-lamezia-documentati",
@@ -194,33 +192,6 @@ export async function getSeries(id: string): Promise<Series> {
         }),
       ),
     };
-  if (id === census) {
-    const { withPublicBasePath } = await import("@/lib/publicBasePath");
-    const response = await fetch(
-      withPublicBasePath(`/ricerca/${id}/data.json`),
-    );
-    if (!response.ok) throw Error("sections");
-    const sections: Record<string, number | string | null>[] =
-      await response.json();
-    return {
-      source: "ISTAT · confini 2021",
-      fields: ["Residenti", "Famiglie", "Abitazioni"],
-      note: "Sezioni di censimento, non quartieri. Confronto 2023 e 2021 solo per le sezioni con valori in entrambi gli anni.",
-      category: true,
-      rows: sections.map((row) => {
-        const values = (year: string) =>
-          ["residenti", "famiglie", "abitazioni"].map((k) => {
-            const n = row[k + "_" + year];
-            return typeof n === "number" ? n : null;
-          });
-        return {
-          label: String(row.sezione_censimento_id),
-          values: values("2023"),
-          previous: values("2021"),
-        };
-      }),
-    };
-  }
   if (id === "lamezia-pnrr-projects") {
     const [{ LAMEZIA_PNRR_STATIC_DATA }, { matchPayments, paymentData }] = await Promise.all([
       import("@/data/lameziaPnrr"), import("@/lib/pnrrPayments"),

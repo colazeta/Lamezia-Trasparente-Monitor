@@ -257,7 +257,7 @@ body > [data-state]:has(+ .ap-dialog) { z-index: 170; }
 .ap-paths a > span { flex: 1; min-width: 0; }
 .ap-paths small { font-size: .8125rem; font-weight: 450; letter-spacing: -.01em; line-height: 1.4; margin-top: 2px; }
 /* Un numero dispari di strade: la prima prende tutta la riga. */
-.ap-paths:not(.ap-doors) a:first-child:nth-last-child(odd) { grid-column: 1/-1; }
+.ap-paths a:first-child:nth-last-child(odd) { grid-column: 1/-1; }
 .ap-figures b { font-size: clamp(1.3125rem,6.1vw,1.875rem); font-variant-numeric: lining-nums; }
 .ap-trend { margin: 16px 0 4px; }
 .ap-trend > div { position: relative; display: flex; height: 9.5rem; padding-top: 1.6rem; }
@@ -277,11 +277,8 @@ body > [data-state]:has(+ .ap-dialog) { z-index: 170; }
   .ap-rows strong { font-size: 1.125rem; }
   .ap-rows small, .ap-column > section > p, #opening-number > p { font-size: .9375rem; }
   .ap-paths small { font-size: .875rem; }
-  .ap-doors, .ap-paths:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 5%; }
+  .ap-paths:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 5%; }
   .ap-paths:has(> :nth-child(3):last-child) a:first-child { grid-column: auto; }
-  .ap-doors a { align-items: flex-start; padding-block: 20px; min-height: 8.5rem; }
-  .ap-doors a > span { margin-top: 1px; }
-  .ap-doors a > svg:last-child { margin-top: 4px; }
   .ap-figures b { font-size: clamp(1.75rem,2.5vw,2.75rem); }
   .ap-trend > div { height: 12.5rem; }
 }
