@@ -64,7 +64,6 @@ export const DATA = branch("dati", "Dati", [
   ["/fonti-dati", "Fonti", "Da dove arrivano i dati"],
   ["/stato-monitoraggio", "Stato delle fonti", "Quanto sono aggiornate"],
   ["/metodologia", "Metodologia", "Come leggere i numeri"],
-  ["/aggiornamenti", "Notifiche", "Segui gli atti e i contratti che ti interessano"],
   ["/feeds", "Feed", "Per seguire gli aggiornamenti"],
   ["/sviluppatori", "API", "Per chi sviluppa"],
 ]);
@@ -108,7 +107,7 @@ export const SHELF: readonly Branch[] = [
     ],
   ]),
   ATLAS,
-  branch("tradizioni", "Tradizioni", [
+  branch("tradizioni", "Memorie", [
     ["/natale", "Natale lametino", "Feste, cibi e canti dall’Immacolata all’Epifania"],
     ["/vocabolario", "Vocabolario", "Le parole del dialetto, con le varianti"],
     ["/grammatica", "Grammatica", "Come funziona il lametino"],

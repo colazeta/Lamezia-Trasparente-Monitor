@@ -1,5 +1,7 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { SessionCoverage, SessionPlayer } from "./SessionCoverage";
+import { SessionReplay } from "./SessionReplay";
+import { recordingsFor } from "@/data/sessionRecordings";
 import { Link } from "wouter";
 import {
   AlertTriangle,
@@ -34,6 +36,7 @@ import {
   type CouncilSessionV0FieldStatus,
   type CouncilSessionV0SourceReviewStatus,
 } from "@/data/councilSessionV0";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 function formatDate(value: string) {
   const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
@@ -166,7 +169,7 @@ export function CouncilSessionV0Notice({
 }) {
   if (session.isDemoFixture) {
     return (
-      <div className="rounded-2xl border border-amber-300/50 bg-amber-50 p-4 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+      <div className="border-t border-border py-4 text-amber-950 dark:text-amber-100">
         <div className="flex gap-3">
           <AlertTriangle
             className="mt-0.5 h-5 w-5 shrink-0"
@@ -192,7 +195,7 @@ export function CouncilSessionV0Notice({
 
   if (!session.provenance) {
     return (
-      <div className="rounded-2xl border border-amber-300/50 bg-amber-50 p-4 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+      <div className="border-t border-border py-4 text-amber-950 dark:text-amber-100">
         <div className="flex gap-3">
           <AlertTriangle
             className="mt-0.5 h-5 w-5 shrink-0"
@@ -220,7 +223,7 @@ export function CouncilSessionV0Notice({
   }
 
   return (
-    <div className="rounded-2xl border border-brand/30 bg-brand/5 p-4">
+    <div className="border-t border-border py-4">
       <div className="flex gap-3">
         <ShieldCheck
           className="mt-0.5 h-5 w-5 shrink-0 text-brand"
@@ -282,10 +285,10 @@ function SessionMark({ session }: { session: CouncilSessionV0 }) {
 function SessionWhen({ session, full = false }: { session: CouncilSessionV0; full?: boolean }) {
   const value = officialSessionDate(session);
   if (!value) {
-    // The crossed-out calendar beside the title already says it to those who see.
+    // In elenco lo dice già il calendario barrato accanto al titolo. Nella testata della scheda no.
     return session.isDemoFixture
       ? <span className="session-when session-unconfirmed">Esempio dimostrativo</span>
-      : <span className="sr-only">Senza data</span>;
+      : <span className={full ? "session-when" : "sr-only"}>Senza data</span>;
   }
   const instant = new Date(value);
   const timed = value.includes("T");
@@ -499,8 +502,13 @@ function SessionAgenda({ field }: { field: CouncilSessionV0["agenda"] }) {
 
 export function CouncilSessionV0Detail({
   session,
+  back,
+  tools,
 }: {
   session: CouncilSessionV0;
+  /** Il ritorno al calendario e le azioni sulla scheda, dentro la testata. */
+  back?: ReactNode;
+  tools?: ReactNode;
 }) {
   const isDemo = session.isDemoFixture;
   const followUpDocuments = [
@@ -554,6 +562,7 @@ export function CouncilSessionV0Detail({
     : [];
   const hasDocuments = decisionSources.length > 0 || availableFollowUpDocuments.length > 0;
   const withVotes = session.id === sittingId && !isDemo && !!decisionProvenance && session.agenda.sourceStatus === "verificato";
+  const hasRecording = !isDemo && recordingsFor(session.id).length > 0;
   const sectionLinkClass = "session-jump";
 
   const documents = (
@@ -566,7 +575,7 @@ export function CouncilSessionV0Detail({
         <div>
           <h2
             id="session-documents-title"
-            className="font-display text-xl font-bold tracking-tight"
+            className="title-block"
           >
             {decisionSources.length > 0 ? "Delibere della seduta" : "Documenti e registrazioni"}
           </h2>
@@ -646,24 +655,25 @@ export function CouncilSessionV0Detail({
 
   return (
     <article className="session-programme">
-      <header className="session-masthead" data-council={session.kind==="council" && !isDemo}>
-        <div className="session-masthead-grid">
-          <SessionMark session={session} />
-          <div className="min-w-0">
-            <SessionWhen session={session} full />
-            <h1 className="civic-title">{displayTitle}</h1>
-            {withVotes && <p>12:08 · Sala consiliare Renato Luisi</p>}
-            {session.venue && <p>{session.venue}</p>}
-            {session.secondConvocationAt && (
-              <p>
-                Eventuale seconda convocazione ·{" "}
-                <time dateTime={session.secondConvocationAt}>
-                  {formatDate(session.secondConvocationAt)}
-                </time>
-              </p>
-            )}
-          </div>
-        </div>
+      <div className="session-masthead">
+        <SectionCover
+          section="sedute"
+          back={back}
+          kicker={<SessionWhen session={session} full />}
+          title={displayTitle}
+        >
+          {withVotes && <p>12:08 · Sala consiliare Renato Luisi</p>}
+          {session.venue && <p>{session.venue}</p>}
+          {session.secondConvocationAt && (
+            <p>
+              Eventuale seconda convocazione ·{" "}
+              <time dateTime={session.secondConvocationAt}>
+                {formatDate(session.secondConvocationAt)}
+              </time>
+            </p>
+          )}
+          {tools && <div className="lumera-tools">{tools}</div>}
+        </SectionCover>
 
         <div className="session-review">
           <dl>
@@ -697,13 +707,16 @@ export function CouncilSessionV0Detail({
             </p>
           </div>
         </div>
-      </header>
+      </div>
 
       <nav
         aria-label="Sezioni della scheda"
         className="session-index sv-index"
       >
         <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
+          {hasRecording && (
+            <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Che cosa si è detto</a>
+          )}
           {agendaAvailable && (
             <a href="#ordine-del-giorno" className={sectionLinkClass} aria-label="Ordine del giorno"><ListOrdered aria-hidden size={20}/>{withVotes?"Agenda":"Ordine del giorno"}</a>
           )}
@@ -726,6 +739,8 @@ export function CouncilSessionV0Detail({
         </div>
       </nav>
 
+      {hasRecording && <SessionReplay key={session.id} session={session.id} />}
+
       {agendaAvailable && (
         <section
           id="ordine-del-giorno"
@@ -737,7 +752,7 @@ export function CouncilSessionV0Detail({
               <div className="flex items-center gap-2.5">
                 <h2
                   id="session-agenda-title"
-                  className="font-display text-2xl font-bold tracking-tight"
+                  className="title-section"
                 >
                   Ordine del giorno
                 </h2>
@@ -884,7 +899,7 @@ export function CouncilSessionV0Detail({
                   {session.provenance.supplementalEvidence.map((evidence) => (
                     <li
                       key={evidence.publicationNumber}
-                      className="rounded-xl border border-border p-3"
+                      className="border-t border-border py-3"
                     >
                       <SourceLink
                         href={evidence.sourceUrl}
