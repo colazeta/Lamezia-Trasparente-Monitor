@@ -51,7 +51,7 @@ export function ForeignResidentsDatasetCard() {
               Popolazione e società
             </span>
             <h2
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
               id="stranieri-eta-sesso-title"
             >
               Stranieri per sesso ed eta - Lamezia Terme

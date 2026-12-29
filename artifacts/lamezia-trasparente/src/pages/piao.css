@@ -244,10 +244,8 @@
 .pi-lead h2,
 .pi-method h2 {
   color: var(--pi-ink);
-  font-size: clamp(1.1rem, 1.65vw, 1.3rem);
-  line-height: 1.25;
-  letter-spacing: -0.035em;
-  font-weight: 670;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .pi-lead p,
 .pi-note,
@@ -443,7 +441,6 @@
 }
 .pi-method h2 {
   margin: 1.6rem 0 0.75rem;
-  font-size: 1.3rem;
 }
 .pi-method p {
   max-width: 80ch;

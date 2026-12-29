@@ -200,8 +200,8 @@
   scrollbar-width: thin;
 }
 .bike-panel h2 {
-  font: 670 1.38rem/1.18 var(--app-font-display);
-  letter-spacing: -0.03em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
   margin: 4px 0 10px;
 }
 .bike-atlas h3 {

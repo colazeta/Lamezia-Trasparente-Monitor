@@ -22,7 +22,7 @@
   letter-spacing: -.035em;
   line-height: 1.2;
 }
-.foia-page h2 { font-size: clamp(1.375rem, 2vw, 1.7rem); }
+.foia-page h2 { font: var(--title-section); letter-spacing: var(--title-track); }
 .foia-page h3 { font-size: 1.1875rem; }
 .foia-page :is(.foia-quiet, small, .foia-warning, .foia-local, .foia-fields p) {
   color: hsl(var(--muted-foreground));

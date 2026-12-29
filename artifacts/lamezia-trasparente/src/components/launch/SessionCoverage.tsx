@@ -396,7 +396,7 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
       <div className="press-top">
         <h2
           id="session-context-title"
-          className="font-display text-xl font-bold tracking-tight"
+          className="title-block"
         >
           Copertura della seduta
         </h2>

@@ -211,7 +211,7 @@ export function InterventiEvidence() {
 
   return (
     <div className="civic-wrap evidence-page">
-      <SectionCover section="partecipa" title="Interventi locali valutati">
+      <SectionCover section="partecipa" title="Che cosa funziona altrove">
         <p>
           Misure provate altrove: risultati osservati, limiti dello studio e
           condizioni per usarle a Lamezia.

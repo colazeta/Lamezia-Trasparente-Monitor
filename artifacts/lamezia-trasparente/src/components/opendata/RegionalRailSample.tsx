@@ -19,7 +19,7 @@ export function RegionalRailSample() {
       </p>
       <h2
         id="opendata-regional-rail-sample"
-        className="mt-1 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 text-foreground"
       >
         Salite e discese dai treni regionali
       </h2>

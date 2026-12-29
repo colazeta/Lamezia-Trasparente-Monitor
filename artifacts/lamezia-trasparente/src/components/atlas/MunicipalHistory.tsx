@@ -85,7 +85,7 @@ export function MunicipalHistory() {
         <div className="min-w-0">
           <h2
             id="storia-comunale-titolo"
-            className="font-display text-xl font-bold"
+            className="title-block"
           >
             Lamezia ai censimenti
           </h2>

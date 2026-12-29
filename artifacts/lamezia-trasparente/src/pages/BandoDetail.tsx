@@ -186,7 +186,7 @@ export function BandoDetail() {
 
           {bando.description?.trim() && (
             <Card className="p-5">
-              <h2 className="mb-2 font-display text-lg font-semibold">
+              <h2 className="title-block mb-2">
                 Descrizione
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -197,7 +197,7 @@ export function BandoDetail() {
 
           {bando.eligibility?.trim() && (
             <Card className="p-5">
-              <h2 className="mb-2 font-display text-lg font-semibold">
+              <h2 className="title-block mb-2">
                 Requisiti di partecipazione
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -207,7 +207,7 @@ export function BandoDetail() {
           )}
 
           <Card className="p-5">
-            <h2 className="mb-1 font-display text-lg font-semibold">
+            <h2 className="title-block mb-1">
               Riscontri di partecipazione
             </h2>
             <p className="mb-4 text-sm text-muted-foreground">

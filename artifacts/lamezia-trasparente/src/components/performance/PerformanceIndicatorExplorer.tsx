@@ -55,7 +55,7 @@ export function PerformanceIndicatorExplorer({
           </p>
           <h2
             id="indicator-explorer-heading"
-            className="mt-1 text-2xl font-display font-bold tracking-tight"
+            className="title-section mt-1"
           >
             Indicatori disponibili
           </h2>

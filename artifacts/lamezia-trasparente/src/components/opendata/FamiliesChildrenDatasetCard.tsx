@@ -55,7 +55,7 @@ export function FamiliesChildrenDatasetCard() {
               Popolazione e società
             </span>
             <h2
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
               id="famiglie-figli-title"
             >
               Famiglie per numero di figli - Lamezia Terme

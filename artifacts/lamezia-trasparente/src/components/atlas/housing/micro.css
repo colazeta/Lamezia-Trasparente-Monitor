@@ -57,8 +57,7 @@
   background: transparent;
   color: var(--ink);
   font:
-    15px Arial,
-    sans-serif;
+    15px var(--app-font-sans);
 }
 .hm .md-finder > select {
   width: 24%;

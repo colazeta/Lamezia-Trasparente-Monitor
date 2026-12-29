@@ -195,7 +195,9 @@ export function SedutaDetail() {
 
   return (
     <div className="session-detail-page civic-wrap">
-      {!staticSession && <SessionReturnLink key={routeId} />}
+      {!staticSession && (isLoading || (!isError && seduta)) && (
+        <SessionReturnLink key={routeId} />
+      )}
       {staticSession ? (
         <>
           <PageMeta
@@ -246,6 +248,7 @@ export function SedutaDetail() {
       ) : isError || !seduta ? (
         <RecordUnavailable
           error={error}
+          back={<SessionReturnLink key={routeId} />}
           missing="Seduta non trovata"
           unpublished="Non è fra le sedute raccolte dal sito. Il calendario è parziale."
           onRetry={() => void refetch()}
@@ -315,7 +318,7 @@ export function SedutaDetail() {
           {sedutaOdgPoints.length > 0 && (
             <>
               <div className="mb-6 flex items-center gap-2.5">
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   Ordine del giorno
                 </h2>
               </div>
@@ -382,7 +385,7 @@ export function SedutaDetail() {
           {hasStoria && (
             <>
               <div className="mt-10 mb-6 flex items-center gap-2.5">
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   Storia collegata
                 </h2>
               </div>

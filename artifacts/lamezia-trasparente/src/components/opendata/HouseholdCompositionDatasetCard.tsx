@@ -52,7 +52,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
               Popolazione e società
             </span>
             <h2
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
               id="famiglie-componenti-title"
             >
               {title}

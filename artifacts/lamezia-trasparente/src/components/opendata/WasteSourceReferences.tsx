@@ -56,7 +56,7 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
       </p>
       <h2
         id="opendata-waste-sources"
-        className="mt-1 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 text-foreground"
       >
         Rifiuti e raccolta differenziata
       </h2>

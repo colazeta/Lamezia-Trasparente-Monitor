@@ -42,6 +42,8 @@
   line-height: 1.45;
   color: hsl(var(--muted-foreground));
 }
+.replay-out { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; font-weight: 600; color: hsl(var(--primary)); }
+.replay-out:hover { text-decoration: underline; text-underline-offset: .2em; }
 .replay-words:has(article) > p[role="status"] { display: none; }
 .replay-read {
   display: flex;
@@ -79,7 +81,7 @@
 }
 
 .replay-list { margin-bottom: 1.75rem; }
-.replay-list h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.03em; }
+.replay-list h2 { font: var(--title-section); letter-spacing: var(--title-track); }
 .replay-list ul { margin-top: .5rem; border-bottom: 1px solid hsl(var(--border)); }
 .replay-list a {
   display: flex;

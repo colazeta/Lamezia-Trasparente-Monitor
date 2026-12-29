@@ -154,7 +154,7 @@ export function BeneConfiscatoDetail() {
 
           {asset.description?.trim() && (
             <Card className="p-5">
-              <h2 className="mb-2 font-display text-lg font-semibold">
+              <h2 className="title-block mb-2">
                 Descrizione
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">

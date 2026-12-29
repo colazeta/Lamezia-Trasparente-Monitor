@@ -3,8 +3,8 @@
   max-width: 62rem;
 }
 .acts-page h2 {
-  font: 680 1.25rem/1.25 var(--app-font-sans);
-  letter-spacing: -0.03em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .acts-page > section {
   margin-top: 2rem;

@@ -67,6 +67,8 @@
 .lumera-caption svg { flex: none; }
 .civic-service-shell .lumera-cover :focus-visible { outline-color: currentColor; }
 .pnrr-heading:has(> .lumera-cover) { display: block; }
+/* La scheda che non si può mostrare tiene la fascia della sua raccolta. */
+.civic-service-shell main div:has(> [data-record-state]) { padding-top: 0; }
 /* Tocca la riga delle sezioni vicine: nessuno stacco bianco sopra la notte. */
 .civic-service-shell :has(> .lumera-cover:first-child, > .pnrr-heading > .lumera-cover) { padding-top: 0; }
 @media (max-width: 54.99rem) {

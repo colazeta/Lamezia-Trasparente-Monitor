@@ -24,7 +24,7 @@ export function SourceAvailabilityNotice({
         <div>
           <h2
             id="source-availability-title"
-            className="font-display text-lg font-bold"
+            className="title-block"
           >
             {title}
           </h2>

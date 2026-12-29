@@ -661,7 +661,7 @@ export function AtlanteElettorale() {
       ) : (
         <div className="vote-loader" role="status">
           <MapIcon size={28} aria-hidden />
-          <h2 className="text-xl font-semibold">Atlante elettorale</h2>
+          <h2 className="title-block">Atlante elettorale</h2>
           <p>Risultati ufficiosi e confini stimati.</p>
           {data === null ? (
             <>

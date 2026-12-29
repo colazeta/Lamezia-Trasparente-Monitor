@@ -5,10 +5,8 @@
   overflow-wrap: anywhere;
 }
 .civic-workforce h2 {
-  font-size: clamp(1.375rem, 2.15vw, 1.85rem);
-  line-height: 1.18;
-  font-weight: 650;
-  letter-spacing: -.042em;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .civic-workforce :is(h3, h4) {
   font-size: 1.075rem;
@@ -122,8 +120,6 @@
 .work-totals dd { font-size: clamp(1.35rem, 2vw, 1.875rem); font-weight: 640; letter-spacing: -.04em; }
 .work-totals small { display: block; font-size: .815rem; font-weight: 400; letter-spacing: 0; line-height: 1.38; }
 .work-figures dd { font-size: .95rem; line-height: 1.45; font-weight: 560; }
-.work-sample { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: .35rem 1.5rem; border-top: var(--work-line); padding-block: 1rem; }
-.work-sample > details { grid-column: 1 / -1; }
 .work-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 1rem; gap: .75rem 1rem; }
 .work-filters label { font-size: .875rem; font-weight: 580; }
 .work-filters select, .work-search {
@@ -144,7 +140,7 @@
 .work-filters select:focus-visible, .work-search:focus-within { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
 .work-links { min-height: 2.75rem; }
 @media (max-width: 59rem) {
-  .work-split, .work-sample { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .work-split { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .work-official > section + section { padding-top: 1.35rem; border-top: var(--work-line); }
   .work-totals { grid-template-columns: repeat(2,minmax(0, 1fr)); }
 }

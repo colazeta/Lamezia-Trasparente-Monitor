@@ -5,10 +5,8 @@
 }
 .fd-page > section { margin-top: 2.25rem; }
 .fd-page h2 {
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
-  font-weight: 650;
-  letter-spacing: -.04em;
-  line-height: 1.3;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .fd-page h2 + p { margin-top: .25rem; }
 .fd-page section > p { color: hsl(var(--muted-foreground)); font-size: .94rem; line-height: 1.5; }

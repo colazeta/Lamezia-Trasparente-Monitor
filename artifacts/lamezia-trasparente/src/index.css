@@ -82,7 +82,7 @@
 /* =========================================================================
    a Lumera — civic brand identity, the oil lamp shaped like the Bastione di Malta
    Civic Trust Blue base + Activist Vermilion accent.
-   Display: Space Grotesk · Body: Inter
+   Un solo carattere, Inter. Georgia per gli accenti, dichiarata nelle pagine.
    ========================================================================= */
 
 /* LIGHT MODE */
@@ -187,8 +187,8 @@
   --chart-5: 36 92% 48%;
 
   --app-font-sans: 'Inter', 'Inter riserva', system-ui, sans-serif;
-  --app-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --app-font-mono: 'Space Grotesk', Menlo, monospace;
+  --app-font-display: var(--app-font-sans);
+  --app-font-mono: var(--app-font-sans);
 
   --radius: 0.5rem;
   --tracking-normal: 0em;

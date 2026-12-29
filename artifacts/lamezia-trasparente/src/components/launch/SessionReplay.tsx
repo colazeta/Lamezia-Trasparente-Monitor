@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
-import { CouncilReader } from "@/pages/CouncilReader";
+import { CouncilReader, sourceLink } from "@/pages/CouncilReader";
 import { archiveKinds, archiveOrigins, useSessionArchive } from "@/lib/sessionArchive";
 import { clock } from "@/lib/sessionWords";
 import {
@@ -134,6 +134,11 @@ export function SessionReplay({ session }: { session: string }) {
             Ripresa di {recording.publisher}, non del Comune. Può essere incompleta.
             {video && from === null && " Il video si carica da YouTube dopo il clic."}
           </p>
+          {video && from !== null && (
+            <a className="replay-out" href={sourceLink(video, from * 1000)} target="_blank" rel="noreferrer">
+              Non parte? Apri su YouTube <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
         </div>
         <div className="replay-words">
           {reading ? (

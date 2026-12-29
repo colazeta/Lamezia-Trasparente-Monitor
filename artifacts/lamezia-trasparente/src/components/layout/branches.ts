@@ -107,7 +107,7 @@ export const SHELF: readonly Branch[] = [
     ],
   ]),
   ATLAS,
-  branch("tradizioni", "Tradizioni", [
+  branch("tradizioni", "Memorie", [
     ["/natale", "Natale lametino", "Feste, cibi e canti dall’Immacolata all’Epifania"],
     ["/vocabolario", "Vocabolario", "Le parole del dialetto, con le varianti"],
     ["/grammatica", "Grammatica", "Come funziona il lametino"],

@@ -171,12 +171,12 @@ describe("la pagina Novità", () => {
     const filters = within(
       screen.getByRole("group", { name: "Filtra le novità" }),
     );
-    fireEvent.click(filters.getByRole("button", { name: "Tradizioni" }));
+    fireEvent.click(filters.getByRole("button", { name: "Memorie" }));
     expect(window.location.search).toBe("?ramo=tradizioni");
     const online = screen.getByRole("region", { name: "Online adesso" });
     const wanted = RELEASES.filter(({ branch }) => branch === "tradizioni");
     expect(
-      within(online).getAllByText("Tradizioni").length,
+      within(online).getAllByText("Memorie").length,
     ).toBeLessThanOrEqual(wanted.length);
     expect(within(online).queryByText("Mappe")).not.toBeInTheDocument();
   });

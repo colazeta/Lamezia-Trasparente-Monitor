@@ -203,7 +203,7 @@ export function HomeCivicSystemMap({
             <span className="eyebrow text-primary">Mappa civica</span>
             <h2
               id="home-civic-system-map"
-              className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl"
+              className="title-section mt-2"
             >
               {title}
             </h2>

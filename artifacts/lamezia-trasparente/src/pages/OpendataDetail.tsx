@@ -64,13 +64,15 @@ function MunicipalDatasetDetail() {
   } = useGetOpendataDataset(id);
   return (
     <div className="civic-wrap od-page">
-      <Link
-        href="/opendata"
-        className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
-      >
-        <ChevronLeft className="h-4 w-4" />
-        Torna al catalogo
-      </Link>
+      {!(isError || (!isLoading && !dataset)) && (
+        <Link
+          href="/opendata"
+          className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+        >
+          <ChevronLeft className="h-4 w-4" />
+          Torna al catalogo
+        </Link>
+      )}
 
       {isLoading ? (
         <div className="space-y-4">
@@ -83,6 +85,7 @@ function MunicipalDatasetDetail() {
       ) : isError || !dataset ? (
         <RecordUnavailable
           error={error}
+          back={{ href: "/opendata", label: "Torna al catalogo" }}
           missing="Dataset non trovato"
           onRetry={() => void refetch()}
         >
@@ -191,7 +194,7 @@ function MunicipalDatasetDetail() {
           {/* Resources */}
           <div className="mb-4 flex items-center gap-2">
             <Table2 className="h-5 w-5 text-brand" />
-            <h2 className="text-xl font-display font-bold tracking-tight">
+            <h2 className="title-block">
               Risorse
             </h2>
           </div>

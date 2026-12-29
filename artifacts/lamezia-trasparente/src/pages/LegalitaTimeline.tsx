@@ -141,7 +141,7 @@ export function LegalitaTimeline() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
             <div className="space-y-2">
-              <h2 className="font-display text-lg font-semibold">
+              <h2 className="title-block">
                 Nota metodologica visibile
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -159,7 +159,7 @@ export function LegalitaTimeline() {
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
             <div className="space-y-2">
-              <h2 className="font-display text-lg font-semibold">
+              <h2 className="title-block">
                 Stato della versione pubblica
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -259,7 +259,7 @@ export function LegalitaTimeline() {
       <section className="mt-10" aria-labelledby="timeline-schema">
         <h2
           id="timeline-schema"
-          className="font-display text-xl font-bold tracking-tight"
+          className="title-block"
         >
           Schema redazionale prima della pubblicazione
         </h2>

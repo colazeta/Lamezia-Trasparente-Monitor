@@ -188,7 +188,7 @@ export function Domande() {
             <div data-tour="questions-list" className="space-y-9">
               {grouped.map(([topicName, items]) => (
                 <section key={topicName}>
-                  <h2 className="mb-3 text-xl font-bold tracking-tight">
+                  <h2 className="title-block mb-3">
                     {topicName}{" "}
                     <span className="ml-1 text-sm font-normal text-muted-foreground tabular-nums">
                       {items.length}
