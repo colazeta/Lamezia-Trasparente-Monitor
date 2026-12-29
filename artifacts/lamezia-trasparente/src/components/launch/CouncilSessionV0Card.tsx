@@ -283,10 +283,10 @@ function SessionMark({ session }: { session: CouncilSessionV0 }) {
 function SessionWhen({ session, full = false }: { session: CouncilSessionV0; full?: boolean }) {
   const value = officialSessionDate(session);
   if (!value) {
-    // The crossed-out calendar beside the title already says it to those who see.
+    // In elenco lo dice già il calendario barrato accanto al titolo. Nella testata della scheda no.
     return session.isDemoFixture
       ? <span className="session-when session-unconfirmed">Esempio dimostrativo</span>
-      : <span className="sr-only">Senza data</span>;
+      : <span className={full ? "session-when" : "sr-only"}>Senza data</span>;
   }
   const instant = new Date(value);
   const timed = value.includes("T");

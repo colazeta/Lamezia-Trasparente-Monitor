@@ -17,7 +17,7 @@ const hasColour = (body: string) => /(?:^|[;\s])color\s*:/.test(body);
 const PANELS = [
   ["ap-hero", "pages/opening.css"],
   ["sa-main", "components/opendata/statistical-atlas.css"],
-  ["cr-edizione", "pages/cronaca.css"],
+  ["lumera-cover", "components/layout/sectionCover.css"],
   ["cr-rhythm", "pages/cronaca.css"],
 ] as const;
 
