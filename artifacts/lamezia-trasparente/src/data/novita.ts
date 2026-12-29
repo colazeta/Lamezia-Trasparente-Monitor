@@ -44,7 +44,7 @@ export const RELEASES: readonly NewsItem[] = [
     kind: "revision",
     title: "Cronache sulla mappa dell’Atlante",
     text: "La mappa è quella dell’Atlante, con le vie vere e solo zone ufficiali. Le statistiche contano, senza ripetere l’elenco.",
-    href: "/cronaca/#mappa",
+    href: "/cronaca",
     ref: 2746,
   },
   {
