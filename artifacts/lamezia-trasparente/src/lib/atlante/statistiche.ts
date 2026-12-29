@@ -1,0 +1,472 @@
+import {
+  BookOpen, BusFront, CarFront, House, Map as MapIcon, MoonStar, Newspaper, Radar, Vote,
+  type LucideIcon,
+} from "lucide-react";
+import { atlases } from "@/components/atlas/editions";
+import type { Carta, Fatti, Fatto, Maglia, Metodo } from "./carta";
+import { concentrazione, contiene, estensione, spalma, superficie, type Forma, type Griglia } from "./spalma";
+
+/**
+ * Le statistiche dell’Atlante. Una entra solo se cambia da un posto all’altro e
+ * se il valore si può confrontare: quote, densità, prezzi. Restano fuori i
+ * conteggi per sezione, che dicono soprattutto quanto è grande la sezione, e
+ * gli strati che segnalano soltanto l’esistenza di un confine.
+ */
+type Base = {
+  id: string;
+  /** Il nome breve, dentro il tema. */
+  nome: string;
+  titolo: string;
+  unita: string;
+  fonte: string;
+  periodo: string;
+  /** Il limite che cambia la lettura. Resta visibile. */
+  limite?: string;
+  cifre?: number;
+  /** Limiti superiori delle classi. Senza, si ricavano dai valori. */
+  soglie?: number[];
+};
+type DiMaglia = Base & {
+  tipo: "maglia";
+  maglia: "zone" | "sezioni" | "seggi" | "luce";
+  campo: string;
+  /** Come si chiamano le tessere, nel testo. */
+  tessere: string;
+  divergente?: boolean;
+  /** Valori per km² di cui si conosce il totale. */
+  concentrato?: string;
+};
+type DiFatti = Base & {
+  tipo: "fatti";
+  soglie: number[];
+  /** Singolare e plurale. */
+  fatti: [string, string];
+  scegli: (dati: Dati) => { righe: Fatto[]; nomi: Record<string, string>; esaminati?: number } | undefined;
+};
+type Speciale = Base & { tipo: "termici" | "fermate" | "tratti"; soglie: number[] };
+export type Statistica = DiMaglia | DiFatti | Speciale;
+export type Tema = {
+  id: string;
+  nome: string;
+  Icon: LucideIcon;
+  /** La scheda che approfondisce. */
+  schede: { href: string; nome: string }[];
+  statistiche: Statistica[];
+};
+export type Dati = {
+  carta: Carta;
+  fatti?: Fatti;
+  cronaca?: { nomi: Record<string, string>; tutti: Fatto[]; ipotesi: Fatto[] };
+};
+
+const istat = "ISTAT, censimento permanente per sezioni";
+const piccole = "Le sezioni con meno di 50 residenti non hanno un valore.";
+const sezione = (
+  campo: string, nome: string, titolo: string, unita: string, altro: Partial<DiMaglia> = {},
+): DiMaglia => ({
+  id: campo, nome, titolo, unita, campo, tipo: "maglia", maglia: "sezioni", tessere: "sezioni",
+  fonte: istat, periodo: "2023", limite: piccole, ...altro,
+});
+const seggio = (campo: string, nome: string, titolo: string, periodo: string): DiMaglia => ({
+  id: campo, nome, titolo, campo,
+  unita: ["affluenza", "ballottaggio"].includes(campo) ? "% degli elettori" : "% dei voti validi", tipo: "maglia", maglia: "seggi", tessere: "sezioni",
+  fonte: "Comune di Lamezia Terme", periodo, limite: "Confini delle sezioni stimati.",
+});
+const primo = "25–26 maggio 2025", secondo = "8–9 giugno 2025";
+const atti = (id: string, nome: string, titolo: string, tipi?: string[]): DiFatti => ({
+  id, nome, titolo, unita: "atti per km²", tipo: "fatti", fatti: ["atto", "atti"],
+  soglie: [0.5, 1, 2, 4, 8],
+  fonte: "Albo Pretorio, sedute, ANAC, OpenCUP e proposte civiche", periodo: "2019–2026",
+  limite: "Solo gli atti che nominano un luogo.",
+  scegli: ({ fatti }) => fatti && {
+    righe: tipi ? fatti.atti.filter((a) => tipi.includes(a.tipo)) : fatti.atti,
+    nomi: fatti.nomi, esaminati: tipi ? undefined : fatti.esaminati,
+  },
+});
+const episodi = (id: "ipotesi" | "tutti", nome: string, titolo: string): DiFatti => ({
+  id: id === "ipotesi" ? "reati" : "cronaca", nome, titolo, unita: "episodi per km²", tipo: "fatti",
+  fatti: ["episodio", "episodi"], soglie: [0.5, 1, 2, 4, 8],
+  fonte: "Rassegna di Cronache", periodo: "dal 2025",
+  limite: "Copertura della stampa. Non misura il rischio.",
+  scegli: ({ cronaca }) => cronaca && { righe: cronaca[id], nomi: cronaca.nomi },
+});
+
+export const TEMI: Tema[] = [
+  {
+    id: "territorio", nome: "Territorio", Icon: MapIcon,
+    schede: [{ href: atlases.territory.href, nome: "Censimenti e sezioni" }],
+    statistiche: [
+      sezione("residenti", "Residenti", "Dove si vive più fitti", "residenti per km²", {
+        cifre: 0, limite: undefined, concentrato: "dei residenti",
+      }),
+      sezione("variazione", "Variazione", "Chi cresce e chi si svuota", "% in due anni", {
+        periodo: "2021–2023", divergente: true, soglie: [-10, -3, 3, 10],
+        limite: "Solo sezioni con almeno 50 residenti in entrambi gli anni.",
+      }),
+      sezione("anziani", "65 anni e più", "Dove vivono più anziani", "% dei residenti"),
+      sezione("giovani", "Fino a 14 anni", "Dove vivono più bambini", "% dei residenti"),
+      sezione("stranieri", "Stranieri", "Cittadinanza straniera", "% dei residenti"),
+      sezione("laureati", "Studi terziari", "Laurea o altro titolo terziario", "% dai 9 anni in su"),
+      sezione("occupati", "Occupati", "Chi lavora, dai 15 ai 64 anni", "ogni 100 residenti"),
+      sezione("auto", "Automobili", "Quante auto per abitante", "ogni 100 residenti"),
+    ],
+  },
+  {
+    id: "abitare", nome: "Abitare", Icon: House,
+    schede: [{ href: atlases.housing.href, nome: "Quotazioni, affitti e strade" }],
+    statistiche: [
+      {
+        id: "vendita", nome: "Vendita", titolo: "Quanto costa comprare", unita: "€ al m²", cifre: 0,
+        tipo: "maglia", maglia: "zone", campo: "vendita", tessere: "zone",
+        fonte: "Agenzia delle Entrate, OMI", periodo: "primo semestre 2026",
+        limite: "Valore medio fra minimo e massimo della zona, non un prezzo di mercato.",
+      },
+      {
+        id: "affitto", nome: "Affitto", titolo: "Quanto costa affittare", unita: "€ al m² al mese",
+        tipo: "maglia", maglia: "zone", campo: "affitto", tessere: "zone",
+        fonte: "Agenzia delle Entrate, OMI", periodo: "primo semestre 2026",
+        limite: "Valore medio fra minimo e massimo della zona, non un canone reale.",
+      },
+      sezione("case", "Case per famiglia", "Dove ci sono più case che famiglie", "case ogni 100 famiglie", { cifre: 0 }),
+    ],
+  },
+  {
+    id: "ambiente", nome: "Ambiente", Icon: Radar,
+    schede: [{ href: atlases.environment.href, nome: "Osservatorio ambientale" }],
+    statistiche: [{
+      id: "termici", nome: "Segnali termici", titolo: "Dove il satellite ha visto calore",
+      unita: "segnali per km²", tipo: "termici", soglie: [5, 10, 20, 40, 80],
+      fonte: "NASA FIRMS, VIIRS su Suomi NPP e NOAA-20", periodo: "2012–2025",
+      limite: "Un segnale termico non è sempre un incendio.",
+    }],
+  },
+  {
+    id: "muoversi", nome: "Muoversi", Icon: BusFront,
+    schede: [
+      { href: atlases.mobility.href, nome: "Linee e tempi di viaggio" },
+      { href: atlases.bike.href, nome: "Lamezia ciclabile" },
+    ],
+    statistiche: [
+      {
+        id: "autobus", nome: "Autobus", titolo: "Quanti autobus passano vicino", tipo: "fermate",
+        unita: "passaggi al giorno entro 400 m", soglie: [10, 25, 50, 100, 200],
+        fonte: "Lamezia Multiservizi e OpenStreetMap", periodo: "feriale invernale",
+        limite: "Molte fermate hanno una posizione indicativa. In linea d’aria.",
+      },
+      sezione("bici", "Bicicletta", "Che cosa si raggiunge in 15 minuti", "servizi su 5", {
+        cifre: 0, soglie: [0, 1, 2, 3, 4], fonte: "OpenStreetMap e ISTAT", periodo: "dicembre 2026",
+        limite: "Stazione, scuola, ospedale, municipio e impianto sportivo. Tempi stimati.",
+      }),
+    ],
+  },
+  {
+    id: "incidenti", nome: "Incidenti", Icon: CarFront,
+    schede: [{ href: atlases.roads.href, nome: "Sicurezza stradale" }],
+    statistiche: [
+      {
+        id: "strade", nome: "Per chilometro", titolo: "Incidenti con lesioni, chilometro per chilometro",
+        unita: "incidenti in tre anni", cifre: 0, tipo: "tratti", soglie: [0, 2, 5, 10, 15],
+        fonte: "ACI–ISTAT", periodo: "2023–2025", limite: "Solo A2, SS 18 e SS 280.",
+      },
+      {
+        id: "notizie", nome: "Dalla stampa", titolo: "Gli incidenti raccontati dai giornali",
+        unita: "incidenti per km²", tipo: "fatti", fatti: ["incidente", "incidenti"], soglie: [0.5, 1, 2, 4, 8],
+        fonte: "Il Lametino, LameziaTerme.it, City One", periodo: "2023–2026",
+        limite: "Copertura parziale: la stampa privilegia i casi gravi.",
+        scegli: ({ fatti }) => fatti && { righe: fatti.incidenti, nomi: fatti.nomi },
+      },
+    ],
+  },
+  {
+    id: "illuminazione", nome: "Luce", Icon: MoonStar,
+    schede: [{ href: atlases.night.href, nome: "Lamezia di notte" }],
+    statistiche: [{
+      id: "luce", nome: "Luce notturna", titolo: "Dove la notte è più chiara", unita: "nW/cm²/sr",
+      tipo: "maglia", maglia: "luce", campo: "radianza", tessere: "celle",
+      fonte: "EOG, VIIRS", periodo: "2023–2025",
+      limite: "Il satellite vede anche luci private: non conta i lampioni.",
+    }],
+  },
+  {
+    id: "atti", nome: "Atti e proposte", Icon: BookOpen,
+    schede: [{ href: atlases.themes.href, nome: "Atti luogo per luogo" }],
+    statistiche: [
+      atti("atti", "Tutti", "Di quali luoghi si occupa il Comune"),
+      atti("proposte", "Proposte", "Che cosa chiedono i cittadini", ["proposta", "segnalazione"]),
+      atti("spesa", "Lavori e contratti", "Dove si spende", ["contratto", "determina", "progetto", "programma", "intervento"]),
+      atti("sedute", "In Consiglio", "I luoghi discussi in aula", ["consiglio", "commissione", "delibera", "atto"]),
+    ],
+  },
+  {
+    id: "cronaca", nome: "Cronaca", Icon: Newspaper,
+    schede: [{ href: "/cronaca", nome: "Cronache" }],
+    statistiche: [
+      episodi("ipotesi", "Ipotesi di reato", "Dove la cronaca racconta possibili reati"),
+      episodi("tutti", "Tutta la cronaca", "I luoghi della cronaca"),
+    ],
+  },
+  {
+    id: "elezioni", nome: "Elezioni", Icon: Vote,
+    schede: [{ href: atlases.elections.href, nome: "Voti e liste per sezione" }],
+    statistiche: [
+      seggio("affluenza", "Affluenza", "Chi è andato a votare", primo),
+      seggio("ballottaggio", "Affluenza, ballottaggio", "Chi è tornato a votare", secondo),
+      seggio("murone1", "Murone", "Mario Murone, primo turno", primo),
+      seggio("lomoro1", "Lo Moro", "Doris Lo Moro, primo turno", primo),
+      seggio("bevilacqua1", "Bevilacqua", "Gianpaolo Bevilacqua, primo turno", primo),
+      seggio("murone2", "Murone, ballottaggio", "Mario Murone, ballottaggio", secondo),
+      seggio("lomoro2", "Lo Moro, ballottaggio", "Doris Lo Moro, ballottaggio", secondo),
+    ],
+  },
+];
+export const STATISTICHE = TEMI.flatMap((t) => t.statistiche);
+export const temaDi = (id: string) => TEMI.find((t) => t.statistiche.some((s) => s.id === id)) ?? TEMI[0];
+
+// ── Classi e numeri ────────────────────────────────────────────────────────
+export function numero(valore: number, cifre = 1) {
+  return valore.toLocaleString("it-IT", { maximumFractionDigits: cifre, useGrouping: "always" }).replace("-", "−");
+}
+/** Sei classi con un numero simile di tessere e limiti facili da leggere. */
+export function classi(valori: readonly (number | null)[]): number[] {
+  const v = valori.filter((n): n is number => n !== null).sort((a, b) => a - b);
+  if (!v.length) return [];
+  const campo = v[v.length - 1] - v[0];
+  const limiti = [1, 2, 3, 4, 5].map((i) => {
+    const n = v[Math.floor((i * (v.length - 1)) / 6)];
+    // Due cifre significative, o il centesimo del campo quando i valori sono vicini.
+    const passo = 10 ** Math.min(
+      Math.floor(Math.log10(Math.max(1e-9, Math.abs(n)))) - 1, Math.floor(Math.log10(campo || 1)) - 1);
+    return Number((Math.round(n / passo) * passo).toPrecision(6));
+  });
+  return [...new Set(limiti)].filter((n) => n >= v[0] && n < v[v.length - 1]);
+}
+/** La prima classe che contiene il valore: il limite superiore è incluso. */
+export function classeDi(valore: number, soglie: readonly number[]) {
+  const i = soglie.findIndex((s) => valore <= s);
+  return i < 0 ? soglie.length : i;
+}
+
+// ── Dal dato alla mappa ────────────────────────────────────────────────────
+export type Riga = {
+  chiave: string;
+  nome: string;
+  valore: number;
+  testo: string;
+  nota?: string;
+  forma: Forma;
+};
+export type Disegno =
+  | { tipo: "maglia"; maglia: Maglia; valori: (number | null)[] }
+  | { tipo: "forme"; base: number; voci: { chiave: string; forma: Forma; valore: number }[] }
+  | { tipo: "tratti"; tratti: { forma: Forma; valore: number }[] };
+export type Quadro = {
+  soglie: number[];
+  /** Quante tessere in ogni classe, quando le tessere sono confrontabili. */
+  conteggi?: number[];
+  disegno: Disegno;
+  righe: Riga[];
+  frase: string;
+  posizioni?: { nome: string; n: number }[];
+};
+
+/** Il quadrato del comune in celle di 100 m: basta per dire dove sta la metà. */
+const GRIGLIA: Griglia = { x: 0, y: 0, passo: 100, colonne: 260, righe: 260 };
+const percento = (q: number) => numero(q * 100, q < 0.1 ? 1 : 0) + "%";
+const conta = (n: number, [uno, molti]: [string, string]) => `${numero(n, 0)} ${n === 1 ? uno : molti}`;
+const area = (km2: number) => numero(km2, km2 < 1 ? 2 : km2 < 20 ? 1 : 0) + " km²";
+
+function diMaglia(s: DiMaglia, carta: Carta): Quadro {
+  const maglia = carta[s.maglia];
+  const valori = maglia.valori[s.campo];
+  const soglie = s.soglie ?? classi(valori);
+  const conteggi = Array.from({ length: soglie.length + 1 }, () => 0);
+  const righe = valori.flatMap((v, i): Riga[] => {
+    if (v === null) return [];
+    conteggi[classeDi(v, soglie)]++;
+    return [{
+      chiave: s.maglia + ":" + i, nome: maglia.nomi[i], valore: v,
+      testo: numero(v, s.cifre), forma: maglia.forme[i],
+    }];
+  }).sort((a, b) => b.valore - a.valore || a.nome.localeCompare(b.nome, "it", { numeric: true }));
+  let frase = "";
+  if (s.concentrato) {
+    const { residenti } = carta.sezioni;
+    const q = concentrazione(maglia.forme.map((forma, i) => ({ quantita: residenti[i] ?? 0, km2: superficie(forma) })));
+    if (q !== null) frase = `Metà ${s.concentrato} vive nel ${percento(q)} del territorio.`;
+  } else if (righe.length > 3) {
+    const a = righe[Math.floor(righe.length * 0.75)].valore, b = righe[Math.floor(righe.length * 0.25)].valore;
+    const u = s.unita.startsWith("%") ? "%" : s.unita.startsWith("€") ? " €" : "";
+    frase = a === b
+      ? `Metà delle ${s.tessere} vale ${numero(a, s.cifre)}${u}.`
+      : `Metà delle ${s.tessere} sta fra ${numero(a, s.cifre)} e ${numero(b, s.cifre)}${u}.`;
+  }
+  return { soglie, conteggi, disegno: { tipo: "maglia", maglia, valori }, righe, frase };
+}
+
+const GRADI: [string, Metodo[]][] = [
+  ["Punto", ["punto"]], ["Via", ["via"]], ["Zona", ["confine", "isolati"]], ["Solo il comune", ["comune"]],
+];
+function diFatti(s: DiFatti, dati: Dati): Quadro | null {
+  const scelti = s.scegli(dati);
+  if (!scelti) return null;
+  const { carta } = dati;
+  const perLuogo = new Map<string, { n: number; peso: number }>();
+  const metodi = new Map<Metodo, number>();
+  let senza = 0;
+  for (const { luoghi } of scelti.righe) {
+    const noti = luoghi.filter((id) => carta.luogo(id));
+    if (!noti.length) { senza++; continue; }
+    // Un fatto con più luoghi si divide fra loro e continua a valere uno.
+    for (const id of noti) {
+      const v = perLuogo.get(id) ?? { n: 0, peso: 0 };
+      v.n++;
+      v.peso += 1 / noti.length;
+      perLuogo.set(id, v);
+      const { metodo } = carta.luogo(id)!;
+      metodi.set(metodo, (metodi.get(metodo) ?? 0) + 1 / noti.length);
+    }
+  }
+  let base = 0;
+  const voci: { chiave: string; forma: Forma; valore: number }[] = [];
+  const righe = [...perLuogo].map(([id, { n, peso }]): Riga => {
+    const { forma, metodo } = carta.luogo(id)!;
+    const km2 = superficie(forma);
+    const valore = peso / km2;
+    if (metodo === "comune") base += valore;
+    else voci.push({ chiave: id, forma, valore });
+    return {
+      chiave: id, nome: metodo === "comune" ? "Tutto il comune" : (scelti.nomi[id] ?? id), valore: n, forma,
+      testo: conta(n, s.fatti), nota: `su ${area(km2)}`,
+    };
+  }).sort((a, b) =>
+    Number(a.chiave === "comune") - Number(b.chiave === "comune") ||
+    b.valore - a.valore || a.nome.localeCompare(b.nome, "it", { numeric: true }));
+  const totale = [...perLuogo.values()].reduce((t, v) => t + v.peso, 0);
+  const pesi = [...perLuogo].map(([id, { peso }]) => ({ forma: carta.luogo(id)!.forma, peso }));
+  const celle = spalma(pesi, GRIGLIA);
+  const q = quotaDiTerritorio(celle, carta);
+  const posizioni = [
+    ...GRADI.map(([nome, m]) => ({ nome, n: Math.round(m.reduce((t, k) => t + (metodi.get(k) ?? 0), 0)) })),
+    { nome: "Senza perimetro", n: senza },
+  ].filter((p) => p.n > 0);
+  const frase = (q === null ? "" : `Metà degli ${s.fatti[1]} sta nel ${percento(q)} del territorio.`)
+    + (scelti.esaminati ? ` ${numero(totale + senza, 0)} su ${numero(scelti.esaminati, 0)} nominano un luogo.` : "");
+  return {
+    soglie: s.soglie, disegno: { tipo: "forme", base, voci }, righe, frase: frase.trim(), posizioni,
+  };
+}
+
+let dentro: { carta: Carta; celle: Float32Array } | undefined;
+function quotaDiTerritorio(densita: Float32Array, carta: Carta) {
+  if (dentro?.carta !== carta) dentro = { carta, celle: spalma([{ forma: carta.comune, peso: 1 }], GRIGLIA) };
+  const km2 = (GRIGLIA.passo / 1000) ** 2;
+  const tessere: { quantita: number; km2: number }[] = [];
+  densita.forEach((d, i) => {
+    if (dentro!.celle[i] || d) tessere.push({ quantita: d * km2, km2 });
+  });
+  return concentrazione(tessere);
+}
+
+function speciale(s: Speciale, carta: Carta): Quadro {
+  if (s.tipo === "tratti") {
+    const righe = carta.tratti.map((t): Riga => ({
+      chiave: t.nome, nome: t.nome, valore: t.incidenti, testo: conta(t.incidenti, ["incidente", "incidenti"]), forma: t.forma,
+    })).sort((a, b) => b.valore - a.valore);
+    const totale = righe.reduce((n, r) => n + r.valore, 0);
+    let n = 0, somma = 0;
+    while (somma < totale / 2) somma += righe[n++].valore;
+    return {
+      soglie: s.soglie, disegno: { tipo: "tratti", tratti: carta.tratti.map((t) => ({ forma: t.forma, valore: t.incidenti })) },
+      righe, frase: `Metà dei ${numero(totale, 0)} incidenti sta in ${n} chilometri su ${righe.length}.`,
+    };
+  }
+  if (s.tipo === "fermate") {
+    // Qui non si divide per la superficie: chi sta entro 400 m conta tutti i passaggi.
+    const voci = carta.fermate.map(([nome, x, y, n]) => ({
+      chiave: nome, forma: { punti: [x, y], raggio: 400 } satisfies Forma, valore: n,
+    }));
+    const vicine = voci.map((v) => v.forma.punti);
+    const coperta = superficie({ punti: vicine.flat(), raggio: 400 }) / superficie(carta.comune);
+    return {
+      soglie: s.soglie, disegno: { tipo: "forme", base: 0, voci },
+      righe: carta.fermate.map(([nome, x, y, n, certa], i): Riga => ({
+        chiave: nome, nome, valore: n, testo: conta(n, ["passaggio", "passaggi"]),
+        nota: certa ? undefined : "posizione indicativa", forma: voci[i].forma ?? { punti: [x, y], raggio: 400 },
+      })).sort((a, b) => b.valore - a.valore),
+      frase: `Il ${percento(coperta)} del territorio ha una fermata entro 400 metri.`,
+    };
+  }
+  // Ogni rilevazione occupa il pixel del satellite, non il suo centro.
+  const voci = carta.termici.map(([x, y, lato], i) => {
+    const m = lato / 2;
+    const forma: Forma = { poligoni: [[[x - m, y - m, x + m, y - m, x + m, y + m, x - m, y + m]]] };
+    return { chiave: "t" + i, forma, valore: 1e6 / (lato * lato) };
+  });
+  const celle = spalma(voci.map(({ forma }) => ({ forma, peso: 1 })), GRIGLIA);
+  const q = quotaDiTerritorio(celle, carta);
+  const anni = new Map<number, number>();
+  for (const [, , , anno] of carta.termici) anni.set(anno, (anni.get(anno) ?? 0) + 1);
+  const zone = carta.zone.forme.map((forma, i) => {
+    const [x0, y0, x1, y1] = carta.zone.riquadri[i];
+    const candidati = carta.termici.filter(([x, y]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
+    return { forma, nome: carta.zone.nomi[i], n: candidati.filter(([x, y]) => punto(forma, x, y)).length };
+  });
+  return {
+    soglie: s.soglie, disegno: { tipo: "forme", base: 0, voci },
+    righe: zone.filter((z) => z.n).map((z): Riga => ({
+      chiave: "omi:" + z.nome, nome: z.nome, valore: z.n, testo: conta(z.n, ["segnale", "segnali"]),
+      nota: "su " + area(superficie(z.forma)), forma: z.forma,
+    })).sort((a, b) => b.valore - a.valore),
+    frase: q === null ? "" : `Metà dei ${carta.termici.length} segnali sta nel ${percento(q)} del territorio.`,
+  };
+}
+/** Punto dentro un poligono, regola pari-dispari. */
+export function punto(forma: Forma, x: number, y: number) {
+  return (forma.poligoni ?? []).some((anelli) => {
+    let in_ = false;
+    for (const a of anelli)
+      for (let i = 0, j = a.length - 2; i < a.length; j = i, i += 2)
+        if (a[i + 1] > y !== a[j + 1] > y && x < ((a[j] - a[i]) * (y - a[i + 1])) / (a[j + 1] - a[i + 1]) + a[i]) in_ = !in_;
+    return in_;
+  });
+}
+
+export function prepara(s: Statistica, dati: Dati): Quadro | null {
+  if (s.tipo === "maglia") return diMaglia(s, dati.carta);
+  if (s.tipo === "fatti") return diFatti(s, dati);
+  return speciale(s, dati.carta);
+}
+
+/** Che cosa c’è in un punto toccato. */
+export function leggi(q: Quadro, s: Statistica, x: number, y: number): { riga?: Riga; testo: string } | null {
+  const u = " " + s.unita;
+  if (q.disegno.tipo === "maglia") {
+    const { maglia, valori } = q.disegno;
+    const i = maglia.riquadri.findIndex(([x0, y0, x1, y1], k) =>
+      x >= x0 && x <= x1 && y >= y0 && y <= y1 && punto(maglia.forme[k], x, y));
+    if (i < 0) return null;
+    const v = valori[i];
+    const prefisso = (s as DiMaglia).maglia + ":" + i;
+    return {
+      riga: q.righe.find((r) => r.chiave === prefisso),
+      testo: `${maglia.nomi[i]}: ${v === null ? "non disponibile" : numero(v, s.cifre) + (s.unita.startsWith("%") ? "" : " ") + s.unita}`,
+    };
+  }
+  const vicino = (f: Forma, extra: number) => {
+    const [x0, y0, x1, y1] = estensione(f);
+    return x >= x0 - extra && x <= x1 + extra && y >= y0 - extra && y <= y1 + extra &&
+      contiene({ ...f, raggio: (f.raggio ?? 0) + extra }, x, y);
+  };
+  if (q.disegno.tipo === "tratti") {
+    const riga = q.righe.find((r) => vicino(r.forma, 120));
+    return riga ? { riga, testo: `${riga.nome}: ${riga.testo}` } : null;
+  }
+  const qui = q.disegno.voci.filter((v) => vicino(v.forma, 0));
+  const totale = q.disegno.base + qui.reduce((n, v) => n + v.valore, 0);
+  if (!totale) return null;
+  const righe = qui.flatMap((v) => q.righe.filter((r) => r.chiave === v.chiave))
+    .sort((a, b) => superficie(a.forma) - superficie(b.forma));
+  // Prima che cosa c’è, poi quanto è fitto.
+  const nomi = righe.slice(0, 2).map((r) => `${r.nome}, ${r.testo}`).join(". ");
+  return { riga: righe[0], testo: (nomi ? nomi + ". Qui " : "") + numero(totale, totale < 10 ? 1 : 0) + u };
+}

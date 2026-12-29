@@ -56,9 +56,9 @@ export interface Path {
 }
 
 /** Le strade che partono dalla raccolta: tutta la riga è cliccabile. */
-export function Paths({ label, items, wide = false }: { label: string; items: readonly Path[]; wide?: boolean }) {
+export function Paths({ label, items }: { label: string; items: readonly Path[] }) {
   return (
-    <nav className={wide ? "lx-list ap-paths ap-doors" : "lx-list ap-paths"} aria-label={label}>
+    <nav className="lx-list ap-paths" aria-label={label}>
       {items.map((item) => {
         const Icon = icons.get(item.href);
         return (

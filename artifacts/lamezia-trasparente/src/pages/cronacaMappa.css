@@ -1,5 +1,5 @@
-/* Contrasto scuro per il calore, carta chiara dell'Atlante strade per i luoghi.
-   Il fondo è costante nei due temi. La scala segue cronacaCalore.ts. */
+/* Contrasto scuro per la densità, carta chiara dell'Atlante strade per i luoghi.
+   Il fondo è costante nei due temi. Le tinte stanno in cronacaDensita.ts. */
 .cr-heat-frame {
   position: relative;
   min-width: 0;
@@ -86,12 +86,7 @@
   font-variant-numeric: tabular-nums;
   color: hsl(var(--foreground));
 }
-.cr-heat-key i {
-  width: clamp(3.5rem, 9vw, 9rem);
-  height: .42rem;
-  border-radius: 1rem;
-  background: linear-gradient(90deg, hsl(228 55% 40%), hsl(284 41% 48%) 9%, hsl(344 62% 56%) 18%, rgb(255 104 57) 30%, rgb(255 181 41) 50%, rgb(255 245 148));
-}
+.cr-heat-key i { width: clamp(1rem, 2.4vw, 2rem); height: .5rem; margin-inline: -.2rem; }
 .cr-heat-empty {
   position: absolute;
   z-index: 600;
