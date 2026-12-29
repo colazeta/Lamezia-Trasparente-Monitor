@@ -61,7 +61,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "decisioni",
     kind: "revision",
     title: "Una scheda per ogni seduta",
-    text: "Un solo elenco al posto di archivio e calendario. Nella scheda prima il riassunto, poi il video con le parole.",
+    text: "Un solo elenco. Nella scheda il riassunto, il video e i voti nominali di tredici delibere, emendamenti compresi.",
     href: "/convocazioni",
     ref: 2738,
   },
