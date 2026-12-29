@@ -1,8 +1,18 @@
 {
   "schemaVersion": "albo-current-contracts.v1",
-  "observedAt": "2026-12-28T19:36:11.325Z",
+  "observedAt": "2026-12-29T09:39:35.552Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {
+      "cig": "BE66D70158",
+      "publicationNumber": "2026/4316",
+      "actDate": "2026-12-28",
+      "publicationDate": "2026-12-29",
+      "expiresOn": "2027-01-13",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
     {
       "cig": "BE538DDC98",
       "publicationNumber": "2026/4315",

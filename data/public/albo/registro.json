@@ -1,8 +1,10 @@
 {
   "schemaVersion": "albo-registro.v1",
-  "observedAt": "2026-12-29T08:39:24.212Z",
+  "observedAt": "2026-12-29T09:39:35.552Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {"number":"2026/4320","start":"2026-12-29","end":"2027-01-13","kind":"determina","office":"segreteria","act":{"number":"2176","date":"2026-12-28"},"topic":"organi","detail":299115,"source":"jcitygov"},
+    {"number":"2026/4319","start":"2026-12-29","end":"2027-01-13","kind":"determina","office":"servizi-persona","act":{"number":"2196","date":"2026-12-28"},"topic":"assistenza","source":"jcitygov"},
     {"number":"2026/4318","start":"2026-12-29","end":"2027-01-13","kind":"determina","office":"urbanistica","act":{"number":"2199","date":"2026-12-29"},"topic":"commercio","detail":299103,"source":"jcitygov"},
     {"number":"2026/4317","start":"2026-12-29","end":"2027-01-13","kind":"determina","office":"patrimonio","act":{"number":"2186","date":"2026-12-28"},"topic":"energia","detail":299095,"source":"jcitygov"},
     {"number":"2026/4316","start":"2026-12-29","end":"2027-01-13","kind":"determina","office":"manutenzioni","act":{"number":"2187","date":"2026-12-28"},"topic":"automezzi","cig":"BE66D70158","detail":299093,"source":"jcitygov"},
