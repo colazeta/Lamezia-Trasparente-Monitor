@@ -35,3 +35,29 @@ describe("fogli di stile delle pagine", () => {
     expect([...ownClasses(first)].filter((name) => other.has(name))).toEqual([]);
   });
 });
+
+// Un elenco usa la riga comune di acts.css e la ridisegna. Con la stessa forza
+// decide l’ordine di caricamento, che cambia da una pagina all’altra.
+const weight = (selector: string) => {
+  const plain = selector.replace(/::?[a-z-]+(\([^)]*\))?/g, "");
+  return [
+    (selector.match(/\.[a-zA-Z][\w-]*/g) ?? []).length,
+    (plain.match(/(^|[\s>+~])[a-z][\w-]*/g) ?? []).length,
+  ];
+};
+
+describe("righe degli atti", () => {
+  it.each([
+    ["pages/delibereRegistro.css", "decision-entry"],
+    ["pages/alboRegistro.css", "register-entry"],
+  ])("%s prevale sempre su acts.css", (file, row) => {
+    const css = readFileSync(path.join(src, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const selectors = [...css.matchAll(/([^{}]+)\{/g)]
+      .flatMap(([, group]) => group.split(/,(?![^(]*\))/))
+      .map((selector) => selector.trim())
+      .filter((selector) => selector.includes("." + row));
+    expect(selectors.length).toBeGreaterThan(5);
+    for (const selector of selectors)
+      expect(weight(selector)[0], selector).toBeGreaterThan(1);
+  });
+});
