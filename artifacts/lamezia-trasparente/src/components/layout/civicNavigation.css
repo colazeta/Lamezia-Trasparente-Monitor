@@ -76,9 +76,6 @@
   background: hsl(var(--brand));
 }
 .civic-nav-tools .civic-participate:hover { background: hsl(var(--brand)); filter: brightness(1.1); }
-.civic-nav-tools .civic-participate[data-current] {
-  box-shadow: inset 0 -3px hsl(var(--brand-foreground) / 0.8);
-}
 @media (min-width: 64rem) {
   .civic-nav-tools .civic-participate { display: inline-flex; padding-inline: .75rem; }
 }

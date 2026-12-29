@@ -665,7 +665,7 @@
 .po-find {
   background: var(--paper);
   color: var(--ink);
-  border: 1px solid hsl(var(--muted-foreground) / 0.48);
+  border: 1px solid hsl(var(--field-line));
   min-height: 2.9rem;
   border-radius: var(--radius);
   padding: 0 0.7rem;

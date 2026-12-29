@@ -72,7 +72,7 @@
 }
 .mandate-tools select {
   min-height: var(--control-height);
-  border: 1px solid hsl(var(--muted-foreground) / 0.48);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   padding-inline: 0.5rem;
   font-size: var(--type-15);

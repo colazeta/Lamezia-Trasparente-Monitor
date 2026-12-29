@@ -45,7 +45,7 @@
   margin-block: 1.3rem 0.3rem;
 }
 .inc-controls > :is(select, button[aria-pressed]) {
-  border: var(--work-line);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   min-height: var(--control-height);
   padding-inline: 0.8rem;

@@ -334,7 +334,7 @@
   padding-inline: .5rem;
   background: hsl(var(--background));
   font-size: var(--type-16);
-  border: 1px solid hsl(var(--muted-foreground) / .55);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
 }
 .od-formats { flex-wrap: wrap; }

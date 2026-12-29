@@ -106,7 +106,7 @@
   align-items: center;
   min-height: 3rem;
   min-width: 0;
-  border: 1px solid hsl(var(--muted-foreground) / 0.5);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   background: hsl(var(--background));
   padding: 0 0.9rem;

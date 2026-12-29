@@ -494,7 +494,7 @@
   font-weight: 500;
   min-height: var(--control-height);
   border-radius: var(--radius);
-  border: 1px solid var(--line);
+  border: 1px solid hsl(var(--field-line));
   padding: 0.4rem 0.68rem;
   font-size: var(--type-14);
   max-width: 100%;

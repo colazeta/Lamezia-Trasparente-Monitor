@@ -115,7 +115,7 @@
   min-width: 0;
   min-height: var(--control-height);
   padding-inline: .65rem;
-  border: var(--work-line);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   color: hsl(var(--foreground));
   background: hsl(var(--background));

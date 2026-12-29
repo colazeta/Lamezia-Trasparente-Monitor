@@ -50,7 +50,7 @@
   margin-top: .35rem;
   padding: .6rem .75rem;
   border-radius: var(--radius);
-  border: 1px solid hsl(var(--muted-foreground) / .4);
+  border: 1px solid hsl(var(--field-line));
   min-height: 2.875rem;
 }
 .reports-page :is(input,textarea)::placeholder { color: var(--report-ink); }

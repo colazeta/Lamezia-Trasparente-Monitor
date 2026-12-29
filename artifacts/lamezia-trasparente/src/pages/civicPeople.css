@@ -138,7 +138,7 @@
   font-weight: 400;
   padding-inline: 0.8rem;
   background: hsl(var(--background));
-  border: 1px solid hsl(var(--muted-foreground) / 0.48);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
 }
 .people-tools select:focus-visible {

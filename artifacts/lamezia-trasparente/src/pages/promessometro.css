@@ -124,7 +124,7 @@
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   min-height: var(--control-height);
-  border: 1px solid hsl(var(--muted-foreground) / .35);
+  border: 1px solid hsl(var(--field-line));
   padding-inline: .75rem;
   border-radius: var(--radius);
 }

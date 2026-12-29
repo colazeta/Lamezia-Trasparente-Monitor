@@ -17,14 +17,14 @@
   color: hsl(var(--primary));
 }
 .proposal-tools .proposal-switch { flex-shrink: 0; }
-.proposal-tool { justify-content: center; border: 1px solid hsl(var(--border)); }
+.proposal-tool { justify-content: center; border: 1px solid hsl(var(--field-line)); }
 .proposal-tool[aria-expanded="true"], .proposal-tool:hover,
 .proposal-calendar-year button:hover:not(:disabled) { background: hsl(var(--primary) / .09); }
 .proposal-toggle { display: none; }
 .proposal-search {flex: 1 1 16rem; }
 .proposal-filters select {
   width: 100%;
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   background-color: hsl(var(--background));
   padding: .65rem;

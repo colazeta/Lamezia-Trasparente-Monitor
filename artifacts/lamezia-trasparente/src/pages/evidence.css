@@ -36,7 +36,7 @@
 .evidence-toolbar { gap: .75rem; }
 .evidence-toolbar > button {
   min-height: 3rem;
-  border: var(--evidence-rule);
+  border: 1px solid hsl(var(--field-line));
   padding-inline: 1.1rem;
   border-radius: var(--radius);
   white-space: nowrap;
@@ -60,7 +60,7 @@
   font-weight: 400;
   font-size: var(--type-16);
   padding-inline: .5rem;
-  border: 1px solid hsl(var(--muted-foreground) / .35);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   text-overflow: ellipsis;
 }

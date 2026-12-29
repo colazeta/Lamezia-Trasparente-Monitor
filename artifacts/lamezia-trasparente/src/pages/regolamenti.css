@@ -150,7 +150,7 @@
 .norma-scelta select {
   min-height: 2.5rem;
   padding: 0 0.6rem;
-  border: 1px solid hsl(var(--muted-foreground) / 0.45);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   background: hsl(var(--background));
   font-size: var(--type-16);

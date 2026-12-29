@@ -50,7 +50,7 @@
   font: inherit;
   font-size: var(--type-15);
   font-weight: 400;
-  border: 1px solid hsl(var(--muted-foreground) / 0.42);
+  border: 1px solid hsl(var(--field-line));
   background: var(--ct-paper);
   border-radius: var(--radius);
   padding: 0.5rem 0.65rem;

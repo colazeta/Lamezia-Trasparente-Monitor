@@ -45,7 +45,7 @@
 .mc-bar,.mc-bar i{display:block;height:6px;border-radius:var(--corner-mark);background:hsl(var(--coverage-text) / .22)}
 .mc-bar i{background:var(--signal)}
 .mc-filters{margin:1rem 0 .65rem;grid-template-columns: 1.6fr 1fr;gap:.6rem}
-.mc select,.mc textarea,.mc-tools button,.mc-quick button {background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 24%,var(--paper));border-radius:var(--radius)}
+.mc select,.mc textarea,.mc-tools button,.mc-quick button {background:var(--paper);border:1px solid hsl(var(--field-line));border-radius:var(--radius)}
 .mc select,.mc-tools button,.mc-quick button {display:flex;align-items:center;gap:.45rem;padding:0 .8rem;min-width:0}
 .mc textarea,.mc select,.mc input{width:100%;font-size:var(--type-16);min-width:0}
 .mc input{min-height:46px;color:var(--ink);background:transparent}
