@@ -47,7 +47,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
   return (
     <section
       id="censimento-documentato"
-      className="mb-12 space-y-6"
+      className="mb-12 mt-4 space-y-6"
       aria-labelledby="censimento-documentato-title"
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
