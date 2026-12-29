@@ -305,7 +305,7 @@
 
   /* Un pannello con fondo proprio decide anche il colore dei suoi titoli:
      altrimenti resta quello della pagina, scuro su scuro o chiaro su chiaro. */
-  :is(.sa-main, .cr-edizione, .cr-rhythm) :is(h1, h2, h3) {
+  :is(.sa-main, .lumera-cover, .cr-rhythm) :is(h1, h2, h3) {
     color: inherit;
   }
 }

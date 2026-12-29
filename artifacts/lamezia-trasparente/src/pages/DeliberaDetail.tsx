@@ -27,6 +27,7 @@ import {
 import { isCurrent } from "@/lib/scadenze";
 import "@/components/acts/acts.css";
 import "@/components/layout/civicDirectory.css";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const LONG_SUBJECT = 60;
 const RELATED = 5;
@@ -66,18 +67,21 @@ export function DeliberaDetail() {
   const [, params] = useRoute("/delibere/:id");
   const { items } = useDelibere();
   const item = items.find(({ publicId }) => publicId === params?.id);
+  const back = (
+    <Link
+      className="acts-back"
+      href={search ? "/delibere?" + search : "/delibere"}
+    >
+      <ArrowLeft aria-hidden="true" /> Delibere
+    </Link>
+  );
   return (
     <div className="civic-wrap civic-directory acts-page decision-sheet decision-story">
-      <Link
-        className="acts-back"
-        href={search ? "/delibere?" + search : "/delibere"}
-      >
-        <ArrowLeft aria-hidden="true" /> Delibere
-      </Link>
       {item ? (
-        <Delibera key={item.publicId} item={item} items={items} />
+        <Delibera key={item.publicId} item={item} items={items} back={back} />
       ) : (
         <>
+          {back}
           <PageMeta
             title="Delibera non trovata"
             description="Questa delibera non è nell’archivio."
@@ -97,7 +101,9 @@ export function DeliberaDetail() {
 function Delibera({
   item,
   items,
+  back,
 }: {
+  back: ReactNode;
   item: DeliberaListItem;
   items: readonly DeliberaListItem[];
 }) {
@@ -112,6 +118,7 @@ function Delibera({
   const split = reviewed ? /^([^:]{4,48}):\s+(.+)$/.exec(item.subject) : null;
   const title = split?.[1] ?? (known && !long ? item.subject : name);
   const last = title.lastIndexOf(" ");
+  const twoTones = last > 0 && title !== name && title.length < 52;
   const canile =
     reviewed &&
     item.publicId === "albo-2026-4287" &&
@@ -180,18 +187,13 @@ function Delibera({
         path={deliberaHref(item)}
         noIndex
       />
-      <header className="decision-hero">
-        {title !== name && <span>{name}</span>}
-        <h1 className="civic-title">
-          {last > 0 && title !== name && title.length < 52 ? (
-            <>
-              {title.slice(0, last)} <i>{title.slice(last + 1)}</i>
-            </>
-          ) : (
-            title
-          )}
-        </h1>
-      </header>
+      <SectionCover
+        section="delibere"
+        back={back}
+        kicker={title !== name && name}
+        title={twoTones ? title.slice(0, last) : title}
+        accent={twoTones ? title.slice(last + 1) : undefined}
+      />
       <div className="decision-body">
         <div className="decision-lead">
           {day && (

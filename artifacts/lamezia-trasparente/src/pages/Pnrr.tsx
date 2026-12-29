@@ -1060,6 +1060,18 @@ export function Pnrr() {
   );
 }
 
+function PnrrReturnLink() {
+  return (
+    <Link
+      href="/pnrr#pnrr-elenco"
+      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+    >
+      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+      Torna a tutti i progetti PNRR
+    </Link>
+  );
+}
+
 function PnrrProjectPermalinkPage({
   register,
   project,
@@ -1100,14 +1112,7 @@ function PnrrProjectPermalinkPage({
         className="pnrr-page pnrr-permalink civic-wrap"
         data-testid="pnrr-permalink-page"
       >
-        <Link
-          href="/pnrr#pnrr-elenco"
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          Torna a tutti i progetti PNRR
-        </Link>
-
+        {!project && <PnrrReturnLink />}
         {sourceLoading ? (
           <div className="space-y-4" role="status">
             <Skeleton className="h-7 w-48" />
@@ -1125,7 +1130,6 @@ function PnrrProjectPermalinkPage({
               project={project}
               spending={spending}
               payment={payment}
-              headingLevel="h1"
               isPermalink
               register={register}
               defaultDossierOpen
@@ -1873,7 +1877,6 @@ const PnrrCard = memo(function PnrrCard({
   project,
   spending,
   payment,
-  headingLevel = "h3",
   register,
   isPermalink = false,
   defaultDossierOpen = false,
@@ -1881,7 +1884,6 @@ const PnrrCard = memo(function PnrrCard({
   project: PnrrViewProject;
   spending?: ProjectSpending;
   payment?: PaymentRecord;
-  headingLevel?: "h1" | "h3";
   register?: ContractIndex["register"];
   isPermalink?: boolean;
   defaultDossierOpen?: boolean;
@@ -1894,7 +1896,6 @@ const PnrrCard = memo(function PnrrCard({
   // Keep the summary and the permanent link available for every result.
   // Mount the full timeline, archive and data tables only for an open dossier.
   const [dossierOpen, setDossierOpen] = useState(defaultDossierOpen);
-  const ProjectHeading = headingLevel;
   const short = describeProject(project);
   const projectPermalink = project.cup ? pnrrProjectPath(project.cup) : null;
 
@@ -1919,61 +1920,73 @@ const PnrrCard = memo(function PnrrCard({
     void handleCopy(value, "Link stabile copiato negli appunti.");
   };
 
+  const identity = (
+    <div className="pnrr-id">
+      {project.mission && (
+        <span>
+          {project.mission.split(" ")[0]}
+          {short.topic && " · " + topics[short.topic]}
+        </span>
+      )}
+      <span>
+        {project.cup ? (
+          <>
+            <span className="sr-only">CUP · ID progetto</span>
+            <span aria-hidden="true">CUP</span> {project.cup}
+          </>
+        ) : (
+          "CUP non disponibile"
+        )}
+      </span>
+      {project.freshnessAssessment === "stale" && (
+        <span>Aggiornamento da verificare</span>
+      )}
+    </div>
+  );
+  const name = (
+    <>
+      {short.name !== project.title && (
+        <span aria-hidden="true">{short.name}</span>
+      )}
+      <span
+        className={
+          short.name !== project.title ? "sr-only" : undefined
+        }
+      >
+        {project.title}
+      </span>
+    </>
+  );
+
   return (
     <article
       id={`pnrr-project-${normaliseCup(project.cup) || project.id}`}
       data-tour="pnrr-detail"
       className={isPermalink ? "pnrr-row" : "pnrr-row row-target"}
     >
+      {isPermalink && (
+        <SectionCover section="spesa" back={<PnrrReturnLink />} kicker={identity} title={name} />
+      )}
       <div className="pnrr-project-head">
-        <div>
-          <div className="pnrr-id">
-            {project.mission && (
-              <span>
-                {project.mission.split(" ")[0]}
-                {short.topic && " · " + topics[short.topic]}
-              </span>
-            )}
-            <span>
-              {project.cup ? (
-                <>
-                  <span className="sr-only">CUP · ID progetto</span>
-                  <span aria-hidden="true">CUP</span> {project.cup}
-                </>
-              ) : (
-                "CUP non disponibile"
-              )}
-            </span>
-            {project.freshnessAssessment === "stale" && (
-              <span>Aggiornamento da verificare</span>
-            )}
-          </div>
-          <ProjectHeading className="pnrr-title">
-            {!isPermalink && projectPermalink ? (
-              <Link
-                className="row-open"
-                href={projectPermalink}
-                aria-label={`Apri la scheda stabile del CUP ${project.cup}: ${project.title}`}
-              >
-                <span>{short.name}</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            ) : (
-              <>
-                {short.name !== project.title && (
-                  <span aria-hidden="true">{short.name}</span>
-                )}
-                <span
-                  className={
-                    short.name !== project.title ? "sr-only" : undefined
-                  }
+        {!isPermalink && (
+          <div>
+            {identity}
+            <h3 className="pnrr-title">
+              {projectPermalink ? (
+                <Link
+                  className="row-open"
+                  href={projectPermalink}
+                  aria-label={`Apri la scheda stabile del CUP ${project.cup}: ${project.title}`}
                 >
-                  {project.title}
-                </span>
-              </>
-            )}
-          </ProjectHeading>
-        </div>
+                  <span>{short.name}</span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+              ) : (
+                name
+              )}
+            </h3>
+          </div>
+        )}
         <div className="pnrr-money">
           <span>Scheda comunale</span>
           <strong>

@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { SessionCoverage, SessionPlayer } from "./SessionCoverage";
 import { Link } from "wouter";
 import {
@@ -34,6 +34,7 @@ import {
   type CouncilSessionV0FieldStatus,
   type CouncilSessionV0SourceReviewStatus,
 } from "@/data/councilSessionV0";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 function formatDate(value: string) {
   const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
@@ -282,10 +283,10 @@ function SessionMark({ session }: { session: CouncilSessionV0 }) {
 function SessionWhen({ session, full = false }: { session: CouncilSessionV0; full?: boolean }) {
   const value = officialSessionDate(session);
   if (!value) {
-    // The crossed-out calendar beside the title already says it to those who see.
+    // In elenco lo dice già il calendario barrato accanto al titolo. Nella testata della scheda no.
     return session.isDemoFixture
       ? <span className="session-when session-unconfirmed">Esempio dimostrativo</span>
-      : <span className="sr-only">Senza data</span>;
+      : <span className={full ? "session-when" : "sr-only"}>Senza data</span>;
   }
   const instant = new Date(value);
   const timed = value.includes("T");
@@ -499,8 +500,13 @@ function SessionAgenda({ field }: { field: CouncilSessionV0["agenda"] }) {
 
 export function CouncilSessionV0Detail({
   session,
+  back,
+  tools,
 }: {
   session: CouncilSessionV0;
+  /** Il ritorno al calendario e le azioni sulla scheda, dentro la testata. */
+  back?: ReactNode;
+  tools?: ReactNode;
 }) {
   const isDemo = session.isDemoFixture;
   const followUpDocuments = [
@@ -646,24 +652,25 @@ export function CouncilSessionV0Detail({
 
   return (
     <article className="session-programme">
-      <header className="session-masthead" data-council={session.kind==="council" && !isDemo}>
-        <div className="session-masthead-grid">
-          <SessionMark session={session} />
-          <div className="min-w-0">
-            <SessionWhen session={session} full />
-            <h1 className="civic-title">{displayTitle}</h1>
-            {withVotes && <p>12:08 · Sala consiliare Renato Luisi</p>}
-            {session.venue && <p>{session.venue}</p>}
-            {session.secondConvocationAt && (
-              <p>
-                Eventuale seconda convocazione ·{" "}
-                <time dateTime={session.secondConvocationAt}>
-                  {formatDate(session.secondConvocationAt)}
-                </time>
-              </p>
-            )}
-          </div>
-        </div>
+      <div className="session-masthead">
+        <SectionCover
+          section="sedute"
+          back={back}
+          kicker={<SessionWhen session={session} full />}
+          title={displayTitle}
+        >
+          {withVotes && <p>12:08 · Sala consiliare Renato Luisi</p>}
+          {session.venue && <p>{session.venue}</p>}
+          {session.secondConvocationAt && (
+            <p>
+              Eventuale seconda convocazione ·{" "}
+              <time dateTime={session.secondConvocationAt}>
+                {formatDate(session.secondConvocationAt)}
+              </time>
+            </p>
+          )}
+          {tools && <div className="lumera-tools">{tools}</div>}
+        </SectionCover>
 
         <div className="session-review">
           <dl>
@@ -697,7 +704,7 @@ export function CouncilSessionV0Detail({
             </p>
           </div>
         </div>
-      </header>
+      </div>
 
       <nav
         aria-label="Sezioni della scheda"

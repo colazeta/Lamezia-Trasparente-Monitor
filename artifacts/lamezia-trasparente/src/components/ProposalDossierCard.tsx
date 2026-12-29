@@ -349,11 +349,14 @@ function SemanticAudit({ proposal }: { proposal: PublicProposal }) {
 export function ProposalDossierCard({
   proposal,
   focused = false,
+  headingId,
   archiveDate,
   archiveMode = "events",
 }: {
   proposal: PublicProposal;
   focused?: boolean;
+  /** Il titolo è già nella testata della pagina. */
+  headingId?: string;
   archiveDate?: string;
   archiveMode?: ProposalTimelineMode;
 }) {
@@ -446,7 +449,7 @@ export function ProposalDossierCard({
       id={proposal.id}
       className="proposal-story scroll-mt-24"
       data-focused={focused}
-      aria-labelledby={`${proposal.id}-title`}
+      aria-labelledby={headingId ?? `${proposal.id}-title`}
     >
       <div>
         <div className="proposal-lead">
@@ -458,9 +461,11 @@ export function ProposalDossierCard({
                 {primarySubject.label}
               </span>
             </div>
-            <h2 id={`${proposal.id}-title`} className="proposal-heading">
-              {canonical.title}
-            </h2>
+            {!headingId && (
+              <h2 id={`${proposal.id}-title`} className="proposal-heading">
+                {canonical.title}
+              </h2>
+            )}
             <p className="mt-1 text-sm font-medium">{proposal.promoter}</p>
           </div>
         </div>
@@ -487,7 +492,7 @@ export function ProposalDossierCard({
             </span>
           </div>
         </div>
-        <ProposalSessionLinks proposalId={proposal.id} />
+        <ProposalSessionLinks proposalId={proposal.id} heading={headingId ? "h2" : "h4"} />
 
         {costabileContext?.sourceUrl && (
           <section
