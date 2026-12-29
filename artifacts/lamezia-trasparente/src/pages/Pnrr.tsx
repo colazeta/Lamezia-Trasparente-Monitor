@@ -539,7 +539,7 @@ export function Pnrr() {
                 </a>
                 {" · AgID, edizione del "}{formatDate(agidEdition.current.date)}{": "}
                 {agidEdition.current.projects} CUP, {agidEdition.current.concluded} indicati come conclusi dalla fonte.
-                Non aggiorna le schede OpenCUP né i pagamenti ReGiS.
+                Fonte separata: non aggiorna le schede OpenCUP né i pagamenti ReGiS.
               </p>
             )}
             {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
