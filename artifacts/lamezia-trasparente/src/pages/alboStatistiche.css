@@ -1,0 +1,304 @@
+/* Statistiche dell’Albo: una tinta per la quantità, quattro passi per l’attesa. */
+.albo-stat {
+  --as-bar: hsl(174 72% 25%);
+  --as-empty: hsl(var(--foreground) / 0.12);
+  --as-0: hsl(174 45% 72%);
+  --as-1: hsl(174 45% 52%);
+  --as-2: hsl(174 72% 28%);
+  --as-3: hsl(196 71% 15%);
+  --as-on-light: hsl(195 74% 12%);
+  display: grid;
+  gap: 2.5rem 3rem;
+  font-variant-numeric: tabular-nums;
+}
+.dark .albo-stat {
+  --as-bar: hsl(172 46% 54%);
+  --as-0: hsl(174 46% 24%);
+  --as-1: hsl(174 46% 38%);
+  --as-2: hsl(172 46% 58%);
+  --as-3: hsl(168 60% 82%);
+}
+.albo-stat > * {
+  min-width: 0;
+}
+.albo-stat h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.albo-stat p {
+  margin: 0.6rem 0 0;
+  max-width: 60ch;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.albo-stat p b {
+  color: hsl(var(--foreground));
+}
+
+.albo-cifre {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.1fr;
+  gap: 1rem 1.25rem;
+  margin: 0;
+}
+.albo-cifre div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.albo-cifre dd {
+  margin: 0;
+  font: 700 clamp(1.8rem, 6vw, 2.4rem) / 1.1 var(--app-font-display, sans-serif);
+  letter-spacing: -0.03em;
+}
+.albo-cifre dt {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: hsl(var(--muted-foreground));
+}
+.albo-cifre button {
+  min-height: 44px;
+  margin-block: -0.35rem;
+  color: hsl(var(--primary));
+  font-weight: 600;
+  text-align: left;
+}
+
+.albo-colonne {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 12.5rem;
+}
+.albo-colonne button {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.6rem;
+}
+.albo-colonne button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 1.6rem;
+  height: 1px;
+  background: var(--as-empty);
+}
+.albo-colonne i {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--as-bar);
+}
+.albo-colonne [data-attiva="true"] i,
+.albo-colonne button:enabled:hover i {
+  background: hsl(var(--foreground));
+}
+.albo-colonne [data-letta="false"] i,
+.albo-chiave i {
+  border-radius: 0;
+  max-width: none;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--as-empty) 0 2px,
+    transparent 2px 7px
+  );
+}
+.albo-colonne span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  color: hsl(var(--muted-foreground));
+}
+.albo-stat .albo-chiave {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: none;
+}
+.albo-chiave i {
+  flex: none;
+  width: 1.5rem;
+  height: 0.9rem;
+}
+
+.albo-rank {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.albo-rank button {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 46px;
+  padding-block: 0.55rem 0.7rem;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  border-bottom: 1px solid var(--as-empty);
+}
+.albo-rank button:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.albo-rank i {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 0 2px 2px 0;
+  background: var(--as-bar);
+}
+.albo-rank svg {
+  color: hsl(var(--muted-foreground));
+}
+
+.albo-stat .albo-altri {
+  min-height: 44px;
+  color: hsl(var(--primary));
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.albo-stat .albo-altri + p { margin-top: 0; }
+
+.albo-giorni {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.albo-giorni li {
+  display: grid;
+  grid-template-rows: auto 8rem auto;
+  justify-items: center;
+  font-size: 0.85rem;
+}
+.albo-giorni i {
+  align-self: end;
+  width: 100%;
+  max-width: 24px;
+  min-height: 1px;
+  border-radius: 4px 4px 0 0;
+  background: var(--as-bar);
+}
+.albo-giorni span {
+  width: 100%;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--as-empty);
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+}
+
+.albo-attesa ul {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.albo-attesa h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin: 0.9rem 0 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.albo-attesa h3 span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+.albo-attesa div li {
+  flex: 1 1 0;
+  min-width: 3px;
+  height: 28px;
+  padding-left: 0.45rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 28px;
+  overflow: hidden;
+}
+.albo-attesa div li[data-stretta="true"] {
+  padding-inline: 0;
+}
+.albo-attesa [data-classe="0"] { --classe: var(--as-0); }
+.albo-attesa [data-classe="1"] { --classe: var(--as-1); }
+.albo-attesa [data-classe="2"] { --classe: var(--as-2); }
+.albo-attesa [data-classe="3"] { --classe: var(--as-3); }
+.albo-attesa div li { background: var(--classe); color: var(--as-on-light); }
+.albo-attesa div :is([data-classe="2"], [data-classe="3"]) { color: white; }
+.dark .albo-attesa div :is([data-classe="0"], [data-classe="1"]) { color: white; }
+.dark .albo-attesa div :is([data-classe="2"], [data-classe="3"]) { color: var(--as-on-light); }
+.albo-attesa .albo-legenda {
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  font-size: 0.85rem;
+}
+.albo-legenda li::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.4rem;
+  border-radius: 3px;
+  vertical-align: -1px;
+  background: var(--classe);
+}
+
+.albo-lettura strong {
+  margin-right: 0.35rem;
+  color: hsl(var(--foreground));
+  font: 700 1.8rem/1.1 var(--app-font-display, sans-serif);
+  letter-spacing: -0.03em;
+}
+.albo-lettura ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(1.45rem, 1fr));
+  gap: 3px;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.albo-lettura li {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--as-bar) calc(var(--quota) * 100%), var(--as-empty));
+}
+.albo-stat .albo-lettura .albo-chiave {
+  justify-content: space-between;
+}
+
+@media (min-width: 60rem) {
+  /* A sinistra il pannello conta già gli atti per tipo. */
+  .albo-tipi {
+    display: none;
+  }
+  .albo-stat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .albo-stat > :is(.albo-cifre, .albo-settimane, .albo-lettura) {
+    grid-column: 1 / -1;
+  }
+  .albo-cifre {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

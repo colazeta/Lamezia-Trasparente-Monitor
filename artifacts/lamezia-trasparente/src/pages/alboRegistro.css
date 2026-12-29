@@ -243,18 +243,6 @@
 .register-calendar :disabled small {
   color: inherit;
 }
-.register-stats button {
-  display: grid;
-  width: 100%;
-  grid-template-columns: 7rem 1fr 3rem;
-  align-items: center;
-  text-align: left;
-  gap: 0.5rem;
-  min-height: 48px;
-}
-.register-stats meter {
-  width: 100%;
-}
 /* La scheda di un atto: il foglio con l’atto e i suoi dati, accanto ciò che lo collega al resto. */
 .albo-body {
   display: grid;

@@ -32,6 +32,7 @@ import {
 } from "@/lib/alboRegister";
 import { isPublicationAtReading, romeDay } from "@/lib/scadenze";
 import { isServiceFragment } from "@/lib/serviceFragments";
+import { AlboStatistiche } from "./AlboStatistiche";
 import "@/components/layout/civicDirectory.css";
 import "@/components/acts/acts.css";
 import "./alboRegistro.css";
@@ -469,29 +470,7 @@ export function Albo() {
               </p>
             </section>
           ) : stats ? (
-            <section className="register-stats">
-              <h2>Atti per tipo</h2>
-              <p>Solo le pubblicazioni raccolte, con i filtri attivi.</p>
-              {ALBO_FAMILIES.filter((f) => !family || family === f.id).map(
-                (f) => {
-                  const n = familyCounts.get(f.id) || 0;
-                  return n ? (
-                    <button
-                      key={f.id}
-                      onClick={() => update({ tipo: f.id, vista: "" })}
-                    >
-                      {f.label}
-                      <meter
-                        aria-label={f.label}
-                        max={found.length}
-                        value={n}
-                      />
-                      {n}
-                    </button>
-                  ) : null;
-                },
-              )}
-            </section>
+            <AlboStatistiche records={found} anno={year} vai={update} />
           ) : (
             days.map(([day, { rows, total }]) => (
               <section key={day} aria-labelledby={`giorno-${day}`}>
