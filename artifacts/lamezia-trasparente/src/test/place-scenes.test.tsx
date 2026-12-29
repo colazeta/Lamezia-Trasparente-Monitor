@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Route, Router } from "wouter";
@@ -13,9 +14,11 @@ import { Raccolta } from "@/pages/Esplora";
 function open(path: string) {
   const { hook } = memoryLocation({ path });
   return render(
-    <Router hook={hook}>
-      <Route path="/esplora/:ramo" component={Raccolta} />
-    </Router>,
+    <QueryClientProvider client={new QueryClient()}>
+      <Router hook={hook}>
+        <Route path="/esplora/:ramo" component={Raccolta} />
+      </Router>
+    </QueryClientProvider>,
   );
 }
 
@@ -51,7 +54,7 @@ describe("le scene di Decisioni e Spesa", () => {
     }
   });
 
-  it("assegna una diversa illustrazione decorativa a ciascuna raccolta", () => {
+  it("assegna una diversa illustrazione a ciascuna raccolta", () => {
     const positions = new Set<string>();
     for (const slug of [
       "oggi",
@@ -65,10 +68,14 @@ describe("le scene di Decisioni e Spesa", () => {
       "dati",
     ]) {
       const { container, unmount } = open("/esplora/" + slug);
-      const art = container.querySelector<HTMLElement>(".lx-banner .lx-art");
-      expect(art).toHaveAttribute("aria-hidden", "true");
-      expect(art?.style.backgroundPosition).toBeTruthy();
-      positions.add(art!.style.backgroundPosition);
+      // Le raccolte condividono l’impianto e cambiano solo il manifesto.
+      expect(container.querySelector(".ap-hero .ap-art")).toHaveAttribute("aria-hidden", "true");
+      expect(container.querySelector(".lx-art")).toBeNull();
+      const poster = container
+        .querySelector<HTMLElement>(".lx.ap")!
+        .style.getPropertyValue("--ap-poster");
+      expect(poster).toMatch(/^url\(/);
+      positions.add(poster);
       unmount();
     }
     expect(positions.size).toBe(9);
