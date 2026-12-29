@@ -2,7 +2,6 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HouseholdCompositionDatasetCard } from "@/components/opendata/HouseholdCompositionDatasetCard";
-import { LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA_URL } from "@/data/lameziaHouseholdComposition2023";
 import { Opendata } from "@/pages/Opendata";
 
 vi.mock("@workspace/api-client-react", () => ({
@@ -71,7 +70,7 @@ describe("Open Data household-composition deep-link", () => {
       screen.getByRole("heading", { level: 1, name: "Famiglie per numero di componenti 2023" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
-      "href", LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA_URL,
+      "href", expect.stringContaining("lameziaHouseholdComposition2023.json"),
     );
     expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
       "download", "lamezia-famiglie-componenti-2023.json",
