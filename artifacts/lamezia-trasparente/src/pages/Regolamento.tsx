@@ -20,7 +20,7 @@ import type { Atto, Norma, Versione } from "@/lib/norme/tipi";
 import NotFound from "@/pages/not-found";
 import "./regolamenti.css";
 import { SectionCover } from "@/components/layout/SectionCover";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 
 const NORME: Record<string, Norma> = { tari: tari as Norma };
 
@@ -368,7 +368,8 @@ function TestoVigente({ norma }: { norma: Norma }) {
 
   return (
     <div className="norma-testo">
-      <label className="norma-cerca">
+      <label className="norma-cerca civic-search">
+              <Search aria-hidden="true" />
         <span className="sr-only">Cerca nel regolamento</span>
         <input
           type="search"

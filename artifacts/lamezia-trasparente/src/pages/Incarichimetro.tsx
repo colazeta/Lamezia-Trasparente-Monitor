@@ -339,7 +339,7 @@ function ArchivioIncarichi({
           Filtri pubblici
         </h2>
         <div className="work-tools">
-          <div className="work-search">
+          <div className="work-search civic-search">
             <Search size={19} aria-hidden="true" />
             <input
               ref={inputRef}

@@ -17,7 +17,7 @@
   gap: 0.42rem;
 }
 .cr-stat .cr-figures-total dt {
-  font-size: 0.88rem;
+  font-size: var(--type-14);
 }
 .cr-stat .cr-figures-total dd {
   font: 680 clamp(1.75rem, 3.5vw, 2.45rem)/1.1
@@ -32,7 +32,7 @@
 }
 .cr-stat-main h3 {
   font-family: var(--app-font-display, sans-serif);
-  font-size: 1.3rem;
+  font-size: var(--type-20);
   letter-spacing: -0.025em;
   line-height: 1.2;
   margin-bottom: 0.35rem;
@@ -40,7 +40,7 @@
 .cr-stat .cr-stat-main p {
   margin-block: 0.4rem;
   color: hsl(var(--muted-foreground));
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   line-height: 1.45;
 }
 .cr-stat-main > div {
@@ -66,16 +66,16 @@
   align-items: center;
   justify-content: flex-end;
   height: clamp(7rem, 23vw, 10rem);
-  border-radius: 0.35rem;
-  font-size: 0.78rem;
+  border-radius: var(--radius);
+  font-size: var(--type-12);
   padding: 0;
 }
-.cr-month-grid span { line-height: 1.6rem; font-size: .75rem; font-weight: 500; text-transform: capitalize; }
+.cr-month-grid span { line-height: 1.6rem; font-size: var(--type-12); font-weight: 500; text-transform: capitalize; }
 .cr-month-grid i {
   width: 58%;
   max-width: 2rem;
   background: hsl(var(--primary));
-  border-radius: 0.25rem 0.25rem 0 0;
+  border-radius: var(--corner-mark) var(--corner-mark) 0 0;
   margin-top: 0.18rem;
 }
 .cr-month-grid button:disabled {
@@ -102,7 +102,7 @@
   min-height: 2.8rem;
   padding-block: 0.6rem;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   line-height: 1.3;
 }
 .cr-rank li > * > span {
@@ -160,7 +160,7 @@
   background: var(--stamp);
   color: var(--on-stamp);
   padding: .35rem 1.25rem 1.1rem;
-  border-radius: 0.8rem;
+  border-radius: var(--corner-panel);
   margin-bottom: 1.6rem;
   display: flex;
   align-items: baseline;
@@ -175,13 +175,13 @@
 }
 .cr-sintesi b {
   color: var(--gold);
-  font-size: 1.12rem;
+  font-size: var(--type-18);
 }
 .cr-sintesi p {
   width: 100%;
   margin: 0;
   max-width: none;
-  font-size: .9rem;
+  font-size: var(--type-14);
   line-height: 1.45;
 }
 .cr-stat .cr-sintesi select {
@@ -193,7 +193,7 @@
   border-bottom: 1px solid hsl(39 100% 97% / 0.3);
   border-radius: 0;
   font-weight: 650;
-  font-size: 1rem;
+  font-size: var(--type-16);
   margin-bottom: 0.7rem;
 }
 .cr-stat .cr-pair {
@@ -212,7 +212,7 @@
   color: hsl(var(--primary));
   min-height: 44px;
   font-weight: 650;
-  font-size: 0.88rem;
+  font-size: var(--type-14);
 }
 .cr-duo.cr-month-grid {
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -246,11 +246,11 @@
   border-radius: 3px 3px 0 0;
 }
 .cr-duo .cr-columns .cr-prima, .cr-duo .cr-columns .cr-meno { background: var(--sand); }
-.cr-legenda { display: flex; gap: .3rem 1.1rem; flex-wrap: wrap; font-size: .85rem; }
+.cr-legenda { display: flex; gap: .3rem 1.1rem; flex-wrap: wrap; font-size: var(--type-13); }
 .cr-legenda span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; margin-right: .4rem; border-radius: 2px; background: var(--teal); }
 .cr-legenda .cr-prima::before { background: var(--sand); }
 .cr-readout {
-  font-size: 0.95rem;
+  font-size: var(--type-15);
   line-height: 1.45;
 }
 .cr-stat .cr-counts {
@@ -288,7 +288,7 @@
 }
 .cr-cross caption {
   text-align: left;
-  font-size: 1.1rem;
+  font-size: var(--type-18);
   font-weight: bold;
   padding-bottom: 0.6rem;
 }
@@ -301,7 +301,7 @@
   text-align: center;
   padding: 0.18rem;
   min-width: 5rem;
-  font-size: 0.8rem;
+  font-size: var(--type-13);
 }
 .cr-stat .cr-cross th {
   position: sticky;
@@ -325,7 +325,7 @@
   z-index: 3;
 }
 .cr-cross button {
-  border-radius: 0.35rem;
+  border-radius: var(--radius);
   width: 100%;
   min-height: 44px;
   font-weight: 700;

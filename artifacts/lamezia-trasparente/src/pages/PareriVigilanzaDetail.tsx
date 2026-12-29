@@ -197,7 +197,7 @@ export function PareriVigilanzaDetail() {
                         href={doc.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block rounded-lg border border-border p-3 hover-elevate transition-all hover:border-brand/40"
+                        className="group block rounded-lg border border-border p-3 hover-elevate"
                       >
                         {inner}
                       </a>

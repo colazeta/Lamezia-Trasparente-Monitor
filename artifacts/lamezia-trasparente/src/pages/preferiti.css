@@ -8,18 +8,18 @@
   align-items: baseline;
   gap: 0.6rem;
   margin-top: 1.9rem;
-  font: 680 1.25rem/1.25 var(--app-font-sans);
+  font: 680 var(--type-20)/1.25 var(--app-font-sans);
   letter-spacing: -0.03em;
 }
 .favorites h2 span {
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 500;
   color: hsl(var(--muted-foreground));
 }
 .fav-lead {
   max-width: 34rem;
   margin-block: 0.6rem 0.75rem;
-  font-size: 1.0625rem;
+  font-size: var(--type-17);
   line-height: 1.45;
 }
 .fav-list li {
@@ -36,7 +36,7 @@
 }
 .fav-list strong {
   display: block;
-  font: 700 1.375rem/1.2 var(--serif);
+  font: 700 var(--type-22)/1.2 var(--serif);
   letter-spacing: -0.025em;
 }
 .fav-list [data-group="detti"] strong {
@@ -82,7 +82,7 @@
 .fav-share p {
   max-width: 34rem;
   margin-top: 0.8rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   line-height: 1.45;
   color: hsl(var(--muted-foreground));
 }
@@ -93,8 +93,8 @@
   margin-top: 0.75rem;
   padding: 0.7rem 0.9rem;
   border: 1px solid hsl(var(--border));
-  border-radius: 0.75rem;
-  font-size: 1rem;
+  border-radius: var(--corner-panel);
+  font-size: var(--type-16);
   background: hsl(var(--background));
 }
 .fav-shared {

@@ -85,13 +85,13 @@ function SectionVotes({ result }: { result: ElectionResult }) {
       <p className="mandate-kicker">Comunali 2025 · Primo turno</p>
       <h2>{label}</h2>
       <div className="mandate-numbers">
-        <strong>{result.total.toLocaleString("it-IT")}</strong>
+        <strong>{result.total.toLocaleString("it-IT", { useGrouping: "always" })}</strong>
         <span>
           {result.list ?? "voti in " + result.votes.length + " sezioni"}
         </span>
       </div>
       <div className="mandate-tools">
-        <label>
+        <label className="civic-search">
           <Search size={16} aria-hidden="true" />
           <input
             type="search"

@@ -4,7 +4,7 @@
   --ct-dim: hsl(var(--muted-foreground));
   --ct-paper: hsl(var(--card));
   --ct-tint: hsl(var(--primary) / 0.07);
-  font-size: 0.925rem;
+  font-size: var(--type-15);
   font-variant-numeric: tabular-nums;
 }
 .ct :where(button, summary) {
@@ -40,40 +40,28 @@
 }
 .ct-filters label {
   min-width: 0;
-  font-size: 0.81rem;
+  font-size: var(--type-13);
   font-weight: 650;
   display: grid;
   gap: 0.38rem;
 }
 .ct-filters :is(select, input) {
-  min-height: 2.9rem;
+  min-height: var(--control-height);
   font: inherit;
-  font-size: 0.965rem;
+  font-size: var(--type-15);
   font-weight: 400;
   border: 1px solid hsl(var(--muted-foreground) / 0.42);
   background: var(--ct-paper);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   padding: 0.5rem 0.65rem;
   width: 100%;
   text-overflow: ellipsis;
-}
-.ct-query {
-  position: relative;
-}
-.ct-query svg {
-  position: absolute;
-  top: 0.9rem;
-  left: 0.7rem;
-  color: var(--ct-dim);
-}
-.ct-query input {
-  padding-left: 2.2rem;
 }
 .ct-chips {
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   flex-wrap: wrap;
   margin-bottom: 1rem;
 }
@@ -83,7 +71,7 @@
   gap: 0.5rem;
   background: var(--ct-tint);
   padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   text-align: left;
 }
 .ct-chips svg {
@@ -98,7 +86,7 @@
   background: var(--coverage-surface);
   color: hsl(var(--atlas-panel-foreground));
   padding: 1.35rem 1.65rem;
-  border-radius: 1rem 1rem 0 0;
+  border-radius: var(--corner-sheet) var(--corner-sheet) 0 0;
 }
 .ct-summary h2 {
   font: var(--title-section);
@@ -117,7 +105,7 @@
   border: 1px solid hsl(var(--atlas-panel-accent) / 0.75);
   color: hsl(var(--atlas-panel-foreground));
   padding: 0.65rem 0.95rem;
-  border-radius: 0.6rem;
+  border-radius: var(--radius);
 }
 /* The global heading and link colours are unreadable on this dark surface. */
 .ct .ct-summary :is(h2, a) {
@@ -129,7 +117,7 @@
   background: var(--ct-paper);
   border: 1px solid var(--ct-line);
   border-top: none;
-  border-radius: 0 0 1rem 1rem;
+  border-radius: 0 0 var(--corner-sheet) var(--corner-sheet);
   overflow: hidden;
 }
 .ct-phases button {
@@ -147,7 +135,7 @@
   border: none;
 }
 .ct-phases strong {
-  font: 700 1.45rem var(--font-display);
+  font: 700 var(--type-24) var(--font-display);
 }
 .ct :where(.ct-phases, .ct-bars, .ct-rank) button:focus-visible {
   outline-offset: -3px;
@@ -164,7 +152,7 @@
 .ct-note {
   color: var(--ct-dim);
   margin: 0.7rem 0 1.6rem;
-  font-size: 0.835rem;
+  font-size: var(--type-13);
 }
 .ct-overview {
   display: grid;
@@ -180,7 +168,7 @@
   align-items: center;
   gap: 0.5rem;
   justify-content: space-between;
-  font-size: 0.84rem;
+  font-size: var(--type-13);
 }
 .ct-rank {
   overflow: auto;
@@ -196,7 +184,7 @@
   position: relative;
   width: 100%;
   text-align: left;
-  font-size: 0.86rem;
+  font-size: var(--type-14);
   border-bottom: 1px solid var(--ct-line);
   padding: 0.42rem 0.14rem;
 }
@@ -205,7 +193,7 @@
   bottom: -1px;
   height: 3px;
   background: var(--ct-action);
-  border-radius: 1rem;
+  border-radius: var(--corner-sheet);
 }
 .ct-overview section:nth-child(2) i {
   background: hsl(var(--success));
@@ -225,7 +213,7 @@
   align-content: end;
   grid-template-rows: auto 8.7rem auto;
   gap: 0.35rem;
-  font-size: 0.76rem;
+  font-size: var(--type-12);
   min-height: 12.4rem;
   padding: 0.3rem 0;
 }
@@ -244,7 +232,7 @@
   width: 100%;
   background: var(--ct-action);
   min-height: 3px;
-  border-radius: 0.28rem 0.28rem 0 0;
+  border-radius: var(--corner-mark) var(--corner-mark) 0 0;
 }
 .ct-bars button:disabled i {
   display: none;
@@ -253,15 +241,15 @@
   background: hsl(var(--success));
 }
 .ct-undated {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   min-height: 2.4rem;
 }
 .ct-method {
   margin: 1.25rem 0 1.6rem;
   padding: 0.75rem 1rem;
   background: var(--ct-tint);
-  border-radius: 0.6rem;
-  font-size: 0.86rem;
+  border-radius: var(--radius);
+  font-size: var(--type-14);
   line-height: 1.6;
 }
 .ct-method :where(p, a) {
@@ -298,7 +286,7 @@
   padding: 1rem;
 }
 .ct-entry h3 {
-  font-size: 1.1rem;
+  font-size: var(--type-18);
   max-width: 85ch;
 }
 .ct-entry h3 a {
@@ -311,7 +299,7 @@
 }
 .ct-entry p,
 .ct-meta {
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   color: var(--ct-dim);
   margin-top: 0.3rem;
 }
@@ -326,7 +314,7 @@
   font-weight: 650;
   background: var(--ct-tint);
   color: var(--ct-action);
-  border-radius: 0.34rem;
+  border-radius: var(--corner-mark);
   padding: 0.2rem 0.52rem;
 }
 .ct-phase[data-phase="menzione"] {
@@ -343,14 +331,14 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 0.8rem;
-  font-size: 0.825rem;
+  font-size: var(--type-13);
   margin-top: 0.7rem;
 }
 .ct-tags button {
   padding: 0.37rem 0.65rem;
   background: var(--ct-tint);
   color: var(--ct-action);
-  border-radius: 0.34rem;
+  border-radius: var(--corner-mark);
   text-align: left;
 }
 .ct-actions details[open] {
@@ -420,7 +408,7 @@
   }
   .ct-phases button {
     grid-column: span 2;
-    font-size: 0.82rem;
+    font-size: var(--type-13);
     padding: 0.7rem;
     min-height: 4rem;
   }
@@ -436,18 +424,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .ct-filters :is(input, select) {
-    font-size: 1rem;
+    font-size: var(--type-16);
   }
   .ct-actions,
   .ct-tags {
-    font-size: 0.87rem;
+    font-size: var(--type-14);
   }
   .ct-entry {
     padding-block: 1.1rem;
   }
   .ct-bars button {
     min-width: 1.95rem;
-    font-size: .75rem;
+    font-size: var(--type-12);
   }
 }
 @media (pointer: coarse) {

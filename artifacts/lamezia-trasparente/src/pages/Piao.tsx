@@ -475,7 +475,7 @@ export function Piao() {
           >
             <div className="pi-controls">
               <div
-                className="pi-switch"
+                className="pi-switch civic-views"
                 role="group"
                 aria-label="Ambito del piano"
               >
@@ -502,7 +502,7 @@ export function Piao() {
                   </button>
                 ))}
               </div>
-              <label className="pi-query">
+              <label className="civic-search">
                 <Search size={18} aria-hidden />
                 <input
                   type="search"

@@ -447,7 +447,7 @@ export function PropostePubbliche() {
       >
         <div className="proposal-archive">
           <div className="proposal-tools">
-            <label className="proposal-search">
+            <label className="proposal-search civic-search">
               <Search size={19} aria-hidden="true" />
               <input
                 type="search"
@@ -463,7 +463,7 @@ export function PropostePubbliche() {
             <div
               role="group"
               aria-label="Modalità di visualizzazione"
-              className="proposal-switch"
+              className="proposal-switch civic-switch"
             >
               {(["proposte", "promotori", "filoni"] as const).map((value) => (
                 <button

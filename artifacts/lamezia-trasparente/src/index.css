@@ -191,6 +191,29 @@
   --app-font-mono: var(--app-font-sans);
 
   --radius: 0.5rem;
+  /* Raggi: segno in un grafico, comando o campo, riquadro o immagine, foglio in primo piano. */
+  --corner-mark: 4px;
+  --corner-panel: 0.75rem;
+  --corner-sheet: 1rem;
+  /* Scala del testo. Il numero è il corpo in pixel con il carattere predefinito del browser.
+     12 note e chiavi · 13 didascalie · 14 dati secondari · 15 comandi · 16 testo
+     17 testo in evidenza · 18–24 voci e titoli interni · 28–32 cifre. */
+  --type-12: 0.75rem;
+  --type-13: 0.8125rem;
+  --type-14: 0.875rem;
+  --type-15: 0.9375rem;
+  --type-16: 1rem;
+  --type-17: 1.0625rem;
+  --type-18: 1.125rem;
+  --type-20: 1.25rem;
+  --type-22: 1.375rem;
+  --type-24: 1.5rem;
+  --type-28: 1.75rem;
+  --type-32: 2rem;
+  /* Movimento dei comandi: risposta al puntatore, apertura di un pannello. */
+  --motion-quick: 0.14s;
+  --motion-panel: 0.22s;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -358,7 +381,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 0.3rem;
+    border-radius: var(--corner-mark);
   }
   .row-target :is(a, button, summary, details[open]):not(.row-open) {
     position: relative;
@@ -439,7 +462,7 @@
   display: inline-block;
   padding-block: 0.375rem;
   color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   line-height: 1.4;
 }
 .source-closed svg {

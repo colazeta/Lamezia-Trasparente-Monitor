@@ -682,11 +682,8 @@ export function Contracts() {
             aria-label="Archivio dei contratti"
           >
             <div className="contract-query">
-              <div className="relative min-w-0">
-                <Search
-                  className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-primary"
-                  aria-hidden="true"
-                />
+              <div className="civic-search">
+                <Search aria-hidden="true" />
                 <Input
                   ref={searchInput}
                   type="search"
@@ -703,7 +700,6 @@ export function Contracts() {
                       ? "Oggetto, impresa, CIG o CUP"
                       : "Oggetto, operatore o CIG"
                   }
-                  className="h-12 bg-background pl-12"
                 />
               </div>
               <button
@@ -1045,7 +1041,7 @@ export function Contracts() {
               <div
                 role="group"
                 aria-label="Vista contratti"
-                className="register-views"
+                className="register-views civic-views"
               >
                 {views.map(({ key, label, Icon }) => (
                   <button

@@ -80,14 +80,14 @@
 }
 .civic-row strong {
   display: block;
-  font-size: 1.0625rem;
+  font-size: var(--type-17);
   font-weight: 620;
   letter-spacing: -0.02em;
 }
 .civic-row small {
   display: block;
   margin-top: 0.12rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   color: hsl(var(--muted-foreground));
 }
 .civic-row > svg {
@@ -126,7 +126,7 @@
   padding: 1.1rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
 }
 .civic-sheet h2 {
-  font: 700 1.625rem/1.2 var(--app-font-sans);
+  font: 700 var(--type-24)/1.2 var(--app-font-sans);
   letter-spacing: -0.04em;
 }
 .civic-sheet-close {
@@ -177,7 +177,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 3rem;
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
   white-space: nowrap;
 }
 .civic-strip-back {
@@ -232,9 +232,9 @@
   min-height: 2.875rem;
   margin-top: .875rem;
   padding-inline: 1rem;
-  border-radius: .875rem;
+  border-radius: var(--corner-panel);
   background: hsl(var(--muted));
-  font-size: 1rem;
+  font-size: var(--type-16);
 }
 .civic-explore :is(a, summary) {
   display: flex;
@@ -257,7 +257,7 @@
 }
 .civic-explore h3 {
   margin-top: .875rem;
-  font-size: .875rem;
+  font-size: var(--type-14);
   color: hsl(var(--muted-foreground));
 }
 .civic-explore a[aria-current],

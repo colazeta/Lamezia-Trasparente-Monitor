@@ -12,6 +12,7 @@ import {
 } from "@/data/atlanteTerritoriale";
 
 const integerFormatter = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   maximumFractionDigits: 0,
 });
 const shareFormatter = new Intl.NumberFormat("it-IT", {

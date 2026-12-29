@@ -899,7 +899,7 @@ export function Vocabolario() {
           </div>
           <div className="voc-actions">
             <span aria-live="polite">
-              {results.length.toLocaleString("it-IT")}{" "}
+              {results.length.toLocaleString("it-IT", { useGrouping: "always" })}{" "}
               {filters
                 ? results.length === 1
                   ? "risultato"

@@ -321,7 +321,7 @@ export function AtlasSearch({
             <p className="mt-1 px-1 leading-relaxed text-muted-foreground">
               Località ISTAT 2021. Inquadrature indicative per{" "}
               {streets.streets.length} di{" "}
-              {streets.total.toLocaleString("it-IT")} voci, senza attribuzione
+              {streets.total.toLocaleString("it-IT", { useGrouping: "always" })} voci, senza attribuzione
               alle sezioni.{" "}
               <a className="underline" href={streets.url}>
                 ANNCSU · 02/06/2026 · CC BY 4.0

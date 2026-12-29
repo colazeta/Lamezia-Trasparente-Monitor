@@ -186,7 +186,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
             <Skeleton className="h-9 w-3/4" />
             <Skeleton className="h-4 w-1/2" />
           </div>
-          <Skeleton className="h-32 w-full rounded-2xl" />
+          <Skeleton className="h-32 w-full" />
         </div>
       ) : isError || !publication ? (
         <RecordUnavailable

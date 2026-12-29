@@ -90,7 +90,7 @@
     ) minmax(0, 1fr);
   gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
   padding: clamp(2rem, 4.4vw, 3.5rem);
-  border-radius: 1.25rem;
+  border-radius: var(--corner-sheet);
   color: hsl(var(--lumera-paper));
   background:
     radial-gradient(
@@ -114,7 +114,7 @@
 .pl-intro p {
   margin-top: 1.25rem;
   max-width: 32ch;
-  font-size: 1.09rem;
+  font-size: var(--type-17);
   line-height: 1.5;
 }
 .pl-intro p + p {
@@ -122,7 +122,7 @@
 }
 .pl-intro .pl-who {
   max-width: none;
-  font-size: 0.95rem;
+  font-size: var(--type-15);
   color: hsl(var(--lumera-tone));
 }
 .pl-legend {
@@ -132,7 +132,7 @@
 .pl-legend > p {
   margin-top: 0.9rem;
   max-width: 42ch;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   line-height: 1.5;
   color: hsl(var(--lumera-tone));
 }
@@ -141,7 +141,7 @@
   align-items: center;
   width: 100%;
   text-align: left;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
 }
 .pl-hero button:hover {
   background: hsl(var(--lumera-tone) / 0.1);
@@ -163,7 +163,7 @@
 .pl-legend b {
   flex: none;
   min-width: 2.5rem;
-  font-size: 1.2rem;
+  font-size: var(--type-20);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -176,7 +176,7 @@
   gap: 0.75rem;
   min-height: 2.25rem;
   padding: 0.1rem 0.6rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   line-height: 1.2;
 }
 .pl-field button > span:first-child {
@@ -198,7 +198,7 @@
 }
 .pl-lamps .pl-flame svg {
   max-width: 100%;
-  transition: opacity 0.2s;
+  transition: opacity var(--motion-quick) var(--motion-ease);
 }
 .pl-lamps .pl-flame[data-off="true"] svg {
   opacity: 0.16;
@@ -253,14 +253,14 @@
   padding-top: 1rem;
 }
 .pl-recent time {
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   color: var(--dim);
 }
 .pl-recent :is(strong, a > span:last-child) {
   grid-column: 1 / -1;
 }
 .pl-recent strong {
-  font-size: 1.15rem;
+  font-size: var(--type-18);
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -271,7 +271,7 @@
   text-underline-offset: 0.2em;
 }
 .pl-recent a > span:last-child {
-  font-size: 0.95rem;
+  font-size: var(--type-15);
   line-height: 1.5;
   color: var(--dim);
 }
@@ -301,11 +301,11 @@
   width: 100%;
   min-height: 3rem;
   padding: 0.6rem 0.9rem;
-  font-size: 1rem;
+  font-size: var(--type-16);
   color: hsl(var(--foreground));
   background: hsl(var(--background));
   border: 1px solid hsl(var(--muted-foreground) / 0.45);
-  border-radius: 0.65rem;
+  border-radius: var(--radius);
 }
 .pl-list input {
   padding-left: 2.85rem;
@@ -321,7 +321,7 @@
   justify-content: space-between;
   gap: 0 1rem;
   min-height: 3.25rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   color: var(--dim);
 }
 .pl-count span[role="status"] {
@@ -378,14 +378,14 @@
 }
 .pl-page summary > svg {
   color: hsl(var(--primary));
-  transition: rotate 0.2s;
+  transition: rotate var(--motion-quick) var(--motion-ease);
 }
 .pl-page details[open] > summary > svg {
   rotate: 180deg;
 }
 .pl-name small {
   display: block;
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   line-height: 1.35;
   color: var(--dim);
 }
@@ -393,11 +393,11 @@
   margin-left: 0.5rem;
   padding: 0.05rem 0.4rem;
   border: var(--rule);
-  border-radius: 0.25rem;
+  border-radius: var(--corner-mark);
   font-weight: 600;
 }
 .pl-name strong {
-  font-size: 1.13rem;
+  font-size: var(--type-18);
   font-weight: 650;
   line-height: 1.3;
   letter-spacing: -0.015em;
@@ -408,7 +408,7 @@
 .pl-last {
   display: grid;
   text-align: right;
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   line-height: 1.4;
   color: var(--dim);
 }
@@ -421,7 +421,7 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
   padding: 0.35rem 0 2rem 2.5rem;
-  font-size: 0.97rem;
+  font-size: var(--type-15);
   line-height: 1.55;
   color: var(--dim);
 }
@@ -433,12 +433,12 @@
   font-weight: 600;
 }
 .pl-action {
-  font-size: 1.08rem;
+  font-size: var(--type-17);
   color: hsl(var(--foreground));
 }
 .pl-body h3 {
   margin: 1.25rem 0 0.25rem;
-  font-size: 0.97rem;
+  font-size: var(--type-15);
   font-weight: 650;
   color: hsl(var(--foreground));
 }
@@ -447,7 +447,7 @@
   flex-wrap: wrap;
   gap: 0 1.25rem;
   margin-top: 0.75rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 
 /* La storia, dal programma all'ultimo documento */
@@ -473,7 +473,7 @@
   flex-wrap: wrap;
   gap: 0 0.6rem;
   padding-top: 0.25rem;
-  font-size: 0.85rem;
+  font-size: var(--type-13);
 }
 .pl-when b {
   color: hsl(var(--foreground));
@@ -487,7 +487,7 @@
   display: inline-block;
   min-height: 0;
   padding-block: 0.35rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   line-height: 1.4;
 }
 .pl-path a span {
@@ -500,7 +500,7 @@
 }
 .pl-path small {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--type-13);
 }
 .pl-more {
   width: 100%;
@@ -521,7 +521,7 @@
 .pl-foot {
   margin-top: clamp(2.5rem, 5vw, 4rem);
   border-top: var(--rule);
-  font-size: 0.95rem;
+  font-size: var(--type-15);
 }
 .pl-foot nav {
   display: flex;
@@ -585,12 +585,12 @@
   }
   .pl-legend button {
     gap: 0.4rem;
-    font-size: 0.875rem;
+    font-size: var(--type-14);
     line-height: 1.2;
   }
   .pl-legend b {
     min-width: 1.9rem;
-    font-size: 1.05rem;
+    font-size: var(--type-17);
   }
   .pl-legend > div {
     column-gap: 1rem;
@@ -598,7 +598,7 @@
   .pl-field button {
     gap: 0.4rem;
     min-height: 2.5rem;
-    font-size: 0.8rem;
+    font-size: var(--type-13);
   }
   .pl-field button > span:first-child {
     flex-basis: 7.1rem;

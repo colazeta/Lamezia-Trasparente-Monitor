@@ -41,7 +41,7 @@ import { comparisonUrl, profileUrl } from "@/components/territory/display";
 import { memoryGroups, inGroup, type MemoryGroup } from "@/lib/territoryMemory";
 import "@/components/territory/territoryMemory.css";
 
-const format = (n: number) => n.toLocaleString("it-IT");
+const format = (n: number) => n.toLocaleString("it-IT", { useGrouping: "always" });
 const day = new Intl.DateTimeFormat("it-IT", {
   day: "numeric",
   month: "short",
@@ -496,7 +496,7 @@ function Explorer({
       <div className="ct-filters">
         <label>
           <span>Cerca nei riferimenti</span>
-          <span className="ct-query">
+          <span className="civic-search">
             <Search size={17} aria-hidden />
             <input
               type="search"

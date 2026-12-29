@@ -226,7 +226,7 @@ export function InterventiEvidence() {
           Filtra l’archivio
         </h2>
         <div className="evidence-toolbar">
-          <div className="evidence-field">
+          <div className="evidence-field civic-search">
             <Search size={19} aria-hidden="true" />
             <input
               ref={input}

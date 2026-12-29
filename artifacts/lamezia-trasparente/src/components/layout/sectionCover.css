@@ -51,7 +51,7 @@
 .lumera-caption :is(p, .civic-intro-text) {
   margin-top: 0;
   max-width: 48ch;
-  font-size: 1rem;
+  font-size: var(--type-16);
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -60,7 +60,7 @@
   align-items: center;
   gap: .45rem;
   min-height: 2.75rem;
-  font-size: .94rem;
+  font-size: var(--type-15);
   font-weight: 600;
 }
 .lumera-caption a { text-decoration: underline; text-underline-offset: .2em; }
@@ -95,7 +95,7 @@
       linear-gradient(90deg, hsl(var(--night)), hsl(var(--night) / .62) 30%, transparent 62%),
       linear-gradient(0deg, hsl(var(--night)), transparent 22%);
   }
-  .lumera-caption :is(p, .civic-intro-text) { max-width: 62ch; font-size: .94rem; }
+  .lumera-caption :is(p, .civic-intro-text) { max-width: 62ch; font-size: var(--type-15); }
 }
 /* Ogni scheda ha la stessa larghezza e comincia sotto la barra. */
 .civic-service-shell main .civic-wrap:has(.lumera-cover[data-scheda]) { max-width: 66rem; padding-top: 0; }
@@ -109,12 +109,12 @@
   min-height: 2.75rem;
   margin: 0;
   color: inherit;
-  font-size: .94rem;
+  font-size: var(--type-15);
   font-weight: 600;
 }
 .lumera-back a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .lumera-back svg { width: 1.05rem; height: 1.05rem; flex: none; }
-.lumera-kicker { max-width: min(56%, 44rem); margin-bottom: .5rem; font-size: .94rem; font-weight: 600; line-height: 1.4; }
+.lumera-kicker { max-width: min(56%, 44rem); margin-bottom: .5rem; font-size: var(--type-15); font-weight: 600; line-height: 1.4; }
 .lumera-cover[data-scheda] .lumera-kicker, .lumera-cover[data-scheda] .lumera-kicker :is(p, span, div, time) { color: hsl(37 100% 72%); }
 .lumera-cover[data-scheda] > :is(.civic-title, .lumera-kicker, .lumera-caption) { max-width: min(60%, 46rem); }
 .lumera-cover[data-scheda] > .civic-title { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.07; letter-spacing: -.05em; }
@@ -130,7 +130,7 @@
   background: none;
   box-shadow: none;
   color: inherit;
-  font-size: .94rem;
+  font-size: var(--type-15);
   font-weight: 600;
   text-decoration: none;
 }

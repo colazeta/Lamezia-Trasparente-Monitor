@@ -29,7 +29,7 @@
   --cr-map-road: white;
   --cr-map-ink: hsl(176 90% 23%);
 }
-.cr-heat-frame .atlas-canvas { position: relative; inset: auto; --edge: .75rem; border-radius: .85rem; }
+.cr-heat-frame .atlas-canvas { position: relative; inset: auto; --edge: .75rem; border-radius: var(--corner-panel); }
 .cr-heat-frame .atlas-canvas .cr-map { height: 100%; border-radius: 0; background: var(--cr-map-land); }
 .cr-cartografia .atlas-canvas, .cr-map-panel .cr-places { height: clamp(27rem, 68vh, 42rem); }
 .cr-heat-frame[data-calore=true] .atlas-place { color: var(--cr-map-label); --halo: var(--cr-map-shadow); }
@@ -57,7 +57,7 @@
 .cr-map-tools > *, .cr-heat-key {
   background: hsl(var(--card));
   box-shadow: 0 2px 10px hsl(196 70% 8% / .28);
-  border-radius: .7rem;
+  border-radius: var(--corner-panel);
   pointer-events: auto;
 }
 .cr-map-tools button {
@@ -65,11 +65,11 @@
   place-items: center;
   min-width: 48px;
   min-height: 48px;
-  font-size: .92rem;
+  font-size: var(--type-15);
   color: hsl(var(--foreground));
 }
 .cr-page .cr-map-tools button:enabled:hover, .cr-page .cr-scope button:enabled:hover { text-decoration: none; }
-.cr-map-tools > div button { min-height: 44px; padding-inline: .9rem; border-radius: .55rem; }
+.cr-map-tools > div button { min-height: 44px; padding-inline: .9rem; border-radius: var(--radius); }
 .cr-page .cr-map-tools button[aria-pressed=true],
 .cr-page .cr-scope button[aria-pressed=true] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .cr-heat-key {
@@ -82,7 +82,7 @@
   gap: .5rem;
   padding: .4rem .75rem;
   border-radius: 2rem;
-  font-size: .78rem;
+  font-size: var(--type-12);
   font-variant-numeric: tabular-nums;
   color: hsl(var(--foreground));
 }
@@ -96,7 +96,7 @@
   width: min(80%, 22rem);
   padding: .8rem 1rem;
   text-align: center;
-  border-radius: .55rem;
+  border-radius: var(--radius);
   color: hsl(var(--foreground));
   background: hsl(var(--card));
 }
@@ -114,7 +114,7 @@
   background: white;
   box-shadow: 0 2px 9px hsl(196 70% 14% / .22);
   border-radius: 24px;
-  font: 700 .8rem var(--app-font-sans);
+  font: 700 var(--type-13) var(--app-font-sans);
 }
 .cr-local span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 .cr-local b { flex: none; background: hsl(196 73% 14%); color: hsl(39 100% 97%); padding: .3rem; min-width: 26px; border-radius: 50%; }
@@ -124,34 +124,34 @@
 .cr-map-panel .cr-heat-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; }
 .cr-heat-head h2 { margin-right: auto; }
 .cr-scope { display: flex; }
-.cr-scope button { min-height: 44px; padding-inline: .9rem; border-radius: .55rem; font-size: .9rem; }
+.cr-scope button { min-height: 44px; padding-inline: .9rem; border-radius: var(--radius); font-size: var(--type-14); }
 .cr-heat-head select {
   min-height: 44px;
   padding: 0 .3rem;
   background: none;
   color: hsl(var(--primary));
-  font-size: .9rem;
+  font-size: var(--type-14);
   font-weight: 600;
 }
 .cr-map-panel .cr-geo { margin: .85rem 0 0; gap: 0 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(16rem, 27%); }
 .cr-cartografia { min-width: 0; }
 .cr-map-status { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: .5rem; }
-.cr-map-status strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.cr-map-status button { display: flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .92rem; }
+.cr-map-status strong { font-size: var(--type-18); font-variant-numeric: tabular-nums; }
+.cr-map-status button { display: flex; align-items: center; gap: .35rem; min-height: 44px; font-size: var(--type-15); }
 .cr-map-status progress {
   grid-column: 1 / -1;
   appearance: none;
   width: 100%;
   height: .3rem;
   border: 0;
-  border-radius: 1rem;
+  border-radius: var(--corner-sheet);
   overflow: hidden;
   background: hsl(var(--foreground) / .14);
 }
 .cr-map-status progress::-webkit-progress-bar { background: none; }
 .cr-map-status progress::-webkit-progress-value { background: var(--teal); }
 .cr-map-status progress::-moz-progress-bar { background: var(--teal); }
-.cr-panel .cr-map-note { grid-column: 1 / -1; margin: .5rem 0 .75rem; font-size: .84rem; line-height: 1.4; }
+.cr-panel .cr-map-note { grid-column: 1 / -1; margin: .5rem 0 .75rem; font-size: var(--type-13); line-height: 1.4; }
 
 .cr-places { overflow: auto; overscroll-behavior: contain; }
 .cr-page .cr-places button {
@@ -176,18 +176,18 @@
 /* Il profilo di un luogo prende il posto dell'elenco. */
 .cr-sheet { padding: .4rem 1.25rem 1.25rem; background: var(--paper); color: var(--ink); }
 .cr-map-panel .cr-geo > .cr-sheet { max-height: clamp(27rem, 68vh, 42rem); overflow: auto; }
-.cr-page .cr-sheet > button { display: flex; align-items: center; gap: .3rem; min-height: 44px; margin-left: -.3rem; font-size: .9rem; }
-.cr-page .cr-sheet h3 { margin: .2rem 0 .3rem; font: 700 1.7rem/1.1 Georgia, serif; letter-spacing: -.02em; overflow-wrap: anywhere; color: inherit; }
+.cr-page .cr-sheet > button { display: flex; align-items: center; gap: .3rem; min-height: 44px; margin-left: -.3rem; font-size: var(--type-14); }
+.cr-page .cr-sheet h3 { margin: .2rem 0 .3rem; font: 700 var(--type-28)/1.1 Georgia, serif; letter-spacing: -.02em; overflow-wrap: anywhere; color: inherit; }
 .cr-sheet h4 { margin: 1.1rem 0 .35rem; font-weight: 700; }
-.cr-sheet small { display: block; font-size: .8rem; line-height: 1.4; }
-.cr-voci span { display: flex; justify-content: space-between; gap: .65rem; padding: .4rem 0; font-size: .9rem; border-top: 1px solid var(--leaf); }
+.cr-sheet small { display: block; font-size: var(--type-13); line-height: 1.4; }
+.cr-voci span { display: flex; justify-content: space-between; gap: .65rem; padding: .4rem 0; font-size: var(--type-14); border-top: 1px solid var(--leaf); }
 .cr-voci b { font-variant-numeric: tabular-nums; }
-.cr-annata { display: flex; align-items: center; gap: 1px; margin: .5rem 0; font-size: .75rem; }
-.cr-page .cr-annata button { display: flex; flex-direction: column; align-items: center; height: 76px; min-width: 0; flex: 1; color: inherit; gap: .1rem; border-radius: .25rem; }
+.cr-annata { display: flex; align-items: center; gap: 1px; margin: .5rem 0; font-size: var(--type-12); }
+.cr-page .cr-annata button { display: flex; flex-direction: column; align-items: center; height: 76px; min-width: 0; flex: 1; color: inherit; gap: .1rem; border-radius: var(--corner-mark); }
 .cr-annata i { background: var(--teal); width: 65%; margin-top: auto; border-radius: 3px 3px 0 0; }
 .cr-page .cr-annata button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--ink); }
-.cr-fatto { display: grid; grid-template-columns: 5rem 1fr; gap: .4rem; padding: .65rem 0; border-top: 1px solid var(--leaf); font-weight: 600; font-size: .92rem; line-height: 1.35; }
-.cr-fatto time { color: var(--rust); font-size: .8rem; }
+.cr-fatto { display: grid; grid-template-columns: 5rem 1fr; gap: .4rem; padding: .65rem 0; border-top: 1px solid var(--leaf); font-weight: 600; font-size: var(--type-15); line-height: 1.35; }
+.cr-fatto time { color: var(--rust); font-size: var(--type-13); }
 .cr-fatto small { margin-top: .4rem; font-weight: 400; }
 
 .cr-map-dialog {
@@ -210,14 +210,14 @@
 body:has(.cr-map-dialog[open]) { overflow: hidden; }
 
 .cr-compatta .atlas-canvas { height: clamp(20rem, 46vh, 27rem); }
-.cr-compatta > button { min-height: 44px; font-size: .9rem; }
+.cr-compatta > button { min-height: 44px; font-size: var(--type-14); }
 
 @media (max-width: 800px) {
   .cr-map-panel .cr-geo { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
   .cr-heat-head h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .cr-map-panel .cr-heat-head { padding-block: .45rem; justify-content: space-between; gap: 0 .2rem; }
-  .cr-scope button { padding-inline: .55rem; font-size: .84rem; }
-  .cr-heat-head select { padding: 0; font-size: .84rem; }
+  .cr-scope button { padding-inline: .55rem; font-size: var(--type-13); }
+  .cr-heat-head select { padding: 0; font-size: var(--type-13); }
   .cr-cartografia .atlas-canvas { height: clamp(23rem, 62dvh, 40rem); }
   .cr-geo:has(> .cr-sheet) .atlas-canvas { height: 34dvh; }
   .cr-map-panel .cr-places, .cr-map-panel .cr-geo > .cr-sheet { height: auto; max-height: none; }

@@ -29,7 +29,6 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import { RecordUnavailable } from "@/components/RecordUnavailable";
 import {
   MacrotemaBadge,
-  macrotemaColors,
   macrotemaLabel,
 } from "@/lib/macrotema";
 import { CouncilSessionV0Detail } from "@/components/launch/CouncilSessionV0Card";
@@ -338,7 +337,7 @@ export function SedutaDetail() {
                         </p>
                         {punto.macrotema && punto.macrotema !== "altro" && (
                           <span
-                            className={`mt-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${macrotemaColors(punto.macrotema)}`}
+                            className="mt-1 block text-sm text-muted-foreground"
                           >
                             {macrotemaLabel(punto.macrotema)}
                           </span>

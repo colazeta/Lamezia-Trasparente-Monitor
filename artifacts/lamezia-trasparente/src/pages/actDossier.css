@@ -74,7 +74,7 @@
   padding: 0.55rem 0;
   border-bottom: 1px solid hsl(var(--albo-line));
   font-variant-numeric: tabular-nums;
-  font-size: 0.925rem;
+  font-size: var(--type-15);
 }
 .ad-line b {
   white-space: nowrap;
@@ -83,7 +83,7 @@
 .act-dossier small,
 .act-dossier time {
   display: block;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   color: hsl(var(--albo-secondary));
   margin-top: 0.45rem;
 }

@@ -1,5 +1,5 @@
 .home-date {
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 520;
 }
 .home-natale #home-title {
@@ -46,7 +46,7 @@
   padding-block: 0.15rem 0.4rem;
 }
 .home-days span {
-  font-size: 0.84rem;
+  font-size: var(--type-13);
   color: hsl(var(--muted-foreground));
 }
 .home-days strong {
@@ -55,7 +55,7 @@
   width: 2.625rem;
   height: 2.625rem;
   border-radius: 50%;
-  font-size: 1.0625rem;
+  font-size: var(--type-17);
   font-variant-numeric: tabular-nums;
 }
 .home-days i {
@@ -128,8 +128,8 @@
 .home-today{display:grid;grid-template-columns:minmax(0,1fr);margin:auto;max-width:78rem;--ink:hsl(var(--primary))}
 .home-today section{min-width:0;padding:1.15rem clamp(1rem,5vw,2rem) .6rem}
 .home-today .home-today-head{min-height:44px;margin-bottom:.5rem}
-.home-today h2{font:700 1.44rem/1.2 var(--app-font-sans);letter-spacing:-.04em}
-.home-today .home-today-head a{color:var(--ink);font-size:.875rem}
+.home-today h2{font:700 var(--type-24)/1.2 var(--app-font-sans);letter-spacing:-.04em}
+.home-today .home-today-head a{color:var(--ink);font-size:var(--type-14)}
 .oggi-track{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
 .oggi-track::-webkit-scrollbar{display:none}
 .oggi-page{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
@@ -138,17 +138,17 @@
 .oggi-pages button,.oggi-memory button{display:grid;place-items:center;width:44px;height:44px}
 .oggi-pages button:disabled{opacity:.32}
 .oggi-pages .oggi-step{width:30px}
-.oggi-step:before{content:"";width:22px;height:4px;background:currentColor;opacity:.24;border-radius:4px}
+.oggi-step:before{content:"";width:22px;height:4px;background:currentColor;opacity:.24;border-radius:var(--corner-mark)}
 .oggi-step[aria-current]:before{opacity:1}
 .home-today .civic-row{display:grid;grid-template-columns:3.375rem minmax(0,1fr);align-items:center;gap:1rem;padding:1rem 0;color:inherit;min-height:4.7rem;border:0}
 .home-today .civic-row+.civic-row{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.home-today .civic-row strong,.oggi-memory strong{display:block;font:700 1rem/1.24 var(--app-font-sans);letter-spacing:-.016em;overflow-wrap:anywhere}
+.home-today .civic-row strong,.oggi-memory strong{display:block;font:700 var(--type-16)/1.24 var(--app-font-sans);letter-spacing:-.016em;overflow-wrap:anywhere}
 .home-today .civic-row:hover strong,.oggi-memory a:hover strong{text-decoration:underline}
-.home-today .civic-row time{width:100%;font:700 1.56rem/1 var(--app-font-sans);font-variant-numeric:tabular-nums;border-right:1px solid color-mix(in srgb,currentColor 22%,transparent);text-align:center;padding-right:.75rem;color:inherit}
-.home-today .civic-row time em{display:block;font:700 .75rem/1.15 var(--app-font-sans);margin-top:.25rem;letter-spacing:.1em;text-transform:uppercase}
-.oggi-week .civic-row time{font-size:.93rem;text-align:left;padding:0;border:0}
-.home-today b{display:block;font:700 .75rem/1.3 var(--app-font-sans);color:var(--ink);text-transform:uppercase;letter-spacing:.085em;margin-bottom:.24rem}
-.home-today small,.home-caution,.home-day-empty{display:block;font:400 .84rem/1.4 var(--app-font-sans);margin-top:.25rem;color:inherit;opacity:.84}
+.home-today .civic-row time{width:100%;font:700 var(--type-24)/1 var(--app-font-sans);font-variant-numeric:tabular-nums;border-right:1px solid color-mix(in srgb,currentColor 22%,transparent);text-align:center;padding-right:.75rem;color:inherit}
+.home-today .civic-row time em{display:block;font:700 var(--type-12)/1.15 var(--app-font-sans);margin-top:.25rem;letter-spacing:.1em;text-transform:uppercase}
+.oggi-week .civic-row time{font-size:var(--type-15);text-align:left;padding:0;border:0}
+.home-today b{display:block;font:700 var(--type-12)/1.3 var(--app-font-sans);color:var(--ink);text-transform:uppercase;letter-spacing:.085em;margin-bottom:.24rem}
+.home-today small,.home-caution,.home-day-empty{display:block;font:400 var(--type-13)/1.4 var(--app-font-sans);margin-top:.25rem;color:inherit;opacity:.84}
 .home-today strong.oggi-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .oggi-city{background:var(--oggi-paper);color:var(--oggi-paper-text);--ink:var(--oggi-paper-link)}
 .dark .oggi-city{background:var(--oggi-paper-dark);color:var(--oggi-paper-light);--ink:var(--oggi-paper-accent)}
@@ -166,10 +166,10 @@
 .od-choice[aria-pressed=true]{box-shadow:inset 0 -2px var(--ink)}
 .oggi-numbers :focus-visible{outline:2px solid white;outline-offset:1px}
 .od-scene{position:relative;margin:1.35rem 0 .45rem}
-.od-readout{position:relative;font-size:.94rem;color:var(--oggi-axis)}
+.od-readout{position:relative;font-size:var(--type-15);color:var(--oggi-axis)}
 .od-readout div{font:400 clamp(2.85rem,13vw,4.2rem)/1.07 Georgia,serif;color:white;letter-spacing:-.05em;margin-bottom:.3rem}
 .od-sky{position:absolute;right:0;bottom:-6%;width:48%;max-width:225px;color:var(--ink)}
-.od-change{font-size:.92rem;color:var(--ink);min-height:1.4em}
+.od-change{font-size:var(--type-15);color:var(--ink);min-height:1.4em}
 .od-plot{max-width:550px;position:relative;color:var(--ink);margin:1rem auto .6rem;padding-bottom:1.7rem}
 .od-plot svg{display:block;width:100%}
 .od-ticks{position:absolute;inset:0}
@@ -177,15 +177,15 @@
 @media(hover:hover) and (pointer:fine){.od-ticks button:hover{background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 9%,transparent))}}
 .od-readout,.od-change{font-variant-numeric:tabular-nums}
 @media(min-width:60rem){
- .oggi-numbers .od-switch .od-choice{min-height:48px;font-size:1rem}
- .oggi-numbers .od-ticks button{font-size:.92rem}
+ .oggi-numbers .od-switch .od-choice{min-height:48px;font-size:var(--type-16)}
+ .oggi-numbers .od-ticks button{font-size:var(--type-15)}
  .oggi-numbers .od-scene{margin:1.75rem 0 .75rem}
  .oggi-numbers .od-readout div{font-size:clamp(3.35rem,5vw,4.2rem)}
  .oggi-numbers .od-sky{width:46%}
  .oggi-numbers .od-plot{margin:1.25rem auto 1rem}
- .oggi-numbers .od-source,.oggi-numbers .od-change{font-size:1rem}
+ .oggi-numbers .od-source,.oggi-numbers .od-change{font-size:var(--type-16)}
 }
-.od-source{border-top:1px solid var(--oggi-divider);border-bottom:0;font-size:.88rem;color:var(--oggi-axis)}
+.od-source{border-top:1px solid var(--oggi-divider);border-bottom:0;font-size:var(--type-14);color:var(--oggi-axis)}
 .od-source a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
  [data-motion=true] .od-line{stroke-dasharray:1;animation:od-draw .7s ease-out both}
@@ -201,7 +201,7 @@
 @keyframes od-rise{from{transform:scaleY(0)}}
 @keyframes od-dawn{from{transform:translateY(17px);opacity:.2}}
 @keyframes od-fly{from{transform:translate(-40px,19px);opacity:0}}
-.oggi-memory .oggi-page svg{width:100%;height:auto;display:block;border-radius:12px}
+.oggi-memory .oggi-page svg{width:100%;height:auto;display:block;border-radius:var(--corner-panel)}
 .oggi-memory strong{display:flex;justify-content:space-between;margin-top:.85rem}
 .oggi-memory strong span{color:var(--ink)}
 .oggi-memory .shine{animation:oggi-lit 3s ease-in-out infinite alternate}
@@ -214,7 +214,7 @@
 @media(min-width:60rem){
  .home-today{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.25rem;padding:1.5rem}
  .home-today section{padding:1.25rem 1.6rem}
- .oggi-city,.oggi-numbers{border-radius:1rem}
+ .oggi-city,.oggi-numbers{border-radius:var(--corner-sheet)}
  .oggi-week{grid-column:1/-1}
  .oggi-week .oggi-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
  .oggi-week .civic-row:nth-child(2){border:0}
@@ -239,7 +239,7 @@
  .home-today .oggi-numbers .od-plot{width:100%}
  .home-today :is(.oggi-numbers,.oggi-memory) .home-today-head{min-height:44px}
  .home-today .oggi-numbers .od-source,.home-today .oggi-memory .oggi-pages{margin-top:auto}
- .home-today .oggi-memory{border-radius:1rem;background:color-mix(in srgb,currentColor 4%,transparent)}
+ .home-today .oggi-memory{border-radius:var(--corner-sheet);background:color-mix(in srgb,currentColor 4%,transparent)}
  .home-today .oggi-memory .oggi-track{margin-block:1rem}
 }
 @media(max-width:59.999rem){

@@ -511,7 +511,7 @@ export function Opendata() {
       ) : (
         <>
           <div className="od-tools" role="search" aria-label="Dataset del portale">
-            <div className="od-lookup">
+            <div className="od-lookup civic-search">
               <Search size={21} aria-hidden="true" />
               <label htmlFor="od-query" className="sr-only">Cerca tra i dataset del portale</label>
               <input
@@ -1092,11 +1092,10 @@ function MunicipalCatalogResults({
         </div>
 
         {showSearch && (
-          <label className="relative mt-4 block">
-            <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <label className="civic-search mt-4">
+            <Search aria-hidden="true" />
             <span className="sr-only">Cerca nel catalogo comunale</span>
             <Input
-              className="h-11 bg-background pl-9"
               onChange={(event) => onSearch(event.target.value)}
               placeholder="Cerca nel catalogo"
               type="search"

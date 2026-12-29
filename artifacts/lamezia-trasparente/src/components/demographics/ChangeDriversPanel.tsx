@@ -131,6 +131,7 @@ async function fetchDrivers(granularity: Granularity): Promise<ChangeDriversResp
 function formatSigned(value: number | null) {
   if (value === null) return "—";
   const formatted = new Intl.NumberFormat("it-IT", {
+    useGrouping: "always",
     maximumFractionDigits: 0,
   }).format(value);
   return value > 0 ? `+${formatted}` : formatted;
@@ -305,7 +306,7 @@ export function ChangeDriversPanel() {
               variant={summaryWindow === value ? "brand" : "outline"}
               onClick={() => setSummaryWindow(value)}
               aria-pressed={summaryWindow === value}
-              className="h-8 rounded-full"
+              className="min-h-11 rounded-lg"
             >
               {label}
             </Button>

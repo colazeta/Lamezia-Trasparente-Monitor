@@ -6,11 +6,11 @@
   flex: none;
   flex-direction: column;
   inline-size: 4.125rem;
-  border-radius: 0.8rem;
+  border-radius: var(--corner-panel);
   overflow: hidden;
   color: hsl(var(--foreground));
   background: hsl(var(--stamp-ink) / .068);
-  font: 600 0.75rem/1.1 var(--app-font-display, sans-serif);
+  font: 600 var(--type-12)/1.1 var(--app-font-display, sans-serif);
   font-variant-numeric: tabular-nums;
   text-align: center;
   letter-spacing: 0;
@@ -26,13 +26,13 @@
   color: hsl(var(--stamp-ink));
   text-transform: uppercase;
   letter-spacing: 0.11em;
-  font-size: 0.75rem;
+  font-size: var(--type-12);
   font-weight: 650;
   padding: 0.3rem 0;
 }
 .civic-date-stamp > strong {
   margin-top: 0;
-  font-size: 1.875rem;
+  font-size: var(--type-28);
   font-weight: 650;
   letter-spacing: -0.05em;
   line-height: 1.1;
@@ -46,13 +46,13 @@
   inline-size: 3.375rem;
 }
 .civic-date-stamp[data-compact="true"] > strong {
-  font-size: 1.5rem;
+  font-size: var(--type-24);
 }
 .civic-date-stamp[data-compact="true"] > span:first-child {
   padding: 0.23rem 0;
-  font-size: .75rem;
+  font-size: var(--type-12);
 }
 .civic-date-stamp[data-compact="true"] > span:last-child {
   padding-bottom: 0.35rem;
-  font-size: .75rem;
+  font-size: var(--type-12);
 }

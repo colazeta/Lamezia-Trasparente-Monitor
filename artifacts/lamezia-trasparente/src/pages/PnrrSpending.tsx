@@ -110,7 +110,7 @@ export function PnrrOverview({
         <div className="funds-top">
           <h3>Progetti per missione</h3>
           <div
-            className="pnrr-measure"
+            className="pnrr-measure civic-switch"
             role="group"
             aria-label="Valore dei grafici per missione"
           >
@@ -317,7 +317,7 @@ export function PnrrActExplorer({
             ? "Un atto di liquidazione"
             : rows.length + " atti di liquidazione"}
         </h3>
-        <div className="funds-switch" role="group" aria-label="Anno dell’atto">
+        <div className="funds-switch civic-switch" role="group" aria-label="Anno dell’atto">
           {["all", ...years].map((y) => (
             <button
               type="button"

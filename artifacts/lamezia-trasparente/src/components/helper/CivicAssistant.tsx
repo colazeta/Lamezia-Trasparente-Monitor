@@ -26,7 +26,7 @@ const WELCOME_MESSAGE: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Ciao! Sono l'assistente civico di Lumera.\n\nPuoi chiedermi di **contratti pubblici**, **atti ufficiali**, **progetti PNRR**, **indicatori di performance** o semplicemente come orientarti nel sito. Rispondo in italiano con link alle sezioni giuste.",
+    "Ciao! Sono l’assistente civico di ’a Lumera.\n\nPuoi chiedermi di **contratti pubblici**, **atti ufficiali**, **progetti PNRR**, **indicatori di performance** o semplicemente come orientarti nel sito. Rispondo in italiano con link alle sezioni giuste.",
 };
 
 const SUGGESTIONS = [
@@ -271,14 +271,11 @@ export function CivicAssistant() {
 
   return (
     <div
-      className="fixed bottom-[max(5rem,calc(var(--civic-bar)+.75rem))] right-4 z-[150] w-[min(380px,calc(100vw-2rem))] flex flex-col rounded-2xl border border-border bg-background shadow-2xl overflow-hidden"
+      className="fixed bottom-[max(5rem,calc(var(--civic-bar)+.75rem))] right-4 z-[150] w-[min(380px,calc(100vw-2rem))] flex flex-col rounded-[var(--corner-sheet)] border border-border bg-background shadow-lg overflow-hidden"
       style={{ maxHeight: "min(520px, calc(100dvh - 120px))" }}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-primary/5 px-4 py-3">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-primary">
-            <Bot className="h-4 w-4" />
-          </div>
           <div>
             <p className="text-sm font-semibold leading-none">Assistente Civico</p>
             <p className="text-xs text-muted-foreground mt-0.5">a Lumera</p>
@@ -320,7 +317,7 @@ export function CivicAssistant() {
               key={s}
               onClick={() => sendMessage(s)}
               disabled={loading}
-              className="rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors disabled:opacity-50"
+              className="min-h-11 rounded-lg border border-border px-3 py-1.5 text-left text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors disabled:opacity-50"
             >
               {s}
             </button>

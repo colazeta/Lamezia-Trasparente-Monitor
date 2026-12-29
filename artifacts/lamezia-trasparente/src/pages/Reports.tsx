@@ -454,7 +454,7 @@ function ReportRegistry({ reports }: { reports: Report[] }) {
         disfunzioni accertate.
       </p>
       <div className="reports-actions">
-        <label className="reports-search">
+        <label className="reports-search civic-search">
           <Search size={19} aria-hidden="true" />
           <input
             ref={search}

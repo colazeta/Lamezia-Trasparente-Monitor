@@ -341,7 +341,7 @@ function QuadroGenerale({
         <div
           role="group"
           aria-label="Organizza le verifiche"
-          className="po-pick"
+          className="po-pick civic-switch"
         >
           <button
             type="button"

@@ -42,7 +42,7 @@
   min-width: 0;
   background: var(--sheet);
   color: var(--dim);
-  border-radius: 11px;
+  border-radius: var(--corner-panel);
 }
 .md-search:focus-within {
   border-color: var(--blue);
@@ -57,7 +57,7 @@
   background: transparent;
   color: var(--ink);
   font:
-    15px var(--app-font-sans);
+    var(--type-15) var(--app-font-sans);
 }
 .hm .md-finder > select {
   width: 24%;
@@ -65,7 +65,7 @@
   padding: 8px 12px;
   border: 1px solid var(--hair);
   background: var(--sheet);
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 .md-results {
   position: absolute;
@@ -77,7 +77,7 @@
   box-shadow: var(--lift);
   border: 1px solid var(--hair);
   background: var(--sheet);
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
   padding: 4px;
 }
 .md-results > div,
@@ -87,7 +87,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--type-12);
   padding: 10px;
   gap: 8px;
   flex-wrap: wrap;
@@ -115,10 +115,10 @@
 .md-explorer .md-results button {
   width: 100%;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink);
   text-align: left;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .md-results button:hover,
 .md-samples button[aria-pressed="true"],
@@ -154,7 +154,7 @@
   border: none;
   box-shadow: none;
   color: hsl(214 43% 17%);
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1;
   font-family: inherit;
   font-weight: 750;
@@ -170,7 +170,7 @@
 .md-legendtext {
   justify-content: center;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--type-12);
   gap: 6px 18px;
   padding: 10px 12px 4px;
   color: var(--ink);
@@ -213,7 +213,7 @@
 }
 .md-overline {
   color: var(--sea);
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 700;
   gap: 5px;
 }
@@ -226,17 +226,17 @@
   color: var(--dim);
   padding: 3px 8px;
   background: hsl(var(--muted));
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .md-external {
   background: var(--md-wash);
   border: 1px solid var(--md-border);
-  border-radius: 9px;
+  border-radius: var(--radius);
   justify-content: space-between;
   color: var(--blue);
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.35;
   padding: 9px 13px;
   font-weight: 650;
@@ -257,14 +257,14 @@
 }
 .md-value-heading {
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--type-13);
   align-items: baseline;
 }
 .md-value-heading small {
   white-space: nowrap;
 }
 .md-values strong {
-  font-size: 22px;
+  font-size: var(--type-22);
   letter-spacing: -0.03em;
   color: var(--sea);
   font-variant-numeric: tabular-nums;
@@ -273,8 +273,8 @@
   background: var(--blue);
   color: hsl(var(--primary-foreground));
   padding: 10px;
-  border-radius: 9px;
-  font-size: 14px;
+  border-radius: var(--radius);
+  font-size: var(--type-14);
   min-height: 42px;
 }
 .md-explorer button.md-primary:hover:not(:disabled) {
@@ -284,13 +284,13 @@
 .md-samples {
   gap: 5px 12px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: var(--type-13);
   color: var(--dim);
 }
 .md-samples button {
   padding: 6px 10px;
   color: var(--blue);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .md-table {
   padding: clamp(15px, 2vw, 26px);
@@ -315,7 +315,7 @@
 }
 .md-table table {
   min-width: 650px;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .md-table details,
 .md-table[open] .hm-overflow {
@@ -354,7 +354,7 @@
   .md-explorer .md-finder > select {
     width: 100%;
     height: 38px;
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .md-finder {
     gap: 6px;
@@ -364,7 +364,7 @@
     flex-basis: 100%;
   }
   .md-finder .md-search input[type="search"] {
-    font-size: 16px;
+    font-size: var(--type-16);
     height: 40px;
   }
   .md-explorer .hm-layout {
@@ -379,7 +379,7 @@
     flex: 1;
   }
   .md-explorer .hm-group button {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding: 6px 8px;
     flex: auto;
   }
@@ -398,12 +398,12 @@
     gap: 4px;
   }
   .md-explorer .md-location button {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding: 5px 7px;
     min-height: 32px;
   }
   .md-legendtext {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .md-explorer .md-aside {
     width: 100%;
@@ -415,23 +415,23 @@
     padding: 5px;
   }
   .md-explorer .md-legend {
-    font-size: 12px;
+    font-size: var(--type-12);
     gap: 4px 8px;
   }
   .md-aside h2 {
-    font-size: 23px;
+    font-size: var(--type-22);
   }
 }
 @media (max-width: 410px) {
   .md-explorer .hm-group button {
     padding: 5px;
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .md-explorer .hm-head .atlas-name {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .md-explorer .md-back {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 }
 @media print {

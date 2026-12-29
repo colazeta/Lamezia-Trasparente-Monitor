@@ -26,7 +26,7 @@ const series = [
   { id: households, title: "Famiglie per numero di componenti", period: families.referenceYear,
     kind: "household", count: families.byComponents.length, unit: "classi" },
 ] satisfies { id: string; title: string; period: string | number; kind: ResearchKind; count: number; unit: string }[];
-const number = new Intl.NumberFormat("it-IT");
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const summer = tourism.months.slice(5, 8).reduce((sum, month) => sum + month.nights, 0);
 const summerShare = new Intl.NumberFormat("it-IT", {
   style: "percent", maximumFractionDigits: 1,

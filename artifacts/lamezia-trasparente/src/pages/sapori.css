@@ -49,7 +49,7 @@
 }
 .sp-page h3 {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--type-20);
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
@@ -57,7 +57,7 @@
 .sp-page li p {
   margin: 4px 0 0;
   color: hsl(var(--muted-foreground));
-  font-size: 16px;
+  font-size: var(--type-16);
   line-height: 1.45;
 }
 .sp-page small {
@@ -66,7 +66,7 @@
   gap: 4px;
   margin-top: 6px;
   color: hsl(var(--primary));
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 500;
 }
 .sp-page a:hover h3 {
@@ -79,7 +79,7 @@
 .sapori-nota {
   margin: 0;
   color: hsl(var(--muted-foreground));
-  font-size: 15px;
+  font-size: var(--type-15);
 }
 .sp-line {
   fill: none;
