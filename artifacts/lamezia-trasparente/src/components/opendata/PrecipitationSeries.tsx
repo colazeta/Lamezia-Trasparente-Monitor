@@ -64,7 +64,7 @@ export function PrecipitationSeries({
             {observedDays < calendarDays ? " Totale parziale." : ""}
           </p>
         </div>
-        <div role="group" aria-label="Risoluzione della serie delle precipitazioni" className="flex rounded-lg border border-border p-1">
+        <div role="group" aria-label="Risoluzione della serie delle precipitazioni" className="border-t border-border flex py-1">
           <button type="button" aria-pressed={mode === "monthly"}
             className={`min-h-11 rounded-md px-3 text-sm font-medium ${mode === "monthly" ? "bg-primary text-primary-foreground" : "text-foreground"}`}
             onClick={() => setMode("monthly")}>Mensile</button>

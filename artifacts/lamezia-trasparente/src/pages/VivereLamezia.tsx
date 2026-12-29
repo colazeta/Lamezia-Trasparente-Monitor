@@ -57,6 +57,7 @@ import {
   type Period,
   type Row,
 } from "@/lib/vivere";
+import { SectionCover } from "@/components/layout/SectionCover";
 import "./vivere.css";
 
 const AgendaMap = lazy(() => import("@/components/vivere/AgendaMap"));
@@ -101,58 +102,6 @@ function exportEvent(e: Appointment) {
   a.download = "vivere-lamezia-" + e.id + ".ics";
   a.click();
   window.setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-}
-
-function Masthead() {
-  return (
-    <header className="vl-head">
-      <div>
-        <p>Agenda della città</p>
-        <h1>
-          Vivere <em>Lamezia</em>
-        </h1>
-        <div>Cosa fare in città, dal palco ai sentieri.</div>
-      </div>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 450 174"
-        preserveAspectRatio="xMaxYMax meet"
-      >
-        <circle cx="302" cy="85" r="67" fill="var(--poster-sun)" />
-        <path
-          d="M0 174Q88 142 154 84Q194 54 246 79L350 125L450 60V174Z"
-          fill="var(--poster-hills)"
-        />
-        <path
-          d="M40 174Q128 113 210 132T352 96T450 92V174Z"
-          fill="var(--poster-ridge)"
-        />
-        <g fill="var(--poster-ink)">
-          <path d="M176 174V99H191V86H203V99H218V86H230V99H247V174Z" />
-          <path d="M0 174Q120 129 234 151Q349 101 450 113V174Z" />
-          <path d="M92 174V115L118 98L144 115V174Z" />
-          <path d="M132 174V84H157V174ZM132 80L144 51L157 80Z" />
-        </g>
-        <path
-          d="M190 125V117A4 4 0 0 1 198 117V125ZM139 104V95A5 5 0 0 1 149 95V104Z"
-          fill="var(--poster-windows)"
-        />
-        <path
-          fill="var(--poster-arches)"
-          fillRule="evenodd"
-          d="M256 174V119H450V174ZM270 174V150a15 15 0 0 1 30 0V174ZM316 174V150a15 15 0 0 1 30 0V174ZM362 174V150a15 15 0 0 1 30 0V174ZM408 174V150a15 15 0 0 1 30 0V174Z"
-        />
-        <g
-          stroke="var(--poster-ink)"
-          fill="none"
-          strokeWidth="3"
-          strokeLinecap="round"
-        >
-          <path d="M186 43q12-4 18 7q3-13 18-14M362 39q10-2 17 7q2-12 16-14" />
-        </g>
-      </svg>
-    </header>
-  );
 }
 
 /** How full a day is, without counting what stays open for weeks. */
@@ -548,7 +497,9 @@ export function VivereLamezia() {
   const groups = [...grouped];
   return (
     <div className="vl civic-wrap">
-      <Masthead />
+      <SectionCover section="oggi" title="Vivere" accent="Lamezia">
+        <p>Cosa fare in città, dal palco ai sentieri.</p>
+      </SectionCover>
       {lastEdition && addDays(lastEdition, 7) < today && (
         <p className="vl-warning">
           L’ultima edizione risale al {localDate(lastEdition)}. Verifica

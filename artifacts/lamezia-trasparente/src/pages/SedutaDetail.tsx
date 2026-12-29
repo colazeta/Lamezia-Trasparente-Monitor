@@ -233,7 +233,7 @@ export function SedutaDetail() {
           <SessionProposalLinks sessionId={staticSession.id} />
         </>
       ) : isLoading ? (
-        <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-4">
+        <div className="border-t border-border py-6 md:py-8 space-y-4">
           <Skeleton className="h-5 w-40" />
           <Skeleton className="h-9 w-3/4" />
           <Skeleton className="h-4 w-1/2" />
@@ -321,7 +321,7 @@ export function SedutaDetail() {
                 {sedutaOdgPoints.map((punto) => (
                   <li
                     key={punto.index}
-                    className="rounded-xl border border-border bg-card p-4"
+                    className="border-t border-border py-4"
                   >
                     <div className="flex items-start gap-3">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand">
@@ -333,7 +333,7 @@ export function SedutaDetail() {
                         </p>
                         {punto.macrotema && punto.macrotema !== "altro" && (
                           <span
-                            className={`mt-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${macrotemaColors(punto.macrotema)}`}
+                            className={`mt-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${macrotemaColors(punto.macrotema)}`}
                           >
                             {macrotemaLabel(punto.macrotema)}
                           </span>
@@ -353,7 +353,7 @@ export function SedutaDetail() {
                               }
                               className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:border-brand/40 hover:text-brand transition-colors"
                             >
-                              <span className="shrink-0 rounded border px-1 py-0.5 text-[9px] font-bold uppercase tracking-wide">
+                              <span className="shrink-0 rounded border px-1 py-0.5 text-xs font-bold uppercase tracking-wide">
                                 {out.type === "contract"
                                   ? "Contratto"
                                   : out.type === "delibera"
@@ -394,7 +394,7 @@ export function SedutaDetail() {
               <div className="space-y-6">
                 {storiaContracts.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <Building2 className="h-3.5 w-3.5" />
                       Appalti collegati ({storiaContracts.length})
                     </h3>
@@ -426,7 +426,7 @@ export function SedutaDetail() {
 
                 {storiaPnrrProjects.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       Progetti PNRR collegati ({storiaPnrrProjects.length})
                     </h3>
                     <div className="space-y-2">
@@ -449,7 +449,7 @@ export function SedutaDetail() {
                 {/* Delibere: esiti della seduta */}
                 {storiaDelibere.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <FileText className="h-3.5 w-3.5" />
                       Delibere approvate ({storiaDelibere.length})
                     </h3>
@@ -477,7 +477,7 @@ export function SedutaDetail() {
                 {/* Altri atti collegati */}
                 {storiaAltriAtti.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <GitMerge className="h-3.5 w-3.5" />
                       Altri atti collegati ({storiaAltriAtti.length})
                     </h3>

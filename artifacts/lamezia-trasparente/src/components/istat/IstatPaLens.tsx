@@ -135,7 +135,7 @@ export function IstatPaLensCard({
               return (
                 <article
                   key={dimension.id}
-                  className="rounded-xl border border-border bg-background/80 p-4"
+                  className="border-t border-border py-4"
                 >
                   <h3 className="flex items-center gap-2 font-display text-base font-bold text-foreground">
                     <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -144,7 +144,7 @@ export function IstatPaLensCard({
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     {dimension.description}
                   </p>
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="mt-3 text-xs font-semibold text-muted-foreground">
                     Evidenze locali da cercare
                   </p>
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-5 text-muted-foreground">

@@ -22,7 +22,6 @@ import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -525,11 +524,8 @@ export function Convocazioni() {
           ))}
         </div>
       ) : hasSupplementarySessions ? (
-        <Empty className="border bg-muted/20">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <CalendarClock />
-            </EmptyMedia>
             <EmptyTitle>Nessuna convocazione disponibile</EmptyTitle>
             <EmptyDescription>
               {hasActiveFilters

@@ -246,8 +246,6 @@
   gap: 0.56rem;
   color: var(--clay);
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.115em;
   font-weight: 710;
 }
 .memory-kicker::before {
@@ -553,7 +551,7 @@
   color: var(--muted-ink);
 }
 .memory-card .memory-card-credit {
-  font-size: 0.72rem;
+  font-size: .75rem;
   margin-top: 0.18rem;
   text-wrap: pretty;
 }
@@ -649,7 +647,7 @@
   }
   .memory-image figcaption {
     padding: 0.5rem 0.85rem;
-    font-size: 0.71rem;
+    font-size: .75rem;
   }
   .memory-text {
     padding: 1.2rem;
@@ -681,13 +679,13 @@
     margin-bottom: 0.75rem;
   }
   .memory-kicker {
-    font-size: 0.67rem;
+    font-size: .75rem;
   }
   .memory-days {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   .memory-key {
-    font-size: 0.73rem;
+    font-size: .75rem;
   }
   .memory-grid {
     grid-template-columns: 1fr;

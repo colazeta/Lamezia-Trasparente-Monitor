@@ -18,6 +18,7 @@
 .lumera-cover[data-ramo="chi-governa"] { --night: 227 76% 10%; }
 .lumera-cover[data-ramo="partecipa"] { --night: 223 70% 12%; }
 .lumera-cover[data-ramo="progetto"] { --night: 222 80% 9%; }
+.lumera-cover[data-ramo="tradizioni"] { --night: 24 45% 11%; }
 /* Il particolare arriva al bordo destro dello schermo, il testo resta in griglia. */
 .civic-service-shell main:has(.lumera-cover) { overflow-x: clip; }
 .lumera-cover > :is(.civic-title, .lumera-caption) { max-width: min(56%, 44rem); }
@@ -27,6 +28,7 @@
   letter-spacing: -.062em;
   text-wrap: balance;
 }
+.lumera-cover .civic-title i { white-space: nowrap; font: italic 400 1.03em/1 Georgia, serif; letter-spacing: -.055em; }
 .lumera-cover .civic-title::after { content: "."; content: "." / ""; color: hsl(17 100% 64%); }
 .lumera-art {
   position: absolute;

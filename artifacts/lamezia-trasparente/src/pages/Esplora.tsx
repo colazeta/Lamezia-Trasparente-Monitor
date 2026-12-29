@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import "./home.css";
 import "./homeMotion.css";
-import "./esplora.css";
 import "./obs/layout.css";
 import type { CSSProperties } from "react";
 import { useListReturn } from "@/components/layout/useListReturn";
@@ -47,7 +46,7 @@ const HomeContracts = lazy(async () => ({
 }));
 
 function art(i: number): CSSProperties {
-  const stops = [0.5, 50, 99.5];
+  const stops = [0, 50, 100];
   return {
     backgroundPosition: stops[i % 3] + "% " + stops[Math.floor(i / 3)] + "%",
   };

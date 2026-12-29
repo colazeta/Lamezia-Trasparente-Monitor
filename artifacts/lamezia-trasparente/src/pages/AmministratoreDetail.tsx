@@ -32,7 +32,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -76,7 +75,7 @@ function formatDateRange(
 function formatAmount(value: number | null | undefined) {
   if (value === null || value === undefined) return "—";
   return new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(value);
@@ -239,7 +238,7 @@ function ProfilePage() {
         )}
       </div>
       {showLoading ? (
-        <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8">
+        <div className="border-t border-border py-6 md:py-8">
           <div className="flex flex-col sm:flex-row sm:items-start gap-5">
             <Skeleton className="h-16 w-16 rounded-full" />
             <div className="flex-1 space-y-3">
@@ -250,11 +249,8 @@ function ProfilePage() {
           </div>
         </div>
       ) : (isError && !official) || !official ? (
-        <Empty className="border bg-muted/20">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <User />
-            </EmptyMedia>
             <EmptyTitle className="font-display">
               Soggetto non trovato
             </EmptyTitle>

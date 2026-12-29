@@ -427,7 +427,7 @@ function MetaRow({
     <div className="flex items-start gap-2">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
       <div>
-        <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
+        <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
         <dd className="mt-0.5 text-sm text-foreground">{value}</dd>
       </div>
     </div>

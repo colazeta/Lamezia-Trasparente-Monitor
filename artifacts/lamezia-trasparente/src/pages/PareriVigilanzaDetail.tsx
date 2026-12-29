@@ -47,7 +47,7 @@ export function PareriVigilanzaDetail() {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
         <Skeleton className="h-4 w-44 mb-6" />
-        <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-5">
+        <div className="border-t border-border py-6 md:py-8 space-y-5">
           <div className="flex gap-3">
             <Skeleton className="h-6 w-40" />
             <Skeleton className="h-6 w-28" />
@@ -91,7 +91,7 @@ export function PareriVigilanzaDetail() {
         <ChevronLeft className="h-4 w-4 mr-1" /> Torna ai Pareri di Vigilanza
       </Link>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-muted/30 mb-8">
+      <div className="border-t border-border overflow-hidden mb-8">
         <span className="block h-1.5 w-full bg-brand" />
         <div className="p-6 md:p-8 space-y-5">
           <div className="flex items-center gap-2 flex-wrap">
@@ -135,7 +135,7 @@ export function PareriVigilanzaDetail() {
       <div className="grid lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2 space-y-8">
           <section>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+            <h2 className="text-sm font-semibold text-muted-foreground mb-3 flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-brand" /> Oggetto
             </h2>
             <p className="text-lg text-foreground leading-relaxed">
@@ -145,7 +145,7 @@ export function PareriVigilanzaDetail() {
 
           {opinion.body && (
             <section>
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-muted-foreground mb-3 flex items-center gap-2">
                 <FileText className="h-4 w-4 text-brand" /> Testo / Sintesi
               </h2>
               <div className="prose prose-slate dark:prose-invert max-w-none">
@@ -204,7 +204,7 @@ export function PareriVigilanzaDetail() {
                     ) : (
                       <div
                         key={doc.id}
-                        className="rounded-lg border border-border p-3 opacity-90"
+                        className="border-t border-border py-3 opacity-90"
                       >
                         {inner}
                       </div>

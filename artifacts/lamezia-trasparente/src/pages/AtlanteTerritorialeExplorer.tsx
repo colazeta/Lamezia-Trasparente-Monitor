@@ -516,7 +516,7 @@ export function AtlanteTerritoriale({
           </button>
           <nav
             aria-label="Documenti e dati del territorio"
-            className="flex flex-wrap items-center gap-4 py-3 text-sm font-medium text-primary"
+            className="flex flex-wrap items-center gap-x-4 py-2 text-sm font-medium text-primary [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center"
           >
             <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/geo/atlante-territoriale.md">
               Metodo e prossimi interventi ↗
@@ -1248,7 +1248,7 @@ function MapExplorer({
               municipalBoundaryState.status === "error" ? (
                 <p
                   aria-live="polite"
-                  className="mt-2 text-[11px] font-medium leading-4 text-destructive"
+                  className="mt-2 text-xs font-medium leading-4 text-destructive"
                 >
                   {municipalBoundaryState.message}
                 </p>
@@ -1256,7 +1256,7 @@ function MapExplorer({
               {showConfiscatedAssets && confiscatedAssetsCoverage ? (
                 <p
                   aria-live="polite"
-                  className={`mt-2 text-[11px] leading-4 ${
+                  className={`mt-2 text-xs leading-4 ${
                     confiscatedAssetsState.status === "error"
                       ? "font-medium text-destructive"
                       : confiscatedAssetsState.status === "ready" &&
@@ -1677,7 +1677,7 @@ function SourceAndLimits({
           <div className="mt-2 flex flex-wrap gap-3">
             {metadata.sourcePages?.geometries ? (
               <a
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                className="inline-flex min-h-8 items-center gap-1 font-medium text-primary hover:underline"
                 href={metadata.sourcePages.geometries}
                 rel="noreferrer"
                 target="_blank"
@@ -1687,7 +1687,7 @@ function SourceAndLimits({
             ) : null}
             {metadata.sourcePages?.variables ? (
               <a
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                className="inline-flex min-h-8 items-center gap-1 font-medium text-primary hover:underline"
                 href={metadata.sourcePages.variables}
                 rel="noreferrer"
                 target="_blank"

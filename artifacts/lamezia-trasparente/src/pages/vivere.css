@@ -7,13 +7,6 @@
   --mint: var(--coverage-source);
   --show: color-mix(in srgb, hsl(var(--chart-4)) 70%, var(--ink));
   --poster-ink: var(--coverage-surface);
-  --poster-sky: hsl(150 33% 95%);
-  --poster-accent: hsl(174 87% 24%);
-  --poster-sun: hsl(37 100% 64%);
-  --poster-hills: hsl(172 53% 72%);
-  --poster-ridge: hsl(176 66% 34%);
-  --poster-windows: hsl(44 100% 93%);
-  --poster-arches: hsl(12 89% 59%);
   color: var(--ink);
   padding-block: 1.75rem 4rem;
   font-size: 0.95rem;
@@ -27,55 +20,6 @@
 }
 .vl :where(button, select, input) {
   font: inherit;
-}
-.vl-head {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(1.5rem, 3vw, 2.4rem);
-  background: var(--poster-sky);
-  border-radius: 1.4rem;
-  color: var(--poster-ink);
-}
-.vl-head p {
-  font-size: 0.77rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  font-weight: 720;
-  color: var(--poster-accent);
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.vl-head p:before {
-  content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  background: var(--poster-arches);
-  border-radius: 50%;
-}
-.vl-head h1 {
-  font: 740 clamp(2.6rem, 5.3vw, 4.7rem)/1.07 var(--app-font-sans);
-  letter-spacing: -0.065em;
-  margin: 0.4rem 0 0.55rem;
-}
-.vl-head em {
-  font:
-    italic 400 1.07em/1 Georgia,
-    serif;
-  letter-spacing: -0.052em;
-  color: var(--poster-accent);
-}
-.vl-head svg {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 44%;
-  max-height: 99%;
-  z-index: -1;
-}
-.vl-head > div > div {
-  font-size: clamp(0.94rem, 1.35vw, 1.15rem);
 }
 .vl button,
 .vl-tools label,
@@ -230,7 +174,7 @@
   scroll-snap-align: start;
 }
 .vl-strip span {
-  font-size: 0.73rem;
+  font-size: .75rem;
   color: var(--dim);
 }
 .vl-strip strong {
@@ -651,28 +595,6 @@
   .vl {
     padding-block: 0.75rem 2rem;
   }
-  .vl-head {
-    padding: 1rem 1.1rem;
-    min-height: 8.6rem;
-    border-radius: 1.1rem;
-  }
-  .vl-head svg {
-    width: 56%;
-    max-height: 62%;
-  }
-  .vl-head h1 {
-    margin: 0.25rem 0 0.3rem;
-    font-size: clamp(1.8rem, 9vw, 2.4rem);
-    line-height: 1.15;
-    white-space: nowrap;
-  }
-  .vl-head > div > div {
-    max-width: 48%;
-    font-size: 0.83rem;
-  }
-  .vl-head p {
-    font-size: 0.64rem;
-  }
   .vl-tools {
     gap: 0.6rem;
     margin-top: 0.85rem;
@@ -713,7 +635,7 @@
     font-size: 0.95rem;
   }
   .vl-time small {
-    font-size: 0.72rem;
+    font-size: .75rem;
     line-height: 1.3;
   }
   .vl-body {

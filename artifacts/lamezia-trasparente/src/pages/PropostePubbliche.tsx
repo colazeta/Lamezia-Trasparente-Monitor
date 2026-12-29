@@ -188,7 +188,7 @@ function ProposalDetail({
       ) : (
         <p
           role="status"
-          className="rounded-lg border border-border p-4 text-sm"
+          className="border-t border-border py-4 text-sm"
         >
           Proposta non trovata nell’archivio disponibile. Consulta l’archivio
           completo.

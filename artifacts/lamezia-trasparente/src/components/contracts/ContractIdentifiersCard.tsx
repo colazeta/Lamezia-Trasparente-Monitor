@@ -14,7 +14,7 @@ export function ContractIdentifiersCard({
   dossier: ContractDossier;
 }) {
   return (
-    <section className="rounded-2xl border border-card-border bg-card p-5 shadow-sm">
+    <section className="border-t border-border py-5">
       <div className="mb-4 flex items-center gap-2">
         <KeyRound className="h-4 w-4 text-brand" />
         <h2 className="font-display text-lg font-bold tracking-tight">
@@ -35,9 +35,9 @@ function IdentifierItem({ identifier }: { identifier: ContractIdentifier }) {
     identifier.normalizedValue ?? identifier.value ?? "Non rilevato";
 
   return (
-    <div className="rounded-xl border border-border bg-muted/25 p-4">
+    <div className="border-t border-border py-4">
       <dt className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wide text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           <Hash className="h-3.5 w-3.5" />
           {identifier.label}
         </span>
@@ -61,7 +61,7 @@ function IdentifierItem({ identifier }: { identifier: ContractIdentifier }) {
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         ) : (
-          <Badge variant="outline" className="mt-3 text-[10px] shadow-none">
+          <Badge variant="outline" className="mt-3 text-xs shadow-none">
             {identifier.sourceLabel}
           </Badge>
         )}

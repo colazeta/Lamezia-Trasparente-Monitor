@@ -25,7 +25,7 @@ const SOURCE_KIND_LABEL: Record<
 };
 
 const euroFormatter = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
   maximumFractionDigits: 0,
 });

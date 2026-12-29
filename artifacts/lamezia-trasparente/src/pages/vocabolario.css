@@ -68,10 +68,8 @@
 .voc-places,
 .voc-label {
   color: var(--rust);
-  font-size: 0.73rem;
+  font-size: .75rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
 }
 .voc-places {
   display: flex;
@@ -585,7 +583,7 @@
     font-size: 5.6vw;
   }
   .voc-places {
-    font-size: 0.65rem;
+    font-size: .75rem;
   }
   .voc-tools {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -628,7 +626,7 @@
   .voc-places {
     justify-content: center;
     letter-spacing: 0.09em;
-    font-size: clamp(0.6rem, 2.75vw, 0.7rem);
+    font-size: clamp(.75rem, 2.75vw, .75rem);
   }
   .voc-places::before {
     display: none;
@@ -655,7 +653,7 @@
     min-height: 2.9rem;
   }
   .voc-tabs span {
-    font-size: 0.73rem;
+    font-size: .75rem;
     padding: 0.04rem 0.28rem;
   }
   .voc-tabs svg,
@@ -736,7 +734,7 @@
     row-gap: 0.52rem;
   }
   .voc-label {
-    font-size: 0.69rem;
+    font-size: .75rem;
   }
   .voc-prose {
     font-size: 1rem;
@@ -1311,4 +1309,7 @@ body:has(.voc-cover) .civic-strip {
   .voc-row .save-button {
     display: none;
   }
+}
+@media (pointer: coarse) {
+  .voc-biblio a, .voc-atlas a, .voc-related a { display: inline-block; padding-block: .35rem; }
 }

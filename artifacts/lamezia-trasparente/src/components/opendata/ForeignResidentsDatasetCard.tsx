@@ -40,7 +40,7 @@ export function ForeignResidentsDatasetCard() {
   return (
     <section
       aria-labelledby="stranieri-eta-sesso-title"
-      className="mb-8 overflow-hidden rounded-xl border border-card-border bg-card shadow-sm"
+      className="mb-8 border-t border-border overflow-hidden"
       id="stranieri-eta-sesso-lamezia"
     >
       <div className="border-b border-border p-5 md:p-6">
@@ -75,7 +75,7 @@ export function ForeignResidentsDatasetCard() {
           sul file del Comune.
         </p>
 
-        <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+        <details className="mt-5 border-t border-border text-sm leading-6">
           <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
             Dettagli del dataset
           </summary>
@@ -162,7 +162,7 @@ export function ForeignResidentsDatasetCard() {
               </span>
             </div>
 
-            <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
+            <details className="mt-5 border-t border-border text-sm leading-6">
               <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
                 Fonte, metodo e limiti del dato
               </summary>
@@ -203,7 +203,7 @@ function ForeignResidentsPyramid({
     (value / Math.max(1, maxSide)) * sideWidth;
 
   return (
-    <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-background p-3 shadow-sm">
+    <div className="mt-5 border-t border-border overflow-x-auto py-3">
       <svg
         aria-describedby="foreign-residents-chart-desc"
         aria-labelledby="foreign-residents-chart-title"

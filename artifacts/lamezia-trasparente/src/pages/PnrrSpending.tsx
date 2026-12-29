@@ -13,9 +13,10 @@ import {
   type ProjectSpending,
   type PnrrSpending,
 } from "@/lib/pnrrSpending";
+import { PartTitle } from "./pnrrPart";
 
 const euro = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
 });
 const percent = new Intl.NumberFormat("it-IT", {
@@ -355,7 +356,7 @@ export function PnrrContracts({
       aria-labelledby={"pnrr-ledger-" + project.id}
     >
       <div className="pnrr-ledger-title">
-        <h4 id={"pnrr-ledger-" + project.id}>Contratti e spese del progetto</h4>
+        <PartTitle id={"pnrr-ledger-" + project.id}>Contratti e spese del progetto</PartTitle>
         {project.cup && (
           <Link href={"/contratti?q=" + encodeURIComponent(project.cup)}>
             Cerca il CUP nei contratti{" "}

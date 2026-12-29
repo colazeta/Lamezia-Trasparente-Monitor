@@ -179,11 +179,9 @@
   margin-top: 4px;
 }
 .vr-kicker {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--sea);
-  letter-spacing: 0.085em;
-  text-transform: uppercase;
   margin-right: 22px;
 }
 .vr-impact {
@@ -745,7 +743,7 @@
     width: 100%;
     margin: 0;
     text-align: right;
-    font-size: 11px;
+    font-size: 12px;
   }
   .vr-root .vr-side,
   .vr-controls {
@@ -853,13 +851,13 @@
     gap: 1px;
   }
   .hm .vr-preset.vr-series button {
-    font-size: 11px;
+    font-size: 12px;
     min-width: 0;
     padding: 5px 1px;
     flex: 1 1 0;
   }
   .vr-series b {
-    font-size: clamp(10px, 3vw, 13px);
+    font-size: clamp(12px, 3vw, 13px);
   }
   .hm .vr-title {
     margin: 12px 0 8px;
@@ -869,7 +867,7 @@
     font-size: clamp(21px, 6.1vw, 26px);
   }
   .vr-title p {
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .vr-copy span {
     display: none;
@@ -904,7 +902,7 @@
   }
   .hm .vr-filters button {
     gap: 2px;
-    font-size: 11.5px;
+    font-size: 12px;
     padding: 4px 6px;
     min-height: 32px;
     justify-content: space-between;
@@ -992,7 +990,7 @@
 }
 @media (max-width: 370px) {
   .hm .hm-head .vr-market button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 4px;
   }
   .vr-root .hm-head {
@@ -1003,7 +1001,7 @@
     font-size: 12px;
   }
   .hm .vr-filters button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 4px 5px;
   }
   .vr-controls .vr-finder input {
@@ -1016,6 +1014,6 @@
 @media (max-width: 375px) {
   .hm .vr-filters button {
     padding-inline: 5px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }

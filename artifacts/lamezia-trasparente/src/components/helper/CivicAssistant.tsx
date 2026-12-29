@@ -281,7 +281,7 @@ export function CivicAssistant() {
           </div>
           <div>
             <p className="text-sm font-semibold leading-none">Assistente Civico</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">a Lumera</p>
+            <p className="text-xs text-muted-foreground mt-0.5">a Lumera</p>
           </div>
         </div>
         <div className="flex items-center gap-1">

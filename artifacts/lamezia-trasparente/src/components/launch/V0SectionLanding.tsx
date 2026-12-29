@@ -43,7 +43,7 @@ export function V0SectionLanding({
 
   return (
     <section
-      className="mb-6 rounded-2xl border border-border bg-card p-5 shadow-sm md:p-6"
+      className="mb-6 border-t border-border py-5 md:py-6"
       aria-labelledby="v0-section-title"
     >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
@@ -116,7 +116,7 @@ export function V0SectionLanding({
             icon={FileWarning}
             items={missingItems}
           />
-          <div className="rounded-xl border border-border bg-muted/25 p-4">
+          <div className="border-t border-border py-4">
             <div className="flex items-center gap-2 font-display text-sm font-bold">
               <Info className="h-4 w-4 text-primary" aria-hidden="true" />
               Fonti e limiti
@@ -141,7 +141,7 @@ function InfoPanel({
   items: string[];
 }) {
   return (
-    <div className="rounded-xl border border-border bg-muted/25 p-4">
+    <div className="border-t border-border py-4">
       <div className="flex items-center gap-2 font-display text-sm font-bold">
         <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
         {title}

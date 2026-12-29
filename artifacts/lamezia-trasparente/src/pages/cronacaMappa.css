@@ -155,7 +155,7 @@ body:has(.cr-map-dialog[open]) { overflow: hidden; }
 .cr-voci b { font-variant-numeric:tabular-nums; }
 .cr-sheet h4 { margin-bottom:.45rem; }
 .cr-page .cr-annata button { border-radius:.25rem; }
-.cr-annata button span { font-size:.69rem; }
+.cr-annata button span { font-size:.75rem; }
 .cr-page .cr-map-status .cr-fatto small { margin-top:.4rem; }
 .cr-map-status:has(.cr-sheet) > span { display:none; }
 .cr-sheet h3 { overflow-wrap:anywhere; }

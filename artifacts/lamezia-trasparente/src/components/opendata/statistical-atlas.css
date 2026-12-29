@@ -51,7 +51,7 @@
 }
 .sa h1,
 .sa h2,
-.sa h3 {
+.sa .sa-line :is(h2, h3) {
   margin: 0;
   font-size: 21px;
   font-weight: 700;
@@ -113,9 +113,8 @@
   display: block;
   color: var(--sun);
   font-weight: bold;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.6px;
-  text-transform: uppercase;
   max-width: 65%;
 }
 .sa-value .od-sky {
@@ -311,7 +310,7 @@
     font-size: 13px;
   }
   .sa-key {
-    font-size: 11px;
+    font-size: 12px;
   }
   .sa-main {
     padding-inline: 16px;
@@ -342,7 +341,7 @@
   .sa h1 {
     font-size: 32px;
   }
-  .sa h3 {
+  .sa .sa-line :is(h2, h3) {
     font-size: 24px;
   }
   .sa-tabs button {

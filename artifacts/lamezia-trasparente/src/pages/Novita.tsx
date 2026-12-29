@@ -2,6 +2,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import { ArrowUp, Flame, Plus, RefreshCw, type LucideIcon } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
 import { NewsGraph } from "@/components/novita/NewsGraph";
+import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
 import {
   NEWS_BRANCHES,
@@ -189,8 +190,7 @@ export function Novita({
         description="Che cosa c’è di nuovo sul sito, sezione per sezione, e che cosa è in arrivo."
         path="/novita"
       />
-      <header className="news-head">
-        <h1 className="civic-title">Novità</h1>
+      <SectionCover section="progetto" title="Novità">
         {count > 0 && (
           <p>
             {[...new Set(upcoming.map((item) => item.branch))].map((slug) => (
@@ -203,7 +203,7 @@ export function Novita({
             {count} in arrivo
           </p>
         )}
-      </header>
+      </SectionCover>
 
       <div className="news-filters" role="group" aria-label="Filtra le novità">
         <button

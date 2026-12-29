@@ -51,7 +51,7 @@ export function ContractSourceBadge({
   const meta = SOURCE_STATUS_META[status];
 
   return (
-    <Badge className={`text-[10px] shadow-none ${meta.className} ${className}`}>
+    <Badge className={`text-xs shadow-none ${meta.className} ${className}`}>
       {meta.label}
     </Badge>
   );

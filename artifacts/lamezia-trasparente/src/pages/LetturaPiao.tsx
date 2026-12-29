@@ -64,15 +64,8 @@ export function LetturaPiao() {
   }, [corrente]);
   return (
     <section className="pi-review" aria-label="Lettura critica del piano">
-      <header>
-        <span className="pi-eyebrow">Lamezia Terme · 2026–2028</span>
-        <h1>Il PIAO alla prova dei numeri</h1>
-        <p>
-          Dove i conti non tornano, cosa misurano gli indicatori e quali atti
-          servono per chiarire i dubbi.
-        </p>
-        <ConsultazionePiao />
-      </header>
+      <ConsultazionePiao />
+      <h2 className="pi-period">Analisi del piano 2026–2028</h2>
       <div
         role="group"
         aria-label="Filtra i rilievi"

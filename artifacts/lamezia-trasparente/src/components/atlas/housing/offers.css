@@ -120,10 +120,8 @@
 }
 .of-map .of-place {
   color: hsl(213 27% 32%);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 12px;
   text-align: center;
-  text-transform: uppercase;
   font-weight: 700;
   text-shadow: 0 0 3px hsl(0 0% 100%);
 }

@@ -27,7 +27,7 @@ export function AlboLink({
   if (files.length > 0) {
     return (
       <div className={cn("flex flex-col gap-2", className)}>
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <span className="text-xs font-semibold text-muted-foreground">
           Documenti dell'atto · fonte puntuale
         </span>
         <div className="flex flex-col gap-1.5">
@@ -48,7 +48,7 @@ export function AlboLink({
               )}
               <span className="min-w-0">
                 <span className="block truncate">{att.name}</span>
-                <span className="block text-[11px] font-normal text-muted-foreground">
+                <span className="block text-xs font-normal text-muted-foreground">
                   {sourceNote(att)}
                 </span>
               </span>
