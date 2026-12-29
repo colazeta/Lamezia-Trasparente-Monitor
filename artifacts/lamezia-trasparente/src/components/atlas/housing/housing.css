@@ -50,10 +50,8 @@
   font-size: 13px;
 }
 .hm h2 {
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 720;
-  letter-spacing: -0.04em;
-  line-height: 1.16;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
   text-wrap: balance;
 }
 .hm h3 {
@@ -897,7 +895,7 @@
   min-height: 39px;
   line-height: 1.35;
   padding: 0 6px;
-  font-family: Arial, sans-serif;
+  font-family: var(--app-font-sans);
 }
 .hm .hm-timehead select {
   min-width: 80px;

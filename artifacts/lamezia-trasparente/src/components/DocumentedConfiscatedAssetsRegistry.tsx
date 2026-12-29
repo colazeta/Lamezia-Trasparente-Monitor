@@ -54,7 +54,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
         <div className="max-w-3xl space-y-2">
           <h2
             id="censimento-documentato-title"
-            className="font-display text-2xl font-bold tracking-tight"
+            className="title-section"
           >
             Primi siti di riuso documentati
           </h2>

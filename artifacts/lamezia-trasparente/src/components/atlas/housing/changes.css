@@ -88,8 +88,7 @@
   background: transparent;
   color: var(--ink);
   font:
-    15px Arial,
-    sans-serif;
+    15px var(--app-font-sans);
   min-width: 0;
   height: 39px;
 }
@@ -493,10 +492,6 @@
 .vr-root .vr-side {
   padding: clamp(16px, 1.4vw, 25px);
   width: clamp(355px, 31vw, 440px);
-}
-.vr-summary h2 {
-  font-size: 20px;
-  letter-spacing: -0.025em;
 }
 .vr-summary .vr-impact {
   justify-content: space-between;

@@ -120,7 +120,7 @@ export function BeniConfiscati() {
       <DocumentedConfiscatedAssetsRegistry />
 
       <div className="mb-5 max-w-3xl space-y-2">
-        <h2 className="font-display text-2xl font-bold tracking-tight">
+        <h2 className="title-section">
           Sulla mappa
         </h2>
         <p className="text-sm leading-6 text-muted-foreground">

@@ -9,8 +9,8 @@
 
 .service-agenda h2,
 .service-notice h2 {
-  font-weight: 700;
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 
 .service-agenda ul {

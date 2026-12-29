@@ -15,7 +15,7 @@ export function ContractWorkAxisCard({
       <div className="flex items-start gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-display text-lg font-bold tracking-tight">
+            <h2 className="title-block">
               {workAxis.label}
             </h2>
             <Badge

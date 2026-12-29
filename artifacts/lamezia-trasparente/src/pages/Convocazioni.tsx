@@ -290,7 +290,7 @@ export function Convocazioni() {
               <div>
                 <h2
                   id="convocazioni-dashboard-title"
-                  className="font-display text-xl font-bold tracking-tight"
+                  className="title-block"
                 >
                   Documenti delle sedute aggiuntive
                 </h2>
@@ -453,7 +453,7 @@ export function Convocazioni() {
                     {g.name}
                   </Link>
                 ) : (
-                  <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                  <h2 className="title-block">
                     {g.name}
                   </h2>
                 )}

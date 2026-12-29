@@ -115,10 +115,8 @@
   border-bottom: var(--od-rule);
 }
 .od-list-heading h2, .od-themes > h2 {
-  font-size: 1.23rem;
-  letter-spacing: -.032em;
-  font-weight: 630;
-  line-height: 1.35;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .od-list-heading span, .od-amount {
   flex: none;
@@ -287,7 +285,7 @@
 }
 .od-municipal { border-block: var(--od-rule); }
 .od-figures { margin-top: 1.5rem; }
-.od-figures h2 { font-size: 1.2rem; font-weight: 620; letter-spacing: -.03em; }
+.od-figures h2 { font: var(--title-block); letter-spacing: var(--title-track); }
 .od-detail > header h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -.035em; }
 .od-detail > header p { line-height: 1.6; }
 /* Senza un tema scelto i filtri stanno in testa: la raccolta usa tutta la larghezza. */

@@ -41,7 +41,7 @@ export function ProposalSessionLinks({
   if (!relations.length) return null;
   return (
     <section aria-label="Sedute collegate" className="mt-3 border-t border-border py-3">
-      <Heading className={Heading === "h2" ? "text-lg font-semibold tracking-tight" : "text-sm font-semibold"}>Sedute collegate</Heading>
+      <Heading className={Heading === "h2" ? "title-block" : "text-sm font-semibold"}>Sedute collegate</Heading>
       <ul className="mt-2 space-y-3">
         {relations.map((relation) => (
           <li key={relation.id}>
@@ -65,7 +65,7 @@ export function SessionProposalLinks({ sessionId }: { sessionId: string }) {
   if (!relations.length) return null;
   return (
     <section aria-label="Proposte civiche collegate" className="mt-5 border-t border-border py-4 sm:py-5">
-      <h2 className="text-lg font-semibold">Proposte civiche collegate</h2>
+      <h2 className="title-block">Proposte civiche collegate</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Consulta i dossier correlati senza confondere il collegamento con una decisione o un esito amministrativo.
       </p>

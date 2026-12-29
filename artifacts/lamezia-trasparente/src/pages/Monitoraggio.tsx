@@ -172,7 +172,7 @@ export function Monitoraggio() {
       <Registro />
 
       <nav aria-labelledby="monitor-civico-moduli" className="mt-10">
-        <h2 id="monitor-civico-moduli" className="mb-4 scroll-mt-24 font-display text-2xl font-bold">
+        <h2 id="monitor-civico-moduli" className="title-section mb-4 scroll-mt-24">
           Scegli una domanda
         </h2>
         <ul className="divide-y divide-border border-y border-border">
@@ -228,7 +228,7 @@ function ReportConnessi() {
           <h2
             id="monitor-civico-report"
             tabIndex={-1}
-            className="scroll-mt-24 font-display text-2xl font-bold tracking-tight"
+            className="title-section scroll-mt-24"
           >
             Report civici
           </h2>
@@ -310,7 +310,7 @@ function ReportCard({ report }: { report: MonitoringReport }) {
           ) : null}
         </div>
 
-        <h2 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight">
+        <h2 className="title-block mt-3">
           {report.title}
         </h2>
         <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">

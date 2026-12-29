@@ -315,7 +315,7 @@ export function SedutaDetail() {
           {sedutaOdgPoints.length > 0 && (
             <>
               <div className="mb-6 flex items-center gap-2.5">
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   Ordine del giorno
                 </h2>
               </div>
@@ -382,7 +382,7 @@ export function SedutaDetail() {
           {hasStoria && (
             <>
               <div className="mt-10 mb-6 flex items-center gap-2.5">
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   Storia collegata
                 </h2>
               </div>

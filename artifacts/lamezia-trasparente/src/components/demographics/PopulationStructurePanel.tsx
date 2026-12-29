@@ -248,7 +248,7 @@ export function PopulationStructurePanel() {
             <Users className="h-3.5 w-3.5" />
             Struttura demografica
           </span>
-          <h2 className="mt-2 text-2xl md:text-3xl font-display font-bold tracking-tight">
+          <h2 className="title-section mt-2">
             Chi vive a Lamezia
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">

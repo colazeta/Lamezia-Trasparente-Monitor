@@ -100,7 +100,7 @@
 .cg-council,.cg-answer { grid-column:1; grid-row:1; min-width:0; }
 .cg-head { justify-content:space-between; gap:8px; }
 .cg-stage h2 {
-  font-size:clamp(1.28rem,5.95vw,1.875rem);
+  font-size:clamp(1.125rem,5.25vw,1.5rem);
   font-weight:710;
   line-height:1.13;
   letter-spacing:-.043em;
@@ -309,7 +309,7 @@ body > [data-state]:has(+ .cg-dialog) { z-index:170; }
   .cg-browse::before { margin-right:14px; }
   .cg-query button,.cg-forward,.cg-credit .cg-out { font-size:.9375rem; }
   .cg-clear { margin-inline:-9px; }
-  .cg-stage h2 { font-size:clamp(1.65rem,2.52vw,2.69rem); }
+  .cg-stage h2 { font-size:clamp(1.6875rem,2.45vw,2.5rem); }
   .cg-source,.cg-caption,.cg-credit { font-size:.875rem; }
   .cg-tabs { margin-top:5px; gap:32px; }
   .cg-tabs button { min-height:52px; font-size:1rem; }

@@ -1,6 +1,6 @@
 .proposal-archive h2, .proposal-heading {
-  font: 700 1.55rem/1.15 var(--civic-serif, Georgia, serif);
-  letter-spacing: -.025em;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .proposal-tools, .proposal-switch, .proposal-tool, .proposal-calendar-year {
   display: flex;

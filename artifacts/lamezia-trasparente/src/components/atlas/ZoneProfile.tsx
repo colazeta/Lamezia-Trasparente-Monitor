@@ -224,7 +224,7 @@ export function ZoneProfile({
               {whole ? "Località ISTAT 2021" : name || "Sezione ISTAT 2021"}
             </p>
             <h2
-              className="font-display text-xl font-bold tracking-tight"
+              className="title-block"
               id="zone-title"
             >
               {whole ? name : getSectionPublicLabel(feature)}

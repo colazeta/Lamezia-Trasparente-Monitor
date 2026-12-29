@@ -120,7 +120,7 @@ export function ContractLifecycleRail({
     <section className="border-t border-border py-5 md:py-6">
       <div className="grid gap-5 lg:grid-cols-[1fr_18rem]">
         <div>
-          <h2 className="font-display text-xl font-bold tracking-tight md:text-2xl">
+          <h2 className="title-block">
             Copertura documentale delle fasi
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
