@@ -20,11 +20,19 @@ const NOMI: [string, number, number, number][] = [
   ["Gabella", 38.984, 16.274, 3], ["Zangarona", 38.97, 16.348, 2], ["Fronti", 38.984, 16.349, 3],
   ["Caronte", 38.965, 16.253, 3], ["Ospedale", 38.9583, 16.3003, 3], ["Area industriale", 38.862, 16.243, 2],
 ];
+/** Un nome lungo va su due righe di lunghezza simile. */
+export function inRighe(nome: string): string[] {
+  if (nome.length < 13) return [nome];
+  const tagli = [...nome.matchAll(/ /g)].map((m) => m.index!);
+  if (!tagli.length) return [nome];
+  const taglio = tagli.reduce((a, b) => (Math.abs(b - nome.length / 2) < Math.abs(a - nome.length / 2) ? b : a));
+  return [nome.slice(0, taglio), nome.slice(taglio + 1)];
+}
 const nomi = NOMI.map(([nome, lat, lon, grado]) => ({ nome, grado, punto: inMetri(lat, lon) }));
 const TOKEN = [
   "mare", "terra", "verde", "abitato", "acqua", "strada", "via", "confine", "fuori", "testo", "alone", "scelta", "traccia", "vuoto",
 ] as const;
-type Colori = Record<(typeof TOKEN)[number], string> & { rampa: string[]; divergente: string[] };
+type Colori = Record<(typeof TOKEN)[number], string> & { rampa: string[]; divergente: string[]; altra: (nome: string) => string };
 
 function leggiColori(el: Element): Colori {
   const css = getComputedStyle(el);
@@ -33,6 +41,7 @@ function leggiColori(el: Element): Colori {
     ...(Object.fromEntries(TOKEN.map((t) => [t, v(t)])) as Record<(typeof TOKEN)[number], string>),
     rampa: [1, 2, 3, 4, 5, 6].map((i) => v("r" + i)),
     divergente: [1, 2, 3, 4, 5].map((i) => v("d" + i)),
+    altra: v,
   };
 }
 /** Con meno classi la scala resta distesa dal chiaro allo scuro. */
@@ -71,7 +80,7 @@ export function inquadra([x0, y0, x1, y1]: readonly number[], l: number, h: numb
 export const CITTA = [...inMetri(38.993, 16.222), ...inMetri(38.905, 16.348)] as const;
 
 export function Carta({
-  dati, quadro, statistica, vista, onVista, scelta, onScelta, tracce, intera = false, onIntera,
+  dati, quadro, statistica, vista, onVista, scelta, onScelta, tracce, inizio, intera = false, onIntera,
 }: {
   dati: Dati;
   quadro: Quadro;
@@ -81,8 +90,10 @@ export function Carta({
   scelta: Riga | null;
   onScelta: (riga: Riga | null, testo: string) => void;
   tracce: Traccia[];
+  /** Il riquadro di partenza. Senza, la città. */
+  inizio?: readonly number[];
   intera?: boolean;
-  onIntera: () => void;
+  onIntera?: () => void;
 }) {
   const ospite = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
@@ -94,7 +105,7 @@ export function Carta({
   const riposo = useRef(0);
   const [fermo, setFermo] = useState(0);
   const [l, h] = misura;
-  const v = vista ?? (l ? inquadra(CITTA, l, h, 0.02) : null);
+  const v = vista ?? (l ? inquadra(inizio ?? CITTA, l, h, inizio ? 0.12 : 0.02) : null);
   const base = useMemo(() => {
     if (typeof Path2D === "undefined") return null;
     const p = (d: string) => new Path2D(d);
@@ -154,6 +165,7 @@ export function Carta({
       const quante = quadro.soglie.length + 1;
       const divergente = statistica.tipo === "maglia" && !!statistica.divergente;
       const colore = (valore: number) => {
+        if (quadro.tinte) return colori.altra(quadro.tinte[classeDi(valore, quadro.soglie)]);
         const t = tinta(classeDi(valore, quadro.soglie), quante, divergente);
         return t[0] === "d" ? colori.divergente[Number(t[1]) - 1] : colori.rampa[Number(t[1]) - 1];
       };
@@ -165,15 +177,17 @@ export function Carta({
         g.lineWidth = 0.6 * px;
         d.maglia.forme.forEach((forma, i) => {
           const valore = d.valori[i];
-          if (valore === null) return;
+          if (valore === null || quadro.tinte?.[classeDi(valore, quadro.soglie)] === "") return;
           g.fillStyle = g.strokeStyle = colore(valore);
           g.fill(via(forma), "evenodd");
           g.stroke(via(forma));
         });
-        if (px < 26) {
-          g.strokeStyle = colori.fuori;
-          g.lineWidth = 0.5 * px;
+        if (px < 26 || quadro.nomi) {
+          g.strokeStyle = quadro.tinte ? colori.confine : colori.fuori;
+          g.globalAlpha = quadro.tinte ? 0.45 : 1;
+          g.lineWidth = (quadro.nomi ? 1.4 : 0.5) * px;
           d.maglia.forme.forEach((forma, i) => d.valori[i] !== null && g.stroke(via(forma)));
+          g.globalAlpha = 1;
         }
         // Il vuoto è un tratteggio, non il colore più chiaro.
         const trama = document.createElement("canvas");
@@ -325,7 +339,25 @@ export function Carta({
       g.textAlign = "center";
       g.textBaseline = "middle";
       g.lineJoin = "round";
-      for (const { nome, grado, punto } of nomi) {
+      // Con le zone il nome sta dentro il suo perimetro. Se non ci sta, compare ingrandendo.
+      for (const { nome, punto, largo } of quadro.nomi ?? []) {
+        const righe = inRighe(nome);
+        g.font = "620 12px Inter, system-ui, sans-serif";
+        const x = (punto[0] - v.x) / px + l / 2, y = (punto[1] - v.y) / px + h / 2;
+        const m = Math.max(...righe.map((r) => g.measureText(r).width)) / 2 + 4, a = righe.length * 7.5;
+        if (2 * m > (largo / px) * 1.25 || x - m < 4 || x + m > l - 4 || y - a < 4 || y + a > h - 4) continue;
+        if (occupati.some(([x0, y0, x1, y1]) => x - m < x1 && x + m > x0 && y - a < y1 && y + a > y0)) continue;
+        occupati.push([x - m, y - a, x + m, y + a]);
+        g.lineWidth = 3.5;
+        g.strokeStyle = colori.alone;
+        g.fillStyle = colori.testo;
+        righe.forEach((r, i) => {
+          const giu = y + (i - (righe.length - 1) / 2) * 14;
+          g.strokeText(r, x, giu);
+          g.fillText(r, x, giu);
+        });
+      }
+      for (const { nome, grado, punto } of quadro.nomi ? [] : nomi) {
         if (grado === 3 && px > 14) continue;
         if (grado === 2 && px > 48) continue;
         g.font = `${grado === 1 ? 680 : 560} ${grado === 1 ? 13 : 12}px Inter, system-ui, sans-serif`;
@@ -443,9 +475,11 @@ export function Carta({
           onClick={() => l && muovi(inquadra(tutto ? CITTA : estensione(dati.comune), l, h, 0.02))}>
           <Scan aria-hidden size={18} />
         </button>
-        <button type="button" aria-label={intera ? "Riduci la mappa" : "Mappa a pagina intera"} onClick={onIntera}>
-          {intera ? <Minimize2 aria-hidden size={18} /> : <Maximize2 aria-hidden size={18} />}
-        </button>
+        {onIntera && (
+          <button type="button" aria-label={intera ? "Riduci la mappa" : "Mappa a pagina intera"} onClick={onIntera}>
+            {intera ? <Minimize2 aria-hidden size={18} /> : <Maximize2 aria-hidden size={18} />}
+          </button>
+        )}
       </div>
       <a className="au-credito" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
     </div>

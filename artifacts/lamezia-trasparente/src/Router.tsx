@@ -92,6 +92,8 @@ const Novita = lazyNamed(() => import("./pages/Novita"), "Novita");
 const NoteLegali = lazyNamed(() => import("./pages/NoteLegali"), "NoteLegali");
 const ChiSiamo = lazyNamed(() => import("./pages/ChiSiamo"), "ChiSiamo");
 const Contatti = lazyNamed(() => import("./pages/Contatti"), "Contatti");
+const Zone = lazyNamed(() => import("./pages/zone/Zone"), "Zone");
+const Zona = lazyNamed(() => import("./pages/zone/Zona"), "Zona");
 const Statistics = lazyNamed(() => import("./pages/Statistics"), "Statistics");
 const Subscriptions = lazyNamed(() => import("./pages/Subscriptions"), "Subscriptions");
 const Guida = lazyNamed(() => import("./pages/Guida"), "Guida");
@@ -529,6 +531,13 @@ export function Router() {
                 title="Lamezia ciclabile · Atlante della mobilità"
                 description="Piste mappate, progetti e pendenze a Lamezia Terme. Esplora i servizi raggiungibili in 15 minuti in bici e i tratti stradali con dati sugli incidenti."
               />
+              <PublicRouteWithMeta
+                path="/zone"
+                component={Zone}
+                title="Le zone di Lamezia Terme"
+                description="Le 31 zone in cui a Lumera divide la città: confini, residenti, lavori, atti ed eventi. Da consultare e scaricare."
+              />
+              <Route path="/zone/:id" component={Zona} />
               <PublicRouteWithMeta
                 path="/atlante-notturno"
                 component={AtlanteNotturno}

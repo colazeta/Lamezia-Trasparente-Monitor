@@ -240,6 +240,7 @@ Fonte unica dei tipi di luogo e dei legami fra luoghi. Il registro li collega ai
 | `lt:Neighbourhood` | Luogo |
 | `lt:StatisticalLocality` | Luogo |
 | `lt:CensusSection` | Luogo |
+| `lt:AnalysisZone` | Luogo |
 | `lt:CadastralSection` | Luogo |
 | `lt:CadastralSheet` | Luogo |
 | `lt:RegisteredOdonym` | Luogo |
@@ -472,6 +473,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Le poesie del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Testo letterario o di tradizione, Voce del vocabolario | `/poesie` | files | — | partial | Antologia dialettale parziale. Le schede distinguono firme, titoli redazionali e fonti dei versi. |
 | Tracce del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Periodo storico, Voce del vocabolario | `/tracce` | files | — | partial | Luoghi, toponimi e parole legati alle dominazioni storiche, con fonti, posizioni e collegamenti a leggende, calendario, vocabolario e atti. Copertura parziale. |
 | Calendario civico lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Memoria civica | `/calendario-civico` | files | — | local | Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale. |
+| Zone | Luogo, Osservazione, Rappresentazione geografica, Relazione documentata | `/zone`, `/zone/:id` | files | — | local | Trentuno unità di analisi che uniscono sezioni di censimento intere. Definite dal progetto: non sono confini amministrativi. |
 | Lamezia di notte | Luogo, Osservazione, Rappresentazione geografica | `/atlante-notturno` | files | — | local | Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata. |
 | Atlante della mobilità | Luogo, Osservazione, Rappresentazione geografica | `/atlante-mobilita` | files | — | partial | Schema delle 18 linee e isocrone sperimentali a piedi e in autobus. Le posizioni delle fermate sono parziali. La stima riguarda i residenti nelle zone raggiungibili. |
 | Lamezia ciclabile | Luogo, Osservazione, Rappresentazione geografica | `/lamezia-ciclabile` | files | — | local | Piste OSM, proposte e pendenze. Accessibilità stimata su rete verso i servizi e confronto con i chilometri stradali ACI. |
@@ -545,6 +547,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Tracce del Lametino**: [artifacts/lamezia-trasparente/src/data/tracce.ts](../../artifacts/lamezia-trasparente/src/data/tracce.ts), [artifacts/lamezia-trasparente/src/data/tracceLuoghi.ts](../../artifacts/lamezia-trasparente/src/data/tracceLuoghi.ts), [artifacts/lamezia-trasparente/src/pages/Tracce.tsx](../../artifacts/lamezia-trasparente/src/pages/Tracce.tsx), [docs/tracce-del-lametino.md](../../docs/tracce-del-lametino.md)
 
 - **Calendario civico lametino**: [artifacts/lamezia-trasparente/src/data/calendario.json](../../artifacts/lamezia-trasparente/src/data/calendario.json), [artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx](../../artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx), [docs/calendario-civico.md](../../docs/calendario-civico.md)
+
+- **Zone**: [data/processed/territorio/zone_analisi_lamezia.json](../../data/processed/territorio/zone_analisi_lamezia.json), [scripts/build-atlante.mjs](../../scripts/build-atlante.mjs), [artifacts/lamezia-trasparente/src/pages/zone](../../artifacts/lamezia-trasparente/src/pages/zone), [docs/geo/zone-di-analisi.md](../../docs/geo/zone-di-analisi.md)
 
 - **Lamezia di notte**: [artifacts/lamezia-trasparente/public/notte](../../artifacts/lamezia-trasparente/public/notte), [artifacts/lamezia-trasparente/src/pages/AtlanteNotturno.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteNotturno.tsx)
 

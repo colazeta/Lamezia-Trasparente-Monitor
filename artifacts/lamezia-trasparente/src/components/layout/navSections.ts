@@ -504,6 +504,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "atlante mobilità bicicletta ciclabili bici incidenti sicurezza stradale isocrone stazioni",
       },
       {
+        href: "/zone",
+        label: "Zone",
+        description: "Le 31 zone della città: chi ci vive, lavori, atti ed eventi. Confini del progetto.",
+        icon: MapPinned,
+        state: "available",
+        visibility: "primary",
+        keywords: "quartiere quartieri zona rione frazione contrada Bella Capizzaglie Savutano Rettifilo Fronti Zangarona Gabella Caronte Marinella San Pietro Lametino centro storico residenti confini",
+      },
+      {
         href: "/atlante-notturno",
         label: "Lamezia di notte",
         description: "Luce notturna, traffico stimato e 30 dossier per i sopralluoghi.",

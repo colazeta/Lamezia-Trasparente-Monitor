@@ -1,0 +1,305 @@
+{
+  "edizione": "1.0",
+  "data": "2026-12-29",
+  "stato": "proposta",
+  "nome": "Zone di ’a Lumera",
+  "unita": "Sezioni di censimento ISTAT 2021",
+  "comuni": {
+    "A": "Nicastro",
+    "B": "Sambiase",
+    "C": "Sant’Eufemia Lamezia"
+  },
+  "tipi": {
+    "citta": "Città",
+    "frazioni": "Frazioni e campagna",
+    "servizi": "Grandi aree con pochi residenti"
+  },
+  "origineDelNome": {
+    "rione": "Quartiere o centro attestato nel repertorio dei luoghi",
+    "localita": "Località ISTAT o contrada dello stradario",
+    "asse": "Strada principale, quando il quartiere non ha un nome attestato",
+    "uso": "Funzione o elemento geografico che la distingue",
+    "posizione": "Posizione rispetto al centro"
+  },
+  "zone": [
+    {
+      "id": "nicastro-centro-storico",
+      "nome": "Nicastro, centro storico",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "rione",
+      "dove": "Dal Castello a corso Numistrano, fra via Conforti e via Indipendenza. Comprende San Teodoro, Santa Lucia e Timpone.",
+      "sezioni": [1, 2, 3, 4, 5, 6, 7, 8, 378, 379, 381, 382, 454]
+    },
+    {
+      "id": "nicastro-centro",
+      "nome": "Nicastro centro",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "rione",
+      "dove": "Piazza Mazzini, corso Nicotera, via Milite Ignoto e via dei Mille.",
+      "sezioni": [12, 13, 14, 15, 16, 17, 18, 23, 32, 455, 457, 458, 459, 460]
+    },
+    {
+      "id": "stazione-nicastro",
+      "nome": "Stazione e via Indipendenza",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "uso",
+      "dove": "La stazione di Nicastro, il polo scolastico, il terminal degli autobus e via Indipendenza.",
+      "sezioni": [19, 20, 21, 22, 24, 25, 26, 456, 462]
+    },
+    {
+      "id": "bella",
+      "nome": "Bella",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "rione",
+      "dove": "A nord di viale Marconi, da via Guzzi alla Madonna della Spina.",
+      "sezioni": [33, 34, 35, 36, 37, 38, 461, 463]
+    },
+    {
+      "id": "stadio",
+      "nome": "Stadio e via Miceli",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "uso",
+      "dove": "Fra viale Marconi e la ferrovia, con lo stadio D’Ippolito.",
+      "sezioni": [27, 28, 29, 31, 464, 466, 467, 468]
+    },
+    {
+      "id": "nicastro-alta",
+      "nome": "Nicastro alta",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "posizione",
+      "dove": "La parte alta di Nicastro, oltre via Conforti, fino a Serra, Casturi e Annunziata.",
+      "sezioni": [9, 10, 11, 45, 47, 317, 342]
+    },
+    {
+      "id": "fronti",
+      "nome": "Fronti, Zangarona e Magolà",
+      "comune": "A",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "Le frazioni a est di Nicastro, dalla montagna alla ferrovia, con Magolà, Agli e Richetti.",
+      "sezioni": [52, 53, 56, 57, 59, 60, 61, 62, 340, 343, 346, 404, 405, 452, 453]
+    },
+    {
+      "id": "via-scarpino",
+      "nome": "Via Scarpino",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "asse",
+      "dove": "Fra la ferrovia, via Scarpino e via del Progresso.",
+      "sezioni": [138, 139]
+    },
+    {
+      "id": "misa",
+      "nome": "Misà e via del Progresso",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "localita",
+      "dove": "A est di via del Progresso, fino alla ferrovia per Catanzaro.",
+      "sezioni": [136, 140, 409]
+    },
+    {
+      "id": "via-murat",
+      "nome": "Via Murat e via Guiscardo",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "asse",
+      "dove": "A ovest di via del Progresso e a sud di via Scarpino, fino alla campagna.",
+      "sezioni": [134, 135]
+    },
+    {
+      "id": "via-dei-bizantini",
+      "nome": "Via dei Bizantini",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "asse",
+      "dove": "A est di via dei Bizantini, da via Scarpino a via Foderaro.",
+      "sezioni": [131, 474, 475]
+    },
+    {
+      "id": "ospedale",
+      "nome": "Municipio e ospedale",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "uso",
+      "dove": "A ovest di via dei Bizantini e a sud della ferrovia, lungo via Perugini.",
+      "sezioni": [30, 128, 129, 130, 370, 383, 470, 471]
+    },
+    {
+      "id": "capizzaglie",
+      "nome": "Capizzaglie",
+      "comune": "A",
+      "tipo": "citta",
+      "nomeDa": "rione",
+      "dove": "A sud-est di via dei Bizantini, fino a via Murat e alla campagna di Carrà.",
+      "sezioni": [118, 132, 133, 350, 407]
+    },
+    {
+      "id": "verita",
+      "nome": "Verità e Lagani",
+      "comune": "A",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "Lungo via del Progresso sud e via Davoli, fino al confine comunale a est.",
+      "sezioni": [69, 124, 318, 324, 352, 476]
+    },
+    {
+      "id": "savutano",
+      "nome": "Savutano",
+      "comune": "B",
+      "tipo": "citta",
+      "nomeDa": "rione",
+      "dove": "A sud della ferrovia, fra via delle Rose e via Perugini.",
+      "sezioni": [106, 107, 108, 213, 244]
+    },
+    {
+      "id": "rettifilo",
+      "nome": "Rettifilo",
+      "comune": "B",
+      "tipo": "citta",
+      "nomeDa": "asse",
+      "dove": "Viale Marconi fra Nicastro e Sambiase, con il palasport e la piscina.",
+      "sezioni": [39, 141, 142, 469]
+    },
+    {
+      "id": "sambiase-centro-storico",
+      "nome": "Sambiase, centro storico",
+      "comune": "B",
+      "tipo": "citta",
+      "nomeDa": "rione",
+      "dove": "Il centro antico di Sambiase, a monte di piazza Fiorentino.",
+      "sezioni": [148, 149, 150, 152, 465]
+    },
+    {
+      "id": "sambiase-centro",
+      "nome": "Sambiase centro",
+      "comune": "B",
+      "tipo": "citta",
+      "nomeDa": "rione",
+      "dove": "Da piazza Fiorentino alla ferrovia, lungo corso Eroi di Sapri.",
+      "sezioni": [143, 144, 145, 146, 147, 374, 375, 472]
+    },
+    {
+      "id": "sambiase-ovest",
+      "nome": "Sambiase ovest",
+      "comune": "B",
+      "tipo": "citta",
+      "nomeDa": "posizione",
+      "dove": "Lungo via delle Terme, da piazza 5 Dicembre al Villaggio Kennedy. Comprende Anzaro.",
+      "sezioni": [153, 154, 155, 156, 157, 406, 450]
+    },
+    {
+      "id": "caronte",
+      "nome": "Caronte e Bagni",
+      "comune": "B",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "Le terme di Caronte, Bagni e la campagna a ovest di Sambiase.",
+      "sezioni": [158, 159, 160, 161, 162, 322, 344, 351, 408]
+    },
+    {
+      "id": "gabella",
+      "nome": "Gabella e Bucolia",
+      "comune": "B",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "Le frazioni a monte di Sambiase, con Crozzano, Piano Luppino e Santa Maria.",
+      "sezioni": [41, 42, 43, 163, 166, 167, 168, 169, 170, 171, 172, 339, 373]
+    },
+    {
+      "id": "acquafredda",
+      "nome": "Acquafredda e San Minà",
+      "comune": "B",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "La collina a ovest di Caronte, con Vonio e Zinnavo.",
+      "sezioni": [182, 184, 185, 186, 187, 189, 192, 320, 321, 341, 348, 349, 403]
+    },
+    {
+      "id": "acquadauzano",
+      "nome": "Acquadauzano e Mitoio",
+      "comune": "B",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "La montagna a nord-ovest, con Cantarelle, Miglierina e Vallericciardo.",
+      "sezioni": [174, 175, 176, 177, 178, 191, 193, 194, 195, 197, 198, 199, 202, 203, 204, 205, 206, 207, 210, 337, 338]
+    },
+    {
+      "id": "carra-cosentino",
+      "nome": "Carrà Cosentino",
+      "comune": "A",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "Lungo via dei Bizantini sud e nella piana, fino alla superstrada 280.",
+      "sezioni": [109, 110, 111, 112, 113, 116, 323, 354, 355, 451]
+    },
+    {
+      "id": "sant-eufemia",
+      "nome": "Sant’Eufemia Lamezia",
+      "comune": "C",
+      "tipo": "citta",
+      "nomeDa": "localita",
+      "dove": "Il centro di Sant’Eufemia, la stazione centrale e l’area di Rotoli.",
+      "sezioni": [81, 82, 83, 326, 327, 372, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 420, 421, 422, 423, 480, 481, 482]
+    },
+    {
+      "id": "marinella",
+      "nome": "Marinella e Bellafemmina",
+      "comune": "C",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "La costa a nord dell’area industriale, con Ginepri, Cafarone e la campagna fino a Sant’Eufemia.",
+      "sezioni": [78, 79, 80, 86, 87, 88, 89, 90, 325, 328, 331, 358, 361, 376, 377, 419, 424, 435, 436, 438]
+    },
+    {
+      "id": "sant-eufemia-vetere",
+      "nome": "Sant’Eufemia Vetere e Bosco Amatello",
+      "comune": "C",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "Il borgo di Sant’Eufemia Vetere, il Bastione di Malta, Priano e viale San Bruno.",
+      "sezioni": [92, 94, 95, 96, 97, 98, 99, 319, 353, 371, 399, 400, 410, 411, 412, 413, 414, 415, 416, 417, 418, 478, 479]
+    },
+    {
+      "id": "aeroporto",
+      "nome": "Aeroporto",
+      "comune": "C",
+      "tipo": "servizi",
+      "nomeDa": "uso",
+      "dove": "Lo scalo internazionale e i terreni a sud, fino al fiume Amato.",
+      "sezioni": [330, 360, 402, 434]
+    },
+    {
+      "id": "area-industriale",
+      "nome": "Area industriale",
+      "comune": "C",
+      "tipo": "servizi",
+      "nomeDa": "uso",
+      "dove": "Dal fiume Amato al confine sud, lungo il mare.",
+      "sezioni": [76, 333, 334, 335, 336, 365, 366, 367, 401, 442, 444, 446, 447, 448, 449]
+    },
+    {
+      "id": "san-pietro-lametino",
+      "nome": "San Pietro Lametino",
+      "comune": "C",
+      "tipo": "frazioni",
+      "nomeDa": "localita",
+      "dove": "Il borgo, Persicara e la campagna a sud del fiume Amato.",
+      "sezioni": [72, 332, 362, 363, 384, 385, 439, 440, 441, 443, 445, 487, 488, 489]
+    },
+    {
+      "id": "piana-amato",
+      "nome": "Piana dell’Amato",
+      "comune": "A",
+      "tipo": "servizi",
+      "nomeDa": "uso",
+      "dove": "Campi e contrade ai due lati della superstrada 280, a nord del fiume Amato.",
+      "sezioni": [329, 356, 359, 425, 426, 427, 428, 429, 430, 431, 432, 433, 437, 483, 484, 485, 486]
+    }
+  ]
+}

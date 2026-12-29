@@ -58,6 +58,7 @@ I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di
 | `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | Online |
 | `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | Online |
 | `/esplora/mappe` | B5 rivista il 29 dicembre 2026 su indicazione del responsabile: nove temi, una statistica alla volta, un secondo tema come cerchi o linee | #2722, [metodo](../geo/atlante-unico.md) | Online |
+| `/zone` | Catalogo delle 31 zone di analisi e una scheda per zona. Mappa dell’Atlante, confronti a tacche, elenchi con righe intere | [metodo](../geo/zone-di-analisi.md). Nomi e confini da confermare con il responsabile |
 | `/cronaca/` | Registro v2, Mappa v3, Scheda, Statistiche v3 | [prototipi](riferimenti-2026-12-28/README.md), #2713 | Online |
 | `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | Online |
 

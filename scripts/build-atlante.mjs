@@ -4,14 +4,17 @@
 // carta.json   confini, zone e valori delle statistiche
 // luoghi.json  la forma di ogni luogo del repertorio territoriale
 // src/data/cronacaForme.json  le sole forme usate dalla mappa di Cronache
+// zone.json    il catalogo delle zone, con i dati sommati e la quota di ogni luogo
+// zone-di-analisi.geojson, zone-sezioni.csv  il catalogo da scaricare
 //
-// Metodo, fonti e limiti: docs/geo/atlante-unico.md
+// Metodo, fonti e limiti: docs/geo/atlante-unico.md e docs/geo/zone-di-analisi.md
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { inMetri } from "../artifacts/lamezia-trasparente/src/lib/atlante/proiezione.ts";
+import { copri } from "../artifacts/lamezia-trasparente/src/lib/atlante/spalma.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const app = join(root, "artifacts/lamezia-trasparente");
@@ -134,9 +137,6 @@ const zone = Object.entries(casa.shapes[SEMESTRE]).map(([codice, forma]) => {
   // Una zona può avere un perimetro e nessuna quotazione nel semestre.
   return { codice, geometria, nome: ZONE[codice] ?? mercato.names[SEMESTRE][codice] ?? "Zona OMI " + codice };
 }).sort((a, b) => a.codice.localeCompare(b.codice, "it", { numeric: true }));
-// La zona rurale contiene le altre: si prova per ultima.
-const inZona = (punto) =>
-  zone.find((z) => z.codice !== "R2" && dentro(punto, z.geometria))?.nome ?? ZONE.R2;
 const civili = mercato.raw[SEMESTRE]["Abitazioni civili|NORMALE"];
 const economiche = mercato.raw[SEMESTRE]["Abitazioni di tipo economico|NORMALE"] ?? {};
 const medio = (a, b) => (a && b ? tondo((a + b) / 2, 2) : null);
@@ -144,7 +144,23 @@ const medio = (a, b) => (a && b ? tondo((a + b) / 2, 2) : null);
 // ── Sezioni ISTAT ──────────────────────────────────────────────────────────
 const censimento = read("data/processed/territorio/istat_sezioni_censimento_lamezia.geojson").features;
 const accesso = new Map(web("public/ciclabilita/accesso.json").sections.map((s) => [s.id, s]));
-const localita = web("src/data/atlas-places.json").places;
+// ── Zone di analisi ────────────────────────────────────────────────────────
+// Il catalogo è scritto a mano. Qui si controlla che sia una partizione: ogni
+// sezione di censimento in una zona sola, nessuna fuori.
+const catalogo = read("data/processed/territorio/zone_analisi_lamezia.json");
+const numeroDi = (id) => Number(id.slice(6));
+const zonaDellaSezione = new Map(catalogo.zone.flatMap((z, i) => z.sezioni.map((n) => [n, i])));
+assert.equal(zonaDellaSezione.size, catalogo.zone.reduce((n, z) => n + z.sezioni.length, 0), "Una sezione sta in due zone");
+assert.deepEqual(
+  [...zonaDellaSezione.keys()].sort((a, b) => a - b),
+  censimento.map((f) => numeroDi(f.properties.sezione_censimento_id)).sort((a, b) => a - b),
+  "Le zone non coprono tutte le sezioni",
+);
+/** La zona di analisi in cui cade un punto, in gradi. */
+const inZona = (punto) => {
+  const f = censimento.find((c) => dentro(punto, c.geometry));
+  return f ? catalogo.zone[zonaDellaSezione.get(numeroDi(f.properties.sezione_censimento_id))].nome : "Fuori comune";
+};
 // Sotto questa soglia una famiglia in più o in meno sposta la percentuale.
 const MINIMO = 50;
 // Una densità su un solo edificio non descrive un luogo: mezzo ettaro almeno.
@@ -157,7 +173,7 @@ const sezioni = censimento.map(({ properties: p, geometry }) => {
   const quota = (valore, cifre = 1) => (residenti >= MINIMO ? tondo(valore, cifre) : null);
   return {
     id, geometry, punto: [lon, lat], loc: p.istat_location_2021.loc21_id,
-    nome: inZona([lon, lat]) + ", sez. " + Number(id.slice(6)),
+    nome: catalogo.zone[zonaDellaSezione.get(numeroDi(id))].nome + ", sez. " + numeroDi(id),
     residenti,
     km2: a.superficie_kmq ?? null,
     valori: {
@@ -295,19 +311,100 @@ for (const riga of testo("data/raw/geo/anncsu_lamezia_indirizzario_20260602.csv"
   via.accessi++;
   civici.set(c[2], via);
 }
-const scartati = [];
+// ── Vie: il tracciato vero, non i civici ───────────────────────────────────
+// Le coordinate dei civici nell’ANNCSU sono spesso sbagliate: nel giugno 2026 solo
+// il 45% cadeva entro 150 m dalla via omonima di OpenStreetMap. Dove la via è
+// disegnata vale il disegno. I civici restano solo se stanno insieme.
+const modello = JSON.parse(gunzipSync(readFileSync(join(app, "public/plastico/city.json.gz")))).features;
+/** Il plastico è in EPSG:32633 meno (614038.72, 4314616.43), con il nord in basso. */
+const dalPlastico = ([x, y]) => metri(daUtm([x + 4038.72, 4616.43 - y]));
+const parole = (nome) => {
+  const p = nome.replaceAll("’", "'").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim()
+    .replace("VENTITREESIMO", "XXIII").replace("VENTI SETTEMBRE", "XX SETTEMBRE").replace(/SANTISSIM[OA]/, "SS")
+    .replace("MONSIGNORE ", "MONSIGNOR ").replace(/ 1848$| GIA ANZARO$/, "").split(" ");
+  // Viale e via, piazza e largo si scambiano fra una fonte e l’altra.
+  if (p[0] === "VIALE") p[0] = "VIA";
+  if (["PIAZZALE", "PIAZZETTA", "LARGO"].includes(p[0])) p[0] = "PIAZZA";
+  return p;
+};
+const VUOTE = new Set(["DI", "DEI", "DEGLI", "DELLA", "DELLE", "DEL", "DELLO", "E", "LA", "IL", "IN"]);
+/** Stesso cognome, ma un altro nome: controllati a mano. */
+const DIVERSE = new Set(["VIA ZANOTTI BIANCO", "VIA NICOTERA"]);
+const UGUALI = { "VIA EDOARDO E DOMENICO NICOTERA": "Via E. D. Nicotera" };
+const disegnate = new Map(), slarghi = new Map();
+for (const [tipo, , punti, nome] of modello) {
+  if (!nome) continue;
+  if (tipo === "r") disegnate.set(nome, [...(disegnate.get(nome) ?? []), punti.map(dalPlastico)]);
+  if (tipo === "s" || (tipo === "g" && /^(Piazza|Largo)/.test(nome))) slarghi.set(parole(nome).join(" "), punti.map(dalPlastico));
+}
+const ufficiali = new Map();
+for (const riga of testo("data/raw/geo/anncsu_lamezia_indirizzario_20260602.csv").split("\n").slice(1)) {
+  const c = riga.split(";");
+  if (c[4]) ufficiali.set(c[2], c[4]);
+}
+const { geoEntity, registeredPlaces } = await repertorio();
+// Lo stradario ha anche vie senza civici: il nome basta per trovarne il disegno.
+for (const { id } of registeredPlaces()) {
+  const [tipo, codice] = id.split(":"), p = tipo === "anncsu" && geoEntity(id);
+  if (p && !ufficiali.has(codice)) ufficiali.set(codice, (p.sourceLabel ?? p.label).normalize("NFD").replace(/\p{M}/gu, "").toUpperCase());
+}
+const tracciati = new Map();
+{
+  const chiave = (nome) => parole(nome).sort().join(" ");
+  const perChiave = Map.groupBy([...ufficiali], ([, nome]) => chiave(nome));
+  const usate = new Set();
+  const lega = (codice, nome) => { tracciati.set(codice, disegnate.get(nome)); usate.add(nome); };
+  for (const nome of disegnate.keys()) {
+    const pari = perChiave.get(chiave(nome)) ?? [];
+    const alias = Object.keys(UGUALI).find((k) => UGUALI[k] === nome);
+    if (alias) lega([...ufficiali].find(([, n]) => n === alias)[0], nome);
+    else if (pari.length === 1) lega(pari[0][0], nome);
+    else for (const [codice, n] of pari) if (n === nome.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()) lega(codice, nome);
+  }
+  // «Via Settembrini» è «Via Luigi Settembrini» solo se non ce n’è un’altra.
+  const senzaTipo = (p) => p.slice(1).filter((q) => !VUOTE.has(q));
+  const coppie = [...disegnate.keys()].filter((n) => !usate.has(n)).flatMap((nome) => {
+    const a = parole(nome), A = senzaTipo(a);
+    return [...ufficiali].filter(([codice, u]) => {
+      const b = parole(u), B = senzaTipo(b);
+      if (tracciati.has(codice) || DIVERSE.has(u) || a[0] !== b[0] || a.at(-1) !== b.at(-1)) return false;
+      const [corto, lungo] = A.length < B.length ? [A, B] : [B, A];
+      return corto.length && corto.every((q) => lungo.includes(q)) && !lungo.some((q) => !corto.includes(q) && /^(SAN|SANT|SANTA|MONTE|VALLE)$/.test(q));
+    }).map(([codice]) => [codice, nome]);
+  });
+  for (const [codice, nome] of coppie)
+    if (coppie.filter((q) => q[0] === codice).length === 1 && coppie.filter((q) => q[1] === nome).length === 1) lega(codice, nome);
+}
+/** Il gruppo più grande di celle vicine fra loro. */
+function gruppo(celle, passo) {
+  let meglio = [];
+  const resto = new Set(celle);
+  while (resto.size > meglio.length) {
+    const insieme = [resto.values().next().value];
+    resto.delete(insieme[0]);
+    for (const [x, y] of insieme)
+      for (const q of resto) if (Math.hypot(q[0] - x, q[1] - y) <= passo) { insieme.push(q); resto.delete(q); }
+    if (insieme.length > meglio.length) meglio = insieme;
+  }
+  return meglio;
+}
+const incerte = [];
 // Strade e incroci già tracciati per gli incidenti riferiti dalla stampa.
 const strade = new Map(web("src/components/atlas/roads/streets.json").map((s) => [s.place, s]));
 const lungo = (s) => ({ l: s.lines.map((l) => codifica(semplifica(l.map(([lat, lon]) => inMetri(lat, lon)), 4))), r: CELLA });
-const { geoEntity, registeredPlaces } = await repertorio();
 const indice = new Map(sezioni.map((s, i) => [s.id, i]));
 const perLocalita = (loc) => sezioni.flatMap((s, i) => (s.loc === loc ? [i] : []));
 const abitato = perLocalita("07916010008");
 const zona = (codice) => zone.findIndex((z) => z.codice === codice);
+const diZona = (id) => {
+  const i = catalogo.zone.findIndex((z) => z.id === id);
+  return sezioni.flatMap((s, k) => (zonaDellaSezione.get(numeroDi(s.id)) === i ? [k] : []));
+};
 const regole = {
   "quartiere:nicastro": ["isolati", { s: abitato.filter((i) => comuneStorico(sezioni[i].punto) === "A") }],
   "quartiere:sambiase": ["isolati", { s: abitato.filter((i) => comuneStorico(sezioni[i].punto) === "B") }],
-  "quartiere:bella": ["confine", { z: zona("C5") }],
+  // Un nome, un perimetro: questi quartieri sono anche zone del catalogo.
+  ...Object.fromEntries(["bella", "savutano", "capizzaglie"].map((q) => ["quartiere:" + q, ["confine", { s: diZona(q) }]])),
   "area:litorale-lametino": ["confine", { z: zona("E26") }],
   "area:lungomare-falcone-borsellino": ["confine", { z: zona("E26") }],
   // La statale non ha civici: vale il tracciato dei chilometri ACI nel comune.
@@ -345,23 +442,34 @@ function forma(id, visti = new Set()) {
     return s.length ? salva("confine", { s }) : null;
   }
   if (tipo === "anncsu") {
-    const via = civici.get(codice);
     const quadro = p?.bounds && lati(p.bounds);
+    const linee = tracciati.get(codice);
+    if (linee) return salva("via", { l: linee.map((l) => codifica(semplifica(l, 5))), r: CELLA });
+    const slargo = slarghi.get(parole(ufficiali.get(codice) ?? "").join(" "));
+    if (slargo) {
+      const xs = slargo.map((q) => q[0]), ys = slargo.map((q) => q[1]);
+      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      return salva("punto", { p: [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)], r: Math.max(100, Math.round(Math.max(x1 - x0, y1 - y0) / 2)) });
+    }
+    // Senza un disegno valgono i civici, ma solo dentro l’inquadratura verificata
+    // della via o, quando manca, se quasi tutti stanno vicini fra loro.
+    const via = civici.get(codice);
     const tutte = [...(via?.celle.values() ?? [])];
-    // Se nessun civico cade nell’inquadratura verificata della via, le coordinate
-    // sono sbagliate. Un civico solo, a oltre un chilometro dagli altri, anche.
-    const inVista = !quadro || tutte.some(([x, y]) =>
-      Math.abs(x - quadro.x) <= quadro.l / 2 + 300 && Math.abs(y - quadro.y) <= quadro.h / 2 + 300);
-    const celle = !inVista ? [] : tutte.length < 4 || /^(CONTRADA|LOCALITA)/.test(p.sourceLabel ?? "") ? tutte
-      : tutte.filter((c) => tutte.some((d) => d !== c && Math.hypot(c[0] - d[0], c[1] - d[1]) <= 1000));
-    if (celle.length < tutte.length) scartati.push(p.label);
-    if (celle.length && (quadro || via.accessi > 1))
+    const contrada = /^(CONTRADA|LOCALITA)/.test(p?.sourceLabel ?? "");
+    const vicine = quadro
+      ? tutte.filter(([x, y]) => Math.abs(x - quadro.x) <= quadro.l / 2 + 150 && Math.abs(y - quadro.y) <= quadro.h / 2 + 150)
+      : gruppo(tutte, contrada ? 600 : 180);
+    const sicure = quadro ? vicine.length > 0 : via && via.accessi >= 8 && vicine.length >= 0.9 * tutte.length;
+    if (sicure)
       return salva("via", {
-        p: codifica(celle.sort((a, b) => a[0] - b[0] || a[1] - b[1])),
+        p: codifica(vicine.sort((a, b) => a[0] - b[0] || a[1] - b[1])),
         // Una via corta occupa almeno il suo isolato.
-        r: celle.length > 3 ? CELLA : 100,
+        r: vicine.length > 3 ? CELLA : 100,
       });
-    if (!quadro || Math.max(quadro.l, quadro.h) > 1300) return null;
+    if (!quadro || Math.max(quadro.l, quadro.h) > 1300) {
+      if (via) incerte.push(p?.label ?? codice);
+      return null;
+    }
     return salva("punto", { p: [Math.round(quadro.x), Math.round(quadro.y)], r: Math.max(150, Math.round(Math.min(quadro.l, quadro.h) / 2)) });
   }
   if (!p) return null;
@@ -395,15 +503,199 @@ const registro = {
   luoghi: Object.fromEntries(Object.entries(luoghi).filter(([id]) => !/^(sez|foglio):/.test(id))),
 };
 
+// ── Le zone: contorno, dati sommati, quota di ogni luogo ───────────────────
+/** Unisce poligoni confinanti: un lato che compare due volte è interno e sparisce. */
+function fondi(geometrie) {
+  const lati = new Map();
+  const nodo = ([x, y]) => x.toFixed(7) + "," + y.toFixed(7);
+  for (const { type, coordinates } of geometrie)
+    for (const anelli of type === "MultiPolygon" ? coordinates : [coordinates])
+      for (const a of anelli)
+        for (let i = 0; i + 1 < a.length; i++) {
+          const capi = [nodo(a[i]), nodo(a[i + 1])].sort();
+          if (capi[0] === capi[1]) continue;
+          const chiave = capi.join(" ");
+          if (!lati.delete(chiave)) lati.set(chiave, capi);
+        }
+  const vicini = new Map();
+  for (const [a, b] of lati.values()) {
+    vicini.set(a, (vicini.get(a) ?? new Set()).add(b));
+    vicini.set(b, (vicini.get(b) ?? new Set()).add(a));
+  }
+  const anelli = [];
+  for (const [inizio, uscite] of vicini)
+    while (uscite.size) {
+      const anello = [inizio];
+      let qui = inizio;
+      do {
+        const [poi] = vicini.get(qui);
+        assert(poi, "Contorno aperto");
+        vicini.get(qui).delete(poi);
+        vicini.get(poi).delete(qui);
+        anello.push(qui = poi);
+      } while (qui !== inizio);
+      anelli.push(anello.map((p) => p.split(",").map(Number)));
+    }
+  return anelli;
+}
+const inGradi2 = (a) => Math.abs(a.reduce((s, [x, y], i) => {
+  const [u, v] = a[(i + 1) % a.length];
+  return s + x * v - u * y;
+}, 0));
+/** Un anello dentro un altro è un vuoto. */
+function inPoligoni(anelli) {
+  const pieni = [];
+  for (const a of [...anelli].sort((x, y) => inGradi2(y) - inGradi2(x))) {
+    const centro = [0, 1].map((k) => (a[0][k] + a[1][k]) / 2);
+    const fuori = pieni.find(([f]) => dentro(centro, { type: "Polygon", coordinates: [f] }));
+    if (fuori) fuori.push(a); else pieni.push([a]);
+  }
+  return { type: "MultiPolygon", coordinates: pieni };
+}
+const contorni = catalogo.zone.map(({ sezioni: ns }) =>
+  inPoligoni(fondi(ns.map((n) => censimento.find((f) => numeroDi(f.properties.sezione_censimento_id) === n).geometry))));
+
+// Una griglia di 20 m dice di quale zona è ogni punto del comune.
+const MAGLIA = { x: 0, y: 0, passo: 20, colonne: 1300, righe: 1300 };
+const cellaDi = (x, y) => Math.floor(y / MAGLIA.passo) * MAGLIA.colonne + Math.floor(x / MAGLIA.passo);
+const suolo = new Int8Array(MAGLIA.colonne * MAGLIA.righe).fill(-1);
+const inForma = ({ type, coordinates }) => ({
+  poligoni: (type === "MultiPolygon" ? coordinates : [coordinates]).map((anelli) => anelli.map((a) => a.flatMap(metri))),
+});
+contorni.forEach((c, i) => { for (const k of copri(inForma(c), MAGLIA)) suolo[k] = i; });
+const kmDiZona = contorni.map((c) => superficieKm2(inForma(c)));
+function superficieKm2({ poligoni: p }) {
+  const a = (t) => { let s = 0; for (let i = 0; i < t.length; i += 2) { const j = (i + 2) % t.length; s += t[i] * t[j + 1] - t[j] * t[i + 1]; } return Math.abs(s) / 2; };
+  return p.reduce((n, [fuori, ...vuoti]) => n + a(fuori) - vuoti.reduce((m, v) => m + a(v), 0), 0) / 1e6;
+}
+const apri = (scarti) => { let x = 0, y = 0; return scarti.map((n, i) => (i % 2 ? (y += n) : (x += n))); };
+/** Quota di un luogo in ogni zona. Un punto sta in una zona sola, una via si divide fra i suoi civici, un’area per superficie. */
+function quote(l) {
+  const { m, s, f, z, p, l: linee } = l.e ? luoghi[l.e] : l;
+  if (m === "comune") return null;
+  const n = new Map();
+  const conta = (i, peso) => { if (i >= 0) n.set(i, (n.get(i) ?? 0) + peso); };
+  if (p) {
+    const t = apri(p);
+    for (let i = 0; i < t.length; i += 2) conta(suolo[cellaDi(t[i], t[i + 1])], 1);
+  }
+  for (const linea of linee ?? []) {
+    const t = apri(linea);
+    for (let i = 0; i + 3 < t.length; i += 2) {
+      const lungo = Math.hypot(t[i + 2] - t[i], t[i + 3] - t[i + 1]), passi = Math.max(1, Math.ceil(lungo / 20));
+      for (let k = 0; k < passi; k++) {
+        const q = (k + 0.5) / passi;
+        conta(suolo[cellaDi(t[i] + q * (t[i + 2] - t[i]), t[i + 1] + q * (t[i + 3] - t[i + 1]))], lungo / passi);
+      }
+    }
+  }
+  for (const i of s ?? []) conta(zonaDellaSezione.get(numeroDi(sezioni[i].id)), superficieKm2(inForma(sezioni[i].geometry)));
+  const aree = [...(f ?? []).map((i) => catasto[i].geometry), ...(z == null ? [] : [zone[z].geometria])];
+  for (const a of aree) for (const k of copri(inForma(a), MAGLIA)) conta(suolo[k], 1);
+  const totale = [...n.values()].reduce((a, b) => a + b, 0);
+  if (!totale) return null;
+  const parti = [...n].map(([i, q]) => [i, tondo(q / totale, 3)]).filter(([, q]) => q >= 0.01).sort((a, b) => b[1] - a[1]);
+  return parti.length === 1 ? parti[0][0] : parti;
+}
+const SOMME = {
+  residenti: "popolazione_totale", giovani: "popolazione_0_14", anziani: "popolazione_65_piu", stranieri: "stranieri_totale",
+  famiglie: "famiglie_totale", case: "abitazioni_totali", auto: "automobili_totale", dai9: "popolazione_9_piu",
+  laureati: "titoli_terziari", occupati: "occupati_15_64",
+};
+const datiDi = (features) => ({
+  ...Object.fromEntries(Object.entries(SOMME).map(([k, campo]) =>
+    [k, features.reduce((n, f) => n + (f.properties.indicators_istat_2023?.[campo] ?? 0), 0)])),
+  residenti2021: features.reduce((n, f) => n + (f.properties.indicators_istat_2021?.pop21 ?? 0), 0),
+});
+/** Due zone sono vicine se si toccano per almeno 60 m. */
+const contatti = catalogo.zone.map(() => new Map());
+for (let r = 0; r + 1 < MAGLIA.righe; r++)
+  for (let c = 0; c + 1 < MAGLIA.colonne; c++) {
+    const k = r * MAGLIA.colonne + c;
+    for (const altra of [suolo[k + 1], suolo[k + MAGLIA.colonne]])
+      if (suolo[k] >= 0 && altra >= 0 && altra !== suolo[k]) {
+        contatti[suolo[k]].set(altra, (contatti[suolo[k]].get(altra) ?? 0) + 1);
+        contatti[altra].set(suolo[k], (contatti[altra].get(suolo[k]) ?? 0) + 1);
+      }
+  }
+/** Quanta parte della zona sta nel vecchio comune a cui è attribuita. */
+const storico = new Array(260 * 260);
+for (const f of catasto) for (const k of copri(inForma(f.geometry), { x: 0, y: 0, passo: 100, colonne: 260, righe: 260 })) storico[k] = f.id[0];
+const antico = contorni.map((c, i) => {
+  const celle = copri(inForma(c), { ...MAGLIA, passo: 100, colonne: 260, righe: 260 });
+  const foglio = celle.map((k) => {
+    const x = (k % 260 + 0.5) * 100, y = (Math.floor(k / 260) + 0.5) * 100;
+    return storico[Math.floor(y / 100) * 260 + Math.floor(x / 100)];
+  }).filter(Boolean);
+  return foglio.length ? foglio.filter((q) => q === catalogo.zone[i].comune).length / foglio.length : 1;
+});
+const perZona = catalogo.zone.map((z) => censimento.filter((f) => z.sezioni.includes(numeroDi(f.properties.sezione_censimento_id))));
+/** Il punto più interno di una zona: lì sta il suo nome sulla mappa. */
+function interno({ coordinates }) {
+  const lati = [];
+  for (const anelli of coordinates) for (const a of anelli)
+    for (let i = 1; i < a.length; i++) lati.push([...metri(a[i - 1]), ...metri(a[i])]);
+  const xs = lati.map((l) => l[0]), ys = lati.map((l) => l[1]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), passo = Math.max(Math.max(...xs) - x0, Math.max(...ys) - y0) / 60;
+  let meglio = [0, 0, -1];
+  for (let i = 0.5; i < 60; i++) for (let j = 0.5; j < 60; j++) {
+    const x = x0 + i * passo, y = y0 + j * passo;
+    let dentro = false, d = Infinity;
+    for (const [ax, ay, bx, by] of lati) {
+      if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) dentro = !dentro;
+      const t = Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)));
+      d = Math.min(d, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)));
+    }
+    if (dentro && d > meglio[2]) meglio = [x, y, d];
+  }
+  assert(meglio[2] > 0, "Zona senza un punto interno");
+  return meglio.slice(0, 2).map(Math.round);
+}
+const analisi = {
+  edizione: catalogo.edizione, data: catalogo.data, comuni: catalogo.comuni, tipi: catalogo.tipi,
+  citta: datiDi(censimento),
+  zone: catalogo.zone.map((z, i) => ({
+    id: z.id, nome: z.nome, comune: z.comune, tipo: z.tipo, dove: z.dove,
+    ...(antico[i] < 0.95 ? { parte: tondo(antico[i], 2) } : {}),
+    sezioni: z.sezioni.length, km2: tondo(kmDiZona[i], 2),
+    vicine: [...contatti[i]].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => catalogo.zone[k].id),
+    centro: interno(contorni[i]), dati: datiDi(perZona[i]), forma: poligoni(contorni[i], 8, 400),
+  })),
+  // Un numero è la zona, una lista è zona e quota. Chi manca riguarda tutto il comune.
+  luoghi: Object.fromEntries([
+    ...Object.entries(registro.luoghi).map(([id, l]) => [id, quote(l)]),
+    ...sezioni.map((s) => ["sez:" + s.id, zonaDellaSezione.get(numeroDi(s.id))]),
+    ...catasto.map((c, i) => ["foglio:" + c.id, quote({ m: "confine", f: [i] })]),
+  ].filter(([, q]) => q !== null)),
+};
+const sito = "https://lamezia-trasparente.pages.dev/zone/";
+const scaricabile = {
+  type: "FeatureCollection", name: catalogo.nome, edizione: catalogo.edizione, data: catalogo.data, stato: catalogo.stato,
+  fonte: "Elaborazione ’a Lumera su ISTAT, basi territoriali 2021 e censimento permanente 2023", licenza: "CC BY 4.0",
+  avvertenza: "Zone di analisi del progetto. Non sono confini amministrativi del Comune.",
+  features: catalogo.zone.map((z, i) => ({
+    type: "Feature", id: sito + z.id,
+    properties: {
+      id: z.id, nome: z.nome, comune_storico: catalogo.comuni[z.comune], tipo: z.tipo, dove: z.dove, km2: tondo(kmDiZona[i], 3),
+      sezioni: z.sezioni, ...datiDi(perZona[i]),
+    },
+    geometry: { type: "MultiPolygon", coordinates: contorni[i].coordinates.map((p) => p.map((a) => a.map((q) => q.map((n) => +n.toFixed(6))))) },
+  })),
+};
+const tabella = "sezione_istat_2021,zona_id,zona,comune_storico,edizione\n" + sezioni.map((s) => {
+  const z = catalogo.zone[zonaDellaSezione.get(numeroDi(s.id))];
+  return [s.id, z.id, `"${z.nome}"`, `"${catalogo.comuni[z.comune]}"`, catalogo.edizione].join(",");
+}).join("\n") + "\n";
+
 // ── Cronache: le sole forme che servono, già risolte ───────────────────────
 const usati = [...testo("artifacts/lamezia-trasparente/src/lib/cronacaLuoghi.ts").matchAll(/id: "([^"]+)"/g)].map((m) => m[1]);
 function risolta(id) {
   const l = id.startsWith("istat:") ? luoghi.comune : luoghi[id];
   assert(l, "Luogo di Cronache senza forma: " + id);
   const { m, s, f, z, p, r, l: linee } = l.e ? luoghi[l.e] : l;
-  assert(!linee, "Tracciato non previsto in Cronache: " + id);
   if (m === "comune") return { m, g: carta.comune };
   if (p) return { m, p, r };
+  if (linee) return { m, l: linee, r };
   return { m, g: [...(s ?? []).map((i) => carta.sezioni.forme[i]), ...(f ?? []).map((i) => registro.fogli[i]), ...(z == null ? [] : [carta.zone.forme[z]])].flat() };
 }
 const cronaca = Object.fromEntries(usati.map((id) => [id, risolta(id)]));
@@ -435,10 +727,13 @@ const uscite = {
   [join(app, "public/data/atlante/carta.json")]: carta,
   [join(app, "public/data/atlante/luoghi.json")]: registro,
   [join(app, "src/data/cronacaForme.json")]: cronaca,
+  [join(app, "public/data/atlante/zone.json")]: analisi,
+  [join(app, "public/data/atlante/zone-di-analisi.geojson")]: scaricabile,
+  [join(app, "public/data/atlante/zone-sezioni.csv")]: tabella,
 };
 let diversi = 0;
 for (const [file, dati] of Object.entries(uscite)) {
-  const corpo = JSON.stringify(dati) + "\n";
+  const corpo = typeof dati === "string" ? dati : JSON.stringify(dati) + "\n";
   const nome = file.slice(root.length + 1);
   if (process.argv.includes("--check")) {
     let prima = "";
@@ -455,5 +750,5 @@ for (const [file, dati] of Object.entries(uscite)) {
 const conta = {};
 for (const { m, e } of Object.values(luoghi)) conta[m + (e ? " (dal contenitore)" : "")] = (conta[m + (e ? " (dal contenitore)" : "")] ?? 0) + 1;
 console.log("Luoghi con una forma", conta);
-console.log("Vie con civici scartati", scartati.length, scartati.slice(0, 8).join(", "));
+console.log(`Vie: ${tracciati.size} con il tracciato, ${incerte.length} senza una posizione affidabile`);
 if (diversi) process.exitCode = 1;

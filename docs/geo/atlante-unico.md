@@ -48,20 +48,27 @@ Le forme sono costruite da [`build-atlante.mjs`](../../scripts/build-atlante.mjs
 | --- | --- | --- |
 | Zona, perimetro ufficiale | Località e sezioni | ISTAT, basi territoriali 2021 |
 | | Fogli e sezioni catastali | Agenzia delle Entrate, INSPIRE |
-| | Lungomare e Bella | Zone OMI E26 e C5 |
+| | Lungomare | Zona OMI E26 |
+| | Bella, Capizzaglie, Savutano | [Zone di analisi](zone-di-analisi.md) omonime |
 | | Area industriale | Località produttive ISTAT «Zona Industriale I» e «II» |
 | Zona, perimetro ricostruito | Nicastro e Sambiase | Sezioni del centro abitato ISTAT, separate con le sezioni catastali A e B |
-| | San Teodoro, Capizzaglie, Savutano, Anzaro | Sezioni il cui punto interno cade nell’inquadratura documentata |
-| Via | Celle di 60 m con almeno un civico, più 60 m intorno | ANNCSU, 2 giugno 2026 |
-| | Tracciato | OpenStreetMap per gli incidenti, ACI per la statale 18 |
+| | San Teodoro, Anzaro | Sezioni il cui punto interno cade nell’inquadratura documentata |
+| Via | Tracciato, più 60 m intorno | OpenStreetMap, ACI per la statale 18 |
+| | Celle di 60 m con almeno un civico, solo se manca il tracciato | ANNCSU, 2 giugno 2026 |
 | Punto | Intorno di 150 m, o metà dell’inquadratura quando è più larga | Repertorio dei luoghi pubblici |
 | Solo il comune | Tutto il territorio comunale | OpenStreetMap |
 
 - Un edificio senza posizione usa la via, il foglio o il quartiere che lo contiene. Se nemmeno questi hanno una forma, resta «senza perimetro» e non entra in mappa.
 - Nessun perimetro nasce da un nome. Timpone, i torrenti e le piste in progetto restano senza.
 - I perimetri ricostruiti servono solo a questa distribuzione. Non sono confini ufficiali di quartiere.
-- Civici: esclusi i punti già segnalati come sospetti, quelli fuori comune e quelli isolati a più di un chilometro dagli altri della stessa via. Se tutti i civici stanno lontano dall’inquadratura verificata vale l’inquadratura. È il caso di Località Ginepri, che nel registro cade a Nicastro.
+- Le coordinate dei civici sono spesso sbagliate: solo il 45% cade entro 150 m dalla via omonima di OpenStreetMap. Valgono solo dentro l’inquadratura verificata della via o, se manca, quando sono almeno otto e quasi tutti vicini fra loro. Altrimenti la via resta senza posizione. [Regole e controlli](zone-di-analisi.md#le-vie-seguono-il-tracciato).
 - Sono pubblicate solo celle aggregate, mai l’elenco dei civici.
+
+## Per zona
+
+Le statistiche che si possono sommare si leggono anche per [zona di analisi](zone-di-analisi.md), con il selettore sotto la mappa: censimento, atti, cronaca e incidenti riferiti dalla stampa. Quotazioni, voto, luce e autobus restano nelle loro tessere. L’indirizzo aggiunge `per=zone`.
+
+I nomi di sezioni, seggi e celle di luce usano le stesse zone.
 
 ## Cautele per dato
 

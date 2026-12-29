@@ -9,7 +9,7 @@ import { spalma, type Forma, type Griglia, type Voce } from "./atlante/spalma";
  * episodio vale uno e si divide per la superficie del suo luogo. Chi è noto
  * solo a livello comunale si divide su tutto il comune, senza una posizione.
  */
-type Grezza = { m: string; g?: number[][][]; p?: number[]; r?: number };
+type Grezza = { m: string; g?: number[][][]; p?: number[]; l?: number[][]; r?: number };
 const lette = new Map<string, Forma>();
 export function forma(luogo: Luogo): Forma {
   const nota = lette.get(luogo.id);
@@ -18,6 +18,7 @@ export function forma(luogo: Luogo): Forma {
   if (!f) throw new Error("Luogo senza forma: " + luogo.id);
   const letta: Forma = f.p
     ? { punti: apri(f.p), raggio: f.r }
+    : f.l ? { linee: f.l.map(apri), raggio: f.r }
     : { poligoni: f.g!.map((anelli) => anelli.map(apri)) };
   lette.set(luogo.id, letta);
   return letta;
