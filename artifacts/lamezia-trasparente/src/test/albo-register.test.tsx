@@ -136,7 +136,7 @@ describe("/albo", () => {
       `/albo/${publicationId(ALBO_RECORDS[0].number)}`,
     );
     expect(screen.getByRole("status")).toHaveTextContent(
-      `${ALBO_RECORDS.length} atti`,
+      `${ALBO_RECORDS.length.toLocaleString("it-IT", { useGrouping: "always" })} atti`,
     );
   });
 
@@ -167,7 +167,9 @@ describe("/albo", () => {
       family: "ordinanze",
       theme: "mobilita_sicurezza",
     });
-    expect(screen.getByRole("status")).toHaveTextContent(`${expected.length} atti`);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      `${expected.length.toLocaleString("it-IT", { useGrouping: "always" })} atti`,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Azzera" }));
     expect(window.location.search).toBe("");
   });
@@ -253,8 +255,8 @@ describe("/albo", () => {
     const method = screen
       .getByText("Che cosa c’è e che cosa manca")
       .closest("details")!;
-    expect(method).toHaveTextContent(String(last));
-    expect(method).toHaveTextContent(String(collected));
+    expect(method).toHaveTextContent(last.toLocaleString("it-IT", { useGrouping: "always" }));
+    expect(method).toHaveTextContent(collected.toLocaleString("it-IT", { useGrouping: "always" }));
     expect(
       screen.getByRole("link", { name: "Albo ufficiale" }),
     ).toHaveAttribute("href", expect.stringContaining("trasparenza-valutazione-merito.it"));

@@ -25,6 +25,6 @@
   text-underline-offset: .22em;
 }
 @media (max-width: 42rem) {
-  .service-paths a { grid-template-columns: minmax(0, 1fr) auto; font-size: .925rem; }
+  .service-paths a { grid-template-columns: minmax(0, 1fr) auto; font-size: var(--type-15); }
   .service-paths a > svg { grid-column: 2; grid-row: 1 / 3; }
 }

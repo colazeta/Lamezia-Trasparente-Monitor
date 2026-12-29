@@ -37,7 +37,7 @@ import "@/components/acts/acts.css";
 import "./alboRegistro.css";
 
 const STEP = 40;
-const count = new Intl.NumberFormat("it-IT");
+const count = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const actCount = (n: number) =>
   n === 1 ? "1 atto" : `${count.format(n)} atti`;
 const shortDay = new Intl.DateTimeFormat("it-IT", {
@@ -223,30 +223,31 @@ export function Albo() {
           <a className="acts-official" href={alboRegister.officialUrl}>
             Albo ufficiale <ExternalLink aria-hidden="true" />
           </a>
-          .
         </p>
       </SectionCover>
 
-      <div className="albo-window" role="group" aria-label="Finestra delle pubblicazioni">
-        <button
-          type="button"
-          aria-pressed={!activeOnly}
-          onClick={() => update({ attivi: "", giorno: "", vista: "" })}
-        >
-          <span>Archivio</span>
-          <strong>{count.format(ALBO_RECORDS.length)}</strong>
-        </button>
-        <button
-          type="button"
-          aria-pressed={activeOnly}
-          onClick={() => update({ attivi: "1", giorno: "", vista: "" })}
-        >
-          <span>In pubblicazione</span>
-          <strong>{count.format(activeAtReading.size)}</strong>
-        </button>
+      <div className="albo-window">
+        <div className="civic-switch" role="group" aria-label="Finestra delle pubblicazioni">
+          <button
+            type="button"
+            aria-pressed={!activeOnly}
+            onClick={() => update({ attivi: "", giorno: "", vista: "" })}
+          >
+            Archivio
+            <strong>{count.format(ALBO_RECORDS.length)}</strong>
+          </button>
+          <button
+            type="button"
+            aria-pressed={activeOnly}
+            onClick={() => update({ attivi: "1", giorno: "", vista: "" })}
+          >
+            In pubblicazione
+            <strong>{count.format(activeAtReading.size)}</strong>
+          </button>
+        </div>
         <p>Atti nella finestra indicata dal Comune all’ultima lettura dell’archivio.</p>
       </div>
-      <div className="register-tools">
+      <div className="register-tools civic-views">
         {["Registro", "Calendario", "Statistiche"].map((name) => (
           <button
             key={name}
@@ -286,7 +287,7 @@ export function Albo() {
             className="acts-search albo-search"
             onSubmit={(event) => event.preventDefault()}
           >
-            <label>
+            <label className="civic-search">
               <Search aria-hidden="true" />
               <input
                 type="search"
@@ -337,6 +338,7 @@ export function Albo() {
             </select>
             <button
               type="button"
+              className="albo-only"
               aria-pressed={!!cig}
               onClick={() => update({ cig: cig ? "" : "1" })}
             >

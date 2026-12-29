@@ -19,7 +19,7 @@ type HouseholdResponse = DemographicHouseholdsResponse;
 function formatInteger(value: number | null) {
   return value === null
     ? "—"
-    : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(
         value,
       );
 }
@@ -28,6 +28,7 @@ function formatDecimal(value: number | null, digits = 2) {
   return value === null
     ? "—"
     : new Intl.NumberFormat("it-IT", {
+        useGrouping: "always",
         minimumFractionDigits: digits,
         maximumFractionDigits: digits,
       }).format(value);
@@ -36,7 +37,7 @@ function formatDecimal(value: number | null, digits = 2) {
 function formatPercent(value: number | null) {
   return value === null
     ? "—"
-    : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value)}%`;
+    : `${new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value)}%`;
 }
 
 function formatSourceDate(value: string) {

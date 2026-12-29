@@ -28,7 +28,7 @@
   color: var(--nt-ink);
   background: var(--nt-pin);
   border: 1.75px solid var(--nt-contrast);
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 750;
   box-shadow: 0 1px 5px var(--nt-shadow);
   touch-action: manipulation;
@@ -49,7 +49,7 @@
   box-shadow: var(--lift);
   color: var(--ink);
   overflow: hidden;
-  border-radius: 13px;
+  border-radius: var(--corner-panel);
 }
 .night-zoom button {
   display: grid;
@@ -72,7 +72,7 @@
   position: absolute;
   right: var(--edge);
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 600;
   color: var(--nt-halo);
   display: flex;

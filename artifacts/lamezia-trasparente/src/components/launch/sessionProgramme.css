@@ -29,14 +29,14 @@
 .session-when {
   gap: .15rem .65rem;
   color: hsl(var(--primary));
-  font-size: .9rem;
+  font-size: var(--type-14);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .session-when > span:first-child::first-letter { text-transform: uppercase; }
 .session-status, .session-unconfirmed {
   color: hsl(var(--muted-foreground));
-  font-size: .83rem;
+  font-size: var(--type-13);
   line-height: 1.42;
 }
 .session-list-title h3, .session-next h3 {
@@ -60,7 +60,7 @@
   color: hsl(var(--primary));
 }
 .session-agenda-preview {
-  font-size: .95rem;
+  font-size: var(--type-15);
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -70,7 +70,7 @@
 .session-agenda-preview span { color: hsl(var(--muted-foreground)); }
 .session-source, .session-context {
   color: hsl(var(--muted-foreground));
-  font-size: .83rem;
+  font-size: var(--type-13);
   line-height: 1.55;
 }
 .session-source { margin-top: .25rem; }
@@ -83,7 +83,7 @@
   align-items: center;
   gap: .3rem;
   min-height: 2.75rem;
-  font-size: .83rem;
+  font-size: var(--type-13);
   font-weight: 550;
 }
 .session-actions a { color: hsl(var(--primary)); }
@@ -106,7 +106,7 @@
   overflow-wrap: anywhere;
 }
 .session-masthead { padding-bottom: 1.4rem; }
-.session-masthead .session-when { font-size: 1rem; }
+.session-masthead .session-when { font-size: var(--type-16); }
 .session-review {
   margin-top: 1.4rem;
   display: grid;
@@ -121,11 +121,11 @@
 }
 .session-review dt {
   color: hsl(var(--muted-foreground));
-  font-size: .83rem;
+  font-size: var(--type-13);
   margin-bottom: .15rem;
 }
 .session-review dd {
-  font-size: .95rem;
+  font-size: var(--type-15);
   font-weight: 550;
   line-height: 1.4;
 }
@@ -149,13 +149,13 @@
   margin: 0;
   padding: 0 0 0 2.4rem;
   list-style-type: decimal-leading-zero;
-  font-size: 1rem;
+  font-size: var(--type-16);
   line-height: 1.6;
 }
 .session-agenda-items li { margin: 0; padding: .85rem .45rem; }
 .session-agenda-items li + li { border-top: 1px solid hsl(var(--border)); }
 .session-agenda-items li::marker {
-  font-size: .98rem;
+  font-size: var(--type-16);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: hsl(var(--primary));
@@ -168,10 +168,10 @@
 @media (max-width: 47.99rem) {
   .session-detail-page { padding-top: .75rem; }
   .session-masthead { padding-bottom: 1rem; }
-  .session-masthead .session-when { font-size: .9rem; }
+  .session-masthead .session-when { font-size: var(--type-14); }
   .session-review { grid-template-columns: 1fr; gap: .5rem; margin-top: 1rem; }
-  .session-review dd { font-size: .9rem; }
-  .session-review dt { font-size: .78rem; }
+  .session-review dd { font-size: var(--type-14); }
+  .session-review dt { font-size: var(--type-12); }
   .session-list-item .session-mark { grid-row: auto; }
   .session-list-body { grid-column: 1 / -1; margin-top: .5rem; }
   .session-index { margin-bottom: 1.25rem; }

@@ -5,6 +5,7 @@ import {
   ChevronRight,
   MapPin,
   Files,
+  Search,
 } from "lucide-react";
 import {
   applies,
@@ -319,7 +320,7 @@ export function CouncilProfile({
   };
   return (
     <div className="cp">
-      <nav aria-label="Profilo del consigliere">
+      <nav className="civic-views" aria-label="Profilo del consigliere">
         {tabs.map((label, i) => (
           <button
             type="button"
@@ -446,13 +447,16 @@ export function CouncilProfile({
       {tab === 1 && <Ballots key={year} rows={rows} />}
       {tab === 2 && (
         <>
-          <input
-            type="search"
-            aria-label="Cerca iniziative e interventi"
-            placeholder="Cerca temi, luoghi o parole"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          <label className="civic-search">
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Cerca iniziative e interventi"
+              placeholder="Cerca temi, luoghi o parole"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
           <div className="cp-grid">
             <section>
               <h2>Iniziative</h2>

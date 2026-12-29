@@ -146,7 +146,7 @@ export function OfferMap({
             ? "1 annuncio"
             : target.priceReview
               ? "Da verificare"
-              : target.price.toLocaleString("it-IT") +
+              : target.price.toLocaleString("it-IT", { useGrouping: "always" }) +
                 " €" +
                 (target.market === "rent" ? "/mese" : "");
       if (!local) {
