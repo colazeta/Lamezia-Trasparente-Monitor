@@ -6,7 +6,7 @@
 .civic-directory :is(input, [role="combobox"]) {
   min-width: 0;
   min-height: 2.875rem;
-  border-color: hsl(var(--muted-foreground) / 0.3);
+  border-color: hsl(var(--field-line));
   box-shadow: none;
   font-size: var(--type-16);
 }

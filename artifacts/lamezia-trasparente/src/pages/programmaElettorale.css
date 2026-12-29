@@ -304,7 +304,7 @@
   font-size: var(--type-16);
   color: hsl(var(--foreground));
   background: hsl(var(--background));
-  border: 1px solid hsl(var(--muted-foreground) / 0.45);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
 }
 .pl-list input {
