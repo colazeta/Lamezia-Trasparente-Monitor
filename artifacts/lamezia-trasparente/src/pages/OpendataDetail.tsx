@@ -5,7 +5,6 @@ import {
   type OpendataResource,
 } from "@workspace/api-client-react";
 import {
-  Database,
   ExternalLink,
   Download,
   ChevronLeft,
@@ -27,13 +26,8 @@ import "./opendata.css";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { ResourceTable } from "@/components/opendata/ResourceTable";
 import { apiUrl } from "@/lib/apiBaseUrl";
 
@@ -43,9 +37,16 @@ export function OpendataDetail() {
   const [, params] = useRoute("/opendata/:id");
   if (params?.id === "carburanti") {
     return (
-      <Suspense fallback={<p role="status">Caricamento prezzi…</p>}>
-        <Fuel />
-      </Suspense>
+      <>
+        <PageMeta
+          title="Prezzi dei carburanti"
+          description="Prezzi comunicati dai distributori di Lamezia Terme, con mappa e andamento."
+          path="/opendata/carburanti"
+        />
+        <Suspense fallback={<p role="status" className="civic-wrap py-8 text-muted-foreground">Caricamento prezzi…</p>}>
+          <Fuel />
+        </Suspense>
+      </>
     );
   }
   return <MunicipalDatasetDetail />;
@@ -61,23 +62,17 @@ function MunicipalDatasetDetail() {
     error,
     refetch,
   } = useGetOpendataDataset(id);
-  const missing =
-    !Number.isSafeInteger(id) ||
-    id < 1 ||
-    (error &&
-      typeof error === "object" &&
-      "status" in error &&
-      error.status === 404);
-
   return (
     <div className="civic-wrap od-page">
-      <Link
-        href="/opendata"
-        className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
-      >
-        <ChevronLeft className="h-4 w-4" />
-        Torna al catalogo
-      </Link>
+      {!(isError || (!isLoading && !dataset)) && (
+        <Link
+          href="/opendata"
+          className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+        >
+          <ChevronLeft className="h-4 w-4" />
+          Torna al catalogo
+        </Link>
+      )}
 
       {isLoading ? (
         <div className="space-y-4">
@@ -88,40 +83,28 @@ function MunicipalDatasetDetail() {
           <Skeleton className="h-40 w-full mt-6" />
         </div>
       ) : isError || !dataset ? (
-        <Empty className="border border-dashed border-border bg-muted/20">
-          <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-              <Database className="h-6 w-6" />
-            </EmptyMedia>
-            <EmptyTitle className="font-display">
-              {missing
-                ? "Dataset non trovato"
-                : "Scheda comunale non disponibile"}
-            </EmptyTitle>
-            <EmptyDescription>
-              {missing
-                ? "Verifica l’indirizzo o cerca il titolo nel catalogo."
-                : "Non è stato possibile recuperare la scheda. Puoi riprovare o cercarla sul portale comunale."}
-            </EmptyDescription>
-            <div className="flex flex-wrap justify-center gap-3">
-              {!missing && (
-                <Button className="min-h-11" onClick={() => void refetch()}>
-                  Riprova
-                </Button>
-              )}
-              <a
-                className="od-inline-link"
-                href="https://opendata.comune.lamezia-terme.cz.it"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Portale comunale <ExternalLink size={16} aria-hidden="true" />
-              </a>
-            </div>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          back={{ href: "/opendata", label: "Torna al catalogo" }}
+          missing="Dataset non trovato"
+          onRetry={() => void refetch()}
+        >
+          <a
+            className="inline-flex min-h-11 items-center gap-1.5 hover:underline"
+            href="https://opendata.comune.lamezia-terme.cz.it"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portale comunale <ExternalLink size={16} aria-hidden="true" />
+          </a>
+        </RecordUnavailable>
       ) : (
         <>
+          <PageMeta
+            title={dataset.title}
+            description="Dataset del Comune di Lamezia Terme: risorse, formati e aggiornamento."
+            path={`/opendata/${dataset.id}`}
+          />
           {/* Header */}
           <div className="mb-6">
             <div className="mb-3 flex flex-wrap items-center gap-1.5">
@@ -177,7 +160,7 @@ function MunicipalDatasetDetail() {
             </dl>
             {dataset.tags && dataset.tags.length > 0 ? (
               <div className="sm:col-span-2">
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <div className="mb-2 text-xs font-semibold text-muted-foreground">
                   Tag
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -185,7 +168,7 @@ function MunicipalDatasetDetail() {
                     <Badge
                       key={t}
                       variant="outline"
-                      className="text-[11px] shadow-none"
+                      className="text-xs shadow-none"
                     >
                       {t}
                     </Badge>
@@ -211,7 +194,7 @@ function MunicipalDatasetDetail() {
           {/* Resources */}
           <div className="mb-4 flex items-center gap-2">
             <Table2 className="h-5 w-5 text-brand" />
-            <h2 className="text-xl font-display font-bold tracking-tight">
+            <h2 className="title-block">
               Risorse
             </h2>
           </div>
@@ -252,7 +235,7 @@ function ResourceItem({ resource }: { resource: OpendataResource }) {
             {resource.format ? (
               <Badge
                 variant="outline"
-                className="font-mono text-[10px] shadow-none"
+                className="font-mono text-xs shadow-none"
               >
                 <FileSpreadsheet className="mr-1 h-3 w-3" />
                 {resource.format.toUpperCase()}
@@ -365,7 +348,7 @@ function MetaRow({
     <div className="flex items-start gap-2">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
       <div className="flex flex-col">
-        <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <dt className="text-xs font-semibold text-muted-foreground">
           {label}
         </dt>
         <dd className="text-sm text-foreground">{value}</dd>

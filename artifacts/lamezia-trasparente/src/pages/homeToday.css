@@ -145,9 +145,9 @@
 .home-today .civic-row strong,.oggi-memory strong{display:block;font:700 1rem/1.24 var(--app-font-sans);letter-spacing:-.016em;overflow-wrap:anywhere}
 .home-today .civic-row:hover strong,.oggi-memory a:hover strong{text-decoration:underline}
 .home-today .civic-row time{width:100%;font:700 1.56rem/1 var(--app-font-sans);font-variant-numeric:tabular-nums;border-right:1px solid color-mix(in srgb,currentColor 22%,transparent);text-align:center;padding-right:.75rem;color:inherit}
-.home-today .civic-row time em{display:block;font:700 .69rem/1.15 var(--app-font-sans);margin-top:.25rem;letter-spacing:.1em;text-transform:uppercase}
+.home-today .civic-row time em{display:block;font:700 .75rem/1.15 var(--app-font-sans);margin-top:.25rem;letter-spacing:.1em;text-transform:uppercase}
 .oggi-week .civic-row time{font-size:.93rem;text-align:left;padding:0;border:0}
-.home-today b{display:block;font:700 .68rem/1.3 var(--app-font-sans);color:var(--ink);text-transform:uppercase;letter-spacing:.085em;margin-bottom:.24rem}
+.home-today b{display:block;font:700 .75rem/1.3 var(--app-font-sans);color:var(--ink);text-transform:uppercase;letter-spacing:.085em;margin-bottom:.24rem}
 .home-today small,.home-caution,.home-day-empty{display:block;font:400 .84rem/1.4 var(--app-font-sans);margin-top:.25rem;color:inherit;opacity:.84}
 .home-today strong.oggi-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .oggi-city{background:var(--oggi-paper);color:var(--oggi-paper-text);--ink:var(--oggi-paper-link)}
@@ -173,7 +173,7 @@
 .od-plot{max-width:550px;position:relative;color:var(--ink);margin:1rem auto .6rem;padding-bottom:1.7rem}
 .od-plot svg{display:block;width:100%}
 .od-ticks{position:absolute;inset:0}
-.od-ticks button{height:100%;flex:1;font-size:clamp(.69rem,3vw,.84rem);display:flex;align-items:flex-end;justify-content:center;padding-bottom:.25rem}
+.od-ticks button{height:100%;flex:1;font-size:clamp(.75rem,3vw,.84rem);display:flex;align-items:flex-end;justify-content:center;padding-bottom:.25rem}
 @media(hover:hover) and (pointer:fine){.od-ticks button:hover{background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 9%,transparent))}}
 .od-readout,.od-change{font-variant-numeric:tabular-nums}
 @media(min-width:60rem){
@@ -204,13 +204,11 @@
 .oggi-memory .oggi-page svg{width:100%;height:auto;display:block;border-radius:12px}
 .oggi-memory strong{display:flex;justify-content:space-between;margin-top:.85rem}
 .oggi-memory strong span{color:var(--ink)}
-.oggi-memory .flake{animation:oggi-snow 8s linear infinite}
 .oggi-memory .shine{animation:oggi-lit 3s ease-in-out infinite alternate}
 .oggi-memory .steam{animation:oggi-steam 3s ease-out infinite}
 .oggi-memory .burst{animation:oggi-pop 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 .oggi-memory[data-stop=true] svg *,.oggi-memory [inert] svg *{animation-play-state:paused}
 @keyframes oggi-lit{from{opacity:.22}to{opacity:1}}
-@keyframes oggi-snow{from{transform:translate(0,-15px)}to{transform:translate(-23px,300px)}}
 @keyframes oggi-steam{0%{opacity:0;transform:translateY(12px)}30%{opacity:.85}100%{opacity:0;transform:translate(8px,-32px)}}
 @keyframes oggi-pop{0%,8%{transform:scale(.04);opacity:0}12%{opacity:1}46%,100%{transform:scale(1.05);opacity:0}}
 @media(min-width:60rem){
@@ -229,4 +227,23 @@
 @media(min-width:60rem){
  .home-today .oggi-city,.home-today .oggi-comune{display:flex;flex-direction:column;align-self:stretch}
  .oggi-city .oggi-pages,.oggi-comune .oggi-pages{margin-top:auto}
+}
+
+.home-today .oggi-memory .oggi-page a{display:block;color:inherit;text-decoration:none}
+.home-today .oggi-memory strong{align-items:center;gap:1rem;line-height:1.25}
+.home-today .od-source{flex-wrap:wrap;column-gap:.6rem}
+.home-today .od-switch{flex-wrap:wrap}
+.home-today .od-switch .od-choice{flex:1 1 5.5rem}
+@media(min-width:60rem){
+ .home-today :is(.oggi-numbers,.oggi-memory){align-self:stretch;display:flex;flex-direction:column}
+ .home-today .oggi-numbers .od-plot{width:100%}
+ .home-today :is(.oggi-numbers,.oggi-memory) .home-today-head{min-height:44px}
+ .home-today .oggi-numbers .od-source,.home-today .oggi-memory .oggi-pages{margin-top:auto}
+ .home-today .oggi-memory{border-radius:1rem;background:color-mix(in srgb,currentColor 4%,transparent)}
+ .home-today .oggi-memory .oggi-track{margin-block:1rem}
+}
+@media(max-width:59.999rem){
+ .home-today .oggi-memory{padding-block:1.5rem 1rem}
+ .home-today .oggi-memory .oggi-track{max-width:32rem;margin-inline:auto}
+ .home-today .oggi-numbers{margin-top:1rem;padding-block:1.4rem .8rem}
 }
