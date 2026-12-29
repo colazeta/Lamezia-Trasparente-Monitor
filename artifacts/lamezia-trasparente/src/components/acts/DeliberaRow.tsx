@@ -46,7 +46,7 @@ export function DeliberaRow({
           href={deliberaHref(item)}
           state={{ decisionsSearch: returnSearch }}
         >
-          <span>
+          <span className="decision-act">
             {item.organ === "giunta"
               ? "Giunta"
               : item.organ === "consiglio"
@@ -56,6 +56,7 @@ export function DeliberaRow({
           </span>
           <div>
             <strong>{known ? item.subject : "Oggetto non riportato"}</strong>
+            {item.themeLabel && <small>{item.themeLabel}</small>}
             {!item.actDate && day && <small>data di pubblicazione</small>}
             {item.origin === "citation" && (
               <small>Citata in un altro atto</small>
