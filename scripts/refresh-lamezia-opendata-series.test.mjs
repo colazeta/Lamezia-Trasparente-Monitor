@@ -373,3 +373,59 @@ test("a metadata refusal can only confirm the identical public edition", async (
   assert.deepEqual((await check(entry, Buffer.alloc(csv.length))).failures, [foreign]);
   assert.deepEqual((await check(entry, csv, "text/html")).failures, [foreign]);
 });
+
+test("public copy transport retry is bounded per hop and never retries a refusal or partial body", async (t) => {
+  const { createHash } = await import("node:crypto");
+  const { confirmMunicipalCopy } = await import("./refresh-lamezia-opendata-series.mjs");
+  const f = fixture(t);
+  const local = JSON.parse(f.read(municipal[foreign][0]));
+  const m = local.metadata;
+  const csv = Buffer.from("year,count\r\n2025,1\r\n");
+  m.resource_hash = createHash("md5").update(csv).digest("hex");
+  const ckanUrl = "https://www.opendata.maggioli.cloud/api/3/action/package_show?id=" + m.dataset_id;
+  const series = { id: foreign, resourceId: m.resource_id,
+    detailUrl: "https://dataportal.maggioli.cloud/api/v1/mgg-od/datasets/detail/" + m.dataset_id };
+  const catalog = { success: true, result: {
+    id: m.dataset_id, name: m.dataset_name, organization: { name: m.organization, state: "active" },
+    state: "active", private: false, license_id: m.license_id, license_title: m.license_title,
+    resources: [{ id: m.resource_id, package_id: m.dataset_id, state: "active", license_type: m.license_type,
+      format: "CSV", mimetype: "text/csv", size: csv.length, hash: m.resource_hash,
+      last_modified: m.resource_last_modified.slice(0, 19) + ".123456",
+      url: "https://www.opendata.maggioli.cloud" + new URL(m.source_csv_url).pathname }],
+  } };
+  const timeout = () => new DOMException("fixture timeout", "TimeoutError");
+  const success = (url) => url === ckanUrl ? Response.json(catalog) :
+    new Response(csv, {headers:{"content-type":"text/csv"}});
+  async function check(hop, scenario, expectedCalls, expectedError) {
+    const calls = new Map();
+    const promise = confirmMunicipalCopy(series, local, async (url, opts) => {
+      assert.ok(url === ckanUrl || url === m.source_csv_url);
+      assert.equal(opts.redirect, "error");
+      assert.ok(opts.signal instanceof AbortSignal);
+      calls.set(url, (calls.get(url) ?? 0) + 1);
+      if (url !== hop) return success(url);
+      const attempt = calls.get(url);
+      if (scenario === "once" && attempt === 1 || scenario === "always") throw timeout();
+      if (scenario === "refusal") return new Response(null, {status:403});
+      if (scenario === "rate-limit") return new Response(null, {status:429,headers:{"Retry-After":"120"}});
+      if (scenario === "partial") return new Response(new ReadableStream({start(controller) {
+        controller.enqueue(Uint8Array.of(1)); controller.error(timeout());
+      }}), { headers: { "content-type": url === ckanUrl ? "application/json" : "text/csv" } });
+      if (scenario === "network") throw new TypeError("fixture non-timeout failure");
+      return success(url);
+    });
+    if (expectedError) await assert.rejects(promise, expectedError);
+    else await promise;
+    assert.equal(calls.get(hop), expectedCalls);
+    if (hop === ckanUrl && expectedError) assert.ok(!calls.has(m.source_csv_url));
+    if (hop === m.source_csv_url) assert.equal(calls.get(ckanUrl), 1);
+  }
+  for (const [hop, label] of [[ckanUrl, "CKAN catalogue"], [m.source_csv_url, "municipal CSV"]]) {
+    await check(hop, "once", 2);
+    await check(hop, "always", 2, new RegExp(label + ": TimeoutError"));
+    await check(hop, "refusal", 1, new RegExp(label + ": Error: .*HTTP 403"));
+    await check(hop, "rate-limit", 1, new RegExp(label + ": Error: .*HTTP 429"));
+    await check(hop, "partial", 1, new RegExp(label + ": TimeoutError"));
+    await check(hop, "network", 1, new RegExp(label + ": TypeError"));
+  }
+});
