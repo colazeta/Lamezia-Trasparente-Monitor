@@ -1,37 +1,39 @@
 import type { ReactNode } from "react";
-import { usePaused } from "@/components/home/motion/clock";
-import cronaca from "@/assets/sezioni/cronaca.webp";
-import sala from "@/assets/sezioni/sala-consiglio.webp";
-import albo from "@/assets/sezioni/albo.webp";
-import contratti from "@/assets/sezioni/contratti.webp";
-import legalita from "@/assets/sezioni/legalita.webp";
-import comune from "@/assets/piazza/comune-medio.webp";
-import cantiere from "@/assets/piazza/cantiere-medio.webp";
-import archivio from "@/assets/raccolte/decisioni.webp";
-import stazione from "@/assets/raccolte/dati.webp";
-import piazza from "@/assets/raccolte/partecipa.webp";
-import territorio from "@/assets/raccolte/mappe.webp";
+import { useLocation } from "wouter";
+import { findPlace } from "./navState";
 import "./branches.css";
 import "./sectionCover.css";
 
-// Scene di fantasia. Una sola immagine per pagina, nessun dato disegnato.
+/**
+ * Ogni pagina di sezione è un particolare del manifesto della sua raccolta:
+ * chi arriva da un’apertura riconosce la scena, chi cambia pagina ne vede un
+ * altro punto. Un file per percorso in `assets/particolari`.
+ */
+const details = new Map(
+  Object.entries(
+    import.meta.glob<string>("../../assets/particolari/*.webp", { eager: true, import: "default" }),
+  ).map(([file, url]) => [file.split("/").at(-1)!.replace(".webp", ""), url]),
+);
+// I nomi di file che ricordano l’archivio riservato sono respinti prima della pubblicazione.
+details.set("archivio-sedute", details.get("consiglio")!);
+
+// Raccolta e particolare di riserva quando il percorso non ne ha uno suo.
 const editions = {
-  cronaca: ["legalita", cronaca],
-  albo: ["decisioni", albo],
-  contratti: ["spesa", contratti],
-  legalita: ["legalita", legalita],
-  delibere: ["decisioni", sala],
-  decisioni: ["decisioni", archivio],
-  sedute: ["decisioni", sala],
-  spesa: ["spesa", cantiere],
-  "chi-governa": ["chi-governa", comune],
-  mappe: ["mappe", territorio],
-  dati: ["dati", stazione],
-  partecipa: ["partecipa", piazza],
-  oggi: ["oggi", albo],
-  presidi: ["legalita", archivio],
-  beni: ["legalita", legalita],
-  progetto: ["progetto", comune],
+  albo: ["decisioni", "albo"],
+  contratti: ["spesa", "contratti"],
+  legalita: ["legalita", "legalita"],
+  delibere: ["decisioni", "delibere"],
+  decisioni: ["decisioni", "regolamenti"],
+  sedute: ["decisioni", "convocazioni"],
+  spesa: ["spesa", "pnrr"],
+  "chi-governa": ["chi-governa", "organi"],
+  mappe: ["mappe", "temi"],
+  dati: ["dati", "fonti-dati"],
+  partecipa: ["partecipa", "proposte-civiche"],
+  oggi: ["oggi", "avvisi"],
+  presidi: ["legalita", "presidi"],
+  beni: ["legalita", "beni-confiscati"],
+  progetto: ["progetto", "chi-siamo"],
 } as const;
 
 export type CoverSection = keyof typeof editions;
@@ -46,17 +48,21 @@ interface CoverProps {
 
 /** Title first, with the caption and actions in normal reading order. */
 export function SectionCover({ section, title, titleId, children, ...attributes }: CoverProps) {
-  const [branch, artwork] = editions[section];
-  const paused = usePaused();
+  const [path] = useLocation();
+  const [branch, reserve] = editions[section];
+  const own = details.get(path.split("/")[1] ?? "");
   return (
-    <header className="lumera-cover" data-section={section} data-ramo={branch} {...attributes}>
+    <header
+      className="lumera-cover"
+      data-section={section}
+      data-ramo={(own && findPlace(path)?.branch.slug) || branch}
+      {...attributes}
+    >
       <h1 className="civic-title" id={titleId} tabIndex={titleId ? -1 : undefined}>{title}</h1>
-      <div className="lumera-art" aria-hidden="true" data-lit={!paused || undefined}>
-        <img src={artwork} alt="" decoding="async" />
+      <div className="lumera-art" aria-hidden="true">
+        <img src={own ?? details.get(reserve)} alt="" decoding="async" />
       </div>
       {children && <div className="lumera-caption">{children}</div>}
     </header>
   );
 }
-
-

@@ -24,7 +24,8 @@
   align-items: center;
 }
 .sp-nav {
-  flex: 1;
+  flex: 1 0 auto;
+  overflow-wrap: normal;
   justify-content: space-between;
   gap: 0.45rem;
 }

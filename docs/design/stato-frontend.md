@@ -2,7 +2,7 @@
 
 Punto di ripresa per chi lavora sull’aspetto e sull’esperienza di ’a Lumera. Dice che cosa è deciso, che cosa è stato guardato e che cosa manca. Le singole scelte grafiche stanno nel [registro](README.md), le regole in [interfaccia](../interfaccia.md) e [leggerezza](../leggerezza.md), il coordinamento in [#2590](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2590) e gli obiettivi in [#2413](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2413). Qui non si copiano.
 
-Ultimo aggiornamento: 29 dicembre 2026, base `b2ad53b1`.
+Ultimo aggiornamento: 29 dicembre 2026, base `0635041e`.
 
 ## Chi fa che cosa
 
@@ -27,20 +27,26 @@ La logica di confronto di Legalità C8 viene dalla PR #2688 di Codex e si riusa 
 
 Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions/aperture-raccolte.json)). L’impianto sta in `pages/Opening.tsx` e `pages/opening.css`, le anteprime in `pages/openings/`. Manifesto a sinistra, anteprima viva a destra, poi le strade. Una raccolta nuova sceglie manifesto, colore del cielo e anteprima, senza ridisegnare la gabbia.
 
+## Pagine di sezione
+
+(#2698, [confronto](confronti/fasce-sezioni.webp)) La fascia in testa è un particolare del manifesto della raccolta, da bordo a bordo: chi arriva da un’apertura riconosce la scena, chi cambia pagina ne vede un altro punto. Un file di 1024×430 px per percorso in `assets/particolari`, scelto da `SectionCover` con il primo tratto dell’indirizzo. Una pagina nuova aggiunge il suo ritaglio, altrimenti usa quello di riserva della raccolta. Fuori dalla regola le pagine con un’opera propria: Cronache, Programmazione, Programma del sindaco, Leggende, Vocabolario, Grammatica, Poesie, Tracce, Natale, Stagioni, Vivere Lamezia.
+
+I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di giorno, blu notte con inchiostro chiaro di sera. La colonna petrolio resta in entrambe.
+
 ## Scelte approvate
 
 | Pagina | Variante | Prova | Stato |
 |---|---|---|---|
 | `/` | Home animata | Approvata nel dicembre 2026, [regole](../home-animata.md) | Online |
-| `/esplora/spesa` | A su mobile, B su desktop, sull’impianto comune | #2650 | #2697 |
-| `/esplora/chi-governa` | D, sull’impianto comune | #2662 | #2697 |
+| `/esplora/spesa` | A su mobile, B su desktop, sull’impianto comune | #2650 | Online |
+| `/esplora/chi-governa` | D, sull’impianto comune | #2662 | Online |
 | `/esplora/decisioni` | C, modello delle altre aperture | #2659, approvata il 29 dicembre 2026 | Online |
-| `/esplora/tradizioni` | Impianto comune. Restano le tre letture del giorno e i tre gruppi della B | #2655 | #2696 |
-| `/esplora/osservatorio` | D2, con filetti al posto dei riquadri | #2674, [scheda](versions/osservatorio-d2.json) | #2697 |
-| `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | #2697 |
-| `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | #2696 |
-| `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura #2696, livelli da implementare |
-| `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | #2696 |
+| `/esplora/tradizioni` | Impianto comune. Restano le tre letture del giorno e i tre gruppi della B | #2655 | Online |
+| `/esplora/osservatorio` | D2, con filetti al posto dei riquadri | #2674, [scheda](versions/osservatorio-d2.json) | Online |
+| `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | Online |
+| `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | Online |
+| `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura online, livelli da implementare |
+| `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | Online |
 
 **Materiali assenti dal repository.** I prototipi di Spesa, Memorie, Decisioni, Chi governa e Osservatorio D2 sono citati nelle PR ma non archiviati. La fedeltà si può verificare solo per C8, Vivere A e B5, che hanno un ramo `design/`.
 
@@ -92,7 +98,6 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 | P2 | Caratteri con grazie scritti a mano come Georgia, senza riserva comune: su Android il disegno cambia | Circa 40 dichiarazioni in 20 fogli di stile | Un solo token e una riserva ospitata dal sito |
 | P2 | Inter e Space Grotesk caricati da Google Fonts prima della prima schermata | Tutte le pagine | Ospitarli sul sito, con misure prima e dopo. Vedi #2581 |
 | P2 | «4500 €» accanto a «61.874,64 €» nella stessa colonna: separatore e decimali non uniformi | Contratti e Open Data. 94 file formattano i numeri per conto proprio | Proposta: separatore sempre presente nelle colonne numeriche |
-| P2 | Righe color crema in tema scuro | `/delibere` | Decidere se è una scelta della variante, poi intervenire |
 | P2 | Riquadri bianchi in tema scuro | `/atlante-mobilita` | Con l’Atlante B5 di Codex |
 | P2 | «0 giorni rilevati» mentre i prezzi si caricano: uno zero che non è un dato | `/opendata/carburanti` | Da fare |
 | P2 | Molti colori fissi e nessuna regola per il tema scuro | `/atlante-notturno` | Da guardare |
