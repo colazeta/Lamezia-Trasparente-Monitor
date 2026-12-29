@@ -148,7 +148,8 @@
     gap: 0.6rem;
   }
   .civic-service-shell .civic-views > :is(a, button) {
-    font-size: clamp(0.8125rem, 3.85vw, 1rem);
+    gap: 0.4rem;
+    font-size: clamp(0.8125rem, 3.6vw, 1rem);
   }
 }
 

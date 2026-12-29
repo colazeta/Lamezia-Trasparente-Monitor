@@ -189,7 +189,7 @@ export function ContractTrail({
     >
       <div className="journey-header">
         <h2 id="journey-title">Le fasi del contratto</h2>
-        <div className="journey-views">
+        <div className="civic-switch" role="group" aria-label="Quali fasi mostrare">
           <button
             type="button"
             aria-pressed={early}
