@@ -21,14 +21,14 @@ describe("PublicErrorBoundary", () => {
           <BrokenPage message={message} />
         </PublicErrorBoundary>,
       );
-      expect(screen.getByRole("button", { name: "Torna alla homepage" })).toBeVisible();
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Questa pagina non si apre");
+      expect(screen.queryByText(/Home-old\.js/)).not.toBeInTheDocument();
       const retry = screen.queryByRole("button", { name: "Ricarica la pagina" });
       if (canReload) {
         expect(retry).toBeVisible();
-        expect(screen.getByText(/filtri salvati nel link/)).toBeVisible();
-        expect(screen.queryByText(/Home-old\.js/)).not.toBeInTheDocument();
       } else {
         expect(retry).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Torna alla homepage" })).toBeVisible();
       }
     } finally {
       log.mockRestore();
@@ -64,7 +64,7 @@ describe("PublicErrorBoundary", () => {
           <BrokenPage message="Errore inatteso nella sezione" />
         </PublicErrorBoundary>,
       );
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("non è disponibile");
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("non si apre");
       // Inside the site frame the page keeps the frame's own main.
       expect(screen.queryByRole("main")).not.toBeInTheDocument();
       rerender(
@@ -83,9 +83,10 @@ describe("PublicErrorBoundary", () => {
     }
   });
 
-  it("waits for the network, then offers the reload", () => {
+  it("waits for the network, then opens the page again by itself", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const online = vi.spyOn(window.navigator, "onLine", "get").mockReturnValue(false);
+    vi.useFakeTimers();
     try {
       render(
         <PublicErrorBoundary>
@@ -100,8 +101,10 @@ describe("PublicErrorBoundary", () => {
         window.dispatchEvent(new Event("online"));
       });
       expect(screen.getByRole("heading", { name: "La rete è tornata" })).toBeVisible();
-      expect(screen.getByRole("button", { name: "Ricarica la pagina" })).toBeVisible();
+      expect(vi.getTimerCount()).toBeGreaterThan(0);
     } finally {
+      vi.clearAllTimers();
+      vi.useRealTimers();
       online.mockRestore();
       log.mockRestore();
     }

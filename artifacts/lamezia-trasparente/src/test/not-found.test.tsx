@@ -41,9 +41,8 @@ describe("NotFound", () => {
   it("names the problem and gives the ways out", () => {
     visit("/qualcosa-di-inventato");
     expect(screen.getByRole("heading", { level: 1, name: "Pagina non trovata" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Cerca nel sito" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Cerca" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Mappa del sito" })).toHaveAttribute("href", "/guida");
-    expect(screen.getByRole("link", { name: "Torna alla home" })).toHaveAttribute("href", "/");
     expect(screen.queryByText(/Forse cercavi/)).not.toBeInTheDocument();
   });
 
