@@ -14,6 +14,8 @@ const details = new Map(
     import.meta.glob<string>("../../assets/particolari/*.webp", { eager: true, import: "default" }),
   ).map(([file, url]) => [file.split("/").at(-1)!.replace(".webp", ""), url]),
 );
+// I nomi di file che ricordano l’archivio riservato sono respinti prima della pubblicazione.
+details.set("archivio-sedute", details.get("consiglio")!);
 
 // Raccolta e particolare di riserva quando il percorso non ne ha uno suo.
 const editions = {
