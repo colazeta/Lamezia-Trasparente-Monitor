@@ -1,23 +1,5 @@
-.pi-views,
-.pi-review-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1.4rem;
-}
 .pi-views {
-  border-bottom: 1px solid var(--pi-rule);
   margin-block: 0.4rem 1.3rem;
-}
-.pi-page .pi-views a,
-.pi-page .pi-review-filters button {
-  padding: 0.35rem 0;
-  color: var(--pi-dim);
-  border-bottom: 3px solid transparent;
-}
-.pi-page .pi-views a[aria-current],
-.pi-page .pi-review-filters button[aria-pressed="true"] {
-  color: var(--pi-blue);
-  border-bottom-color: currentColor;
 }
 .pi-review h3 {
   color: var(--pi-blue);
@@ -43,9 +25,6 @@
 
 .pi-review-filters {
   margin-top: 1rem;
-}
-.pi-review-filters b {
-  font-variant-numeric: tabular-nums;
 }
 .pi-review-note {
   font-size: var(--type-14);
@@ -107,17 +86,6 @@
   margin-block: 1rem;
 }
 @media (max-width: 680px) {
-  .pi-review-filters {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 0.25rem 0.75rem;
-  }
-  .pi-page .pi-review-filters button {
-    font-size: var(--type-13);
-    gap: 0.32rem;
-    justify-content: space-between;
-    text-align: left;
-  }
   .pi-page .pi-question {
     grid-template-columns: 1fr auto;
     gap: 0.36rem 0.7rem;
@@ -129,12 +97,6 @@
   .pi-evidence {
     grid-template-columns: minmax(0, 1fr);
     font-size: var(--type-15);
-  }
-  .pi-views {
-    gap: 0.9rem;
-  }
-  .pi-page .pi-views a {
-    font-size: var(--type-13);
   }
 }
 .pi-evidence-values {

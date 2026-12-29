@@ -79,7 +79,7 @@
   min-width: 0;
   border-bottom: 1px solid hsl(var(--border));
 }
-.civic-service-shell .civic-views > button {
+.civic-service-shell .civic-views > :is(a, button) {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -101,22 +101,22 @@
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.civic-service-shell .civic-views > button > span {
+.civic-service-shell .civic-views > :is(a, button) > :is(b, span) {
   font-size: var(--type-14);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-.civic-service-shell .civic-views > button:is([aria-pressed="true"], [aria-expanded="true"]) {
+.civic-service-shell .civic-views > :is([aria-pressed="true"], [aria-expanded="true"], [aria-current]) {
   border-bottom-color: currentColor;
   color: var(--views-ink);
 }
-.civic-service-shell .civic-views > button > svg {
+.civic-service-shell .civic-views > :is(a, button) > svg {
   flex: none;
   width: 1.125rem;
   height: 1.125rem;
 }
 @media (hover: hover) {
-  .civic-service-shell .civic-views > button:hover {
+  .civic-service-shell .civic-views > :is(a, button):hover {
     color: var(--views-ink);
     text-decoration: none;
   }
@@ -126,7 +126,7 @@
     justify-content: space-between;
     gap: 0.6rem;
   }
-  .civic-service-shell .civic-views > button {
+  .civic-service-shell .civic-views > :is(a, button) {
     font-size: clamp(0.8125rem, 3.85vw, 1rem);
   }
 }
@@ -166,6 +166,10 @@
   background: hsl(var(--switch-thumb));
   box-shadow: 0 1px 2px hsl(221 56% 15% / 0.16);
 }
+.civic-service-shell .civic-switch > button > :is(b, strong) {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 .civic-service-shell .civic-switch > button:disabled {
   opacity: 0.55;
 }
@@ -176,6 +180,9 @@
   }
 }
 @media (max-width: 40rem) {
+  .civic-service-shell .civic-switch {
+    flex-wrap: wrap;
+  }
   .civic-service-shell .civic-switch > button {
     padding-inline: 0.5rem;
     font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
@@ -208,5 +215,10 @@
   .civic-service-shell :is(.civic-views, .civic-switch) > button[aria-pressed="true"] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+}
+@media print {
+  .civic-service-shell :is(.civic-views, .civic-search) {
+    display: none;
   }
 }

@@ -675,7 +675,7 @@ export function Quaderno({ d: archivio }: { d: Edizione }) {
               </button>
             </div>
           </SectionCover>
-          <nav className="po-nav" aria-label="Presìdi comunali">
+          <nav className="po-nav civic-views" aria-label="Presìdi comunali">
             {viste.map(([id, nome, Icon]) => (
               <button
                 key={id}

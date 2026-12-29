@@ -390,7 +390,7 @@ export function Piao() {
             </button>
           </div>
         </div>
-        <nav className="pi-views" aria-label="Viste del PIAO">
+        <nav className="pi-views civic-views" aria-label="Viste del PIAO">
           <Link href="/piao" aria-current={!presidi ? "page" : undefined}>
             Lettura critica
           </Link>

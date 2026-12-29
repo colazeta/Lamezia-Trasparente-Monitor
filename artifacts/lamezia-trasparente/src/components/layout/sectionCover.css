@@ -6,9 +6,9 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  align-content: center;
+  align-content: start;
   margin: 0 calc(50% - 50vw) clamp(1.1rem, 2vw, 1.75rem);
-  padding: 1.1rem max(var(--civic-gutter), calc(50vw - 50%));
+  padding: clamp(1.5rem, 2.6vw, 2.4rem) max(var(--civic-gutter), calc(50vw - 50%)) 1.25rem;
   min-height: clamp(9.25rem, 15.5vw, 15rem);
   background: hsl(var(--night));
   color: hsl(41 100% 93%);
