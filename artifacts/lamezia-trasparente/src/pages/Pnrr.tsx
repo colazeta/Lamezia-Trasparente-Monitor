@@ -518,22 +518,13 @@ export function Pnrr() {
       <div className="pnrr-page civic-wrap">
         <section className="pnrr-heading" aria-labelledby="v0-section-title">
           <SectionCover section="spesa" title="PNRR e progetti finanziati" titleId="v0-section-title">
+            <p>Quali progetti, quanti fondi e quanto è già stato pagato.</p>
             <p className="funds-verified">
-              {openCupStaleCount > 0 ? (
-                <>
-                  {openCupStaleCount === 1
-                    ? "1 scheda OpenCUP potrebbe non essere aggiornata"
-                    : `${openCupStaleCount} schede OpenCUP potrebbero non essere aggiornate`}
-                  : l’ultimo controllo non ha trovato dati più recenti.
-                </>
-              ) : verification ? (
-                <>
-                  Comune e OpenCUP · Verifica del{" "}
-                  {formatDate(verification.checkedAt)}
-                </>
-              ) : (
-                <>Edizione comunale del {formatDate(censusLastUpdatedAt)}</>
-              )}
+              {openCupStaleCount > 0
+                ? "OpenCUP: l’ultimo controllo non ha trovato dati più recenti."
+                : verification
+                  ? `Comune e OpenCUP · Verifica del ${formatDate(verification.checkedAt)}`
+                  : `Edizione comunale del ${formatDate(censusLastUpdatedAt)}`}
             </p>
             {openCupStaleCount > 0 && (
               <p className="funds-verified">
@@ -544,9 +535,8 @@ export function Pnrr() {
                   rel="noopener noreferrer"
                 >
                   Dati ReGiS su Lamezia (JSON)
-                </a>{" "}
-                · AgID, CC BY 4.0. Fonte separata, con una propria data: non
-                aggiorna le schede OpenCUP.
+                </a>
+                , fonte separata: non aggiorna le schede OpenCUP.
               </p>
             )}
             {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
@@ -620,6 +610,16 @@ export function Pnrr() {
                         </>
                       )}
                     </p>
+                    {openCupStaleCount > 0 && (
+                      <p>
+                        {openCupStaleCount === 1
+                          ? "1 scheda OpenCUP potrebbe non essere aggiornata"
+                          : `${openCupStaleCount} schede OpenCUP potrebbero non essere aggiornate`}
+                        : l’ultimo controllo non ha trovato dati più recenti. I
+                        dati ReGiS vengono da AgID, CC BY 4.0, con una propria
+                        data.
+                      </p>
+                    )}
                     {importSourceLabel &&
                       (importSourceUrl ? (
                         <a

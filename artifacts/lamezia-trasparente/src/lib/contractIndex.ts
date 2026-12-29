@@ -34,6 +34,8 @@ export type ContractReference = {
   suppliers?: ContractSupplier[];
   // Only when the journey has no heading of its own.
   title?: string;
+  // Argomento dell’atto nel registro dell’Albo, solo se manca un oggetto leggibile.
+  subject?: string;
 };
 // Only companies and bodies with a valid identifier. Sole traders and
 // professionals stay out of the source extract, so a missing name is not a gap.
@@ -68,11 +70,28 @@ export function referenceDay(contract: Contract, refs?: ContractReferences) {
   return ref ? ref.day : contract.awardDate?.slice(0, 10);
 }
 
+/** L’argomento di ogni CIG nel registro dell’Albo, se tutti i suoi atti concordano. */
+export function alboSubjects(
+  records: readonly { cig?: string; topic?: string }[],
+  topics: readonly { id: string; nome: string }[],
+) {
+  const names = new Map(topics.map(({ id, nome }) => [id, nome]));
+  const found = new Map<string, Set<string>>();
+  for (const { cig, topic } of records) {
+    const name = topic && names.get(topic);
+    if (cig && name) found.set(cig, (found.get(cig) ?? new Set()).add(name));
+  }
+  return new Map(
+    [...found].flatMap(([cig, [name, other]]) => (other ? [] : [[cig, name] as const])),
+  );
+}
+
 export function buildContractIndex(
   data: StaticContractsDataset,
   observation?: ContractObservation,
   details?: CigDetails,
   suppliers: readonly SupplierRow[] = [],
+  subjects: ReadonlyMap<string, string> = new Map(),
 ) {
   const suppliersByCig = new Map<string, SupplierRow[]>();
   for (const row of suppliers)
@@ -131,7 +150,10 @@ export function buildContractIndex(
         : {}),
       source: !anac ? "Albo" : local.has(contract.cig) ? "Albo e ANAC" : "ANAC",
     };
+    const subject = subjects.get(contract.cig);
+    if (subject) ref.subject = subject;
     const process = contractProcess(contract, journey ?? null, ref);
+    if (process.titleSource !== "albo") delete ref.subject;
     refs[contract.cig] = {
       ...ref,
       day: process.lastDay,
