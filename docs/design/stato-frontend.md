@@ -38,6 +38,8 @@ Sotto la fascia i blocchi si separano con filetti: `Card` nel sito pubblico è u
 
 **Corpo delle schede (#2702, [confronto](confronti/corpo-schede.webp)).** Prima l’atto e i suoi dati, poi ciò che lo collega al resto. In Albo e Delibere il foglio sta a sinistra, i collegamenti accanto. Se il sito ha letto l’atto per intero, apre il dossier con gli importi. Nessuna icona accanto a un titolo se non dice qualcosa che il titolo non dice. Lo stato di una proposta è una parola in grassetto, non un’etichetta colorata. `SectionCover` toglie il punto finale dal titolo, perché aggiunge il suo.
 
+**Sedute (#2716, [confronto](confronti/che-cosa-si-e-detto.webp)).** Se c’è una registrazione, la scheda comincia da «Che cosa si è detto»: il video a richiesta e accanto le parole. Con il testo aperto il video resta fermo in alto e segue il minuto scelto. In `/convocazioni` le registrazioni stanno prima del calendario, due sul telefono e tutte dal computer.
+
 I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di giorno, blu notte con inchiostro chiaro di sera. La colonna petrolio resta in entrambe.
 
 ## Scelte approvate
@@ -96,6 +98,7 @@ Nessuna misura nuova in questo ciclo. I test con axe girano in CI su componenti 
 
 ## Prossimo passo
 
+0. Decisione del titolare sulla pubblicazione delle trascrizioni del Consiglio (G01–G07). Fino ad allora il testo si legge solo sul dispositivo di chi lo apre.
 1. Prova con lettore di schermo sulle pagine principali.
 2. Misure di laboratorio su `/`, `/contratti` e `/esplora/decisioni` prima e dopo i caratteri ospitati, in #2581.
 

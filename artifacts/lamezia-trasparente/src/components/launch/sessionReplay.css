@@ -1,0 +1,105 @@
+/* Che cosa si è detto: prima la registrazione, accanto le parole. */
+.replay {
+  --replay-night: hsl(218 70% 13%);
+  --replay-gold: hsl(38 82% 78%);
+  padding-block: .5rem 2rem;
+}
+.replay-days { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .35rem; }
+.replay-days button {
+  min-height: 44px;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 2px solid transparent;
+}
+.replay-days button[aria-pressed="true"] { color: hsl(var(--foreground)); border-color: currentColor; }
+.replay-body { display: grid; gap: 1.25rem 2.5rem; margin-top: 1rem; }
+.replay-watch, .replay-words { min-width: 0; }
+.replay-watch iframe, .replay-screen {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: .75rem;
+  background: var(--replay-night);
+}
+.replay-watch iframe { display: block; height: auto; }
+.replay-screen {
+  place-content: center;
+  justify-items: center;
+  gap: .3rem;
+  padding: 1rem;
+  text-align: center;
+  color: hsl(41 100% 93%);
+}
+.replay-screen svg { color: var(--replay-gold); margin-bottom: .45rem; }
+.replay-screen strong { font-size: 1.2rem; letter-spacing: -.02em; }
+.replay-screen span { font-variant-numeric: tabular-nums; }
+.replay-screen:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.replay-screen:focus-visible { outline-offset: 3px; }
+.replay-watch p, .replay-words > p {
+  margin-top: .6rem;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: hsl(var(--muted-foreground));
+}
+.replay-words:has(article) > p[role="status"] { display: none; }
+.replay-read {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 72px;
+  padding: 1rem 0;
+  text-align: left;
+  line-height: 1.4;
+  border-block: 1px solid hsl(var(--border));
+}
+.replay-read span { flex: 1; font-size: .95rem; }
+.replay-read strong { display: block; font-size: 1.15rem; letter-spacing: -.02em; }
+.replay-read:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.replay-read svg { flex: none; color: hsl(var(--primary)); }
+.replay .council-reader { margin: 0; padding-top: .25rem; border-top: 0; }
+.replay-published article { padding-block: 1rem; border-top: 1px solid hsl(var(--border)); }
+.replay-published p { font-size: .85rem; color: hsl(var(--muted-foreground)); }
+.replay-published h4 { margin-block: .25rem .5rem; font-weight: 700; }
+.replay-published article > div { white-space: pre-line; font: 1.12rem/1.7 Georgia, serif; }
+@media (min-width: 60rem) {
+  .replay-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .replay[data-reading="true"] .replay-watch { position: sticky; top: calc(var(--civic-header) + 1rem); }
+}
+@media (max-width: 59.99rem) {
+  .replay[data-reading="true"] .replay-watch:has(iframe) {
+    position: sticky;
+    top: var(--civic-header);
+    z-index: 2;
+    background: hsl(var(--background));
+    padding-bottom: .5rem;
+  }
+  .replay[data-reading="true"] .replay-watch:has(iframe) p { display: none; }
+}
+
+.replay-list { margin-bottom: 1.75rem; }
+.replay-list h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.03em; }
+.replay-list ul { margin-top: .5rem; border-bottom: 1px solid hsl(var(--border)); }
+.replay-list a {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 52px;
+  padding-block: .6rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.replay-list a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.replay-list svg { flex: none; color: hsl(var(--primary)); }
+.replay-list span { margin-left: auto; font-size: .9rem; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; text-align: right; }
+.replay-list > button { min-height: 44px; font-size: .92rem; font-weight: 600; color: hsl(var(--primary)); }
+@media (max-width: 59.99rem) {
+  .replay-list ul:not([data-all="true"]) li:nth-child(n+3) { display: none; }
+}
+@media (min-width: 60rem) {
+  .replay-list > button { display: none; }
+  .replay-list ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1.5rem; border-bottom: 0; }
+  .replay-list a { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .15rem .6rem; align-content: start; }
+  .replay-list svg { align-self: center; }
+  .replay-list span { grid-column: 2; margin: 0; text-align: left; }
+}
