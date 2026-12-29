@@ -622,8 +622,8 @@ const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
 const DECEMBER_26_SESSION_CHECKED_AT = "2026-12-26T05:34:00+01:00";
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-28T18:23:00+01:00",
-  searchNote: "Ricerca e riscontro diretto delle fonti originali. I resoconti del Lametino e di LameziaInforma del 28 dicembre concordano sui punti relativi ai tributi e alle variazioni di bilancio. Sono fonti editoriali, non verbali: non aggiornano stato, votazioni o esiti ufficiali. La TARI resta oggetto di determinazione provvisoria in attesa di PEF e tariffe definitive. L’ultimo riscontro disponibile della diretta City One non certifica una replica; la finestra resta aperta.",
+  checkedAt: "2026-12-29T04:53:00+01:00",
+  searchNote: "Ricerca con Parallel Search, verifica delle fonti originali. L’anteprima pubblica della Gazzetta del Sud del 29 dicembre identifica la seduta del giorno precedente e i 28 punti, tra cui i tributi. L’articolo resta contesto editoriale. Sullo stesso URL City One è disponibile il replay, di circa 6 ore e 30 minuti. Né gli articoli né il video verificano svolgimento ufficiale, integrità della ripresa, votazioni o esiti. Nella pagina più recente dell’Albo non sono emersi nuovi atti consiliari associabili; la finestra resta aperta.",
   articles: [
     {
       title: "LameziaEuropa, atteso il Cda con la probabile nomina di Angelo Ferraro alla presidenza",
@@ -697,6 +697,15 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
       relevanceNote: "Il resoconto successivo alla seduta richiama i tributi, le variazioni di bilancio e altri punti dell’avviso 2026/4260. Corrobora il contesto editoriale, ma non costituisce un verbale o una delibera; non attesta tariffe TARI definitive o istruzioni di pagamento.",
       reviewedAt: "2026-12-28T18:23:00+01:00",
     },
+    {
+      title: "Lamezia: seduta monstre del Consiglio, nuove aliquote per i tributi locali",
+      url: "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/29/lamezia-seduta-monstre-del-consiglio-nuove-aliquote-per-i-tributi-locali-dc882dc8-3260-412a-a68b-d81c3812bc9f/",
+      publisher: "Gazzetta del Sud",
+      publishedAt: "2026-12-29T03:30:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "L’anteprima pubblicata il 29 identifica la seduta del giorno precedente, i 28 punti e i tributi dell’avviso 2026/4260. Il testo riservato non è stato consultato; il titolo non prova nuove aliquote, votazioni o esiti.",
+      reviewedAt: "2026-12-29T04:53:00+01:00",
+    },
   ],
   media: [
     {
@@ -706,9 +715,9 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
       publishedAt: "2026-12-28",
       relationship: "possible_same_session",
       mediaType: "live_stream",
-      availability: "live",
-      relevanceNote: "Il titolo di City One indica organo e data, coerenti con l’avviso Albo 2026/4260; il collegamento editoriale non identifica la pubblicazione o un punto dell’agenda. YouTube mostrava il flusso attivo al controllo; non è una diretta istituzionale né prova di completezza, votazioni o esiti.",
-      reviewedAt: "2026-12-28T10:53:00+01:00",
+      availability: "replay_available",
+      relevanceNote: "City One indica organo e data. YouTube mostra la replica di circa 6 ore e 30 minuti, senza certificare completezza, presenze, votazioni o esiti. Non è una registrazione istituzionale.",
+      reviewedAt: "2026-12-29T04:53:00+01:00",
     },
   ]
 };
