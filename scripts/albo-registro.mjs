@@ -200,12 +200,12 @@ export function shouldReplaceRegister(saved, next, activeRecords) {
   if (JSON.stringify(next.records) !== JSON.stringify(saved.records)) return true;
   const previous = idsAt(saved.records, romeDay(saved.observedAt));
   const current = idsAt(next.records, romeDay(next.observedAt));
-  if (sameIds(previous, current)) return false;
   // The UI derives the active window from the retained dates and observedAt.
-  // Advance the clock only when the checked official export has exactly those IDs.
+  // Even within the same day, a source missing an expected active act is a
+  // discrepancy, not a confirmed unchanged reading. Keep the prior archive.
   const observed = activeRecords.map((record) => record.number).sort();
   if (!sameIds(current, observed)) fail("finestra non riconciliata");
-  return true;
+  return !sameIds(previous, current);
 }
 
 export function serialise(register) {

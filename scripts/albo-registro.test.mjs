@@ -163,6 +163,9 @@ test("la sola scadenza verificata aggiorna la lettura senza rimuovere atti", () 
   assert.equal(shouldReplaceRegister(next, later, [current]), false);
   const sameDay = mergeRegister("2026-12-28T20:00:00.000Z", saved.records, [expired, current]);
   assert.equal(shouldReplaceRegister(saved, sameDay, [expired, current]), false);
+  // A silent early withdrawal on the same Rome day is not an unchanged source.
+  assert.throws(() => shouldReplaceRegister(saved, sameDay, [current]), /finestra non riconciliata/);
+  assert.throws(() => shouldReplaceRegister(next, later, [expired]), /finestra non riconciliata/);
   assert.throws(() => shouldReplaceRegister(saved, next, []), /finestra non riconciliata/);
   assert.throws(() => shouldReplaceRegister(saved, next, [expired]), /finestra non riconciliata/);
   assert.throws(() => shouldReplaceRegister(saved, next, [current, current]), /finestra non riconciliata/);
