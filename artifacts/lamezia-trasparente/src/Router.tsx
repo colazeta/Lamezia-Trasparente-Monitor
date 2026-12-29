@@ -102,7 +102,7 @@ const Redazione = lazyNamed(() => import("./pages/Redazione"), "Redazione");
 const AdminDatabase = lazyNamed(() => import("./pages/AdminDatabase"), "AdminDatabase");
 const NotFound = lazy(() => import("./pages/not-found"));
 import { PageMeta } from "./components/seo/PageMeta";
-import { PublicErrorBoundary } from "./components/PublicErrorBoundary";
+import { PageErrorBoundary, PublicErrorBoundary } from "./components/PublicErrorBoundary";
 
 function RouteLoading() {
   const [location] = useLocation();
@@ -194,6 +194,7 @@ export function Router() {
       <Route>
         <PublicErrorBoundary>
           <MainLayout>
+            <PageErrorBoundary>
             <Suspense fallback={<RouteLoading />}>
               <Switch>
               <Route path="/" component={Home} />
@@ -591,6 +592,7 @@ export function Router() {
               <Route component={NotFound} />
               </Switch>
             </Suspense>
+            </PageErrorBoundary>
           </MainLayout>
         </PublicErrorBoundary>
       </Route>
