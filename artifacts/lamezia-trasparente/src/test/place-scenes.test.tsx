@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Route, Router } from "wouter";
@@ -13,9 +14,11 @@ import { Raccolta } from "@/pages/Esplora";
 function open(path: string) {
   const { hook } = memoryLocation({ path });
   return render(
-    <Router hook={hook}>
-      <Route path="/esplora/:ramo" component={Raccolta} />
-    </Router>,
+    <QueryClientProvider client={new QueryClient()}>
+      <Router hook={hook}>
+        <Route path="/esplora/:ramo" component={Raccolta} />
+      </Router>
+    </QueryClientProvider>,
   );
 }
 
@@ -65,30 +68,7 @@ describe("le scene di Decisioni e Spesa", () => {
       "dati",
     ]) {
       const { container, unmount } = open("/esplora/" + slug);
-      if (slug === "chi-governa") {
-        const cover = container.querySelector(".cg-hero .cg-art");
-        expect(cover).toHaveAttribute("aria-hidden", "true");
-        expect(container.querySelector(".lx-art")).toBeNull();
-        positions.add("chi-governa-emiciclo");
-        unmount();
-        continue;
-      }
-      if (slug === "spesa") {
-        const cover = container.querySelector(".spesa-hero .spesa-art");
-        expect(cover).toHaveAttribute("aria-hidden", "true");
-        expect(container.querySelector(".lx-art")).toBeNull();
-        positions.add("spesa-art");
-        unmount();
-        continue;
-      }
-      if (slug === "osservatorio") {
-        const art = container.querySelector<HTMLElement>(".lx-banner .lx-art");
-        expect(art).toHaveAttribute("aria-hidden", "true");
-        positions.add("telescopio");
-        unmount();
-        continue;
-      }
-      // Le altre raccolte condividono l’impianto e cambiano solo il manifesto.
+      // Le raccolte condividono l’impianto e cambiano solo il manifesto.
       expect(container.querySelector(".ap-hero .ap-art")).toHaveAttribute("aria-hidden", "true");
       expect(container.querySelector(".lx-art")).toBeNull();
       const poster = container

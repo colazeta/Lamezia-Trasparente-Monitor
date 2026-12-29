@@ -16,8 +16,8 @@ else:
 
 REGISTRY = Path(__file__).resolve().parents[1] / "docs/design/versions"
 READY = {
-    "legalita-c8": (".c8-key", ".c8-matrix"),
-    "vivere-lamezia-a": (".va-page .va-days button[aria-pressed=true]",),
+    "legalita-c8": (".leg-key", ".leg-matrix"),
+    "vivere-lamezia-a": (".ap .ap-dates button[aria-pressed=true]",),
     "home-civic-service": (".civic-service-home #home-title",),
     "osservatorio-d2": ('[data-osservatorio="D2"] #all .entries',),
 }

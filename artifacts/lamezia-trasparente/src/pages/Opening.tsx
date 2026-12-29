@@ -1,8 +1,9 @@
 import type { CSSProperties, MouseEventHandler, ReactNode, RefObject } from "react";
 import {
-  Activity, ArrowLeft, BookOpen, Braces, CalendarDays, ChevronRight, ClipboardList, CloudSun, Database,
-  FileCheck, FileSearch, HeartHandshake, Lightbulb, Library, ListTree, Mail, Megaphone, Newspaper,
-  PencilLine, Rss, Scale, ShieldCheck, Signpost, UsersRound,
+  Activity, ArrowLeft, BookOpen, Braces, BriefcaseBusiness, CalendarDays, ChartNoAxesCombined, ChevronRight,
+  ClipboardList, CloudSun, Database, FileCheck, FileSearch, Handshake, HeartHandshake, Landmark, Lightbulb,
+  Library, ListChecks, ListTree, Mail, MapPin, Megaphone, Newspaper, PencilLine, Radar, Rss, Scale, ShieldCheck,
+  Signpost, UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "wouter";
@@ -33,6 +34,15 @@ const icons = new Map<string, LucideIcon>([
   ["/stato-monitoraggio", Activity],
   ["/feeds", Rss],
   ["/sviluppatori", Braces],
+  ["/organi", Landmark],
+  ["/amministratori", UsersRound],
+  ["/macchina-comunale", BriefcaseBusiness],
+  ["/monitoraggio", Radar],
+  ["/promessometro", ListChecks],
+  ["/performance", ChartNoAxesCombined],
+  ["/incarichimetro", Handshake],
+  ["/piao", ShieldCheck],
+  ["/opendata#ricerca", MapPin],
   ["/cronaca", Newspaper],
   ["/presidi", ShieldCheck],
   ...Object.values(atlases).map(({ href, Icon }): [string, LucideIcon] => [href, Icon]),
@@ -77,6 +87,8 @@ export function Opening({
   night,
   focus,
   anchor,
+  scale,
+  className,
   children,
 }: {
   list: { root: RefObject<HTMLDivElement | null>; remember: MouseEventHandler<HTMLElement> };
@@ -92,15 +104,18 @@ export function Opening({
   focus?: string;
   /** Altezza del ritaglio sullo schermo largo, quando il soggetto sta in basso. */
   anchor?: string;
+  /** Corpo del titolo rispetto a Decisioni, quando una parola sola è più lunga. */
+  scale?: number;
+  className?: string;
   children: ReactNode;
 }) {
   return (
     <div
       ref={list.root}
       onClickCapture={list.remember}
-      className="lx lx-detail ap"
+      className={"lx lx-detail ap" + (className ? " " + className : "")}
       data-raccolta={slug}
-      style={{ "--ap-poster": `url("${poster}")`, "--ap-night": night, "--ap-focus": focus, "--ap-anchor": anchor } as CSSProperties}
+      style={{ "--ap-poster": `url("${poster}")`, "--ap-night": night, "--ap-focus": focus, "--ap-anchor": anchor, "--ap-scale": scale } as CSSProperties}
     >
       <PageMeta title={title + " — a Lumera"} description={description} path={"/esplora/" + slug} />
       <header className="ap-hero">
