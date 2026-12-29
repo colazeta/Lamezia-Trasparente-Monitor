@@ -259,7 +259,7 @@ function Register({ records }: { records: Entry[] }) {
         aria-label="Filtra gli impegni"
         onChange={() => setLimit(PAGE_SIZE)}
       >
-        <label>
+        <label className="civic-search">
           <Search size={18} aria-hidden="true" />
           <input
             type="search"

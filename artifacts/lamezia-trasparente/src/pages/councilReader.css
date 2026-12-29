@@ -14,7 +14,7 @@
   color: inherit;
   background: transparent;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   min-height: 44px;
   padding: 0.5rem 0.7rem;
   max-width: 100%;
@@ -24,7 +24,7 @@
   width: 100%;
   margin-top: 0.4rem;
   font-weight: 400;
-  font-size: 1rem;
+  font-size: var(--type-16);
 }
 .council-reader option {
   background: Canvas;
@@ -52,7 +52,7 @@
   border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 .council-reader :is(summary, p, details) {
-  font-size: 0.92rem;
+  font-size: var(--type-15);
   margin: 0.5rem 0;
 }
 .council-reader summary {
@@ -70,12 +70,12 @@
   justify-content: space-between;
   gap: 0.45rem;
   align-items: center;
-  font-size: 0.95rem;
+  font-size: var(--type-15);
 }
 .council-reader .cr-text {
   white-space: pre-line;
   font:
-    1.17rem/1.72 Georgia,
+    var(--type-18)/1.72 Georgia,
     serif;
   margin-top: 0.7rem;
 }
@@ -92,7 +92,7 @@
 .council-reader button.cr-go:hover { background: hsl(var(--primary) / .88); }
 .council-reader .cr-file { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: hsl(var(--primary)); cursor: pointer; }
 .council-reader .cr-file input { position: absolute; inset: 0; margin: 0; opacity: 0; }
-.council-reader .cr-file:focus-within { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; border-radius: .3rem; }
+.council-reader .cr-file:focus-within { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; border-radius: var(--corner-mark); }
 .council-reader .cr-file:hover { text-decoration: underline; text-underline-offset: .2em; }
 .council-reader mark { color: inherit; background: hsl(42 96% 62% / .5); border-radius: .15em; }
 .council-reader .cr-found ul { max-height: 22rem; overflow: auto; border-block: 1px solid hsl(var(--border)); }
@@ -105,7 +105,7 @@
   border-radius: 0;
   padding: .6rem .25rem;
   text-align: left;
-  font-size: .95rem;
+  font-size: var(--type-15);
   line-height: 1.45;
 }
 .council-reader .cr-found li + li { border-top: 1px solid hsl(var(--border)); }

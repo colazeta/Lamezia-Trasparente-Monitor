@@ -514,7 +514,7 @@ export function Cronaca() {
         >
           <label className="cr-query">
             <span className="cr-query-name">Cerca nell’archivio</span>
-            <span className="cr-field">
+            <span className="cr-field civic-search">
               <Search size={18} aria-hidden="true" />
               <input
                 type="search"

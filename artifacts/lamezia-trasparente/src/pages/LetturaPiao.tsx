@@ -69,7 +69,7 @@ export function LetturaPiao() {
       <div
         role="group"
         aria-label="Filtra i rilievi"
-        className="pi-review-filters"
+        className="pi-review-filters civic-switch"
       >
         <button aria-pressed={!filtro} onClick={() => vai()}>
           Tutti <b>{rilievi.length}</b>

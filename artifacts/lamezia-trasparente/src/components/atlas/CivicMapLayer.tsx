@@ -38,7 +38,7 @@ type Location = {
   records: CivicRecord[];
 };
 type Model = ReturnType<typeof useCivicLayer>;
-const integer = (n: number) => n.toLocaleString("it-IT");
+const integer = (n: number) => n.toLocaleString("it-IT", { useGrouping: "always" });
 
 function centre(place: GeoMatch): Point | null {
   if (place.lat != null && place.lon != null) return [place.lat, place.lon];
@@ -686,7 +686,7 @@ export function CivicProfile({
   return (
     <aside
       aria-label="Riferimenti del luogo"
-      className="atlas-detail flex flex-col overflow-hidden rounded-[18px] border border-border bg-card shadow-lg"
+      className="atlas-detail flex flex-col overflow-hidden rounded-[var(--corner-sheet)] border border-border bg-card shadow-lg"
     >
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <MapPin className="size-5 shrink-0 text-primary" aria-hidden />

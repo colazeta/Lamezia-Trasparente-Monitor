@@ -23,7 +23,7 @@
 .lt-night {
   background: var(--night) url("../assets/leggende-notte.webp") center 44% /
     cover;
-  border-radius: 20px;
+  border-radius: var(--corner-sheet);
   padding: clamp(28px, 3vw, 48px) 5%;
   color: var(--paper);
 }
@@ -33,7 +33,7 @@
   align-items: center;
   gap: 9px;
   font-weight: 700;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .lt-night p,
 .lt-night em,
@@ -41,7 +41,7 @@
   color: var(--gold);
 }
 .lt-night p span {
-  font-size: 20px;
+  font-size: var(--type-20);
   line-height: 1;
 }
 .lt-night h1 {
@@ -57,7 +57,7 @@
 .lt-night div {
   display: flex;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 500;
   letter-spacing: 0.02em;
 }
@@ -87,7 +87,7 @@
 .lt-tools a {
   height: 44px;
   color: var(--dim);
-  font-size: 15px;
+  font-size: var(--type-15);
   font-weight: 600;
   border-bottom: 3px solid transparent;
 }
@@ -100,9 +100,9 @@
   height: 44px;
   background: hsl(var(--card));
   border: 1px solid var(--rule);
-  border-radius: 11px;
+  border-radius: var(--corner-panel);
   padding: 0 12px;
-  font-size: 14px;
+  font-size: var(--type-14);
   min-width: 0;
 }
 .lt-tools input,
@@ -139,13 +139,13 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-radius: 14px;
+  border-radius: var(--corner-panel);
   scroll-margin-top: 100px;
 }
 .lt-print {
   overflow: hidden;
   aspect-ratio: 1.55;
-  border-radius: 14px;
+  border-radius: var(--corner-panel);
   flex: none;
   background: var(--night);
 }
@@ -170,16 +170,16 @@
   min-width: 0;
 }
 .lt-kind {
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .lt-shelf h2 {
-  font: normal 25px/1.1 var(--serif);
+  font: normal var(--type-24)/1.1 var(--serif);
   letter-spacing: -0.03em;
   margin: 6px 0 14px;
   text-wrap: balance;
 }
 .lt-location {
-  font-size: 13px;
+  font-size: var(--type-13);
   width: 100%;
   margin-top: auto;
   gap: 5px;
@@ -208,7 +208,7 @@
   padding: 20px 0;
   margin-top: 32px;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: var(--type-14);
   align-items: start;
   gap: 20px;
   flex-wrap: wrap;
@@ -253,20 +253,20 @@
   min-width: 0;
 }
 .lt-spread aside p {
-  font-size: 13px;
+  font-size: var(--type-13);
   margin: 12px 0;
 }
 .lt-map {
   height: clamp(340px, 56vh, 660px);
-  border-radius: 16px;
+  border-radius: var(--corner-sheet);
   isolation: isolate;
   z-index: 0;
 }
 .lt-map .leaflet-tooltip {
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--type-12);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .lt-reader {
   max-width: 1140px;
@@ -287,7 +287,7 @@
 }
 .lt-place,
 .lt-credit {
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--dim);
 }
 .lt-credit {
@@ -298,11 +298,11 @@
   display: inline;
 }
 .lt-body {
-  font: normal 22px/1.55 var(--serif);
+  font: normal var(--type-22)/1.55 var(--serif);
   margin: 24px 0;
 }
 .lt-back {
-  font-size: 14px;
+  font-size: var(--type-14);
   min-height: 44px;
 }
 .lt-top {
@@ -345,7 +345,7 @@
     flex: 1;
   }
   .lt-tools label {
-    font-size: 16px;
+    font-size: var(--type-16);
     gap: 6px;
     padding: 0 9px;
   }
@@ -375,7 +375,7 @@
     margin-top: 12px;
   }
   .lt-body {
-    font-size: 20px;
+    font-size: var(--type-20);
   }
   .lt-foot {
     margin-top: 20px;
@@ -390,11 +390,11 @@
       linear-gradient(90deg, hsl(201 85% 9%/0.85), transparent 82%),
       url("../assets/leggende-notte.webp");
     background-position: 66% center;
-    border-radius: 14px;
+    border-radius: var(--corner-panel);
     padding: 24px 18px;
   }
   .lt-night p {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .lt-night h1 {
     font-size: clamp(35px, 10.5vw, 51px);
@@ -402,13 +402,13 @@
     text-shadow: 0 1px 5px var(--night);
   }
   .lt-night div {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .lt-tools select {
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   .lt-tools input::placeholder {
-    font-size: 14px;
+    font-size: var(--type-14);
   }
 }
 @media (max-width: 520px) {
@@ -431,7 +431,7 @@
   .lt-shelf .lt-print {
     width: 33%;
     aspect-ratio: 1.07;
-    border-radius: 11px;
+    border-radius: var(--corner-panel);
   }
   .lt-shelf .lt-print span {
     width: 139%;
@@ -441,20 +441,20 @@
     padding: 0;
   }
   .lt-shelf h2 {
-    font-size: 21px;
+    font-size: var(--type-20);
     margin: 5px 0 9px;
   }
   .lt-kind {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .lt-location {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .lt-tools label {
     padding: 0 7px;
   }
   .lt-foot {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .lt-reader h1 {
     font-size: 35px;
@@ -465,7 +465,7 @@
   gap: 20px 14px;
 }
 .lt-spread h2 {
-  font-size: 21px;
+  font-size: var(--type-20);
 }
 .lt-reader {
   scroll-margin-top: 85px;
@@ -502,7 +502,7 @@
 }
 .lt-context div + div p {
   margin-bottom: 16px;
-  font-size: 17px;
+  font-size: var(--type-17);
   line-height: 1.68;
 }
 @media (max-width: 1000px) {
@@ -511,7 +511,7 @@
     gap: 18px;
   }
   .lt-context div + div p {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
 }
 .lt-reader article {
@@ -543,7 +543,7 @@
   width: clamp(128px, 19%, 196px);
 }
 .lt-journey p {
-  font: italic 20px/1.45 var(--serif);
+  font: italic var(--type-20)/1.45 var(--serif);
   max-width: 58ch;
   margin: 9px 0;
 }
@@ -551,7 +551,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 16px;
+  font-size: var(--type-16);
   font-weight: 600;
   margin-top: 8px;
 }
@@ -576,7 +576,7 @@
     margin-bottom: 16px;
   }
   .lt-journey p {
-    font-size: 19px;
+    font-size: var(--type-18);
   }
 }
 .lt-night div {

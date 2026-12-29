@@ -24,7 +24,7 @@ import "./statistics.css";
 
 const TIMELINE_DAYS = 90;
 const number = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
-const millions = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const millions = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const directory = {
   section: "Osservatorio in cifre",

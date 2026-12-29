@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import data from "@/data/lameziaTouristStays2025.json";
 import { TOURISM_DISCLOSURE_PROPOSAL_URL } from "@/data/tourismDataContext";
 
-const number = new Intl.NumberFormat("it-IT");
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const month = new Intl.DateTimeFormat("it-IT", {
   month: "long",
   timeZone: "UTC",

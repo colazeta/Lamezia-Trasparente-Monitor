@@ -9,7 +9,6 @@
 }
 .lx-top,
 .lx-top a,
-.lx-search,
 .lx-list a,
 .lx-clear {
   display: flex;
@@ -38,7 +37,7 @@
   font-style: normal;
 }
 .lx-top a {
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   font-weight: 600;
   min-height: 44px;
 }
@@ -51,31 +50,16 @@
   margin-inline-start: auto;
 }
 @media (max-width: 380px) {
-  .lx-top:has(a[href="/novita"]) h1 { font-size: 1.65rem; }
+  .lx-top:has(a[href="/novita"]) h1 { font-size: var(--type-24); }
   .lx-top:has(a[href="/novita"]) a { gap: 4px; }
 }
 
-.lx-search {
-  border-radius: 14px;
-  background: hsl(var(--muted));
-  padding: 0 14px;
-}
-.lx-search input {
-  width: 100%;
-  min-width: 0;
-  background: transparent;
-  height: 46px;
-  color: inherit;
-  font: inherit;
-  outline: none;
-}
-.lx-search:focus-within,
 .lx :is(a, button):focus-visible {
   outline: 3px solid hsl(var(--primary));
   outline-offset: 2px;
 }
 .lx h2 {
-  font-size: 1.28rem;
+  font-size: var(--type-20);
   margin: 17px 0 9px;
 }
 .lx-grid {
@@ -99,7 +83,7 @@
   background-size: 300% 300%;
 }
 .lx-grid .lx-art {
-  border-radius: 13px;
+  border-radius: var(--corner-panel);
   margin-bottom: 7px;
 }
 .lx-clear {
@@ -121,13 +105,13 @@
   line-height: 1.32;
 }
 .lx-list strong {
-  font-size: 1.05rem;
+  font-size: var(--type-17);
   letter-spacing: -0.02em;
 }
 .lx-list small {
   display: block;
   color: hsl(var(--muted-foreground));
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   margin-top: 3px;
 }
 .lx-groups + .lx-list { margin-top: 18px; }
@@ -138,7 +122,7 @@
 .lx-list .lx-child {
   padding-left: 16px;
   min-height: 44px;
-  font-size: 0.94rem;
+  font-size: var(--type-15);
 }
 .lx a:hover,
 .lx-clear:hover {
@@ -182,7 +166,7 @@
     gap: 22px;
   }
   .lx-grid a {
-    font-size: 1.25rem;
+    font-size: var(--type-20);
     letter-spacing: -0.035em;
     text-align: left;
   }
@@ -192,7 +176,7 @@
     margin-bottom: 10px;
   }
   .lx h2 {
-    font-size: 1.54rem;
+    font-size: var(--type-24);
     margin: 12px 0 20px;
   }
   .lx-list a {

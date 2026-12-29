@@ -54,7 +54,7 @@ export default function HomeComune({now}:{now:Date}) {
         <Stamp date={date}/><span><b>Convocazioni</b>
           <strong>{shortSessionTitle(session.title.value)}</strong>
           {!upcoming && (session.sessionStatus.value!=="svolta" || session.sessionStatus.sourceStatus!=="verificato") && <small>Svolgimento da verificare</small>}
-          {research && <small>{researchLabel} · {research.articles.length} {research.articles.length===1 ? "articolo" : "articoli"} · {research.media.length} video</small>}
+          {research && <small>{researchLabel} · {research.articles.length} {research.articles.length===1 ? "articolo" : "articoli"}{research.media.length > 0 && ` · ${research.media.length} video`}</small>}
         </span></Link>}
       {decision && <Link className="civic-row" href={deliberaHref(decision)}>
         <Stamp date={decision.actDate!}/><span><b>Deliberazioni</b>

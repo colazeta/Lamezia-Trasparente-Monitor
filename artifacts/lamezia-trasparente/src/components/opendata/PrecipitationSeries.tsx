@@ -8,7 +8,7 @@ const months = [
   "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
   "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre",
 ];
-const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 });
 const mm = (value: number | null) =>
   value === null ? "Non disponibile" : `${number.format(value)} mm`;
 

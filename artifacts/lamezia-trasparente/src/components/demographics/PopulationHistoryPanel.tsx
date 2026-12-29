@@ -90,7 +90,7 @@ async function fetchPopulationHistory(): Promise<PopulationHistoryResponse> {
 }
 
 function formatPopulation(value: number) {
-  return new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(value);
 }
 
 function changeSince(points: PopulationPoint[], years: number) {

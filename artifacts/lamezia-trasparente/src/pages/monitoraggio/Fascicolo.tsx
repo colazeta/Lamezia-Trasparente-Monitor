@@ -278,7 +278,6 @@ export function Dettaglio({
         </button>
         {/^(?:cup:[A-Z]\d{2}[A-Z]\d{11}|cig:[A-Z0-9]{10})$/.test(f.id) && (
           <Link
-            className="mc-more"
             href={"/monitoraggio?incrocio=" + encodeURIComponent(f.id.slice(4))}
           >
             Cerca atti collegati
@@ -287,7 +286,6 @@ export function Dettaglio({
         <Copia link testo={() => assoluto("/monitoraggio?fascicolo=" + encodeURIComponent(f.id))} />
         {usaSchedeLocali() && f.verifiche.some((v) => v.codice === "cronologie") && (
           <Link
-            className="mc-more"
             href={"/monitoraggio/nuovo?fascicolo=" + encodeURIComponent(f.id)}
           >
             Aggiungi appunti

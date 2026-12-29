@@ -30,7 +30,7 @@ function AgeBands() {
         <h2>Età e sesso</h2>
         <small>ISTAT · 1° gen {ages.year}</small>
       </div>
-      <div className="sa-tabs">
+      <div className="sa-tabs civic-switch">
         {(["total", "male", "female"] as const).map((s, i) => (
           <button
             type="button"

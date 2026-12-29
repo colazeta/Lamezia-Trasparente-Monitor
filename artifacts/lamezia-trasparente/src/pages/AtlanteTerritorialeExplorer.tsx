@@ -1769,7 +1769,7 @@ function MapLegend({
                     height: symbolRadius(n, max) * 2,
                   }}
                 />
-                {n.toLocaleString("it-IT")}
+                {n.toLocaleString("it-IT", { useGrouping: "always" })}
               </span>
             ))}
             <span>n.d. · {summary.missingCount}</span>
@@ -1804,7 +1804,7 @@ function MapLegend({
           ))}
         </span>
         <span className="flex items-center justify-between gap-2">
-          <span>{change ? "Calo" : summary.min?.toLocaleString("it-IT")}</span>
+          <span>{change ? "Calo" : summary.min?.toLocaleString("it-IT", { useGrouping: "always" })}</span>
           <span>
             <span
               className="mr-1 inline-block h-2 w-3 border border-dashed"
@@ -1813,7 +1813,7 @@ function MapLegend({
             n.d. · {summary.missingCount}
           </span>
           <span>
-            {change ? "Aumento" : summary.max?.toLocaleString("it-IT")}
+            {change ? "Aumento" : summary.max?.toLocaleString("it-IT", { useGrouping: "always" })}
           </span>
         </span>
       </summary>
@@ -1997,7 +1997,7 @@ function EmptyState() {
 }
 
 function formatInteger(value: number) {
-  return new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(
+  return new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(
     value,
   );
 }
@@ -2236,7 +2236,7 @@ function downloadMapSvg({
     })
     .join("")}
   <g font-family="Arial, sans-serif" font-size="13" fill="${atlasColors.ink}">
-  ${symbols ? `<circle cx="65" cy="690" r="15" fill="${atlasColors.symbol}"/><text x="90" y="695">${summary.max?.toLocaleString("it-IT")} · area proporzionale al conteggio</text><text x="48" y="723">Sezioni chiare senza cerchio · valore zero</text>` : classes.map((bin, i) => `<rect x="${padding + i * 190}" y="690" width="172" height="12" fill="${bin.color}"/><text x="${padding + i * 190}" y="723">${escapeXml(scaleLabel(classes, i, activeIndicator.id.startsWith("variazione-")))}</text>`).join("")}
+  ${symbols ? `<circle cx="65" cy="690" r="15" fill="${atlasColors.symbol}"/><text x="90" y="695">${summary.max?.toLocaleString("it-IT", { useGrouping: "always" })} · area proporzionale al conteggio</text><text x="48" y="723">Sezioni chiare senza cerchio · valore zero</text>` : classes.map((bin, i) => `<rect x="${padding + i * 190}" y="690" width="172" height="12" fill="${bin.color}"/><text x="${padding + i * 190}" y="723">${escapeXml(scaleLabel(classes, i, activeIndicator.id.startsWith("variazione-")))}</text>`).join("")}
   <rect x="1010" y="690" width="140" height="12" fill="${atlasFill(null, classes)}"/><text x="1010" y="723">Senza dato</text>
   <text x="48" y="787">${escapeXml(activeIndicator.unitLabel)} · ${symbols ? "Il simbolo rappresenta il totale della sezione. Il punto interno serve soltanto a collocarlo." : activeIndicator.id.startsWith("variazione-") ? "Il confronto risente anche dei cambiamenti di localizzazione ISTAT." : "Classi per quantili. I valori uguali ricadono nella stessa classe."}</text>
   </g>

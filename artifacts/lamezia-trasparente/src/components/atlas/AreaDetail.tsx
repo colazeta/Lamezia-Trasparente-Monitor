@@ -101,7 +101,7 @@ export function AreaDetail({
   return (
     <aside
       aria-label="Dettaglio area Atlante"
-      className="atlas-detail flex flex-col overflow-hidden rounded-[18px] border border-border bg-card text-foreground shadow-lg"
+      className="atlas-detail flex flex-col overflow-hidden rounded-[var(--corner-sheet)] border border-border bg-card text-foreground shadow-lg"
     >
       <div className="flex shrink-0 items-center gap-2.5 border-b border-border px-4 py-3">
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
@@ -243,9 +243,9 @@ export function AreaDetail({
               {[
                 [
                   "Sezioni con dato",
-                  summary.availableCount.toLocaleString("it-IT"),
+                  summary.availableCount.toLocaleString("it-IT", { useGrouping: "always" }),
                 ],
-                ["Senza dato", summary.missingCount.toLocaleString("it-IT")],
+                ["Senza dato", summary.missingCount.toLocaleString("it-IT", { useGrouping: "always" })],
                 ["Minimo", profileValue(summary.min, unit)],
                 ["Massimo", profileValue(summary.max, unit)],
               ].map(([label, amount]) => (

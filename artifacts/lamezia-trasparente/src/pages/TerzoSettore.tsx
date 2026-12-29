@@ -1,5 +1,6 @@
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import {
   SEZIONI,
   beneficiari,
@@ -213,13 +214,16 @@ function Elenco() {
   return (
     <>
       <div className="ets-filtri">
-        <input
-          type="search"
-          value={testo}
-          onChange={(e) => setTesto(e.target.value)}
-          placeholder="Cerca un ente"
-          aria-label="Cerca un ente per nome"
-        />
+        <label className="civic-search">
+          <Search aria-hidden="true" />
+          <input
+            type="search"
+            value={testo}
+            onChange={(e) => setTesto(e.target.value)}
+            placeholder="Cerca un ente"
+            aria-label="Cerca un ente per nome"
+          />
+        </label>
         <select
           value={sezione}
           onChange={(e) => setSezione(e.target.value)}
