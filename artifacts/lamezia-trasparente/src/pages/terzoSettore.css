@@ -1,7 +1,7 @@
 /* Un quadrato per ente: pieno se riceve il 5 per mille, vuoto se solo ammesso. */
 .ets-page {
   --ets: hsl(var(--primary));
-  width: min(100% - 2 * var(--civic-gutter, 1rem), 57.5rem);
+  width: min(100% - 2 * var(--civic-gutter, 1rem), 75rem);
   margin: auto;
   padding-bottom: 64px;
   color: hsl(var(--foreground));
@@ -184,8 +184,8 @@
 
 .ets-page button,
 .ets-filtri > * {
-  min-height: 44px;
-  border: 1px solid hsl(var(--border));
+  min-height: var(--control-height);
+  border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   background: transparent;
   color: inherit;
@@ -211,7 +211,6 @@
   flex: 1 1 240px;
   min-width: 0;
   padding: 0 14px;
-  border-color: hsl(var(--border));
   background: hsl(var(--card));
   font-size: var(--type-16);
 }
@@ -259,5 +258,14 @@
 @media (min-width: 760px) {
   .ets-page {
     padding-top: 56px;
+  }
+}
+@media (min-width: 64rem) {
+  .ets-elenco {
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .ets-elenco li {
+    break-inside: avoid;
   }
 }

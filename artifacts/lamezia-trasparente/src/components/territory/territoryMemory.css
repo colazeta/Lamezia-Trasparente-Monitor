@@ -1,19 +1,6 @@
-.tm-nav {
-  display: flex;
-  gap: 1.35rem;
+.civic-service-shell .tm-nav {
+  justify-content: flex-start;
   margin: 0 0 1.3rem;
-  border-bottom: 1px solid var(--ct-line);
-}
-.tm-nav a {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  padding: 0.36rem 0;
-  border-bottom: 3px solid transparent;
-}
-.tm-nav a[aria-current] {
-  color: hsl(var(--foreground));
-  border-color: var(--ct-action);
 }
 .tm-profile,
 .tm-results {
@@ -337,10 +324,6 @@
   }
 }
 @media (max-width: 680px) {
-  .tm-nav {
-    font-size: var(--type-14);
-    gap: 1.15rem;
-  }
   .ct-filters.tm-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.65rem;

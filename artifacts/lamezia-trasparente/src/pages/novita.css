@@ -11,8 +11,11 @@
   --news-legalita: hsl(22 48% 32%);
   --news-dati: hsl(150 65% 29%);
   --news-partecipa: hsl(334 72% 44%);
-  max-width: 54rem;
   padding-block: 1.25rem 2rem;
+}
+/* Il titolo sta sulla griglia del sito, la lettura ha una misura più corta. */
+.news > :not(.lumera-cover) {
+  max-width: 54rem;
 }
 .dark .news {
   --news-oggi: hsl(199 85% 62%);

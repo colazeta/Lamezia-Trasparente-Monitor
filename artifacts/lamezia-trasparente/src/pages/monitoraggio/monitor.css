@@ -45,14 +45,15 @@
 .mc-bar,.mc-bar i{display:block;height:6px;border-radius:var(--corner-mark);background:hsl(var(--coverage-text) / .22)}
 .mc-bar i{background:var(--signal)}
 .mc-filters{margin:1rem 0 .65rem;grid-template-columns: 1.6fr 1fr;gap:.6rem}
-.mc select,.mc textarea,.mc-tools button,.mc-quick button {background:var(--paper);border:1px solid hsl(var(--field-line));border-radius:var(--radius)}
-.mc select,.mc-tools button,.mc-quick button {display:flex;align-items:center;gap:.45rem;padding:0 .8rem;min-width:0}
+.mc select,.mc textarea,.mc-tools :is(a,button),.mc-quick button {background:var(--paper);border:1px solid hsl(var(--field-line));border-radius:var(--radius)}
+.mc select,.mc-tools :is(a,button),.mc-quick button {display:flex;align-items:center;gap:.45rem;padding:0 .8rem;min-width:0}
 .mc textarea,.mc select,.mc input{width:100%;font-size:var(--type-16);min-width:0}
 .mc input{min-height:46px;color:var(--ink);background:transparent}
 .mc input::placeholder{color:var(--sub)}
 .mc textarea{padding:.75rem;min-height:6rem}
 .mc .mc-quick button,.mc-tools{font-size:var(--type-13)}
-.mc :is(.mc-quick,.mc-tools) button:hover{background:var(--tint)}
+.mc .mc-tools a{color:var(--ink);font-weight:650;text-decoration:none}
+.mc :is(.mc-quick button,.mc-tools :is(a,button)):hover{background:var(--tint)}
 .mc :is(.mc-quick,.mc-tools) button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .mc>p,.mc-alert,.mc-method p{margin:.5rem 0;font-size:var(--type-14)}
 .mc-results{min-height:48px}
@@ -81,7 +82,7 @@
 .mc-time li:before{content:"";position:absolute;top:.8rem;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .mc .mc-time a,.mc .mc-lotti a{min-height:0}
 .mc-text{white-space:pre-wrap}
-.mc-more,.mc-tools a,.mc-back:not(.mc-initial){display:inline-flex;align-items:center;gap:.4rem}
+.mc-more,.mc-back:not(.mc-initial){display:inline-flex;align-items:center;gap:.4rem}
 .mc-method{border-top:1px solid var(--rule);margin-top:1rem}
 .mc-method summary,.mc-more{font-size:var(--type-14)}
 .mc-private select{margin-top:.4rem}
@@ -101,7 +102,7 @@
   /* Le stesse scelte sono nel menu qui sopra. */
   .mc-quick{display:none}
   .mc-tools{gap:.35rem}
-  .mc-tools button{padding:0 .6rem}
+  .mc-tools :is(a,button){padding:0 .6rem}
   .mc .mc-list button[aria-current=true]{background:none;box-shadow:none}
   .mc-lotti{padding:.65rem}
   .mc-tools button{font-size:var(--type-13)}

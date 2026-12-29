@@ -2,7 +2,7 @@
   --sp-olive: hsl(78 34% 38%);
   --sp-wine: hsl(335 38% 38%);
   --sp-citrus: hsl(26 78% 54%);
-  width: min(100% - 2 * var(--civic-gutter, 1rem), 57.5rem);
+  width: min(100% - 2 * var(--civic-gutter, 1rem), 75rem);
   margin: auto;
   padding-bottom: 64px;
   color: hsl(var(--foreground));

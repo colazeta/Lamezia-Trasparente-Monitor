@@ -315,6 +315,16 @@
 
   html {
     scroll-padding-top: 5rem;
+    /* Una pagina corta non sposta la griglia di quella lunga. */
+    scrollbar-gutter: stable;
+  }
+  /* Le mappe arrivano al bordo: lì la barra non c’è mai. */
+  html:has([data-atlas="true"]) {
+    scrollbar-gutter: auto;
+  }
+  /* Con lo spazio già riservato, le finestre non devono compensarlo. */
+  html:not(:has([data-atlas="true"])) body[data-scroll-locked] {
+    margin-right: 0 !important;
   }
   /* La barra in basso galleggia: chi scorre con Tab deve vedere dove si trova. */
   @media (max-width: 63.99rem) {

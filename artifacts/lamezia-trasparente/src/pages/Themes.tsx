@@ -902,7 +902,7 @@ export function Themes() {
     >
       {data ? (
         <>
-          <nav className="ct tm-nav" aria-label="Viste dell’atlante">
+          <nav className="civic-views tm-nav" aria-label="Viste dell’atlante">
             {journey && (
               <Link href={territoryHref(journey)} state={{ ltAtlas: journey }}>
                 Riprendi la mappa

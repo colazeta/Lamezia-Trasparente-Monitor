@@ -1,7 +1,9 @@
 .favorites {
   --serif: Georgia, "Times New Roman", serif;
-  max-width: 62rem;
   padding-block: 1.25rem 2rem;
+}
+.favorites > :not(.lumera-cover) {
+  max-width: 62rem;
 }
 .favorites h2 {
   display: flex;
