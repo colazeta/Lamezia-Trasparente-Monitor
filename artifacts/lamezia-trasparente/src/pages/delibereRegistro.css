@@ -228,8 +228,3 @@
 .decisions-controls .acts-filters select {
   max-width: 100%;
 }
-
-/* La freccia sta sullo stesso filetto della riga. */
-.acts-row.decision-entry {
-  background: linear-gradient(var(--dr-rule), var(--dr-rule)) bottom / 100% 1px no-repeat var(--dr-paper);
-}
