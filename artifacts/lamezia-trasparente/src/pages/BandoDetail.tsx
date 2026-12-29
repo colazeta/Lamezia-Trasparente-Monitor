@@ -14,9 +14,6 @@ import {
   CircleSlash,
   CircleHelp,
   ExternalLink,
-  FileText,
-  FileSignature,
-  Landmark,
   Link2,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -106,21 +103,18 @@ function formatCurrency(value: number | string | null | undefined) {
 
 const MATCH_META: Record<
   string,
-  { label: string; icon: typeof FileText; href: (m: BandoMatch) => string | null }
+  { label: string; href: (m: BandoMatch) => string | null }
 > = {
   publication: {
     label: "Atto / Pubblicazione",
-    icon: FileText,
     href: () => null,
   },
   contract: {
     label: "Contratto",
-    icon: FileSignature,
     href: (m) => (m.contractId != null ? `/contratti/${m.contractId}` : null),
   },
   pnrr: {
     label: "Progetto PNRR",
-    icon: Landmark,
     href: () => "/pnrr",
   },
 };
@@ -299,14 +293,10 @@ export function BandoDetail() {
 
 function MatchRow({ match }: { match: BandoMatch }) {
   const meta = MATCH_META[match.targetType] ?? MATCH_META.publication;
-  const Icon = meta.icon;
   const internalHref = meta.href(match);
 
   const content = (
     <div className="flex items-start gap-3 rounded-lg border border-border p-3 transition-colors hover:border-brand/50">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-        <Icon className="h-4 w-4" />
-      </div>
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="secondary" className="text-xs">

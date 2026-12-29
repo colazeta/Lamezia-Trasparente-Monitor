@@ -9,7 +9,7 @@ import {
 
 function RelationEvidence({ relation }: { relation: ProposalSessionRelation }) {
   return (
-    <div className="mt-1 space-y-1 text-xs leading-relaxed text-muted-foreground">
+    <div className="mt-1 max-w-3xl space-y-1 text-sm leading-relaxed text-muted-foreground">
       <p>
         {relation.kind === "official_agenda_topic"
           ? "Calendarizzazione documentata · ordine del giorno ufficiale"
@@ -41,7 +41,7 @@ export function ProposalSessionLinks({
   if (!relations.length) return null;
   return (
     <section aria-label="Sedute collegate" className="mt-3 border-t border-border py-3">
-      <Heading className="text-sm font-semibold">Sedute collegate</Heading>
+      <Heading className={Heading === "h2" ? "text-lg font-semibold tracking-tight" : "text-sm font-semibold"}>Sedute collegate</Heading>
       <ul className="mt-2 space-y-3">
         {relations.map((relation) => (
           <li key={relation.id}>

@@ -497,7 +497,7 @@ export function Opendata() {
       )}
       {(!selectedArchiveItem && !selectedTheme || keepAtlas) && (
         <div hidden={!!selectedArchiveItem || !!selectedTheme}>
-          <Suspense fallback={<h1>Open Data</h1>}>
+          <Suspense fallback={<div className="od-wait"><h1>Open Data</h1></div>}>
             <StatisticalAtlas catalog={atlasCatalog} open={(id) => selectDataset(id, false, true)} />
           </Suspense>
         </div>

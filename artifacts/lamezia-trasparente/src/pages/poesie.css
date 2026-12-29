@@ -27,78 +27,78 @@
 .poetry svg {
   flex-shrink: 0;
 }
-.po-head,
-.po-spread {
+.pz-head,
+.pz-spread {
   display: grid;
   align-items: center;
 }
-.po-head {
+.pz-head {
   grid-template-columns: 58% 42%;
   padding: 1rem 0;
 }
-.po-head img {
+.pz-head img {
   width: 100%;
   height: auto;
   mix-blend-mode: multiply;
 }
-.dark .po-head img {
+.dark .pz-head img {
   mix-blend-mode: screen;
   filter: invert(1) hue-rotate(180deg);
 }
-.po-label {
+.pz-label {
   font-size: .75rem;
   font-weight: 700;
   color: var(--rust);
 }
-.po-head h1 {
+.pz-head h1 {
   font: bold clamp(2.4rem, 4.6vw, 4.5rem)/1.07 var(--serif);
   letter-spacing: -0.05em;
   margin: 0.55rem 0;
 }
-.po-head h1 em {
+.pz-head h1 em {
   color: var(--rust);
   font-weight: 400;
 }
-.po-head a,
-.po-source,
-.po-controls button,
-.po-turn button,
-.po-search,
-.po-controls,
-.po-turn,
-.po-words {
+.pz-head a,
+.pz-source,
+.pz-controls button,
+.pz-turn button,
+.pz-search,
+.pz-controls,
+.pz-turn,
+.pz-words {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
-.po-head a,
-.po-source {
+.pz-head a,
+.pz-source {
   width: fit-content;
   font-size: 0.88rem;
   font-weight: 600;
   min-height: 44px;
 }
-.po-spread {
+.pz-spread {
   grid-template-columns: minmax(18rem, 32%) 1fr;
   align-items: stretch;
   background: var(--sheet);
   border-block: 1px solid var(--line);
   box-shadow: 0 8px 24px -16px hsl(var(--foreground) / 0.22);
 }
-.po-catalog {
+.pz-catalog {
   background: hsl(var(--card));
   border-right: 1px solid var(--line);
   min-width: 0;
   padding: 1.15rem 1rem 0;
 }
-.po-filters {
+.pz-filters {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 0.45rem;
   margin-top: 0.55rem;
 }
-.po-search,
-.po-filters select {
+.pz-search,
+.pz-filters select {
   border: 1px solid color-mix(in srgb, var(--ink) 32%, var(--sheet));
   background: var(--sheet);
   border-radius: 0.4rem;
@@ -107,40 +107,40 @@
   min-width: 0;
   color: var(--ink);
 }
-.po-filters select {
+.pz-filters select {
   font-size: 0.875rem;
   text-overflow: ellipsis;
 }
-.po-search input {
+.pz-search input {
   width: 100%;
   min-width: 0;
   height: 44px;
   background: transparent;
 }
-.po-search input::placeholder {
+.pz-search input::placeholder {
   color: var(--faint);
 }
-.po-controls {
+.pz-controls {
   justify-content: space-between;
   font-size: 0.85rem;
   color: var(--faint);
   min-height: 3rem;
 }
-.po-controls button {
+.pz-controls button {
   font-weight: 600;
   color: var(--rust);
   min-height: 44px;
 }
-.po-controls .po-toggle {
+.pz-controls .pz-toggle {
   display: none;
 }
-.po-index {
+.pz-index {
   position: relative;
   max-height: clamp(28rem, 63vh, 42rem);
   overflow-y: auto;
   scrollbar-width: thin;
 }
-.po-index button {
+.pz-index button {
   display: grid;
   grid-template-columns: 1.9rem 1fr;
   width: 100%;
@@ -148,23 +148,23 @@
   padding: 0.9rem 0.65rem;
   text-align: left;
 }
-.po-index strong {
+.pz-index strong {
   display: block;
   font: 600 1.15rem/1.2 var(--serif);
 }
-.po-index small,
-.po-index button > span:first-child {
+.pz-index small,
+.pz-index button > span:first-child {
   color: var(--faint);
   font-size: 0.82rem;
 }
-.po-index small {
+.pz-index small {
   display: block;
   margin-top: 0.22rem;
 }
-.po-index button[aria-current] {
+.pz-index button[aria-current] {
   background: color-mix(in srgb, var(--rust) 7%, var(--sheet));
 }
-.po-index button[aria-current] strong {
+.pz-index button[aria-current] strong {
   color: var(--rust);
 }
 .poetry article {
@@ -176,13 +176,13 @@
   );
   scroll-margin-top: 6rem;
 }
-.po-turn {
+.pz-turn {
   justify-content: space-between;
   padding: 0.75rem 1.2rem 0;
   color: var(--faint);
   font: italic 1rem var(--serif);
 }
-.po-turn button {
+.pz-turn button {
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--ink);
@@ -190,34 +190,34 @@
   width: 44px;
   height: 44px;
 }
-.po-turn button:disabled {
+.pz-turn button:disabled {
   opacity: 0.42;
   cursor: default;
 }
-.po-turn button:not(:disabled):hover {
+.pz-turn button:not(:disabled):hover {
   background: var(--ink);
   color: var(--sheet);
 }
-.po-page,
-.po-empty {
+.pz-page,
+.pz-empty {
   max-width: 44rem;
   margin: auto;
   padding: 0 clamp(1.25rem, 4vw, 4rem) 2rem;
   text-align: center;
 }
-.po-page h2 {
+.pz-page h2 {
   font: 600 clamp(2rem, 3.55vw, 3.3rem)/1.06 var(--serif);
   letter-spacing: -0.035em;
   text-wrap: balance;
   margin: 0.6rem 0;
 }
-.po-sign {
+.pz-sign {
   font: italic 1.3rem var(--serif);
 }
-.po-page .save-button {
+.pz-page .save-button {
   margin-top: 0.9rem;
 }
-.po-page blockquote {
+.pz-page blockquote {
   white-space: pre-line;
   margin: 1.65rem auto 1.5rem;
   width: fit-content;
@@ -226,7 +226,7 @@
   font: italic clamp(1.35rem, 2.1vw, 1.85rem)/1.37 var(--serif);
   color: var(--rust);
 }
-.po-page blockquote::before {
+.pz-page blockquote::before {
   content: "";
   display: block;
   width: 2.5rem;
@@ -234,47 +234,47 @@
   background: var(--rust);
   margin: 0 auto 1.3rem;
 }
-.po-note {
+.pz-note {
   font: 1.14rem/1.55 var(--serif);
   text-wrap: pretty;
   text-align: left;
 }
-.po-source {
+.pz-source {
   background: var(--ink);
   color: var(--sheet);
   border-radius: 0.35rem;
   padding: 0.65rem 1.1rem;
   margin: 1.3rem auto 0.65rem;
 }
-.po-credit {
+.pz-credit {
   color: var(--faint);
   font-size: 0.84rem;
   margin-top: 0.55rem;
   text-wrap: balance;
 }
-.po-page section {
+.pz-page section {
   border-top: 1px solid var(--line);
   margin-top: 1.35rem;
   padding-top: 1.1rem;
 }
-.po-words {
+.pz-words {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.1rem 1.1rem;
   margin-top: 0.35rem;
 }
-.po-words a {
+.pz-words a {
   font-size: 0.86rem;
   padding: 0.6rem 0.15rem;
   color: var(--faint);
 }
-.po-words b {
+.pz-words b {
   font: 600 1.08rem var(--serif);
   color: var(--ink);
   margin-right: 0.2rem;
 }
-.po-words .po-all,
-.po-empty button {
+.pz-words .pz-all,
+.pz-empty button {
   color: var(--rust);
   font-weight: 600;
 }
@@ -293,62 +293,62 @@
   margin-bottom: 0.55rem;
 }
 @media (max-width: 780px) {
-  .po-head {
+  .pz-head {
     grid-template-columns: 1fr;
     padding-bottom: 0.5rem;
     position: relative;
   }
-  .po-head h1 {
+  .pz-head h1 {
     font-size: clamp(2rem, 7.8vw, 3.5rem);
   }
-  .po-head img {
+  .pz-head img {
     position: absolute;
     width: 37%;
     right: 0;
     bottom: 0.4rem;
     max-width: 10rem;
   }
-  .po-head a {
+  .pz-head a {
     margin-top: 0.7rem;
   }
-  .po-spread {
+  .pz-spread {
     display: block;
   }
-  .po-catalog {
+  .pz-catalog {
     padding: 0.75rem 0.75rem 0;
     border-right: none;
     border-bottom: 1px solid var(--line);
   }
-  .po-controls .po-toggle {
+  .pz-controls .pz-toggle {
     display: flex;
   }
-  .po-index[data-expanded="false"] {
+  .pz-index[data-expanded="false"] {
     display: none;
   }
-  .po-index {
+  .pz-index {
     max-height: 45vh;
   }
-  .po-turn {
+  .pz-turn {
     padding: 0.6rem 0.85rem 0;
   }
-  .po-page {
+  .pz-page {
     padding: 0 1.1rem 1.25rem;
   }
-  .po-page h2 {
+  .pz-page h2 {
     font-size: clamp(1.9rem, 7vw, 2.5rem);
   }
-  .po-page blockquote {
+  .pz-page blockquote {
     margin: 1.1rem auto;
     font-size: 1.35rem;
   }
-  .po-empty {
+  .pz-empty {
     padding-top: 2rem;
   }
-  .po-filters select {
+  .pz-filters select {
     font-size: 1rem;
     padding: 0 0.3rem;
   }
-  .po-sign {
+  .pz-sign {
     font-size: 1.13rem;
   }
 }

@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-29",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Nell’Albo prima l’atto",
+    text: "Ogni pubblicazione si apre con il documento e i suoi dati. Cronologia e collegamenti stanno accanto.",
+    href: "/albo/",
+    ref: 2702,
+  },
+  {
+    on: "2026-12-29",
     branch: "sito",
     kind: "revision",
     title: "Schede con la stessa testata",

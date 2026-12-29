@@ -291,6 +291,12 @@
   html {
     scroll-padding-top: 5rem;
   }
+  /* La barra in basso galleggia: chi scorre con Tab deve vedere dove si trova. */
+  @media (max-width: 63.99rem) {
+    html {
+      scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    }
+  }
 
   body {
     @apply font-sans antialiased leading-relaxed bg-background text-foreground selection:bg-brand/25 selection:text-foreground;
