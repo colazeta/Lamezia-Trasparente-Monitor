@@ -332,6 +332,29 @@ function VoteItem({
   );
 }
 
+/** The page arrives after its address: go to the votes once they are there. */
+function useVotesAnchor(id: string) {
+  useEffect(() => {
+    if (window.location.hash === "#" + id)
+      document.getElementById(id)?.scrollIntoView?.();
+  }, [id]);
+}
+
+/** «Voto in Consiglio» on the page of one act. */
+export function ActVote({ d }: { d: Decision }) {
+  useVotesAnchor("votazioni");
+  return (
+    <section
+      id="votazioni"
+      className="sv-vote scroll-mt-36"
+      aria-labelledby="delibera-voto"
+    >
+      <h2 id="delibera-voto">Voto in Consiglio</h2>
+      <VoteResult d={d} />
+    </section>
+  );
+}
+
 /** The act named in the address opens first, otherwise the first of the list. */
 function useOpen(rows: readonly Decision[]) {
   const [open, setOpen] = useState<number | null>(() => {
@@ -355,6 +378,7 @@ export function VoteAgenda({
   items: readonly string[];
   sources: readonly { publicationNumber: string; sourceUrl?: string | null }[];
 }) {
+  useVotesAnchor("ordine-del-giorno");
   const rows = items.map((title) =>
     decisions.find(
       (d) => d.proposal && title.includes("(proposta n. " + d.proposal + ")"),
@@ -386,6 +410,7 @@ export function VoteAgenda({
 
 /** Votes of a sitting whose agenda was never published as text. */
 export function SessionVoteList({ session }: { session: string }) {
+  useVotesAnchor("votazioni");
   const rows = decisionsOf(session);
   const state = useOpen(rows);
   const missing = actsWithoutText(session);

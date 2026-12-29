@@ -12,7 +12,7 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import { ALBO_VERIFICATION_LABELS } from "@/data/alboStatus";
 import { elencoArticoli, normeCambiateDa } from "@/data/norme";
 import { decisionOf } from "@/data/sessionVotes";
-import { VoteResult } from "@/components/launch/SessionVotes";
+import { ActVote } from "@/components/launch/SessionVotes";
 import { useDelibere } from "@/hooks/useDelibere";
 import {
   findPublication,
@@ -261,16 +261,7 @@ function Delibera({
               </>
             ) : null}
           </div>
-          {vote && (
-            <section
-              id="votazioni"
-              className="sv-vote scroll-mt-36"
-              aria-labelledby="delibera-voto"
-            >
-              <h2 id="delibera-voto">Voto in Consiglio</h2>
-              <VoteResult d={vote} />
-            </section>
-          )}
+          {vote && <ActVote key={vote.number} d={vote} />}
         </div>
         <div className="decision-side">
           <details className="decision-data">
