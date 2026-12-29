@@ -360,6 +360,63 @@
     "verifica": "2026-12-27"
   },
   {
+    "giorno": "2025-09-11",
+    "titolo": "Nuovo cedimento nello stabile già evacuato",
+    "testo": "Una seconda parte dell’edificio già colpito dal crollo del 2 settembre ha ceduto. Sul posto sono intervenuti i vigili del fuoco e le forze dell’ordine.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-nuovo-crollo-al-palazzo-di-via-galluppi-paura-e-apprensione-tra-i-residenti.html",
+        "pubblicata": "2025-09-11",
+        "id": "3e1e9459-5f8b-581f-b442-e56496feb5ec"
+      },
+      {
+        "url": "https://www.lacnews24.it/cronaca/palazzo-crollato-a-lamezia-attimi-di-paura-tra-i-residenti-per-un-nuovo-cedimento-rrkc19rp",
+        "pubblicata": "2025-09-11",
+        "id": "8eeff6c0-56e0-5d6b-9b1b-e939cb044756"
+      },
+      {
+        "url": "https://cityonelamezia.it/2025/09/11/cede-ancora-il-palazzo-di-via-galluppi-cresce-la-preoccupazione/",
+        "pubblicata": "2025-09-11",
+        "id": "0e9cb05f-8a79-5074-a2fd-3f9ebabc2df2"
+      }
+    ],
+    "codice": "CG05",
+    "id": "ff681375-488e-5913-b55a-31d7c44e8b70",
+    "verifica": "2026-12-29",
+    "luogo": "comune"
+  },
+  {
+    "giorno": "2025-09-02",
+    "titolo": "Crollo parziale di una facciata",
+    "testo": "È crollata la facciata laterale di un edificio residenziale. I soccorritori non hanno riscontrato feriti. Il Comune ha disposto accertamenti e lo sgombero precauzionale degli immobili interessati.",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-crollo-facciata-laterale-di-un-edificio-nessun-ferito/",
+        "pubblicata": "2025-09-02",
+        "id": "ecc86a67-0ae5-521b-88ee-fc88db32f537"
+      },
+      {
+        "url": "https://www.lacnews24.it/cronaca/lamezia-terme-crolla-un-facciata-laterale-di-un-palazzo-non-si-registrano-feriti-ym9ty7x0",
+        "pubblicata": "2025-09-02",
+        "id": "aff2ae03-2b1d-506f-9dd3-6cd88c007df3"
+      },
+      {
+        "url": "https://www.lametino.it/ultimora/crollo-facciata-a-lamezia-procura-apre-un-inchiesta-salgono-a-15-le-famiglie-sgomberate.html",
+        "pubblicata": "2025-09-03",
+        "id": "9ee9e66c-42d3-5915-9dcf-8983b556faf6"
+      },
+      {
+        "url": "https://cityonelamezia.it/2025/09/05/crollo-a-sambiase-il-sindaco-firma-ordinanza-urgente-30-giorni-per-messa-in-sicurezza/",
+        "pubblicata": "2025-09-05",
+        "id": "fd59ab7b-d6d9-5485-81c2-94eb17f1314c"
+      }
+    ],
+    "codice": "CG05",
+    "id": "bfe3cf34-6056-51b9-8144-c18f1dd5d29e",
+    "verifica": "2026-12-29",
+    "luogo": "comune"
+  },
+  {
     "giorno": "2025-08-18",
     "titolo": "Due auto si scontrano in via delle Rose",
     "testo": "Due auto si sono scontrate in serata. Quattro persone sono state soccorse e portate in ospedale.",
