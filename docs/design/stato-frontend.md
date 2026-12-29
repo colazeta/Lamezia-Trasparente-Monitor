@@ -10,7 +10,7 @@ Ultimo aggiornamento: 29 dicembre 2026, base `679841f1`.
 |---|---|
 | Qualità visiva, componenti comuni, archivi, schede, temi, mobile | Claude, su mandato del responsabile del 28 dicembre 2026 |
 | Aperture delle raccolte, compresi Vivere Lamezia A (#2684) e Legalità C8 (#2682) | Claude, su indicazione diretta del responsabile del 29 dicembre 2026 |
-| I nove livelli dell’Atlante B5 (#2687) | Codex |
+| L’Atlante unico (#2722), che prende il posto dei nove livelli B5 (#2687) | Claude, su indicazione diretta del responsabile del 29 dicembre 2026 |
 | Acquisizione dei dati, pubblicazione, automazioni | Codex, #2590 e #2289 |
 
 La logica di confronto di Legalità C8 viene dalla PR #2688 di Codex e si riusa così com’è.
@@ -23,6 +23,7 @@ La logica di confronto di Legalità C8 viene dalla PR #2688 di Codex e si riusa 
 - Gerarchia affidata a filetti, allineamenti e peso del carattere. Le schede con bordo servono quando contengono un grafico da confrontare, come in Open Data.
 - Un solo raggio per comandi e campi, `var(--radius)`. Le pillole restano solo nelle pagine con un’opera propria e nei prototipi approvati.
 - Un colore per ramo (`branches.css`), blu per le azioni, vermiglio per Segnala e per le eccezioni.
+- Sul telefono una barra sola, al bordo in ogni pagina: Oggi, Cerca, Esplora. In testata restano la lampada e il nome a ogni larghezza. Segnala sta in testata dal computer e in Partecipa dal telefono, finché l’invio non è attivo.
 - Un foglio di stile per pagina, con nomi che nessun’altra pagina usa: i fogli restano caricati quando si passa dall’una all’altra. `fogli-stile.test.ts` controlla le coppie che si sono già scontrate.
 - Righe apribili come impianto comune degli elenchi: Fonti, Stato delle fonti, Feed, API.
 
@@ -56,7 +57,7 @@ I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di
 | `/esplora/osservatorio` | D2, con filetti al posto dei riquadri | #2674, [scheda](versions/osservatorio-d2.json) | Online |
 | `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | Online |
 | `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | Online |
-| `/esplora/mappe` | B5 rivista il 29 dicembre 2026 su indicazione del responsabile: nove temi, una statistica alla volta, un secondo tema come cerchi o linee | #2687, [metodo](../geo/atlante-unico.md) | In revisione |
+| `/esplora/mappe` | B5 rivista il 29 dicembre 2026 su indicazione del responsabile: nove temi, una statistica alla volta, un secondo tema come cerchi o linee | #2722, [metodo](../geo/atlante-unico.md) | Online |
 | `/cronaca/` | Registro v2, Mappa v3, Scheda, Statistiche v3 | [prototipi](riferimenti-2026-12-28/README.md), #2713 | Online |
 | `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | Online |
 

@@ -130,6 +130,7 @@
   font-size: 0.85rem;
   margin-top: 3px;
 }
+.lx-groups + .lx-list { margin-top: 18px; }
 .lx-list svg {
   flex: none;
   color: hsl(var(--primary));

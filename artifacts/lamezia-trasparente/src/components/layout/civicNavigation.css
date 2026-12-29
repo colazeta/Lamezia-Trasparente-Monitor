@@ -82,8 +82,9 @@
 @media (min-width: 64rem) {
   .civic-nav-tools .civic-participate { display: inline-flex; padding-inline: .75rem; }
 }
-@media (min-width: 22.5rem) and (max-width: 26.49rem) {
-  .civic-topbar .civic-identity > svg { display: none; }
+/* Sul telefono Cerca sta nella barra in basso, e in testata c’è posto per la lampada. */
+@media (max-width: 63.99rem) {
+  .civic-nav-tools button:first-child { display: none; }
 }
 .directory-symbol {
   flex: none;
@@ -98,12 +99,10 @@
   .civic-identity { font-size: 1.4rem; gap: .3rem; }
   .civic-identity svg { width: 2.25rem; height: 2.25rem; }
   .civic-nav-tools { gap: 0; }
-  .civic-nav-tools button:first-child { font-size: .875rem; gap: .28rem; border: none; margin: 0; padding: 0; }
   .civic-nav-tools button:last-child { display: inline-flex; }
 }
 @media (max-width: 22.49rem) {
   .civic-topbar { width: calc(100% - 1rem); }
-  .civic-topbar .civic-identity > span { display: none; }
 }
 
 
@@ -126,7 +125,4 @@
   min-height: 2.75rem;
   font-size: .95rem;
   padding-inline: .75rem;
-}
-@media (max-width:39.99rem) {
-  .civic-nav-tools > button:first-child {background: transparent;}
 }
