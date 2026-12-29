@@ -2008,7 +2008,8 @@
       "cost": "free",
       "sources": [
         "https://www.lametino.it/eventi/spiritual-front-a-lamezia-per-lultimo-evento-dellanno-targato-sound-vision.html",
-        "https://www.lameziaterme.it/spiritual-front-lamezia-terme-per-ultimo-grande-evento-anno-targato-sound-vision/"
+        "https://www.lameziaterme.it/spiritual-front-lamezia-terme-per-ultimo-grande-evento-anno-targato-sound-vision/",
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/29/gli-spiritual-front-a-chiudere-il-2026-di-sound-vision/71075/"
       ],
       "series": "Sound & Vision",
       "note": "Concerto in versione acustica.",
@@ -2028,7 +2029,7 @@
         "https://www.corrieredilamezia.it/attualita/2026_12_26/capodanno-calabrese-straordinario-con-radio-2-dal-27-dicembre-cambia-la-viabilita-a-lamezia-terme-ecco-divieti-e-strade-interessate_69577/"
       ],
       "checked": "2026-12-29",
-      "note": "Dalle 23 collegamento in diretta con Rai Radio2. Viabilità: chiusure in alcune strade del centro dalle 12 a mezzanotte."
+      "note": "Sul palco anche Nicola Fasano. Dalle 23 collegamento in diretta con Rai Radio2. Viabilità: chiusure in alcune strade del centro dalle 12 a mezzanotte."
     },
     {
       "id": "mulino-racconto31",
@@ -2176,9 +2177,10 @@
       "cost": "unknown",
       "sources": [
         "https://www.lametino.it/ultimora/lamezia-il-comune-annuncia-un-altro-concerto-appuntamento-il-3-gennaio-in-piazza-5-dicembre.html",
-        "https://www.lametino.it/eventi/da-natale-a-capodanno-la-calabria-diventa-un-grande-palcoscenico-tutti-gli-appuntamenti-a-lamezia-e-nelle-altre-citta.html"
+        "https://www.lametino.it/eventi/da-natale-a-capodanno-la-calabria-diventa-un-grande-palcoscenico-tutti-gli-appuntamenti-a-lamezia-e-nelle-altre-citta.html",
+        "https://www.lametino.it/musica/lamezia-sara-cece-barretta-a-salire-sul-palco-di-piazza-5-dicembre-il-3-gennaio.html"
       ],
-      "checked": "2026-12-25",
+      "checked": "2026-12-29",
       "note": "Annunciato dal Comune nel programma di Natale."
     },
     {
@@ -2396,9 +2398,10 @@
       "end": "2027-01-06T20:00",
       "cost": "unknown",
       "sources": [
-        "https://www.lameziainforma.it/religione/2026/12/23/terza-edizione-del-presepe-vivente-nella-parrocchia-san-raffaele-arcangelo/71057/"
+        "https://www.lameziainforma.it/religione/2026/12/23/terza-edizione-del-presepe-vivente-nella-parrocchia-san-raffaele-arcangelo/71057/",
+        "https://www.lametino.it/ultimora/lamezia-un-natale-che-scomoda-la-terza-edizione-del-presepe-vivente-nella-parrocchia-san-raffaele-arcangelo.html"
       ],
-      "checked": "2026-12-23"
+      "checked": "2026-12-29"
     },
     {
       "id": "adoremus-6",
@@ -2428,7 +2431,7 @@
         "https://comune.lamezia-terme.cz.it/it/eventi/al-massimo-troisi"
       ],
       "end": "2027-01-08T22:30",
-      "checked": "2026-12-18"
+      "checked": "2026-12-29"
     },
     {
       "id": "basket-cestistica-sideco-2027-01-10",
