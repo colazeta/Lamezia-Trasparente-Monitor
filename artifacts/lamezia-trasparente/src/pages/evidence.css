@@ -59,7 +59,7 @@
   margin-top: .35rem;
   font-weight: 400;
   font-size: var(--type-16);
-  padding-inline: .5rem;
+  padding-inline: .75rem 2rem;
   border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
   text-overflow: ellipsis;

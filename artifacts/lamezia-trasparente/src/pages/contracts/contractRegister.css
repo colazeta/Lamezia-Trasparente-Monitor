@@ -320,13 +320,11 @@ td.ledger-price { font-size: var(--type-17); font-weight: 650; }
 #contract-criteria .grid > select {
   border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
-  background: hsl(var(--background));
-  padding: 0 .85rem;
+  background-color: hsl(var(--background));
   font-size: var(--type-15);
-  min-height: 3rem;
   cursor: pointer;
 }
-#contract-criteria select { width: 100%; min-height: 2.875rem; padding-inline: .6rem; border-color: hsl(var(--muted-foreground) / .4); }
+#contract-criteria select { width: 100%; min-height: 2.875rem; padding-inline: .75rem 2rem; }
 .contract-coverage { font-weight: 450; color: hsl(var(--muted-foreground)); }
 .contract-sources summary { flex-wrap: wrap; column-gap: .75rem; }
 .contract-sources a { color:hsl(var(--primary)); text-decoration:underline; }
@@ -364,11 +362,11 @@ td.ledger-price { font-size: var(--type-17); font-weight: 650; }
 .process-panels strong { font-weight:620; letter-spacing:-.015em; }
 .process-rail { background:hsl(var(--primary)/.09); border-radius:var(--corner-sheet); height:.28rem; grid-column:2/4; }
 .process-rail i { display:block; height:100%; border-radius:inherit; background:var(--step-color,var(--journey-ink)); }
-.process-stage { grid-template-columns:1.55rem minmax(10.2rem,1fr) minmax(1.2rem,1fr) 2rem; }
+.process-stage { grid-template-columns:1.55rem minmax(10.2rem,1fr) minmax(1.2rem,1fr) 2.3rem; }
 .process-stage .process-rail { grid-column:auto; height:.48rem; }
 .process-stage > span:first-child { position:relative; line-height:1.45rem; font-size:var(--type-13); border-radius:50%; text-align:center; font-weight:650; color:hsl(var(--background)); background:color-mix(in srgb,var(--step-color) 68%,hsl(var(--foreground))); }
 .process-stage:not(:last-child) > span:first-child::after { position:absolute; width:1px; background:hsl(var(--muted-foreground)/.4); top:100%; height:1.55rem; content:""; left:50%; }
-.process-stage strong { text-align:right; }
+.process-stage strong { text-align:right; white-space:nowrap; }
 .process-more,.process-others button { display:inline-flex; gap:.35rem; align-items:center; min-height:2.75rem; font-size:var(--type-14); color:var(--journey-ink); font-weight:550; }
 .process-more[aria-expanded=true] svg { transform:rotate(180deg); }
 .process-others { display:flex; flex-wrap:wrap; gap:0 1rem; }
@@ -408,7 +406,7 @@ td.ledger-price { font-size: var(--type-17); font-weight: 650; }
   .contract-query > button[aria-expanded] { padding-inline:.45rem; }
   .process-head h2 { font-size:var(--type-18); }
   .process-stage, .process-category { font-size:var(--type-14); column-gap:.4rem; }
-  .process-stage { grid-template-columns:1.55rem minmax(8.7rem,1fr) minmax(.7rem,.75fr) 1.65rem; }
+  .process-stage { grid-template-columns:1.55rem minmax(8.7rem,1fr) minmax(.7rem,.75fr) 2.1rem; }
   .process-category { grid-template-columns:1.25rem 1fr auto; }
   .process-category strong { font-size:var(--type-13); }
   .process-others button { min-height:2.45rem; }

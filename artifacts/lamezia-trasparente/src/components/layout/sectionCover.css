@@ -56,14 +56,14 @@
   text-wrap: pretty;
 }
 .lumera-caption > a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
   margin-right: 1.25rem;
-  padding-block: .7rem;
   font-size: var(--type-15);
   font-weight: 600;
-  line-height: 1.35;
 }
-.lumera-caption > a > svg { display: inline-block; margin-left: .3rem; vertical-align: -.2em; }
 .lumera-caption a { text-decoration: underline; text-underline-offset: .2em; }
 .lumera-caption svg { flex: none; }
 /* Un rinvio dentro una frase scorre con la frase. */
@@ -100,6 +100,11 @@
       linear-gradient(0deg, hsl(var(--night)), transparent 22%);
   }
   .lumera-caption :is(p, .civic-intro-text) { max-width: 62ch; font-size: var(--type-15); }
+}
+/* Se il rinvio va a capo, la freccia segue l’ultima parola. */
+@media (max-width: 24rem) {
+  .lumera-caption > a { display: inline-block; padding-block: .7rem; line-height: 1.35; }
+  .lumera-caption > a > svg { display: inline-block; margin-left: .15rem; vertical-align: -.2em; }
 }
 /* Ogni scheda ha la stessa larghezza e comincia sotto la barra. */
 .civic-service-shell main .civic-wrap:has(.lumera-cover[data-scheda]) { max-width: 66rem; padding-top: 0; }
