@@ -24,6 +24,26 @@ describe("Copertine di a Lumera", () => {
     expect(screen.getByRole("link")).toHaveAttribute("href", "/fonti-dati");
   });
 
+  it("mostra a ogni pagina un particolare suo e tiene quello di riserva altrove", () => {
+    const seen = ["/convocazioni", "/delibere", "/regolamenti", "/avvisi", "/avvisi/archivio", "/pagina-nuova"].map((path) => {
+      const { hook } = memoryLocation({ path });
+      const { container, unmount } = render(
+        <Router hook={hook}>
+          <SectionCover section="decisioni" title="Pagina" />
+        </Router>,
+      );
+      const image = container.querySelector("img")!;
+      expect(image).toHaveAttribute("alt", "");
+      const src = image.getAttribute("src")!;
+      expect(src).toBeTruthy();
+      unmount();
+      return src;
+    });
+    expect(new Set(seen.slice(0, 4)).size).toBe(4);
+    expect(seen[4]).toBe(seen[3]);
+    expect(seen[5]).toBe(seen[2]);
+  });
+
   it.each([
     ["/convocazioni", "decisioni"],
     ["/regolamenti", "decisioni"],

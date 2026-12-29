@@ -6,32 +6,24 @@
   --dr-gold: hsl(36 100% 76%);
   --dr-rule: hsl(35 20% 84%);
   --dr-sub: hsl(201 14% 34%);
+  --dr-day: hsl(170 17% 93%);
+  --dr-hit: hsl(40 100% 91%);
+  --dr-link: hsl(212 76% 30%);
+  --dr-on: hsl(39 100% 97%);
+}
+/* Di sera la carta si spegne: stessa griglia, inchiostro chiaro. */
+.dark :is(.decisions-register, .decision-sheet) {
+  --dr-sea: hsl(196 64% 17%);
+  --dr-text: hsl(41 60% 93%);
+  --dr-paper: hsl(216 42% 13%);
+  --dr-rule: hsl(212 27% 25%);
+  --dr-sub: hsl(210 20% 74%);
+  --dr-day: hsl(206 32% 19%);
+  --dr-hit: hsl(212 44% 20%);
+  --dr-link: hsl(213 100% 80%);
 }
 .acts-page.decisions-register {
   max-width: 76rem;
-}
-.decisions-register .lumera-cover[data-ramo] {
-  grid-template-columns: 1fr;
-  min-height: clamp(11rem, 19vw, 15rem);
-  background: var(--dr-sea);
-  align-content: center;
-  margin: 0;
-  padding: 1.3rem 0;
-}
-.decisions-register .lumera-art {
-  width: 77%;
-  height: 100%;
-  mask-image: linear-gradient(90deg, transparent, black 45%);
-}
-.decisions-register .lumera-cover .civic-title {
-  min-height: 0;
-  padding-block: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-.decisions-register .lumera-caption {
-  max-width: 34%;
-  font-size: 0.92rem;
-  margin-top: 0.4rem;
 }
 .decisions-controls,
 .decisions-results {
@@ -76,7 +68,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  background: hsl(170 17% 93%);
+  background: var(--dr-day);
   color: var(--dr-text);
   font-size: 0.98rem;
   padding: 0.8rem 1rem;
@@ -141,7 +133,7 @@
   color: var(--dr-sub);
 }
 .decision-entry > a:is(:hover, :focus-visible) {
-  background: hsl(40 100% 91%);
+  background: var(--dr-hit);
 }
 .decision-entry > a:hover strong {
   color: var(--dr-text);
@@ -156,7 +148,7 @@
   align-items: start;
 }
 .decision-sheet .acts-head .civic-title {
-  color: var(--dr-paper);
+  color: var(--dr-on);
   font-size: clamp(1.38rem, 4vw, 2.4rem);
   line-height: 1.16;
   margin-top: 0.45rem;
@@ -184,7 +176,7 @@
   grid-template-columns: 35% minmax(0, 1fr);
 }
 .decision-sheet .acts-facts a {
-  color: hsl(212 76% 30%);
+  color: var(--dr-link);
 }
 .decision-sheet .acts-read > a:first-child {
   width: 100%;
@@ -202,24 +194,6 @@
   }
   .decisions-controls .acts-filters:not([open]) {
     display: none;
-  }
-  .decisions-register .lumera-cover[data-ramo] {
-    align-content: start;
-    margin-inline: calc(-1 * var(--civic-gutter));
-    width: calc(100% + 2 * var(--civic-gutter));
-    border-radius: 0;
-  }
-  .decisions-register .lumera-art {
-    width: 100%;
-    mask-image: linear-gradient(
-      165deg,
-      transparent 4%,
-      hsl(0 0% 0%/0.18) 41%,
-      black 76%
-    );
-  }
-  .decisions-register .lumera-caption {
-    max-width: none;
   }
   .decisions-results > section {
     margin-inline: calc(-1 * var(--civic-gutter));

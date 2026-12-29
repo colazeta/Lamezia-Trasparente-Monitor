@@ -27,6 +27,12 @@ La logica di confronto di Legalità C8 viene dalla PR #2688 di Codex e si riusa 
 
 Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions/aperture-raccolte.json)). L’impianto sta in `pages/Opening.tsx` e `pages/opening.css`, le anteprime in `pages/openings/`. Manifesto a sinistra, anteprima viva a destra, poi le strade. Una raccolta nuova sceglie manifesto, colore del cielo e anteprima, senza ridisegnare la gabbia.
 
+## Pagine di sezione
+
+La fascia in testa è un particolare del manifesto della raccolta, da bordo a bordo: chi arriva da un’apertura riconosce la scena, chi cambia pagina ne vede un altro punto. Un file di 1024×430 px per percorso in `assets/particolari`, scelto da `SectionCover` con il primo tratto dell’indirizzo. Una pagina nuova aggiunge il suo ritaglio, altrimenti usa quello di riserva della raccolta. Fuori dalla regola le pagine con un’opera propria: Cronache, Programmazione, Programma del sindaco, Leggende, Vocabolario, Grammatica, Poesie, Tracce, Natale, Stagioni, Vivere Lamezia.
+
+I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di giorno, blu notte con inchiostro chiaro di sera. La colonna petrolio resta in entrambe.
+
 ## Scelte approvate
 
 | Pagina | Variante | Prova | Stato |
@@ -92,7 +98,6 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 | P2 | Caratteri con grazie scritti a mano come Georgia, senza riserva comune: su Android il disegno cambia | Circa 40 dichiarazioni in 20 fogli di stile | Un solo token e una riserva ospitata dal sito |
 | P2 | Inter e Space Grotesk caricati da Google Fonts prima della prima schermata | Tutte le pagine | Ospitarli sul sito, con misure prima e dopo. Vedi #2581 |
 | P2 | «4500 €» accanto a «61.874,64 €» nella stessa colonna: separatore e decimali non uniformi | Contratti e Open Data. 94 file formattano i numeri per conto proprio | Proposta: separatore sempre presente nelle colonne numeriche |
-| P2 | Righe color crema in tema scuro | `/delibere` | Decidere se è una scelta della variante, poi intervenire |
 | P2 | Riquadri bianchi in tema scuro | `/atlante-mobilita` | Con l’Atlante B5 di Codex |
 | P2 | «0 giorni rilevati» mentre i prezzi si caricano: uno zero che non è un dato | `/opendata/carburanti` | Da fare |
 | P2 | Molti colori fissi e nessuna regola per il tema scuro | `/atlante-notturno` | Da guardare |
