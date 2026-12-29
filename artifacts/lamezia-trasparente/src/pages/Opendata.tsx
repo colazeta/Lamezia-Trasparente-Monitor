@@ -539,7 +539,7 @@ export function Opendata() {
                 </button>
               )}
             </div>
-            <div className="od-formats" role="group" aria-label="Formato di download">
+            <div className="od-formats civic-switch" role="group" aria-label="Formato di download">
               {["", ...downloadFormats].map((format) => (
                 <button
                   key={format}

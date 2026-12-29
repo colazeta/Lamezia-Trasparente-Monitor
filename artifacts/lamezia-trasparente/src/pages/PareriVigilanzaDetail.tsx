@@ -178,7 +178,7 @@ export function PareriVigilanzaDetail() {
                             {doc.title}
                           </p>
                           <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                            <span className="uppercase font-mono bg-muted px-1.5 py-0.5 rounded">
+                            <span className="uppercase">
                               {doc.type}
                             </span>
                             <span className="font-mono">

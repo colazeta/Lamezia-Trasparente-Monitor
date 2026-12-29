@@ -147,7 +147,7 @@
 .home-today .civic-row time{width:100%;font:700 var(--type-24)/1 var(--app-font-sans);font-variant-numeric:tabular-nums;border-right:1px solid color-mix(in srgb,currentColor 22%,transparent);text-align:center;padding-right:.75rem;color:inherit}
 .home-today .civic-row time em{display:block;font:700 var(--type-12)/1.15 var(--app-font-sans);margin-top:.25rem;letter-spacing:.1em;text-transform:uppercase}
 .oggi-week .civic-row time{font-size:var(--type-15);text-align:left;padding:0;border:0}
-.home-today b{display:block;font:700 var(--type-12)/1.3 var(--app-font-sans);color:var(--ink);text-transform:uppercase;letter-spacing:.085em;margin-bottom:.24rem}
+.home-today b{display:block;font:600 var(--type-13)/1.3 var(--app-font-sans);color:var(--ink);margin-bottom:.24rem}
 .home-today small,.home-caution,.home-day-empty{display:block;font:400 var(--type-13)/1.4 var(--app-font-sans);margin-top:.25rem;color:inherit;opacity:.84}
 .home-today strong.oggi-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .oggi-city{background:var(--oggi-paper);color:var(--oggi-paper-text);--ink:var(--oggi-paper-link)}

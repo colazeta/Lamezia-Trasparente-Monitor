@@ -10,7 +10,7 @@
 }
 .od-head, .od-links, .od-links a, .od-list-heading,
 .od-lookup, .od-topic, .od-freshness summary, .od-tools,
-.od-files, .od-file, .od-formats {
+.od-files, .od-file {
   display: flex;
   align-items: center;
 }
@@ -49,25 +49,6 @@
   margin-block: 1.5rem clamp(1.75rem, 3vw, 2.5rem);
 }
 .od-lookup { flex: 1 1 20rem; }
-.od-formats {
-  gap: .1rem;
-  padding: .25rem;
-  border-radius: var(--corner-panel);
-  background: hsl(var(--foreground) / .05);
-}
-.od-formats button {
-  flex: auto;
-  min-height: 2.75rem;
-  padding-inline: 1rem;
-  border-radius: var(--radius);
-  font-size: var(--type-14);
-  font-weight: 570;
-}
-.od-formats button:hover { color: hsl(var(--primary)); }
-.od-formats button[aria-pressed="true"] {
-  color: hsl(var(--primary-foreground));
-  background: hsl(var(--primary));
-}
 .od-browser {
   display: grid;
   grid-template-columns: minmax(13rem, 22%) minmax(0, 1fr);
@@ -297,7 +278,6 @@
   .od-links { column-gap: 1rem; margin-top: .35rem; font-size: var(--type-13); }
   .od-head .od-links a, .od-head .od-links button { font-size: inherit; gap: .24rem; }
   .od-tools { margin-block: .75rem 1.5rem; gap: .55rem; }
-  .od-formats button { font-size: var(--type-13); padding-inline: .42rem; }
   .od-list-heading, .od-themes > h2 { padding-bottom: .65rem; }
   .od-list-heading h2, .od-themes > h2 { font-size: var(--type-17); }
   .od-freshness { border-bottom: var(--od-rule); }
@@ -337,15 +317,12 @@
   border: 1px solid hsl(var(--field-line));
   border-radius: var(--radius);
 }
-.od-formats { flex-wrap: wrap; }
-.od-formats button { white-space: nowrap; }
 .od-files:has(.od-file:nth-of-type(3)) .od-provider { flex-basis: 100%; }
 .od-files:has(.od-file:nth-of-type(3)) .od-file { flex: auto; padding-inline: .15rem; }
 .od-files:has(.od-file:nth-of-type(3)) .od-file svg { display: none; }
 @media (max-width: 50rem) {
-  .od-formats button { padding-inline: .28rem; font-size: var(--type-13); }
   .od-long { display: none; }
 }
 @media (max-width: 23rem) {
-  .od-formats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .civic-service-shell .od-formats { display: grid; grid-template-columns: repeat(3, 1fr); }
 }

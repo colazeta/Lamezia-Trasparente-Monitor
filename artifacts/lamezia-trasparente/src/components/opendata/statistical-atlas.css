@@ -190,17 +190,6 @@
   color: hsl(var(--muted-foreground));
   font-size: var(--type-13);
 }
-.sa-side .sa-tabs {
-  background: hsl(var(--muted));
-  border-radius: var(--corner-panel);
-  padding: 4px;
-  margin-top: 12px;
-}
-.sa-side .sa-tabs button[aria-pressed="true"] {
-  background: hsl(var(--background));
-  border-radius: var(--radius);
-  color: hsl(var(--primary));
-}
 .sa-band {
   display: flex;
   height: 12px;
@@ -335,4 +324,8 @@
   .sa-tabs button {
     font-size: var(--type-16);
   }
+}
+.civic-service-shell .sa-side .civic-switch {
+  display: flex;
+  margin-top: 12px;
 }

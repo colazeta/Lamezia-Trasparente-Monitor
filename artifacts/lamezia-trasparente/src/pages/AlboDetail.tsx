@@ -340,7 +340,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                                   {storia.originatingSeduta.subcategory}
                                 </Badge>
                               )}
-                              <span className="text-xs rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                              <span className="text-xs text-muted-foreground">
                                 via seduta
                               </span>
                             </div>
@@ -375,7 +375,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                                   {c.amount > 0 && (
                                     <span>{formatEuro(c.amount)}</span>
                                   )}
-                                  <span className="text-xs rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                                  <span className="text-xs text-muted-foreground">
                                     {describeAlboMatchCriterion(c.matchedBy)}
                                   </span>
                                 </div>
@@ -406,7 +406,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                             <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                               <span className="font-mono">CUP {p.cup}</span>
                               {p.mission && <span>{p.mission}</span>}
-                              <span className="text-xs rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                              <span className="text-xs text-muted-foreground">
                                 {describeAlboMatchCriterion(p.matchedBy)}
                               </span>
                             </div>
@@ -437,7 +437,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                                   </p>
                                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                                     {s.pubStart && <span>{formatDate(s.pubStart)}</span>}
-                                    <span className="text-xs rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                                    <span className="text-xs text-muted-foreground">
                                       {describeAlboMatchCriterion(s.matchedBy)}
                                     </span>
                                   </div>
@@ -476,7 +476,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                                     {s.pubStart && (
                                       <span>{formatDate(s.pubStart)}</span>
                                     )}
-                                    <span className="text-xs rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                                    <span className="text-xs text-muted-foreground">
                                       {describeAlboMatchCriterion(s.matchedBy)}
                                     </span>
                                   </div>
