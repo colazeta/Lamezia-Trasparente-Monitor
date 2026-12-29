@@ -1,3 +1,4 @@
+import { isUnpublishedService } from "@/lib/queryRetry";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -99,7 +100,9 @@ export function BeniConfiscati() {
     return p;
   }, [status, tipologia]);
 
-  const { data, isLoading, isError } = useListConfiscatedAssets(params);
+  const { data, isLoading, isError, error } = useListConfiscatedAssets(params);
+  // Senza archivio la mappa non può comparire: le schede bastano da sole.
+  const unlinked = isUnpublishedService(error);
   const assets = Array.isArray(data) ? data : undefined;
 
   const filtered = status !== "all" || tipologia !== "all";
@@ -119,6 +122,8 @@ export function BeniConfiscati() {
 
       <DocumentedConfiscatedAssetsRegistry />
 
+      {!unlinked && (
+        <>
       <div className="mb-5 max-w-3xl space-y-2">
         <h2 className="title-section">
           Sulla mappa
@@ -211,6 +216,8 @@ export function BeniConfiscati() {
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
+      )}
+        </>
       )}
     </div>
   );

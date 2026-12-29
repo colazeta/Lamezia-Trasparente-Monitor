@@ -65,7 +65,7 @@ export function Metodologia() {
         path="/metodologia"
       />
       <CivicReader
-        title="Metodo del monitoraggio civico"
+        title="Metodologia"
         intro="Come raccogliamo i dati, quali periodi coprono e cosa si può dedurre dagli indicatori."
       >
         <Chapter

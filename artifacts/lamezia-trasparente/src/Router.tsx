@@ -302,8 +302,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/macchina-comunale"
                 component={MacchinaComunale}
-                title="Macchina comunale"
-                description="Modulo prudente sulla capacità amministrativa, organico, scoperture e stato delle fonti, senza valutazioni individuali."
+                title="Personale e assunzioni"
+                description="Posti coperti e vacanti nel Comune di Lamezia Terme e assunzioni programmate, con gli atti."
               />
               <Route path="/monitoraggio/:id" component={MonitoraggioDetail} />
               <PublicRouteWithMeta
@@ -537,7 +537,7 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/stato-monitoraggio"
                 component={StatoMonitoraggio}
-                title="Stato del monitoraggio"
+                title="Stato delle fonti"
                 description="Dashboard prudente sulla freschezza e copertura operativa delle fonti censite dal monitoraggio civico."
               />
               <PublicRouteWithMeta

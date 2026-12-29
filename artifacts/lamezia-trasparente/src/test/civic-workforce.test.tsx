@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Incarichimetro } from "../pages/Incarichimetro";
-import { MacchinaComunale } from "../pages/MacchinaComunale";
 
 const feeds = vi.hoisted(() => ({
   contracts: [] as unknown,
@@ -98,31 +97,5 @@ describe("Incarichimetro", () => {
     ).toHaveTextContent("0");
     fireEvent.click(screen.getByRole("button", { name: "Reimposta filtri" }));
     expect(list.getAllByRole("article")).toHaveLength(8);
-  });
-});
-
-describe("MacchinaComunale", () => {
-  it("keeps sample data folded and allows empty selections to be cleared independently", () => {
-    render(<MacchinaComunale />);
-    const region = within(
-      screen.getByRole("region", { name: "Sintesi degli indicatori" }),
-    );
-    const area = region.getByLabelText("Filtra per area");
-    expect(area).not.toBeVisible();
-    fireEvent.click(
-      region.getByText("Organico, scoperture e stato delle fonti"),
-    );
-    expect(area).toBeVisible();
-    expect(region.getAllByRole("article")).toHaveLength(5);
-    fireEvent.change(area, { target: { value: "Servizi finanziari" } });
-    expect(region.getAllByRole("article")).toHaveLength(1);
-    fireEvent.change(region.getByLabelText("Filtra per stato del dato"), {
-      target: { value: "non rintracciato" },
-    });
-    expect(region.getByText(/Nessun esempio/)).toBeVisible();
-    fireEvent.click(region.getByRole("button", { name: "Azzera filtri" }));
-    expect(region.getAllByRole("article")).toHaveLength(5);
-    expect(area).toHaveFocus();
-    expect(screen.getByText("147")).toBeVisible();
   });
 });

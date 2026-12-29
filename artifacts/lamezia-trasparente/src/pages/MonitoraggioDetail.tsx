@@ -73,13 +73,15 @@ function MonitoraggioDetailConnesso() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-3xl">
-      <Link
-        href="/monitoraggio"
-        className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Torna ai report
-      </Link>
+      {!(isError || (!isLoading && !data)) && (
+        <Link
+          href="/monitoraggio"
+          className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Torna ai report
+        </Link>
+      )}
 
       {isLoading ? (
         <div className="space-y-6">
@@ -90,6 +92,7 @@ function MonitoraggioDetailConnesso() {
       ) : isError || !data ? (
         <RecordUnavailable
           error={error}
+          back={{ href: "/monitoraggio", label: "Torna ai report" }}
           missing="Report non trovato"
           onRetry={() => void refetch()}
         />

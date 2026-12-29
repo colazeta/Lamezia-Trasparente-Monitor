@@ -254,7 +254,7 @@ export function StatoMonitoraggio() {
   );
   return (
     <div className="civic-wrap src-register">
-      <SectionCover section="dati" title="Stato del monitoraggio">
+      <SectionCover section="dati" title="Stato delle fonti">
         <p>
           Gli stati descrivono i controlli sulla raccolta dei dati e non
           valutano l’operato dell’ente.
