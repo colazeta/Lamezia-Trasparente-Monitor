@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { CouncilReader } from "./CouncilReader";
+import { RecordedSessions } from "@/components/launch/SessionReplay";
 import { Link } from "wouter";
 import {
   BookOpen,
@@ -626,8 +627,14 @@ export function ArchivioSedute() {
         path="/archivio-sedute"
         noIndex
       />
+      <RecordedSessions />
       <Archive key={feed.revision} {...feed} />
-      <CouncilReader />
+      <section className="mt-8 border-t border-border pt-6" aria-labelledby="archive-local">
+        <h2 id="archive-local" className="text-2xl font-semibold tracking-tight">
+          Leggi una trascrizione tua
+        </h2>
+        <CouncilReader />
+      </section>
     </CivicDirectory>
   );
 }
