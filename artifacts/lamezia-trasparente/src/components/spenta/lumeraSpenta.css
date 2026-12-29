@@ -29,11 +29,6 @@
   letter-spacing: -.062em;
   text-wrap: balance;
 }
-.sp[data-long="true"] h1 {
-  font-size: clamp(1.9rem, 3.5vw, 3.25rem);
-  line-height: 1.04;
-  letter-spacing: -.05em;
-}
 .sp h1::after { content: "."; content: "." / ""; color: hsl(17 100% 64%); }
 .sp-text p {
   max-width: 27rem;
@@ -80,7 +75,7 @@
   position: relative;
   aspect-ratio: 1024 / 1140;
   width: 100%;
-  margin-top: -.5rem;
+  margin-top: .5rem;
   container-type: inline-size;
 }
 .sp-art, .sp-art > *, .sp-light img { position: absolute; }

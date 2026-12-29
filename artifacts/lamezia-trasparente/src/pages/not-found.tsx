@@ -16,21 +16,16 @@ export default function NotFound() {
         noIndex
       />
       <LumeraSpenta title="Pagina non trovata">
-        <p>
-          {near ? (
-            <>
-              Forse cercavi <Link href={near.href}>{near.label}</Link>.
-            </>
-          ) : (
-            "L’indirizzo è cambiato o contiene un errore."
-          )}
-        </p>
+        {near && (
+          <p>
+            Forse cercavi <Link href={near.href}>{near.label}</Link>.
+          </p>
+        )}
         <div className="sp-actions">
           <button type="button" className="sp-main" onClick={() => openCivicSearch("")}>
-            <Search size={18} aria-hidden="true" /> Cerca nel sito
+            <Search size={18} aria-hidden="true" /> Cerca
           </button>
           <Link href="/guida">Mappa del sito</Link>
-          <Link href="/">Torna alla home</Link>
         </div>
       </LumeraSpenta>
     </>
