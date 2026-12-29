@@ -56,12 +56,14 @@ interface CoverProps {
 export function SectionCover({ section, title, accent, titleId, back, kicker, children, ...attributes }: CoverProps) {
   const [path] = useLocation();
   const [branch, reserve] = editions[section];
-  const own = details.get(path.split("/")[1] ?? "");
+  // Figura e fondo vengono dalla stessa voce, anche nelle pagine che il menu non elenca.
+  const root = path.split("/")[1] ?? "";
+  const own = details.get(root);
   return (
     <header
       className="lumera-cover"
       data-section={section}
-      data-ramo={(own && findPlace(path)?.branch.slug) || branch}
+      data-ramo={(own && findPlace(`/${root}`)?.branch.slug) || branch}
       data-scheda={!!(back || kicker) || undefined}
       {...attributes}
     >
