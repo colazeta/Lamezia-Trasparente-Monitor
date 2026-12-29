@@ -1916,10 +1916,16 @@ try {
   await until("Esplora shows Legalità", () => has(groupLegal));
   await checkLayout(groupLegal);
   await tap(groupLegal);
-  const guide = '.lx-detail a[href="/legalita"]';
-  await until("Legalità from Esplora", () => has(guide));
-  await checkLayout(guide);
-  await tap(guide);
+  const presidiLink = '.lx-detail .ap-paths a[href="/presidi"]';
+  await until("Legalità opens on the press comparison and the municipal records", async () =>
+    await has(".leg-months") && await has(".leg-matrix") && await has(presidiLink));
+  await checkLayout(".leg-key");
+  await checkLayout(presidiLink);
+  await tap(presidiLink);
+  await checkSectionCover("presidi");
+
+  // The opening has two ways in. The guide keeps its permanent address.
+  await request(`${session}/url`, "POST", { url: app + "/legalita/" });
   await checkSectionCover("legalita");
   const checks = 'nav[aria-label="Percorsi di verifica"] a[href="/legalita?percorso=riuso"]';
   await checkLayout(checks);

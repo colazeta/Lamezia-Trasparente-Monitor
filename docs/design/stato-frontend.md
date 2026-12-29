@@ -32,12 +32,12 @@ Decisioni è il modello comune, approvato il 29 dicembre 2026 ([scheda](versions
 | Pagina | Variante | Prova | Stato |
 |---|---|---|---|
 | `/` | Home animata | Approvata nel dicembre 2026, [regole](../home-animata.md) | Online |
-| `/esplora/spesa` | A su mobile, B su desktop | #2650 | Online |
-| `/esplora/chi-governa` | D | #2662 | Online |
+| `/esplora/spesa` | A su mobile, B su desktop, sull’impianto comune | #2650 | #2697 |
+| `/esplora/chi-governa` | D, sull’impianto comune | #2662 | #2697 |
 | `/esplora/decisioni` | C, modello delle altre aperture | #2659, approvata il 29 dicembre 2026 | Online |
 | `/esplora/tradizioni` | Impianto comune. Restano le tre letture del giorno e i tre gruppi della B | #2655 | #2696 |
-| `/esplora/osservatorio` | D2 | #2674, [scheda](versions/osservatorio-d2.json) | Online |
-| `/esplora/legalita` | C8 | #2682, [scheda](versions/legalita-c8.json) | PR #2688 |
+| `/esplora/osservatorio` | D2, con filetti al posto dei riquadri | #2674, [scheda](versions/osservatorio-d2.json) | #2697 |
+| `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | #2697 |
 | `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | #2696 |
 | `/esplora/mappe` | B5, nove livelli sovrapponibili | #2687 | Apertura #2696, livelli da implementare |
 | `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | #2696 |
@@ -99,7 +99,6 @@ Produzione o anteprima Cloudflare, Chromium, 28 dicembre 2026. ✓ osservata, �
 | P3 | Dopo «Riprova» il pulsante sparisce e il fuoco si perde | Schede di dettaglio | Da fare, con prova da tastiera |
 | P3 | Elenco attaccato alla ricerca | `/cronaca` | Dopo #2624 e #2633 |
 | P3 | Fino a otto sagome di attesa per una mappa che poi non c’è | `/beni-confiscati` | Da fare |
-| P3 | Collegamenti ripetuti sotto i sette strumenti | `/esplora/osservatorio` | Da valutare con la scheda D2 |
 
 **Risolti.** Titoli dello stesso tono del fondo e pulsante Segnala alto 26 px (#2690). Con #2692: schede che dichiaravano inesistente un contenuto solo non collegato, otto tipi di scheda senza titolo proprio, attesa inutile quando il servizio non è collegato. Filtri a tutta altezza e colonna vuota in `/opendata`, scorrimento orizzontale in `/feeds` (#2691). Scorrimento orizzontale, venti schede e note interne visibili in `/sviluppatori` (#2693, chiude #2294). Con #2694: contenuto fermo al 60% in `/performance`, schede disallineate in `/beni-confiscati`, modelli di indirizzo illeggibili nell’API, tema scuro assente nella pagina dei carburanti, motivo sbagliato per sedute e atti fuori registro, guasto dei contratti scambiato per servizio assente.
 
