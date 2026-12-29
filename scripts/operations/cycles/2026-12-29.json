@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "lt-civic-operation-cycles.v1",
+  "date": "2026-12-29",
+  "cycles": [
+    {
+      "id": "manual-delibere-20261229T203456Z",
+      "startedAt": "2026-12-29T20:34:54.372Z",
+      "finishedAt": "2026-12-29T20:34:56.505Z",
+      "domainId": "delibere-comunali",
+      "outcome": "no-change",
+      "acquisition": {
+        "status": "completed-read-only",
+        "command": "delibere-check",
+        "evidence": "node scripts/delibere-jcitygov.mjs --check"
+      },
+      "publication": {
+        "status": "not-needed",
+        "verified": false
+      },
+      "recordsExamined": 52,
+      "recordsAdded": 0,
+      "runUrl": null,
+      "skippedDomains": [
+        {
+          "domainId": "delibere-comunali",
+          "collisions": [
+            {
+              "type": "pr",
+              "id": 2440,
+              "url": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/pull/2440",
+              "reason": "path.condiviso; sola lettura consentita, integrazione non tentata"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Controllo ufficiale in memoria riuscito: 52 record esaminati e zero nuovi estremi.",
+        "Nessuna integrazione tentata perché la PR #2440 tocca lo stesso file.",
+        "Zero nuovi estremi: nessuna pubblicazione necessaria."
+      ]
+    }
+  ]
+}

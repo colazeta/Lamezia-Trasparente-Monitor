@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "lt-civic-operations-registry.v1",
+  "policy": {
+    "id": "municipal-green-lane.v1",
+    "approvedScope": "Dati comunali pubblici, sedute e lavori delle commissioni nei limiti delle policy esistenti",
+    "coordinatorMerges": false,
+    "registryPullRequests": "draft-only",
+    "existingWorkflowPolicies": "unchanged",
+    "sensitiveContent": "manual-review",
+    "exclusions": [
+      "Cronaca, reati, denunce e indagini",
+      "Pubblicazione automatica di output Agent o Tavily",
+      "Deployment Mistral Studio in questa tranche",
+      "Remediation ANAC, PNRR e Render assegnata ai tracker esistenti"
+    ]
+  },
+  "createdAt": "2026-12-29T20:34:56.505Z",
+  "updatedAt": "2026-12-29T20:34:56.505Z",
+  "domains": [
+    {
+      "id": "delibere-comunali",
+      "label": "Delibere comunali",
+      "enabled": true,
+      "kind": "monitor",
+      "workflow": "delibere-ingestion.yml",
+      "workflowName": "Delibere del Comune",
+      "cadenceHours": 24,
+      "priority": 90,
+      "gapPriority": 80,
+      "updateLikelihood": 0.7,
+      "paths": ["data/public/albo/delibere-jcitygov.json"],
+      "source": {
+        "publisher": "Comune di Lamezia Terme",
+        "type": "official-municipal",
+        "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"
+      },
+      "publication": "manual-review",
+      "lastCheckedAt": "2026-12-29T20:34:56.505Z",
+      "lastAcquiredAt": "2026-12-29T20:34:56.505Z",
+      "lastActualUpdateAt": "2026-12-28T09:58:26Z",
+      "lastPublishedAt": null,
+      "lastSelectedAt": "2026-12-29T20:34:56.505Z",
+      "lastSourceRunAt": "2026-12-29T00:46:45Z",
+      "lastSourceRunUrl": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/52419660424",
+      "lastOutcome": "no-change",
+      "consecutiveFailures": 0,
+      "gaps": [
+        "Copertura storica discontinua documentata in scripts/delibere-jcitygov.md",
+        "La PR #2440 tocca lo stesso file: integrazione duplicata vietata"
+      ],
+      "technicalIssues": []
+    },
+    {
+      "id": "albo-pretorio",
+      "label": "Albo Pretorio corrente",
+      "enabled": true,
+      "kind": "monitor",
+      "workflow": "albo-ingestion.yml",
+      "workflowName": "Albo Pretorio ingestion",
+      "cadenceHours": 1,
+      "priority": 95,
+      "gapPriority": 90,
+      "updateLikelihood": 0.9,
+      "paths": ["data/public/albo/jcitygov-current.json"],
+      "source": {
+        "publisher": "Comune di Lamezia Terme",
+        "type": "official-municipal",
+        "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"
+      },
+      "publication": "manual-review",
+      "lastCheckedAt": null,
+      "lastAcquiredAt": "2026-12-21T16:50:20.135Z",
+      "lastActualUpdateAt": "2026-12-21T18:41:54Z",
+      "lastPublishedAt": null,
+      "lastSelectedAt": null,
+      "lastSourceRunAt": "2026-12-29T15:45:01Z",
+      "lastOutcome": null,
+      "consecutiveFailures": 0,
+      "gaps": [
+        "La copia nel repository è fermo al 21 dicembre 2026",
+        "La PR #2440 tocca lo stesso file: nessuna nuova proposta duplicata"
+      ],
+      "technicalIssues": []
+    },
+    {
+      "id": "albo-registro",
+      "label": "Registro dell'Albo",
+      "enabled": true,
+      "kind": "monitor",
+      "workflow": "albo-registro.yml",
+      "workflowName": "Registro dell’Albo",
+      "cadenceHours": 6,
+      "priority": 80,
+      "gapPriority": 60,
+      "updateLikelihood": 0.8,
+      "paths": [
+        "data/public/albo/registro.json",
+        "data/public/albo/registro-voci.json"
+      ],
+      "source": {
+        "publisher": "Comune di Lamezia Terme",
+        "type": "official-municipal",
+        "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"
+      },
+      "publication": "manual-review",
+      "lastCheckedAt": null,
+      "lastAcquiredAt": "2026-12-29T08:39:24.212Z",
+      "lastActualUpdateAt": "2026-12-29T09:01:22Z",
+      "lastPublishedAt": null,
+      "lastSelectedAt": null,
+      "lastSourceRunAt": "2026-12-29T15:27:31Z",
+      "lastOutcome": null,
+      "consecutiveFailures": 0,
+      "gaps": [
+        "La PR #2739 è già aperta sul registro",
+        "Pubblicazione effettiva non verificata in questo tranche"
+      ],
+      "technicalIssues": []
+    },
+    {
+      "id": "organi-istituzionali",
+      "label": "Organi istituzionali",
+      "enabled": true,
+      "kind": "command",
+      "command": "organi-live-check",
+      "cadenceHours": 24,
+      "priority": 70,
+      "gapPriority": 70,
+      "updateLikelihood": 0.3,
+      "paths": [
+        "lib/db/src/institutional-officials-data.ts",
+        "data/sources/organi-istituzionali-source-snapshot.json"
+      ],
+      "source": {
+        "publisher": "Comune di Lamezia Terme",
+        "type": "official-municipal",
+        "url": "https://www.comune.lamezia-terme.cz.it/it/page/politici"
+      },
+      "publication": "read-only",
+      "lastCheckedAt": null,
+      "lastAcquiredAt": "2026-07-04",
+      "lastActualUpdateAt": "2026-07-06T19:49:53Z",
+      "lastPublishedAt": null,
+      "lastSelectedAt": null,
+      "lastSourceRunAt": null,
+      "lastOutcome": null,
+      "consecutiveFailures": 0,
+      "gaps": [
+        "Snapshot istituzionale datato luglio 2026",
+        "Il controllo live confronta le fonti ma non pubblica modifiche"
+      ],
+      "technicalIssues": []
+    },
+    {
+      "id": "commissioni-consiliari",
+      "label": "Commissioni consiliari",
+      "enabled": true,
+      "kind": "command",
+      "command": "commissions-snapshot-check",
+      "cadenceHours": 168,
+      "priority": 60,
+      "gapPriority": 90,
+      "updateLikelihood": 0.2,
+      "paths": [
+        "data/sources/organi-istituzionali-commissioni-2025-source-snapshot.json",
+        "lib/db/src/institutional-officials-data.ts"
+      ],
+      "source": {
+        "publisher": "Comune di Lamezia Terme",
+        "type": "official-municipal",
+        "url": "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/commissioni-consiliari-permanenti-prot-7264-del-27-1-2025"
+      },
+      "publication": "read-only",
+      "lastCheckedAt": null,
+      "lastAcquiredAt": "2026-07-05",
+      "lastActualUpdateAt": "2026-07-05T19:44:43Z",
+      "lastPublishedAt": null,
+      "lastSelectedAt": null,
+      "lastSourceRunAt": null,
+      "lastOutcome": null,
+      "consecutiveFailures": 0,
+      "gaps": [
+        "Lo snapshot documenta il 2025 e non la composizione corrente 2026",
+        "I lavori delle commissioni non sono acquisiti da questo controllo"
+      ],
+      "technicalIssues": []
+    },
+    {
+      "id": "sedute-e-lavori-commissioni",
+      "label": "Sedute e lavori delle commissioni",
+      "enabled": true,
+      "kind": "manual",
+      "cadenceHours": 24,
+      "priority": 85,
+      "gapPriority": 100,
+      "updateLikelihood": 0.6,
+      "paths": [
+        "data/public/consiglio/voti.json",
+        "docs/data-sources/council-and-commission-sessions.md",
+        "artifacts/lamezia-trasparente/src/pages/Convocazioni.tsx"
+      ],
+      "source": {
+        "publisher": "Comune di Lamezia Terme",
+        "type": "official-municipal",
+        "url": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/consiglio-comunale"
+      },
+      "publication": "manual-review",
+      "lastCheckedAt": null,
+      "lastAcquiredAt": null,
+      "lastActualUpdateAt": null,
+      "lastPublishedAt": null,
+      "lastSelectedAt": null,
+      "lastSourceRunAt": null,
+      "lastOutcome": null,
+      "consecutiveFailures": 0,
+      "gaps": [
+        "Acquisizione automatica non abilitata: vale la revisione editoriale esistente",
+        "La PR #2738 modifica le stesse superfici",
+        "Trascrizioni, audio e materiale riservato sono esclusi"
+      ],
+      "technicalIssues": []
+    }
+  ],
+  "totals": {
+    "cycles": 1,
+    "byOutcome": {
+      "no-change": 1
+    },
+    "publicationsVerified": 0
+  },
+  "latestCycle": {
+    "id": "manual-delibere-20261229T203456Z",
+    "at": "2026-12-29T20:34:56.505Z",
+    "domainId": "delibere-comunali",
+    "outcome": "no-change",
+    "file": "scripts/operations/cycles/2026-12-29.json"
+  },
+  "technicalIssues": [
+    {
+      "code": "public-origin-connector-unreachable",
+      "action": "Il connettore non raggiunge lameziatrasparente.it; Cloudflare Pages e deploy-provenance restano la fonte tecnica verificata."
+    },
+    {
+      "code": "actions-metadata-without-main-file",
+      "action": "Sei record Actions sono associati a file assenti su main: consolidation-delta-workspace.yml, consolidation-materialise.yml, consolidation-workspace.yml, municipal-demographics-integration.yml, pr-routing-signal.yml, refresh-mcp-v2-lockfile.yml. Nessuna disattivazione automatica."
+    }
+  ],
+  "nextPriorities": [
+    {
+      "domainId": "sedute-e-lavori-commissioni",
+      "score": 427,
+      "reasons": ["cadence=24h", "priority=85", "gapPriority=100", "failures=0"]
+    },
+    {
+      "domainId": "albo-pretorio",
+      "score": 411.08,
+      "reasons": ["cadence=1h", "priority=95", "gapPriority=90", "failures=0"]
+    },
+    {
+      "domainId": "commissioni-consiliari",
+      "score": 384,
+      "reasons": ["cadence=168h", "priority=60", "gapPriority=90", "failures=0"]
+    }
+  ]
+}
