@@ -70,7 +70,7 @@ function Activity({ items, person }: { items: ArchiveItem[]; person: string }) {
           <h2
             id="archive-activity"
             tabIndex={-1}
-            className="text-xl font-semibold tracking-tight"
+            className="title-block"
           >
             {person || "Attività documentata"}
           </h2>
@@ -528,7 +528,7 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
               id="archive-reader"
               ref={reader}
               tabIndex={-1}
-              className="text-2xl font-semibold tracking-tight"
+              className="title-section"
             >
               {heading(selected.record.title.value)}
             </h2>
@@ -630,7 +630,7 @@ export function ArchivioSedute() {
       <RecordedSessions />
       <Archive key={feed.revision} {...feed} />
       <section className="mt-8 border-t border-border pt-6" aria-labelledby="archive-local">
-        <h2 id="archive-local" className="text-2xl font-semibold tracking-tight">
+        <h2 id="archive-local" className="title-section">
           Leggi una trascrizione tua
         </h2>
         <CouncilReader />

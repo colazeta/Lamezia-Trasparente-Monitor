@@ -62,8 +62,8 @@
 .spesa-head h2 {
   margin: 0;
   line-height: 1.5;
-  font-size: clamp(1.0625rem, 5.13vw, 1.25rem);
-  font-weight: 750;
+  font-size: clamp(1.125rem, 5.25vw, 1.5rem);
+  font-weight: 710;
   letter-spacing: -.045em;
 }
 .spesa-head a,
@@ -137,7 +137,7 @@
     line-height: 1.35;
   }
   .spesa-doors svg { display: block; flex-shrink: 0; margin-left: auto; }
-  .spesa-head h2 { font-size: clamp(1.5625rem,2.14vw,2.125rem); }
+  .spesa-head h2 { font-size: clamp(1.6875rem,2.45vw,2.5rem); }
   .spesa-head { padding-bottom: 8px; }
   .spesa-recent li a {
     padding-block: 14px;

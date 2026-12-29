@@ -44,9 +44,8 @@
   letter-spacing: -0.05em;
 }
 .oa h2 {
-  font-size: 1.21rem;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .oa h3 {
   font-size: 1rem;

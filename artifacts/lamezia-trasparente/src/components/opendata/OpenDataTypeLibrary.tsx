@@ -41,7 +41,7 @@ export function OpenDataTypeLibrary({
           </span>
           <h2
             id="opendata-type-library-title"
-            className="mt-2 text-2xl font-display font-bold text-foreground"
+            className="title-section mt-2 text-foreground"
           >
             Tipi di dati disponibili
           </h2>

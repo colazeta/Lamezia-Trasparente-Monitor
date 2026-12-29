@@ -575,7 +575,7 @@ export function CouncilSessionV0Detail({
         <div>
           <h2
             id="session-documents-title"
-            className="font-display text-xl font-bold tracking-tight"
+            className="title-block"
           >
             {decisionSources.length > 0 ? "Delibere della seduta" : "Documenti e registrazioni"}
           </h2>
@@ -752,7 +752,7 @@ export function CouncilSessionV0Detail({
               <div className="flex items-center gap-2.5">
                 <h2
                   id="session-agenda-title"
-                  className="font-display text-2xl font-bold tracking-tight"
+                  className="title-section"
                 >
                   Ordine del giorno
                 </h2>

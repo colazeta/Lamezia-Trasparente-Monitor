@@ -173,7 +173,7 @@ export function AttentionContracts({
   if (items.length === 0) return null;
   return (
     <section id="contratti-da-approfondire">
-      <h2 className="text-xl font-semibold tracking-tight">
+      <h2 className="title-block">
         Contratti da approfondire
       </h2>
       <p className="my-3 max-w-3xl text-sm leading-6 text-muted-foreground">

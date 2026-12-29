@@ -206,7 +206,7 @@ export function Amministratori() {
         </ul>
       ) : (
         <div className="border-y border-border py-8">
-          <h2 className="text-lg font-semibold">Nessun soggetto trovato</h2>
+          <h2 className="title-block">Nessun soggetto trovato</h2>
           <p className="mt-1 text-muted-foreground">
             La rubrica disponibile non contiene profili che corrispondono alla
             selezione.

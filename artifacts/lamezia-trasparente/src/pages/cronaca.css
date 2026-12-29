@@ -344,9 +344,8 @@
   border-bottom: 2px solid currentColor;
 }
 .cr-result h2 {
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
-  letter-spacing: -0.035em;
-  font-weight: 650;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .cr-result span {
   font-weight: 400;
@@ -465,9 +464,6 @@
   .cr-result {
     padding-top: 0.6rem;
     gap: 0.1rem 0.7rem;
-  }
-  .cr-result h2 {
-    font-size: 1.06rem;
   }
   .cr-filters {
     gap: 0.6rem;
@@ -593,7 +589,7 @@
 .cr-key i { width: .8rem; height: .8rem; border-radius: 50%; }
 .cr-scroll { overflow-x: auto; max-width: 100%; }
 .cr-scroll svg { width: 100%; display: block; max-height: 330px; }
-.cr-scroll text { fill: currentColor; font: 11px system-ui, sans-serif; }
+.cr-scroll text { fill: currentColor; font: 11px var(--app-font-sans); }
 .cr-scroll svg rect { cursor: pointer; }
 .cr-values {
   padding: .6rem .8rem;

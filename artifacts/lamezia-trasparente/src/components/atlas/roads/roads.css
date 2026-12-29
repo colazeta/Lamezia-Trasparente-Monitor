@@ -281,9 +281,8 @@
   border-bottom: 1px solid var(--hair);
 }
 .rs h2 {
-  font-size: 1.12rem;
-  font-weight: 650;
-  letter-spacing: -0.023em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .rs-places p,
 .rs small {

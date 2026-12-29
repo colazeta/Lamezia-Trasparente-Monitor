@@ -12,9 +12,7 @@
   margin: auto;
   padding: 16px;
   font:
-    16px/1.35 Arial,
-    Helvetica,
-    sans-serif;
+    16px/1.35 var(--app-font-sans);
   container-type: inline-size;
 }
 .dark .lt-bus {
@@ -66,8 +64,7 @@
 }
 .lt-bus h1 {
   font:
-    bold clamp(28px, 3.8cqw, 52px)/1.05 Arial,
-    sans-serif;
+    bold clamp(28px, 3.8cqw, 52px)/1.05 var(--app-font-sans);
   letter-spacing: -0.04em;
   margin: 0;
   color: white;
@@ -214,8 +211,7 @@
   padding: 0 5px;
   height: 29px;
   font:
-    bold 16px/1 Arial,
-    sans-serif;
+    bold 16px/1 var(--app-font-sans);
   border-radius: 6px;
   color: white;
 }
@@ -228,8 +224,7 @@
 .lt-bus .bus-source,
 .bus-detail p {
   font:
-    400 14px/1.6 system-ui,
-    sans-serif;
+    400 14px/1.6 var(--app-font-sans);
   margin: 12px 0;
 }
 .lt-bus a {

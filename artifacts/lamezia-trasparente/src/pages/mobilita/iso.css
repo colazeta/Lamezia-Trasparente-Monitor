@@ -20,8 +20,7 @@
   max-width: 1220px;
   font:
     15px/1.45 "Inter",
-    system-ui,
-    sans-serif;
+    var(--app-font-sans);
   color: var(--iso-navy);
   text-align: left;
   color-scheme: light;
@@ -293,8 +292,7 @@
   bottom: 0;
   right: 0;
   font:
-    11px/1.45 Arial,
-    sans-serif;
+    11px/1.45 var(--app-font-sans);
   padding: 1px 5px;
 }
 .lt-iso button.iso-note {
@@ -368,8 +366,7 @@
   align-items: center;
   grid-template-columns: 33px 1fr 52px;
   font:
-    13px/1.9 Arial,
-    sans-serif;
+    13px/1.9 var(--app-font-sans);
   width: 100%;
   text-align: left;
   border-radius: 4px;

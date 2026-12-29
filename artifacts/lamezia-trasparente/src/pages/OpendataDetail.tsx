@@ -191,7 +191,7 @@ function MunicipalDatasetDetail() {
           {/* Resources */}
           <div className="mb-4 flex items-center gap-2">
             <Table2 className="h-5 w-5 text-brand" />
-            <h2 className="text-xl font-display font-bold tracking-tight">
+            <h2 className="title-block">
               Risorse
             </h2>
           </div>

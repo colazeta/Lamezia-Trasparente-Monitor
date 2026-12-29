@@ -114,8 +114,8 @@
     margin: 9px 0;
   }
   h2 {
-    font-size: 21px;
-    letter-spacing: -0.7px;
+    font: var(--title-section);
+    letter-spacing: var(--title-track);
     margin: 0;
   }
   small,
@@ -484,9 +484,6 @@
   }
   .row b {
     white-space: nowrap;
-  }
-  h2 {
-    font-weight: bold;
   }
   header select {
     color: var(--b);

@@ -53,10 +53,8 @@
 .sa h2,
 .sa .sa-line :is(h2, h3) {
   margin: 0;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.7px;
-  line-height: 1.2;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .sa h2 {
   margin-block: 14px;
@@ -340,9 +338,6 @@
   }
   .sa h1 {
     font-size: 32px;
-  }
-  .sa .sa-line :is(h2, h3) {
-    font-size: 24px;
   }
   .sa-tabs button {
     font-size: 16px;
