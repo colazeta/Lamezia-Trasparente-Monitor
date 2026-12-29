@@ -80,7 +80,7 @@
 @media (max-width: 63.99rem) {
   .civic-service-shell {
     --civic-header: 4rem;
-    --civic-bar: calc(5.5rem + env(safe-area-inset-bottom));
+    --civic-bar: calc(4.625rem + env(safe-area-inset-bottom));
   }
 }
 .civic-service-shell footer a:focus-visible { outline-color: hsl(var(--primary)); }

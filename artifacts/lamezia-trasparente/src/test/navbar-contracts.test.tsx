@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Route, Router as WouterRouter } from "wouter";
 import { BottomBar } from "@/components/layout/BottomBar";
 import { BranchStrip } from "@/components/layout/BranchStrip";
@@ -27,6 +27,12 @@ const header = () =>
 const bar = () =>
   within(screen.getByRole("navigation", { name: "Navigazione principale" }));
 
+beforeAll(() => {
+  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+    configurable: true,
+    value: vi.fn(),
+  });
+});
 afterEach(() => window.history.replaceState({}, "", "/"));
 
 describe("public navigation", () => {
@@ -41,7 +47,12 @@ describe("public navigation", () => {
       bar()
         .getAllByRole("link")
         .map((a) => a.getAttribute("href")),
-    ).toEqual(["/", "/segnalazioni", "/esplora"]);
+    ).toEqual(["/", "/esplora"]);
+    expect(
+      Array.from(bar().getByText("Oggi").parentElement!.children, (item) =>
+        item.textContent?.trim(),
+      ),
+    ).toEqual(["Oggi", "Cerca", "Esplora"]);
     expect(
       screen.getByRole("button", { name: "Cerca nel sito" }),
     ).toHaveAttribute("aria-haspopup", "dialog");
@@ -114,12 +125,35 @@ describe("public navigation", () => {
     );
   });
 
-  it("takes the central action straight to the report draft", () => {
+  it("opens the site search from the centre of the mobile bar", async () => {
     visit("/");
-    const plus = bar().getByRole("link", { name: "Prepara una segnalazione" });
-    fireEvent.click(plus);
-    expect(window.location.pathname).toBe("/segnalazioni");
-    expect(plus).toHaveAttribute("data-current", "true");
+    fireEvent.click(bar().getByRole("button", { name: "Cerca" }));
+    expect(
+      await screen.findByRole(
+        "combobox",
+        { name: "Cerca nel sito" },
+        { timeout: 5000 },
+      ),
+    ).toHaveFocus();
+    expect(window.location.pathname).toBe("/");
+  });
+
+  it("keeps reports one step away: header on desktop, Esplora on the phone", () => {
+    visit("/esplora");
+    expect(
+      screen.getByRole("link", { name: "Prepara una segnalazione" }),
+    ).toHaveAttribute("href", "/segnalazioni");
+    expect(screen.getByRole("link", { name: /^Partecipa/ })).toHaveAttribute(
+      "href",
+      "/esplora/partecipa",
+    );
+  });
+
+  it("marks Esplora on the pages of Partecipa", () => {
+    visit("/segnalazioni");
+    expect(bar().getByRole("link", { current: "page" })).toHaveTextContent(
+      "Esplora",
+    );
   });
 });
 
