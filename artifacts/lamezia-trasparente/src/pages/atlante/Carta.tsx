@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Maximize, Minimize, Minus, Plus, Scan } from "lucide-react";
+import { Maximize2, Minimize2, Minus, Plus, Scan } from "lucide-react";
 import fondo from "@/components/atlas/roads/context.json";
 import type { Carta as Dati } from "@/lib/atlante/carta";
 import { LATO, inMetri } from "@/lib/atlante/proiezione";
@@ -56,7 +56,7 @@ const via = (f: Forma) => {
   return sentieri.get(f)!;
 };
 const rgb = (colore: string, g: CanvasRenderingContext2D) => {
-  g.fillStyle = "#000";
+  g.fillStyle = "transparent";
   g.fillStyle = colore;
   const v = String(g.fillStyle);
   const n = v.startsWith("#") ? [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16)) : (v.match(/[\d.]+/g) ?? []).map(Number);
@@ -444,7 +444,7 @@ export function Carta({
           <Scan aria-hidden size={18} />
         </button>
         <button type="button" aria-label={intera ? "Riduci la mappa" : "Mappa a pagina intera"} onClick={onIntera}>
-          {intera ? <Minimize aria-hidden size={18} /> : <Maximize aria-hidden size={18} />}
+          {intera ? <Minimize2 aria-hidden size={18} /> : <Maximize2 aria-hidden size={18} />}
         </button>
       </div>
       <a className="au-credito" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
