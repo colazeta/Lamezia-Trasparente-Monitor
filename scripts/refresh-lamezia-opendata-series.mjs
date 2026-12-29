@@ -56,27 +56,41 @@ export async function confirmMunicipalCopy(series, local, request = fetch) {
       m.organization !== "comune-di-lamezia-terme" || csv.href !== portal + csv.pathname ||
       !csv.pathname.startsWith(path) || !/^[a-z0-9-]+\.csv$/.test(csv.pathname.slice(path.length)))
     throw new Error("Unrecognised municipal distribution");
-  async function bytes(url, mime, limit) {
-    const response = await request(url, {
+  async function bytes(stage, url, mime, limit) {
+    const read = () => request(url, {
       redirect: "error", signal: AbortSignal.timeout(20000),
       headers: { Accept: mime, "User-Agent": USER_AGENT },
     });
-    if (response.status !== 200 || !response.body ||
-        response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== mime ||
-        Number(response.headers.get("content-length")) > limit) {
-      await response.body?.cancel();
-      throw new Error("Municipal verification unavailable: HTTP " + response.status);
+    let response;
+    try {
+      try {
+        response = await read();
+      } catch (error) {
+        // Retry only once when no HTTP response arrived within the bound.
+        // Never retry a refusal, redirect, non-timeout failure or a partial body.
+        if (error?.name !== "TimeoutError") throw error;
+        console.warn(`${series.id}: ${stage} timed out before response; one bounded retry.`);
+        response = await read();
+      }
+      if (response.status !== 200 || !response.body ||
+          response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== mime ||
+          Number(response.headers.get("content-length")) > limit) {
+        await response.body?.cancel();
+        throw new Error("Municipal verification unavailable: HTTP " + response.status);
+      }
+      const parts = [];
+      let length = 0;
+      for await (const chunk of response.body) {
+        length += chunk.length;
+        if (length > limit) throw new Error("Municipal verification exceeded size limit");
+        parts.push(chunk);
+      }
+      return Buffer.concat(parts);
+    } catch (error) {
+      throw new Error(`${stage}: ${error?.name ?? "Error"}: ${error?.message ?? String(error)}`, { cause: error });
     }
-    const parts = [];
-    let length = 0;
-    for await (const chunk of response.body) {
-      length += chunk.length;
-      if (length > limit) throw new Error("Municipal verification exceeded size limit");
-      parts.push(chunk);
-    }
-    return Buffer.concat(parts);
   }
-  const payload = JSON.parse((await bytes(ckan + "/api/3/action/package_show?id=" + dataset,
+  const payload = JSON.parse((await bytes("CKAN catalogue", ckan + "/api/3/action/package_show?id=" + dataset,
     "application/json", 512 * 1024)).toString("utf8"));
   const catalog = payload.result;
   const rows = catalog?.resources?.filter(x => x.id === series.resourceId) ?? [];
@@ -94,7 +108,7 @@ export async function confirmMunicipalCopy(series, local, request = fetch) {
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(row.last_modified) ||
       row.last_modified.slice(0, 19) + ".000Z" !== m.resource_last_modified)
     throw new Error("CKAN cannot confirm the exact retained municipal edition");
-  const content = await bytes(csv.href, "text/csv", 2 * 1024 * 1024);
+  const content = await bytes("municipal CSV", csv.href, "text/csv", 2 * 1024 * 1024);
   // Compare the publisher's CKAN checksum, never use it to authenticate a source.
   if (content.length !== row.size || createHash("md5").update(content).digest("hex") !== row.hash)
     throw new Error("Municipal CSV differs from the checked edition");
@@ -135,7 +149,10 @@ export async function refreshOpenData({
         try {
           remote = await getJson(series.detailUrl);
         } catch (error) {
-          if (error?.status !== 403) throw error;
+          if (error?.status !== 403) {
+            throw new Error(`primary metadata: ${error?.name ?? "Error"}: ${error?.message ?? String(error)}`, { cause: error });
+          }
+          console.warn(`${series.id}: primary metadata HTTP 403; checking the separately published retained edition.`);
           await confirmMunicipalCopy(series, local, request);
           confirmedCopies.push(series.id);
           console.warn("::warning::" + series.id + ": metadata HTTP 403. Identical edition verified via public CKAN and municipal CSV. No new edition accepted.");
