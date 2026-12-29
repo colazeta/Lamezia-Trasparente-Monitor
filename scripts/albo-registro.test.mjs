@@ -7,6 +7,7 @@ import {
   projectRow,
   requireSafeRegister,
   serialise,
+  shouldReplaceRegister,
   vocabularyGaps,
   voci,
 } from "./albo-registro.mjs";
@@ -147,4 +148,29 @@ test("il registro pubblicato è valido", () => {
   requireSafeRegister(
     JSON.parse(readFileSync(new URL("../data/public/albo/registro.json", import.meta.url), "utf8")),
   );
+});
+
+
+test("la sola scadenza verificata aggiorna la lettura senza rimuovere atti", () => {
+  const expired = projectRow(row({6: "4281", 22: "13/12/2026", 23: "28/12/2026"}));
+  const current = projectRow(row());
+  const saved = mergeRegister("2026-12-28T15:42:03.231Z", [expired, current]);
+  // In Rome this instant is already 29 December; the inclusive end day is gone.
+  const next = mergeRegister("2026-12-28T23:05:00.000Z", saved.records, [current]);
+  assert.deepEqual(next.records, saved.records);
+  assert.equal(shouldReplaceRegister(saved, next, [current]), true);
+  const later = mergeRegister("2026-12-29T08:00:00.000Z", next.records, [current]);
+  assert.equal(shouldReplaceRegister(next, later, [current]), false);
+  const sameDay = mergeRegister("2026-12-28T20:00:00.000Z", saved.records, [expired, current]);
+  assert.equal(shouldReplaceRegister(saved, sameDay, [expired, current]), false);
+  // A silent early withdrawal on the same Rome day is not an unchanged source.
+  assert.throws(() => shouldReplaceRegister(saved, sameDay, [current]), /finestra non riconciliata/);
+  assert.throws(() => shouldReplaceRegister(next, later, [expired]), /finestra non riconciliata/);
+  assert.throws(() => shouldReplaceRegister(saved, next, []), /finestra non riconciliata/);
+  assert.throws(() => shouldReplaceRegister(saved, next, [expired]), /finestra non riconciliata/);
+  assert.throws(() => shouldReplaceRegister(saved, next, [current, current]), /finestra non riconciliata/);
+  assert.throws(() => shouldReplaceRegister(next, saved, [current]), /lettura non successiva/);
+  const addition = projectRow(row({6:"4282"}));
+  const added = mergeRegister("2026-12-29T08:00:00.000Z", next.records, [current, addition]);
+  assert.equal(shouldReplaceRegister(next, added, [current, addition]), true);
 });
