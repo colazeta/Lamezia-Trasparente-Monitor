@@ -287,17 +287,3 @@ body > [data-state]:has(+ .ap-dialog) { z-index: 170; }
   .ap-paths:has(small) { grid-template-columns: minmax(0,1fr); }
   .ap-paths:has(small) a { min-height: 60px; }
 }
-/* La barra in basso copre ciò che le scorre dietro, come nei disegni approvati. */
-@media (width <= 880px) {
-  .civic-service-shell:has(.lx-detail) .civic-bar {
-    inset: auto 0 0;
-    max-width: none;
-    height: calc(4.625rem + env(safe-area-inset-bottom));
-    padding: 0 max(.5rem, (100% - 33.75rem) / 2) env(safe-area-inset-bottom);
-    border: 0;
-    border-top: 1px solid hsl(var(--border));
-    border-radius: 0;
-    background: hsl(var(--background));
-    box-shadow: none;
-  }
-}

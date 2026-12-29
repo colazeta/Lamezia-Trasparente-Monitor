@@ -175,19 +175,21 @@ try {
   console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
 
   const bar = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
-  const trigger = 'header button[aria-label="Cerca nel sito"]';
+  const trigger = 'nav[aria-label="Navigazione principale"] > button';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
-  await until("Mobile header search and bottom bar", async () =>
+  await until("Search in the mobile bottom bar", async () =>
     await has(trigger) && await has(bar));
   await checkLayout(trigger);
   assert.equal(await run(`
     const button = document.querySelector(arguments[0]);
-    const label = button.querySelector("span");
+    const nav = button.parentElement.getBoundingClientRect();
     const box = button.getBoundingClientRect();
-    return label?.textContent.trim() === "Cerca" && getComputedStyle(label).display !== "none" &&
-      box.width >= 44 && box.bottom <= innerHeight;
-  `, [trigger]), true, "Search is labeled and immediately reachable at 390px");
+    const logo = document.querySelector("header .civic-identity > svg").getBoundingClientRect();
+    return button.textContent.trim() === "Cerca" && box.width >= 44 && box.height >= 44 &&
+      box.bottom <= innerHeight && nav.left === 0 && Math.round(nav.right) >= document.documentElement.clientWidth &&
+      Math.abs(nav.bottom - innerHeight) < 1 && logo.width > 0;
+  `, [trigger]), true, "Search is labeled and reachable in a full-width bar, with the lamp in the header, at 390px");
   await tap(trigger);
   await until("Search input", () => has(input));
   const target = await request(`${session}/element`, "POST", { using: "css selector", value: input });

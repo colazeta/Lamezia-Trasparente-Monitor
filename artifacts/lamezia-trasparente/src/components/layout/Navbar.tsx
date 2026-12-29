@@ -77,7 +77,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
               onClick={() => setOpen(true)}
             >
               <Search size={19} aria-hidden="true" />
-              <span className="hidden min-[375px]:inline">Cerca</span>
+              <span>Cerca</span>
               <kbd className="hidden xl:inline" aria-hidden="true">
                 Ctrl K
               </kbd>

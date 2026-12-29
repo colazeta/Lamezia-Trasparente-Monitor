@@ -46,6 +46,11 @@ const HomeContracts = lazy(async () => ({
   default: (await import("@/components/home/HomeContracts")).HomeContracts,
 }));
 
+const participate: BranchItem = {
+  href: "/esplora/partecipa",
+  label: "Partecipa",
+  description: "Segnalazioni, richieste di documenti e proposte",
+};
 function art(i: number): CSSProperties {
   const stops = [0, 50, 100];
   return {
@@ -131,21 +136,24 @@ export function Esplora() {
           </button>
         </>
       ) : (
-        <div className="lx-groups">
-          {groups.map((title, i) => (
-            <section key={title}>
-              <h2>{title}</h2>
-              <div className="lx-grid">
-                {collections.slice(i * 3, i * 3 + 3).map((c) => (
-                  <Link key={c.slug} href={c.href} state={{ lumeraFrom: id }}>
-                    <span className="lx-art" aria-hidden style={art(c.index)} />
-                    {c.label}
-                  </Link>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <>
+          <div className="lx-groups">
+            {groups.map((title, i) => (
+              <section key={title}>
+                <h2>{title}</h2>
+                <div className="lx-grid">
+                  {collections.slice(i * 3, i * 3 + 3).map((c) => (
+                    <Link key={c.slug} href={c.href} state={{ lumeraFrom: id }}>
+                      <span className="lx-art" aria-hidden style={art(c.index)} />
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+          <Rows items={[participate]} />
+        </>
       )}
     </div>
   );
