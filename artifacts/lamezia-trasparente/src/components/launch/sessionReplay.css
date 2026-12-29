@@ -42,6 +42,8 @@
   line-height: 1.45;
   color: hsl(var(--muted-foreground));
 }
+.replay-out { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; font-weight: 600; color: hsl(var(--primary)); }
+.replay-out:hover { text-decoration: underline; text-underline-offset: .2em; }
 .replay-words:has(article) > p[role="status"] { display: none; }
 .replay-read {
   display: flex;

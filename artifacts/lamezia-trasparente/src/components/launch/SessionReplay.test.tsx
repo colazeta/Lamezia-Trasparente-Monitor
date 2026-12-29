@@ -49,6 +49,9 @@ describe("Che cosa si è detto", () => {
     expect(container.querySelector("iframe")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Guarda la registrazione/ }));
     expect(container.querySelector("iframe")!.src).toContain("youtube-nocookie.com/embed/38oLusBfODw");
+    expect(screen.getByRole("link", { name: /Apri su YouTube/ })).toHaveAttribute(
+      "href", "https://www.youtube.com/watch?v=38oLusBfODw&t=0s",
+    );
     fireEvent.click(screen.getByRole("button", { name: "9 ottobre" }));
     expect(container.querySelector("iframe")).toBeNull();
   });
