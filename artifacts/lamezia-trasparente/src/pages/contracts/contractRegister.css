@@ -132,6 +132,7 @@
 .contract-export:hover { text-decoration: underline; text-underline-offset: .2em; }
 .contract-export:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
 .contract-results select {
+  field-sizing: content;
   max-width: 100%;
   min-height: 2.75rem;
   background: hsl(var(--background));
@@ -456,4 +457,7 @@ td.ledger-price { font-size: var(--type-17); font-weight: 650; }
 .register-views { margin-top: 1rem; }
 @media (max-width: 23rem) {
   .register-views svg { display: none; }
+}
+@media (min-width: 38.01rem) and (max-width: 56rem) {
+  .contract-register .contract-stats { flex-basis: 21rem; }
 }

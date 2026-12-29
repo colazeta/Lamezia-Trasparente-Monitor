@@ -36,6 +36,7 @@
   margin-top: 0.75rem;
 }
 .acts-count select {
+  field-sizing: content;
   min-width: 0;
   max-width: min(14rem, 42vw);
   min-height: 2.75rem;

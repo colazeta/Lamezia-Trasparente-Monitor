@@ -339,6 +339,11 @@
     min-height: 100dvh;
   }
 
+  /* Dentro un testo già marcato `bolder` arriva a 900: qui il grassetto è uno. */
+  b, strong {
+    font-weight: 700;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight text-foreground;
     text-wrap: balance;
