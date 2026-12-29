@@ -11,6 +11,19 @@
   --albo-rule: 199 29% 30%;
   --albo-secondary: 201 14% 36%;
   --albo-link: 212 76% 30%;
+  --albo-on: 39 100% 97%;
+}
+/* Di sera la carta si spegne: stessa griglia, inchiostro chiaro. */
+.dark :is(.albo-register, .albo-sheet) {
+  --albo-petrol: 196 64% 17%;
+  --albo-day: 206 32% 19%;
+  --albo-ink: 41 60% 93%;
+  --albo-muted: 210 20% 74%;
+  --albo-cream: 216 42% 13%;
+  --albo-highlight: 212 44% 20%;
+  --albo-line: 212 27% 25%;
+  --albo-secondary: 210 20% 74%;
+  --albo-link: 213 100% 80%;
 }
 .acts-row.register-entry {
   border: 0;
@@ -252,7 +265,7 @@
   overflow-wrap: anywhere;
 }
 .albo-sheet .acts-head .civic-title {
-  color: hsl(var(--albo-cream));
+  color: hsl(var(--albo-on));
   font-size: clamp(1.55rem, 4vw, 2.4rem);
   line-height: 1.16;
   margin: 0.45rem 0 0;
@@ -338,7 +351,7 @@
   min-height: 48px;
   width: 100%;
   background: hsl(var(--albo-petrol));
-  color: hsl(var(--albo-cream));
+  color: hsl(var(--albo-on));
   border-radius: 0.7rem;
   padding: 0.5rem;
 }

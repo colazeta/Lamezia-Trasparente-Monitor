@@ -1,6 +1,6 @@
 .act-dossier {
   color: hsl(var(--albo-ink));
-  background: white;
+  background: hsl(var(--background));
   overflow-wrap: anywhere;
   line-height: 1.45;
 }
@@ -15,7 +15,7 @@
 .act-dossier nav {
   position: sticky;
   top: var(--header-height, 0);
-  background: white;
+  background: hsl(var(--background));
   z-index: 2;
   padding: 0 0.7rem;
   border-bottom: 1px solid hsl(var(--albo-line));
