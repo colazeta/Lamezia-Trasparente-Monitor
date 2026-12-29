@@ -13,16 +13,15 @@ import {
   type Preferences,
 } from "../lib/pushPolicy";
 import { logger } from "../lib/logger";
+import {
+  updateDevicePreferencesSql,
+  upsertDeviceSql,
+} from "../lib/devicePushSql";
 
 export const devicePush: IRouter = Router();
-const origin = "https://lameziatrasparente.it";
+const origin = "https://lamezia-trasparente.pages.dev";
 const origins = new Set(
-  [
-    origin,
-    "https://lamezia-trasparente.pages.dev",
-    "https://www.lameziatrasparente.it",
-    process.env.PUBLIC_BASE_URL?.replace(/\/$/, ""),
-  ].filter(Boolean),
+  [origin, process.env.PUBLIC_BASE_URL?.replace(/\/$/, "")].filter(Boolean),
 );
 const digest = (s: string) => createHash("sha256").update(s).digest("hex");
 let cached: Notice[] | undefined,
@@ -88,6 +87,13 @@ async function keys() {
   return result.rows[0] as { publicKey: string; privateKey: string };
 }
 const auth = z.string().regex(/^[\w-]{43}$/);
+const preferences = z
+  .record(z.enum(["now", "daily"]))
+  .refine(
+    (v) =>
+      Object.keys(v).length > 0 &&
+      Object.keys(v).every((t) => Object.hasOwn(topics, t)),
+  );
 const config = z.object({
   token: auth,
   subscription: z.object({
@@ -97,13 +103,7 @@ const config = z.object({
       p256dh: z.string().regex(/^[\w-]{87}$/),
     }),
   }),
-  prefs: z
-    .record(z.enum(["now", "daily"]))
-    .refine(
-      (v) =>
-        Object.keys(v).length > 0 &&
-        Object.keys(v).every((t) => Object.hasOwn(topics, t)),
-    ),
+  prefs: preferences,
 });
 devicePush.get("/", async (_, res) => {
   try {
@@ -132,6 +132,24 @@ devicePush.post("/remove", async (req, res) => {
   ]);
   res.sendStatus(204);
 });
+devicePush.post("/prefs", async (req, res) => {
+  const parsed = z
+    .object({ token: auth, prefs: preferences })
+    .safeParse(req.body);
+  if (!parsed.success) {
+    res.sendStatus(400);
+    return;
+  }
+  try {
+    const result = await pool.query(updateDevicePreferencesSql, [
+      digest(parsed.data.token),
+      parsed.data.prefs,
+    ]);
+    res.sendStatus(result.rowCount ? 204 : 404);
+  } catch {
+    res.sendStatus(503);
+  }
+});
 devicePush.post("/", async (req, res) => {
   const parsed = config.safeParse(req.body);
   if (!parsed.success) {
@@ -143,11 +161,13 @@ devicePush.post("/", async (req, res) => {
     const owner = digest(token),
       endpoint = digest(subscription.endpoint);
     const ids = (await feed()).map((x) => x.id);
-    await pool.query(
-      `insert into lumera_private.devices(owner,endpoint,subscription,prefs,seen)
- values($1,$2,$3,$4,$5) on conflict(owner) do update set endpoint=excluded.endpoint,subscription=excluded.subscription,prefs=excluded.prefs,seen=excluded.seen,changed=now()`,
-      [owner, endpoint, subscription, prefs, ids],
-    );
+    await pool.query(upsertDeviceSql, [
+      owner,
+      endpoint,
+      subscription,
+      prefs,
+      ids,
+    ]);
     res.sendStatus(204);
   } catch {
     res.sendStatus(503);

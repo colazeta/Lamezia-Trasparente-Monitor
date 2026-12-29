@@ -1,6 +1,10 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { allowedEndpoint, labels, select } from "./pushPolicy";
+import {
+  updateDevicePreferencesSql,
+  upsertDeviceSql,
+} from "./devicePushSql";
 const row = {
   id: "a7",
   url: "/albo/7",
@@ -27,4 +31,17 @@ test("accept Apple and FCM subscriptions only on trusted HTTPS origins", () => {
     "https://localhost/testing",
   ])
     assert.ok(!allowedEndpoint(u));
+});
+
+test("registration updates and preference changes preserve pending delivery history", () => {
+  const [insert, conflictUpdate] = upsertDeviceSql.split(
+    "on conflict(owner) do update set",
+  );
+  assert.match(insert!, /values\(\$1,\$2,\$3,\$4,\$5\)/u);
+  assert.match(insert!, /seen\)/u);
+  assert.ok(conflictUpdate, "the upsert must have an update path");
+  assert.doesNotMatch(conflictUpdate, /\bseen\s*=/iu);
+  assert.doesNotMatch(updateDevicePreferencesSql, /\bseen\s*=/iu);
+  assert.doesNotMatch(updateDevicePreferencesSql, /\bsubscription\s*=/iu);
+  assert.match(updateDevicePreferencesSql, /set prefs=\$2,changed=now\(\)/u);
 });
