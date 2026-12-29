@@ -302,7 +302,7 @@ export function Aggiornamenti() {
         <h1>
           Aggiornamenti<span>.</span>
         </h1>
-        <nav aria-label="Aggiornamenti">
+        <nav className="civic-views" aria-label="Aggiornamenti">
           {["Novità", "Seguiti"].map((s, i) => (
             <button
               key={s}
@@ -405,7 +405,7 @@ export function Aggiornamenti() {
         ) : (
           <>
             <h2>Cosa vuoi seguire?</h2>
-            <label>
+            <label className="civic-search">
               <Search />
               <input
                 type="search"
@@ -418,7 +418,11 @@ export function Aggiornamenti() {
                 }}
               />
             </label>
-            <div className="luChoices">
+            <div
+              className="luChoices civic-switch"
+              role="group"
+              aria-label="Filtra gli interessi"
+            >
               {Object.keys(categories).map((c) => (
                 <button
                   key={c}

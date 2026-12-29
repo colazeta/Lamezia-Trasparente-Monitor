@@ -17,15 +17,14 @@
   color: hsl(var(--brand));
 }
 .luAlerts h2 {
-  font-weight: 750;
-  font-size: 1.25rem;
-  letter-spacing: -0.035em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
   margin: 1rem 0;
 }
 .luAlerts p,
 .luAlerts small {
   display: block;
-  font-size: 0.86rem;
+  font-size: var(--type-14);
   color: hsl(var(--muted-foreground));
   font-weight: 400;
   margin: 0.55rem 0;
@@ -37,34 +36,20 @@
   min-height: 44px;
   cursor: pointer;
 }
-.luAlerts nav,
 .luChoices,
-.luAlerts label,
 .luLine,
 .luRow {
   display: flex;
   align-items: center;
   gap: 0.6rem;
 }
-.luAlerts nav,
-.luChoices,
-.luAlerts label {
-  background: hsl(var(--muted));
-  border-radius: 1.6rem;
-  padding: 0.25rem;
-  font-size: 0.89rem;
-  font-weight: 650;
+.luAlerts .civic-views,
+.luAlerts .civic-search,
+.luAlerts .luChoices {
   margin-bottom: 1rem;
 }
-.luAlerts nav button,
-.luChoices button {
-  flex: 1;
-}
-.luAlerts button[aria-pressed="true"]:not(.luRow) {
-  background: hsl(var(--background));
-  border-radius: 1.5rem;
-  color: var(--blue);
-  box-shadow: 0 1px 5px hsl(var(--lumera-ink) / 0.13);
+.luAlerts .luChoices {
+  display: flex;
 }
 .luAlerts .luHero {
   display: flex;
@@ -76,7 +61,7 @@
     url(/lumera-castello.webp) center 80% / cover;
   color: white;
   min-height: clamp(12rem, 50vw, 16rem);
-  border-radius: 1.4rem;
+  border-radius: var(--corner-panel);
   width: 100%;
   padding: 1.35rem;
 }
@@ -87,9 +72,9 @@
 .luHero b {
   margin-top: 1.4rem;
   background: white;
-  border-radius: 2rem;
+  border-radius: var(--radius);
   color: hsl(var(--lumera-ink));
-  font-size: 0.86rem;
+  font-size: var(--type-14);
   padding: 0.65rem 1rem;
 }
 .luLine,
@@ -99,7 +84,7 @@
 .luLine button {
   font-weight: 650;
   color: var(--blue);
-  font-size: 0.83rem;
+  font-size: var(--type-13);
 }
 .luRow {
   width: 100%;
@@ -136,19 +121,10 @@
   display: block;
   background: hsl(var(--lumera-deep));
   color: white;
-  border-radius: 2rem;
+  border-radius: var(--radius);
   font-weight: 700;
   width: 100%;
   padding: 0.75rem;
-}
-.luAlerts label {
-  padding: 0.75rem 1rem;
-}
-.luAlerts input {
-  background: transparent;
-  min-width: 0;
-  flex: 1;
-  font-size: 1rem;
 }
 .luAlerts dialog {
   position: fixed;
@@ -157,7 +133,7 @@
   width: min(100%, 30rem);
   max-width: 100%;
   padding: 1.3rem 1.3rem calc(1.5rem + env(safe-area-inset-bottom));
-  border-radius: 1.5rem 1.5rem 0 0;
+  border-radius: var(--corner-sheet) var(--corner-sheet) 0 0;
   background: hsl(var(--background));
   color: inherit;
 }
@@ -184,7 +160,7 @@
   .luAlerts dialog {
     inset: 0;
     margin: auto;
-    border-radius: 1.5rem;
+    border-radius: var(--corner-sheet);
   }
   .luAlerts section h2 {
     margin-top: 0.4rem;
@@ -193,7 +169,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .luAlerts dialog[open],
   .luAlerts .luHero {
-    animation: luReveal 0.22s ease-out;
+    animation: luReveal var(--motion-panel) var(--motion-ease);
   }
   @keyframes luReveal {
     from {
