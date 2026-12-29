@@ -1853,6 +1853,11 @@ try {
   await until("Back to map", () => has(".cr-map-expand"));
   await tap('.cr-views [data-mode="Statistiche"]');
   await until("Monthly charts", () => has(".cr-month-grid button[data-month]"));
+  assert.equal(await has(".cr-entry"), false, "The statistics view does not repeat the episodes");
+  const categories = ".cr-stat-nav button:nth-child(2)";
+  await checkLayout(categories);
+  await tap(categories);
+  await until("Ranking of the categories", () => has(".cr-rank button"));
   await checkLayout(".cr-rank button");
   console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
