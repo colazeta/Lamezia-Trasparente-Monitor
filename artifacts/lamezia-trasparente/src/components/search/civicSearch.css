@@ -57,14 +57,6 @@
   font-weight: 600;
 }
 
-.civic-search-panel [cmdk-group-heading]::before {
-  content: "";
-  width: 1.25rem;
-  height: 2px;
-  flex-shrink: 0;
-  background: hsl(var(--brand));
-}
-
 .civic-search-panel [cmdk-item] {
   min-height: 3rem;
   padding: 0.75rem;

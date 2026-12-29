@@ -246,12 +246,6 @@
   font-size: var(--type-12);
   font-weight: 710;
 }
-.memory-kicker::before {
-  content: "";
-  width: 1.8rem;
-  height: 2px;
-  background: currentColor;
-}
 .memory-date {
   color: var(--clay);
   font-size: clamp(0.97rem, 1.3vw, 1.15rem);
