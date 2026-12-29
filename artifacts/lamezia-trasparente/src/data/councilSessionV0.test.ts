@@ -1102,7 +1102,19 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4260",
       documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
     });
-    expect(first?.contextResearch.articles).toHaveLength(8);
+    expect(first?.contextResearch.checkedAt).toBe("2026-12-29T04:53:00+01:00");
+    expect(first?.contextResearch.articles).toHaveLength(9);
+    const gazzettaReplayDay = "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/29/lamezia-seduta-monstre-del-consiglio-nuove-aliquote-per-i-tributi-locali-dc882dc8-3260-412a-a68b-d81c3812bc9f/";
+    expect(first?.contextResearch.articles.filter(({ url }) => url === gazzettaReplayDay)).toEqual([
+      expect.objectContaining({
+        publisher: "Gazzetta del Sud",
+        publishedAt: "2026-12-29T03:30:00+01:00",
+        relationship: "same_session",
+        reviewedAt: "2026-12-29T04:53:00+01:00",
+        relevanceNote: expect.stringMatching(/testo riservato non è stato consultato/),
+      }),
+    ]);
+    expect(last?.contextResearch.articles.some(({ url }) => url === gazzettaReplayDay)).toBe(false);
     const secondReport = first?.contextResearch.articles.filter(({ url }) => url.endsWith("/71127/"));
     expect(secondReport).toEqual([
       expect.objectContaining({
@@ -1132,8 +1144,9 @@ describe("councilSessionV0", () => {
         publishedAt: "2026-12-28",
         relationship: "possible_same_session",
         mediaType: "live_stream",
-        availability: "live",
-        reviewedAt: "2026-12-28T10:53:00+01:00",
+        availability: "replay_available",
+        reviewedAt: "2026-12-29T04:53:00+01:00",
+        relevanceNote: expect.stringMatching(/Non è una registrazione istituzionale/),
       }),
     ]);
     expect(last?.contextResearch.media).toEqual([]);
