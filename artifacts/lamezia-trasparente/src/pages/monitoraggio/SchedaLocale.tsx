@@ -29,7 +29,7 @@ export function ReportLocali() {
       <h2
         id="monitor-civico-report"
         tabIndex={-1}
-        className="scroll-mt-24 font-display text-2xl font-bold tracking-tight"
+        className="title-section scroll-mt-24"
       >
         Report civici
       </h2>

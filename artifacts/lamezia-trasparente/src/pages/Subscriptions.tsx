@@ -82,7 +82,7 @@ export function Subscriptions() {
     >
       {sent ? (
         <div className="max-w-xl space-y-4">
-          <h2 className="flex items-center gap-2 text-xl font-semibold">
+          <h2 className="title-block flex items-center gap-2">
             <CheckCircle2 className="text-success" aria-hidden="true" />
             Controlla la tua casella
           </h2>

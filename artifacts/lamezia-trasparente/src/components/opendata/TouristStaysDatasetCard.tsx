@@ -89,7 +89,7 @@ export function TouristStaysDatasetCard() {
     >
       <h2
         id="tourist-stays-heading"
-        className="font-display text-2xl font-bold"
+        className="title-section"
       >
         Arrivi e pernottamenti nel 2025
       </h2>

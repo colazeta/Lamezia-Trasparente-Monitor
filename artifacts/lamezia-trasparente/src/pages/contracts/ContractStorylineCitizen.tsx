@@ -316,7 +316,7 @@ function StorylineContent({
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
           <div>
             <span className="eyebrow text-muted-foreground">Verifica</span>
-            <h2 className="mt-1 font-display text-xl font-bold tracking-tight">Dati tecnici, identificativi e fonti</h2>
+            <h2 className="title-block mt-1">Dati tecnici, identificativi e fonti</h2>
             <p className="mt-1 max-w-3xl text-sm font-normal leading-relaxed text-muted-foreground">
               Apri questa sezione se vuoi controllare codici, provenienza,
               documentazione disponibile e limiti del fascicolo.

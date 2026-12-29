@@ -33,7 +33,7 @@ export function AirportTerminalWorks({ now = new Date() }: { now?: Date } = {}) 
         id="opendata-airport-terminal-works"
         ref={heading}
         tabIndex={-1}
-        className="mt-1 scroll-mt-24 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 scroll-mt-24 text-foreground"
       >
         Aeroporto di Lamezia: aerostazione e impianti
       </h2>

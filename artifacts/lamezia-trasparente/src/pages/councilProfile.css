@@ -100,9 +100,8 @@
   gap: 1.25rem;
 }
 .cp h2 {
-  font-size: 1.35rem;
-  letter-spacing: -0.04em;
-  font-weight: 650;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
   margin-bottom: 0.6rem;
 }
 .cp p,

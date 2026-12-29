@@ -146,7 +146,7 @@ export function ClimateTerritoryDatasetCard() {
             </span>
             <h2
               id="clima-territorio-title"
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
             >
               Anomalie climatiche · Lamezia Terme
             </h2>

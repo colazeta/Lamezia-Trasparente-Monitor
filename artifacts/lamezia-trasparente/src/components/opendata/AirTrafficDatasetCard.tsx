@@ -96,7 +96,7 @@ export function AirTrafficDatasetCard() {
           Mobilità e collegamenti
         </p>
         <h2
-          className="mt-2 font-display text-xl font-bold text-foreground sm:text-2xl"
+          className="title-block mt-2 text-foreground"
           id="trasporto-aereo-title"
         >
           Traffico aeroportuale mensile - Lamezia Terme

@@ -119,7 +119,7 @@ export function UpcomingSessions({
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2
           id={headingId}
-          className="font-display text-2xl font-bold sm:text-3xl"
+          className="title-section"
         >
           Prossime convocazioni{" "}
           <span className={compact ? "max-sm:sr-only" : undefined}>

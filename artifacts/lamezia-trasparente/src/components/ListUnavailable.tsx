@@ -25,7 +25,7 @@ export function ListUnavailable({
   const unpublished = isUnpublishedService(error);
   return (
     <section className="max-w-3xl" aria-labelledby="elenco-non-disponibile">
-      <h2 id="elenco-non-disponibile" className="text-2xl font-bold tracking-tight">
+      <h2 id="elenco-non-disponibile" className="title-section">
         {title}
       </h2>
       <p role="status" className="mt-2 max-w-prose text-muted-foreground">
@@ -46,7 +46,7 @@ export function ListUnavailable({
           Riprova
         </button>
       )}
-      <h3 className="mt-7 text-lg font-semibold tracking-tight">Puoi consultare anche</h3>
+      <h3 className="title-block mt-7">Puoi consultare anche</h3>
       <ul className="mt-2 border-b border-border">
         {alternatives.map(({ href, label, note }) => (
           <li key={href} className="border-t border-border">

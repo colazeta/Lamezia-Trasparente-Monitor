@@ -6,13 +6,6 @@
   font-display: swap;
   src: url("./assets/fonts/inter.woff2") format("woff2");
 }
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("./assets/fonts/space-grotesk.woff2") format("woff2");
-}
 
 /* Stesso ingombro di Inter mentre il file arriva: il testo non salta. */
 @font-face {

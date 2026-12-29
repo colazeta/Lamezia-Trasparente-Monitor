@@ -271,10 +271,8 @@
 }
 .vl-group h2,
 .vl-empty h2 {
-  font-size: clamp(1.08rem, 1.6vw, 1.3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .vl-group h2::first-letter,
 .vl-month-head strong::first-letter {

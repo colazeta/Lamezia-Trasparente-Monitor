@@ -37,7 +37,7 @@ export function OpenDataDashboard() {
             </span>
             <h2
               id="opendata-dashboard-title"
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
             >
               Dataset con lettura visuale
             </h2>

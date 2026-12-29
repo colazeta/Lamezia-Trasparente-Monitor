@@ -205,7 +205,7 @@ function ReportContent({ report }: { report: MonitoringReport }) {
 
       {report.attachments.length > 0 && (
         <section className="border-t border-border py-6">
-          <h2 className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+          <h2 className="title-block flex items-center gap-2">
             <Paperclip className="h-5 w-5 text-brand" />
             Allegati
           </h2>
@@ -248,7 +248,7 @@ function Phase({
           <div className="text-xs text-muted-foreground">
             Fase {index}
           </div>
-          <h2 className="font-display text-xl font-bold tracking-tight">
+          <h2 className="title-block">
             {title}
           </h2>
           <p className="text-sm text-muted-foreground">{description}</p>

@@ -57,11 +57,9 @@
   padding-top: 2rem;
 }
 .civic-reader .reader-text h2 {
-  font-size: clamp(1.375rem, 2vw, 1.8rem);
-  letter-spacing: -.04em;
-  line-height: 1.2;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
   margin-bottom: 1rem;
-  font-weight: 650;
 }
 .civic-reader .reader-text h3 {
   margin: 1.25rem 0 .25rem;

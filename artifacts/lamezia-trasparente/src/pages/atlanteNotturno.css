@@ -48,10 +48,8 @@
   min-height: 0;
 }
 .nt-heading {
-  font-size: 17px;
-  font-weight: 710;
-  letter-spacing: -0.03em;
-  line-height: 1.26;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
   margin-bottom: 6px;
 }
 .nt-fine,
@@ -459,9 +457,8 @@ body [data-state="open"]:has(+ .nt-report[role="dialog"]) {
   border-top: 1px solid var(--hair);
 }
 .nt-page .atlas-library h2 {
-  font-size: 22px;
-  font-weight: 690;
-  letter-spacing: -0.035em;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .nt-method p,
 .nt-comparison p {

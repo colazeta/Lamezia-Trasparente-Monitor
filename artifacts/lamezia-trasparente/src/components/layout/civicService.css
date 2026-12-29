@@ -1,5 +1,16 @@
-/* Shared public shell. The editorial console and the two map workspaces
-   keep their own surface colours and density. */
+/* Guscio comune delle pagine pubbliche, atlanti compresi. La redazione ha il suo. */
+
+/* Dentro una pagina i titoli hanno due gradini: la sezione e il blocco.
+   Le raccolte e le pagine di Memorie hanno i loro. */
+:root {
+  --title-section: 650 clamp(1.375rem, 1.13rem + .98vw, 1.75rem)/1.2 var(--app-font-sans);
+  --title-block: 650 clamp(1.125rem, 1.04rem + .35vw, 1.25rem)/1.3 var(--app-font-sans);
+  --title-track: -.032em;
+}
+.title-section, .title-block { letter-spacing: var(--title-track); }
+.title-section { font: var(--title-section); }
+.title-block { font: var(--title-block); }
+
 .civic-service-shell {
   --civic-serif: var(--app-font-sans);
   --civic-gutter: clamp(1.25rem, 4vw, 3rem);
@@ -9,9 +20,6 @@
   padding-bottom: var(--civic-bar);
   color: hsl(var(--foreground));
   background: hsl(var(--background));
-}
-.civic-service-shell[data-atlas="false"] {
-  --app-font-display: "Inter", system-ui, sans-serif;
   --background: 0 0% 100%;
   --foreground: 221 56% 15%;
   --card-foreground: var(--foreground);
@@ -21,7 +29,7 @@
   --brand: 15 91% 41%;
   --shadow-card: none;
 }
-.dark .civic-service-shell[data-atlas="false"] {
+.dark .civic-service-shell {
   --background: 221 52% 9%;
   --foreground: 219 40% 95%;
   --primary: 215 100% 74%;

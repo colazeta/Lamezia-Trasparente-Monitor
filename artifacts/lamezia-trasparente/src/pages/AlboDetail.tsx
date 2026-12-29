@@ -258,7 +258,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {publication.brief && (
             <section>
               <div className="mb-3 flex items-center gap-2.5">
-                <h2 className="text-xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   In breve
                 </h2>
               </div>
@@ -278,7 +278,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {/* Allegati e link */}
           <section>
             <div className="mb-3 flex items-center gap-2.5">
-              <h2 className="text-xl font-display font-bold tracking-tight">
+              <h2 className="title-block">
                 Documenti e allegati
               </h2>
             </div>
@@ -290,7 +290,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {/* Storia collegata */}
           <section>
             <div className="mb-4 flex items-center gap-2.5">
-              <h2 className="text-xl font-display font-bold tracking-tight">
+              <h2 className="title-block">
                 Storia collegata
               </h2>
             </div>
@@ -523,7 +523,7 @@ function StructuredActProfile({ publication }: { publication: Publication }) {
   return (
     <section>
       <div className="mb-3 flex items-center gap-2.5">
-        <h2 className="text-xl font-display font-bold tracking-tight">
+        <h2 className="title-block">
           Scheda strutturata dell'atto
         </h2>
       </div>

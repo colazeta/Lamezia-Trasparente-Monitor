@@ -25,7 +25,8 @@
   letter-spacing: -0.02em;
 }
 .ct h2 {
-  font-size: 1.22rem;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .ct :is(a, summary, .ct-head button, .ct-undated, .ct-pagination button) {
   color: var(--ct-action);
@@ -100,7 +101,8 @@
   border-radius: 1rem 1rem 0 0;
 }
 .ct-summary h2 {
-  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
   margin-bottom: 0.22rem;
 }
 .ct-summary p {
@@ -281,7 +283,8 @@
   margin-bottom: 0.6rem;
 }
 .ct #riferimenti h2 {
-  font-size: 1.55rem;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .ct-entry {
   border-top: 1px solid var(--ct-line);

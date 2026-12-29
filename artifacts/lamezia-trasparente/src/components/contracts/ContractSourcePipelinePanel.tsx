@@ -19,7 +19,7 @@ export function ContractSourcePipelinePanel() {
             <FileText className="h-3.5 w-3.5" />
             Fonti dei contratti
           </span>
-          <h2 className="mt-2 font-display text-xl font-bold tracking-tight md:text-2xl">
+          <h2 className="title-block mt-2">
             Dati pubblici, con la fonte sempre raggiungibile
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

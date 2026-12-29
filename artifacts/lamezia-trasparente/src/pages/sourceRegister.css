@@ -36,7 +36,7 @@
   letter-spacing: -.025em;
   line-height: 1.32;
 }
-.src-register h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); letter-spacing: -.04em; }
+.src-register h2 { font: var(--title-section); letter-spacing: var(--title-track); }
 .src-register h3 { font-size: 1.05rem; }
 .src-register summary {
   list-style: none;

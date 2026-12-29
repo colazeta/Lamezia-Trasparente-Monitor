@@ -81,7 +81,7 @@
 }
 
 .replay-list { margin-bottom: 1.75rem; }
-.replay-list h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.03em; }
+.replay-list h2 { font: var(--title-section); letter-spacing: var(--title-track); }
 .replay-list ul { margin-top: .5rem; border-bottom: 1px solid hsl(var(--border)); }
 .replay-list a {
   display: flex;
