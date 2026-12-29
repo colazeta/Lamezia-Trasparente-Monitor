@@ -49,7 +49,7 @@ La griglia locale di 50 m usa Mercatore con scala calibrata a 38,93° N. Il filt
 
 ### Forma delle tre viste
 
-(#NUMERO, [confronto](design/confronti/cronache.webp)) Seguono i prototipi in `design/riferimenti-2026-12-28`: registro v2, mappa v3, scheda, statistiche v3. Le statistiche riprendono la logica della PR #2624.
+(#2713, [confronto](design/confronti/cronache.webp)) Seguono i prototipi in `design/riferimenti-2026-12-28`: registro v2, mappa v3, scheda, statistiche v3. Le statistiche riprendono la logica della PR #2624.
 
 - **Ultime.** Data e categoria sul petrolio, titolo sulla carta. Sotto il titolo il luogo, se è più preciso del comune, e il numero di articoli. Dal computer si legge anche l’inizio del racconto. La riga aperta diventa la testata della scheda, con l’episodio più recente e il precedente in fondo.
 - **Mappa.** I comandi stanno sulla carta. Sopra, che cosa si conta e l’anno. Sotto, quanti episodi hanno una zona e quanti no. Il profilo di un luogo prende il posto dell’elenco.
