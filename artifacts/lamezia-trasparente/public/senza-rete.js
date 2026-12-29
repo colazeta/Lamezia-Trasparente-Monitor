@@ -147,7 +147,14 @@ async function light() {
   location.reload();
 }
 document.querySelector("button").onclick = tryAgain;
-addEventListener("online", tryAgain);
+// Al ritorno della rete il collegamento può non essere ancora pronto: qualche tentativo ravvicinato.
+addEventListener("online", async () => {
+  for (const pause of [200, 900, 1500, 2500]) {
+    await wait(pause);
+    if (busy) return;
+    if (await reached()) return busy || light();
+  }
+});
 // Un Wi-Fi senza internet non avvisa quando la rete torna: si guarda ogni tanto, a pagina visibile.
 setInterval(async () => {
   if (!busy && !document.hidden && (await reached()) && !busy) light();
