@@ -1,22 +1,23 @@
 import {
   ALBO_RECORDS,
-  publicationTitle,
   isPersonal,
   publicationHref,
   familyOf,
 } from "./alboRegister";
+import { publicPublicationTitle } from "./alboPublicTitles";
 import type { ContractIndex } from "./contractIndex";
 import type { StaticContractsDataset } from "./staticContractsDataset";
 
 export function notificationDigest(
   index: ContractIndex,
   data: StaticContractsDataset,
+  titles?: ReadonlyMap<string, string>,
 ) {
   const acts = ALBO_RECORDS.filter((a) => !isPersonal(a)).map((a) => ({
     date: a.start,
     end: a.end,
     url: publicationHref(a),
-    title: [publicationTitle(a), a.number].join(" · "),
+    title: [publicPublicationTitle(a, titles), a.number].join(" · "),
     kind: familyOf(a) === "deliberazioni" ? "delibere" : "albo",
   }));
   const contracts = data.contracts.flatMap((c) => {
