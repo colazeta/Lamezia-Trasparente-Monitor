@@ -310,6 +310,13 @@
   .register-panel .albo-search {
     grid-template-columns: 1fr;
   }
+  .register-panel .acts-kinds {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .register-panel .acts-kinds button {
+    justify-content: space-between;
+  }
   .register-entry a > span:nth-child(2) {
     display: grid;
     grid-template-columns: 1.55fr 1fr;
