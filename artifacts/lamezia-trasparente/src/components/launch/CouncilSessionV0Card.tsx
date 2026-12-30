@@ -1,3 +1,6 @@
+import { indexedCouncils } from "@/data/indexedCouncils";
+import { canonicalCouncil } from "@/data/councilReadings";
+import { IndexedCouncilView } from "./IndexedCouncilView";
 import { useId, useState, type ReactNode } from "react";
 import { SessionCoverage, SessionPlayer, otherMedia } from "./SessionCoverage";
 import { wordsBelow } from "./SpokenWords";
@@ -342,6 +345,7 @@ export function CouncilSessionV0SummaryCard({
   archiveSearch?: string;
   noticeScope?: "multiple" | "single";
 }) {
+  const indexed = indexedCouncils.find(s=>canonicalCouncil(s.id)===session.id);
   const isDemo = session.isDemoFixture;
   const review = session.provenance?.sourceReviewStatus;
   const verifiedDate = officialSessionDate(session);
@@ -520,7 +524,7 @@ export function CouncilSessionV0Detail({
   // Where the notice is known the votes sit inside its agenda, otherwise on their own.
   const withVotes = voted.length > 0 && session.agenda.sourceStatus === "verificato";
   const votesApart = voted.length > 0 && !withVotes;
-  const hasRecording = !isDemo && recordingsFor(session.id).length > 0;
+  const hasRecording = !!indexed || !isDemo && recordingsFor(session.id).length > 0;
   const sectionLinkClass = "session-jump";
 
   const documents = (
@@ -643,12 +647,12 @@ export function CouncilSessionV0Detail({
             )}
             <span>
               <span className="sr-only">Verifica delle fonti: </span>
-              {isDemo ? "Scheda demo" : sourceReviewLabel(session.provenance?.sourceReviewStatus)}
+              {indexed && !session.provenance ? "Registrazione e delibere" : isDemo ? "Scheda demo" : sourceReviewLabel(session.provenance?.sourceReviewStatus)}
             </span>
           </p>
           {!decisionProvenance && session.sourceLink.value && <FieldValue field={session.sourceLink} />}
           <p>
-            {isDemo
+            {indexed ? "Trascrizione parziale con revisione editoriale." : isDemo
               ? "Esempio tecnico: non descrive una seduta reale."
               : !session.provenance
                 ? "La copertura editoriale non prova lo svolgimento della seduta."
@@ -676,6 +680,7 @@ export function CouncilSessionV0Detail({
           {interventions && (
             <a href="#interventi" className={sectionLinkClass}><MessagesSquare aria-hidden size={20}/>Interventi</a>
           )}
+          {indexed && <a className={sectionLinkClass} href="#resoconto">Trascrizione</a>}
           {(hasRecording || spoken) && (
             <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Rivedi</a>
           )}
@@ -703,7 +708,15 @@ export function CouncilSessionV0Detail({
       )}
 
 
-      {agendaAvailable && !interventions && (
+      {indexed && <>
+        {session.provenance && <details className="my-3">
+          <summary className="cursor-pointer py-3 font-semibold">Ordine del giorno della convocazione</summary>
+          <SessionAgenda field={session.agenda} />
+          {session.agenda.sourceUrl && <a className="underline" href={session.agenda.sourceUrl}>Consulta la fonte ufficiale</a>}
+        </details>}
+        <IndexedCouncilView key={session.id} sitting={indexed} />
+      </>}
+      {!indexed && agendaAvailable && !interventions && (
         <section
           id="ordine-del-giorno"
           aria-labelledby="session-agenda-title"
@@ -756,7 +769,7 @@ export function CouncilSessionV0Detail({
       )}
 
       {votesApart && <SessionVoteList session={session.id} />}
-      {!isDemo && (
+      {!isDemo && !indexed && (
         <Replay key={"video-" + session.id} session={session.id} text={spoken}
           title="Rivedi la seduta" />
       )}

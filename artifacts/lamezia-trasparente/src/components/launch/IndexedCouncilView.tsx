@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { PageMeta } from "@/components/seo/PageMeta";
-import { councilDay, type IndexedCouncil } from "@/data/indexedCouncils";
+import { excerpts } from "@/data/councilReadings";
+import { type IndexedCouncil } from "@/data/indexedCouncils";
 import { Playback, sourceLink, useEmbeddedVideo } from "@/lib/sessionPlayback";
 import { useSessionText } from "@/lib/sessionText";
 import { clock } from "@/lib/sessionWords";
@@ -8,7 +8,8 @@ import { SessionText } from "./SessionText";
 
 export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
   const { id, day, video, points } = sitting;
-  const title = "Consiglio comunale · " + councilDay(day);
+  const rows = excerpts[video] ?? [];
+  const [filter, setFilter] = useState("");
   const player = useEmbeddedVideo();
   const watch = useRef<HTMLDivElement>(null);
   const raw = useSessionText(id);
@@ -28,15 +29,7 @@ export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
       type="button" onClick={() => seek(seconds * 1000)}>{label} · {clock(seconds * 1000)}</button>
   );
   return (
-    <article className="mx-auto max-w-4xl pb-12">
-      <PageMeta title={title} path={"/convocazioni/" + id}
-        description="Registrazione del Consiglio con indice per argomento e rimandi ai voti." />
-      <h1 className="title-section my-4">{title}</h1>
-      <nav aria-label="Sezioni della seduta" className="flex flex-wrap gap-x-6 text-sm font-semibold text-primary">
-        <a className="py-3" href="#ordine-del-giorno">Ordine del giorno</a>
-        <a className="py-3" href="#rivedi">Rivedi</a>
-        {(original || revision) && <a className="py-3" href="#resoconto">Resoconto</a>}
-      </nav>
+    <div className="min-w-0">
       <section id="ordine-del-giorno" className="scroll-mt-36">
         <h2 className="title-section my-4">Ordine del giorno</h2>
         <p className="text-sm text-muted-foreground">Indice ricostruito dalla registrazione. Gli orari indicano il tempo trascorso nel video.</p>
@@ -45,6 +38,8 @@ export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
           <details className="border-t border-border" key={at}>
             <summary className="cursor-pointer py-4 font-semibold">{number ?? i + 1}. {title}</summary>
             {note && <p>{note}</p>}
+            {rows.some(([n])=>n===(number ?? String(i+1))) && !original && !revision &&
+              <a className="inline-block py-3 underline" href="#resoconto" onClick={()=>setFilter(number ?? String(i+1))}>Leggi la trascrizione</a>}
             {d && <>
               <p className="mt-2">Relazione di {d.speaker}, come riportato nella delibera.</p>
               <p>Approvata · {d.votes[0]} favorevoli · {d.votes[1]} contrari · {d.votes[2]} astenuti</p>
@@ -67,19 +62,41 @@ export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
           <button type="button" onClick={() => seek(0)} className="w-full rounded-lg bg-primary p-6 font-semibold text-primary-foreground">Guarda la registrazione</button> :
           <iframe key={video + player.from} ref={player.frame} onLoad={player.listen}
             className="aspect-video w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin" title={title}
+            referrerPolicy="strict-origin-when-cross-origin" title={"Consiglio comunale · " + day}
             src={player.host + "/embed/" + video + "?autoplay=1&cc_load_policy=1&cc_lang_pref=it&playsinline=1&enablejsapi=1&start=" + player.from + "&origin=" + encodeURIComponent(window.location.origin)} />}
         <p className="mt-2 text-sm text-muted-foreground">Ripresa di {sitting.publisher}. YouTube si carica al clic.{" "}
           <a className="underline" href={sourceLink(video, at)} target="_blank" rel="noopener noreferrer">Apri su YouTube</a></p>
       </div>
-      {(original || revision) && <Playback.Provider value={player.clock}>
+      {(original || revision || rows.length > 0) && <Playback.Provider value={player.clock}>
         <section id="resoconto" className="scroll-mt-36">
-          <h2 className="title-section">Resoconto della seduta</h2>
-          {both && <div role="group" aria-label="Versione del testo" className="my-3 flex flex-wrap gap-x-5">
+          <h2 className="title-section">Trascrizione</h2>
+          {!original && !revision && <p className="my-2 text-sm text-muted-foreground">Trascrizione parziale non ufficiale · {rows.length} estratti. L’originale riporta i sottotitoli automatici {video === "R51NsBJswlo" ? "di Facebook, allineati al video City One" : "di YouTube"}. La revisione editoriale conserva il senso e corregge errori di riconoscimento.</p>}
+          {(both || (!original && !revision)) && <div role="group" aria-label="Versione del testo" className="my-3 flex flex-wrap gap-x-5">
             {["Originale", "Revisione", "Confronto"].map(v =>
               <button type="button" className="min-h-11 aria-pressed:font-bold aria-pressed:underline" key={v}
                 aria-pressed={mode === v} onClick={() => setMode(v)}>{v}</button>)}
           </div>}
+          {!original && !revision && <>
+            <label className="block font-semibold">Punto all’ordine del giorno
+              <select className="mt-1 block w-full min-h-11 rounded border border-border bg-background px-2 text-foreground" value={filter} onChange={e=>setFilter(e.target.value)}>
+                <option value="">Tutti gli estratti</option>
+                {points.map((p,i) => {
+                  const n = p.number ?? String(i+1);
+                  return rows.some(([key])=>key===n) && <option key={n} value={n}>Punto {n} · {p.title}</option>;
+                })}
+              </select>
+            </label>
+            {rows.filter(([n])=>!filter || filter===n).map(([n,seconds,rawText,editedText])=>(
+              <div key={seconds} className="border-b border-border py-4" data-passage={seconds}>
+                <h3 className="font-semibold">Punto {n} · {points.find((p,i)=>(p.number ?? String(i+1))===n)?.title}</h3>
+                {jump(seconds,"Ascolta")}
+                <div className={mode==="Confronto" ? "grid gap-4 md:grid-cols-2" : ""}>
+                  {mode!=="Revisione" && <div><h4 className="text-sm font-bold">Originale</h4><p className="leading-7">{rawText}</p></div>}
+                  {mode!=="Originale" && <div><h4 className="text-sm font-bold">Revisione</h4><p className="leading-7">{editedText}</p></div>}
+                </div>
+              </div>
+            ))}
+          </>}
           <div className={both && mode === "Confronto" ? "grid gap-6 md:grid-cols-2" : ""}>
             {original && (!both || mode !== "Revisione") && <div className="min-w-0">
               <h3 className="font-bold">Originale</h3>
@@ -92,6 +109,6 @@ export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
           </div>
         </section>
       </Playback.Provider>}
-    </article>
+    </div>
   );
 }

@@ -32,7 +32,7 @@ it("compares only documents tied to this recording", async () => {
   }));
   render(<IndexedCouncilView sitting={sitting} />);
   fireEvent.click(await screen.findByRole("button", {name:"Confronto"}));
-  expect(screen.getByText("Originale di prova")).toBeTruthy();
+  expect(await screen.findByText("Originale di prova")).toBeTruthy();
   expect(screen.getByText("Revisione di prova")).toBeTruthy();
 });
 
@@ -48,4 +48,18 @@ it("keeps grouped agenda numbers and distinct vote times for the City One record
   const button = container.querySelectorAll("details")[12]!.querySelectorAll("button")[2]!;
   fireEvent.click(button);
   expect(container.querySelector("iframe")?.src).toMatch(/R51NsBJswlo.*start=21540&/);
+});
+
+it.each(indexedCouncils)("compares edited and automatic passages inside $day", (s) => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({status:404}));
+  const {container} = render(<IndexedCouncilView sitting={s} />);
+  const passages = () => container.querySelectorAll("[data-passage]");
+  expect(passages().length).toBeGreaterThan(0);
+  expect(passages()[0]!.querySelectorAll("p")).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", {name:"Confronto"}));
+  expect(passages()[0]!.querySelectorAll("p")).toHaveLength(2);
+  fireEvent.change(screen.getByRole("combobox"), {target:{value:"1"}});
+  expect(passages()).toHaveLength(1);
+  fireEvent.click(passages()[0]!.querySelector("button")!);
+  expect(container.querySelector("iframe")?.src).toContain("start=" + passages()[0]!.getAttribute("data-passage"));
 });
