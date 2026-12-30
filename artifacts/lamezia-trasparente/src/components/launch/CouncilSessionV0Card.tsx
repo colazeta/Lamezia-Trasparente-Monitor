@@ -30,8 +30,7 @@ import "./sessionProgramme.css";
 import { SessionVoteList, VoteAgenda } from "./SessionVotes";
 import { decisionsOf } from "@/data/sessionVotes";
 import { summaryOf } from "@/data/sessionSummaries";
-import { SessionBrief } from "./SessionBrief";
-import { ListOrdered, AudioLines, Landmark, BookOpen, Vote, ListChecks, MessagesSquare } from "lucide-react";
+import { ListOrdered, AudioLines, Landmark, BookOpen, Vote, MessagesSquare } from "lucide-react";
 import {
   councilSessionV0DemoFixture,
   councilSessionV0FieldStatusLabels,
@@ -365,7 +364,6 @@ export function CouncilSessionV0SummaryCard({
     (item) => item.availability !== "unavailable",
   ).length;
   const inside = [
-    summary && ([BookOpen, "Riassunto"] as const),
     interventionsOf(session.id) && ([MessagesSquare, "Interventi"] as const),
     videos > 0 && ([Video, `${videos} video`] as const),
     decisionsOf(session.id).length > 0 && ([Vote, "Voti"] as const),
@@ -523,7 +521,6 @@ export function CouncilSessionV0Detail({
   const withVotes = voted.length > 0 && session.agenda.sourceStatus === "verificato";
   const votesApart = voted.length > 0 && !withVotes;
   const hasRecording = !isDemo && recordingsFor(session.id).length > 0;
-  const hasSummary = !isDemo && !!summaryOf(session.id);
   const sectionLinkClass = "session-jump";
 
   const documents = (
@@ -673,20 +670,17 @@ export function CouncilSessionV0Detail({
         className="session-index sv-index"
       >
         <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
-          {hasSummary && (
-            <a href="#in-breve" className={sectionLinkClass}><ListChecks aria-hidden size={20}/>In breve</a>
+          {(agendaAvailable || interventions) && (
+            <a href="#ordine-del-giorno" className={sectionLinkClass} ><ListOrdered aria-hidden size={20}/>Ordine del giorno</a>
           )}
           {interventions && (
-            <a href="#ordine-del-giorno" className={sectionLinkClass}><MessagesSquare aria-hidden size={20}/>Interventi</a>
+            <a href="#interventi" className={sectionLinkClass}><MessagesSquare aria-hidden size={20}/>Interventi</a>
           )}
-          {hasRecording && (
-            <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>{interventions ? "Rivedi" : "Che cosa si è detto"}</a>
+          {(hasRecording || spoken) && (
+            <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Rivedi</a>
           )}
           {votesApart && (
             <a href="#votazioni" className={sectionLinkClass}><Vote aria-hidden size={20}/>Votazioni</a>
-          )}
-          {agendaAvailable && !interventions && (
-            <a href="#ordine-del-giorno" className={sectionLinkClass} ><ListOrdered aria-hidden size={20}/>Ordine del giorno</a>
           )}
           {hasDocuments && (
             <a href="#documenti-ufficiali" className={sectionLinkClass}>
@@ -703,18 +697,11 @@ export function CouncilSessionV0Detail({
         </div>
       </nav>
 
-      {hasSummary && <SessionBrief session={session} />}
 
       {interventions && (
         <SessionInterventions key={"interventi-" + session.id} session={session} data={interventions} voted={voted} text={text} />
       )}
 
-      {!isDemo && (
-        <Replay key={"video-" + session.id} session={session.id} text={spoken}
-          title={interventions ? "Rivedi la seduta" : undefined} />
-      )}
-
-      {votesApart && <SessionVoteList session={session.id} />}
 
       {agendaAvailable && !interventions && (
         <section
@@ -766,6 +753,12 @@ export function CouncilSessionV0Detail({
             )}
           </div>
         </section>
+      )}
+
+      {votesApart && <SessionVoteList session={session.id} />}
+      {!isDemo && (
+        <Replay key={"video-" + session.id} session={session.id} text={spoken}
+          title="Rivedi la seduta" />
       )}
 
       {hasDocuments && documents}

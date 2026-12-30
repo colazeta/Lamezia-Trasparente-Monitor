@@ -78,6 +78,7 @@ export function SessionText({ text, day, seek }: {
   const giorni = text.days.map((d) => d.day);
   return (
     <div className="session-text">
+      <h3 className="title-section">Resoconto cronologico</h3>
       <label className="civic-search">
         <span className="sr-only">Cerca nel testo della seduta</span>
         <Search size={18} aria-hidden="true" />

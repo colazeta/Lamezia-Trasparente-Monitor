@@ -141,7 +141,8 @@ function Topic({
   articles: CouncilSessionV0["contextResearch"]["articles"];
   reading: Reading;
 }) {
-  const topic = row.topic!;
+  if (!row.topic) return <div className="iv-body">{votes.map((d) => <VoteResult key={d.number} d={d} />)}</div>;
+  const topic = row.topic;
   const spoken = turns(row);
   const told = topic.contributions.some((c) => c.text);
   const deeper = spoken.length > 0 || topic.contributions.some((c) => c.more) || (told && !!topic.more);
@@ -213,10 +214,12 @@ function PointView({
   open,
   toggle,
   body,
+  hasVotes,
 }: {
   rows: readonly AgendaRow[];
   open: string | null;
   toggle: (key: string) => void;
+  hasVotes: (row: AgendaRow) => boolean;
   body: (row: AgendaRow) => ReactNode;
 }) {
   // Una seconda convocazione prosegue lo stesso avviso in un altro giorno.
@@ -235,7 +238,7 @@ function PointView({
                 const result = resultOf(row.topic);
                 return (
                   <li key={row.key} id={"tema-" + row.key} data-open={open === row.key}>
-                    {row.topic ? (
+                    {row.topic || hasVotes(row) ? (
                       <button
                         type="button"
                         aria-expanded={open === row.key}
@@ -256,7 +259,7 @@ function PointView({
                         {row.title}
                       </p>
                     )}
-                    {row.topic && open === row.key && body(row)}
+                    {open === row.key && body(row)}
                   </li>
                 );
               })}
@@ -370,14 +373,17 @@ function PersonView({
   );
 }
 
-type View = "punto" | "persona";
+const matchesProposal = (title: string, d: Decision) =>
+  d.proposal && new RegExp(`n\\. ${d.proposal}\\b`).test(title);
 
 /** Dall’indirizzo: `?punto=9` apre un punto, `?voce=doris-lo-moro` una persona. */
-function asked(rows: readonly AgendaRow[], voices: readonly Voice[]) {
+function asked(rows: readonly AgendaRow[], voices: readonly Voice[], voted: readonly Decision[]) {
   const query = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
   const voice = voices.find((v) => v.who === query.get("voce"));
   const n = query.get("punto");
-  const row = rows.find((r) => r.topic && (r.key === n || r.points.includes(Number(n))));
+  const decision = voted.find((d) => String(d.number) === query.get("delibera"));
+  const row = rows.find((r) => (r.topic && (r.key === n || (n && r.points.includes(Number(n)))) ||
+    (decision?.proposal && r.official.some(([, title]) => matchesProposal(title, decision)))));
   return { voice: voice?.who ?? null, row: row?.key ?? null };
 }
 
@@ -400,11 +406,8 @@ export function SessionInterventions({
 }) {
   const [rows] = useState(() => agendaRows(data, session.agenda.value ?? []));
   const [voices] = useState(() => voicesOf(rows));
-  const [start] = useState(() => asked(rows, voices));
-  const [view, setView] = useState<View>(start.voice ? "persona" : "punto");
-  const [point, setPoint] = useState<string | null>(
-    start.row ?? rows.find((r) => r.topic?.contributions.length)?.key ?? null,
-  );
+  const [start] = useState(() => asked(rows, voices, voted));
+  const [point, setPoint] = useState<string | null>(start.row);
   const [person, setPerson] = useState<string | null>(start.voice);
   // Chi sceglie il dettaglio lo ritrova anche nel punto dopo.
   const [full, setFull] = useState(false);
@@ -421,17 +424,13 @@ export function SessionInterventions({
     const url = new URL(window.location.href);
     url.searchParams.delete("punto");
     url.searchParams.delete("voce");
+    url.searchParams.delete("delibera");
     if (value) url.searchParams.set(key, value);
-    url.hash = value ? "ordine-del-giorno" : "";
+    url.hash = value ? (key === "voce" ? "interventi" : "ordine-del-giorno") : "";
     window.history.replaceState(window.history.state, "", url);
   };
-  const show = (next: View) => {
-    setView(next);
-    if (next === "punto") remember("punto", point);
-    else remember("voce", person);
-  };
   const goTo = (key: string) => {
-    setView("punto");
+    setPerson(null);
     setPoint(key);
     remember("punto", key);
     window.setTimeout(() => {
@@ -442,7 +441,7 @@ export function SessionInterventions({
   };
   // L’appello si abbina al numero della proposta scritto nell’avviso, mai alla posizione.
   const decisionFor = (title: string) =>
-    voted.find((d) => d.proposal && new RegExp(`n\\. ${d.proposal}\\b`).test(title));
+    voted.find((d) => matchesProposal(title, d));
 
   const reading: Reading = {
     text,
@@ -460,35 +459,29 @@ export function SessionInterventions({
   };
 
   return (
+    <>
     <section
       id="ordine-del-giorno"
       ref={section}
-      aria-labelledby="interventi-titolo"
+      aria-labelledby="iv-agenda-title"
       className="iv scroll-mt-36"
     >
-      <h2 id="interventi-titolo" className="title-section">
-        Interventi
+      <h2 id="iv-agenda-title" className="title-section">
+        Ordine del giorno
       </h2>
       <p className="iv-limit">
         Sintesi dai resoconti dei giornali, non dal verbale. Una posizione in aula non è un voto.
       </p>
-      <div className="civic-views" role="group" aria-label="Leggi gli interventi">
-        <button type="button" aria-pressed={view === "punto"} onClick={() => show("punto")}>
-          Per punto
-        </button>
-        <button type="button" aria-pressed={view === "persona"} onClick={() => show("persona")}>
-          Per persona
-        </button>
-      </div>
-      {view === "punto" ? (
         <PointView
           rows={rows}
           open={point}
           toggle={(key) => {
             const next = point === key ? null : key;
+            setPerson(null);
             setPoint(next);
             remember("punto", next);
           }}
+          hasVotes={(row) => row.official.some(([, title]) => !!decisionFor(title))}
           body={(row) => (
             <Topic
               row={row}
@@ -498,20 +491,6 @@ export function SessionInterventions({
             />
           )}
         />
-      ) : (
-        <PersonView
-          voices={voices}
-          roles={data.roles}
-          open={person}
-          toggle={(key) => {
-            const next = person === key ? null : key;
-            setPerson(next);
-            remember("voce", next);
-          }}
-          goTo={goTo}
-          reading={reading}
-        />
-      )}
       {session.agenda.sourceUrl && (
         <a className="iv-notice" href={session.agenda.sourceUrl} target="_blank" rel="noreferrer">
           Convocazione ufficiale
@@ -519,5 +498,22 @@ export function SessionInterventions({
         </a>
       )}
     </section>
+    <section id="interventi" className="iv scroll-mt-36" aria-labelledby="interventi-titolo">
+      <h2 id="interventi-titolo" className="title-section">Interventi</h2>
+        <PersonView
+          voices={voices}
+          roles={data.roles}
+          open={person}
+          toggle={(key) => {
+            const next = person === key ? null : key;
+            setPoint(null);
+            setPerson(next);
+            remember("voce", next);
+          }}
+          goTo={goTo}
+          reading={reading}
+        />
+    </section>
+    </>
   );
 }
