@@ -757,7 +757,7 @@ export function CouncilSessionV0Detail({
               )}
             </div>
             {links && session.id === octoberSession && (
-              <p>Sintesi dai resoconti di stampa. Le posizioni espresse in aula non documentano il voto individuale.</p>
+              <p>Sintesi dalla registrazione del 9 ottobre e dalla stampa. Per il 12 ottobre la fonte è la stampa. Le dichiarazioni di voto sono distinte dai voti nominali.</p>
             )}
             {withVotes ? (
               <VoteAgenda items={session.agenda.value ?? []} sources={decisionSources} rowsForSession={voted} links={links} />

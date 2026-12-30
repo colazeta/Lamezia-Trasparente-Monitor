@@ -138,14 +138,31 @@ it("filtra per persona conservando la numerazione e le repliche", () => {
   fireEvent.change(filter, { target: { value: "Massimo Cristiano" } });
   const rows = agenda.getAllByRole("listitem");
   expect(rows.map((row) => row.getAttribute("value"))).toEqual([
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
     "9",
     "16",
     "19",
     "21",
   ]);
-  fireEvent.click(within(rows[0]).getByText(/Riparare subito/));
-  expect(within(rows[0]).getByText("Mario Murone")).toBeTruthy();
-  expect(within(rows[0]).getByText("Lidia Vescio")).toBeTruthy();
+  fireEvent.click(
+    within(rows.find((row) => row.getAttribute("value") === "9")!).getByText(
+      /Riparare subito/,
+    ),
+  );
+  expect(
+    within(rows.find((row) => row.getAttribute("value") === "9")!).getByText(
+      "Mario Murone",
+    ),
+  ).toBeTruthy();
+  expect(
+    within(rows.find((row) => row.getAttribute("value") === "9")!).getByText(
+      "Lidia Vescio",
+    ),
+  ).toBeTruthy();
   fireEvent.change(filter, { target: { value: "" } });
   fireEvent.click(agenda.getByRole("button", { name: /Tutti i punti/ }));
   expect(
@@ -153,4 +170,33 @@ it("filtra per persona conservando la numerazione e le repliche", () => {
       .getAllByRole("listitem")
       .filter((row) => row.querySelector("details")),
   ).toHaveLength(20);
+});
+
+it("separa esiti e dichiarazioni e riascolta il voto senza archivio", () => {
+  const agenda = show(octoberSession);
+  const row = within(agenda.getAllByRole("listitem")[2]);
+  fireEvent.click(row.getByText(/Quali strumenti/));
+  const votes = within(
+    row.getByRole("region", { name: "Votazioni del 9 ottobre" }),
+  );
+  expect(votes.getAllByRole("button")).toHaveLength(4);
+  for (const count of [
+    "9 favorevoli · 11 contrari · 1 astenuto",
+    "16 favorevoli · 0 contrari · 5 astenuti",
+    "2 favorevoli · 10 contrari · 9 astenuti",
+    "16 favorevoli · 2 contrari · 3 astenuti",
+  ])
+    expect(votes.getByText(count)).toBeTruthy();
+  fireEvent.click(votes.getByRole("button", { name: /Regolamento approvato/ }));
+  expect(document.querySelector("iframe")!.src).toContain("start=11055&");
+});
+it("collega la replica al video del 9 anche dalla prosecuzione", () => {
+  const agenda = show(octoberSession);
+  fireEvent.click(screen.getByRole("button", { name: "12 ottobre" }));
+  const row = within(agenda.getAllByRole("listitem")[2]);
+  fireEvent.click(row.getByText(/Quali strumenti/));
+  fireEvent.click(row.getByRole("button", { name: /Ascolta · Doris Lo Moro/ }));
+  expect(document.querySelector("iframe")!.src).toContain(
+    octoberVideo + "?autoplay=1&start=10609",
+  );
 });
