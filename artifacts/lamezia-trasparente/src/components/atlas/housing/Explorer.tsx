@@ -1,3 +1,4 @@
+import { zonaCitta, zoneDiOmi, zoneInOrdine } from "@/lib/zoneCitta";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import production from "../../../config/production.json";
 import { lazy, Suspense, useState, useRef, useEffect, useMemo } from "react";
@@ -141,6 +142,7 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
     [...new Set((url.get("zone") ?? "B6").split(","))].slice(0, 4),
   );
   const [filters, show] = useState(false);
+  const [zona, setZona] = useState("");
   const box = useRef<HTMLElement>(null),
     top = useRef<HTMLDivElement>(null);
   const originIndex = s.fixed ? origin : 0,
@@ -151,7 +153,11 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
     usable = selected.filter((z) => quote(z, end, s));
   const picked = ids.filter((z) => selected.includes(z));
   if (!picked.length) picked.push(usable[0] ?? selected[0]);
+  // I nomi delle zone valgono per i confini OMI in vigore dal 2024.
+  const current = ref >= times.indexOf("20242");
   const z = picked[0],
+    inside = zoneDiOmi(z),
+    place = zonaCitta(zona)?.omi === z ? zonaCitta(zona) : inside[0],
     info = stats(z, end, first, s),
     v = info.v;
   const rows = selected.map((id) => ({ id, ...stats(id, end, first, s) }));
@@ -724,36 +730,35 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
             <MapPin size={17} />
             <select
               aria-label="Zona in primo piano"
-              value={z}
-              onChange={(e) => choose(e.target.value, true)}
+              value={(current && place?.id) || z}
+              onChange={(e) => {
+                setZona(e.target.value);
+                choose(zonaCitta(e.target.value)?.omi ?? e.target.value, true);
+              }}
             >
-              {selected.map((id) => (
-                <option key={id} value={id}>
-                  {id} · {title(id, ref)}
-                </option>
-              ))}
+              {current
+                ? zoneInOrdine.map(({ id, nome }) => (
+                    <option key={id} value={id}>
+                      {nome}
+                    </option>
+                  ))
+                : selected.map((id) => (
+                    <option key={id} value={id}>
+                      {id} · {title(id, ref)}
+                    </option>
+                  ))}
             </select>
           </div>
-          {ref >= times.indexOf("20242") && (
-            <div className="hm-zonejump">
-              {[
-                ["B6", "Nicastro"],
-                ["D23", "Sambiase"],
-                ["E21", "Sant’Eufemia"],
-                ["E26", "Litorale"],
-              ].map(([id, name]) => (
-                <button
-                  key={id}
-                  aria-pressed={z === id}
-                  onClick={() => choose(id, true)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          )}
           <div className="hm-between">
-            <h2>{title(z, ref)}</h2>
+            <h2>
+              {current && place ? place.nome : title(z, ref)}
+              <small>
+                Zona OMI {z}
+                {current && place && title(z, ref) !== place.nome
+                  ? " · " + title(z, ref)
+                  : ""}
+              </small>
+            </h2>
             <button
               className="hm-target"
               onClick={() => focus(z)}

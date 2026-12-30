@@ -4,6 +4,7 @@ import { Marker, type MarkerProps, Tooltip, useMap } from "react-leaflet";
 import { ArrowUpRight, MapPin, X } from "lucide-react";
 import { Link } from "wouter";
 import { placeHref, places, placesOnAtlas } from "@/data/tracceLuoghi";
+import { zonaDiSezione } from "@/lib/zoneCitta";
 import { territoryProfile } from "@/lib/territoryMemory";
 import {
   comparisonUrl,
@@ -290,11 +291,20 @@ export function CivicControls({ model, choose }: Controls) {
                   ? "Scegli un luogo · " + index.ranked.length
                   : "Nessun luogo per questi filtri"}
               </option>
-              {index.ranked.map(({ place, records, point }) => (
-                <option key={place.id} value={place.id}>
-                  {place.label} · {integer(records.length)}
-                  {point ? "" : " · senza punto"}
-                </option>
+              {(["Zone", "Altri luoghi"] as const).map((group) => (
+                <optgroup key={group} label={group}>
+                  {index.ranked
+                    .filter(
+                      ({ place }) =>
+                        place.id.startsWith("zona:") === (group === "Zone"),
+                    )
+                    .map(({ place, records, point }) => (
+                      <option key={place.id} value={place.id}>
+                        {place.label} · {integer(records.length)}
+                        {point ? "" : " · senza punto"}
+                      </option>
+                    ))}
+                </optgroup>
               ))}
               {model.selected && !index.groups.has(model.selectedId) && (
                 <option value={model.selectedId}>
@@ -303,8 +313,8 @@ export function CivicControls({ model, choose }: Controls) {
               )}
             </select>
             <p className="mt-2 leading-5 text-muted-foreground">
-              I numeri contano i documenti per luogo. Ingrandisci la mappa per
-              separare i punti vicini. Le posizioni sono indicative.
+              I numeri contano i documenti per zona. Ingrandisci la mappa per
+              vedere i singoli luoghi. Le posizioni sono indicative.
             </p>
             <Link className={link} href={themesHref(filters, model.selectedId)}>
               Atlante dei temi <ArrowUpRight aria-hidden size={16} />
@@ -338,9 +348,15 @@ export function CivicMarkers({ model, choose }: Controls) {
     const selected =
       index.groups.get(selectedId) ??
       (place && { place, point: centre(place), records: [] });
+    // Da lontano un numero per zona, da vicino i singoli luoghi citati.
+    const near = zoom >= 15;
+    const visible = index.ranked.filter(
+      (item) => item.place.id.startsWith("zona:") !== near,
+    );
+    const pool = visible.length ? visible : index.ranked;
     const ranked = selected
-      ? [selected, ...index.ranked.filter((item) => item !== selected)]
-      : index.ranked;
+      ? [selected, ...pool.filter((item) => item !== selected)]
+      : pool;
     const positions: { x: number; y: number }[] = [];
     return ranked.flatMap(({ point, place, records }) => {
       if (!point) return [];
@@ -641,7 +657,13 @@ function Summary({ model, place }: { model: Model; place: GeoMatch }) {
                     " · "}
                 {record.placeConfidence[place.id]
                   ? "Confidenza geografica " + record.placeConfidence[place.id]
-                  : "Area collegata"}
+                  : place.id.startsWith("zona:")
+                    ? record.placeIds
+                        .flatMap((id) => model.data?.places[id] ?? [])
+                        .filter((p) => p.zoneIds?.includes(place.id))
+                        .map((p) => p.label)
+                        .join(", ")
+                    : "Area collegata"}
               </span>
             </Link>
           ))}
@@ -792,12 +814,12 @@ export function CivicSection({
         {status}
       </p>
     );
-  const id = "sez:" + section;
+  const isZone = section.startsWith("zona:");
+  const id = isZone ? section : "sez:" + section;
   const place = data.places[id];
   const exact = index.groups.get(id);
-  const broader = (data.sections[section] ?? []).filter(
-    (key) => key !== id && index.groups.has(key),
-  );
+  const zone = isZone ? undefined : zonaDiSezione(section);
+  const broader = zone ? ["zona:" + zone.id].filter((k) => index.groups.has(k)) : [];
   return (
     <div className="mt-3 rounded-xl border border-border p-3 text-xs leading-5">
       <h3 className="font-semibold">Memoria amministrativa</h3>
@@ -807,13 +829,13 @@ export function CivicSection({
           type="button"
           onClick={() => choose(id)}
         >
-          Sezione · {integer(exact.records.length)}{" "}
+          {isZone ? "Zona" : "Sezione"} · {integer(exact.records.length)}{" "}
           {exact.records.length === 1 ? "riferimento" : "riferimenti"}{" "}
           <ArrowUpRight size={16} aria-hidden />
         </button>
       ) : (
         <p className="text-muted-foreground">
-          Nessun riferimento specifico alla sezione
+          Nessun riferimento specifico alla {isZone ? "zona" : "sezione"}
           {model.enabled ? " con questi filtri" : ""}.
         </p>
       )}
@@ -826,7 +848,7 @@ export function CivicSection({
             key={key}
             onClick={() => choose(key)}
           >
-            Intera località · {area.place.label}{" "}
+            Intera zona · {area.place.label}{" "}
             <b>{integer(area.records.length)}</b>
           </button>
         );
@@ -836,7 +858,7 @@ export function CivicSection({
         href={themesHref(model.filters, place?.id ?? broader[0])}
       >
         {place
-          ? "Scheda della sezione nell’Atlante dei temi"
+          ? `Scheda della ${isZone ? "zona" : "sezione"} nell’Atlante dei temi`
           : "Atlante dei temi"}{" "}
         <ArrowUpRight size={16} aria-hidden />
       </Link>
@@ -845,7 +867,7 @@ export function CivicSection({
           className={link}
           href={comparisonUrl(parameters(model.filters), place)}
         >
-          Confronta le sezioni <ArrowUpRight size={16} aria-hidden />
+          Confronta le {isZone ? "zone" : "sezioni"} <ArrowUpRight size={16} aria-hidden />
         </Link>
       )}
     </div>

@@ -44,12 +44,14 @@ import {
   loadResults,
   loadStreets,
   section,
+  zonesOf,
   percent,
   type MapData,
   type Results,
   type Round,
   type Street,
 } from "@/data/electoralAtlas";
+import { zonaCitta, zoneInOrdine } from "@/lib/zoneCitta";
 import "./electoralAtlas.css";
 
 function useResource<T>(loader: (signal: AbortSignal) => Promise<T>) {
@@ -190,12 +192,15 @@ function Explorer({ data, map, streets }: Sources) {
     (n: number) =>
       [
         section(n),
+        zonesOf(n),
         view.value(rows[n], quality(n)),
         ...(theme === "first"
           ? [percent(view.score(rows[n], quality(n)))]
           : []),
         "Supporto " + quality(n),
-      ].join(" · "),
+      ]
+        .filter(Boolean)
+        .join(" · "),
     [view, rows, quality, theme],
   );
   const setTarget = useCallback((target: ElectoralFocus["target"]) => {
@@ -357,7 +362,9 @@ function Explorer({ data, map, streets }: Sources) {
                           >
                             {rows.map((r) => (
                               <option key={r.id} value={r.id}>
-                                {section(r.id)}
+                                {[section(r.id), zonesOf(r.id)]
+                                  .filter(Boolean)
+                                  .join(" · ")}
                               </option>
                             ))}
                           </select>
@@ -416,7 +423,7 @@ function Explorer({ data, map, streets }: Sources) {
                           checked={names}
                           onChange={(e) => setNames(e.target.checked)}
                         />
-                        Nomi delle località
+                        Nomi delle zone
                       </label>
                       <label className="atlas-setting">
                         <span>Opacità · {opacity}%</span>
@@ -443,34 +450,35 @@ function Explorer({ data, map, streets }: Sources) {
                         <ChevronRight size={16} aria-hidden />
                       </button>
                       <div className="atlas-layer-list">
-                        <h3 className="atlas-kicker">Inquadrature</h3>
-                        {(
-                          [
-                            "all",
-                            "Nicastro",
-                            "Sambiase",
-                            "Sant’Eufemia",
-                          ] as const
-                        ).map((place) => (
-                          <button
-                            type="button"
-                            className="atlas-theme-row"
-                            key={place}
-                            onClick={() => {
+                        <h3 className="atlas-kicker">Vai a una zona</h3>
+                        <label className="atlas-picker">
+                          <Navigation size={16} aria-hidden />
+                          <span>
+                            {zonaCitta(focus?.target)?.nome ?? "Tutta la città"}
+                          </span>
+                          <ChevronDown size={16} aria-hidden />
+                          <select
+                            className="atlas-select"
+                            aria-label="Inquadra una zona"
+                            value={zonaCitta(focus?.target)?.id ?? "all"}
+                            onChange={(e) => {
                               setDetail(false);
-                              setTarget(place);
+                              setTarget(e.target.value);
                               closeSmallPanel();
                             }}
                           >
-                            <Navigation size={16} aria-hidden />
-                            {place === "all" ? "Comune" : place}
-                            <ChevronRight size={16} aria-hidden />
-                          </button>
-                        ))}
+                            <option value="all">Tutta la città</option>
+                            {zoneInOrdine.map((z) => (
+                              <option key={z.id} value={z.id}>
+                                {z.nome}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
                       </div>
                       <p className="atlas-fine">
-                        I nomi indicano le località. Per individuare il seggio
-                        consulta il Comune.
+                        I nomi sono quelli delle zone della città. Per il tuo
+                        seggio consulta il Comune.
                       </p>
                     </>
                   )}
@@ -497,6 +505,11 @@ function Explorer({ data, map, streets }: Sources) {
                         78 è solo nei dati.
                       </p>
                       <h3 className="atlas-kicker">Altri atlanti</h3>
+                      <Link href="/esplora/mappe?dato=affluenza">
+                        <MapIcon />
+                        Il voto per zona
+                        <ArrowUpRight />
+                      </Link>
                       <Link href="/atlante-territoriale">
                         <MapIcon />
                         Atlante territoriale

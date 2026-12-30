@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { inUnit, useUnitWords } from "./censusUnit";
 import {
   BriefcaseBusiness,
   Building2,
@@ -87,6 +88,7 @@ export function AtlasIndicatorMenu({
   choose: (id: string) => void;
   increases: number;
 }) {
+  const words = useUnitWords();
   const [expanded, setExpanded] = useState("");
   const timeline = atlasTimeline(indicator.id);
   const canCompare =
@@ -156,8 +158,8 @@ export function AtlasIndicatorMenu({
               </div>
               <div>
                 {sum
-                  ? "Totale nelle sezioni con dato"
-                  : "Mediana delle sezioni con dato"}
+                  ? `Totale nelle ${words.many} con dato`
+                  : `Mediana delle ${words.many} con dato`}
               </div>
             </>
           )}
@@ -179,20 +181,20 @@ export function AtlasIndicatorMenu({
             <Info size={15} aria-hidden /> Come leggere la mappa{" "}
             <ChevronDown size={15} aria-hidden />
           </summary>
-          <p>{indicator.publicHint}</p>
+          <p>{inUnit(indicator.publicHint, words.one)}</p>
           <p>
-            Le {summary.zeroCount} sezioni a zero sono incluse tra le{" "}
-            {summary.availableCount} con dato. In grigio le sezioni senza dato.
+            Le {summary.zeroCount} {words.many} a zero sono incluse tra le{" "}
+            {summary.availableCount} con dato. In grigio quelle senza dato.
           </p>
           {canCompare && !isChange && (
             <p>
               La scala cambia con l’anno. Scegli «Variazione» per confrontare le
-              stesse sezioni.
+              stesse {words.many}.
             </p>
           )}
           <p>
-            I nomi delle località ISTAT servono per orientarsi. Non delimitano i
-            quartieri.
+            I nomi sono quelli delle zone della città, ognuna fatta di sezioni
+            ISTAT intere.
           </p>
         </details>
       </div>

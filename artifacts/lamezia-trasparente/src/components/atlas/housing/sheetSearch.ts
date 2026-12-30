@@ -1,5 +1,5 @@
 import { dots, index, roadName, sheets } from "./microModel";
-import { title } from "./model";
+import { nomiZone, zoneDiFoglio } from "@/lib/zoneCitta";
 
 type Hit = { id: string; hint: string; road: boolean };
 const normal = (s: string) =>
@@ -11,13 +11,8 @@ const normal = (s: string) =>
     .trim();
 const compact = (s: string) => normal(s).replaceAll(" ", "");
 
-const place = (zone: string) => title(zone).replace(/^Localita’ /, "Località ");
-
-// parts is ordered by decreasing area. The label is for orientation only.
-export function sheetPlace(id: string): string {
-  const part = sheets[id]?.parts?.[0];
-  return part ? place(part.zone) : "";
-}
+/** Le zone del catalogo in cui cade il foglio, dalla più estesa. */
+export const sheetPlace = (id: string): string => nomiZone(zoneDiFoglio(id));
 
 // In Lamezia these lower bounds for metres per degree slightly enlarge the
 // exclusion margin. A 50 m cell has a half-diagonal of about 35.4 m.
@@ -116,8 +111,7 @@ export function findSheets(query: string): Hit[] {
   function score(hint: string) {
     const name = compact(hint);
     if (!terms.every((t) => name.includes(t))) return Infinity;
-    if (name === code || name.replace(/^CENTRO(STORICO)?DI/, "") === code)
-      return 0;
+    if (name === code || name.replace(/LAMEZIA$/, "") === code) return 0;
     return name.startsWith(code) ? 1 : 2;
   }
   const hits = new Map<string, { hit: Hit; rank: number }>();
@@ -126,11 +120,10 @@ export function findSheets(query: string): Hit[] {
       hits.set(id, { hit: { id, hint, road }, rank });
   }
   for (const id of index.fogli) {
-    for (const { zone, area } of sheets[id].parts) {
-      if (area <= 0) continue;
-      const hint = place(zone);
-      consider(id, hint, false, score(hint) + (100 - area) / 100);
-    }
+    // Dalla zona più estesa nel foglio.
+    zoneDiFoglio(id).forEach(({ nome }, i) =>
+      consider(id, nome, false, score(nome) + i / 10),
+    );
   }
   for (const name of Object.keys(dots)) {
     const rank = score(name);

@@ -1,3 +1,4 @@
+import { zoneDiLuogo } from "./zoneDiLuogo";
 import generale from "@/data/cronacaCatalogoGenerale.json";
 import fatti from "@/data/cronacaAltriFatti.json";
 import { luoghi, localizza } from "./cronacaLuoghi";
@@ -286,12 +287,17 @@ function sviluppo(e: Episodio, scelta: string) {
   if (scelta === "nessuno") return !e.procedural_summary;
   return e.fase?.id === scelta;
 }
+/** Le zone del catalogo in cui cade il luogo indicato. Il solo comune non ne ha. */
+export const zoneDellEpisodio = ({ luogo }: Pick<Episodio, "luogo">) =>
+  luogo.livello === "Comune" ? [] : zoneDiLuogo(luogo.area ?? luogo.id);
 export function filtra(items: Episodio[], f: typeof vuoti) {
   const query = normalizza(f.q).trim().split(/\s+/);
   return items.filter((e) => {
     if (f.catalogo && f.catalogo !== e.catalogo) return false;
     if (f.giorno && (e.temporal.end || e.temporal.start !== f.giorno)) return false;
-    if (f.luogo && f.luogo !== e.luogo.id) return false;
+    if (f.luogo.startsWith("zona:")) {
+      if (!zoneDellEpisodio(e).some((z) => "zona:" + z.id === f.luogo)) return false;
+    } else if (f.luogo && f.luogo !== e.luogo.id) return false;
     if (f.sviluppi && !sviluppo(e, f.sviluppi)) return false;
     if (f.mese && (f.mese.length === 4 ? annoDelFatto(e) : periodo(e)) !== f.mese)
       return false;

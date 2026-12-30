@@ -22,6 +22,7 @@ import {
   Home,
   Landmark,
   LoaderCircle,
+  MapPin,
   Search,
   UserRound,
   X,
@@ -85,6 +86,7 @@ const filterPalette: typeof defaultFilter = (value, search, keywords) => {
 
 const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
   {
+    zona: MapPin,
     memoria: BookOpen,
     poesia: BookOpen,
     seduta: Calendar,

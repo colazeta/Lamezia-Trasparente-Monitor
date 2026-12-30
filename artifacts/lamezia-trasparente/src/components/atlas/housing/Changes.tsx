@@ -415,8 +415,8 @@ function Finder({ rows, v, choose }: { rows: Row[]; v: View; choose: Select }) {
       )
       .sort(
         (a, b) =>
-          Number(norm(b.id) === query || b.name === "Sezione " + query) -
-          Number(norm(a.id) === query || a.name === "Sezione " + query),
+          Number(norm(b.id) === query || b.name.endsWith("sezione " + query)) -
+          Number(norm(a.id) === query || a.name.endsWith("sezione " + query)),
       )
       .map((r) => ({ r, hint: "", road: false }));
   }, [rows, v.layer, query, txt]);
@@ -444,11 +444,11 @@ function Finder({ rows, v, choose }: { rows: Row[]; v: View; choose: Select }) {
       <input
         aria-label={
           v.layer === "fogli"
-            ? "Cerca un foglio, una località o una via"
+            ? "Cerca un foglio, una zona o una via"
             : "Cerca nella mappa"
         }
         placeholder={
-          v.layer === "fogli" ? "Foglio, località o via" : "Cerca nella mappa"
+          v.layer === "fogli" ? "Foglio, zona o via" : "Cerca nella mappa"
         }
         type="search"
         autoComplete="off"
