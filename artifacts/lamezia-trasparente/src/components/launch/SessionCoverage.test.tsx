@@ -47,7 +47,7 @@ describe("Rassegna delle sedute", () => {
 
   it("preserves complete agenda and source links behind short previews", () => {
     const { container } = render(<CouncilSessionV0Detail session={october} />);
-    const talk = within(screen.getByRole("region", { name: "Interventi" }));
+    const talk = within(screen.getByRole("region", { name: "Ordine del giorno" }));
     const read = new Set<string>();
     for (const row of talk.getAllByRole("button", { expanded: false })) {
       fireEvent.click(row);
