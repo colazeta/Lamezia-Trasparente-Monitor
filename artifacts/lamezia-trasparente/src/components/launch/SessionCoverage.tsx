@@ -20,6 +20,7 @@ import {
   type CouncilSessionV0ContextArticle,
   type CouncilSessionV0ContextMedia,
 } from "@/data/councilSessionV0";
+import { sessionRecordings } from "@/data/sessionRecordings";
 import "./sessionCoverage.css";
 
 const shortDate = new Intl.DateTimeFormat("it-IT", {
@@ -373,9 +374,15 @@ function PressDigest({
   );
 }
 
+const recorded = new Set(sessionRecordings.map((r) => r.url));
+/** I video che non sono già il lettore di «Che cosa si è detto». */
+export const otherMedia = (session: CouncilSessionV0) =>
+  session.contextResearch.media.filter((item) => !recorded.has(item.url));
+
 export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
-  const { articles, media, editorialAgenda, searchNote, checkedAt } =
+  const { articles, editorialAgenda, searchNote, checkedAt } =
     session.contextResearch;
+  const media = otherMedia(session);
   const count = articles.length + media.length;
   const section = useRef<HTMLElement>(null);
 

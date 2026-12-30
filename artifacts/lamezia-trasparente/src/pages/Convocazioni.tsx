@@ -1,5 +1,4 @@
-import { RecordedSessions } from "@/components/launch/SessionReplay";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { ReviewedSessionsArchive } from "@/components/launch/ReviewedSessionsArchive";
 import { Link } from "wouter";
 import { useListSedute } from "@workspace/api-client-react";
@@ -13,8 +12,6 @@ import {
   Vote,
   Link2,
   ClipboardList,
-  BookOpen,
-  ArrowUpRight,
 } from "lucide-react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 
@@ -45,6 +42,7 @@ import {
   type SedutaPublication,
 } from "@/lib/convocazioniCoverage";
 import { asApiList } from "@/lib/apiList";
+import { useSessionArchive } from "@/lib/sessionArchive";
 import { isCurrent } from "@/lib/scadenze";
 
 function MacrotemasRow({ macrotemi }: { macrotemi: string[] }) {
@@ -144,6 +142,45 @@ function CouncilTranscriptEvidence() {
       >
         Leggi la determina nell’Albo ufficiale
       </a>
+    </details>
+  );
+}
+
+const CouncilReader = lazy(() =>
+  import("./CouncilReader").then((m) => ({ default: m.CouncilReader })),
+);
+
+/** La ricerca nei testi ha senso solo quando un’edizione firmata ne pubblica. */
+function TextSearchLink() {
+  const { items } = useSessionArchive();
+  if (!items.length) return null;
+  return (
+    <Link
+      href="/archivio-sedute"
+      className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
+    >
+      Cerca nei testi delle sedute
+    </Link>
+  );
+}
+
+/** Per chi ha già i sottotitoli o una trascrizione: il testo resta sul suo dispositivo. */
+function LocalReader() {
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      id="leggi-trascrizione"
+      className="border-t border-border text-sm marker:text-primary"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary className="min-h-11 cursor-pointer py-3 font-semibold">
+        Leggi una trascrizione tua
+      </summary>
+      {open && (
+        <Suspense fallback={null}>
+          <CouncilReader />
+        </Suspense>
+      )}
     </details>
   );
 }
@@ -256,25 +293,19 @@ export function Convocazioni() {
     <CivicDirectory
       section="Sedute e decisioni"
       title="Sedute del Comune"
-      description="Il calendario è parziale. Una convocazione non conferma che la seduta si sia svolta."
+      description="Consiglio e commissioni. Una convocazione non conferma che la seduta si sia svolta."
       related={{
         href: "/organi",
         label: "Chi siede in Consiglio e nelle commissioni",
       }}
     >
-      <RecordedSessions />
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
-        programme
-        archiveLink={
-          <Link
-            href="/archivio-sedute"
-            className="mb-3 mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-          >
-            <BookOpen size={18} aria-hidden="true" />
-            Archivio consiliare · verbali e interventi
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
+        footer={
+          <>
+            <TextSearchLink />
+            <LocalReader />
+          </>
         }
         sourceNote={<CouncilTranscriptEvidence />}
       />

@@ -11,6 +11,8 @@ import "./decisionStory.css";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { ALBO_VERIFICATION_LABELS } from "@/data/alboStatus";
 import { elencoArticoli, normeCambiateDa } from "@/data/norme";
+import { decisionOf } from "@/data/sessionVotes";
+import { ActVote } from "@/components/launch/SessionVotes";
 import { useDelibere } from "@/hooks/useDelibere";
 import {
   findPublication,
@@ -127,6 +129,7 @@ function Delibera({
   const day = item.actDate?.slice(0, 10) ?? item.publicationStart?.slice(0, 10);
   const record = findPublication(item.publicId);
   const session = useCouncilSession(item);
+  const vote = decisionOf(item.publicId);
   const citation = item.origin === "citation";
   const provision = item.origin === "trasparenza";
   const published = item.publicationStart?.slice(0, 10);
@@ -258,6 +261,7 @@ function Delibera({
               </>
             ) : null}
           </div>
+          {vote && <ActVote key={vote.number} d={vote} />}
         </div>
         <div className="decision-side">
           <details className="decision-data">

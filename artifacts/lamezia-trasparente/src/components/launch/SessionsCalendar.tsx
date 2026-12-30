@@ -89,7 +89,7 @@ export function SessionsCalendar({
       >
         <CalendarDays size={18} aria-hidden="true" />
         <span>{expanded ? "Calendario" : labelForMonth(month)}</span>
-        <span>{expanded ? "Riduci" : "Intero mese"}</span>
+        <span>{expanded ? "Chiudi" : "Scegli un giorno"}</span>
         <ChevronDown size={18} aria-hidden="true" />
       </button>
       <div id="sessions-month" data-expanded={expanded} data-empty={!anchor}>
