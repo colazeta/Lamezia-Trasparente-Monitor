@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
+    branch: "mappe",
+    kind: "revision",
+    title: "Cronache, zona per zona",
+    text: "La mappa parte dalle zone. Chi è noto solo «a Nicastro» o «a Sambiase» si divide fra quelle comprese.",
+    href: "/cronaca",
+    ref: 9999,
+  },
+  {
+    on: "2026-12-30",
     branch: "decisioni",
     kind: "revision",
     title: "Il dibattito in Consiglio, punto per punto",

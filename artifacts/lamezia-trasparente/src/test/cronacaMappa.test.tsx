@@ -3,7 +3,9 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import ipotesi from "@/data/cronacaIpotesi.json";
-import { archivio } from "@/lib/cronaca";
+import { archivio, filtra, soloNelComune, vuoti, zoneDellEpisodio } from "@/lib/cronaca";
+import { leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
+import { componiZone } from "@/lib/atlante/zone";
 import { luoghi } from "@/lib/cronacaLuoghi";
 import { componi, daEpisodi, formaDi, leggiCronaca } from "@/lib/atlante/carta";
 import { inMetri } from "@/lib/atlante/proiezione";
@@ -15,6 +17,7 @@ import { Cronaca } from "@/pages/Cronaca";
 const cartella = path.resolve(import.meta.dirname, "../../public/data");
 const leggiFile = (nome: string) => readFileSync(path.join(cartella, nome), "utf8");
 const carta = componi(JSON.parse(leggiFile("atlante/carta.json")), JSON.parse(leggiFile("atlante/luoghi.json")));
+const zone = componiZone(JSON.parse(leggiFile("atlante/zone.json")));
 const casi = archivio!.filter(e => Object.hasOwn(ipotesi, e.event_id));
 const reati = STATISTICHE.find(s => s.id === "reati")!;
 
@@ -91,6 +94,22 @@ describe("Mappa della rassegna", () => {
     expect(conti(cronache)).toEqual(conti(atlante));
   });
 
+  it("conta per zona gli stessi episodi che poi si leggono", () => {
+    const quadro = prepara(reati, { carta, zone, cronaca: daEpisodi(casi) }, true)!;
+    expect(quadro.posizioni!.reduce((n, p) => n + p.n, 0)).toBe(casi.length);
+    expect(quadro.righe.length).toBeGreaterThan(10);
+    for (const r of quadro.righe) {
+      const luogo = "zona:" + r.chiave.slice("aree:".length);
+      const letti = filtra(casi, { ...vuoti, luogo }), larghi = letti.filter(soloNelComune);
+      expect(letti.length - larghi.length, r.nome).toBe(Number.parseInt(r.testo) || 0);
+      expect(larghi.length, r.nome).toBe(Number(/una parte di (\d+)/.exec(r.nota!)?.[1] ?? 0));
+      if (letti.length) expect(leggiFiltri(scriviFiltri({ ...vuoti, luogo })).luogo).toBe(luogo);
+    }
+    // «A Nicastro» vale per tutte le sue zone, «a Lamezia» per nessuna.
+    const quante = (luogo: (typeof luoghi)[string]) => zoneDellEpisodio({ luogo }).length;
+    expect([luoghi.nicastro, luoghi.sambiase, luoghi.eufemia, luoghi.comune, luoghi.piave].map(quante)).toEqual([18, 12, 9, 0, 1]);
+  });
+
   it("mostra solo dove, e porta alle schede del luogo scelto", async () => {
     window.history.replaceState(null, "", "/cronaca/#mappa");
     const { container } = render(<Cronaca />);
@@ -102,15 +121,27 @@ describe("Mappa della rassegna", () => {
     expect(screen.queryByRole("searchbox")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Tutta la cronaca" }));
+    const riga = await screen.findByRole("button", { name: /^Nicastro centro/ });
+    fireEvent.click(riga);
+    expect(riga).toHaveAttribute("aria-pressed", "true");
+    const qui = archivio!.filter(e => zoneDellEpisodio(e).some(z => z.id === "nicastro-centro"));
+    const larghi = qui.filter(soloNelComune).length;
+    expect(screen.getByText(new RegExp(`^Nicastro centro: ${qui.length - larghi} episodi su 0,52 km².*più una parte di ${larghi} noti solo «a Nicastro»$`))).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Leggi gli episodi" }));
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, qui.length));
+    expect(screen.getByText(`${larghi} noti solo «a Nicastro», senza una zona precisa.`)).toBeVisible();
+    expect(container.querySelector(".cr-mappa")).toBeNull();
+  }, 30000);
+
+  it("tiene i luoghi scritti nelle fonti come dettaglio", async () => {
+    window.history.replaceState(null, "", "/cronaca/?mappa=tutta#mappa");
+    render(<Cronaca />);
+    fireEvent.click(await screen.findByRole("button", { name: "Luoghi" }, { timeout: 15000 }));
     const riga = await screen.findByRole("button", { name: /^Nicastro/ });
     expect(within(riga).getByText(/^Sezione catastale, su 53 km²$/)).toBeVisible();
     fireEvent.click(riga);
-    expect(riga).toHaveAttribute("aria-pressed", "true");
     const qui = archivio!.filter(e => e.luogo.id === luoghi.nicastro.id);
     expect(screen.getByText(`Nicastro: ${qui.length} episodi su 53 km²`)).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Leggi gli episodi" }));
-    expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, qui.length));
-    expect(container.querySelector(".cr-mappa")).toBeNull();
   }, 30000);
 
   it("dice quando la selezione è vuota", async () => {

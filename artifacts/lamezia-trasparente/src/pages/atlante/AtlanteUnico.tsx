@@ -6,7 +6,7 @@ import { leggiCarta, leggiCronaca, leggiFatti, type Carta as DatiCarta, type Fat
 import { estensione, type Forma } from "@/lib/atlante/spalma";
 import { RAPPORTI, MINIMO, leggiZone } from "@/lib/atlante/zone";
 import {
-  STATISTICHE, TEMI, dettaglioDi, perZona, prepara, temaDi, type Dati, type Riga,
+  STATISTICHE, TEMI, comeSiDivide, dettaglioDi, perZona, prepara, temaDi, type Dati, type Riga,
 } from "@/lib/atlante/statistiche";
 import type { Vista } from "@/lib/atlante/fondo";
 import { Carta, vicino, type Traccia } from "./Carta";
@@ -146,7 +146,7 @@ export default function AtlanteUnico() {
   };
   const vai = (riga: Riga) => {
     if (scelta?.chiave === riga.chiave) return tocca(null, "");
-    tocca(riga, `${riga.nome}: ${riga.testo}${riga.nota ? " " + riga.nota : ""}${letta.tipo === "maglia" || (zone && letta.tipo !== "fatti") ? (letta.unita.startsWith("%") ? "" : " ") + letta.unita : ""}`);
+    tocca(riga, riga.detto ?? `${riga.nome}: ${riga.testo}${riga.nota ? " " + riga.nota : ""}${letta.tipo === "maglia" || (zone && letta.tipo !== "fatti") ? (letta.unita.startsWith("%") ? "" : " ") + letta.unita : ""}`);
     const el = (intera ? dialogo.current : anteprima.current)?.querySelector(".au-tela");
     if (!el?.clientWidth) return;
     setVista(vicino(estensione(riga.forma), el.clientWidth, el.clientHeight));
@@ -255,7 +255,7 @@ export default function AtlanteUnico() {
             <summary>Fonte e metodo</summary>
             <p>{statistica.fonte}, {statistica.periodo}.</p>
             {statistica.tipo === "fatti" && zone && (
-              <p>Ogni {statistica.fatti[0]} vale uno. Se il luogo sta in più zone, si divide fra loro. Se è noto solo «a Nicastro» o «a Sambiase», resta fuori.</p>
+              <p>{comeSiDivide(statistica.fatti[0])}</p>
             )}
             {statistica.tipo === "fatti" && !zone && (
               <>

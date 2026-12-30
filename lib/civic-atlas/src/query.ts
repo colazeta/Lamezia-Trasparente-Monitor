@@ -41,8 +41,25 @@ export function geoFilters(data: CivicIndex, row: CivicRecord) {
   return [mode, mapped ? "mappa" : "senza_mappa"];
 }
 
+/**
+ * Zones of the places that a source names, with a weight. A place counts one in
+ * each of its zones. «A Nicastro» counts one over all the zones of Nicastro, by
+ * residents, unless the source also names a place inside it.
+ */
+export function zoneWeights(data: CivicIndex, placeIds: Iterable<string>) {
+  const named = [...placeIds].flatMap((id) => (Object.hasOwn(data.places, id) ? [data.places[id]] : []));
+  const weights = new Map(named.flatMap((p) => p.zoneIds ?? []).map((id) => [id, 1]));
+  const precise = new Set(weights.keys());
+  for (const { townZones } of named) {
+    if (!townZones || Object.keys(townZones).some((id) => precise.has(id))) continue;
+    for (const [id, share] of Object.entries(townZones)) weights.set(id, share);
+  }
+  return weights;
+}
+
 export function placeIdsForRecord(data: CivicIndex, record: CivicRecord) {
   const ids = new Set(record.placeIds);
+  for (const id of zoneWeights(data, record.placeIds).keys()) ids.add(id);
   for (const id of ids) {
     const p = data.places[id];
     if (
@@ -56,7 +73,6 @@ export function placeIdsForRecord(data: CivicIndex, record: CivicRecord) {
       if (p.sheetId && data.places["foglio:" + p.sheetId])
         ids.add("foglio:" + p.sheetId);
     }
-    if (record.placeIds.includes(id)) p?.zoneIds?.forEach((z) => ids.add(z));
     if (p?.street && data.places[p.street.id]) ids.add(p.street.id);
     const parent = p?.parentId ?? p?.contextId;
     if (parent) ids.add(parent);

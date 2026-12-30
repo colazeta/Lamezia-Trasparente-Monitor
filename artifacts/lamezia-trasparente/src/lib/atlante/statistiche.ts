@@ -4,7 +4,7 @@ import {
 } from "lucide-react";
 import { atlases } from "@/components/atlas/editions";
 import type { Carta, Fatti, Fatto, FattiCronaca, Maglia, Metodo } from "./carta";
-import { RAPPORTI, comeMaglia, nomiDi, ripartisci, type Nome, type Zone } from "./zone";
+import { RAPPORTI, comeMaglia, nomiDi, ripartisci, type Nome, type Zona, type Zone } from "./zone";
 import { concentrazione, contiene, estensione, spalma, superficie, type Forma, type Griglia } from "./spalma";
 
 /**
@@ -270,6 +270,8 @@ export type Riga = {
   forma: Forma;
   /** La scheda della zona, quando la riga è una zona. */
   href?: string;
+  /** La riga detta per intero, quando non basta unire nome, testo e nota. */
+  detto?: string;
 };
 export type Disegno =
   | { tipo: "maglia"; maglia: Maglia; valori: (number | null)[] }
@@ -282,7 +284,7 @@ export type Quadro = {
   disegno: Disegno;
   righe: Riga[];
   frase: string;
-  posizioni?: { nome: string; n: number }[];
+  posizioni?: { nome: string; n: number; grado?: string }[];
   /** Quando le tessere sono le zone, i loro nomi. */
   nomi?: Nome[];
   /** Una tinta per classe al posto della scala. Vuota, resta il fondo. */
@@ -459,27 +461,48 @@ export const dettaglioDi = (s: Statistica) =>
 /** La stessa statistica, con l’unità e il limite della lettura per zona. */
 export const perZona = (s: Statistica): Statistica => ({ ...s, ...s.zona });
 
+/** Come un fatto arriva alle zone, per «Fonte e metodo». */
+export const comeSiDivide = (uno: string) =>
+  `Ogni ${uno} vale uno. Se il luogo sta in più zone, si divide fra loro. Se la fonte dice solo Nicastro, Sambiase o Sant’Eufemia, si divide fra le zone comprese, in base ai residenti.`;
 /** Una zona è vuota se il dato non la copre: su tre strade statali non passa per tutte. */
 function diZona(s: Statistica, dati: Dati): Quadro | null {
   const { zone, carta } = dati;
   if (!zone) return null;
-  const pesi = zone.zone.map(() => 0);
+  const pesi = zone.zone.map(() => ({ peso: 0, n: 0, altrove: 0, larghi: 0, parte: 0 }));
   const rapporto = s.tipo === "maglia" && Object.hasOwn(RAPPORTI, s.campo) ? RAPPORTI[s.campo] : undefined;
-  let frase = "";
+  let frase = "", posizioni: Quadro["posizioni"];
   if (s.tipo === "fatti") {
     const scelti = s.scegli(dati);
     if (!scelti) return null;
-    let divisi = 0;
+    let precisi = 0, divisi = 0, comune = 0;
+    const citati = new Set<string>();
     for (const { luoghi } of scelti.righe) {
-      const parti = ripartisci(luoghi, zone);
-      if (parti.size) divisi++;
-      for (const [i, q] of parti) pesi[i] += q;
+      const { parti, sicure, presunte, comune: lettere } = ripartisci(luoghi, zone);
+      for (const [i, q] of parti) {
+        const p = pesi[i];
+        p.peso += q;
+        if (presunte.has(i)) { p.larghi++; p.parte += q; }
+        else if (sicure.has(i)) { p.n++; if (parti.size > 1) p.altrove++; }
+      }
+      for (const lettera of lettere) citati.add(lettera);
+      if (lettere) divisi++;
+      else if (parti.size) precisi++;
+      else if (luoghi.some((id) => carta.luogo(id)?.metodo === "comune")) comune++;
     }
-    const resto = scelti.righe.length - divisi;
-    frase = `${conta(divisi, s.fatti)} in una zona o più.` + (resto ? ` ${conta(resto, s.fatti)} senza una zona.` : "");
+    const totale = scelti.righe.length, resto = totale - precisi - divisi;
+    const comuni = [...citati].sort().map((c) => zone.comuni[c as Zona["comune"]]);
+    const divise = `${divisi === 1 ? "iviso" : "ivisi"} fra le zone di ${new Intl.ListFormat("it", { type: "disjunction" }).format(comuni)}`;
+    frase = [`${conta(precisi, s.fatti)} in una zona o più.`, divisi && `${numero(divisi, 0)} d${divise}.`, resto && `${numero(resto, 0)} senza una zona.`]
+      .filter(Boolean).join(" ");
+    posizioni = [
+      { nome: "In una zona o più", n: precisi, grado: "Punto" },
+      { nome: "D" + divise, n: divisi, grado: "Zona" },
+      { nome: "Solo il comune", n: comune },
+      { nome: "Senza perimetro", n: resto - comune },
+    ].filter((p) => p.n > 0);
   }
   const valori = zone.zone.map((z, i) =>
-    s.tipo === "fatti" ? pesi[i] / z.km2 : rapporto ? rapporto(z.dati, z.km2) : zone.valori[s.id].zone[i]);
+    s.tipo === "fatti" ? pesi[i].peso / z.km2 : rapporto ? rapporto(z.dati, z.km2) : zone.valori[s.id].zone[i]);
   const maglia = comeMaglia(zone, {});
   const divergente = s.tipo === "maglia" && s.divergente;
   const soglie = divergente ? s.soglie! : classi(valori);
@@ -487,12 +510,16 @@ function diZona(s: Statistica, dati: Dati): Quadro | null {
   const righe = valori.flatMap((v, i): Riga[] => {
     if (v === null) return [];
     conteggi[classeDi(v, soglie)]++;
-    const z = zone.zone[i], n = Math.round(pesi[i]);
-    if (s.tipo === "fatti" && !n) return [];
+    const z = zone.zone[i], comune = { chiave: "aree:" + z.id, nome: z.nome, forma: z.forma, href: "/zone/" + z.id };
+    if (s.tipo !== "fatti") return [{ ...comune, valore: v, testo: numero(v, s.cifre) }];
+    // Il numero conta chi ha un posto qui: sono le schede che si aprono. Chi è noto solo «a Nicastro» resta nella nota.
+    const { peso, n, altrove, larghi, parte } = pesi[i];
+    if (!peso) return [];
+    const quota = larghi ? `una parte di ${numero(larghi, 0)} ${larghi === 1 ? "noto" : "noti"} solo «a ${zone.comuni[z.comune]}»` : "";
+    const nota = `su ${area(z.km2)}${altrove ? `, ${altrove === n ? (n === 1 ? "anche" : "tutti anche") : numero(altrove, 0) + " anche"} in altre zone` : ""}${quota && (n ? ", più " : ", ") + quota}`;
     return [{
-      chiave: "aree:" + z.id, nome: z.nome, valore: s.tipo === "fatti" ? pesi[i] : v, forma: z.forma, href: "/zone/" + z.id,
-      testo: s.tipo === "fatti" ? conta(n, s.fatti) : numero(v, s.cifre),
-      nota: s.tipo === "fatti" ? `su ${area(z.km2)}` : undefined,
+      ...comune, valore: n + parte, testo: n ? conta(n, s.fatti) : "una parte", nota,
+      detto: `${z.nome}: ${n ? `${conta(n, s.fatti)} ${nota}` : quota || "solo il tratto di una via"}`,
     }];
   }).sort((a, b) => b.valore - a.valore || a.nome.localeCompare(b.nome, "it"));
   if (s.tipo !== "fatti") {
@@ -500,7 +527,7 @@ function diZona(s: Statistica, dati: Dati): Quadro | null {
     const citta = rapporto ? rapporto(zone.citta, superficie(carta.comune)) : zone.valori[s.id].citta;
     if (citta !== null) frase = `In tutta la città: ${numero(citta, s.cifre)}${u}.`;
   }
-  return { soglie, conteggi, disegno: { tipo: "maglia", maglia, valori }, righe, frase, nomi: nomiDi(zone) };
+  return { soglie, conteggi, disegno: { tipo: "maglia", maglia, valori }, righe, frase, posizioni, nomi: nomiDi(zone) };
 }
 
 export function prepara(s: Statistica, dati: Dati, zone = false): Quadro | null {
@@ -521,7 +548,7 @@ export function leggi(q: Quadro, s: Statistica, x: number, y: number): { riga?: 
     if (i < 0) return null;
     const v = valori[i];
     const riga = q.righe.find((r) => r.forma === maglia.forme[i]);
-    if (s.tipo === "fatti") return { riga, testo: `${maglia.nomi[i]}: ${riga ? `${riga.testo} ${riga.nota}` : `nessun ${s.fatti[0]}`}` };
+    if (s.tipo === "fatti") return { riga, testo: riga ? riga.detto ?? `${maglia.nomi[i]}: ${riga.testo} ${riga.nota}` : `${maglia.nomi[i]}: nessun ${s.fatti[0]}` };
     return {
       riga,
       testo: `${maglia.nomi[i]}: ${v === null ? "non disponibile" : numero(v, s.cifre) + (s.unita.startsWith("%") ? "" : " ") + s.unita}`,
