@@ -15,7 +15,7 @@
     ]
   },
   "createdAt": "2026-12-29T20:34:56.505Z",
-  "updatedAt": "2026-12-29T20:34:56.505Z",
+  "updatedAt": "2026-12-30T07:48:14.015Z",
   "domains": [
     {
       "id": "delibere-comunali",
@@ -28,18 +28,20 @@
       "priority": 90,
       "gapPriority": 80,
       "updateLikelihood": 0.7,
-      "paths": ["data/public/albo/delibere-jcitygov.json"],
+      "paths": [
+        "data/public/albo/delibere-jcitygov.json"
+      ],
       "source": {
         "publisher": "Comune di Lamezia Terme",
         "type": "official-municipal",
         "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"
       },
       "publication": "manual-review",
-      "lastCheckedAt": "2026-12-29T20:34:56.505Z",
-      "lastAcquiredAt": "2026-12-29T20:34:56.505Z",
+      "lastCheckedAt": "2026-12-30T07:48:14.015Z",
+      "lastAcquiredAt": "2026-12-30T07:48:14.015Z",
       "lastActualUpdateAt": "2026-12-28T09:58:26Z",
       "lastPublishedAt": null,
-      "lastSelectedAt": "2026-12-29T20:34:56.505Z",
+      "lastSelectedAt": "2026-12-30T07:48:14.015Z",
       "lastSourceRunAt": "2026-12-29T00:46:45Z",
       "lastSourceRunUrl": "https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/52419660424",
       "lastOutcome": "no-change",
@@ -61,7 +63,9 @@
       "priority": 95,
       "gapPriority": 90,
       "updateLikelihood": 0.9,
-      "paths": ["data/public/albo/jcitygov-current.json"],
+      "paths": [
+        "data/public/albo/jcitygov-current.json"
+      ],
       "source": {
         "publisher": "Comune di Lamezia Terme",
         "type": "official-municipal",
@@ -103,17 +107,18 @@
         "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"
       },
       "publication": "manual-review",
-      "lastCheckedAt": null,
-      "lastAcquiredAt": "2026-12-29T08:39:24.212Z",
+      "lastCheckedAt": "2026-12-30T07:48:14.015Z",
+      "lastAcquiredAt": "2026-12-30T07:48:14.015Z",
       "lastActualUpdateAt": "2026-12-29T09:01:22Z",
       "lastPublishedAt": null,
-      "lastSelectedAt": null,
+      "lastSelectedAt": "2026-12-30T07:48:14.015Z",
       "lastSourceRunAt": "2026-12-29T15:27:31Z",
-      "lastOutcome": null,
+      "lastOutcome": "review-required",
       "consecutiveFailures": 0,
       "gaps": [
         "La PR #2739 è già aperta sul registro",
-        "Pubblicazione effettiva non verificata in questo tranche"
+        "Pubblicazione effettiva non verificata in questo tranche",
+        "Elenco ETS 2168 verificato in 41 righe: non equivalgono a 41 enti distinti; integrazione strutturata non effettuata"
       ],
       "technicalIssues": []
     },
@@ -137,17 +142,18 @@
         "url": "https://www.comune.lamezia-terme.cz.it/it/page/politici"
       },
       "publication": "read-only",
-      "lastCheckedAt": null,
-      "lastAcquiredAt": "2026-07-04",
+      "lastCheckedAt": "2026-12-30T07:48:14.015Z",
+      "lastAcquiredAt": "2026-12-30T07:48:14.015Z",
       "lastActualUpdateAt": "2026-07-06T19:49:53Z",
       "lastPublishedAt": null,
-      "lastSelectedAt": null,
+      "lastSelectedAt": "2026-12-30T07:48:14.015Z",
       "lastSourceRunAt": null,
-      "lastOutcome": null,
+      "lastOutcome": "review-required",
       "consecutiveFailures": 0,
       "gaps": [
         "Snapshot istituzionale datato luglio 2026",
-        "Il controllo live confronta le fonti ma non pubblica modifiche"
+        "Il controllo live confronta le fonti ma non pubblica modifiche",
+        "Live 30 dicembre: Gatto presente e Amicarelli assente nella Giunta ufficiale; decreto n. 11/2026 da acquisire direttamente prima dell'integrazione"
       ],
       "technicalIssues": []
     },
@@ -205,35 +211,37 @@
         "url": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/consiglio-comunale"
       },
       "publication": "manual-review",
-      "lastCheckedAt": null,
-      "lastAcquiredAt": null,
-      "lastActualUpdateAt": null,
+      "lastCheckedAt": "2026-12-30T07:48:14.015Z",
+      "lastAcquiredAt": "2026-12-30T07:48:14.015Z",
+      "lastActualUpdateAt": "2026-12-30T04:10:39Z",
       "lastPublishedAt": null,
-      "lastSelectedAt": null,
+      "lastSelectedAt": "2026-12-30T07:48:14.015Z",
       "lastSourceRunAt": null,
-      "lastOutcome": null,
+      "lastOutcome": "no-change",
       "consecutiveFailures": 0,
       "gaps": [
         "Acquisizione automatica non abilitata: vale la revisione editoriale esistente",
         "La PR #2738 modifica le stesse superfici",
-        "Trascrizioni, audio e materiale riservato sono esclusi"
+        "Trascrizioni, audio e materiale riservato sono esclusi",
+        "Avvisi del 28 e 30 dicembre già integrati dal commit cd91aa53: evitare duplicazioni"
       ],
       "technicalIssues": []
     }
   ],
   "totals": {
-    "cycles": 1,
+    "cycles": 5,
     "byOutcome": {
-      "no-change": 1
+      "no-change": 3,
+      "review-required": 2
     },
     "publicationsVerified": 0
   },
   "latestCycle": {
-    "id": "manual-delibere-20261229T203456Z",
-    "at": "2026-12-29T20:34:56.505Z",
-    "domainId": "delibere-comunali",
-    "outcome": "no-change",
-    "file": "scripts/operations/cycles/2026-12-29.json"
+    "id": "manual-organi-20261230T074259Z",
+    "at": "2026-12-30T07:48:14.015Z",
+    "domainId": "organi-istituzionali",
+    "outcome": "review-required",
+    "file": "scripts/operations/cycles/2026-12-30.json"
   },
   "technicalIssues": [
     {
@@ -247,19 +255,34 @@
   ],
   "nextPriorities": [
     {
-      "domainId": "sedute-e-lavori-commissioni",
-      "score": 427,
-      "reasons": ["cadence=24h", "priority=85", "gapPriority=100", "failures=0"]
-    },
-    {
       "domainId": "albo-pretorio",
-      "score": 411.08,
-      "reasons": ["cadence=1h", "priority=95", "gapPriority=90", "failures=0"]
+      "score": 411.55,
+      "reasons": [
+        "cadence=1h",
+        "priority=95",
+        "gapPriority=90",
+        "failures=0"
+      ]
     },
     {
       "domainId": "commissioni-consiliari",
       "score": 384,
-      "reasons": ["cadence=168h", "priority=60", "gapPriority=90", "failures=0"]
+      "reasons": [
+        "cadence=168h",
+        "priority=60",
+        "gapPriority=90",
+        "failures=0"
+      ]
+    },
+    {
+      "domainId": "sedute-e-lavori-commissioni",
+      "score": 197.15,
+      "reasons": [
+        "cadence=24h",
+        "priority=85",
+        "gapPriority=100",
+        "failures=0"
+      ]
     }
   ]
 }

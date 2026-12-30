@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "lt-civic-operation-cycles.v1",
+  "date": "2026-12-30",
+  "cycles": [
+    {
+      "id": "manual-delibere-20261230T074259Z",
+      "startedAt": "2026-12-30T07:42:59.402Z",
+      "finishedAt": "2026-12-30T07:48:14.015Z",
+      "domainId": "delibere-comunali",
+      "outcome": "no-change",
+      "acquisition": {
+        "status": "completed-read-only",
+        "command": "delibere-check",
+        "evidence": "node scripts/delibere-jcitygov.mjs --check"
+      },
+      "publication": {
+        "status": "not-needed",
+        "verified": false
+      },
+      "recordsExamined": 52,
+      "recordsAdded": 0,
+      "runUrl": null,
+      "skippedDomains": [],
+      "notes": [
+        "Nuovo controllo del 30 dicembre 2026: 52 record esaminati e zero aggiunti.",
+        "Nessun atto integrato o pubblicato in questo controllo."
+      ]
+    },
+    {
+      "id": "manual-sedute-20261230T074259Z",
+      "startedAt": "2026-12-30T07:42:59.402Z",
+      "finishedAt": "2026-12-30T07:48:14.015Z",
+      "domainId": "sedute-e-lavori-commissioni",
+      "outcome": "no-change",
+      "acquisition": {
+        "status": "completed-read-only"
+      },
+      "publication": {
+        "status": "not-needed",
+        "verified": false
+      },
+      "recordsExamined": 2,
+      "recordsAdded": 0,
+      "runUrl": null,
+      "skippedDomains": [],
+      "evidence": {
+        "integratedCommit": "cd91aa53e461132d46ef87d18fe7947fed4e6351",
+        "officialNoticeIds": [
+          "albo-2026-297027-consiglio-comunale-2026-12-28",
+          "albo-2026-297640-consiglio-comunale-2026-12-30"
+        ]
+      },
+      "notes": [
+        "Il riscontro indipendente conferma avvisi e riferimenti già integrati su main dal commit cd91aa53.",
+        "Nessuna nuova scheda creata: i resoconti giornalistici non sono verbali e non certificano esiti ufficiali."
+      ]
+    },
+    {
+      "id": "manual-welfare-20261230T074259Z",
+      "startedAt": "2026-12-30T07:42:59.402Z",
+      "finishedAt": "2026-12-30T07:48:14.015Z",
+      "domainId": "albo-registro",
+      "outcome": "review-required",
+      "acquisition": {
+        "status": "completed-read-only",
+        "evidence": "Dettaglio atto 297601, allegato 4107582 e OCR di sei pagine"
+      },
+      "publication": {
+        "status": "manual-review",
+        "verified": false
+      },
+      "recordsExamined": 1,
+      "recordsAdded": 0,
+      "runUrl": null,
+      "skippedDomains": [],
+      "evidence": {
+        "actNumber": "2168/2026",
+        "registerNumber": "2026/4274",
+        "detailId": 297601,
+        "attachmentId": 4107582,
+        "pages": 6,
+        "sha256": "2adac0914d72558b32a6a8bcf6feabec775df430e8635acea50dc8d313ec8ff3",
+        "admittedRows": 41,
+        "countCaveat": "Le 41 righe non dimostrano 41 enti distinti: alcune organizzazioni compaiono per più tavoli.",
+        "detailUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297601?p_p_state=pop_up"
+      },
+      "notes": [
+        "L'atto risultava già censito nel Registro: nessuna duplicazione.",
+        "Il dettaglio ufficiale conferma oggetto, data di registro, tre allegati e pubblicazione attiva.",
+        "L'allegato elenca 41 posizioni ammesse; l'integrazione strutturata richiede revisione e non è stata effettuata."
+      ]
+    },
+    {
+      "id": "manual-organi-20261230T074259Z",
+      "startedAt": "2026-12-30T07:42:59.402Z",
+      "finishedAt": "2026-12-30T07:48:14.015Z",
+      "domainId": "organi-istituzionali",
+      "outcome": "review-required",
+      "acquisition": {
+        "status": "completed-read-only",
+        "command": "organi-live-check",
+        "evidence": "Pagine ufficiali Politici, Consiglio, Giunta e profilo Gatto; decreto n. 11 del 24 settembre 2026 riportato da due fonti"
+      },
+      "publication": {
+        "status": "manual-review",
+        "verified": false
+      },
+      "recordsExamined": 62,
+      "recordsAdded": null,
+      "runUrl": null,
+      "skippedDomains": [],
+      "evidence": {
+        "remote": {
+          "politici": 31,
+          "consiglio": 24,
+          "giunta": 7
+        },
+        "expected": {
+          "politici": 31,
+          "consiglio": 24,
+          "giunta": 8
+        },
+        "missingProfile": "https://www.comune.lamezia-terme.cz.it/it/persone/amicarelli-donatella",
+        "extraProfile": "https://www.comune.lamezia-terme.cz.it/it/persone/gatto-rachele-vanessa",
+        "officialGiuntaUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/giunta-comunale",
+        "officialProfileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/gatto-rachele-vanessa",
+        "decree": {
+          "number": "11",
+          "date": "2026-09-24",
+          "effective": "immediata",
+          "directActAcquired": false
+        },
+        "parserTests": 4
+      },
+      "notes": [
+        "Il parser aggiornato riconosce il markup h3/h4 e l'ordine cognome-nome; restano soltanto differenze sostantive.",
+        "La Giunta ufficiale include Rachele Vanessa Gatto e non include Donatella Amicarelli: lacuna pregressa, non una nomina odierna.",
+        "Il decreto sindacale n. 11 del 24 settembre 2026 è riportato da Lametino e City One; il PDF diretto non è stato acquisito.",
+        "Nessuna modifica automatica a lib/db o agli snapshot: integrazione subordinata a revisione documentale."
+      ]
+    }
+  ]
+}

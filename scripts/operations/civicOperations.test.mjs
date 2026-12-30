@@ -97,16 +97,31 @@ function eligiblePr(overrides = {}) {
   };
 }
 
-test("registro iniziale valido e primo ciclo documentato", async () => {
+test("registry valido, primo ciclo e latest cycle documentati", async () => {
   const registry = JSON.parse(
     await readFile(
       path.join(ROOT, "scripts/operations/civic-cycles.json"),
       "utf8",
     ),
   );
-  const history = JSON.parse(
+  const initialHistory = JSON.parse(
     await readFile(
       path.join(ROOT, "scripts/operations/cycles/2026-12-29.json"),
+      "utf8",
+    ),
+  );
+  const organiSnapshot = JSON.parse(
+    await readFile(
+      path.join(ROOT, "data/sources/organi-istituzionali-source-snapshot.json"),
+      "utf8",
+    ),
+  );
+  const commissionsSnapshot = JSON.parse(
+    await readFile(
+      path.join(
+        ROOT,
+        "data/sources/organi-istituzionali-commissioni-2025-source-snapshot.json",
+      ),
       "utf8",
     ),
   );
@@ -122,27 +137,39 @@ test("registro iniziale valido e primo ciclo documentato", async () => {
       .command,
     undefined,
   );
-  assert.equal(
-    registry.domains.find((domain) => domain.id === "organi-istituzionali")
-      .lastAcquiredAt,
-    "2026-07-04",
-  );
-  assert.equal(
-    registry.domains.find((domain) => domain.id === "commissioni-consiliari")
-      .lastAcquiredAt,
-    "2026-07-05",
-  );
+  assert.equal(organiSnapshot.checkedAt, "2026-07-04");
+  assert.equal(commissionsSnapshot.checkedAt, "2026-07-05");
   assert.ok(registry.nextPriorities.length > 0);
-  assert.equal(history.schemaVersion, CYCLES_SCHEMA);
-  const cycle = history.cycles.find(
+  assert.equal(initialHistory.schemaVersion, CYCLES_SCHEMA);
+  const initialCycle = initialHistory.cycles.find(
+    (item) => item.id === "manual-delibere-20261229T203456Z",
+  );
+  assert.equal(initialCycle.recordsExamined, 52);
+  assert.equal(initialCycle.recordsAdded, 0);
+  assert.equal(initialCycle.outcome, "no-change");
+  assert.equal(initialCycle.acquisition.status, "completed-read-only");
+  assert.equal(initialCycle.publication.status, "not-needed");
+  assert.equal(initialCycle.skippedDomains[0].collisions[0].id, 2440);
+  const latestHistory = JSON.parse(
+    await readFile(path.join(ROOT, registry.latestCycle.file), "utf8"),
+  );
+  const latestCycle = latestHistory.cycles.find(
     (item) => item.id === registry.latestCycle.id,
   );
-  assert.equal(cycle.recordsExamined, 52);
-  assert.equal(cycle.recordsAdded, 0);
-  assert.equal(cycle.outcome, "no-change");
-  assert.equal(cycle.acquisition.status, "completed-read-only");
-  assert.equal(cycle.publication.status, "not-needed");
-  assert.equal(cycle.skippedDomains[0].collisions[0].id, 2440);
+  assert.ok(latestCycle);
+  assert.equal(latestCycle.finishedAt, registry.latestCycle.at);
+  const scoutingHistory = JSON.parse(
+    await readFile(
+      path.join(ROOT, "scripts/operations/cycles/2026-12-30.json"),
+      "utf8",
+    ),
+  );
+  const organiCycle = scoutingHistory.cycles.find(
+    (item) => item.id === "manual-organi-20261230T074259Z",
+  );
+  assert.equal(organiCycle.evidence.parserTests, 4);
+  assert.equal(organiCycle.evidence.decree.number, "11");
+  assert.equal(organiCycle.evidence.decree.directActAcquired, false);
 });
 
 test("validazione fail-closed su policy, comandi, workflow e path", () => {
