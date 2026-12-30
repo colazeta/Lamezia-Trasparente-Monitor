@@ -13,6 +13,7 @@ import {
   initial,
   inRome,
   joinNear,
+  lasting,
   places,
   sameSpot,
   selectEvents,
@@ -101,6 +102,8 @@ describe("Vivere Lamezia", () => {
     }
   });
   it("mostra gli orari di San Silvestro nell’agenda del 31 dicembre", () => {
+    const appointment = events.find((e) => e.id === "capodanno-radio2-31")!;
+    expect(lasting(appointment)).toBe(true);
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-30T11:00Z"));
     window.history.replaceState(
