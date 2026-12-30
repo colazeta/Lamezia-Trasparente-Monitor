@@ -1,3 +1,4 @@
+import { contornoZona } from "@/lib/zonaInPunto";
 import { useEffect, useState } from "react";
 import {
   Circle,
@@ -5,7 +6,6 @@ import {
   ImageOverlay,
   MapContainer,
   Polygon,
-  Rectangle,
   ScaleControl,
   SVGOverlay,
   TileLayer,
@@ -16,7 +16,6 @@ import { latLngBounds, type LatLngTuple } from "leaflet";
 import context from "../roads/context.json";
 import {
   border,
-  bounds,
   hour,
   places,
   label,
@@ -54,7 +53,7 @@ function Fit({ selected, cell }: { selected?: Episode; cell?: Cell }) {
     const o = selected?.origin;
     const target = o
       ? latLngBounds([centre(o)]).pad(0)
-      : latLngBounds(cell ? bounds(cell.id) : town);
+      : latLngBounds(cell ? contornoZona(cell.id).flat(2) : town);
     if (o) {
       target.extend([o.y - o.radius / 111100, o.x - o.radius / 86700]);
       target.extend([o.y + o.radius / 111100, o.x + o.radius / 86700]);
@@ -207,9 +206,9 @@ function Layers({
         ))}
       {!selected &&
         cells?.map((c) => (
-          <Rectangle
+          <Polygon
             key={c.id}
-            bounds={bounds(c.id)}
+            positions={contornoZona(c.id)}
             pathOptions={{
               weight: cell === c ? 3 : 1,
               color: "var(--oa-grid-border)",
@@ -224,9 +223,9 @@ function Layers({
             eventHandlers={{ click: () => selectCell(c.id) }}
           >
             <Tooltip>
-              Zona {c.id} · {c.days} giorni
+              {c.name} · {c.days} giorni
             </Tooltip>
-          </Rectangle>
+          </Polygon>
         ))}
       {!cells &&
         !selected &&

@@ -38,11 +38,20 @@ import NightMap, {
 } from "@/components/notte/NightMap";
 import NightPhotos from "@/components/notte/NightPhotos";
 import roads from "@/components/notte/tratti.json";
+import { zonaInPunto } from "@/lib/zonaInPunto";
 import "./atlanteNotturno.css";
 
 type Road = (typeof roads)[number];
 const base = import.meta.env.BASE_URL + "notte/";
 const names = roads.map((r) => r.titolo);
+/** La zona del catalogo a metà del tratto di 800 metri. */
+const zones = new Map(
+  roads.map((r) => [
+    r.posizione,
+    zonaInPunto([r.centro_lat, r.centro_lon])?.nome ?? "",
+  ]),
+);
+const zoneOf = (r: Road) => zones.get(r.posizione)!;
 const years = ["2023–25", "2023", "2024", "2025"];
 const int = new Intl.NumberFormat("it-IT", {
   maximumFractionDigits: 0,
@@ -473,6 +482,7 @@ function Comparison({
                   <button onClick={() => onSelect(r.posizione)}>
                     {r.titolo}
                   </button>
+                  <small>{zoneOf(r)}</small>
                 </th>
                 <td>{int.format(r.veicoli_g)}</td>
                 <td>{decimal(r.med23_25)}</td>
@@ -549,7 +559,7 @@ export function AtlanteNotturno() {
     };
   }, []);
   const selected = roads.filter((r) =>
-    [r.strada, r.titolo, r.localita, r.sigla, String(r.posizione)].some((v) =>
+    [r.strada, r.titolo, zoneOf(r), r.sigla, String(r.posizione)].some((v) =>
       norm(v).includes(norm(query)),
     ),
   );
@@ -654,7 +664,7 @@ export function AtlanteNotturno() {
                 <input
                   type="search"
                   aria-label="Cerca una strada o una località"
-                  placeholder="Cerca una strada o una località"
+                  placeholder="Cerca una strada o una zona"
                   value={query}
                   onFocus={() => {
                     if (tab !== "Esplora") shell.setTab("Esplora");
@@ -700,7 +710,8 @@ export function AtlanteNotturno() {
                         <span>
                           {r.titolo}
                           <small>
-                            ≈ {int.format(r.veicoli_g)} veicoli/g · luce{" "}
+                            {zoneOf(r)} · ≈ {int.format(r.veicoli_g)}{" "}
+                            veicoli/g · luce{" "}
                             {decimal(r.med23_25)}
                           </small>
                         </span>
@@ -807,7 +818,7 @@ export function AtlanteNotturno() {
                   </button>
                 </div>
                 <p>
-                  800 m ·{" "}
+                  {zoneOf(road)} · 800 m ·{" "}
                   {layer === 4
                     ? "Traffico stimato in 24 ore"
                     : "Luce " +

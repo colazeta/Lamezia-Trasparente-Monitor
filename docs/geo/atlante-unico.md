@@ -69,9 +69,14 @@ Le forme sono costruite da [`build-atlante.mjs`](../../scripts/build-atlante.mjs
 
 ## Per zona
 
-Le statistiche che si possono sommare si leggono anche per [zona di analisi](zone-di-analisi.md), con il selettore sotto la mappa: censimento, atti, cronaca e incidenti riferiti dalla stampa. Quotazioni, voto, luce e autobus restano nelle loro tessere. L’indirizzo aggiunge `per=zone`.
+Ogni statistica si apre per [zona](zone-di-analisi.md), l’unità principale del sito. Il selettore sotto la mappa porta al dettaglio di partenza: sezioni, zone OMI, seggi, celle, fermate, chilometri o singoli segnali. L’indirizzo aggiunge `per=dettaglio`.
 
-I nomi di sezioni, seggi e celle di luce usano le stesse zone.
+- Censimento, atti, cronaca e incidenti si sommano.
+- Quotazioni, voto, luce, autobus e bici sono medie pesate su quadretti di 20 m: per case, residenti o superficie.
+- Gli incidenti ACI si dividono per la lunghezza del chilometro in ogni zona. I segnali termici diventano segnali per km².
+- Il valore della città, nella scheda, usa lo stesso calcolo.
+
+I nomi di sezioni, zone OMI, seggi e celle usano le stesse zone.
 
 ## Cautele per dato
 

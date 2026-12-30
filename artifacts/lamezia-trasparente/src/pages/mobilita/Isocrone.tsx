@@ -26,6 +26,7 @@ import {
   type Stop,
   type Trip,
 } from "./routing";
+import { zonaCitta, zonaDiSezione, zoneInOrdine } from "@/lib/zoneCitta";
 import "./iso.css";
 
 const days = {
@@ -180,6 +181,7 @@ export function Explorer({ data }: { data: Data }) {
     return params.get("esempio") === "1725" ? afternoon : initial;
   });
   const [section, setSection] = useState(-1);
+  const [zona, setZona] = useState("");
   const patch = (delta: Partial<typeof initial>) =>
     set((prev) => ({ ...prev, ...delta }));
   const { day, origin, line, speed, strict, mode, band } = s;
@@ -251,6 +253,22 @@ export function Explorer({ data }: { data: Data }) {
   );
   const local = sections[section];
   const fraction = people.results[section]?.[band];
+  const place = zonaCitta(zona);
+  const within = useMemo(() => {
+    if (!place) return null;
+    let residents = 0,
+      reached = 0,
+      split = 0;
+    sections.forEach(([id, population], i) => {
+      if (!population || zonaDiSezione(id) !== place) return;
+      residents += population;
+      const value = people.results[i]?.[band];
+      if (value === undefined) return;
+      split += population;
+      reached += value;
+    });
+    return { residents, share: split ? (100 * reached) / split : null };
+  }, [place, sections, people, band]);
   const total = people.totals[band],
     diff = total - comparison.totals[band];
   const shown = useMemo(
@@ -337,6 +355,7 @@ export function Explorer({ data }: { data: Data }) {
           onClick={() => {
             set(initial);
             setSection(-1);
+            setZona("");
           }}
           aria-label="Ripristina"
         >
@@ -481,7 +500,13 @@ export function Explorer({ data }: { data: Data }) {
             <div className="iso-geo">
               <IsoMap
                 section={section}
-                setSection={setSection}
+                zone={zona}
+                setSection={(i) => {
+                  setSection(i);
+                  setZona(
+                    (sections[i] && zonaDiSezione(sections[i][0])?.id) ?? "",
+                  );
+                }}
                 data={data}
                 q={q}
                 times={best}
@@ -518,22 +543,35 @@ export function Explorer({ data }: { data: Data }) {
               {s.census && (
                 <div className="iso-section">
                   <label>
-                    Sezione ISTAT
+                    Zona
                     <select
-                      value={section}
-                      onChange={(event) =>
-                        setSection(Number(event.target.value))
-                      }
+                      value={zona}
+                      onChange={(event) => {
+                        setZona(event.target.value);
+                        setSection(-1);
+                      }}
                     >
-                      <option value={-1}>Scegli una sezione</option>
-                      {sections.map(([id], i) => (
-                        <option value={i} key={id}>
-                          {Number(id.slice(6))}
+                      <option value="">Scegli una zona</option>
+                      {zoneInOrdine.map((z) => (
+                        <option value={z.id} key={z.id}>
+                          {z.nome}
                         </option>
                       ))}
                     </select>
                   </label>
                   <p role="status">
+                    {place && within
+                      ? number(within.residents) +
+                        " residenti nel 2023" +
+                        (within.share === null
+                          ? ". Stima non disponibile su questa rete. "
+                          : ", ≈ " +
+                            number(within.share) +
+                            "% entro " +
+                            limits[band] +
+                            " minuti. ")
+                      : ""}
+                    {local && "Sezione " + Number(local[0].slice(6)) + ". "}
                     {local
                       ? local[1] === null
                         ? "Popolazione 2023 non disponibile."
@@ -548,7 +586,9 @@ export function Explorer({ data }: { data: Data }) {
                                 "% entro " +
                                 limits[band] +
                                 " minuti.")
-                      : "I contorni sulla mappa sono semplificati."}
+                      : place
+                        ? ""
+                        : "I contorni sulla mappa sono semplificati."}
                   </p>
                 </div>
               )}

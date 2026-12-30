@@ -63,7 +63,7 @@ function ChiCiVive({ zona, zone }: { zona: Dati; zone: Zone }) {
       <ul className="zo-indici">
         {righe.map(({ id, nome, unita, qui, citta, valori, scrivi }) => (
           <li key={id}>
-            <Link href={`/esplora/mappe?dato=${id}&per=zone`}>
+            <Link href={`/esplora/mappe?dato=${id}`}>
               <span>{nome}{unita && <small>{unita}</small>}</span>
               <span className="zo-valori"><b>{scrivi(qui)}</b><small>città {scrivi(citta)}</small></span>
               <Striscia valori={valori} qui={qui} citta={citta} />

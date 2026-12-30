@@ -6,6 +6,7 @@ import {
   count,
   percent,
   section,
+  zonesOf,
   type indicator,
   type Result,
   type Round,
@@ -139,6 +140,9 @@ export function ElectoralTable({
               >
                 Sezione
               </th>
+              <th scope="col" className="px-3 py-3 text-left">
+                Zona
+              </th>
               <th
                 scope="col"
                 aria-sort={
@@ -200,6 +204,9 @@ export function ElectoralTable({
                       )}
                     </button>
                   </th>
+                  <td className="min-w-36 max-w-56 px-3 text-left">
+                    {zonesOf(r.id) || "—"}
+                  </td>
                   <td className="px-3 font-semibold">
                     <span className="inline-flex items-center gap-2">
                       {score !== null && (

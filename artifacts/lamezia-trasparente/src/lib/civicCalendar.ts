@@ -154,16 +154,20 @@ export const filters = [
   "tema",
   "epoca",
   "localita",
+  "zona",
   "sito",
   "q",
 ] as const;
-export function filterMemories(params: URLSearchParams) {
+export function filterMemories(
+  params: URLSearchParams,
+  episodes = calendar.episodes,
+) {
   const query = fold(params.get("q") ?? "");
   const theme = params.get("tema"),
     locality = params.get("localita"),
     site = params.get("sito"),
     era = params.get("epoca");
-  return calendar.episodes.filter((e) => {
+  return episodes.filter((e) => {
     const place = calendar.places[e.place];
     if (
       (theme && theme !== e.theme) ||
@@ -191,8 +195,12 @@ export function filterMemories(params: URLSearchParams) {
     return query.split(" ").every((part) => haystack.includes(part));
   });
 }
-export function readingFor(params: URLSearchParams, today: string) {
-  const pool = filterMemories(params);
+export function readingFor(
+  params: URLSearchParams,
+  today: string,
+  episodes = calendar.episodes,
+) {
+  const pool = filterMemories(params, episodes);
   const preferred = pool.find((e) => e.id === params.get("storia"));
   const request = params.get("giorno");
   const filtered = filters.some((k) => params.get(k));

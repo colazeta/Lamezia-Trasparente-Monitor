@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AtlanteTerritoriale } from "../pages/AtlanteTerritoriale";
 import {
   ATLANTE_EXPECTED_GEOJSON_PATH,
@@ -106,9 +106,14 @@ vi.mock("react-leaflet", () => {
   };
 });
 
+// L’unità principale è la zona. Le prove sulle sezioni aprono il dettaglio.
+beforeEach(() =>
+  window.history.replaceState(null, "", "/atlante-territoriale?unita=sezioni"),
+);
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  window.history.replaceState(null, "", "/");
 });
 
 const officialCollection = {
@@ -413,6 +418,31 @@ describe("Atlante territoriale", () => {
     expect(formatAtlanteValue(0, "persone")).toBe("0 persone");
   }, 30000);
 
+  it("parte dalle zone, somma le sezioni e lascia aprire il dettaglio", async () => {
+    window.history.replaceState(null, "", "/atlante-territoriale");
+    stubOfficialFetch();
+    render(<AtlanteTerritoriale />);
+    const zone = await screen.findByRole("button", {
+      name: "Serra Castagna e Vallericciardo: 10 persone",
+    });
+    expect(screen.getByText("1 zona con dato")).toBeInTheDocument();
+    fireEvent.click(zone);
+    expect(
+      screen.getByRole("heading", { name: "Serra Castagna e Vallericciardo" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Pagina della zona" }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("/zone/serra-castagna"),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Sezioni" }));
+    expect(screen.getByText("2 sezioni con dato")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("complementary", { name: /Dettaglio area Atlante/i }),
+    ).not.toBeInTheDocument();
+  });
+
   it("compares observed changes, keeps a missing baseline empty and hides symbols for signed values", async () => {
     const data = {
       ...officialCollection,
@@ -432,10 +462,10 @@ describe("Atlante territoriale", () => {
     render(<AtlanteTerritoriale />);
     fireEvent.click(await screen.findByLabelText("Cerchi proporzionali"));
     expect(screen.getAllByTestId("atlas-circle")).toHaveLength(1);
-    const search = screen.getByLabelText("Cerca via, località, sezione o indicatore");
-    fireEvent.change(search, { target: {value:"Fronti"} });
-    fireEvent.click(screen.getByRole("button",{name:"Fronti Località"}));
-    expect(screen.getByText("Profilo della località")).toBeInTheDocument();
+    const search = screen.getByLabelText("Cerca via, zona, sezione o indicatore");
+    fireEvent.change(search, { target: {value:"Serra Castagna"} });
+    fireEvent.click(screen.getByRole("button",{name:"Serra Castagna e Vallericciardo Zona"}));
+    expect(screen.getByText("Profilo della zona per sezioni")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Indicatore della mappa censuaria"), {
       target: { value: "variazione-residenti" },
     });
@@ -480,12 +510,12 @@ describe("Atlante territoriale", () => {
     fireEvent.click(screen.getByLabelText("Cerca e scegli livelli"));
     expect(screen.getByLabelText("Indicatore della mappa censuaria")).toHaveValue("quota-stranieri");
     fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
-    expect(screen.getByLabelText("Nomi delle località")).toBeChecked();
-    fireEvent.click(screen.getByLabelText("Nomi delle località"));
+    expect(screen.getByLabelText("Nomi delle zone")).toBeChecked();
+    fireEvent.click(screen.getByLabelText("Nomi delle zone"));
     fireEvent.click(screen.getByRole("button", { name: "Dati" }));
     expect(screen.getByRole("button", { name: "Censimenti storici" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
-    expect(screen.getByLabelText("Nomi delle località")).not.toBeChecked();
+    expect(screen.getByLabelText("Nomi delle zone")).not.toBeChecked();
     fireEvent.click(screen.getByRole("button", { name: "Esplora" }));
     expect(screen.getByLabelText("Indicatore della mappa censuaria")).toHaveValue("quota-stranieri");
   });
@@ -515,7 +545,7 @@ describe("Atlante territoriale", () => {
         screen.getByLabelText("Indicatore della mappa censuaria"),
       ).toHaveValue("famiglie");
       fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
-      expect(screen.getByLabelText("Nomi delle località")).not.toBeChecked();
+      expect(screen.getByLabelText("Nomi delle zone")).not.toBeChecked();
       unmount();
     } finally {
       window.history.replaceState(previousState, "", previousUrl);
@@ -530,7 +560,7 @@ describe("Atlante territoriale", () => {
     vi.spyOn(document.getElementById("atlante-mappa")!, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 64, 390, 780));
     expect(screen.queryByLabelText("Esplora la città")).toBeNull();
     fireEvent.click(open);
-    const field = screen.getByLabelText("Cerca via, località, sezione o indicatore");
+    const field = screen.getByLabelText("Cerca via, zona, sezione o indicatore");
     await waitFor(() => expect(field).toHaveFocus());
     fireEvent.change(field, { target: {value:"0199"} });
     fireEvent.keyDown(field, {key:"Enter"});

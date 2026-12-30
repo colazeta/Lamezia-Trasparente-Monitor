@@ -17,6 +17,7 @@ import {
   useCivicLayer,
 } from "@/components/atlas/CivicMapLayer";
 import type { CivicIndex, CivicRecord } from "@/lib/civicAtlas";
+import { withZones } from "@/lib/civicZones";
 
 vi.mock("@/lib/civicAtlas", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/civicAtlas")>()),
@@ -28,7 +29,7 @@ vi.mock("@/lib/civicAtlas", async (importOriginal) => ({
 
 const locality = "loc:07916010005";
 const building = "edificio:test";
-const section = "0791600000001";
+const section = "0791600000053";
 const proposal: CivicRecord = {
   id: "proposta:A",
   title: "Nuova scuola",
@@ -44,13 +45,13 @@ const proposal: CivicRecord = {
   phase: "proposto",
   phaseEvidence: "Proposta",
 };
-const data: CivicIndex = {
+const data: CivicIndex = withZones({
   version: "1+test",
   sourceHash: "test",
   places: {
     ["sez:" + section]: {
       id: "sez:" + section,
-      label: "Sezione 1",
+      label: "Sezione 53",
       kind: "microarea",
       sectionId: section,
       confidence: "alta",
@@ -75,6 +76,7 @@ const data: CivicIndex = {
       confidence: "media",
       source: "Comune",
       parentId: locality,
+      sectionId: section,
       lat: 38.985,
       lon: 16.31,
     },
@@ -93,7 +95,7 @@ const data: CivicIndex = {
     },
     proposal,
   ],
-};
+});
 let archive = data;
 
 function Harness() {
@@ -126,8 +128,9 @@ afterEach(() => {
 });
 
 describe("Riferimenti nell’Atlante territoriale", () => {
-  it("counts a record only once under the locality and never allocates it to every census section", () => {
+  it("counts a record only once under its zone and never allocates it to every census section", () => {
     const index = groupCivicPlaces(data, { anno: "", argomento: "" });
+    expect(index.groups.get("zona:fronti")?.records).toHaveLength(2);
     expect(index.groups.get(locality)?.records).toHaveLength(2);
     expect(index.groups.has("sez:" + section)).toBe(false);
     render(<Harness />);
@@ -139,15 +142,15 @@ describe("Riferimenti nell’Atlante territoriale", () => {
     ).toHaveAttribute("href", "/temi?vista=territori");
     expect(
       screen.getByRole("link", { name: /Scheda della sezione/ }),
-    ).toHaveAttribute("href", "/temi?luogo=sez%3A0791600000001");
+    ).toHaveAttribute("href", "/temi?luogo=sez%3A0791600000053");
     expect(
       screen.getByRole("link", { name: "Confronta le sezioni" }),
     ).toHaveAttribute(
       "href",
-      "/temi?vista=territori&luogo=sez%3A0791600000001&livello=sezioni",
+      "/temi?vista=territori&luogo=sez%3A0791600000053&livello=sezioni",
     );
     fireEvent.click(
-      screen.getByRole("button", { name: /Intera località · Fronti 2/ }),
+      screen.getByRole("button", { name: /Intera zona · Fronti 2/ }),
     );
     const panel = within(
       screen.getByRole("complementary", { name: "Riferimenti del luogo" }),
@@ -170,9 +173,11 @@ describe("Riferimenti nell’Atlante territoriale", () => {
     expect(panel.getByText("Riferimenti per anno")).toBeVisible();
     expect(panel.getByRole("link", { name: /Deliberato 1/ })).toHaveAttribute(
       "href",
-      "/temi?luogo=loc%3A07916010005&fase=deliberato",
+      "/temi?luogo=zona%3Afronti&fase=deliberato",
     );
-    expect(panel.getByText("Area collegata")).toBeVisible();
+    // Nella zona ogni atto dice quale luogo la lega alla fonte.
+    expect(panel.getByText("Scuola di prova")).toBeVisible();
+    expect(panel.getByText("Fronti, Scuola di prova")).toBeVisible();
   });
   it("preserves filters from the themes atlas through marker selection and on the way back", () => {
     window.history.replaceState(
