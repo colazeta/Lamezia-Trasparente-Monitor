@@ -110,7 +110,7 @@ async function syncExistingPreferences(prefs: Prefs) {
   const remote = remotePrefs(prefs);
   if (!Object.keys(remote).length) {
     await sync(prefs, null);
-    return;
+    return true;
   }
   const token = localStorage.getItem(storage + ".token");
   if (!token) return false;
@@ -121,6 +121,7 @@ async function syncExistingPreferences(prefs: Prefs) {
   });
   if (response.status === 404) return false;
   if (!response.ok) throw Error();
+  return true;
 }
 
 export function Aggiornamenti() {
