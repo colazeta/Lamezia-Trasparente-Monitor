@@ -100,6 +100,23 @@ describe("Vivere Lamezia", () => {
       expect(e.checked).toMatch(/^\d{4}-\d\d-\d\d$/);
     }
   });
+  it("mostra gli orari di San Silvestro nell’agenda del 31 dicembre", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-30T11:00Z"));
+    window.history.replaceState(
+      {},
+      "",
+      "/vivere-lamezia?evento=capodanno-radio2-31",
+    );
+    render(<VivereLamezia />);
+
+    const entry = screen.getByText(/^Capodanno con Tony Effe/).closest("details");
+    expect(entry?.closest("section")?.querySelector("h2")).toHaveTextContent(
+      "31 dicembre",
+    );
+    expect(entry?.querySelector("summary")).toHaveTextContent("23:45");
+    expect(entry?.querySelector("summary")).toHaveTextContent("01:00 del 1 gen");
+  });
   it("colloca ogni sede in programma e dichiara quanto è precisa", () => {
     for (const p of Object.values(places)) {
       if (!p.point) continue;
