@@ -41,6 +41,15 @@ export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
     branch: "decisioni",
+    kind: "addition",
+    title: "Le votazioni del 9 ottobre",
+    text: "Puoi riascoltare le posizioni sul regolamento dei controlli interni e confrontare gli esiti delle votazioni.",
+    href: "/convocazioni",
+    ref: 2772,
+  },
+  {
+    on: "2026-12-30",
+    branch: "decisioni",
     kind: "revision",
     title: "Il dibattito in Consiglio, punto per punto",
     text: "Per il 9 e il 12 ottobre puoi confrontare proposte, obiezioni e risposte e cercare una persona o un gruppo.",

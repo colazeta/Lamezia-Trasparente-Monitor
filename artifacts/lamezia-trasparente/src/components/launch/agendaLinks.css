@@ -44,3 +44,11 @@
 @media (max-width: 42rem) {
   .agenda-debate dl > div { grid-template-columns: 1fr; }
 }
+.agenda-debate dd button { font: 600 var(--type-14)/1.4 system-ui; }
+.debate-origin { color: hsl(var(--muted-foreground)); }
+.debate-ballots { padding: 1rem; background: hsl(var(--background)); border-radius: var(--corner-panel); }
+.debate-ballots h4 { font-size: var(--type-17); margin: 0 0 .6rem; }
+.debate-ballots > div { display: flex; flex-wrap: wrap; gap: .2rem 1rem; align-items: center; justify-content: space-between; padding-block: .4rem; border-top: 1px solid hsl(var(--border)); }
+.debate-ballots span { font-variant-numeric: tabular-nums; }
+.debate-ballots svg { flex-shrink: 0; }
+.debate-ballots p { margin-top: .9rem; color: hsl(var(--muted-foreground)); }

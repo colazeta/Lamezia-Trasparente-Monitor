@@ -1,12 +1,19 @@
 // Parafrasi redazionali. Ogni attribuzione deve risultare dalla fonte collegata.
 // Una posizione sostenuta in aula non certifica il voto individuale.
-type Position = [names: string[], role: string, view: string];
+type Position = [names: string[], role: string, view: string, startMs?: number];
 type Discussion = {
   subject: string;
   question: string;
   positions: Position[];
   conclusion: string;
   source: [string, string];
+  ballots?: [
+    label: string,
+    yes: number,
+    no: number,
+    abstentions: number,
+    startMs: number,
+  ][];
 };
 
 const first: Discussion["source"] = [
@@ -27,18 +34,38 @@ const debts: Discussion = {
     "Che cosa doveva verificare il Consiglio prima di riconoscere i quattro debiti?",
   positions: [
     [
-      [],
-      "Dibattito comune ai punti 4–7",
-      "La discussione ha riguardato la procedura e le informazioni disponibili sulle sentenze da cui derivavano i debiti.",
+      raso,
+      "Esame separato",
+      "Ha chiesto relazioni distinte per ciascuno dei quattro debiti.",
+      11273000,
     ],
     [
-      [],
-      "Sospensione del 9 ottobre",
-      "Durante la votazione è mancato il numero legale. I quattro punti sono tornati in aula il 12 ottobre.",
+      ["Titina Caruso"],
+      "Lavoro della commissione",
+      "Ha spiegato che la commissione ha restituito alcune pratiche agli uffici per ottenere documenti e chiarimenti.",
+      11308000,
+    ],
+    [
+      ["Doris Lo Moro"],
+      "Responsabilità sulle strade",
+      "Ha chiesto di verificare a chi spettasse la manutenzione e se il Comune potesse recuperare le somme.",
+      11678000,
+    ],
+    [
+      cristiano,
+      "Richiesta di chiarimenti",
+      "Ha chiesto alla vicepresidente della commissione di spiegare nel merito la pratica in discussione.",
+      11874000,
+    ],
+    [
+      ["Giancarlo Nicotera"],
+      "Istruttoria",
+      "Ha chiesto più chiarimenti sulle criticità emerse in commissione e un esame più approfondito delle pratiche.",
+      12254000,
     ],
   ],
   conclusion:
-    "Nella seconda convocazione il Consiglio ha riconosciuto i quattro debiti.",
+    "Il 9 ottobre entrambi gli appelli hanno registrato 12 presenti e 13 assenti. Il Consiglio ha riconosciuto i debiti il 12 ottobre.",
   source: first,
 };
 function cemetery(subject: string, amount: string): Discussion {
@@ -74,9 +101,11 @@ const discussions: Record<number, Discussion> = {
         ["Doris Lo Moro"],
         "Obiezione sul metodo",
         "Ha contestato la procedura e dichiarato che non avrebbe partecipato alla votazione.",
+        4461000,
       ],
     ],
-    conclusion: "Il Consiglio ha confermato Antonino Daffinà alla presidenza.",
+    conclusion:
+      "Scrutinio segreto. Antonino Daffinà è stato confermato con 16 voti. Gli altri candidati hanno ottenuto 3 e 2 voti. Due schede bianche.",
     source: first,
   },
   3: {
@@ -90,18 +119,56 @@ const discussions: Record<number, Discussion> = {
         "Il gruppo ha presentato nove emendamenti per rafforzare il ruolo dei consiglieri nell’accesso agli atti e nelle verifiche.",
       ],
       [
-        [],
-        "Il confine tra controllo e gestione",
-        "Il confronto ha riguardato quali verifiche spettano ai consiglieri e quali decisioni restano di competenza degli uffici.",
+        cristiano,
+        "Accesso ai dati",
+        "Ha proposto accesso in lettura ai sistemi comunali e un’area riservata per consultare relazioni e dati di bilancio.",
+        7038000,
+      ],
+      [
+        ["Titina Caruso"],
+        "Strumenti già disponibili",
+        "Ha condiviso l’obiettivo ma ha ritenuto sufficienti gli strumenti esistenti, richiamando i pareri tecnici.",
+        8170000,
       ],
       [
         ["Giancarlo Nicotera", "Maria Lucia Raso"],
         "Richiesta di rinvio",
-        "Hanno chiesto di rimandare la discussione sul regolamento.",
+        "Hanno chiesto tempo per esaminare le proposte e i pareri prima del voto.",
+        8399000,
+      ],
+      [
+        [],
+        "Parere della segretaria",
+        "Ha distinto il diritto di accesso dei consiglieri dai controlli interni previsti dalla legge.",
+        8923000,
+      ],
+      [
+        cristiano,
+        "Dichiarazione contraria",
+        "Ha contestato l’esclusione del Consiglio dal controllo strategico.",
+        10534000,
+      ],
+      [
+        ["Doris Lo Moro"],
+        "Dichiarazione favorevole",
+        "Ha sostenuto il testo per il lavoro svolto in commissione, distinguendo questo giudizio dalla precedente astensione.",
+        10609000,
+      ],
+      [
+        ["Giancarlo Nicotera"],
+        "Dichiarazione di astensione",
+        "Ha apprezzato il lavoro della commissione ma avrebbe voluto approfondire le proposte.",
+        10841000,
       ],
     ],
+    ballots: [
+      ["Rinvio respinto", 9, 11, 1, 9592000],
+      ["Emendamento del sindaco approvato", 16, 0, 5, 9849000],
+      ["Nove emendamenti dei consiglieri respinti", 2, 10, 9, 10396000],
+      ["Regolamento approvato", 16, 2, 3, 11055000],
+    ],
     conclusion:
-      "Il Consiglio ha respinto il rinvio e approvato il regolamento. La richiesta di rinvio non indica il voto finale.",
+      "La presidenza ha esteso agli altri otto emendamenti l’esito del primo. L’immediata eseguibilità è stata votata separatamente all’unanimità.",
     source: first,
   },
   4: debts,

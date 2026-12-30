@@ -37,6 +37,8 @@ export function AgendaLinks({
     session === octoberSession ? octoberPoint(point, title) : undefined;
   const discussion = item && discussionFor(point, title);
   const start = item?.clips?.[0][0];
+  const listen = (ms: number) =>
+    go({ session, day: octoberDay, video: octoberVideo, ms });
   const chapters = (text?.session === session ? text.days : []).flatMap(
     ({ day, chapters }) =>
       chapters
@@ -58,19 +60,74 @@ export function AgendaLinks({
       {discussion && (
         <details className="agenda-debate">
           <summary>{discussion.question}</summary>
+          {start !== undefined && (
+            <p className="debate-origin">
+              {point >= 4
+                ? "9 ottobre · Discussione comune ai punti 4–7"
+                : "9 ottobre · Sintesi dalla registrazione di City One"}
+            </p>
+          )}
           <dl>
-            {discussion.positions.map(([names, role, view], i) => (
+            {discussion.positions.map(([names, role, view, offset], i) => (
               <div key={i}>
                 <dt>
                   {names.length > 0 && <strong>{names.join(" e ")}</strong>}
                   <span>{role}</span>
                 </dt>
-                <dd>{view}</dd>
+                <dd>
+                  {view}
+                  {offset !== undefined && (
+                    <button
+                      type="button"
+                      aria-label={"Ascolta · " + [...names, role].join(" · ")}
+                      onClick={() => listen(offset)}
+                    >
+                      <Play size={14} aria-hidden />
+                      Ascolta
+                    </button>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
+          {discussion.ballots && (
+            <section
+              className="debate-ballots"
+              aria-label="Votazioni del 9 ottobre"
+            >
+              <h4>Esiti proclamati in aula</h4>
+              {discussion.ballots.map(
+                ([label, yes, no, abstentions, offset]) => (
+                  <div key={label}>
+                    <button
+                      type="button"
+                      aria-label={"Ascolta l’esito · " + label}
+                      onClick={() => listen(offset)}
+                    >
+                      <Play size={14} aria-hidden />
+                      {label}
+                    </button>
+                    <span>
+                      {yes} favorevoli · {no} contrari · {abstentions}{" "}
+                      {abstentions === 1 ? "astenuto" : "astenuti"}
+                    </span>
+                  </div>
+                ),
+              )}
+              <p>
+                Il dettaglio nominativo sarà disponibile dopo il riscontro
+                sull’atto.
+              </p>
+            </section>
+          )}
           <p className="debate-end">{discussion.conclusion}</p>
           <div className="debate-sources">
+            {point === 2 && start !== undefined && (
+              <button type="button" onClick={() => listen(5880000)}>
+                <Play size={14} aria-hidden />
+                Ascolta lo scrutinio
+              </button>
+            )}
             <a href={discussion.source[1]} target="_blank" rel="noreferrer">
               Resoconto · {discussion.source[0]}
             </a>

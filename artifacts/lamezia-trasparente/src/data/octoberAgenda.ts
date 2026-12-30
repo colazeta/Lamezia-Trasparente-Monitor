@@ -37,7 +37,7 @@ export function octoberPoint(point: number, title: string): Point | undefined {
     return { outcome: "Comunicazioni della presidenza" };
   if (point === 2 && title.includes("Collegio dei Revisori"))
     return {
-      outcome: "9 ottobre · Collegio nominato",
+      outcome: "9 ottobre · Daffinà confermato con 16 voti a scrutinio segreto",
       notice: [81, "cwmGBRLNn9T0nlf8"],
       source: [
         "il Lametino",
@@ -51,7 +51,8 @@ export function octoberPoint(point: number, title: string): Point | undefined {
     };
   if (point === 3 && title.includes("Controlli Interni"))
     return {
-      outcome: "9 ottobre · Regolamento approvato",
+      outcome:
+        "9 ottobre · Regolamento approvato con 16 favorevoli, 2 contrari e 3 astenuti",
       source: [
         "LameziaTerme.it",
         "https://www.lameziaterme.it/consiglio-comunale-scordovillo-revisori-al-centro-dei-lavori/",
@@ -77,7 +78,7 @@ export function octoberPoint(point: number, title: string): Point | undefined {
       source: ["il Lametino", report],
       notice: debts[sentence],
       clips: [
-        [11679479, "Dibattito comune ai punti 4–7"],
+        [11077000, "Dibattito comune ai punti 4–7"],
         [12263359, "Intervento sui quattro debiti"],
       ],
     };
