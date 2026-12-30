@@ -15,7 +15,10 @@
 }
 .cr-map-lettura { display: flex; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 2.75rem; margin-top: 4px; }
 .cr-map-lettura .au-lettura { min-height: 0; margin: 0; }
-.cr-mappa .cr-map-lettura button {
+.cr-map-lettura .civic-switch { flex: none; }
+.cr-map-fondo { display: flex; align-items: center; justify-content: space-between; gap: 0 1rem; }
+.cr-map-fondo .au-limite { margin: 0; }
+.cr-mappa .cr-map-leggi {
   display: inline-flex;
   align-items: center;
   flex: none;
@@ -24,7 +27,7 @@
   color: hsl(var(--primary));
   font: 650 var(--type-14)/1.25 var(--app-font-sans);
 }
-.cr-mappa .cr-map-lettura button:hover { text-decoration: underline; text-underline-offset: .22em; }
+.cr-mappa .cr-map-leggi:hover { text-decoration: underline; text-underline-offset: .22em; }
 .cr-attesa { height: clamp(20rem, 92vw, 27rem); }
 
 .cr-mini .au-tela { height: 14rem; }

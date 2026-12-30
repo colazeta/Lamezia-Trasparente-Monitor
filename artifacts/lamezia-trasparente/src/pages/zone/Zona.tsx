@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { ListSkeleton, MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { leggiCronaca, leggiFatti } from "@/lib/atlante/carta";
-import { STATISTICHE, numero } from "@/lib/atlante/statistiche";
+import { STATISTICHE, numero, perZona } from "@/lib/atlante/statistiche";
 import { RAPPORTI, fattiDi, zonaIn, type FattiDiZona, type FattoDiZona, type Zona as Dati, type Zone } from "@/lib/atlante/zone";
+import { comuneScritto, inZona } from "@/lib/zoneDiLuogo";
 import { MappaZone } from "./MappaZone";
 import { apertura } from "./aperture";
 import { usaZone } from "./usaZone";
@@ -14,6 +15,8 @@ import { METODO } from "./Zone";
 import "./zone.css";
 
 const INDICI = ["residenti", "anziani", "giovani", "stranieri", "laureati", "occupati", "auto", "case"];
+/** Le statistiche con tessere proprie, già portate alla zona, con le cifre da scrivere. */
+const MEDIE: Record<string, number | undefined> = { vendita: undefined, affitto: undefined, autobus: 0, bici: 1 };
 const GRUPPI = [
   { titolo: "Lavori e contratti", tipi: ["progetto", "programma", "intervento", "contratto"] },
   { titolo: "Atti e sedute", tipi: ["delibera", "determina", "consiglio", "commissione", "atto"] },
@@ -44,21 +47,20 @@ function Striscia({ valori, qui, citta }: { valori: number[]; qui: number; citta
   );
 }
 
-function ChiCiVive({ zona, zone }: { zona: Dati; zone: Zone }) {
-  const superficie = zone.zone.reduce((n, z) => n + z.km2, 0);
-  const righe = INDICI.flatMap((id) => {
+type Indice = { id: string; qui: number | null; citta: number | null; valori: (number | null)[]; cifre?: number };
+function Indici({ titolo, nota, voci }: { titolo: string; nota?: string; voci: Indice[] }) {
+  const righe = voci.flatMap(({ id, qui, citta, valori, cifre }) => {
     const s = STATISTICHE.find((q) => q.id === id)!;
-    const qui = RAPPORTI[id](zona.dati, zona.km2), citta = RAPPORTI[id](zone.citta, superficie);
     if (qui === null || citta === null) return [];
-    const scrivi = (v: number) => numero(v, s.cifre) + (s.unita.startsWith("%") ? "%" : "");
-    return [{
-      id, nome: s.nome, unita: s.unita.startsWith("%") ? "" : s.unita, qui, citta, scrivi,
-      valori: zone.zone.map((z) => RAPPORTI[id](z.dati, z.km2)).filter((v) => v !== null),
-    }];
+    const { unita } = perZona(s);
+    const scrivi = (v: number) => numero(v, cifre ?? s.cifre) + (unita.startsWith("%") ? "%" : "");
+    return [{ id, nome: s.nome, unita: unita.startsWith("%") ? "" : unita, qui, citta, scrivi, valori: valori.filter((v) => v !== null) }];
   });
+  if (!righe.length) return null;
+  const chiave = "zo-" + titolo.toLowerCase().replaceAll(" ", "-");
   return (
-    <section aria-labelledby="zo-vive">
-      <h2 id="zo-vive">Chi ci vive</h2>
+    <section aria-labelledby={chiave}>
+      <h2 id={chiave}>{titolo}</h2>
       <p className="zo-chiave" aria-hidden><i data-qui /> qui <i data-citta /> tutta la città <i /> le altre zone</p>
       <ul className="zo-indici">
         {righe.map(({ id, nome, unita, qui, citta, valori, scrivi }) => (
@@ -71,19 +73,39 @@ function ChiCiVive({ zona, zone }: { zona: Dati; zone: Zone }) {
           </li>
         ))}
       </ul>
+      {nota && <p>{nota}</p>}
     </section>
+  );
+}
+function InNumeri({ zona, zone }: { zona: Dati; zone: Zone }) {
+  const superficie = zone.zone.reduce((n, z) => n + z.km2, 0), i = zone.zone.indexOf(zona);
+  return (
+    <>
+      <Indici titolo="Chi ci vive" voci={INDICI.map((id) => ({
+        id, qui: RAPPORTI[id](zona.dati, zona.km2), citta: RAPPORTI[id](zone.citta, superficie),
+        valori: zone.zone.map((z) => RAPPORTI[id](z.dati, z.km2)),
+      }))} />
+      <Indici titolo="Abitare e muoversi" nota="Medie della zona. Le quotazioni OMI non sono prezzi di mercato. Molte fermate hanno una posizione indicativa."
+        voci={Object.entries(MEDIE).map(([id, cifre]) => ({
+          id, cifre, qui: zone.valori[id].zone[i], citta: zone.valori[id].citta, valori: zone.valori[id].zone,
+        }))} />
+    </>
   );
 }
 
 type Voce = { titolo: string; href: string; nota: string };
-/** Prima ciò che sta qui. Se non c’è nulla, ciò che riguarda anche altre zone. */
-export function Fatti({ titolo, nota, propri, larghi, altro }: {
-  titolo: string; nota?: string; propri: Voce[]; larghi: Voce[]; altro?: { href: string; nome: string };
+/** Prima ciò che sta qui, poi ciò che riguarda anche altre zone, infine ciò che la fonte colloca solo nel vecchio comune. */
+export function Fatti({ titolo, nota, propri, larghi = [], delComune = [], comune, altro }: {
+  titolo: string; nota?: string; propri: Voce[]; larghi?: Voce[]; delComune?: Voce[]; comune?: string; altro?: { href: string; nome: string };
 }) {
   const [aperto, setAperto] = useState(false);
-  if (!propri.length && !larghi.length) return null;
+  const gruppi = [
+    { voci: propri },
+    { nome: "Anche in altre zone", voci: larghi },
+    { nome: `A ${comune}, senza una zona precisa`, voci: delComune },
+  ].filter(({ voci }) => voci.length);
+  if (!gruppi.length) return null;
   const id = "zo-" + titolo.toLowerCase().replaceAll(" ", "-");
-  const primi = propri.length ? propri : larghi;
   const elenco = (voci: Voce[]) => (
     <ul className="zo-righe">
       {voci.map((v, i) => (
@@ -96,18 +118,17 @@ export function Fatti({ titolo, nota, propri, larghi, altro }: {
       ))}
     </ul>
   );
-  const nascosti = propri.length + larghi.length - Math.min(PRIMI, primi.length);
+  const nascosti = gruppi.reduce((n, { voci }) => n + voci.length, 0) - Math.min(PRIMI, gruppi[0].voci.length);
   return (
     <section aria-labelledby={id}>
       <h2 id={id}>{titolo}</h2>
       {nota && <p>{nota}</p>}
-      {propri.length > 0 && elenco(aperto ? propri : propri.slice(0, PRIMI))}
-      {larghi.length > 0 && (aperto || !propri.length) && (
-        <>
-          <h3>Anche in altre zone</h3>
-          {elenco(aperto ? larghi : larghi.slice(0, PRIMI))}
-        </>
-      )}
+      {(aperto ? gruppi : gruppi.slice(0, 1)).map(({ nome, voci }) => (
+        <Fragment key={nome ?? ""}>
+          {nome && <h3>{nome}</h3>}
+          {elenco(aperto ? voci : voci.slice(0, PRIMI))}
+        </Fragment>
+      ))}
       {(nascosti > 0 || altro) && (
         <p className="zo-azioni">
           {nascosti > 0 && (
@@ -122,18 +143,19 @@ export function Fatti({ titolo, nota, propri, larghi, altro }: {
   );
 }
 
-type Collegati = { atti: Record<string, FattiDiZona>; nomi: Record<string, string>; cronaca: FattiDiZona; eventi: Voce[]; mancanti: boolean };
-const NESSUNO: FattiDiZona = { propri: [], larghi: [] };
+type Collegati = { atti: Record<string, FattiDiZona>; nomi: Record<string, string>; cronaca: FattiDiZona; eventi: { propri: Voce[]; delComune: Voce[] }; mancanti: boolean };
+const NESSUNO: FattiDiZona = { propri: [], larghi: [], delComune: [] };
 async function raccogli(zona: Dati, zone: Zone): Promise<Collegati> {
   const [fatti, cronaca, vivere] = await Promise.allSettled([leggiFatti(), leggiCronaca(), import("@/lib/vivere")]);
   const atti = fatti.status === "fulfilled" ? fatti.value.atti : [];
-  let eventi: Voce[] = [];
+  let eventi: Collegati["eventi"] = { propri: [], delComune: [] };
   if (vivere.status === "fulfilled") {
     const { events, foldRepeats, inRome, initial, places, selectEvents } = vivere.value;
     const qui = new Map(Object.entries(places).map(([id, p]) =>
       [id, !!p.point && p.precision !== "zona" && zonaIn(p.point, zone)?.id === zona.id]));
-    eventi = foldRepeats(selectEvents(events.filter((e) => qui.get(e.place)), initial, inRome(new Date())))
+    const futuri = (luogo: (id: string) => boolean | undefined): Voce[] => foldRepeats(selectEvents(events.filter((e) => luogo(e.place)), initial, inRome(new Date())))
       .map(({ event: e }) => ({ titolo: e.title, href: `/vivere-lamezia?evento=${encodeURIComponent(e.id)}`, nota: `${giorno(e.start.slice(0, 10))} · ${places[e.place].name}` }));
+    eventi = { propri: futuri((id) => qui.get(id)), delComune: futuri((id) => !places[id].point && inZona(comuneScritto(places[id].area), zona.id)) };
   }
   return {
     atti: Object.fromEntries(GRUPPI.map(({ titolo, tipi }) => [titolo, fattiDi(zona.id, atti.filter((a) => tipi.includes(a.tipo)), zone)])),
@@ -155,18 +177,22 @@ function CheCosaSuccede({ zona, zone }: { zona: Dati; zone: Zone }) {
     return () => { attivo = false; };
   }, [zona, zone, prova]);
   if (!dati) return <ListSkeleton label="Atti ed eventi in caricamento" rows={6} />;
+  const comune = zone.comuni[zona.comune];
   const voci = (fatti: FattoDiZona[], tipo = true): Voce[] => fatti.map((f) => ({
     titolo: f.titolo, href: f.href,
     nota: [tipo && maiuscola(f.tipo), giorno(f.data), dati.nomi[f.luogo]].filter(Boolean).join(" · "),
   }));
+  const divisi = ({ propri, larghi, delComune }: FattiDiZona, tipo?: boolean) =>
+    ({ comune, propri: voci(propri, tipo), larghi: voci(larghi, tipo), delComune: voci(delComune, tipo) });
   return (
     <>
-      <Fatti titolo="In programma" propri={dati.eventi} larghi={[]} altro={{ href: "/vivere-lamezia", nome: "Tutti gli eventi" }} />
+      <Fatti titolo="In programma" comune={comune} {...dati.eventi} altro={{ href: "/vivere-lamezia", nome: "Tutti gli eventi" }} />
       {GRUPPI.map(({ titolo }) => (
-        <Fatti key={titolo} titolo={titolo} propri={voci(dati.atti[titolo].propri)} larghi={voci(dati.atti[titolo].larghi)} />
+        <Fatti key={titolo} titolo={titolo} {...divisi(dati.atti[titolo])} />
       ))}
       <Fatti titolo="Cronaca" nota="Copertura della stampa. Non misura il rischio."
-        propri={voci(dati.cronaca.propri, false)} larghi={voci(dati.cronaca.larghi, false)} />
+        {...divisi(dati.cronaca, false)}
+        altro={{ href: `/cronaca/?luogo=${encodeURIComponent("zona:" + zona.id)}`, nome: "Leggi nelle Cronache" }} />
       {dati.mancanti && (
         <p className="zo-azioni" role="alert">
           Una parte dei dati non si è caricata. <button type="button" onClick={() => setProva((n) => n + 1)}>Riprova</button>
@@ -219,7 +245,7 @@ export function Zona() {
         <span aria-hidden>Accanto</span>
         {zona.vicine.map((id) => <Link key={id} href={`/zone/${id}`}>{nome.get(id)}</Link>)}
       </nav>
-      <ChiCiVive zona={zona} zone={zone} />
+      <InNumeri zona={zona} zone={zone} />
       <CheCosaSuccede zona={zona} zone={zone} />
       <section aria-labelledby="zo-come">
         <h2 id="zo-come">Com’è fatta la zona</h2>
@@ -239,8 +265,12 @@ export function Zona() {
             </>
           )}
           <p>ISTAT, basi territoriali 2021 e censimento permanente 2023. Albo Pretorio, ANAC, OpenCUP, sedute e proposte.</p>
+          {Object.keys(MEDIE).map((id) => {
+            const s = STATISTICHE.find((q) => q.id === id)!;
+            return <p key={id}>{s.nome}: {s.fonte}, {s.periodo}. {perZona(s).limite}</p>;
+          })}
           <p>L’apertura è un disegno sul rilievo e sulle case vere, con accesa solo la zona. Alberi, campi e colori sono illustrativi.</p>
-          <p>Compaiono solo gli atti che nominano un luogo. Quelli su tutta la città restano fuori.</p>
+          <p>Compaiono solo gli atti che nominano un luogo. Quelli su tutta la città restano fuori. Se la fonte dice solo {zone.comuni[zona.comune]}, l’atto vale per tutte le sue zone.</p>
           <p>Sotto i 300 residenti le percentuali non compaiono: poche famiglie le cambierebbero.</p>
           <p><a href={METODO}>Metodo completo</a></p>
         </details>

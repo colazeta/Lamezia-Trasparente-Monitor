@@ -51,9 +51,9 @@ import {
 } from "@/components/contracts";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buildContractDossier } from "@/lib/contractDossier";
-import { nomiZone } from "@/lib/zoneCitta";
 import { zonaInPunto } from "@/lib/zonaInPunto";
 import { useZoneDelleSchede } from "@/lib/zoneDelleSchede";
+import { nomiIndicati } from "@/lib/zoneDiLuogo";
 import { MACROTEMA_LABELS } from "@/lib/macrotema";
 import { ContractTimeline, ProgressSection } from "./ContractTimelineCitizen";
 import { SectionCover } from "@/components/layout/SectionCover";
@@ -205,15 +205,14 @@ function StorylineContent({
   const macrotemaLabel = contract.macrotema
     ? (MACROTEMA_LABELS[contract.macrotema] ?? null)
     : null;
-  const zones =
-    schede?.get(`/contratti/${contract.id}`) ??
-    [
-      contract.latitude != null && contract.longitude != null
-        ? zonaInPunto([contract.latitude, contract.longitude])
-        : undefined,
-    ].flatMap((zone) => zone ?? []);
+  const dove = schede?.get(`/contratti/${contract.id}`);
+  const zone = dove
+    ? nomiIndicati(dove)
+    : contract.latitude != null && contract.longitude != null
+      ? zonaInPunto([contract.latitude, contract.longitude])?.nome
+      : undefined;
   const locationLabel =
-    [contract.geoAddress, nomiZone(zones)].filter(Boolean).join(" · ") || null;
+    [contract.geoAddress, zone].filter(Boolean).join(" · ") || null;
 
   return (
     <div className="space-y-8">

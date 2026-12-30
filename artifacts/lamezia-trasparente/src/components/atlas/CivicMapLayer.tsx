@@ -660,7 +660,7 @@ function Summary({ model, place }: { model: Model; place: GeoMatch }) {
                   : place.id.startsWith("zona:")
                     ? record.placeIds
                         .flatMap((id) => model.data?.places[id] ?? [])
-                        .filter((p) => p.zoneIds?.includes(place.id))
+                        .filter((p) => p.zoneIds?.includes(place.id) || p.townZones?.[place.id])
                         .map((p) => p.label)
                         .join(", ")
                     : "Area collegata"}

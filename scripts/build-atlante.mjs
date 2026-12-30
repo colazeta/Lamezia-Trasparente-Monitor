@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { inGradi, inMetri } from "../artifacts/lamezia-trasparente/src/lib/atlante/proiezione.ts";
 import { copri } from "../artifacts/lamezia-trasparente/src/lib/atlante/spalma.ts";
+import { oldTown } from "../lib/civic-atlas/src/old-towns.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const app = join(root, "artifacts/lamezia-trasparente");
@@ -714,7 +715,7 @@ carta.zone.nomi = zone.map(({ codice }, i) =>
   codice === "R2" ? "Zona rurale (R2)" : principali(quoteOmi[i]).map((z) => catalogo.zone[z].nome).join(", ") + ` (${codice})`);
 // Il nome segue chi ci abita, come nell’atlante elettorale: il centro di una forma cava può cadere fuori.
 carta.seggi.nomi = seggi.map(({ properties: p }, i) => [`Sezione ${p.sezione}`, ...principali(quoteSeggi[i]).map((z) => catalogo.zone[z].nome)].join(" · "));
-const parti = (q) => (q == null ? [] : typeof q === "number" ? [[q, 1]] : q);
+const parti = (q) => (q == null || typeof q === "string" ? [] : typeof q === "number" ? [[q, 1]] : q);
 /** Almeno un quarto del luogo, e insieme la metà. Nicastro intera sta in troppe zone: non ne prende nessuna. */
 const inTesta = (q) => {
   const z = parti(q).filter(([, n]) => n >= 0.25).sort((a, b) => b[1] - a[1]);
@@ -767,6 +768,13 @@ const valoriDiZona = {
   termici: { citta: tondo(termici.length / kmDiZona.reduce((a, b) => a + b, 0)), zone: segnali.map((n, z) => tondo(n / kmDiZona[z])) },
 };
 
+/**
+ * «A Nicastro» vale per tutte le zone di Nicastro: resta la lettera del vecchio
+ * comune, le quote le fa la pagina sui residenti. Lo stesso per un teatro «a
+ * Sambiase». Chi eredita la località ISTAT di Sant’Eufemia sta nel centro
+ * abitato, e lì una zona c’è.
+ */
+const soloComune = (id, l) => oldTown(id) ?? (l.m === "isolati" && l.e ? oldTown(l.e) : undefined);
 const analisi = {
   edizione: catalogo.edizione, data: catalogo.data, comuni: catalogo.comuni, tipi: catalogo.tipi,
   origini: catalogo.origineDelNome, fonti: catalogo.fonti,
@@ -778,12 +786,12 @@ const analisi = {
     vicine: [...contatti[i]].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => catalogo.zone[k].id),
     centro: interno(contorni[i]), dati: datiDi(perZona[i]), forma: poligoni(contorni[i], 8, 400),
   })),
-  // Un numero è la zona, una lista è zona e quota. Chi manca riguarda tutto il comune.
+  // Un numero è la zona, una lista è zona e quota, una lettera il vecchio comune. Chi manca riguarda tutta la città.
   luoghi: Object.fromEntries([
-    ...Object.entries(registro.luoghi).map(([id, l]) => [id, quote(l)]),
-    // Senza un perimetro restano fuori dalle mappe, ma la zona è documentata.
+    ...Object.entries(registro.luoghi).filter(([id]) => !catalogo.luoghiSenzaPerimetro[id]).map(([id, l]) => [id, soloComune(id, l) ?? quote(l)]),
+    // Senza un perimetro proprio, ma con una zona documentata.
     ...Object.entries(catalogo.luoghiSenzaPerimetro).map(([id, { zona }]) => {
-      assert(!registro.luoghi[id], "Il luogo ha già un perimetro: " + id);
+      assert(!registro.luoghi[id] || oldTown(registro.luoghi[id].e), "Il luogo ha già un perimetro: " + id);
       return [id, catalogo.zone.findIndex((z) => z.id === zona)];
     }),
     ...sezioni.map((s) => ["sez:" + s.id, zonaDellaSezione.get(numeroDi(s.id))]),
@@ -792,7 +800,9 @@ const analisi = {
 };
 /** Le zone di ogni luogo del repertorio, dalla prima. Sezioni e fogli stanno già in `zone.json`. */
 const zoneDeiLuoghi = Object.fromEntries(Object.entries(analisi.luoghi)
-  .filter(([id]) => !/^(sez|foglio):/.test(id)).map(([id, q]) => [id, inTesta(q)]).filter(([, z]) => z.length));
+  .filter(([id]) => !/^(sez|foglio):/.test(id))
+  // Come luogo sulla mappa, la località di Sant’Eufemia sta tutta in una zona.
+  .map(([id, q]) => [id, inTesta(typeof q === "string" && id.startsWith("loc:") ? quote(registro.luoghi[id]) : q)]).filter(([, z]) => z.length));
 /** Il minimo che serve alle altre pagine: nomi, un punto interno, le sezioni e i contorni. */
 const nomiDelleZone = {
   zone: catalogo.zone.map((z, i) => {
@@ -801,6 +811,9 @@ const nomiDelleZone = {
     const omi = zone[quoteOmi.map((q, k) => [q[i] * caseOmi[k], k]).sort((a, b) => b[0] - a[0])[0][1]].codice;
     return { id: z.id, nome: z.nome, tipo: z.tipo, residenti: residentiDi[i], km2: tondo(kmDiZona[i], 2), lat: tondo(lat, 5), lon: tondo(lon, 5), omi };
   }),
+  // I tre comuni uniti nel 1968, con le loro zone, e i luoghi di cui si sa solo quello.
+  comuni: Object.fromEntries(Object.entries(catalogo.comuni).map(([c, nome]) => [c, { nome, zone: catalogo.zone.flatMap((z, i) => (z.comune === c ? [i] : [])) }])),
+  soloComune: Object.fromEntries(Object.entries(analisi.luoghi).filter(([, q]) => typeof q === "string")),
   sezioni: Object.fromEntries(sezioni.map((s) => [numeroDi(s.id), zonaDellaSezione.get(numeroDi(s.id))])),
   // Di un’area più grande o diversa: le zone con almeno un quarto di chi ci vive, dalla prima.
   seggi: Object.fromEntries(seggi.map((s, i) => [s.properties.sezione, principali(quoteSeggi[i])])),
@@ -808,7 +821,7 @@ const nomiDelleZone = {
   // Fogli e località ISTAT non contano chi ci vive: qui vale la superficie.
   fogli: Object.fromEntries(catasto.map((c, i) => [c.id, delFoglio(quote({ m: "confine", f: [i] }))])),
   localita: Object.fromEntries([...new Set(sezioni.map((s) => s.loc))].flatMap((loc) => {
-    const q = analisi.luoghi["loc:" + loc];
+    const l = registro.luoghi["loc:" + loc], q = l && quote(l);
     // Nicastro e Sambiase, per ISTAT, sono una località sola: sta in troppe zone.
     const z = inTesta(q);
     return z.length ? [[loc, z]] : [];

@@ -1,38 +1,50 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { daEpisodi, formaDi, leggiCarta, type Carta as DatiCarta } from "@/lib/atlante/carta";
 import { estensione } from "@/lib/atlante/spalma";
-import { STATISTICHE, prepara, type Quadro, type Riga } from "@/lib/atlante/statistiche";
+import { STATISTICHE, comeSiDivide, dettaglioDi, perZona, prepara, type Quadro, type Riga } from "@/lib/atlante/statistiche";
+import { leggiZone, nomiDi, type Zone } from "@/lib/atlante/zone";
 import type { Episodio } from "@/lib/cronaca";
 import { luoghi, type Luogo } from "@/lib/cronacaLuoghi";
+import { zonaCitta } from "@/lib/zoneCitta";
 import type { Vista } from "@/lib/atlante/fondo";
 import { Carta, vicino } from "./atlante/Carta";
 import { Intera, Legenda, Posizioni, Righe } from "./atlante/Pezzi";
 import "./atlante/atlante.css";
 import "./cronacaMappa.css";
 
-/** La carta dell’Atlante, con gli episodi della selezione. Nessun luogo e nessun perimetro in più. */
+/** La carta e le zone dell’Atlante, con gli episodi della selezione. */
 function useCarta() {
-  const [carta, setCarta] = useState<DatiCarta>();
+  const [dati, setDati] = useState<{ carta: DatiCarta; zone: Zone }>();
   const [errore, setErrore] = useState(false);
   const [prova, setProva] = useState(0);
   useEffect(() => {
     let attivo = true;
     setErrore(false);
-    leggiCarta().then((c) => { if (attivo) setCarta(c); }, () => { if (attivo) setErrore(true); });
+    Promise.all([leggiCarta(), leggiZone()])
+      .then(([carta, zone]) => { if (attivo) setDati({ carta, zone }); }, () => { if (attivo) setErrore(true); });
     return () => { attivo = false; };
   }, [prova]);
-  return { carta, errore, riprova: () => setProva((n) => n + 1) };
+  return { ...dati, errore, riprova: () => setProva((n) => n + 1) };
 }
 const repertorio = Object.values(luoghi);
+const zonaScelta = (scelta: string) => (scelta.startsWith("zona:") ? zonaCitta(scelta.slice(5)) : undefined);
+/** La riga della mappa che corrisponde alla scelta: una zona, o un luogo scritto nelle fonti. */
+const chiaveDi = (scelta: string) => {
+  const zona = zonaScelta(scelta), luogo = repertorio.find((l) => l.id === scelta);
+  return zona ? "aree:" + zona.id : luogo && formaDi(luogo);
+};
+const daChiave = (chiave = "") =>
+  chiave.startsWith("aree:") ? "zona:" + chiave.slice(5) : repertorio.find((l) => formaDi(l) === chiave)?.id ?? "";
 const statisticaDi = (tutta: boolean) => STATISTICHE.find((s) => s.id === (tutta ? "cronaca" : "reati"))!;
 
 export default function CronacaMappa({
   items, selezione, scegli, tutta, cambia, quando, filtro, periodi, cambiaPeriodo, categorie, famiglia, cambiaFamiglia, onLeggi,
 }: {
   items: Episodio[];
-  /** Identificativo del luogo scelto, vuoto per tutti. */
+  /** Il luogo o la zona scelta, vuoto per tutti. */
   selezione: string;
   scegli: (id: string) => void;
   tutta: boolean;
@@ -47,27 +59,33 @@ export default function CronacaMappa({
   cambiaFamiglia: (famiglia: string) => void;
   onLeggi: () => void;
 }) {
-  const { carta, errore, riprova } = useCarta();
+  const { carta, zone, errore, riprova } = useCarta();
   const [vista, setVista] = useState<Vista | null>(null);
   const [tocco, setTocco] = useState("");
   const [intera, setIntera] = useState(false);
   const dialogo = useRef<HTMLDialogElement>(null);
   const radice = useRef<HTMLElement>(null);
   const luogo = repertorio.find((l) => l.id === selezione);
+  // Chi arriva da una scheda cerca quel luogo, gli altri leggono la città per zone.
+  const [perZone, setPerZone] = useState(!luogo);
+  // La scelta scritta nell’indirizzo può arrivare dopo la mappa: decide lei come leggerla.
+  useEffect(() => { if (selezione) setPerZone(!repertorio.some((l) => l.id === selezione)); }, [selezione]);
+  const nome = luogo?.nome ?? zonaScelta(selezione)?.nome;
   // Chi arriva da una scheda trova il suo luogo già inquadrato.
   const [arrivo] = useState(luogo);
 
   const statistica = useMemo(() => {
-    const s = statisticaDi(tutta);
+    const s = perZone ? perZona(statisticaDi(tutta)) : statisticaDi(tutta);
     return quando ? { ...s, periodo: quando.toLowerCase() } : s;
-  }, [tutta, quando]);
+  }, [tutta, quando, perZone]);
   // L’elenco arriva nuovo a ogni scelta: la carta si rifà solo se cambiano gli episodi.
   const firma = items.map((e) => e.event_id).join();
   const quadro = useMemo(
-    () => (carta ? prepara(statistica, { carta, cronaca: daEpisodi(items) }) : null),
-    [carta, statistica, firma],
+    () => (carta ? prepara(statistica, { carta, zone, cronaca: daEpisodi(items) }, perZone) : null),
+    [carta, zone, statistica, perZone, firma],
   );
-  const scelta = (luogo && quadro?.righe.find((r) => r.chiave === formaDi(luogo))) || null;
+  const chiave = chiaveDi(selezione);
+  const scelta = quadro?.righe.find((r) => r.chiave === chiave) ?? null;
   const cornice = useMemo(() => {
     const dove = arrivo && arrivo.livello !== "Comune" && carta?.luogo(formaDi(arrivo));
     return dove ? estensione(dove.forma) : undefined;
@@ -75,7 +93,7 @@ export default function CronacaMappa({
   useEffect(() => setTocco(""), [firma]);
 
   const segna = useCallback((riga: Riga | null) => {
-    scegli(repertorio.find((l) => formaDi(l) === riga?.chiave)?.id ?? "");
+    scegli(daChiave(riga?.chiave));
   }, [scegli]);
   const tocca = useCallback((riga: Riga | null, testo: string) => {
     setTocco(testo);
@@ -94,6 +112,12 @@ export default function CronacaMappa({
         block: "start",
         behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
+  };
+  const leggiPer = (zone: boolean) => {
+    if (zone === perZone) return;
+    setPerZone(zone);
+    setTocco("");
+    if (selezione) scegli("");
   };
   const chiudi = () => {
     setIntera(false);
@@ -131,22 +155,31 @@ export default function CronacaMappa({
       scelta={scelta} onScelta={tocca} intera={intera} onIntera={() => (intera ? chiudi() : setIntera(true))}
     />
   ) : <MapSkeleton className="au-tela" />;
-  const nessuno = !items.length || (luogo && quadro && !scelta);
+  const nessuno = !items.length || (nome && quadro && !scelta);
+  const porta = !nessuno && (
+    <button type="button" className="cr-map-leggi" onClick={() => { setIntera(false); onLeggi(); }}>
+      {(scelta?.valore ?? items.length) === 1 ? "Leggi l’episodio" : "Leggi gli episodi"} <ArrowRight aria-hidden size={17} />
+    </button>
+  );
   const sotto = (
     <>
       <div className="cr-map-lettura">
         <p className="au-lettura" aria-live="polite">
-          {nessuno ? `${luogo && items.length ? luogo.nome + ": n" : "N"}essun episodio per questa selezione.`
-            : tocco || (scelta ? `${scelta.nome}: ${scelta.testo} ${scelta.nota}` : `Episodi per km², ${statistica.periodo}`)}
+          {nessuno ? `${nome && items.length ? nome + ": n" : "N"}essun episodio per questa selezione.`
+            : tocco || (scelta ? scelta.detto ?? `${scelta.nome}: ${scelta.testo} ${scelta.nota}` : `Episodi per km², ${statistica.periodo}`)}
         </p>
-        {!nessuno && (
-          <button type="button" onClick={() => { setIntera(false); onLeggi(); }}>
-            {(scelta?.valore ?? items.length) === 1 ? "Leggi l’episodio" : "Leggi gli episodi"} <ArrowRight aria-hidden size={17} />
-          </button>
+        {scelta ? porta : (
+          <div className="civic-switch" role="group" aria-label="Leggi la mappa per">
+            <button type="button" aria-pressed={perZone} onClick={() => leggiPer(true)}>Zone</button>
+            <button type="button" aria-pressed={!perZone} onClick={() => leggiPer(false)}>{dettaglioDi(statistica)}</button>
+          </div>
         )}
       </div>
-      {quadro && <Legenda quadro={quadro} statistica={statistica} />}
-      <p className="au-limite">{statistica.limite}</p>
+      {quadro && <Legenda quadro={quadro} statistica={statistica} zone={perZone} />}
+      <div className="cr-map-fondo">
+        <p className="au-limite">{statistica.limite}</p>
+        {!scelta && porta}
+      </div>
     </>
   );
   return (
@@ -160,15 +193,19 @@ export default function CronacaMappa({
       {quadro && quadro.righe.length > 0 && (
         <section className="au-distribuzione" aria-labelledby="cr-mappa-dove">
           <h2 id="cr-mappa-dove">Dove di più</h2>
-          {items.length >= 10 && quadro.frase && <p className="au-frase">{quadro.frase}</p>}
-          <Righe righe={quadro.righe} scelta={scelta} vai={vai} />
+          {(perZone || items.length >= 10) && quadro.frase && <p className="au-frase">{quadro.frase}</p>}
+          <Righe key={String(perZone)} righe={quadro.righe} scelta={scelta} vai={vai} />
           {quadro.posizioni && <Posizioni posizioni={quadro.posizioni} />}
           <details>
             <summary>Fonte e metodo</summary>
-            <p>Stessa carta e stessi perimetri dell’Atlante. Ogni episodio vale uno e si divide per la superficie del suo luogo.</p>
-            <p>Le zone sono quelle di ISTAT, Catasto e Agenzia delle Entrate, le vie di OpenStreetMap. Nessuna è disegnata da noi.</p>
-            <p>Una via occupa il suo tracciato, un edificio il suo intorno.</p>
-            <p>Chi è noto solo nel comune si divide su tutto il territorio, senza una posizione.</p>
+            <p>Stessa carta e stesse zone dell’Atlante. I confini delle zone sono nostri, non del Comune. <Link href="/zone">Il catalogo delle zone</Link></p>
+            {perZone ? <p>{comeSiDivide("episodio")}</p> : (
+              <>
+                <p>Ogni episodio vale uno e si divide per la superficie del suo luogo. Le vie seguono OpenStreetMap, le aree una fonte ufficiale.</p>
+                <p>Una via occupa il suo tracciato, un edificio il suo intorno.</p>
+                <p>Chi è noto solo nel comune si divide su tutto il territorio, senza una posizione.</p>
+              </>
+            )}
             <p>«Ipotesi di reato» raccoglie i fatti per cui le fonti suggeriscono un possibile reato.</p>
             <p><a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/cronaca.md">Metodo completo</a></p>
           </details>
@@ -185,17 +222,18 @@ export default function CronacaMappa({
 const VUOTO: Quadro = { soglie: [], disegno: { tipo: "forme", base: 0, voci: [] }, righe: [], frase: "" };
 /** Dentro una scheda: il perimetro del luogo, mai un punto attribuito all’episodio. */
 export function ContestoEpisodio({ luogo }: { luogo: Luogo }) {
-  const { carta } = useCarta();
+  const { carta, zone } = useCarta();
   const chiave = formaDi(luogo);
   const riga = useMemo<Riga | null>(() => {
     const forma = carta?.luogo(chiave)?.forma;
     return forma ? { chiave, nome: luogo.nome, valore: 0, testo: "", forma } : null;
   }, [carta, chiave, luogo.nome]);
   const cornice = useMemo(() => riga && estensione(riga.forma), [riga]);
+  const quadro = useMemo(() => (zone ? { ...VUOTO, nomi: nomiDi(zone) } : VUOTO), [zone]);
   return (
     <div className="au cr-mini">
       {carta && riga && cornice
-        ? <Carta dati={carta} quadro={VUOTO} statistica={statisticaDi(true)} scelta={riga} cornice={cornice} />
+        ? <Carta dati={carta} quadro={quadro} statistica={statisticaDi(true)} scelta={riga} cornice={cornice} />
         : <div className="au-tela" />}
     </div>
   );

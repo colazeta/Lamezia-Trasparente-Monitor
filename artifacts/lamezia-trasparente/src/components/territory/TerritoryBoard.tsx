@@ -433,6 +433,13 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
             <Link href={residentLink}>il confronto fra le zone</Link>.
           </p>
         )}
+        {level === "zone" && (
+          <p>
+            Un atto su più zone si divide fra loro. Se nomina solo Nicastro,
+            Sambiase o Sant’Eufemia, si divide fra le zone comprese, in base ai
+            residenti. <Link href="/zone">Come sono fatte le zone</Link>
+          </p>
+        )}
         {level === "fogli" && (
           <p>
             Le associazioni cartografiche ai fogli indicano dove si trovano
