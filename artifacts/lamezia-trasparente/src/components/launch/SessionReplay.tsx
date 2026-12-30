@@ -1,5 +1,4 @@
 import { Playback, useEmbeddedVideo, usePlaying } from "@/lib/sessionPlayback";
-import { clock } from "@/lib/sessionWords";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
 import { CouncilReader, sourceLink } from "@/pages/CouncilReader";
@@ -31,13 +30,13 @@ function OctoberGuide({ seek }: { seek: (ms: number) => void }) {
   const active = usePlaying(references);
   return (
     <div className="replay-guide">
-      <strong>Due passaggi del 9 ottobre</strong>
-      <p>Minuti indicativi dai sottotitoli automatici. Titoli dalla{" "}
+      <strong>Riascolta per argomento</strong>
+      <p>Argomenti dalla{" "}
         <a href="https://albo.tinnvision.cloud/allegati/2026_3221_1_X?ente=00301390795">convocazione</a>.
       </p>
       {references.map((r) => (
         <button key={r.ms} type="button" onClick={() => seek(r.ms)} aria-current={active === r ? "time" : undefined}>
-          <time>{clock(r.ms)}</time> {r.title}
+          <Play size={15} aria-hidden /> {r.title}
         </button>
       ))}
     </div>

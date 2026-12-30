@@ -1,5 +1,5 @@
 import { Play, BookOpen } from "lucide-react";
-import { clock } from "@/lib/sessionWords";
+import { discussionFor } from "@/data/octoberDiscussion";
 import type { Decision } from "@/data/sessionVotes";
 import type { SessionDocument } from "@/lib/sessionText";
 import {
@@ -35,6 +35,8 @@ export function AgendaLinks({
 }) {
   const item =
     session === octoberSession ? octoberPoint(point, title) : undefined;
+  const discussion = item && discussionFor(point, title);
+  const start = item?.clips?.[0][0];
   const chapters = (text?.session === session ? text.days : []).flatMap(
     ({ day, chapters }) =>
       chapters
@@ -53,10 +55,47 @@ export function AgendaLinks({
   if (!item && !chapters.length) return null;
   return (
     <div className="agenda-links">
+      {discussion && (
+        <details className="agenda-debate">
+          <summary>{discussion.question}</summary>
+          <dl>
+            {discussion.positions.map(([names, role, view], i) => (
+              <div key={i}>
+                <dt>
+                  {names.length > 0 && <strong>{names.join(" e ")}</strong>}
+                  <span>{role}</span>
+                </dt>
+                <dd>{view}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="debate-end">{discussion.conclusion}</p>
+          <div className="debate-sources">
+            <a href={discussion.source[1]} target="_blank" rel="noreferrer">
+              Resoconto · {discussion.source[0]}
+            </a>
+            {start !== undefined && (
+              <button
+                type="button"
+                onClick={() =>
+                  go({
+                    session,
+                    day: octoberDay,
+                    video: octoberVideo,
+                    ms: start,
+                  })
+                }
+              >
+                <Play size={14} aria-hidden /> Riascolta il dibattito
+              </button>
+            )}
+          </div>
+        </details>
+      )}
       {item && (
         <div className="agenda-outcome">
           <strong>{item.outcome}</strong>
-          {item.source && (
+          {item.source && item.source[1] !== discussion?.source[1] && (
             <a href={item.source[1]} target="_blank" rel="noreferrer">
               Secondo {item.source[0]}
             </a>
@@ -87,30 +126,6 @@ export function AgendaLinks({
           {day.split("-").reverse().join("/")}
         </button>
       ))}
-      {item?.clips && (
-        <details>
-          <summary>
-            Interventi e video del 9 ottobre · {item.clips.length} passaggi
-          </summary>
-          <p>
-            Minuti indicativi dai sottotitoli automatici di YouTube. Ripresa di
-            City One.
-          </p>
-          <div className="agenda-times">
-            {item.clips.map(([ms, label]) => (
-              <button
-                type="button"
-                key={ms}
-                onClick={() =>
-                  go({ session, day: octoberDay, video: octoberVideo, ms })
-                }
-              >
-                <Play size={14} aria-hidden /> <time>{clock(ms)}</time> {label}
-              </button>
-            ))}
-          </div>
-        </details>
-      )}
     </div>
   );
 }
