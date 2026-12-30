@@ -133,6 +133,23 @@ Il confronto fra i nomi ignora accenti e differenze fra via e viale. Un nome abb
 
 La cronaca segue la [sua regola](../cronaca.md#luoghi-e-perimetri): perimetri di una fonte, vie disegnate e punti. Qui si legge soltanto in quale zona cadono.
 
+## Le aperture
+
+Ogni pagina si apre con la veduta della sua zona. La città è di notte ed è accesa solo la zona. L’elenco mostra la città intera con le sole luci delle strade.
+
+`scripts/territorio/zone/aperture.py` le disegna dai dati che il progetto ha già, senza fotografie e senza generatori di immagini:
+
+| Vero | Illustrativo |
+|---|---|
+| Rilievo TINITALY a 100 m, dentro il comune | Rilievo oltre il confine: un profilo indicativo dei monti |
+| Costa, corsi d’acqua, strade, ferrovia e pista, OpenStreetMap | Alberi, campi, tetti, colori, finestre, lampioni |
+| Sagome e, dove note, altezze degli edifici, OpenStreetMap e Microsoft | Altezze mancanti: un valore tipico per la superficie |
+| Direzione dello sguardo e del tramonto a fine dicembre | Volumi del Castello e del Bastione sulle loro impronte, righe del campo dello stadio D’Ippolito |
+
+- Direzione, distanza e punto inquadrato di ogni zona stanno in `VISTE`. Una zona nuova ne ha bisogno, altrimenti lo script si ferma.
+- Una veduta non è una prova: non mostra lo stato attuale di un luogo.
+- Serve Python con numpy, scipy, numba, opencv-python e Pillow. Tutte insieme richiedono circa due minuti: `NUMBA_CACHE_DIR=/tmp/numba python3 scripts/territorio/zone/aperture.py`. Con un identificativo ne rifà una sola.
+
 ## File pubblici
 
 - [`zone-di-analisi.geojson`](../../artifacts/lamezia-trasparente/public/data/atlante/zone-di-analisi.geojson): confini e dati sommati, WGS84.

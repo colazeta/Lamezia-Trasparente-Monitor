@@ -6,6 +6,7 @@ import { numero } from "@/lib/atlante/statistiche";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import type { Comune, Zone as Dati } from "@/lib/atlante/zone";
 import { MappaZone } from "./MappaZone";
+import { apertura } from "./aperture";
 import { usaZone } from "./usaZone";
 import "./zone.css";
 
@@ -37,7 +38,7 @@ export function Zone() {
   const { zone, errore, riprova } = usaZone();
   return (
     <div className="zo-page">
-      <SectionCover section="mappe" title="Le zone">
+      <SectionCover section="mappe" title="Le zone" art={apertura()}>
         <p>Quartieri e frazioni, per leggere tutta la città con lo stesso metro. I confini sono nostri, non del Comune.</p>
       </SectionCover>
       {errore ? (
