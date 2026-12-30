@@ -22,7 +22,7 @@ const record = (session: string) => findCouncilSessionV0ReviewedRecord(session)!
 function show(session = october, address = "/") {
   window.history.replaceState(null, "", address);
   const view = render(<CouncilSessionV0Detail session={record(session)} />);
-  return { ...view, talk: within(screen.getByRole("region", { name: "Interventi" })) };
+  return { ...view, talk: within(screen.getByRole("region", { name: "Ordine del giorno" })) };
 }
 beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ status: 503 }));
@@ -128,8 +128,8 @@ it("legge il dibattito per punto, senza minuti, con l’esito e le fonti", async
 
 it("raccoglie le stesse frasi per persona e riporta al punto", async () => {
   const { talk } = show(october, "/convocazioni/x?voce=massimo-cristiano#ordine-del-giorno");
-  expect(talk.getByRole("button", { name: "Per persona" })).toHaveAttribute("aria-pressed", "true");
-  const person = talk.getByRole("button", { name: /^Massimo Cristiano/ });
+    const people = within(screen.getByRole("region", { name: "Interventi" }));
+    const person = people.getByRole("button", { name: /^Massimo Cristiano/ });
   expect(person).toHaveAttribute("aria-expanded", "true");
   expect(person).toHaveTextContent("6 temi");
   const open = within(person.closest("li")!);
@@ -143,11 +143,7 @@ it("raccoglie le stesse frasi per persona e riporta al punto", async () => {
   expect(row).toHaveAttribute("aria-expanded", "true");
   await waitFor(() => expect(document.activeElement).toBe(row));
   expect(window.location.search).toBe("?punto=19");
-  // Cambiando vista l’indirizzo segue ciò che si legge.
-  fireEvent.click(talk.getByRole("button", { name: "Per persona" }));
-  expect(window.location.search).toBe("?voce=massimo-cristiano");
-  fireEvent.click(talk.getByRole("button", { name: "Per punto" }));
-  expect(window.location.search).toBe("?punto=19");
+    expect(person).toHaveAttribute("aria-expanded", "false");
 });
 
 it("elenca le persone in ordine alfabetico, mai per numero di interventi", () => {
@@ -165,6 +161,7 @@ it("elenca le persone in ordine alfabetico, mai per numero di interventi", () =>
 it("mette l’appello della delibera al posto dell’esito di stampa", () => {
   const data = interventionsOf(december)!;
   const act = { ...decisions[0], proposal: 2791 };
+    window.history.replaceState(null, "", "/?delibera=" + act.number);
   render(
     <SessionInterventions
       session={record(december)}

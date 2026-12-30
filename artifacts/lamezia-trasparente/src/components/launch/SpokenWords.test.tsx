@@ -60,7 +60,7 @@ it("mostra le parole dentro il punto e non confonde le numerazioni delle convoca
       chapters: [chapter("2", null, null), chapter("3", null, "Frase sintetica")],
     },
   ]);
-  const talk = within(screen.getByRole("region", { name: "Interventi" }));
+    let talk = within(screen.getByRole("region", { name: "Ordine del giorno" }));
   const row = (name: RegExp) => {
     const button = talk.getByRole("button", { name });
     if (button.getAttribute("aria-expanded") === "false") fireEvent.click(button);
@@ -87,7 +87,7 @@ it("mostra le parole dentro il punto e non confonde le numerazioni delle convoca
   expect(quarter.queryByText("Proposta sintetica")).toBeNull();
 
   // Per persona restano solo le sue parole.
-  fireEvent.click(talk.getByRole("button", { name: "Per persona" }));
+    talk = within(screen.getByRole("region", { name: "Interventi" }));
   const person = row(/^Massimo Cristiano/);
   fireEvent.click(person.getByRole("button", { name: "Parola per parola" }));
   expect(person.getByText("Proposta sintetica")).toBeTruthy();
