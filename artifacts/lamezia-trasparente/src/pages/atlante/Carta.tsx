@@ -300,7 +300,8 @@ export function Carta({
         }
       }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const occupati: [number, number, number, number][] = [];
+      // In alto a sinistra c’è il credito di OpenStreetMap: lì nessun nome.
+      const occupati: [number, number, number, number][] = [[0, 0, 134, 30]];
       g.textAlign = "center";
       g.textBaseline = "middle";
       g.lineJoin = "round";

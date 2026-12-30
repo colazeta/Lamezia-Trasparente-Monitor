@@ -1,4 +1,4 @@
-import { zoneDiLuogo } from "./zoneDiLuogo";
+import { tutteLeZone, zoneIndicate } from "./zoneDiLuogo";
 import generale from "@/data/cronacaCatalogoGenerale.json";
 import fatti from "@/data/cronacaAltriFatti.json";
 import { luoghi, localizza } from "./cronacaLuoghi";
@@ -287,9 +287,12 @@ function sviluppo(e: Episodio, scelta: string) {
   if (scelta === "nessuno") return !e.procedural_summary;
   return e.fase?.id === scelta;
 }
-/** Le zone del catalogo in cui cade il luogo indicato. Il solo comune non ne ha. */
-export const zoneDellEpisodio = ({ luogo }: Pick<Episodio, "luogo">) =>
-  luogo.livello === "Comune" ? [] : zoneDiLuogo(luogo.area ?? luogo.id);
+const indicate = ({ luogo }: Pick<Episodio, "luogo">) =>
+  zoneIndicate(luogo.livello === "Comune" ? [] : [luogo.area ?? luogo.id]);
+/** Le zone del catalogo in cui cade il luogo indicato. «A Nicastro» sono tutte quelle di Nicastro, «a Lamezia» nessuna. */
+export const zoneDellEpisodio = (e: Pick<Episodio, "luogo">) => tutteLeZone(indicate(e));
+/** Il vecchio comune di un episodio di cui non si sa altro. */
+export const soloNelComune = (e: Pick<Episodio, "luogo">) => indicate(e).comuni[0];
 export function filtra(items: Episodio[], f: typeof vuoti) {
   const query = normalizza(f.q).trim().split(/\s+/);
   return items.filter((e) => {

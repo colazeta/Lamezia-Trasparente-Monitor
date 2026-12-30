@@ -111,9 +111,15 @@ La definizione, con la descrizione e l’elenco delle sezioni, è in [`zone_anal
 - **Sotto i 300 residenti** le percentuali e le medie per residente (autobus, bici) non compaiono: Statale 280, Gabella, Serra Castagna e Vallericciardo, Aeroporto, Area industriale.
 - **Variazione 2021–2023.** Alcuni salti sono ampi, come Ginepri (+70%). Il censimento permanente unisce registri e indagini campionarie: su aree piccole il valore oscilla.
 - **Atti, cronaca, incidenti.** Ogni fatto vale uno. Si divide fra i luoghi che nomina, poi ogni luogo fra le sue zone: superficie per le aree, lunghezza per le vie.
-- **«A Nicastro» e «a Sambiase».** Un fatto noto solo così non si divide fra le zone: diventerebbe un fatto di tutte. Gli atti compaiono nelle schede sotto «Anche in altre zone», la cronaca no.
+- **«A Nicastro», «a Sambiase», «a Sant’Eufemia».** Se la fonte non dice altro, il fatto si divide fra le zone comprese in quel vecchio comune, in proporzione ai residenti 2023. Lo ha deciso il responsabile il 30 dicembre 2026. È una ripartizione, non una posizione.
+  - Le zone comprese sono quelle della tabella: 18 per Nicastro, 12 per Sambiase, 9 per Sant’Eufemia.
+  - Il nome del comune non conta se il fatto nomina anche un luogo preciso lì dentro. «Via Piave, Nicastro» è via Piave.
+  - Vale lo stesso per gli edifici di cui il repertorio sa solo il vecchio comune, come il teatro Costabile.
+  - «A Lamezia» riguarda tutta la città e resta senza una zona.
+  - **Come si vede.** Sulla mappa la quota entra nel colore. Il numero accanto alla zona conta solo chi ha un posto, la nota dice «più una parte di 5 noti solo “a Nicastro”». Nella scheda della zona hanno un gruppo a parte, «A Nicastro, senza una zona precisa». Nei filtri si leggono insieme agli altri.
+  - La regola sta in [`old-towns.ts`](../../lib/civic-atlas/src/old-towns.ts) e la usano Atlante, atti e temi, Cronache, proposte, contratti, eventi e schede delle zone.
 - **Nelle schede** un fatto è della zona se il suo luogo ci sta almeno per metà. Gli altri vanno sotto «Anche in altre zone». Una via conta se almeno il 5% del tracciato è nella zona.
-- **Senza perimetro, ma con una zona certa.** Contrada Scordovillo, Timpone e la scuola Scinà. L’elenco, con il perché, è in `luoghiSenzaPerimetro`.
+- **Senza perimetro, ma con una zona certa.** Contrada Scordovillo, Timpone, la scuola Scinà e Ponte Sant’Antonio. L’elenco, con il perché, è in `luoghiSenzaPerimetro`.
 - **Tutta la città.** Gli atti che riguardano l’intero comune, o un luogo senza perimetro, non compaiono nelle schede.
 - **Dati con confini propri.** Quotazioni, luce, autobus, bici, incidenti sulle statali e segnali termici arrivano alle zone con un peso, quadretto per quadretto di 20 m. Il peso sono le case per i prezzi, i residenti per autobus e bici, la superficie per la luce, la lunghezza per le strade. Il dettaglio di partenza resta a un tocco.
 - **Il voto resta ai seggi.** Si conta lì e i confini dei seggi sono stimati: una percentuale per zona direbbe come ha votato una frazione, e la [decisione di pubblicazione](atlante-elettorale-2025.md#decisione-di-pubblicazione--11-dicembre-2026) lo esclude. Le zone danno solo i nomi. Dal 30 dicembre 2026 al suo ritiro, lo stesso giorno, l’Atlante ha mostrato una stima per zona.
@@ -139,7 +145,7 @@ Le zone sono l’unità principale di tutto il sito. Ogni pagina può avere un d
 Regole comuni:
 
 - **Le scritte sulle mappe** sono i nomi delle zone, dalle più popolate. Se due si coprono resta la prima.
-- **Un luogo prende una zona** se almeno un quarto della sua area ci cade dentro e le zone scelte ne coprono insieme almeno la metà. «Nicastro» e «Sambiase» stanno in troppe zone: restano luoghi, senza zona.
+- **Un luogo prende una zona** se almeno un quarto della sua area ci cade dentro e le zone scelte ne coprono insieme almeno la metà. «Nicastro», «Sambiase» e «Sant’Eufemia» hanno una regola a parte: [tutte le zone comprese](#come-si-leggono-i-dati).
 - **Una zona OMI, un foglio o un seggio** porta il nome delle zone dove vive almeno un quarto dei suoi residenti o, per i fogli, della sua superficie. Il codice resta accanto.
 - **I vecchi collegamenti** per località ISTAT aprono la zona che la contiene.
 - Nelle Memorie vale un’altra regola: [una città sola](../memorie.md), senza confronti fra le sue parti.

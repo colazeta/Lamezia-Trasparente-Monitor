@@ -334,6 +334,11 @@
   padding-block: 0.85rem 0.65rem;
   border-bottom: 2px solid currentColor;
 }
+.cr-result p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--type-14);
+}
 .cr-result h2 {
   font: var(--title-block);
   letter-spacing: var(--title-track);
