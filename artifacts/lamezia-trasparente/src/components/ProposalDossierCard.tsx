@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import { ProposalSessionLinks } from "@/components/ProposalSessionLinks";
 import { SourceLink } from "@/components/civic/SourceLink";
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
+import { nomiZone, zoneDellaProposta } from "@/lib/zoneLuoghi";
 import {
   TOURISM_DISCLOSURE_PROPOSAL_ID,
   TOURISM_STAYS_DATASET_URL,
@@ -23,7 +24,6 @@ import {
   getCanonicalProposalPresentation,
 } from "@/data/propostePubbliche";
 import {
-  PROPOSAL_GEO_AREA_LABELS,
   PROPOSAL_GEO_PRECISION_LABELS,
   PROPOSAL_GEO_SCOPE_LABELS,
   getProposalGeography,
@@ -54,6 +54,18 @@ function formatDate(value: string) {
   }).format(new Date(`${value}T12:00:00`));
 }
 
+function ZoneLinks({ zone }: { zone: string[] }) {
+  return zone.map((id) => (
+    <Link
+      key={id}
+      href={`/zone/${id}`}
+      className="font-semibold text-primary underline-offset-4 hover:underline"
+    >
+      {nomiZone[id]}
+    </Link>
+  ));
+}
+
 function MetadataItem({
   label,
   children,
@@ -77,11 +89,18 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
   const geography = getProposalGeography(proposal.id);
   if (!geography) return null;
 
+  const zone = zoneDellaProposta(proposal.id);
   if (!isProposalGeoreferenced(proposal.id)) {
     return (
       <div className="border-t border-border flex flex-wrap items-baseline gap-x-3 gap-y-1 py-4 text-sm">
-        <span className="font-semibold text-foreground">Ambito cittadino</span>
-        <span>Non georeferenziata</span>
+        {zone.length ? (
+          <ZoneLinks zone={zone} />
+        ) : (
+          <>
+            <span className="font-semibold text-foreground">Ambito cittadino</span>
+            <span>Non georeferenziata</span>
+          </>
+        )}
         <span className="text-muted-foreground">{geography.label}</span>
       </div>
     );
@@ -94,11 +113,7 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
         <span>
           {PROPOSAL_GEO_SCOPE_LABELS[geography.scope]}
         </span>
-        {geography.areas.map((area) => (
-          <span key={area}>
-            {PROPOSAL_GEO_AREA_LABELS[area]}
-          </span>
-        ))}
+        <ZoneLinks zone={zone} />
         <span className="text-muted-foreground">{geography.label}</span>
       </div>
 
@@ -364,9 +379,14 @@ export function ProposalDossierCard({
         : displayedEvent
           ? PROPOSAL_EVENT_LABELS[displayedEvent.type]
           : "Ultimo aggiornamento";
-  const locationLabel = georeferenced
-    ? "Georeferenziata"
-    : "Intera città · non georeferenziata";
+  // Prima la zona: «georeferenziata» non dice dove.
+  const locationLabel =
+    zoneDellaProposta(proposal.id)
+      .map((id) => nomiZone[id])
+      .join(", ") ||
+    (georeferenced
+      ? "Georeferenziata"
+      : "Intera città · non georeferenziata");
   const statusLabel =
     PROPOSAL_PUBLIC_STATE_LABELS[institutionalState.publicState];
 

@@ -1,4 +1,5 @@
 import agenda from "../data/vivere.json";
+import { nomiZone, scelte, zonaDellEvento } from "./zoneLuoghi";
 
 /** How far the point can be trusted: the venue, its square, its street or only the area. */
 export type Precision = "sede" | "piazza" | "strada" | "zona";
@@ -48,9 +49,11 @@ export function directionsTo(p: EventPlace) {
 }
 export const events = agenda.events as Appointment[];
 export const categories = [...new Set(events.map((e) => e.category))].sort();
-export const areas = [
-  ...new Set(events.map((e) => places[e.place].area)),
-].sort();
+/** The analysis zone of a venue. Without a point, the area its source names. */
+export const zoneOf = (place: string) => zonaDellEvento(place) ?? "";
+export const zoneName = (place: string) =>
+  nomiZone[zoneOf(place)] ?? places[place].area;
+export const zones = scelte(events.map((e) => zoneOf(e.place)));
 export const lastEdition = events.reduce(
   (max, e) => (e.checked > max ? e.checked : max),
   "",
@@ -140,7 +143,7 @@ export interface Filters {
   period: Period;
   day: string;
   category: string;
-  area: string;
+  zone: string;
   venue: string;
   free: boolean;
   family: boolean;
@@ -150,7 +153,7 @@ export const initial: Filters = {
   period: "next",
   day: "",
   category: "",
-  area: "",
+  zone: "",
   venue: "",
   free: false,
   family: false,
@@ -180,14 +183,21 @@ export function selectEvents(
       (f.family && !e.family) ||
       (f.category && e.category !== f.category) ||
       (f.venue && !sameSpot(f.venue, e.place)) ||
-      (f.area && p.area !== f.area)
+      (f.zone && zoneOf(e.place) !== f.zone)
     )
       return false;
     if (f.query) {
       const t = clean(
-        [e.title, e.category, e.note, e.series, p.name, p.area, p.address].join(
-          " ",
-        ),
+        [
+          e.title,
+          e.category,
+          e.note,
+          e.series,
+          p.name,
+          p.area,
+          zoneName(e.place),
+          p.address,
+        ].join(" "),
       );
       if (!query.every((q) => t.includes(q))) return false;
     }

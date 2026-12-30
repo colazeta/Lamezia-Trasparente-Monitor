@@ -2,11 +2,13 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import catalogo from "../../../../../data/processed/territorio/zone_analisi_lamezia.json";
-import { componi, type Fatti, type Fatto } from "./carta";
+import { luoghi } from "../cronacaLuoghi";
+import { zoneDellaCronaca } from "../zoneLuoghi";
+import { componi, formaDi, type Fatti, type Fatto } from "./carta";
 import { inMetri } from "./proiezione";
 import { contiene, superficie } from "./spalma";
 import { STATISTICHE, leggi, perZona, prepara } from "./statistiche";
-import { MINIMO, RAPPORTI, componiZone, fattiDi, quoteDi, ripartisci, zonaIn } from "./zone";
+import { MINIMO, RAPPORTI, componiZone, fattiDi, mediaCitta, quoteDi, ripartisci, zonaIn, zoneDelLuogo } from "./zone";
 
 const file = (nome: string) => JSON.parse(readFileSync(path.resolve(import.meta.dirname, "../../../public/data/atlante", nome), "utf8"));
 const carta = componi(file("carta.json"), file("luoghi.json"));
@@ -107,37 +109,101 @@ describe("i luoghi nelle zone", () => {
 
 describe("le statistiche per zona", () => {
   const fatti: Fatti = {
-    esaminati: 4, nomi: {}, incidenti: [],
-    atti: [fatto(["quartiere:bella"]), fatto(["quartiere:nicastro"]), fatto(["area:fiala"])],
+    esaminati: 5, nomi: {}, incidenti: [fatto(["quartiere:bella"])],
+    atti: [
+      fatto(["quartiere:bella"]), fatto(["quartiere:nicastro"]), fatto(["area:fiala"]), fatto(["comune"]),
+      fatto(["quartiere:bella", "quartiere:savutano"]),
+    ],
+  };
+  const cronaca = { nomi: {}, tutti: [fatto(["quartiere:bella"])], ipotesi: [fatto(["catasto:A"])] };
+  const leggila = (id: string) => prepara(statistica(id), { carta, zone, fatti, cronaca })!;
+  const valoreIn = (id: string, zona: string) => {
+    const { disegno } = leggila(id);
+    return disegno.tipo === "maglia" ? disegno.valori[zone.zone.findIndex((z) => z.id === zona)] : undefined;
   };
 
-  it("somma i residenti e i fatti, non prezzi, voto e luce", () => {
-    for (const id of ["residenti", "anziani", "auto", "atti", "cronaca", "notizie"]) expect(perZona(statistica(id)), id).toBe(true);
-    for (const id of ["vendita", "affitto", "affluenza", "autobus", "bici"]) expect(perZona(statistica(id)), id).toBe(false);
-    for (const s of STATISTICHE.filter((s) => s.tipo === "maglia" && s.maglia === "sezioni" && perZona(s)))
-      expect(RAPPORTI, s.id).toHaveProperty(s.id);
+  it("legge per zona tutto, tranne il voto", () => {
+    for (const s of STATISTICHE) {
+      const voto = s.tipo === "maglia" && s.maglia === "seggi";
+      expect(perZona(s), s.id).toBe(!voto);
+      const q = leggila(s.id);
+      if (voto) {
+        // Le sezioni elettorali restano la tessera. Le zone danno confini e nomi.
+        expect(q.disegno.tipo === "maglia" && q.disegno.valori.length, s.id).toBe(77);
+        expect(q.confini, s.id).toHaveLength(39);
+        continue;
+      }
+      expect(s.dettaglio, s.id).toBeTruthy();
+      expect(s.zona?.come, s.id).toBeTruthy();
+      expect(q.disegno.tipo === "maglia" && q.disegno.valori, s.id).toHaveLength(39);
+      expect(q.confini, s.id).toBeUndefined();
+      for (const r of q.righe) expect(r.href, s.id).toBe("/zone/" + r.chiave.slice("aree:".length));
+      expect(q.conteggi!.reduce((a, b) => a + b, 0), s.id).toBeLessThanOrEqual(39);
+    }
+    expect(RAPPORTI).toHaveProperty("residenti");
   });
 
   it("tace sulle quote quando i residenti sono pochi", () => {
     const poche = zone.zone.filter((z) => z.dati.residenti < MINIMO).map((z) => z.id);
     expect(poche).toEqual(["statale-280", "gabella", "serra-castagna", "aeroporto", "area-industriale"]);
-    const q = prepara(statistica("anziani"), { carta, zone }, true)!;
+    const q = leggila("anziani");
     expect(q.righe).toHaveLength(34);
     expect(q.frase).toBe("In tutta la città: 21,8%.");
+    for (const id of ["autobus", "bici"]) expect(valoreIn(id, "aeroporto"), id).toBeNull();
   });
 
-  it("conserva il numero dei fatti e dice quanti restano fuori", () => {
-    const s = statistica("atti"), q = prepara(s, { carta, zone, fatti }, true)!;
-    expect(q.frase).toBe("1 atto in una zona o più. 2 atti senza una zona.");
+  it("fa la media dei prezzi sulle case, dentro i valori di partenza", () => {
+    const [minimo, massimo] = [Math.min, Math.max].map((f) => f(...carta.zone.valori.vendita.filter((v) => v !== null)));
+    for (const { nome, letture: { vendita } } of zone.zone) {
+      if (!vendita) continue;
+      const [medio, basso, alto] = vendita;
+      expect(medio, nome).toBeGreaterThanOrEqual(Math.floor(minimo));
+      expect(medio, nome).toBeLessThanOrEqual(Math.ceil(massimo));
+      expect(basso, nome).toBeLessThanOrEqual(alto);
+    }
+    expect(leggila("vendita").righe.find((r) => r.nome === "Calvario")?.detto).toMatch(/^Calvario: \d+ € al m², fra \d+ e \d+$/);
+    // Senza una quotazione per metà delle case resta senza un valore.
+    expect(valoreIn("affitto", "san-mina")).toBeNull();
+    expect(mediaCitta(zone, "vendita")).toBeGreaterThan(700);
+  });
+
+  it("non perde incidenti né segnali nel passaggio alle zone", () => {
+    const strade = zone.zone.reduce((n, z) => n + (z.letture.strade?.[0] ?? 0), 0);
+    expect(strade).toBeCloseTo(carta.tratti.reduce((n, t) => n + t.incidenti, 0), 0);
+    const segnali = leggila("termici").righe.reduce((n, r) => n + r.valore, 0);
+    expect(segnali / carta.termici.length).toBeGreaterThan(0.97);
+    expect(segnali).toBeLessThanOrEqual(carta.termici.length);
+  });
+
+  it("conta un fatto in ogni zona che tocca, ma lo divide nella mappa", () => {
+    const s = statistica("atti"), q = leggila("atti");
+    expect(q.frase).toBe("2 atti in una zona o più. 3 atti senza una zona.");
+    expect(q.posizioni).toEqual([
+      { nome: "In una zona o più", n: 2, grado: "Punto" }, { nome: "Solo «Nicastro» o «Sambiase»", n: 1, grado: "Zona" },
+      { nome: "Solo il comune", n: 1 }, { nome: "Senza perimetro", n: 1 },
+    ]);
     const valori = q.disegno.tipo === "maglia" ? q.disegno.valori : [];
-    expect(valori.reduce<number>((n, v, i) => n + v! * zone.zone[i].km2, 0)).toBeCloseTo(1, 1);
-    expect(q.righe[0]).toMatchObject({ nome: "Bella", href: "/zone/bella" });
+    expect(valori.reduce<number>((n, v, i) => n + v! * zone.zone[i].km2, 0)).toBeCloseTo(2, 1);
+    expect(q.righe[0]).toMatchObject({ nome: "Bella", testo: "2 atti", nota: "su 0,54 km², 1 anche in altre zone", href: "/zone/bella" });
     const [x, y] = inMetri(38.985, 16.3085);
-    const qui = zonaIn([38.985, 16.3085], zone)!;
-    expect(leggi(q, s, x, y)?.testo).toContain(qui.nome);
+    expect(leggi(q, s, x, y)?.testo).toContain(zonaIn([38.985, 16.3085], zone)!.nome);
+  });
+
+  it("lascia fuori un luogo noto solo «a Nicastro», anche se è un edificio", () => {
+    expect(quoteDi("edificio:teatro-costabile", zone)).toEqual([]);
+    expect(zoneDelLuogo("quartiere:sambiase", zone)).toEqual([]);
+    // Il centro storico dell’Agenzia delle Entrate sborda di poco: San Teodoro sta in una zona.
+    expect(zoneDelLuogo("omi:B5", zone).map(([i]) => zone.zone[i].id)).toEqual(["nicastro-centro-storico"]);
   });
 
   it("aspetta il catalogo prima di disegnare", () => {
-    expect(prepara(statistica("anziani"), { carta }, true)).toBeNull();
+    expect(prepara(statistica("anziani"), { carta })).toBeNull();
+  });
+
+  it("dà ai fatti di Cronache le stesse zone della carta", () => {
+    for (const l of Object.values(luoghi)) {
+      const quiCarta = zoneDelLuogo(formaDi(l), zone).map(([i]) => zone.zone[i].id);
+      expect(zoneDellaCronaca(l.id), l.nome).toEqual(quiCarta);
+    }
   });
 });

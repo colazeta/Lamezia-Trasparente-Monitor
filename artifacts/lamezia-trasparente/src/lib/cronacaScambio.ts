@@ -9,6 +9,7 @@ import {
   vuoti,
   type Episodio,
 } from "./cronaca";
+import { nomiZone, zonaScelta, zoneDellaCronaca } from "./zoneLuoghi";
 
 type Filtri = typeof vuoti;
 const parametri: [string, keyof Filtri][] = [
@@ -32,7 +33,7 @@ const ammessi: Record<keyof Filtri, (valore: string) => boolean> = {
   famiglia: (v) => famiglie.includes(v),
   tipo: (v) => voci.some((t) => t.codice === v),
   fonte: (v) => Object.values(testate).includes(v),
-  luogo: (v) => !!archivio?.some((e) => e.luogo.id === v),
+  luogo: (v) => Object.hasOwn(nomiZone, zonaScelta(v)) || !!archivio?.some((e) => e.luogo.id === v),
   sviluppi: (v) => sviluppiAmmessi.includes(v),
 };
 
@@ -78,6 +79,7 @@ const colonne: [string, (e: Episodio, pagina: string) => string][] = [
   ["tipologie", (e) => e.tipi.map((t) => t.tipologia).join(" | ")],
   ["luogo", (e) => e.luogo.nome],
   ["precisione_luogo", (e) => e.luogo.livello],
+  ["zone", (e) => zoneDellaCronaca(e.luogo.id).map((z) => nomiZone[z]).join(" | ")],
   ["fase", (e) => e.fase?.nome ?? ""],
   ["sviluppi", (e) => e.procedural_summary ?? ""],
   ["fonti_discordanti", (e) => (e.quality.has_source_conflict ? "sì" : "no")],

@@ -7,8 +7,11 @@ import AtlanteUnico from "./AtlanteUnico";
 const dati = path.resolve(import.meta.dirname, "../../../public/data");
 const fatti = {
   esaminati: 4,
-  nomi: { "quartiere:nicastro": "Nicastro" },
-  atti: [[["quartiere:nicastro"], "proposta", "Marciapiedi", "2026-05-01", "/proposte-civiche"]],
+  nomi: { "quartiere:nicastro": "Nicastro", "quartiere:bella": "Bella" },
+  atti: [
+    [["quartiere:nicastro"], "proposta", "Marciapiedi", "2026-05-01", "/proposte-civiche"],
+    [["quartiere:bella"], "contratto", "Villetta", "2026-05-01", "/contratti"],
+  ],
   incidenti: [],
 };
 
@@ -33,15 +36,35 @@ it("passa da un tema all’altro sulla stessa mappa e conserva la scelta nell’
   render(<AtlanteUnico />);
   const temi = screen.getByRole("group", { name: "Temi dell’Atlante" });
   expect(within(temi).getAllByRole("button")).toHaveLength(9);
-  expect(await screen.findByText(/^Metà dei residenti vive nel/)).toBeVisible();
+  expect(await screen.findByText(/^In tutta la città: 417/)).toBeVisible();
   fireEvent.click(within(temi).getByRole("button", { name: "Atti e proposte" }));
   expect(await screen.findByRole("heading", { name: "Di quali luoghi si occupa il Comune" })).toBeVisible();
-  expect(await screen.findByText(/1 su 4 nominano un luogo/)).toBeVisible();
+  expect(await screen.findByText("1 atto in una zona o più. 1 atto senza una zona.")).toBeVisible();
   expect(window.location.search).toBe("?dato=atti");
-  const riga = screen.getByRole("button", { name: /^Nicastro/ });
+  const riga = screen.getByRole("button", { name: /^Bella/ });
   fireEvent.click(riga);
   expect(riga).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByText("Bella: 1 atto su 0,54 km²")).toBeVisible();
+  expect(screen.getByRole("link", { name: /Apri la zona/ })).toHaveAttribute("href", "/zone/bella");
+}, 20000);
+
+it("legge per zona e tiene il dettaglio della fonte a un tocco", async () => {
+  window.history.replaceState({}, "", "/esplora/mappe?dato=atti");
+  render(<AtlanteUnico />);
+  const unita = await screen.findByRole("group", { name: "Leggi la mappa per" });
+  expect(within(unita).getByRole("button", { name: "Zone" })).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(within(unita).getByRole("button", { name: "Luoghi" }));
+  await waitFor(() => expect(window.location.search).toBe("?dato=atti&per=dettaglio"));
+  expect(await screen.findByText(/2 su 4 nominano un luogo/)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: /^Nicastro/ }));
   expect(screen.getByText(/^Nicastro: 1 atto su 10,\d km²$/)).toBeVisible();
+}, 20000);
+
+it("lascia il voto nelle sezioni elettorali", async () => {
+  window.history.replaceState({}, "", "/esplora/mappe?dato=affluenza");
+  render(<AtlanteUnico />);
+  expect(await screen.findByText(/^Metà delle sezioni sta fra/)).toBeVisible();
+  expect(screen.queryByRole("group", { name: "Leggi la mappa per" })).toBeNull();
 }, 20000);
 
 it("aggiunge un secondo tema senza ripetere quello in mappa", async () => {
@@ -61,5 +84,5 @@ it("ordina le zone dal valore più basso", async () => {
   fireEvent.click(await screen.findByRole("button", { name: "Mostra i più bassi" }));
   expect(screen.getByRole("heading", { name: "Dove di meno" })).toBeVisible();
   const elenco = screen.getByRole("region", { name: "Dove di meno" });
-  expect(within(elenco).getAllByRole("listitem")[0]).toHaveTextContent(/Zona rurale/);
+  expect(within(elenco).getAllByRole("listitem")[0]).toHaveTextContent(/Statale 280/);
 }, 20000);

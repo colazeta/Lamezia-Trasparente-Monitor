@@ -147,10 +147,12 @@ export function Carta({
           g.fill(via(forma), "evenodd");
           g.stroke(via(forma));
         });
-        if (px < 26 || quadro.nomi) {
+        // Le zone sono poche: il loro confine resta visibile a ogni ingrandimento.
+        const zone = !!quadro.nomi && !quadro.confini;
+        if (px < 26 || zone) {
           g.strokeStyle = quadro.tinte ? colori.confine : colori.fuori;
           g.globalAlpha = quadro.tinte ? 0.45 : 1;
-          g.lineWidth = (quadro.nomi ? 1.4 : 0.5) * px;
+          g.lineWidth = (zone ? 1.4 : 0.5) * px;
           d.maglia.forme.forEach((forma, i) => d.valori[i] !== null && g.stroke(via(forma)));
           g.globalAlpha = 1;
         }
@@ -219,6 +221,12 @@ export function Carta({
       linea(base.pista, colori.strada, Math.max(1.5, 60 / px));
       linea(base.strade, colori.strada, px < 12 ? 2 : 1.1, 0.9);
       metri();
+      if (quadro.confini) {
+        g.globalAlpha = 0.5;
+        g.strokeStyle = colori.confine;
+        g.lineWidth = 0.9 * px;
+        for (const forma of quadro.confini) g.stroke(via(forma));
+      }
       g.globalAlpha = 1;
       const fuori = new Path2D();
       fuori.rect(-LATO, -LATO, LATO * 3, LATO * 3);
@@ -300,7 +308,8 @@ export function Carta({
         }
       }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const occupati: [number, number, number, number][] = [];
+      // In alto a sinistra c’è il credito di OpenStreetMap: lì nessun nome.
+      const occupati: [number, number, number, number][] = [[0, 0, 134, 30]];
       g.textAlign = "center";
       g.textBaseline = "middle";
       g.lineJoin = "round";

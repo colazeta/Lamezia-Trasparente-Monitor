@@ -17,6 +17,9 @@ import {
   places,
   sameSpot,
   selectEvents,
+  zoneName,
+  zoneOf,
+  zones,
   type Appointment,
 } from "@/lib/vivere";
 
@@ -38,6 +41,20 @@ afterEach(() => {
   window.history.replaceState({}, "", "/");
 });
 describe("Vivere Lamezia", () => {
+  it("mette ogni sede con un punto nella sua zona", () => {
+    for (const [id, p] of Object.entries(places)) {
+      expect(!!zoneOf(id), id).toBe(!!p.point);
+      expect(zoneName(id), id).toBeTruthy();
+    }
+    // Il lungomare tocca tre zone: vale il nome scritto dalla fonte.
+    expect(zoneOf("riviera-dei-tramonti")).toBe("marinella");
+    for (const [zone, name] of zones) {
+      const found = selectEvents(events, { ...initial, zone }, now, true);
+      expect(found.length, name).toBeGreaterThan(0);
+      expect(new Set(found.map((e) => zoneOf(e.place))), name).toEqual(new Set([zone]));
+    }
+  });
+
   it("calcola le date italiane anche a cavallo di anno e cambio d’ora", () => {
     expect(inRome(new Date("2026-12-31T23:15Z"))).toBe("2027-01-01T00:15");
     expect(inRome(new Date("2027-03-28T01:15Z"))).toBe("2027-03-28T03:15");

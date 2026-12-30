@@ -95,7 +95,7 @@ describe("statistiche dell’Atlante", () => {
 
   it("ammette solo dati che cambiano da un luogo all’altro", () => {
     for (const s of STATISTICHE) {
-      const q = prepara(s, { carta, fatti, cronaca })!;
+      const q = prepara(s, { carta, fatti, cronaca }, false)!;
       if (s.tipo !== "maglia") continue;
       const noti = q.righe.map((r) => r.valore);
       expect(new Set(noti).size, s.id).toBeGreaterThan(3);
@@ -105,7 +105,7 @@ describe("statistiche dell’Atlante", () => {
   });
 
   it("divide un fatto fra i suoi luoghi e dichiara chi resta senza perimetro", () => {
-    const q = prepara(STATISTICHE.find((s) => s.id === "atti")!, { carta, fatti })!;
+    const q = prepara(STATISTICHE.find((s) => s.id === "atti")!, { carta, fatti }, false)!;
     expect(q.posizioni?.reduce((n, p) => n + p.n, 0)).toBeGreaterThanOrEqual(3);
     expect(q.posizioni?.find((p) => p.nome === "Senza perimetro")?.n).toBe(1);
     expect(q.righe[0]).toMatchObject({ nome: "Nicastro", valore: 2 });
@@ -113,14 +113,14 @@ describe("statistiche dell’Atlante", () => {
   });
 
   it("stende su tutto il comune ciò che è noto solo a quel livello", () => {
-    const q = prepara(STATISTICHE.find((s) => s.id === "cronaca")!, { carta, cronaca })!;
+    const q = prepara(STATISTICHE.find((s) => s.id === "cronaca")!, { carta, cronaca }, false)!;
     expect(q.disegno).toMatchObject({ tipo: "forme", voci: [] });
     expect(q.disegno.tipo === "forme" && q.disegno.base).toBeCloseTo(1 / 161.4, 4);
   });
 
   it("legge il valore nel punto toccato", () => {
     const s = STATISTICHE.find((x) => x.id === "vendita")!;
-    const q = prepara(s, { carta })!;
+    const q = prepara(s, { carta }, false)!;
     expect(leggi(q, s, ...inMetri(38.9195, 16.254))?.testo).toMatch(/^Sant’Eufemia: \d+ € al m²$/);
     expect(leggi(q, s, 0, 0)).toBeNull();
   });

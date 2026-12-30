@@ -31,7 +31,8 @@ import {
 import {
   addDays,
   approximate,
-  areas,
+  zoneName,
+  zones,
   available,
   calendarFile,
   categories,
@@ -288,7 +289,7 @@ function Entry({
           <span className="vl-location">
             <MapPin size={14} aria-hidden />
             {place.name}
-            {!place.name.includes(place.area) && " · " + place.area}
+            {!place.name.includes(zoneName(e.place)) && " · " + zoneName(e.place)}
           </span>
           <span className="vl-tags">
             <span className="vl-category">
@@ -474,7 +475,7 @@ export function VivereLamezia() {
     grouped.set(key, [...(grouped.get(key) ?? []), r]);
   }
   const partial =
-    filters.area ||
+    filters.zone ||
     filters.query ||
     filters.category ||
     filters.venue ||
@@ -544,13 +545,15 @@ export function VivereLamezia() {
               />
             </label>
             <select
-              value={filters.area}
+              value={filters.zone}
               aria-label="Zona"
-              onChange={(ev) => change({ area: ev.target.value, venue: "" })}
+              onChange={(ev) => change({ zone: ev.target.value, venue: "" })}
             >
               <option value="">Zone</option>
-              {areas.map((a) => (
-                <option key={a}>{a}</option>
+              {zones.map(([id, name]) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
               ))}
             </select>
             <button

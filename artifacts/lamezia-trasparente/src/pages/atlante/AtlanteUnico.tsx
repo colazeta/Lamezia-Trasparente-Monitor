@@ -4,9 +4,9 @@ import { Link } from "wouter";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { leggiCarta, leggiCronaca, leggiFatti, type Carta as DatiCarta, type Fatto, type FattiCronaca } from "@/lib/atlante/carta";
 import { estensione, type Forma } from "@/lib/atlante/spalma";
-import { MINIMO, leggiZone } from "@/lib/atlante/zone";
+import { leggiZone } from "@/lib/atlante/zone";
 import {
-  STATISTICHE, TEMI, perZona, prepara, temaDi, type Dati, type Riga,
+  STATISTICHE, TEMI, letta, perZona, prepara, temaDi, type Dati, type Riga,
 } from "@/lib/atlante/statistiche";
 import type { Vista } from "@/lib/atlante/fondo";
 import { Carta, vicino, type Traccia } from "./Carta";
@@ -34,7 +34,7 @@ function indirizzo() {
   return {
     dato: STATISTICHE.some((s) => s.id === dato) ? dato : STATISTICHE[0].id,
     sopra: SOPRA.map(({ id }) => id).filter((id) => p.get("sopra")?.split(",").includes(id)),
-    zone: p.get("per") === "zone",
+    zone: p.get("per") !== "dettaglio",
   };
 }
 function centro(f: Forma): { x: number; y: number } {
@@ -63,7 +63,7 @@ export default function AtlanteUnico() {
   const [avvio] = useState(indirizzo);
   const [dato, setDato] = useState(avvio.dato);
   const [sopra, setSopra] = useState<Sopra[]>(avvio.sopra);
-  /** L’unità di lettura: la più fine che la fonte consente, o le zone del catalogo. */
+  /** L’unità di lettura: le zone del catalogo, o la tessera della fonte. */
   const [zone, setZone] = useState(avvio.zone);
   const [carta, setCarta] = useState<DatiCarta>();
   const [altri, setAltri] = useState<Omit<Dati, "carta">>({});
@@ -77,15 +77,14 @@ export default function AtlanteUnico() {
   const dialogo = useRef<HTMLDialogElement>(null);
   const anteprima = useRef<HTMLDivElement>(null);
   const radice = useRef<HTMLElement>(null);
-  const statistica = STATISTICHE.find((s) => s.id === dato)!;
+  const scelto = STATISTICHE.find((s) => s.id === dato)!;
   const tema = temaDi(dato);
   const stessa = STESSI[dato];
-  const sommabile = perZona(statistica);
-  const aZone = zone && sommabile;
+  const aZone = zone && perZona(scelto);
+  const statistica = useMemo(() => letta(scelto, aZone), [scelto, aZone]);
 
   const vuoleFatti = tema.id === "atti" || dato === "notizie" || sopra.includes("atti") || sopra.includes("incidenti");
   const vuoleCronaca = tema.id === "cronaca" || sopra.includes("cronaca");
-  const vuoleZone = aZone || statistica.tipo === "termici";
   useEffect(() => {
     let attivo = true;
     setErrore(false);
@@ -95,16 +94,16 @@ export default function AtlanteUnico() {
       leggiFatti().then((fatti) => { if (attivo) setAltri((a) => ({ ...a, fatti })); }, fallisci);
     if (vuoleCronaca && !altri.cronaca)
       leggiCronaca().then((cronaca) => { if (attivo) setAltri((a) => ({ ...a, cronaca })); }, fallisci);
-    if (vuoleZone && !altri.zone)
+    if (!altri.zone)
       leggiZone().then((z) => { if (attivo) setAltri((a) => ({ ...a, zone: z })); }, fallisci);
     return () => { attivo = false; };
-  }, [vuoleFatti, vuoleCronaca, vuoleZone, prova]);
+  }, [vuoleFatti, vuoleCronaca, prova]);
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     if (dato === STATISTICHE[0].id) p.delete("dato"); else p.set("dato", dato);
     if (sopra.length) p.set("sopra", sopra.join(",")); else p.delete("sopra");
-    if (zone) p.set("per", "zone"); else p.delete("per");
+    if (zone) p.delete("per"); else p.set("per", "dettaglio");
     const cerca = p.toString().replaceAll("%2C", ",");
     const nuovo = window.location.pathname + (cerca ? "?" + cerca : "") + window.location.hash;
     if (nuovo !== window.location.pathname + window.location.search + window.location.hash)
@@ -147,7 +146,7 @@ export default function AtlanteUnico() {
   };
   const vai = (riga: Riga) => {
     if (scelta?.chiave === riga.chiave) return tocca(null, "");
-    tocca(riga, `${riga.nome}: ${riga.testo}${riga.nota ? " " + riga.nota : ""}${statistica.tipo === "maglia" ? (statistica.unita.startsWith("%") ? "" : " ") + statistica.unita : ""}`);
+    tocca(riga, riga.detto ?? `${riga.nome}: ${riga.testo}${riga.nota ? " " + riga.nota : ""}${statistica.tipo === "maglia" ? (statistica.unita.startsWith("%") ? "" : " ") + statistica.unita : ""}`);
     const el = (intera ? dialogo.current : anteprima.current)?.querySelector(".au-tela");
     if (!el?.clientWidth) return;
     setVista(vicino(estensione(riga.forma), el.clientWidth, el.clientHeight));
@@ -202,21 +201,18 @@ export default function AtlanteUnico() {
     <div className="au-sotto">
       <p className="au-lettura" aria-live="polite">{testo || `${maiuscola(statistica.unita)}, ${statistica.periodo}`}</p>
       {scelta?.href && <Link href={scelta.href}>Apri la zona <ArrowRight aria-hidden size={16} /></Link>}
-      {!scelta && sommabile && (
+      {!scelta && statistica.dettaglio && (
         <div className="civic-switch" role="group" aria-label="Leggi la mappa per">
-          <button type="button" aria-pressed={!zone} onClick={() => cambia(dato, false)}>{statistica.tipo === "maglia" ? "Sezioni" : "Luoghi"}</button>
           <button type="button" aria-pressed={zone} onClick={() => cambia(dato, true)}>Zone</button>
+          <button type="button" aria-pressed={!zone} onClick={() => cambia(dato, false)}>{statistica.dettaglio}</button>
         </div>
       )}
     </div>
   );
-  const ordinabile = statistica.tipo === "maglia";
+  // Una media si legge anche dal basso. Dove nulla è successo non è un primato.
+  const ordinabile = statistica.tipo === "maglia" || (aZone && statistica.tipo === "fermate");
   const righe = quadro ? (bassi ? [...quadro.righe].reverse() : quadro.righe) : [];
-  // Una zona somma decine di sezioni: la soglia delle sezioni piccole non serve.
-  const cautela = aZone && statistica.tipo === "maglia"
-    ? statistica.id === "residenti" ? undefined : `${altri.zone?.zone.filter((z) => z.dati.residenti < MINIMO).length ?? "Alcune"} zone con pochi residenti non hanno un valore.`
-    : statistica.limite;
-  const limite = cautela && <p className="au-limite">{cautela}</p>;
+  const limite = statistica.limite && <p className="au-limite">{statistica.limite}</p>;
 
   return (
     <section className="au" aria-labelledby="au-titolo" ref={radice}>
@@ -255,9 +251,7 @@ export default function AtlanteUnico() {
           <details>
             <summary>Fonte e metodo</summary>
             <p>{statistica.fonte}, {statistica.periodo}.</p>
-            {statistica.tipo === "fatti" && aZone && (
-              <p>Ogni {statistica.fatti[0]} vale uno. Se il luogo sta in più zone, si divide fra loro. Se è noto solo «a Nicastro» o «a Sambiase», resta fuori.</p>
-            )}
+            {aZone && statistica.zona && <p>{statistica.zona.come}</p>}
             {statistica.tipo === "fatti" && !aZone && (
               <>
                 <p>Ogni {statistica.fatti[0]} vale uno e si divide per la superficie del suo luogo.</p>
@@ -266,9 +260,9 @@ export default function AtlanteUnico() {
               </>
             )}
             {statistica.tipo === "termici" && <p>Ogni segnale occupa il pixel visto dal satellite. Dal 2018 i satelliti sono due.</p>}
-            {statistica.tipo === "maglia" && statistica.maglia === "sezioni" && !aZone && <p>Prima la zona del catalogo, poi il numero della sezione ISTAT.</p>}
-            {statistica.tipo === "maglia" && statistica.maglia === "zone" && <p>Le zone delle quotazioni sono quelle dell’Agenzia delle Entrate, diverse dalle zone del catalogo.</p>}
-            {(aZone || statistica.tipo === "termici") && <p>Le zone uniscono sezioni di censimento intere. <Link href="/zone">Il catalogo delle zone</Link></p>}
+            {statistica.tipo === "maglia" && statistica.maglia === "sezioni" && !aZone && <p>Prima la zona, poi il numero della sezione ISTAT.</p>}
+            {statistica.tipo === "maglia" && statistica.maglia === "seggi" && <p>Il voto si conta nelle sezioni elettorali. Qui le zone danno solo il nome.</p>}
+            <p>I confini delle zone sono nostri, non del Comune. <Link href="/zone">Il catalogo delle zone</Link></p>
             <p><a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/geo/atlante-unico.md">Metodo completo</a></p>
           </details>
         </section>

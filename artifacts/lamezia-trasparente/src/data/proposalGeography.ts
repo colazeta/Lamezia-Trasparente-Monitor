@@ -54,7 +54,6 @@ export type {
 
 export {
   PROPOSAL_GEO_AREAS,
-  PROPOSAL_GEO_AREA_LABELS,
   PROPOSAL_GEO_SCOPES,
   PROPOSAL_GEO_SCOPE_LABELS,
   PROPOSAL_GEO_PRECISIONS,
@@ -120,23 +119,4 @@ export function isProposalGeoreferenced(proposalId: string): boolean {
   return Boolean(
     geography && geography.scope !== "citywide" && geography.points.length > 0,
   );
-}
-
-export function proposalMatchesGeoArea(
-  proposalId: string,
-  area: core.ProposalGeoArea,
-): boolean {
-  return getProposalGeography(proposalId)?.areas.includes(area) ?? false;
-}
-
-export function getProposalGeoAreas() {
-  return core.getProposalGeoAreas();
-}
-
-export function getProposalLocalGeoAreas() {
-  return core
-    .getProposalGeoAreas()
-    .filter((area): area is Exclude<core.ProposalGeoArea, "intera_citta"> =>
-      area !== "intera_citta",
-    );
 }

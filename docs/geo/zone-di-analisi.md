@@ -1,8 +1,24 @@
 # Zone di analisi
 
-Trentanove zone coprono tutto il comune. Sono l’unità con cui il sito somma e confronta: Atlante, schede, atti ed eventi. Pagine: `/zone` e `/zone/:id`.
+Trentanove zone coprono tutto il comune. **Sono l’unità con cui il sito somma e confronta**, al posto di quartieri, località, zone OMI e aree di massima. Pagine: `/zone` e `/zone/:id`.
 
 **Stato: in uso.** Nomi confermati dal responsabile il 30 dicembre 2026. I confini sono del progetto, non del Comune. I nomi hanno una fonte. Edizione 1.0, 30 dicembre 2026.
+
+## Dove si usa
+
+Il 30 dicembre 2026 il responsabile ha chiesto di portare questa unità ovunque.
+
+| Dove | Prima | Ora |
+| --- | --- | --- |
+| Atlante | Sezioni, zone OMI, pixel, fermate, chilometri, luoghi | Zone. La tessera della fonte è il dettaglio, a un tocco (`per=dettaglio`) |
+| Cronache, mappa e filtro | Località ISTAT, sezioni catastali, zone OMI | Zone. I luoghi scritti nelle fonti sono il dettaglio |
+| Vivere Lamezia | «Nicastro», «Sambiase» e altri nomi scritti a mano | Zone, dal punto della sede |
+| Proposte civiche | Quattro aree di massima | Zone, dai punti o dai luoghi nominati |
+| Scheda della zona | Censimento, atti, cronaca, eventi | Anche prezzi, autobus e bici |
+
+Restano da portare: Atlante dei temi e confronto fra territori (`/temi`), filtro dei contratti, beni confiscati, Atlante territoriale.
+
+**Il voto non si riporta sulle zone.** Si conta nella sezione elettorale, i confini delle sezioni sono stimati e circa un quarto dei residenti sta fuori dalla zona prevalente della sua sezione. La [decisione di pubblicazione](atlante-elettorale-2025.md) esclude di dire come vota una frazione. Nell’Atlante le zone danno a quelle tessere i confini e i nomi.
 
 ## Perché un catalogo nostro
 
@@ -114,8 +130,26 @@ La definizione, con la descrizione e l’elenco delle sezioni, è in [`zone_anal
 - **«A Nicastro» e «a Sambiase».** Un fatto noto solo così non si divide fra le zone: diventerebbe un fatto di tutte. Gli atti compaiono nelle schede sotto «Anche in altre zone», la cronaca no.
 - **Nelle schede** un fatto è della zona se il suo luogo ci sta almeno per metà. Gli altri vanno sotto «Anche in altre zone». Una via conta se almeno il 5% del tracciato è nella zona.
 - **Senza perimetro, ma con una zona certa.** Contrada Scordovillo, Timpone e la scuola Scinà. L’elenco, con il perché, è in `luoghiSenzaPerimetro`.
+- **Edifici senza posizione.** Un teatro noto solo «a Sambiase» sta in una zona sola, ma non sappiamo quale: non ne ha nessuna.
 - **Tutta la città.** Gli atti che riguardano l’intero comune, o un luogo senza perimetro, non compaiono nelle schede.
-- **Fuori.** Quotazioni OMI, sezioni elettorali e luce notturna hanno tessere proprie. Non si riportano sulle zone.
+- **Quanto deve starci.** Una via conta se almeno il 5% del tracciato è nella zona, un’area se lo è il 10%: i perimetri di fonti diverse non combaciano al metro. Le regole sono in [`regole.ts`](../../artifacts/lamezia-trasparente/src/lib/atlante/regole.ts), uguali per pagine e generatore.
+- **Colore e numero.** Sulla mappa un fatto in tre zone pesa un terzo in ciascuna. Nell’elenco compare in tutte e tre, con «anche in altre zone»: è il numero delle schede che si aprono.
+
+### Dalle tessere delle fonti alle zone
+
+Prezzi, luce, autobus, bici e incidenti hanno tessere che non coincidono con le zone. Il valore della zona è una nostra elaborazione, con un peso dichiarato in pagina.
+
+| Statistica | Valore della zona | Resta senza valore |
+| --- | --- | --- |
+| Vendita, affitto | Media delle zone OMI, pesata sulle abitazioni di ogni sezione. L’elenco riporta minimo e massimo delle zone OMI con almeno il 10% delle case | Se meno di metà delle case ha una quotazione |
+| Autobus | Passaggi entro 400 m da ogni punto della sezione, media pesata sui residenti | Sotto i 300 residenti |
+| Bicicletta | Servizi raggiunti in 15 minuti, media delle sezioni pesata sui residenti | Sotto i 300 residenti |
+| Luce | Media delle celle VIIRS, pesata sulla superficie | Mai |
+| Segnali termici | Rilevazioni con il centro nella zona, per km² | Mai |
+| Incidenti per chilometro | Incidenti e chilometri di A2, SS 18 e SS 280, divisi fra le zone attraversate | Sotto mezzo chilometro osservato |
+
+- Dentro una sezione case e residenti si considerano distribuiti in modo uniforme: non sappiamo di più. Nelle sezioni rurali grandi l’errore è maggiore.
+- Fuori dalle zone OMI urbane il prezzo di vendita è quello delle abitazioni economiche della zona rurale, come nella tessera di partenza.
 
 ## Le vie seguono il tracciato
 
@@ -137,7 +171,12 @@ La cronaca segue la [sua regola](../cronaca.md#luoghi-e-perimetri): perimetri di
 
 - [`zone-di-analisi.geojson`](../../artifacts/lamezia-trasparente/public/data/atlante/zone-di-analisi.geojson): confini e dati sommati, WGS84.
 - [`zone-sezioni.csv`](../../artifacts/lamezia-trasparente/public/data/atlante/zone-sezioni.csv): la zona di ogni sezione ISTAT.
-- `zone.json`: la versione leggera usata dalle pagine, con la quota di ogni luogo.
+- `zone.json`: la versione leggera usata dalle pagine, con la quota di ogni luogo e le letture delle altre tessere.
+
+[`zoneLuoghi.json`](../../artifacts/lamezia-trasparente/src/data/zoneLuoghi.json) è l’indice che serve a chi non carica la mappa: la zona di sedi, proposte e luoghi di Cronache. Lo scrive lo stesso generatore, a ogni build.
+
+- **Sedi.** La zona in cui cade il punto. Se il punto è indicativo e la fonte scrive il nome di una zona, vale quel nome.
+- **Proposte.** I punti verificati. Senza, i luoghi nominati che il repertorio riconosce: 75 proposte su 147, prima 21. Una via nota solo dai civici vale se non c’è un luogo più sicuro.
 
 Ontologia: `lt:AnalysisZone`, sottoclasse di `lt:PlaceIdentity`, in [`territory.ttl`](../../artifacts/lamezia-trasparente/public/semantic/territory.ttl). `lt:composedOfCensusSection` lega la zona alle sue sezioni, `lt:analysisZone` un luogo alle sue zone.
 

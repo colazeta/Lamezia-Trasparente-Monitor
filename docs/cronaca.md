@@ -37,9 +37,18 @@ La selezione per anno include gli intervalli interamente contenuti in quell’an
 
 Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a una sola chiave di `src/lib/cronacaLuoghi.ts`. Dopo aver letto le fonti della scheda, scegliere la strada, la piazza, la zona o il comune del fatto o del riscontro. Escludere luoghi di arresto e residenze incidentali. Generalizzare se necessario. Nessun civico, punto o centroide di comodo. Conservare solo il comune in caso di incertezza, contrasto o rischio di identificazione. Per esempio il 17 maggio le fonti indicano piazze differenti per il salone. Per la rapina di gennaio si conserva Nicastro, evitando di equiparare luogo dell’intervento e luogo preciso del fatto. Nel caso del distretto in piazza Borelli si usa Nicastro per mancanza di inquadratura della piazza nel repertorio.
 
+### Zone
+
+(30 dicembre 2026) L’unità è la [zona di analisi](geo/zone-di-analisi.md), confermata dal titolare. Vale per la mappa, per il filtro «Luogo indicato» e per la colonna `zone` del CSV. L’indirizzo di una zona è `/cronaca/?luogo=zona:scina`.
+
+- Il luogo della scheda non cambia. La zona si ricava da lì con le regole dell’Atlante.
+- Un episodio in una via che attraversa più zone compare in tutte, con «anche in altre zone». Sulla mappa pesa uno in tutto.
+- Un episodio noto solo «a Nicastro», «a Sambiase» o nel comune non ha una zona. La pagina dice quanti sono.
+- Nella scheda, sotto il luogo, c’è la sua zona. Con più di due c’è il numero.
+
 ### Luoghi e perimetri
 
-(#2413) Il titolare chiede di non inventare aree geografiche. **Una zona entra solo con il perimetro di una fonte.** Se il nome usato dalla stampa non ne ha uno, vale la zona ufficiale più piccola che lo contiene. L’elenco dichiara sempre di chi è.
+Sono il dettaglio, con il comando «Luoghi». (#2413) Il titolare chiede di non inventare aree geografiche. **Una zona entra solo con il perimetro di una fonte.** Se il nome usato dalla stampa non ne ha uno, vale la zona ufficiale più piccola che lo contiene. L’elenco dichiara sempre di chi è.
 
 | Luogo | Perimetro | Fonte |
 | --- | --- | --- |
@@ -59,7 +68,7 @@ Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a un
 - `perimetro` e `area` in `cronacaLuoghi.ts` registrano la fonte e la forma. `node scripts/build-atlante.mjs` si ferma se un luogo manca o usa un perimetro ricostruito. Le finestre `bounds` servono solo a mettere un cerchio quando la cronaca si aggiunge a un altro tema dell’Atlante.
 - Per via D’Ippolito il rione citato nelle due cronache disambigua il nome ([riscontro toponomastico](https://www.waze.com/live-map/directions/it/calabria/lamezia-terme/rione-ciampa-di-cavallo?to=place.ChIJGTKoGfzlPxMRdL8rebGaBuw), solo per il nome).
 
-La selezione per luogo è esatta, senza aggregazione spaziale tra livelli sovrapposti.
+La selezione per luogo è esatta, senza aggregazione spaziale tra livelli sovrapposti. Quella per zona raccoglie i luoghi che le appartengono.
 
 ### Mappa degli episodi
 
@@ -69,14 +78,14 @@ La scheda Mappa si apre anche da `/cronaca/#mappa`. La vista iniziale considera 
 
 I casi noti solo a livello comunale si dividono su tutti i 161 km² del comune. Il contributo è uguale ovunque e non indica una posizione. «Quanto è precisa la posizione» ne riporta il numero.
 
-Le classi sono fisse, da 0,5 a oltre 8 episodi per km², e non cambiano con lo zoom o con i filtri. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità. Non si può dedurre la posizione del singolo fatto.
+Nel dettaglio le classi sono fisse, da 0,5 a oltre 8 episodi per km², e non cambiano con lo zoom o con i filtri. Per zona si ricavano dai 39 valori della selezione. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità. Non si può dedurre la posizione del singolo fatto.
 
 ### Forma delle tre viste
 
 (#2713, [confronto](design/confronti/cronache.webp)) Seguono i prototipi in `design/riferimenti-2026-12-28`: registro v2, scheda, statistiche v3. La mappa v3 è stata sostituita dalla carta dell’Atlante su richiesta del titolare. Le statistiche riprendono la logica della PR #2624.
 
 - **Ultime.** Data e categoria sul petrolio, titolo sulla carta. Sotto il titolo il luogo, se è più preciso del comune, e il numero di articoli. Dal computer si legge anche l’inizio del racconto. La riga aperta diventa la testata della scheda, con l’episodio più recente e il precedente in fondo.
-- **Mappa.** Dice dove. La carta dell’Atlante, la scala, l’elenco dei luoghi e quanto è precisa la posizione. Un luogo scelto si accende sulla carta e porta alle sue schede in Ultime.
+- **Mappa.** Dice dove. La carta dell’Atlante, la scala, l’elenco delle zone o dei luoghi e quanto è precisa la posizione. Una zona o un luogo scelto si accende sulla carta e porta alle sue schede in Ultime.
 - **Statistiche.** Dice quanti. Una domanda per volta: andamento, categorie, esiti, fonti. Stesso periodo dei due anni, mesi conclusi. Il 2025 non ha un anno di confronto perché l’archivio comincia lì. Sabbia l’anno prima, verde petrolio l’anno scelto, in ogni grafico.
 
 Ogni vista mostra solo il proprio contenuto ([confronto](design/confronti/cronache-viste.webp)). Nella mappa non ci sono schede, ricerca o grafici. Nelle statistiche non ci sono luoghi, mappe o schede. I filtri restano gli stessi passando da una all’altra.

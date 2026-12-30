@@ -1,0 +1,463 @@
+{
+ "nomi": {
+  "nicastro-centro-storico": "Nicastro, centro storico",
+  "nicastro-centro": "Nicastro centro",
+  "stazione-nicastro": "Stazione di Nicastro",
+  "bella": "Bella",
+  "razionale": "Razionale e stadio",
+  "calvario": "Calvario",
+  "scina": "Scinà",
+  "misa": "Misà e via del Progresso",
+  "via-dei-bizantini": "Via dei Bizantini",
+  "barbuto-ferrantazzo": "Barbuto e Ferrantazzo",
+  "capizzaglie": "Capizzaglie",
+  "annunziata-serra": "Annunziata e Serra",
+  "magola": "Magolà",
+  "fronti": "Fronti",
+  "zangarona": "Zangarona",
+  "verita": "Verità e Lagani",
+  "carra": "Carrà",
+  "statale-280": "Statale 280",
+  "savutano": "Savutano",
+  "canneto-chianta": "Canneto e Chianta",
+  "sambiase-centro-storico": "Sambiase, centro storico",
+  "sambiase-centro": "Sambiase centro",
+  "anzaro": "Anzaro e Villaggio Kennedy",
+  "caronte": "Caronte",
+  "gabella": "Gabella",
+  "bucolia": "Bucolia",
+  "acquafredda": "Acquafredda",
+  "san-mina": "San Minà",
+  "acquadauzano": "Acquadauzano",
+  "serra-castagna": "Serra Castagna e Vallericciardo",
+  "sant-eufemia": "Sant’Eufemia Lamezia",
+  "marinella": "Marinella",
+  "cafarone": "Cafarone e Bellafemmina",
+  "ginepri": "Ginepri",
+  "sant-eufemia-vetere": "Sant’Eufemia Vetere",
+  "bosco-amatello": "Bosco Amatello",
+  "san-pietro-lametino": "San Pietro Lametino",
+  "aeroporto": "Aeroporto",
+  "area-industriale": "Area industriale"
+ },
+ "cronaca": {
+  "loc:07916010007": [
+   "marinella"
+  ],
+  "anncsu:1245418": [
+   "nicastro-centro",
+   "stazione-nicastro",
+   "nicastro-centro-storico"
+  ],
+  "anncsu:1245459": [
+   "canneto-chianta",
+   "razionale",
+   "bella",
+   "sambiase-centro-storico",
+   "sambiase-centro"
+  ],
+  "anncsu:1245486": [
+   "nicastro-centro",
+   "nicastro-centro-storico",
+   "stazione-nicastro"
+  ],
+  "anncsu:1245828": [
+   "razionale",
+   "scina"
+  ],
+  "anncsu:1246068": [
+   "stazione-nicastro",
+   "nicastro-centro"
+  ],
+  "anncsu:1245744": [
+   "nicastro-centro"
+  ],
+  "anncsu:1245975": [
+   "stazione-nicastro",
+   "nicastro-centro"
+  ],
+  "edificio:ospedale-giovanni-paolo-ii": [
+   "barbuto-ferrantazzo"
+  ],
+  "area:industriale-papa": [
+   "area-industriale"
+  ],
+  "anncsu:1245903": [
+   "barbuto-ferrantazzo"
+  ],
+  "quartiere:san-teodoro": [
+   "nicastro-centro-storico"
+  ],
+  "loc:07916010011": [
+   "sant-eufemia"
+  ],
+  "loc:07916030011": [
+   "aeroporto"
+  ],
+  "area:litorale-lametino": [
+   "ginepri",
+   "cafarone",
+   "marinella"
+  ],
+  "anncsu:1245251": [
+   "misa",
+   "verita",
+   "scina",
+   "statale-280"
+  ],
+  "anncsu:1245223": [
+   "carra",
+   "via-dei-bizantini",
+   "barbuto-ferrantazzo",
+   "capizzaglie"
+  ],
+  "anncsu:1245266": [
+   "carra",
+   "sambiase-centro",
+   "savutano",
+   "caronte"
+  ],
+  "anncsu:1245267": [
+   "caronte",
+   "anzaro",
+   "sambiase-centro"
+  ],
+  "anncsu:1245330": [
+   "bosco-amatello",
+   "caronte",
+   "sant-eufemia"
+  ],
+  "anncsu:1245103": [
+   "nicastro-centro"
+  ],
+  "anncsu:1245445": [
+   "sambiase-centro"
+  ],
+  "anncsu:1245434": [
+   "nicastro-centro"
+  ],
+  "anncsu:1245327": [
+   "sambiase-centro-storico",
+   "sambiase-centro",
+   "anzaro"
+  ]
+ },
+ "eventi": {
+  "grandinetti": "nicastro-centro",
+  "foyer": "nicastro-centro",
+  "museo": "nicastro-centro-storico",
+  "chiostro": "nicastro-centro-storico",
+  "complesso": "nicastro-centro-storico",
+  "piazzetta": "nicastro-centro-storico",
+  "palazzo": "nicastro-centro-storico",
+  "biblioteca": "nicastro-centro-storico",
+  "hub": "scina",
+  "dicembre": "anzaro",
+  "abbazia": "sant-eufemia-vetere",
+  "tip": "nicastro-centro-storico",
+  "italia": "sant-eufemia",
+  "sav": "savutano",
+  "mascagni": "savutano",
+  "sambiase": "sambiase-centro-storico",
+  "colma": "sambiase-centro-storico",
+  "mulino": "annunziata-serra",
+  "zangarona": "zangarona",
+  "stocco": "nicastro-centro-storico",
+  "cerra": "canneto-chianta",
+  "piccolo": "nicastro-centro",
+  "pan-quotidiano": "nicastro-centro",
+  "goretti": "savutano",
+  "redentore": "carra",
+  "villetta": "razionale",
+  "palazzo-greco-stella": "nicastro-centro-storico",
+  "santo-bevitore": "nicastro-centro-storico",
+  "via-trento": "nicastro-centro",
+  "numistrano": "nicastro-centro-storico",
+  "raffaele": "misa",
+  "trame": "misa",
+  "palagatti": "via-dei-bizantini",
+  "stadio-dippolito": "razionale",
+  "palazzo-niccoli": "nicastro-centro-storico",
+  "vizio-di-vivere": "nicastro-centro-storico",
+  "riviera-dei-tramonti": "marinella",
+  "nuovo-palasport": "statale-280",
+  "addolorata-sambiase": "sambiase-centro-storico",
+  "area-mercatale-pino-cosentino": "anzaro",
+  "via-della-liberta-sambiase": "anzaro",
+  "largo-edificio-scolastico": "nicastro-centro"
+ },
+ "punti": {
+  "piazza-italia-sicurezza-prevenzione-2026/piazza-italia": "sant-eufemia",
+  "fontana-piazza-mercato-vecchio-manutenzione-2026/piazza-mercato-vecchio": "nicastro-centro-storico",
+  "asili-nido-continuita-servizio-2026/asilo-via-conforti": "nicastro-centro-storico",
+  "asili-nido-continuita-servizio-2026/asilo-via-spartivento": "anzaro",
+  "asili-nido-continuita-servizio-2026/asilo-via-giovanni-xxiii": "sant-eufemia",
+  "ponte-sant-antonio-rilancio-2026/ponte-sant-antonio": "nicastro-centro-storico",
+  "ex-cinema-grandinetti-bonifica-2026/ex-cinema-grandinetti": "anzaro",
+  "ginepri-marinella-sicurezza-valorizzazione-2026/lungomare-ginepri": "ginepri",
+  "passerella-marinella-gizzeria-2026/via-antonio-cappelli-bastione": "sant-eufemia-vetere",
+  "emodinamica-h24-giovanni-paolo-ii-2026/ospedale-giovanni-paolo-ii": "barbuto-ferrantazzo",
+  "emodinamica-h24-vescio-2026/ospedale-giovanni-paolo-ii": "barbuto-ferrantazzo",
+  "emodinamica-h24-nucifero-2026/ospedale-giovanni-paolo-ii": "barbuto-ferrantazzo",
+  "ospedale-organici-continuita-chirurgica-pd-2026/ospedale-giovanni-paolo-ii": "barbuto-ferrantazzo",
+  "aeroporto-intermodalita-rilancio-taverna-2026/aeroporto-lamezia-enac": "aeroporto",
+  "quartiere-bella-manutenzione-masi-2026/quartiere-bella-via-lazio": "bella",
+  "quartiere-bella-pulizia-mtl-2026/quartiere-bella-via-lazio": "bella",
+  "palasparti-riapertura-manutenzione-mtl-2026/palasparti-alfio-sparti": "canneto-chianta",
+  "emodinamica-h24-commissione-sanita-pd-2026/ospedale-giovanni-paolo-ii": "barbuto-ferrantazzo",
+  "parco-via-degli-itali-manutenzione-branca-2026/parco-via-degli-itali-riferimento-stradale": "capizzaglie",
+  "urologia-ripristino-operativita-pd-2026/ospedale-giovanni-paolo-ii": "barbuto-ferrantazzo",
+  "polo-oncologico-regionale-lamezia-natrella-2026/ospedale-giovanni-paolo-ii-polo-oncologico": "barbuto-ferrantazzo",
+  "ospedale-ascensori-totem-ticket-malati-cronici-2026/ospedale-giovanni-paolo-ii-servizi-ascensori": "barbuto-ferrantazzo",
+  "ex-cinema-grandinetti-gestione-salvatore-vescio-2026/ex-cinema-grandinetti": "anzaro"
+ },
+ "proposte": {
+  "piazza-italia-sicurezza-prevenzione-2026": [
+   "sant-eufemia"
+  ],
+  "fontana-piazza-mercato-vecchio-manutenzione-2026": [
+   "nicastro-centro-storico"
+  ],
+  "asili-nido-continuita-servizio-2026": [
+   "nicastro-centro-storico",
+   "anzaro",
+   "sant-eufemia"
+  ],
+  "ponte-sant-antonio-rilancio-2026": [
+   "nicastro-centro-storico"
+  ],
+  "ex-cinema-grandinetti-bonifica-2026": [
+   "anzaro"
+  ],
+  "ginepri-marinella-sicurezza-valorizzazione-2026": [
+   "ginepri"
+  ],
+  "passerella-marinella-gizzeria-2026": [
+   "sant-eufemia-vetere"
+  ],
+  "emodinamica-h24-giovanni-paolo-ii-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "emodinamica-h24-vescio-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "emodinamica-h24-nucifero-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "ospedale-organici-continuita-chirurgica-pd-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "aeroporto-intermodalita-rilancio-taverna-2026": [
+   "aeroporto"
+  ],
+  "quartiere-bella-manutenzione-masi-2026": [
+   "bella"
+  ],
+  "quartiere-bella-pulizia-mtl-2026": [
+   "bella"
+  ],
+  "palasparti-riapertura-manutenzione-mtl-2026": [
+   "canneto-chianta"
+  ],
+  "emodinamica-h24-commissione-sanita-pd-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "parco-via-degli-itali-manutenzione-branca-2026": [
+   "capizzaglie"
+  ],
+  "sant-eufemia-cimitero-accesso-custodia-vitale-2026": [
+   "sant-eufemia"
+  ],
+  "urologia-ripristino-operativita-pd-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "serra-annunziata-rifiuti-sicurezza-serratore-2026": [
+   "annunziata-serra",
+   "bella"
+  ],
+  "viabilita-manutenzione-vie-vescio-2026": [
+   "zangarona",
+   "gabella"
+  ],
+  "sant-eufemia-studio-autonomia-comunale-2026": [
+   "sant-eufemia"
+  ],
+  "stadi-renda-riga-regolarizzazione-apertura-pubblico-2026": [
+   "savutano",
+   "sant-eufemia"
+  ],
+  "controlli-velocita-bizantini-savutano-branca-2026": [
+   "carra",
+   "via-dei-bizantini",
+   "barbuto-ferrantazzo",
+   "capizzaglie",
+   "savutano"
+  ],
+  "via-della-vittoria-manutenzione-deflusso-cristiano-villella-2026": [
+   "scina"
+  ],
+  "cafaldo-rifacimento-strade-cristiano-villella-2026": [
+   "sambiase-centro-storico"
+  ],
+  "polo-oncologico-regionale-lamezia-natrella-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "polizia-frontiera-lamezia-tavolo-indennita-sap-2026": [
+   "aeroporto",
+   "sant-eufemia"
+  ],
+  "ospedale-ascensori-totem-ticket-malati-cronici-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "municipio-ascensore-accessibilita-lamezia-maltrattata-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "contrade-acquadauzano-filicioni-viabilita-cristiano-villella-2026": [
+   "acquadauzano",
+   "gabella"
+  ],
+  "santeufemia-sicurezza-accessi-scuole-liberali-2026": [
+   "sant-eufemia"
+  ],
+  "cimitero-nicastro-loculi-verifiche-familiari-2026": [
+   "zangarona"
+  ],
+  "via-guido-dorso-ripristino-cristiano-villella-2026": [
+   "misa"
+  ],
+  "infermieristica-sede-ospedale-parco-agricolo-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "ex-cinema-grandinetti-gestione-salvatore-vescio-2026": [
+   "anzaro"
+  ],
+  "capizzaglie-un-passo-oltre-riattivazione-cristiano-villella-2026": [
+   "barbuto-ferrantazzo",
+   "capizzaglie"
+  ],
+  "zuccherificio-opificio-hub-polifunzionale-natrella-2026": [
+   "sant-eufemia"
+  ],
+  "via-montello-illuminazione-potature-carito-2026": [
+   "sant-eufemia"
+  ],
+  "bellafemmina-ente-fiera-servizi-bevilacqua-2026": [
+   "cafarone",
+   "sant-eufemia"
+  ],
+  "polo-sportivo-paralimpico-stretto-iona-2026": [
+   "carra"
+  ],
+  "via-gramsci-palermo-completamento-viario-cristiano-villella-2026": [
+   "sambiase-centro"
+  ],
+  "porto-turistico-marinella-cafarone-ginepri-cristiano-villella-2026": [
+   "marinella",
+   "cafarone",
+   "ginepri"
+  ],
+  "torrente-canne-rifiuti-via-emilio-la-scala-cittadini-2026": [
+   "verita"
+  ],
+  "villetta-reillo-albero-sicurezza-masi-2026": [
+   "bella"
+  ],
+  "aeroporto-caro-voli-accordi-nucifero-2026": [
+   "aeroporto"
+  ],
+  "ospedale-lamezia-spoke-sismico-dipartimenti-perri-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "rotoli-illuminazione-mozione-vescio-muraca-2026": [
+   "sant-eufemia"
+  ],
+  "rotoli-illuminazione-verifiche-branca-2026": [
+   "sant-eufemia"
+  ],
+  "centro-fibrosi-cistica-lamezia-tutela-spazi-lifc-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "via-domenico-curcio-manutenzione-drenaggio-residenti-2026": [
+   "magola"
+  ],
+  "palestra-gatti-igiene-gestione-cestistica-2026": [
+   "via-dei-bizantini"
+  ],
+  "via-settembrini-illuminazione-cristiano-villella-2026": [
+   "sambiase-centro"
+  ],
+  "approdo-turistico-leggero-gruppo-pd-2026": [
+   "ginepri",
+   "cafarone"
+  ],
+  "sfere-terina-valorizzazione-costruttori-nautici-2026": [
+   "sant-eufemia"
+  ],
+  "isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026": [
+   "sant-eufemia"
+  ],
+  "zona-industriale-san-pietro-lametino-illuminazione-cristiano-villella-2026": [
+   "san-pietro-lametino"
+  ],
+  "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026": [
+   "sant-eufemia"
+  ],
+  "via-scalfaro-ripristino-cristiano-villella-2026": [
+   "anzaro"
+  ],
+  "treno-due-mari-barbuto-2026": [
+   "sant-eufemia"
+  ],
+  "palasparti-cronoprogramma-vitale-2026": [
+   "canneto-chianta"
+  ],
+  "isola-ecologica-rotoli-organizzazione-masi-2026": [
+   "sant-eufemia"
+  ],
+  "mercato-pino-cosentino-anticipo-goia-fenapi-2026": [
+   "anzaro"
+  ],
+  "postazione-ambulanza-ospedale-commissione-sanita-pd-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "oncologia-organico-infermieri-oss-lamezia-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "oncologia-assunzioni-giovani-democratici-lamezia-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "emodinamica-permanente-stasi-2026": [
+   "barbuto-ferrantazzo"
+  ],
+  "via-del-progresso-illuminazione-residenti-2026": [
+   "misa",
+   "verita",
+   "scina",
+   "statale-280",
+   "carra"
+  ],
+  "litorale-piano-spiaggia-rifondazione-addunati-2026": [
+   "ginepri",
+   "cafarone"
+  ],
+  "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026": [
+   "nicastro-centro-storico"
+  ],
+  "via-cassiodoro-manutenzione-cristiano-villella-2026": [
+   "misa",
+   "scina"
+  ],
+  "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026": [
+   "san-pietro-lametino"
+  ],
+  "via-settembrini-illuminazione-pagliaro-2026": [
+   "sambiase-centro"
+  ],
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": [
+   "nicastro-centro"
+  ],
+  "via-cerasolo-ripristino-idrico-residenti-2026": [
+   "savutano"
+  ]
+ }
+}

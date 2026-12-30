@@ -4,9 +4,9 @@ Una sola mappa per nove temi, in [`/esplora/mappe`](../../artifacts/lamezia-tras
 
 ## Quali statistiche entrano
 
-Una statistica entra se il valore cambia da un posto all’altro e si può confrontare: quote, densità, prezzi, passaggi. Il catalogo è in [`statistiche.ts`](../../artifacts/lamezia-trasparente/src/lib/atlante/statistiche.ts).
+Una statistica entra se il valore cambia da un posto all’altro e si può confrontare: quote, densità, prezzi, passaggi. **Si legge per [zona di analisi](zone-di-analisi.md)**. La tessera della fonte resta come dettaglio. Il catalogo è in [`statistiche.ts`](../../artifacts/lamezia-trasparente/src/lib/atlante/statistiche.ts).
 
-| Tema | Statistiche | Tessere |
+| Tema | Statistiche | Dettaglio della fonte |
 | --- | --- | --- |
 | Territorio | Residenti per km², variazione 2021–2023, anziani, giovani, stranieri, studi terziari, occupati, automobili | Sezioni ISTAT |
 | Abitare | Vendita e affitto al m², case ogni 100 famiglie | Zone OMI, sezioni ISTAT |
@@ -63,15 +63,17 @@ Le forme sono costruite da [`build-atlante.mjs`](../../scripts/build-atlante.mjs
 - Un edificio senza posizione usa la via, il foglio o il quartiere che lo contiene. Se nemmeno questi hanno una forma, resta «senza perimetro» e non entra in mappa.
 - Nessun perimetro nasce da un nome. Timpone, i torrenti e le piste in progetto restano senza.
 - I perimetri ricostruiti servono solo a questa distribuzione. Non sono confini ufficiali di quartiere.
-- **La cronaca non li usa**, né qui né in Cronache. Una zona ha sempre un perimetro di ISTAT, Catasto o Agenzia delle Entrate, dichiarato nell’elenco ([regola](../cronaca.md#luoghi-e-perimetri)). Le vie seguono il tracciato OpenStreetMap. Atti, proposte e contratti usano ancora i perimetri ricostruiti, ma le vie seguono lo stesso tracciato.
+- **La cronaca non li usa**, né qui né in Cronache. Nel dettaglio un’area ha sempre un perimetro di ISTAT, Catasto o Agenzia delle Entrate, dichiarato nell’elenco ([regola](../cronaca.md#luoghi-e-perimetri)). Le vie seguono il tracciato OpenStreetMap. Atti, proposte e contratti usano ancora i perimetri ricostruiti, ma le vie seguono lo stesso tracciato.
 - Le coordinate dei civici sono spesso sbagliate: solo il 45% cade entro 150 m dalla via omonima di OpenStreetMap. Valgono solo dentro l’inquadratura verificata della via o, se manca, quando sono almeno otto e quasi tutti vicini fra loro. Altrimenti la via resta senza posizione. [Regole e controlli](zone-di-analisi.md#le-vie-seguono-il-tracciato).
 - Sono pubblicate solo celle aggregate, mai l’elenco dei civici.
 
 ## Per zona
 
-Le statistiche che si possono sommare si leggono anche per [zona di analisi](zone-di-analisi.md), con il selettore sotto la mappa: censimento, atti, cronaca e incidenti riferiti dalla stampa. Quotazioni, voto, luce e autobus restano nelle loro tessere. L’indirizzo aggiunge `per=zone`.
+È la lettura iniziale di ogni statistica, tranne il voto. Censimento, atti, cronaca, segnali e incidenti si sommano. Prezzi, autobus, bici e luce diventano una [media con un peso dichiarato](zone-di-analisi.md#dalle-tessere-delle-fonti-alle-zone).
 
-I nomi di sezioni, seggi e celle di luce usano le stesse zone.
+Il selettore sotto la mappa passa al dettaglio della fonte: sezioni, zone OMI, fermate, celle, pixel, chilometri o luoghi. L’indirizzo aggiunge `per=dettaglio`. I confini e i nomi delle zone restano sopra anche lì, e sulle sezioni elettorali.
+
+Le classi si ricavano dai 39 valori. Un valore per zona non è un valore per abitante: dentro la zona le differenze restano, e si vedono nel dettaglio.
 
 ## Cautele per dato
 

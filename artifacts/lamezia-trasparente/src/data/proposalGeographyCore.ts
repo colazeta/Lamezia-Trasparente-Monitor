@@ -1,3 +1,7 @@
+/**
+ * Il primo inquadramento, dichiarato con la proposta. Per leggere e filtrare
+ * vale la zona di analisi: src/lib/zoneLuoghi.ts.
+ */
 export const PROPOSAL_GEO_AREAS = [
   "nicastro",
   "sambiase",
@@ -7,14 +11,6 @@ export const PROPOSAL_GEO_AREAS = [
 ] as const;
 
 export type ProposalGeoArea = (typeof PROPOSAL_GEO_AREAS)[number];
-
-export const PROPOSAL_GEO_AREA_LABELS: Record<ProposalGeoArea, string> = {
-  nicastro: "Nicastro",
-  sambiase: "Sambiase",
-  sant_eufemia: "Sant’Eufemia",
-  costa: "Costa lametina",
-  intera_citta: "Intera città",
-};
 
 export const PROPOSAL_GEO_SCOPES = [
   "point",
@@ -275,20 +271,4 @@ export function getProposalGeography(
   proposalId: string,
 ): ProposalGeography | undefined {
   return PROPOSAL_GEOGRAPHY[proposalId];
-}
-
-export function proposalMatchesGeoArea(
-  proposalId: string,
-  area: ProposalGeoArea,
-): boolean {
-  return getProposalGeography(proposalId)?.areas.includes(area) ?? false;
-}
-
-export function getProposalGeoAreas() {
-  return [...PROPOSAL_GEO_AREAS].sort((a, b) =>
-    PROPOSAL_GEO_AREA_LABELS[a].localeCompare(
-      PROPOSAL_GEO_AREA_LABELS[b],
-      "it",
-    ),
-  );
 }

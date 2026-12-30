@@ -1,6 +1,7 @@
 import generale from "@/data/cronacaCatalogoGenerale.json";
 import fatti from "@/data/cronacaAltriFatti.json";
 import { luoghi, localizza } from "./cronacaLuoghi";
+import { zonaScelta, zoneDellaCronaca } from "./zoneLuoghi";
 import { z } from "zod";
 import {
   LTCEDS_SCHEMA_VERSION,
@@ -286,12 +287,17 @@ function sviluppo(e: Episodio, scelta: string) {
   if (scelta === "nessuno") return !e.procedural_summary;
   return e.fase?.id === scelta;
 }
+/** Un luogo della rassegna o una zona intera, con le vie che la attraversano. */
+function nelLuogo(e: Episodio, scelto: string) {
+  const zona = zonaScelta(scelto);
+  return zona ? zoneDellaCronaca(e.luogo.id).includes(zona) : e.luogo.id === scelto;
+}
 export function filtra(items: Episodio[], f: typeof vuoti) {
   const query = normalizza(f.q).trim().split(/\s+/);
   return items.filter((e) => {
     if (f.catalogo && f.catalogo !== e.catalogo) return false;
     if (f.giorno && (e.temporal.end || e.temporal.start !== f.giorno)) return false;
-    if (f.luogo && f.luogo !== e.luogo.id) return false;
+    if (f.luogo && !nelLuogo(e, f.luogo)) return false;
     if (f.sviluppi && !sviluppo(e, f.sviluppi)) return false;
     if (f.mese && (f.mese.length === 4 ? annoDelFatto(e) : periodo(e)) !== f.mese)
       return false;

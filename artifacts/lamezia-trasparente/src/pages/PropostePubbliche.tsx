@@ -32,12 +32,9 @@ import {
   type ProposalTimelineRange,
 } from "@/data/proposalArchiveTimeline";
 import {
-  PROPOSAL_GEO_AREA_LABELS,
-  getProposalLocalGeoAreas,
   isProposalGeoreferenced,
-  proposalMatchesGeoArea,
-  type ProposalGeoArea,
 } from "@/data/proposalGeography";
+import { scelte, zoneDellaProposta } from "@/lib/zoneLuoghi";
 import {
   getAvailablePrimaryPaSubjects,
   proposalMatchesPrimaryPaSubject,
@@ -233,7 +230,7 @@ export function PropostePubbliche() {
   const [year, setYear] = useState(ALL);
   const [status, setStatus] = useState<SelectFilter<ProposalPublicState>>(ALL);
   const [channel, setChannel] = useState<SelectFilter<ProposalChannel>>(ALL);
-  const [geoArea, setGeoArea] = useState<SelectFilter<ProposalGeoArea>>(ALL);
+  const [zone, setZone] = useState(ALL);
   const [geoMode, setGeoMode] = useState<GeoMode>("all");
   const [view, setView] = useState<ArchiveView>("proposte");
   const [timelineMode, setTimelineMode] =
@@ -251,7 +248,10 @@ export function PropostePubbliche() {
   );
   const promoters = useMemo(() => getProposalPromoters(), []);
   const years = useMemo(() => getProposalYears(), []);
-  const geoAreas = useMemo(() => getProposalLocalGeoAreas(), []);
+  const zones = useMemo(
+    () => scelte(PUBLIC_PROPOSALS.flatMap(({ id }) => zoneDellaProposta(id))),
+    [],
+  );
 
   const baseFilteredProposals = useMemo(() => {
     let filtered = filterPublicProposals(PUBLIC_PROPOSALS, {
@@ -286,16 +286,14 @@ export function PropostePubbliche() {
         (proposal) => !isProposalGeoreferenced(proposal.id),
       );
     }
-    if (geoArea !== ALL) {
-      filtered = filtered.filter(
-        (proposal) =>
-          isProposalGeoreferenced(proposal.id) &&
-          proposalMatchesGeoArea(proposal.id, geoArea),
+    if (zone !== ALL) {
+      filtered = filtered.filter(({ id }) =>
+        zoneDellaProposta(id).includes(zone),
       );
     }
 
     return filtered;
-  }, [channel, geoArea, geoMode, paSubject, promoter, query, status, year]);
+  }, [channel, geoMode, paSubject, promoter, query, status, year, zone]);
 
   const filteredProposals = useMemo(
     () =>
@@ -360,7 +358,7 @@ export function PropostePubbliche() {
   );
 
   const activeFilters =
-    [geoMode, geoArea, paSubject, promoter, year, status, channel].filter(
+    [geoMode, zone, paSubject, promoter, year, status, channel].filter(
       (item) => item !== ALL,
     ).length + Number(!!timelineRange);
   const hasContext = filteredProposals.some((proposal) =>
@@ -375,7 +373,7 @@ export function PropostePubbliche() {
     setYear(ALL);
     setStatus(ALL);
     setChannel(ALL);
-    setGeoArea(ALL);
+    setZone(ALL);
     setGeoMode("all");
     setTimelineRange(null);
   };
@@ -565,9 +563,7 @@ export function PropostePubbliche() {
                     <select
                       value={geoMode}
                       onChange={(event) => {
-                        const value = event.target.value as GeoMode;
-                        setGeoMode(value);
-                        if (value !== "georeferenced") setGeoArea(ALL);
+                        setGeoMode(event.target.value as GeoMode);
                       }}
                     >
                       <option value="all">Tutte</option>
@@ -578,20 +574,15 @@ export function PropostePubbliche() {
                     </select>
                   </label>
                   <label>
-                    Area locale
+                    Zona
                     <select
-                      value={geoArea}
-                      onChange={(event) => {
-                        const value = event.target
-                          .value as SelectFilter<ProposalGeoArea>;
-                        setGeoArea(value);
-                        if (value !== ALL) setGeoMode("georeferenced");
-                      }}
+                      value={zone}
+                      onChange={(event) => setZone(event.target.value)}
                     >
-                      <option value={ALL}>Tutte le aree</option>
-                      {geoAreas.map((item) => (
-                        <option key={item} value={item}>
-                          {PROPOSAL_GEO_AREA_LABELS[item]}
+                      <option value={ALL}>Tutte le zone</option>
+                      {zones.map(([id, name]) => (
+                        <option key={id} value={id}>
+                          {name}
                         </option>
                       ))}
                     </select>

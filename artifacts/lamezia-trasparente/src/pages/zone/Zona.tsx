@@ -5,14 +5,16 @@ import { ListSkeleton, MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { leggiCronaca, leggiFatti } from "@/lib/atlante/carta";
-import { STATISTICHE, numero } from "@/lib/atlante/statistiche";
-import { RAPPORTI, fattiDi, zonaIn, type FattiDiZona, type FattoDiZona, type Zona as Dati, type Zone } from "@/lib/atlante/zone";
+import { STATISTICHE, letta, numero } from "@/lib/atlante/statistiche";
+import { RAPPORTI, fattiDi, mediaCitta, valoreDi, type FattiDiZona, type FattoDiZona, type Zona as Dati, type Zone } from "@/lib/atlante/zone";
+import { comeZona } from "@/lib/zoneLuoghi";
 import { MappaZone } from "./MappaZone";
 import { usaZone } from "./usaZone";
 import { METODO } from "./Zone";
 import "./zone.css";
 
 const INDICI = ["residenti", "anziani", "giovani", "stranieri", "laureati", "occupati", "auto", "case"];
+const MEDIE = ["vendita", "affitto", "autobus", "bici"] as const;
 const GRUPPI = [
   { titolo: "Lavori e contratti", tipi: ["progetto", "programma", "intervento", "contratto"] },
   { titolo: "Atti e sedute", tipi: ["delibera", "determina", "consiglio", "commissione", "atto"] },
@@ -43,26 +45,24 @@ function Striscia({ valori, qui, citta }: { valori: number[]; qui: number; citta
   );
 }
 
-function ChiCiVive({ zona, zone }: { zona: Dati; zone: Zone }) {
-  const superficie = zone.zone.reduce((n, z) => n + z.km2, 0);
-  const righe = INDICI.flatMap((id) => {
-    const s = STATISTICHE.find((q) => q.id === id)!;
-    const qui = RAPPORTI[id](zona.dati, zona.km2), citta = RAPPORTI[id](zone.citta, superficie);
+type Indice = { id: string; qui: number | null; citta: number | null; valori: (number | null)[]; cifre?: number };
+function Indici({ titolo, voci, nota }: { titolo: string; voci: Indice[]; nota?: string }) {
+  const righe = voci.flatMap(({ id, qui, citta, valori, cifre }) => {
     if (qui === null || citta === null) return [];
-    const scrivi = (v: number) => numero(v, s.cifre) + (s.unita.startsWith("%") ? "%" : "");
-    return [{
-      id, nome: s.nome, unita: s.unita.startsWith("%") ? "" : s.unita, qui, citta, scrivi,
-      valori: zone.zone.map((z) => RAPPORTI[id](z.dati, z.km2)).filter((v) => v !== null),
-    }];
+    const s = letta(STATISTICHE.find((q) => q.id === id)!, true);
+    const scrivi = (v: number) => numero(v, cifre ?? s.cifre) + (s.unita.startsWith("%") ? "%" : "");
+    return [{ id, nome: s.nome, unita: s.unita.startsWith("%") ? "" : s.unita, qui, citta, scrivi, valori: valori.filter((v) => v !== null) }];
   });
+  if (!righe.length) return null;
+  const chiave = "zo-" + voci[0].id;
   return (
-    <section aria-labelledby="zo-vive">
-      <h2 id="zo-vive">Chi ci vive</h2>
+    <section aria-labelledby={chiave}>
+      <h2 id={chiave}>{titolo}</h2>
       <p className="zo-chiave" aria-hidden><i data-qui /> qui <i data-citta /> tutta la città <i /> le altre zone</p>
       <ul className="zo-indici">
         {righe.map(({ id, nome, unita, qui, citta, valori, scrivi }) => (
           <li key={id}>
-            <Link href={`/esplora/mappe?dato=${id}&per=zone`}>
+            <Link href={`/esplora/mappe?dato=${id}`}>
               <span>{nome}{unita && <small>{unita}</small>}</span>
               <span className="zo-valori"><b>{scrivi(qui)}</b><small>città {scrivi(citta)}</small></span>
               <Striscia valori={valori} qui={qui} citta={citta} />
@@ -70,7 +70,24 @@ function ChiCiVive({ zona, zone }: { zona: Dati; zone: Zone }) {
           </li>
         ))}
       </ul>
+      {nota && <p>{nota}</p>}
     </section>
+  );
+}
+function InNumeri({ zona, zone }: { zona: Dati; zone: Zone }) {
+  const superficie = zone.zone.reduce((n, z) => n + z.km2, 0);
+  return (
+    <>
+      <Indici titolo="Chi ci vive" voci={INDICI.map((id) => ({
+        id, qui: RAPPORTI[id](zona.dati, zona.km2), citta: RAPPORTI[id](zone.citta, superficie),
+        valori: zone.zone.map((z) => RAPPORTI[id](z.dati, z.km2)),
+      }))} />
+      <Indici titolo="Abitare e muoversi" nota="Medie della zona, pesate sulle case o su chi ci abita."
+        voci={MEDIE.map((id) => ({
+          id, qui: valoreDi(zona, id), citta: mediaCitta(zone, id), valori: zone.zone.map((z) => valoreDi(z, id)),
+          cifre: id === "bici" ? 1 : id === "autobus" ? 0 : undefined,
+        }))} />
+    </>
   );
 }
 
@@ -128,11 +145,9 @@ async function raccogli(zona: Dati, zone: Zone): Promise<Collegati> {
   const atti = fatti.status === "fulfilled" ? fatti.value.atti : [];
   let eventi: Voce[] = [];
   if (vivere.status === "fulfilled") {
-    const { events, foldRepeats, inRome, initial, places, selectEvents } = vivere.value;
-    const qui = new Map(Object.entries(places).map(([id, p]) =>
-      [id, !!p.point && p.precision !== "zona" && zonaIn(p.point, zone)?.id === zona.id]));
-    eventi = foldRepeats(selectEvents(events.filter((e) => qui.get(e.place)), initial, inRome(new Date())))
-      .map(({ event: e }) => ({ titolo: e.title, href: `/vivere-lamezia?evento=${encodeURIComponent(e.id)}`, nota: `${giorno(e.start.slice(0, 10))} · ${places[e.place].name}` }));
+    const { events, foldRepeats, inRome, initial, selectEvents, zoneOf } = vivere.value;
+    eventi = foldRepeats(selectEvents(events.filter((e) => zoneOf(e.place) === zona.id), initial, inRome(new Date())))
+      .map(({ event: e }) => ({ titolo: e.title, href: `/vivere-lamezia?evento=${encodeURIComponent(e.id)}`, nota: `${giorno(e.start.slice(0, 10))} · ${vivere.value.places[e.place].name}` }));
   }
   return {
     atti: Object.fromEntries(GRUPPI.map(({ titolo, tipi }) => [titolo, fattiDi(zona.id, atti.filter((a) => tipi.includes(a.tipo)), zone)])),
@@ -165,7 +180,8 @@ function CheCosaSuccede({ zona, zone }: { zona: Dati; zone: Zone }) {
         <Fatti key={titolo} titolo={titolo} propri={voci(dati.atti[titolo].propri)} larghi={voci(dati.atti[titolo].larghi)} />
       ))}
       <Fatti titolo="Cronaca" nota="Copertura della stampa. Non misura il rischio."
-        propri={voci(dati.cronaca.propri, false)} larghi={voci(dati.cronaca.larghi, false)} />
+        propri={voci(dati.cronaca.propri, false)} larghi={voci(dati.cronaca.larghi, false)}
+        altro={{ href: `/cronaca/?luogo=${encodeURIComponent(comeZona(zona.id))}`, nome: "Leggi nelle Cronache" }} />
       {dati.mancanti && (
         <p className="zo-azioni" role="alert">
           Una parte dei dati non si è caricata. <button type="button" onClick={() => setProva((n) => n + 1)}>Riprova</button>
@@ -218,7 +234,7 @@ export function Zona() {
         <span aria-hidden>Accanto</span>
         {zona.vicine.map((id) => <Link key={id} href={`/zone/${id}`}>{nome.get(id)}</Link>)}
       </nav>
-      <ChiCiVive zona={zona} zone={zone} />
+      <InNumeri zona={zona} zone={zone} />
       <CheCosaSuccede zona={zona} zone={zone} />
       <section aria-labelledby="zo-come">
         <h2 id="zo-come">Com’è fatta la zona</h2>

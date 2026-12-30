@@ -41,6 +41,15 @@ export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
     branch: "mappe",
+    kind: "revision",
+    title: "Tutto si legge per zona",
+    text: "Atlante, Cronache, agenda e proposte usano le stesse zone. Il dettaglio di ogni fonte resta a un tocco.",
+    href: "/esplora/mappe",
+    ref: 2762,
+  },
+  {
+    on: "2026-12-30",
+    branch: "mappe",
     kind: "section",
     title: "Le zone della città",
     text: "39 quartieri e frazioni, ognuno con residenti, lavori, atti ed eventi. Anche l’Atlante si legge per zona.",

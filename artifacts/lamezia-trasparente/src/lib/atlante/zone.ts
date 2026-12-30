@@ -1,6 +1,7 @@
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { apri, type Fatto, type Maglia } from "./carta";
 import { inMetri } from "./proiezione";
+import { AMPIO, minima } from "./regole";
 import { contiene, estensione, type Forma } from "./spalma";
 
 /**
@@ -26,6 +27,20 @@ export type DatiZona = {
   laureati: number;
   occupati: number;
 };
+/**
+ * Ciò che la fonte misura con tessere sue, riportato sulla zona. I prezzi
+ * pesano sulle case, autobus e bici sui residenti, la luce sulla superficie.
+ */
+export type Letture = {
+  /** Media, minimo e massimo fra le zone OMI che contano almeno il 10% delle case. */
+  vendita: [number, number, number] | null;
+  affitto: [number, number, number] | null;
+  luce: number;
+  bici: number | null;
+  autobus: number | null;
+  /** Incidenti con lesioni in tre anni e chilometri osservati. */
+  strade: [incidenti: number, km: number] | null;
+};
 export type Zona = {
   id: string;
   nome: string;
@@ -43,6 +58,7 @@ export type Zona = {
   /** Il punto più interno, in metri: lì sta il nome sulla mappa. */
   centro: [x: number, y: number];
   dati: DatiZona;
+  letture: Letture;
   forma: Forma;
 };
 type Quota = number | [zona: number, quota: number][];
@@ -88,16 +104,34 @@ export const RAPPORTI: Record<string, (d: DatiZona, km2: number) => number | nul
   case: (d) => quota(d.case, d.famiglie, d),
 };
 
+type Media = "vendita" | "affitto" | "autobus" | "bici";
+/** Il valore di una zona e quello della città: i prezzi pesano sulle case, il resto su chi ci abita. */
+export const valoreDi = ({ letture }: Zona, campo: Media) => {
+  const v = letture[campo];
+  return Array.isArray(v) ? v[0] : v;
+};
+export function mediaCitta({ zone }: Zone, campo: Media): number | null {
+  const peso = (z: Zona) => (campo === "vendita" || campo === "affitto" ? z.dati.case : z.dati.residenti);
+  const note = zone.flatMap((z) => { const v = valoreDi(z, campo); return v === null ? [] : [[v, peso(z)]]; });
+  const totale = note.reduce((n, [, p]) => n + p, 0);
+  return totale ? note.reduce((n, [v, p]) => n + v * p, 0) / totale : null;
+}
+
 /** Quanto di un luogo sta in ogni zona. La somma fa uno. */
 export function quoteDi(luogo: string, z: Zone): readonly (readonly [zona: number, quota: number])[] {
   const q = Object.hasOwn(z.luoghi, luogo) ? z.luoghi[luogo] : undefined;
   return q === undefined ? [] : typeof q === "number" ? [[q, 1]] : q;
 }
-/** «A Nicastro» non dice in quale zona: dividerlo ne farebbe un fatto di tutte. */
-const AMPIO = /^(catasto:[ABC]|quartiere:(nicastro|sambiase))$/;
+/** Le zone di un luogo, senza quelle che sfiora. «A Nicastro» non ne ha una. */
+export function zoneDelLuogo(luogo: string, z: Zone): (readonly [zona: number, quota: number])[] {
+  if (AMPIO.test(luogo)) return [];
+  const q = quoteDi(luogo, z).filter(([, n]) => n >= minima(luogo));
+  const totale = q.reduce((t, [, n]) => t + n, 0);
+  return q.map(([i, n]) => [i, n / totale] as const);
+}
 /** Un fatto vale uno: si divide fra i suoi luoghi, e ogni luogo fra le sue zone. */
 export function ripartisci(luoghi: readonly string[], z: Zone): Map<number, number> {
-  const noti = luoghi.filter((id) => !AMPIO.test(id)).map((id) => quoteDi(id, z)).filter((q) => q.length);
+  const noti = luoghi.map((id) => zoneDelLuogo(id, z)).filter((q) => q.length);
   const parti = new Map<number, number>();
   for (const q of noti) for (const [i, n] of q) parti.set(i, (parti.get(i) ?? 0) + n / noti.length);
   return parti;
@@ -105,11 +139,6 @@ export function ripartisci(luoghi: readonly string[], z: Zone): Map<number, numb
 /** `luogo` è quello per cui il fatto riguarda la zona, non sempre il primo citato. */
 export type FattoDiZona = Fatto & { luogo: string };
 export type FattiDiZona = { propri: FattoDiZona[]; larghi: FattoDiZona[] };
-/**
- * Una via che sfiora il confine non basta. Un atto su «Nicastro» vale per tutte
- * le sue zone, un episodio di cronaca noto solo «a Nicastro» per nessuna.
- */
-const minima = (luogo: string) => (/^(anncsu|strada):/.test(luogo) ? 0.05 : luogo.startsWith("catasto:") ? 2 : 0);
 /**
  * Che cosa riguarda una zona. Propri: il luogo ci sta almeno per metà.
  * Larghi: una via o un quartiere che attraversa più zone.

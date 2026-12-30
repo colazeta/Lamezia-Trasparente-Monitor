@@ -12,12 +12,12 @@ import "leaflet/dist/leaflet.css";
 
 import type { PublicProposal } from "@/data/propostePubbliche";
 import {
-  PROPOSAL_GEO_AREA_LABELS,
   PROPOSAL_GEO_PRECISION_LABELS,
   getProposalGeography,
   type ProposalGeoPoint,
 } from "@/data/proposalGeography";
 import { LAMEZIA_CENTER } from "@/lib/gis";
+import { nomiZone, zonaDelPunto } from "@/lib/zoneLuoghi";
 
 type LocatedProposalPoint = {
   proposal: PublicProposal;
@@ -110,7 +110,7 @@ export function ProposalMap({ proposals }: { proposals: readonly PublicProposal[
                   {point.label}
                 </div>
                 <div className="text-xs font-medium">
-                  {PROPOSAL_GEO_AREA_LABELS[point.area]}
+                  {nomiZone[zonaDelPunto(proposal.id, point.id) ?? ""]}
                 </div>
                 <div className="font-mono text-xs text-muted-foreground">
                   {point.latitude.toFixed(5)}, {point.longitude.toFixed(5)}

@@ -5,6 +5,7 @@
 // luoghi.json  la forma di ogni luogo del repertorio territoriale
 // zone.json    il catalogo delle zone, con i dati sommati e la quota di ogni luogo
 // zone-di-analisi.geojson, zone-sezioni.csv  il catalogo da scaricare
+// src/data/zoneLuoghi.json  la zona di eventi, proposte e luoghi di Cronache
 //
 // Metodo, fonti e limiti: docs/geo/atlante-unico.md e docs/geo/zone-di-analisi.md
 import assert from "node:assert/strict";
@@ -13,6 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { inMetri } from "../artifacts/lamezia-trasparente/src/lib/atlante/proiezione.ts";
+import { AMPIO, minima } from "../artifacts/lamezia-trasparente/src/lib/atlante/regole.ts";
 import { copri } from "../artifacts/lamezia-trasparente/src/lib/atlante/spalma.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -347,7 +349,7 @@ for (const riga of testo("data/raw/geo/anncsu_lamezia_indirizzario_20260602.csv"
   const c = riga.split(";");
   if (c[4]) ufficiali.set(c[2], c[4]);
 }
-const { geoEntity, registeredPlaces } = await repertorio();
+const { geoEntity, registeredPlaces, resolveGeography } = await repertorio();
 // Lo stradario ha anche vie senza civici: il nome basta per trovarne il disegno.
 for (const { id } of registeredPlaces()) {
   const [tipo, codice] = id.split(":"), p = tipo === "anncsu" && geoEntity(id);
@@ -505,9 +507,9 @@ for (const [nome, s] of strade)
   else if (s.point.length) luoghi["strada:" + nome] = { m: "punto", p: inMetri(...s.point).map(Math.round), r: 100 };
 luoghi.comune = { m: "comune" };
 // Cronache usa solo perimetri di una fonte, vie disegnate e punti: niente quartieri ricostruiti.
-for (const [, id, area] of testo("artifacts/lamezia-trasparente/src/lib/cronacaLuoghi.ts")
-  .matchAll(/\{ id: "([^"]+)"(?:[^\n]*area: "([^"]+)")?/g)) {
-  const usata = area ?? id;
+const diCronaca = [...testo("artifacts/lamezia-trasparente/src/lib/cronacaLuoghi.ts")
+  .matchAll(/\{ id: "([^"]+)"(?:[^\n]*area: "([^"]+)")?/g)].map(([, id, area]) => [id, area ?? id]);
+for (const [, usata] of diCronaca) {
   if (usata.startsWith("omi:")) {
     assert(zona(usata.slice(4)) >= 0, "Zona OMI sconosciuta: " + usata);
     luoghi[usata] = { m: "confine", z: zona(usata.slice(4)) };
@@ -599,6 +601,8 @@ function superficieKm2({ poligoni: p }) {
 const apri = (scarti) => { let x = 0, y = 0; return scarti.map((n, i) => (i % 2 ? (y += n) : (x += n))); };
 /** Quota di un luogo in ogni zona. Un punto sta in una zona sola, una via si divide fra i suoi civici, un’area per superficie. */
 function quote(l) {
+  // Un teatro «a Nicastro» sta in una zona sola, ma non sappiamo quale.
+  if (l.e && AMPIO.test(l.e)) return null;
   const { m, s, f, z, p, l: linee } = l.e ? luoghi[l.e] : l;
   if (m === "comune") return null;
   const n = new Map();
@@ -679,6 +683,63 @@ function interno({ coordinates }) {
   assert(meglio[2] > 0, "Zona senza un punto interno");
   return meglio.slice(0, 2).map(Math.round);
 }
+
+// ── Dalle tessere delle fonti alle zone ────────────────────────────────────
+// Prezzi, luce, autobus, bici e incidenti hanno tessere proprie. Qui diventano
+// una lettura della zona, con un peso dichiarato: docs/geo/zone-di-analisi.md
+const vuota = (valore = -1) => new Float32Array(suolo.length).fill(valore);
+const omi = vuota(), radianza = vuota(), passano = vuota(0);
+zone.forEach((z, i) => { for (const k of copri(inForma(z.geometria), MAGLIA)) omi[k] = i; });
+for (const c of luce) for (const k of copri(inForma(c.geometry), MAGLIA)) radianza[k] = c.radianza;
+for (const [, x, y, n] of fermate) for (const k of copri({ punti: [x, y], raggio: 400 }, MAGLIA)) passano[k] += n;
+/** Chi abita una sezione sta ovunque dentro la sezione: non sappiamo di più. */
+const celleDellaSezione = sezioni.map((s) => {
+  const celle = copri(inForma(s.geometry), MAGLIA);
+  return celle.length ? celle : [cellaDi(...metri(s.punto))];
+});
+function media(coppie) {
+  const peso = coppie.reduce((n, [, p]) => n + p, 0);
+  return peso > 0 ? coppie.reduce((n, [v, p]) => n + v * p, 0) / peso : null;
+}
+const ABITATA = 300;
+const letture = catalogo.zone.map((z, i) => {
+  const mie = sezioni.flatMap((_, k) => (zonaDellaSezione.get(numeroDi(sezioni[k].id)) === i ? [k] : []));
+  const residenti = mie.reduce((n, k) => n + (sezioni[k].residenti ?? 0), 0);
+  const case_ = new Map();
+  for (const k of mie) {
+    const n = censimento[k].properties.indicators_istat_2023?.abitazioni_totali ?? 0;
+    for (const q of celleDellaSezione[k]) case_.set(omi[q], (case_.get(omi[q]) ?? 0) + n / celleDellaSezione[k].length);
+  }
+  const tutte = [...case_.values()].reduce((a, b) => a + b, 0);
+  const prezzo = (campo, cifre) => {
+    const note = [...case_].filter(([q]) => q >= 0 && carta.zone.valori[campo][q] !== null).map(([q, n]) => [carta.zone.valori[campo][q], n]);
+    const coperte = note.reduce((n, [, p]) => n + p, 0);
+    // Senza una quotazione per metà delle case il valore parlerebbe d’altro.
+    if (!tutte || coperte < tutte / 2) return null;
+    const grandi = note.filter(([, n]) => n >= coperte / 10).map(([v]) => v);
+    return [media(note), Math.min(...grandi), Math.max(...grandi)].map((n) => tondo(n, cifre));
+  };
+  const diChiAbita = (valore, cifre) => (residenti < ABITATA ? null
+    : tondo(media(mie.flatMap((k) => { const v = valore(k); return v === null ? [] : [[v, sezioni[k].residenti ?? 0]]; })), cifre));
+  const buio = [];
+  suolo.forEach((q, k) => { if (q === i && radianza[k] >= 0) buio.push([radianza[k], 1]); });
+  return {
+    vendita: prezzo("vendita", 0), affitto: prezzo("affitto", 2), luce: tondo(media(buio), 1),
+    bici: diChiAbita((k) => sezioni[k].valori.bici, 1),
+    autobus: diChiAbita((k) => media(celleDellaSezione[k].map((q) => [passano[q], 1])), 0),
+    strade: null,
+  };
+});
+{
+  // Ogni tratto è un chilometro: incidenti e strada si dividono fra le zone che attraversa.
+  const somme = letture.map(() => [0, 0]);
+  for (const t of tratti) {
+    const q = quote({ m: "via", l: t.linee });
+    for (const [i, parte] of typeof q === "number" ? [[q, 1]] : q ?? []) { somme[i][0] += t.incidenti * parte; somme[i][1] += parte; }
+  }
+  // Un incrocio non è una strada osservata: almeno mezzo chilometro.
+  somme.forEach(([n, km], i) => { if (km >= 0.5) letture[i].strade = [tondo(n, 1), tondo(km, 1)]; });
+}
 const analisi = {
   edizione: catalogo.edizione, data: catalogo.data, comuni: catalogo.comuni, tipi: catalogo.tipi,
   origini: catalogo.origineDelNome, fonti: catalogo.fonti,
@@ -688,7 +749,7 @@ const analisi = {
     ...(antico[i] < 0.95 ? { parte: tondo(antico[i], 2) } : {}),
     sezioni: z.sezioni.length, km2: tondo(kmDiZona[i], 2),
     vicine: [...contatti[i]].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => catalogo.zone[k].id),
-    centro: interno(contorni[i]), dati: datiDi(perZona[i]), forma: poligoni(contorni[i], 8, 400),
+    centro: interno(contorni[i]), dati: datiDi(perZona[i]), letture: letture[i], forma: poligoni(contorni[i], 8, 400),
   })),
   // Un numero è la zona, una lista è zona e quota. Chi manca riguarda tutto il comune.
   luoghi: Object.fromEntries([
@@ -721,6 +782,40 @@ const tabella = "sezione_istat_2021,zona_id,zona,comune_storico,edizione\n" + se
   return [s.id, z.id, `"${z.nome}"`, `"${catalogo.comuni[z.comune]}"`, catalogo.edizione].join(",");
 }).join("\n") + "\n";
 
+// ── La zona di eventi, proposte e luoghi di Cronache ───────────────────────
+const idDi = (i) => catalogo.zone[i]?.id;
+const inPunto = (lat, lon) => idDi(suolo[cellaDi(...metri([lon, lat]))]);
+const senzaVuoti = (voci) => Object.fromEntries(voci.filter(([, v]) => (Array.isArray(v) ? v.length : v && Object.keys(v).length)));
+const { PROPOSAL_GEOGRAPHY } = await import("../artifacts/lamezia-trasparente/src/data/proposalGeography.ts");
+const zoneDi = (id) => {
+  const q = AMPIO.test(id) ? null : analisi.luoghi[id];
+  return q == null ? [] : typeof q === "number" ? [idDi(q)] : q.filter(([, n]) => n >= minima(id)).map(([i]) => idDi(i));
+};
+function nelTesto(testo) {
+  const trovati = resolveGeography(testo).map(({ id }) => ({ id, zone: zoneDi(id) })).filter(({ zone }) => zone.length);
+  // Una via nota solo dai civici può essere altrove: vale se non c’è di meglio.
+  const sicuri = trovati.filter(({ id }) => !(luoghi[id]?.m === "via" && luoghi[id].p));
+  const usati = sicuri.length ? sicuri : trovati;
+  // Un luogo preciso dice in quale tratto della via.
+  return [...new Set(usati.filter(({ zone }) => zone.length === 1 || !usati.some((u) => u.zone.length === 1 && zone.includes(u.zone[0]))).flatMap(({ zone }) => zone))];
+}
+const leggera = {
+  nomi: Object.fromEntries(catalogo.zone.map((z) => [z.id, z.nome])),
+  // Una via può stare in più zone, dalla più grande. «A Nicastro» in nessuna.
+  cronaca: senzaVuoti(diCronaca.map(([luogo, id]) => [luogo, zoneDi(id)])),
+  eventi: Object.fromEntries(Object.entries(web("src/data/vivere.json").places).flatMap(([id, { point, precision, area: dove }]) => {
+    // Un punto indicativo non corregge la zona scritta dalla fonte.
+    const scritta = ["strada", "zona"].includes(precision) && catalogo.zone.find((z) => z.nome === dove)?.id;
+    const z = scritta || (point && inPunto(...point));
+    return z ? [[id, z]] : [];
+  })),
+  punti: Object.fromEntries(Object.entries(PROPOSAL_GEOGRAPHY).flatMap(([id, { points }]) =>
+    points.flatMap((p) => { const z = inPunto(p.latitude, p.longitude); return z ? [[id + "/" + p.id, z]] : []; }))),
+  // Prima i punti verificati. Senza, i luoghi che la fonte nomina e che il repertorio conosce.
+  proposte: senzaVuoti(Object.entries(PROPOSAL_GEOGRAPHY).map(([id, { scope, label, points }]) => [id,
+    scope === "citywide" ? [] : points.length ? [...new Set(points.flatMap((p) => inPunto(p.latitude, p.longitude) ?? []))] : nelTesto(label)])),
+};
+
 /** Il repertorio dei luoghi è TypeScript con import senza estensione. */
 async function repertorio() {
   const { registerHooks } = await import("node:module");
@@ -733,10 +828,10 @@ async function repertorio() {
     },
   });
   const base = "../lib/civic-atlas/src/";
-  const { geoEntity, registeredPlaces } = await import(base + "geography.ts");
+  const { geoEntity, registeredPlaces, resolveGeography } = await import(base + "geography.ts");
   const { withGeoFrame } = await import(base + "geo-frames.ts");
   return {
-    registeredPlaces,
+    registeredPlaces, resolveGeography,
     geoEntity: (id) => {
       const p = geoEntity(id);
       return p && withGeoFrame(p);
@@ -750,6 +845,7 @@ const uscite = {
   [join(app, "public/data/atlante/zone.json")]: analisi,
   [join(app, "public/data/atlante/zone-di-analisi.geojson")]: scaricabile,
   [join(app, "public/data/atlante/zone-sezioni.csv")]: tabella,
+  [join(app, "src/data/zoneLuoghi.json")]: JSON.stringify(leggera, null, 1) + "\n",
 };
 let diversi = 0;
 for (const [file, dati] of Object.entries(uscite)) {

@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
 
+import { nomiZone, zonaDelPunto, zoneDellaProposta } from "../lib/zoneLuoghi";
 import { PUBLIC_PROPOSALS } from "./propostePubbliche";
 import {
   PROPOSAL_GEOGRAPHY,
   PROPOSAL_GEO_AREAS,
   getProposalGeography,
-  getProposalLocalGeoAreas,
   isProposalGeoreferenced,
-  proposalMatchesGeoArea,
 } from "./proposalGeography";
 
 describe("proposal geography", () => {
@@ -66,44 +65,24 @@ describe("proposal geography", () => {
     }
   });
 
-  it("keeps the local-area filter distinct from citywide scope", () => {
-    expect(getProposalLocalGeoAreas()).not.toContain("intera_citta");
-    expect(getProposalLocalGeoAreas()).toEqual(
-      expect.arrayContaining(["nicastro", "sambiase", "sant_eufemia", "costa"]),
-    );
+  it("reads every located proposal by analysis zone", () => {
+    for (const [id, { scope, points }] of Object.entries(PROPOSAL_GEOGRAPHY)) {
+      const zones = zoneDellaProposta(id);
+      if (scope === "citywide") expect(zones, id).toEqual([]);
+      for (const zone of zones) expect(nomiZone, id).toHaveProperty(zone);
+      for (const point of points)
+        expect(zones, id).toContain(zonaDelPunto(id, point.id));
+    }
   });
 
-  it("supports filtering proposals by geographic area independently of coordinate availability", () => {
-    expect(
-      proposalMatchesGeoArea(
-        "piazza-italia-sicurezza-prevenzione-2026",
-        "sant_eufemia",
-      ),
-    ).toBe(true);
-    expect(
-      proposalMatchesGeoArea(
-        "piazza-italia-sicurezza-prevenzione-2026",
-        "nicastro",
-      ),
-    ).toBe(false);
-    expect(
-      proposalMatchesGeoArea("asili-nido-continuita-servizio-2026", "nicastro"),
-    ).toBe(true);
-    expect(
-      proposalMatchesGeoArea("asili-nido-continuita-servizio-2026", "sambiase"),
-    ).toBe(true);
-    expect(
-      proposalMatchesGeoArea(
-        "asili-nido-continuita-servizio-2026",
-        "sant_eufemia",
-      ),
-    ).toBe(true);
-    expect(
-      proposalMatchesGeoArea(
-        "sant-eufemia-cimitero-accesso-custodia-vitale-2026",
-        "sant_eufemia",
-      ),
-    ).toBe(true);
+  it("finds the zone of a named place even without coordinates", () => {
+    expect(zoneDellaProposta("piazza-italia-sicurezza-prevenzione-2026")).toEqual(["sant-eufemia"]);
+    expect(zoneDellaProposta("asili-nido-continuita-servizio-2026")).toHaveLength(3);
+    expect(zoneDellaProposta("sant-eufemia-cimitero-accesso-custodia-vitale-2026")).toEqual(["sant-eufemia"]);
+    // La fonte scrive «frazione Magolà»: i civici sbagliati della via non contano.
+    expect(zoneDellaProposta("via-domenico-curcio-manutenzione-drenaggio-residenti-2026")).toEqual(["magola"]);
+    // Un teatro «a Sambiase» senza una posizione non prende una zona a caso.
+    expect(zoneDellaProposta("teatro-costabile-cronoprogramma-vescio-2026")).toEqual([]);
   });
 
   it("distinguishes geographic applicability from actual georeferencing", () => {

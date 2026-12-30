@@ -33,6 +33,7 @@ import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { ConfrontoAnnuale } from "./CronacaConfronto";
 import { Statistiche } from "./CronacaStatistiche";
+import { comeZona, nomiZone, scelte, zonaScelta, zoneDellaCronaca } from "@/lib/zoneLuoghi";
 import ipotesi from "@/data/cronacaIpotesi.json";
 import "./cronaca.css";
 import { SectionCover } from "@/components/layout/SectionCover";
@@ -168,7 +169,7 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno, vicini, apr
                     aria-label={"Mostra sulla mappa " + item.luogo.nome + " · " + item.title}>
                     <MapPin size={15} aria-hidden="true" />{item.luogo.nome}
                   </button>
-                  <small>{item.luogo.perimetro ?? "Area indicativa"}</small>
+                  <small>{doveSta(item.luogo)}</small>
                 </figcaption>
               </figure>
             )}
@@ -290,6 +291,12 @@ const ultimaFonte = (item: Episodio) => item.sources.at(-1)?.published_at ?? "";
 
 const placeLabel = (place: Episodio["luogo"]) =>
   place.livello === "Comune" ? "Solo comune indicato" : place.nome;
+/** Prima la zona. Un luogo troppo largo per averne una dice di chi è il perimetro. */
+function doveSta(luogo: Episodio["luogo"]) {
+  const zone = zoneDellaCronaca(luogo.id);
+  return zone.length > 2 ? `In ${zone.length} zone` : zone.map((z) => nomiZone[z]).join(" e ") || luogo.perimetro || "Area indicativa";
+}
+const zoneNote = scelte((archivio ?? []).flatMap((e) => zoneDellaCronaca(e.luogo.id)));
 const places = [...new Map((archivio ?? []).map(({ luogo }) => [luogo.id, luogo])).values()]
   .sort((a, b) => placeLabel(a).localeCompare(placeLabel(b), "it"));
 
@@ -422,7 +429,7 @@ export function Cronaca() {
     { key: "famiglia", label: f.famiglia },
     { key: "tipo", label: voci.find((v) => v.codice === f.tipo)?.tipologia },
     { key: "fonte", label: f.fonte },
-    { key: "luogo", label: place ? placeLabel(place) : "" },
+    { key: "luogo", label: place ? placeLabel(place) : nomiZone[zonaScelta(f.luogo)] ?? "" },
     {
       key: "sviluppi",
       label: f.sviluppi === "noti" ? "Con sviluppi" : f.sviluppi === "nessuno" ? "Senza sviluppi raccolti"
@@ -629,9 +636,14 @@ export function Cronaca() {
               Luogo indicato
               <select value={f.luogo} onChange={(e) => modifica({ luogo: e.target.value })}>
                 <option value="">Tutti i luoghi</option>
-                {places.map((place) => (
-                  <option value={place.id} key={place.id}>{placeLabel(place)}</option>
-                ))}
+                <optgroup label="Zone">
+                  {zoneNote.map(([id, nome]) => <option value={comeZona(id)} key={id}>{nome}</option>)}
+                </optgroup>
+                <optgroup label="Luoghi scritti nelle fonti">
+                  {places.map((place) => (
+                    <option value={place.id} key={place.id}>{placeLabel(place)}</option>
+                  ))}
+                </optgroup>
               </select>
             </label>
             <label>
