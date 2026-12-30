@@ -129,7 +129,7 @@ function Topic({
               {row.official.length > 1 && <b>{point}</b>} {title}{" "}
               {topic.acts?.[point] && (
                 <a href={topic.acts[point][1]} target="_blank" rel="noreferrer">
-                  Delibera {topic.acts[point][0]}
+                  Delibera {topic.acts[point][0]}, nota di pubblicazione
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               )}

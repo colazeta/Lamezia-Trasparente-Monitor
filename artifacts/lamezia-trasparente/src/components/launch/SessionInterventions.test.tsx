@@ -93,6 +93,10 @@ it("legge il dibattito per punto, senza minuti, con l’esito e le fonti", async
   expect(open.getByText("5 favorevoli · 13 contrari · 6 astenuti")).toBeTruthy();
   expect(open.getByRole("link", { name: "il Lametino" })).toBeTruthy();
   expect(row.closest("section")!.textContent).not.toMatch(/\d{1,2}:\d{2}/);
+  // La nota dice che l’atto è uscito, non com’è andato il voto.
+  fireEvent.click(talk.getByRole("button", { name: /Quattro debiti/ }));
+  expect(talk.getAllByRole("link", { name: /Delibera 8\d, nota di pubblicazione/ })).toHaveLength(4);
+  fireEvent.click(row);
   expect(window.location.search).toBe("?punto=9");
   expect(
     (await axe.run(container.querySelector("#ordine-del-giorno")!, {
