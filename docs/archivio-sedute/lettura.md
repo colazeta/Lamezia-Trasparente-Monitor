@@ -5,14 +5,15 @@ Nella scheda di una seduta con registrazione, sezione «Che cosa si è detto», 
 - incollare la trascrizione copiata da YouTube, minuti compresi
 - aprire un file SRT, VTT o TXT con i tempi
 - aprire un file lt-reading-1 prodotto dal convertitore qui sotto
+- aprire `testo.json`, il testo pronto per la firma, per vederlo com’è prima di pubblicarlo
 
 `src/lib/sessionWords.ts` raccoglie i sottotitoli in capoversi di circa un minuto e finestre di quindici, senza dedurre oratori, punti o presenze. La ricerca elenca i passaggi con il minuto. Dalla scheda il minuto sposta il video già nella pagina, altrove apre YouTube in una scheda nuova. Il componente mostra testo semplice, senza HTML, persistenza o invio al servizio. Il lettore di YouTube si carica solo dopo un clic.
 
-Se l’edizione firmata contiene testi della seduta, la scheda mostra quelli al posto della lettura locale. La consultazione dell’edizione parte solo quando si apre «Leggi le parole».
+Se il testo firmato della seduta è pubblicato, la scheda mostra quello al posto della lettura locale. Lo chiede una volta sola, all’apertura della pagina, a `/api/archivio-sedute/SEDUTA`.
 
 Le registrazioni elencate stanno in `src/data/sessionRecordings.ts`: solo video già revisionati nelle schede, con la durata scritta nella nota. Un test controlla la corrispondenza.
 
-Il testo integrale delle sedute non è pubblicato. Serve la decisione del titolare prevista dai moduli G01–G07 del [manuale](governance.md), distinta dal merge.
+Nessun testo integrale è pubblicato finora. Il titolare ha deciso come farlo il 29 dicembre 2026: vedi [governance](governance.md) e [procedura](testo-nella-scheda.md). La pubblicazione resta distinta dal merge.
 
  Non aprire materiali riservati in una pagina con estensioni o strumenti di analisi non controllati. Per richiudere la copia usare Chiudi testo.
 

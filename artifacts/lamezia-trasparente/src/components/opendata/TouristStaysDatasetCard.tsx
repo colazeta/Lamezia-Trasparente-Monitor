@@ -1,196 +1,79 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
+import { ArrowUpRight } from "lucide-react";
 import data from "@/data/lameziaTouristStays2025.json";
 import { TOURISM_DISCLOSURE_PROPOSAL_URL } from "@/data/tourismDataContext";
+import { count, decimal, Figures, Night, percent, Source, Steps, TONES, Values } from "./sheet/parts";
 
-const number = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
-const month = new Intl.DateTimeFormat("it-IT", {
-  month: "long",
-  timeZone: "UTC",
-});
-const licence = "https://creativecommons.org/licenses/by/4.0/";
+const month = new Intl.DateTimeFormat("it-IT", { month: "long", timeZone: "UTC" });
+const monthName = (period: string) => month.format(new Date(`${period}-01T00:00:00Z`));
 const methodology =
   "https://esploradati.istat.it/RefMeta/template/GenericMetadataTemplate.html?BaseUrlMDA=https%3A%2F%2Fesploradati.istat.it%2FMETADATA_API&lang=it&metadataSetId=MS_ISTAT_TOPMETA2&nodeId=DW&reportId=DCSC_TUR_C1";
-const linkStyle =
-  "inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4";
 
-const peak = data.months.reduce((best, row) =>
-  row.nights > best.nights ? row : best,
-);
-const maximum = Math.max(
-  ...data.months.flatMap((row) => [row.arrivals, row.nights]),
-);
-function monthName(period: string) {
-  return month.format(new Date(`${period}-01T00:00:00Z`));
-}
-
-function TouristStaysChart() {
-  const [selected, setSelected] = useState(peak);
-  const name = useId();
-  return (
-    <fieldset className="min-w-0">
-      <legend className="sr-only">
-        Confronta arrivi e pernottamenti per mese
-      </legend>
-      <output className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
-        <strong className="capitalize">{monthName(selected.period)}</strong>
-        <span>
-          <i className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-chart-1" />
-          {number.format(selected.arrivals)} arrivi
-        </span>
-        <span>
-          <i className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-chart-2" />
-          {number.format(selected.nights)} notti
-        </span>
-      </output>
-      <div className="mt-3 grid grid-cols-6 gap-x-1 gap-y-2 sm:grid-cols-12">
-        {data.months.map((row) => {
-          const label = monthName(row.period);
-          return (
-            <label className="relative cursor-pointer" key={row.period}>
-              <input
-                type="radio"
-                className="peer sr-only"
-                name={name}
-                value={row.period}
-                aria-label={`${label}, ${number.format(row.arrivals)} arrivi, ${number.format(row.nights)} notti`}
-                checked={selected.period === row.period}
-                onChange={() => setSelected(row)}
-              />
-              <span
-                aria-hidden="true"
-                className="block rounded-md pt-2 text-center text-xs capitalize hover:bg-muted peer-checked:bg-primary/10 peer-checked:font-bold peer-focus-visible:outline-2 peer-focus-visible:outline-primary"
-              >
-                <span className="flex h-24 items-end justify-center gap-0.5 border-b border-border sm:h-44 sm:gap-1">
-                  <span
-                    className="w-1/3 max-w-5 rounded-t-sm bg-chart-1"
-                    style={{ height: `${(100 * row.arrivals) / maximum}%` }}
-                  />
-                  <span
-                    className="w-1/3 max-w-5 rounded-t-sm bg-chart-2"
-                    style={{ height: `${(100 * row.nights) / maximum}%` }}
-                  />
-                </span>
-                <span className="block py-1.5">{label.slice(0, 3)}</span>
-              </span>
-            </label>
-          );
-        })}
-      </div>
-    </fieldset>
-  );
-}
+const peak = data.months.reduce((best, row) => (row.nights > best.nights ? row : best));
+const summer = data.months.slice(5, 9).reduce((sum, row) => sum + row.nights, 0);
 
 export function TouristStaysDatasetCard() {
+  const [selected, setSelected] = useState(peak);
   return (
-    <section
-      aria-labelledby="tourist-stays-heading"
-      className="space-y-4 border-t border-border py-4 sm:py-5"
-    >
-      <h2
-        id="tourist-stays-heading"
-        className="title-section"
+    <>
+      <Night
+        caption={`${monthName(selected.period)} ${data.year}`}
+        value={count(selected.nights)}
+        unit="notti"
+        aside={`${count(selected.arrivals)} arrivi`}
+        legend={[{ label: "Notti", tone: TONES[0] }, { label: "Arrivi", tone: TONES[1] }]}
       >
-        Arrivi e pernottamenti nel 2025
-      </h2>
-      <dl className="grid grid-cols-2 gap-3">
-        <div className="min-w-0">
-          <dt className="text-xs font-semibold sm:text-sm">Arrivi</dt>
-          <dd className="text-2xl font-bold tabular-nums">
-            {number.format(data.totals.arrivals)}
-          </dd>
-          <dd className="text-sm text-muted-foreground">
-            Registrazioni nelle strutture, anche ripetute.
-          </dd>
-        </div>
-        <div className="min-w-0">
-          <dt className="text-xs font-semibold sm:text-sm">Pernottamenti</dt>
-          <dd className="text-2xl font-bold tabular-nums">
-            {number.format(data.totals.nights)}
-          </dd>
-          <dd className="text-sm text-muted-foreground">
-            Notti nelle strutture («presenze» Istat).
-          </dd>
-        </div>
-      </dl>
-      <TouristStaysChart />
-      <p className="rounded-lg bg-muted/40 p-3 text-sm leading-6">
-        Dal 2025 Istat conta anche gli affitti privati senza impresa: i totali non
-        sono direttamente confrontabili con gli anni precedenti.
-      </p>
-      <details className="border-t border-border">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
-          Dati mese per mese
-        </summary>
-        <table className="mb-3 w-full table-fixed text-sm tabular-nums">
-          <caption className="sr-only">
-            Arrivi e pernottamenti per mese, Lamezia Terme, 2025
-          </caption>
-          <thead>
-            <tr className="border-b border-border">
-              <th className="w-[38%] py-2 text-left" scope="col">
-                Mese
-              </th>
-              <th className="w-[24%] py-2 text-right" scope="col">
-                Arrivi
-              </th>
-              <th className="py-2 text-right" scope="col">
-                Notti
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.months.map(({ period, arrivals, nights }) => (
-              <tr
-                key={period}
-                className="border-b border-border last:border-b-0"
-              >
-                <th
-                  scope="row"
-                  className="py-2 text-left font-medium capitalize"
-                >
-                  {monthName(period)}
-                </th>
-                <td className="py-2 text-right">{number.format(arrivals)}</td>
-                <td className="py-2 text-right">{number.format(nights)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
-      <div className="text-sm text-muted-foreground">
+        <Steps
+          legend="Confronta arrivi e pernottamenti per mese"
+          shape="group"
+          scale={count}
+          selected={selected.period}
+          onSelect={(key) => setSelected(data.months.find((row) => row.period === key) ?? peak)}
+          steps={data.months.map((row) => ({
+            key: row.period,
+            short: monthName(row.period).slice(0, 3),
+            parts: [row.nights, row.arrivals],
+            text: `${monthName(row.period)}, ${count(row.arrivals)} arrivi, ${count(row.nights)} notti`,
+          }))}
+        />
+      </Night>
+
+      <section className="ds-part" aria-labelledby="tourist-stays-heading">
+        <h2 id="tourist-stays-heading">Tutto il {data.year}</h2>
         <p>
-          Istat, Movimento dei clienti negli esercizi ricettivi · file del 15 luglio
-          2026, verificato il 9 dicembre 2026.
+          Dal 2025 Istat conta anche gli affitti privati senza impresa: i totali non sono
+          direttamente confrontabili con gli anni precedenti.
         </p>
-        <ul className="flex flex-wrap gap-x-4">
-          <li>
-            <a className={linkStyle} href={data.source.url}>
-              File originale Istat (ZIP)
-            </a>
-          </li>
-          <li>
-            <a className={linkStyle} href={methodology}>
-              Nota metodologica Istat
-            </a>
-          </li>
-          <li>
-            <a className={linkStyle} href={licence}>
-              Licenza CC BY 4.0
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div className="border-t border-border pt-2 text-sm text-muted-foreground">
-        <Link
-          id="tourism-stays-to-dossier"
-          className={linkStyle}
-          href={TOURISM_DISCLOSURE_PROPOSAL_URL}
-        >
-          Vedi la richiesta di dati pubblici sul turismo
+        <Figures items={[
+          { label: "Arrivi", value: count(data.totals.arrivals), detail: "Registrazioni, anche ripetute" },
+          { label: "Pernottamenti", value: count(data.totals.nights), detail: "Le «presenze» di Istat" },
+          { label: "Durata media", value: `${decimal(data.totals.nights / data.totals.arrivals)} notti`, detail: "Notti per ogni arrivo" },
+          { label: "Tra giugno e settembre", value: percent((100 * summer) / data.totals.nights), detail: "Delle notti dell’anno" },
+        ]} />
+        <p className="mt-4">Il dataset è di Istat, non dell’Osservatorio comunale.</p>
+        <Link id="tourism-stays-to-dossier" className="ds-link" href={TOURISM_DISCLOSURE_PROPOSAL_URL}>
+          Vedi la richiesta di dati pubblici sul turismo <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
-        <p>Il dataset è di Istat, non dell’Osservatorio comunale.</p>
-      </div>
-    </section>
+      </section>
+
+      <Values
+        title="Tutti i mesi"
+        caption={`Arrivi e pernottamenti per mese, Lamezia Terme, ${data.year}`}
+        head={["Mese", "Arrivi", "Notti"]}
+        rows={data.months.map((row) => [monthName(row.period), count(row.arrivals), count(row.nights)])}
+      />
+
+      <Source id="lamezia-tourist-stays-2025"
+        from={[{ label: "Istat, Movimento dei clienti negli esercizi ricettivi", url: data.source.url }]}
+        licence={{ label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" }}
+        also={[
+          { label: "File originale Istat (ZIP)", url: data.source.url },
+          { label: "Nota metodologica Istat", url: methodology },
+        ]}
+      >
+        <p>File Istat del 15 luglio 2026, verificato il 9 dicembre 2026.</p>
+      </Source>
+    </>
   );
 }

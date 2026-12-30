@@ -6,6 +6,10 @@ export type Product = {
   /** What the link opens, shown to readers. */
   source: string;
   url: string;
+  /** Atlas ids of the towns that the production rules name. */
+  places?: string[];
+  /** Title of the production rules, when `url` opens them. */
+  specification?: string;
 };
 
 export const products: Product[] = [
@@ -15,6 +19,8 @@ export const products: Product[] = [
     text: "Almeno il 90% di olive Carolea, raccolte entro il 15 gennaio.",
     source: "Gazzetta Ufficiale",
     url: "https://www.gazzettaufficiale.it/eli/gu/2026/07/30/175/sg/pdf",
+    places: ["comune:079160"],
+    specification: "Disciplinare dell’Olio Lametia DOP",
   },
   {
     id: "vino",
@@ -22,6 +28,8 @@ export const products: Product[] = [
     text: "Bianco, rosso e rosato da nove comuni, tra cui Lamezia Terme.",
     source: "Disciplinare, copia AIS",
     url: "https://aisitalia.it/Disciplinari/Calabria/Lamezia.pdf",
+    places: ["comune:079160"],
+    specification: "Disciplinare del vino Lamezia DOC",
   },
   {
     id: "clementine",
@@ -39,8 +47,9 @@ export type Dish = {
   text: string;
 };
 
-export const feasts: { title: string; dishes: Dish[] }[] = [
+export const feasts: { id: "vigilia" | "pasqua"; title: string; dishes: Dish[] }[] = [
   {
+    id: "vigilia",
     title: "Vigilia di Natale",
     dishes: [
       { voce: "grispelli", name: "grispèlli", text: "Frittelle" },
@@ -50,6 +59,7 @@ export const feasts: { title: string; dishes: Dish[] }[] = [
     ],
   },
   {
+    id: "pasqua",
     title: "Pasqua",
     dishes: [
       {

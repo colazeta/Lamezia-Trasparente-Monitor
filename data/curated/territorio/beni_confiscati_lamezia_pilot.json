@@ -50,6 +50,11 @@
       },
       "manager": "Comunità Progetto Sud",
       "context": "Edificio confiscato e concesso dal Comune a uso sociale. Il complesso ospita da anni servizi e iniziative della Comunità Progetto Sud; la rifunzionalizzazione conclusa nel 2026 consolida attività rivolte all'autismo, alla prevenzione del gioco d'azzardo problematico e all'accoglienza e integrazione di adulti e minori.",
+      "window_labels": [
+        { "icon": "cura", "label": "Autismo" },
+        { "icon": "gioco", "label": "Contro l’azzardo" },
+        { "icon": "accoglienza", "label": "Accoglienza" }
+      ],
       "public_uses": [
         "servizi per persone con autismo",
         "prevenzione del gioco d'azzardo problematico",
@@ -134,6 +139,11 @@
       },
       "manager": "ASD Lucky Friends",
       "context": "Immobile confiscato affidato dal Comune all'ASD Lucky Friends e riutilizzato come presidio di inclusione. La rifunzionalizzazione conclusa nel 2026 amplia il centro con servizi per donne vittime di violenza e persone vulnerabili, una ludoteca e laboratori rivolti a giovani con disabilità.",
+      "window_labels": [
+        { "icon": "ascolto", "label": "Ascolto donne" },
+        { "icon": "ludoteca", "label": "Ludoteca" },
+        { "icon": "laboratorio", "label": "Laboratori" }
+      ],
       "public_uses": [
         "ascolto e supporto per donne vittime di violenza e persone vulnerabili",
         "ludoteca",

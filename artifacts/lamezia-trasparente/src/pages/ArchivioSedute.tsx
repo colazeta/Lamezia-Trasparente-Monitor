@@ -1,7 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { CouncilReader } from "./CouncilReader";
-import { RecordedSessions } from "@/components/launch/SessionReplay";
-import { Link } from "wouter";
+import { Link, Redirect } from "wouter";
 import {
   BookOpen,
   ChevronLeft,
@@ -607,8 +605,14 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
   );
 }
 
+/**
+ * La ricerca dentro i testi pubblicati. Senza testi sarebbe una seconda lista
+ * delle stesse sedute: si va all’elenco, che le ha già tutte.
+ */
 export function ArchivioSedute() {
   const feed = useSessionArchive();
+  if (feed.status !== "loading" && !feed.revision && !feed.items.length)
+    return <Redirect to="/convocazioni" replace />;
   return (
     <CivicDirectory
       section="Sedute e decisioni"
@@ -622,14 +626,7 @@ export function ArchivioSedute() {
         path="/archivio-sedute"
         noIndex
       />
-      <RecordedSessions />
       <Archive key={feed.revision} {...feed} />
-      <section className="mt-8 border-t border-border pt-6" aria-labelledby="archive-local">
-        <h2 id="archive-local" className="title-section">
-          Leggi una trascrizione tua
-        </h2>
-        <CouncilReader />
-      </section>
     </CivicDirectory>
   );
 }
