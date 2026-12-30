@@ -87,6 +87,7 @@ export function useSessionText(session: string) {
   const [unavailable, report] = useState(false);
   const [found, set] = useState<SessionDocument | null>(null);
   useEffect(() => {
+    if (!session) return;
     let request = new AbortController();
     async function load() {
       request.abort();

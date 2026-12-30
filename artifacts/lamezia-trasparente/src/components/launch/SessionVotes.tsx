@@ -298,12 +298,14 @@ function VoteItem({
   index,
   open,
   toggle,
+  reading,
   children,
 }: {
   d: Decision;
   index: number;
   open: boolean;
   toggle: () => void;
+  reading?: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -326,6 +328,7 @@ function VoteItem({
       {open && (
         <div className="sv-body">
           <VoteResult d={d}>{children}</VoteResult>
+          {reading}
         </div>
       )}
     </li>
@@ -374,13 +377,17 @@ function useOpen(rows: readonly Decision[]) {
 export function VoteAgenda({
   items,
   sources,
+  rowsForSession = decisions,
+  links,
 }: {
   items: readonly string[];
+  rowsForSession?: readonly Decision[];
+  links?: (point: number, title: string, act?: Decision) => ReactNode;
   sources: readonly { publicationNumber: string; sourceUrl?: string | null }[];
 }) {
   useVotesAnchor("ordine-del-giorno");
   const rows = items.map((title) =>
-    decisions.find(
+    rowsForSession.find(
       (d) => d.proposal && title.includes("(proposta n. " + d.proposal + ")"),
     ),
   );
@@ -389,12 +396,12 @@ export function VoteAgenda({
     <ol className="sv-agenda">
       {items.map((title, i) => {
         const d = rows[i];
-        if (!d) return <li key={title}>{title}</li>;
+        if (!d) return <li key={title}>{title}{links?.(i + 1, title)}</li>;
         const url = sources.find(
           (x) => x.publicationNumber === d.publication,
         )?.sourceUrl;
         return (
-          <VoteItem key={d.number} d={d} index={i} {...state(d)}>
+          <VoteItem key={d.number} d={d} index={i} {...state(d)} reading={links?.(i + 1, title, d)}>
             {url && (
               <a href={url} target="_blank" rel="noreferrer">
                 Delibera {d.number}
