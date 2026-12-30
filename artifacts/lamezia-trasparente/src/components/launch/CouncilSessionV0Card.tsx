@@ -345,7 +345,6 @@ export function CouncilSessionV0SummaryCard({
   archiveSearch?: string;
   noticeScope?: "multiple" | "single";
 }) {
-  const indexed = indexedCouncils.find(s=>canonicalCouncil(s.id)===session.id);
   const isDemo = session.isDemoFixture;
   const review = session.provenance?.sourceReviewStatus;
   const verifiedDate = officialSessionDate(session);
@@ -463,6 +462,7 @@ export function CouncilSessionV0Detail({
   tools?: ReactNode;
 }) {
   const isDemo = session.isDemoFixture;
+  const indexed = indexedCouncils.find(s=>canonicalCouncil(s.id)===session.id);
   const spoken = useSessionText(isDemo ? "" : session.id);
   // I numeri dei punti valgono solo se l’ordine del giorno è quello dell’avviso.
   const text = session.agenda.sourceStatus === "verificato" ? spoken : null;
@@ -485,7 +485,7 @@ export function CouncilSessionV0Detail({
   const agendaAvailable = (session.agenda.value?.length ?? 0) > 0;
   const displayTitle = sessionHeading(session);
   const detailStatusLabel =
-    session.sessionStatus.value === "programmata"
+    indexed ? "Svolta" : session.sessionStatus.value === "programmata"
       ? "Programmata"
       : session.sessionStatus.value === "svolta"
         ? "Svolta"
@@ -621,7 +621,7 @@ export function CouncilSessionV0Detail({
         <SectionCover
           section="sedute"
           back={back}
-          kicker={<SessionWhen session={session} full />}
+          kicker={indexed && !session.provenance ? <span className="session-when">Consiglio comunale</span> : <SessionWhen session={session} full />}
           title={displayTitle}
         >
           {withVotes && <p>12:08 · Sala consiliare Renato Luisi</p>}

@@ -50,7 +50,7 @@ it("keeps grouped agenda numbers and distinct vote times for the City One record
   expect(container.querySelector("iframe")?.src).toMatch(/R51NsBJswlo.*start=21540&/);
 });
 
-it.each(indexedCouncils)("compares edited and automatic passages inside $day", (s) => {
+it.each([...indexedCouncils])("compares edited and automatic passages inside $day", (s) => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({status:404}));
   const {container} = render(<IndexedCouncilView sitting={s} />);
   const passages = () => container.querySelectorAll("[data-passage]");
