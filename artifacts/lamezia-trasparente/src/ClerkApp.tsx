@@ -9,7 +9,6 @@ import {
 import { Route, Switch, useLocation } from "wouter";
 import { Toaster } from "sonner";
 
-import { CivicHelperProvider } from "@/components/helper/CivicHelperContext";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Router } from "./Router";
@@ -175,17 +174,15 @@ export default function ClerkApp({
         <ClerkQueryClientCacheInvalidator />
         <ThemeProvider>
           <TooltipProvider>
-            <CivicHelperProvider>
-              <Switch>
-                <Route path="/sign-in/*?">
-                  <SignInPage basePath={basePath} />
-                </Route>
-                <Route path="/sign-up/*?">
-                  <SignUpPage basePath={basePath} />
-                </Route>
-                <Route component={Router} />
-              </Switch>
-            </CivicHelperProvider>
+            <Switch>
+              <Route path="/sign-in/*?">
+                <SignInPage basePath={basePath} />
+              </Route>
+              <Route path="/sign-up/*?">
+                <SignUpPage basePath={basePath} />
+              </Route>
+              <Route component={Router} />
+            </Switch>
             <Toaster position="top-right" />
           </TooltipProvider>
         </ThemeProvider>

@@ -7,7 +7,8 @@ import { estensione, type Forma } from "@/lib/atlante/spalma";
 import {
   STATISTICHE, TEMI, prepara, temaDi, type Dati, type Riga,
 } from "@/lib/atlante/statistiche";
-import { Carta, vicino, type Traccia, type Vista } from "./Carta";
+import type { Vista } from "@/lib/atlante/fondo";
+import { Carta, vicino, type Traccia } from "./Carta";
 import { Intera, Legenda, Posizioni, Righe } from "./Pezzi";
 import "./atlante.css";
 

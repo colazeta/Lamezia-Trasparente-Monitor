@@ -1,4 +1,4 @@
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, expect, it } from "vitest";
 import {
   cleanup,
   fireEvent,
@@ -25,58 +25,54 @@ import {
   placesOnAtlas,
   type HistoricPlace,
 } from "@/data/tracceLuoghi";
+import { chronology, dateOf, dates, kindOf, kinds, spans, summaries } from "@/data/tracceTempo";
 import { entries } from "@/data/vocabolario";
 import { Leggende } from "@/pages/Leggende";
 import { buildHistoryGraph } from "@/lib/historyGraph";
 import { Tracce } from "@/pages/Tracce";
 import { geoEntity } from "../../../../lib/civic-atlas/src/geography";
 
-const map = vi.hoisted(() => ({
-  setView: vi.fn(),
-  fitBounds: vi.fn(),
-  getZoom: () => 12,
-  // Every place far from the others: one mark each.
-  project: () => ({ distanceTo: () => 100 }),
-}));
-vi.mock("react-leaflet", () => ({
-  MapContainer: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  Marker: ({
-    title,
-    eventHandlers,
-  }: {
-    title: string;
-    eventHandlers: { click: () => void };
-  }) => <button onClick={eventHandlers.click}>Segno: {title}</button>,
-  CircleMarker: () => null,
-  TileLayer: () => null,
-  Tooltip: () => null,
-  useMap: () => map,
-  useMapEvents: () => map,
-}));
-
 afterEach(() => {
   cleanup();
-  vi.clearAllMocks();
   history.replaceState(null, "", "/");
 });
 
-it("scende dal periodo più recente al più antico", () => {
+it("parte dal più antico e segue gli anni", () => {
   render(<Tracce />);
-  const headings = screen.getAllByRole("heading", { level: 2 });
-  expect(headings.map((h) => h.textContent)).toEqual(
-    periods.map((p) => p.name),
-  );
-  expect(periods[0].id).toBe("novecento");
-  expect(periods.at(-1)?.id).toBe("origini");
+  expect(chronology).toHaveLength(periods.length);
+  expect(chronology[0].id).toBe("origini");
+  expect(chronology.at(-1)?.id).toBe("novecento");
+  expect(
+    screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
+  ).toEqual(chronology.map((p) => p.name));
+  for (const [i, period] of chronology.entries()) {
+    const [from, to] = spans[period.id];
+    expect(from, period.id).toBeLessThan(to);
+    if (i) expect(from, period.id).toBeGreaterThanOrEqual(spans[chronology[i - 1].id][0]);
+    expect(summaries[period.id].trim(), period.id).not.toBe("");
+    const order = period.sights.map((s) => dates[s.id][0]);
+    expect(order, period.id).toEqual([...order].sort((a, b) => a - b));
+  }
 });
 
-it("porta dall’indice a ogni periodo", () => {
+it("dà una data leggibile e un tipo a ogni traccia", () => {
+  expect(new Set(Object.keys(dates))).toEqual(new Set(traces.map((t) => t.sight.id)));
+  render(<Tracce />);
+  for (const { sight } of traces) {
+    expect(dateOf(sight).trim(), sight.id).not.toBe("");
+    expect(Object.hasOwn(kinds, kindOf(sight)), sight.id).toBe(true);
+    const summary = document.getElementById(sight.id)!.querySelector("summary")!;
+    expect(summary.querySelector("small")?.textContent).toBe(dateOf(sight));
+    expect(summary.querySelector("strong")?.textContent).toBe(sight.title);
+  }
+});
+
+it("porta dalla scala degli anni a ogni periodo", () => {
   render(<Tracce />);
   const index = screen.getByRole("navigation", { name: "Periodi" });
   for (const p of periods) {
-    expect(index.querySelector(`a[href="#${p.id}"]`)?.textContent).toBe(p.name);
+    expect(index.querySelector(`a[href="#${p.id}"] strong`)?.textContent).toBe(p.name);
+    expect(index.querySelector(`a[href="#${p.id}"] small`)?.textContent).toBe(p.years);
     expect(document.getElementById(p.id)?.tagName).toBe("SECTION");
   }
 });
@@ -87,7 +83,47 @@ it("dà un’ancora univoca a ogni periodo e a ogni traccia", () => {
   for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);
   render(<Tracce />);
   for (const { sight } of traces)
-    expect(document.getElementById(sight.id)?.tagName).toBe("ARTICLE");
+    expect(document.getElementById(sight.id)?.tagName).toBe("DETAILS");
+});
+
+it("apre la traccia indicata dall’indirizzo", () => {
+  history.replaceState(null, "", traceHref("enrico"));
+  render(<Tracce />);
+  expect((document.getElementById("enrico") as HTMLDetailsElement).open).toBe(true);
+  expect(document.querySelectorAll("details[open]")).toHaveLength(1);
+});
+
+it("cerca fra titoli, testi, date e luoghi, e mostra solo le epoche trovate", () => {
+  render(<Tracce />);
+  const search = screen.getByRole("searchbox");
+  fireEvent.change(search, { target: { value: "BRÉBION" } });
+  fireEvent.change(search, { target: { value: "castello di nicastro" } });
+  const shown = Array.from(document.querySelectorAll(".tr-voce"), (el) => el.id);
+  expect(shown.length).toBeGreaterThan(0);
+  expect(shown.length).toBeLessThan(traces.length);
+  for (const sight of tracesIn("castello")) expect(shown).toContain(sight.id);
+  expect(screen.queryByRole("navigation", { name: "Periodi" })).toBeNull();
+  fireEvent.change(search, { target: { value: "zzzz" } });
+  expect(screen.getByRole("status").textContent).toBe("Nessuna traccia trovata");
+  fireEvent.change(search, { target: { value: "" } });
+  expect(document.querySelectorAll("section.tr-period")).toHaveLength(periods.length);
+});
+
+it("apre il confronto anche quando la ricerca non lo comprende", () => {
+  history.replaceState(null, "", "/tracce/?q=mastio");
+  render(<Tracce />);
+  const link = screen.getAllByRole("link", { name: /^Confronta con/ })[0];
+  const id = link.getAttribute("href")!.split("#")[1];
+  expect(document.getElementById(id)).toBeNull();
+  fireEvent.click(link);
+  expect(location.search).toBe("");
+  expect((document.getElementById(id) as HTMLDetailsElement).open).toBe(true);
+});
+
+it("porta i vecchi indirizzi di Lamezia nel tempo alla linea del tempo", () => {
+  history.replaceState(null, "", "/tracce/?vista=tempo&epoca=romani");
+  render(<Tracce />);
+  expect(screen.getByRole("navigation", { name: "Periodi" })).toBeTruthy();
 });
 
 it("collega ogni parola alla voce del Vocabolario", () => {
@@ -177,54 +213,51 @@ it("georeferenzia ogni luogo e ne dichiara la precisione", () => {
   expect(placesOnAtlas(null)).toEqual([]);
 });
 
-it("legge gli strati di un luogo dal più recente", async () => {
+it("legge un luogo dalla traccia più antica e porta all’Atlante", async () => {
   history.replaceState(null, "", placeHref("castello"));
   render(<Tracce />);
-  const card = await screen.findByRole("region", {
-    name: places.castello.name,
-  });
-  expect(
-    within(card)
-      .getAllByRole("listitem")
-      .map((li) => li.querySelector("p")?.firstChild?.textContent),
-  ).toEqual(["Angioini", "Svevi", "Normanni"]);
+  const card = await screen.findByRole("region", { name: places.castello.name });
+  const rows = within(card).getAllByRole("listitem");
+  expect(rows).toHaveLength(tracesIn("castello").length);
+  const order = chronology.map((p) => p.name);
+  const found = rows.map((li) =>
+    order.indexOf(li.querySelector("small span")?.textContent ?? ""),
+  );
+  expect(found).not.toContain(-1);
+  expect(found).toEqual([...found].sort((a, b) => a - b));
   const links = within(card)
     .getAllByRole("link")
     .map((a) => a.getAttribute("href"));
   for (const href of [
     traceHref("enrico"),
     "/leggende/?storia=ingrid",
-    "/temi/?luogo=edificio%3Acastello-normanno-svevo",
     "/atlante-territoriale/?luogo=edificio%3Acastello-normanno-svevo",
-    "https://www.openstreetmap.org/way/264774159",
   ])
     expect(links).toContain(href);
-  expect(map.setView).toHaveBeenCalledWith(
-    places.castello.at,
-    16,
-    expect.anything(),
-  );
 });
 
-it("sceglie un luogo dalla mappa e filtra per epoca", async () => {
+it("elenca i luoghi e filtra per epoca e per tipo", async () => {
   history.replaceState(null, "", "/tracce/?vista=luoghi");
   render(<Tracce />);
+  const listed = () =>
+    within(screen.getByRole("region", { name: "I luoghi" }))
+      .getAllByRole("link")
+      .map((a) => a.querySelector("strong")?.textContent);
   const epoch = await screen.findByRole("combobox", { name: "Epoca" });
-  expect(screen.getAllByRole("button", { name: /^Segno/ })).toHaveLength(
-    placeIds.length,
-  );
+  expect(listed()).toHaveLength(placeIds.length);
   fireEvent.change(epoch, { target: { value: "brettii" } });
   expect(location.search).toBe("?vista=luoghi&epoca=brettii");
-  expect(
-    screen
-      .getAllByRole("button", { name: /^Segno/ })
-      .map((b) => b.textContent),
-  ).toEqual(["Segno: " + places.terina.name, "Segno: San Sidero"]);
-  fireEvent.click(screen.getByRole("button", { name: "Segno: San Sidero" }));
+  expect(new Set(listed())).toEqual(new Set([places.terina.name, "San Sidero"]));
+  fireEvent.click(screen.getByRole("link", { name: /^San Sidero/ }));
   expect(screen.getByRole("region", { name: "San Sidero" })).toBeTruthy();
   fireEvent.click(screen.getByRole("link", { name: "Chiudi la scheda" }));
   expect(screen.queryByRole("region", { name: "San Sidero" })).toBeNull();
   expect(location.search).toBe("?vista=luoghi&epoca=brettii");
+  fireEvent.change(epoch, { target: { value: "" } });
+  fireEvent.click(screen.getByRole("button", { name: kinds.reperto }));
+  expect(location.search).toBe("?vista=luoghi&tipo=reperto");
+  expect(listed().length).toBeGreaterThan(0);
+  expect(listed().length).toBeLessThan(placeIds.length);
 });
 
 it("rende raggiungibile almeno una fonte per ogni traccia", () => {
@@ -248,7 +281,6 @@ it("rende raggiungibile almeno una fonte per ogni traccia", () => {
 it("dichiara i limiti della raccolta", () => {
   render(<Tracce />);
   expect(screen.getByText(/Raccolta parziale/)).toBeTruthy();
-  expect(screen.getByText(/non c’è un dominio stabile/)).toBeTruthy();
 });
 
 it("non compare nelle ricerche civiche per coincidenze di lettere", () => {

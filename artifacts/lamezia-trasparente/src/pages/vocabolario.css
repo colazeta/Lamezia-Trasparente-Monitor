@@ -32,11 +32,9 @@
 .voc-cross,
 .voc-alphabet,
 .voc-method summary,
-.voc-atlas,
 .voc-tabs button,
 .voc-propose,
 .voc-shuffle,
-.voc-place,
 .voc-reading-heading {
   display: flex;
   align-items: center;
@@ -65,23 +63,10 @@
   mix-blend-mode: screen;
   filter: invert(1) hue-rotate(180deg);
 }
-.voc-places,
 .voc-label {
   color: var(--rust);
   font-size: var(--type-12);
   font-weight: 700;
-}
-.voc-places {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  white-space: pre-wrap;
-}
-.voc-places::before {
-  content: "";
-  width: 2.1rem;
-  height: 1px;
-  background: currentColor;
 }
 .voc h1 {
   margin: 0.72rem 0 0.65rem;
@@ -128,8 +113,7 @@
 }
 .voc-tabs button:hover,
 .voc-propose:hover,
-.voc-copy button:hover,
-.voc-place:hover {
+.voc-copy button:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -350,24 +334,6 @@
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
 }
-.voc-place {
-  width: fit-content;
-  gap: 0.32rem;
-}
-.voc-place svg {
-  color: var(--rust);
-}
-.voc-form + .voc-form {
-  margin-top: 0.9rem;
-}
-.voc-form b {
-  display: block;
-  font: bold var(--type-24)/1.25 var(--serif);
-}
-.voc-form small {
-  display: block;
-  margin: 0.1rem 0 0.2rem;
-}
 .voc-cite,
 .voc-biblio a,
 .voc form a {
@@ -376,10 +342,6 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
-}
-.voc-form .voc-cite {
-  display: block;
-  width: fit-content;
 }
 .voc-origin + .voc-origin {
   margin-top: 1rem;
@@ -465,10 +427,6 @@
   max-width: 76ch;
   font-size: var(--type-16);
 }
-.voc-atlas {
-  flex-wrap: wrap;
-  margin-top: 1.2rem;
-}
 .voc dialog {
   margin: auto;
   width: min(35rem, 94vw);
@@ -502,12 +460,6 @@
   color: var(--soft);
   font-size: var(--type-14);
   margin: 0.8rem 0;
-}
-.voc-atlas {
-  gap: 0.75rem 1.65rem;
-}
-.voc-atlas a {
-  color: var(--soft);
 }
 .voc-reading-heading {
   margin-top: 0.7rem;
@@ -575,9 +527,6 @@
   .voc h1 {
     font-size: 5.6vw;
   }
-  .voc-places {
-    font-size: var(--type-12);
-  }
   .voc-tools {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -589,9 +538,6 @@
   }
   .voc-alphabet button {
     min-width: 2rem;
-  }
-  .voc-form b {
-    font-size: var(--type-20);
   }
   .voc-card > .voc-bar {
     flex-wrap: wrap;
@@ -615,14 +561,6 @@
     text-align: center;
     padding: 1.2rem 0 0.2rem;
     gap: 0.4rem;
-  }
-  .voc-places {
-    justify-content: center;
-    letter-spacing: 0.09em;
-    font-size: var(--type-12);
-  }
-  .voc-places::before {
-    display: none;
   }
   .voc h1 {
     font-size: clamp(2rem, 10.65vw, 3.25rem);
@@ -649,8 +587,7 @@
     font-size: var(--type-12);
     padding: 0.04rem 0.28rem;
   }
-  .voc-tabs svg,
-  .voc-long {
+  .voc-tabs svg {
     display: none;
   }
   /* Salva, copia e avanti stanno su una riga: il collegamento resta icona. */
@@ -745,17 +682,12 @@
   .voc-method {
     margin-top: 1.8rem;
   }
-  .voc-atlas {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 @media (max-width: 23rem) {
   .voc-tabs {
     gap: 0.75rem;
   }
-  .voc-tabs span,
-  .voc-propose svg {
+  .voc-tabs span {
     display: none;
   }
   .voc-alphabet button {
@@ -783,7 +715,6 @@
   .voc-tools,
   .voc-card .voc-copy,
   .voc-method,
-  .voc-atlas,
   .voc-alphabet {
     display: none;
   }
@@ -834,22 +765,13 @@
   font: var(--type-20)/1.4 var(--serif);
 }
 @media (max-width: 53rem) {
-  .voc-tabs svg,
-  .voc-long {
+  .voc-tabs svg {
     display: none;
   }
 }
 @media (max-width: 33rem) {
-  .voc-tabs span,
-  .voc-propose > span {
+  .voc-tabs span {
     display: none;
-  }
-  .voc .voc-propose svg {
-    display: inline-block;
-  }
-  .voc-propose {
-    min-width: 2rem;
-    justify-content: center;
   }
   .voc-tabs {
     flex: 1;
@@ -935,8 +857,7 @@
   gap: 0.45rem;
 }
 .voc-actions,
-.voc-actions button,
-.voc-related {
+.voc-actions button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -952,21 +873,12 @@
   font-weight: 650;
   color: var(--ink);
 }
-.voc-related {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin: 2rem 0;
-}
 .voc[data-expanded="false"] #voc-filters {
   display: none;
 }
 .voc-controls .voc-tools {
   grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   margin-top: 0;
-}
-.voc-form u {
-  color: var(--rust);
-  text-underline-offset: 0.14em;
 }
 .voc .voc-card h3 {
   display: flex;
@@ -1025,9 +937,6 @@
     border: 0;
     padding: 0;
     box-shadow: none;
-  }
-  .voc .voc-form small {
-    display: block;
   }
 }
 .voc {
@@ -1181,39 +1090,6 @@ body:has(.voc-cover) .civic-strip {
   border-radius: 0;
   box-shadow: none;
 }
-.voc-results .voc-variants {
-  margin: 0;
-}
-.voc-variants .voc-attestations {
-  background: hsl(var(--muted));
-  border-radius: var(--corner-panel);
-  padding: 4px 15px;
-  margin: 0;
-}
-.voc-attestations > div {
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 8px;
-  padding: 0.68rem 0;
-}
-.voc-attestations > div + div {
-  border-top: 1px solid var(--line);
-}
-.voc-attestations dd {
-  text-align: right;
-  margin: 0;
-}
-.voc-attestations dt {
-  font-size: var(--type-16);
-}
-.voc-attestations .voc-form b {
-  font-size: var(--type-20);
-}
-.voc-attestations .voc-form + .voc-form {
-  margin-top: 0.25rem;
-}
-.voc-variants .voc-note,
 .voc-results .voc-etymology {
   margin: 1rem 0 0;
 }
@@ -1246,29 +1122,6 @@ body:has(.voc-cover) .civic-strip {
   .voc-results .voc-card {
     padding-inline: 0.75rem;
   }
-  .voc-attestations {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-  }
-  .voc-variants .voc-attestations {
-    padding: 1.2rem 0;
-  }
-  .voc-attestations > div {
-    display: block;
-    padding: 0 1.25rem;
-  }
-  .voc-attestations > div + div {
-    border-top: none;
-    border-left: 1px solid var(--line);
-  }
-  .voc-attestations dd {
-    text-align: left;
-    margin-top: 0.35rem;
-  }
-  .voc-attestations .voc-form b {
-    font-size: var(--type-24);
-  }
   .voc-card p {
     max-width: 72ch;
   }
@@ -1291,5 +1144,10 @@ body:has(.voc-cover) .civic-strip {
   }
 }
 @media (pointer: coarse) {
-  .voc-biblio a, .voc-atlas a, .voc-related a { display: inline-block; padding-block: .35rem; }
+  .voc-biblio a { display: inline-block; padding-block: .35rem; }
 }
+
+/* Le grafie delle fonti, in fila e senza graduatoria. */
+.voc-spellings { margin: 0 0 .9rem; font-size: var(--type-17); line-height: 1.5; }
+.voc-spellings b { font: 600 var(--type-18)/1.3 var(--serif); }
+.voc-method .voc-propose { min-height: 2.75rem; margin-top: .5rem; color: var(--rust); }
