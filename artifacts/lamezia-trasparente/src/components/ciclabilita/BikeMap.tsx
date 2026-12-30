@@ -1,3 +1,4 @@
+import { etichetteZone } from "@/lib/zoneCitta";
 import { journeyCamera } from "@/lib/spatial/atlasJourney";
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
@@ -38,16 +39,6 @@ type Props = {
   setSection: (id: string) => void;
   setSegment: (index: number) => void;
 };
-const places = [
-  { name: "Nicastro", lat: 38.97006, lon: 16.31684, tier: 1 },
-  { name: "Sambiase", lat: 38.96542, lon: 16.28359, tier: 1 },
-  { name: "Sant’Eufemia", lat: 38.92712, lon: 16.24582, tier: 1 },
-  { name: "Marinella", lat: 38.92032, lon: 16.215, tier: 2 },
-  { name: "Ginepri", lat: 38.9008, lon: 16.222, tier: 2 },
-  { name: "Zangarona", lat: 38.9878, lon: 16.338, tier: 2 },
-  { name: "Caronte", lat: 38.9761, lon: 16.25, tier: 2 },
-  { name: "San Pietro Lametino", lat: 38.8694, lon: 16.27946, tier: 3 },
-];
 function textNode(label: string) {
   const el = document.createElement("span");
   el.textContent = label;
@@ -332,7 +323,7 @@ export function BikeMap(props: Props) {
             attribution='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>'
           />
         )}
-        <AtlasContext places={places} names base={!tiles} />
+        <AtlasContext places={etichetteZone} names base={!tiles} />
         <Layers {...props} reset={reset} tiles={tiles} />
       </MapContainer>
       <div className="bike-map-tools">

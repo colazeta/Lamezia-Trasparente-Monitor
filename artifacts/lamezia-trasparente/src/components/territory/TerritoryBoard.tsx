@@ -40,7 +40,7 @@ const descriptions: Record<Indicator, string> = {
   demandGap:
     "Quota di atti e sedute meno quota di proposte e segnalazioni. Il divario non misura quante richieste hanno ricevuto risposta.",
   populationGap:
-    "Quota di atti e sedute meno quota di residenti osservati nel 2023. I confini ISTAT comprendono Nicastro e Sambiase in un’unica località.",
+    "Quota di atti e sedute meno quota di residenti osservati nel 2023.",
   perThousand:
     "Atti e sedute ripartiti per 1.000 residenti osservati nel 2023. Servono almeno " +
     minimumResidents +
@@ -153,7 +153,9 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
     ? (raw as TerritoryLevel)
     : Object.hasOwn(index.places, pin)
       ? territoryLevel(index.places[pin])
-      : "quartieri";
+      : Object.keys(index.places).some((id) => id.startsWith("zona:"))
+        ? "zone"
+        : "quartieri";
   const key = query.get("misura") ?? "";
   const measure: Indicator =
     Object.hasOwn(indicators, key) &&
@@ -259,7 +261,7 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
       });
   }
   const censusParams = new URLSearchParams(
-    address("livello", "localita").split("?")[1],
+    address("livello", "zone").split("?")[1],
   );
   censusParams.set("misura", "populationGap");
   censusParams.delete("cercaArea");
@@ -420,7 +422,7 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
         {!hasPopulation(level) && (
           <p>
             Per confrontare i residenti apri{" "}
-            <Link href={residentLink}>località e frazioni ISTAT</Link>.
+            <Link href={residentLink}>il confronto fra le zone</Link>.
           </p>
         )}
         {level === "fogli" && (

@@ -9,7 +9,7 @@ export function Legenda({ quadro, statistica, zone = false }: { quadro: Quadro; 
   const quante = soglie.length + 1;
   const divergente = statistica.tipo === "maglia" && !!statistica.divergente;
   const massimo = Math.max(1, ...(conteggi ?? []));
-  const discreta = statistica.id === "bici";
+  const discreta = statistica.id === "bici" && !zone;
   const vuoti = quadro.disegno.tipo === "maglia" && quadro.disegno.valori.some((v) => v === null);
   return (
     <div className="au-legenda">

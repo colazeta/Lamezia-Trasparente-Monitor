@@ -1,3 +1,4 @@
+import { etichetteZone } from "@/lib/zoneCitta";
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -35,18 +36,10 @@ type Props = {
   pick: (node: number) => void;
   select: (key: string) => void;
 };
+/** I nomi delle zone, più il mare per orientarsi. */
 const places: [string, number, number][] = [
-  ["NICASTRO", 38.979, 16.319],
-  ["SAMBIASE", 38.972, 16.284],
-  ["SANT’EUFEMIA", 38.927, 16.255],
-  ["Caronte", 38.976, 16.253],
-  ["Fronti", 38.984, 16.348],
-  ["San Pietro Lametino", 38.869, 16.278],
-  ["Marinella", 38.929, 16.222],
-  ["Gabella", 38.986, 16.274],
-  ["Aeroporto", 38.904, 16.246],
+  ...etichetteZone.map(({ name, lat, lon }): [string, number, number] => [name, lat, lon]),
   ["Golfo di Sant’Eufemia", 38.905, 16.203],
-  ["Serra Castagna", 39.013, 16.248],
 ];
 
 function paint(map: L.Map, canvas: HTMLCanvasElement, p: Props) {

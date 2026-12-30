@@ -10,7 +10,6 @@ import { AtlasSwitcher } from "../AtlasShell";
 import { Air, Details, SirFacts, Sources } from "./Evidence";
 import ObservationMap from "./Map";
 import {
-  cellLocation,
   geo,
   relative,
   hour,
@@ -28,7 +27,7 @@ import "./observatory.css";
 
 const modes = {
   events: "Episodi",
-  zones: "Zone ricorrenti",
+  zones: "Zone",
   air: "Aria e vento",
 };
 type Mode = keyof typeof modes;
@@ -287,10 +286,9 @@ export default function Explorer() {
           </div>
           {mode === "zones" ? (
             <p className="oa-hint">
-              Celle di circa 1 km² con osservazioni in almeno due giorni
-              distinti. Le distanze partono dal centro della cella. Il calore
-              persistente può produrre più segnali. Le celle non misurano il
-              rischio.
+              Zone con osservazioni in almeno due giorni distinti. Le più
+              estese ne raccolgono di più. Il calore persistente può produrre
+              più segnali. I giorni non misurano il rischio.
             </p>
           ) : (
             <p className="oa-hint">
@@ -402,7 +400,7 @@ export default function Explorer() {
                       {zoneList
                         ? "Zone ricorrenti"
                         : cell
-                          ? "Zona " + cell.id
+                          ? cell.name
                           : "Registro degli episodi"}
                     </h2>
                     {cell ? (
@@ -437,8 +435,7 @@ export default function Explorer() {
                             onClick={() => toCell(c.id)}
                           >
                             <span>
-                              <b>Zona {c.id}</b>
-                              <small>{cellLocation(c.id)}</small>
+                              <b>{c.name}</b>
                               <small>
                                 {c.list.length} episodi · {c.years}{" "}
                                 {c.years === 1 ? "anno" : "anni"}

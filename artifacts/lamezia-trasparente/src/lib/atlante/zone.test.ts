@@ -5,7 +5,7 @@ import catalogo from "../../../../../data/processed/territorio/zone_analisi_lame
 import { componi, type Fatti, type Fatto } from "./carta";
 import { inMetri } from "./proiezione";
 import { contiene, superficie } from "./spalma";
-import { STATISTICHE, leggi, perZona, prepara } from "./statistiche";
+import { STATISTICHE, leggi, prepara } from "./statistiche";
 import { MINIMO, RAPPORTI, componiZone, fattiDi, quoteDi, ripartisci, zonaIn } from "./zone";
 
 const file = (nome: string) => JSON.parse(readFileSync(path.resolve(import.meta.dirname, "../../../public/data/atlante", nome), "utf8"));
@@ -111,11 +111,23 @@ describe("le statistiche per zona", () => {
     atti: [fatto(["quartiere:bella"]), fatto(["quartiere:nicastro"]), fatto(["area:fiala"])],
   };
 
-  it("somma i residenti e i fatti, non prezzi, voto e luce", () => {
-    for (const id of ["residenti", "anziani", "auto", "atti", "cronaca", "notizie"]) expect(perZona(statistica(id)), id).toBe(true);
-    for (const id of ["vendita", "affitto", "affluenza", "autobus", "bici"]) expect(perZona(statistica(id)), id).toBe(false);
-    for (const s of STATISTICHE.filter((s) => s.tipo === "maglia" && s.maglia === "sezioni" && perZona(s)))
-      expect(RAPPORTI, s.id).toHaveProperty(s.id);
+  it("legge per zona ogni statistica, dalle quotazioni al voto", () => {
+    for (const s of STATISTICHE.filter((s) => s.tipo !== "fatti")) {
+      const q = prepara(s, { carta, zone }, true)!;
+      expect(q.disegno.tipo === "maglia" && q.disegno.valori, s.id).toHaveLength(39);
+      expect(q.righe.length, s.id).toBeGreaterThan(s.id === "strade" ? 8 : 25);
+      expect(q.righe.every((r) => r.href?.startsWith("/zone/")), s.id).toBe(true);
+      expect(q.frase, s.id).toMatch(/^In tutta la città: /);
+      if (!(s.tipo === "maglia" && s.campo in RAPPORTI)) expect(zone.valori, s.id).toHaveProperty(s.id);
+    }
+  });
+
+  it("divide i voti fra le zone senza perderne la percentuale", () => {
+    // Votanti ed elettori del primo turno, sezione per sezione.
+    expect(zone.valori.affluenza.citta).toBeCloseTo(59.4, 0);
+    const { murone2, lomoro2 } = zone.valori;
+    murone2.zone.forEach((n, i) => { if (n !== null) expect(n + lomoro2.zone[i]!).toBeCloseTo(100, 0); });
+    expect(zone.valori.strade.zone.reduce<number>((n, v) => n + (v ?? 0), 0)).toBeCloseTo(zone.valori.strade.citta!, -1);
   });
 
   it("tace sulle quote quando i residenti sono pochi", () => {

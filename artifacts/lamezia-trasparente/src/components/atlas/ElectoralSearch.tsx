@@ -7,7 +7,7 @@ import {
   type RefObject,
 } from "react";
 import { ChartColumn, Pentagon, Search, Signpost, X } from "lucide-react";
-import { candidates, section, type Street } from "@/data/electoralAtlas";
+import { candidates, section, zonesOf, type Street } from "@/data/electoralAtlas";
 
 type Props = {
   streets: Street[] | null | undefined;
@@ -86,6 +86,9 @@ function find(
     }
   }
   if (q.length >= 3) {
+    for (let n = 1; n < 78; n++)
+      if (matches(fold(zonesOf(n))))
+        hits.push({ name: section(n), label: zonesOf(n), target: n });
     for (const { name, target, words } of roads) {
       if (matches(words))
         hits.push({ name, target, road: true, label: "Sez. " + target });

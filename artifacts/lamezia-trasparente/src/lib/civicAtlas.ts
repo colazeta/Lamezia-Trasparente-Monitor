@@ -1,6 +1,8 @@
 import { QueryClient, useQuery } from "@tanstack/react-query";
 import type { CivicIndex } from "../../../../lib/civic-atlas/src/types";
 import { withPublicBasePath } from "./publicBasePath";
+import { leggiZone } from "./atlante/zone";
+import { withZones } from "./civicZones";
 
 export * from "../../../../lib/civic-atlas/src/types";
 export * from "../../../../lib/civic-atlas/src/query";
@@ -23,13 +25,19 @@ export async function fetchAtlas(signal: AbortSignal): Promise<CivicIndex> {
   return index;
 }
 
+// Senza il catalogo delle zone l’indice resta consultabile per luogo.
+const byZone = async (index: CivicIndex) => {
+  const zones = await leggiZone().catch(() => null);
+  return zones ? withZones(index, zones) : index;
+};
+
 // Both atlases and civic search use the same release. Render it immediately,
 // then refresh live services independently of the static host's availability.
 export function useCivicAtlas(enabled = true) {
   const edition = useQuery(
     {
       queryKey: [atlasUrl],
-      queryFn: ({ signal }) => fetchAtlas(signal),
+      queryFn: async ({ signal }) => byZone(await fetchAtlas(signal)),
       enabled,
       staleTime: 120000,
       refetchInterval: 300000,
@@ -41,7 +49,9 @@ export function useCivicAtlas(enabled = true) {
     {
       queryKey: [atlasUrl, "live", edition.dataUpdatedAt],
       queryFn: async ({ signal }) =>
-        (await import("./civicLive")).refreshAtlas(edition.data!, signal),
+        byZone(
+          await (await import("./civicLive")).refreshAtlas(edition.data!, signal),
+        ),
       enabled: enabled && !!edition.data,
       staleTime: 120000,
       retry: false,

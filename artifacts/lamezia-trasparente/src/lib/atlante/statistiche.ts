@@ -26,6 +26,8 @@ type Base = {
   cifre?: number;
   /** Limiti superiori delle classi. Senza, si ricavano dai valori. */
   soglie?: number[];
+  /** Che cosa cambia quando si legge per zona. */
+  zona?: { titolo?: string; unita?: string; limite?: string; cifre?: number };
 };
 type DiMaglia = Base & {
   tipo: "maglia";
@@ -73,6 +75,7 @@ const sezione = (
 });
 const seggio = (campo: string, nome: string, titolo: string, periodo: string): DiMaglia => ({
   id: campo, nome, titolo, campo,
+  zona: { limite: "Stima: i confini delle sezioni elettorali sono ricostruiti." },
   unita: ["affluenza", "ballottaggio"].includes(campo) ? "% degli elettori" : "% dei voti validi", tipo: "maglia", maglia: "seggi", tessere: "sezioni",
   fonte: "Comune di Lamezia Terme", periodo, limite: "Confini delle sezioni stimati.",
 });
@@ -124,12 +127,14 @@ export const TEMI: Tema[] = [
         tipo: "maglia", maglia: "zone", campo: "vendita", tessere: "zone OMI",
         fonte: "Agenzia delle Entrate, OMI", periodo: "primo semestre 2026",
         limite: "Valore medio fra minimo e massimo della zona, non un prezzo di mercato.",
+        zona: { limite: "Media delle quotazioni, pesata sulle case. Non è un prezzo di mercato." },
       },
       {
         id: "affitto", nome: "Affitto", titolo: "Quanto costa affittare", unita: "€ al m² al mese",
         tipo: "maglia", maglia: "zone", campo: "affitto", tessere: "zone OMI",
         fonte: "Agenzia delle Entrate, OMI", periodo: "primo semestre 2026",
         limite: "Valore medio fra minimo e massimo della zona, non un canone reale.",
+        zona: { limite: "Media delle quotazioni, pesata sulle case. Non è un canone reale.", cifre: 2 },
       },
       sezione("case", "Case per famiglia", "Dove ci sono più case che famiglie", "case ogni 100 famiglie", { cifre: 0 }),
     ],
@@ -156,10 +161,12 @@ export const TEMI: Tema[] = [
         unita: "passaggi al giorno entro 400 m", soglie: [10, 25, 50, 100, 200],
         fonte: "Lamezia Multiservizi e OpenStreetMap", periodo: "feriale invernale",
         limite: "Molte fermate hanno una posizione indicativa. In linea d’aria.",
+        zona: { unita: "passaggi al giorno vicino a casa", limite: "In media per residente, entro 400 metri. Molte fermate hanno una posizione indicativa." },
       },
       sezione("bici", "Bicicletta", "Che cosa si raggiunge in 15 minuti", "servizi su 5", {
         cifre: 0, soglie: [0, 1, 2, 3, 4], fonte: "OpenStreetMap e ISTAT", periodo: "dicembre 2026",
         limite: "Stazione, scuola, ospedale, municipio e impianto sportivo. Tempi stimati.",
+        zona: { limite: "In media per residente. Stazione, scuola, ospedale, municipio e impianto sportivo.", cifre: 1 },
       }),
     ],
   },
@@ -168,9 +175,10 @@ export const TEMI: Tema[] = [
     schede: [{ href: atlases.roads.href, nome: "Sicurezza stradale" }],
     statistiche: [
       {
-        id: "strade", nome: "Per chilometro", titolo: "Incidenti con lesioni, chilometro per chilometro",
+        id: "strade", nome: "A2 e statali", titolo: "Incidenti con lesioni, chilometro per chilometro",
         unita: "incidenti in tre anni", cifre: 0, tipo: "tratti", soglie: [0, 2, 5, 10, 15],
         fonte: "ACI–ISTAT", periodo: "2023–2025", limite: "Solo A2, SS 18 e SS 280.",
+        zona: { titolo: "Incidenti con lesioni su A2, SS 18 e SS 280", limite: "Le altre zone non sono attraversate da queste strade." },
       },
       {
         id: "notizie", nome: "Dalla stampa", titolo: "Gli incidenti raccontati dai giornali",
@@ -444,14 +452,19 @@ export function punto(forma: Forma, x: number, y: number) {
   });
 }
 
-/** Si possono sommare i residenti e i fatti, non le quotazioni o le percentuali di voto. */
-export const perZona = (s: Statistica) =>
-  s.tipo === "fatti" || (s.tipo === "maglia" && s.maglia === "sezioni" && Object.hasOwn(RAPPORTI, s.campo));
+/** Come si chiama il dettaglio di una statistica, quando non si legge per zona. */
+export const dettaglioDi = (s: Statistica) =>
+  s.tipo === "maglia" ? { zone: "Zone OMI", sezioni: "Sezioni", seggi: "Seggi", luce: "Celle" }[s.maglia]
+    : { fatti: "Luoghi", fermate: "Fermate", tratti: "Chilometri", termici: "Segnali" }[s.tipo];
+/** La stessa statistica, con l’unità e il limite della lettura per zona. */
+export const perZona = (s: Statistica): Statistica => ({ ...s, ...s.zona });
 
-function diZona(s: DiMaglia | DiFatti, dati: Dati): Quadro | null {
+/** Una zona è vuota se il dato non la copre: su tre strade statali non passa per tutte. */
+function diZona(s: Statistica, dati: Dati): Quadro | null {
   const { zone, carta } = dati;
   if (!zone) return null;
   const pesi = zone.zone.map(() => 0);
+  const rapporto = s.tipo === "maglia" && Object.hasOwn(RAPPORTI, s.campo) ? RAPPORTI[s.campo] : undefined;
   let frase = "";
   if (s.tipo === "fatti") {
     const scelti = s.scegli(dati);
@@ -466,7 +479,7 @@ function diZona(s: DiMaglia | DiFatti, dati: Dati): Quadro | null {
     frase = `${conta(divisi, s.fatti)} in una zona o più.` + (resto ? ` ${conta(resto, s.fatti)} senza una zona.` : "");
   }
   const valori = zone.zone.map((z, i) =>
-    s.tipo === "fatti" ? pesi[i] / z.km2 : RAPPORTI[s.campo](z.dati, z.km2));
+    s.tipo === "fatti" ? pesi[i] / z.km2 : rapporto ? rapporto(z.dati, z.km2) : zone.valori[s.id].zone[i]);
   const maglia = comeMaglia(zone, {});
   const divergente = s.tipo === "maglia" && s.divergente;
   const soglie = divergente ? s.soglie! : classi(valori);
@@ -482,16 +495,16 @@ function diZona(s: DiMaglia | DiFatti, dati: Dati): Quadro | null {
       nota: s.tipo === "fatti" ? `su ${area(z.km2)}` : undefined,
     }];
   }).sort((a, b) => b.valore - a.valore || a.nome.localeCompare(b.nome, "it"));
-  if (s.tipo === "maglia") {
-    const u = s.unita.startsWith("%") ? "%" : "";
-    const citta = RAPPORTI[s.campo](zone.citta, superficie(carta.comune));
+  if (s.tipo !== "fatti") {
+    const u = s.unita.startsWith("%") ? "%" : s.unita.startsWith("€") ? " €" : "";
+    const citta = rapporto ? rapporto(zone.citta, superficie(carta.comune)) : zone.valori[s.id].citta;
     if (citta !== null) frase = `In tutta la città: ${numero(citta, s.cifre)}${u}.`;
   }
   return { soglie, conteggi, disegno: { tipo: "maglia", maglia, valori }, righe, frase, nomi: nomiDi(zone) };
 }
 
 export function prepara(s: Statistica, dati: Dati, zone = false): Quadro | null {
-  if (zone && (s.tipo === "maglia" || s.tipo === "fatti") && perZona(s)) return diZona(s, dati);
+  if (zone) return diZona(perZona(s), dati);
   if (s.tipo === "maglia") return diMaglia(s, dati.carta);
   if (s.tipo === "fatti") return diFatti(s, dati);
   if (s.tipo === "termici" && !dati.zone) return null;

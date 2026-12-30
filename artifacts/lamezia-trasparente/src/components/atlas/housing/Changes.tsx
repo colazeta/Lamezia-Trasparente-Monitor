@@ -415,8 +415,8 @@ function Finder({ rows, v, choose }: { rows: Row[]; v: View; choose: Select }) {
       )
       .sort(
         (a, b) =>
-          Number(norm(b.id) === query || b.name === "Sezione " + query) -
-          Number(norm(a.id) === query || a.name === "Sezione " + query),
+          Number(norm(b.id) === query || b.name.endsWith("sezione " + query)) -
+          Number(norm(a.id) === query || a.name.endsWith("sezione " + query)),
       )
       .map((r) => ({ r, hint: "", road: false }));
   }, [rows, v.layer, query, txt]);

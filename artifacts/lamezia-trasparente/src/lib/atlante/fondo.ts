@@ -1,4 +1,5 @@
 import fondo from "@/components/atlas/roads/context.json";
+import { etichetteZone } from "@/lib/zoneCitta";
 import { inMetri } from "./proiezione";
 import type { Forma } from "./spalma";
 
@@ -16,13 +17,8 @@ const [fx1, fy1] = inMetri(sud, est);
 export const FONDO = { dati: fondo, x0: fx0, y0: fy0, x1: fx1, y1: fy1 };
 /** Metri per pixel, dal più vicino al più lontano. */
 export const FINO = 1.2, LARGO = 110;
-const NOMI: [string, number, number, number][] = [
-  ["Nicastro", 38.978, 16.3194, 1], ["Sambiase", 38.969, 16.2805, 1], ["Sant’Eufemia", 38.9195, 16.254, 1],
-  ["Aeroporto", 38.906, 16.243, 2], ["San Pietro Lametino", 38.87, 16.278, 2], ["Marinella", 38.927, 16.218, 2],
-  ["Gabella", 38.984, 16.274, 3], ["Zangarona", 38.97, 16.348, 2], ["Fronti", 38.984, 16.349, 3],
-  ["Caronte", 38.965, 16.253, 3], ["Ospedale", 38.9583, 16.3003, 3], ["Area industriale", 38.862, 16.243, 2],
-];
-export const nomi = NOMI.map(([nome, lat, lon, grado]) => ({ nome, grado, punto: inMetri(lat, lon) }));
+/** I nomi delle zone: gli stessi su ogni mappa del sito. */
+export const nomi = etichetteZone.map(({ name, lat, lon, tier }) => ({ nome: name, grado: tier, punto: inMetri(lat, lon) }));
 const TOKEN = [
   "mare", "terra", "verde", "abitato", "acqua", "strada", "via", "confine", "fuori", "testo", "alone", "scelta", "traccia", "vuoto",
 ] as const;
