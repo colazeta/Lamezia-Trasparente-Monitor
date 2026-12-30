@@ -8,6 +8,15 @@ La versione e la data valgono per ciascuna delle schede seguenti. Ogni modifica 
 
 Fonti e limiti sono approfonditi nell’[audit giuridico](audit.md) e nella [verifica comunale](comune.md). Gli articoli senza altra specificazione si riferiscono al [regolamento (UE) 2016/679](https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02016R0679-20160504).
 
+## Pubblicazione per estratti · 31 dicembre 2026
+
+Per il Consiglio pubblico si può pubblicare un passaggio alla volta nella scheda della seduta. Questa modalità editoriale ha precedenza sulle regole dell’edizione integrale solo per gli estratti qui definiti. L’edizione completa mantiene il proprio percorso di verifica e firma.
+
+1. Usare materiali disponibili per la pubblicazione. Confrontare il passaggio con il testo automatico conservando le parole della fonte nella colonna originale. Verificare che entrambe le versioni riguardino lo stesso intervento, giorno e punto. Per il 19 maggio la fonte testuale è la lettura V9.2 da YouTube. Per il 28 dicembre sono i sottotitoli Facebook con tempi indicativi sul video City One.
+2. Pubblicare solo coppie rilette di interesse pubblico, senza riferimenti personali privati, accuse individuali, appelli o voti desunti dal parlato. Omettere nomi dubbi e trattenere entrambe le versioni se una è problematica. Una lacuna non blocca il resto.
+3. Gli estratti editoriali definitivi possono stare nei dati pubblici del sito con la normale revisione della modifica e i test. Tenere fuori dal repository audio, bozze, sottotitoli completi e note interne. Non serve una seconda firma per questi testi pubblici.
+4. Mostrare la revisione di default, l’originale automatico, il confronto e il minuto del video. Indicare sempre la copertura parziale. Per rettifiche o ritiro aggiornare insieme le due colonne, verificare la pagina pubblicata e riesaminare annualmente la selezione. Non promettere la cancellazione di copie già diffuse.
+
 ## Decisioni del titolare · 29 dicembre 2026
 
 Prese dal titolare del progetto per il **testo delle sedute pubbliche del Consiglio** (formato `lt-seduta-1`). Dove una scheda qui sotto dice altro, per quel testo vale questa tabella. Per gli altri documenti dell’archivio non cambia nulla.
