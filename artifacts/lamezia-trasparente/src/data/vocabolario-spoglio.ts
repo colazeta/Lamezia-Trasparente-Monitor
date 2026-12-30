@@ -7343,12 +7343,17 @@ export const spoglio: Entry[] = [
     "category": "pronome possessivo",
     "italian": "i suoi, i propri familiari",
     "definition": "Nel sintagma ddi sua indica i parenti della persona di cui si parla.",
-    "spelling": "sua",
-    "readingId": "sesto86-parentado",
-    "loc": "Estratto HTML, righe 154–158"
-  }
-,
-  {
+    "forms": [
+      {
+        "spelling": "sua",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 154–158",
+        "kind": "Testo",
+        "readingId": "sesto86-parentado"
+      }
+    ]
+  },  {
     "id": "sesto86-sulu",
     "lemma": "sulu",
     "category": "aggettivo",
