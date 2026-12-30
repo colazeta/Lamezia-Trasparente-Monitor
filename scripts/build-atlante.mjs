@@ -258,7 +258,8 @@ const fermate = [...passaggi].flatMap(([chiave, n]) => {
 
 const confine = read("data/processed/territorio/lamezia_confine_comunale.geojson").features[0].geometry;
 const carta = {
-  comune: poligoni(confine, 10),
+  // Il bordo delle sezioni: combacia con le zone. Il confine del progetto è più grossolano.
+  comune: poligoni(inPoligoni(fondi(censimento.map((f) => f.geometry))), 10),
   zone: {
     nomi: zone.map((z) => z.nome),
     forme: zone.map((z) => poligoni(z.geometria, 10, 400)),
@@ -538,10 +539,12 @@ function fondi(geometrie) {
     }
   return anelli;
 }
-const inGradi2 = (a) => Math.abs(a.reduce((s, [x, y], i) => {
-  const [u, v] = a[(i + 1) % a.length];
-  return s + x * v - u * y;
-}, 0));
+function inGradi2(a) {
+  return Math.abs(a.reduce((s, [x, y], i) => {
+    const [u, v] = a[(i + 1) % a.length];
+    return s + x * v - u * y;
+  }, 0));
+}
 /** Un anello dentro un altro è un vuoto. */
 function inPoligoni(anelli) {
   const pieni = [];

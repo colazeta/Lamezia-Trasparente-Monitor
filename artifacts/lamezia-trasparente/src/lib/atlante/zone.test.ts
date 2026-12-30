@@ -33,7 +33,8 @@ describe("il catalogo delle zone", () => {
 
   it("copre il comune senza buchi e con le vicine reciproche", () => {
     const somma = zone.zone.reduce((n, z) => n + superficie(z.forma), 0);
-    expect(Math.abs(somma - superficie(carta.comune))).toBeLessThan(1);
+    expect(Math.abs(somma - superficie(carta.comune))).toBeLessThan(0.3);
+    expect(carta.comune.poligoni).toHaveLength(1);
     for (const z of zone.zone) {
       expect(z.forma.poligoni, z.nome).toHaveLength(1);
       expect(contiene(z.forma, ...z.centro), z.nome).toBe(true);
