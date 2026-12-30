@@ -620,10 +620,20 @@ const DECEMBER_20_LATE_EVENING_COMMISSION_CHECKED_AT =
 const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
   "2026-12-21T17:31:42+01:00";
 const DECEMBER_26_SESSION_CHECKED_AT = "2026-12-26T05:34:00+01:00";
+const DECEMBER_30_COUNCIL_REVIEWED_AT = "2026-12-30T04:56:00+01:00";
+const DECEMBER_30_GAZZETTA_PREVIEW = {
+  title: "Lamezia Terme, Consiglio comunale “infuocato” su attività culturali e di fine anno",
+  url: "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/30/lamezia-terme-consiglio-comunale-infuocato-su-attivita-culturali-e-di-fine-anno-12ff085f-5a90-49ac-9784-dfaf76a0b810/",
+  publisher: "Gazzetta del Sud",
+  publishedAt: "2026-12-30T03:30:00+01:00",
+  relationship: "same_session" as const,
+  reviewedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
+};
+
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-29T04:53:00+01:00",
-  searchNote: "Ricerca con Parallel Search, verifica delle fonti originali. L’anteprima pubblica della Gazzetta del Sud del 29 dicembre identifica la seduta del giorno precedente e i 28 punti, tra cui i tributi. L’articolo resta contesto editoriale. Sullo stesso URL City One è disponibile il replay, di circa 6 ore e 30 minuti. Né gli articoli né il video verificano svolgimento ufficiale, integrità della ripresa, votazioni o esiti. Nella pagina più recente dell’Albo non sono emersi nuovi atti consiliari associabili; la finestra resta aperta.",
+  checkedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
+  searchNote: "Parallel Search e verifica diretta della parte pubblica di Gazzetta del Sud, dell’Albo e del canale City One. L’anteprima del 30 dicembre distingue il Consiglio del 28, con il trasporto scolastico e i debiti fuori bilancio, da quello previsto per il 30. Il replay City One è ancora disponibile allo stesso URL. Non sono stati acquisiti verbali o delibere consiliari: articoli e video non attestano svolgimento ufficiale, completezza, votazioni o esiti.",
   articles: [
     {
       title: "LameziaEuropa, atteso il Cda con la probabile nomina di Angelo Ferraro alla presidenza",
@@ -706,6 +716,10 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
       relevanceNote: "L’anteprima pubblicata il 29 identifica la seduta del giorno precedente, i 28 punti e i tributi dell’avviso 2026/4260. Il testo riservato non è stato consultato; il titolo non prova nuove aliquote, votazioni o esiti.",
       reviewedAt: "2026-12-29T04:53:00+01:00",
     },
+    {
+      ...DECEMBER_30_GAZZETTA_PREVIEW,
+      relevanceNote: "La parte pubblica riferisce del Consiglio di lunedì 28 dicembre e richiama trasporto scolastico e debiti fuori bilancio, punti dell’avviso 2026/4260. Il testo integrale non è stato consultato; il resoconto non certifica votazioni o esiti.",
+    },
   ],
   media: [
     {
@@ -723,8 +737,8 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
 };
 const december30CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-27T05:34:00+01:00",
-  searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti. L’articolo di LameziaInforma del 25 dicembre riguarda il campetto di via delle Nazioni, non la seduta.",
+  checkedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
+  searchNote: "Parallel Search e verifica diretta della parte pubblica di Gazzetta del Sud, dell’Albo e del canale City One. L’anteprima distingue l’ultima seduta, prevista per il 30 dicembre, dal resoconto del 28. Nel controllo prima della seduta non è emerso un link audiovisivo preciso. La stampa non attesta svolgimento o esiti.",
   articles: [
     {
       title: "Lamezia, ultimo Consiglio comunale dell'anno il 30 dicembre su mozioni e interrogazioni",
@@ -761,7 +775,11 @@ const december30CouncilContext: CouncilSessionV0ContextResearch = {
       relationship: "same_session",
       relevanceNote: "L’anteprima identifica il Consiglio del 30 dicembre e richiama mozioni e interrogazioni. È stata verificata solo la parte pubblica; non attesta svolgimento o esiti.",
       reviewedAt: "2026-12-27T05:34:00+01:00"
-    }
+    },
+    {
+      ...DECEMBER_30_GAZZETTA_PREVIEW,
+      relevanceNote: "Nel sommario pubblico, l’ultima seduta è annunciata per il 30 dicembre con riferimenti a quartieri, viabilità e portualità, coerenti con l’avviso 2026/4276. Il resoconto nel corpo pubblico riguarda invece il 28. L’annuncio non attesta lo svolgimento della seduta del 30.",
+    },
   ],
   media: []
 };
