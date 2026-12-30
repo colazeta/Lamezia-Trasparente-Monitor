@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { SessionCoverage, SessionPlayer, otherMedia } from "./SessionCoverage";
 import { AgendaLinks, type Jump } from "./AgendaLinks";
+import { discussionFor } from "@/data/octoberDiscussion";
 import { octoberSession } from "@/data/octoberAgenda";
 import { useSessionText } from "@/lib/sessionText";
 import { Replay } from "./SessionReplay";
@@ -420,23 +421,43 @@ export function CouncilSessionV0DemoSummaryCard() {
   return <CouncilSessionV0SummaryCard session={councilSessionV0DemoFixture} />;
 }
 
-function SessionAgenda({ field, links }: {
+function SessionAgenda({ field, links, discussions }: {
+  discussions?: boolean;
   field: CouncilSessionV0["agenda"];
   links?: (point: number, title: string) => ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
   const items = field.value ?? [];
   const previewSize = 4;
+  const [speaker, selectSpeaker] = useState("");
+  const entries = items.map((title, i) => ({
+    title, point: i + 1,
+    names: discussions ? discussionFor(i + 1, title)?.positions.flatMap(([names]) => names) ?? [] : [],
+  }));
+  const names = [...new Set(entries.flatMap((entry) => entry.names))].sort((a,b) => a.localeCompare(b,"it"));
+  const visible = speaker ? entries.filter((entry) => entry.names.includes(speaker)) :
+    entries.slice(0, expanded ? items.length : previewSize);
   return (
     <div className="session-agenda-items">
+      {names.length > 0 && (
+        <div className="debate-filter">
+          <label>Posizioni per persona o gruppo
+            <select value={speaker} onChange={(e) => selectSpeaker(e.target.value)}>
+              <option value="">Tutti i punti</option>
+              {names.map(name => <option key={name}>{name}</option>)}
+            </select>
+          </label>
+          {speaker && <span role="status">{visible.length === 1 ? "Un punto" : visible.length + " punti"} · Con le repliche riportate dalle fonti</span>}
+        </div>
+      )}
       {links ? (
         <ol>
-          {items.slice(0, expanded ? items.length : previewSize).map((title, i) => (
-            <li key={i}>{title}{links(i + 1, title)}</li>
+          {visible.map(({title, point}) => (
+            <li key={point} value={point}>{title}{links(point, title)}</li>
           ))}
         </ol>
       ) : <FieldValue field={expanded ? field : { ...field, value: items.slice(0, previewSize) }} />}
-      {items.length > previewSize && (
+      {!speaker && items.length > previewSize && (
         <button type="button" className="session-expand" aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}>
           {expanded ? "Mostra meno punti" : `Tutti i punti (${items.length})`}
@@ -736,12 +757,12 @@ export function CouncilSessionV0Detail({
               )}
             </div>
             {links && session.id === octoberSession && (
-              <p>Esiti dalla stampa. Gli atti disponibili non riportano come ha votato ciascun consigliere.</p>
+              <p>Sintesi dai resoconti di stampa. Le posizioni espresse in aula non documentano il voto individuale.</p>
             )}
             {withVotes ? (
               <VoteAgenda items={session.agenda.value ?? []} sources={decisionSources} rowsForSession={voted} links={links} />
             ) : (
-              <SessionAgenda key={session.id} field={session.agenda} links={links} />
+              <SessionAgenda key={session.id} field={session.agenda} links={links} discussions={!!links && session.id === octoberSession} />
             )}
             {session.agenda.sourceLinkLabel && (
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{session.agenda.limit}</p>
