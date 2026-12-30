@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
+    branch: "mappe",
+    kind: "section",
+    title: "Le zone della città",
+    text: "39 quartieri e frazioni, ognuno con residenti, lavori, atti ed eventi. Anche l’Atlante si legge per zona.",
+    href: "/zone",
+    ref: 2745,
+  },
+  {
+    on: "2026-12-30",
     branch: "decisioni",
     kind: "revision",
     title: "Il testo segue il video del Consiglio",

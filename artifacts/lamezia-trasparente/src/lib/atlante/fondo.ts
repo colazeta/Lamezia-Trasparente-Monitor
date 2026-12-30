@@ -26,7 +26,7 @@ export const nomi = NOMI.map(([nome, lat, lon, grado]) => ({ nome, grado, punto:
 const TOKEN = [
   "mare", "terra", "verde", "abitato", "acqua", "strada", "via", "confine", "fuori", "testo", "alone", "scelta", "traccia", "vuoto",
 ] as const;
-type Colori = Record<(typeof TOKEN)[number], string> & { rampa: string[]; divergente: string[] };
+type Colori = Record<(typeof TOKEN)[number], string> & { rampa: string[]; divergente: string[]; altra: (nome: string) => string };
 
 export function leggiColori(el: Element): Colori {
   const css = getComputedStyle(el);
@@ -35,6 +35,7 @@ export function leggiColori(el: Element): Colori {
     ...(Object.fromEntries(TOKEN.map((t) => [t, v(t)])) as Record<(typeof TOKEN)[number], string>),
     rampa: [1, 2, 3, 4, 5, 6].map((i) => v("r" + i)),
     divergente: [1, 2, 3, 4, 5].map((i) => v("d" + i)),
+    altra: v,
   };
 }
 

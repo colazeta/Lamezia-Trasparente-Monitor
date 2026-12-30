@@ -116,6 +116,8 @@
 /lamezia-ciclabile    /lamezia-ciclabile/    301
 /lamezia-ciclabile/*    /index.html    200
 /atlante-notturno    /atlante-notturno/    301
+/zone    /zone/    301
+/zone/*    /index.html    200
 /atlante-elettorale/*    /index.html    200
 /atlante-notturno/*    /index.html    200
 /fonti-dati    /fonti-dati/    301
