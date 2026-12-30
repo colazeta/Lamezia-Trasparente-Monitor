@@ -127,7 +127,12 @@ export function ended(e: Appointment, now: string) {
   return e.end?.includes("T") ? e.end <= now : endsOn(e) < now.slice(0, 10);
 }
 /** Open on more than one day, such as an exhibition. */
-export const lasting = (e: Appointment) => endsOn(e) !== e.start.slice(0, 10);
+export function lasting(e: Appointment) {
+  const startDay = e.start.slice(0, 10);
+  if (endsOn(e) === startDay) return false;
+  if (!e.start.includes("T") || !e.end?.includes("T")) return true;
+  return e.end >= addDays(startDay, 1) + e.start.slice(10);
+}
 export const available = (e: Appointment) =>
   e.status !== "cancelled" && e.status !== "postponed";
 export interface Filters {
