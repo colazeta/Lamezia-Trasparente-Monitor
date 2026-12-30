@@ -16,8 +16,7 @@ type Data = {
   key: string | null;
 };
 const path =
-  !configuredApiBaseUrl &&
-  location.hostname === "lamezia-trasparente.pages.dev"
+  !configuredApiBaseUrl && location.hostname === "lamezia-trasparente.pages.dev"
     ? "https://lamezia-trasparente-api.onrender.com/api/device-push"
     : "/api/device-push";
 const storage = "lumera.alerts.1";
@@ -107,22 +106,20 @@ async function sync(prefs: Prefs, key: string | null) {
 }
 
 /** Update an existing registration without asking for permission again. */
-async function syncExistingPreferences(prefs: Prefs, key: string | null) {
+async function syncExistingPreferences(prefs: Prefs) {
   const remote = remotePrefs(prefs);
   if (!Object.keys(remote).length) {
     await sync(prefs, null);
     return;
   }
   const token = localStorage.getItem(storage + ".token");
-  if (!token) {
-    await sync(prefs, key);
-    return;
-  }
+  if (!token) return false;
   const response = await apiFetch(path + "/prefs", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ token, prefs: remote }),
   });
+  if (response.status === 404) return false;
   if (!response.ok) throw Error();
 }
 
@@ -141,11 +138,30 @@ export function Aggiornamenti() {
     [busy, wait] = useState(false),
     [error, warn] = useState("");
   const [delivery, status] = useState("");
+  async function reactivate() {
+    wait(true);
+    status("Riattivazione in corso…");
+    try {
+      await sync(prefs, data?.key ?? null);
+      status(
+        "Iscrizione aggiornata. Invia una prova per verificare la ricezione.",
+      );
+    } catch (e) {
+      status(
+        (e as Error).message === "denied"
+          ? "Consenti le notifiche nelle impostazioni del dispositivo e riprova."
+          : "Riattivazione non riuscita. Controlla la connessione e i permessi.",
+      );
+    } finally {
+      wait(false);
+    }
+  }
   async function testPush() {
     if (!data?.key) {
       status("Web Push non disponibile. Riprova quando l’API è raggiungibile.");
       return;
     }
+    wait(true);
     status("Invio in corso…");
     try {
       const response = await apiFetch(path + "/test", {
@@ -160,20 +176,50 @@ export function Aggiornamenti() {
           ? "Prova inviata. Controlla il telefono."
           : response.status === 429
             ? "Attendi un minuto. Se il problema continua, riattiva gli avvisi."
-            : "Invio non riuscito. Riattiva gli avvisi.",
+            : response.status === 404
+              ? "Iscrizione scaduta. Riattiva gli avvisi."
+              : "Invio non riuscito. Riattiva gli avvisi.",
       );
     } catch {
       status("Connessione non disponibile. Riprova.");
+    } finally {
+      wait(false);
     }
   }
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     let active = true;
-    let revision = 0;
-    const load = async (coldStart: boolean) => {
-      const current = ++revision;
+    let loading = false;
+    let hasFeed = false;
+    let controller: AbortController | undefined;
+    const refresh = async () => {
+      if (loading) return;
+      loading = true;
+      controller = new AbortController();
+      const timeout = window.setTimeout(() => controller?.abort(), 90000);
+      // Serve local interests while a sleeping API wakes up. A late static
+      // response must never replace a live key.
+      let live = false;
+      const fallback = async () => {
+        try {
+          const response = await fetch("/data/aggiornamenti.json", {
+            signal: AbortSignal.timeout(15000),
+          });
+          if (!response.ok) throw Error();
+          const items = parseLumeraFeed(await response.json());
+          if (!active || live) return;
+          hasFeed = true;
+          set({ items, topics: lumeraTopics, key: null });
+          setUnavailable(false);
+        } catch {
+          // Show an error only if both sources fail.
+        }
+      };
+      const local = hasFeed ? undefined : fallback();
       try {
-        const response = await apiFetch(path);
+        const response = await apiFetch(path, {
+          signal: controller.signal,
+        });
         if (!response.ok) throw Error();
         const value = await response.json();
         if (
@@ -182,31 +228,27 @@ export function Aggiornamenti() {
           !value.topics
         )
           throw Error();
-        if (!active || current !== revision) return;
-        set({ ...value, key: value.key });
+        if (!active) return;
+        live = true;
+        hasFeed = true;
+        set(value);
         fail(false);
         setUnavailable(false);
       } catch {
-        if (!active || current !== revision) return;
+        if (!active) return;
         fail(true);
-        if (!coldStart) return;
-        try {
-          const response = await fetch("/data/aggiornamenti.json");
-          if (!response.ok) throw Error();
-          const items = parseLumeraFeed(await response.json());
-          if (!active || current !== revision) return;
-          set({ items, topics: lumeraTopics, key: null });
-          setUnavailable(false);
-        } catch {
-          if (active && current === revision) setUnavailable(true);
-        }
+        await (local ?? fallback());
+        if (active && !hasFeed) setUnavailable(true);
+      } finally {
+        window.clearTimeout(timeout);
+        loading = false;
       }
     };
-    const refresh = () => void load(false);
-    void load(true);
+    void refresh();
     window.addEventListener("focus", refresh);
     return () => {
       active = false;
+      controller?.abort();
       window.removeEventListener("focus", refresh);
     };
   }, []);
@@ -230,7 +272,7 @@ export function Aggiornamenti() {
   function persist(next: Prefs, seen: string[]) {
     localStorage.setItem(
       storage,
-      JSON.stringify({ prefs: next, read: seen.slice(-600) }),
+      JSON.stringify({ prefs: next, read: seen.slice(-1000) }),
     );
   }
   function viewed(all: string[]) {
@@ -256,8 +298,14 @@ export function Aggiornamenti() {
     try {
       const wasRemote = prefs[id] === "now" || prefs[id] === "daily";
       const willRemote = !remove && mode !== "local";
-      if (wasRemote) await syncExistingPreferences(next, key);
-      else if (!remove && willRemote) await sync(next, key);
+      if (wasRemote) {
+        if ((await syncExistingPreferences(next)) === false) {
+          if (willRemote) throw Error("expired");
+          status(
+            "Iscrizione scaduta. Riattiva gli avvisi per gli altri interessi.",
+          );
+        }
+      } else if (!remove && willRemote) await sync(next, key);
       persist(next, read);
       update(next);
       if (!Object.keys(next).length) personal(false);
@@ -265,11 +313,15 @@ export function Aggiornamenti() {
     } catch (e) {
       const reason = (e as Error).message;
       const messages: Record<string, string> = {
+        expired:
+          "Iscrizione scaduta. Chiudi e scegli Riattiva gli avvisi in Seguiti.",
         offline:
           "Web Push non disponibile. Scegli Solo su ’a Lumera o riprova quando l’API è raggiungibile.",
         home: "Su iPhone apri in Safari, scegli Condividi → Aggiungi alla schermata Home e riapri dall’icona.",
-        support: "Questo browser non supporta gli avvisi. Scegli Solo su ’a Lumera.",
-        denied: "Permesso non concesso. Controlla le impostazioni del dispositivo.",
+        support:
+          "Questo browser non supporta gli avvisi. Scegli Solo su ’a Lumera.",
+        denied:
+          "Permesso non concesso. Controlla le impostazioni del dispositivo.",
       };
       warn(
         messages[reason] ??
@@ -280,7 +332,7 @@ export function Aggiornamenti() {
     }
   }
   const row = (k: string) => (
-    <button key={k} className="luRow" onClick={() => edit(k)}>
+    <button disabled={busy} key={k} className="luRow" onClick={() => edit(k)}>
       <span>
         {topics[k]}
         {prefs[k] && <small>{modes[prefs[k]]}</small>}
@@ -314,6 +366,9 @@ export function Aggiornamenti() {
             </button>
           ))}
         </nav>
+        {!key && !failed && (
+          <p role="status">Verifica degli avvisi sul telefono in corso…</p>
+        )}
         {failed && (
           <p role="status">
             {key
@@ -353,9 +408,12 @@ export function Aggiornamenti() {
             </p>
             {key && ids.some((k) => prefs[k] !== "local") && (
               <>
-                <button className="luRow" onClick={testPush}>
+                <button disabled={busy} className="luRow" onClick={testPush}>
                   <Bell />
                   Invia una notifica di prova
+                </button>
+                <button disabled={busy} className="luRow" onClick={reactivate}>
+                  Riattiva gli avvisi
                 </button>
                 <small role="status">{delivery}</small>
               </>

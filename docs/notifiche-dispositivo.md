@@ -6,7 +6,9 @@ La campanella apre `/aggiornamenti`. In **Seguiti** si possono modificare o togl
 
 A ogni build pubblica Vite genera `data/aggiornamenti.json`. L’API legge solo l’asset pubblico di Pages. Contiene al massimo 500 atti e 500 contratti recenti, senza record classificati personali. Niente nomi o oggetti sulla schermata di blocco. Gli atti scaduti e le osservazioni fuori dagli ultimi sette giorni italiani sono esclusi dalla timeline. L’ID combina scheda e giorno. Luoghi e argomenti sono filtri lessicali sui titoli approvati per l’edizione pubblica e non attestano una localizzazione certa.
 
-Se al cold start l’API non risponde, la pagina prova lo stesso feed statico e applica le medesime regole di freschezza, scadenza e filtro. Il messaggio distingue il feed consultabile da Web Push non disponibile: il fallback non invia notifiche, non simula una consegna e non chiede il consenso per la modalità **Solo su ’a Lumera**. Un successo del feed statico non prova che il dispatcher o il provider siano raggiungibili.
+All’apertura la pagina richiede in parallelo l’API e il feed statico e applica le medesime regole di freschezza, scadenza e filtro. Il messaggio distingue il feed consultabile da Web Push non disponibile: il fallback non invia notifiche, non simula una consegna e non chiede il consenso per la modalità **Solo su ’a Lumera**. Un successo del feed statico non prova che il dispatcher o il provider siano raggiungibili.
+
+Se l’iscrizione scade, **Seguiti → Riattiva gli avvisi** registra di nuovo il dispositivo con i soli interessi per il telefono. Per togliere un interesse o passare alla lettura locale non serve rinnovare il consenso. La prova distingue registrazione assente (404), limite di una richiesta al minuto (429) e accettazione del provider (202).
 
 ## Operazioni
 

@@ -14,6 +14,7 @@ const databaseConfig = hasTestDatabaseConfig()
 // database-free unit tests instead of failing while loading the config.
 const databaseFreeTests = [
   "src/lib/pushPolicy.test.ts",
+  "src/routes/devicePush.unit.test.ts",
   "src/lib/databaseBundle.test.ts",
   "src/routes/legacySedute.unit.test.ts",
   "src/lib/databaseAdmin.test.ts",

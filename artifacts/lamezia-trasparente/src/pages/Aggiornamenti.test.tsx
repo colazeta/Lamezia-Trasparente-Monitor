@@ -67,15 +67,12 @@ test("switching an interest to local does not request a revoked permission", asy
   mockedApiFetch.mockImplementation(async (input, init) => {
     if (String(input) === "/api/device-push" && !init?.method)
       return apiResponse();
-    if (String(input) === "/api/device-push/prefs")
-      return response(undefined);
+    if (String(input) === "/api/device-push/prefs") return response(undefined);
     throw new Error(`Unexpected request: ${String(input)}`);
   });
 
   await openAlboPreferences();
-  fireEvent.click(
-    screen.getByRole("button", { name: "Solo su ’a Lumera" }),
-  );
+  fireEvent.click(screen.getByRole("button", { name: "Solo su ’a Lumera" }));
   fireEvent.click(screen.getByRole("button", { name: "Salva modifiche" }));
 
   await waitFor(() => {
@@ -101,8 +98,7 @@ test("changing an existing push frequency uses preferences without requesting pe
   mockedApiFetch.mockImplementation(async (input, init) => {
     if (String(input) === "/api/device-push" && !init?.method)
       return apiResponse();
-    if (String(input) === "/api/device-push/prefs")
-      return response(undefined);
+    if (String(input) === "/api/device-push/prefs") return response(undefined);
     throw new Error(`Unexpected request: ${String(input)}`);
   });
 
@@ -139,8 +135,7 @@ test("removing an interest does not request a revoked permission", async () => {
   mockedApiFetch.mockImplementation(async (input, init) => {
     if (String(input) === "/api/device-push" && !init?.method)
       return apiResponse();
-    if (String(input) === "/api/device-push/prefs")
-      return response(undefined);
+    if (String(input) === "/api/device-push/prefs") return response(undefined);
     throw new Error(`Unexpected request: ${String(input)}`);
   });
 
@@ -169,8 +164,7 @@ test("removing the last push interest detaches the registration without consent"
   mockedApiFetch.mockImplementation(async (input, init) => {
     if (String(input) === "/api/device-push" && !init?.method)
       return apiResponse();
-    if (String(input) === "/api/device-push/remove")
-      return response(undefined);
+    if (String(input) === "/api/device-push/remove") return response(undefined);
     throw new Error(`Unexpected request: ${String(input)}`);
   });
 
@@ -218,7 +212,10 @@ test("cold start keeps saved local interests available without consent", async (
   expect(
     await screen.findByText(/Gli avvisi sul telefono non sono disponibili/u),
   ).toBeInTheDocument();
-  expect(staticFetch).toHaveBeenCalledWith("/data/aggiornamenti.json");
+  expect(staticFetch).toHaveBeenCalledWith(
+    "/data/aggiornamenti.json",
+    expect.objectContaining({ signal: expect.anything() }),
+  );
 
   fireEvent.click(screen.getByRole("button", { name: /^Seguiti/u }));
   fireEvent.click(
@@ -238,4 +235,82 @@ test("cold start keeps saved local interests available without consent", async (
   expect(
     mockedApiFetch.mock.calls.filter(([, init]) => init?.method === "POST"),
   ).toHaveLength(0);
+});
+
+test("a slow API leaves local interests accessible and restores push when ready", async () => {
+  localStorage.setItem(storage, JSON.stringify({ prefs: { albo: "now" } }));
+  let resolve!: (value: Response) => void;
+  mockedApiFetch.mockImplementation(
+    () =>
+      new Promise<Response>((done) => {
+        resolve = done;
+      }),
+  );
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response([])));
+  render(<Aggiornamenti />);
+  fireEvent.click(await screen.findByRole("button", { name: /^Seguiti/u }));
+  fireEvent(window, new Event("focus"));
+  expect(mockedApiFetch).toHaveBeenCalledTimes(1);
+  expect(screen.queryByText("Invia una notifica di prova")).toBeNull();
+  resolve(apiResponse());
+  expect(
+    await screen.findByText("Invia una notifica di prova"),
+  ).toBeInTheDocument();
+  expect(requestPermission).not.toHaveBeenCalled();
+});
+
+test("an expired registration can be recreated explicitly without sharing local interests", async () => {
+  localStorage.setItem(
+    storage,
+    JSON.stringify({ prefs: { albo: "daily", caronte: "local" } }),
+  );
+  localStorage.setItem(storage + ".token", token);
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response([])));
+  vi.stubGlobal("isSecureContext", true);
+  vi.stubGlobal("PushManager", class {});
+  requestPermission.mockResolvedValue("granted");
+  const subscription = { endpoint: "https://web.push.apple.com/example" };
+  const subscribe = vi.fn().mockResolvedValue(subscription);
+  vi.stubGlobal("navigator", {
+    userAgent: "Android",
+    serviceWorker: {
+      register: vi.fn(),
+      ready: Promise.resolve({ pushManager: { subscribe } }),
+    },
+  });
+  mockedApiFetch.mockResolvedValue(apiResponse());
+  render(<Aggiornamenti />);
+  fireEvent.click(await screen.findByRole("button", { name: /^Seguiti/u }));
+  fireEvent.click(await screen.findByText("Riattiva gli avvisi"));
+  expect(await screen.findByText(/Iscrizione aggiornata/u)).toBeInTheDocument();
+  expect(requestPermission).toHaveBeenCalledTimes(1);
+  const post = mockedApiFetch.mock.calls.find(
+    ([, init]) => init?.method === "POST",
+  );
+  expect(JSON.parse(String(post?.[1]?.body))).toEqual({
+    token,
+    subscription,
+    prefs: { albo: "daily" },
+  });
+});
+
+test("expired subscriptions still allow unfollowing without requesting permission", async () => {
+  localStorage.setItem(
+    storage,
+    JSON.stringify({ prefs: { albo: "now", caronte: "daily" } }),
+  );
+  localStorage.setItem(storage + ".token", token);
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response([])));
+  mockedApiFetch.mockImplementation(async (_, init) =>
+    init?.method === "POST"
+      ? new Response(null, { status: 404 })
+      : apiResponse(),
+  );
+  await openAlboPreferences();
+  fireEvent.click(screen.getByRole("button", { name: "Non seguire più" }));
+  expect(await screen.findByText(/Iscrizione scaduta/u)).toBeInTheDocument();
+  expect(JSON.parse(localStorage.getItem(storage)!).prefs).toEqual({
+    caronte: "daily",
+  });
+  expect(requestPermission).not.toHaveBeenCalled();
 });

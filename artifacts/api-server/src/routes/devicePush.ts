@@ -275,7 +275,11 @@ devicePush.post("/test", async (req, res) => {
     );
     const device = test.rows[0];
     if (!device) {
-      res.sendStatus(429);
+      const existing = await pool.query(
+        "select 1 from lumera_private.devices where owner=$1",
+        [digest(token.data)],
+      );
+      res.sendStatus(existing.rowCount ? 429 : 404);
       return;
     }
     await webpush.sendNotification(
