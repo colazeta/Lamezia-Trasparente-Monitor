@@ -2,6 +2,19 @@
 
 Percorso nel sito `/atlante-territoriale/?tema=casa&scala=annunci`. Il campione risponde a tre domande. Quanto chiedono per gli appartamenti osservati? Quanto distano i servizi dalla via indicata? Fra due mesi cambiano le richieste degli stessi annunci o gli immobili in offerta?
 
+## Verifica del 30 dicembre 2026
+
+Il registro passa da 29 a **31 schede distinte** su 200 previste. Le 40 osservazioni comprendono nove ricontrolli. Otto richieste sono riconfermate. Il prezzo di via Perugini resta in verifica per la discordanza fra catalogo e dettaglio. Le due nuove vendite di Infocasa hanno una superficie commerciale esplicita. In via Francesco Cilea il piano coincide con quello della scheda FRIMM, ma metratura, distribuzione, pertinenze e importo differiscono. Per l’attico con box e terrazzi si lascia vuota la categoria delle pertinenze perché non c’è una voce combinata.
+
+| Contratto | Schede | In mappa | Richieste confrontabili | Mediana |
+| --- | ---: | ---: | ---: | ---: |
+| Vendita | 25 | 20 | 15 | 987 €/m² |
+| Affitto | 6 | 6 | 4 | Sotto soglia |
+
+La mediana di vendita resta invariata con due ingressi. I ricontrolli avvengono nello stesso mese e non consentono una stima della variazione mensile. Le richieste restano distinte dai prezzi degli atti. Su 26 vie, 23 hanno celle utilizzabili e 161 intervalli di distanza.
+
+Nel repertorio separato si confermano dieci rimandi. Entra un solo riferimento di via dei Bizantini. Si sospende quello di via del Mare datato 2020, senza dedurne il ritiro. Restano 203 rimandi, 157 in mappa e 637 intervalli. Nessun prezzo dei portali viene pubblicato.
+
 ## Prima rilevazione del 26 dicembre 2026
 
 Il [registro](../../../scripts/territorio/casa/annunci/osservazioni.jsonl) comprende 29 schede distinte di cinque fonti. La disponibilità degli alloggi e l'unicità fisica non sono garantite. Il campione copre 25 vie. Per 22 di queste conserviamo sette intervalli di distanza, 154 in totale, associati a 24 annunci.
