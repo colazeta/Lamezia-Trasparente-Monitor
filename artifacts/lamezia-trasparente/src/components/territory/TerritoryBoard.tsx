@@ -144,6 +144,8 @@ function download(rows: TerritoryProfile[], query: URLSearchParams) {
 }
 
 type Props = { index: CivicIndex; query: URLSearchParams; refreshing: boolean };
+const placeWords: [string, string] = ["luogo", "luoghi"];
+
 export function TerritoryBoard({ index, query, refreshing }: Props) {
   const [, navigate] = useLocation();
   const pin = query.get("luogo") ?? "";
@@ -184,13 +186,19 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
       years: [
         ...new Set(index.records.map((r) => r.date?.slice(0, 4) || "nd")),
       ].sort((a, b) => (a === "nd" ? 1 : b === "nd" ? -1 : byName(b, a))),
-      labels: Object.values(index.places).reduce(
-        (map, p) => map.set(p.label, (map.get(p.label) ?? 0) + 1),
-        new Map<string, number>(),
-      ),
     }),
     [index],
   );
+  const labels = useMemo(
+    () =>
+      all.reduce(
+        (map, p) => map.set(p.place.label, (map.get(p.place.label) ?? 0) + 1),
+        new Map<string, number>(),
+      ),
+    [all],
+  );
+  const units: [string, string] =
+    level === "zone" ? ["zona", "zone"] : ["area", "aree"];
   const onlyWithRecords = query.get("conDati") === "1";
   const terms = fold(name).split(" ");
   const matches = (label: string, id: string) => {
@@ -397,12 +405,12 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
         <p>{descriptions[measure]}</p>
         {t && (
           <p className="tm-scope">
-            {countLabel(t.represented, "area", "aree")} con riferimenti su{" "}
+            {countLabel(t.represented, ...units)} con riferimenti su{" "}
             {num(t.areas)} ·{" "}
             {populationMetric(measure)
               ? num(t.comparableAttention, 2) +
                 " atti e sedute ripartiti su " +
-                countLabel(t.withPopulation, "area", "aree") +
+                countLabel(t.withPopulation, ...units) +
                 " con " +
                 num(t.population) +
                 " residenti"
@@ -446,7 +454,7 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
             </p>
           ) : (
             <p>
-              Leggi con cautela le aree con meno di {minimumUnits} atti e
+              Leggi con cautela le {units[1]} con meno di {minimumUnits} atti e
               sedute. Una lacuna nell’archivio può incidere sul risultato.
             </p>
           ))}
@@ -457,7 +465,7 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
               value === null
                 ? 0
                 : (Math.abs(value) / max) * (diverging ? 50 : 100);
-            const duplicate = (catalogue.labels.get(p.place.label) ?? 0) > 1;
+            const duplicate = (labels.get(p.place.label) ?? 0) > 1;
             return (
               <Link
                 key={p.place.id}
@@ -523,7 +531,10 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
                 "–" +
                 num(Math.min(page * pageSize, rows.length)) +
                 " di " +
-                countLabel(rows.length, "luogo", "luoghi")
+                countLabel(
+                  rows.length,
+                  ...(level === "zone" ? units : placeWords),
+                )
               : "Nessun luogo corrispondente"}
           </p>
           {pages > 1 && (
