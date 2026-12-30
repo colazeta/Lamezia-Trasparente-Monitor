@@ -5,6 +5,7 @@
 // luoghi.json  la forma di ogni luogo del repertorio territoriale
 // zone.json    il catalogo delle zone, con i dati sommati e la quota di ogni luogo
 // zone-di-analisi.geojson, zone-sezioni.csv  il catalogo da scaricare
+// src/data/zone{,-forme,-luoghi}.json  nomi, sezioni e contorni per le altre pagine
 //
 // Metodo, fonti e limiti: docs/geo/atlante-unico.md e docs/geo/zone-di-analisi.md
 import assert from "node:assert/strict";
@@ -12,7 +13,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
-import { inMetri } from "../artifacts/lamezia-trasparente/src/lib/atlante/proiezione.ts";
+import { inGradi, inMetri } from "../artifacts/lamezia-trasparente/src/lib/atlante/proiezione.ts";
 import { copri } from "../artifacts/lamezia-trasparente/src/lib/atlante/spalma.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -113,19 +114,6 @@ function decodifica(s) {
 const tondo = (n, cifre = 1) => (n == null || !Number.isFinite(+n) ? null : +(+n).toFixed(cifre));
 
 // ── Zone OMI ───────────────────────────────────────────────────────────────
-// Nomi brevi delle descrizioni ufficiali del semestre.
-const ZONE = {
-  B5: "Nicastro, centro storico", B6: "Nicastro centro", C4: "Nicastro alta",
-  C5: "Bella e Madonna della Spina", C6: "Nicastro ovest, stadio e ospedale",
-  C7: "Via dei Bizantini e via Scarpino", D18: "Via del Progresso est",
-  D19: "Via del Progresso e via Perugini", D20: "Via Perugini e Savutano",
-  D21: "Via Marconi", D22: "Via delle Terme", D23: "Sambiase centro",
-  E7: "Zangarona", E8: "Fronti", E9: "Magolà", E12: "Vetere", E13: "Acquafredda",
-  E18: "Gabella", E19: "Acquadauzano", E21: "Sant’Eufemia", E22: "Piano Luppino",
-  E23: "Area industriale", E24: "San Pietro Lametino", E26: "Lungomare",
-  E27: "Caronte e Bagni", E28: "Via del Progresso sud", E29: "Via dei Bizantini sud",
-  R2: "Zona rurale",
-};
 const casa = web("src/data/casa/geo.json");
 const mercato = web("src/data/casa/market.json");
 const zone = Object.entries(casa.shapes[SEMESTRE]).map(([codice, forma]) => {
@@ -134,7 +122,7 @@ const zone = Object.entries(casa.shapes[SEMESTRE]).map(([codice, forma]) => {
     coordinates: casa.geometries[forma].map((anelli) => anelli.map(decodifica)),
   };
   // Una zona può avere un perimetro e nessuna quotazione nel semestre.
-  return { codice, geometria, nome: ZONE[codice] ?? mercato.names[SEMESTRE][codice] ?? "Zona OMI " + codice };
+  return { codice, geometria };
 }).sort((a, b) => a.codice.localeCompare(b.codice, "it", { numeric: true }));
 const civili = mercato.raw[SEMESTRE]["Abitazioni civili|NORMALE"];
 const economiche = mercato.raw[SEMESTRE]["Abitazioni di tipo economico|NORMALE"] ?? {};
@@ -265,7 +253,8 @@ const carta = {
   // Il bordo delle sezioni: combacia con le zone. Il confine del progetto è più grossolano.
   comune: poligoni(inPoligoni(fondi(censimento.map((f) => f.geometry))), 10),
   zone: {
-    nomi: zone.map((z) => z.nome),
+    // Il nome viene dalle zone del catalogo, più sotto.
+    nomi: zone.map((z) => z.codice),
     forme: zone.map((z) => poligoni(z.geometria, 10, 400)),
     valori: {
       vendita: zone.map(({ codice }) => medio(...(civili[codice] ?? economiche[codice] ?? []).slice(0, 2))),
@@ -281,12 +270,7 @@ const carta = {
     valori: Object.fromEntries(misure.map((m) => [m, sezioni.map((s) => s.valori[m])])),
   },
   seggi: {
-    nomi: seggi.map(({ properties: p, geometry }) => {
-      const anello = (geometry.type === "MultiPolygon" ? geometry.coordinates : [geometry.coordinates])
-        .map((g) => g[0]).sort((a, b) => b.length - a.length)[0];
-      const centro = [0, 1].map((k) => anello.reduce((s, q) => s + q[k], 0) / anello.length);
-      return `Sezione ${p.sezione}, ${inZona(centro)}`;
-    }),
+    nomi: [],
     forme: seggi.map((s) => poligoni(s.geometry, 9, 300)),
     valori: Object.fromEntries(Object.entries(voto).map(([m, campo]) => [m, seggi.map((s) => tondo(s.properties[campo]))])),
   },
@@ -679,10 +663,114 @@ function interno({ coordinates }) {
   assert(meglio[2] > 0, "Zona senza un punto interno");
   return meglio.slice(0, 2).map(Math.round);
 }
+// ── Le statistiche che non si sommano, portate alle zone ───────────────────
+// Ogni cella di 20 m prende il valore della sua tessera e pesa quanto chi ci
+// vive o le case che ci stanno. Senza almeno metà del peso la zona resta vuota.
+const cellePer = censimento.map((f) => copri(inForma(f.geometry), MAGLIA));
+const peso = { residenti: new Float32Array(suolo.length), case: new Float32Array(suolo.length), area: new Float32Array(suolo.length).fill(1) };
+censimento.forEach(({ properties: { indicators_istat_2023: d } }, i) => {
+  for (const k of cellePer[i]) {
+    peso.residenti[k] = (d?.popolazione_totale ?? 0) / cellePer[i].length;
+    peso.case[k] = (d?.abitazioni_totali ?? 0) / cellePer[i].length;
+  }
+});
+/** Media pesata per zona e per la città. Le ultime tessere vincono sulle celle di confine. */
+function media(forme, valori, chi, cifre = 1) {
+  const valore = new Float32Array(suolo.length).fill(NaN);
+  forme.forEach((g, i) => { if (valori[i] != null) for (const k of copri(inForma(g), MAGLIA)) valore[k] = valori[i]; });
+  const somma = catalogo.zone.map(() => 0), noto = catalogo.zone.map(() => 0), tutto = catalogo.zone.map(() => 0);
+  suolo.forEach((z, k) => {
+    if (z < 0) return;
+    const p = peso[chi][k];
+    tutto[z] += p;
+    if (!Number.isNaN(valore[k])) { somma[z] += p * valore[k]; noto[z] += p; }
+  });
+  const totale = noto.reduce((a, b) => a + b, 0);
+  return {
+    citta: tondo(somma.reduce((a, b) => a + b, 0) / totale, cifre),
+    zone: somma.map((s, z) => (noto[z] > 0 && noto[z] >= tutto[z] / 2 ? tondo(s / noto[z], cifre) : null)),
+  };
+}
+/** Quanta parte dei residenti di ogni seggio sta in ogni zona. */
+const quoteSeggi = seggi.map(({ geometry }) => {
+  const n = catalogo.zone.map(() => 0);
+  for (const k of copri(inForma(geometry), MAGLIA)) if (suolo[k] >= 0) n[suolo[k]] += peso.residenti[k];
+  const totale = n.reduce((a, b) => a + b, 0);
+  return n.map((q) => (totale ? q / totale : 0));
+});
+const residentiDi = catalogo.zone.map((z) => perZona[catalogo.zone.indexOf(z)].reduce((n, f) => n + (f.properties.indicators_istat_2023?.popolazione_totale ?? 0), 0));
+const quoteOmi = zone.map(({ geometria }) => {
+  const n = catalogo.zone.map(() => 0);
+  for (const k of copri(inForma(geometria), MAGLIA)) if (suolo[k] >= 0) n[suolo[k]] += peso.case[k];
+  const totale = n.reduce((a, b) => a + b, 0);
+  return n.map((q) => (totale ? q / totale : 0));
+});
+const principali = (quote) => {
+  const ordine = quote.map((q, z) => [z, q]).filter(([, q]) => q > 0).sort((a, b) => b[1] - a[1]);
+  const forti = ordine.filter(([, q]) => q >= 0.25);
+  return (forti.length ? forti : ordine.slice(0, 1)).map(([z]) => z);
+};
+carta.zone.nomi = zone.map(({ codice }, i) =>
+  codice === "R2" ? "Zona rurale (R2)" : principali(quoteOmi[i]).map((z) => catalogo.zone[z].nome).join(", ") + ` (${codice})`);
+// Il nome segue chi ci abita, come nell’atlante elettorale: il centro di una forma cava può cadere fuori.
+carta.seggi.nomi = seggi.map(({ properties: p }, i) => [`Sezione ${p.sezione}`, ...principali(quoteSeggi[i]).map((z) => catalogo.zone[z].nome)].join(" · "));
+const parti = (q) => (q == null ? [] : typeof q === "number" ? [[q, 1]] : q);
+/** Almeno un quarto del luogo, e insieme la metà. Nicastro intera sta in troppe zone: non ne prende nessuna. */
+const inTesta = (q) => {
+  const z = parti(q).filter(([, n]) => n >= 0.25).sort((a, b) => b[1] - a[1]);
+  return z.reduce((s, [, n]) => s + n, 0) >= 0.5 ? z.map(([k]) => k) : [];
+};
+/** Un foglio sta sempre da qualche parte: se nessuna arriva a un quarto vale la prima. */
+const delFoglio = (q) => { const z = inTesta(q); return z.length ? z : parti(q).sort((a, b) => b[1] - a[1]).slice(0, 1).map(([k]) => k); };
+const caseOmi = zone.map(({ geometria }) => copri(inForma(geometria), MAGLIA).reduce((n, k) => n + (suolo[k] >= 0 ? peso.case[k] : 0), 0));
+// Il voto resta ai seggi: si conta lì, e i loro confini sono stimati.
+/** Sotto i 300 residenti una media «per chi abita» racconta poche case. */
+const ABITATA = 300;
+const seAbitata = (valori) => valori.map((v, z) => (residentiDi[z] >= ABITATA ? v : null));
+/** I passaggi delle fermate entro 400 m, visti da chi abita. */
+function vicinoACasa() {
+  const n = new Float32Array(suolo.length), raggio = Math.ceil(400 / MAGLIA.passo);
+  for (const [, x, y, quanti] of fermate) {
+    const c = Math.floor(x / MAGLIA.passo), r = Math.floor(y / MAGLIA.passo);
+    for (let i = -raggio; i <= raggio; i++) for (let j = -raggio; j <= raggio; j++)
+      if (Math.hypot(i, j) * MAGLIA.passo <= 400) n[(r + i) * MAGLIA.colonne + c + j] += quanti;
+  }
+  const somma = catalogo.zone.map(() => 0), chi = catalogo.zone.map(() => 0);
+  suolo.forEach((z, k) => { if (z >= 0) { somma[z] += n[k] * peso.residenti[k]; chi[z] += peso.residenti[k]; } });
+  const t = (v) => v.reduce((a, b) => a + b, 0);
+  return { citta: tondo(t(somma) / t(chi)), zone: seAbitata(somma.map((s, z) => (chi[z] ? tondo(s / chi[z]) : null))) };
+}
+/**
+ * Ogni tratto è un chilometro: incidenti e strada si dividono fra le zone che attraversa.
+ * Il valore è per chilometro, o vincerebbe la zona con più strada. Un incrocio non basta: almeno mezzo chilometro.
+ */
+function lungoLeStrade() {
+  const n = catalogo.zone.map(() => 0), passa = catalogo.zone.map(() => 0);
+  for (const { incidenti, linee } of tratti) {
+    const q = quote({ m: "via", l: linee });
+    for (const [z, parte] of typeof q === "number" ? [[q, 1]] : q ?? []) { n[z] += parte * incidenti; passa[z] += parte; }
+  }
+  const base = n.map((v, z) => (passa[z] >= 0.5 ? [tondo(v, 1), tondo(passa[z], 1)] : null));
+  const tutti = tratti.reduce((s, t) => s + t.incidenti, 0);
+  return { citta: tondo(tutti / tratti.length), zone: n.map((v, z) => (base[z] ? tondo(v / passa[z]) : null)), basi: { citta: [tutti, tratti.length], zone: base } };
+}
+const segnali = catalogo.zone.map(() => 0);
+for (const [x, y] of termici) { const z = suolo[cellaDi(x, y)]; if (z >= 0) segnali[z]++; }
+const bici = media(censimento.map((f) => f.geometry), sezioni.map((s) => s.valori.bici), "residenti");
+bici.zone = seAbitata(bici.zone);
+const valoriDiZona = {
+  vendita: media(zone.map((z) => z.geometria), carta.zone.valori.vendita, "case", 0),
+  affitto: media(zone.map((z) => z.geometria), carta.zone.valori.affitto, "case", 2),
+  luce: media(luce.map((c) => c.geometry), luce.map((c) => c.radianza), "area"),
+  bici,
+  autobus: vicinoACasa(), strade: lungoLeStrade(),
+  termici: { citta: tondo(termici.length / kmDiZona.reduce((a, b) => a + b, 0)), zone: segnali.map((n, z) => tondo(n / kmDiZona[z])) },
+};
+
 const analisi = {
   edizione: catalogo.edizione, data: catalogo.data, comuni: catalogo.comuni, tipi: catalogo.tipi,
   origini: catalogo.origineDelNome, fonti: catalogo.fonti,
-  citta: datiDi(censimento),
+  citta: datiDi(censimento), valori: valoriDiZona,
   zone: catalogo.zone.map((z, i) => ({
     id: z.id, nome: z.nome, comune: z.comune, tipo: z.tipo, dove: z.dove, nomeDa: z.nomeDa, fonti: z.fonti,
     ...(antico[i] < 0.95 ? { parte: tondo(antico[i], 2) } : {}),
@@ -702,6 +790,31 @@ const analisi = {
     ...catasto.map((c, i) => ["foglio:" + c.id, quote({ m: "confine", f: [i] })]),
   ].filter(([, q]) => q !== null)),
 };
+/** Le zone di ogni luogo del repertorio, dalla prima. Sezioni e fogli stanno già in `zone.json`. */
+const zoneDeiLuoghi = Object.fromEntries(Object.entries(analisi.luoghi)
+  .filter(([id]) => !/^(sez|foglio):/.test(id)).map(([id, q]) => [id, inTesta(q)]).filter(([, z]) => z.length));
+/** Il minimo che serve alle altre pagine: nomi, un punto interno, le sezioni e i contorni. */
+const nomiDelleZone = {
+  zone: catalogo.zone.map((z, i) => {
+    const [x, y] = analisi.zone[i].centro, [lat, lon] = inGradi(x, y);
+    // La zona OMI con più case di questa zona.
+    const omi = zone[quoteOmi.map((q, k) => [q[i] * caseOmi[k], k]).sort((a, b) => b[0] - a[0])[0][1]].codice;
+    return { id: z.id, nome: z.nome, tipo: z.tipo, residenti: residentiDi[i], km2: tondo(kmDiZona[i], 2), lat: tondo(lat, 5), lon: tondo(lon, 5), omi };
+  }),
+  sezioni: Object.fromEntries(sezioni.map((s) => [numeroDi(s.id), zonaDellaSezione.get(numeroDi(s.id))])),
+  // Di un’area più grande o diversa: le zone con almeno un quarto di chi ci vive, dalla prima.
+  seggi: Object.fromEntries(seggi.map((s, i) => [s.properties.sezione, principali(quoteSeggi[i])])),
+  omi: Object.fromEntries(zone.map((z, i) => [z.codice, principali(quoteOmi[i])])),
+  // Fogli e località ISTAT non contano chi ci vive: qui vale la superficie.
+  fogli: Object.fromEntries(catasto.map((c, i) => [c.id, delFoglio(quote({ m: "confine", f: [i] }))])),
+  localita: Object.fromEntries([...new Set(sezioni.map((s) => s.loc))].flatMap((loc) => {
+    const q = analisi.luoghi["loc:" + loc];
+    // Nicastro e Sambiase, per ISTAT, sono una località sola: sta in troppe zone.
+    const z = inTesta(q);
+    return z.length ? [[loc, z]] : [];
+  })),
+};
+const formeDelleZone = analisi.zone.map((z) => z.forma);
 const sito = "https://lamezia-trasparente.pages.dev/zone/";
 const scaricabile = {
   type: "FeatureCollection", name: catalogo.nome, edizione: catalogo.edizione, data: catalogo.data, stato: catalogo.stato,
@@ -748,6 +861,9 @@ const uscite = {
   [join(app, "public/data/atlante/carta.json")]: carta,
   [join(app, "public/data/atlante/luoghi.json")]: registro,
   [join(app, "public/data/atlante/zone.json")]: analisi,
+  [join(app, "src/data/zone.json")]: nomiDelleZone,
+  [join(app, "src/data/zone-forme.json")]: formeDelleZone,
+  [join(app, "src/data/zone-luoghi.json")]: zoneDeiLuoghi,
   [join(app, "public/data/atlante/zone-di-analisi.geojson")]: scaricabile,
   [join(app, "public/data/atlante/zone-sezioni.csv")]: tabella,
 };

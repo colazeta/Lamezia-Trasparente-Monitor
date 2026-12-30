@@ -23,10 +23,12 @@ import {
   periodo,
   voci,
   vuoti,
+  zoneDellEpisodio,
   type Episodio,
 } from "@/lib/cronaca";
 
 import { Catalogo, coloreFamiglia } from "./CronacaCatalogo";
+import { nomiZone, zonaCitta, zoneInOrdine } from "@/lib/zoneCitta";
 import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
 import registro from "./cronacaRegistro.json";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
@@ -137,7 +139,7 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno, vicini, apr
           </p>
         )}
         <p className="cr-where">
-          {item.luogo.livello !== "Comune" && <span>{item.luogo.nome}</span>}
+          {item.luogo.livello !== "Comune" && <span>{nomiZone(zoneDellEpisodio(item)) || item.luogo.nome}</span>}
           <span>{item.sources.length} {item.sources.length === 1 ? "articolo" : "articoli"}</span>
         </p>
       </div>
@@ -292,6 +294,9 @@ const placeLabel = (place: Episodio["luogo"]) =>
   place.livello === "Comune" ? "Solo comune indicato" : place.nome;
 const places = [...new Map((archivio ?? []).map(({ luogo }) => [luogo.id, luogo])).values()]
   .sort((a, b) => placeLabel(a).localeCompare(placeLabel(b), "it"));
+const zone = zoneInOrdine.filter((z) =>
+  (archivio ?? []).some((e) => zoneDellEpisodio(e).includes(z)),
+);
 
 function initialView() {
   const hash = typeof window !== "undefined" ? window.location.hash : "";
@@ -422,7 +427,10 @@ export function Cronaca() {
     { key: "famiglia", label: f.famiglia },
     { key: "tipo", label: voci.find((v) => v.codice === f.tipo)?.tipologia },
     { key: "fonte", label: f.fonte },
-    { key: "luogo", label: place ? placeLabel(place) : "" },
+    {
+      key: "luogo",
+      label: place ? placeLabel(place) : (zonaCitta(f.luogo.slice(5))?.nome ?? ""),
+    },
     {
       key: "sviluppi",
       label: f.sviluppi === "noti" ? "Con sviluppi" : f.sviluppi === "nessuno" ? "Senza sviluppi raccolti"
@@ -449,7 +457,7 @@ export function Cronaca() {
   ];
   const mappa = vista === "Mappa" && (
     <Suspense fallback={<MapSkeleton className="cr-attesa" />}>
-      <Mappa items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo} scegli={luogo => modifica({ luogo })}
+      <Mappa items={filtra(base, { ...f, luogo: zonaCitta(f.luogo.slice(5)) ? f.luogo : "" })} selezione={f.luogo} scegli={luogo => modifica({ luogo })}
         tutta={tutta} cambia={valore => {
           setTutta(valore);
           modifica({ luogo: "", ...(!valore && f.famiglia === "Cronaca generale" ? { famiglia: "", tipo: "" } : {}) });
@@ -628,10 +636,17 @@ export function Cronaca() {
             <label>
               Luogo indicato
               <select value={f.luogo} onChange={(e) => modifica({ luogo: e.target.value })}>
-                <option value="">Tutti i luoghi</option>
-                {places.map((place) => (
-                  <option value={place.id} key={place.id}>{placeLabel(place)}</option>
-                ))}
+                <option value="">Tutta la città</option>
+                <optgroup label="Zone">
+                  {zone.map((z) => (
+                    <option value={"zona:" + z.id} key={z.id}>{z.nome}</option>
+                  ))}
+                </optgroup>
+                <optgroup label="Luoghi">
+                  {places.map((place) => (
+                    <option value={place.id} key={place.id}>{placeLabel(place)}</option>
+                  ))}
+                </optgroup>
               </select>
             </label>
             <label>

@@ -61,7 +61,7 @@ it("raccoglie in una zona chi ci vive e che cosa la riguarda", async () => {
   expect(await screen.findByRole("heading", { level: 1, name: /Bella/ })).toBeVisible();
   const vive = screen.getByRole("region", { name: "Chi ci vive" });
   expect(within(vive).getAllByRole("link")).toHaveLength(8);
-  expect(within(vive).getByRole("link", { name: /65 anni e più/ })).toHaveAttribute("href", "/esplora/mappe?dato=anziani&per=zone");
+  expect(within(vive).getByRole("link", { name: /65 anni e più/ })).toHaveAttribute("href", "/esplora/mappe?dato=anziani");
   const lavori = await screen.findByRole("region", { name: "Lavori e contratti" }, { timeout: 15000 });
   expect(within(lavori).getAllByRole("listitem")).toHaveLength(4);
   expect(within(lavori).queryByText(/altrove/)).toBeNull();

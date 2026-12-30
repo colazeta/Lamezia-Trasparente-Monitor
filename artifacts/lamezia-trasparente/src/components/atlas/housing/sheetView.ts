@@ -9,7 +9,7 @@ export const filters = {
   down: "In calo",
   flat: "Stabili",
   na: "Senza confronto",
-  changed: "Cambio zona",
+  changed: "Cambio OMI",
 };
 export type Filter = keyof typeof filters;
 export function readFilter(q: URLSearchParams): Filter {

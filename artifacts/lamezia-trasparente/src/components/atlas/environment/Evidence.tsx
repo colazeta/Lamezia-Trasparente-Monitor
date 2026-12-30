@@ -5,7 +5,7 @@ import {
   day,
   relative,
   fmt,
-  gridId,
+  zoneOf,
   hour,
   label,
   level,
@@ -96,7 +96,7 @@ export function Details({
           )}
           <p>{relative(o)}</p>
           <span>
-            Zona {gridId(o)} ·{" "}
+            {zoneOf(o)?.nome ?? "Vicino al confine comunale"} ·{" "}
             {proof ? "Innesco documentato" : "Innesco non accertato"}
           </span>
         </div>

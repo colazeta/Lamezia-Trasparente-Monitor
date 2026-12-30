@@ -360,7 +360,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/atlante-territoriale",
         label: "Atlante territoriale",
         description:
-          "Mappa per sezioni censuarie ISTAT con indicatori, fonte, anno e limiti di lettura.",
+          "Mappa per zone e sezioni ISTAT, con fonte, anno e limiti di lettura.",
         icon: MapPinned,
         state: "in_progress",
         visibility: "primary",

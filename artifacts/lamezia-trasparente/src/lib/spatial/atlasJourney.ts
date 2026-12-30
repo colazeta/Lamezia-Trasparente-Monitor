@@ -53,9 +53,11 @@ export function journeyArea(j: AtlasJourney) {
     selected ||
     (section
       ? "sez:" + section
-      : view.place && /^079160\d{5}$/.test(view.place)
-        ? "loc:" + view.place
-        : null);
+      : view.section?.startsWith("zona:")
+        ? view.section
+        : view.place
+          ? "zona:" + view.place
+          : null);
   return { section, place };
 }
 
@@ -80,6 +82,11 @@ export function journeyTarget(href: string, j: AtlasJourney | null) {
     return {
       href: href + "&scala=variazioni&livello=sezioni&area=" + section,
       note: note + " · variazioni stimate",
+    };
+  if (href === "/lamezia-ciclabile" && place?.startsWith("zona:"))
+    return {
+      href: href + "?vista=accesso&zona=" + place.slice(5),
+      note: "Servizi in 15 minuti dalla zona",
     };
   if (href === "/lamezia-ciclabile" && section)
     return {

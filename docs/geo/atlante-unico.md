@@ -69,9 +69,15 @@ Le forme sono costruite da [`build-atlante.mjs`](../../scripts/build-atlante.mjs
 
 ## Per zona
 
-Le statistiche che si possono sommare si leggono anche per [zona di analisi](zone-di-analisi.md), con il selettore sotto la mappa: censimento, atti, cronaca e incidenti riferiti dalla stampa. Quotazioni, voto, luce e autobus restano nelle loro tessere. L’indirizzo aggiunge `per=zone`.
+Ogni statistica si apre per [zona](zone-di-analisi.md), l’unità principale del sito. Fa eccezione il voto, che resta alle sezioni elettorali. Il selettore sotto la mappa porta al dettaglio di partenza: sezioni, zone OMI, celle, fermate, chilometri o singoli segnali. L’indirizzo aggiunge `per=dettaglio`.
 
-I nomi di sezioni, seggi e celle di luce usano le stesse zone.
+- Censimento, atti, cronaca e incidenti si sommano.
+- Quotazioni, luce, autobus e bici sono medie pesate su quadretti di 20 m: per case, residenti o superficie.
+- Autobus e bici non hanno un valore sotto i 300 residenti.
+- Gli incidenti ACI si leggono per chilometro di strada nella zona, da almeno mezzo chilometro. I segnali termici diventano segnali per km².
+- Il valore della città, nella scheda, usa lo stesso calcolo.
+
+I nomi di sezioni, zone OMI, seggi e celle usano le stesse zone.
 
 ## Cautele per dato
 
@@ -80,7 +86,7 @@ I nomi di sezioni, seggi e celle di luce usano le stesse zone.
 - **Autobus.** Qui non si divide per la superficie: chi sta entro 400 m in linea d’aria conta tutti i passaggi. Molte fermate hanno una posizione indicativa.
 - **Sezioni piccole.** Le quote richiedono almeno 50 residenti, la densità almeno mezzo ettaro. Il tratteggio vuol dire senza dato, non zero.
 - **Prezzi.** Media fra minimo e massimo OMI. Nella zona rurale, senza abitazioni civili quotate, valgono quelle economiche.
-- **Elezioni.** Confini stimati, come nell’[atlante elettorale](atlante-elettorale-2025.md). I candidati seguono l’ordine dei voti e usano la stessa scala di colore.
+- **Elezioni.** Solo per sezione elettorale, mai per zona. Confini stimati, come nell’[atlante elettorale](atlante-elettorale-2025.md). I candidati seguono l’ordine dei voti e usano la stessa scala di colore.
 
 ## Verificare la distribuzione
 

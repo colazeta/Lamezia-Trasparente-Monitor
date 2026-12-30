@@ -28,6 +28,7 @@ import "leaflet/dist/leaflet.css";
 import "../../pages/atlasExplorer.css";
 
 import { AtlasGroups } from "./AtlasGroups";
+import { useUnitWords } from "./censusUnit";
 import { atlases } from "./editions";
 
 type Edition = keyof typeof atlases;
@@ -512,6 +513,7 @@ export function AtlasTableLink({
   children: ReactNode;
   onClick: () => void;
 }) {
+  const { many } = useUnitWords();
   return (
     <button
       type="button"
@@ -519,7 +521,7 @@ export function AtlasTableLink({
       aria-label="Apri tabella accessibile"
       onClick={onClick}
     >
-      <Table2 size={17} aria-hidden /> Tabella delle sezioni{" "}
+      <Table2 size={17} aria-hidden /> Tabella delle {many}{" "}
       <span>{children}</span>
       <ChevronRight size={16} aria-hidden />
     </button>

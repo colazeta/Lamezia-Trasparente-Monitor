@@ -53,6 +53,12 @@ export type Zone = {
   origini: Record<string, string>;
   fonti: Record<string, { titolo: string; url: string }>;
   citta: DatiZona;
+  /** Le statistiche che non si sommano, già portate alle zone: nello stesso ordine di `zone`. */
+  valori: Record<string, {
+    citta: number | null; zone: (number | null)[];
+    /** Da quanti fatti, e su quanti chilometri, viene un valore. */
+    basi?: { citta: [number, number]; zone: ([number, number] | null)[] };
+  }>;
   zone: Zona[];
   /** Chi non compare riguarda tutto il comune, o non ha un perimetro. */
   luoghi: Record<string, Quota>;

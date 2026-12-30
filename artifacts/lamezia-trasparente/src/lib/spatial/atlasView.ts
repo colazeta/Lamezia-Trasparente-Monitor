@@ -3,12 +3,16 @@ import {
   getInitialAtlasVisibleLayerIds,
 } from "./layerRegistry";
 import { parseAtlasNavigation, buildAtlasHref } from "./atlasNavigation";
+import { zonaCitta, zoneDiLocalita } from "@/lib/zoneCitta";
+import { zonePrefix, type CensusUnit } from "./censusZones";
 
 export const mobilityKeys = ["piste", "incidenti", "fermate", "notte"] as const;
 export type MobilityKey = (typeof mobilityKeys)[number];
 
 export type AtlasCamera = [number, number, number];
 export type AtlasView = {
+  /** Le zone del catalogo sono l’unità principale, le sezioni il dettaglio. */
+  unit: CensusUnit;
   layers: string[];
   mobility: MobilityKey[];
   indicator: string | null;
@@ -47,19 +51,33 @@ export function readAtlasView(search: string): AtlasView {
     coords[2] <= 18
       ? (coords as AtlasCamera)
       : null;
+  const pinned = [
+    ...new Set((params.get("confronto") ?? "").split(",").filter(Boolean)),
+  ].slice(0, 3);
+  // I vecchi link per località ISTAT aprono la zona che la contiene.
+  const place =
+    zonaCitta(params.get("zona")) ??
+    zoneDiLocalita(params.get("localita") ?? "")[0];
+  const unit =
+    params.get("unita") === "sezioni" ||
+    params.get("sezione") ||
+    pinned.some((id) => !id.startsWith(zonePrefix))
+      ? "sezioni"
+      : "zone";
+  const section =
+    params.get("sezione") ??
+    (place && unit === "zone" ? zonePrefix + place.id : null);
   return {
+    unit,
     layers,
     mobility: mobilityKeys.filter((key) => mobility.has(key)),
     symbols: params.get("simboli") === "1",
     names: params.get("nomi") !== "0",
-    detailOpen:
-      Boolean(params.get("sezione")) && params.get("scheda") !== "chiusa",
-    place: params.get("localita"),
+    detailOpen: Boolean(section) && params.get("scheda") !== "chiusa",
+    place: unit === "sezioni" ? (place?.id ?? null) : null,
     indicator: params.get("indicatore"),
-    section: params.get("sezione"),
-    pinned: [
-      ...new Set((params.get("confronto") ?? "").split(",").filter(Boolean)),
-    ].slice(0, 3),
+    section,
+    pinned,
     basemap: params.get("sfondo") ?? "none",
     opacity:
       Number.isInteger(opacity) && opacity >= 15 && opacity <= 100
@@ -85,8 +103,13 @@ export function atlasViewHref(view: AtlasView, focusAssetId: string | null) {
   if (view.symbols) params.set("simboli", "1");
   if (!view.names) params.set("nomi", "0");
   if (view.indicator) params.set("indicatore", view.indicator);
-  if (view.place) params.set("localita", view.place);
-  if (view.section) params.set("sezione", view.section);
+  const zone = view.section?.startsWith(zonePrefix)
+    ? view.section.slice(zonePrefix.length)
+    : view.place;
+  if (view.unit === "sezioni") params.set("unita", "sezioni");
+  if (zone) params.set("zona", zone);
+  if (view.section && !view.section.startsWith(zonePrefix))
+    params.set("sezione", view.section);
   if (view.section && !view.detailOpen) params.set("scheda", "chiusa");
   if (view.pinned.length) params.set("confronto", view.pinned.join(","));
   if (view.basemap !== "none") params.set("sfondo", view.basemap);

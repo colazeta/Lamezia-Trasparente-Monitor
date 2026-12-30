@@ -1,3 +1,4 @@
+import { zonaCitta, zonaDiSezione, zoneInOrdine } from "@/lib/zoneCitta";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { useCallback, useEffect, useState } from "react";
@@ -221,6 +222,9 @@ function Explorer({ data }: { data: Data }) {
   const active = data.access.sections.find(
     (s) => s.id === params.get("sezione"),
   );
+  const zone = active
+    ? zonaDiSezione(active.id)
+    : zonaCitta(params.get("zona"));
   const streets = [...new Set(data.grades.map(([s]) => s))];
   const street = streets.find((s) => s === params.get("via")) || "";
   const { features } = data.network;
@@ -239,7 +243,19 @@ function Explorer({ data }: { data: Data }) {
     [],
   );
   const setStreet = useCallback((via: string) => update({ via }), []);
-  const setSection = useCallback((sezione: string) => update({ sezione }), []);
+  const setZone = useCallback(
+    (zona: string) => update({ zona, sezione: "" }),
+    [],
+  );
+  // Sulla mappa il primo tocco sceglie la zona, il secondo la sezione.
+  const setSection = useCallback(
+    (sezione: string) => {
+      const next = zonaDiSezione(sezione);
+      if (next && next.id !== zone?.id) setZone(next.id);
+      else update({ sezione, zona: next?.id ?? "" });
+    },
+    [zone?.id, setZone],
+  );
   const setSegment = useCallback(
     (i: number) => update({ km: i < 0 ? "" : String(i), traccia: "" }),
     [],
@@ -257,6 +273,7 @@ function Explorer({ data }: { data: Data }) {
       km: "",
       via: "",
       sezione: "",
+      zona: "",
       anno: "",
       minuti: "",
       servizio: "",
@@ -268,7 +285,7 @@ function Explorer({ data }: { data: Data }) {
     pendenze:
       "Stima del terreno lungo le strade mappate. I colori indicano la pendenza in entrambi i sensi.",
     accesso:
-      "Tempi simulati verso i servizi anche su strade aperte al traffico. Una sezione corrisponde a un solo punto di partenza.",
+      "Tempi simulati verso i servizi anche su strade aperte al traffico. Ogni zona somma le sue sezioni, ognuna con un solo punto di partenza.",
     incidenti:
       "Copertura parziale. I dati riguardano tutti gli utenti della strada e l’intero chilometro, anche quando il tracciato passa solo nelle vicinanze.",
   };
@@ -357,19 +374,39 @@ function Explorer({ data }: { data: Data }) {
                 </select>
               </label>
               <label>
-                Sezione ISTAT
+                Zona
                 <select
-                  value={active?.id || ""}
-                  onChange={(e) => setSection(e.target.value)}
+                  value={zone?.id || ""}
+                  onChange={(e) => setZone(e.target.value)}
                 >
-                  <option value="">Tutte le sezioni</option>
-                  {data.access.sections.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {Number(s.id.slice(6))}
+                  <option value="">Tutta la città</option>
+                  {zoneInOrdine.map((z) => (
+                    <option key={z.id} value={z.id}>
+                      {z.nome}
                     </option>
                   ))}
                 </select>
               </label>
+              {zone && (
+                <label>
+                  Sezione ISTAT
+                  <select
+                    value={active?.id || ""}
+                    onChange={(e) =>
+                      update({ sezione: e.target.value, zona: zone.id })
+                    }
+                  >
+                    <option value="">Tutta la zona</option>
+                    {data.access.sections
+                      .filter((s) => zonaDiSezione(s.id) === zone)
+                      .map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {Number(s.id.slice(6))}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              )}
             </>
           )}
           {mode === "incidenti" && (
@@ -439,6 +476,7 @@ function Explorer({ data }: { data: Data }) {
             minutes={minutes}
             service={service}
             section={active?.id || ""}
+            zone={zone?.id || ""}
             year={year}
             choose={choose}
             setStreet={setStreet}
@@ -476,6 +514,8 @@ function Explorer({ data }: { data: Data }) {
               service={service}
               minutes={minutes}
               active={active}
+              zone={zone}
+              selectZone={setZone}
               select={(servizio) => update({ servizio })}
             />
           )}
