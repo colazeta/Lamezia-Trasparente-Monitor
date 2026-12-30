@@ -52,7 +52,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "decisioni",
     kind: "revision",
     title: "Gli interventi in Consiglio, per punto e per persona",
-    text: "Per il 9 e 12 ottobre e il 28 dicembre leggi chi è intervenuto, che cosa ha sostenuto e com’è finita.",
+    text: "Il 9 e 12 ottobre e il 28 dicembre: chi è intervenuto, che cosa ha sostenuto, com’è finita.",
     href: "/convocazioni",
     ref: 2778,
   },
