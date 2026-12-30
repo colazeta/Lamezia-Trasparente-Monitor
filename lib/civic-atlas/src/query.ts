@@ -56,6 +56,7 @@ export function placeIdsForRecord(data: CivicIndex, record: CivicRecord) {
       if (p.sheetId && data.places["foglio:" + p.sheetId])
         ids.add("foglio:" + p.sheetId);
     }
+    if (record.placeIds.includes(id)) p?.zoneIds?.forEach((z) => ids.add(z));
     if (p?.street && data.places[p.street.id]) ids.add(p.street.id);
     const parent = p?.parentId ?? p?.contextId;
     if (parent) ids.add(parent);

@@ -1,3 +1,5 @@
+import { etichetteRade } from "@/lib/zoneCitta";
+import { zonaInPunto } from "@/lib/zonaInPunto";
 import { useMemo } from "react";
 import {
   MapContainer,
@@ -13,9 +15,7 @@ import { Link } from "wouter";
 import type { ConfiscatedAsset } from "@workspace/api-client-react";
 import {
   LAMEZIA_CENTER,
-  quartiereLabel,
   useComuneBoundary,
-  useQuartieri,
 } from "@/lib/gis";
 
 // Colore per stato del bene, coerente con i badge della sezione.
@@ -57,7 +57,6 @@ export function ConfiscatedAssetsMap({
   zoom = 12,
 }: ConfiscatedAssetsMapProps) {
   const { data: comune } = useComuneBoundary();
-  const { data: quartieri } = useQuartieri();
 
   const located = useMemo<LocatedAsset[]>(
     () =>
@@ -111,25 +110,22 @@ export function ConfiscatedAssetsMap({
         />
       ) : null}
 
-      {showBaseLayers && quartieri
-        ? quartieri.features.map((f, i) => {
-            const coords = f.geometry.coordinates as [number, number];
-            return (
-              <CircleMarker
-                key={`q-${i}`}
-                center={[coords[1], coords[0]]}
-                radius={5}
-                pathOptions={{
-                  color: "hsl(220 9% 46%)",
-                  fillColor: "hsl(220 9% 70%)",
-                  fillOpacity: 0.7,
-                  weight: 1,
-                }}
-              >
-                <Tooltip>{String(f.properties.name ?? "")}</Tooltip>
-              </CircleMarker>
-            );
-          })
+      {showBaseLayers
+        ? etichetteRade(1.4).map(({ name, lat, lon }) => (
+            <CircleMarker
+              key={name}
+              center={[lat, lon]}
+              radius={5}
+              pathOptions={{
+                color: "hsl(220 9% 46%)",
+                fillColor: "hsl(220 9% 70%)",
+                fillOpacity: 0.7,
+                weight: 1,
+              }}
+            >
+              <Tooltip>{name}</Tooltip>
+            </CircleMarker>
+          ))
         : null}
 
       {located.map((a) => {
@@ -157,7 +153,7 @@ export function ConfiscatedAssetsMap({
                   {a.geoAddress || a.indirizzo
                     ? `${a.geoAddress || a.indirizzo} · `
                     : ""}
-                  {quartiereLabel(a.geoQuartiere)}
+                  {zonaInPunto([Number(a.latitude), Number(a.longitude)])?.nome}
                 </div>
                 <div className="text-xs font-medium" style={{ color }}>
                   {STATUS_LABEL[a.status] ?? a.status}

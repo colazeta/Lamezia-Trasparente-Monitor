@@ -196,7 +196,7 @@ describe("Atlante elettorale 2025", () => {
       expect(screen.getByLabelText("Sezione 56 · apri dati")).toHaveFocus(),
     );
     fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
-    expect(screen.getByLabelText("Nomi delle località")).not.toBeChecked();
+    expect(screen.getByLabelText("Nomi delle zone")).not.toBeChecked();
     fireEvent.click(screen.getByLabelText("Attenua oltre 150 m"));
     expect(screen.getByText("77 stime attenuate")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Dati" }));

@@ -278,7 +278,7 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   {
     path: "/atlante-territoriale",
     rationale:
-      "Mappa pubblica per sezioni censuarie ISTAT con metadati e limiti visibili.",
+      "Mappa pubblica per zone della città e sezioni censuarie ISTAT, con metadati e limiti visibili.",
   },
   {
     path: "/atlante-elettorale",
@@ -338,7 +338,7 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   },
   {
     path: "/lamezia-ciclabile",
-    rationale: "Piste mappate e ipotesi distinte. Tempi stimati per sezione censuaria e copertura parziale degli incidenti ACI.",
+    rationale: "Piste mappate e ipotesi distinte. Tempi stimati per zona e sezione censuaria, copertura parziale degli incidenti ACI.",
   },
   {
     path: "/zone",

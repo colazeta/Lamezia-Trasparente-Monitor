@@ -4,10 +4,10 @@ La pagina [Atlante elettorale](../../artifacts/lamezia-trasparente/src/pages/Atl
 
 ## Navigazione condivisa
 
-Il selettore accanto al nome dell’Atlante apre anche l’[Atlante territoriale](atlante-territoriale.md). La nuova pagina riparte dalla propria vista comunale. Numeri di sezione, selezioni e filtri appartengono alla singola edizione. Il [fondo locale ISTAT](atlante-contesto.md) fornisce i riferimenti geografici per entrambe le mappe. Le etichette di Nicastro, Sambiase e Sant’Eufemia servono a inquadrare la mappa.
+Il selettore accanto al nome dell’Atlante apre anche l’[Atlante territoriale](atlante-territoriale.md). La nuova pagina riparte dalla propria vista comunale. Numeri di sezione, selezioni e filtri appartengono alla singola edizione. Il [fondo locale ISTAT](atlante-contesto.md) fornisce i riferimenti geografici per entrambe le mappe. I nomi sono quelli delle [zone di analisi](zone-di-analisi.md). Il voto per zona è nell’[Atlante](atlante-unico.md#per-zona).
 
 - **Esplora** consente di cercare una sezione, una via, un indicatore, una lista o un candidato. Se una via compare in più sezioni, controllare gli intervalli dei civici nello stradario di ottobre 2020. La scelta di dove recarsi a votare richiede una verifica presso il Comune.
-- **Livelli** contiene i nomi delle località, l’opacità e le inquadrature. Le tinte attenuate oltre 150 m dai civici segnalano la distanza dai riferimenti usati per la stima. Il colore di una sezione esprime lo stesso risultato su tutta l’area.
+- **Livelli** contiene i nomi delle zone, l’opacità e il comando per inquadrarne una. Le tinte attenuate oltre 150 m dai civici segnalano la distanza dai riferimenti usati per la stima. Il colore di una sezione esprime lo stesso risultato su tutta l’area.
 - **Dati** apre la tabella delle 78 sezioni, il metodo e i file originali dell’edizione. La tabella rimane disponibile se la cartografia non viene caricata. Se la verifica dei conteggi fallisce, restano consultabili le fonti e i file.
 
 Su uno schermo stretto si possono cambiare turno e indicatore sopra la legenda. La scheda consente di fissare fino a tre sezioni e di confrontarle con quella aperta. Al passaggio al ballottaggio un indicatore relativo a una lista o a un candidato presente solo al primo turno torna a «Candidato prevalente».
