@@ -2,8 +2,8 @@ import {
   calendarPath,
   storiesAtAtlasPlace,
   storiesInLocality,
-  storiesInZone,
 } from "./civicCalendar";
+import { storiesInZone } from "./calendarZones";
 import { zoneDiLuogo } from "./zoneDiLuogo";
 import type { CivicRecord, GeoMatch } from "./civicAtlas";
 import {

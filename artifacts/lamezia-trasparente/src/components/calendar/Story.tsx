@@ -11,7 +11,7 @@ import {
   Check,
 } from "lucide-react";
 import streets from "@/data/atlas-streets.json";
-import { zonaDiMemoria } from "@/lib/zoneCitta";
+import { memoryZone } from "@/lib/calendarZones";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
   memoryResources,
@@ -110,7 +110,7 @@ export function Story({
   const place = memoryResources.places[event.place];
   const other = otherSections[event.id];
   const profile = placeProfile(place);
-  const zone = zonaDiMemoria(event.place);
+  const zone = memoryZone(event.place);
   return (
     <article
       className="memory-hero"

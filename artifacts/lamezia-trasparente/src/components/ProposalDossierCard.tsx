@@ -23,12 +23,12 @@ import {
   getCanonicalProposalPresentation,
 } from "@/data/propostePubbliche";
 import {
-  PROPOSAL_GEO_AREA_LABELS,
   PROPOSAL_GEO_PRECISION_LABELS,
   PROPOSAL_GEO_SCOPE_LABELS,
   getProposalGeography,
   isProposalGeoreferenced,
 } from "@/data/proposalGeography";
+import { useZoneDelleSchede } from "@/lib/zoneDelleSchede";
 import {
   getProposalPaSemanticProfile,
   getProposalPrimaryPaSubject,
@@ -75,6 +75,7 @@ function MetadataItem({
 
 function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
   const geography = getProposalGeography(proposal.id);
+  const zones = useZoneDelleSchede()?.get(proposalDossierHref(proposal.id));
   if (!geography) return null;
 
   if (!isProposalGeoreferenced(proposal.id)) {
@@ -94,10 +95,14 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
         <span>
           {PROPOSAL_GEO_SCOPE_LABELS[geography.scope]}
         </span>
-        {geography.areas.map((area) => (
-          <span key={area}>
-            {PROPOSAL_GEO_AREA_LABELS[area]}
-          </span>
+        {zones?.map(({ id, nome }) => (
+          <Link
+            key={id}
+            className="font-semibold text-primary hover:underline"
+            href={`/zone/${id}`}
+          >
+            {nome}
+          </Link>
         ))}
         <span className="text-muted-foreground">{geography.label}</span>
       </div>

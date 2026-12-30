@@ -9,6 +9,7 @@ import {
   Search,
 } from "lucide-react";
 import { SectionCover } from "@/components/layout/SectionCover";
+import { storiesInZone } from "@/lib/calendarZones";
 import { zonaCitta, zoneDiLocalita } from "@/lib/zoneCitta";
 import { useRomanDay } from "@/components/calendar/AccaddeOggi";
 import { Story } from "@/components/calendar/Story";
@@ -44,7 +45,14 @@ export function CalendarioCivico() {
   const [, go] = useLocation();
   const today = useRomanDay();
   const params = new URLSearchParams(useSearch());
-  const { day, pool, reading, filtered, next } = readingFor(params, today);
+  const zone =
+    zonaCitta(params.get("zona")) ??
+    zoneDiLocalita(params.get("localita") ?? "")[0];
+  const { day, pool, reading, filtered, next } = readingFor(
+    params,
+    today,
+    zone && params.has("zona") ? storiesInZone(zone.id) : undefined,
+  );
   const anchor = useRef<HTMLDivElement>(null);
   const archived = archivedStory(params.get("storia"));
   if (archived) {
@@ -65,9 +73,6 @@ export function CalendarioCivico() {
       </div>
     );
   }
-  const zone =
-    zonaCitta(params.get("zona")) ??
-    zoneDiLocalita(params.get("localita") ?? "")[0];
   const query = params.get("q") ?? "";
   const index = reading ? pool.indexOf(reading) : -1;
   const months = byMonth(pool);

@@ -1,6 +1,5 @@
 import records from "../data/calendario.json";
 import { withPublicBasePath } from "./publicBasePath";
-import { zonaDiMemoria } from "./zoneCitta";
 
 export type Memory = (typeof records.episodes)[number] & {
   historicalSignificance?: string;
@@ -127,9 +126,6 @@ export function placeProfile(place: MemoryPlace) {
     place.atlasIds?.[0] ?? (place.locality ? "loc:" + place.locality : null);
   return id ? "/temi?" + new URLSearchParams({ luogo: id }) : null;
 }
-/** Le storie il cui luogo sta in una zona sola. */
-export const storiesInZone = (zone: string) =>
-  calendar.episodes.filter((e) => zonaDiMemoria(e.place)?.id === zone);
 export function storiesInLocality(locality: string) {
   return calendar.episodes.filter(
     (e) => calendar.places[e.place].locality === locality,
@@ -162,19 +158,20 @@ export const filters = [
   "sito",
   "q",
 ] as const;
-export function filterMemories(params: URLSearchParams) {
+export function filterMemories(
+  params: URLSearchParams,
+  episodes = calendar.episodes,
+) {
   const query = fold(params.get("q") ?? "");
   const theme = params.get("tema"),
     locality = params.get("localita"),
-    zone = params.get("zona"),
     site = params.get("sito"),
     era = params.get("epoca");
-  return calendar.episodes.filter((e) => {
+  return episodes.filter((e) => {
     const place = calendar.places[e.place];
     if (
       (theme && theme !== e.theme) ||
       (site && !place.atlasIds?.includes(site)) ||
-      (zone && zonaDiMemoria(e.place)?.id !== zone) ||
       (locality && locality !== place.locality)
     )
       return false;
@@ -198,8 +195,12 @@ export function filterMemories(params: URLSearchParams) {
     return query.split(" ").every((part) => haystack.includes(part));
   });
 }
-export function readingFor(params: URLSearchParams, today: string) {
-  const pool = filterMemories(params);
+export function readingFor(
+  params: URLSearchParams,
+  today: string,
+  episodes = calendar.episodes,
+) {
+  const pool = filterMemories(params, episodes);
   const preferred = pool.find((e) => e.id === params.get("storia"));
   const request = params.get("giorno");
   const filtered = filters.some((k) => params.get(k));

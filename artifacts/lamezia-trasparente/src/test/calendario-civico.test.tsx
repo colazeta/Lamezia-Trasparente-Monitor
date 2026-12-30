@@ -26,7 +26,6 @@ import {
   placeProfile,
   readingFor,
   storiesInLocality,
-  storiesInZone,
   storyPath,
 } from "@/lib/civicCalendar";
 import { buildCalendarGraph, graphExport } from "@/lib/calendarGraph";
@@ -38,6 +37,7 @@ import {
 import { CIVIC_SEARCH_INDEX, searchCivicIndex } from "@/lib/civicSearchIndex";
 import records from "@/data/calendario.json";
 import places from "@/data/atlas-places.json";
+import { storiesInZone } from "@/lib/calendarZones";
 import streets from "@/data/atlas-streets.json";
 
 const episode = (id: string) => calendar.episodes.find((e) => e.id === id)!;
@@ -197,9 +197,6 @@ describe("Calendario civico lametino", () => {
     ).toContain(quake);
     // Il centro storico di Nicastro ha le sue storie, Nicastro intera non è una zona.
     expect(storiesInZone("nicastro-centro-storico").length).toBeGreaterThan(0);
-    expect(filterMemories(new URLSearchParams("zona=nicastro-centro-storico"))).toEqual(
-      storiesInZone("nicastro-centro-storico"),
-    );
     const pre = filterMemories(new URLSearchParams("epoca=prima"));
     expect(pre).toContain(episode("abbazia"));
     expect(pre.every((e) => e.year !== null && e.year < 1968)).toBe(true);

@@ -1,6 +1,7 @@
 import { returnCache, type AtlasJourney } from "@/lib/spatial/atlasJourney";
 import { Link } from "wouter";
-import { calendarPath, storiesInZone } from "@/lib/civicCalendar";
+import { storiesInZone } from "@/lib/calendarZones";
+import { calendarPath } from "@/lib/civicCalendar";
 import {
   useEffect,
   useImperativeHandle,

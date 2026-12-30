@@ -794,14 +794,6 @@ const analisi = {
 /** Le zone di ogni luogo del repertorio, dalla prima. Sezioni e fogli stanno già in `zone.json`. */
 const zoneDeiLuoghi = Object.fromEntries(Object.entries(analisi.luoghi)
   .filter(([id]) => !/^(sez|foglio):/.test(id)).map(([id, q]) => [id, inTesta(q)]).filter(([, z]) => z.length));
-/** Le storie del calendario: prima il luogo del repertorio, poi la via, poi la località ISTAT. */
-const calendario = web("src/data/calendario.json"), viario = new Map(web("src/data/atlas-streets.json").streets.map((s) => [s.name, s.bounds]));
-const zonaDelRicordo = ({ atlasIds = [], street, locality }) => {
-  for (const id of atlasIds) if (zoneDeiLuoghi[id]) return zoneDeiLuoghi[id][0];
-  const b = viario.get(street);
-  if (b) return suolo[cellaDi(...inMetri((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2))];
-  return zoneDeiLuoghi["loc:" + locality]?.[0] ?? -1;
-};
 /** Il minimo che serve alle altre pagine: nomi, un punto interno, le sezioni e i contorni. */
 const nomiDelleZone = {
   zone: catalogo.zone.map((z, i) => {
@@ -814,7 +806,6 @@ const nomiDelleZone = {
   // Di un’area più grande o diversa: le zone con almeno un quarto di chi ci vive, dalla prima.
   seggi: Object.fromEntries(seggi.map((s, i) => [s.properties.sezione, principali(quoteSeggi[i])])),
   omi: Object.fromEntries(zone.map((z, i) => [z.codice, principali(quoteOmi[i])])),
-  memorie: Object.fromEntries(Object.entries(calendario.places).map(([id, l]) => [id, zonaDelRicordo(l)]).filter(([, z]) => z >= 0)),
   // Fogli e località ISTAT non contano chi ci vive: qui vale la superficie.
   fogli: Object.fromEntries(catasto.map((c, i) => [c.id, delFoglio(quote({ m: "confine", f: [i] }))])),
   localita: Object.fromEntries([...new Set(sezioni.map((s) => s.loc))].flatMap((loc) => {
