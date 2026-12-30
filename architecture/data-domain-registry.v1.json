@@ -2282,7 +2282,7 @@
         "rdfProperty": "lt:hasDatasetDistribution",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Offre distribuzioni acquisibili",
+        "label": "Si scarica in file",
         "evidence": "lib/db/src/schema/opendataResources.ts"
       },
       {
@@ -2343,9 +2343,10 @@
         "source": "source",
         "target": "dataset",
         "cardinality": "1:N",
-        "label": "Pubblica dataset nel catalogo",
-        "status": "target",
-        "rdfProperty": "lt:publishesDataset"
+        "label": "Pubblica dataset",
+        "status": "partial",
+        "rdfProperty": "lt:publishesDataset",
+        "evidence": "lib/civic-atlas/src/knowledge-links.ts"
       },
       {
         "source": "dataset_distribution",
@@ -2530,7 +2531,7 @@
         "source": "session",
         "target": "act",
         "cardinality": "N:M",
-        "label": "Ha atti collegati da convocazioni e documenti",
+        "label": "Ha atti collegati",
         "status": "partial",
         "rdfProperty": "lt:hasSessionDecision",
         "evidence": "artifacts/lamezia-trasparente/scripts/civic-sessions.ts"
@@ -2602,7 +2603,7 @@
         "source": "regulation_version",
         "target": "document",
         "cardinality": "N:1",
-        "label": "È letta da un documento ufficiale",
+        "label": "Si legge in un documento ufficiale",
         "status": "partial",
         "rdfProperty": "lt:regulationVersionDocument",
         "evidence": "data/public/norme/registro.json"
@@ -2782,7 +2783,7 @@
         "source": "asset",
         "target": "act",
         "cardinality": "N:M",
-        "label": "È destinatario di provvedimenti distinti nel tempo",
+        "label": "È oggetto di provvedimenti",
         "status": "partial",
         "rdfProperty": "lt:isSubjectOfDecision",
         "evidence": "data/curated/territorio/beni_confiscati_lamezia_pilot.json"
@@ -2791,7 +2792,7 @@
         "source": "asset",
         "target": "project",
         "cardinality": "N:M",
-        "label": "Ha interventi identificati dal CUP",
+        "label": "Ha un progetto con lo stesso CUP",
         "status": "partial",
         "rdfProperty": "lt:hasAssetProject",
         "evidence": "data/curated/territorio/beni_confiscati_lamezia_pilot.json"
@@ -3024,8 +3025,9 @@
         "target": "lexical_entry",
         "cardinality": "N:M",
         "label": "È illustrato da voci del vocabolario",
-        "status": "target",
-        "rdfProperty": "lt:topicIllustratedBy"
+        "status": "partial",
+        "rdfProperty": "lt:topicIllustratedBy",
+        "evidence": "lib/civic-atlas/src/knowledge-links.ts"
       },
       {
         "source": "grammar_topic",
@@ -3068,8 +3070,9 @@
         "target": "place",
         "cardinality": "N:M",
         "label": "È prodotto in un territorio",
-        "status": "target",
-        "rdfProperty": "lt:producedIn"
+        "status": "partial",
+        "rdfProperty": "lt:producedIn",
+        "evidence": "lib/civic-atlas/src/knowledge-links.ts"
       },
       {
         "source": "local_product",
@@ -4434,7 +4437,7 @@
     ],
     "semanticProfile": {
       "version": "1.6.0",
-      "modifiedAt": "2026-12-26",
+      "modifiedAt": "2026-12-29",
       "namespace": "https://lamezia-trasparente.pages.dev/ontology#",
       "scope": "Concept definitions and minimum RDF validation for the existing model; not record population, RDF export completeness or public-release authorisation. Table bindings describe conceptual ownership, not RDF typing of every legacy row."
     },

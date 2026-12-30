@@ -203,9 +203,9 @@ function ProfilePage() {
   );
   if (!official && routeId === "salvatore-gennaro-vescio") {
     return <div className="civic-wrap people-profile">
-      <PageMeta title="Salvatore Gennaro Vescio" path="/amministratori/salvatore-gennaro-vescio" description="Voti documentati nel Consiglio comunale del 21 luglio 2026." />
+      <PageMeta title="Salvatore Gennaro Vescio" path="/amministratori/salvatore-gennaro-vescio" description="Voti documentati nel Consiglio comunale tra luglio e agosto 2026." />
       <h1 className="civic-title">Salvatore Gennaro Vescio</h1>
-      <p>Consigliere nella seduta del 21 luglio 2026. Questa scheda storica non attesta incarichi attuali.</p>
+      <p>Consigliere nelle sedute di luglio e agosto 2026. Questa scheda storica non attesta incarichi attuali.</p>
       <CouncilProfile person={{name:"Salvatore Gennaro Vescio",slug:routeId,organi:[],activities:[],votes:[],declarations:[],remunerations:[]}} year={year} setYear={setYear} tab={tab} setTab={setTab}/>
     </div>
   }
@@ -275,10 +275,10 @@ function ProfilePage() {
               {!council && <ProfileVotes slug={official.slug} />}
               <OfficialMandate key={official.slug} person={official} year={year} />
               <Link
-                href="/archivio-sedute"
+                href="/convocazioni"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
-                Consulta l’attività documentata nell’archivio consiliare
+                Tutte le sedute del Comune
                 <ChevronRight size={16} aria-hidden="true" />
               </Link>
             </>

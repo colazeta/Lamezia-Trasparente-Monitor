@@ -505,8 +505,8 @@ export function CouncilProfile({
                     </Link>
                   </details>
                 ))}
-              <Link className="cp-area" href="/archivio-sedute">
-                Archivio degli interventi <ChevronRight size={16} />
+              <Link className="cp-area" href="/convocazioni">
+                Tutte le sedute <ChevronRight size={16} />
               </Link>
             </section>
           </div>

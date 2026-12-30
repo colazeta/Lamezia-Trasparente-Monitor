@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readEdition, type ArchiveItem } from "@/lib/sessionArchive";
 import { ArchivioSedute } from "./ArchivioSedute";
@@ -106,6 +106,7 @@ function respond(items: ArchiveItem[], delta?: number) {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  window.history.replaceState(null, "", "/archivio-sedute");
 });
 
 describe("Archivio consiliare · solo dati sintetici", () => {
@@ -116,9 +117,6 @@ describe("Archivio consiliare · solo dati sintetici", () => {
       render(<SedutaDetail />);
       expect(screen.getByText("Convocazione sintetica")).toBeVisible();
       expect(document.body).not.toHaveTextContent("SYN-RESTRICTED");
-      expect(
-        screen.getByRole("link", { name: /archivio consiliare/ }),
-      ).toHaveAttribute("href", "/archivio-sedute");
     } finally {
       window.history.replaceState(null, "", previous);
     }
@@ -151,15 +149,20 @@ describe("Archivio consiliare · solo dati sintetici", () => {
     expect(readEdition(edition([item], -1))).toBeNull();
     expect(readEdition(edition([item], 90000000))).toBeNull();
   });
-  it("offers only source-reviewed notices on failure, no invented statistics or indexation", async () => {
+  it("sends to the single list of sessions while no text is published", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<ArchivioSedute />);
-    expect(await screen.findByText(/Nessun testo validato/)).toBeVisible();
+    await waitFor(() => expect(window.location.pathname).toBe("/convocazioni"));
+    expect(screen.queryByRole("article")).not.toBeInTheDocument();
+    expect(screen.queryByText("Presenze")).not.toBeInTheDocument();
+  });
+  it("offers privacy requests and no indexation next to the texts", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(respond([item])));
+    render(<ArchivioSedute />);
+    await screen.findByText(item.text);
     expect(
       screen.getByRole("link", { name: "Privacy e richieste di rettifica" }),
     ).toHaveAttribute("href", "/contatti#privacy-archivio");
-    expect(screen.queryByRole("article")).not.toBeInTheDocument();
-    expect(screen.queryByText("Presenze")).not.toBeInTheDocument();
     expect(document.querySelector("meta[name=robots]")).toHaveAttribute(
       "content",
       expect.stringContaining("noindex"),
@@ -178,7 +181,7 @@ describe("Archivio consiliare · solo dati sintetici", () => {
     reply.headers.delete("cache-control");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply));
     render(<ArchivioSedute />);
-    expect(await screen.findByText(/Nessun testo validato/)).toBeVisible();
+    await waitFor(() => expect(window.location.pathname).toBe("/convocazioni"));
     expect(document.body).not.toHaveTextContent(item.text);
   });
   it("keeps the query local and links only explicit evidence across filtered sessions", async () => {

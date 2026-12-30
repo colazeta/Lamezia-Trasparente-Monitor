@@ -2,7 +2,7 @@
 
 Punto di ripresa per chi lavora sull’aspetto e sull’esperienza di ’a Lumera. Dice che cosa è deciso, che cosa è stato guardato e che cosa manca. Le singole scelte grafiche stanno nel [registro](README.md), le regole in [interfaccia](../interfaccia.md) e [leggerezza](../leggerezza.md), il coordinamento in [#2590](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2590) e gli obiettivi in [#2413](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2413). Qui non si copiano.
 
-Ultimo aggiornamento: 29 dicembre 2026, base `679841f1`.
+Ultimo aggiornamento: 29 dicembre 2026, base `2724885`.
 
 ## Chi fa che cosa
 
@@ -43,6 +43,18 @@ Sotto la fascia i blocchi si separano con filetti: `Card` nel sito pubblico è u
 **Corpo delle schede (#2702, [confronto](confronti/corpo-schede.webp)).** Prima l’atto e i suoi dati, poi ciò che lo collega al resto. In Albo e Delibere il foglio sta a sinistra, i collegamenti accanto. Se il sito ha letto l’atto per intero, apre il dossier con gli importi. Nessuna icona accanto a un titolo se non dice qualcosa che il titolo non dice. Lo stato di una proposta è una parola in grassetto, non un’etichetta colorata. `SectionCover` toglie il punto finale dal titolo, perché aggiunge il suo.
 
 **Sedute (#2716, [confronto](confronti/che-cosa-si-e-detto.webp)).** Se c’è una registrazione, la scheda comincia da «Che cosa si è detto»: il video a richiesta e accanto le parole. Con il testo aperto il video resta fermo in alto e segue il minuto scelto. In `/convocazioni` le registrazioni stanno prima del calendario, due sul telefono e tutte dal computer.
+
+**Sette sezioni riviste (29 dicembre 2026, su richiesta del responsabile).** Pubblicate il 29 e il 30 dicembre con i comandi e la scala comuni della #2737.
+
+| Sezione | Regola che ne esce | PR |
+|---|---|---|
+| Delibere | Le righe occupano tutta la larghezza, il titolo non si spezza in colonna | #2733, [confronto](confronti/delibere-righe.webp) |
+| Cronache | Una vista, un compito: Ultime legge, Mappa colloca, Statistiche conta. L’elenco sta solo nella prima | #2746, [confronto](confronti/cronache-viste.webp) |
+| Statistiche dell’Albo | Ogni grafico ha una domanda per titolo e porta agli atti che conta | #2735, [confronto](confronti/albo-statistiche.webp) |
+| Beni confiscati | Una figura per bene, il testo a richiesta | #2736, [confronto](confronti/beni-confiscati.webp) |
+| Sedute | Un elenco solo. Nella scheda prima il riassunto, poi video e parole | #2738 |
+| Dataset | Stesso ordine per tutti: copertina e file, grafico, cifre, tabella, fonte, altri dataset. I pezzi stanno in `components/opendata/sheet/` | #2740, [confronto](confronti/dataset.webp) |
+| Legami fra i dati | `/semantic/` è una mappa da toccare con esempi veri. Le definizioni stanno in fondo | #2741, [confronto](confronti/legami.webp) |
 
 I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di giorno, blu notte con inchiostro chiaro di sera. La colonna petrolio resta in entrambe.
 

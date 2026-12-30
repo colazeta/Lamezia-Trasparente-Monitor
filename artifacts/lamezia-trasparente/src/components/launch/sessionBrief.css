@@ -1,0 +1,100 @@
+/* In breve: la prima cosa che si legge in una seduta. */
+.session-brief { padding-bottom: 1.75rem; }
+.session-brief ul { margin: .6rem 0 0; padding: 0; list-style: none; }
+.session-brief li {
+  padding-block: .8rem .35rem;
+  border-top: 1px solid hsl(var(--border));
+  font-size: var(--type-18);
+  line-height: 1.4;
+}
+.session-brief li > span { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.session-programme .session-brief a {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  min-height: 2.75rem;
+  font-size: var(--type-14);
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.session-brief a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.session-brief > p { font-size: var(--type-14); line-height: 1.45; color: hsl(var(--muted-foreground)); }
+
+/* Il testo della seduta, quando è pubblicato: un punto alla volta, chi e che cosa. */
+.session-text select {
+  width: 100%;
+  min-height: var(--control-height);
+  margin-top: .5rem;
+  padding: 0 .95rem;
+  border: 1px solid hsl(var(--input));
+  border-radius: var(--radius);
+  background-color: hsl(var(--background));
+  font-size: var(--type-16);
+}
+.session-text > p { margin-top: .5rem; font-size: var(--type-14); line-height: 1.45; color: hsl(var(--muted-foreground)); }
+.session-text ol { margin: 0; padding: 0; list-style: none; }
+.session-text .session-points { margin-top: .8rem; }
+.replay h2 + .session-text { margin-top: 1rem; }
+.session-points > li { border-top: 1px solid hsl(var(--border)); scroll-margin-top: 9rem; }
+.session-points > li > button:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.25rem;
+  gap: .6rem;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  padding-block: .85rem;
+  text-align: left;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.session-points > li > button b { color: hsl(var(--primary)); margin-right: .25rem; }
+.session-points small {
+  display: block;
+  margin-top: .25rem;
+  font-size: var(--type-13);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+}
+.session-points button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.session-points button:disabled svg { visibility: hidden; }
+.session-vote { padding: .9rem; margin-bottom: .4rem; border-radius: var(--corner-panel); background: hsl(var(--primary) / .05); }
+.session-points ol > li {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 0 .75rem;
+  padding-block: .55rem;
+}
+.session-points ol > li > :first-child {
+  align-self: start;
+  min-height: 1.6rem;
+  font-size: var(--type-14);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.session-points ol > li > button { position: relative; color: hsl(var(--primary)); }
+.session-points ol > li > button::after { content: ""; position: absolute; inset: -.6rem -.4rem; }
+.session-text h3 { font-size: var(--type-15); font-weight: 700; line-height: 1.45; }
+.session-text h3[data-known="false"] { font-weight: 500; color: hsl(var(--muted-foreground)); }
+.session-text h3 a:hover, .session-fix:hover { text-decoration: underline; text-underline-offset: .2em; }
+.session-text ol div > p { margin-top: .2rem; white-space: pre-line; font: var(--type-17)/1.65 Georgia, serif; }
+.session-points ol .session-gap { font-size: var(--type-14); font-style: italic; color: hsl(var(--muted-foreground)); }
+.session-fix {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.5rem;
+  font-size: var(--type-13);
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.session-text mark { background: hsl(45 100% 78%); color: hsl(218 50% 14%); border-radius: 2px; }
+.session-more { min-height: 44px; color: hsl(var(--primary)); font-weight: 600; }
+.session-text > details { border-top: 1px solid hsl(var(--border)); font-size: var(--type-14); line-height: 1.5; }
+.session-text > details summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.session-text > details p { margin-bottom: .6rem; color: hsl(var(--muted-foreground)); }
+@media (min-width: 60rem) {
+  .session-points { max-height: 40rem; overflow: auto; overscroll-behavior: contain; padding-right: .75rem; }
+}
