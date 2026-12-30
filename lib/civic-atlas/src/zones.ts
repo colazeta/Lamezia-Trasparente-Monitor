@@ -35,7 +35,7 @@ export function entity(data: CivicIndex, id: string): GeoMatch | undefined {
  * place among its zones. «A Nicastro» counts for all the zones of Nicastro,
  * unless the record also names a place inside it.
  */
-export function zoneShares(data: CivicIndex, record: CivicRecord) {
+export function zoneShares(data: CivicIndex, record: Pick<CivicRecord, "placeIds">) {
   const shares = new Map<string, number>();
   const { links = {}, towns = {} } = data.zones ?? {};
   const located = telling(record.placeIds.flatMap((id) =>

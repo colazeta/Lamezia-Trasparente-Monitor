@@ -129,6 +129,8 @@ describe("i luoghi nelle zone", () => {
     expect(propri.map((f) => f.luogo)).toEqual(["anncsu:1245568", "quartiere:bella"]);
     expect(larghi).toEqual([]);
     expect(delComune.map((f) => f.luogo)).toEqual(["quartiere:nicastro"]);
+    // Viale Marconi attraversa Bella e altre zone.
+    expect(fattiDi("bella", [fatto(["strada:Via Guglielmo Marconi"])], zone).larghi).toHaveLength(1);
     // «A Nicastro, in via Lazio» sta a Bella e in nessun’altra zona di Nicastro.
     const precisa = [fatto(["quartiere:nicastro", "anncsu:1245568"])];
     expect(fattiDi("bella", precisa, zone).propri).toHaveLength(1);

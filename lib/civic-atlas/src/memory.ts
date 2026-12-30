@@ -116,26 +116,21 @@ export function activitySeries(records: CivicRecord[], monthly: boolean) {
     }));
 }
 
-type UnitMap = Map<string, Map<string, number>>;
-/** Named places weigh the same. Zones weigh as much of the place as they hold. */
-function addUnit(
-  units: UnitMap,
-  key: string | undefined,
-  areas: Map<string, number>,
-  shared: boolean,
-) {
-  if (!key || !areas.size) return;
-  const unit = units.get(key) ?? new Map<string, number>();
-  for (const [id, weight] of areas)
-    unit.set(id, shared ? (unit.get(id) ?? 0) + weight : 1);
-  units.set(key, unit);
+type UnitMap = Map<string, Set<string>>;
+/** A meeting has many records: a place that comes back in a debate counts once. */
+function addUnit(units: UnitMap, key: string | undefined, places: Iterable<string>) {
+  if (!key) return;
+  const unit = units.get(key) ?? new Set<string>();
+  for (const id of places) unit.add(id);
+  if (unit.size) units.set(key, unit);
 }
 
 // Fractional counting applies to shares only. The profile always shows the
 // complete document in each relevant place. No splitting of actual euros.
-function allocate(units: UnitMap) {
+function allocate(units: UnitMap, sharesOf: (places: Set<string>) => Map<string, number>) {
   const weights = new Map<string, number>();
-  for (const areas of units.values()) {
+  for (const places of units.values()) {
+    const areas = sharesOf(places);
     const total = [...areas.values()].reduce((n, weight) => n + weight, 0);
     for (const [id, weight] of areas)
       weights.set(id, (weights.get(id) ?? 0) + weight / total);
@@ -206,21 +201,24 @@ export function territoryComparison(
   );
   for (const row of rows) {
     const ids = byZone
-      ? zoneShares(data, row)
-      : new Map(
-          placeIdsForRecord(data, row)
-            .filter((id) => pool.has(id))
-            .map((id) => [id, 1]),
-        );
-    for (const id of ids.keys()) {
+      ? [...zoneShares(data, row).keys()]
+      : placeIdsForRecord(data, row).filter((id) => pool.has(id));
+    for (const id of ids) {
       if (!grouped.has(id)) grouped.set(id, []);
       grouped.get(id)!.push(row);
     }
-    addUnit(administrative, attentionKey(row), ids, byZone);
-    addUnit(demand, demandKey(row), ids, byZone);
+    // Without a zone the record is no unit of this comparison.
+    const places = byZone ? (ids.length ? row.placeIds : []) : ids;
+    addUnit(administrative, attentionKey(row), places);
+    addUnit(demand, demandKey(row), places);
   }
-  const attentionWeights = allocate(administrative);
-  const demandWeights = allocate(demand);
+  // Named places weigh the same. Zones weigh as much of the place as they hold.
+  const sharesOf = (places: Set<string>) =>
+    byZone
+      ? zoneShares(data, { placeIds: [...places] })
+      : new Map([...places].map((id) => [id, 1]));
+  const attentionWeights = allocate(administrative, sharesOf);
+  const demandWeights = allocate(demand, sharesOf);
   // Denominator restricted to the same set of places with positive observed
   // population. Preserve weights assigned outside that set as exclusions.
   const comparableAttention = [...withPopulation].reduce(

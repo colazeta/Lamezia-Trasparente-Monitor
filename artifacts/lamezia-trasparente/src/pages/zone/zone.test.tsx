@@ -70,7 +70,7 @@ it("raccoglie in una zona chi ci vive e che cosa la riguarda", async () => {
   expect(within(lavori).getAllByRole("listitem")).toHaveLength(4);
   expect(within(lavori).queryByText(/altrove/)).toBeNull();
   fireEvent.click(within(lavori).getByRole("button", { name: "Mostra altri 2" }));
-  expect(within(lavori).getByRole("heading", { name: "Anche in altre zone" })).toBeVisible();
+  expect(within(lavori).getByRole("heading", { name: "A Nicastro, senza una zona precisa" })).toBeVisible();
   expect(within(lavori).getByText("Parcheggi di Nicastro")).toBeVisible();
   expect(screen.getByRole("navigation", { name: "Zone vicine" })).toBeVisible();
   const fatta = screen.getByRole("region", { name: "Com’è fatta la zona" });

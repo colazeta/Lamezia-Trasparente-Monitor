@@ -39,12 +39,12 @@ it("passa da un tema all’altro sulla stessa mappa e conserva la scelta nell’
   expect(await screen.findByText(/^In tutta la città: 417/)).toBeVisible();
   fireEvent.click(within(temi).getByRole("button", { name: "Atti e proposte" }));
   expect(await screen.findByRole("heading", { name: "Di quali luoghi si occupa il Comune" })).toBeVisible();
-  expect(await screen.findByText("1 atto in una zona o più. 1 senza una zona.")).toBeVisible();
+  expect(await screen.findByText("1 atto in una zona o più. 1 diviso fra le zone di Nicastro.")).toBeVisible();
   expect(window.location.search).toBe("?dato=atti");
   const riga = screen.getByRole("button", { name: /^Bella/ });
   fireEvent.click(riga);
   expect(riga).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByText("Bella: 1 atto su 0,54 km²")).toBeVisible();
+  expect(screen.getByText("Bella: 1 atto su 0,54 km², più una parte di 1 noto solo «a Nicastro»")).toBeVisible();
   expect(screen.getByRole("link", { name: /Apri la zona/ })).toHaveAttribute("href", "/zone/bella");
 }, 20000);
 

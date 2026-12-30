@@ -546,6 +546,14 @@ test("zones divide a record by the share of each place, «a Nicastro» by reside
   assert.equal(filterAtlas(data, new URLSearchParams({ luogo: "zona:due" })).length, 6);
   assert.equal(recordsForPlace(data, "zona:uno").length, 5);
   assert.equal(territoryProfile(data, noFilters, "zona:due").residents, 1000);
+  // A debate that names again a place of the agenda moves nothing.
+  const meeting = (id: string, places: string[], sessionEvidence: "agenda" | "discussion") =>
+    row(id, "consiglio", places, { relations: ["seduta:9"], sessionEvidence });
+  const agenda = [meeting("odg:1", ["anncsu:1"], "agenda"), meeting("odg:2", ["area:x"], "agenda")];
+  const weights = (records: CivicRecord[]) =>
+    territoryComparison({ ...data, records }, noFilters, "zone").map((p) => p.weightedAttention);
+  assert.deepEqual(weights([...agenda, meeting("discussione:1", ["area:x"], "discussion")]), weights(agenda));
+  assert.deepEqual(weights(agenda), [0.375, 0.625, 0]);
   // Zones are a unit, not a place of the register.
   assert.equal(entity(data, "zona:uno")?.label, "uno");
   assert.equal(entity(data, "zona:nessuna"), undefined);
