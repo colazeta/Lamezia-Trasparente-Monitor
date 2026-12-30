@@ -3,7 +3,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { atlases } from "@/components/atlas/editions";
-import type { Carta, Fatti, Fatto, Maglia, Metodo } from "./carta";
+import type { Carta, Fatti, Fatto, FattiCronaca, Maglia, Metodo } from "./carta";
 import { RAPPORTI, comeMaglia, nomiDi, ripartisci, type Nome, type Zone } from "./zone";
 import { concentrazione, contiene, estensione, spalma, superficie, type Forma, type Griglia } from "./spalma";
 
@@ -42,7 +42,9 @@ type DiFatti = Base & {
   soglie: number[];
   /** Singolare e plurale. */
   fatti: [string, string];
-  scegli: (dati: Dati) => { righe: Fatto[]; nomi: Record<string, string>; esaminati?: number } | undefined;
+  scegli: (dati: Dati) => {
+    righe: Fatto[]; nomi: Record<string, string>; perimetri?: Record<string, string>; esaminati?: number;
+  } | undefined;
 };
 type Speciale = Base & { tipo: "termici" | "fermate" | "tratti"; soglie: number[] };
 export type Statistica = DiMaglia | DiFatti | Speciale;
@@ -57,7 +59,7 @@ export type Tema = {
 export type Dati = {
   carta: Carta;
   fatti?: Fatti;
-  cronaca?: { nomi: Record<string, string>; tutti: Fatto[]; ipotesi: Fatto[] };
+  cronaca?: Pick<FattiCronaca, "nomi" | "tutti" | "ipotesi"> & Partial<FattiCronaca>;
   zone?: Zone;
 };
 
@@ -90,7 +92,7 @@ const episodi = (id: "ipotesi" | "tutti", nome: string, titolo: string): DiFatti
   fatti: ["episodio", "episodi"], soglie: [0.5, 1, 2, 4, 8],
   fonte: "Rassegna di Cronache", periodo: "dal 2025",
   limite: "Copertura della stampa. Non misura il rischio.",
-  scegli: ({ cronaca }) => cronaca && { righe: cronaca[id], nomi: cronaca.nomi },
+  scegli: ({ cronaca }) => cronaca && { righe: cronaca[id], nomi: cronaca.nomi, perimetri: cronaca.perimetri },
 });
 
 export const TEMI: Tema[] = [
@@ -255,6 +257,8 @@ export type Riga = {
   valore: number;
   testo: string;
   nota?: string;
+  /** Di chi è il perimetro, quando va dichiarato. */
+  perimetro?: string;
   forma: Forma;
   /** La scheda della zona, quando la riga è una zona. */
   href?: string;
@@ -344,7 +348,7 @@ function diFatti(s: DiFatti, dati: Dati): Quadro | null {
     else voci.push({ chiave: id, forma, valore });
     return {
       chiave: id, nome: metodo === "comune" ? "Tutto il comune" : (scelti.nomi[id] ?? id), valore: n, forma,
-      testo: conta(n, s.fatti), nota: `su ${area(km2)}`,
+      testo: conta(n, s.fatti), nota: `su ${area(km2)}`, perimetro: scelti.perimetri?.[id],
     };
   }).sort((a, b) =>
     Number(a.chiave === "comune") - Number(b.chiave === "comune") ||

@@ -3,7 +3,6 @@
 //
 // carta.json   confini, zone e valori delle statistiche
 // luoghi.json  la forma di ogni luogo del repertorio territoriale
-// src/data/cronacaForme.json  le sole forme usate dalla mappa di Cronache
 // zone.json    il catalogo delle zone, con i dati sommati e la quota di ogni luogo
 // zone-di-analisi.geojson, zone-sezioni.csv  il catalogo da scaricare
 //
@@ -505,6 +504,24 @@ for (const [nome, s] of strade)
   if (s.lines.length) luoghi["strada:" + nome] = { m: "via", ...lungo(s) };
   else if (s.point.length) luoghi["strada:" + nome] = { m: "punto", p: inMetri(...s.point).map(Math.round), r: 100 };
 luoghi.comune = { m: "comune" };
+// Cronache usa solo perimetri di una fonte, vie disegnate e punti: niente quartieri ricostruiti.
+for (const [, id, area] of testo("artifacts/lamezia-trasparente/src/lib/cronacaLuoghi.ts")
+  .matchAll(/\{ id: "([^"]+)"(?:[^\n]*area: "([^"]+)")?/g)) {
+  const usata = area ?? id;
+  if (usata.startsWith("omi:")) {
+    assert(zona(usata.slice(4)) >= 0, "Zona OMI sconosciuta: " + usata);
+    luoghi[usata] = { m: "confine", z: zona(usata.slice(4)) };
+  }
+  if (usata.startsWith("strada:") && !luoghi[usata]) {
+    // Una via è una linea, una piazza il suo contorno chiuso.
+    const linee = modello.filter(([tipo, , , nome]) => "rs".includes(tipo) && nome === usata.slice(7))
+      .map(([tipo, , punti]) => (tipo === "s" ? chiudi(punti) : punti).map(dalPlastico));
+    if (linee.length) luoghi[usata] = { m: "via", l: linee.map((l) => codifica(semplifica(l, 4))), r: CELLA };
+  }
+  const l = luoghi[usata];
+  assert(l, "Luogo di Cronache senza forma: " + usata);
+  assert(l.m !== "isolati", "Cronache non usa perimetri ricostruiti: " + usata);
+}
 
 const registro = {
   fogli: catasto.map((c) => poligoni(c.geometry, 14)),
@@ -704,19 +721,6 @@ const tabella = "sezione_istat_2021,zona_id,zona,comune_storico,edizione\n" + se
   return [s.id, z.id, `"${z.nome}"`, `"${catalogo.comuni[z.comune]}"`, catalogo.edizione].join(",");
 }).join("\n") + "\n";
 
-// ── Cronache: le sole forme che servono, già risolte ───────────────────────
-const usati = [...testo("artifacts/lamezia-trasparente/src/lib/cronacaLuoghi.ts").matchAll(/id: "([^"]+)"/g)].map((m) => m[1]);
-function risolta(id) {
-  const l = id.startsWith("istat:") ? luoghi.comune : luoghi[id];
-  assert(l, "Luogo di Cronache senza forma: " + id);
-  const { m, s, f, z, p, r, l: linee } = l.e ? luoghi[l.e] : l;
-  if (m === "comune") return { m, g: carta.comune };
-  if (p) return { m, p, r };
-  if (linee) return { m, l: linee, r };
-  return { m, g: [...(s ?? []).map((i) => carta.sezioni.forme[i]), ...(f ?? []).map((i) => registro.fogli[i]), ...(z == null ? [] : [carta.zone.forme[z]])].flat() };
-}
-const cronaca = Object.fromEntries(usati.map((id) => [id, risolta(id)]));
-
 /** Il repertorio dei luoghi è TypeScript con import senza estensione. */
 async function repertorio() {
   const { registerHooks } = await import("node:module");
@@ -743,7 +747,6 @@ async function repertorio() {
 const uscite = {
   [join(app, "public/data/atlante/carta.json")]: carta,
   [join(app, "public/data/atlante/luoghi.json")]: registro,
-  [join(app, "src/data/cronacaForme.json")]: cronaca,
   [join(app, "public/data/atlante/zone.json")]: analisi,
   [join(app, "public/data/atlante/zone-di-analisi.geojson")]: scaricabile,
   [join(app, "public/data/atlante/zone-sezioni.csv")]: tabella,

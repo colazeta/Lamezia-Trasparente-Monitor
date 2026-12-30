@@ -97,6 +97,10 @@ describe("i luoghi nelle zone", () => {
     const { propri, larghi } = fattiDi("bella", fatti, zone);
     expect(propri.map((f) => f.luogo)).toEqual(["anncsu:1245568", "quartiere:bella"]);
     expect(larghi.map((f) => f.luogo)).toEqual(["quartiere:nicastro"]);
+    // La cronaca nota solo «a Nicastro» non diventa un episodio di Bella.
+    expect(quoteDi("catasto:A", zone).length).toBeGreaterThan(10);
+    expect(fattiDi("bella", [fatto(["catasto:A"])], zone)).toEqual({ propri: [], larghi: [] });
+    expect(ripartisci(["catasto:A"], zone).size).toBe(0);
     expect(fattiDi("inesistente", fatti, zone)).toEqual({ propri: [], larghi: [] });
   });
 });
@@ -124,9 +128,9 @@ describe("le statistiche per zona", () => {
 
   it("conserva il numero dei fatti e dice quanti restano fuori", () => {
     const s = statistica("atti"), q = prepara(s, { carta, zone, fatti }, true)!;
-    expect(q.frase).toBe("2 atti in una zona o più. 1 atto senza una zona.");
+    expect(q.frase).toBe("1 atto in una zona o più. 2 atti senza una zona.");
     const valori = q.disegno.tipo === "maglia" ? q.disegno.valori : [];
-    expect(valori.reduce<number>((n, v, i) => n + v! * zone.zone[i].km2, 0)).toBeCloseTo(2, 1);
+    expect(valori.reduce<number>((n, v, i) => n + v! * zone.zone[i].km2, 0)).toBeCloseTo(1, 1);
     expect(q.righe[0]).toMatchObject({ nome: "Bella", href: "/zone/bella" });
     const [x, y] = inMetri(38.985, 16.3085);
     const qui = zonaIn([38.985, 16.3085], zone)!;

@@ -62,7 +62,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261103 = [
     id: "welfare-tavoli-permanenti-forum-terzo-settore-2025",
     title: "Tavoli permanenti di confronto per la programmazione del welfare",
     summary:
-      "Il Forum territoriale del Terzo Settore Lametino e Reventino ETS, tramite la portavoce Angela Regio, ha chiesto il ripristino di tavoli tematici permanenti per la co-programmazione delle politiche sociali con Comune e associazioni. La richiesta è documentata dal dicembre 2025 e riaffermata nel 2026. Il 30 ottobre 2026 l'ATS ha pubblicato l'avviso per costituire i tavoli; il Comune ha comunicato il 24 dicembre che la determinazione n. 2168 del 23 dicembre ne dispone l'avvio e che è disponibile l'elenco degli enti ammessi. Non sono documentati lo svolgimento delle riunioni, gli effetti sui servizi o un nesso causale con la richiesta.",
+      "Il Forum territoriale del Terzo Settore Lametino e Reventino ETS, tramite la portavoce Angela Regio, ha chiesto il ripristino di tavoli tematici permanenti per la co-programmazione delle politiche sociali con Comune e associazioni. La richiesta è documentata dal dicembre 2025 e riaffermata nel 2026. Il 30 ottobre 2026 l'ATS ha pubblicato l'avviso per costituire i tavoli; il Comune ha comunicato il 24 dicembre che la determinazione n. 2168 del 23 dicembre ne dispone l'avvio e che è disponibile l'elenco degli enti ammessi. Il comunicato del Forum del 29 dicembre annuncia un percorso formativo sull'amministrazione condivisa, promosso dal Forum nazionale e dall'ANCI, rivolto ai referenti dei Comuni dell'ATS e agli ETS. Non sono documentati lo svolgimento delle riunioni o della formazione, gli effetti sui servizi o un nesso causale con la richiesta.",
     promoterId: "forum-terzo-settore-lametino-reventino",
     promoter: "Forum territoriale del Terzo Settore Lametino e Reventino ETS",
     promoterType: "associazione",
@@ -83,10 +83,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261103 = [
       "Comune di Lamezia Terme — determinazione dirigenziale n. 2168 del 23/12/2026, avvio dei tavoli tematici permanenti (comunicata il 24/12/2026)",
     ],
     verificationNote:
-      "Il Lametino del 10 dicembre 2025 documenta la richiesta del Forum di ripristinare tavoli tematici; l'incontro del 26 giugno 2026 ribadisce la co-programmazione. Il Forum dichiara il 2 novembre 2026 che la propria richiesta è stata accolta. Sono verificati autonomamente l'avviso ATS del 30 ottobre e la comunicazione comunale del 24 dicembre relativa alla determinazione n. 2168 del 23 dicembre e alla disponibilità dell'elenco ETS ammessi. Il provvedimento è identificato dalla fonte ufficiale, ma il testo integrale della determinazione non è acquisito. L'avvio disposto è un passaggio amministrativo concreto; non dimostra l'effettivo svolgimento dei tavoli, un nesso causale con la richiesta, un deposito originale, la firma di un protocollo o effetti sui servizi. È distinto dalla proposta sulla disabilità di Una Città Dove Vivere Bene per promotore e ambito generale, ma il percorso amministrativo ATS è un atto collegato comune e non un recepimento dimostrato. Destinatario separato dalla competenza: partially_verified sul ruolo procedurale del Comune capofila ATS, fondato sugli avvisi ufficiali.",
+      "Il Lametino del 10 dicembre 2025 documenta la richiesta del Forum di ripristinare tavoli tematici; l'incontro del 26 giugno 2026 ribadisce la co-programmazione. Il Forum dichiara il 2 novembre 2026 che la propria richiesta è stata accolta. Sono verificati autonomamente l'avviso ATS del 30 ottobre e la comunicazione comunale del 24 dicembre relativa alla determinazione n. 2168 del 23 dicembre e alla disponibilità dell'elenco ETS ammessi. Il provvedimento è identificato dalla fonte ufficiale, ma il testo integrale della determinazione non è acquisito. L'avvio disposto è un passaggio amministrativo concreto; non dimostra l'effettivo svolgimento dei tavoli, un nesso causale con la richiesta, un deposito originale, la firma di un protocollo o effetti sui servizi. È distinto dalla proposta sulla disabilità di Una Città Dove Vivere Bene per promotore e ambito generale, ma il percorso amministrativo ATS è un atto collegato comune e non un recepimento dimostrato. Destinatario separato dalla competenza: partially_verified sul ruolo procedurale del Comune capofila ATS, fondato sugli avvisi ufficiali. Il comunicato del 29 dicembre riferisce l'intervento della portavoce del 23 dicembre e il programma formativo; non attesta un calendario, un finanziamento o l'effettiva erogazione della formazione.",
     evidenceLevel: "ricostruzione_multi_fonte",
     firstSeen: "2025-12-10",
-    lastUpdated: "2026-12-24",
+    lastUpdated: "2026-12-29",
     events: [
       {
         id: "forum-ets-richiesta-ripristino-tavoli",
@@ -141,6 +141,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261103 = [
         sourceLabel: "Comune di Lamezia Terme — Settore Servizi alla Persona, avviso del 24 dicembre 2026",
         sourceUrl: "https://comune.lamezia-terme.cz.it/it/news/2101326",
         evidenceLevel: "fonte_ufficiale",
+      },
+      {
+        id: "forum-ets-formazione-annunciata-2026-12-29",
+        date: "2026-12-29",
+        type: "aggiornamento",
+        title: "Il Forum annuncia un percorso formativo sull’amministrazione condivisa",
+        summary: "Nel comunicato del 29 dicembre, relativo all’intervento del 23 dicembre, Angela Regio riferisce un progetto formativo promosso dal Forum nazionale del Terzo Settore e dall’ANCI per i referenti comunali dell’ATS e degli ETS. Il programma è annunciato, non ne sono documentati l’avvio o gli esiti.",
+        sourceLabel: "LameziaTerme.it — comunicato del Forum, 29 dicembre 2026",
+        sourceUrl: "https://www.lameziaterme.it/terzo-settore-forum-del-lametino-non-siamo-stampella-delle-istituzioni/",
+        evidenceLevel: "fonte_stampa",
       },
     ],
   },

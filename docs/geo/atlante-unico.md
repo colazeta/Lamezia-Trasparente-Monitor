@@ -36,7 +36,7 @@ Non c’è una mappa di calore. Il motore è [`spalma.ts`](../../artifacts/lamez
 3. Dentro la forma il valore è uniforme, fuori è zero. Le forme sovrapposte si sommano.
 4. La somma sulla mappa torna sempre al numero dei fatti. Lo controllano i test.
 
-Un episodio a Nicastro (10,7 km²) aggiunge 0,09 per km². Lo stesso episodio in piazza Mazzini (0,1 km²) ne aggiunge circa 10.
+Un atto su Nicastro (10,7 km²) aggiunge 0,09 per km². Lo stesso atto su piazza Mazzini (0,1 km²) ne aggiunge circa 10.
 
 Una distribuzione uniforme non dice dove sia avvenuto il fatto dentro la zona. Dice che non lo sappiamo.
 
@@ -63,6 +63,7 @@ Le forme sono costruite da [`build-atlante.mjs`](../../scripts/build-atlante.mjs
 - Un edificio senza posizione usa la via, il foglio o il quartiere che lo contiene. Se nemmeno questi hanno una forma, resta «senza perimetro» e non entra in mappa.
 - Nessun perimetro nasce da un nome. Timpone, i torrenti e le piste in progetto restano senza.
 - I perimetri ricostruiti servono solo a questa distribuzione. Non sono confini ufficiali di quartiere.
+- **La cronaca non li usa**, né qui né in Cronache. Una zona ha sempre un perimetro di ISTAT, Catasto o Agenzia delle Entrate, dichiarato nell’elenco ([regola](../cronaca.md#luoghi-e-perimetri)). Le vie seguono il tracciato OpenStreetMap. Atti, proposte e contratti usano ancora i perimetri ricostruiti, ma le vie seguono lo stesso tracciato.
 - Le coordinate dei civici sono spesso sbagliate: solo il 45% cade entro 150 m dalla via omonima di OpenStreetMap. Valgono solo dentro l’inquadratura verificata della via o, se manca, quando sono almeno otto e quasi tutti vicini fra loro. Altrimenti la via resta senza posizione. [Regole e controlli](zone-di-analisi.md#le-vie-seguono-il-tracciato).
 - Sono pubblicate solo celle aggregate, mai l’elenco dei civici.
 
@@ -74,7 +75,7 @@ I nomi di sezioni, seggi e celle di luce usano le stesse zone.
 
 ## Cautele per dato
 
-- **Cronaca.** Copertura della stampa, non rischio. Gli episodi noti solo a livello comunale si dividono su 161 km² e danno lo stesso valore ovunque: nessuna posizione. La mappa di Cronache usa lo stesso motore ([metodo](../cronaca.md#densità-degli-episodi)).
+- **Cronaca.** Copertura della stampa, non rischio. Gli episodi noti solo a livello comunale si dividono su 161 km² e danno lo stesso valore ovunque: nessuna posizione. La mappa di Cronache è questa stessa carta, con i filtri della rassegna ([metodo](../cronaca.md#mappa-degli-episodi)).
 - **Segnali termici.** Ogni rilevazione occupa il suo pixel, da 262 a 555 m di lato. Dal 2018 i satelliti sono due, quindi gli anni recenti contano più passaggi.
 - **Autobus.** Qui non si divide per la superficie: chi sta entro 400 m in linea d’aria conta tutti i passaggi. Molte fermate hanno una posizione indicativa.
 - **Sezioni piccole.** Le quote richiedono almeno 50 residenti, la densità almeno mezzo ettaro. Il tratteggio vuol dire senza dato, non zero.
@@ -89,7 +90,7 @@ I nomi di sezioni, seggi e celle di luce usano le stesse zone.
 
 ## Carta
 
-Canvas disegnato alla risoluzione dello schermo, senza tasselli esterni. Mercatore con scala calibrata a 38,93° N, come la mappa di Cronache. La densità si ricalcola a ogni ingrandimento, quindi i bordi restano netti. Una sola scala di colore per il dato, vermiglio per ciò che si aggiunge sopra. Due superfici colorate insieme non si leggono: un secondo tema si aggiunge come cerchi o linee.
+Canvas disegnato alla risoluzione dello schermo, senza tasselli esterni. Mercatore con scala calibrata a 38,93° N. La densità si ricalcola a ogni ingrandimento, quindi i bordi restano netti. Una sola scala di colore per il dato, vermiglio per ciò che si aggiunge sopra. Due superfici colorate insieme non si leggono: un secondo tema si aggiunge come cerchi o linee.
 
 L’indirizzo conserva la statistica e le aggiunte: `/esplora/mappe?dato=atti&sopra=piste`.
 
@@ -102,4 +103,4 @@ node scripts/build-atlante.mjs --check   # confronta con i dati
 
 La build del sito lo esegue da sola. Atti e incidenti arrivano da `atlante-civico.fatti.json`, generato con l’indice civico, la cronaca dalle schede di Cronache: un fatto nuovo entra in mappa se il suo luogo è nel repertorio.
 
-Test: `src/lib/atlante/atlante.test.ts`, `src/pages/atlante/AtlanteUnico.test.tsx`, `src/test/cronaca-densita.test.ts`.
+Test: `src/lib/atlante/atlante.test.ts`, `src/pages/atlante/AtlanteUnico.test.tsx`, `src/test/cronacaMappa.test.tsx`.

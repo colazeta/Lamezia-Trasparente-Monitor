@@ -59,18 +59,18 @@ export function MappaZone({ dati, attuale }: { dati: Zone; attuale?: Zona }) {
     <div className="au">
       {carta ? (
         <Carta
-          dati={carta} quadro={quadro} statistica={statistica} vista={vista} onVista={setVista} tracce={[]}
-          inizio={attuale && estensione(attuale.forma)}
+          dati={carta} quadro={quadro} statistica={statistica} vista={vista} onVista={setVista}
+          cornice={attuale && estensione(attuale.forma)} margine={0.12}
           scelta={scelta} onScelta={(riga) => setScelta(riga?.chiave === attuale?.id ? null : riga)}
         />
       ) : <MapSkeleton className="au-tela" />}
-      <div className="au-lettura">
+      <div className="au-sotto">
         {scelta ? (
           <>
-            <p aria-live="polite">{scelta.nome}, {scelta.testo}</p>
+            <p className="au-lettura" aria-live="polite">{scelta.nome}, {scelta.testo}</p>
             <Link href={scelta.href!}>Apri la zona <ArrowRight aria-hidden size={16} /></Link>
           </>
-        ) : attuale ? <p>{numero(attuale.km2, attuale.km2 < 10 ? 1 : 0)} km², {numero(attuale.dati.residenti, 0)} residenti</p> : (
+        ) : attuale ? <p className="au-lettura">{numero(attuale.km2, attuale.km2 < 10 ? 1 : 0)} km², {numero(attuale.dati.residenti, 0)} residenti</p> : (
           <ul className="zo-comuni" aria-label="Comune storico">
             {ORDINE.map((c) => <li key={c}><i aria-hidden style={{ background: `var(--au-${TINTA[c]})` }} />{dati.comuni[c]}</li>)}
           </ul>

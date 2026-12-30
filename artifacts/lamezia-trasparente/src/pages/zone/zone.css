@@ -8,7 +8,7 @@
 .zo-page .au-tela { margin-top: 12px; }
 .zo-page small { display: block; font-size: var(--type-13); line-height: 1.4; color: hsl(var(--muted-foreground)); }
 .zo-page b { font-weight: 680; font-variant-numeric: tabular-nums; }
-.au-lettura .zo-comuni { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 5px; font-size: var(--type-14); font-weight: 600; }
+.au-sotto .zo-comuni { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 5px; font-size: var(--type-14); font-weight: 600; }
 .zo-comuni i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: var(--corner-mark); vertical-align: -1px; }
 .zo-page :is(.zo-righe, .zo-indici) { margin-top: 10px; }
 .zo-righe li { border-top: 1px solid hsl(var(--border)); }

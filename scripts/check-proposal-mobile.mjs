@@ -1813,10 +1813,11 @@ try {
       document.documentElement.scrollWidth <= innerWidth + 1;
   `));
   await tap('.cr-views [data-mode="Mappa"]');
-  await until("Cronaca heat layer loaded", () => run(`
-    const layer = document.querySelector(".cr-map img.cr-density");
-    return layer?.complete && layer.naturalWidth > 0;
+  await until("Atlante card with the episodes", () => run(`
+    return document.querySelector(".cr-mappa .au-tela canvas")?.width > 0 &&
+      !!document.querySelector(".cr-mappa .au-righe button");
   `));
+  assert.equal(await has(".cr-entry, .cr-stat"), false, "The map does not repeat the episodes or the statistics");
   async function captureCronaca(view) {
     if (!process.env.OGGI_PREVIEW) return;
     await sleep(600);
@@ -1824,35 +1825,28 @@ try {
     await writeFile("oggi-cronaca-"+view+".png", Buffer.from(data,"base64"));
   }
   await captureCronaca("mappa");
-  await checkLayout(".cr-map-expand");
-  await tap(".cr-places-mode");
-  await until("Street view without density", () => run(`
-    return !!document.querySelector('.cr-places-mode[aria-pressed="true"]') &&
-      !document.querySelector(".cr-map img.cr-density");
-  `));
-  await until("Place counts", () => has(".cr-local"));
-  await captureCronaca("luoghi");
-  await tap(".cr-local");
-  console.log("Place selection",await run(`return [document.querySelector('.cr-local')?.outerHTML,document.querySelector('.cr-sheet h3')?.textContent, document.activeElement?.className]`));
-  await until("Territorial profile", () => has(".cr-sheet .cr-annata button"));
-  await tap(".cr-sheet .cr-annata button");
-  await until("Selected month", () => has('.cr-annata button[aria-pressed="true"]'));
-  await captureCronaca("profilo");
-  await tap(".cr-sheet > button");
-  await until("Profile dismissed", async () => !(await has(".cr-sheet")));
-  await tap(".cr-heat-mode");
-  await tap(".cr-map-expand");
-  await until("Expanded heatmap", () => has(".cr-map-dialog[open] .cr-density"));
+  await checkLayout(".cr-map-comandi select");
+  await checkLayout(".cr-mappa .au-comandi button:last-child");
+  await tap(".cr-mappa .au-righe button");
+  await until("Selected place", () => has('.cr-mappa .au-righe button[aria-pressed="true"]'));
+  await captureCronaca("luogo");
+  await tap(".cr-mappa .au-comandi button:last-child");
+  await until("Expanded map", () => run(`return document.querySelector(".au-intera[open] canvas")?.width > 0`));
   await captureCronaca("estesa");
-  await checkLayout(".cr-map-close");
+  await checkLayout(".au-intera .au-comandi button:last-child");
   assert.ok(await run(`
-    const note = document.querySelector(".cr-map-dialog[open] .cr-map-note");
+    const note = document.querySelector(".au-intera[open] .au-limite");
     return note?.getBoundingClientRect().height > 0 && note.textContent.includes("Non misura il rischio");
   `), "The coverage caveat must remain in the fullscreen map");
-  await tap(".cr-map-close");
-  await until("Back to map", () => has(".cr-map-expand"));
+  await tap(".au-intera .au-comandi button:last-child");
+  await until("Back to map", async () => !(await has(".au-intera")));
   await tap('.cr-views [data-mode="Statistiche"]');
   await until("Monthly charts", () => has(".cr-month-grid button[data-month]"));
+  assert.equal(await has(".cr-entry"), false, "The statistics view does not repeat the episodes");
+  const categories = ".cr-stat-nav button:nth-child(2)";
+  await checkLayout(categories);
+  await tap(categories);
+  await until("Ranking of the categories", () => has(".cr-rank button"));
   await checkLayout(".cr-rank button");
   console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 

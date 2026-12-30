@@ -93,9 +93,11 @@ export function quoteDi(luogo: string, z: Zone): readonly (readonly [zona: numbe
   const q = Object.hasOwn(z.luoghi, luogo) ? z.luoghi[luogo] : undefined;
   return q === undefined ? [] : typeof q === "number" ? [[q, 1]] : q;
 }
+/** «A Nicastro» non dice in quale zona: dividerlo ne farebbe un fatto di tutte. */
+const AMPIO = /^(catasto:[ABC]|quartiere:(nicastro|sambiase))$/;
 /** Un fatto vale uno: si divide fra i suoi luoghi, e ogni luogo fra le sue zone. */
 export function ripartisci(luoghi: readonly string[], z: Zone): Map<number, number> {
-  const noti = luoghi.map((id) => quoteDi(id, z)).filter((q) => q.length);
+  const noti = luoghi.filter((id) => !AMPIO.test(id)).map((id) => quoteDi(id, z)).filter((q) => q.length);
   const parti = new Map<number, number>();
   for (const q of noti) for (const [i, n] of q) parti.set(i, (parti.get(i) ?? 0) + n / noti.length);
   return parti;
@@ -103,8 +105,11 @@ export function ripartisci(luoghi: readonly string[], z: Zone): Map<number, numb
 /** `luogo` è quello per cui il fatto riguarda la zona, non sempre il primo citato. */
 export type FattoDiZona = Fatto & { luogo: string };
 export type FattiDiZona = { propri: FattoDiZona[]; larghi: FattoDiZona[] };
-/** Una via che sfiora il confine non basta. Un quartiere vale per tutte le sue zone. */
-const minima = (luogo: string) => (/^(anncsu|strada):/.test(luogo) ? 0.05 : 0);
+/**
+ * Una via che sfiora il confine non basta. Un atto su «Nicastro» vale per tutte
+ * le sue zone, un episodio di cronaca noto solo «a Nicastro» per nessuna.
+ */
+const minima = (luogo: string) => (/^(anncsu|strada):/.test(luogo) ? 0.05 : luogo.startsWith("catasto:") ? 2 : 0);
 /**
  * Che cosa riguarda una zona. Propri: il luogo ci sta almeno per metà.
  * Larghi: una via o un quartiere che attraversa più zone.

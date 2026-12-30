@@ -111,6 +111,7 @@ La definizione, con la descrizione e l’elenco delle sezioni, è in [`zone_anal
 - **Sotto i 300 residenti** le percentuali non compaiono: Statale 280, Gabella, Serra Castagna e Vallericciardo, Aeroporto, Area industriale.
 - **Variazione 2021–2023.** Alcuni salti sono ampi, come Ginepri (+70%). Il censimento permanente unisce registri e indagini campionarie: su aree piccole il valore oscilla.
 - **Atti, cronaca, incidenti.** Ogni fatto vale uno. Si divide fra i luoghi che nomina, poi ogni luogo fra le sue zone: superficie per le aree, lunghezza per le vie.
+- **«A Nicastro» e «a Sambiase».** Un fatto noto solo così non si divide fra le zone: diventerebbe un fatto di tutte. Gli atti compaiono nelle schede sotto «Anche in altre zone», la cronaca no.
 - **Nelle schede** un fatto è della zona se il suo luogo ci sta almeno per metà. Gli altri vanno sotto «Anche in altre zone». Una via conta se almeno il 5% del tracciato è nella zona.
 - **Senza perimetro, ma con una zona certa.** Contrada Scordovillo, Timpone e la scuola Scinà. L’elenco, con il perché, è in `luoghiSenzaPerimetro`.
 - **Tutta la città.** Gli atti che riguardano l’intero comune, o un luogo senza perimetro, non compaiono nelle schede.
@@ -129,6 +130,8 @@ Ora, in ordine:
 5. nessuna posizione.
 
 Il confronto fra i nomi ignora accenti e differenze fra via e viale. Un nome abbreviato vale solo se in città ce n’è uno soltanto.
+
+La cronaca segue la [sua regola](../cronaca.md#luoghi-e-perimetri): perimetri di una fonte, vie disegnate e punti. Qui si legge soltanto in quale zona cadono.
 
 ## File pubblici
 
