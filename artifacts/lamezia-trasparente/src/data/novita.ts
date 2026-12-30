@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
+    branch: "decisioni",
+    kind: "addition",
+    title: "Il Consiglio del 19 maggio e del 28 dicembre",
+    text: "Scegli una seduta e apri un punto per ascoltare il dibattito. Per dicembre puoi rivedere anche le votazioni.",
+    href: "/convocazioni",
+    ref: 2788,
+  },
+  {
+    on: "2026-12-30",
     branch: "sito",
     kind: "revision",
     title: "Zona per zona, in Oggi",
