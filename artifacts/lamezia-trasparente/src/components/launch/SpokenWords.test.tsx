@@ -119,4 +119,7 @@ it("abbina il testo all’atto del 21 luglio anche se cambia l’ordine dei punt
   expect(agenda.queryByText("Intervento sintetico")).toBeNull();
   fireEvent.click(read);
   expect(agenda.getByText("Intervento sintetico")).toBeTruthy();
+  // Il capitolo 3 è della delibera 60: non passa al terzo punto dell’avviso.
+  fireEvent.click(agenda.getByRole("button", { name: /Definizione agevolata dei carichi/ }));
+  expect(agenda.queryByRole("button", { name: "Leggi parola per parola" })).toBeNull();
 });

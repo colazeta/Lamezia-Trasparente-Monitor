@@ -22,11 +22,12 @@ export interface Asked {
 export function spokenOn(text: SessionDocument, noticeDay: string | undefined, asked: Asked) {
   const turns = text.days.flatMap(({ day, chapters }) =>
     chapters
-      .filter(
-        (c) =>
-          (c.act !== null && asked.acts.includes(c.act)) ||
-          (asked.match && day === asked.day && c.title.includes(asked.match)) ||
-          (day === noticeDay && asked.points.includes(Number(c.key))),
+      .filter((c) =>
+        // Con la delibera da una parte e dall’altra decide solo quella.
+        c.act !== null && asked.acts.length > 0
+          ? asked.acts.includes(c.act)
+          : (asked.match && day === asked.day && c.title.includes(asked.match)) ||
+            (asked.acts.length === 0 && day === noticeDay && asked.points.includes(Number(c.key))),
       )
       .flatMap((c) => c.turns),
   );

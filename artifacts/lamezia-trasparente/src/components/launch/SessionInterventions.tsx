@@ -179,9 +179,14 @@ function Topic({
         <p className="iv-sources">
           <span>Note di pubblicazione</span>
           {Object.values(topic.acts).map(([number, url]) => (
-            <a key={number} href={url} target="_blank" rel="noreferrer">
+            <a
+              key={number}
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Delibera ${number}, nota di pubblicazione`}
+            >
               Delibera {number}
-              <span className="sr-only">, nota di pubblicazione</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           ))}
