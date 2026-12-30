@@ -2,8 +2,8 @@ import type { OfficialProfile } from "@workspace/api-client-react";
 import {
   decisions,
   participants,
-  sittingId,
   voteFor,
+  votePath,
   type Choice,
 } from "@/data/sessionVotes";
 export type Ballot = {
@@ -34,28 +34,23 @@ export function ballots(
   const named =
     Object.hasOwn(participants, person.slug) &&
     participants[person.slug as keyof typeof participants] === person.name;
-  const day = sittingId.slice(-10);
+  const days = new Set(decisions.map((d) => d.date));
   const rows: Ballot[] = named
     ? decisions.map((d) => ({
-        day,
+        day: d.date,
         title: d.number + " · " + d.title,
-        topic: [60, 61].includes(d.number) ? "Bilancio" : "Tributi",
+        topic: d.topic,
         time: d.time,
         choice: voteFor(d, person.slug),
-        href:
-          "/convocazioni/" +
-          sittingId +
-          "?delibera=" +
-          d.number +
-          "#ordine-del-giorno",
+        href: votePath(d),
       }))
     : [];
   const seen = new Set<number>();
   for (const v of person.votes ?? []) {
     const date = v.dataAtto?.slice(0, 10) ?? "";
     // A publication ID and a decision number are different keys. Keep the
-    // reviewed edition authoritative for this sitting, even where a vote is missing.
-    if (seen.has(v.publicationId) || (named && date === day)) continue;
+    // acts read here authoritative for their sittings, even where a vote is missing.
+    if (seen.has(v.publicationId) || (named && days.has(date))) continue;
     seen.add(v.publicationId);
     const choice = (
       {
@@ -72,7 +67,10 @@ export function ballots(
       topic: v.subcategory || "Altri atti",
     });
   }
-  return rows.sort((a, b) => b.day.localeCompare(a.day));
+  return rows.sort(
+    (a, b) =>
+      b.day.localeCompare(a.day) || (a.time ?? "").localeCompare(b.time ?? ""),
+  );
 }
 export function totals(rows: Ballot[]) {
   const known = rows.filter((b) => !!b.choice);
