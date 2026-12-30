@@ -14810,7 +14810,7 @@ export const readings: Reading[] = [
     "area": "sambiase",
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 125–141",
-    "words": ["sesto86-megliu","sulu","sesto86-accumpagnatu"]
+    "words": ["sesto86-megliu","sesto86-sulu","sesto86-accumpagnatu"]
   },
   {
     "id": "sesto86-parenti",
