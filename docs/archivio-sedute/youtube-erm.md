@@ -81,3 +81,15 @@ Le sette prove di `tests/test_archivio_session_text.py` della revisione integrat
 4. **Interventi.** Indicare registrazione, giornata, inizio e fine nel registro privato. Verificare sull’audio i confini. Etichettare i rimandi provvisori come minuti indicativi. Collegare un dibattito comune a tutti i punti interessati senza moltiplicare le votazioni. Conservare separatamente il testo e le attribuzioni secondo le regole di firma.
 5. **Pagina.** Per un punto con appello usare la data e il numero dell’atto per trovare il capitolo firmato. In assenza di atto usare la chiave del punto solo nella giornata dell’avviso originale. Nelle prosecuzioni con numerazione diversa occorre una corrispondenza esplicita. Un capitolo interamente trattenuto non genera un pulsante di lettura.
 6. **Collaudo.** Provare il salto partendo dalla giornata sbagliata, un emendamento seguito dal voto finale, la ricerca per nome e la pagina senza archivio. Verificare il risultato su telefono e desktop. A ogni nuova edizione controllare i collegamenti dopo una rettifica o un ritiro.
+
+### Restituire il dibattito per punto
+
+Conservare il numero e il titolo della prima convocazione. In caso di rinvio verificare il collegamento per oggetto e atto, indicando la data effettiva. Per ogni punto documentato:
+
+1. Formulare la questione concreta su cui si è discusso.
+2. Attribuire proposta, ragioni, obiezioni e repliche alle persone o ai gruppi esplicitamente identificati dalla fonte. Distinguere il ruolo della Giunta da quello dei consiglieri. Segnalare le discussioni comuni a più punti.
+3. Chiudere con la decisione o, per le interrogazioni, la risposta e gli eventuali impegni. Distinguere le scadenze dichiarate da quelle mancanti.
+4. Citare la fonte. Etichettare le sintesi di stampa come tali. Non usarle come trascrizioni verificate né dedurre voti dalle posizioni espresse. Se manca un riscontro, omettere l’attribuzione.
+5. Conservare i tempi per la sincronizzazione del video. Offrire il riascolto senza esporre minutaggi nell’indice del dibattito. Il filtro per persona deve mantenere anche le repliche degli altri partecipanti.
+
+A ogni revisione ricontrollare nomi, date, fonti ed esiti. La sintesi non modifica i requisiti ERM per pubblicare la trascrizione.
