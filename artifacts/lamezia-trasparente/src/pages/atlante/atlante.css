@@ -26,6 +26,9 @@
   --au-d3: hsl(40 14% 86%);
   --au-d4: hsl(180 34% 62%);
   --au-d5: hsl(190 66% 25%);
+  --au-z1: hsl(178 38% 68%);
+  --au-z2: hsl(30 74% 74%);
+  --au-z3: hsl(228 48% 79%);
   min-width: 0;
   scroll-margin-top: calc(var(--civic-header, 0rem) + 1rem);
 }
@@ -55,6 +58,9 @@
   --au-d3: hsl(212 14% 36%);
   --au-d4: hsl(180 38% 42%);
   --au-d5: hsl(168 52% 72%);
+  --au-z1: hsl(180 48% 30%);
+  --au-z2: hsl(26 52% 40%);
+  --au-z3: hsl(230 38% 50%);
 }
 .au > h2, .au-distribuzione h2 { margin: 0; font-size: clamp(1.25rem, 5.6vw, 1.625rem); line-height: 1.12; font-weight: 710; letter-spacing: -.035em; text-wrap: balance; }
 .au button { font: inherit; }
@@ -102,6 +108,10 @@
 .au-comandi button:hover { background: hsl(var(--muted)); }
 .au-credito { position: absolute; left: 0; top: 0; padding: 5px 9px 7px; font-size: var(--type-12); color: var(--au-testo); text-shadow: 0 0 3px var(--au-alone), 0 0 3px var(--au-alone); }
 .au-lettura { min-height: 2.75rem; margin: 9px 0 0; font-size: var(--type-14); line-height: 1.375rem; font-weight: 600; letter-spacing: -.015em; }
+.au-sotto { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 14px; min-height: 3rem; margin: 9px 0 0; }
+.au-sotto .au-lettura { min-height: 0; margin: 0; padding-top: 5px; }
+.au-sotto a { display: inline-flex; flex: none; align-items: center; gap: 5px; min-height: 44px; margin-top: -6px; font-size: var(--type-14); font-weight: 650; color: hsl(var(--primary)); }
+.au-sotto .civic-switch { flex: none; }
 .au-legenda { margin-top: 6px; }
 .au-legenda ol { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .au-legenda li { flex: 1; min-width: 0; }

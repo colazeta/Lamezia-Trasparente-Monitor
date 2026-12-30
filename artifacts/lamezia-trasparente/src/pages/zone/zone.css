@@ -1,0 +1,55 @@
+/* Le zone: la mappa è quella dell’Atlante, qui stanno elenchi e confronti. */
+.zo-page { width: min(100% - 2 * var(--civic-gutter, 1rem), 75rem); margin: auto; padding-bottom: 64px; color: hsl(var(--foreground)); }
+.zo-page > section { margin-top: 32px; padding-top: 24px; border-top: 1px solid hsl(var(--border)); }
+.zo-page h2 { margin: 0; font: var(--title-section); letter-spacing: var(--title-track); }
+.zo-page h3 { margin: 20px 0 0; font: var(--title-block); letter-spacing: var(--title-track); }
+.zo-page section > p { margin: 4px 0 0; color: hsl(var(--muted-foreground)); }
+.zo-page ul { margin: 0; padding: 0; list-style: none; }
+.zo-page .au-tela { margin-top: 12px; }
+.zo-page small { display: block; font-size: var(--type-13); line-height: 1.4; color: hsl(var(--muted-foreground)); }
+.zo-page b { font-weight: 680; font-variant-numeric: tabular-nums; }
+.au-sotto .zo-comuni { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 5px; font-size: var(--type-14); font-weight: 600; }
+.zo-comuni i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: var(--corner-mark); vertical-align: -1px; }
+.zo-page :is(.zo-righe, .zo-indici) { margin-top: 10px; }
+.zo-righe li { border-top: 1px solid hsl(var(--border)); }
+.zo-righe a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 60px; padding: 10px 4px; font-size: var(--type-16); font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+.zo-righe a > :first-child:nth-last-child(2) { grid-column: 1 / 3; }
+.zo-righe a:hover, .zo-indici a:hover { background: hsl(var(--muted)); }
+.zo-righe small { margin-top: 2px; font-weight: 400; letter-spacing: 0; }
+.zo-righe svg { color: hsl(var(--muted-foreground)); }
+.zo-titolo { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
+.zo-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; }
+.zo-azioni a, .zo-azioni button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 650; color: hsl(var(--primary)); }
+.zo-azioni a:hover, .zo-azioni button:hover { text-decoration: underline; text-underline-offset: .22em; }
+.zo-page details { margin-top: 6px; font-size: var(--type-14); line-height: 1.5; color: hsl(var(--muted-foreground)); }
+.zo-page summary { display: flex; align-items: center; min-height: 44px; font-weight: 620; color: hsl(var(--foreground)); cursor: pointer; }
+.zo-page details p { max-width: 58ch; margin: 0 0 8px; }
+.zo-page .zo-fonti { max-width: 58ch; margin: 0 0 8px; padding-left: 1.1em; list-style: disc; }
+.zo-page details a { text-decoration: underline; text-underline-offset: .2em; }
+.zo-vicine { display: flex; align-items: center; gap: 6px; margin: 8px calc(-1 * var(--civic-gutter, 1rem)) 0; padding: 0 var(--civic-gutter, 1rem); overflow-x: auto; scrollbar-width: none; }
+.zo-vicine span { margin-right: 4px; font-size: var(--type-13); color: hsl(var(--muted-foreground)); }
+.zo-vicine a { display: inline-flex; flex: none; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid hsl(var(--border)); border-radius: 99px; font-size: var(--type-14); font-weight: 590; letter-spacing: -.012em; }
+.zo-vicine a:hover { background: hsl(var(--muted)); }
+.zo-page section > .zo-chiave { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: var(--type-13); }
+.zo-chiave i { width: 1.5px; height: 7px; background: hsl(var(--foreground) / .4); }
+.zo-chiave i[data-citta] { height: 14px; background: hsl(var(--foreground)); }
+.zo-chiave i[data-qui] { width: 11px; height: 11px; border-radius: 50%; background: hsl(var(--primary)); }
+.zo-chiave i:not(:first-child) { margin-left: 9px; }
+.zo-indici li { border-top: 1px solid hsl(var(--border)); }
+.zo-indici a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 14px; padding: 11px 4px 12px; font-weight: 600; letter-spacing: -.015em; }
+.zo-indici span small { font-weight: 400; letter-spacing: 0; }
+.zo-valori { text-align: right; }
+.zo-striscia { grid-column: 1 / -1; width: 100%; overflow: visible; }
+.zo-striscia line { stroke: hsl(var(--foreground) / .32); stroke-width: 1.5; }
+.zo-striscia line[data-citta] { stroke: hsl(var(--foreground)); stroke-width: 2; }
+.zo-striscia circle { fill: hsl(var(--primary)); stroke: hsl(var(--background)); stroke-width: 2; }
+@media (width > 760px) {
+  .zo-indici a { grid-template-columns: 11rem minmax(0, 1fr) 7.5rem; align-items: center; }
+  .zo-striscia { grid-area: 1 / 2; }
+  .zo-valori { grid-area: 1 / 3; }
+  .zo-vicine { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; }
+}
+@media (width > 960px) {
+  .zo-page :is(.zo-righe, .zo-indici) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .zo-page :is(.zo-righe, .zo-indici) a { height: 100%; }
+}
