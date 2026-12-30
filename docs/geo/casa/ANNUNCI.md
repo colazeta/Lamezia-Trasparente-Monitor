@@ -4,6 +4,12 @@ Percorso nel sito `/atlante-territoriale/?tema=casa&scala=annunci`. Il campione 
 
 ## Verifica del 30 dicembre 2026
 
+### Controllo delle locazioni ordinarie
+
+L’indice scende da 201 a **196 rimandi**. Restano 178 vendite e 18 affitti, di cui rispettivamente 138 e 15 in mappa. Le distanze coprono 90 vie, con 630 intervalli. Undici riscontri confermano quattro vendite e sette affitti. Il campione dei prezzi resta invariato.
+
+Cinque affitti passano a `uncertain`. Tre risultati indicizzati riguardano un uso ufficio, posti letto e un contratto esclusivamente transitorio. In via Capitano Manfredi il numero di locali è discordante. In via Antonello da Messina le superfici dell’abitazione non coincidono neppure separando i balconi. Nessuno di questi casi documenta un ritiro. Per riammetterli occorre una scheda coerente per un intero appartamento in locazione ordinaria.
+
 ### Completamento della rotazione
 
 Il registro arriva a **32 schede distinte** su 200 previste e 57 osservazioni. La [scheda RE/MAX di viale dei Mille](https://platinum.remax.it/vendita-appartamento/lamezia-terme/nicastro-sambiase-52771008-20) corrisponde a un rimando già censito, ora marcato `promoted`. Conserviamo i 114 m² calpestabili. La fonte indica anche 117 m² totali senza definirli commerciali. Il prezzo richiesto entra nel registro ma resta fuori dal calcolo al m².
