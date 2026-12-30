@@ -43,7 +43,7 @@ export function Sapori() {
         <h2 id="sp-prodotti">Prodotti</h2>
         <ul>
           {products.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} id={"prodotto-" + p.id}>
               <a href={p.url} target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 70 70" aria-hidden="true">
                   {drawings[p.id]}
@@ -62,7 +62,7 @@ export function Sapori() {
       </section>
 
       {feasts.map((feast, i) => (
-        <section key={feast.title} aria-labelledby={"sp-festa-" + i}>
+        <section key={feast.id} id={"festa-" + feast.id} aria-labelledby={"sp-festa-" + i}>
           <h2 id={"sp-festa-" + i}>{feast.title}</h2>
           <ul>
             {feast.dishes.map((d) => (

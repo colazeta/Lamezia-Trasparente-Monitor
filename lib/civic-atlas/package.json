@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "pnpm --filter @workspace/scripts exec node --import tsx --test ../lib/civic-atlas/src/*.test.ts ../artifacts/lamezia-trasparente/scripts/civic-*.test.ts"
+    "test": "pnpm --filter @workspace/scripts exec env TSX_TSCONFIG_PATH=../artifacts/lamezia-trasparente/tsconfig.json node --import tsx --test ../lib/civic-atlas/src/*.test.ts ../artifacts/lamezia-trasparente/scripts/civic-*.test.ts"
   },
   "exports": {
     ".": "./src/index.ts",

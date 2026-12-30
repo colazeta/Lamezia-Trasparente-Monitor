@@ -38,12 +38,14 @@ import {
   writeRegister,
 } from "../../../scripts/albo-registro-grafo.mjs";
 import { modelCoverage } from "../../../lib/civic-atlas/src/model-coverage";
+import { relationExamples } from "../../../lib/civic-atlas/src/model-examples";
 import { connectAtlas } from "../../../lib/civic-atlas/src/connections";
 import {
   civicSessions,
   linkSessionDecisions,
   institutionalSources,
 } from "./civic-sessions";
+import { civicKnowledge } from "./civic-knowledge";
 
 const edition: unknown = snapshot;
 assertCivicPublicSnapshot(edition);
@@ -291,18 +293,56 @@ traces.projectedKinds = Object.entries(historical).map(([kind, nodes]) => ({
 }));
 console.log("Tracce del Lametino", historical, { unlocated });
 const register = registerEdition(true);
+const institutional = institutionalSources(index.records);
 const { graph, audit } = connectAtlas(knowledge.graph, index, {
   register: register.graph,
   awards: register.awards,
   events,
   cards: register.cards,
-  ...institutionalSources(index.records),
+  ...institutional,
+  knowledge: await civicKnowledge(institutional.sessions),
 });
 const model = modelCoverage(graph, registry.conceptualCatalog);
+const examples = relationExamples(
+  graph,
+  model.relations.filter((r) => r.assertions).map((r) => r.rdfProperty),
+);
 writeRegister(register);
 emit("jsonld", graph);
-emit("relazioni.json", { ...audit, model });
-console.log("Relazioni dell’Atlante", audit.references);
+emit("relazioni.json", {
+  ...audit,
+  model: {
+    ...model,
+    relations: model.relations.map((r) => ({
+      ...r,
+      examples: examples.get(r.rdfProperty) ?? [],
+    })),
+  },
+});
+// The links above bring in classes that the base federation does not count.
+const instances = new Map(model.classes.map((c) => [c.id, c.instances]));
+for (const [id, kinds] of Object.entries({
+  "/organi": ["organisation"],
+  "/regolamenti": ["regulation", "regulation_version"],
+  "/beni-confiscati": ["asset"],
+  "/vocabolario": ["lexical_entry", "cultural_text"],
+  "/poesie": ["cultural_text"],
+  "/leggende": ["cultural_text"],
+  "/natale": ["local_tradition"],
+  "/sapori": ["local_product", "local_tradition"],
+  "/grammatica": ["grammar_topic"],
+})) {
+  const section = knowledge.coverage.sections.find(
+    (s: { section: string }) => s.section === id,
+  );
+  assert(section, id + " missing from the conceptual catalogue");
+  section.projection = "partial_graph";
+  section.projectedKinds = kinds.map((kind) => ({
+    kind,
+    nodes: instances.get(kind) ?? 0,
+  }));
+}
+console.log("Relazioni dell’Atlante", audit.references, audit.knowledge);
 knowledge.coverage.counts.totalTopLevelNodes = audit.nodes;
 writeFileSync(
   new URL("../public/data/knowledge-coverage.json", import.meta.url),
