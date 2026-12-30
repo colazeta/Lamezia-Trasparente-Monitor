@@ -1,3 +1,4 @@
+import { CouncilReader } from "./CouncilReader";
 import { useMemo, useRef, useState } from "react";
 import { Link, Redirect } from "wouter";
 import {
@@ -611,6 +612,18 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
  */
 export function ArchivioSedute() {
   const feed = useSessionArchive();
+  const day = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("anteprima");
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day))) {
+    const date = new Date(day + "T12:00:00Z").toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" });
+    return (
+      <CivicDirectory section="Anteprima privata" title={"Consiglio comunale · " + date}
+        description="Lettura per punto dell’ordine del giorno. Le revisioni possono riunire più interventi."
+        related={{ href: "/convocazioni", label: "Calendario delle sedute" }}>
+        <PageMeta title={"Anteprima · " + date} description="Confronto locale della seduta." path="/archivio-sedute" noIndex />
+        <CouncilReader key={day} day={day} erm />
+      </CivicDirectory>
+    );
+  }
   if (feed.status !== "loading" && !feed.revision && !feed.items.length)
     return <Redirect to="/convocazioni" replace />;
   return (
