@@ -36,8 +36,8 @@ const debts: Discussion = {
     [
       raso,
       "Esame separato",
-      "Ha chiesto di discutere separatamente i debiti e di coinvolgere nella spiegazione il dirigente o il sindaco.",
-      11077000,
+      "Ha chiesto relazioni distinte per ciascuno dei quattro debiti.",
+      11273000,
     ],
     [
       ["Titina Caruso"],
@@ -46,22 +46,22 @@ const debts: Discussion = {
       11308000,
     ],
     [
-      ["Bernadette Serratore"],
+      ["Doris Lo Moro"],
       "Responsabilità sulle strade",
       "Ha chiesto di verificare a chi spettasse la manutenzione e se il Comune potesse recuperare le somme.",
-      11673000,
+      11678000,
     ],
     [
       cristiano,
       "Richiesta di chiarimenti",
-      "Ha chiesto di illustrare in aula le singole pratiche, anche per chi non aveva partecipato alla commissione.",
+      "Ha chiesto alla vicepresidente della commissione di spiegare nel merito la pratica in discussione.",
       11874000,
     ],
     [
       ["Giancarlo Nicotera"],
       "Istruttoria",
-      "Ha chiesto agli uffici di approfondire le criticità emerse in commissione.",
-      12208000,
+      "Ha chiesto più chiarimenti sulle criticità emerse in commissione e un esame più approfondito delle pratiche.",
+      12254000,
     ],
   ],
   conclusion:
@@ -101,7 +101,7 @@ const discussions: Record<number, Discussion> = {
         ["Doris Lo Moro"],
         "Obiezione sul metodo",
         "Ha contestato la procedura e dichiarato che non avrebbe partecipato alla votazione.",
-        4380000,
+        4461000,
       ],
     ],
     conclusion:
@@ -134,6 +134,7 @@ const discussions: Record<number, Discussion> = {
         ["Giancarlo Nicotera", "Maria Lucia Raso"],
         "Richiesta di rinvio",
         "Hanno chiesto tempo per esaminare le proposte e i pareri prima del voto.",
+        8399000,
       ],
       [
         [],

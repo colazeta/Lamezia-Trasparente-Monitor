@@ -200,3 +200,14 @@ it("collega la replica al video del 9 anche dalla prosecuzione", () => {
     octoberVideo + "?autoplay=1&start=10609",
   );
 });
+
+it("distingue la richiesta di parola dall’intervento sulle strade", () => {
+  const agenda = show(octoberSession);
+  const debt = within(agenda.getAllByRole("listitem")[3]);
+  fireEvent.click(debt.getByText(/Che cosa doveva/));
+  const play = debt.getByRole("button", {
+    name: "Ascolta · Doris Lo Moro · Responsabilità sulle strade",
+  });
+  fireEvent.click(play);
+  expect(document.querySelector("iframe")!.src).toContain("start=11678&");
+});
