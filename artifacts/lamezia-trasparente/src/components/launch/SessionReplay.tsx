@@ -3,6 +3,8 @@ import { clock } from "@/lib/sessionWords";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
 import { CouncilReader, sourceLink } from "@/pages/CouncilReader";
+import type { Jump } from "./AgendaLinks";
+import { references, octoberVideo } from "@/data/octoberAgenda";
 import { useSessionText } from "@/lib/sessionText";
 import {
   recordingLength,
@@ -21,13 +23,9 @@ const longDay = (day: string, year = true) =>
   });
 
 export function SessionReplay({ session }: { session: string }) {
-  return <Replay key={session} session={session} />;
+  const archive = useSessionText(session);
+  return <Replay key={session} session={session} archive={archive} />;
 }
-
-const references = [
-  { ms: 4356600, end: 4373639, title: "2 · Nomina del Collegio dei revisori" },
-  { ms: 6057840, end: 6074440, title: "3 · Regolamento sui controlli interni" },
-];
 
 function OctoberGuide({ seek }: { seek: (ms: number) => void }) {
   const active = usePlaying(references);
@@ -46,7 +44,11 @@ function OctoberGuide({ seek }: { seek: (ms: number) => void }) {
   );
 }
 
-function Replay({ session }: { session: string }) {
+export function Replay({ session, archive, jump }: {
+  session: string;
+  archive: ReturnType<typeof useSessionText>;
+  jump?: Jump;
+}) {
   const recordings = recordingsFor(session);
   const section = useRef<HTMLElement>(null);
   const [chosen, choose] = useState(() => {
@@ -59,17 +61,37 @@ function Replay({ session }: { session: string }) {
   const { from } = player;
   const [wanted, read] = useState(false);
   // Il testo pubblicato entra da solo nella scheda. Senza, resta la lettura sul dispositivo.
-  const { text, unavailable } = useSessionText(session);
+  const { text, unavailable } = archive;
+  const handled = useRef<Jump | undefined>(undefined);
+  const [chapter, show] = useState<{ day: string; key: string }>();
+  useEffect(() => {
+    if (!jump || jump.session !== session || jump === handled.current) return;
+    handled.current = jump;
+    const index = recordings.findIndex((r) => r.day === jump.day);
+    if ("ms" in jump && (index < 0 || youtubeId(recordings[index].url) !== jump.video)) return;
+    if (index >= 0 && index !== chosen) {
+      player.reset();
+      choose(index);
+    }
+    if ("ms" in jump) {
+      player.seek(jump.ms);
+      section.current?.focus({ preventScroll: true });
+      section.current?.scrollIntoView?.({ block: "start" });
+    } else {
+      player.reset();
+      show({ day: jump.day, key: jump.chapter });
+    }
+  }, [jump, session, recordings, chosen, player]);
   useEffect(() => {
     if (window.location.hash === "#rivedi") section.current?.scrollIntoView?.();
   }, [session]);
   const recording = recordings[chosen];
   if (!recording)
     return text ? (
-      <section id="rivedi" ref={section} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo">
+      <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo">
         <h2 id="rivedi-titolo">Che cosa si è detto</h2>
         {text.days.map(({ day }) => (
-          <SessionText key={day} text={text} day={day} />
+          <SessionText key={day} text={text} day={day} target={chapter?.day === day ? chapter : undefined} />
         ))}
       </section>
     ) : null;
@@ -80,7 +102,7 @@ function Replay({ session }: { session: string }) {
   const source = words?.days.find((d) => d.day === recording.day)?.video;
   const seek = video && (!source || source === video) ? player.seek : undefined;
   return (
-    <section id="rivedi" ref={section} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo" data-reading={reading}>
+    <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo" data-reading={reading}>
       <h2 id="rivedi-titolo">Che cosa si è detto</h2>
       {recordings.length > 1 && (
         <div className="replay-days" role="group" aria-label="Giorni della seduta">
@@ -140,9 +162,9 @@ function Replay({ session }: { session: string }) {
         </div>
         <div className="replay-words">
           <Playback.Provider value={seek ? player.clock : null}>
-            {!reading && video === "36nih-4G2GA" && seek && <OctoberGuide seek={seek} />}
+            {!reading && video === octoberVideo && seek && <OctoberGuide seek={seek} />}
             {words ? (
-              <SessionText key={recording.day} text={words} day={recording.day} seek={seek} />
+              <SessionText key={recording.day} text={words} day={recording.day} seek={seek} target={chapter?.day === recording.day ? chapter : undefined} />
             ) : reading ? (
               <>
                 <p role="status">

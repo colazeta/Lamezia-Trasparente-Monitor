@@ -1,6 +1,9 @@
 import { useId, useState, type ReactNode } from "react";
 import { SessionCoverage, SessionPlayer, otherMedia } from "./SessionCoverage";
-import { SessionReplay } from "./SessionReplay";
+import { AgendaLinks, type Jump } from "./AgendaLinks";
+import { octoberSession } from "@/data/octoberAgenda";
+import { useSessionText } from "@/lib/sessionText";
+import { Replay } from "./SessionReplay";
 import { recordingsFor } from "@/data/sessionRecordings";
 import { Link } from "wouter";
 import {
@@ -24,7 +27,7 @@ import { SourceLink } from "@/components/civic/SourceLink";
 import { isClosedAlboAct } from "@/lib/scadenze";
 import "./sessionProgramme.css";
 import { SessionVoteList, VoteAgenda } from "./SessionVotes";
-import { decisionsOf } from "@/data/sessionVotes";
+import { decisionsOf, type Decision } from "@/data/sessionVotes";
 import { summaryOf } from "@/data/sessionSummaries";
 import { SessionBrief } from "./SessionBrief";
 import { ListOrdered, AudioLines, Landmark, BookOpen, Vote, ListChecks } from "lucide-react";
@@ -417,13 +420,22 @@ export function CouncilSessionV0DemoSummaryCard() {
   return <CouncilSessionV0SummaryCard session={councilSessionV0DemoFixture} />;
 }
 
-function SessionAgenda({ field }: { field: CouncilSessionV0["agenda"] }) {
+function SessionAgenda({ field, links }: {
+  field: CouncilSessionV0["agenda"];
+  links?: (point: number, title: string) => ReactNode;
+}) {
   const [expanded, setExpanded] = useState(false);
   const items = field.value ?? [];
   const previewSize = 4;
   return (
     <div className="session-agenda-items">
-      <FieldValue field={expanded ? field : { ...field, value: items.slice(0, previewSize) }} />
+      {links ? (
+        <ol>
+          {items.slice(0, expanded ? items.length : previewSize).map((title, i) => (
+            <li key={i}>{title}{links(i + 1, title)}</li>
+          ))}
+        </ol>
+      ) : <FieldValue field={expanded ? field : { ...field, value: items.slice(0, previewSize) }} />}
       {items.length > previewSize && (
         <button type="button" className="session-expand" aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}>
@@ -446,6 +458,15 @@ export function CouncilSessionV0Detail({
   tools?: ReactNode;
 }) {
   const isDemo = session.isDemoFixture;
+  const archive = useSessionText(isDemo ? "" : session.id);
+  const [jump, go] = useState<Jump>();
+  const links = !isDemo && session.agenda.sourceStatus === "verificato" &&
+    (session.id === octoberSession || archive.text)
+    ? (point: number, title: string, act?: Decision) => (
+        <AgendaLinks session={session.id} point={point} title={title} go={go} text={archive.text} act={act}
+          dayOfNotice={session.scheduledAt.value?.slice(0, 10)} />
+      )
+    : undefined;
   const followUpDocuments = [
     session.liveStreaming,
     session.recording,
@@ -681,7 +702,7 @@ export function CouncilSessionV0Detail({
 
       {hasSummary && <SessionBrief session={session} />}
 
-      {!isDemo && <SessionReplay key={session.id} session={session.id} />}
+      {!isDemo && <Replay key={session.id} session={session.id} archive={archive} jump={jump} />}
 
       {votesApart && <SessionVoteList session={session.id} />}
 
@@ -714,7 +735,14 @@ export function CouncilSessionV0Detail({
                 </Badge>
               )}
             </div>
-            {withVotes ? <VoteAgenda items={session.agenda.value ?? []} sources={decisionSources}/> : <SessionAgenda key={session.id} field={session.agenda} />}
+            {links && session.id === octoberSession && (
+              <p>Esiti dalla stampa. Gli atti disponibili non riportano come ha votato ciascun consigliere.</p>
+            )}
+            {withVotes ? (
+              <VoteAgenda items={session.agenda.value ?? []} sources={decisionSources} rowsForSession={voted} links={links} />
+            ) : (
+              <SessionAgenda key={session.id} field={session.agenda} links={links} />
+            )}
             {session.agenda.sourceLinkLabel && (
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{session.agenda.limit}</p>
             )}

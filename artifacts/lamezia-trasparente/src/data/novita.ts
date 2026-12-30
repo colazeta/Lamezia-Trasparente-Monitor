@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Dal punto in Consiglio al dibattito",
+    text: "Il 9 ottobre trovi gli esiti con le fonti e puoi riascoltare gli interventi dall’ordine del giorno.",
+    href: "/convocazioni",
+    ref: 2766,
+  },
+  {
+    on: "2026-12-30",
     branch: "mappe",
     kind: "revision",
     title: "Un’apertura per ogni zona",
