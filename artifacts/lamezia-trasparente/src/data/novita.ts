@@ -43,7 +43,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "decisioni",
     kind: "addition",
     title: "Il Consiglio del 19 maggio e del 28 dicembre",
-    text: "Scegli una seduta e apri un punto per ascoltare il dibattito. Per dicembre puoi rivedere anche le votazioni.",
+    text: "Nella scheda di ogni seduta confronta gli estratti rivisti con i sottotitoli originali e ascolta il passaggio nel video.",
     href: "/convocazioni",
     ref: 2788,
   },
