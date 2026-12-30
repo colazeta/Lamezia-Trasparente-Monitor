@@ -1,4 +1,4 @@
-/** Verify the actual rendered homepage chart fills the available card width. */
+/** Verify that the comparisons between zones fill the home card at every width. */
 import assert from "node:assert/strict";
 
 export async function checkHomeCharts({ run, until, go, cdp }) {
@@ -13,40 +13,31 @@ export async function checkHomeCharts({ run, until, go, cdp }) {
       return Math.abs(innerWidth-arguments[0]) <= 1 &&
         matchMedia("(min-width:60rem)").matches === (arguments[0] >= 960);
     `, [width]));
-    await until("Grafico in home", () => run('return !!document.querySelector(".oggi-numbers .od-plot svg") && !!document.querySelector(".oggi-memory")'));
-    for (const topic of ["Popolazione", "Aeroporto", "Clima"]) {
-      await run(`
-        const choice = [...document.querySelectorAll(".oggi-numbers .od-choice")].find(b => b.textContent.trim() === arguments[0]);
-        if (!choice) throw Error("Missing series chooser");
-        choice.click();
-      `, [topic]);
-      await until(topic, () => run(`
-        return document.querySelector(".oggi-numbers")?.dataset.topic === arguments[0] && !!document.querySelector(".oggi-numbers .od-ticks button");
-      `, [topic]));
+    await until("Confronti in home", () => run('return document.querySelectorAll(".oggi-zone .oz-zona").length === 2 && !!document.querySelector(".oggi-memory")'));
+    for (const tab of [0, 1, 2]) {
+      await run('document.querySelectorAll(".oggi-zone .oz-scelta button")[arguments[0]].click()', [tab]);
+      await until("Confronto " + tab, () => run(`
+        return document.querySelectorAll(".oggi-zone .oz-scelta button")[arguments[0]].getAttribute("aria-pressed") === "true";
+      `, [tab]));
       const layout = await run(`
-        const card = document.querySelector(".oggi-numbers");
-        const memory = document.querySelector(".oggi-memory");
-        const plot = card.querySelector(".od-plot");
-        const c = card.getBoundingClientRect(), m = memory.getBoundingClientRect(), p = plot.getBoundingClientRect();
+        const card = document.querySelector(".oggi-zone");
+        const c = card.getBoundingClientRect(), m = document.querySelector(".oggi-memory").getBoundingClientRect();
         const style = getComputedStyle(card);
         const available = card.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-        const expected = Math.min(available, parseFloat(getComputedStyle(plot).maxWidth));
-        const svg = plot.querySelector("svg").getBoundingClientRect();
-        const ticks = [...plot.querySelectorAll(".od-ticks button")].map(b => b.getBoundingClientRect().width);
-        return { viewport: innerWidth, desktop: matchMedia("(min-width:60rem)").matches, width: p.width, expected, svgWidth: svg.width, ticks,
-          fits: p.left >= c.left && p.right <= c.right && document.documentElement.scrollWidth <= innerWidth+1,
+        const row = card.querySelector(".oz-estremi").getBoundingClientRect();
+        const [a, b] = [...card.querySelectorAll(".oz-zona")].map(e => e.getBoundingClientRect());
+        const targets = [...card.querySelectorAll(".oz-scelta button, .oz-fonte a")].map(e => e.getBoundingClientRect());
+        return { viewport: innerWidth, name: card.querySelector("h3").textContent, width: row.width, available,
+          pair: Math.abs(a.top-b.top) < 2 && Math.abs(a.width-b.width) < 2 && a.right <= b.left,
+          touch: targets.every(t => t.width >= 43.5 && t.height >= 43.5),
+          fits: [...card.querySelectorAll("*")].every(e => { const r = e.getBoundingClientRect(); return !r.width || r.left >= c.left-1 && r.right <= c.right+1; }) &&
+            document.documentElement.scrollWidth <= innerWidth+1,
           arranged: arguments[0] >= 960 ? Math.abs(c.top-m.top) < 2 && m.left >= c.right : m.top >= c.bottom-1 };
       `, [width]);
-      assert.ok(Math.abs(layout.viewport-width)<=1 && layout.desktop === (width>=960),
-        `Unexpected viewport ${width}: ${JSON.stringify(layout)}`);
-      assert.ok(layout.expected > 0 && Math.abs(layout.width - layout.expected) <= 2 &&
-        Math.abs(layout.svgWidth - layout.width) <= 2 && layout.fits && layout.arranged,
-        `Home chart ${width} ${topic}: ${JSON.stringify(layout)}`);
-      assert.ok(layout.ticks.length > 1 && layout.ticks.every(n => n >= layout.width/layout.ticks.length - 2),
-        `Home chart targets ${width} ${topic}`);
-      await run('document.querySelector(".oggi-numbers .od-ticks button").click()');
-      await until("Primo valore in home", () => run('return document.querySelector(".oggi-numbers .od-ticks button").dataset.active === "true"'));
-      console.log("Home chart", layout.viewport, topic, Math.round(layout.width));
+      assert.ok(Math.abs(layout.viewport-width) <= 1 && layout.available > 0 && Math.abs(layout.width-layout.available) <= 2 &&
+        layout.pair && layout.touch && layout.fits && layout.arranged,
+        `Home comparison ${width}: ${JSON.stringify(layout)}`);
+      console.log("Home comparison", layout.viewport, layout.name, Math.round(layout.width));
     }
   }
 }
