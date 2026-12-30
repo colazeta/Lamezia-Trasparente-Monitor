@@ -113,7 +113,7 @@ export function Grammatica() {
           </nav>
           <article>
             <div className="gl-panel">
-              <h2 tabIndex={-1} ref={heading}>{numberOf(index)} · {lesson.topic} / {source.area}</h2>
+              <h2 tabIndex={-1} ref={heading}>{numberOf(index)} · {lesson.topic}</h2>
               <blockquote>{lesson.quote.split("*").map((part, i) =>
                 i % 2 ? <mark key={i}>{part}</mark> : part
               )}</blockquote>

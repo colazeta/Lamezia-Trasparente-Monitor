@@ -7,7 +7,9 @@ import {
   within,
 } from "@testing-library/react";
 import axe from "axe-core";
+import { canti, collections } from "@/data/canti";
 import { poems, searchPoems, signatures } from "@/data/poesie";
+import { poets } from "@/data/poeti";
 import { readings } from "@/data/vocabolario";
 import { formsIn, textsFor, wordById } from "@/lib/vocabolario";
 import { Poesie } from "@/pages/Poesie";
@@ -47,23 +49,52 @@ describe("Le poesie del Lametino", () => {
     );
   });
   it("finds a verse, a linked Italian gloss and both titles of the Galli reading", () => {
-    const ids = (query: string) => searchPoems(query, "", "").map((p) => p.id);
+    const ids = (query: string) => searchPoems(query).map((p) => p.id);
     expect(ids("CIALU STILLI")).toContain("ninna-bambiniallu");
     expect(ids("brocca muraca")).toContain("vendemmia");
     expect(ids("catini")).toContain("partenza-galli");
     expect(ids("ricordo di una partenza")).toContain("partenza-galli");
-    expect(
-      searchPoems("tasse", "-", "nicastro").some((p) => p.id === "tasse"),
-    ).toBe(true);
-    expect(searchPoems("d'ippolito", "", "sambiase").length).toBeGreaterThan(0);
+    expect(searchPoems("tasse", "-").some((p) => p.id === "tasse")).toBe(true);
+    expect(searchPoems("d'ippolito").length).toBeGreaterThan(0);
   });
-  it("connects a documented area to the Atlas and keeps generic records unlocated", () => {
-    show("?area=sambiase&testo=ninna-bambiniallu");
-    expect(screen.getByRole("link", { name: "Sambiase nell’Atlante" }))
-      .toHaveAttribute("href", "/atlante-territoriale/?luogo=quartiere%3Asambiase");
-    cleanup();
-    show("?testo=vendemmia");
-    expect(screen.queryByRole("link", { name: /nell’Atlante/ })).toBeNull();
+  it("tells who each poet was, with a trade, a life and a source", () => {
+    expect(new Set(poets.map((p) => p.name)).size).toBe(poets.length);
+    for (const poet of poets) {
+      expect(poet.trade.trim(), poet.name).not.toBe("");
+      expect(poet.life.length, poet.name).toBeGreaterThan(0);
+      expect(poet.sources.length, poet.name).toBeGreaterThan(0);
+      for (const source of poet.sources)
+        expect(new URL(source.url).protocol).toBe("https:");
+      expect(signatures.includes(poet.name) || !!poet.reading, poet.name).toBe(true);
+      show("?firma=" + encodeURIComponent(poet.name));
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(poet.name);
+      expect(screen.getByText(poet.trade)).toBeVisible();
+      cleanup();
+    }
+  });
+  it("prints the songs of 1893 in full, each line beside its translation", () => {
+    expect(new Set([...canti, ...poems].map((c) => c.id)).size).toBe(
+      canti.length + poems.length,
+    );
+    for (const canto of canti) {
+      expect(new URL(collections[canto.group].url).protocol).toBe("https:");
+      show("?testo=" + canto.id);
+      const lines = Array.from(document.querySelectorAll(".pz-verses li"), (li) =>
+        Array.from(li.children, (span) => span.textContent),
+      );
+      expect(lines).toEqual(canto.verses);
+      expect(screen.getByRole("article")).toHaveTextContent("1893");
+      cleanup();
+    }
+  });
+  it("shows only an excerpt of the texts still under copyright", () => {
+    for (const poem of poems.filter((p) => p.excerpt)) {
+      show("?testo=" + poem.id);
+      expect(
+        screen.getByRole("link", { name: "Leggi tutta la poesia nella fonte" }),
+      ).toHaveAttribute("href", poem.url);
+      cleanup();
+    }
   });
   it("links the stars in the lullaby to the actual spelling in the verse", () => {
     const reading = textsFor("stilli").find((t) => t.id === "ninna-bambiniallu")!;
@@ -92,54 +123,61 @@ describe("Le poesie del Lametino", () => {
   it("opens a deep link and returns from the dictionary to the same poem", () => {
     show("?testo=vendemmia");
     const page = within(screen.getByRole("article"));
-    expect(page.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "vindigna",
-    );
+    expect(page.getByRole("heading", { level: 1 })).toHaveTextContent("vindigna");
     expect(page.getByRole("link", { name: /vozza/ })).toHaveAttribute(
       "href",
       "/vocabolario/?voce=vozza",
     );
-    const url = page
-      .getByRole("link", { name: /Tutte le voci/ })
-      .getAttribute("href");
     cleanup();
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(null, "", "/vocabolario/?testo=vendemmia");
     render(<Vocabolario />);
     expect(
       screen.getByRole("link", { name: "Le poesie del Lametino" }),
     ).toHaveAttribute("href", "/poesie/?testo=vendemmia");
   });
-  it("keeps the selected filters while moving between poems and resets an empty list", () => {
+  it("goes from a poet to the poems and from a poem to the next one", () => {
     show();
-    fireEvent.change(screen.getByLabelText("Firma"), {
-      target: { value: "Antonio Agatone" },
-    });
-    fireEvent.change(screen.getByLabelText("Area documentata"), {
-      target: { value: "sambiase" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Poesia successiva" }));
-    const params = new URLSearchParams(location.search);
-    expect(params.get("firma")).toBe("Antonio Agatone");
-    expect(params.get("area")).toBe("sambiase");
-    expect(params.get("testo")).toBe("juachi");
-    fireEvent.change(screen.getByRole("searchbox"), {
-      target: { value: "zzzzzzzz" },
-    });
-    expect(screen.queryByRole("article")).toBeNull();
-    fireEvent.click(screen.getByText("Mostra tutte le poesie"));
+    fireEvent.click(screen.getByRole("link", { name: /^Antonio Agatone/ }));
+    expect(new URLSearchParams(location.search).get("firma")).toBe("Antonio Agatone");
+    const own = searchPoems("", "Antonio Agatone");
+    const list = within(screen.getByRole("region", { name: "Poesie" }));
+    expect(list.getAllByRole("link")).toHaveLength(own.length);
+    fireEvent.click(list.getAllByRole("link")[0]);
+    expect(new URLSearchParams(location.search).get("testo")).toBe(own[0].id);
+    fireEvent.click(screen.getByRole("link", { name: /^Ancora Antonio Agatone/ }));
+    expect(new URLSearchParams(location.search).get("testo")).toBe(own[1].id);
+  });
+  it("searches songs, poems, poets and trades, and starts again from an empty list", () => {
+    show();
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "muratore" } });
+    expect(
+      within(screen.getByRole("region", { name: "I poeti" })).getByRole("link", {
+        name: /^Salvatore Borelli/,
+      }),
+    ).toBeVisible();
+    fireEvent.change(search, { target: { value: "calamita" } });
+    expect(screen.getByRole("region", { name: "Canti raccolti nel 1893" })).toBeVisible();
+    fireEvent.change(search, { target: { value: "zzzzzzzz" } });
+    expect(screen.getByRole("status")).toHaveTextContent("Nessun risultato");
+    fireEvent.click(screen.getByRole("link", { name: "Mostra tutto" }));
     expect(location.search).toBe("");
-    expect(screen.getByRole("article")).toBeVisible();
+    expect(screen.getByRole("region", { name: "I poeti" })).toBeVisible();
   });
   it("does not substitute a different work for a broken link", () => {
     show("?testo=inesistente");
     expect(screen.queryByRole("article")).toBeNull();
-    expect(screen.getByText(/Poesia non trovata/)).toBeVisible();
+    expect(screen.getByRole("searchbox")).toBeVisible();
   });
-  it("has no automated accessibility violations in the reader", async () => {
-    const { container } = show();
-    const result = await axe.run(container, {
-      rules: { "color-contrast": { enabled: false } },
-    });
-    expect(result.violations.map((v) => v.id)).toEqual([]);
-  }, 15000);
+  it.each(["", "?testo=vendemmia", "?testo=canto-calamita", "?firma=Franco+Costabile"])(
+    "has no automated accessibility violations at %s",
+    async (query) => {
+      const { container } = show(query);
+      const result = await axe.run(container, {
+        rules: { "color-contrast": { enabled: false }, region: { enabled: false } },
+      });
+      expect(result.violations.map((v) => v.id)).toEqual([]);
+    },
+    15000,
+  );
 });

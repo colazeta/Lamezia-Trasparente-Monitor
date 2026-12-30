@@ -8,11 +8,12 @@ import type { Knowledge } from "../../../lib/civic-atlas/src/knowledge-links";
 import tari from "../../../data/public/norme/tari.json";
 import assets from "../../../data/curated/territorio/beni_confiscati_lamezia_pilot.json";
 import grammar from "../src/data/grammatica.json";
-import { stories, zones } from "../src/data/leggende";
+import { stories } from "../src/data/leggende";
 import { canti, giorni, piatti } from "../src/data/natale";
 import { poems } from "../src/data/poesie";
-import { feasts, products } from "../src/data/sapori";
+import { occasions, products } from "../src/data/sapori";
 import { periods, traceHref } from "../src/data/tracce";
+import { places, type HistoricPlace, type PlaceId } from "../src/data/tracceLuoghi";
 import { entries, localities, readings, type Area } from "../src/data/vocabolario";
 import { sourceUrl } from "../src/lib/vocabolario";
 import type { institutionalSources } from "./civic-sessions";
@@ -115,8 +116,13 @@ function culture(): Pick<
   "words" | "texts" | "traditions" | "lessons" | "products" | "related"
 > {
   const inPoems = new Set(poems.map((p) => p.id));
-  const feast = (id: string) =>
-    (feasts.find((f) => f.id === id)?.dishes ?? []).map((d) => wordHref(d.voce));
+  const table = (id: string) => occasions.find((o) => o.id === id)?.words ?? [];
+  // A story without a place on the map stays without one here too.
+  const setting = (point: PlaceId | undefined) => {
+    if (!point) return undefined;
+    const place: HistoricPlace = places[point];
+    return place.atlas ?? place.within;
+  };
   return {
     words: entries.map((e) => ({
       id: e.id,
@@ -148,8 +154,8 @@ function culture(): Pick<
         id: "leggenda:" + s.id,
         title: s.title,
         genre: s.genre,
-        source: s.url,
-        setting: zones[s.zone].atlas,
+        source: s.sources[0].url,
+        setting: setting(s.point),
         words: s.word ? [s.word.id] : [],
       })),
     ],
@@ -161,18 +167,18 @@ function culture(): Pick<
         sources: t.sources.map((s) => s.url),
         links: [
           ...(t.links ?? []).map((l) => l.href),
-          ...(t.id === "vigilia" ? feast("vigilia") : []),
+          ...(t.id === "vigilia" ? table("vigilie").map(wordHref) : []),
         ],
       })),
       {
         href: "/sapori/#festa-pasqua",
         id: "tavola-pasqua",
         title: "La tavola di Pasqua",
-        sources: (feasts.find((f) => f.id === "pasqua")?.dishes ?? []).flatMap((d) => {
-          const word = entries.find((e) => e.id === d.voce);
+        sources: table("pasqua").flatMap((id) => {
+          const word = entries.find((e) => e.id === id);
           return word ? [sourceUrl(word.forms[0])] : [];
         }),
-        links: feast("pasqua"),
+        links: table("pasqua").map(wordHref),
       },
     ],
     lessons: grammar.lessons.map((l) => {
@@ -190,24 +196,15 @@ function culture(): Pick<
     products: products.map((p) => ({
       id: p.id,
       title: p.name,
-      source: p.url,
+      source: p.source.url,
       places: p.places ?? [],
       specification: p.specification,
     })),
-    related: [
-      ...periods.flatMap((p) =>
-        p.sights.flatMap((s) =>
-          (s.related ?? []).map((r) => [traceHref(s.id), r.href] as [string, string]),
-        ),
+    related: periods.flatMap((p) =>
+      p.sights.flatMap((s) =>
+        (s.related ?? []).map((r) => [traceHref(s.id), r.href] as [string, string]),
       ),
-      ...stories.map(
-        (s) =>
-          [
-            "/leggende/?storia=" + s.id,
-            "/leggende/?storia=" + s.onward.id,
-          ] as [string, string],
-      ),
-    ],
+    ),
   };
 }
 

@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { canti, giorni, piatti, poeti, versi } from "@/data/natale";
+import { canti, giorni, piatti, poeti } from "@/data/natale";
 import calendario from "@/data/calendario.json";
 import vivere from "@/data/vivere.json";
 import { poems } from "@/data/poesie";
@@ -21,7 +21,7 @@ it("ogni scheda ha un identificativo unico e almeno una fonte https", () => {
 });
 
 it("i rimandi interni portano a voci, poesie, storie ed eventi esistenti", () => {
-  const links = [...cards.flatMap((card) => card.links ?? []), ...versi.words];
+  const links = cards.flatMap((card) => card.links ?? []);
   expect(links.length).toBeGreaterThan(0);
   for (const { href } of links) {
     const url = new URL(href, "https://example.org");
@@ -38,11 +38,8 @@ it("i rimandi interni portano a voci, poesie, storie ed eventi esistenti", () =>
   }
 });
 
-it("dichiara che la poesia è nuova e rimanda ai poeti del sito", async () => {
+it("rimanda ai poeti del sito", async () => {
   render(<Natale />);
-  expect(versi.stanzas.every((lines) => lines.length === 4)).toBe(true);
-  expect(screen.getByRole("heading", { name: versi.title })).toBeTruthy();
-  expect(screen.getByText(versi.notice).textContent).toContain("scritti con IA");
   for (const id of poeti) {
     const poem = poems.find((p) => p.id === id)!;
     const link = await screen.findByRole("link", {
@@ -58,9 +55,9 @@ it("mostra giorni, piatti e canti con un’illustrazione per scheda", () => {
   expect(screen.getByRole("heading", { level: 1 }).textContent).toContain(
     "Natale lametino",
   );
-  // Una per scheda più la veduta iniziale e i portoni della poesia.
+  // Una per scheda più la veduta iniziale.
   // I livelli animati sono decorativi.
-  expect(screen.getAllByRole("img")).toHaveLength(cards.length + 2);
+  expect(screen.getAllByRole("img")).toHaveLength(cards.length + 1);
   for (const image of screen.getAllByRole("img")) {
     expect(image.getAttribute("src")).toBeTruthy();
     expect(image.getAttribute("alt")).toBeTruthy();

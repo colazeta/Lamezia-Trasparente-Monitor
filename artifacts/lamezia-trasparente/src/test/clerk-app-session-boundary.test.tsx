@@ -62,10 +62,6 @@ vi.mock("@/Router", () => ({
   Router: () => <div data-testid="public-router" />,
 }));
 
-vi.mock("@/components/helper/CivicHelperContext", () => ({
-  CivicHelperProvider: ({ children }: { children: ReactNode }) => children,
-}));
-
 vi.mock("@/components/theme/ThemeProvider", () => ({
   ThemeProvider: ({ children }: { children: ReactNode }) => children,
 }));
