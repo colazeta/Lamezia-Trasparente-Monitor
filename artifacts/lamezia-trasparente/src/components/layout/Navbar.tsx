@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactNode, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { Search } from "lucide-react";
 import { LogoMark, LogoName } from "@/components/brand/Logo";
@@ -14,7 +14,7 @@ const CommandPalette = lazy(() =>
   })),
 );
 
-export function Navbar({ helper }: { helper?: ReactNode }) {
+export function Navbar() {
   const [location] = useLocation();
   const tab = currentTab(location, useSearch());
   const { open, setOpen, initialQuery } = useCommandPalette();
@@ -84,7 +84,6 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
             </button>
             <Participation current={tab === "partecipa"} />
             <ThemeToggle />
-            {helper}
           </div>
         </div>
       </header>

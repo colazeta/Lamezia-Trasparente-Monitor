@@ -416,7 +416,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/vocabolario",
         label: "Vocabolario lametino",
-        description: "Parole in dialetto, varianti locali, poesie e filastrocche.",
+        description: "Parole in dialetto, proverbi, poesie e filastrocche.",
         icon: BookA,
         state: "available",
         visibility: "primary",
@@ -425,7 +425,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/leggende",
         label: "Leggende del Lametino",
-        description: "Miti, racconti popolari e luoghi sulla mappa.",
+        description: "I racconti, chi li ha raccolti e che cosa c’è davvero in quei luoghi.",
         icon: MoonStar,
         state: "available",
         visibility: "primary",
@@ -434,11 +434,11 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/sapori",
         label: "Sapori del Lametino",
-        description: "Olio, vino e piatti di festa con le fonti.",
+        description: "Ricette con le dosi, piatti delle feste e prodotti, con le fonti.",
         icon: Utensils,
         state: "available",
         visibility: "primary",
-        keywords: "cibo cucina olio vino clementine crocette pastilli castagne grispelle cuzzupa fragune ricette",
+        keywords: "rosa ammaccate granita muzzunata cucina marro aglio vino ricette fragune scirubbetta vrasciole cibo castagne clementine olio crocette capra cuzzupa grispelle pane pastilli",
       },
       {
         href: "/grammatica",
@@ -452,16 +452,16 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/poesie",
         label: "Le poesie del Lametino",
-        description: "Versi in dialetto, poeti e parole del territorio.",
+        description: "Chi erano i poeti, che mestiere facevano e i canti raccolti nel 1893.",
         icon: Feather,
         state: "available",
         visibility: "primary",
-        keywords: "antologia poesia dialettale vernacolo poeti dialetto nicastro sambiase borelli muraca la scala agatone",
+        keywords: "antologia poesia dialettale vernacolo poeti dialetto canti popolari costabile borelli galli muraca la scala agatone d’ippolito mercuri davoli",
       },
       {
         href: "/tracce",
         label: "Tracce del Lametino",
-        description: "Monumenti, nomi e parole lasciati da chi ha governato qui, anche sulla mappa.",
+        description: "Siti, reperti, nomi e persone in ordine di tempo, dal Neolitico al Novecento, e sulla mappa.",
         icon: Layers,
         state: "available",
         visibility: "primary",
@@ -470,7 +470,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/calendario-civico",
         label: "Calendario civico lametino",
-        description: "Accadde oggi e le date che hanno segnato la storia di Lamezia.",
+        description: "Accadde oggi e tutte le date della città, mese per mese.",
         icon: CalendarDays,
         state: "available",
         visibility: "primary",

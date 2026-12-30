@@ -81,10 +81,10 @@ export function civicArchives(data: CivicIndex) {
           add("memoria", "edificio:palazzo-nicotera");
         // The 2011 site was renamed. No polygon or industrial zoning inferred.
         if (e.place === "sir") add("memoria", "area:industriale-papa");
-        if (e.place === "tre" || e.place === "centri") {
+        if (["tre", "centri", "citta"].includes(e.place)) {
           add("memoria", "quartiere:nicastro");
           add("memoria", "quartiere:sambiase");
-          if (e.place === "tre") add("memoria", "loc:07916010011");
+          if (e.place !== "centri") add("memoria", "loc:07916010011");
         }
       },
     );
