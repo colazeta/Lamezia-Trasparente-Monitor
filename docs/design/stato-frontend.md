@@ -105,7 +105,7 @@ Le pagine già verificate in produzione: aperture delle raccolte, Cronache, Open
 | P2 | Perimetri documentati per Timpone, i torrenti e le piste in progetto, oggi senza una forma sulla mappa | `/esplora/mappe` | #2687 |
 | P2 | Le mappe si cambiano da un menu a tendina, tutte le altre sezioni da una fila di nomi | Atlanti, salvo `/temi` | Con #2687 |
 | P3 | Cinque righe di comandi sopra la mappa sul telefono | `/atlante-territoriale?tema=casa` | Con #2687 |
-| P2 | Dopo una pubblicazione, chi apre una pagina nel minuto in cui i file cambiano può restare su «Questa pagina non si apre» anche ricaricando. Visto due volte sull’anteprima, dal browser e da un secondo servizio. Probabile causa: la risposta 404 di un file in `/assets/` conservata come immutabile | `public/_headers`, `PublicErrorBoundary.tsx` | Da verificare |
+| P2 | Dopo una pubblicazione, chi apre una pagina nel minuto in cui i file cambiano può restare su «Questa pagina non si apre» anche ricaricando. Visto due volte sull’anteprima, dal browser e da un secondo servizio. Il 29 dicembre anche in produzione, con pagina vuota. Causa: un file mancante in `/assets/` rispondeva 200 con la pagina iniziale, e `_headers` la fa conservare un anno. `_worker.js` non può intervenire: `_routes.json` esclude `/assets/*` | `public/assets/404.html`, [regola di Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/) | Ora risponde 404. Da verificare per quanto il browser conserva il 404 |
 | P3 | Righe di Delibere spezzate sul telefono, corpi e raggi di Albo e Delibere ancora scritti a mano | `delibereRegistro.css`, `alboRegistro.css` | #2733, poi l’eccezione in `interfaccia.test.tsx` si toglie |
 | P3 | Trenta progetti in fila, circa quattordici schermate di telefono | `/pnrr` | |
 
