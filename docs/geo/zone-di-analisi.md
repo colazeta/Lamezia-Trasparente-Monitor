@@ -108,15 +108,16 @@ La definizione, con la descrizione e l’elenco delle sezioni, è in [`zone_anal
 ## Come si leggono i dati
 
 - **Censimento.** Somme esatte delle sezioni. Le quote si calcolano sulle somme, non sulla media delle sezioni.
-- **Sotto i 300 residenti** le percentuali non compaiono: Statale 280, Gabella, Serra Castagna e Vallericciardo, Aeroporto, Area industriale.
+- **Sotto i 300 residenti** le percentuali e le medie per residente (autobus, bici) non compaiono: Statale 280, Gabella, Serra Castagna e Vallericciardo, Aeroporto, Area industriale.
 - **Variazione 2021–2023.** Alcuni salti sono ampi, come Ginepri (+70%). Il censimento permanente unisce registri e indagini campionarie: su aree piccole il valore oscilla.
 - **Atti, cronaca, incidenti.** Ogni fatto vale uno. Si divide fra i luoghi che nomina, poi ogni luogo fra le sue zone: superficie per le aree, lunghezza per le vie.
 - **«A Nicastro» e «a Sambiase».** Un fatto noto solo così non si divide fra le zone: diventerebbe un fatto di tutte. Gli atti compaiono nelle schede sotto «Anche in altre zone», la cronaca no.
 - **Nelle schede** un fatto è della zona se il suo luogo ci sta almeno per metà. Gli altri vanno sotto «Anche in altre zone». Una via conta se almeno il 5% del tracciato è nella zona.
 - **Senza perimetro, ma con una zona certa.** Contrada Scordovillo, Timpone e la scuola Scinà. L’elenco, con il perché, è in `luoghiSenzaPerimetro`.
 - **Tutta la città.** Gli atti che riguardano l’intero comune, o un luogo senza perimetro, non compaiono nelle schede.
-- **Dati con confini propri.** Quotazioni, voto, luce, autobus, bici, incidenti sulle statali e segnali termici arrivano alle zone con un peso, quadretto per quadretto di 20 m. Il peso sono le case per i prezzi, i residenti per voto, autobus e bici, la superficie per la luce, la lunghezza per le strade. Il dettaglio di partenza resta a un tocco.
-- **Il voto per zona è una stima.** I confini dei seggi sono stimati e i voti si dividono come i residenti. Sommate, le zone ridanno il totale della città.
+- **Dati con confini propri.** Quotazioni, luce, autobus, bici, incidenti sulle statali e segnali termici arrivano alle zone con un peso, quadretto per quadretto di 20 m. Il peso sono le case per i prezzi, i residenti per autobus e bici, la superficie per la luce, la lunghezza per le strade. Il dettaglio di partenza resta a un tocco.
+- **Il voto resta ai seggi.** Si conta lì e i confini dei seggi sono stimati: una percentuale per zona direbbe come ha votato una frazione, e la [decisione di pubblicazione](atlante-elettorale-2025.md#decisione-di-pubblicazione--11-dicembre-2026) lo esclude. Le zone danno solo i nomi. Dal 30 dicembre 2026 al suo ritiro, lo stesso giorno, l’Atlante ha mostrato una stima per zona.
+- **Incidenti sulle statali.** Per chilometro di strada, con incidenti e chilometri accanto. Un conteggio premierebbe la zona con più strada. Serve almeno mezzo chilometro.
 
 ## Dove si usano
 
@@ -124,7 +125,7 @@ Le zone sono l’unità principale di tutto il sito. Ogni pagina può avere un d
 
 | Pagina | Che cosa fa la zona | Dettaglio |
 | --- | --- | --- |
-| Atlante, `/esplora/mappe` | Ogni statistica parte dalle zone | Sezioni, zone OMI, seggi, celle, fermate, chilometri |
+| Atlante, `/esplora/mappe` | Ogni statistica parte dalle zone, tranne il voto | Sezioni, zone OMI, celle, fermate, chilometri. Voto: sezioni elettorali |
 | Atlante territoriale | Mappa, tabella, confronto e ricerca | Sezioni ISTAT, con `unita=sezioni` |
 | Atlante dei temi | Filtro per luogo e primo livello del confronto | Vie, edifici, sezioni, fogli |
 | Casa e affitti | Scelta della zona e nome delle zone OMI, dei fogli e delle sezioni | Zone OMI, fogli, vie |
