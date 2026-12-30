@@ -286,9 +286,8 @@ export default function Explorer() {
           </div>
           {mode === "zones" ? (
             <p className="oa-hint">
-              Zone con osservazioni in almeno due giorni distinti. Le più
-              estese ne raccolgono di più. Il calore persistente può produrre
-              più segnali. I giorni non misurano il rischio.
+              Zone con segnali in almeno due giorni. Le più estese ne raccolgono
+              di più: i giorni non misurano il rischio.
             </p>
           ) : (
             <p className="oa-hint">

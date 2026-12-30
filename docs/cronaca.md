@@ -41,6 +41,8 @@ Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a un
 
 (#2413) Il titolare chiede di non inventare aree geografiche. **Una zona entra solo con il perimetro di una fonte.** Se il nome usato dalla stampa non ne ha uno, vale la zona ufficiale più piccola che lo contiene. L’elenco dichiara sempre di chi è.
 
+Il filtro per [zona di analisi](geo/zone-di-analisi.md) non aggiunge perimetri: dice in quale zona cade il luogo già indicato dalla fonte. Gli episodi noti solo a Nicastro, a Sambiase o nel comune non hanno una zona.
+
 | Luogo | Perimetro | Fonte |
 | --- | --- | --- |
 | Marinella, Sant’Eufemia, Aeroporto | Località omonime | ISTAT, basi territoriali 2021 |
