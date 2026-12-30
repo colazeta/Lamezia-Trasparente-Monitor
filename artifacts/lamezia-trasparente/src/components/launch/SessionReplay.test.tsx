@@ -88,6 +88,75 @@ describe("Che cosa si è detto", () => {
   const answer = (body: unknown) =>
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ status: 200, json: async () => body }));
 
+  it("segue il video in entrambe le direzioni e lascia vuoti gli intervalli senza parole", async () => {
+    answer(document_(october, "2026-10-09", [
+      { key: "1", title: "Inizio", act: null, turns: [turn(0, "Prova iniziale"), turn(3000, null)] },
+      { key: "2", title: "Seguito", act: null, turns: [turn(5000, "Prova successiva")] },
+    ], "36nih-4G2GA"));
+    const { container } = render(<SessionReplay session={october} />);
+    await screen.findByText("Prova iniziale");
+    fireEvent.click(screen.getByRole("button", { name: /Guarda la registrazione/ }));
+    const frame = container.querySelector("iframe")!;
+    expect(frame.src).toContain("enablejsapi=1");
+    const host = "https://www.youtube-nocookie.com";
+    const update = (currentTime: number, origin = host, source = frame.contentWindow) =>
+      fireEvent(window, new MessageEvent("message", {
+        source, origin, data: JSON.stringify({ event: "infoDelivery", info: { currentTime } }),
+      }));
+    const active = () => container.querySelector('[aria-current="time"]');
+    update(6, "https://example.org");
+    update(6, host, null);
+    expect(active()).toHaveTextContent("Prova iniziale");
+    update(6);
+    expect(active()).toHaveTextContent("Prova successiva");
+    update(3);
+    expect(active()).toBeNull();
+    update(1);
+    expect(active()).toHaveTextContent("Prova iniziale");
+    const post = vi.spyOn(frame.contentWindow!, "postMessage");
+    fireEvent.click(screen.getByRole("button", { name: /Ascolta da 00:00:00/ }));
+    expect(post).toHaveBeenCalledWith(expect.stringContaining('"seekTo"'), host);
+    expect(container.querySelector("iframe")).toBe(frame);
+    fireEvent.click(screen.getByRole("button", { name: "12 ottobre" }));
+    expect(active()).toBeNull();
+    expect(container.querySelector("iframe")).toBeNull();
+  });
+
+  it("rispetta le lacune di un file locale e rifiuta il video sbagliato", async () => {
+    const { container } = render(<SessionReplay session={october} />);
+    fireEvent.click(screen.getByRole("button", { name: /Leggi le parole/ }));
+    const open = (video: string) => {
+      const file = {
+        video, version: "lt-reading-1", type: "lt:InstitutionalSession", date: "2026-10-09",
+        mode: "editorial", publish: false, authority: "079160", organ: "CC", inputHash: "0".repeat(64),
+        gaps: [[2000, 9000]], chapters: [{ key: "2", title: "Tema", type: null, decision: null,
+          blocks: [{ ms: 1000, label: "", evidence: "", text: "Testo di prova" }] }],
+      };
+      fireEvent.change(screen.getByLabelText("Trascrizione copiata"), { target: { value: JSON.stringify(file) } });
+      fireEvent.click(screen.getByRole("button", { name: "Leggi il testo" }));
+    };
+    open("38oLusBfODw");
+    await screen.findByRole("alert");
+    open("36nih-4G2GA");
+    fireEvent.click(await screen.findByRole("button", { name: /ascolta da qui/ }));
+    expect(container.querySelector('article[aria-current="time"]')).toBeTruthy();
+    fireEvent(window, new MessageEvent("message", {
+      source: container.querySelector("iframe")!.contentWindow, origin: "https://www.youtube-nocookie.com",
+      data: JSON.stringify({ event: "infoDelivery", info: { currentTime: 2 } }),
+    }));
+    expect(container.querySelector('[aria-current="time"]')).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("offre i riferimenti anche quando l’archivio non risponde", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ status: 503 }));
+    const { container } = render(<SessionReplay session={october} />);
+    fireEvent.click(screen.getByRole("button", { name: /Collegio dei revisori/ }));
+    expect(container.querySelector("iframe")!.src).toContain("start=4356");
+    fireEvent.click(screen.getByRole("button", { name: /Leggi le parole/ }));
+    expect(await screen.findByText(/temporaneamente non disponibile/)).toBeTruthy();
+  });
+
   it("mette nella scheda il testo pubblicato: punti, voci, minuto e correzioni", async () => {
     const session = "albo-2026-297027-consiglio-comunale-2026-12-28";
     answer(document_(session, "2026-12-28", [
