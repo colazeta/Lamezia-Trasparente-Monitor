@@ -3895,6 +3895,33 @@
         "staticPaths": []
       },
       {
+        "id": "/zone",
+        "label": "Zone",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry",
+          "relation"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/zone",
+          "/zone/:id"
+        ],
+        "tables": [],
+        "evidence": [
+          "data/processed/territorio/zone_analisi_lamezia.json",
+          "scripts/build-atlante.mjs",
+          "artifacts/lamezia-trasparente/src/pages/zone",
+          "docs/geo/zone-di-analisi.md"
+        ],
+        "note": "Unità di analisi che uniscono sezioni di censimento intere. Definite dal progetto: non sono confini amministrativi.",
+        "staticPaths": []
+      },
+      {
         "id": "/atlante-notturno",
         "label": "Lamezia di notte",
         "domain": "territory",
@@ -4453,6 +4480,7 @@
           "lt:Neighbourhood": "place",
           "lt:StatisticalLocality": "place",
           "lt:CensusSection": "place",
+          "lt:AnalysisZone": "place",
           "lt:CadastralSection": "place",
           "lt:CadastralSheet": "place",
           "lt:RegisteredOdonym": "place",
