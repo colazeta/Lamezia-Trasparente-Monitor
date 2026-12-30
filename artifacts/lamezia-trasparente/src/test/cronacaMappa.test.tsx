@@ -144,6 +144,18 @@ describe("Mappa della rassegna", () => {
     expect(screen.getByText(`Nicastro: ${qui.length} episodi su 53 km²`)).toBeVisible();
   }, 30000);
 
+  it("apre un luogo dal suo indirizzo anche se la mappa è già stata vista", async () => {
+    window.history.replaceState(null, "", "/cronaca/?mappa=tutta#mappa");
+    render(<Cronaca />);
+    await screen.findByRole("button", { name: /^Nicastro centro/ }, { timeout: 15000 });
+    cleanup();
+    window.history.replaceState(null, "", "/cronaca/?luogo=quartiere%3Anicastro&mappa=tutta#mappa");
+    render(<Cronaca />);
+    const qui = archivio!.filter(e => e.luogo.id === luoghi.nicastro.id);
+    expect(await screen.findByText(`Nicastro: ${qui.length} episodi su 53 km²`, {}, { timeout: 15000 })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Leggi gli episodi" })).toBeVisible();
+  }, 30000);
+
   it("dice quando la selezione è vuota", async () => {
     window.history.replaceState(null, "", "/cronaca/?q=nessunriscontro#mappa");
     render(<Cronaca />);

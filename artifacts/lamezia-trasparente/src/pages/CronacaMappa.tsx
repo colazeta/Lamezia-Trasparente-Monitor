@@ -68,6 +68,8 @@ export default function CronacaMappa({
   const luogo = repertorio.find((l) => l.id === selezione);
   // Chi arriva da una scheda cerca quel luogo, gli altri leggono la città per zone.
   const [perZone, setPerZone] = useState(!luogo);
+  // La scelta scritta nell’indirizzo può arrivare dopo la mappa: decide lei come leggerla.
+  useEffect(() => { if (selezione) setPerZone(!repertorio.some((l) => l.id === selezione)); }, [selezione]);
   const nome = luogo?.nome ?? zonaScelta(selezione)?.nome;
   // Chi arriva da una scheda trova il suo luogo già inquadrato.
   const [arrivo] = useState(luogo);
