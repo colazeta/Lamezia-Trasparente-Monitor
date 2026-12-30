@@ -709,12 +709,12 @@ export function CouncilSessionV0Detail({
 
 
       {indexed && <>
-        {session.provenance && <details className="my-3">
+        {!interventions && session.provenance && <details className="my-3">
           <summary className="cursor-pointer py-3 font-semibold">Ordine del giorno della convocazione</summary>
           <SessionAgenda field={session.agenda} />
           {session.agenda.sourceUrl && <a className="underline" href={session.agenda.sourceUrl}>Consulta la fonte ufficiale</a>}
         </details>}
-        <IndexedCouncilView key={session.id} sitting={indexed} />
+        <IndexedCouncilView key={session.id} sitting={indexed} sharedAgenda={!!interventions} />
       </>}
       {!indexed && agendaAvailable && !interventions && (
         <section

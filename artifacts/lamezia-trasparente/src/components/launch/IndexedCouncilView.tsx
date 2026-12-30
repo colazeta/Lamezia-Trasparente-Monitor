@@ -6,7 +6,7 @@ import { useSessionText } from "@/lib/sessionText";
 import { clock } from "@/lib/sessionWords";
 import { SessionText } from "./SessionText";
 
-export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
+export function IndexedCouncilView({ sitting, sharedAgenda = false }: { sitting: IndexedCouncil; sharedAgenda?: boolean }) {
   const { id, day, video, points } = sitting;
   const rows = excerpts[video] ?? [];
   const [filter, setFilter] = useState("");
@@ -30,7 +30,7 @@ export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
   );
   return (
     <div className="min-w-0">
-      <section id="ordine-del-giorno" className="scroll-mt-36">
+      {!sharedAgenda && <section aria-label="Ordine del giorno" id="ordine-del-giorno" className="scroll-mt-36">
         <h2 className="title-section my-4">Ordine del giorno</h2>
         <p className="text-sm text-muted-foreground">Indice ricostruito dalla registrazione. Gli orari indicano il tempo trascorso nel video.</p>
         {jump(sitting.opening ?? 0, "Appello")}
@@ -55,9 +55,22 @@ export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
           </details>
         ))}
         {jump(sitting.end, "Chiusura")}
-      </section>
-      <div id="rivedi" className="scroll-mt-36 my-6" ref={watch}>
+      </section>}
+      <div role="region" aria-label="Rivedi la seduta" id="rivedi" className="scroll-mt-36 my-6" ref={watch}>
         <h2 className="title-section mb-3">Rivedi la seduta</h2>
+        {sharedAgenda && <label className="block mb-4 font-semibold">Vai al minuto
+          <select className="block w-full min-h-11 rounded border border-border bg-background px-2 text-foreground"
+            defaultValue="" onChange={e => { if (e.target.value) seek(Number(e.target.value)*1000); }}>
+            <option value="">Scegli un punto o una votazione</option>
+            <option value={sitting.opening ?? 0}>Appello</option>
+            {points.map(({at,title,number,results},i) =>
+              <optgroup key={at} label={(number ?? i+1) + ". " + title}>
+                <option value={at}>{number ?? i+1}. {title}</option>
+                {results?.map((t,j)=><option key={t} value={t}>{number ?? i+1}. Esito del voto {results.length > 1 ? j+1 : ""} · {clock(t*1000)}</option>)}
+              </optgroup>)}
+            <option value={sitting.end}>Chiusura</option>
+          </select>
+        </label>
         {player.from === null ?
           <button type="button" onClick={() => seek(0)} className="w-full rounded-lg bg-primary p-6 font-semibold text-primary-foreground">Guarda la registrazione</button> :
           <iframe key={video + player.from} ref={player.frame} onLoad={player.listen}
