@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 
 import {
   CURRENT_COUNCIL_MEMBER_SLUGS,
@@ -53,6 +54,10 @@ function normalizeText(value: string): string {
 
 function normalizeComparable(value: string): string {
   return normalizeText(value).toLocaleLowerCase("it-IT");
+}
+
+export function normalizePersonName(value: string): string {
+  return normalizeComparable(value).split(" ").sort().join(" ");
 }
 
 function normalizeUrl(value: string): string {
@@ -122,11 +127,11 @@ async function loadSnapshot(path: string): Promise<SourceSnapshot> {
   };
 }
 
-function parsePolitici(html: string): RemoteOfficial[] {
+export function parsePolitici(html: string): RemoteOfficial[] {
   const cardPattern = new RegExp(
     [
       '<a\\s+href="([^"]+)"[^>]*class="[^"]*custom-link-reference[^"]*"',
-      '[\\s\\S]*?<p class="card-title[^"]*"[^>]*>\\s*([^<]+?)\\s*</p>',
+      '[\\s\\S]*?<(?:p|h[1-6]) class="card-title[^"]*"[^>]*>\\s*([^<]+?)\\s*</(?:p|h[1-6])>',
       '\\s*</a>[\\s\\S]*?<div class="card-text[^"]*"[^>]*>',
       "\\s*<p>([^<]+)</p>",
     ].join(""),
@@ -139,7 +144,7 @@ function parsePolitici(html: string): RemoteOfficial[] {
   }));
 }
 
-function parseOrganoMembers(html: string): RemoteOrganoMember[] {
+export function parseOrganoMembers(html: string): RemoteOrganoMember[] {
   const heading = /<h2[^>]*>\s*Persone che compongono la struttura\s*<\/h2>/i;
   const headingMatch = heading.exec(html);
   if (!headingMatch) {
@@ -153,7 +158,7 @@ function parseOrganoMembers(html: string): RemoteOrganoMember[] {
   const cardPattern = new RegExp(
     [
       '<a\\s+href="([^"]+)"[^>]*class="[^"]*custom-link-reference[^"]*"',
-      '[\\s\\S]*?<p class="card-title[^"]*"[^>]*>\\s*([^<]+?)\\s*</p>',
+      '[\\s\\S]*?<(?:p|h[1-6]) class="card-title[^"]*"[^>]*>\\s*([^<]+?)\\s*</(?:p|h[1-6])>',
     ].join(""),
     "gi",
   );
@@ -258,8 +263,8 @@ async function checkPolitici(failures: string[]): Promise<void> {
     );
     if (!remoteOfficial) continue;
     if (
-      normalizeComparable(remoteOfficial.name) !==
-      normalizeComparable(expectedOfficial.name)
+      normalizePersonName(remoteOfficial.name) !==
+      normalizePersonName(expectedOfficial.name)
     ) {
       failures.push(
         `Politici name mismatch for ${expectedOfficial.slug}: expected ` +
@@ -387,7 +392,9 @@ async function main(): Promise<void> {
   console.log("Institutional roster QA passed.");
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  });
+}
