@@ -6,12 +6,12 @@ Nessun testo reale è stato ancora prodotto o pubblicato.
 
 ## Che cosa vede chi legge
 
-Nella scheda della seduta, sotto «Che cosa si è detto»:
+Dentro il punto all'ordine del giorno, «Parola per parola»: chi parla e che cosa dice, senza cambiare pagina ([interventi](interventi.md)). Tutta la seduta sta accanto al video:
 
 - il testo diviso per punto all'ordine del giorno
 - accanto al punto, il voto nominale scritto nella delibera, emendamenti compresi
 - chi parla, con il collegamento al suo profilo
-- il minuto, che sposta il video
+- «Ascolta», che sposta il video. I minuti non si leggono nella pagina
 - ricerca per parola e per voce
 - «Correggi» su ogni passaggio: apre una lettera già pronta con seduta, minuto e frase
 - quanti passaggi sono stati riletti
@@ -38,8 +38,9 @@ nell'indirizzo della scheda. Tutto resta sul computer fino al passo 5.
 
        python -m scripts.archivio_sedute.session_text prepara scheda.json fuori --parte 2026-12-28=audio.whisperx.json
 
-   Nella cartella `fuori` nascono `testo.json`, da aprire nella scheda della
-   seduta con «Leggi le parole» → «apri un file», e `da-rileggere.json`.
+   Nella cartella `fuori` nascono `testo.json` e `da-rileggere.json`. Il primo
+   si guarda com'è aggiungendo `?anteprima` all'indirizzo della scheda: solo lì
+   compare il lettore che apre un file. Nessuna pagina lo collega.
 
 4. **Firmare**, dopo aver letto. Sulla postazione che custodisce la chiave.
 

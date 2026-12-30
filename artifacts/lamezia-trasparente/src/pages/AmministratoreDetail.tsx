@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { CouncilProfile } from "./CouncilProfile";
+import { CouncilProfile, CouncilTalk } from "./CouncilProfile";
+import { interventionsBy } from "@/data/sessionInterventions";
 import { applies, overlaps } from "@/lib/councilProfile";
 import { ProfileVotes } from "@/components/launch/SessionVotes";
 import { useRoute, Link } from "wouter";
@@ -273,6 +274,12 @@ function ProfilePage() {
           {showMandate && (!council || tab===3) && (
             <>
               {!council && <ProfileVotes slug={official.slug} />}
+              {!council && interventionsBy(official.slug).length > 0 && (
+                <section className="people-section cp">
+                  <h2>Interventi in Consiglio</h2>
+                  <div><CouncilTalk slug={official.slug} /></div>
+                </section>
+              )}
               <OfficialMandate key={official.slug} person={official} year={year} />
               <Link
                 href="/convocazioni"

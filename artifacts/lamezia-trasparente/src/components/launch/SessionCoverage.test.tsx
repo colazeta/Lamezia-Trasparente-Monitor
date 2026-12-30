@@ -47,13 +47,20 @@ describe("Rassegna delle sedute", () => {
 
   it("preserves complete agenda and source links behind short previews", () => {
     const { container } = render(<CouncilSessionV0Detail session={october} />);
-    const agenda = within(
-      screen.getByRole("region", { name: "Ordine del giorno" }),
-    );
-    expect(agenda.getAllByRole("listitem")).toHaveLength(4);
-    fireEvent.click(agenda.getByRole("button", { name: /Tutti i punti/ }));
-    expect(agenda.getAllByRole("listitem")).toHaveLength(
-      october.agenda.value!.length,
+    const talk = within(screen.getByRole("region", { name: "Interventi" }));
+    const read = new Set<string>();
+    for (const row of talk.getAllByRole("button", { expanded: false })) {
+      fireEvent.click(row);
+      for (const title of october.agenda.value!)
+        if (talk.queryByText((_, el) => el?.tagName === "LI" && !!el.closest(".iv-official") && el.textContent!.includes(title)))
+          read.add(title);
+    }
+    // Il punto 1 non ha interventi riportati: il titolo ufficiale sta già nella riga.
+    expect(talk.getByText(october.agenda.value![0])).toBeTruthy();
+    expect(read.size).toBe(october.agenda.value!.length - 1);
+    expect(talk.getByRole("link", { name: "Convocazione ufficiale" })).toHaveAttribute(
+      "href",
+      october.agenda.sourceUrl,
     );
     const articles = october.contextResearch.articles;
     expect(container.querySelectorAll(".press-headline")).toHaveLength(7);

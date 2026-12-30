@@ -84,12 +84,6 @@ Le sette prove di `tests/test_archivio_session_text.py` della revisione integrat
 
 ### Restituire il dibattito per punto
 
-Conservare il numero e il titolo della prima convocazione. In caso di rinvio verificare il collegamento per oggetto e atto, indicando la data effettiva. Per ogni punto documentato:
-
-1. Formulare la questione concreta su cui si è discusso.
-2. Attribuire proposta, ragioni, obiezioni e repliche alle persone o ai gruppi esplicitamente identificati dalla fonte. Distinguere il ruolo della Giunta da quello dei consiglieri. Segnalare le discussioni comuni a più punti.
-3. Chiudere con la decisione o, per le interrogazioni, la risposta e gli eventuali impegni. Distinguere le scadenze dichiarate da quelle mancanti.
-4. Citare la fonte. Etichettare le sintesi di stampa come tali. Non usarle come trascrizioni verificate né dedurre voti dalle posizioni espresse. Se manca un riscontro, omettere l’attribuzione.
-5. Conservare i tempi per la sincronizzazione del video. Offrire il riascolto senza esporre minutaggi nell’indice del dibattito. Il filtro per persona deve mantenere anche le repliche degli altri partecipanti.
+Le sintesi pubbliche seguono [interventi.md](interventi.md), per punto e per persona. Una frase ricavata dalla registrazione entra nello stesso formato solo dopo il riascolto previsto sopra, con la sua fonte. I tempi restano nel registro privato e nella sincronizzazione del video, mai nella pagina.
 
 A ogni revisione ricontrollare nomi, date, fonti ed esiti. La sintesi non modifica i requisiti ERM per pubblicare la trascrizione.

@@ -1,15 +1,15 @@
 # Lettura locale delle sedute
 
-Nella scheda di una seduta con registrazione, sezione «Che cosa si è detto», oppure in /archivio-sedute (#2716). Si può
+È uno strumento di chi prepara il testo, non di chi legge il sito. Si apre aggiungendo `?anteprima` all’indirizzo della scheda di una seduta con registrazione, per esempio `/convocazioni/SEDUTA?anteprima#rivedi`. Nessuna pagina lo collega (#2778). Si può
 
 - incollare la trascrizione copiata da YouTube, minuti compresi
 - aprire un file SRT, VTT o TXT con i tempi
 - aprire un file lt-reading-1 prodotto dal convertitore qui sotto
 - aprire `testo.json`, il testo pronto per la firma, per vederlo com’è prima di pubblicarlo
 
-`src/lib/sessionWords.ts` raccoglie i sottotitoli in capoversi di circa un minuto e finestre di quindici, senza dedurre oratori, punti o presenze. La ricerca elenca i passaggi con il minuto. Dalla scheda il minuto sposta il video già nella pagina, altrove apre YouTube in una scheda nuova. Il componente mostra testo semplice, senza HTML, persistenza o invio al servizio. Il lettore di YouTube si carica solo dopo un clic.
+`src/lib/sessionWords.ts` raccoglie i sottotitoli in capoversi di circa un minuto e finestre di quindici, senza dedurre oratori, punti o presenze. La ricerca elenca i passaggi con il minuto. Il minuto sposta il video già nella pagina. Il componente mostra testo semplice, senza HTML, persistenza o invio al servizio. Il lettore di YouTube si carica solo dopo un clic.
 
-Se il testo firmato della seduta è pubblicato, la scheda mostra quello al posto della lettura locale. Lo chiede una volta sola, all’apertura della pagina, a `/api/archivio-sedute/SEDUTA`.
+Se il testo firmato della seduta è pubblicato, la scheda mostra quello, anche dentro ogni punto. Lo chiede una volta sola, all’apertura della pagina, a `/api/archivio-sedute/SEDUTA`.
 
 Le registrazioni elencate stanno in `src/data/sessionRecordings.ts`: solo video già revisionati nelle schede, con la durata scritta nella nota. Un test controlla la corrispondenza.
 

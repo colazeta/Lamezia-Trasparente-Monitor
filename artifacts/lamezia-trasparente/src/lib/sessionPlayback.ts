@@ -101,3 +101,11 @@ export function useEmbeddedVideo() {
 
   return { reset, frame, clock, from, target, seek, listen: () => send("listening"), host };
 }
+
+/** Il video fuori dalla pagina, dal momento scelto. */
+export function sourceLink(video: string, ms: number) {
+  const seconds = Math.floor(ms / 1000);
+  return video.startsWith("facebook:")
+    ? "https://www.facebook.com/watch/?v=" + video.slice(9) + "&t=" + seconds
+    : "https://www.youtube.com/watch?v=" + video + "&t=" + seconds + "s";
+}

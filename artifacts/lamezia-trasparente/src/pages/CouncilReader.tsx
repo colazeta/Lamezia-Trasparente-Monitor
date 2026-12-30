@@ -1,4 +1,4 @@
-import { usePlaying } from "@/lib/sessionPlayback";
+import { sourceLink, usePlaying } from "@/lib/sessionPlayback";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import {
@@ -101,13 +101,6 @@ type Page = Pick<Book, "mode" | "gaps"> & {
     blocks: { ms: number; text: string; label?: string; evidence?: string }[];
   })[];
 };
-export function sourceLink(video: string, ms: number) {
-  const seconds = Math.floor(ms / 1000);
-  return video.startsWith("facebook:")
-    ? "https://www.facebook.com/watch/?v=" + video.slice(9) + "&t=" + seconds
-    : "https://www.youtube.com/watch?v=" + video + "&t=" + seconds + "s";
-}
-
 function Marked({ text, term }: { text: string; term: string }) {
   const found = occurrences(text, term);
   if (!found.length) return text;
