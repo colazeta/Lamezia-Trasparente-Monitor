@@ -1,0 +1,59 @@
+name: Anteprima ERM su produzione
+on:
+  push:
+    branches: [qa/erm-2787-1]
+permissions: {}
+jobs:
+  verifica:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          npm install --ignore-scripts playwright@1.60.0
+          npx playwright install chromium --only-shell
+          node <<'END'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+          const browser=await chromium.launch();
+          for(const width of [390,1440]){
+          const mobile=width===390;
+          const p=await browser.newPage({viewport:{width,height:mobile?844:960},isMobile:mobile,hasTouch:mobile,locale:'it-IT'});
+          p.setDefaultTimeout(10000);
+          const click=async l=>mobile?l.tap():l.click();
+          try{
+          for(const date of ['2026-05-19','2026-12-28']){
+          await p.goto('https://lamezia-trasparente.pages.dev/archivio-sedute?anteprima='+date,{waitUntil:'domcontentloaded'});
+          const input=p.locator('.council-reader input[type=file]');
+          const data={version:'lt-reading-1',authority:'079160',type:'lt:InstitutionalSession',organ:'CC',date,video:date.endsWith('28')?'facebook:12345678':'abcdefghijk',mode:'editorial',publish:false,gaps:[],inputHash:'f'.repeat(64),chapters:Array.from({length:20},(_,i)=>({key:String(i+1),title:'Punto '+(i+1),type:null,decision:null,original:[{ms:i*2000,text:'Frase iniziale prova '+i}],blocks:[{ms:i*2000,text:'Frase rivista prova '+i,label:'Aula',evidence:''}]}))};
+          const upload=async d=>input.setInputFiles({name:'prova.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(d))});
+          await upload({...data,date:'2025-01-01'});
+          await p.locator('.council-reader [role=alert]').waitFor();
+          await upload(data);
+          const button=name=>p.getByRole('button',{name,exact:true});
+          await click(button('Originale'));
+          await p.getByText('Frase iniziale prova 0').waitFor();
+          await p.locator('.council-reader select').selectOption({index:3});
+          await click(button('Confronto'));
+          await p.getByText('Frase iniziale prova 3').waitFor();
+          await p.getByText('Frase rivista prova 3').waitFor();
+          const dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
+          console.log('QA:',width,date,dims);
+          assert(dims[1]<=width+1);
+          await p.screenshot({path:date+'-'+width+'.png',fullPage:true});
+          await click(button('Revisione'));
+          await click(button('Chiudi testo'));
+          await input.waitFor({state:'attached'});
+          }
+          }catch(e){console.error('QA:',width,e);process.exitCode=1;await p.screenshot({path:width+'-error.png'})}
+          await p.close();
+          }
+          await browser.close();
+          })();
+          END
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anteprima
+          path: '*.png'
+          retention-days: 2
