@@ -2,7 +2,7 @@ import { territoryLevel, type TerritoryProfile } from "@/lib/territoryMemory";
 import type { GeoMatch } from "@/lib/civicAtlas";
 
 export const num = (n: number, digits = 0) =>
-  n.toLocaleString("it-IT", { maximumFractionDigits: digits });
+  n.toLocaleString("it-IT", { maximumFractionDigits: digits, useGrouping: "always" });
 export const countLabel = (n: number, singular: string, plural: string) =>
   num(n) + " " + (n === 1 ? singular : plural);
 export const percent = (n: number) =>
@@ -50,7 +50,7 @@ export function displayValue(row: TerritoryProfile, key: Indicator) {
 }
 
 export const hasPopulation = (level: string) =>
-  level === "localita" || level === "sezioni";
+  level === "zone" || level === "localita" || level === "sezioni";
 export function comparisonUrl(
   query: URLSearchParams,
   place?: GeoMatch,

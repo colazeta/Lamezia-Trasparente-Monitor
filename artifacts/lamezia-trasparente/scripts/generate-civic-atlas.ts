@@ -20,8 +20,10 @@ import snapshot from "../../../data/public/canonical/civic-snapshot.json";
 import { assertCivicPublicSnapshot } from "@workspace/publication-standardisation/canonical-public";
 import { buildCivicIndex } from "../../../lib/civic-atlas/src/index";
 import { geoFilters, geoMode } from "../../../lib/civic-atlas/src/query";
+import { zoneShares } from "../../../lib/civic-atlas/src/zones";
 import { populationContext } from "./civic-population";
 import { registeredPlaces } from "../../../lib/civic-atlas/src/geography";
+import { analysisZones } from "./civic-zones";
 import { withGeoFrame } from "../../../lib/civic-atlas/src/geo-frames";
 import { civicGraph } from "../../../lib/civic-atlas/src/jsonld";
 import {
@@ -227,6 +229,12 @@ emit(
       ]),
   ),
 );
+index.zones = analysisZones(Object.keys(index.places), polygons);
+console.log("Zone di analisi", {
+  zones: Object.keys(index.zones.places).length,
+  places: Object.keys(index.zones.links).length,
+  references: index.records.filter((r) => zoneShares(index, r).size).length,
+});
 emit("json", index);
 // Reuse only already-public navigation frames. Never infer the project footprint.
 emit("plastico.json", index.records.flatMap((record) => {

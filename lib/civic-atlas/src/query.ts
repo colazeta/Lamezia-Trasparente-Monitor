@@ -1,4 +1,5 @@
 import type { CivicIndex, CivicRecord } from "./types";
+import { isZone, zoneShares } from "./zones";
 
 export const civicPhases = {
   menzione: "Menzione",
@@ -65,7 +66,9 @@ export function placeIdsForRecord(data: CivicIndex, record: CivicRecord) {
 
 export function recordsForPlace(data: CivicIndex, id: string) {
   return data.records.filter((record) =>
-    placeIdsForRecord(data, record).includes(id),
+    isZone(id)
+      ? zoneShares(data, record).has(id)
+      : placeIdsForRecord(data, record).includes(id),
   );
 }
 
@@ -164,7 +167,14 @@ export function filterAtlas(data: CivicIndex, query: URLSearchParams) {
       )
         return false;
       const ids = placeIdsForRecord(data, row);
-      if (area && (area === "nd" ? ids.length : !ids.includes(area)))
+      if (
+        area &&
+        (area === "nd"
+          ? ids.length
+          : isZone(area)
+            ? !zoneShares(data, row).has(area)
+            : !ids.includes(area))
+      )
         return false;
       if (!words.length) return true;
       const haystack = fold(

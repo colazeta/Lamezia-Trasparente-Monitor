@@ -4,6 +4,7 @@ import { withPublicBasePath } from "./publicBasePath";
 
 export * from "../../../../lib/civic-atlas/src/types";
 export * from "../../../../lib/civic-atlas/src/query";
+export * from "../../../../lib/civic-atlas/src/zones";
 export type { GeoMatch } from "../../../../lib/civic-atlas/src/geography";
 
 const cache = new QueryClient();

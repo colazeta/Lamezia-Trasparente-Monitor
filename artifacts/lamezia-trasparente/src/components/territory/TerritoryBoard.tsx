@@ -4,6 +4,7 @@ import { ArrowRight, Download, X } from "lucide-react";
 import {
   civicKinds,
   civicPhases,
+  entity,
   geoModes,
   type CivicIndex,
 } from "@/lib/civicAtlas";
@@ -14,7 +15,7 @@ import {
   type TerritoryLevel,
   type TerritoryProfile,
   minimumUnits,
-  minimumResidents,
+  residentsFloor,
 } from "@/lib/territoryMemory";
 import {
   countLabel,
@@ -40,12 +41,18 @@ const descriptions: Record<Indicator, string> = {
   demandGap:
     "Quota di atti e sedute meno quota di proposte e segnalazioni. Il divario non misura quante richieste hanno ricevuto risposta.",
   populationGap:
-    "Quota di atti e sedute meno quota di residenti osservati nel 2023. I confini ISTAT comprendono Nicastro e Sambiase in un’unica località.",
+    "Quota di atti e sedute meno quota di residenti osservati nel 2023.",
   perThousand:
-    "Atti e sedute ripartiti per 1.000 residenti osservati nel 2023. Servono almeno " +
-    minimumResidents +
-    " residenti per area.",
+    "Atti e sedute ripartiti per 1.000 residenti osservati nel 2023.",
 };
+/** What changes with the unit chosen. */
+function caution(measure: Indicator, level: TerritoryLevel) {
+  if (measure === "perThousand")
+    return " Servono almeno " + residentsFloor(level) + " residenti per area.";
+  if (measure === "populationGap" && level === "localita")
+    return " I confini ISTAT comprendono Nicastro e Sambiase in un’unica località.";
+  return "";
+}
 const pageSize = 12;
 const fold = (s: string) =>
   s
@@ -147,13 +154,16 @@ type Props = { index: CivicIndex; query: URLSearchParams; refreshing: boolean };
 export function TerritoryBoard({ index, query, refreshing }: Props) {
   const [, navigate] = useLocation();
   const pin = query.get("luogo") ?? "";
+  const pinned = entity(index, pin);
   const name = query.get("cercaArea") ?? "";
   const raw = query.get("livello") ?? "";
   const level: TerritoryLevel = Object.hasOwn(territoryLevels, raw)
     ? (raw as TerritoryLevel)
-    : Object.hasOwn(index.places, pin)
-      ? territoryLevel(index.places[pin])
-      : "quartieri";
+    : pinned
+      ? territoryLevel(pinned)
+      : index.zones
+        ? "zone"
+        : "quartieri";
   const key = query.get("misura") ?? "";
   const measure: Indicator =
     Object.hasOwn(indicators, key) &&
@@ -192,7 +202,7 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
   const onlyWithRecords = query.get("conDati") === "1";
   const terms = fold(name).split(" ");
   const matches = (label: string, id: string) => {
-    const key = fold([label,index.places[id]?.sourceLabel,id].join(" "));
+    const key = fold([label, entity(index, id)?.sourceLabel, id].join(" "));
     const numbered = id.startsWith("sez:") || id.startsWith("foglio:");
     return terms.every((w) =>
       numbered && /^\d+$/.test(w)
@@ -202,7 +212,10 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
   };
   const elsewhere = name.trim()
     ? new Set(
-        Object.values(index.places)
+        [
+          ...Object.values(index.zones?.places ?? {}),
+          ...Object.values(index.places),
+        ]
           .filter((p) => matches(p.label, p.id))
           .map(territoryLevel),
       )
@@ -259,11 +272,15 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
       });
   }
   const censusParams = new URLSearchParams(
-    address("livello", "localita").split("?")[1],
+    address("livello", index.zones ? "zone" : "localita").split("?")[1],
   );
   censusParams.set("misura", "populationGap");
   censusParams.delete("cercaArea");
   const residentLink = "/temi?" + censusParams;
+  // The unit of comparison first. The other levels keep the detail of the sources.
+  const levels = Object.entries(territoryLevels).filter(
+    ([k]) => k !== "zone" || index.zones,
+  );
   const extras = [
     ["tipo", civicKinds],
     ["fase", civicPhases],
@@ -281,7 +298,7 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
             value={level}
             onChange={(e) => change("livello", e.target.value)}
           >
-            {Object.entries(territoryLevels).map(([k, label]) => (
+            {levels.map(([k, label]) => (
               <option key={k} value={k}>
                 {label}
               </option>
@@ -359,9 +376,9 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
               </button>
             ),
         )}
-        {pin && Object.hasOwn(index.places, pin) && (
+        {pinned && (
           <button type="button" onClick={() => change("luogo", "")}>
-            In evidenza · {index.places[pin].label}
+            In evidenza · {pinned.label}
             <X size={15} aria-label="Rimuovi evidenza" />
           </button>
         )}
@@ -392,7 +409,10 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
             <Download size={16} aria-hidden /> Scarica CSV
           </button>
         </div>
-        <p>{descriptions[measure]}</p>
+        <p>
+          {descriptions[measure]}
+          {caution(measure, level)}
+        </p>
         {t && (
           <p className="tm-scope">
             {countLabel(t.represented, "area", "aree")} con riferimenti su{" "}
@@ -420,7 +440,17 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
         {!hasPopulation(level) && (
           <p>
             Per confrontare i residenti apri{" "}
-            <Link href={residentLink}>località e frazioni ISTAT</Link>.
+            <Link href={residentLink}>
+              {index.zones ? "le zone" : "località e frazioni ISTAT"}
+            </Link>
+            .
+          </p>
+        )}
+        {level === "zone" && (
+          <p>
+            Un atto su più zone si divide in proporzione. Se nomina solo
+            Nicastro o Sambiase, resta fuori.{" "}
+            <Link href="/zone">Come sono fatte le zone</Link>
           </p>
         )}
         {level === "fogli" && (
@@ -521,7 +551,9 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
                 "–" +
                 num(Math.min(page * pageSize, rows.length)) +
                 " di " +
-                countLabel(rows.length, "luogo", "luoghi")
+                (level === "zone"
+                  ? countLabel(rows.length, "zona", "zone")
+                  : countLabel(rows.length, "luogo", "luoghi"))
               : "Nessun luogo corrispondente"}
           </p>
           {pages > 1 && (

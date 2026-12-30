@@ -6,7 +6,7 @@ export const atlases = {
     title: "Atlante dei temi",
     short: "Temi",
     subtitle: "Lamezia Terme",
-    description: "Atti e proposte per quartiere",
+    description: "Atti e proposte per zona",
     href: "/temi",
     Icon: BookOpen,
   },

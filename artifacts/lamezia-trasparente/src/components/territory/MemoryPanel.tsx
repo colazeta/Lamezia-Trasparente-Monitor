@@ -27,6 +27,7 @@ import {
   territoryProfile,
   minimumResidents,
   minimumUnits,
+  minimumZoneResidents,
   type MemoryGroup,
   type TerritoryProfile,
 } from "@/lib/territoryMemory";
@@ -74,8 +75,9 @@ export function ReadingGuide({ index }: { index: CivicIndex }) {
         Per questi indicatori usiamo solo i luoghi indicati dalle fonti, inclusi
         i siti ricondotti all’area. I collegamenti tramite CUP o CIG restano nel
         registro. Nei conteggi ogni zona vede l’intera voce. Per le quote, un
-        atto, una seduta o una richiesta che riguarda tre zone dello stesso
-        livello pesa un terzo in ciascuna. Le quote si ricalcolano con i filtri.
+        atto, una seduta o una richiesta che riguarda tre luoghi dello stesso
+        livello pesa un terzo in ciascuno. Fra le zone si divide in proporzione
+        a quanto il luogo ci sta dentro. Le quote si ricalcolano con i filtri.
         La ricerca del nome di un’area cambia solo le righe visibili.
       </p>
       {coverage && (
@@ -95,7 +97,8 @@ export function ReadingGuide({ index }: { index: CivicIndex }) {
         popolazione positiva osservata nel 2023. Le località nominate escludono
         le case sparse. Nel confronto temporale 2021–2023 usiamo solo le sezioni
         presenti in entrambi gli anni. Per 1.000 residenti usiamo il conteggio
-        ripartito, con almeno {minimumResidents} residenti osservati.{" "}
+        ripartito, con almeno {minimumResidents} residenti osservati, o{" "}
+        {minimumZoneResidents} per una zona.{" "}
         {index.population && (
           <a href={index.population.source.url}>
             {index.population.source.label} ↗
@@ -163,10 +166,12 @@ function Equity({
   profile: p,
   query,
   reportsOnline,
+  zones,
 }: {
   profile: TerritoryProfile;
   query: URLSearchParams;
   reportsOnline: boolean;
+  zones: boolean;
 }) {
   const t = p.totals;
   const census = hasPopulation(p.level);
@@ -246,10 +251,11 @@ function Equity({
           <Link
             href={
               comparisonUrl(query, undefined, "populationGap") +
-              "&livello=localita"
+              "&livello=" +
+              (zones ? "zone" : "localita")
             }
           >
-            località ISTAT
+            {zones ? "zona" : "località ISTAT"}
           </Link>
           . Le altre aree hanno confini diversi.
         </p>
@@ -785,6 +791,7 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
           profile={p}
           query={query}
           reportsOnline={!!index.live?.reports}
+          zones={!!index.zones}
         />
         <div className="tm-related">
           <Population profile={p} index={index} />

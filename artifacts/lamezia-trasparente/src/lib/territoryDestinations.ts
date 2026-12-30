@@ -1,5 +1,5 @@
 import { calendarPath, storiesAtAtlasPlace, storiesInLocality } from "./civicCalendar";
-import type { CivicRecord, GeoMatch } from "./civicAtlas";
+import { isZone, zoneHref, type CivicRecord, type GeoMatch } from "./civicAtlas";
 import {
   locations,
   sections,
@@ -43,6 +43,12 @@ export function territoryDestinations(
 ): Destination[] {
   const links: Destination[] = [];
   const { id } = place;
+  if (isZone(id))
+    links.push({
+      label: "Scheda della zona",
+      href: zoneHref(id),
+      detail: "Chi ci vive, prezzi, eventi e zone vicine",
+    });
   const section = id.startsWith("sez:")
     ? id.slice(4)
     : place.kind === "edificio" && place.precision === "punto"
