@@ -1,8 +1,16 @@
 import { iri, ref } from "./jsonld";
 import { publicLink } from "./index";
 import type { CivicIndex, CivicRecord } from "./types";
+import {
+  append,
+  connectKnowledge,
+  has,
+  targets,
+  type GraphWriter,
+  type Knowledge,
+  type Node,
+} from "./knowledge-links";
 
-type Node = { "@id": string; [key: string]: unknown };
 type Graph = { "@graph": Node[]; "@context": Record<string, unknown> };
 type Session = {
   id: string;
@@ -36,24 +44,14 @@ export type Sources = {
     acquiredAt?: string;
   }[];
   acts: { id: string; cig: string; cup: string; page: number }[];
+  knowledge?: Knowledge;
 };
 
 const reference = (key: string) => ref(key)["@id"];
 const values = (v: unknown): unknown[] =>
   v == null ? [] : Array.isArray(v) ? v : [v];
-const targets = (n: Node, p: string) =>
-  values(n[p]).flatMap((v) =>
-    v && typeof v === "object" && "@id" in v && typeof v["@id"] === "string"
-      ? [v["@id"]]
-      : [],
-  );
-const has = (n: Node, type: string) => values(n["@type"]).includes(type);
 const route = (id: string) => "/convocazioni/" + encodeURIComponent(id);
 
-function append(n: Node, property: string, id: string) {
-  if (!targets(n, property).includes(id))
-    n[property] = [...values(n[property]), { "@id": id }];
-}
 
 // Two exports can describe the very same IRI. Only accept matching identities
 // and compatible types. A source must never overwrite a conflicting assertion.
@@ -87,11 +85,6 @@ const directPlaces = (r: CivicRecord) =>
     return proof && !proof.via && ["testo", "documento"].includes(proof.method);
   });
 
-type GraphWriter = {
-  nodes: Map<string, Node>;
-  add: (n: Node) => Node;
-  get: (id: string) => Node;
-};
 
 function connectArchives(
   { nodes, add, get }: GraphWriter,
@@ -220,6 +213,7 @@ function connectInstitutions(
         "@id": notice,
         "@type": "lt:DocumentResource",
         "dct:identifier": "convocazione:" + noticeId,
+        "dct:title": "Convocazione n. " + publicationNumber,
         "lt:subjectKind": "entity",
         "lt:domainType": "document.document",
       });
@@ -244,6 +238,7 @@ function connectInstitutions(
     append(session, "lt:isAnnouncedBy", pub["@id"]);
     append(pub, "dct:relation", id);
     append(document, "dct:source", pub["@id"]);
+    document["schema:url"] = { "@id": pub["@id"] };
     append(pub, "dct:isReferencedBy", notice);
   }
   const threads = new Set<string>();
@@ -687,6 +682,19 @@ export function connectAtlas(base: Graph, data: CivicIndex, inputs: Sources) {
 
   const actLinks = linkDecisions(writer, data);
   connectArchives(writer, data, canonical, inputs.events);
+  // Last: it joins nodes that every previous step may still introduce.
+  const knowledge =
+    inputs.knowledge &&
+    connectKnowledge(
+      writer,
+      inputs.knowledge,
+      data.records
+        .filter((r) => r.kind === "delibera")
+        .map((r) => ({
+          decision: reference(r.id),
+          keys: [r.id, ...(r.aliases ?? [])],
+        })),
+    );
   for (const node of nodes.values()) {
     if (
       has(node, "schema:Role") ||
@@ -733,6 +741,7 @@ export function connectAtlas(base: Graph, data: CivicIndex, inputs: Sources) {
     threads: threads.size,
     publications,
     actLinks,
+    ...(knowledge && { knowledge }),
     references: {
       total: resolved + pending.length,
       local,
