@@ -1,5 +1,5 @@
 import { usePlaying } from "@/lib/sessionPlayback";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ChevronDown, PencilLine, Search } from "lucide-react";
 import { decisions } from "@/data/sessionVotes";
@@ -37,8 +37,7 @@ const passaggi = (n: number) => (n === 1 ? "1 passaggio" : `${n} passaggi`);
  * Ogni punto porta il voto scritto nella delibera e chi ha parlato. «Ascolta»
  * sposta il video. Un errore si segnala dal passaggio stesso.
  */
-export function SessionText({ text, day, seek, target }: {
-  target?: { key: string };
+export function SessionText({ text, day, seek }: {
   text: SessionDocument;
   day: string;
   seek?: (ms: number) => void;
@@ -48,19 +47,6 @@ export function SessionText({ text, day, seek, target }: {
   const [voce, setVoce] = useState("");
   const [aperto, apri] = useState<string | null>(parte.chapters[0].key);
   const [tutti, setTutti] = useState<string[]>([]);
-  const list = useRef<HTMLOListElement>(null);
-  useEffect(() => {
-    if (!target) return;
-    setCerca("");
-    setVoce("");
-    apri(target.key);
-    const timer = window.setTimeout(() => {
-      const button = list.current?.querySelector<HTMLButtonElement>(`[id="punto-${target.key}"] > button`);
-      button?.focus({ preventScroll: true });
-      button?.scrollIntoView?.({ block: "center" });
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [target]);
   const nomi = new Map(text.people);
   const nome = (who: string | null) =>
     who === null ? "Voce da riconoscere" : who === "presidenza" ? "Presidenza" : nomi.get(who)!;
@@ -121,14 +107,14 @@ export function SessionText({ text, day, seek, target }: {
             ? "Testo automatico, riletto per intero."
             : `Testo automatico, può contenere errori. Passaggi riletti: ${riletti} su ${turni.length}.`}
       </p>
-      <ol className="session-points" ref={list}>
+      <ol className="session-points">
         {punti.map((c) => {
           const visibile = filtro || aperto === c.key || parte.chapters.length === 1;
           const intero = filtro || tutti.includes(c.key);
           const mostrati = intero ? c.visti : c.visti.slice(0, PRIMI);
           const voto = decisions.find((d) => d.number === c.act && giorni.includes(d.date));
           return (
-            <li key={c.key} id={"punto-" + c.key}>
+            <li key={c.key}>
               <button
                 type="button"
                 aria-expanded={visibile}

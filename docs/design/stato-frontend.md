@@ -52,7 +52,7 @@ Sotto la fascia i blocchi si separano con filetti: `Card` nel sito pubblico è u
 | Cronache | Una vista, un compito: Ultime legge, Mappa colloca, Statistiche conta. L’elenco sta solo nella prima | #2746, [confronto](confronti/cronache-viste.webp) |
 | Statistiche dell’Albo | Ogni grafico ha una domanda per titolo e porta agli atti che conta | #2735, [confronto](confronti/albo-statistiche.webp) |
 | Beni confiscati | Una figura per bene, il testo a richiesta | #2736, [confronto](confronti/beni-confiscati.webp) |
-| Sedute | Un elenco solo. Nella scheda prima il riassunto, poi gli interventi per punto e per persona, poi il video. Chi amministra risponde: la sua riga rientra | #2738, [regole](../archivio-sedute/interventi.md) |
+| Sedute | Un elenco solo. Nella scheda prima il riassunto, poi gli interventi per punto e per persona, poi il video. Chi amministra risponde: la sua riga rientra. Un punto si apre in sintesi o nel dettaglio, sul posto. Mai un campo che chiede un file a chi legge | #2738, [regole](../archivio-sedute/interventi.md) |
 | Dataset | Stesso ordine per tutti: copertina e file, grafico, cifre, tabella, fonte, altri dataset. I pezzi stanno in `components/opendata/sheet/` | #2740, [confronto](confronti/dataset.webp) |
 | Legami fra i dati | `/semantic/` è una mappa da toccare con esempi veri. Le definizioni stanno in fondo | #2741, [confronto](confronti/legami.webp) |
 
@@ -134,7 +134,7 @@ Nessuna misura nuova in questo ciclo. I test con axe girano in CI su componenti 
 
 ## Prossimo passo
 
-0. Decisione del titolare sulla pubblicazione delle trascrizioni del Consiglio (G01–G07). Fino ad allora il testo si legge solo sul dispositivo di chi lo apre.
+0. Decisione del titolare sulla pubblicazione delle trascrizioni del Consiglio (G01–G07). Fino ad allora la scheda mostra i resoconti dei giornali, in sintesi o nel dettaglio, e nessun campo da compilare.
 1. Prova con lettore di schermo sulle pagine principali.
 2. Misure di laboratorio su `/`, `/contratti` e `/esplora/decisioni` prima e dopo i caratteri ospitati, in #2581.
 

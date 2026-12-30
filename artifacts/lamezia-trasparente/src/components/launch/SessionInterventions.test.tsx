@@ -36,13 +36,21 @@ afterEach(() => {
 it("usa solo fonti già revisionate, frasi brevi e nessun virgolettato", () => {
   for (const { session, topics, roles } of sessionInterventions) {
     const articles = new Set(record(session).contextResearch.articles.map((a) => a.url));
-    for (const { title, contributions, note, sources } of topics) {
+    for (const { title, contributions, note, more, sources } of topics) {
       expect(sources.length, title).toBeGreaterThan(0);
       for (const url of sources) expect(articles, title).toContain(url);
-      for (const text of [note, ...contributions.map((c) => c.text)]) {
-        if (!text) continue;
-        expect(text.split(/\s+/).length, text).toBeLessThanOrEqual(20);
+      // La sintesi resta breve. Il dettaglio può essere lungo il doppio, mai senza la sintesi.
+      const read = (text: string | undefined, max: number) => {
+        if (!text) return;
+        expect(text.split(/\s+/).length, text).toBeLessThanOrEqual(max);
         expect(text).not.toMatch(/[«»"“”]|\d{1,2}:\d{2}/);
+      };
+      read(note, 20);
+      read(more, 40);
+      for (const c of contributions) {
+        read(c.text, 20);
+        read(c.more, 40);
+        if (c.more) expect(c.text, c.more).toBeTruthy();
       }
       for (const who of contributions.flatMap((c) => c.who))
         // Il ruolo è quello di allora. Un gruppo o un ufficio si spiega da solo.
@@ -92,9 +100,19 @@ it("legge il dibattito per punto, senza minuti, con l’esito e le fonti", async
   expect(open.getByText("Sono intervenuti anche Giancarlo Nicotera e Antonio Lorena.")).toBeTruthy();
   expect(open.getByText("5 favorevoli · 13 contrari · 6 astenuti")).toBeTruthy();
   expect(open.getByRole("link", { name: "il Lametino" })).toBeTruthy();
+  // La sintesi si allunga sul posto e torna com’era.
+  expect(open.queryByText(/colonia felina/)).toBeNull();
+  fireEvent.click(open.getByRole("button", { name: "Nel dettaglio" }));
+  expect(open.getByText(/colonia felina/)).toBeTruthy();
+  expect(open.getByText(/Chiede la pulizia del torrente/)).toBeTruthy();
+  fireEvent.click(open.getByRole("button", { name: "Sintesi" }));
+  expect(open.queryByText(/colonia felina/)).toBeNull();
   expect(row.closest("section")!.textContent).not.toMatch(/\d{1,2}:\d{2}/);
   // La nota dice che l’atto è uscito, non com’è andato il voto.
   fireEvent.click(talk.getByRole("button", { name: /Quattro debiti/ }));
+  // Due articoli dello stesso giornale si distinguono dal giorno.
+  expect(talk.getByRole("link", { name: "il Lametino, 9 ottobre" })).toBeTruthy();
+  expect(talk.getByRole("link", { name: "il Lametino, 12 ottobre" })).toBeTruthy();
   expect(talk.getAllByRole("link", { name: /Delibera 8\d, nota di pubblicazione/ })).toHaveLength(4);
   fireEvent.click(row);
   expect(window.location.search).toBe("?punto=9");
@@ -113,14 +131,14 @@ it("raccoglie le stesse frasi per persona e riporta al punto", async () => {
   expect(talk.getByRole("button", { name: "Per persona" })).toHaveAttribute("aria-pressed", "true");
   const person = talk.getByRole("button", { name: /^Massimo Cristiano/ });
   expect(person).toHaveAttribute("aria-expanded", "true");
-  expect(person).toHaveTextContent("5 temi");
+  expect(person).toHaveTextContent("6 temi");
   const open = within(person.closest("li")!);
   expect(open.getByText("Punto 9 · Mozione respinta")).toBeTruthy();
   expect(open.getByRole("link", { name: /Massimo Cristiano/ })).toHaveAttribute(
     "href",
     "/amministratori/massimo-cristiano",
   );
-  fireEvent.click(open.getByRole("button", { name: "Le condizioni di Caronte" }));
+  fireEvent.click(open.getByRole("button", { name: /Le condizioni di Caronte/ }));
   const row = talk.getByRole("button", { name: /Le condizioni di Caronte/ });
   expect(row).toHaveAttribute("aria-expanded", "true");
   await waitFor(() => expect(document.activeElement).toBe(row));

@@ -51,6 +51,8 @@ export interface Contribution {
   as: string;
   /** Al massimo venti parole. Manca se la fonte dice solo che ha parlato. */
   text?: string;
+  /** Il resto di ciò che riportano le fonti, per chi apre il dettaglio. Al massimo quaranta parole. */
+  more?: string;
 }
 export interface Outcome {
   label: string;
@@ -69,6 +71,8 @@ export interface Topic {
   day: string;
   contributions: readonly Contribution[];
   note?: string;
+  /** Il contesto che le fonti non attribuiscono a chi parla. Si legge nel dettaglio. */
+  more?: string;
   /** In ordine di votazione: su un punto solo, l’ultimo decide. */
   outcomes?: readonly Outcome[];
   /** Per più punti votati uno per uno: come sono finiti, tutti insieme. */

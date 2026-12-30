@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ReviewedSessionsArchive } from "@/components/launch/ReviewedSessionsArchive";
 import { Link } from "wouter";
 import { useListSedute } from "@workspace/api-client-react";
@@ -146,10 +146,6 @@ function CouncilTranscriptEvidence() {
   );
 }
 
-const CouncilReader = lazy(() =>
-  import("./CouncilReader").then((m) => ({ default: m.CouncilReader })),
-);
-
 /** La ricerca nei testi ha senso solo quando un’edizione firmata ne pubblica. */
 function TextSearchLink() {
   const { items } = useSessionArchive();
@@ -161,27 +157,6 @@ function TextSearchLink() {
     >
       Cerca nei testi delle sedute
     </Link>
-  );
-}
-
-/** Per chi ha già i sottotitoli o una trascrizione: il testo resta sul suo dispositivo. */
-function LocalReader() {
-  const [open, setOpen] = useState(false);
-  return (
-    <details
-      id="leggi-trascrizione"
-      className="border-t border-border text-sm marker:text-primary"
-      onToggle={(event) => setOpen(event.currentTarget.open)}
-    >
-      <summary className="min-h-11 cursor-pointer py-3 font-semibold">
-        Leggi una trascrizione tua
-      </summary>
-      {open && (
-        <Suspense fallback={null}>
-          <CouncilReader />
-        </Suspense>
-      )}
-    </details>
   );
 }
 
@@ -301,12 +276,7 @@ export function Convocazioni() {
     >
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
-        footer={
-          <>
-            <TextSearchLink />
-            <LocalReader />
-          </>
-        }
+        footer={<TextSearchLink />}
         sourceNote={<CouncilTranscriptEvidence />}
       />
 

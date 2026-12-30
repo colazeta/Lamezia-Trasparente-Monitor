@@ -84,7 +84,6 @@ export function readSessionText(raw: unknown, session?: string) {
 
 /** Il testo pubblicato della seduta, se c’è. Nessuna copia resta sul dispositivo. */
 export function useSessionText(session: string) {
-  const [unavailable, report] = useState(false);
   const [found, set] = useState<SessionDocument | null>(null);
   useEffect(() => {
     if (!session) return;
@@ -102,12 +101,9 @@ export function useSessionText(session: string) {
           referrerPolicy: "no-referrer",
         });
         const text = response.status === 200 ? readSessionText(await response.json(), session) : null;
-        if (!mine.signal.aborted) {
-          report(response.status >= 400 || (response.status === 200 && !text));
-          set(text);
-        }
+        if (!mine.signal.aborted) set(text);
       } catch {
-        if (!mine.signal.aborted) { report(true); set(null); }
+        if (!mine.signal.aborted) set(null);
       }
     }
     // Una pagina ripresa dalla memoria del browser non deve mostrare un testo ritirato.
@@ -121,7 +117,7 @@ export function useSessionText(session: string) {
       window.removeEventListener("pageshow", back);
     };
   }, [session]);
-  return { text: found?.session === session ? found : null, unavailable };
+  return found?.session === session ? found : null;
 }
 
 /** Una lettera già pronta: seduta, minuto e frase da correggere. */

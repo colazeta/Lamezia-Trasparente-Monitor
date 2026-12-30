@@ -2693,6 +2693,12 @@ describe("councilSessionV0", () => {
               ),
             }),
             expect.objectContaining({
+              publisher: "LameziaInforma",
+              publishedAt: "2026-10-12",
+              relationship: "same_session",
+              url: expect.stringContaining("69695"),
+            }),
+            expect.objectContaining({
               title: expect.stringContaining("bocciate mozioni minoranza"),
               publisher: "NtaCalabria",
               publishedAt: "2026-10-13",

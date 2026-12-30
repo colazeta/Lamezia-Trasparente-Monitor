@@ -1,6 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { SessionCoverage, SessionPlayer, otherMedia } from "./SessionCoverage";
-import { AgendaLinks, type Jump } from "./AgendaLinks";
+import { wordsBelow } from "./SpokenWords";
 import { SessionInterventions } from "./SessionInterventions";
 import { interventionsOf } from "@/data/sessionInterventions";
 import { useSessionText } from "@/lib/sessionText";
@@ -28,7 +28,7 @@ import { SourceLink } from "@/components/civic/SourceLink";
 import { isClosedAlboAct } from "@/lib/scadenze";
 import "./sessionProgramme.css";
 import { SessionVoteList, VoteAgenda } from "./SessionVotes";
-import { decisionsOf, type Decision } from "@/data/sessionVotes";
+import { decisionsOf } from "@/data/sessionVotes";
 import { summaryOf } from "@/data/sessionSummaries";
 import { SessionBrief } from "./SessionBrief";
 import { ListOrdered, AudioLines, Landmark, BookOpen, Vote, ListChecks, MessagesSquare } from "lucide-react";
@@ -144,10 +144,10 @@ function FieldValue({ field }: { field: CouncilSessionV0Field<unknown> }) {
         href={field.sourceUrl}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+        className="inline-block py-2.5 text-sm font-semibold text-primary hover:underline"
       >
         {String(field.value)}
-        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        <ExternalLink className="ml-1.5 inline h-3.5 w-3.5" aria-hidden="true" />
       </SourceLink>
     );
   }
@@ -461,15 +461,10 @@ export function CouncilSessionV0Detail({
   tools?: ReactNode;
 }) {
   const isDemo = session.isDemoFixture;
-  const archive = useSessionText(isDemo ? "" : session.id);
-  const [jump, go] = useState<Jump>();
-  const text = archive.text;
-  const links = text && session.agenda.sourceStatus === "verificato"
-    ? (point: number, act?: Decision) => (
-        <AgendaLinks session={session.id} point={point} go={go} text={text} act={act}
-          dayOfNotice={session.scheduledAt.value?.slice(0, 10)} />
-      )
-    : undefined;
+  const spoken = useSessionText(isDemo ? "" : session.id);
+  // I numeri dei punti valgono solo se l’ordine del giorno è quello dell’avviso.
+  const text = session.agenda.sourceStatus === "verificato" ? spoken : null;
+  const links = text ? wordsBelow(text, session.scheduledAt.value?.slice(0, 10)) : undefined;
   // Con gli interventi l’ordine del giorno diventa il modo di leggerli e viene prima del video.
   const interventions = isDemo ? undefined : interventionsOf(session.id);
   const followUpDocuments = [
@@ -685,7 +680,7 @@ export function CouncilSessionV0Detail({
             <a href="#ordine-del-giorno" className={sectionLinkClass}><MessagesSquare aria-hidden size={20}/>Interventi</a>
           )}
           {hasRecording && (
-            <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>{interventions ? "Registrazione" : "Che cosa si è detto"}</a>
+            <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>{interventions ? "Rivedi" : "Che cosa si è detto"}</a>
           )}
           {votesApart && (
             <a href="#votazioni" className={sectionLinkClass}><Vote aria-hidden size={20}/>Votazioni</a>
@@ -711,12 +706,12 @@ export function CouncilSessionV0Detail({
       {hasSummary && <SessionBrief session={session} />}
 
       {interventions && (
-        <SessionInterventions key={"interventi-" + session.id} session={session} data={interventions} voted={voted} reading={links} />
+        <SessionInterventions key={"interventi-" + session.id} session={session} data={interventions} voted={voted} text={text} />
       )}
 
       {!isDemo && (
-        <Replay key={"video-" + session.id} session={session.id} archive={archive} jump={jump}
-          title={interventions ? "Registrazione" : undefined} />
+        <Replay key={"video-" + session.id} session={session.id} text={spoken}
+          title={interventions ? "Rivedi la seduta" : undefined} />
       )}
 
       {votesApart && <SessionVoteList session={session.id} />}

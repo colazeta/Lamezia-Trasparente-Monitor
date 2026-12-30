@@ -53,13 +53,25 @@ describe("Che cosa si è detto", () => {
     expect(container.querySelector("iframe")).toBeNull();
   });
 
-  it("legge il testo incollato, trova una parola e porta il video a quel minuto", async () => {
+  it("non chiede nulla a chi legge: senza testo pubblicato resta solo il video", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ status: 503 }));
     const { container } = render(<SessionReplay session={october} />);
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    expect(container.querySelector("textarea, input")).toBeNull();
+    expect(container.querySelector(".replay-words")).toBeNull();
+    expect(container.textContent).not.toMatch(/incolla|file|sottotitoli/i);
+    expect(screen.getByRole("button", { name: /Guarda la registrazione/ })).toBeTruthy();
+  });
+
+  /** L’indirizzo di chi prepara il testo. Nessuna pagina lo collega. */
+  const prepare = () => window.history.replaceState(null, "", "/convocazioni/x?anteprima");
+
+  it("legge il testo incollato, trova una parola e porta il video a quel minuto", async () => {
+    prepare();
+    const { container } = render(<SessionReplay session={october} />);
+    const box = await screen.findByLabelText("Trascrizione copiata");
     // Una sola richiesta, allo stesso sito, per sapere se c’è un testo approvato.
     expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toEqual(["/api/archivio-sedute/" + october]);
-    fireEvent.click(screen.getByRole("button", { name: /Leggi le parole/ }));
-    await screen.findByText(/non pubblica ancora il testo/);
-    const box = screen.getByLabelText("Trascrizione copiata");
     fireEvent.change(box, { target: { value: "senza minuti" } });
     fireEvent.click(screen.getByRole("button", { name: "Leggi il testo" }));
     await screen.findByRole("alert");
@@ -123,8 +135,9 @@ describe("Che cosa si è detto", () => {
   });
 
   it("rispetta le lacune di un file locale e rifiuta il video sbagliato", async () => {
+    prepare();
     const { container } = render(<SessionReplay session={october} />);
-    fireEvent.click(screen.getByRole("button", { name: /Leggi le parole/ }));
+    await screen.findByLabelText("Trascrizione copiata");
     const open = (video: string) => {
       const file = {
         video, version: "lt-reading-1", type: "lt:InstitutionalSession", date: "2026-10-09",
@@ -148,13 +161,6 @@ describe("Che cosa si è detto", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it("dice quando l’archivio non risponde e lascia leggere i sottotitoli", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ status: 503 }));
-    render(<SessionReplay session={october} />);
-    fireEvent.click(screen.getByRole("button", { name: /Leggi le parole/ }));
-    expect(await screen.findByText(/temporaneamente non disponibile/)).toBeTruthy();
-  });
-
   it("mette nella scheda il testo pubblicato: punti, voci, ascolto e correzioni", async () => {
     const session = "albo-2026-297027-consiglio-comunale-2026-12-28";
     answer(document_(session, "2026-12-28", [
@@ -168,7 +174,6 @@ describe("Che cosa si è detto", () => {
     const { container } = render(<SessionReplay session={session} />);
     await screen.findByText("Prima frase sintetica");
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole("button", { name: /Leggi le parole/ })).toBeNull();
     expect(screen.getByRole("status")).toHaveTextContent("Passaggi riletti: 1 su 5");
     expect(screen.getByText("Passaggio in attesa di rilettura.")).toBeTruthy();
     expect(screen.queryByText("Terza frase sintetica")).toBeNull();
@@ -222,13 +227,14 @@ describe("Che cosa si è detto", () => {
       expect(readSessionText(bad, session)).toBeNull();
     answer({ ...good, people: [] });
     render(<SessionReplay session={session} />);
-    expect(await screen.findByRole("button", { name: /Leggi le parole/ })).toBeTruthy();
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
     expect(screen.queryByText("Frase")).toBeNull();
   });
 
   it("mostra in anteprima il testo preparato, senza inviarlo", async () => {
+    prepare();
     render(<SessionReplay session={october} />);
-    fireEvent.click(screen.getByRole("button", { name: /Leggi le parole/ }));
+    await screen.findByLabelText("Trascrizione copiata");
     const ready = document_(october, "2026-10-09", [{ key: "1", title: "Tema", act: null, turns: [turn(0, "Frase in anteprima")] }]);
     fireEvent.change(screen.getByLabelText("Trascrizione copiata"), { target: { value: JSON.stringify(ready) } });
     fireEvent.click(screen.getByRole("button", { name: "Leggi il testo" }));

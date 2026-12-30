@@ -544,7 +544,7 @@ describe("CouncilSessionV0Card", () => {
     expect(brief).toHaveTextContent("Dai resoconti dei giornali, non dal verbale");
     // Dopo il riassunto gli interventi, poi il video. L’ordine del giorno non si ripete.
     const talk = screen.getByRole("region", { name: "Interventi" });
-    const replay = screen.getByRole("region", { name: "Registrazione" });
+    const replay = screen.getByRole("region", { name: "Rivedi la seduta" });
     expect(brief.compareDocumentPosition(talk) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(talk.compareDocumentPosition(replay) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByRole("region", { name: "Ordine del giorno" })).toBeNull();

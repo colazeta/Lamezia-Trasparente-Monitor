@@ -86,7 +86,7 @@
   overflow-wrap: anywhere;
 }
 .session-masthead { padding-bottom: 1.4rem; }
-.session-masthead .session-when { font-size: var(--type-16); }
+.session-masthead .session-when { gap: 0 .3rem; font-size: var(--type-16); }
 .session-review {
   margin-top: 1.1rem;
   display: flex;

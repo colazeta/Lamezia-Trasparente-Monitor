@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ArrowUpRight, ChevronDown, UserRound } from "lucide-react";
 import { SourceLink } from "@/components/civic/SourceLink";
@@ -18,7 +18,9 @@ import {
   type Voice,
 } from "@/data/sessionInterventions";
 import type { Decision } from "@/data/sessionVotes";
+import type { SessionDocument, SessionTurn } from "@/lib/sessionText";
 import { VoteResult } from "./SessionVotes";
+import { SpokenWords, spokenOn } from "./SpokenWords";
 import "./sessionVotes.css";
 import "./sessionInterventions.css";
 
@@ -29,9 +31,9 @@ const firstNames = (who: readonly Speaker[]) =>
   who.length > 4
     ? who.slice(0, 3).map((w) => speakers[w]).join(", ") + ` e altri ${who.length - 3}`
     : names(who);
-const longDay = (day: string) =>
+const longDay = (day: string, weekday = true) =>
   new Date(day + "T12:00:00Z").toLocaleDateString("it-IT", {
-    weekday: "long",
+    ...(weekday && { weekday: "long" }),
     day: "numeric",
     month: "long",
     timeZone: "UTC",
@@ -39,15 +41,12 @@ const longDay = (day: string) =>
 
 const follows = (points: readonly number[]) =>
   points.every((p, i) => i === 0 || p === points[i - 1] + 1);
-/** «4–7» se i punti sono di fila, altrimenti il primo: gli altri li dice la riga sotto. */
-const numeral = (points: readonly number[]) =>
-  points.length > 1 && follows(points) ? `${points[0]}–${points.at(-1)}` : `${points[0] ?? ""}`;
 const where = (points: readonly number[]) =>
   !points.length
-    ? "Prima dell’ordine del giorno"
+    ? "Fuori ordine del giorno"
     : points.length === 1
       ? `Punto ${points[0]}`
-      : `Punti ${follows(points) ? numeral(points).replace("–", " a ") : list.format(points.map(String))}`;
+      : `Punti ${follows(points) ? `${points[0]}–${points.at(-1)}` : list.format(points.map(String))}`;
 
 const COUNTS = [
   ["yes", "Favorevole", "favorevole", "favorevoli"],
@@ -81,8 +80,22 @@ function PressOutcome({ outcome }: { outcome: Outcome }) {
 const ANSWER = /^(?:Risposta|Replica|Controreplica|Precisazione|Chiarimento)/;
 const fromCouncil = ({ who }: Contribution) => who.some((w) => sideOf(w) === "consiglio");
 
+/** Sintesi o tutto ciò che si sa: il testo della seduta se è pubblicato, altrimenti i resoconti. */
+function Depth({ full, set, words }: { full: boolean; set: (full: boolean) => void; words: boolean }) {
+  return (
+    <div className="civic-switch" role="group" aria-label="Quanto leggere">
+      <button type="button" aria-pressed={!full} onClick={() => set(false)}>
+        Sintesi
+      </button>
+      <button type="button" aria-pressed={full} onClick={() => set(true)}>
+        {words ? "Parola per parola" : "Nel dettaglio"}
+      </button>
+    </div>
+  );
+}
+
 /** Uno scambio in ordine: chi propone, chi risponde, chi replica. */
-function Talk({ contributions }: { contributions: readonly Contribution[] }) {
+function Talk({ contributions, full }: { contributions: readonly Contribution[]; full: boolean }) {
   const told = contributions.filter((c) => c.text);
   const silent = contributions.filter((c) => !c.text).flatMap((c) => c.who);
   return (
@@ -95,6 +108,7 @@ function Talk({ contributions }: { contributions: readonly Contribution[] }) {
                 {names(c.who)} <span>{c.as}</span>
               </h4>
               <p>{c.text}</p>
+              {full && c.more && <p>{c.more}</p>}
             </li>
           ))}
         </ol>
@@ -108,38 +122,40 @@ function Talk({ contributions }: { contributions: readonly Contribution[] }) {
   );
 }
 
+interface Reading {
+  text: SessionDocument | null;
+  /** I passaggi della seduta su un tema, se il testo è pubblicato. */
+  turns: (row: AgendaRow) => readonly SessionTurn[];
+  full: boolean;
+  setFull: (full: boolean) => void;
+}
+
 function Topic({
   row,
   votes,
-  publishers,
-  reading,
+  articles,
+  reading: { text, turns, full, setFull },
 }: {
   row: AgendaRow;
   votes: readonly Decision[];
-  publishers: ReadonlyMap<string, string>;
-  reading?: ReactNode;
+  articles: CouncilSessionV0["contextResearch"]["articles"];
+  reading: Reading;
 }) {
   const topic = row.topic!;
+  const spoken = turns(row);
+  const told = topic.contributions.some((c) => c.text);
+  const deeper = spoken.length > 0 || topic.contributions.some((c) => c.more) || (told && !!topic.more);
+  const sources = topic.sources.map((url) => articles.find((a) => a.url === url) ?? { url, publisher: "Fonte", publishedAt: null });
   return (
     <div className="iv-body">
-      {row.official.length > 0 && (
-        <ul className="iv-official" aria-label="Dalla convocazione">
-          {row.official.map(([point, title]) => (
-            <li key={point}>
-              {row.official.length > 1 && <b>{point}</b>} {title}{" "}
-              {topic.acts?.[point] && (
-                <a href={topic.acts[point][1]} target="_blank" rel="noreferrer">
-                  Delibera {topic.acts[point][0]}, nota di pubblicazione
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+      {deeper && <Depth full={full} set={setFull} words={spoken.length > 0} />}
+      {full && text && spoken.length > 0 ? (
+        <SpokenWords key={row.key} text={text} turns={spoken} />
+      ) : (
+        <Talk contributions={topic.contributions} full={full} />
       )}
-      <Talk contributions={topic.contributions} />
-      {reading}
       {topic.note && <p className="iv-note">{topic.note}</p>}
+      {topic.more && (full || !told) && <p className="iv-note">{topic.more}</p>}
       {votes.length > 0
         ? votes.map((d) => (
             <div className="iv-vote" key={d.number}>
@@ -148,13 +164,41 @@ function Topic({
           ))
         : topic.outcomes?.map((o) => <PressOutcome key={o.label} outcome={o} />)}
       <p className="iv-sources">
-        {topic.sources.map((url) => (
+        <span>Fonti</span>
+        {sources.map(({ url, publisher, publishedAt }) => (
           <SourceLink key={url} href={url} target="_blank" rel="noreferrer">
-            {publishers.get(url) ?? "Fonte"}
+            {publisher}
+            {/* Due articoli della stessa testata si distinguono dal giorno. */}
+            {publishedAt && sources.filter((s) => s.publisher === publisher).length > 1 &&
+              `, ${longDay(publishedAt, false)}`}
             <ArrowUpRight size={14} aria-hidden="true" />
           </SourceLink>
         ))}
       </p>
+      {topic.acts && (
+        <p className="iv-sources">
+          <span>Note di pubblicazione</span>
+          {Object.values(topic.acts).map(([number, url]) => (
+            <a key={number} href={url} target="_blank" rel="noreferrer">
+              Delibera {number}
+              <span className="sr-only">, nota di pubblicazione</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ))}
+        </p>
+      )}
+      {row.official.length > 0 && (
+        <details className="iv-official">
+          <summary>Testo della convocazione</summary>
+          <ul>
+            {row.official.map(([point, title]) => (
+              <li key={point}>
+                {row.official.length > 1 && <b>{point}.</b>} {title}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
@@ -184,7 +228,6 @@ function PointView({
               .map((row) => {
                 const said = [...new Set(row.topic?.contributions.flatMap((c) => c.who))];
                 const result = resultOf(row.topic);
-                const number = numeral(row.points);
                 return (
                   <li key={row.key} id={"tema-" + row.key} data-open={open === row.key}>
                     {row.topic ? (
@@ -193,22 +236,19 @@ function PointView({
                         aria-expanded={open === row.key}
                         onClick={() => toggle(row.key)}
                       >
-                        <i aria-hidden="true" data-long={number.length > 4}>{number}</i>
                         <span>
+                          <small className="iv-point">{where(row.points)}</small>
                           <strong>{row.title}</strong>
-                          {/* Il numero da solo non basta fuori dall’avviso o se i punti non sono di fila. */}
-                          <small className={follows(row.points) && row.points.length ? "sr-only" : undefined}>
-                            {where(row.points)}
-                          </small>
-                          {said.length > 0 && <small>{firstNames(said)}</small>}
+                          {/* Aperto, chi ha parlato e com’è finita si leggono sotto. */}
+                          {open !== row.key && said.length > 0 && <small>{firstNames(said)}</small>}
                         </span>
-                        {result && <small className="iv-result">{result}</small>}
+                        {open !== row.key && result && <small className="iv-result">{result}</small>}
                         <ChevronDown size={18} aria-hidden="true" />
                       </button>
                     ) : (
                       <p className="iv-plain">
-                        <i>{number}</i>
-                        <span>{row.title}</span>
+                        <small className="iv-point">{where(row.points)}</small>
+                        {row.title}
                       </p>
                     )}
                     {row.topic && open === row.key && body(row)}
@@ -234,12 +274,14 @@ function PersonView({
   open,
   toggle,
   goTo,
+  reading: { text, turns, full, setFull },
 }: {
   voices: readonly Voice[];
   roles: Interventions["roles"];
   open: string | null;
   toggle: (key: string) => void;
   goTo: (key: string) => void;
+  reading: Reading;
 }) {
   return (
     <>
@@ -253,6 +295,8 @@ function PersonView({
               {group.map(({ who, entries }) => {
                 const topics = [...new Set(entries.map((e) => e.row))];
                 const profile = profileOf(who);
+                const saidOn = (row: AgendaRow) => turns(row).filter((t) => t.who === who);
+                const words = open === who && topics.some((row) => saidOn(row).length > 0);
                 return (
                   <li key={who} id={"voce-" + who} data-open={open === who}>
                     <button type="button" aria-expanded={open === who} onClick={() => toggle(who)}>
@@ -265,30 +309,40 @@ function PersonView({
                     </button>
                     {open === who && (
                       <div className="iv-body">
+                        {(words || entries.some((e) => e.contribution.more)) && (
+                          <Depth full={full} set={setFull} words={words} />
+                        )}
                         <ol className="iv-topics">
                           {topics.map((row) => (
                             <li key={row.key}>
                               <h4>
                                 <button type="button" onClick={() => goTo(row.key)}>
-                                  <span>{row.title}</span>
+                                  <small className="iv-point">
+                                    {[where(row.points), resultOf(row.topic)].filter(Boolean).join(" · ")}
+                                  </small>
+                                  {row.title}
                                   <ArrowRight size={16} aria-hidden="true" />
                                 </button>
                               </h4>
-                              <small>
-                                {[where(row.points), resultOf(row.topic)].filter(Boolean).join(" · ")}
-                              </small>
-                              {entries
-                                .filter((e) => e.row === row && e.contribution.text)
-                                .map(({ contribution: c }) => (
-                                  <p key={c.as + c.text}>
-                                    <b>
-                                      {c.as}
-                                      {c.who.length > 1 &&
-                                        `, con ${names(c.who.filter((w) => w !== who))}`}
-                                    </b>
-                                    {c.text}
-                                  </p>
-                                ))}
+                              {full && text && saidOn(row).length > 0 ? (
+                                <SpokenWords text={text} turns={saidOn(row)} who={who} />
+                              ) : (
+                                entries
+                                  .filter((e) => e.row === row && e.contribution.text)
+                                  .map(({ contribution: c }) => (
+                                    <div key={c.as + c.text}>
+                                      <b>
+                                        {c.as}
+                                        {c.who.length > 1 &&
+                                          `, con ${names(c.who.filter((w) => w !== who))}`}
+                                        {/* Accanto alle parole vere, una parafrasi si dichiara. */}
+                                        {full && words && ", dai resoconti dei giornali"}
+                                      </b>
+                                      <p>{c.text}</p>
+                                      {full && c.more && <p>{c.more}</p>}
+                                    </div>
+                                  ))
+                              )}
                             </li>
                           ))}
                         </ol>
@@ -330,14 +384,14 @@ export function SessionInterventions({
   session,
   data,
   voted,
-  reading,
+  text = null,
 }: {
   session: CouncilSessionV0;
   data: Interventions;
   /** Le delibere già archiviate: il loro appello prende il posto dell’esito di stampa. */
   voted: readonly Decision[];
-  /** Il testo pubblicato di un punto, quando c’è. */
-  reading?: (point: number, act?: Decision) => ReactNode;
+  /** Il testo della seduta, quando è pubblicato: si legge dentro il punto. */
+  text?: SessionDocument | null;
 }) {
   const [rows] = useState(() => agendaRows(data, session.agenda.value ?? []));
   const [voices] = useState(() => voicesOf(rows));
@@ -347,8 +401,9 @@ export function SessionInterventions({
     start.row ?? rows.find((r) => r.topic?.contributions.length)?.key ?? null,
   );
   const [person, setPerson] = useState<string | null>(start.voice);
+  // Chi sceglie il dettaglio lo ritrova anche nel punto dopo.
+  const [full, setFull] = useState(false);
   const section = useRef<HTMLElement>(null);
-  const publishers = new Map(session.contextResearch.articles.map((a) => [a.url, a.publisher]));
 
   useEffect(() => {
     const target = start.voice ? "voce-" + start.voice : start.row ? "tema-" + start.row : null;
@@ -384,6 +439,21 @@ export function SessionInterventions({
   const decisionFor = (title: string) =>
     voted.find((d) => d.proposal && new RegExp(`n\\. ${d.proposal}\\b`).test(title));
 
+  const reading: Reading = {
+    text,
+    full,
+    setFull,
+    turns: ({ points, topic, official }) =>
+      text
+        ? spokenOn(text, session.scheduledAt.value?.slice(0, 10), {
+            points,
+            acts: official.flatMap(([, title]) => decisionFor(title)?.number ?? []),
+            day: topic?.day,
+            match: topic?.match,
+          })
+        : [],
+  };
+
   return (
     <section
       id="ordine-del-giorno"
@@ -418,13 +488,8 @@ export function SessionInterventions({
             <Topic
               row={row}
               votes={row.official.flatMap(([, title]) => decisionFor(title) ?? [])}
-              publishers={publishers}
-              reading={
-                reading &&
-                row.official.map(([n, title]) => (
-                  <Fragment key={n}>{reading(n, decisionFor(title))}</Fragment>
-                ))
-              }
+              articles={session.contextResearch.articles}
+              reading={reading}
             />
           )}
         />
@@ -439,6 +504,7 @@ export function SessionInterventions({
             remember("voce", next);
           }}
           goTo={goTo}
+          reading={reading}
         />
       )}
       {session.agenda.sourceUrl && (

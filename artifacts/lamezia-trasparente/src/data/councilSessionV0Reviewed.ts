@@ -412,6 +412,8 @@ const COUNCIL_OCTOBER_11_GAZZETTA_CONTEXT_URL =
   "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/10/11/lamezia-laffondo-del-centrosinistra-maggioranza-senza-numeri-593af877-017f-4027-bf99-67e88e418fb9/";
 const COUNCIL_OCTOBER_12_REPORT_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-dal-consiglio-comunale-via-libera-a-quattro-debiti-di-bilancio.html";
+const COUNCIL_OCTOBER_12_REPORT_LAMEZIAINFORMA_URL =
+  "https://www.lameziainforma.it/istituzione/2026/10/12/question-time-con-ore-di-epifanie-politiche-amministrative-e-poca-concretezza/69695/";
 const COUNCIL_OCTOBER_13_NTACALABRIA_REPORT_URL =
   "https://www.ntacalabria.it/politica/consiglio-comunale-a-lamezia-bocciate-mozioni-minoranza.html";
 const COUNCIL_OCTOBER_13_TIMPONE_LAMETINO_URL =
@@ -1985,6 +1987,17 @@ const councilOctober9ContextResearch: CouncilSessionV0ContextResearch = {
       relevanceNote:
         "Il resoconto identifica la seconda convocazione del Consiglio del 12 ottobre e richiama punti distintivi dell'ordine del giorno ufficiale, inclusi debiti fuori bilancio, mozioni e interrogazioni. Resta una fonte editoriale: non valorizza i campi ufficiali e non certifica presenze, votazioni, deliberazioni, risultati o completezza della seduta.",
       reviewedAt: COUNCIL_OCTOBER_9_CONTEXT_RESEARCHED_AT,
+    },
+    {
+      title:
+        "Question time con ore di epifanie politiche amministrative e poca concretezza",
+      url: COUNCIL_OCTOBER_12_REPORT_LAMEZIAINFORMA_URL,
+      publisher: "LameziaInforma",
+      publishedAt: "2026-10-12",
+      relationship: "same_session",
+      relevanceNote:
+        "Il resoconto identifica la seconda convocazione del Consiglio del 12 ottobre e ne percorre i punti: debiti fuori bilancio, tre mozioni e interrogazioni. Resta una fonte editoriale: non valorizza i campi ufficiali e non certifica presenze, votazioni, deliberazioni, risultati o completezza della seduta.",
+      reviewedAt: "2026-12-30",
     },
     {
       title: "Consiglio comunale a Lamezia, bocciate mozioni minoranza",

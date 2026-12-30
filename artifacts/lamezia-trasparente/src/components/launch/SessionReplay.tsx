@@ -1,8 +1,6 @@
-import { Playback, useEmbeddedVideo } from "@/lib/sessionPlayback";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
-import { CouncilReader, sourceLink } from "@/pages/CouncilReader";
-import type { Jump } from "./AgendaLinks";
+import { Playback, sourceLink, useEmbeddedVideo } from "@/lib/sessionPlayback";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { useSessionText } from "@/lib/sessionText";
 import {
   recordingLength,
@@ -11,6 +9,10 @@ import {
 } from "@/data/sessionRecordings";
 import { SessionText } from "./SessionText";
 import "./sessionReplay.css";
+
+const CouncilReader = lazy(() =>
+  import("@/pages/CouncilReader").then((m) => ({ default: m.CouncilReader })),
+);
 
 const longDay = (day: string, year = true) =>
   new Date(day + "T12:00:00Z").toLocaleDateString("it-IT", {
@@ -21,16 +23,15 @@ const longDay = (day: string, year = true) =>
   });
 
 export function SessionReplay({ session }: { session: string }) {
-  const archive = useSessionText(session);
-  return <Replay key={session} session={session} archive={archive} />;
+  const text = useSessionText(session);
+  return <Replay key={session} session={session} text={text} />;
 }
 
-export function Replay({ session, archive, jump, title = "Che cosa si è detto" }: {
-  /** «Registrazione» se la scheda ha già gli interventi, che dicono che cosa si è detto. */
+export function Replay({ session, text, title = "Che cosa si è detto" }: {
+  /** «Rivedi la seduta» se la scheda ha già gli interventi, che dicono che cosa si è detto. */
   title?: string;
   session: string;
-  archive: ReturnType<typeof useSessionText>;
-  jump?: Jump;
+  text: ReturnType<typeof useSessionText>;
 }) {
   const recordings = recordingsFor(session);
   const section = useRef<HTMLElement>(null);
@@ -42,22 +43,10 @@ export function Replay({ session, archive, jump, title = "Che cosa si è detto" 
   });
   const player = useEmbeddedVideo();
   const { from } = player;
-  const [wanted, read] = useState(false);
-  // Il testo pubblicato entra da solo nella scheda. Senza, resta la lettura sul dispositivo.
-  const { text, unavailable } = archive;
-  const handled = useRef<Jump | undefined>(undefined);
-  const [chapter, show] = useState<{ day: string; key: string }>();
-  useEffect(() => {
-    if (!jump || jump.session !== session || jump === handled.current) return;
-    handled.current = jump;
-    const index = recordings.findIndex((r) => r.day === jump.day);
-    if (index >= 0 && index !== chosen) {
-      player.reset();
-      choose(index);
-    }
-    player.reset();
-    show({ day: jump.day, key: jump.chapter });
-  }, [jump, session, recordings, chosen, player]);
+  // Solo per chi prepara il testo: `?anteprima` lo apre dal dispositivo prima della firma.
+  const [preparing] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("anteprima"),
+  );
   useEffect(() => {
     if (window.location.hash === "#rivedi") section.current?.scrollIntoView?.();
   }, [session]);
@@ -67,18 +56,17 @@ export function Replay({ session, archive, jump, title = "Che cosa si è detto" 
       <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo">
         <h2 id="rivedi-titolo">{title}</h2>
         {text.days.map(({ day }) => (
-          <SessionText key={day} text={text} day={day} target={chapter?.day === day ? chapter : undefined} />
+          <SessionText key={day} text={text} day={day} />
         ))}
       </section>
     ) : null;
   const words = text?.days.some((d) => d.day === recording.day) ? text : null;
-  const reading = wanted || words !== null;
   const video = youtubeId(recording.url);
   const length = recordingLength(recording);
   const source = words?.days.find((d) => d.day === recording.day)?.video;
   const seek = video && (!source || source === video) ? player.seek : undefined;
   return (
-    <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo" data-reading={reading}>
+    <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo" data-reading={words !== null || preparing}>
       <h2 id="rivedi-titolo">{title}</h2>
       {recordings.length > 1 && (
         <div className="replay-days" role="group" aria-label="Giorni della seduta">
@@ -136,29 +124,19 @@ export function Replay({ session, archive, jump, title = "Che cosa si è detto" 
             </a>
           )}
         </div>
-        <div className="replay-words">
-          <Playback.Provider value={seek ? player.clock : null}>
-            {words ? (
-              <SessionText key={recording.day} text={words} day={recording.day} seek={seek} target={chapter?.day === recording.day ? chapter : undefined} />
-            ) : reading ? (
-              <>
-                <p role="status">
-                  {unavailable ? "Archivio temporaneamente non disponibile." : "Questo sito non pubblica ancora il testo della seduta."} Puoi aprire un file o incollare i sottotitoli.
-                </p>
-                <CouncilReader key={recording.url} day={recording.day} video={video} seek={seek} />
-              </>
-            ) : (
-              <button type="button" className="replay-read" onClick={() => read(true)}>
-                <BookOpen size={24} aria-hidden="true" />
-                <span>
-                  <strong>Leggi le parole</strong>
-                  Cerca un tema nei sottotitoli e riascoltalo.
-                </span>
-                <ArrowRight size={20} aria-hidden="true" />
-              </button>
-            )}
-          </Playback.Provider>
-        </div>
+        {(words || preparing) && (
+          <div className="replay-words">
+            <Playback.Provider value={seek ? player.clock : null}>
+              {words ? (
+                <SessionText key={recording.day} text={words} day={recording.day} seek={seek} />
+              ) : (
+                <Suspense fallback={null}>
+                  <CouncilReader key={recording.url} day={recording.day} video={video} seek={seek} />
+                </Suspense>
+              )}
+            </Playback.Provider>
+          </div>
+        )}
       </div>
     </section>
   );
