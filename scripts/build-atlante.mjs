@@ -14,7 +14,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { inMetri } from "../artifacts/lamezia-trasparente/src/lib/atlante/proiezione.ts";
-import { AMPIO, minima } from "../artifacts/lamezia-trasparente/src/lib/atlante/regole.ts";
+import { minima } from "../artifacts/lamezia-trasparente/src/lib/atlante/regole.ts";
+import { oldTown, telling } from "../lib/civic-atlas/src/old-towns.ts";
 import { copri } from "../artifacts/lamezia-trasparente/src/lib/atlante/spalma.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -599,10 +600,14 @@ function superficieKm2({ poligoni: p }) {
   return p.reduce((n, [fuori, ...vuoti]) => n + a(fuori) - vuoti.reduce((m, v) => m + a(v), 0), 0) / 1e6;
 }
 const apri = (scarti) => { let x = 0, y = 0; return scarti.map((n, i) => (i % 2 ? (y += n) : (x += n))); };
-/** Quota di un luogo in ogni zona. Un punto sta in una zona sola, una via si divide fra i suoi civici, un’area per superficie. */
-function quote(l) {
-  // Un teatro «a Nicastro» sta in una zona sola, ma non sappiamo quale.
-  if (l.e && AMPIO.test(l.e)) return null;
+/**
+ * Quota di un luogo in ogni zona. Un punto sta in una zona sola, una via si divide fra i suoi civici, un’area per superficie.
+ * Di un nome come «Nicastro», o di un teatro «a Nicastro», resta la lettera del vecchio comune: le quote le fa la pagina, sui residenti.
+ */
+function quote(l, id = "") {
+  // Chi eredita la località ISTAT di Sant’Eufemia sta nel centro abitato: lì una zona c’è.
+  const largo = oldTown(id) ?? (l.m === "isolati" && l.e ? oldTown(l.e) : undefined);
+  if (largo) return largo;
   const { m, s, f, z, p, l: linee } = l.e ? luoghi[l.e] : l;
   if (m === "comune") return null;
   const n = new Map();
@@ -751,12 +756,12 @@ const analisi = {
     vicine: [...contatti[i]].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => catalogo.zone[k].id),
     centro: interno(contorni[i]), dati: datiDi(perZona[i]), letture: letture[i], forma: poligoni(contorni[i], 8, 400),
   })),
-  // Un numero è la zona, una lista è zona e quota. Chi manca riguarda tutto il comune.
+  // Un numero è la zona, una lista è zona e quota, una lettera il vecchio comune. Chi manca riguarda tutta la città.
   luoghi: Object.fromEntries([
-    ...Object.entries(registro.luoghi).map(([id, l]) => [id, quote(l)]),
-    // Senza un perimetro restano fuori dalle mappe, ma la zona è documentata.
+    ...Object.entries(registro.luoghi).filter(([id]) => !catalogo.luoghiSenzaPerimetro[id]).map(([id, l]) => [id, quote(l, id)]),
+    // Senza un perimetro proprio, ma con una zona documentata.
     ...Object.entries(catalogo.luoghiSenzaPerimetro).map(([id, { zona }]) => {
-      assert(!registro.luoghi[id], "Il luogo ha già un perimetro: " + id);
+      assert(!registro.luoghi[id] || oldTown(registro.luoghi[id].e), "Il luogo ha già un perimetro: " + id);
       return [id, catalogo.zone.findIndex((z) => z.id === zona)];
     }),
     ...sezioni.map((s) => ["sez:" + s.id, zonaDellaSezione.get(numeroDi(s.id))]),
@@ -787,34 +792,46 @@ const idDi = (i) => catalogo.zone[i]?.id;
 const inPunto = (lat, lon) => idDi(suolo[cellaDi(...metri([lon, lat]))]);
 const senzaVuoti = (voci) => Object.fromEntries(voci.filter(([, v]) => (Array.isArray(v) ? v.length : v && Object.keys(v).length)));
 const { PROPOSAL_GEOGRAPHY } = await import("../artifacts/lamezia-trasparente/src/data/proposalGeography.ts");
+/** Le zone di un luogo, o la lettera del vecchio comune se non si sa altro. */
 const zoneDi = (id) => {
-  const q = AMPIO.test(id) ? null : analisi.luoghi[id];
-  return q == null ? [] : typeof q === "number" ? [idDi(q)] : q.filter(([, n]) => n >= minima(id)).map(([i]) => idDi(i));
+  const q = analisi.luoghi[id];
+  return q == null ? [] : typeof q === "string" ? [q] : typeof q === "number" ? [idDi(q)] : q.filter(([, n]) => n >= minima(id)).map(([i]) => idDi(i));
 };
+const comprese = (voci) => voci.flatMap((v) => (/^[ABC]+$/.test(v) ? catalogo.zone.filter((z) => v.includes(z.comune)).map((z) => z.id) : [v]));
 function nelTesto(testo) {
-  const trovati = resolveGeography(testo).map(({ id }) => ({ id, zone: zoneDi(id) })).filter(({ zone }) => zone.length);
+  const nominati = telling(resolveGeography(testo).map(({ id }) => {
+    const voci = zoneDi(id), town = typeof analisi.luoghi[id] === "string" ? analisi.luoghi[id] : undefined;
+    return { id, voci, zones: comprese(voci), town };
+  }));
+  // In un’etichetta il comune fa da indirizzo: «contrada Rotoli, ambito di Nicastro» è Rotoli.
+  const trovati = nominati.some((l) => !l.town) ? nominati.filter((l) => !l.town) : nominati;
   // Una via nota solo dai civici può essere altrove: vale se non c’è di meglio.
   const sicuri = trovati.filter(({ id }) => !(luoghi[id]?.m === "via" && luoghi[id].p));
   const usati = sicuri.length ? sicuri : trovati;
   // Un luogo preciso dice in quale tratto della via.
-  return [...new Set(usati.filter(({ zone }) => zone.length === 1 || !usati.some((u) => u.zone.length === 1 && zone.includes(u.zone[0]))).flatMap(({ zone }) => zone))];
+  return [...new Set(usati.filter(({ zones }) => zones.length === 1 || !usati.some((u) => u.zones.length === 1 && zones.includes(u.zones[0]))).flatMap(({ voci }) => voci))];
 }
 /** Un punto rappresentativo serve a mettere un segno: l’area della proposta è quella che la fonte nomina. */
 function zoneDellaProposta(label, points) {
   const zone = (scelti) => [...new Set(scelti.flatMap((p) => inPunto(p.latitude, p.longitude) ?? []))];
   const precisi = points.filter((p) => p.precision !== "area_centroid");
   if (points.length && precisi.length === points.length) return zone(points);
-  const nominate = nelTesto(label);
-  return nominate.length ? [...new Set([...zone(precisi), ...nominate])] : zone(points);
+  const nominate = nelTesto(label), dentro = zone(precisi);
+  // Un punto dentro Nicastro dice più di «Nicastro».
+  const altre = nominate.filter((v) => !(/^[ABC]+$/.test(v) && comprese([v]).some((z) => dentro.includes(z))));
+  return nominate.length ? [...new Set([...dentro, ...altre])] : zone(points);
 }
+/** Il vecchio comune con il nome che scrivono le fonti. */
+const comuneNominato = (testo) => resolveGeography(testo).map(({ id }) => oldTown(id)).find(Boolean);
 const leggera = {
   nomi: Object.fromEntries(catalogo.zone.map((z) => [z.id, z.nome])),
-  // Una via può stare in più zone, dalla più grande. «A Nicastro» in nessuna.
+  comuni: Object.fromEntries(Object.entries(catalogo.comuni).map(([c, nome]) => [c, { nome, zone: comprese([c]) }])),
+  // Una via può stare in più zone, dalla più grande. «A Nicastro» è la lettera del vecchio comune.
   cronaca: senzaVuoti(diCronaca.map(([luogo, id]) => [luogo, zoneDi(id)])),
   eventi: Object.fromEntries(Object.entries(web("src/data/vivere.json").places).flatMap(([id, { point, precision, area: dove }]) => {
     // Un punto indicativo non corregge la zona scritta dalla fonte.
     const scritta = ["strada", "zona"].includes(precision) && catalogo.zone.find((z) => z.nome === dove)?.id;
-    const z = scritta || (point && inPunto(...point));
+    const z = scritta || (point ? inPunto(...point) : comuneNominato(dove));
     return z ? [[id, z]] : [];
   })),
   punti: Object.fromEntries(Object.entries(PROPOSAL_GEOGRAPHY).flatMap(([id, { points }]) =>

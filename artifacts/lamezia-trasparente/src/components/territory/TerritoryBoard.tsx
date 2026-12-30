@@ -449,7 +449,8 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
         {level === "zone" && (
           <p>
             Un atto su più zone si divide in proporzione. Se nomina solo
-            Nicastro o Sambiase, resta fuori.{" "}
+            Nicastro, Sambiase o Sant’Eufemia, si divide fra le zone comprese,
+            in base ai residenti.{" "}
             <Link href="/zone">Come sono fatte le zone</Link>
           </p>
         )}

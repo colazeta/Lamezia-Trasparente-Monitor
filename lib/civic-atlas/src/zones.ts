@@ -1,4 +1,5 @@
 import type { GeoMatch } from "./geography";
+import { telling } from "./old-towns";
 import type { PopulationArea } from "./population";
 import type { CivicIndex, CivicRecord } from "./types";
 
@@ -15,6 +16,8 @@ export type AnalysisZones = {
   population: Record<string, PopulationArea>;
   /** Share of each registered place in each zone. Shares of a place add up to one. */
   links: Record<string, [zone: string, share: number][]>;
+  /** Places of which only the old town is known. Their shares follow the residents. */
+  towns?: Record<string, string>;
 };
 export const zoneKey = (id: string) => "zona:" + id;
 export const isZone = (id: string) => id.startsWith("zona:");
@@ -29,14 +32,17 @@ export function entity(data: CivicIndex, id: string): GeoMatch | undefined {
 
 /**
  * How a record is divided among the zones: first among its places, then each
- * place among its zones. «A Nicastro» has no zone, so it adds nothing.
+ * place among its zones. «A Nicastro» counts for all the zones of Nicastro,
+ * unless the record also names a place inside it.
  */
 export function zoneShares(data: CivicIndex, record: CivicRecord) {
   const shares = new Map<string, number>();
-  const located = record.placeIds.flatMap((id) => {
-    const links = data.zones?.links;
-    return links && Object.hasOwn(links, id) ? [links[id]] : [];
-  });
+  const { links = {}, towns = {} } = data.zones ?? {};
+  const located = telling(record.placeIds.flatMap((id) =>
+    Object.hasOwn(links, id)
+      ? [{ id, zones: links[id].map(([zone]) => zone), town: Object.hasOwn(towns, id) ? towns[id] : undefined }]
+      : [],
+  )).map(({ id }) => links[id]);
   for (const links of located)
     for (const [zone, share] of links)
       shares.set(zone, (shares.get(zone) ?? 0) + share / located.length);

@@ -9,7 +9,7 @@ import {
   vuoti,
   type Episodio,
 } from "./cronaca";
-import { nomiZone, zonaScelta, zoneDellaCronaca } from "./zoneLuoghi";
+import { doveLaCronaca, nomiZone, zonaScelta } from "./zoneLuoghi";
 
 type Filtri = typeof vuoti;
 const parametri: [string, keyof Filtri][] = [
@@ -79,7 +79,7 @@ const colonne: [string, (e: Episodio, pagina: string) => string][] = [
   ["tipologie", (e) => e.tipi.map((t) => t.tipologia).join(" | ")],
   ["luogo", (e) => e.luogo.nome],
   ["precisione_luogo", (e) => e.luogo.livello],
-  ["zone", (e) => zoneDellaCronaca(e.luogo.id).map((z) => nomiZone[z]).join(" | ")],
+  ["zone", (e) => doveLaCronaca(e.luogo.id).map(({ id, nome, zone }) => (id ? nome : `${nome}, una delle ${zone.length} zone`)).join(" | ")],
   ["fase", (e) => e.fase?.nome ?? ""],
   ["sviluppi", (e) => e.procedural_summary ?? ""],
   ["fonti_discordanti", (e) => (e.quality.has_source_conflict ? "sì" : "no")],

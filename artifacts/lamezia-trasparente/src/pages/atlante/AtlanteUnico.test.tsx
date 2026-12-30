@@ -39,7 +39,7 @@ it("passa da un tema all’altro sulla stessa mappa e conserva la scelta nell’
   expect(await screen.findByText(/^In tutta la città: 417/)).toBeVisible();
   fireEvent.click(within(temi).getByRole("button", { name: "Atti e proposte" }));
   expect(await screen.findByRole("heading", { name: "Di quali luoghi si occupa il Comune" })).toBeVisible();
-  expect(await screen.findByText("1 atto in una zona o più. 1 atto senza una zona.")).toBeVisible();
+  expect(await screen.findByText("1 atto in una zona o più. 1 senza una zona.")).toBeVisible();
   expect(window.location.search).toBe("?dato=atti");
   const riga = screen.getByRole("button", { name: /^Bella/ });
   fireEvent.click(riga);

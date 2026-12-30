@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { nomiZone, zonaDelPunto, zoneDellaProposta } from "../lib/zoneLuoghi";
+import { doveLaProposta, nomiZone, zonaDelPunto, zoneDellaProposta } from "../lib/zoneLuoghi";
 import { PUBLIC_PROPOSALS } from "./propostePubbliche";
 import {
   PROPOSAL_GEOGRAPHY,
@@ -85,8 +85,11 @@ describe("proposal geography", () => {
     expect(zoneDellaProposta("ginepri-marinella-sicurezza-valorizzazione-2026")).toEqual(expect.arrayContaining(["ginepri", "marinella"]));
     // La fonte scrive «frazione Magolà»: i civici sbagliati della via non contano.
     expect(zoneDellaProposta("via-domenico-curcio-manutenzione-drenaggio-residenti-2026")).toEqual(["magola"]);
-    // Un teatro «a Sambiase» senza una posizione non prende una zona a caso.
-    expect(zoneDellaProposta("teatro-costabile-cronoprogramma-vescio-2026")).toEqual([]);
+    // Di un teatro «a Sambiase» senza una posizione valgono tutte le zone di Sambiase.
+    expect(zoneDellaProposta("teatro-costabile-cronoprogramma-vescio-2026")).toHaveLength(12);
+    expect(doveLaProposta("teatro-costabile-cronoprogramma-vescio-2026").map(({ nome }) => nome)).toEqual(["Sambiase"]);
+    // «Contrada Rotoli, ambito di Nicastro» è un posto solo.
+    expect(zoneDellaProposta("rotoli-illuminazione-mozione-vescio-muraca-2026")).toEqual(["sant-eufemia"]);
   });
 
   it("distinguishes geographic applicability from actual georeferencing", () => {

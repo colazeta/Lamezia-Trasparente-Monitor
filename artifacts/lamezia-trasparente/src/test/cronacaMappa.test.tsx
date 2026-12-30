@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import ipotesi from "@/data/cronacaIpotesi.json";
 import { archivio, filtra, vuoti } from "@/lib/cronaca";
 import { leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
-import { comeZona, zoneDellaCronaca } from "@/lib/zoneLuoghi";
+import { comeZona, soloComune, zoneDellaCronaca } from "@/lib/zoneLuoghi";
 import { componiZone } from "@/lib/atlante/zone";
 import { luoghi } from "@/lib/cronacaLuoghi";
 import { componi, daEpisodi, formaDi, leggiCronaca } from "@/lib/atlante/carta";
@@ -103,11 +103,17 @@ describe("Mappa della rassegna", () => {
     expect(quadro.righe.length).toBeGreaterThan(10);
     for (const r of quadro.righe) {
       const luogo = comeZona(r.chiave.slice("aree:".length));
-      expect(filtra(casi, { ...vuoti, luogo }), r.nome).toHaveLength(r.valore);
+      // Il numero conta chi ha una zona. Chi è noto solo «a Nicastro» sta nella nota, e si legge insieme.
+      const letti = filtra(casi, { ...vuoti, luogo }), larghi = letti.filter(e => soloComune(e.luogo.id));
+      expect(letti.length - larghi.length, r.nome).toBe(Number.parseInt(r.testo) || 0);
+      expect(larghi.length, r.nome).toBe(Number(/una parte di (\d+)/.exec(r.nota!)?.[1] ?? 0));
       expect(leggiFiltri(scriviFiltri({ ...vuoti, luogo })).luogo).toBe(luogo);
     }
-    // «A Nicastro» non è una zona.
-    expect(casi.filter(e => zoneDellaCronaca(e.luogo.id).length && e.luogo.id === luoghi.nicastro.id)).toEqual([]);
+    // «A Nicastro» vale per tutte le sue zone, «a Lamezia» per nessuna.
+    expect(zoneDellaCronaca(luoghi.nicastro.id)).toHaveLength(18);
+    expect(zoneDellaCronaca(luoghi.sambiase.id)).toHaveLength(12);
+    expect(zoneDellaCronaca(luoghi.eufemia.id)).toHaveLength(9);
+    expect(zoneDellaCronaca(luoghi.comune.id)).toEqual([]);
   });
 
   it("mostra solo dove, e porta alle schede del luogo scelto", async () => {
@@ -125,9 +131,11 @@ describe("Mappa della rassegna", () => {
     fireEvent.click(riga);
     expect(riga).toHaveAttribute("aria-pressed", "true");
     const qui = archivio!.filter(e => zoneDellaCronaca(e.luogo.id).includes("nicastro-centro"));
-    expect(screen.getByText(new RegExp(`^Nicastro centro: ${qui.length} episodi su 0,52 km²`))).toBeVisible();
+    const larghi = qui.filter(e => soloComune(e.luogo.id)).length;
+    expect(screen.getByText(new RegExp(`^Nicastro centro: ${qui.length - larghi} episodi su 0,52 km².*più una parte di ${larghi} noti solo «a Nicastro»$`))).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Leggi gli episodi" }));
     expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, qui.length));
+    expect(screen.getByText(`${larghi} noti solo «a Nicastro», senza una zona precisa.`)).toBeVisible();
     expect(container.querySelector(".cr-mappa")).toBeNull();
   }, 30000);
 

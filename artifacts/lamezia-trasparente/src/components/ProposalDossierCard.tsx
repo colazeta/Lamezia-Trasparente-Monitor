@@ -5,7 +5,7 @@ import { Link } from "wouter";
 import { ProposalSessionLinks } from "@/components/ProposalSessionLinks";
 import { SourceLink } from "@/components/civic/SourceLink";
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
-import { nomiZone, zoneDellaProposta } from "@/lib/zoneLuoghi";
+import { doveLaProposta } from "@/lib/zoneLuoghi";
 import {
   TOURISM_DISCLOSURE_PROPOSAL_ID,
   TOURISM_STAYS_DATASET_URL,
@@ -54,14 +54,14 @@ function formatDate(value: string) {
   }).format(new Date(`${value}T12:00:00`));
 }
 
-function ZoneLinks({ zone }: { zone: string[] }) {
-  return zone.map((id) => (
+function ZoneLinks({ dove }: { dove: ReturnType<typeof doveLaProposta> }) {
+  return dove.map(({ id, nome, zone }) => (
     <Link
-      key={id}
-      href={`/zone/${id}`}
+      key={nome}
+      href={id ? `/zone/${id}` : "/zone"}
       className="font-semibold text-primary underline-offset-4 hover:underline"
     >
-      {nomiZone[id]}
+      {id ? nome : `${nome}, ${zone.length} zone`}
     </Link>
   ));
 }
@@ -89,12 +89,12 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
   const geography = getProposalGeography(proposal.id);
   if (!geography) return null;
 
-  const zone = zoneDellaProposta(proposal.id);
+  const dove = doveLaProposta(proposal.id);
   if (!isProposalGeoreferenced(proposal.id)) {
     return (
       <div className="border-t border-border flex flex-wrap items-baseline gap-x-3 gap-y-1 py-4 text-sm">
-        {zone.length ? (
-          <ZoneLinks zone={zone} />
+        {dove.length ? (
+          <ZoneLinks dove={dove} />
         ) : (
           <>
             <span className="font-semibold text-foreground">Ambito cittadino</span>
@@ -113,7 +113,7 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
         <span>
           {PROPOSAL_GEO_SCOPE_LABELS[geography.scope]}
         </span>
-        <ZoneLinks zone={zone} />
+        <ZoneLinks dove={dove} />
         <span className="text-muted-foreground">{geography.label}</span>
       </div>
 
@@ -381,8 +381,8 @@ export function ProposalDossierCard({
           : "Ultimo aggiornamento";
   // Prima la zona: «georeferenziata» non dice dove.
   const locationLabel =
-    zoneDellaProposta(proposal.id)
-      .map((id) => nomiZone[id])
+    doveLaProposta(proposal.id)
+      .map(({ nome }) => nome)
       .join(", ") ||
     (georeferenced
       ? "Georeferenziata"

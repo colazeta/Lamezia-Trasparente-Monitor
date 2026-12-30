@@ -1,5 +1,5 @@
 import agenda from "../data/vivere.json";
-import { nomiZone, scelte, zonaDellEvento } from "./zoneLuoghi";
+import { nomiZone, scelte, zoneDellEvento } from "./zoneLuoghi";
 
 /** How far the point can be trusted: the venue, its square, its street or only the area. */
 export type Precision = "sede" | "piazza" | "strada" | "zona";
@@ -49,11 +49,13 @@ export function directionsTo(p: EventPlace) {
 }
 export const events = agenda.events as Appointment[];
 export const categories = [...new Set(events.map((e) => e.category))].sort();
-/** The analysis zone of a venue. Without a point, the area its source names. */
-export const zoneOf = (place: string) => zonaDellEvento(place) ?? "";
-export const zoneName = (place: string) =>
-  nomiZone[zoneOf(place)] ?? places[place].area;
-export const zones = scelte(events.map((e) => zoneOf(e.place)));
+/** The analysis zone of a venue. «A Sant’Eufemia» means any zone of the old town. */
+export const zonesOf = zoneDellEvento;
+export const zoneName = (place: string) => {
+  const [zone, ...others] = zonesOf(place);
+  return zone && !others.length ? nomiZone[zone] : places[place].area;
+};
+export const zones = scelte(events.flatMap((e) => zonesOf(e.place)));
 export const lastEdition = events.reduce(
   (max, e) => (e.checked > max ? e.checked : max),
   "",
@@ -183,7 +185,7 @@ export function selectEvents(
       (f.family && !e.family) ||
       (f.category && e.category !== f.category) ||
       (f.venue && !sameSpot(f.venue, e.place)) ||
-      (f.zone && zoneOf(e.place) !== f.zone)
+      (f.zone && !zonesOf(e.place).includes(f.zone))
     )
       return false;
     if (f.query) {

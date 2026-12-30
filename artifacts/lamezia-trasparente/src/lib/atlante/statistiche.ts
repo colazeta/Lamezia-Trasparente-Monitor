@@ -5,7 +5,6 @@ import {
 import { atlases } from "@/components/atlas/editions";
 import type { Carta, Fatti, Fatto, FattiCronaca, Maglia, Metodo } from "./carta";
 import { RAPPORTI, comeMaglia, nomiDi, ripartisci, type Nome, type Zona, type Zone } from "./zone";
-import { AMPIO } from "./regole";
 import { concentrazione, contiene, estensione, spalma, superficie, type Forma, type Griglia } from "./spalma";
 
 /**
@@ -90,7 +89,7 @@ const seggio = (campo: string, nome: string, titolo: string, periodo: string): D
 });
 const primo = "25–26 maggio 2025", secondo = "8–9 giugno 2025";
 const luoghi = (uno: string) => ({
-  come: `Ogni ${uno} vale uno. Se il luogo sta in più zone, si divide fra loro. Se è noto solo «a Nicastro» o «a Sambiase», resta fuori.`,
+  come: `Ogni ${uno} vale uno. Se il luogo sta in più zone, si divide fra loro. Se la fonte dice solo Nicastro, Sambiase o Sant’Eufemia, si divide fra le zone comprese, in base ai residenti.`,
 });
 const atti = (id: string, nome: string, titolo: string, tipi?: string[]): DiFatti => ({
   id, nome, titolo, unita: "atti per km²", tipo: "fatti", fatti: ["atto", "atti"],
@@ -503,33 +502,47 @@ function diZona(s: Statistica, dati: Dati): Quadro | null {
   if (s.tipo === "fatti") {
     const scelti = s.scegli(dati);
     if (!scelti) return null;
-    const pesi = zone.zone.map(() => ({ peso: 0, n: 0, altrove: 0 }));
-    const fuori = { ampio: 0, comune: 0, senza: 0 };
+    const pesi = zone.zone.map(() => ({ peso: 0, n: 0, altrove: 0, larghi: 0, parte: 0 }));
+    const fuori = { comune: 0, senza: 0 };
+    let divisi = 0;
+    const citati = new Set<string>();
     for (const { luoghi: ids } of scelti.righe) {
-      const parti = ripartisci(ids, zone);
+      const { parti, comune } = ripartisci(ids, zone);
       for (const [i, q] of parti) {
-        pesi[i].peso += q;
-        pesi[i].n++;
-        if (parti.size > 1) pesi[i].altrove++;
+        const p = pesi[i];
+        p.peso += q;
+        if (comune) { p.larghi++; p.parte += q; continue; }
+        p.n++;
+        if (parti.size > 1) p.altrove++;
       }
+      for (const lettera of comune) citati.add(lettera);
+      if (comune) divisi++;
       if (parti.size) continue;
-      if (ids.some((id) => AMPIO.test(id))) fuori.ampio++;
-      else if (ids.some((id) => carta.luogo(id)?.metodo === "comune")) fuori.comune++;
+      if (ids.some((id) => carta.luogo(id)?.metodo === "comune")) fuori.comune++;
       else fuori.senza++;
     }
-    const divisi = scelti.righe.length - fuori.ampio - fuori.comune - fuori.senza;
-    const resto = scelti.righe.length - divisi;
-    frase = `${conta(divisi, s.fatti)} in una zona o più.` + (resto ? ` ${conta(resto, s.fatti)} senza una zona.` : "");
+    const resto = fuori.comune + fuori.senza, precisi = scelti.righe.length - divisi - resto;
+    const comuni = [...citati].sort().map((c) => zone.comuni[c as Zona["comune"]]);
+    const divise = `${uno(divisi, ["iviso", "ivisi"])} fra le zone di ${new Intl.ListFormat("it", { type: "disjunction" }).format(comuni)}`;
+    frase = [
+      `${conta(precisi, s.fatti)} in una zona o più.`,
+      divisi && `${numero(divisi, 0)} d${divise}.`,
+      resto && `${numero(resto, 0)} senza una zona.`,
+    ].filter(Boolean).join(" ");
     posizioni = [
-      { nome: "In una zona o più", n: divisi, grado: "Punto" },
-      { nome: "Solo «Nicastro» o «Sambiase»", n: fuori.ampio, grado: "Zona" },
+      { nome: "In una zona o più", n: precisi, grado: "Punto" },
+      { nome: "D" + divise, n: divisi, grado: "Zona" },
       { nome: "Solo il comune", n: fuori.comune },
       { nome: "Senza perimetro", n: fuori.senza },
     ].filter((p) => p.n > 0);
     lettura = (z, i) => {
-      const { peso, n, altrove } = pesi[i];
-      const nota = `su ${area(z.km2)}${altrove ? `, ${altrove === n ? (n === 1 ? "anche" : "tutti anche") : numero(altrove, 0) + " anche"} in altre zone` : ""}`;
-      return { valore: peso / z.km2, ordine: n, testo: n ? conta(n, s.fatti) : "", nota, detto: `${z.nome}: ${n ? `${conta(n, s.fatti)} ${nota}` : `nessun ${s.fatti[0]}`}` };
+      const { peso, n, altrove, larghi, parte } = pesi[i];
+      const quota = larghi ? `una parte di ${numero(larghi, 0)} ${uno(larghi, ["noto", "noti"])} solo «a ${zone.comuni[z.comune]}»` : "";
+      const nota = `su ${area(z.km2)}${altrove ? `, ${altrove === n ? (n === 1 ? "anche" : "tutti anche") : numero(altrove, 0) + " anche"} in altre zone` : ""}${quota && (n ? ", più " : ", ") + quota}`;
+      return {
+        valore: peso / z.km2, ordine: n + parte, testo: n ? conta(n, s.fatti) : quota && "una parte", nota,
+        detto: `${z.nome}: ${n ? `${conta(n, s.fatti)} ${nota}` : quota || `nessun ${s.fatti[0]}`}`,
+      };
     };
   } else if (s.tipo === "termici") {
     const n = zone.zone.map(() => 0);

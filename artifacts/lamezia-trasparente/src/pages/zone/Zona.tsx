@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { ListSkeleton, MapSkeleton } from "@/components/layout/LoadingSkeleton";
@@ -93,14 +93,18 @@ function InNumeri({ zona, zone }: { zona: Dati; zone: Zone }) {
 }
 
 type Voce = { titolo: string; href: string; nota: string };
-/** Prima ciò che sta qui. Se non c’è nulla, ciò che riguarda anche altre zone. */
-export function Fatti({ titolo, nota, propri, larghi, altro }: {
-  titolo: string; nota?: string; propri: Voce[]; larghi: Voce[]; altro?: { href: string; nome: string };
+/** Prima ciò che sta qui, poi ciò che riguarda anche altre zone, infine ciò che la fonte colloca solo nel vecchio comune. */
+export function Fatti({ titolo, nota, propri, larghi = [], delComune = [], comune, altro }: {
+  titolo: string; nota?: string; propri: Voce[]; larghi?: Voce[]; delComune?: Voce[]; comune?: string; altro?: { href: string; nome: string };
 }) {
   const [aperto, setAperto] = useState(false);
-  if (!propri.length && !larghi.length) return null;
+  const gruppi = [
+    { voci: propri },
+    { nome: "Anche in altre zone", voci: larghi },
+    { nome: `A ${comune}, senza una zona precisa`, voci: delComune },
+  ].filter(({ voci }) => voci.length);
+  if (!gruppi.length) return null;
   const id = "zo-" + titolo.toLowerCase().replaceAll(" ", "-");
-  const primi = propri.length ? propri : larghi;
   const elenco = (voci: Voce[]) => (
     <ul className="zo-righe">
       {voci.map((v, i) => (
@@ -113,18 +117,17 @@ export function Fatti({ titolo, nota, propri, larghi, altro }: {
       ))}
     </ul>
   );
-  const nascosti = propri.length + larghi.length - Math.min(PRIMI, primi.length);
+  const nascosti = gruppi.reduce((n, { voci }) => n + voci.length, 0) - Math.min(PRIMI, gruppi[0].voci.length);
   return (
     <section aria-labelledby={id}>
       <h2 id={id}>{titolo}</h2>
       {nota && <p>{nota}</p>}
-      {propri.length > 0 && elenco(aperto ? propri : propri.slice(0, PRIMI))}
-      {larghi.length > 0 && (aperto || !propri.length) && (
-        <>
-          <h3>Anche in altre zone</h3>
-          {elenco(aperto ? larghi : larghi.slice(0, PRIMI))}
-        </>
-      )}
+      {(aperto ? gruppi : gruppi.slice(0, 1)).map(({ nome, voci }) => (
+        <Fragment key={nome ?? ""}>
+          {nome && <h3>{nome}</h3>}
+          {elenco(aperto ? voci : voci.slice(0, PRIMI))}
+        </Fragment>
+      ))}
       {(nascosti > 0 || altro) && (
         <p className="zo-azioni">
           {nascosti > 0 && (
@@ -139,16 +142,17 @@ export function Fatti({ titolo, nota, propri, larghi, altro }: {
   );
 }
 
-type Collegati = { atti: Record<string, FattiDiZona>; nomi: Record<string, string>; cronaca: FattiDiZona; eventi: Voce[]; mancanti: boolean };
-const NESSUNO: FattiDiZona = { propri: [], larghi: [] };
+type Collegati = { atti: Record<string, FattiDiZona>; nomi: Record<string, string>; cronaca: FattiDiZona; eventi: { propri: Voce[]; delComune: Voce[] }; mancanti: boolean };
+const NESSUNO: FattiDiZona = { propri: [], larghi: [], delComune: [] };
 async function raccogli(zona: Dati, zone: Zone): Promise<Collegati> {
   const [fatti, cronaca, vivere] = await Promise.allSettled([leggiFatti(), leggiCronaca(), import("@/lib/vivere")]);
   const atti = fatti.status === "fulfilled" ? fatti.value.atti : [];
-  let eventi: Voce[] = [];
+  let eventi: Collegati["eventi"] = { propri: [], delComune: [] };
   if (vivere.status === "fulfilled") {
-    const { events, foldRepeats, inRome, initial, selectEvents, zoneOf } = vivere.value;
-    eventi = foldRepeats(selectEvents(events.filter((e) => zoneOf(e.place) === zona.id), initial, inRome(new Date())))
+    const { events, foldRepeats, inRome, initial, selectEvents, zonesOf } = vivere.value;
+    const futuri = (qui: (zone: string[]) => boolean): Voce[] => foldRepeats(selectEvents(events.filter((e) => qui(zonesOf(e.place))), initial, inRome(new Date())))
       .map(({ event: e }) => ({ titolo: e.title, href: `/vivere-lamezia?evento=${encodeURIComponent(e.id)}`, nota: `${giorno(e.start.slice(0, 10))} · ${vivere.value.places[e.place].name}` }));
+    eventi = { propri: futuri(([z, ...altre]) => z === zona.id && !altre.length), delComune: futuri((z) => z.length > 1 && z.includes(zona.id)) };
   }
   return {
     atti: Object.fromEntries(GRUPPI.map(({ titolo, tipi }) => [titolo, fattiDi(zona.id, atti.filter((a) => tipi.includes(a.tipo)), zone)])),
@@ -170,18 +174,20 @@ function CheCosaSuccede({ zona, zone }: { zona: Dati; zone: Zone }) {
     return () => { attivo = false; };
   }, [zona, zone, prova]);
   if (!dati) return <ListSkeleton label="Atti ed eventi in caricamento" rows={6} />;
+  const comune = zone.comuni[zona.comune];
   const voci = (fatti: FattoDiZona[], tipo = true): Voce[] => fatti.map((f) => ({
     titolo: f.titolo, href: f.href,
     nota: [tipo && maiuscola(f.tipo), giorno(f.data), dati.nomi[f.luogo]].filter(Boolean).join(" · "),
   }));
+  const divisi = ({ propri, larghi, delComune }: FattiDiZona, tipo?: boolean) =>
+    ({ comune, propri: voci(propri, tipo), larghi: voci(larghi, tipo), delComune: voci(delComune, tipo) });
   return (
     <>
-      <Fatti titolo="In programma" propri={dati.eventi} larghi={[]} altro={{ href: "/vivere-lamezia", nome: "Tutti gli eventi" }} />
+      <Fatti titolo="In programma" comune={comune} {...dati.eventi} altro={{ href: "/vivere-lamezia", nome: "Tutti gli eventi" }} />
       {GRUPPI.map(({ titolo }) => (
-        <Fatti key={titolo} titolo={titolo} propri={voci(dati.atti[titolo].propri)} larghi={voci(dati.atti[titolo].larghi)} />
+        <Fatti key={titolo} titolo={titolo} {...divisi(dati.atti[titolo])} />
       ))}
-      <Fatti titolo="Cronaca" nota="Copertura della stampa. Non misura il rischio."
-        propri={voci(dati.cronaca.propri, false)} larghi={voci(dati.cronaca.larghi, false)}
+      <Fatti titolo="Cronaca" nota="Copertura della stampa. Non misura il rischio." {...divisi(dati.cronaca, false)}
         altro={{ href: `/cronaca/?luogo=${encodeURIComponent(comeZona(zona.id))}`, nome: "Leggi nelle Cronache" }} />
       {dati.mancanti && (
         <p className="zo-azioni" role="alert">
@@ -260,7 +266,7 @@ export function Zona() {
             return <p key={id}>{s.nome}: {s.fonte}, {s.periodo}. {s.zona?.come}</p>;
           })}
           <p>L’apertura è un disegno sul rilievo e sulle case vere, con accesa solo la zona. Alberi, campi e colori sono illustrativi.</p>
-          <p>Compaiono solo gli atti che nominano un luogo. Quelli su tutta la città restano fuori.</p>
+          <p>Compaiono solo gli atti che nominano un luogo. Quelli su tutta la città restano fuori. Se la fonte dice solo {zone.comuni[zona.comune]}, l’atto vale per tutte le sue zone.</p>
           <p>Sotto i 300 residenti le percentuali non compaiono: poche famiglie le cambierebbero.</p>
           <p><a href={METODO}>Metodo completo</a></p>
         </details>

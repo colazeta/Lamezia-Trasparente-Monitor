@@ -43,7 +43,7 @@ Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a un
 
 - Il luogo della scheda non cambia. La zona si ricava da lì con le regole dell’Atlante.
 - Un episodio in una via che attraversa più zone compare in tutte, con «anche in altre zone». Sulla mappa pesa uno in tutto.
-- Un episodio noto solo «a Nicastro», «a Sambiase» o nel comune non ha una zona. La pagina dice quanti sono.
+- Un episodio noto solo «a Nicastro», «a Sambiase» o «a Sant’Eufemia» si divide fra le zone comprese, in base ai residenti. La pagina dice quanti sono. Chi è noto solo nel comune non ha una zona.
 - Nella scheda, sotto il luogo, c’è la sua zona. Con più di due c’è il numero.
 
 ### Luoghi e perimetri

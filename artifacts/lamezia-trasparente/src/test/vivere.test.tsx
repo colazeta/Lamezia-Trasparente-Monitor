@@ -18,7 +18,7 @@ import {
   sameSpot,
   selectEvents,
   zoneName,
-  zoneOf,
+  zonesOf,
   zones,
   type Appointment,
 } from "@/lib/vivere";
@@ -43,15 +43,18 @@ afterEach(() => {
 describe("Vivere Lamezia", () => {
   it("mette ogni sede con un punto nella sua zona", () => {
     for (const [id, p] of Object.entries(places)) {
-      expect(!!zoneOf(id), id).toBe(!!p.point);
+      // Senza un punto valgono le zone del vecchio comune.
+      expect(zonesOf(id).length, id)[p.point ? "toBe" : "toBeGreaterThan"](1);
       expect(zoneName(id), id).toBeTruthy();
     }
     // Il lungomare tocca tre zone: vale il nome scritto dalla fonte.
-    expect(zoneOf("riviera-dei-tramonti")).toBe("marinella");
+    expect(zonesOf("riviera-dei-tramonti")).toEqual(["marinella"]);
+    expect(zonesOf("bus")).toHaveLength(9);
+    expect(zoneName("bus")).toBe("Sant’Eufemia");
     for (const [zone, name] of zones) {
       const found = selectEvents(events, { ...initial, zone }, now, true);
       expect(found.length, name).toBeGreaterThan(0);
-      expect(new Set(found.map((e) => zoneOf(e.place))), name).toEqual(new Set([zone]));
+      for (const e of found) expect(zonesOf(e.place), name).toContain(zone);
     }
   });
 

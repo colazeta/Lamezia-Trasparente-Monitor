@@ -1,13 +1,15 @@
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { apri, type Fatto, type Maglia } from "./carta";
 import { inMetri } from "./proiezione";
-import { AMPIO, minima } from "./regole";
+import { telling } from "../../../../../lib/civic-atlas/src/old-towns";
+import { minima } from "./regole";
 import { contiene, estensione, type Forma } from "./spalma";
 
 /**
  * Il catalogo delle zone. Ogni zona è fatta di sezioni di censimento intere,
  * quindi i dati ISTAT si sommano senza stime. Atti e notizie si dividono fra
- * le zone in proporzione a quanto il loro luogo ci sta dentro.
+ * le zone in proporzione a quanto il loro luogo ci sta dentro. Se la fonte dice
+ * solo il vecchio comune, fra le sue zone in proporzione ai residenti.
  *
  * Fonte: data/processed/territorio/zone_analisi_lamezia.json
  * Metodo: docs/geo/zone-di-analisi.md
@@ -61,7 +63,8 @@ export type Zona = {
   letture: Letture;
   forma: Forma;
 };
-type Quota = number | [zona: number, quota: number][];
+/** Una zona, più zone con la quota, o le lettere del vecchio comune quando non si sa altro. */
+type Quota = number | string | [zona: number, quota: number][];
 export type Zone = {
   edizione: string;
   data: string;
@@ -118,43 +121,61 @@ export function mediaCitta({ zone }: Zone, campo: Media): number | null {
 }
 
 /** Quanto di un luogo sta in ogni zona. La somma fa uno. */
-export function quoteDi(luogo: string, z: Zone): readonly (readonly [zona: number, quota: number])[] {
-  const q = Object.hasOwn(z.luoghi, luogo) ? z.luoghi[luogo] : undefined;
-  return q === undefined ? [] : typeof q === "number" ? [[q, 1]] : q;
+type Quote = readonly (readonly [zona: number, quota: number])[];
+const trova = (luogo: string, z: Zone) => (Object.hasOwn(z.luoghi, luogo) ? z.luoghi[luogo] : undefined);
+/** Il vecchio comune, se del luogo non si sa altro. */
+export function soloComune(luogo: string, z: Zone): string | undefined {
+  const q = trova(luogo, z);
+  return typeof q === "string" ? q : undefined;
 }
-/** Le zone di un luogo, senza quelle che sfiora. «A Nicastro» non ne ha una. */
-export function zoneDelLuogo(luogo: string, z: Zone): (readonly [zona: number, quota: number])[] {
-  if (AMPIO.test(luogo)) return [];
+export function quoteDi(luogo: string, z: Zone): Quote {
+  const q = trova(luogo, z);
+  if (typeof q !== "string") return q === undefined ? [] : typeof q === "number" ? [[q, 1]] : q;
+  const comprese = z.zone.flatMap((zona, i) => (q.includes(zona.comune) ? [[i, zona.dati.residenti] as const] : []));
+  const residenti = comprese.reduce((n, [, r]) => n + r, 0);
+  return comprese.map(([i, r]) => [i, r / residenti] as const);
+}
+/** Le zone di un luogo, senza quelle che sfiora. «A Nicastro» le ha tutte. */
+export function zoneDelLuogo(luogo: string, z: Zone): Quote {
+  if (soloComune(luogo, z)) return quoteDi(luogo, z);
   const q = quoteDi(luogo, z).filter(([, n]) => n >= minima(luogo));
   const totale = q.reduce((t, [, n]) => t + n, 0);
   return q.map(([i, n]) => [i, n / totale] as const);
 }
-/** Un fatto vale uno: si divide fra i suoi luoghi, e ogni luogo fra le sue zone. */
-export function ripartisci(luoghi: readonly string[], z: Zone): Map<number, number> {
-  const noti = luoghi.map((id) => zoneDelLuogo(id, z)).filter((q) => q.length);
-  const parti = new Map<number, number>();
-  for (const q of noti) for (const [i, n] of q) parti.set(i, (parti.get(i) ?? 0) + n / noti.length);
-  return parti;
+/** I luoghi di un fatto che dicono dove. «Via Piave, Nicastro» è via Piave. */
+const significativi = (luoghi: readonly string[], z: Zone) =>
+  telling(luoghi.map((id) => {
+    const quote = zoneDelLuogo(id, z);
+    return { id, quote, zones: quote.map(([i]) => i), town: soloComune(id, z) };
+  }));
+/** Un fatto vale uno: si divide fra i suoi luoghi, e ogni luogo fra le sue zone. `comune` se la fonte non dice altro. */
+export function ripartisci(luoghi: readonly string[], z: Zone): { parti: Map<number, number>; comune: string } {
+  const noti = significativi(luoghi, z), parti = new Map<number, number>();
+  for (const { quote } of noti) for (const [i, n] of quote) parti.set(i, (parti.get(i) ?? 0) + n / noti.length);
+  return { parti, comune: noti.every((l) => l.town) ? noti.map((l) => l.town).join("") : "" };
 }
 /** `luogo` è quello per cui il fatto riguarda la zona, non sempre il primo citato. */
 export type FattoDiZona = Fatto & { luogo: string };
-export type FattiDiZona = { propri: FattoDiZona[]; larghi: FattoDiZona[] };
+export type FattiDiZona = { propri: FattoDiZona[]; larghi: FattoDiZona[]; delComune: FattoDiZona[] };
 /**
  * Che cosa riguarda una zona. Propri: il luogo ci sta almeno per metà.
- * Larghi: una via o un quartiere che attraversa più zone.
+ * Larghi: una via o un quartiere che attraversa più zone. Del comune: la fonte
+ * dice solo il vecchio comune, e questa è una delle sue zone.
  */
 export function fattiDi(id: string, fatti: readonly Fatto[], z: Zone): FattiDiZona {
   const i = z.zone.findIndex((zona) => zona.id === id);
-  const esito: FattiDiZona = { propri: [], larghi: [] };
+  const esito: FattiDiZona = { propri: [], larghi: [], delComune: [] };
   for (const f of fatti) {
     let luogo = "", massima = 0;
-    for (const l of f.luoghi) {
-      const q = quoteDi(l, z).find(([k]) => k === i)?.[1] ?? 0;
+    const noti = significativi(f.luoghi, z), del = noti.find((l) => l.town && l.zones.includes(i));
+    for (const { id: l, town } of noti) {
+      const q = town ? 0 : quoteDi(l, z).find(([k]) => k === i)?.[1] ?? 0;
       if (q > massima && q >= minima(l)) [luogo, massima] = [l, q];
     }
     if (luogo) (massima >= 0.5 ? esito.propri : esito.larghi).push({ ...f, luogo });
+    else if (del) esito.delComune.push({ ...f, luogo: del.id });
   }
-  for (const elenco of [esito.propri, esito.larghi]) elenco.sort((a, b) => b.data.localeCompare(a.data));
+  for (const elenco of Object.values(esito)) elenco.sort((a, b) => b.data.localeCompare(a.data));
   return esito;
 }
 export function zonaIn(punto: readonly [lat: number, lon: number], z: Zone): Zona | undefined {

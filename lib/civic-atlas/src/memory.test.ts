@@ -514,7 +514,7 @@ test("rejects income without a matching project, public source or valid reportin
     );
 });
 
-test("zones divide a record by the share of each place, never «a Nicastro»", () => {
+test("zones divide a record by the share of each place, «a Nicastro» by residents", () => {
   const zone = (id: string) => ({ ...place("zona:" + id, "zona"), label: id });
   const data: CivicIndex = {
     ...index(
@@ -528,21 +528,23 @@ test("zones divide a record by the share of each place, never «a Nicastro»", (
     zones: {
       places: { "zona:uno": zone("uno"), "zona:due": zone("due"), "zona:tre": zone("tre") },
       population: { "zona:uno": area(1000), "zona:due": area(1000), "zona:tre": area(200) },
-      links: { "anncsu:1": [["zona:uno", 0.75], ["zona:due", 0.25]], "area:x": [["zona:due", 1]] },
+      links: { "anncsu:1": [["zona:uno", 0.75], ["zona:due", 0.25]], "area:x": [["zona:due", 1]], "quartiere:nicastro": [["zona:uno", 0.5], ["zona:due", 0.5]] },
+      towns: { "quartiere:nicastro": "A" },
     },
   };
   assert.equal(territoryLevel(data.zones!.places["zona:uno"]), "zone");
   const [uno, due, tre] = territoryComparison(data, noFilters, "zone");
-  close(uno.weightedAttention, 3);
-  close(due.weightedAttention, 2);
+  // «Area X, Nicastro» is area X. «Nicastro» alone is half and half.
+  close(uno.weightedAttention, 3.5);
+  close(due.weightedAttention, 2.5);
   close(tre.weightedAttention, 0);
   // The register shows the whole record in every zone it touches.
-  assert.deepEqual([uno, due, tre].map((p) => p.attention), [4, 5, 0]);
-  assert.equal(uno.totals.attention, 5);
-  close(uno.perThousand, 3);
+  assert.deepEqual([uno, due, tre].map((p) => p.attention), [5, 6, 0]);
+  assert.equal(uno.totals.attention, 6);
+  close(uno.perThousand, 3.5);
   assert.equal(tre.perThousand, null, "under 300 residents a rate says nothing");
-  assert.equal(filterAtlas(data, new URLSearchParams({ luogo: "zona:due" })).length, 5);
-  assert.equal(recordsForPlace(data, "zona:uno").length, 4);
+  assert.equal(filterAtlas(data, new URLSearchParams({ luogo: "zona:due" })).length, 6);
+  assert.equal(recordsForPlace(data, "zona:uno").length, 5);
   assert.equal(territoryProfile(data, noFilters, "zona:due").residents, 1000);
   // Zones are a unit, not a place of the register.
   assert.equal(entity(data, "zona:uno")?.label, "uno");

@@ -3,9 +3,9 @@ import type { AnalysisZones } from "../../../lib/civic-atlas/src/zones";
 import { zoneKey } from "../../../lib/civic-atlas/src/zones";
 import catalogue from "../../../data/processed/territorio/zone_analisi_lamezia.json";
 import { populationOf, type CensusFeature } from "./civic-population";
-import { AMPIO, minima } from "../src/lib/atlante/regole";
+import { minima } from "../src/lib/atlante/regole";
 
-type Share = number | [zone: number, share: number][];
+type Share = number | string | [zone: number, share: number][];
 
 /**
  * The zones of the catalogue in the terms of the civic index. Same file and
@@ -22,12 +22,19 @@ export function analysisZones(
   const sections = new Map(
     census.map((f) => [Number(f.properties.sezione_censimento_id.slice(6)), f]),
   );
+  const residents = zone.map((z) => populationOf(z.sezioni.map((n) => sections.get(n)!)));
+  /** «A Nicastro»: every zone of the old town, by residents. */
+  const sharesOfTown = (letters: string) =>
+    zone.flatMap((z, i) => letters.includes(z.comune) ? [[i, residents[i].population ?? 0] as const] : []);
   const links: AnalysisZones["links"] = {};
+  const towns: AnalysisZones["towns"] = {};
   for (const id of placeIds) {
-    if (AMPIO.test(id) || !Object.hasOwn(luoghi, id)) continue;
+    if (!Object.hasOwn(luoghi, id)) continue;
     const share = luoghi[id];
-    const parts = (typeof share === "number" ? [[share, 1] as const] : share)
-      .filter(([, n]) => n >= minima(id));
+    if (typeof share === "string") towns[id] = share;
+    const parts = typeof share === "string" ? sharesOfTown(share)
+      : typeof share === "number" ? [[share, 1] as const]
+      : share.filter(([, n]) => n >= minima(id));
     const total = parts.reduce((n, [, part]) => n + part, 0);
     if (total) links[id] = parts.map(([i, n]) => [zoneKey(zone[i].id), n / total]);
   }
@@ -40,9 +47,8 @@ export function analysisZones(
       source: "Catalogo delle zone di ’a Lumera, confini del progetto",
       sourceUrl: "/zone/" + z.id,
     }])),
-    population: Object.fromEntries(zone.map((z) => [
-      zoneKey(z.id), populationOf(z.sezioni.map((n) => sections.get(n)!)),
-    ])),
+    population: Object.fromEntries(zone.map((z, i) => [zoneKey(z.id), residents[i]])),
     links,
+    towns,
   };
 }

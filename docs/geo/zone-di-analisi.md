@@ -129,13 +129,17 @@ La definizione, con la descrizione e l’elenco delle sezioni, è in [`zone_anal
 - **Sotto i 300 residenti** le percentuali non compaiono: Statale 280, Gabella, Serra Castagna e Vallericciardo, Aeroporto, Area industriale.
 - **Variazione 2021–2023.** Alcuni salti sono ampi, come Ginepri (+70%). Il censimento permanente unisce registri e indagini campionarie: su aree piccole il valore oscilla.
 - **Atti, cronaca, incidenti.** Ogni fatto vale uno. Si divide fra i luoghi che nomina, poi ogni luogo fra le sue zone: superficie per le aree, lunghezza per le vie.
-- **«A Nicastro» e «a Sambiase».** Un fatto noto solo così non si divide fra le zone: diventerebbe un fatto di tutte. Gli atti compaiono nelle schede sotto «Anche in altre zone», la cronaca no.
+- **«A Nicastro», «a Sambiase», «a Sant’Eufemia».** Se la fonte non dice altro, il fatto si divide fra le zone comprese in quel vecchio comune, in proporzione ai residenti 2023. Lo ha deciso il responsabile il 30 dicembre 2026. È una ripartizione, non una posizione: la mappa dice quanti sono e la scheda li tiene in un gruppo a parte, «A Nicastro, senza una zona precisa».
+  - Le zone comprese sono quelle della tabella: 18 per Nicastro, 12 per Sambiase, 9 per Sant’Eufemia.
+  - Il nome del comune non conta se il fatto nomina anche un luogo preciso lì dentro. «Via Piave, Nicastro» è via Piave.
+  - Vale lo stesso per gli edifici di cui il repertorio sa solo il vecchio comune, come il teatro Costabile.
+  - «A Lamezia» riguarda tutta la città e resta senza una zona.
+  - La regola sta in [`old-towns.ts`](../../lib/civic-atlas/src/old-towns.ts) e la usano Atlante, atti, Cronache, agenda e proposte.
 - **Nelle schede** un fatto è della zona se il suo luogo ci sta almeno per metà. Gli altri vanno sotto «Anche in altre zone». Una via conta se almeno il 5% del tracciato è nella zona.
-- **Senza perimetro, ma con una zona certa.** Contrada Scordovillo, Timpone e la scuola Scinà. L’elenco, con il perché, è in `luoghiSenzaPerimetro`.
-- **Edifici senza posizione.** Un teatro noto solo «a Sambiase» sta in una zona sola, ma non sappiamo quale: non ne ha nessuna.
+- **Senza perimetro, ma con una zona certa.** Contrada Scordovillo, Timpone, la scuola Scinà e Ponte Sant’Antonio. L’elenco, con il perché, è in `luoghiSenzaPerimetro`.
 - **Tutta la città.** Gli atti che riguardano l’intero comune, o un luogo senza perimetro, non compaiono nelle schede.
 - **Quanto deve starci.** Una via conta se almeno il 5% del tracciato è nella zona, un’area se lo è il 10%: i perimetri di fonti diverse non combaciano al metro. Le regole sono in [`regole.ts`](../../artifacts/lamezia-trasparente/src/lib/atlante/regole.ts), uguali per pagine e generatore.
-- **Colore e numero.** Sulla mappa un fatto in tre zone pesa un terzo in ciascuna. Nell’elenco compare in tutte e tre, con «anche in altre zone»: è il numero delle schede che si aprono.
+- **Colore e numero.** Sulla mappa un fatto in tre zone pesa un terzo in ciascuna. Nell’elenco compare in tutte e tre, con «anche in altre zone»: è il numero delle schede che si aprono. Un fatto noto solo «a Nicastro» colora ogni zona per la sua quota ma non entra nel numero: la nota dice «più una parte di 5». Nelle liste filtrate per zona si legge insieme agli altri, contato a parte.
 
 ### Dalle tessere delle fonti alle zone
 
@@ -196,7 +200,7 @@ Ogni pagina si apre con la veduta della sua zona. La città è di notte ed è ac
 
 - **Sedi.** La zona in cui cade il punto. Se il punto è indicativo e la fonte scrive il nome di una zona, vale quel nome.
 - **Atti.** L’indice civico (`atlante-civico.json`) ha un campo `zones` con le zone, i residenti e la quota di ogni luogo. Le zone stanno fuori da `places`: sono un’unità, non un luogo nominato da una fonte.
-- **Proposte.** I punti verificati. Senza, o se il punto rappresenta un’area, i luoghi nominati che il repertorio riconosce: 75 proposte su 147, prima 21. Una via nota solo dai civici vale se non c’è un luogo più sicuro.
+- **Proposte.** I punti verificati. Senza, o se il punto rappresenta un’area, i luoghi nominati che il repertorio riconosce: 78 proposte su 147, prima 21. In un’etichetta come «contrada Rotoli, ambito di Nicastro» il comune fa da indirizzo e non aggiunge zone. Una via nota solo dai civici vale se non c’è un luogo più sicuro.
 
 Ontologia: `lt:AnalysisZone`, sottoclasse di `lt:PlaceIdentity`, in [`territory.ttl`](../../artifacts/lamezia-trasparente/public/semantic/territory.ttl). `lt:composedOfCensusSection` lega la zona alle sue sezioni, `lt:analysisZone` un luogo alle sue zone.
 
@@ -206,4 +210,4 @@ Ontologia: `lt:AnalysisZone`, sottoclasse di `lt:PlaceIdentity`, in [`territory.
 node scripts/build-atlante.mjs
 ```
 
-Test: `src/lib/atlante/zone.test.ts`, `src/pages/zone/zone.test.tsx`.
+Test: `src/lib/atlante/zone.test.ts`, `lib/civic-atlas/src/memory.test.ts`, `src/pages/zone/zone.test.tsx`.

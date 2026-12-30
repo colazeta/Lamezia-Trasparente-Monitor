@@ -33,7 +33,7 @@ import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { ConfrontoAnnuale } from "./CronacaConfronto";
 import { Statistiche } from "./CronacaStatistiche";
-import { comeZona, nomiZone, scelte, zonaScelta, zoneDellaCronaca } from "@/lib/zoneLuoghi";
+import { comeZona, nomiZone, scelte, soloComune, zonaScelta, zoneDellaCronaca } from "@/lib/zoneLuoghi";
 import ipotesi from "@/data/cronacaIpotesi.json";
 import "./cronaca.css";
 import { SectionCover } from "@/components/layout/SectionCover";
@@ -291,9 +291,10 @@ const ultimaFonte = (item: Episodio) => item.sources.at(-1)?.published_at ?? "";
 
 const placeLabel = (place: Episodio["luogo"]) =>
   place.livello === "Comune" ? "Solo comune indicato" : place.nome;
-/** Prima la zona. Un luogo troppo largo per averne una dice di chi è il perimetro. */
+/** Prima la zona. «A Nicastro» è una delle sue zone, non si sa quale. */
 function doveSta(luogo: Episodio["luogo"]) {
   const zone = zoneDellaCronaca(luogo.id);
+  if (soloComune(luogo.id)) return `Una delle ${zone.length} zone`;
   return zone.length > 2 ? `In ${zone.length} zone` : zone.map((z) => nomiZone[z]).join(" e ") || luogo.perimetro || "Area indicativa";
 }
 const zoneNote = scelte((archivio ?? []).flatMap((e) => zoneDellaCronaca(e.luogo.id)));
@@ -403,6 +404,8 @@ export function Cronaca() {
   const corrente = Math.max(1, Math.min(totalePagine, limite / vociPerPagina));
   const inizio = (corrente - 1) * vociPerPagina;
   const n = numeroArticoli(risultati);
+  // Scelta una zona, chi è noto solo «a Nicastro» si legge, ma detto a parte.
+  const larghi = zonaScelta(f.luogo) ? risultati.filter((e) => soloComune(e.luogo.id)) : [];
   const anni = [...new Set(archivio.map(e => e.temporal.start.slice(0, 4)))];
   const periodi = [...new Set(archivio.map(periodo))];
   const testate = [
@@ -811,6 +814,12 @@ export function Cronaca() {
               <span className="cr-outlets">
                 {testate.length} {testate.length === 1 ? "testata" : "testate"}
               </span>
+            )}
+            {larghi.length > 0 && (
+              <p>
+                {larghi.length} {larghi.length === 1 ? "noto" : "noti"} solo «a{" "}
+                {soloComune(larghi[0].luogo.id)}», senza una zona precisa.
+              </p>
             )}
           </div>
           {risultati.length === 0 && (

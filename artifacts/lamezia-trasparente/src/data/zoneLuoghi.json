@@ -40,6 +40,62 @@
   "aeroporto": "Aeroporto",
   "area-industriale": "Area industriale"
  },
+ "comuni": {
+  "A": {
+   "nome": "Nicastro",
+   "zone": [
+    "nicastro-centro-storico",
+    "nicastro-centro",
+    "stazione-nicastro",
+    "bella",
+    "razionale",
+    "calvario",
+    "scina",
+    "misa",
+    "via-dei-bizantini",
+    "barbuto-ferrantazzo",
+    "capizzaglie",
+    "annunziata-serra",
+    "magola",
+    "fronti",
+    "zangarona",
+    "verita",
+    "carra",
+    "statale-280"
+   ]
+  },
+  "B": {
+   "nome": "Sambiase",
+   "zone": [
+    "savutano",
+    "canneto-chianta",
+    "sambiase-centro-storico",
+    "sambiase-centro",
+    "anzaro",
+    "caronte",
+    "gabella",
+    "bucolia",
+    "acquafredda",
+    "san-mina",
+    "acquadauzano",
+    "serra-castagna"
+   ]
+  },
+  "C": {
+   "nome": "Sant’Eufemia Lamezia",
+   "zone": [
+    "sant-eufemia",
+    "marinella",
+    "cafarone",
+    "ginepri",
+    "sant-eufemia-vetere",
+    "bosco-amatello",
+    "san-pietro-lametino",
+    "aeroporto",
+    "area-industriale"
+   ]
+  }
+ },
  "cronaca": {
   "loc:07916010007": [
    "marinella"
@@ -85,11 +141,17 @@
   "anncsu:1245903": [
    "barbuto-ferrantazzo"
   ],
+  "quartiere:nicastro": [
+   "A"
+  ],
+  "quartiere:sambiase": [
+   "B"
+  ],
   "quartiere:san-teodoro": [
    "nicastro-centro-storico"
   ],
   "loc:07916010011": [
-   "sant-eufemia"
+   "C"
   ],
   "loc:07916030011": [
    "aeroporto"
@@ -156,6 +218,7 @@
   "abbazia": "sant-eufemia-vetere",
   "tip": "nicastro-centro-storico",
   "italia": "sant-eufemia",
+  "bus": "C",
   "sav": "savutano",
   "mascagni": "savutano",
   "sambiase": "sambiase-centro-storico",
@@ -249,8 +312,7 @@
    "barbuto-ferrantazzo"
   ],
   "aeroporto-intermodalita-rilancio-taverna-2026": [
-   "aeroporto",
-   "sant-eufemia"
+   "aeroporto"
   ],
   "quartiere-bella-manutenzione-masi-2026": [
    "bella"
@@ -282,7 +344,7 @@
    "gabella"
   ],
   "sant-eufemia-studio-autonomia-comunale-2026": [
-   "sant-eufemia"
+   "C"
   ],
   "stadi-renda-riga-regolarizzazione-apertura-pubblico-2026": [
    "savutano",
@@ -305,8 +367,7 @@
    "barbuto-ferrantazzo"
   ],
   "polizia-frontiera-lamezia-tavolo-indennita-sap-2026": [
-   "aeroporto",
-   "sant-eufemia"
+   "aeroporto"
   ],
   "ospedale-ascensori-totem-ticket-malati-cronici-2026": [
    "barbuto-ferrantazzo"
@@ -319,7 +380,7 @@
    "gabella"
   ],
   "santeufemia-sicurezza-accessi-scuole-liberali-2026": [
-   "sant-eufemia"
+   "C"
   ],
   "cimitero-nicastro-loculi-verifiche-familiari-2026": [
    "zangarona"
@@ -352,6 +413,9 @@
   ],
   "via-gramsci-palermo-completamento-viario-cristiano-villella-2026": [
    "sambiase-centro"
+  ],
+  "teatro-costabile-cronoprogramma-progetto-civico-2026": [
+   "B"
   ],
   "porto-turistico-marinella-cafarone-ginepri-cristiano-villella-2026": [
    "marinella",
@@ -393,7 +457,7 @@
    "cafarone"
   ],
   "sfere-terina-valorizzazione-costruttori-nautici-2026": [
-   "sant-eufemia"
+   "C"
   ],
   "isola-ecologica-rotoli-accessi-pro-sant-eufemia-2026": [
    "sant-eufemia"
@@ -402,19 +466,24 @@
    "san-pietro-lametino"
   ],
   "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026": [
-   "sant-eufemia"
+   "A",
+   "B",
+   "C"
   ],
   "via-scalfaro-ripristino-cristiano-villella-2026": [
    "anzaro"
   ],
   "treno-due-mari-barbuto-2026": [
-   "sant-eufemia"
+   "C"
   ],
   "palasparti-cronoprogramma-vitale-2026": [
    "canneto-chianta"
   ],
   "isola-ecologica-rotoli-organizzazione-masi-2026": [
    "sant-eufemia"
+  ],
+  "teatro-costabile-cronoprogramma-vescio-2026": [
+   "B"
   ],
   "mercato-pino-cosentino-anticipo-goia-fenapi-2026": [
    "anzaro"
@@ -460,6 +529,9 @@
   ],
   "via-cerasolo-ripristino-idrico-residenti-2026": [
    "savutano"
+  ],
+  "campanella-fiorentino-riscaldamento-vescio-2026": [
+   "A"
   ]
  }
 }

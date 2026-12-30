@@ -8,10 +8,22 @@ import indice from "../data/zoneLuoghi.json";
 export const nomiZone: Record<string, string> = indice.nomi;
 const daMappa = <T,>(m: Record<string, T>, id: string) => (Object.hasOwn(m, id) ? m[id] : undefined);
 
-/** Una via può attraversarne più d’una, dalla più grande. «A Nicastro» in nessuna. */
-export const zoneDellaCronaca = (luogo: string): string[] => daMappa<string[]>(indice.cronaca, luogo) ?? [];
-export const zonaDellEvento = (luogo: string) => daMappa<string>(indice.eventi, luogo);
-export const zoneDellaProposta = (id: string): string[] => daMappa<string[]>(indice.proposte, id) ?? [];
+/** Una voce è una zona, o la lettera del vecchio comune se la fonte non dice altro. */
+const comuni: Record<string, { nome: string; zone: string[] }> = indice.comuni;
+const comprese = (voci: string[] = []) =>
+  [...new Set(voci.flatMap((v) => (/^[ABC]+$/.test(v) ? [...v].flatMap((c) => comuni[c].zone) : [v])))];
+const dichiarate = (voci: string[] = []) => voci.flatMap((v) =>
+  /^[ABC]+$/.test(v) ? [...v].map((c) => ({ ...comuni[c], id: "" })) : [{ id: v, nome: nomiZone[v], zone: [v] }]);
+
+/** Una via può attraversarne più d’una, dalla più grande. «A Nicastro» le prende tutte. */
+export const zoneDellaCronaca = (luogo: string): string[] => comprese(daMappa<string[]>(indice.cronaca, luogo));
+export const zoneDellEvento = (luogo: string): string[] => { const v = daMappa<string>(indice.eventi, luogo); return comprese(v ? [v] : []); };
+export const zoneDellaProposta = (id: string): string[] => comprese(daMappa<string[]>(indice.proposte, id));
+/** Il vecchio comune di un episodio di cui non si sa altro. */
+export const soloComune = (luogo: string) => dichiarate(daMappa<string[]>(indice.cronaca, luogo)).find(({ id }) => !id)?.nome;
+/** Come dirlo a chi legge: la zona, oppure il vecchio comune con le sue zone. */
+export const doveLaCronaca = (luogo: string) => dichiarate(daMappa<string[]>(indice.cronaca, luogo));
+export const doveLaProposta = (id: string) => dichiarate(daMappa<string[]>(indice.proposte, id));
 export const zonaDelPunto = (proposta: string, punto: string) => daMappa<string>(indice.punti, proposta + "/" + punto);
 
 const perNome = new Intl.Collator("it", { numeric: true });
