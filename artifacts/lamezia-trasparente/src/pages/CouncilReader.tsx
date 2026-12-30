@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { usePlaying } from "@/lib/sessionPlayback";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import {
   clock,
@@ -138,6 +139,13 @@ function Reading({ page, close, seek }: {
 }) {
   const [index, select] = useState(0);
   const [query, search] = useState("");
+  const timeline = useMemo(() => page.chapters.flatMap((c) => c.blocks), [page]);
+  const active = usePlaying(timeline, page.gaps);
+  useEffect(() => {
+    if (!active || query) return;
+    const n = page.chapters.findIndex((c) => c.blocks.includes(active));
+    if (n >= 0) select(n);
+  }, [active, query, page]);
   const [target, aim] = useState("");
   const top = useRef<HTMLHeadingElement>(null);
   const id = useId();
@@ -259,7 +267,7 @@ function Reading({ page, close, seek }: {
         </details>
       )}
       {current.blocks.map((b, i) => (
-        <article key={current.key + "-" + i} id={id + "-" + index + "-" + i} tabIndex={-1}>
+        <article aria-current={active === b ? "time" : undefined} key={current.key + "-" + i} id={id + "-" + index + "-" + i} tabIndex={-1}>
           <div className="cr-row">
             {b.label && <strong>{b.label}</strong>}
             {seek ? (
@@ -340,8 +348,12 @@ export function CouncilReader({ day, video = null, seek }: {
     if (raw.trimStart().startsWith("{")) {
       const data = JSON.parse(raw);
       const ready = readSessionText(data);
-      if (ready) return ready;
+      if (ready) {
+        if (day && !ready.days.some((d) => d.day === day && (!video || !d.video || d.video === video))) throw Error();
+        return ready;
+      }
       const book = readingSchema.parse(data);
+      if ((day && book.date !== day) || (video && book.video !== video)) throw Error();
       return {
         ...book,
         title: (book.organ === "CC" ? "Consiglio" : "Giunta") + " · " + longDate(book.date),
