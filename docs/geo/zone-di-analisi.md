@@ -131,6 +131,7 @@ Le zone sono l’unità principale di tutto il sito. Ogni pagina può avere un d
 
 | Pagina | Che cosa fa la zona | Dettaglio |
 | --- | --- | --- |
+| Oggi, `/` | «Zona per zona»: tre confronti a sorte, con massimo, minimo e tutte le altre | Scheda della zona, Atlante |
 | Atlante, `/esplora/mappe` | Ogni statistica parte dalle zone, tranne il voto | Sezioni, zone OMI, celle, fermate, chilometri. Voto: sezioni elettorali |
 | Atlante territoriale | Mappa, tabella, confronto e ricerca | Sezioni ISTAT, con `unita=sezioni` |
 | Atlante dei temi | Filtro per luogo e primo livello del confronto | Vie, edifici, sezioni, fogli |
@@ -149,6 +150,19 @@ Regole comuni:
 - **Una zona OMI, un foglio o un seggio** porta il nome delle zone dove vive almeno un quarto dei suoi residenti o, per i fogli, della sua superficie. Il codice resta accanto.
 - **I vecchi collegamenti** per località ISTAT aprono la zona che la contiene.
 - Nelle Memorie vale un’altra regola: [una città sola](../memorie.md), senza confronti fra le sue parti.
+
+## I confronti di Oggi
+
+«Zona per zona», nella pagina iniziale, estrae tre statistiche. Per ognuna mostra dove il valore è più alto, dove è più basso e la città intera. Sotto, una scala con tutte le zone: parte da una zona a caso e si scorre per leggere le altre.
+
+- **Una sola unità.** Si parla sempre di zone, tutte insieme. Quartieri e frazioni non fanno due classifiche: lo ha deciso il responsabile il 30 dicembre 2026.
+- **Quando cambiano.** A ogni apertura, a ogni nuovo giorno e con «Altri tre confronti». Il dispositivo ricorda che cosa è già uscito e parte da ciò che manca. L’elenco resta nel browser.
+- **Dodici statistiche**, con titolo, unità e valori dell’Atlante: residenti, 65 anni e più, fino a 14 anni, stranieri, studi terziari, occupati, automobili, case, vendita, affitto, autobus, bicicletta.
+- **Restano fuori** la variazione dei residenti, che nelle zone piccole oscilla troppo, la luce notturna, che ha un’unità difficile da leggere, il voto, la cronaca e gli incidenti raccontati dalla stampa, che dipendono dalla copertura.
+- **Pari merito.** Compare chi ha più residenti, con accanto «come Acquafredda» o «come altre 6 zone».
+- **Cautela.** Le quotazioni dicono che non sono prezzi di mercato. Se il massimo o il minimo ha meno di mille residenti, la scheda dice che bastano poche famiglie a spostare il valore. Sotto i 300 residenti una zona non partecipa: nell’Atlante densità e quotazioni possono quindi avere un minimo diverso.
+
+La regola è in `src/lib/atlante/confronti.ts`, il disegno in `src/components/home/HomeZone.tsx`. Residenti, aeroporto e clima nel tempo restano nell’apertura della raccolta Dati.
 
 ## Le vie seguono il tracciato
 
@@ -199,4 +213,4 @@ Ontologia: `lt:AnalysisZone`, sottoclasse di `lt:PlaceIdentity`, in [`territory.
 node scripts/build-atlante.mjs
 ```
 
-Test: `src/lib/atlante/zone.test.ts`, `src/lib/civicZones.test.ts`, `src/pages/zone/zone.test.tsx`.
+Test: `src/lib/atlante/zone.test.ts`, `src/lib/atlante/confronti.test.ts`, `src/lib/civicZones.test.ts`, `src/pages/zone/zone.test.tsx`.

@@ -1,7 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -1855,40 +1855,40 @@ try {
   await until("Oggi sections", () => run(`
     return ['.oggi-week','.oggi-city','.oggi-comune','.oggi-memory']
       .every(s => document.querySelector(s+' .oggi-page a')) &&
-      !!document.querySelector('.oggi-numbers .od-source a');
+      !!document.querySelector('.oggi-zone .oz-fonte a');
   `));
   await checkLayout('.oggi-city .civic-row');
-  assert.equal(await run('return getComputedStyle(document.getElementById("oggi-data")).color'),
+  assert.equal(await run('return getComputedStyle(document.getElementById("oggi-zone")).color'),
     "rgb(255, 255, 255)", "The data heading stays white against the navy background");
-  const homeData = async name => JSON.parse(await readFile(new URL(
-    "../artifacts/lamezia-trasparente/src/data/generated/"+name+".json", import.meta.url), "utf8"));
-  const expectedPeriod = {
-    "air-traffic-monthly": (await homeData("lameziaAirTrafficMonthly.metadata")).latest_data_point,
-    "climate-daily": (await homeData("lameziaClimateDaily")).daily.filter(d => d.tMean != null).at(-1).date,
-    "demographic-trend": String((await homeData("lameziaIstatResidentsReference")).observations.at(-1).year),
-  };
-  for (const [tab, dataset] of [[2,"air-traffic-monthly"],[3,"climate-daily"],[1,"demographic-trend"]]) {
-    const choice = ".oggi-numbers .od-choice:nth-child("+tab+")";
+  const drawnTopics = () => run(`
+    return [...document.querySelectorAll(".oggi-zone .oz-scelta button[aria-pressed]")].map(b => b.textContent);
+  `);
+  const firstDraw = await drawnTopics();
+  assert.equal(new Set(firstDraw).size, 3, "Oggi draws three different comparisons");
+  for (const tab of [2, 3, 1]) {
+    const choice = ".oggi-zone .oz-scelta button:nth-child("+tab+")";
     await tap(choice);
-    await until("Oggi switches to "+dataset, () => run(`
-      const box = document.querySelector(".oggi-numbers");
-      const link = box.querySelector(".od-source a");
+    await until("Oggi switches comparison "+tab, () => run(`
+      const box = document.querySelector(".oggi-zone");
+      const zones = [...box.querySelectorAll(".oz-zona")].map(a => new URL(a.href).pathname);
       return document.querySelector(arguments[0]).getAttribute("aria-pressed") === "true"
-        && new URL(link.href).searchParams.get("dataset") === "lamezia-"+arguments[1]
-        && !box.querySelector("[download]") && box.scrollWidth <= box.clientWidth + 1;
-    `,[choice,dataset]));
-    for (const end of ["first","last"]) {
-      const tick = ".oggi-numbers .od-ticks button:"+end+"-child";
-      await tap(tick);
-      await until("Data point "+end, () => run(`
-        const btn = document.querySelector(arguments[0]);
-        const date = document.querySelector(".oggi-numbers time").textContent;
-        return btn.getAttribute("aria-pressed") === "true" && btn.getAttribute("aria-label").startsWith(date+",");
-      `,[tick]));
-    }
-    assert.equal(await run('return document.querySelector(".oggi-numbers time").dateTime'),
-      expectedPeriod[dataset], "Oggi uses the latest published observation for "+dataset);
+        && zones.length === 2 && zones[0] !== zones[1] && zones.every(p => p.startsWith("/zone/"))
+        && new URL(box.querySelector(".oz-fonte a").href).searchParams.has("dato")
+        && box.scrollWidth <= box.clientWidth + 1;
+    `, [choice]));
   }
+  await checkLayout(".oggi-zone .oz-scala input");
+  await run('document.querySelector(".oggi-zone .oz-scala input").scrollIntoView({ block: "center" })');
+  await tap(".oggi-zone .oz-scala input");
+  await until("The scale reads a zone", () => run(`
+    const scale = document.querySelector(".oggi-zone .oz-scala");
+    const [name] = scale.querySelector("input").getAttribute("aria-valuetext").split(/, (?=\\S+( €)?$)/);
+    return scale.querySelector("a").textContent.startsWith(name);
+  `));
+  await checkLayout(".oggi-zone .oz-scala a");
+  await checkLayout(".oggi-zone .oz-scelta button:last-child");
+  await tap(".oggi-zone .oz-scelta button:last-child");
+  await until("Oggi draws again", async () => JSON.stringify(await drawnTopics()) !== JSON.stringify(firstDraw));
   const nextMemory = '.oggi-memory .oggi-pages button:last-child';
   await checkLayout(nextMemory);
   async function captureHome(view, width, height) {

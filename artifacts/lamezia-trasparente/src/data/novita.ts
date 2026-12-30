@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
+    branch: "sito",
+    kind: "revision",
+    title: "Zona per zona, in Oggi",
+    text: "A ogni apertura tre statistiche diverse: dove il valore è più alto, dove è più basso e tutte le altre zone.",
+    href: "/",
+    ref: 2781,
+  },
+  {
+    on: "2026-12-30",
     branch: "mappe",
     kind: "revision",
     title: "Cronache, zona per zona",
