@@ -45,7 +45,7 @@ export const RELEASES: readonly NewsItem[] = [
     title: "Cronache, zona per zona",
     text: "La mappa parte dalle zone. Chi è noto solo «a Nicastro» o «a Sambiase» si divide fra quelle comprese.",
     href: "/cronaca",
-    ref: 9999,
+    ref: 2775,
   },
   {
     on: "2026-12-30",
