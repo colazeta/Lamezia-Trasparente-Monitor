@@ -603,7 +603,7 @@ const priorityPageImplementations: Record<
   "/atlante-territoriale": {
     isPriorityPage: true,
     primaryDataObject:
-      "Unita territoriale: sezione censuaria ISTAT, indicatore, anno, fonte, geometria, limiti mappa ed export.",
+      "Unita territoriale: zona del catalogo o sezione censuaria ISTAT, indicatore, anno, fonte, geometria, limiti mappa ed export.",
     contentHierarchy: [
       "mappa e lista territori",
       "indicatore, anno e fonte",

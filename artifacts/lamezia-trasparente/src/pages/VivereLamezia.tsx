@@ -279,6 +279,7 @@ function Entry({
   locate: (venue: string) => void;
 }) {
   const place = places[e.place];
+  const area = zoneOf(place)?.nome ?? place.area;
   const Icon = symbols[e.category] ?? CalendarDays;
   const timed = e.start.includes("T");
   const past = ended(e, now);
