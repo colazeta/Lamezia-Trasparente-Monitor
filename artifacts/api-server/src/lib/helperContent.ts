@@ -505,7 +505,7 @@ const welcomeHighlights: WelcomeHighlight[] = [
   },
   {
     icon: "AlertTriangle",
-    text: "Segnalazioni civiche collegate ai dati — la tua voce conta",
+    text: "Segnalazioni civiche collegate ai dati",
   },
   {
     icon: "Shield",

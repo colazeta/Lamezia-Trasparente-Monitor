@@ -243,7 +243,7 @@ function TopicChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors hover-elevate ${
+      className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-semibold transition-colors hover-elevate ${
         active
           ? "border-brand bg-brand/10 text-brand"
           : "border-border text-muted-foreground"

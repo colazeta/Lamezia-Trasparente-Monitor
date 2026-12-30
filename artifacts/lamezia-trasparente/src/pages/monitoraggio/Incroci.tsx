@@ -303,7 +303,7 @@ function Results({
         </small>
       )}
       <div className="mc-filters">
-        <label className="mc-search">
+        <label className="civic-search">
           <Search size={18} aria-hidden />
           <input
             type="search"

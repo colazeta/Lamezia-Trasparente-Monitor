@@ -82,7 +82,7 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     ).not.toBeInTheDocument();
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(latest.month_number + 1);
-    expect(rows[1]).toHaveTextContent(latest.passengers.total!.toLocaleString("it-IT"));
+    expect(rows[1]).toHaveTextContent(latest.passengers.total!.toLocaleString("it-IT", { useGrouping: "always" }));
     expect(rows[1].querySelector("time")).toHaveAttribute(
       "datetime",
       latest.month,
@@ -93,9 +93,9 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     expect(period).toHaveAccessibleDescription(credit);
     expect(within(period).getByText(credit)).toBeVisible();
     const passengers = within(period).getByText("Passeggeri totali");
-    expect(passengers.nextElementSibling).toHaveTextContent(latest.passengers.total!.toLocaleString("it-IT"));
+    expect(passengers.nextElementSibling).toHaveTextContent(latest.passengers.total!.toLocaleString("it-IT", { useGrouping: "always" }));
     const movements = within(period).getByText("Movimenti totali");
-    expect(movements.nextElementSibling).toHaveTextContent(latest.movements.total!.toLocaleString("it-IT"));
+    expect(movements.nextElementSibling).toHaveTextContent(latest.movements.total!.toLocaleString("it-IT", { useGrouping: "always" }));
 
     expect(within(period).getByText(latest.cargo_tons.total!.toLocaleString("it-IT"))).toBeInTheDocument();
 

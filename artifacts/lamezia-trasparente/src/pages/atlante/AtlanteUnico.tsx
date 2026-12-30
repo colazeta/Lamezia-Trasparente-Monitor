@@ -239,7 +239,7 @@ export default function AtlanteUnico() {
       <p aria-live="polite">{testo || `${maiuscola(statistica.unita)}, ${statistica.periodo}`}</p>
       {scelta?.href && <Link href={scelta.href}>Apri la zona <ArrowRight aria-hidden size={16} /></Link>}
       {!scelta && sommabile && (
-        <div role="group" aria-label="Leggi la mappa per">
+        <div className="civic-switch" role="group" aria-label="Leggi la mappa per">
           <button type="button" aria-pressed={!zone} onClick={() => cambia(dato, false)}>{statistica.tipo === "maglia" ? "Sezioni" : "Luoghi"}</button>
           <button type="button" aria-pressed={zone} onClick={() => cambia(dato, true)}>Zone</button>
         </div>

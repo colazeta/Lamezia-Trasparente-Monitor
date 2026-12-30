@@ -44,7 +44,7 @@ export function ProposalArchiveTimeline({
     <section aria-labelledby="timeline-proposte" className="proposal-calendar">
       <h2 id="timeline-proposte">Distribuzione temporale</h2>
       <div
-        className="proposal-switch mt-3"
+        className="proposal-switch civic-switch mt-3"
         role="group"
         aria-label="Tipo di data"
       >

@@ -26,7 +26,7 @@ const PLOT = { left: 64, right: 64, top: 54, bottom: 54 };
 const CENTER_X = CHART_WIDTH / 2;
 const CENTER_GAP = 92;
 
-const numberFormat = new Intl.NumberFormat("it-IT");
+const numberFormat = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const percentFormat = new Intl.NumberFormat("it-IT", {
   maximumFractionDigits: 1,
   style: "percent",
@@ -354,7 +354,7 @@ function InsightItem({
 
   return (
     <dl
-      className={`rounded-lg border border-border bg-background p-4 shadow-sm ${className}`}
+      className={`rounded-lg border border-border bg-background p-4 ${className}`}
     >
       <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
         <span

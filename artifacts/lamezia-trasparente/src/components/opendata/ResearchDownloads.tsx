@@ -1,3 +1,4 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Download, MapPinned } from "lucide-react";
@@ -26,7 +27,7 @@ const series = [
   { id: households, title: "Famiglie per numero di componenti", period: families.referenceYear,
     kind: "household", count: families.byComponents.length, unit: "classi" },
 ] satisfies { id: string; title: string; period: string | number; kind: ResearchKind; count: number; unit: string }[];
-const number = new Intl.NumberFormat("it-IT");
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const summer = tourism.months.slice(5, 8).reduce((sum, month) => sum + month.nights, 0);
 const summerShare = new Intl.NumberFormat("it-IT", {
   style: "percent", maximumFractionDigits: 1,
@@ -62,7 +63,7 @@ export function ResearchPreview({ id }: { id: string }) {
       </button>
       <div id={`preview-${id}`} hidden={!open}>
         {open && (
-          <Suspense fallback={<p role="status">Caricamento della tabella…</p>}>
+          <Suspense fallback={<ListSkeleton label="Caricamento della tabella…" rows={3} />}>
             <PreviewTable key={id} {...item} />
           </Suspense>
         )}

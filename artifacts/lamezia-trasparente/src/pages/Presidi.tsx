@@ -1,3 +1,4 @@
+import { PageSkeleton } from "@/components/layout/LoadingSkeleton";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -341,7 +342,7 @@ function QuadroGenerale({
         <div
           role="group"
           aria-label="Organizza le verifiche"
-          className="po-pick"
+          className="po-pick civic-switch"
         >
           <button
             type="button"
@@ -675,7 +676,7 @@ export function Quaderno({ d: archivio }: { d: Edizione }) {
               </button>
             </div>
           </SectionCover>
-          <nav className="po-nav" aria-label="Presìdi comunali">
+          <nav className="po-nav civic-views" aria-label="Presìdi comunali">
             {viste.map(([id, nome, Icon]) => (
               <button
                 key={id}
@@ -962,17 +963,12 @@ export function Presidi() {
       return d;
     },
   });
+  if (!d && !isError) return <PageSkeleton path="/presidi" />;
   if (!d)
     return (
       <div className="civic-wrap presidi" role="status">
-        {isError ? (
-          <>
-            Dati dei presìdi non disponibili.{" "}
-            <button onClick={() => refetch()}>Riprova</button>
-          </>
-        ) : (
-          "Caricamento delle schede…"
-        )}
+        Dati dei presìdi non disponibili.{" "}
+        <button onClick={() => refetch()}>Riprova</button>
       </div>
     );
   return <Quaderno d={d} />;

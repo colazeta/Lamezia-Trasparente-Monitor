@@ -1,0 +1,247 @@
+/* I comandi che si ripetono: cercare, cambiare vista, scegliere, aprire.
+   Un disegno solo in tutto il sito. Le pagine decidono dove stanno, non come sono fatti.
+   Quando usarli: docs/interfaccia.md. */
+:root {
+  --control-height: 3rem;
+  --field-line: var(--input);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='hsl(218, 17%25, 36%25)' stroke-width='1.7'%3E%3Cpath d='m3.5 5.4 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+  --select-arrow-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='hsl(215, 28%25, 75%25)' stroke-width='1.7'%3E%3Cpath d='m3.5 5.4 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+  --switch-track: 218 24% 94%;
+  --switch-thumb: 0 0% 100%;
+}
+.dark {
+  --select-arrow: var(--select-arrow-light);
+  --switch-track: 218 36% 14%;
+  --switch-thumb: 217 27% 25%;
+}
+
+/* Cercare. */
+.civic-service-shell .civic-search {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 0.95rem;
+  border: 1px solid hsl(var(--field-line));
+  border-radius: var(--radius);
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--background));
+}
+.civic-service-shell .civic-search:focus-within {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.civic-service-shell .civic-search > svg {
+  position: static;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  transform: none;
+  color: inherit;
+}
+.civic-service-shell .civic-search > input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: calc(var(--control-height) - 2px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  color: hsl(var(--foreground));
+  background: none;
+  font: 400 var(--type-16)/1.5 var(--app-font-sans);
+  text-overflow: ellipsis;
+}
+.civic-service-shell .civic-search > input::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+.civic-service-shell .civic-search > button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 0;
+  margin-right: -0.9rem;
+  padding: 0;
+}
+
+/* Le tendine hanno la freccia dei sommari, non quella del sistema.
+   Le mappe hanno pannelli propri. */
+.civic-service-shell[data-atlas="false"] main select:not([multiple]):not([size]) {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: var(--select-arrow);
+  background-position: right 0.6rem center;
+  background-size: 1rem;
+  background-repeat: no-repeat;
+}
+@media (forced-colors: active) {
+  .civic-service-shell[data-atlas="false"] main select:not([multiple]):not([size]) {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+/* Cambiare vista: la stessa materia, letta in un altro modo. */
+.civic-service-shell .civic-views {
+  --views-ink: hsl(var(--primary));
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.1rem, 2.6vw, 2.25rem);
+  min-width: 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.civic-service-shell .civic-views > :is(a, button) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 0.45rem;
+  min-width: 0;
+  min-height: var(--control-height);
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+  border-radius: 0;
+  color: hsl(var(--muted-foreground));
+  background: none;
+  box-shadow: none;
+  font: 600 var(--type-16)/1.25 var(--app-font-sans);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.civic-service-shell .civic-views > :is(a, button) > :is(b, span) {
+  font-size: var(--type-14);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.civic-service-shell .civic-views > :is([aria-pressed="true"], [aria-expanded="true"], [aria-current]) {
+  border-bottom-color: currentColor;
+  color: var(--views-ink);
+}
+.civic-service-shell .civic-views > :is(a, button) > svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+@media (hover: hover) {
+  .civic-service-shell .civic-views > :is(a, button):hover {
+    color: var(--views-ink);
+    text-decoration: none;
+  }
+}
+@media (max-width: 40rem) {
+  .civic-service-shell .civic-views {
+    gap: 1.5rem;
+  }
+  .civic-service-shell .civic-views:has(> :nth-child(3)) {
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .civic-service-shell .civic-views > :is(a, button) {
+    gap: 0.4rem;
+    font-size: clamp(0.8125rem, 3.6vw, 1rem);
+  }
+}
+
+/* Scegliere una misura o un modo fra pochi, dentro una vista. */
+.civic-service-shell .civic-switch {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: calc(var(--radius) + 3px);
+  background: hsl(var(--switch-track));
+  box-shadow: none;
+}
+.civic-service-shell .civic-switch > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 2.625rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: var(--radius);
+  color: hsl(var(--muted-foreground));
+  background: none;
+  box-shadow: none;
+  font: 600 var(--type-15)/1.25 var(--app-font-sans);
+  text-decoration: none;
+}
+.civic-service-shell .civic-switch > button[aria-pressed="true"] {
+  color: hsl(var(--primary));
+  background: hsl(var(--switch-thumb));
+  box-shadow: 0 1px 2px hsl(221 56% 15% / 0.16);
+}
+.civic-service-shell .civic-switch > button > :is(b, strong) {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.civic-service-shell .civic-switch > button:disabled {
+  opacity: 0.55;
+}
+@media (hover: hover) {
+  .civic-service-shell .civic-switch > button:enabled:hover {
+    color: hsl(var(--primary));
+    text-decoration: none;
+  }
+}
+@media (max-width: 40rem) {
+  .civic-service-shell .civic-switch {
+    flex-wrap: wrap;
+  }
+  .civic-service-shell .civic-switch > button {
+    padding-inline: 0.5rem;
+    font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
+  }
+}
+
+/* Aprire: chi non disegna una freccia sua prende questa, mai il triangolo del browser. */
+:where(.civic-service-shell main summary:not(:has(svg))) {
+  list-style: none;
+}
+:where(.civic-service-shell main summary:not(:has(svg)))::-webkit-details-marker {
+  display: none;
+}
+:where(.civic-service-shell main summary:not(:has(svg)))::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-inline: 0.6rem 0.2rem;
+  border: solid currentColor;
+  border-width: 0 1.7px 1.7px 0;
+  transform: translateY(-0.18rem) rotate(45deg);
+}
+:where(.civic-service-shell main details[open] > summary:not(:has(svg)))::after {
+  transform: translateY(0.05rem) rotate(225deg);
+}
+
+@media (forced-colors: active) {
+  .civic-service-shell :is(.civic-views, .civic-switch) > button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+@media print {
+  .civic-service-shell :is(.civic-views, .civic-search) {
+    display: none;
+  }
+}

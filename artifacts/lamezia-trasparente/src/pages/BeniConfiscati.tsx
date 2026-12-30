@@ -1,3 +1,4 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { isUnpublishedService } from "@/lib/queryRetry";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useState } from "react";
@@ -198,7 +199,7 @@ export function BeniConfiscati() {
       {isError || (!isLoading && !assets) ? (
         <p role="status">Mappa temporaneamente indisponibile. Le schede documentate restano consultabili.</p>
       ) : isLoading ? (
-        <p role="status">Caricamento della mappa…</p>
+        <ListSkeleton label="Caricamento delle schede…" rows={3} />
       ) : assets && assets.length > 0 ? (
         <div className="grid gap-4 md:grid-cols-2">
           {assets.map((a) => (

@@ -54,6 +54,7 @@ import {
 } from "@/components/ui/table";
 
 const numberFormatter = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   maximumFractionDigits: 4,
 });
 

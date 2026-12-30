@@ -315,7 +315,7 @@ export function CalendarioCivico() {
               La storia <em>di Lamezia</em>
             </h2>
             <div className="memory-filters">
-              <label>
+              <label className="civic-search">
                 <Search size={16} aria-hidden />
                 <input
                   type="search"

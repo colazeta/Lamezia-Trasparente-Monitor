@@ -67,14 +67,14 @@
 .vr-side p {
   color: var(--dim);
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .vr-finder {
   position: relative;
   flex: 1;
   background: var(--sheet);
   border: 1px solid var(--hair);
-  border-radius: 9px;
+  border-radius: var(--radius);
   padding: 0 12px;
   min-width: 0;
   color: var(--dim);
@@ -88,7 +88,7 @@
   background: transparent;
   color: var(--ink);
   font:
-    15px var(--app-font-sans);
+    var(--type-15) var(--app-font-sans);
   min-width: 0;
   height: 39px;
 }
@@ -97,7 +97,7 @@
 }
 .vr-dropdown {
   background: var(--sheet);
-  border-radius: 10px;
+  border-radius: var(--radius);
   border: 1px solid var(--hair);
   position: absolute;
   inset: calc(100% + 6px) 0 auto;
@@ -116,7 +116,7 @@
   padding: 10px;
   gap: 10px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--type-13);
   color: var(--ink);
 }
 .vr-dropdown button:hover,
@@ -141,19 +141,19 @@
 .hm .vr-period select {
   width: auto;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--type-13);
   min-height: 34px;
 }
 .vr-period > span {
-  font-size: 12px;
+  font-size: var(--type-12);
   margin: 0 0 0 auto;
 }
 .vr-preset {
   gap: 3px;
 }
 .hm .vr-preset button {
-  font-size: 13px;
-  border-radius: 7px;
+  font-size: var(--type-13);
+  border-radius: var(--radius);
   padding: 7px 15px;
   min-height: 37px;
   color: var(--ink);
@@ -178,7 +178,7 @@
   margin-top: 4px;
 }
 .vr-kicker {
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 700;
   color: var(--sea);
   margin-right: 22px;
@@ -194,7 +194,7 @@
   line-height: 1.02;
 }
 .vr-impact b {
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.25;
 }
 .vr-values,
@@ -205,7 +205,7 @@
   text-align: right;
 }
 .vr-values b {
-  font-size: 19px;
+  font-size: var(--type-18);
   line-height: 1.3;
 }
 .vr-chart {
@@ -219,14 +219,14 @@
 }
 .vr-chart figcaption,
 .vr-unit {
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--dim);
 }
 .vr-bar {
   height: 9px;
   display: flex;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--corner-mark);
   margin: 18px 0 9px;
 }
 .vr-bar i {
@@ -242,23 +242,23 @@
   background: var(--fall);
 }
 .vr-counts {
-  font-size: 12px;
+  font-size: var(--type-12);
   gap: 4px;
   flex-wrap: wrap;
   font-weight: 650;
   margin-bottom: 16px;
 }
 .vr-side p {
-  font-size: 13px;
+  font-size: var(--type-13);
   line-height: 1.5;
   margin: 10px 0;
 }
 .vr-side .vr-warn {
   color: var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 7px 9px;
   background: color-mix(in srgb, var(--fall) 6%, var(--sheet));
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.45;
 }
 .vr-clear {
@@ -266,7 +266,7 @@
   right: 9px;
   top: 10px;
   width: 32px;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .vr-clear:hover {
   background: var(--tint);
@@ -279,7 +279,7 @@
   display: grid;
   gap: 5px;
   border-top: 1px solid var(--hair);
-  font-size: 13px;
+  font-size: var(--type-13);
   padding: 7px 0;
   grid-template-columns: 1fr 2fr 1fr;
 }
@@ -288,11 +288,11 @@
 }
 .vr-quality {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .vr-open {
   color: var(--blue);
-  font-size: 13px;
+  font-size: var(--type-13);
   margin: 12px 0 4px;
   min-height: 30px;
 }
@@ -308,13 +308,13 @@
 .hm .vr-tools select {
   width: auto;
   margin-top: 0;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .vr-badge {
   justify-content: flex-end;
   gap: 6px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 .hm .vr-grid td:first-child {
   text-align: left;
@@ -330,7 +330,7 @@
   padding: 10px 14px;
 }
 .hm .vr-grid td button {
-  font-size: 14px;
+  font-size: var(--type-14);
   text-decoration: none;
   justify-content: flex-start;
   text-align: left;
@@ -367,7 +367,7 @@
   box-shadow: inset 0 0 0 1px var(--blue);
 }
 .vr-series b {
-  font-size: 15px;
+  font-size: var(--type-15);
   font-weight: 720;
 }
 .vr-source {
@@ -390,7 +390,7 @@
   gap: 8px;
 }
 .vr-dropdown p {
-  font-size: 12px;
+  font-size: var(--type-12);
   padding: 8px 10px;
 }
 .vr-dropdown small {
@@ -404,16 +404,16 @@
 }
 .hm .vr-controls .hm-icon {
   min-height: 41px;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .hm .vr-dates {
   gap: 9px;
   min-height: 39px;
   background: var(--sheet);
   border: 1px solid var(--hair);
-  border-radius: 9px;
+  border-radius: var(--radius);
   padding: 5px 12px;
-  font-size: 13px;
+  font-size: var(--type-13);
   letter-spacing: -0.01em;
 }
 .vr-dates svg {
@@ -457,10 +457,10 @@
 }
 .hm .vr-filters button,
 .hm .vr-reset {
-  border-radius: 8px;
+  border-radius: var(--radius);
   min-height: 34px;
   padding: 6px 11px;
-  font-size: 13px;
+  font-size: var(--type-13);
   line-height: 1.25;
   border: 1px solid var(--hair);
   background: var(--sheet);
@@ -498,14 +498,14 @@
   margin: 9px 0 12px;
 }
 .vr-summary .vr-impact span {
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 600;
   line-height: 1.35;
   text-align: right;
   color: var(--dim);
 }
 .vr-summary .vr-counts {
-  font-size: 13px;
+  font-size: var(--type-13);
   margin-bottom: 11px;
 }
 .vr-summary .vr-bar {
@@ -535,7 +535,7 @@
   color: var(--blue);
 }
 .vr-case .vr-badge {
-  font-size: 15px;
+  font-size: var(--type-15);
   gap: 5px;
 }
 .vr-summary small {
@@ -555,7 +555,7 @@
   text-decoration: underline;
 }
 .vr-focus .vr-values b {
-  font-size: 22px;
+  font-size: var(--type-22);
 }
 .vr-focus .vr-unit {
   margin-top: 6px;
@@ -565,7 +565,7 @@
   justify-content: space-between;
 }
 .vr-focus .vr-impact b {
-  font-size: 16px;
+  font-size: var(--type-16);
 }
 .vr-focus .vr-pairs {
   max-height: 232px;
@@ -575,18 +575,18 @@
 .vr-pairs summary {
   font-weight: 630;
   line-height: 1.3;
-  font-size: 13px;
+  font-size: var(--type-13);
   padding: 12px 0 3px;
 }
 .vr-pairs summary:hover {
   color: var(--blue);
 }
 .vr-pairs p {
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .vr-tools h2 span {
   color: var(--dim);
-  font-size: 16px;
+  font-size: var(--type-16);
   font-weight: 530;
   letter-spacing: normal;
 }
@@ -598,7 +598,7 @@
   min-width: 45px;
 }
 .hm .vr-grid td:first-child span {
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 550;
   color: var(--dim);
 }
@@ -659,7 +659,7 @@
 }
 .vr-change small {
   margin-top: 0;
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 510;
 }
 .vr-case .vr-change .vr-badge {
@@ -738,7 +738,7 @@
     width: 100%;
     margin: 0;
     text-align: right;
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .vr-root .vr-side,
   .vr-controls {
@@ -776,7 +776,7 @@
     gap: 5px;
   }
   .vr-finder > input {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
   .vr-dropdown {
     right: -112px;
@@ -795,7 +795,7 @@
     width: 90px;
   }
   .hm .vr-preset button {
-    font-size: 12px;
+    font-size: var(--type-12);
     min-height: 34px;
     padding: 4px 1px;
     flex: 1 1 0;
@@ -811,7 +811,7 @@
     gap: 9px;
   }
   .hm .vr-tools select {
-    font-size: 12px;
+    font-size: var(--type-12);
     width: 100%;
     min-width: 0;
   }
@@ -827,26 +827,26 @@
   }
   .hm .vr-grid :is(th, td) {
     padding: 6px 8px;
-    font-size: 12px;
+    font-size: var(--type-12);
     padding-inline: 7px;
   }
   .vr-grid .vr-badge {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .hm .vr-grid td button {
-    font-size: 12px;
+    font-size: var(--type-12);
     max-width: 144px;
   }
   .hm .vr-atlas {
     padding: 6px 7px;
     gap: 4px;
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .hm .vr-preset.vr-series {
     gap: 1px;
   }
   .hm .vr-preset.vr-series button {
-    font-size: 12px;
+    font-size: var(--type-12);
     min-width: 0;
     padding: 5px 1px;
     flex: 1 1 0;
@@ -862,13 +862,13 @@
     font-size: clamp(21px, 6.1vw, 26px);
   }
   .vr-title p {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .vr-copy span {
     display: none;
   }
   .hm .vr-controls .hm-icon {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding: 5px 7px;
   }
   .vr-controls {
@@ -880,13 +880,13 @@
     border: none;
     padding: 0 3px;
     gap: 8px;
-    font-size: 12px;
+    font-size: var(--type-12);
     background: none;
   }
   .vr-period .vr-preset {
     gap: 3px;
     background: hsl(var(--muted));
-    border-radius: 9px;
+    border-radius: var(--radius);
     padding: 3px;
   }
   .vr-filters {
@@ -897,7 +897,7 @@
   }
   .hm .vr-filters button {
     gap: 2px;
-    font-size: 12px;
+    font-size: var(--type-12);
     padding: 4px 6px;
     min-height: 32px;
     justify-content: space-between;
@@ -914,7 +914,7 @@
     padding: 15px;
   }
   .vr-source {
-    font-size: 12px;
+    font-size: var(--type-12);
     line-height: 1.45;
   }
   .vr-summary .vr-impact {
@@ -933,7 +933,7 @@
   }
   .hm .vr-grid td:first-child span {
     display: block;
-    font-size: 12px;
+    font-size: var(--type-12);
     margin-top: 3px;
   }
   .vr-tools {
@@ -966,7 +966,7 @@
   .hm .hm-head .vr-market button {
     min-height: 32px;
     padding: 5px 8px;
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .hm.vr-root .hm-head .atlas-switch {
     flex: 1 1 0;
@@ -985,7 +985,7 @@
 }
 @media (max-width: 370px) {
   .hm .hm-head .vr-market button {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding: 4px;
   }
   .vr-root .hm-head {
@@ -993,14 +993,14 @@
     padding-inline: 7px;
   }
   .vr-root .hm-head .atlas-name {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .hm .vr-filters button {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding: 4px 5px;
   }
   .vr-controls .vr-finder input {
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   .hm .vr-grid td:first-child {
     min-width: 118px;
@@ -1009,6 +1009,6 @@
 @media (max-width: 375px) {
   .hm .vr-filters button {
     padding-inline: 5px;
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 }

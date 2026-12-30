@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { LAMEZIA_CLIMATE_DATA } from "@/data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_DATA } from "@/data/lameziaAirTraffic";
 
-const DATASET_COUNT_FORMATTER = new Intl.NumberFormat("it-IT");
+const DATASET_COUNT_FORMATTER = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 
 export function OpenDataDashboard() {
   const climateMetadata = LAMEZIA_CLIMATE_DATA.metadata;
