@@ -49,6 +49,11 @@
       "area": "Sambiase",
       "credit": "Santo Sesto, I proverbi a Sambiase, Salute, p. 6, formula 6 dall’alto nella sezione",
       "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=6"
+    },
+    "S86": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, estratto da I proverbi a Sambiase, Quaderni Lametini n. 7, novembre 1986, trascrizione web, righe 254–258",
+      "url": "https://www.sambiase.com/index.php?Itemid=28&catid=61&id=264:santo-sesto&option=com_content&view=article"
     }
   },
   "lessons": [
@@ -345,6 +350,25 @@
       ],
       "answer": 2,
       "feedback": "La temporale indica che il pasto precede il riposo. La ripetizione di sanizzu intensifica l’aggettivo."
+    },
+    {
+      "id": "sesto86-ballo",
+      "topic": "Sintassi",
+      "title": "Chi balla bene?",
+      "source": "S86",
+      "quote": "*Chini* è f fora d' 'abballu abballa bbeni.",
+      "translation": "Chi è fuori dal ballo balla bene.",
+      "notes": [
+        "Nel manuale separa la proposizione introdotta da chini dalla principale; la frase è una testimonianza sambiasina e non un paradigma completo."
+      ],
+      "question": "Quale parte contiene la principale?",
+      "options": [
+        "Chini è f fora d' 'abballu",
+        "abballa bbeni",
+        "fuori dal ballo"
+      ],
+      "answer": 1,
+      "feedback": "La principale è abballa bbeni; chini è f fora d' 'abballu identifica la persona di cui si parla."
     }
   ]
 }
