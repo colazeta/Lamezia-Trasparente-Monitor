@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readingSchema, sourceLink } from "./CouncilReader";
+import { sourceLink } from "@/lib/sessionPlayback";
+import { readingSchema } from "./CouncilReader";
 
 const draft = {
   version: "lt-reading-1",

@@ -2714,6 +2714,12 @@ describe("councilSessionV0", () => {
               ),
             }),
             expect.objectContaining({
+              publisher: "LameziaInforma",
+              publishedAt: "2026-10-12",
+              relationship: "same_session",
+              url: expect.stringContaining("69695"),
+            }),
+            expect.objectContaining({
               title: expect.stringContaining("bocciate mozioni minoranza"),
               publisher: "NtaCalabria",
               publishedAt: "2026-10-13",
@@ -2836,15 +2842,15 @@ describe("councilSessionV0", () => {
       /Sala Consiliare.*Renato Luisi.*via Sen\. Arturo Perugini/i,
     );
     expect(council?.dataLimits.value?.join(" ")).toMatch(
-      /ventitré articoli.*resoconto del 12 ottobre.*NtaCalabria.*due articoli del 13 ottobre.*agenda_item.*Timpone.*fonti editoriali.*non valorizzano.*risultati ufficiali/i,
+      /ventiquattro articoli.*due resoconti del 12 ottobre.*NtaCalabria.*due articoli del 13 ottobre.*agenda_item.*Timpone.*fonti editoriali.*non valorizzano.*risultati ufficiali/i,
     );
     expect(council?.dataLimits.value?.join(" ")).not.toMatch(
       /non sono emersi collegamenti editoriali/i,
     );
-    expect(council?.contextResearch.articles).toHaveLength(23);
+    expect(council?.contextResearch.articles).toHaveLength(24);
     expect(council?.contextResearch.media).toHaveLength(8);
     expect(council?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*ventitré articoli.*ventuno come `same_session`.*USB Taxi.*tre approfondimenti.*resoconto del 12 ottobre.*NtaCalabria.*due articoli del 13 ottobre.*`agenda_item`.*Timpone.*City One.*il Lametino.*stessa nota.*non sono conferme indipendenti.*2026\/3263.*18 punti.*otto collegamenti audiovisivi.*City One.*LameziaTerme\.it.*possible_same_session.*live_stream.*excerpt.*same_session.*interview.*12 ottobre.*48 secondi.*rimosso.*unavailable.*11:10.*replay.*5:24:50.*Facebook.*replay distinto/is,
+      /Parallel Search.*ventiquattro articoli.*ventidue come `same_session`.*USB Taxi.*tre approfondimenti.*due resoconti del 12 ottobre.*NtaCalabria.*due articoli del 13 ottobre.*`agenda_item`.*Timpone.*City One.*il Lametino.*stessa nota.*non sono conferme indipendenti.*2026\/3263.*18 punti.*otto collegamenti audiovisivi.*City One.*LameziaTerme\.it.*possible_same_session.*live_stream.*excerpt.*same_session.*interview.*12 ottobre.*48 secondi.*rimosso.*unavailable.*11:10.*replay.*5:24:50.*Facebook.*replay distinto/is,
     );
     expect(council?.liveStreaming.value).toBeNull();
     expect(council?.recording.value).toBeNull();
