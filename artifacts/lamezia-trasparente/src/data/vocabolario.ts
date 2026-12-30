@@ -14794,7 +14794,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 71–80",
     "words": ["sesto86-nduvi","mangiari","tri","sesto86-quattru"]
-  },\n  {
+  },
+  {
     "id": "sesto86-soli",
     "genre": "Proverbio",
     "title": "Meglio soli",
@@ -14810,7 +14811,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 125–141",
     "words": ["sesto86-megliu","sulu","sesto86-accumpagnatu"]
-  },\n  {
+  },
+  {
     "id": "sesto86-parenti",
     "genre": "Proverbio",
     "title": "Lontano dai parenti",
@@ -14826,7 +14828,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 142–147",
     "words": ["sesto86-parenti","sesto86-arrassu"]
-  },\n  {
+  },
+  {
     "id": "sesto86-argento",
     "genre": "Proverbio",
     "title": "Dove c’è gente c’è argento",
@@ -14842,7 +14845,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 153–163",
     "words": ["sesto86-nduvi","argiantu"]
-  },\n  {
+  },
+  {
     "id": "sesto86-amico",
     "genre": "Proverbio",
     "title": "Un amico vale più del denaro",
@@ -14858,7 +14862,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 186–200",
     "words": ["sesto86-megliu","sesto86-amicu","sesto86-ducati"]
-  },\n  {
+  },
+  {
     "id": "sesto86-lascia",
     "genre": "Modo di dire",
     "title": "Riconosci l’amico e lascialo",
@@ -14874,7 +14879,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 201–210",
     "words": ["sesto86-canusci","sesto86-ddassalu","sesto86-amicu"]
-  },\n  {
+  },
+  {
     "id": "sesto86-vicina",
     "genre": "Proverbio",
     "title": "Il fiore della cucina alla vicina",
@@ -14890,7 +14896,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 211–226",
     "words": ["sesto86-vicina","juri"]
-  },\n  {
+  },
+  {
     "id": "sesto86-pignata",
     "genre": "Proverbio",
     "title": "La pentola e il cucchiaio",
@@ -14906,7 +14913,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 248–253",
     "words": ["pignata","cucchjara"]
-  },\n  {
+  },
+  {
     "id": "sesto86-ballo",
     "genre": "Proverbio",
     "title": "Fuori dal ballo è facile",
@@ -14922,7 +14930,8 @@ export const readings: Reading[] = [
     "byline": "Santo Sesto · Quaderni Lametini n. 7",
     "locator": "Estratto HTML, righe 254–258",
     "words": ["sesto86-abballu","abballari"]
-  },\n  {
+  },
+  {
     "id": "sesto86-lingua",
     "genre": "Proverbio",
     "title": "La lingua fa male",
