@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { apertura } from "./aperture";
 import { Zona, giorno } from "./Zona";
 import { Zone } from "./Zone";
 
@@ -29,6 +30,17 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+it("apre ogni zona con la sua veduta", async () => {
+  const { zone } = JSON.parse(readFileSync(path.join(dati, "atlante/zone.json"), "utf8")) as { zone: { id: string }[] };
+  const vedute = [apertura(), ...zone.map(({ id }) => apertura(id))];
+  expect(vedute.every(Boolean)).toBe(true);
+  expect(new Set(vedute).size).toBe(zone.length + 1);
+  window.history.replaceState({}, "", "/zone/bella");
+  const { container } = render(<Zona />);
+  await screen.findByRole("heading", { level: 1, name: "Bella" });
+  expect(container.querySelector(".lumera-art img")).toHaveAttribute("src", apertura("bella"));
 });
 
 it("elenca le zone sotto i tre comuni storici e dice che i confini sono nostri", async () => {

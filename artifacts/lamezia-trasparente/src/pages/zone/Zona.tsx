@@ -9,6 +9,7 @@ import { STATISTICHE, letta, numero } from "@/lib/atlante/statistiche";
 import { RAPPORTI, fattiDi, mediaCitta, valoreDi, type FattiDiZona, type FattoDiZona, type Zona as Dati, type Zone } from "@/lib/atlante/zone";
 import { comeZona } from "@/lib/zoneLuoghi";
 import { MappaZone } from "./MappaZone";
+import { apertura } from "./aperture";
 import { usaZone } from "./usaZone";
 import { METODO } from "./Zone";
 import "./zone.css";
@@ -200,7 +201,7 @@ export function Zona() {
   if (errore)
     return (
       <div className="zo-page">
-        <SectionCover section="mappe" back={indietro} title="Zona" />
+        <SectionCover section="mappe" back={indietro} title="Zona" art={apertura(params?.id)} />
         <div className="au-tela au-guasto" role="alert">
           <p>La zona non si è caricata.</p>
           <button type="button" onClick={riprova}>Riprova</button>
@@ -217,7 +218,7 @@ export function Zona() {
   if (!zone || !zona)
     return (
       <div className="zo-page">
-        <SectionCover section="mappe" back={indietro} title="Zona" />
+        <SectionCover section="mappe" back={indietro} title="Zona" art={apertura(params?.id)} />
         <MapSkeleton className="au-tela" />
         <ListSkeleton label="Zona in caricamento" />
       </div>
@@ -226,7 +227,7 @@ export function Zona() {
   return (
     <div className="zo-page" key={zona.id}>
       <PageMeta title={zona.nome} description={`${zona.dove} Residenti, lavori, atti ed eventi della zona.`} path={`/zone/${zona.id}`} noIndex />
-      <SectionCover section="mappe" back={indietro} kicker={zone.comuni[zona.comune] !== zona.nome && zone.comuni[zona.comune]} title={zona.nome}>
+      <SectionCover section="mappe" back={indietro} kicker={zone.comuni[zona.comune] !== zona.nome && zone.comuni[zona.comune]} title={zona.nome} art={apertura(zona.id)}>
         <p>{zona.dove}</p>
       </SectionCover>
       <MappaZone dati={zone} attuale={zona} />
@@ -258,6 +259,7 @@ export function Zona() {
             const s = STATISTICHE.find((q) => q.id === id)!;
             return <p key={id}>{s.nome}: {s.fonte}, {s.periodo}. {s.zona?.come}</p>;
           })}
+          <p>L’apertura è un disegno sul rilievo e sulle case vere, con accesa solo la zona. Alberi, campi e colori sono illustrativi.</p>
           <p>Compaiono solo gli atti che nominano un luogo. Quelli su tutta la città restano fuori.</p>
           <p>Sotto i 300 residenti le percentuali non compaiono: poche famiglie le cambierebbero.</p>
           <p><a href={METODO}>Metodo completo</a></p>
