@@ -31,14 +31,14 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("elenca le 31 zone sotto i tre comuni storici e dice che i confini sono nostri", async () => {
+it("elenca le zone sotto i tre comuni storici e dice che i confini sono nostri", async () => {
   window.history.replaceState({}, "", "/zone");
   render(<Zone />);
-  expect(screen.getByText(/non sono confini del Comune/)).toBeVisible();
+  expect(screen.getByText(/I confini sono nostri, non del Comune/)).toBeVisible();
   const nicastro = await screen.findByRole("region", { name: "Nicastro" });
-  expect(within(nicastro).getAllByRole("link")).toHaveLength(16);
-  expect(within(screen.getByRole("region", { name: "Sambiase" })).getAllByRole("link")).toHaveLength(9);
-  expect(within(screen.getByRole("region", { name: "Sant’Eufemia Lamezia" })).getAllByRole("link")).toHaveLength(6);
+  expect(within(nicastro).getAllByRole("link")).toHaveLength(18);
+  expect(within(screen.getByRole("region", { name: "Sambiase" })).getAllByRole("link")).toHaveLength(12);
+  expect(within(screen.getByRole("region", { name: "Sant’Eufemia Lamezia" })).getAllByRole("link")).toHaveLength(9);
   expect(within(nicastro).getByRole("link", { name: /^Bella/ })).toHaveAttribute("href", "/zone/bella");
   expect(screen.getByRole("link", { name: /GeoJSON/ })).toHaveAttribute("download");
 }, 20000);
@@ -57,6 +57,9 @@ it("raccoglie in una zona chi ci vive e che cosa la riguarda", async () => {
   expect(within(lavori).getByRole("heading", { name: "Anche in altre zone" })).toBeVisible();
   expect(within(lavori).getByText("Parcheggi di Nicastro")).toBeVisible();
   expect(screen.getByRole("navigation", { name: "Zone vicine" })).toBeVisible();
+  const fatta = screen.getByRole("region", { name: "Com’è fatta la zona" });
+  expect(within(fatta).getByText("Centro abitato riconosciuto dal Comune.")).toBeVisible();
+  expect(within(fatta).getByText(/centri abitati dell’Ufficio elettorale/)).toHaveAttribute("href", expect.stringContaining("203.pdf"));
 }, 30000);
 
 it("risponde a una zona che non esiste", async () => {

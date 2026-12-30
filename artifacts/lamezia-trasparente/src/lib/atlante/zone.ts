@@ -32,6 +32,9 @@ export type Zona = {
   comune: Comune;
   tipo: "citta" | "frazioni" | "servizi";
   dove: string;
+  /** Da dove viene il nome. «riferimento» vuol dire che non ce n’è uno attestato. */
+  nomeDa: string;
+  fonti: string[];
   /** Quota nel comune storico indicato, solo quando la zona sta a cavallo. */
   parte?: number;
   sezioni: number;
@@ -47,6 +50,8 @@ export type Zone = {
   edizione: string;
   data: string;
   comuni: Record<Comune, string>;
+  origini: Record<string, string>;
+  fonti: Record<string, { titolo: string; url: string }>;
   citta: DatiZona;
   zone: Zona[];
   /** Chi non compare riguarda tutto il comune, o non ha un perimetro. */

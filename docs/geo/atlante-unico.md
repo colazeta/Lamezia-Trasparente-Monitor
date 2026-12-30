@@ -53,6 +53,8 @@ Le forme sono costruite da [`build-atlante.mjs`](../../scripts/build-atlante.mjs
 | | Area industriale | Località produttive ISTAT «Zona Industriale I» e «II» |
 | Zona, perimetro ricostruito | Nicastro e Sambiase | Sezioni del centro abitato ISTAT, separate con le sezioni catastali A e B |
 | | San Teodoro, Anzaro | Sezioni il cui punto interno cade nell’inquadratura documentata |
+| | Cafaldo | Zona del centro storico di Sambiase, che lo contiene |
+| | Località Calvario | [Zona di analisi](zone-di-analisi.md) omonima |
 | Via | Tracciato, più 60 m intorno | OpenStreetMap, ACI per la statale 18 |
 | | Celle di 60 m con almeno un civico, solo se manca il tracciato | ANNCSU, 2 giugno 2026 |
 | Punto | Intorno di 150 m, o metà dell’inquadratura quando è più larga | Repertorio dei luoghi pubblici |

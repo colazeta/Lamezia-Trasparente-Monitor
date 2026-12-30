@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { leggiCarta, leggiCronaca, leggiFatti, type Carta as DatiCarta, type Fatto } from "@/lib/atlante/carta";
 import { estensione, type Forma } from "@/lib/atlante/spalma";
-import { leggiZone } from "@/lib/atlante/zone";
+import { MINIMO, leggiZone } from "@/lib/atlante/zone";
 import {
   STATISTICHE, TEMI, numero, perZona, prepara, temaDi, type Dati, type Quadro, type Riga, type Statistica,
 } from "@/lib/atlante/statistiche";
@@ -251,7 +251,7 @@ export default function AtlanteUnico() {
   const massimo = Math.max(1, ...righe.map((r) => Math.abs(r.valore)));
   // Una zona somma decine di sezioni: la soglia delle sezioni piccole non serve.
   const cautela = aZone && statistica.tipo === "maglia"
-    ? statistica.id === "residenti" ? undefined : "Tre zone con pochi residenti non hanno un valore."
+    ? statistica.id === "residenti" ? undefined : `${altri.zone?.zone.filter((z) => z.dati.residenti < MINIMO).length ?? "Alcune"} zone con pochi residenti non hanno un valore.`
     : statistica.limite;
   const limite = cautela && <p className="au-limite">{cautela}</p>;
 
@@ -330,7 +330,7 @@ export default function AtlanteUnico() {
             {statistica.tipo === "termici" && <p>Ogni segnale occupa il pixel visto dal satellite. Dal 2018 i satelliti sono due.</p>}
             {statistica.tipo === "maglia" && statistica.maglia === "sezioni" && !aZone && <p>Prima la zona del catalogo, poi il numero della sezione ISTAT.</p>}
             {statistica.tipo === "maglia" && statistica.maglia === "zone" && <p>Le zone delle quotazioni sono quelle dell’Agenzia delle Entrate, diverse dalle zone del catalogo.</p>}
-            {(aZone || statistica.tipo === "termici") && <p>Le zone sono 31 e uniscono sezioni di censimento intere. <Link href="/zone">Il catalogo delle zone</Link></p>}
+            {(aZone || statistica.tipo === "termici") && <p>Le zone uniscono sezioni di censimento intere. <Link href="/zone">Il catalogo delle zone</Link></p>}
             <p><a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/geo/atlante-unico.md">Metodo completo</a></p>
           </details>
         </section>

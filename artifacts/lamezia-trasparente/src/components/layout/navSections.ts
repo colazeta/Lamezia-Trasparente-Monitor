@@ -506,11 +506,11 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/zone",
         label: "Zone",
-        description: "Le 31 zone della città: chi ci vive, lavori, atti ed eventi. Confini del progetto.",
+        description: "Quartieri e frazioni: chi ci vive, lavori, atti ed eventi. Confini del progetto, non del Comune.",
         icon: MapPinned,
         state: "available",
         visibility: "primary",
-        keywords: "quartiere quartieri zona rione frazione contrada Bella Capizzaglie Savutano Rettifilo Fronti Zangarona Gabella Caronte Marinella San Pietro Lametino centro storico residenti confini",
+        keywords: "quartiere quartieri zona rione frazione contrada Bella Capizzaglie Savutano Scinà Barbuto Ferrantazzo Razionale Calvario Misà Canneto Chianta Anzaro Magolà Fronti Zangarona Gabella Bucolia Caronte Acquafredda San Minà Acquadauzano Serra Castagna Carrà Marinella Ginepri San Pietro Lametino centro storico residenti confini",
       },
       {
         href: "/atlante-notturno",

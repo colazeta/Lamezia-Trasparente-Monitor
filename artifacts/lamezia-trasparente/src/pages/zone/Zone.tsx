@@ -38,7 +38,7 @@ export function Zone() {
   return (
     <div className="zo-page">
       <SectionCover section="mappe" title="Le zone">
-        <p>31 zone per leggere tutta la città con lo stesso metro. Le abbiamo disegnate noi: non sono confini del Comune.</p>
+        <p>Quartieri e frazioni, per leggere tutta la città con lo stesso metro. I confini sono nostri, non del Comune.</p>
       </SectionCover>
       {errore ? (
         <div className="au-tela au-guasto" role="alert">
@@ -65,6 +65,7 @@ export function Zone() {
         <details>
           <summary>Fonti e metodo</summary>
           <p>Ogni zona unisce sezioni di censimento ISTAT intere. Così residenti, case e auto si sommano senza stime.</p>
+          <p>I nomi vengono da atti del Comune, ISTAT, scuole, autobus e stampa. Ogni scheda dice da dove. Se una fonte manca, il nome è solo un riferimento.</p>
           <p>Nicastro, Sambiase e Sant’Eufemia sono i tre comuni uniti nel 1968. I loro confini vengono dal Catasto.</p>
           <p>Non abbiamo trovato una suddivisione ufficiale in quartieri con i confini. Se il Comune la pubblica, la useremo come riferimento.</p>
           <p>ISTAT, basi territoriali 2021 e censimento permanente 2023. Edizione {zone?.edizione ?? "1.0"} del catalogo.</p>

@@ -3915,7 +3915,7 @@
           "artifacts/lamezia-trasparente/src/pages/zone",
           "docs/geo/zone-di-analisi.md"
         ],
-        "note": "Trentuno unità di analisi che uniscono sezioni di censimento intere. Definite dal progetto: non sono confini amministrativi.",
+        "note": "Unità di analisi che uniscono sezioni di censimento intere. Definite dal progetto: non sono confini amministrativi.",
         "staticPaths": []
       },
       {

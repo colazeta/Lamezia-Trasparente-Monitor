@@ -20,13 +20,14 @@ describe("il catalogo delle zone", () => {
     const sezioni = catalogo.zone.flatMap((z) => z.sezioni);
     expect(sezioni).toHaveLength(carta.sezioni.nomi.length);
     expect(new Set(sezioni).size).toBe(sezioni.length);
-    expect(new Set(catalogo.zone.map((z) => z.id)).size).toBe(31);
+    expect(new Set(catalogo.zone.map((z) => z.id)).size).toBe(39);
   });
 
-  it("dichiara nome, origine del nome e descrizione breve", () => {
+  it("non inventa nomi: ognuno ha una fonte o si dichiara un riferimento", () => {
     for (const z of catalogo.zone) {
-      expect(z.id, z.nome).toMatch(/^[a-z]+(-[a-z]+)*$/);
+      expect(z.id, z.nome).toMatch(/^[a-z]+(-[a-z0-9]+)*$/);
       expect(Object.keys(catalogo.origineDelNome)).toContain(z.nomeDa);
+      for (const f of z.fonti) expect(Object.keys(catalogo.fonti), z.nome).toContain(f);
       expect(z.dove.split(/\s+/).length, z.nome).toBeLessThanOrEqual(20);
     }
   });
@@ -49,6 +50,20 @@ describe("il catalogo delle zone", () => {
   });
 });
 
+describe("i nomi", () => {
+  it("dichiara riferimento solo dove manca un nome attestato", () => {
+    expect(catalogo.zone.filter((z) => z.nomeDa === "riferimento").map((z) => z.id)).toEqual(["stazione-nicastro", "statale-280"]);
+    expect(catalogo.zone.filter((z) => !z.fonti.length && z.nomeDa !== "riferimento").map((z) => z.nomeDa)).toEqual(["uso"]);
+  });
+
+  it("mette Scinà fra via Scarpino, via Murat e via Guiscardo", () => {
+    expect(nomeDi("area:parco-impastato")).toEqual(["scina"]);
+    expect(nomeDi("area:calvario")).toEqual(["calvario"]);
+    // Senza perimetro, ma con una zona documentata.
+    expect(nomeDi("quartiere:timpone")).toEqual(["nicastro-centro-storico"]);
+  });
+});
+
 describe("i luoghi nelle zone", () => {
   it("dividono un luogo in quote che fanno uno", () => {
     for (const id of Object.keys(zone.luoghi))
@@ -59,7 +74,7 @@ describe("i luoghi nelle zone", () => {
 
   it("segue il tracciato della via, non i civici sbagliati", () => {
     expect(nomeDi("anncsu:1245267")[0]).toBe("caronte"); // via delle Terme
-    expect(nomeDi("anncsu:1245267")).not.toContain("via-murat");
+    expect(nomeDi("anncsu:1245267")).not.toContain("scina");
     expect(nomeDi("anncsu:1245568")).toEqual(["bella"]); // via Lazio
     expect(nomeDi("anncsu:1245675")).toEqual(["sant-eufemia"]); // via Montello
     expect(nomeDi("quartiere:bella")).toEqual(["bella"]);
@@ -89,7 +104,7 @@ describe("i luoghi nelle zone", () => {
 describe("le statistiche per zona", () => {
   const fatti: Fatti = {
     esaminati: 4, nomi: {}, incidenti: [],
-    atti: [fatto(["quartiere:bella"]), fatto(["quartiere:nicastro"]), fatto(["quartiere:timpone"])],
+    atti: [fatto(["quartiere:bella"]), fatto(["quartiere:nicastro"]), fatto(["area:fiala"])],
   };
 
   it("somma i residenti e i fatti, non prezzi, voto e luce", () => {
@@ -101,9 +116,9 @@ describe("le statistiche per zona", () => {
 
   it("tace sulle quote quando i residenti sono pochi", () => {
     const poche = zone.zone.filter((z) => z.dati.residenti < MINIMO).map((z) => z.id);
-    expect(poche).toEqual(["aeroporto", "area-industriale", "piana-amato"]);
+    expect(poche).toEqual(["statale-280", "gabella", "serra-castagna", "aeroporto", "area-industriale"]);
     const q = prepara(statistica("anziani"), { carta, zone }, true)!;
-    expect(q.righe).toHaveLength(28);
+    expect(q.righe).toHaveLength(34);
     expect(q.frase).toBe("In tutta la città: 21,8%.");
   });
 

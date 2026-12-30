@@ -535,7 +535,7 @@ export function Router() {
                 path="/zone"
                 component={Zone}
                 title="Le zone di Lamezia Terme"
-                description="Le 31 zone in cui a Lumera divide la città: confini, residenti, lavori, atti ed eventi. Da consultare e scaricare."
+                description="Quartieri e frazioni di Lamezia Terme: confini, residenti, lavori, atti ed eventi. Da consultare e scaricare."
               />
               <Route path="/zone/:id" component={Zona} />
               <PublicRouteWithMeta

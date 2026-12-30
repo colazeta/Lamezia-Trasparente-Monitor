@@ -226,8 +226,17 @@ export function Zona() {
           {zona.sezioni === 1 ? "Una sezione di censimento" : `${zona.sezioni} sezioni di censimento`}.
           {zona.parte && ` Il ${numero(zona.parte * 100, 0)}% sta nel vecchio comune di ${zone.comuni[zona.comune]}.`} Non è un confine del Comune.
         </p>
+        <p>{zone.origini[zona.nomeDa]}</p>
         <details>
           <summary>Fonti e metodo</summary>
+          {zona.fonti.length > 0 && (
+            <>
+              <p>Da dove viene il nome:</p>
+              <ul className="zo-fonti">
+                {zona.fonti.map((f) => <li key={f}><a href={zone.fonti[f].url}>{zone.fonti[f].titolo}</a></li>)}
+              </ul>
+            </>
+          )}
           <p>ISTAT, basi territoriali 2021 e censimento permanente 2023. Albo Pretorio, ANAC, OpenCUP, sedute e proposte.</p>
           <p>Compaiono solo gli atti che nominano un luogo. Quelli su tutta la città restano fuori.</p>
           <p>Sotto i 300 residenti le percentuali non compaiono: poche famiglie le cambierebbero.</p>

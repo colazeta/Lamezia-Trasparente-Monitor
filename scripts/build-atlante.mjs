@@ -156,6 +156,11 @@ assert.deepEqual(
   censimento.map((f) => numeroDi(f.properties.sezione_censimento_id)).sort((a, b) => a - b),
   "Le zone non coprono tutte le sezioni",
 );
+// Nessun nome senza una fonte: chi non ce l’ha lo dichiara.
+for (const { id, nomeDa, fonti } of catalogo.zone) {
+  assert(nomeDa in catalogo.origineDelNome && fonti.every((f) => f in catalogo.fonti), "Origine del nome sconosciuta: " + id);
+  assert(fonti.length || ["riferimento", "uso"].includes(nomeDa), "Nome senza una fonte: " + id);
+}
 /** La zona di analisi in cui cade un punto, in gradi. */
 const inZona = (punto) => {
   const f = censimento.find((c) => dentro(punto, c.geometry));
@@ -406,6 +411,9 @@ const regole = {
   "quartiere:sambiase": ["isolati", { s: abitato.filter((i) => comuneStorico(sezioni[i].punto) === "B") }],
   // Un nome, un perimetro: questi quartieri sono anche zone del catalogo.
   ...Object.fromEntries(["bella", "savutano", "capizzaglie"].map((q) => ["quartiere:" + q, ["confine", { s: diZona(q) }]])),
+  "area:calvario": ["confine", { s: diZona("calvario") }],
+  // Rione del centro storico di Sambiase, senza un perimetro proprio.
+  "quartiere:cafaldo": ["isolati", { s: diZona("sambiase-centro-storico") }],
   "area:litorale-lametino": ["confine", { z: zona("E26") }],
   "area:lungomare-falcone-borsellino": ["confine", { z: zona("E26") }],
   // La statale non ha civici: vale il tracciato dei chilometri ACI nel comune.
@@ -656,9 +664,10 @@ function interno({ coordinates }) {
 }
 const analisi = {
   edizione: catalogo.edizione, data: catalogo.data, comuni: catalogo.comuni, tipi: catalogo.tipi,
+  origini: catalogo.origineDelNome, fonti: catalogo.fonti,
   citta: datiDi(censimento),
   zone: catalogo.zone.map((z, i) => ({
-    id: z.id, nome: z.nome, comune: z.comune, tipo: z.tipo, dove: z.dove,
+    id: z.id, nome: z.nome, comune: z.comune, tipo: z.tipo, dove: z.dove, nomeDa: z.nomeDa, fonti: z.fonti,
     ...(antico[i] < 0.95 ? { parte: tondo(antico[i], 2) } : {}),
     sezioni: z.sezioni.length, km2: tondo(kmDiZona[i], 2),
     vicine: [...contatti[i]].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([k]) => catalogo.zone[k].id),
@@ -667,6 +676,11 @@ const analisi = {
   // Un numero è la zona, una lista è zona e quota. Chi manca riguarda tutto il comune.
   luoghi: Object.fromEntries([
     ...Object.entries(registro.luoghi).map(([id, l]) => [id, quote(l)]),
+    // Senza un perimetro restano fuori dalle mappe, ma la zona è documentata.
+    ...Object.entries(catalogo.luoghiSenzaPerimetro).map(([id, { zona }]) => {
+      assert(!registro.luoghi[id], "Il luogo ha già un perimetro: " + id);
+      return [id, catalogo.zone.findIndex((z) => z.id === zona)];
+    }),
     ...sezioni.map((s) => ["sez:" + s.id, zonaDellaSezione.get(numeroDi(s.id))]),
     ...catasto.map((c, i) => ["foglio:" + c.id, quote({ m: "confine", f: [i] })]),
   ].filter(([, q]) => q !== null)),
@@ -679,7 +693,7 @@ const scaricabile = {
   features: catalogo.zone.map((z, i) => ({
     type: "Feature", id: sito + z.id,
     properties: {
-      id: z.id, nome: z.nome, comune_storico: catalogo.comuni[z.comune], tipo: z.tipo, dove: z.dove, km2: tondo(kmDiZona[i], 3),
+      id: z.id, nome: z.nome, comune_storico: catalogo.comuni[z.comune], tipo: z.tipo, nome_da: z.nomeDa, fonti_nome: z.fonti.map((f) => catalogo.fonti[f].url).join(" "), dove: z.dove, km2: tondo(kmDiZona[i], 3),
       sezioni: z.sezioni, ...datiDi(perZona[i]),
     },
     geometry: { type: "MultiPolygon", coordinates: contorni[i].coordinates.map((p) => p.map((a) => a.map((q) => q.map((n) => +n.toFixed(6))))) },

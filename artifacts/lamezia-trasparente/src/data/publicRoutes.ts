@@ -342,7 +342,7 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   },
   {
     path: "/zone",
-    rationale: "Catalogo delle 31 zone di analisi. Uniscono sezioni ISTAT intere e sono dichiarate come confini del progetto, non del Comune.",
+    rationale: "Catalogo delle zone di analisi. Uniscono sezioni ISTAT intere e sono dichiarate come confini del progetto, non del Comune.",
   },
   {
     path: "/atlante-notturno",
