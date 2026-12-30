@@ -151,7 +151,7 @@ export function Guida() {
       />
       <SectionCover section="progetto" title="Mappa del sito" />
       <div className="map-controls">
-        <div className="map-search" role="search" aria-label="Mappa del sito">
+        <div className="map-search civic-search" role="search" aria-label="Mappa del sito">
           <Search aria-hidden="true" size={20} />
           <input
             ref={input}
@@ -176,7 +176,7 @@ export function Guida() {
         </div>
         <div className="map-display">
           <div
-            className="map-order"
+            className="map-order civic-switch"
             role="group"
             aria-label="Ordina le sezioni"
           >

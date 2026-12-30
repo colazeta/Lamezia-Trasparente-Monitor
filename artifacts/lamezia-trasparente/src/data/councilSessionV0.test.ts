@@ -1102,8 +1102,8 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4260",
       documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
     });
-    expect(first?.contextResearch.checkedAt).toBe("2026-12-29T04:53:00+01:00");
-    expect(first?.contextResearch.articles).toHaveLength(9);
+    expect(first?.contextResearch.checkedAt).toBe("2026-12-30T04:56:00+01:00");
+    expect(first?.contextResearch.articles).toHaveLength(10);
     const gazzettaReplayDay = "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/29/lamezia-seduta-monstre-del-consiglio-nuove-aliquote-per-i-tributi-locali-dc882dc8-3260-412a-a68b-d81c3812bc9f/";
     expect(first?.contextResearch.articles.filter(({ url }) => url === gazzettaReplayDay)).toEqual([
       expect.objectContaining({
@@ -1168,7 +1168,23 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4276",
       documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
     });
-    expect(last?.contextResearch.articles).toHaveLength(4);
+    expect(last?.contextResearch.checkedAt).toBe("2026-12-30T04:56:00+01:00");
+    expect(last?.contextResearch.articles).toHaveLength(5);
+    const december30Preview = "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/30/lamezia-terme-consiglio-comunale-infuocato-su-attivita-culturali-e-di-fine-anno-12ff085f-5a90-49ac-9784-dfaf76a0b810/";
+    expect(first?.contextResearch.articles.filter(({ url }) => url === december30Preview)).toEqual([
+      expect.objectContaining({
+        publishedAt: "2026-12-30T03:30:00+01:00",
+        relationship: "same_session",
+        relevanceNote: expect.stringMatching(/28 dicembre.*2026\/4260.*non certifica/),
+      }),
+    ]);
+    expect(last?.contextResearch.articles.filter(({ url }) => url === december30Preview)).toEqual([
+      expect.objectContaining({
+        publishedAt: "2026-12-30T03:30:00+01:00",
+        relationship: "same_session",
+        relevanceNote: expect.stringMatching(/30 dicembre.*portualità.*2026\/4276.*non attesta/),
+      }),
+    ]);
     for (const session of [first, last]) {
       const preview = session?.contextResearch.articles.filter((item) => item.url.includes("6648f60e-f620-4e4e-b4ed-186ae56eebe1"));
       expect(preview).toHaveLength(1);

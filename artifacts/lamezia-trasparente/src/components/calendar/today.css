@@ -5,7 +5,7 @@
   min-height: 2.75rem;
   margin: 0.75rem 0;
   color: hsl(var(--primary));
-  font-size: 0.95rem;
+  font-size: var(--type-15);
   font-weight: 620;
 }
 .calendar-index:hover {
@@ -20,17 +20,17 @@
   padding: 1rem;
   color: hsl(var(--foreground));
   background: color-mix(in srgb, hsl(var(--brand)) 6%, hsl(var(--background)));
-  border-radius: 1rem;
+  border-radius: var(--corner-sheet);
 }
 .calendar-today img {
   width: clamp(5rem, 15vw, 11rem);
   aspect-ratio: 1.75;
   object-fit: cover;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
 }
 .calendar-today-date {
   font-weight: 650;
-  font-size: 0.81rem;
+  font-size: var(--type-13);
   color: hsl(var(--brand));
 }
 .calendar-today strong {
@@ -44,7 +44,7 @@
 .calendar-today small {
   display: block;
   color: hsl(var(--muted-foreground));
-  font-size: .75rem;
+  font-size: var(--type-12);
   margin-top: 0.4rem;
 }
 .calendar-today-more {
@@ -55,7 +55,7 @@
   padding: 0.45rem;
   color: hsl(var(--primary));
   font-weight: 620;
-  font-size: 0.92rem;
+  font-size: var(--type-15);
 }
 .calendar-today:hover strong {
   text-decoration: underline;
@@ -77,6 +77,6 @@
   .calendar-today-more {
     margin: 0;
     padding: 0;
-    font-size: 0.84rem;
+    font-size: var(--type-13);
   }
 }

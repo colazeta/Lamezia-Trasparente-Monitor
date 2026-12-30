@@ -82,12 +82,14 @@
   margin: 0;
   padding: 0;
 }
+/* Due classi davanti: acts.css arriva dopo in alcune pagine e a parità di forza
+   vinceva lui, lasciando le righe strette e staccate. */
 .acts-row.decision-entry {
   border: 0;
 }
-.decision-entry > a {
+.acts-row.decision-entry > a {
   display: grid;
-  grid-template-columns: clamp(6.1rem, 26%, 9.5rem) minmax(0, 1fr) 1.3rem;
+  grid-template-columns: clamp(6.1rem, 26%, 9.5rem) minmax(0, 1fr) 1.6rem;
   align-items: stretch;
   gap: 0;
   background: var(--dr-paper);
@@ -95,7 +97,7 @@
   padding: 0;
   min-height: 5.25rem;
 }
-.decision-entry > a:after {
+.acts-row.decision-entry > a:after {
   content: "";
   width: 0.5rem;
   height: 0.5rem;
@@ -104,8 +106,8 @@
   transform: rotate(45deg);
   align-self: center;
 }
-.decision-entry > a > span,
-.decision-entry > a > div {
+.acts-row.decision-entry > a > span,
+.acts-row.decision-entry > a > div {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -113,29 +115,29 @@
   padding: 0.8rem;
   border-bottom: 1px solid var(--dr-rule);
 }
-.decision-entry > a > span {
+.acts-row.decision-entry > a > .decision-act {
   background: var(--dr-sea);
   color: var(--dr-gold);
   font-size: 0.85rem;
   font-weight: 650;
   border-color: hsl(199 29% 30%);
 }
-.decision-entry b {
+.acts-row.decision-entry b {
   font-size: 1.1rem;
   color: white;
 }
-.decision-entry strong {
+.acts-row.decision-entry strong {
   font-size: 1rem;
   line-height: 1.32;
 }
-.decision-entry small,
+.acts-row.decision-entry small,
 .decision-sheet .acts-facts dt {
   color: var(--dr-sub);
 }
-.decision-entry > a:is(:hover, :focus-visible) {
+.acts-row.decision-entry > a:is(:hover, :focus-visible) {
   background: var(--dr-hit);
 }
-.decision-entry > a:hover strong {
+.acts-row.decision-entry > a:hover strong {
   color: var(--dr-text);
 }
 .decision-sheet .acts-facts,
@@ -184,16 +186,32 @@
     gap: 2rem;
     margin-top: 1.5rem;
   }
+  .decisions-controls {
+    position: sticky;
+    top: calc(var(--civic-header) + 1rem);
+    align-self: start;
+  }
   .decisions-controls .acts-filters > div {
     grid-template-columns: 1fr;
   }
   .decisions-toggle {
     display: none !important;
   }
-  .decision-entry > a {
+  .acts-row.decision-entry > a {
+    grid-template-columns: 9rem minmax(0, 1fr) 1.6rem;
     min-height: 4.5rem;
   }
-  .decision-entry strong {
+  .acts-row.decision-entry > a > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    align-items: center;
+    gap: 0.2rem 1.5rem;
+    padding-inline: 1.25rem;
+  }
+  .acts-row.decision-entry > a > div > small {
+    grid-column: 2;
+  }
+  .acts-row.decision-entry strong {
     font-size: 1.07rem;
   }
   .decision-sheet .acts-read > a:first-child {
@@ -204,7 +222,7 @@
 .decisions-results .acts-latest ul {
   margin-top: 0;
 }
-.decisions-results .acts-day + ul {
+.decisions-register .decisions-results .acts-day + ul {
   margin: 0;
 }
 .decisions-controls .acts-filters select {

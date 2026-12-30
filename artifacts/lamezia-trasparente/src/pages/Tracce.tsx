@@ -154,7 +154,7 @@ function Timeline() {
   return (
     <>
       {!words.length && <Overview />}
-      <label className="tr-cerca">
+      <label className="tr-cerca civic-search">
         <Search size={18} aria-hidden />
         <input
           type="search"
@@ -249,7 +249,7 @@ export function Tracce() {
           <h1>
             Tracce <em>del Lametino</em>
           </h1>
-          <nav className="tr-views" aria-label="Vista">
+          <nav className="tr-views civic-views" aria-label="Vista">
             <Link href="/tracce/" aria-current={onMap ? undefined : "page"}>
               Linea del tempo
             </Link>

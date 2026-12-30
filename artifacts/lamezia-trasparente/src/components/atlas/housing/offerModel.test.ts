@@ -31,7 +31,7 @@ describe("offerte residenziali", () => {
     const discount = { ...example, price: 140000, date: "2026-12-29" };
     const items = [
       discount,
-      example,
+      { ...example, date: "2026-12-26" },
       { ...example, id: "rent", market: "rent" as const },
     ];
     expect(snapshot(items, "2026-12", "sale")).toEqual([discount]);

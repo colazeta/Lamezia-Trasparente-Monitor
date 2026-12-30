@@ -60,7 +60,7 @@ function RecipePage({ recipe }: { recipe: Recipe }) {
       </h1>
       <p className="sp-what">{recipe.what}</p>
       {recipe.story.map((paragraph) => (
-        <p className="sp-text" key={paragraph}>
+        <p className="sp-testo" key={paragraph}>
           {paragraph}
         </p>
       ))}
@@ -83,7 +83,7 @@ function RecipePage({ recipe }: { recipe: Recipe }) {
           </ol>
         </section>
       </div>
-      {recipe.note && <p className="sp-note">{recipe.note}</p>}
+      {recipe.note && <p className="sp-nota">{recipe.note}</p>}
       {recipe.words && <Words ids={recipe.words} />}
       <section aria-labelledby="sp-fonti">
         <h2 id="sp-fonti">Da dove viene</h2>
@@ -141,7 +141,7 @@ export function Sapori() {
         {occasions.map((occasion) => (
           <article className="sp-occasion" key={occasion.id}>
             <h3>{occasion.title}</h3>
-            <p className="sp-text">{occasion.text}</p>
+            <p className="sp-testo">{occasion.text}</p>
             {occasion.words.length > 0 && <Words ids={occasion.words} />}
             {occasion.recipes?.map((key) => {
               const recipe = recipeById.get(key)!;
@@ -162,7 +162,7 @@ export function Sapori() {
           {products.map((product) => (
             <li key={product.id}>
               <h3>{product.name}</h3>
-              <p className="sp-text">{product.text}</p>
+              <p className="sp-testo">{product.text}</p>
               <Source source={product.source} />
             </li>
           ))}

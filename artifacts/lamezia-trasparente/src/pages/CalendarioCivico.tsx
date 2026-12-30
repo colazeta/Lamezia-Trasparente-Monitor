@@ -168,7 +168,7 @@ export function CalendarioCivico() {
               ),
             )}
           </nav>
-          <label className="memory-search">
+          <label className="civic-search">
             <Search size={18} aria-hidden />
             <input
               type="search"

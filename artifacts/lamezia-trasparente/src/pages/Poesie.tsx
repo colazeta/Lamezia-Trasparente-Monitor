@@ -277,7 +277,7 @@ export function Poesie() {
           Muratori, operai, geometri, impiegati. Quasi nessuno viveva di versi.
         </p>
       </SectionCover>
-      <label className="pz-search">
+      <label className="civic-search">
         <Search size={18} aria-hidden />
         <input
           type="search"

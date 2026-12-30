@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import "./civicService.css";
+import "./controls.css";
 import { listenForNavigation } from "./navigationIntent";
 import { BottomBar } from "./BottomBar";
 import { BranchStrip } from "./BranchStrip";

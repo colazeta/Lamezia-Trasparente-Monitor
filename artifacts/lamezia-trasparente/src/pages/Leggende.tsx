@@ -112,7 +112,7 @@ export function Leggende() {
       <SectionCover section="tradizioni" title="Leggende" accent="del Lametino">
         <p>I racconti, chi li ha raccolti e che cosa c’è davvero in quei luoghi.</p>
       </SectionCover>
-      <label className="lg-search">
+      <label className="civic-search">
         <Search size={18} aria-hidden />
         <input
           type="search"

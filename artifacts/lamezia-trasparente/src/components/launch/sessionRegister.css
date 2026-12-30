@@ -15,8 +15,6 @@
   gap: 0 0.5rem;
   margin: 0 0 0.5rem;
 }
-.sp-nav,
-.sp-nav button,
 .sp-filter,
 .sp-month,
 .sp-topics strong {
@@ -25,11 +23,10 @@
 }
 .sp-nav {
   flex: 1 0 auto;
-  overflow-wrap: normal;
-  justify-content: space-between;
-  gap: 0.45rem;
 }
-.sp-nav button,
+.civic-service-shell .sp-nav.civic-views {
+  border-bottom-color: transparent;
+}
 .sp-filter {
   justify-content: center;
   min-height: 3rem;
@@ -37,7 +34,6 @@
   font-size: clamp(0.78rem, 3.5vw, 0.95rem);
   border-bottom: 3px solid transparent;
 }
-.sp-nav button[aria-pressed="true"],
 .sp-filter[aria-expanded="true"] {
   border-color: currentColor;
   color: hsl(var(--primary));
@@ -57,7 +53,7 @@
 .sp-month {
   padding: 0.65rem 1rem;
   background: hsl(var(--primary) / 0.09);
-  font-size: 0.9rem;
+  font-size: var(--type-14);
 }
 .sp-month strong::first-letter {
   text-transform: uppercase;
@@ -65,13 +61,13 @@
 .sp-month span,
 .sp-note,
 .sp-info p {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
 }
 .sp-row {
   display: grid;
   grid-template-columns: clamp(4.6rem, 20vw, 7.5rem) minmax(0, 1fr);
   border-bottom: 1px solid hsl(var(--border));
-  font-size: 0.95rem;
+  font-size: var(--type-15);
   overflow-wrap: anywhere;
 }
 .sp-row:hover,
@@ -93,7 +89,7 @@
   font-weight: 700;
 }
 .sp-row b {
-  font-size: 2rem;
+  font-size: var(--type-32);
   line-height: 1.15;
 }
 .sp-row time strong {
@@ -106,7 +102,7 @@
   padding: 1rem 1rem 0;
 }
 .sp-info h4 {
-  font-size: 1.15rem;
+  font-size: var(--type-18);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.03em;
@@ -131,7 +127,7 @@
 }
 .sp-topics strong {
   color: hsl(var(--primary));
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   margin-top: 0.45rem;
 }
 .sp-topics svg {
@@ -150,10 +146,6 @@
   .sp-topics {
     padding: 1.4rem;
   }
-  .sp-nav {
-    max-width: 28rem;
-    margin-right: 2rem;
-  }
 }
 @media (max-width: 47.99rem) {
   .sessions-archive:has(.sp-nav) .sessions-toolbar {
@@ -162,17 +154,17 @@
   .sp-nav ~ .sessions-search {
     flex: 0 0 44px;
   }
-  .sp-nav ~ .sessions-search svg {
-    pointer-events: none;
-    left: 12px;
-  }
-  .sp-nav
-    ~ .sessions-search:not(:focus-within):has(input:placeholder-shown)
-    input {
-    width: 44px;
+  .civic-service-shell .sp-nav ~ .sessions-search:not(:focus-within):has(input:placeholder-shown) {
+    position: relative;
+    justify-content: center;
     padding: 0;
+    border-color: transparent;
+    background: none;
+  }
+  .civic-service-shell .sp-nav ~ .sessions-search:not(:focus-within):has(input:placeholder-shown) > input {
+    position: absolute;
+    inset: 0;
     color: transparent;
-    background: transparent;
   }
   .sp-nav ~ .sessions-search:not(:focus-within) input::placeholder {
     color: transparent;
@@ -182,4 +174,13 @@
     order: 1;
     flex-basis: 100%;
   }
+}
+@media (min-width: 48rem) {
+  .sp-nav {
+    flex-grow: 0;
+    margin-right: 1.25rem;
+  }
+}
+@media (max-width: 22rem) {
+  .civic-service-shell .sp-nav.civic-views { flex: 1 1 0; gap: 0.35rem; }
 }

@@ -126,10 +126,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  border-radius: .8rem;
+  border-radius: var(--corner-panel);
   background: color-mix(in srgb, hsl(var(--primary)) 7%, hsl(var(--background)));
   box-shadow: 0 6px 14px hsl(219 60% 20% / .14);
-  font-size: .75rem;
+  font-size: var(--type-12);
   font-weight: 550;
   line-height: 1.5;
   color: hsl(var(--muted-foreground));
@@ -140,7 +140,7 @@
   padding-block: .23rem;
   font-weight: 650;
 }
-.home-leaf > strong { font-size: 1.5rem; font-weight: 650; letter-spacing: -.05em; line-height: 1.1; color: hsl(var(--foreground)); }
+.home-leaf > strong { font-size: var(--type-24); font-weight: 650; letter-spacing: -.05em; line-height: 1.1; color: hsl(var(--foreground)); }
 [data-motion] .home-leaf {
   animation: home-leaf .62s calc(var(--n) * 150ms) cubic-bezier(.5,.05,.7,.4) both;
 }
@@ -166,7 +166,7 @@
 
 .home-dictionary .home-words { display: block; margin-top: .8rem; }
 .home-words b { display: block; font: 400 2.6rem/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
-.home-words small { display: block; max-width: 24rem; margin-top: .5rem; font-size: 1rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
+.home-words small { display: block; max-width: 24rem; margin-top: .5rem; font-size: var(--type-16); line-height: 1.45; color: hsl(var(--muted-foreground)); }
 @media (max-width: 40rem) { .home-words small { margin-inline: auto; } }
 
 /* Atlases: a map beside the list, or above it on a phone. */
@@ -181,7 +181,7 @@
   display: flex;
   align-items: center;
   min-height: 2.9rem;
-  font-size: .84rem;
+  font-size: var(--type-13);
   line-height: 1.35;
   color: hsl(var(--atlas-panel-foreground) / .86);
 }
@@ -193,7 +193,7 @@
   margin-inline: -.5rem;
   padding: .6rem .5rem;
   border: 0;
-  border-radius: .7rem;
+  border-radius: var(--corner-panel);
   transition: background-color .3s;
 }
 .home-atlases[data-stage] a > svg:first-child { display: block; }

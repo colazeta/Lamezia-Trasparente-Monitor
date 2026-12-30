@@ -1,12 +1,18 @@
 # Le poesie del Lametino
 
-Prima selezione del 20 dicembre 2026. La pagina pubblica `/poesie/` raccoglie versi in dialetto di autori legati al territorio e testimonianze poetiche della stampa locale. La copertura è parziale. Nessuna scheda della prima selezione documenta in modo specifico la parlata di Sant’Eufemia.
+La pagina `/poesie/` parte dai poeti: chi erano, che mestiere facevano, che cosa hanno pubblicato. Poi vengono i canti raccolti nel 1893, che si possono leggere per intero. La copertura è parziale. Le regole comuni sono in [`memorie.md`](memorie.md).
 
-## Percorsi nel sito
+## Tre registri
 
-La home e la ricerca generale aprono l’antologia e le singole schede. L’indice di ricerca usa titoli, firme, estratti e parole collegate. Il profilo di Nicastro o Sambiase nell’Atlante apre il relativo filtro. Il collegamento inverso riguarda l’ambito linguistico documentato e non localizza la scena o il domicilio del poeta. Le schede di ambito generico restano prive di un punto sulla mappa.
+| File | Contenuto |
+| --- | --- |
+| `src/data/poeti.ts` | Sei poeti con mestiere, vita, libri e fonti. Entra solo chi ha notizie biografiche verificabili. Le altre firme restano nell’elenco con i loro versi |
+| `src/data/canti.ts` | Nove canti stampati in «La Calabria» di Luigi Bruzzano, luglio e agosto 1893. Fuori diritti, trascritti dalla scansione, con traduzione nostra riga per riga |
+| `src/data/poesie.ts` | Le poesie, con un estratto breve e il rimando al testo pubblicato |
 
-Il Vocabolario distingue i versi in cui la parola è attestata dai confronti suggeriti dalla redazione. Il filtro per firma riunisce le poesie pubblicate con la stessa firma.
+Indirizzi: `?testo=ID` per una poesia o un canto, `?firma=Nome` per un poeta, `?firma=-` per i testi senza firma, `?q=` per la ricerca. La ricerca guarda titoli, estratti, parole del Vocabolario, mestieri e vite. Il filtro per area non c’è più e i vecchi indirizzi con `?area=` aprono l’elenco.
+
+Per le persone si scrive ciò che le fonti pubbliche raccontano della vita e del lavoro. Su lutti e malattie bastano le date.
 
 ## Fonti e attribuzioni
 
@@ -20,7 +26,7 @@ Il registro è in [poesie.ts](../artifacts/lamezia-trasparente/src/data/poesie.t
 
 ## Aggiornamenti
 
-1. Verificare legame territoriale, lingua, firma e titolo nella pubblicazione. Conservare separatamente il luogo narrato e l’ambito linguistico quando non coincidono. Usare l’area generica in caso di dubbio.
+1. Verificare legame con la città, lingua, firma e titolo nella pubblicazione. Conservare separatamente il luogo narrato e l’ambito linguistico quando non coincidono.
 2. Scegliere un ID stabile per il collegamento `/poesie/?testo=ID`. Se il testo è già tra le poesie del Vocabolario, completare solo i dettagli editoriali e verificare la firma. I nuovi testi del Vocabolario entrano al successivo build. Per una poesia esterna usare `additional`. Se passa al Vocabolario, mantenere l’ID ed eliminare la scheda duplicata.
 3. Scrivere una nota originale e verificare che la citazione breve sia pertinente al commento. Mantenere grafia e a capo leggibili della fonte. La disponibilità in rete non documenta una licenza aperta. Prima di ospitare opere integrali, immagini di pagine, traduzioni o registrazioni, verificare e documentare separatamente diritti e condizioni di riuso.
 4. Per le schede esterne, i rimandi lessicali sono confronti. Per trasformarli in attestazioni, registrare ogni forma con fonte, ambito e localizzatore nel Vocabolario. Controllare periodicamente i collegamenti e rivederli a ogni modifica delle fonti. Nessun recupero automatico di testi da terzi.

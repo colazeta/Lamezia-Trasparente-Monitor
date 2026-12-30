@@ -6,6 +6,7 @@ import type {
 /** Formatta un valore numerico secondo la convenzione italiana. */
 export function formatIndicatorValue(value: number): string {
   return new Intl.NumberFormat("it-IT", {
+    useGrouping: "always",
     maximumFractionDigits: 2,
   }).format(value);
 }

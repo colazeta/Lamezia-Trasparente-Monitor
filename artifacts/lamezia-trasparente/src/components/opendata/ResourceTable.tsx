@@ -64,6 +64,7 @@ import { SnapshotHistory } from "./SnapshotHistory";
 const PAGE_SIZE = 25;
 
 const numberFormatter = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   maximumFractionDigits: 4,
 });
 

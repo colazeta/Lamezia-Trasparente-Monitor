@@ -389,7 +389,10 @@
       "areas": [
         "piana"
       ],
-      "locality": null
+      "locality": null,
+      "atlasIds": [
+        "edificio:bastione-malta"
+      ]
     },
     "piazza-dicembre": {
       "label": "Piazza 5 Dicembre",
@@ -406,7 +409,7 @@
       "areas": [
         "marinella"
       ],
-      "locality": null
+      "locality": "07916010007"
     },
     "san-pietro": {
       "label": "San Pietro Lametino",

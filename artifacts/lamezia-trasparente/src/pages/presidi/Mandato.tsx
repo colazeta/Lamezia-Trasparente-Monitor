@@ -35,7 +35,7 @@ export function Mandato({
   return (
     <section className="pm-period" aria-label="Periodo dei controlli">
       <div
-        className="pm-choices"
+        className="pm-choices civic-switch"
         role="group"
         aria-label="Verifiche per amministrazione"
       >
