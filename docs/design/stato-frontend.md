@@ -72,7 +72,7 @@ I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di
 | `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | Online |
 | `/esplora/mappe` | B5 rivista il 29 dicembre 2026 su indicazione del responsabile: nove temi, una statistica alla volta, un secondo tema come cerchi o linee | #2722, [metodo](../geo/atlante-unico.md) | Online |
 | `/zone` | Catalogo delle zone di analisi e una scheda per zona. Mappa dell’Atlante, confronti a tacche, elenchi con righe intere | [metodo](../geo/zone-di-analisi.md), #2745 | Online |
-| Zone ovunque | La zona è l’unità iniziale in Atlante, Cronache, Vivere Lamezia e Proposte. La tessera della fonte è il dettaglio | [dove si usa](../geo/zone-di-analisi.md#dove-si-usa), #2765 | Da portare in `/temi`, contratti, beni confiscati, Atlante territoriale |
+| Zone ovunque | La zona è l’unità iniziale in Atlante, Atlante dei temi, Cronache, Vivere Lamezia e Proposte. La tessera della fonte è il dettaglio | [dove si usa](../geo/zone-di-analisi.md#dove-si-usa), #2765 | Da portare in contratti, beni confiscati, Atlante territoriale |
 | `/cronaca/` | Registro v2, Scheda, Statistiche v3, mappa dell’Atlante unico | [prototipi](riferimenti-2026-12-28/README.md), #2713, [confronto](confronti/cronache-viste.webp) | Online, mappa e statistiche in revisione |
 | `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | Online |
 

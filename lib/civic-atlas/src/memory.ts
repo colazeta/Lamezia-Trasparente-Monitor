@@ -1,14 +1,20 @@
 import { filterAtlas, geoMode, placeIdsForRecord } from "./query";
 import type { CivicIndex, CivicRecord } from "./types";
 import type { GeoMatch } from "./geography";
+import { entity, isZone, zoneShares } from "./zones";
 
 // Editorial display guard against volatile differences over sparse cohorts.
 // This is not a statistical significance test.
 export const minimumUnits = 5;
 export const minimumResidents = 100;
+/** Zones follow the threshold of their own catalogue. */
+export const minimumZoneResidents = 300;
+export const residentsFloor = (level: string) =>
+  level === "zone" ? minimumZoneResidents : minimumResidents;
 export const comparableBase = (weight: number) => weight + 1e-8 >= minimumUnits;
 
 export const territoryLevels = {
+  zone: "Zone",
   comune: "Comune",
   quartieri: "Quartieri",
   localita: "Località e frazioni ISTAT",
@@ -21,6 +27,7 @@ export const territoryLevels = {
 export type TerritoryLevel = keyof typeof territoryLevels;
 
 export function territoryLevel(place: GeoMatch): TerritoryLevel {
+  if (isZone(place.id)) return "zone";
   if(place.kind==="comune")return "comune";
   if (place.id.startsWith("sez:")) return "sezioni";
   if (place.id.startsWith("foglio:")) return "fogli";
@@ -109,12 +116,19 @@ export function activitySeries(records: CivicRecord[], monthly: boolean) {
     }));
 }
 
-type UnitMap = Map<string, Set<string>>;
-function addUnit(units: UnitMap, key: string | undefined, ids: string[]) {
-  if (!key || !ids.length) return;
-  const set = units.get(key) ?? new Set<string>();
-  for (const id of ids) set.add(id);
-  units.set(key, set);
+type UnitMap = Map<string, Map<string, number>>;
+/** Named places weigh the same. Zones weigh as much of the place as they hold. */
+function addUnit(
+  units: UnitMap,
+  key: string | undefined,
+  areas: Map<string, number>,
+  shared: boolean,
+) {
+  if (!key || !areas.size) return;
+  const unit = units.get(key) ?? new Map<string, number>();
+  for (const [id, weight] of areas)
+    unit.set(id, shared ? (unit.get(id) ?? 0) + weight : 1);
+  units.set(key, unit);
 }
 
 // Fractional counting applies to shares only. The profile always shows the
@@ -122,8 +136,9 @@ function addUnit(units: UnitMap, key: string | undefined, ids: string[]) {
 function allocate(units: UnitMap) {
   const weights = new Map<string, number>();
   for (const areas of units.values()) {
-    for (const id of areas)
-      weights.set(id, (weights.get(id) ?? 0) + 1 / areas.size);
+    const total = [...areas.values()].reduce((n, weight) => n + weight, 0);
+    for (const [id, weight] of areas)
+      weights.set(id, (weights.get(id) ?? 0) + weight / total);
   }
   return weights;
 }
@@ -174,27 +189,35 @@ export function territoryComparison(
   const grouped = new Map<string, CivicRecord[]>();
   const administrative: UnitMap = new Map(),
     demand: UnitMap = new Map();
-  const members = Object.values(data.places).filter(
-    (p) => territoryLevel(p) === level,
-  );
+  const byZone = level === "zone";
+  const members = byZone
+    ? Object.values(data.zones?.places ?? {})
+    : Object.values(data.places).filter((p) => territoryLevel(p) === level);
+  const census = byZone ? data.zones?.population : data.population?.byPlace;
   const pool = new Set(members.map((p) => p.id));
   const withPopulation = new Set(
     members
-      .filter((p) => (data.population?.byPlace[p.id]?.population ?? 0) > 0)
+      .filter((p) => (census?.[p.id]?.population ?? 0) > 0)
       .map((p) => p.id),
   );
   const populationTotal = [...withPopulation].reduce(
-    (n, id) => n + data.population!.byPlace[id].population!,
+    (n, id) => n + census![id].population!,
     0,
   );
   for (const row of rows) {
-    const ids = placeIdsForRecord(data, row).filter((id) => pool.has(id));
-    for (const id of ids) {
+    const ids = byZone
+      ? zoneShares(data, row)
+      : new Map(
+          placeIdsForRecord(data, row)
+            .filter((id) => pool.has(id))
+            .map((id) => [id, 1]),
+        );
+    for (const id of ids.keys()) {
       if (!grouped.has(id)) grouped.set(id, []);
       grouped.get(id)!.push(row);
     }
-    addUnit(administrative, attentionKey(row), ids);
-    addUnit(demand, demandKey(row), ids);
+    addUnit(administrative, attentionKey(row), ids, byZone);
+    addUnit(demand, demandKey(row), ids, byZone);
   }
   const attentionWeights = allocate(administrative);
   const demandWeights = allocate(demand);
@@ -217,7 +240,7 @@ export function territoryComparison(
   return members.map((place) => {
     const id = place.id;
     const records = grouped.get(id) ?? [];
-    const population = data.population?.byPlace[id];
+    const population = census?.[id];
     const residents = population?.population ?? null;
     const weightedAttention = attentionWeights.get(id) ?? 0;
     const weightedRequests = demandWeights.get(id) ?? 0;
@@ -263,7 +286,7 @@ export function territoryComparison(
           : null,
       perThousand:
         residents != null &&
-        residents >= minimumResidents &&
+        residents >= residentsFloor(level) &&
         comparableBase(comparableAttention)
           ? (1000 * weightedAttention) / residents
           : null,
@@ -287,9 +310,9 @@ export function territoryProfile(
   query: URLSearchParams,
   id: string,
 ): TerritoryProfile {
-  if (!Object.hasOwn(data.places, id))
-    throw new Error("Luogo assente dall’indice");
-  return territoryComparison(data, query, territoryLevel(data.places[id])).find(
+  const place = entity(data, id);
+  if (!place) throw new Error("Luogo assente dall’indice");
+  return territoryComparison(data, query, territoryLevel(place)).find(
     (p) => p.place.id === id,
   )!;
 }

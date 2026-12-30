@@ -102,6 +102,8 @@ export type CivicIndex = {
     fundamental: boolean;
   };
   places: Record<string, GeoMatch>;
+  /** The unit of comparison. Added by the static build. */
+  zones?: import("./zones").AnalysisZones;
   records: CivicRecord[];
   sections: Record<string, string[]>;
 };

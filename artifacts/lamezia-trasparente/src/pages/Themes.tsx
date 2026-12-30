@@ -21,15 +21,19 @@ import {
   civicKinds,
   civicPhases,
   distribution,
+  entity,
   filterAtlas,
   geoModes,
   geoFilters,
   geoMode,
   identity,
+  isZone,
   linkedRecords,
   recordLinks,
   placeIdsForRecord,
   useCivicAtlas,
+  zoneHref,
+  zoneShares,
   type CivicIndex,
   type CivicRecord,
 } from "@/lib/civicAtlas";
@@ -429,7 +433,8 @@ function Explorer({
     rows.splice(rows.indexOf(selected), 1);
     rows.unshift(selected);
   }
-  const place = Object.hasOwn(index.places, area) ? index.places[area] : null;
+  const place = entity(index, area) ?? null;
+  const zone = isZone(area) ? place : null;
   const group = query.get("registro") ?? "";
   const selectedGroup =
     place && Object.hasOwn(memoryGroups, group) ? (group as MemoryGroup) : null;
@@ -458,7 +463,17 @@ function Explorer({
   const phases = new Map(distribution(except("fase"), (r) => [r.phase]));
   const kinds = new Map(distribution(except("tipo"), (r) => [r.kind]));
   const topics = distribution(rows, (r) => r.themes.map((t) => t.id));
-  const places = distribution(rows, (r) => placeIdsForRecord(index, r));
+  // Zones first. Inside a zone, the places that its records name.
+  const byZone = !!index.zones && !zone;
+  const places = distribution(rows, (r) =>
+    byZone
+      ? [...zoneShares(index, r).keys()]
+      : zone
+        ? r.placeIds.filter((id) =>
+            index.zones!.links[id]?.some(([z]) => z === area),
+          )
+        : placeIdsForRecord(index, r),
+  );
   const geocoded = rows.filter((r) => r.placeIds.length).length;
   const catalogue = useMemo(() => {
     const themes = new Map(
@@ -475,9 +490,14 @@ function Explorer({
       [...entries].sort((a, b) =>
         a[1].localeCompare(b[1], "it", { numeric: true }),
       );
+    const zones = new Map(
+      Object.values(index.zones?.places ?? {}).map((z) => [z.id, z.label]),
+    );
     return {
       themes,
       locations,
+      zones,
+      zoneChoices: alphabetical(zones),
       topicChoices: alphabetical(themes),
       areaChoices: alphabetical(locations),
     };
@@ -528,14 +548,25 @@ function Explorer({
           >
             <option value="">Tutti i luoghi</option>
             <option value="nd">Senza luogo</option>
-            {place && !catalogue.locations.has(area) && (
+            {place && !zone && !catalogue.locations.has(area) && (
               <option value={area}>{place.label}</option>
             )}
-            {catalogue.areaChoices.map(([id, name]) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
+            {catalogue.zoneChoices.length > 0 && (
+              <optgroup label="Zone">
+                {catalogue.zoneChoices.map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            <optgroup label="Luoghi nominati negli atti">
+              {catalogue.areaChoices.map(([id, name]) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
         <label>
@@ -606,7 +637,11 @@ function Explorer({
             </p>
           )}
         </div>
-        {(geocoded > 0 || place) && (
+        {zone ? (
+          <Link href={zoneHref(zone.id)}>
+            <MapPinned size={18} aria-hidden /> Apri la zona
+          </Link>
+        ) : (geocoded > 0 || place) && (
           <Link href={"/atlante-territoriale?" + map}>
             <MapPinned size={18} aria-hidden />{" "}
             {mapped ? "Vedi sulla mappa" : "Apri l’Atlante territoriale"}
@@ -647,9 +682,9 @@ function Explorer({
           select={(id) => change("argomento", id)}
         />
         <Ranking
-          title="Luoghi"
+          title={byZone ? "Zone" : "Luoghi"}
           items={places}
-          names={catalogue.locations}
+          names={byZone ? catalogue.zones : catalogue.locations}
           active={area}
           select={(id) => change("luogo", id)}
         />
@@ -922,9 +957,7 @@ export function Themes() {
                   ? "/temi?" + query
                   : comparisonUrl(
                       query,
-                      Object.hasOwn(data.places, id)
-                        ? data.places[id]
-                        : undefined,
+                      entity(data, id),
                     )
               }
               aria-current={board ? "page" : undefined}

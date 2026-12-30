@@ -29,7 +29,9 @@ export type GeoMatch = {
     | "localita"
     | "strada"
     | "edificio"
-    | "microarea";
+    | "microarea"
+    /** An analysis zone. Never produced by text recognition: see zones.ts. */
+    | "zona";
   /** Confidence in the textual identification, never in the intervention. */
   confidence: "alta" | "media" | "bassa";
   source: string;

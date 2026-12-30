@@ -55,7 +55,7 @@ export const ATLAS = branch("mappe", "Atlante", [
   [atlases.roads.href, "Incidenti", "Sicurezza stradale. Copertura parziale"],
   [atlases.environment.href, "Ambiente", "Segnali termici e qualità dell’aria. Copertura parziale"],
   [atlases.night.href, "Notte", "Luce e traffico. 30 tratti da verificare"],
-  [atlases.themes.href, "Temi", "Atti e proposte, quartiere per quartiere"],
+  [atlases.themes.href, "Temi", "Atti e proposte, zona per zona"],
   [atlases.elections.href, "Elezioni", "Comunali 2025 per sezione. Confini stimati"],
 ]);
 

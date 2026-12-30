@@ -263,6 +263,7 @@ export async function refreshAtlas(
     reconcileGeography({
       ...current,
       population: base.population,
+      zones: base.zones,
       streetAreas: base.streetAreas,
       placeLinks: base.placeLinks,
       articleIndex: base.articleIndex,

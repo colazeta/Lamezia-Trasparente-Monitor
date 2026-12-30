@@ -10,6 +10,8 @@ import {
   territoryLevel,
   territoryProfile,
 } from "./memory";
+import { filterAtlas, recordsForPlace } from "./query";
+import { entity } from "./zones";
 import type { GeoMatch } from "./geography";
 import type { CivicIndex, CivicKind, CivicRecord } from "./types";
 import type { PopulationArea } from "./population";
@@ -510,4 +512,39 @@ test("rejects income without a matching project, public source or valid reportin
         ),
       /Invalid funding/,
     );
+});
+
+test("zones divide a record by the share of each place, never «a Nicastro»", () => {
+  const zone = (id: string) => ({ ...place("zona:" + id, "zona"), label: id });
+  const data: CivicIndex = {
+    ...index(
+      [
+        ...["a", "b", "c", "d"].map((id) => row(id, "delibera", ["anncsu:1"])),
+        row("e", "delibera", ["area:x", "quartiere:nicastro"]),
+        row("f", "delibera", ["quartiere:nicastro"]),
+      ],
+      [place("anncsu:1", "strada"), place("area:x", "microarea"), place("quartiere:nicastro", "quartiere")],
+    ),
+    zones: {
+      places: { "zona:uno": zone("uno"), "zona:due": zone("due"), "zona:tre": zone("tre") },
+      population: { "zona:uno": area(1000), "zona:due": area(1000), "zona:tre": area(200) },
+      links: { "anncsu:1": [["zona:uno", 0.75], ["zona:due", 0.25]], "area:x": [["zona:due", 1]] },
+    },
+  };
+  assert.equal(territoryLevel(data.zones!.places["zona:uno"]), "zone");
+  const [uno, due, tre] = territoryComparison(data, noFilters, "zone");
+  close(uno.weightedAttention, 3);
+  close(due.weightedAttention, 2);
+  close(tre.weightedAttention, 0);
+  // The register shows the whole record in every zone it touches.
+  assert.deepEqual([uno, due, tre].map((p) => p.attention), [4, 5, 0]);
+  assert.equal(uno.totals.attention, 5);
+  close(uno.perThousand, 3);
+  assert.equal(tre.perThousand, null, "under 300 residents a rate says nothing");
+  assert.equal(filterAtlas(data, new URLSearchParams({ luogo: "zona:due" })).length, 5);
+  assert.equal(recordsForPlace(data, "zona:uno").length, 4);
+  assert.equal(territoryProfile(data, noFilters, "zona:due").residents, 1000);
+  // Zones are a unit, not a place of the register.
+  assert.equal(entity(data, "zona:uno")?.label, "uno");
+  assert.equal(entity(data, "zona:nessuna"), undefined);
 });

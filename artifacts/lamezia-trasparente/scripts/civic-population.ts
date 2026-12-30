@@ -144,3 +144,11 @@ export function populationContext(
     },
   };
 }
+
+/** The same count over any group of whole sections, such as an analysis zone. */
+export function populationOf(rows: readonly CensusFeature[]) {
+  const area = emptyArea();
+  for (const { properties } of rows) accumulate(area, properties);
+  return area;
+}
+export type { CensusFeature };

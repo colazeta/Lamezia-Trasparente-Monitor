@@ -218,6 +218,37 @@ describe("Memoria amministrativa", () => {
       profile().getByRole("button", { name: /Fondi PNRR/ }),
     ).toHaveTextContent("n.d.");
   });
+  it("opens on the zones of the catalogue when the edition has them", () => {
+    const bella = "zona:bella";
+    index.zones = {
+      places: {
+        [bella]: {
+          id: bella,
+          label: "Bella",
+          kind: "zona",
+          confidence: "alta",
+          source: "Catalogo delle zone",
+        },
+      },
+      population: { [bella]: area(3528) },
+      links: { [fronti]: [[bella, 1]] },
+    };
+    try {
+      openAtlas("?vista=territori");
+      expect(screen.getByLabelText("Livello territoriale")).toHaveValue("zone");
+      fireEvent.click(screen.getByRole("link", { name: /^Bella/ }));
+      expect(screen.getByLabelText("Luogo")).toHaveDisplayValue("Bella");
+      expect(screen.getByRole("link", { name: "Apri la zona" })).toHaveAttribute(
+        "href",
+        "/zone/bella",
+      );
+      // Inside a zone the ranking lists the places its records name.
+      expect(screen.getByRole("heading", { name: "Luoghi" })).toBeVisible();
+      expect(screen.getAllByRole("article")).toHaveLength(4);
+    } finally {
+      delete index.zones;
+    }
+  });
   it("exports the filtered profile, decimal shares and missing values, escaping spreadsheet formulas", () => {
     const query = new URLSearchParams(
       "vista=territori&livello=localita&misura=demandGap&anno=2026&cercaArea=fronti",

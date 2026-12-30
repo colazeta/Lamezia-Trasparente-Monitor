@@ -14,9 +14,11 @@ Il 30 dicembre 2026 il responsabile ha chiesto di portare questa unità ovunque.
 | Cronache, mappa e filtro | Località ISTAT, sezioni catastali, zone OMI | Zone. I luoghi scritti nelle fonti sono il dettaglio |
 | Vivere Lamezia | «Nicastro», «Sambiase» e altri nomi scritti a mano | Zone, dal punto della sede |
 | Proposte civiche | Quattro aree di massima | Zone, dai punti o dai luoghi nominati |
+| Atlante dei temi | «Luoghi» con quartieri, vie ed edifici insieme | Zone in classifica e in testa al filtro. Dentro una zona, i luoghi che i suoi atti nominano |
+| Confronto fra territori | Quartieri, senza residenti | Zone, con i residenti: atti ogni 1.000 abitanti, quota di atti e quota di popolazione |
 | Scheda della zona | Censimento, atti, cronaca, eventi | Anche prezzi, autobus e bici |
 
-Restano da portare: Atlante dei temi e confronto fra territori (`/temi`), filtro dei contratti, beni confiscati, Atlante territoriale.
+Restano da portare: filtro dei contratti, beni confiscati, Atlante territoriale.
 
 **Il voto non si riporta sulle zone.** Si conta nella sezione elettorale, i confini delle sezioni sono stimati e circa un quarto dei residenti sta fuori dalla zona prevalente della sua sezione. La [decisione di pubblicazione](atlante-elettorale-2025.md) esclude di dire come vota una frazione. Nell’Atlante le zone danno a quelle tessere i confini e i nomi.
 
@@ -176,6 +178,7 @@ La cronaca segue la [sua regola](../cronaca.md#luoghi-e-perimetri): perimetri di
 [`zoneLuoghi.json`](../../artifacts/lamezia-trasparente/src/data/zoneLuoghi.json) è l’indice che serve a chi non carica la mappa: la zona di sedi, proposte e luoghi di Cronache. Lo scrive lo stesso generatore, a ogni build.
 
 - **Sedi.** La zona in cui cade il punto. Se il punto è indicativo e la fonte scrive il nome di una zona, vale quel nome.
+- **Atti.** L’indice civico (`atlante-civico.json`) ha un campo `zones` con le zone, i residenti e la quota di ogni luogo. Le zone stanno fuori da `places`: sono un’unità, non un luogo nominato da una fonte.
 - **Proposte.** I punti verificati. Senza, o se il punto rappresenta un’area, i luoghi nominati che il repertorio riconosce: 75 proposte su 147, prima 21. Una via nota solo dai civici vale se non c’è un luogo più sicuro.
 
 Ontologia: `lt:AnalysisZone`, sottoclasse di `lt:PlaceIdentity`, in [`territory.ttl`](../../artifacts/lamezia-trasparente/public/semantic/territory.ttl). `lt:composedOfCensusSection` lega la zona alle sue sezioni, `lt:analysisZone` un luogo alle sue zone.
