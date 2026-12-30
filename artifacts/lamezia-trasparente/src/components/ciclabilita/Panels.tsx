@@ -283,7 +283,8 @@ export function AccessPanel({
         </p>
         <small>
           Fuori dal calcolo ci sono {integer(info.missing)} residenti senza
-          tempo stimabile. Per {sections.length - info.matched} sezioni su{" "}
+          tempo stimabile. Per {sections.length - info.matched}{" "}
+          {sections.length - info.matched === 1 ? "sezione" : "sezioni"} su{" "}
           {sections.length} manca la popolazione 2023.
         </small>
       </div>
