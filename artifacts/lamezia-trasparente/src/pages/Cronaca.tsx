@@ -23,6 +23,7 @@ import {
   periodo,
   voci,
   vuoti,
+  soloNelComune,
   zoneDellEpisodio,
   type Episodio,
 } from "@/lib/cronaca";
@@ -139,7 +140,7 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno, vicini, apr
           </p>
         )}
         <p className="cr-where">
-          {item.luogo.livello !== "Comune" && <span>{nomiZone(zoneDellEpisodio(item)) || item.luogo.nome}</span>}
+          {item.luogo.livello !== "Comune" && <span>{(!soloNelComune(item) && nomiZone(zoneDellEpisodio(item))) || item.luogo.nome}</span>}
           <span>{item.sources.length} {item.sources.length === 1 ? "articolo" : "articoli"}</span>
         </p>
       </div>
@@ -170,7 +171,7 @@ function Scheda({ item, aperta, mostra, prima, scegli, filtraGiorno, vicini, apr
                     aria-label={"Mostra sulla mappa " + item.luogo.nome + " · " + item.title}>
                     <MapPin size={15} aria-hidden="true" />{item.luogo.nome}
                   </button>
-                  <small>{item.luogo.perimetro ?? "Area indicativa"}</small>
+                  <small>{soloNelComune(item) ? `Una delle ${zoneDellEpisodio(item).length} zone` : item.luogo.perimetro ?? "Area indicativa"}</small>
                 </figcaption>
               </figure>
             )}
@@ -401,6 +402,8 @@ export function Cronaca() {
   const corrente = Math.max(1, Math.min(totalePagine, limite / vociPerPagina));
   const inizio = (corrente - 1) * vociPerPagina;
   const n = numeroArticoli(risultati);
+  // Scelta una zona, chi è noto solo «a Nicastro» si legge, ma detto a parte.
+  const larghi = zonaCitta(f.luogo.slice(5)) ? risultati.flatMap((e) => soloNelComune(e) ?? []) : [];
   const anni = [...new Set(archivio.map(e => e.temporal.start.slice(0, 4)))];
   const periodi = [...new Set(archivio.map(periodo))];
   const testate = [
@@ -457,7 +460,7 @@ export function Cronaca() {
   ];
   const mappa = vista === "Mappa" && (
     <Suspense fallback={<MapSkeleton className="cr-attesa" />}>
-      <Mappa items={filtra(base, { ...f, luogo: zonaCitta(f.luogo.slice(5)) ? f.luogo : "" })} selezione={f.luogo} scegli={luogo => modifica({ luogo })}
+      <Mappa items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo} scegli={luogo => modifica({ luogo })}
         tutta={tutta} cambia={valore => {
           setTutta(valore);
           modifica({ luogo: "", ...(!valore && f.famiglia === "Cronaca generale" ? { famiglia: "", tipo: "" } : {}) });
@@ -814,6 +817,12 @@ export function Cronaca() {
               <span className="cr-outlets">
                 {testate.length} {testate.length === 1 ? "testata" : "testate"}
               </span>
+            )}
+            {larghi.length > 0 && (
+              <p>
+                {larghi.length} {larghi.length === 1 ? "noto" : "noti"} solo «a{" "}
+                {larghi[0].nome}», senza una zona precisa.
+              </p>
             )}
           </div>
           {risultati.length === 0 && (

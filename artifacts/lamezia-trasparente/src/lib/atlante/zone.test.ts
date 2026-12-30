@@ -87,21 +87,57 @@ describe("i luoghi nelle zone", () => {
   });
 
   it("divide un fatto prima fra i luoghi, poi fra le zone", () => {
-    const parti = ripartisci(["quartiere:bella", "quartiere:savutano", "comune"], zone);
+    const { parti, comune } = ripartisci(["quartiere:bella", "quartiere:savutano", "comune"], zone);
     expect([...parti.values()]).toEqual([0.5, 0.5]);
-    expect(ripartisci(["comune"], zone).size).toBe(0);
+    expect(comune).toBe("");
+    expect(ripartisci(["comune"], zone).parti.size).toBe(0);
+  });
+
+  it("divide «a Nicastro» fra le zone comprese, in base ai residenti", () => {
+    for (const [luogo, lettera, quante] of [["quartiere:nicastro", "A", 18], ["catasto:B", "B", 12], ["loc:07916010011", "C", 9]] as const) {
+      const comprese = zone.zone.filter((z) => z.comune === lettera), residenti = comprese.reduce((n, z) => n + z.dati.residenti, 0);
+      expect(comprese).toHaveLength(quante);
+      const { parti, comune, sicure } = ripartisci([luogo], zone);
+      expect(comune).toBe(lettera);
+      expect(sicure.size).toBe(0);
+      expect(parti.size).toBe(quante);
+      for (const [i, q] of parti) expect(q).toBeCloseTo(zone.zone[i].dati.residenti / residenti, 9);
+    }
+    // Vale anche per un teatro di cui si sa solo il vecchio comune.
+    expect(ripartisci(["edificio:teatro-costabile"], zone)).toEqual(ripartisci(["quartiere:sambiase"], zone));
+    // Chi sta nell’abitato di Sant’Eufemia ha già una zona.
+    expect(nomeDi("edificio:media-sant-eufemia")).toEqual(["sant-eufemia"]);
+    expect(nomeDi("area:ponte-sant-antonio")).toEqual(["nicastro-centro-storico"]);
+  });
+
+  it("al nome largo preferisce il luogo preciso che ci sta dentro", () => {
+    expect(ripartisci(["quartiere:nicastro", "anncsu:1245568"], zone)).toEqual(ripartisci(["anncsu:1245568"], zone));
+    // Un luogo di Nicastro e «Sambiase» sono due posti diversi.
+    const { parti, comune, sicure, presunte } = ripartisci(["anncsu:1245568", "quartiere:sambiase"], zone);
+    const bella = zone.zone.findIndex((z) => z.id === "bella");
+    expect([parti.size, presunte.size, comune]).toEqual([13, 12, ""]);
+    expect([...sicure]).toEqual([bella]);
+    expect(parti.get(bella)).toBe(0.5);
+    for (const luoghi of [["loc:07916010008", "quartiere:nicastro"], ["quartiere:nicastro", "loc:07916010008"]])
+      expect(ripartisci(luoghi, zone)).toEqual(ripartisci(["quartiere:nicastro"], zone));
+    // Due nomi dello stesso comune contano una volta.
+    expect(ripartisci(["catasto:A", "quartiere:nicastro", "quartiere:bella", "quartiere:savutano"], zone).parti.size).toBe(2);
   });
 
   it("separa ciò che sta in una zona da ciò che la attraversa", () => {
     const fatti = [fatto(["quartiere:bella"], "2025-01-01"), fatto(["quartiere:nicastro"]), fatto(["comune"]), fatto(["quartiere:sambiase", "anncsu:1245568"])];
-    const { propri, larghi } = fattiDi("bella", fatti, zone);
+    const { propri, larghi, delComune } = fattiDi("bella", fatti, zone);
     expect(propri.map((f) => f.luogo)).toEqual(["anncsu:1245568", "quartiere:bella"]);
-    expect(larghi.map((f) => f.luogo)).toEqual(["quartiere:nicastro"]);
-    // La cronaca nota solo «a Nicastro» non diventa un episodio di Bella.
-    expect(quoteDi("catasto:A", zone).length).toBeGreaterThan(10);
-    expect(fattiDi("bella", [fatto(["catasto:A"])], zone)).toEqual({ propri: [], larghi: [] });
-    expect(ripartisci(["catasto:A"], zone).size).toBe(0);
-    expect(fattiDi("inesistente", fatti, zone)).toEqual({ propri: [], larghi: [] });
+    expect(larghi).toEqual([]);
+    expect(delComune.map((f) => f.luogo)).toEqual(["quartiere:nicastro"]);
+    // Viale Marconi attraversa Bella e altre zone.
+    expect(fattiDi("bella", [fatto(["strada:Via Guglielmo Marconi"])], zone).larghi).toHaveLength(1);
+    // «A Nicastro, in via Lazio» sta a Bella e in nessun’altra zona di Nicastro.
+    const precisa = [fatto(["quartiere:nicastro", "anncsu:1245568"])];
+    expect(fattiDi("bella", precisa, zone).propri).toHaveLength(1);
+    for (const altra of ["scina", "savutano"])
+      expect(fattiDi(altra, precisa, zone)).toEqual({ propri: [], larghi: [], delComune: [] });
+    expect(fattiDi("inesistente", fatti, zone)).toEqual({ propri: [], larghi: [], delComune: [] });
   });
 });
 
@@ -157,10 +193,20 @@ describe("le statistiche per zona", () => {
 
   it("conserva il numero dei fatti e dice quanti restano fuori", () => {
     const s = statistica("atti"), q = prepara(s, { carta, zone, fatti }, true)!;
-    expect(q.frase).toBe("1 atto in una zona o più. 2 atti senza una zona.");
+    expect(q.frase).toBe("1 atto in una zona o più. 1 diviso fra le zone di Nicastro. 1 senza una zona.");
+    expect(q.posizioni).toEqual([
+      { nome: "In una zona o più", n: 1, grado: "Punto" }, { nome: "Diviso fra le zone di Nicastro", n: 1, grado: "Zona" }, { nome: "Senza perimetro", n: 1 },
+    ]);
     const valori = q.disegno.tipo === "maglia" ? q.disegno.valori : [];
-    expect(valori.reduce<number>((n, v, i) => n + v! * zone.zone[i].km2, 0)).toBeCloseTo(1, 1);
-    expect(q.righe[0]).toMatchObject({ nome: "Bella", href: "/zone/bella" });
+    expect(valori.reduce<number>((n, v, i) => n + v! * zone.zone[i].km2, 0)).toBeCloseTo(2, 9);
+    // Il numero conta chi ha un posto qui, la nota chi è noto solo «a Nicastro».
+    expect(q.righe[0]).toMatchObject({ nome: "Bella", href: "/zone/bella", testo: "1 atto", nota: "su 0,54 km², più una parte di 1 noto solo «a Nicastro»" });
+    expect(q.righe.find((r) => r.nome === "Zangarona")).toMatchObject({ testo: "una parte", detto: "Zangarona: una parte di 1 noto solo «a Nicastro»" });
+    expect(q.righe.some((r) => r.nome === "Savutano")).toBe(false);
+    // Bella ha un indirizzo, le zone di Sambiase solo una parte.
+    const misto = prepara(s, { carta, zone, fatti: { ...fatti, atti: [fatto(["anncsu:1245568", "quartiere:sambiase"])] } }, true)!;
+    expect(misto.frase).toBe("1 atto in una zona o più.");
+    expect(misto.righe.map((r) => r.testo)).toEqual(["1 atto", ...Array(12).fill("una parte")]);
     const [x, y] = inMetri(38.985, 16.3085);
     const qui = zonaIn([38.985, 16.3085], zone)!;
     expect(leggi(q, s, x, y)?.testo).toContain(qui.nome);

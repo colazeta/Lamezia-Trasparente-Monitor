@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
 import { leggiFatti, type Fatto } from "./atlante/carta";
 import type { ZonaCitta } from "./zoneCitta";
-import { zoneDiLuogo } from "./zoneDiLuogo";
+import { tutteLeZone, zoneIndicate, type Indicazione } from "./zoneDiLuogo";
 
 /** Le zone di ogni scheda, dal suo indirizzo: proposte, contratti, delibere. */
-export type ZoneDelleSchede = ReadonlyMap<string, readonly ZonaCitta[]>;
+export type ZoneDelleSchede = ReadonlyMap<string, Indicazione>;
 
 export function componiSchede(atti: readonly Pick<Fatto, "href" | "luoghi">[]): ZoneDelleSchede {
-  const schede = new Map<string, ZonaCitta[]>();
-  for (const { href, luoghi } of atti) {
-    const zone = schede.get(href) ?? [];
-    for (const z of luoghi.flatMap((id) => zoneDiLuogo(id))) if (!zone.includes(z)) zone.push(z);
-    if (zone.length) schede.set(href, zone);
-  }
-  return schede;
+  const luoghiDi = new Map<string, string[]>();
+  for (const { href, luoghi } of atti) luoghiDi.set(href, [...(luoghiDi.get(href) ?? []), ...luoghi]);
+  return new Map([...luoghiDi].flatMap(([href, luoghi]): [string, Indicazione][] => {
+    const dove = zoneIndicate(luoghi);
+    return dove.precise.length || dove.comuni.length ? [[href, dove]] : [];
+  }));
 }
 /** Finché l’indice non arriva, o se manca, il filtro per zona non compare. */
 export function useZoneDelleSchede(): ZoneDelleSchede | null {
@@ -28,6 +27,9 @@ export function useZoneDelleSchede(): ZoneDelleSchede | null {
 /** Le zone presenti fra alcune schede, in ordine alfabetico e con il conteggio. */
 export function contaZone(schede: ZoneDelleSchede | null, indirizzi: readonly string[]) {
   const n = new Map<ZonaCitta, number>();
-  for (const href of indirizzi) for (const z of schede?.get(href) ?? []) n.set(z, (n.get(z) ?? 0) + 1);
+  for (const href of indirizzi) {
+    const dove = schede?.get(href);
+    if (dove) for (const z of tutteLeZone(dove)) n.set(z, (n.get(z) ?? 0) + 1);
+  }
   return [...n].sort(([a], [b]) => a.nome.localeCompare(b.nome, "it"));
 }

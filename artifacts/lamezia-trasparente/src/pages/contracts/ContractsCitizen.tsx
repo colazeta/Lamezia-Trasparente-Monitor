@@ -70,6 +70,7 @@ import { buildContractDossier } from "@/lib/contractDossier";
 import { zonaCitta } from "@/lib/zoneCitta";
 import { zonaInPunto } from "@/lib/zonaInPunto";
 import { contaZone, useZoneDelleSchede } from "@/lib/zoneDelleSchede";
+import { inZona } from "@/lib/zoneDiLuogo";
 import {
   attentionSignals,
   buildSignalContext,
@@ -231,9 +232,7 @@ export function Contracts() {
       asApiList<Contract>(contractsData).filter((contract) => {
         if (
           zona !== "all" &&
-          !schede
-            ?.get(`/contratti/${contract.id}`)
-            ?.some(({ id }) => id === zona) &&
+          !inZona(schede?.get(`/contratti/${contract.id}`), zona) &&
           (contract.latitude == null ||
             contract.longitude == null ||
             zonaInPunto([contract.latitude, contract.longitude])?.id !== zona)
