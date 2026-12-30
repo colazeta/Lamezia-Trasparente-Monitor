@@ -69,7 +69,8 @@
   "luoghiSenzaPerimetro": {
     "anncsu:1245918": { "zona": "barbuto-ferrantazzo", "perche": "Contrada Scordovillo vota alla sezione 58, con Ferrantazzo" },
     "quartiere:timpone": { "zona": "nicastro-centro-storico", "perche": "Rione del centro storico di Nicastro" },
-    "edificio:scuola-scina": { "zona": "scina", "perche": "Via Roberto il Guiscardo 105" }
+    "edificio:scuola-scina": { "zona": "scina", "perche": "Via Roberto il Guiscardo 105" },
+    "area:ponte-sant-antonio": { "zona": "nicastro-centro-storico", "perche": "Via Ponte Sant’Antonio, segnata nella proposta dei residenti" }
   },
   "zone": [
     {

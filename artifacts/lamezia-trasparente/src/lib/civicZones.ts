@@ -1,7 +1,7 @@
 import type { CivicIndex, GeoMatch } from "./civicAtlas";
 import { zonaInPunto } from "./zonaInPunto";
 import { zonaDiSezione, zoneCitta } from "./zoneCitta";
-import { zoneDiLuogo } from "./zoneDiLuogo";
+import { soloComune, zoneDiLuogo, zoneIndicate } from "./zoneDiLuogo";
 
 export const zonaPrefix = "zona:";
 
@@ -37,6 +37,12 @@ export function withZones(index: CivicIndex): CivicIndex {
   }
   for (const [id, place] of Object.entries(index.places)) {
     if (id.startsWith(zonaPrefix)) continue;
+    // «A Nicastro»: tutte le sue zone, in proporzione ai residenti.
+    if (soloComune(id)) {
+      const zone = zoneIndicate([id]).comuni.flatMap((c) => c.zone), residenti = zone.reduce((n, z) => n + z.residenti, 0);
+      places[id] = { ...place, townZones: Object.fromEntries(zone.map((z) => [zonaPrefix + z.id, z.residenti / residenti])) };
+      continue;
+    }
     const known = zoneDiLuogo(id);
     // Un edificio fuori dal repertorio ha comunque una sezione o un punto.
     const own =

@@ -62,11 +62,15 @@ it("raccoglie in una zona chi ci vive e che cosa la riguarda", async () => {
   const vive = screen.getByRole("region", { name: "Chi ci vive" });
   expect(within(vive).getAllByRole("link")).toHaveLength(8);
   expect(within(vive).getByRole("link", { name: /65 anni e più/ })).toHaveAttribute("href", "/esplora/mappe?dato=anziani");
+  const muoversi = screen.getByRole("region", { name: "Abitare e muoversi" });
+  expect(within(muoversi).getAllByRole("link")).toHaveLength(4);
+  expect(within(muoversi).getByRole("link", { name: /Vendita/ })).toHaveAttribute("href", "/esplora/mappe?dato=vendita");
+  expect(within(muoversi).getByText(/Le quotazioni OMI non sono prezzi di mercato/)).toBeVisible();
   const lavori = await screen.findByRole("region", { name: "Lavori e contratti" }, { timeout: 15000 });
   expect(within(lavori).getAllByRole("listitem")).toHaveLength(4);
   expect(within(lavori).queryByText(/altrove/)).toBeNull();
   fireEvent.click(within(lavori).getByRole("button", { name: "Mostra altri 2" }));
-  expect(within(lavori).getByRole("heading", { name: "Anche in altre zone" })).toBeVisible();
+  expect(within(lavori).getByRole("heading", { name: "A Nicastro, senza una zona precisa" })).toBeVisible();
   expect(within(lavori).getByText("Parcheggi di Nicastro")).toBeVisible();
   expect(screen.getByRole("navigation", { name: "Zone vicine" })).toBeVisible();
   const fatta = screen.getByRole("region", { name: "Com’è fatta la zona" });

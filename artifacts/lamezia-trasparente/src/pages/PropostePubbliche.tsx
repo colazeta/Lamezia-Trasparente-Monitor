@@ -35,6 +35,7 @@ import {
   isProposalGeoreferenced,
 } from "@/data/proposalGeography";
 import { contaZone, useZoneDelleSchede } from "@/lib/zoneDelleSchede";
+import { inZona } from "@/lib/zoneDiLuogo";
 import {
   getAvailablePrimaryPaSubjects,
   proposalMatchesPrimaryPaSubject,
@@ -293,9 +294,7 @@ export function PropostePubbliche() {
     }
     if (zona !== ALL) {
       filtered = filtered.filter((proposal) =>
-        schede
-          ?.get(proposalDossierHref(proposal.id))
-          ?.some(({ id }) => id === zona),
+        inZona(schede?.get(proposalDossierHref(proposal.id)), zona),
       );
     }
 
