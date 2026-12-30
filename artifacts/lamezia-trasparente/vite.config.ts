@@ -71,6 +71,7 @@ const repoPublicDataFiles = [
   "data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json",
   "data/processed/territorio/istat_indicator_dictionary.json",
   "data/processed/territorio/beni_confiscati_lamezia.geojson",
+  "data/processed/territorio/beni_confiscati_immobili.json",
   "data/processed/territorio/spatial_layer_manifest.json",
   "data/curated/territorio/beni_confiscati_lamezia_pilot.json",
 ];
