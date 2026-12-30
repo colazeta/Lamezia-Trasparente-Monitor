@@ -10,10 +10,16 @@
   border-bottom: 1px solid var(--hair);
 }
 .hm .vc-zoom button {
+  flex-shrink: 0;
+  white-space: nowrap;
   color: var(--dim);
   padding: 4px 11px;
   border-radius: var(--radius);
   font-size: var(--type-13);
+}
+.hm .vc-zoom select {
+  flex: 1;
+  min-width: 0;
 }
 .hm .vc-zoom button[aria-pressed="true"],
 .hm .vc-zoom button:hover {

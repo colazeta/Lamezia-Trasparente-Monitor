@@ -48,14 +48,14 @@ export const TODAY = branch("oggi", "Oggi", [
 
 export const ATLAS = branch("mappe", "Atlante", [
   ["/zone", "Zone", "Quartieri e frazioni, uno per uno. Confini nostri, non del Comune"],
-  [atlases.territory.href, "Territorio", "Popolazione e sezioni ISTAT"],
+  [atlases.territory.href, "Territorio", "Popolazione, zona per zona"],
   [atlases.housing.href, "Abitare", "Quotazioni e affitti, zona per zona"],
   [atlases.mobility.href, "Mobilità", "Le 18 linee urbane e i tempi di viaggio"],
   [atlases.bike.href, "In bici", "Piste, pendenze e servizi vicini"],
   [atlases.roads.href, "Incidenti", "Sicurezza stradale. Copertura parziale"],
   [atlases.environment.href, "Ambiente", "Segnali termici e qualità dell’aria. Copertura parziale"],
   [atlases.night.href, "Notte", "Luce e traffico. 30 tratti da verificare"],
-  [atlases.themes.href, "Temi", "Atti e proposte, quartiere per quartiere"],
+  [atlases.themes.href, "Temi", "Atti e proposte, zona per zona"],
   [atlases.elections.href, "Elezioni", "Comunali 2025 per sezione. Confini stimati"],
 ]);
 

@@ -1,3 +1,5 @@
+import { etichetteRade } from "@/lib/zoneCitta";
+import { zonaInPunto } from "@/lib/zonaInPunto";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   MapContainer,
@@ -17,9 +19,7 @@ import type { Contract } from "@workspace/api-client-react";
 import {
   LAMEZIA_CENTER,
   macrotemaColor,
-  quartiereLabel,
   useComuneBoundary,
-  useQuartieri,
 } from "@/lib/gis";
 
 function formatEuro(value: number): string {
@@ -35,7 +35,7 @@ export type InterventionsMapProps = {
   selectedId?: number | null;
   onSelect?: (contract: Contract) => void;
   className?: string;
-  // Mostra i confini comunali e i centroidi dei quartieri come livelli di base.
+  // Mostra i confini comunali e i nomi delle zone come livelli di base.
   showBaseLayers?: boolean;
 };
 
@@ -181,7 +181,7 @@ function ClusteredMarkers({
                 <div className="font-semibold leading-snug">{c.title}</div>
                 <div className="text-xs text-muted-foreground">
                   {c.geoAddress ? `${c.geoAddress} · ` : ""}
-                  {quartiereLabel(c.geoQuartiere)}
+                  {zonaInPunto([c.latitude, c.longitude])?.nome}
                 </div>
                 <div className="text-sm font-bold">
                   {c.amount > 0 ? formatEuro(c.amount) : "—"}
@@ -217,7 +217,6 @@ export function InterventionsMap({
   showBaseLayers = true,
 }: InterventionsMapProps) {
   const { data: comune } = useComuneBoundary();
-  const { data: quartieri } = useQuartieri();
 
   const located = useMemo(
     () =>
@@ -265,25 +264,22 @@ export function InterventionsMap({
         />
       ) : null}
 
-      {showBaseLayers && quartieri
-        ? quartieri.features.map((f, i) => {
-            const coords = f.geometry.coordinates as [number, number];
-            return (
-              <CircleMarker
-                key={`q-${i}`}
-                center={[coords[1], coords[0]]}
-                radius={5}
-                pathOptions={{
-                  color: "hsl(220 9% 46%)",
-                  fillColor: "hsl(220 9% 70%)",
-                  fillOpacity: 0.7,
-                  weight: 1,
-                }}
-              >
-                <Tooltip>{String(f.properties.name ?? "")}</Tooltip>
-              </CircleMarker>
-            );
-          })
+      {showBaseLayers
+        ? etichetteRade(1.4).map(({ name, lat, lon }) => (
+            <CircleMarker
+              key={name}
+              center={[lat, lon]}
+              radius={5}
+              pathOptions={{
+                color: "hsl(220 9% 46%)",
+                fillColor: "hsl(220 9% 70%)",
+                fillOpacity: 0.7,
+                weight: 1,
+              }}
+            >
+              <Tooltip>{name}</Tooltip>
+            </CircleMarker>
+          ))
         : null}
 
       <ClusteredMarkers

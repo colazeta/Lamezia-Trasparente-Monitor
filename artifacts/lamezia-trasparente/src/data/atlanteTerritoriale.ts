@@ -723,7 +723,9 @@ export function readIndicatorValue(
     // recorded by the importer and a non-fictitious local census ID.
     if (
       properties.matched_istat_2021_variables !== true ||
-      !/^079160(?!888888|999999)\d{7}$/.test(getSectionId(feature))
+      !/^(?:079160(?!888888|999999)\d{7}|zona:[a-z0-9-]+)$/.test(
+        getSectionId(feature),
+      )
     )
       return null;
     const previous = parseNumericValue(

@@ -115,7 +115,33 @@ La definizione, con la descrizione e l’elenco delle sezioni, è in [`zone_anal
 - **Nelle schede** un fatto è della zona se il suo luogo ci sta almeno per metà. Gli altri vanno sotto «Anche in altre zone». Una via conta se almeno il 5% del tracciato è nella zona.
 - **Senza perimetro, ma con una zona certa.** Contrada Scordovillo, Timpone e la scuola Scinà. L’elenco, con il perché, è in `luoghiSenzaPerimetro`.
 - **Tutta la città.** Gli atti che riguardano l’intero comune, o un luogo senza perimetro, non compaiono nelle schede.
-- **Fuori.** Quotazioni OMI, sezioni elettorali e luce notturna hanno tessere proprie. Non si riportano sulle zone.
+- **Dati con confini propri.** Quotazioni, voto, luce, autobus, bici, incidenti sulle statali e segnali termici arrivano alle zone con un peso, quadretto per quadretto di 20 m. Il peso sono le case per i prezzi, i residenti per voto, autobus e bici, la superficie per la luce, la lunghezza per le strade. Il dettaglio di partenza resta a un tocco.
+- **Il voto per zona è una stima.** I confini dei seggi sono stimati e i voti si dividono come i residenti. Sommate, le zone ridanno il totale della città.
+
+## Dove si usano
+
+Le zone sono l’unità principale di tutto il sito. Ogni pagina può avere un dettaglio più fine, mai un altro modo di dividere la città.
+
+| Pagina | Che cosa fa la zona | Dettaglio |
+| --- | --- | --- |
+| Atlante, `/esplora/mappe` | Ogni statistica parte dalle zone | Sezioni, zone OMI, seggi, celle, fermate, chilometri |
+| Atlante territoriale | Mappa, tabella, confronto e ricerca | Sezioni ISTAT, con `unita=sezioni` |
+| Atlante dei temi | Filtro per luogo e primo livello del confronto | Vie, edifici, sezioni, fogli |
+| Casa e affitti | Scelta della zona e nome delle zone OMI, dei fogli e delle sezioni | Zone OMI, fogli, vie |
+| Voto | Inquadratura, ricerca e nome accanto a ogni seggio | Sezioni elettorali |
+| Osservatorio ambientale | Giorni con segnali per zona | Singolo episodio |
+| Strade, luce notturna | Filtro, ricerca ed elenchi | Via, incrocio, chilometro, tratto |
+| Bici e percorrenze | Residenti raggiunti in ogni zona | Sezioni ISTAT |
+| Cronaca, contratti, proposte, eventi | Filtro per zona | Luogo indicato dalla fonte |
+| Ricerca | Ogni zona è un risultato | |
+
+Regole comuni:
+
+- **Le scritte sulle mappe** sono i nomi delle zone, dalle più popolate. Se due si coprono resta la prima.
+- **Un luogo prende una zona** se almeno un quarto della sua area ci cade dentro e le zone scelte ne coprono insieme almeno la metà. «Nicastro» e «Sambiase» stanno in troppe zone: restano luoghi, senza zona.
+- **Una zona OMI, un foglio o un seggio** porta il nome delle zone dove vive almeno un quarto dei suoi residenti o, per i fogli, della sua superficie. Il codice resta accanto.
+- **I vecchi collegamenti** per località ISTAT aprono la zona che la contiene.
+- Nelle Memorie vale un’altra regola: [una città sola](../memorie.md), senza confronti fra le sue parti.
 
 ## Le vie seguono il tracciato
 
@@ -154,7 +180,9 @@ Ogni pagina si apre con la veduta della sua zona. La città è di notte ed è ac
 
 - [`zone-di-analisi.geojson`](../../artifacts/lamezia-trasparente/public/data/atlante/zone-di-analisi.geojson): confini e dati sommati, WGS84.
 - [`zone-sezioni.csv`](../../artifacts/lamezia-trasparente/public/data/atlante/zone-sezioni.csv): la zona di ogni sezione ISTAT.
-- `zone.json`: la versione leggera usata dalle pagine, con la quota di ogni luogo.
+- `zone.json`: la versione leggera usata dalle pagine, con la quota di ogni luogo e i valori di ogni statistica.
+
+Per le altre pagine, in `src/data`: `zone.json` (nomi, sezioni, seggi, zone OMI, fogli), `zone-forme.json` (contorni) e `zone-luoghi.json` (le zone di ogni luogo del repertorio). Si leggono con `src/lib/zoneCitta.ts`, `zonaInPunto.ts` e `zoneDiLuogo.ts`.
 
 Ontologia: `lt:AnalysisZone`, sottoclasse di `lt:PlaceIdentity`, in [`territory.ttl`](../../artifacts/lamezia-trasparente/public/semantic/territory.ttl). `lt:composedOfCensusSection` lega la zona alle sue sezioni, `lt:analysisZone` un luogo alle sue zone.
 
@@ -164,4 +192,4 @@ Ontologia: `lt:AnalysisZone`, sottoclasse di `lt:PlaceIdentity`, in [`territory.
 node scripts/build-atlante.mjs
 ```
 
-Test: `src/lib/atlante/zone.test.ts`, `src/pages/zone/zone.test.tsx`.
+Test: `src/lib/atlante/zone.test.ts`, `src/lib/civicZones.test.ts`, `src/pages/zone/zone.test.tsx`.

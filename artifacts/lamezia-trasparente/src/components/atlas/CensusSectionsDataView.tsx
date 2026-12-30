@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useUnitWords } from "./censusUnit";
 import { MapPin, Search } from "lucide-react";
 
 import {
@@ -33,6 +34,8 @@ export function CensusSectionsDataView({
   onIndicatorSelect: (indicatorId: string) => void;
   onSectionSelect: (sectionId: string) => void;
 }) {
+  const { one, many } = useUnitWords();
+  const zones = many === "zone";
   const [tableOpen, setTableOpen] = useState(false);
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLocaleLowerCase("it");
@@ -74,7 +77,7 @@ export function CensusSectionsDataView({
       </summary>
       <div className="border-t border-border p-2 sm:p-4">
         <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
-          Le stesse sezioni e gli stessi valori rappresentati sulla mappa sono
+          Le stesse {many} e gli stessi valori rappresentati sulla mappa sono
           disponibili anche in forma tabellare. Un valore mancante resta
           distinto dallo zero.
         </p>
@@ -84,19 +87,19 @@ export function CensusSectionsDataView({
             Sintesi città
           </h3>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
-            Riepilogo delle sezioni per {activeIndicator.label.toLocaleLowerCase("it")}.
+            Riepilogo delle {many} per {activeIndicator.label.toLocaleLowerCase("it")}.
             {availableIndicators.some(d=>d.period) && "Gli indicatori senza anno in etichetta si riferiscono al 2023. "}
             I valori mancanti non vengono trattati come zero.
           </p>
 
           <dl className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-5">
-            <CityMetric label="Sezioni totali" value={integerFormatter.format(summary.totalCount)} />
+            <CityMetric label={zones ? "Zone totali" : "Sezioni totali"} value={integerFormatter.format(summary.totalCount)} />
             <CityMetric label="Con dato" value={integerFormatter.format(summary.availableCount)} />
             <CityMetric label="Senza dato" value={integerFormatter.format(summary.missingCount)} />
             <CityMetric label="Valore zero" value={integerFormatter.format(summary.zeroCount)} />
             {activeIndicator.id === "popolazione-residente" ? (
               <CityMetric
-                label="Totale popolazione nelle sezioni con dato"
+                label={`Totale popolazione nelle ${many} con dato`}
                 value={formatAtlanteValue(summary.sum, activeIndicator.unitLabel)}
                 wide
               />
@@ -105,10 +108,10 @@ export function CensusSectionsDataView({
 
           <details className="mt-3 rounded-md border border-border/70 bg-background">
             <summary className="cursor-pointer px-3 py-2 text-xs font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-              Distribuzione delle sezioni con dato
+              Distribuzione delle {many} con dato
             </summary>
             <div className="border-t border-border px-3 py-2">
-              <p className="mb-2 text-xs leading-5 text-muted-foreground">Questa tabella usa intervalli di uguale ampiezza. La legenda della mappa raggruppa le sezioni per quantili o, per le variazioni, per segno ed entità.</p>
+              <p className="mb-2 text-xs leading-5 text-muted-foreground">Questa tabella usa intervalli di uguale ampiezza. La legenda della mappa raggruppa le {many} per quantili o, per le variazioni, per segno ed entità.</p>
               {summary.bins.length > 0 && summary.availableCount > 0 ? (
                 <dl className="space-y-1.5 text-xs">
                   {summary.bins.map((bin) => (
@@ -118,20 +121,20 @@ export function CensusSectionsDataView({
                     >
                       <dt className="text-muted-foreground">{bin.label}</dt>
                       <dd className="font-semibold text-foreground">
-                        {formatSectionCount(bin.count)} · {shareFormatter.format(bin.count / summary.availableCount)}
+                        {`${integerFormatter.format(bin.count)} ${bin.count === 1 ? one : many}`} · {shareFormatter.format(bin.count / summary.availableCount)}
                       </dd>
                     </div>
                   ))}
                 </dl>
               ) : (
                 <p className="text-xs text-muted-foreground">
-                  Nessuna sezione con dato disponibile per questo indicatore.
+                  Nessuna {one} con dato disponibile per questo indicatore.
                 </p>
               )}
               <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                Le percentuali usano come denominatore soltanto le sezioni con
-                dato. Le sezioni senza dato sono escluse; lo zero resta un
-                valore osservato.
+                Le percentuali usano come denominatore soltanto le {many} con
+                dato. Quelle senza dato sono escluse; lo zero resta un valore
+                osservato.
               </p>
             </div>
           </details>
@@ -158,7 +161,7 @@ export function CensusSectionsDataView({
 
           <label className="block min-w-0">
             <span className="mb-1 block text-xs font-semibold text-foreground">
-              Cerca una sezione
+              Cerca una {one}
             </span>
             <span className="relative block">
               <Search
@@ -168,7 +171,7 @@ export function CensusSectionsDataView({
               <input
                 className="h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Nome area o codice ISTAT"
+                placeholder={zones ? "Nome della zona" : "Nome area o codice ISTAT"}
                 type="search"
                 value={query}
               />
@@ -178,8 +181,8 @@ export function CensusSectionsDataView({
 
         <p aria-live="polite" className="mt-3 text-xs text-muted-foreground">
           {rows.length === features.length
-            ? `${rows.length} sezioni disponibili`
-            : `${rows.length} sezioni trovate su ${features.length}`}
+            ? `${rows.length} ${many} disponibili`
+            : `${rows.length} ${many} trovate su ${features.length}`}
         </p>
 
         <div className="mt-3 max-h-[520px] overflow-auto rounded-lg border border-border">
@@ -187,10 +190,10 @@ export function CensusSectionsDataView({
             <thead className="sticky top-0 z-10 bg-muted">
               <tr>
                 <th className="px-3 py-2 font-semibold text-foreground" scope="col">
-                  Sezione
+                  {zones ? "Zona" : "Sezione"}
                 </th>
                 <th className="hidden px-3 py-2 font-semibold text-foreground sm:table-cell" scope="col">
-                  Codice ISTAT
+                  {zones ? "Sezioni ISTAT" : "Codice ISTAT"}
                 </th>
                 <th className="px-3 py-2 font-semibold text-foreground" scope="col">
                   {activeIndicator.label}
@@ -210,11 +213,11 @@ export function CensusSectionsDataView({
                     <th className="px-3 py-2 font-medium text-foreground" scope="row">
                       {getSectionPublicLabel(feature)}
                       <span className="block font-mono text-xs font-normal text-muted-foreground sm:hidden">
-                        ISTAT {sectionId}
+                        {zones ? null : `ISTAT ${sectionId}`}
                       </span>
                     </th>
                     <td className="hidden px-3 py-2 font-mono text-xs text-muted-foreground sm:table-cell">
-                      {sectionId}
+                      {zones ? String(feature.properties?.sezioni) : sectionId}
                     </td>
                     <td className="px-2 py-2 font-semibold tabular-nums text-foreground sm:px-3">
                       {value === null
@@ -238,7 +241,7 @@ export function CensusSectionsDataView({
               {rows.length === 0 ? (
                 <tr>
                   <td className="px-3 py-5 text-center text-muted-foreground" colSpan={4}>
-                    Nessuna sezione corrisponde alla ricerca.
+                    Nessuna {one} corrisponde alla ricerca.
                   </td>
                 </tr>
               ) : null}
@@ -265,8 +268,4 @@ function CityMetric({
       <dd className="mt-0.5 font-display text-base font-bold text-foreground">{value}</dd>
     </div>
   );
-}
-
-function formatSectionCount(count: number) {
-  return `${integerFormatter.format(count)} ${count === 1 ? "sezione" : "sezioni"}`;
 }

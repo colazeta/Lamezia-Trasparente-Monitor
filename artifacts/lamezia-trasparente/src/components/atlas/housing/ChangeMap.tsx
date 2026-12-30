@@ -1,3 +1,4 @@
+import { etichetteZone, zoneInOrdine } from "@/lib/zoneCitta";
 import { journeyCamera } from "@/lib/spatial/atlasJourney";
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, useMap } from "react-leaflet";
@@ -42,23 +43,6 @@ type Props = {
   unit: string;
 };
 
-const places = [
-  {
-    name: "Nicastro",
-    lat: 38.97006,
-    lon: 16.31684,
-    tier: 1,
-    side: "right" as const,
-  },
-  {
-    name: "Sambiase",
-    lat: 38.96542,
-    lon: 16.28359,
-    tier: 1,
-    side: "left" as const,
-  },
-  { name: "Sant’Eufemia", lat: 38.9202, lon: 16.2529, tier: 1 },
-];
 // Fixed across periods. Only colour saturates, never the number on a sheet.
 const limit = 8;
 function color(n: number | null) {
@@ -267,7 +251,7 @@ function Paint({ p, control }: { p: Props; control: Control }) {
         if (spot === -2) applyViewingBox(map, selectionBox(layer, active));
         else if (spot === -1) applyViewingBox(map, city);
         else {
-          const c = places[spot];
+          const c = zoneInOrdine[spot];
           map.setView([c.lat, c.lon], map.getSize().x < 520 ? 14 : 14.5, {
             animate: false,
           });
@@ -527,16 +511,20 @@ export function ChangeMap(p: Props) {
           <LocateFixed size={15} />
           Tutta la città
         </button>
-        {places.map((c, i) => (
-          <button
-            type="button"
-            aria-pressed={spot === i}
-            key={c.name}
-            onClick={() => control.jump(i)}
-          >
-            {c.name}
-          </button>
-        ))}
+        <select
+          aria-label="Inquadra una zona"
+          value={spot !== null && spot >= 0 ? spot : ""}
+          onChange={(e) => control.jump(Number(e.target.value))}
+        >
+          <option value="" disabled>
+            Vai a una zona
+          </option>
+          {zoneInOrdine.map((c, i) => (
+            <option key={c.id} value={i}>
+              {c.nome}
+            </option>
+          ))}
+        </select>
       </div>
       <div className="hm-canvas vc-canvas">
         <div className="hm-map atlas-canvas">
@@ -550,7 +538,7 @@ export function ChangeMap(p: Props) {
             scrollWheelZoom={false}
             style={{ width: "100%", height: "100%" }}
           >
-            <AtlasContext base names places={places} />
+            <AtlasContext base names places={etichetteZone} />
             <Paint p={p} control={control} />
             {p.layer === "fogli" && <SheetLabels p={p} />}
           </MapContainer>

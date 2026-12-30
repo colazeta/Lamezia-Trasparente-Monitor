@@ -48,9 +48,6 @@ export function directionsTo(p: EventPlace) {
 }
 export const events = agenda.events as Appointment[];
 export const categories = [...new Set(events.map((e) => e.category))].sort();
-export const areas = [
-  ...new Set(events.map((e) => places[e.place].area)),
-].sort();
 export const lastEdition = events.reduce(
   (max, e) => (e.checked > max ? e.checked : max),
   "",
@@ -140,6 +137,7 @@ export interface Filters {
   period: Period;
   day: string;
   category: string;
+  /** Una zona del catalogo: la sceglie la pagina, prima di questi filtri. */
   area: string;
   venue: string;
   free: boolean;
@@ -179,8 +177,7 @@ export function selectEvents(
       (f.free && e.cost !== "free") ||
       (f.family && !e.family) ||
       (f.category && e.category !== f.category) ||
-      (f.venue && !sameSpot(f.venue, e.place)) ||
-      (f.area && p.area !== f.area)
+      (f.venue && !sameSpot(f.venue, e.place))
     )
       return false;
     if (f.query) {

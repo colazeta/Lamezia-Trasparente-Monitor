@@ -26,7 +26,7 @@ import {
   ConfiscatedAssetsMap,
   STATUS_LABEL,
 } from "@/components/ConfiscatedAssetsMap";
-import { quartiereLabel } from "@/lib/gis";
+import { zonaInPunto } from "@/lib/zonaInPunto";
 import { buildAtlasHref } from "@/lib/spatial";
 
 const STATUS_META: Record<
@@ -96,6 +96,9 @@ export function BeneConfiscatoDetail() {
 
   const meta = STATUS_META[asset.status];
   const hasLocation = asset.latitude != null && asset.longitude != null;
+  const zone = hasLocation
+    ? zonaInPunto([Number(asset.latitude), Number(asset.longitude)])
+    : undefined;
   const atlasHref = buildAtlasHref({
     layerIds: ["confiscated-assets"],
     entity: {
@@ -145,9 +148,14 @@ export function BeneConfiscatoDetail() {
               <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4" />
                 {asset.geoAddress || asset.indirizzo}
-                {asset.geoQuartiere
-                  ? ` · ${quartiereLabel(asset.geoQuartiere)}`
-                  : ""}
+                {zone && (
+                  <Link
+                    className="font-semibold text-primary hover:underline"
+                    href={`/zone/${zone.id}`}
+                  >
+                    {zone.nome}
+                  </Link>
+                )}
               </div>
             )}
           </div>
