@@ -87,6 +87,9 @@ export function octoberPoint(point: number, title: string): Point | undefined {
       source: ["il Lametino", report],
     };
   if (point >= 11 && point <= 21 && title.startsWith("Interrogazione"))
-    return { outcome: "Interrogazione rinviata al 12 ottobre" };
+    return {
+      outcome: "12 ottobre · Risposta all’interrogazione",
+      source: ["il Lametino", report],
+    };
   return undefined;
 }

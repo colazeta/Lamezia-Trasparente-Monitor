@@ -54,23 +54,25 @@ it("separa la ripresa del 12 dal video del 9 e non attribuisce voti dalla cronac
   expect(agenda.getByText(/Rinvio al 12 ottobre · Punto 1/)).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "12 ottobre" }));
   const point = within(agenda.getAllByRole("listitem")[2]);
-  fireEvent.click(point.getByText(/Interventi e video/));
-  expect(point.getByText("Voto sul rinvio")).toBeTruthy();
+  fireEvent.click(point.getByText(/Quali strumenti/));
+  expect(point.getByText("Giancarlo Nicotera e Maria Lucia Raso")).toBeTruthy();
+  expect(point.getByText("Futuro Nazionale")).toBeTruthy();
+  expect(point.queryByText(/\d{2}:\d{2}:\d{2}/)).toBeNull();
   expect(document.querySelector("iframe")).toBeNull();
   fireEvent.click(
-    point.getByRole("button", { name: /Voto sul testo emendato/ }),
+    point.getByRole("button", { name: /Riascolta il dibattito/ }),
   );
   expect(screen.getByRole("button", { name: "9 ottobre" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
   expect(document.querySelector("iframe")!.src).toContain(
-    octoberVideo + "?autoplay=1&start=11058",
+    octoberVideo + "?autoplay=1&start=6057",
   );
   fireEvent.click(agenda.getByRole("button", { name: /Tutti i punti/ }));
   expect(agenda.getAllByRole("listitem")).toHaveLength(21);
   expect(agenda.getAllByText(/Mozione respinta/)).toHaveLength(3);
-  expect(agenda.getAllByText(/Interrogazione rinviata/)).toHaveLength(11);
+  expect(agenda.getAllByText(/Risposta all’interrogazione/)).toHaveLength(11);
 });
 
 it("apre il capitolo giusto e non confonde le numerazioni delle convocazioni", async () => {
@@ -126,4 +128,29 @@ it("abbina il testo all’atto del 21 luglio anche se cambia l’ordine dei punt
   ).toHaveTextContent("15 favorevoli");
   fireEvent.click(link);
   expect(await screen.findByText("Intervento sintetico")).toBeTruthy();
+});
+
+it("filtra per persona conservando la numerazione e le repliche", () => {
+  const agenda = show(octoberSession);
+  const filter = agenda.getByRole("combobox", {
+    name: /Posizioni per persona/,
+  });
+  fireEvent.change(filter, { target: { value: "Massimo Cristiano" } });
+  const rows = agenda.getAllByRole("listitem");
+  expect(rows.map((row) => row.getAttribute("value"))).toEqual([
+    "9",
+    "16",
+    "19",
+    "21",
+  ]);
+  fireEvent.click(within(rows[0]).getByText(/Riparare subito/));
+  expect(within(rows[0]).getByText("Mario Murone")).toBeTruthy();
+  expect(within(rows[0]).getByText("Lidia Vescio")).toBeTruthy();
+  fireEvent.change(filter, { target: { value: "" } });
+  fireEvent.click(agenda.getByRole("button", { name: /Tutti i punti/ }));
+  expect(
+    agenda
+      .getAllByRole("listitem")
+      .filter((row) => row.querySelector("details")),
+  ).toHaveLength(20);
 });
