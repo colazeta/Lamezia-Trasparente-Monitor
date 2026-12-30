@@ -47,6 +47,7 @@ export const TODAY = branch("oggi", "Oggi", [
 ]);
 
 export const ATLAS = branch("mappe", "Atlante", [
+  ["/zone", "Zone", "Quartieri e frazioni, uno per uno. Confini nostri, non del Comune"],
   [atlases.territory.href, "Territorio", "Popolazione e sezioni ISTAT"],
   [atlases.housing.href, "Abitare", "Quotazioni e affitti, zona per zona"],
   [atlases.mobility.href, "Mobilità", "Le 18 linee urbane e i tempi di viaggio"],
