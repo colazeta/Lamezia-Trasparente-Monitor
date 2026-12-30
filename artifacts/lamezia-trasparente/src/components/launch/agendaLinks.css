@@ -1,0 +1,37 @@
+.session-agenda .agenda-links {
+  margin-top: .5rem;
+  font-size: var(--type-14);
+  line-height: 1.45;
+}
+.agenda-outcome { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; }
+.agenda-outcome a { text-decoration: underline; text-underline-offset: .2em; }
+.agenda-outcome a, .agenda-links button, .agenda-links summary {
+  color: hsl(var(--primary));
+  min-height: 44px;
+  cursor: pointer;
+  padding-block: .7rem;
+}
+.session-agenda .agenda-links button {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  font-weight: 600;
+  text-align: left;
+}
+.agenda-links time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.agenda-links summary { font-weight: 650; }
+.agenda-links details[open] {
+  background: hsl(var(--primary) / .05);
+  padding: 0 .85rem .5rem;
+  border-radius: var(--corner-panel);
+}
+.agenda-links button:hover, .agenda-links summary:hover { text-decoration: underline; }
+.agenda-links svg { flex: none; }
+
+.agenda-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  column-gap: 1.5rem;
+  margin-top: .5rem;
+}
+.agenda-times button { border-top: 1px solid hsl(var(--border)); }
