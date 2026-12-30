@@ -67,6 +67,8 @@ for (const [id, photo] of Object.entries(photos)) {
       data.toString("ascii", 8, 12) === "WEBP",
     id,
   );
+  // Le misure servono a riservare lo spazio prima che la foto arrivi.
+  assert(photo.width > 0 && photo.height > 0, id);
 }
 for (const [id, source] of Object.entries(sources)) {
   assert(source.label && https(source.url), id);
@@ -96,8 +98,9 @@ for (const e of catalogue) {
       places[place].areas.every((a) => Object.hasOwn(areas, a)),
     id,
   );
+  // Una data può stare senza foto: meglio niente che una veduta qualunque.
   assert(
-    e.photos.length && e.photos.every((k) => Object.hasOwn(photos, k)),
+    Array.isArray(e.photos) && e.photos.every((k) => Object.hasOwn(photos, k)),
     id,
   );
   assert(

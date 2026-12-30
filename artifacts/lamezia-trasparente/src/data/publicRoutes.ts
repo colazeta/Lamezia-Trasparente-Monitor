@@ -310,11 +310,11 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   },
   {
     path: "/leggende",
-    rationale: "Mappa parziale delle tradizioni narrative con fonti e riferimenti geografici indicativi.",
+    rationale: "Dieci racconti della tradizione, con chi li ha raccolti e i riscontri sui luoghi. Raccolta parziale.",
   },
   {
     path: "/sapori",
-    rationale: "Selezione parziale di prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Nessuna promozione commerciale.",
+    rationale: "Ricette, occasioni e prodotti con fonti, disciplinari e voci del Vocabolario. Raccolta parziale, nessuna promozione commerciale.",
   },
   {
     path: "/grammatica",
@@ -322,11 +322,11 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   },
   {
     path: "/poesie",
-    rationale: "Antologia parziale della poesia dialettale lametina con estratti, note e fonti.",
+    rationale: "Poeti lametini con vita, estratti e fonti, e canti popolari del 1893 per intero. Raccolta parziale.",
   },
   {
     path: "/tracce",
-    rationale: "Selezione parziale di luoghi, toponimi e parole legati alle dominazioni storiche, con fonti e origini da verificare.",
+    rationale: "Linea del tempo e mappa di siti, reperti, nomi e persone, con fonti e datazioni proposte dagli studiosi. Selezione parziale.",
   },
   {
     path: "/calendario-civico",

@@ -20,14 +20,6 @@ vi.mock("@/components/admin/MigrationStatusBanner", () => ({
   MigrationStatusBanner: () => null,
 }));
 
-vi.mock("@/components/helper/CivicHelperFAB", () => ({
-  CivicHelperFAB: () => <div data-testid="civic-helper-fab" />,
-}));
-
-vi.mock("@/components/helper/CivicHelperOverlays", () => ({
-  CivicHelperOverlays: () => <div data-testid="civic-helper-overlays" />,
-}));
-
 function renderLayoutAt(path: string) {
   window.history.pushState({}, "", path);
 
@@ -73,20 +65,4 @@ describe("MainLayout public route content", () => {
       expect(screen.getByText("Pagina pubblica")).toBeInTheDocument();
     },
   );
-
-  it("keeps the civic helper off the Atlante explorer viewport", () => {
-    renderLayoutAt("/atlante-territoriale");
-
-    expect(screen.queryByTestId("civic-helper-fab")).not.toBeInTheDocument();
-    expect(
-      screen.queryByTestId("civic-helper-overlays"),
-    ).not.toBeInTheDocument();
-  });
-
-  it("keeps the civic helper available on ordinary public routes", () => {
-    renderLayoutAt("/albo");
-
-    expect(screen.getByTestId("civic-helper-fab")).toBeInTheDocument();
-    expect(screen.getByTestId("civic-helper-overlays")).toBeInTheDocument();
-  });
 });

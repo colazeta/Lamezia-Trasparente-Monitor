@@ -5,8 +5,9 @@ import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { leggiCarta, type Carta as DatiCarta } from "@/lib/atlante/carta";
 import { estensione } from "@/lib/atlante/spalma";
 import { numero, type Quadro, type Riga, type Statistica } from "@/lib/atlante/statistiche";
+import type { Vista } from "@/lib/atlante/fondo";
 import { comeMaglia, nomiDi, type Comune, type Zona, type Zone } from "@/lib/atlante/zone";
-import { Carta, type Vista } from "../atlante/Carta";
+import { Carta } from "../atlante/Carta";
 import "../atlante/atlante.css";
 
 export const TINTA: Record<Comune, string> = { A: "z1", B: "z2", C: "z3" };

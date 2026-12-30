@@ -8,7 +8,8 @@ import { MINIMO, leggiZone } from "@/lib/atlante/zone";
 import {
   STATISTICHE, TEMI, perZona, prepara, temaDi, type Dati, type Riga,
 } from "@/lib/atlante/statistiche";
-import { Carta, vicino, type Traccia, type Vista } from "./Carta";
+import type { Vista } from "@/lib/atlante/fondo";
+import { Carta, vicino, type Traccia } from "./Carta";
 import { Intera, Legenda, Posizioni, Righe } from "./Pezzi";
 import "./atlante.css";
 

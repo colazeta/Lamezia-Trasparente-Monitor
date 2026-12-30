@@ -10,7 +10,7 @@ import { PUBLIC_PROPOSALS, type PublicProposal } from "@/data/propostePubbliche"
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
 
 import { poems } from "@/data/poesie";
-import { nameOf, wordById } from "@/lib/vocabolario";
+import { wordById } from "@/lib/vocabolario";
 import { calendar, dateLabel, storyPath } from "./civicCalendar";
 
 export type CivicSearchKind = "poesia" | "memoria" | "dataset" | "organo" | "persona" | "seduta" | "proposta";
@@ -171,7 +171,7 @@ export function buildCivicSearchIndex(): CivicSearchItem[] {
     id: "poesia:" + p.id,
     kind: "poesia",
     label: p.title,
-    detail: [p.author ?? "Firma non indicata", nameOf(p.area)].join(" · "),
+    detail: p.author ?? "Firma non indicata",
     href: "/poesie/?testo=" + encodeURIComponent(p.id),
     keywords: [
       "poesia poesie dialetto lametino",
