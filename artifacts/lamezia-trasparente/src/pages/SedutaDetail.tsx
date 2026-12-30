@@ -1,9 +1,9 @@
 import { indexedCouncils } from "@/data/indexedCouncils";
-import { IndexedCouncilView } from "@/components/launch/IndexedCouncilView";
+import { canonicalCouncil, editorialCouncil } from "@/data/councilReadings";
 import { CivicPublicationLink } from "@/components/CivicPublicationLink";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState } from "react";
-import { useRoute, Link } from "wouter";
+import { useRoute, Link, Redirect } from "wouter";
 import {
   useGetSeduta,
   useGetPublicationStoria,
@@ -147,13 +147,14 @@ function SessionReturnLink() {
 export function SedutaDetail() {
   const [, params] = useRoute("/convocazioni/:id");
   const routeId = params?.id ?? "";
-  const reviewedSession = findCouncilSessionV0ReviewedRecord(routeId);
+  const canonical = canonicalCouncil(routeId);
+  const indexed = indexedCouncils.find(s => s.id === canonical);
+  const reviewedSession = findCouncilSessionV0ReviewedRecord(canonical);
   const staticSession =
     reviewedSession ??
     (routeId === councilSessionV0DemoFixture.id
       ? councilSessionV0DemoFixture
-      : undefined);
-  const indexed = indexedCouncils.find(s => s.id === routeId);
+      : indexed ? editorialCouncil(indexed) : undefined);
   const isStaticRoute = staticSession !== undefined || !!indexed;
   const hasPublicReference =
     reviewedSession &&
@@ -208,12 +209,7 @@ export function SedutaDetail() {
       storiaSiblings.length > 0 ||
       storia.originatingSeduta !== null);
 
-  if (indexed && !staticSession) return (
-    <div className="session-detail-page civic-wrap">
-      <SessionReturnLink key={routeId} />
-      <IndexedCouncilView key={routeId} sitting={indexed} />
-    </div>
-  );
+  if (canonical !== routeId) return <Redirect replace to={"/convocazioni/" + canonical} />;
 
   return (
     <div className="session-detail-page civic-wrap">
@@ -232,6 +228,7 @@ export function SedutaDetail() {
             description={
               staticSession.isDemoFixture
                 ? "Fixture dimostrativa per verificare il formato minimo di una scheda seduta. Non rappresenta una convocazione reale."
+                : indexed ? "Ordine del giorno, registrazione e trascrizione parziale con confronto editoriale."
                 : staticSession.provenance
                   ? "Data, ordine del giorno, atti ufficiali e rassegna della seduta del Consiglio o della Commissione, quando disponibili."
                   : "Rassegna su una possibile seduta consiliare. La fonte istituzionale è ancora da acquisire."
