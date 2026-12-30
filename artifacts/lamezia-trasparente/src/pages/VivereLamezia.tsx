@@ -239,7 +239,12 @@ function When({ e, now }: { e: Appointment; now: string }) {
       {e.start.includes("T") ? (
         <>
           <time dateTime={e.start}>{e.start.slice(11)}</time>
-          {e.end && <small>fino alle {e.end.slice(11)}</small>}
+          {e.end?.includes("T") && (
+            <small>
+              fino alle {e.end.slice(11)}
+              {endsOn(e) !== start && " del " + shortDate(e.end)}
+            </small>
+          )}
         </>
       ) : (
         <small>Ora da confermare</small>
