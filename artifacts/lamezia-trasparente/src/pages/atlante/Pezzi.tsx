@@ -4,7 +4,7 @@ import { tinta } from "./Carta";
 
 /** I pezzi che la mappa dell’Atlante e quella di Cronache hanno in comune. */
 
-export function Legenda({ quadro, statistica }: { quadro: Quadro; statistica: Statistica }) {
+export function Legenda({ quadro, statistica, zone = false }: { quadro: Quadro; statistica: Statistica; zone?: boolean }) {
   const { soglie, conteggi } = quadro;
   const quante = soglie.length + 1;
   const divergente = statistica.tipo === "maglia" && !!statistica.divergente;
@@ -15,7 +15,7 @@ export function Legenda({ quadro, statistica }: { quadro: Quadro; statistica: St
     <div className="au-legenda">
       <ol aria-label={`Scala, ${statistica.unita}`} data-conteggi={!!conteggi || undefined}>
         {Array.from({ length: quante }, (_, i) => (
-          <li key={i} title={conteggi ? `${conteggi[i]} ${statistica.tipo === "maglia" ? statistica.tessere : ""}` : undefined}>
+          <li key={i} title={conteggi ? `${conteggi[i]} ${zone ? "zone" : statistica.tipo === "maglia" ? statistica.tessere : ""}` : undefined}>
             {conteggi && <span className="au-colonna" aria-hidden><i style={{ height: `${(100 * conteggi[i]) / massimo}%`, background: `var(--au-${tinta(i, quante, divergente)})` }} /></span>}
             <i style={{ background: `var(--au-${tinta(i, quante, divergente)})` }} aria-hidden />
             <small>

@@ -2700,6 +2700,7 @@
         "lt:Neighbourhood": "place",
         "lt:StatisticalLocality": "place",
         "lt:CensusSection": "place",
+        "lt:AnalysisZone": "place",
         "lt:CadastralSection": "place",
         "lt:CadastralSheet": "place",
         "lt:RegisteredOdonym": "place",

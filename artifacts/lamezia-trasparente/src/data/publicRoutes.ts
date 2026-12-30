@@ -341,6 +341,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Piste mappate e ipotesi distinte. Tempi stimati per sezione censuaria e copertura parziale degli incidenti ACI.",
   },
   {
+    path: "/zone",
+    rationale: "Catalogo delle zone di analisi. Uniscono sezioni ISTAT intere e sono dichiarate come confini del progetto, non del Comune.",
+  },
+  {
     path: "/atlante-notturno",
     rationale: "Luce satellitare e stime di traffico su 30 tratti. Le priorità orientano i sopralluoghi e richiedono misure a terra.",
   },
