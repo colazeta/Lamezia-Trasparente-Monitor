@@ -29,13 +29,13 @@ export const EVIDENCE_INTERVENTIONS_2026_12_30_AMSTERDAM_PLUVIAL_ADAPTATION = [
     ],
     "territorialScale": "Quartiere; una singola area postale trattata",
     "interventionStatus": "Interventi eseguiti nel periodo 2018–2022; valutazione pubblicata il 3 novembre 2025.",
-    "evaluationMethod": "Difference-in-differences con effetti fissi, dati giornalieri 2007–15 marzo 2024; esclusione del periodo di cantiere; due specificazioni per giorni di pioggia e soglia dei danni.",
+    "evaluationMethod": "Difference-in-differences con effetti fissi di area e mese; pioggia oraria massima superiore a 2 mm/h e ritardo di due giorni per le denunce; escluso il cantiere. Modello 1: 2007–15 marzo 2024, 1.416 osservazioni; modello 2: dal 2016, 536 osservazioni e covariate di quartiere. Tabella 4.",
     "comparator": "Area postale adiacente 1079, non sottoposta al medesimo pacchetto di riqualificazione.",
     "outcomes": [
       "Valore giornaliero dei danni da pioggia intensa assicurati nelle abitazioni"
     ],
     "results": "Gli autori riportano una diminuzione statisticamente significativa dei danni assicurati nelle due specificazioni principali. Il disegno con due sole aree e la sensibilità agli eventi estremi impongono cautela; non costituisce una stima del beneficio sociale complessivo.",
-    "effectSize": "−1.375 e −5.648 euro per giorno nelle due specificazioni riportate (p<0,05 secondo gli autori); non sono risparmi annui, né effetti generalizzabili a Lamezia.",
+    "effectSize": "−1.375 e −5.648 euro per giorno di pioggia nelle due specificazioni riportate (p<0,05 secondo gli autori); non sono risparmi annui, né effetti generalizzabili a Lamezia. Il 21,7% è un calcolo illustrativo limitato ai giorni con danni assicurati superiori a 2.500 euro, non una riduzione percentuale complessiva.",
     "evidenceStrength": "da_verificare",
     "costsRequirements": "Costi incrementali e rapporto benefici/costi non verificati; occorrono progettazione idraulica, coordinamento con gestore del servizio, manutenzione e monitoraggio.",
     "limitations": [
