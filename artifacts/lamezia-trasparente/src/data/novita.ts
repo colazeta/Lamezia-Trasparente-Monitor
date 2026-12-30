@@ -44,7 +44,7 @@ export const RELEASES: readonly NewsItem[] = [
     kind: "revision",
     title: "Tutta la città, zona per zona",
     text: "Prezzi, voto, autobus, strade, eventi e contratti: ogni mappa e ogni elenco partono dalle stesse 39 zone.",
-    href: "/esplora/mappe",
+    href: "/esplora?raccolta=mappe",
     ref: 2768,
   },
   {

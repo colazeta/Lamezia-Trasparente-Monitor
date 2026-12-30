@@ -175,7 +175,9 @@ describe("Riferimenti nell’Atlante territoriale", () => {
       "href",
       "/temi?luogo=zona%3Afronti&fase=deliberato",
     );
-    expect(panel.getByText("Area collegata")).toBeVisible();
+    // Nella zona ogni atto dice quale luogo la lega alla fonte.
+    expect(panel.getByText("Scuola di prova")).toBeVisible();
+    expect(panel.getByText("Fronti, Scuola di prova")).toBeVisible();
   });
   it("preserves filters from the themes atlas through marker selection and on the way back", () => {
     window.history.replaceState(

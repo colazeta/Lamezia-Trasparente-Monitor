@@ -43,7 +43,7 @@ it("passa da un tema all’altro sulla stessa mappa e conserva la scelta nell’
   fireEvent.click(within(temi).getByRole("button", { name: "Atti e proposte" }));
   expect(await screen.findByRole("heading", { name: "Di quali luoghi si occupa il Comune" })).toBeVisible();
   expect(await screen.findByText(/1 su 4 nominano un luogo/)).toBeVisible();
-  expect(window.location.search).toBe("?dato=atti&per=dettaglio");
+  expect(Object.fromEntries(new URLSearchParams(window.location.search))).toEqual({ dato: "atti", per: "dettaglio" });
   const riga = screen.getByRole("button", { name: /^Nicastro/ });
   fireEvent.click(riga);
   expect(riga).toHaveAttribute("aria-pressed", "true");

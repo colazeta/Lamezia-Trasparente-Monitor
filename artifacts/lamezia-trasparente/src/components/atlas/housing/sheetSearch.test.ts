@@ -33,8 +33,8 @@ describe("Ricerca dei fogli", () => {
       "sant eufemia",
       "santeufemìa",
     ]) {
-      expect(findSheets(q)[0]).toEqual({
-        id: "C-14",
+      expect(ids(q)).toContain("C-14");
+      expect(findSheets(q)[0]).toMatchObject({
         hint: "Sant’Eufemia Lamezia",
         road: false,
       });

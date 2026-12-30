@@ -657,7 +657,13 @@ function Summary({ model, place }: { model: Model; place: GeoMatch }) {
                     " · "}
                 {record.placeConfidence[place.id]
                   ? "Confidenza geografica " + record.placeConfidence[place.id]
-                  : "Area collegata"}
+                  : place.id.startsWith("zona:")
+                    ? record.placeIds
+                        .flatMap((id) => model.data?.places[id] ?? [])
+                        .filter((p) => p.zoneIds?.includes(place.id))
+                        .map((p) => p.label)
+                        .join(", ")
+                    : "Area collegata"}
               </span>
             </Link>
           ))}
