@@ -5,7 +5,7 @@ import catalogo from "../../../../../data/processed/territorio/zone_analisi_lame
 import { componi, type Fatti, type Fatto } from "./carta";
 import { inMetri } from "./proiezione";
 import { contiene, superficie } from "./spalma";
-import { STATISTICHE, leggi, prepara } from "./statistiche";
+import { STATISTICHE, haZone, leggi, prepara } from "./statistiche";
 import { MINIMO, RAPPORTI, componiZone, fattiDi, quoteDi, ripartisci, zonaIn } from "./zone";
 
 const file = (nome: string) => JSON.parse(readFileSync(path.resolve(import.meta.dirname, "../../../public/data/atlante", nome), "utf8"));
@@ -111,8 +111,10 @@ describe("le statistiche per zona", () => {
     atti: [fatto(["quartiere:bella"]), fatto(["quartiere:nicastro"]), fatto(["area:fiala"])],
   };
 
-  it("legge per zona ogni statistica, dalle quotazioni al voto", () => {
-    for (const s of STATISTICHE.filter((s) => s.tipo !== "fatti")) {
+  it("legge per zona ogni statistica, tranne il voto", () => {
+    expect(STATISTICHE.filter((s) => !haZone(s)).map((s) => s.id)).toEqual(
+      ["affluenza", "ballottaggio", "murone1", "lomoro1", "bevilacqua1", "murone2", "lomoro2"]);
+    for (const s of STATISTICHE.filter((s) => s.tipo !== "fatti" && haZone(s))) {
       const q = prepara(s, { carta, zone }, true)!;
       expect(q.disegno.tipo === "maglia" && q.disegno.valori, s.id).toHaveLength(39);
       expect(q.righe.length, s.id).toBeGreaterThan(s.id === "strade" ? 8 : 25);
@@ -122,12 +124,25 @@ describe("le statistiche per zona", () => {
     }
   });
 
-  it("divide i voti fra le zone senza perderne la percentuale", () => {
-    // Votanti ed elettori del primo turno, sezione per sezione.
-    expect(zone.valori.affluenza.citta).toBeCloseTo(59.4, 0);
-    const { murone2, lomoro2 } = zone.valori;
-    murone2.zone.forEach((n, i) => { if (n !== null) expect(n + lomoro2.zone[i]!).toBeCloseTo(100, 0); });
-    expect(zone.valori.strade.zone.reduce<number>((n, v) => n + (v ?? 0), 0)).toBeCloseTo(zone.valori.strade.citta!, -1);
+  it("lascia il voto alle sezioni elettorali, anche se si chiedono le zone", () => {
+    // La decisione di pubblicazione esclude di dire come vota una frazione.
+    for (const s of STATISTICHE.filter((s) => !haZone(s))) {
+      expect(zone.valori, s.id).not.toHaveProperty(s.id);
+      const q = prepara(s, { carta, zone }, true)!;
+      expect(q.disegno.tipo === "maglia" && q.disegno.valori, s.id).toHaveLength(77);
+      expect(q.righe.some((r) => r.href), s.id).toBe(false);
+    }
+  });
+
+  it("conta gli incidenti per chilometro e tiene accanto quanti sono", () => {
+    const { citta, basi, zone: valori } = zone.valori.strade;
+    expect(basi!.citta).toEqual([70, 27]);
+    expect(citta).toBeCloseTo(70 / 27, 1);
+    basi!.zone.forEach((b, i) => { if (b) expect(b[1]).toBeGreaterThan(0.4); else expect(valori[i]).toBeNull(); });
+    expect(basi!.zone.reduce((n, b) => n + (b?.[0] ?? 0), 0)).toBeCloseTo(70, -1);
+    const q = prepara(statistica("strade"), { carta, zone }, true)!;
+    expect(q.frase).toBe("In tutta la città: 2,6. Sono 70 incidenti su 27 km.");
+    expect(q.righe[0]).toMatchObject({ nome: "Bosco Amatello", testo: "9,5", nota: "13 incidenti su 1,4 km" });
   });
 
   it("tace sulle quote quando i residenti sono pochi", () => {
@@ -136,6 +151,8 @@ describe("le statistiche per zona", () => {
     const q = prepara(statistica("anziani"), { carta, zone }, true)!;
     expect(q.righe).toHaveLength(34);
     expect(q.frase).toBe("In tutta la città: 21,8%.");
+    // Vale anche per le medie «per chi abita»: l’aeroporto ha 47 residenti.
+    for (const id of ["autobus", "bici"]) expect(prepara(statistica(id), { carta, zone }, true)!.righe, id).toHaveLength(34);
   });
 
   it("conserva il numero dei fatti e dice quanti restano fuori", () => {

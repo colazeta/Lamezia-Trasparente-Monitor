@@ -4,7 +4,7 @@ La pagina [Atlante elettorale](../../artifacts/lamezia-trasparente/src/pages/Atl
 
 ## Navigazione condivisa
 
-Il selettore accanto al nome dell’Atlante apre anche l’[Atlante territoriale](atlante-territoriale.md). La nuova pagina riparte dalla propria vista comunale. Numeri di sezione, selezioni e filtri appartengono alla singola edizione. Il [fondo locale ISTAT](atlante-contesto.md) fornisce i riferimenti geografici per entrambe le mappe. I nomi sono quelli delle [zone di analisi](zone-di-analisi.md). Il voto per zona è nell’[Atlante](atlante-unico.md#per-zona).
+Il selettore accanto al nome dell’Atlante apre anche l’[Atlante territoriale](atlante-territoriale.md). La nuova pagina riparte dalla propria vista comunale. Numeri di sezione, selezioni e filtri appartengono alla singola edizione. Il [fondo locale ISTAT](atlante-contesto.md) fornisce i riferimenti geografici per entrambe le mappe. I nomi sono quelli delle [zone di analisi](zone-di-analisi.md). Il voto resta per sezione anche nell’[Atlante](atlante-unico.md#per-zona).
 
 - **Esplora** consente di cercare una sezione, una via, un indicatore, una lista o un candidato. Se una via compare in più sezioni, controllare gli intervalli dei civici nello stradario di ottobre 2020. La scelta di dove recarsi a votare richiede una verifica presso il Comune.
 - **Livelli** contiene i nomi delle zone, l’opacità e il comando per inquadrarne una. Le tinte attenuate oltre 150 m dai civici segnalano la distanza dai riferimenti usati per la stima. Il colore di una sezione esprime lo stesso risultato su tutta l’area.

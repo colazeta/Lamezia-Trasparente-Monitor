@@ -61,7 +61,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "mappe",
     kind: "revision",
     title: "Tutta la città, zona per zona",
-    text: "Prezzi, voto, autobus, strade, eventi e contratti: ogni mappa e ogni elenco partono dalle stesse 39 zone.",
+    text: "Prezzi, autobus, strade, eventi e contratti partono dalle stesse 39 zone. Il voto resta alle sezioni elettorali.",
     href: "/esplora?raccolta=mappe",
     ref: 2768,
   },
