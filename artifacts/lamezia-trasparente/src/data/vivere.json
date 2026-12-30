@@ -463,6 +463,17 @@
       ],
       "precision": "strada",
       "geoSource": "https://icperripitagoradonmilani.edu.it/indirizzo-di-studio/maggiore-perri/"
+    },
+    "santuario-sant-antonio": {
+      "name": "Santuario di Sant’Antonio di Padova",
+      "area": "Nicastro",
+      "address": "Piazza Sant’Antonio",
+      "point": [
+        38.97389,
+        16.32302
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/1373611167"
     }
   },
   "events": [
@@ -1969,6 +1980,19 @@
       "series": "Ritrovarsi al Museo"
     },
     {
+      "id": "amore-e-distruzione-2026-12-30",
+      "title": "Amore e distruzione",
+      "category": "Libri",
+      "place": "chiostro",
+      "start": "2026-12-30T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/amore-distruzione-danilo-sirianni-presenta-lamezia-suo-primo-romanzo/"
+      ],
+      "checked": "2026-12-30",
+      "note": "Presentazione del romanzo di Danilo Sirianni al Chiostro Caffè Letterario."
+    },
+    {
       "id": "50aab594540b2b62",
       "title": "Era meglio domani",
       "category": "Cinema",
@@ -2189,6 +2213,21 @@
       "note": "Annunciato dal Comune nel programma di Natale."
     },
     {
+      "id": "domenica-al-museo-2027-01-03",
+      "title": "Domenica al Museo archeologico lametino",
+      "category": "Arte",
+      "place": "museo",
+      "start": "2027-01-03",
+      "cost": "free",
+      "sources": [
+        "https://musei.cultura.gov.it/notizie/notifiche/i-musei-italiani-augurano-buone-feste-3",
+        "https://cultura.gov.it/luogo/museo-archeologico-lametino",
+        "https://comune.lamezia-terme.cz.it/it/eventi/736992"
+      ],
+      "checked": "2026-12-30",
+      "note": "Ingresso gratuito ai luoghi della cultura statali per la prima domenica del mese."
+    },
+    {
       "id": "mulino-riconnessione3",
       "title": "Riconnessione: spazio, tempo, silenzio",
       "category": "Natura",
@@ -2248,6 +2287,21 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "presepe-sant-antonio-2027-01-03",
+      "title": "Presepe vivente di Santa Maria degli Angeli",
+      "category": "Tradizioni",
+      "place": "santuario-sant-antonio",
+      "start": "2027-01-03T17:30",
+      "end": "2027-01-03T20:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+        "https://cappuccinidicalabria.com/lamezia-terme-convento"
+      ],
+      "checked": "2026-12-30",
+      "note": "Quarta edizione del presepe della parrocchia, al santuario dei Cappuccini."
     },
     {
       "id": "690ff90173bf34d5",
@@ -2335,6 +2389,21 @@
       "series": "Insieme per Savutano"
     },
     {
+      "id": "presepe-sant-antonio-2027-01-05",
+      "title": "Presepe vivente di Santa Maria degli Angeli",
+      "category": "Tradizioni",
+      "place": "santuario-sant-antonio",
+      "start": "2027-01-05T17:30",
+      "end": "2027-01-05T20:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+        "https://cappuccinidicalabria.com/lamezia-terme-convento"
+      ],
+      "checked": "2026-12-30",
+      "note": "Quarta edizione del presepe della parrocchia, al santuario dei Cappuccini."
+    },
+    {
       "id": "sav-spettacolo-magia",
       "title": "Spettacolo di magia e bolle",
       "category": "Teatro",
@@ -2393,6 +2462,21 @@
       "family": true,
       "note": "Navetta gratuita dall’area mercatale G. Lucchino.",
       "end": "2027-01-06T20:30"
+    },
+    {
+      "id": "presepe-sant-antonio-2027-01-06",
+      "title": "Presepe vivente di Santa Maria degli Angeli",
+      "category": "Tradizioni",
+      "place": "santuario-sant-antonio",
+      "start": "2027-01-06T17:30",
+      "end": "2027-01-06T20:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+        "https://cappuccinidicalabria.com/lamezia-terme-convento"
+      ],
+      "checked": "2026-12-30",
+      "note": "Quarta edizione del presepe della parrocchia, al santuario dei Cappuccini."
     },
     {
       "id": "presepe-raffaele-6",
