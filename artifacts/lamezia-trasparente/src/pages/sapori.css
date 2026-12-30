@@ -1,112 +1,69 @@
-.sp-page {
-  --sp-olive: hsl(78 34% 38%);
-  --sp-wine: hsl(335 38% 38%);
-  --sp-citrus: hsl(26 78% 54%);
-  width: min(100% - 2 * var(--civic-gutter, 1rem), 75rem);
+/* Sapori: le ricette in elenco, poi le occasioni e i prodotti. */
+.sap-page {
+  width: min(100% - 2 * var(--civic-gutter, 1rem), 46rem);
   margin: auto;
-  padding-bottom: 64px;
-  color: hsl(var(--foreground));
+  padding-bottom: 4rem;
+  overflow-wrap: anywhere;
 }
-.dark .sp-page {
-  --sp-olive: hsl(78 34% 56%);
-  --sp-wine: hsl(335 42% 62%);
+.sap-page a:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
+.sap-page svg { flex: none; }
+.sap-page > section { margin-top: 40px; }
+.sap-page > section:first-of-type { margin-top: 18px; }
+.sap-page h2 { font-size: var(--type-22); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }
+.sap-page h3 { font: 400 var(--type-22)/1.2 Georgia, serif; letter-spacing: -.035em; }
+.sap-testo { margin-top: 8px; font-size: var(--type-17); line-height: 1.6; }
+.sap-list { margin: 4px 0 0; padding: 0; list-style: none; }
+.sap-list a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 16px; min-height: 68px; padding: 13px 0; border-bottom: 1px solid hsl(var(--border)); }
+.sap-list strong { font: 400 var(--type-22)/1.2 Georgia, serif; letter-spacing: -.035em; }
+.sap-list small { grid-row: 2; font-size: var(--type-15); line-height: 1.4; color: hsl(var(--muted-foreground)); }
+.sap-list svg { grid-column: 2; grid-row: 1 / span 2; color: hsl(var(--primary)); }
+.sap-list a:hover strong { color: hsl(var(--primary)); }
+.sap-menu { padding: 22px 20px 12px; background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.sap-menu h2 { color: inherit; }
+.sap-menu p { margin-top: 8px; font-size: var(--type-16); line-height: 1.55; }
+.sap-menu ol { margin: 14px 0 4px; padding: 0; list-style: none; counter-reset: piatto; }
+.sap-menu li { display: grid; grid-template-columns: 2rem 1fr; padding: 9px 0; border-top: 1px solid hsl(var(--background) / .24); font: 400 var(--type-18)/1.35 Georgia, serif; letter-spacing: -.02em; counter-increment: piatto; }
+.sap-menu li::before { content: counter(piatto); font: 600 var(--type-15)/1.7 var(--app-font-sans); opacity: .75; }
+.sap-menu .sap-source { color: inherit; }
+.sap-occasion { padding: 20px 0; border-bottom: 1px solid hsl(var(--border)); }
+.sap-words { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sap-words a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--type-15); color: hsl(var(--muted-foreground)); }
+.sap-words b { color: hsl(var(--primary)); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.sap-more { display: flex; align-items: center; gap: 6px; min-height: 44px; color: hsl(var(--primary)); font-size: var(--type-15); font-weight: 600; }
+.sap-source { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: hsl(var(--muted-foreground)); font-size: var(--type-14); text-decoration: underline; text-underline-offset: .2em; text-decoration-color: hsl(var(--border)); }
+.sap-source:hover, .sap-more:hover { color: hsl(var(--primary)); }
+.sap-products { margin: 0; padding: 0; list-style: none; }
+.sap-products li { padding: 18px 0 8px; border-bottom: 1px solid hsl(var(--border)); }
+
+.sap-top { padding: 10px 0 18px; }
+.sap-top a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--type-15); font-weight: 600; }
+.sap-page > h1 { font: 400 clamp(2.125rem, 9vw, 3.5rem)/1.04 Georgia, serif; letter-spacing: -.05em; outline: none; }
+.sap-what { margin: 8px 0 14px; color: hsl(var(--brand)); font-size: var(--type-17); font-weight: 600; }
+.sap-recipe { margin-top: 28px; }
+.sap-recipe section + section { margin-top: 30px; }
+.sap-serves { margin-top: 4px; color: hsl(var(--muted-foreground)); font-size: var(--type-15); }
+.sap-recipe ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.sap-recipe ul li { padding: 9px 0; border-bottom: 1px solid hsl(var(--border)); font-size: var(--type-17); line-height: 1.4; }
+.sap-recipe ol { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: passo; }
+.sap-recipe ol li { display: grid; grid-template-columns: 2.25rem 1fr; padding: 11px 0; font-size: var(--type-17); line-height: 1.55; counter-increment: passo; }
+.sap-recipe ol li::before { content: counter(passo); color: hsl(var(--brand)); font: 400 var(--type-28)/1 Georgia, serif; }
+.sap-nota { margin-top: 18px; padding: 14px 16px; background: hsl(var(--muted)); font-size: var(--type-16); line-height: 1.5; }
+.sap-page article section .sap-source, article.sap-page section .sap-source { display: flex; }
+.sap-next { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 14px; margin-top: 38px; padding: 18px; background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.sap-next small { grid-column: 1; font-size: var(--type-14); opacity: .82; }
+.sap-next strong { grid-column: 1; font: 400 var(--type-24)/1.15 Georgia, serif; letter-spacing: -.035em; }
+.sap-next svg { grid-column: 2; grid-row: 1 / span 2; }
+.sapori-nota { margin-top: 32px; color: hsl(var(--muted-foreground)); font-size: var(--type-15); line-height: 1.5; }
+.sapori-nota a { color: hsl(var(--primary)); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 48rem) {
+  .sap-recipe { display: grid; grid-template-columns: 1fr 1.35fr; gap: 48px; }
+  .sap-recipe section + section { margin-top: 0; }
+  .sap-menu { padding: 30px 32px 18px; }
 }
-.sp-page section {
-  margin-bottom: 44px;
-}
-.sp-page h2 {
-  font: var(--title-section);
-  letter-spacing: var(--title-track);
-  margin: 0;
-  padding-bottom: 12px;
-  border-bottom: 2px solid hsl(var(--foreground));
-}
-.sp-page ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sp-page li {
-  border-bottom: 1px solid hsl(var(--border));
-}
-.sp-page li a {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 64px;
-  padding: 16px 0;
-}
-.sp-page li a > div {
-  flex: 1;
-  min-width: 0;
-}
-.sp-page li a > svg {
-  flex: none;
-}
-.sp-page li a > svg:first-child {
-  width: 64px;
-  height: 64px;
-}
-.sp-page h3 {
-  margin: 0;
-  font-size: var(--type-20);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-.sp-page li p {
-  margin: 4px 0 0;
-  color: hsl(var(--muted-foreground));
-  font-size: var(--type-16);
-  line-height: 1.45;
-}
-.sp-page small {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 6px;
-  color: hsl(var(--primary));
-  font-size: var(--type-14);
-  font-weight: 500;
-}
-.sp-page a:hover h3 {
-  color: hsl(var(--primary));
-}
-.sp-page a:focus-visible {
-  outline: 3px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
-.sapori-nota {
-  margin: 0;
-  color: hsl(var(--muted-foreground));
-  font-size: var(--type-15);
-}
-.sp-line {
-  fill: none;
-  stroke: var(--sp-olive);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.sp-olive {
-  fill: var(--sp-olive);
-}
-.sp-grape {
-  fill: var(--sp-wine);
-}
-.sp-citrus {
-  fill: var(--sp-citrus);
-}
-@media (min-width: 760px) {
-  .sp-page {
-    padding-top: 56px;
-  }
-  .sp-page section {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    border-top: 2px solid hsl(var(--foreground));
-  }
-  .sp-page h2 {
-    padding-top: 18px;
-    border: 0;
-  }
+
+/* La testata sta sulla griglia del sito, la ricetta è più stretta. */
+.sap-page:has(> .lumera-cover) { width: min(100% - 2 * var(--civic-gutter, 1rem), 75rem); }
+@media (min-width: 60rem) {
+  .sap-list, .sap-products { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+  .sap-page:has(> .lumera-cover) .sap-testo { max-width: 42rem; }
 }

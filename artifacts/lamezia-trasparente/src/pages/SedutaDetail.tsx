@@ -12,7 +12,6 @@ import {
   ArrowLeft,
   Calendar,
   FileText,
-  BookOpen,
   Building2,
   GitMerge,
   ChevronRight,
@@ -35,19 +34,7 @@ import { CouncilSessionV0Detail } from "@/components/launch/CouncilSessionV0Card
 import { SessionProposalLinks } from "@/components/ProposalSessionLinks";
 import { councilSessionV0DemoFixture } from "@/data/councilSessionV0";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
-
-function ArchiveLink({ session }: { session?: string }) {
-  return (
-    <Link
-      href="/archivio-sedute"
-      state={session ? { archiveSession: session } : undefined}
-      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-    >
-      <BookOpen size={18} aria-hidden="true" />
-      Consulta l’archivio consiliare
-    </Link>
-  );
-}
+import { sessions } from "@/lib/sessionArchive";
 
 function formatDate(value: string | null | undefined) {
   if (!value) return "—";
@@ -96,6 +83,32 @@ function SessionShareLink({ sessionId }: { sessionId: string }) {
   );
 }
 
+/** La seduta prima e quella dopo, dello stesso tipo. */
+function SessionNeighbours({ id }: { id: string }) {
+  const kind = findCouncilSessionV0ReviewedRecord(id)?.kind;
+  const same = sessions.filter(({ record }) => record.kind === kind);
+  const at = same.findIndex(({ record }) => record.id === id);
+  if (at === -1) return null;
+  const links = [
+    ["Precedente", same[at + 1]],
+    ["Successiva", same[at - 1]],
+  ] as const;
+  return (
+    <nav className="session-neighbours" aria-label="Altre sedute">
+      {links.map(([label, other]) =>
+        other ? (
+          <Link key={label} href={`/convocazioni/${other.record.id}`} rel={label === "Precedente" ? "prev" : "next"}>
+            <small>{label}</small>
+            {formatDate(other.day)}
+          </Link>
+        ) : (
+          <span key={label} />
+        ),
+      )}
+    </nav>
+  );
+}
+
 function archiveLinkOnEntry() {
   const historyState = typeof window === "undefined" ? null : window.history.state;
   const filters = new URLSearchParams(historyState?.sessionArchiveSearch);
@@ -109,7 +122,7 @@ function archiveLinkOnEntry() {
   if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) back.set("giorno", day);
   if (kind === "consiglio" || kind === "commissioni") back.set("tipo", kind);
   const content = filters.get("contenuti");
-  if (content === "articoli" || content === "video") back.set("contenuti", content);
+  if (content === "articoli" || content === "video" || content === "riassunto") back.set("contenuti", content);
   if (filters.get("senzaData") === "1") back.set("senzaData", "1");
   return back.size ? `/convocazioni?${back}` : "/convocazioni";
 }
@@ -235,7 +248,7 @@ export function SedutaDetail() {
               ) : null
             }
           />
-          {reviewedSession?.provenance && <ArchiveLink session={reviewedSession.id} />}
+          {reviewedSession && <SessionNeighbours id={reviewedSession.id} />}
           <SessionProposalLinks sessionId={staticSession.id} />
         </>
       ) : isLoading ? (
@@ -377,8 +390,6 @@ export function SedutaDetail() {
               </ol>
             </>
           )}
-
-          <ArchiveLink />
 
           {/* Storia collegata — contratti, PNRR e atti fratelli */}
           {hasStoria && (

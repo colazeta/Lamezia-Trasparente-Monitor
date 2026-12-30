@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import type { CouncilSessionV0 } from "@/data/councilSessionV0";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { officialSessionDate, formatSessionDate } from "./UpcomingSessions";
@@ -34,6 +34,8 @@ export function selectProgramme(
     })
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 }
+/** Le prime convocazioni in arrivo, prima di chiedere le altre. */
+const FIRST = 4;
 const weekday = new Intl.DateTimeFormat("it-IT", {
   weekday: "short",
   timeZone: "Europe/Rome",
@@ -70,8 +72,10 @@ export function SessionProgramme({
     const timer = setInterval(() => setNow(Date.now()), 60000);
     return () => clearInterval(timer);
   }, []);
+  const [all, showAll] = useState(false);
   const months = new Map<string, ReturnType<typeof selectProgramme>>();
-  for (const item of selectProgramme(records, now)) {
+  const programme = selectProgramme(records, now);
+  for (const item of all ? programme : programme.slice(0, FIRST)) {
     const key = civilDayKey(item.date)?.slice(0, 7);
     if (key) {
       const rows = months.get(key) ?? [];
@@ -79,25 +83,17 @@ export function SessionProgramme({
       months.set(key, rows);
     }
   }
+  if (!programme.length) return null;
   return (
-    <section aria-labelledby="prossime-convocazioni">
+    <section className="sp-next" aria-labelledby="prossime-convocazioni">
       <h2 id="prossime-convocazioni" className="sr-only">
         Prossime convocazioni documentate
       </h2>
-      {!months.size && (
-        <p className="py-6">
-          Nessuna prossima convocazione verificata per questa selezione.
-          Consulta il calendario o l’archivio.
-        </p>
-      )}
       {Array.from(months, ([month, rows]) => (
         <div key={month}>
           <h3 className="sp-month">
-            <strong>{labelForMonth(month)}</strong>
-            <span>
-              {rows.length}{" "}
-              {rows.length === 1 ? "convocazione" : "convocazioni"}
-            </span>
+            <strong>In arrivo</strong>
+            <span>{labelForMonth(month)}</span>
           </h3>
           {rows.map(({ record: r, date, first, alternative }) => {
             const shared =
@@ -161,6 +157,12 @@ export function SessionProgramme({
           })}
         </div>
       ))}
+      {!all && programme.length > FIRST && (
+        <button type="button" className="sp-all" onClick={() => showAll(true)}>
+          Tutte le convocazioni in arrivo ({programme.length})
+          <ChevronDown size={17} aria-hidden="true" />
+        </button>
+      )}
     </section>
   );
 }

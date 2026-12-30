@@ -1,7 +1,6 @@
-import { readings, sources, type Area } from "@/data/vocabolario";
+import { readings, sources } from "@/data/vocabolario";
 import {
   formsIn,
-  nameOf,
   normalise,
   sourceUrl,
   wordById,
@@ -11,7 +10,6 @@ export type Poem = {
   id: string;
   title: string;
   author: string | null;
-  area: Area;
   excerpt: string;
   note: string;
   credit: string;
@@ -100,7 +98,7 @@ const fromDictionary = readings.flatMap<Poem>((r) => {
   if (r.genre !== "Poesia") return [];
   const extra = details[r.id];
   const source = sources[r.source];
-  const [signature] = r.byline.split(" · ");
+  const [signature] = r.byline.split(/ · |, presentato/);
   const unsigned = signature === "La Nuova Stampa" || signature === "A Sbumba";
   const galli = r.id === "partenza-galli";
   return [
@@ -108,7 +106,6 @@ const fromDictionary = readings.flatMap<Poem>((r) => {
       id: r.id,
       title: galli ? "Catini" : r.title,
       author: unsigned ? null : signature,
-      area: r.area,
       excerpt: r.excerpt ?? extra?.excerpt ?? "",
       note: r.meaning,
       words: r.words,
@@ -132,7 +129,6 @@ export const poems = fromDictionary;
 export const signatures = [
   ...new Set(poems.map((p) => p.author).filter((a): a is string => !!a)),
 ].sort((a, b) => a.localeCompare(b, "it"));
-export const scopes = [...new Set(poems.map((p) => p.area))].sort();
 
 const fields = new Map(
   poems.map((p) => {
@@ -151,7 +147,6 @@ const fields = new Map(
         [
           p.title,
           p.author,
-          nameOf(p.area),
           p.excerpt,
           p.note,
           p.credit,
@@ -163,12 +158,11 @@ const fields = new Map(
   }),
 );
 
-export function searchPoems(query: string, author: string, area: string) {
+export function searchPoems(query: string, author = "") {
   const tokens = normalise(query).split(" ");
   return poems.filter(
     (p) =>
       (!author || (p.author ?? "-") === author) &&
-      (!area || p.area === area) &&
       tokens.every((token) => fields.get(p)!.includes(token)),
   );
 }

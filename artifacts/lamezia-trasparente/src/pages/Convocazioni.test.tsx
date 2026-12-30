@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { sessionSummaries } from "@/data/sessionSummaries";
 import { Convocazioni } from "@/pages/Convocazioni";
 
 const { useListSedute } = vi.hoisted(() => ({ useListSedute: vi.fn() }));
@@ -51,17 +52,21 @@ describe("Convocazioni: citizen entry routes", () => {
         archive.compareDocumentPosition(coverage) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
+      expect(within(upcoming).getAllByRole("link")).toHaveLength(4);
+      fireEvent.click(within(upcoming).getByRole("button", { name: /Tutte le convocazioni in arrivo/ }));
       const links = within(upcoming).getAllByRole("link");
-      expect(links.length).toBeGreaterThan(3);
+      expect(links.length).toBeGreaterThan(4);
       expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(links.length);
-      expect(within(upcoming).getAllByRole("heading", { level: 3 }).reduce((sum, heading) => sum + Number(heading.querySelector("span")?.textContent?.split(" ")[0]), 0)).toBe(links.length);
+// Una seduta in arrivo non si ripete nell’elenco sotto.
+      const listed = within(archive).getAllByTestId("council-session-summary")
+        .map((card) => within(card).getByRole("link").getAttribute("href"));
+      for (const link of links) expect(listed).not.toContain(link.getAttribute("href"));
       expect(links[0].querySelector("time")).toHaveAttribute("datetime", "2026-12-09T10:00:00+01:00");
       expect(links[1]).toHaveTextContent("L’avviso riguarda più date");
-      fireEvent.click(screen.getByRole("button", { name: "Archivio" }));
       expect(coverage).toHaveAttribute("id", "convocazioni-elenco");
       expect(
         within(archive).getAllByRole("link", { name: "Apri scheda" }),
-      ).toHaveLength(4);
+      ).toHaveLength(12);
     } finally {
       clock.mockRestore();
     }
@@ -153,17 +158,17 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(input).toHaveFocus();
     expect(new URLSearchParams(location.search).has("q")).toBe(false);
     fireEvent.click(
-      within(archive).getByRole("button", { name: "Mostra altre schede" }),
+      within(archive).getByRole("button", { name: "Mostra altre sedute" }),
     );
     expect(
       within(archive).getAllByRole("link", { name: "Apri scheda" }),
-    ).toHaveLength(8);
+    ).toHaveLength(24);
   });
   it("puts the requested day before matches in other agendas, retaining both", () => {
     window.history.replaceState(null, "", "/convocazioni?q=13+agosto+2026");
     render(<Convocazioni />);
     const archive = within(screen.getByRole("region", { name: "Cerca nell’archivio" }));
-    const heading = () => archive.getAllByRole("heading", { level: 3 })[0];
+    const heading = () => archive.getAllByRole("heading", { level: 4 })[0];
     expect(heading()).toHaveTextContent("13 agosto 2026");
     expect(archive.getByRole("heading", { name: /Consiglio comunale — seduta del 9 ottobre 2026/ })).toBeVisible();
     expect(archive.getByRole("status")).toHaveTextContent("Prima le schede del giorno cercato");
@@ -191,7 +196,7 @@ describe("Convocazioni: citizen entry routes", () => {
       "href",
       expect.stringContaining("2026-12-01"),
     );
-    expect(archive.getByRole("button", { name: "Mostra altre schede" })).toBeVisible();
+    expect(archive.getByRole("button", { name: "Mostra altre sedute" })).toBeVisible();
   });
 
   it("opens a shared search directly at the matching result", () => {
@@ -213,7 +218,6 @@ describe("Convocazioni: citizen entry routes", () => {
   it("uses the civil day of a sitting and retains the filters when combining it with a topic", () => {
     window.history.replaceState(null, "", "/convocazioni?src=home");
     render(<Convocazioni />);
-    fireEvent.click(screen.getByRole("button", { name: "Calendario" }));
     const calendar = within(screen.getByRole("group", { name: "Calendario delle sedute" }));
     const month = calendar.getByRole("combobox", { name: "Mese in archivio" });
     fireEvent.change(month, { target: { value: "2026-12" } });
@@ -228,14 +232,14 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(link.getAttribute("href")).toMatch(/commissione-iv-2026-12-10$/);
     expect(screen.getByText("Nell’avviso per più date").parentElement).toHaveTextContent("arti di strada");
     fireEvent.click(screen.getByRole("button", { name: "Azzera" }));
-    expect(location.search).toBe("?src=home&vista=calendario");
+    expect(location.search).toBe("?src=home");
   });
 
   it("keeps the active week aligned under the weekdays and lets mobile users open the entire month", () => {
     window.history.replaceState(null, "", "/convocazioni?giorno=2026-12-10");
     render(<Convocazioni />);
     const calendar = within(screen.getByRole("group", { name: "Calendario delle sedute" }));
-    const toggle = calendar.getByRole("button", { name: /Dicembre 2026 Intero mese/ });
+    const toggle = calendar.getByRole("button", { name: /Dicembre 2026 Scegli un giorno/ });
     const target = calendar.getByRole("button", { name: /10 dicembre 2026, 2 schede/ });
     const previous = calendar.getByRole("button", { name: /martedì 1 dicembre 2026,/ });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -252,21 +256,32 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(target).toHaveAttribute("data-in-week", "false");
   });
 
-  it("keeps the session and official source independently reachable with context closed", () => {
+  it("opens the whole card and says what is inside", () => {
     window.history.replaceState(null, "", "/convocazioni?giorno=2026-12-10&q=infrastrutture");
     render(<Convocazioni />);
     const card = within(screen.getByTestId("council-session-summary"));
     const open = card.getByRole("link", { name: "Apri scheda" });
     expect(open).toHaveAccessibleDescription(/VI Commissione consiliare permanente.*10 dicembre 2026/);
     expect(open.getAttribute("href")).toMatch(/commissione-vi-2026-12-10$/);
-    expect(card.getByRole("link", { name: "Fonte ufficiale" })).toHaveAttribute("href", expect.stringContaining("id=748650"));
-    expect(card.getByText(/consultabile presso il Comune/)).toBeVisible();
-    const summary = card.getByText(/Verifiche e contesto/);
-    const disclosure = summary.closest("details")!;
-    expect(disclosure).not.toHaveAttribute("open");
-    fireEvent.click(summary);
-    expect(disclosure).toHaveAttribute("open");
-    expect(within(disclosure).getByText("Allegato ufficiale controllato")).toBeVisible();
+    // Un solo comando per riga: fonti e verifiche stanno nella scheda.
+    expect(card.getAllByRole("link")).toHaveLength(1);
+    expect(card.queryByRole("button")).toBeNull();
+  });
+
+  it("riunisce prossime, elenco e calendario senza tre liste delle stesse sedute", () => {
+    window.history.replaceState(null, "", "/convocazioni?vista=archivio");
+    render(<Convocazioni />);
+    for (const name of ["Prossime", "Calendario", "Archivio"])
+      expect(screen.queryByRole("button", { name })).toBeNull();
+    expect(screen.queryByText("Riascolta il Consiglio")).toBeNull();
+    const hrefs = screen.getAllByRole("link", { name: "Apri scheda" }).map((a) => a.getAttribute("href"));
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    fireEvent.click(screen.getByRole("button", { name: "Con riassunto" }));
+    expect(new URLSearchParams(location.search).get("contenuti")).toBe("riassunto");
+    expect(screen.getAllByTestId("council-session-summary")).toHaveLength(sessionSummaries.length);
+    // Le sedute note solo dai giornali stanno nel loro mese, dichiarate come tali.
+    const novembre = screen.getByRole("heading", { level: 3, name: "Novembre 2026" }).parentElement!;
+    expect(within(novembre).getAllByText(/data dai giornali/)).toHaveLength(2);
   });
 
   it("restores shared dates, honours the selected month and separates undated records", () => {
@@ -278,10 +293,11 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(location.search).toContain("mese=2026-09");
     expect(location.search).not.toContain("giorno=");
     expect(screen.getByRole("status")).toHaveTextContent("Nessuna scheda trovata");
+    fireEvent.click(screen.getByRole("button", { name: "Tutte" }));
     fireEvent.click(screen.getByRole("button", { name: /Senza data/ }));
     expect(location.search).toContain("senzaData=1");
     expect(location.search).not.toContain("mese=");
-    expect(screen.getByRole("status")).toHaveTextContent("2 schede trovate");
+    expect(screen.getByRole("status")).toHaveTextContent("5 schede trovate");
     expect(document.querySelector(".sessions-agenda .civic-date-stamp")).toBeNull();
   });
 });

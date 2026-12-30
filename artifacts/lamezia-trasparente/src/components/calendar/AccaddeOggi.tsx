@@ -47,24 +47,31 @@ export default function AccaddeOggi({ index = true }: { index?: boolean }) {
       </Link>
     );
   }
+  const photo = calendar.photos[reading.photos[0]];
   return (
-    <Link className="calendar-today" href={storyPath(reading)}>
-      <img
-        alt=""
-        title={photoCredit(reading)}
-        loading="lazy"
-        src={imagePath(reading.photos[0])}
-      />
+    <Link
+      className="calendar-today"
+      data-foto={photo ? "" : undefined}
+      href={storyPath(reading)}
+    >
+      {photo && (
+        <img
+          alt=""
+          title={photoCredit(reading)}
+          loading="lazy"
+          src={imagePath(reading.photos[0])}
+        />
+      )}
       <span>
         <span className="calendar-today-date">
           Accadde oggi · {dateLabel(reading)}
         </span>
         <strong>{reading.title}</strong>
-        <small>
-          {photoType(reading, calendar.photos[reading.photos[0]])} ·{" "}
-          {calendar.photos[reading.photos[0]].author} ·{" "}
-          {calendar.photos[reading.photos[0]].license}
-        </small>
+        {photo && (
+          <small>
+            {photoType(reading, photo)} · {photo.author} · {photo.license}
+          </small>
+        )}
       </span>
       <span className="calendar-today-more">
         Calendario civico <ArrowUpRight size={19} aria-hidden />
