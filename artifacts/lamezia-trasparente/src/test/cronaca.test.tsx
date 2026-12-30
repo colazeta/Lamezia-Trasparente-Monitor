@@ -275,7 +275,9 @@ describe("Cronaca di Lamezia", () => {
     expect(leggiFiltri(scriviFiltri(filtro))).toEqual(filtro);
     expect(leggiFiltri("?giorno=2026-02-31")).toEqual(vuoti);
     fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
+    fireEvent.click(screen.getByRole("button", { name: "Fonti" }));
     expect(container.querySelector(".cr-panel dd")?.textContent).toBe(String(filtra(archivio!, filtro).length));
+    fireEvent.click(screen.getByRole("button", { name: "Andamento" }));
     fireEvent.click(container.querySelector('[data-month="' + giorno.slice(0, 7) + '"]')!);
     expect(screen.getByLabelText("Periodo del fatto")).toHaveValue(giorno.slice(0, 7));
     expect(screen.getByLabelText("Famiglia")).toHaveValue(famiglia);
@@ -306,6 +308,7 @@ describe("Cronaca di Lamezia", () => {
       target: { value: "nessunriscontro" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
+    fireEvent.click(screen.getByRole("button", { name: "Fonti" }));
     fireEvent.click(screen.getByText("Copertura mensile e qualità delle date"));
     fireEvent.click(within(screen.getByText("Copertura mensile e qualità delle date").closest("details")!).getByRole("button", { name: /luglio 2026/i }));
     expect(screen.queryByRole("button", { name: "Ipotesi di reato" })).toBeNull();
@@ -374,11 +377,30 @@ describe("Territorio e statistiche", () => {
     render(<Cronaca />);
     fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
     fireEvent.change(screen.getByLabelText("Periodo del fatto"), { target: { value: "2025" } });
+    fireEvent.click(screen.getByRole("button", { name: "Fonti" }));
     const pannello = screen.getByRole("region", { name: "Statistiche della selezione" });
     const risultati = filtra(archivio!, { ...vuoti, mese: "2025" });
     expect(pannello.querySelector("dd")?.textContent).toBe(String(risultati.length));
     expect(pannello.querySelectorAll("dd")[1].textContent).toBe(String(numeroArticoli(risultati)));
+    fireEvent.click(screen.getByRole("button", { name: "Leggi le schede" }));
     expect(screen.getAllByRole("article")).toHaveLength(Math.min(6, risultati.length));
+  });
+
+  it("dà a ogni vista un solo compito", () => {
+    const { container } = render(<Cronaca />);
+    const ha = (s: string) => !!container.querySelector(s);
+    expect([ha("article"), ha(".cr-stat")]).toEqual([true, false]);
+    fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
+    expect([ha("article"), ha(".cr-stat"), ha(".cr-mappa")]).toEqual([false, true, false]);
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    // Una scheda per volta: il grafico dei mesi non resta sotto le categorie.
+    expect(ha(".cr-month-grid")).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Categorie" }));
+    expect([ha(".cr-month-grid"), ha(".cr-classifica")]).toEqual([false, true]);
+    // I luoghi stanno sulla mappa, non qui.
+    expect(container.querySelector(".cr-stat")!.textContent).not.toMatch(/Nicastro|Via del Progresso/);
+    fireEvent.click(screen.getByRole("button", { name: "Ultime" }));
+    expect([ha("article"), ha(".cr-stat")]).toEqual([true, false]);
   });
 });
 
@@ -426,19 +448,19 @@ describe("Serie temporali della rassegna", () => {
   it("aggiorna i grafici e mantiene separato lo spoglio", () => {
     render(<Cronaca />);
     fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
-    fireEvent.click(screen.getByText("Serie e confronti"));
+    fireEvent.click(screen.getByRole("button", { name: "Categorie" }));
     const intervallo = screen.getByRole("combobox", { name: "Intervallo" });
     fireEvent.change(intervallo, { target: { value: "1" } });
     fireEvent.change(screen.getByLabelText("Periodo del fatto"), { target: { value: "2025" } });
-    const scelta = screen.getByLabelText("Periodo · Episodi nel tempo");
+    const scelta = screen.getByLabelText("Periodo · Confronto tra fenomeni");
     expect(scelta.querySelectorAll("option")).toHaveLength(12);
-    fireEvent.click(screen.getByText("Copertura delle fonti"));
+    fireEvent.change(screen.getByRole("combobox", { name: "Fenomeno da confrontare" }), { target: { value: "Rapine" } });
+    expect(screen.getByText(/Rapine \(R01, R02\)/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Fonti" }));
     expect(screen.getByText("Spoglio degli archivi")).toBeTruthy();
     fireEvent.change(screen.getByRole("combobox", { name: "Archivio da esplorare" }), { target: { value: "cityonelamezia.it" } });
     expect(screen.getByText(/Articoli di City One per mese/)).toBeTruthy();
     expect(screen.getByLabelText("Periodo · Temi nella stampa locale").querySelectorAll("option").length).toBeGreaterThanOrEqual(24);
-    fireEvent.change(screen.getByRole("combobox", { name: "Fenomeno da confrontare" }), { target: { value: "Rapine" } });
-    expect(screen.getByText(/Rapine \(R01, R02\)/)).toBeTruthy();
   });
 });
 

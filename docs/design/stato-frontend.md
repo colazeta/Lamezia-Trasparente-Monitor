@@ -59,7 +59,7 @@ I registri su fondo carta (Albo, Delibere, Cronache) hanno due palette: carta di
 | `/esplora/legalita` | C8, sull’impianto comune | #2682, [scheda](versions/legalita-c8.json). Confronto dei dati da #2688 | Online |
 | `/esplora/oggi` | A | #2684, [scheda](versions/vivere-lamezia-a.json) | Online |
 | `/esplora/mappe` | B5 rivista il 29 dicembre 2026 su indicazione del responsabile: nove temi, una statistica alla volta, un secondo tema come cerchi o linee | #2722, [metodo](../geo/atlante-unico.md) | Online |
-| `/cronaca/` | Registro v2, Mappa v3, Scheda, Statistiche v3 | [prototipi](riferimenti-2026-12-28/README.md), #2713 | Online |
+| `/cronaca/` | Registro v2, Scheda, Statistiche v3, mappa dell’Atlante unico | [prototipi](riferimenti-2026-12-28/README.md), #2713, [confronto](confronti/cronache-viste.webp) | Online, mappa e statistiche in revisione |
 | `/esplora/dati`, `/esplora/partecipa`, `/esplora/progetto` | Impianto comune | [scheda](versions/aperture-raccolte.json) | Online |
 
 **Materiali assenti dal repository.** I prototipi di Spesa, Memorie, Decisioni, Chi governa e Osservatorio D2 sono citati nelle PR ma non archiviati. La fedeltà si può verificare solo per C8, Vivere A e B5, che hanno un ramo `design/`.
