@@ -1,3 +1,5 @@
+import { indexedCouncils } from "@/data/indexedCouncils";
+import { IndexedCouncilView } from "@/components/launch/IndexedCouncilView";
 import { CivicPublicationLink } from "@/components/CivicPublicationLink";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState } from "react";
@@ -151,7 +153,8 @@ export function SedutaDetail() {
     (routeId === councilSessionV0DemoFixture.id
       ? councilSessionV0DemoFixture
       : undefined);
-  const isStaticRoute = staticSession !== undefined;
+  const indexed = indexedCouncils.find(s => s.id === routeId);
+  const isStaticRoute = staticSession !== undefined || !!indexed;
   const hasPublicReference =
     reviewedSession &&
     !reviewedSession.isDemoFixture &&
@@ -204,6 +207,13 @@ export function SedutaDetail() {
       storiaPnrrProjects.length > 0 ||
       storiaSiblings.length > 0 ||
       storia.originatingSeduta !== null);
+
+  if (indexed && !staticSession) return (
+    <div className="session-detail-page civic-wrap">
+      <SessionReturnLink key={routeId} />
+      <IndexedCouncilView key={routeId} sitting={indexed} />
+    </div>
+  );
 
   return (
     <div className="session-detail-page civic-wrap">

@@ -1,3 +1,4 @@
+import { indexedCouncils, councilDay } from "@/data/indexedCouncils";
 import { useMemo, useState } from "react";
 import { ReviewedSessionsArchive } from "@/components/launch/ReviewedSessionsArchive";
 import { Link } from "wouter";
@@ -276,7 +277,13 @@ export function Convocazioni() {
     >
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
-        footer={<TextSearchLink />}
+        footer={<>
+          {indexedCouncils.map(s => <Link key={s.id} href={"/convocazioni/" + s.id}
+            className="block border-t border-border py-4 font-semibold text-primary hover:underline">
+            Consiglio del {councilDay(s.day)} · Video per punto
+          </Link>)}
+          <TextSearchLink />
+        </>}
         sourceNote={<CouncilTranscriptEvidence />}
       />
 
