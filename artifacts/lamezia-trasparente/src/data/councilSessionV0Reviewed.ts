@@ -630,6 +630,23 @@ const DECEMBER_30_GAZZETTA_PREVIEW = {
   reviewedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
 };
 
+const DECEMBER_30_EVIDENCE_CHECKED_AT = "2026-12-30T16:55:00+01:00";
+const december28FollowupActs = [
+  { publicationNumber: "2026/4356", recordId: 300178, attachmentId: 770761, determination: 2230, decision: 112, proposal: 2779, documentSha256: "44b95990d281e4c806cf110a1ddd982eedb6041650ab13b9723c0a9c19a6cd2e" },
+  { publicationNumber: "2026/4355", recordId: 300148, attachmentId: 770714, determination: 2227, decision: 113, proposal: 2780, documentSha256: "847f4bd65b4a4137e924ba6d5468fbcd8e27dae01d6f5e0417c0fd6e2b1f5026" },
+  { publicationNumber: "2026/4354", recordId: 300146, attachmentId: 770710, determination: 2226, decision: 114, proposal: 2781, documentSha256: "1f896b415e3b307ceb0b71ee3d353280095924eced252b79094a581b7ab27ba7" },
+  { publicationNumber: "2026/4353", recordId: 300144, attachmentId: 770706, determination: 2225, decision: 115, proposal: 2783, documentSha256: "cafe42a7c98474163182b845b4c78884fb5e9d87cea53fa4adc1fddbfaf97888" },
+].map(({ publicationNumber, recordId, attachmentId, determination, decision, proposal, documentSha256 }) => ({
+  publicationNumber,
+  sourceLabel: "Albo pretorio del Comune di Lamezia Terme",
+  sourceUrl: CURRENT_ALBO_RECORD_URL(recordId),
+  archivedDocumentUrl: null,
+  documentSha256,
+  retrievedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+  reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+  verificationNote: `Determina n. ${determination} del 30 dicembre, allegato ${attachmentId}. Richiama la delibera n. ${decision} del 28 dicembre, sul debito della proposta n. ${proposal}. Non è il verbale né il testo della delibera; il PDF con omissis non è ripubblicato.`,
+}));
+
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
   checkedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
@@ -737,8 +754,8 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
 };
 const december30CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-30T10:54:00+01:00",
-  searchNote: "Parallel Search, ricerca mirata e verifica diretta dell’articolo di LameziaInforma, dell’Albo e del canale City One. L’anticipazione è coerente con l’avviso 2026/4276. Nel primo controllo dopo l’orario programmato non è emerso un video identificabile. Non è una verifica dello svolgimento o degli esiti.",
+  checkedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+  searchNote: "Parallel Search e verifica di Albo, testate originali e canale City One. Due resoconti e una replica editoriale si riferiscono al Consiglio del 30 dicembre. Non sono verbali né fonti per verificare voti o esiti.",
   articles: [
     {
       title: "Lamezia, ultimo Consiglio comunale dell'anno il 30 dicembre su mozioni e interrogazioni",
@@ -789,8 +806,38 @@ const december30CouncilContext: CouncilSessionV0ContextResearch = {
       relevanceNote: "Annuncia le 10 del 30 dicembre e riprende via Raul Morelli e la portualità. Non attesta svolgimento o esiti.",
       reviewedAt: "2026-12-30T10:54:00+01:00",
     },
+    {
+      title: "Lamezia, ultimo Consiglio comunale dell’anno tra polemiche, interrogazioni e mozioni",
+      url: "https://www.lametino.it/ultime/lamezia-ultimo-consiglio-comunale-dellanno-tra-polemiche-interrogazioni-e-mozioni.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-30T15:05:08+01:00",
+      relationship: "same_session",
+      relevanceNote: "Riconosce l’assise del 30 dicembre dalle mozioni su via Raul Morelli e portualità. Non è un verbale.",
+      reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+    },
+    {
+      title: "Lamezia, Consiglio comunale: mozioni e interrogazioni su viabilità, sicurezza e servizi",
+      url: "https://www.lameziaterme.it/lamezia-consiglio-comunale-mozioni-interrogazioni-su-viabilita-sicurezza-servizi/",
+      publisher: "LameziaTerme.it",
+      publishedAt: "2026-12-30T15:38:12+01:00",
+      relationship: "same_session",
+      relevanceNote: "Riferisce della stessa assise e delle mozioni su via Raul Morelli e approdo turistico. Non certifica voti o esiti.",
+      reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+    },
   ],
-  media: []
+  media: [
+    {
+      title: "Diretta consiglio comunale del 30 dicembre 2026",
+      url: "https://www.youtube.com/watch?v=-FTKTgPAu9s",
+      publisher: "City One",
+      publishedAt: "2026-12-30",
+      relationship: "possible_same_session",
+      mediaType: "live_stream",
+      availability: "replay_available",
+      relevanceNote: "Titolo, organo e data coincidono. YouTube mostra una replica di 3 ore e 35 minuti; non ne certifica la completezza.",
+      reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+    },
+  ],
 };
 const december22VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
@@ -6497,7 +6544,10 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
       "Ordine del giorno prot. n. 75645: verifica e aggiornamento del Regolamento edilizio urbanistico (REU).",
     ],
     candidate: councilDecember28Notice.candidate,
-    provenance: councilDecember28Notice.provenance,
+    provenance: {
+      ...councilDecember28Notice.provenance,
+      supplementalEvidence: december28FollowupActs,
+    },
     contextResearch: december28CouncilContext,
     sourceLinkLabel: "Apri la convocazione ufficiale del Consiglio comunale",
     calendarSummary: "Il 28 dicembre alle 10:00 è la prima convocazione; il 29 alle 11:30 è la seconda eventuale dello stesso avviso, non una seduta già svolta né una seconda scheda.",

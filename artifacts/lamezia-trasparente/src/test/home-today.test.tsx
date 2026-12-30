@@ -200,7 +200,7 @@ describe("the Comune today", () => {
       screen.getByText("Svolgimento da verificare"),
     ).toBeVisible();
     expect(
-      screen.getByText("Fonti collegate · 6 articoli"),
+      screen.getByText("Fonti collegate · 8 articoli · 1 video"),
     ).toBeVisible();
   });
 
