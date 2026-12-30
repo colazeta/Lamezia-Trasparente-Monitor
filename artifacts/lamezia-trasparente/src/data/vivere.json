@@ -2523,6 +2523,19 @@
       "checked": "2026-12-29"
     },
     {
+      "id": "basket-effe-belvedere-2027-01-09",
+      "title": "Effe Basket Lamezia – Basket Belvedere",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-09T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 57."
+    },
+    {
       "id": "basket-cestistica-sideco-2027-01-10",
       "title": "Cestistica Lamezia – Sideco Basketball Lamezia",
       "category": "Sport",
@@ -2648,6 +2661,19 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "basket-sideco-myenergy-2027-01-17",
+      "title": "Sideco Basketball Lamezia – MyEnergy Pallacanestro Viola",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-17T19:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 62."
+    },
+    {
       "id": "01bd05a2adc7fcf6",
       "title": "Un ponte per due",
       "category": "Teatro",
@@ -2672,6 +2698,19 @@
       ],
       "end": "2027-01-23T22:00",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "basket-cestistica-belvedere-2027-01-24",
+      "title": "Cestistica Lamezia – Basket Belvedere",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-24T11:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 67."
     },
     {
       "id": "calcio-sambiase-milazzo-2027-01-24",
@@ -2700,6 +2739,19 @@
       ],
       "end": "2027-01-24T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "basket-effe-cestistica-2027-01-30",
+      "title": "Effe Basket Lamezia – Cestistica Lamezia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-30T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 72."
     },
     {
       "id": "teatro-p3-5",
@@ -2755,6 +2807,19 @@
       "end": "2027-01-31T19:30",
       "series": "AMA Calabria",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "basket-sideco-vis-reggio-2027-01-31",
+      "title": "Sideco Basketball Lamezia – Vis Reggio Calabria",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-31T19:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 75."
     },
     {
       "id": "1961c3c640ae2414",
