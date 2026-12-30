@@ -63,8 +63,10 @@ jobs:
           for(const [path,expected] of people){
           try{
           await p.goto(new URL(path,p.url()).href,{waitUntil:'domcontentloaded'});
-          await click(p.getByRole('button',{name:'Votazioni',exact:true}));
-          const actual=await vote.locator('b').innerText({timeout:3500});
+          const mayor=path.endsWith('/mario-murone');
+          if(mayor)await p.getByRole('heading',{name:'Appelli nominali'}).waitFor();
+          else await click(p.getByRole('button',{name:'Votazioni',exact:true}));
+          const actual=await (mayor?p.locator('a.sv-person[href*="delibera=61#"]').first():vote).locator('b').innerText({timeout:3500});
           if(actual!==expected)throw Error(actual+' expected '+expected);
           results.push(path);
           }catch(err){console.log('QA mismatch',width,path,String(err).slice(0,120));process.exitCode=1;}
