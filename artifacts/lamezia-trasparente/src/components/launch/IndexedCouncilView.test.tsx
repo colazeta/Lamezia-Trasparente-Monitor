@@ -1,0 +1,37 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { indexedCouncils } from "@/data/indexedCouncils";
+import { IndexedCouncilView } from "./IndexedCouncilView";
+
+const sitting = indexedCouncils[0]!;
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+it("keeps the player unloaded until a chapter is chosen", () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({status:404}));
+  const {container} = render(<IndexedCouncilView sitting={sitting} />);
+  expect(container.querySelectorAll("details")).toHaveLength(18);
+  expect(container.querySelector("iframe")).toBeNull();
+  expect(container.querySelector("input[type=file]")).toBeNull();
+  fireEvent.click(screen.getByText("3. Mensa scolastica"));
+  fireEvent.click(screen.getByRole("button", {name:/Ascolta il punto 3 /}));
+  expect(container.querySelector("iframe")?.src).toContain("start=1657&");
+});
+
+it("compares only documents tied to this recording", async () => {
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    const session = url.split("/").pop()!;
+    const text = session.endsWith("-revisione") ? "Revisione di prova" : "Originale di prova";
+    return { status: 200, json: async () => ({
+      format: "lt-seduta-1", session, updated: "2026-01-01", until: "2099-01-01T00:00:00+00:00",
+      maker: "Prova", people: [], days: [{ day: sitting.day, video: sitting.video,
+        chapters: [{key:"1", title:"Apertura", act:null, turns:[{ms:2000, text, read:true, by:null, who:null}]}] }],
+    }) };
+  }));
+  render(<IndexedCouncilView sitting={sitting} />);
+  fireEvent.click(await screen.findByRole("button", {name:"Confronto"}));
+  expect(screen.getByText("Originale di prova")).toBeTruthy();
+  expect(screen.getByText("Revisione di prova")).toBeTruthy();
+});

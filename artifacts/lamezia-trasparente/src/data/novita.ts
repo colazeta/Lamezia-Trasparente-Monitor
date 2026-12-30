@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
+    branch: "decisioni",
+    kind: "addition",
+    title: "Il Consiglio del 19 maggio, punto per punto",
+    text: "Apri uno dei diciotto punti e ascolta il dibattito dal momento in cui comincia.",
+    href: "/convocazioni/editorial-consiglio-2026-05-19",
+    ref: 2788,
+  },
+  {
+    on: "2026-12-30",
     branch: "sito",
     kind: "revision",
     title: "Zona per zona, in Oggi",

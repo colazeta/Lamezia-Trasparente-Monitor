@@ -37,7 +37,8 @@ const passaggi = (n: number) => (n === 1 ? "1 passaggio" : `${n} passaggi`);
  * Ogni punto porta il voto scritto nella delibera e chi ha parlato. «Ascolta»
  * sposta il video. Un errore si segnala dal passaggio stesso.
  */
-export function SessionText({ text, day, seek }: {
+export function SessionText({ text, day, seek, editorial = false }: {
+  editorial?: boolean;
   text: SessionDocument;
   day: string;
   seek?: (ms: number) => void;
@@ -104,7 +105,7 @@ export function SessionText({ text, day, seek }: {
       <p role="status">
         {filtro
           ? passaggi(punti.reduce((n, c) => n + c.visti.length, 0))
-          : riletti === turni.length
+          : editorial ? `Testo rielaborato. Passaggi riletti: ${riletti} su ${turni.length}.` : riletti === turni.length
             ? "Testo automatico, riletto per intero."
             : `Testo automatico, può contenere errori. Passaggi riletti: ${riletti} su ${turni.length}.`}
       </p>
