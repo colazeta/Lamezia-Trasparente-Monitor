@@ -7,7 +7,8 @@ import { estensione, type Forma } from "@/lib/atlante/spalma";
 import {
   STATISTICHE, TEMI, numero, prepara, temaDi, type Dati, type Quadro, type Riga, type Statistica,
 } from "@/lib/atlante/statistiche";
-import { Carta, inquadra, tinta, type Traccia, type Vista } from "./Carta";
+import { inquadra, type Vista } from "@/lib/atlante/fondo";
+import { Carta, tinta, type Traccia } from "./Carta";
 import "./atlante.css";
 
 const SOPRA = [

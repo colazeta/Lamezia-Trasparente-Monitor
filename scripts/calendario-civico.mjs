@@ -96,8 +96,9 @@ for (const e of catalogue) {
       places[place].areas.every((a) => Object.hasOwn(areas, a)),
     id,
   );
+  // Una data può stare senza foto: meglio niente che una veduta qualunque.
   assert(
-    e.photos.length && e.photos.every((k) => Object.hasOwn(photos, k)),
+    Array.isArray(e.photos) && e.photos.every((k) => Object.hasOwn(photos, k)),
     id,
   );
   assert(

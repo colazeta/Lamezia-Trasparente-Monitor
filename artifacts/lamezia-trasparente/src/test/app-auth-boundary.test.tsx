@@ -13,10 +13,6 @@ vi.mock("@/ClerkApp", () => ({
   ),
 }));
 
-vi.mock("@/components/helper/CivicHelperContext", () => ({
-  CivicHelperProvider: ({ children }: { children: ReactNode }) => children,
-}));
-
 vi.mock("@/components/theme/ThemeProvider", () => ({
   ThemeProvider: ({ children }: { children: ReactNode }) => children,
 }));

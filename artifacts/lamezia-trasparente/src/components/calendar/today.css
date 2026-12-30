@@ -64,8 +64,10 @@
 @media (max-width: 42rem) {
   .calendar-today {
     display: grid;
-    grid-template-columns: 5rem 1fr;
     gap: 0.5rem 0.85rem;
+  }
+  .calendar-today[data-foto] {
+    grid-template-columns: 5rem 1fr;
   }
   .calendar-today img {
     grid-row: span 2;

@@ -104,25 +104,3 @@
 @media (max-width: 22.49rem) {
   .civic-topbar { width: calc(100% - 1rem); }
 }
-
-
-.civic-help-toggle {
-  display: grid;
-  place-items: center;
-  height: 2.75rem;
-  width: 2.75rem;
-  border-radius: 50%;
-}
-.civic-nav-tools .civic-help-toggle:hover { background: hsl(var(--muted)); }
-.civic-help-popover {
-  z-index: 151;
-  min-width: 13rem;
-  padding: .5rem;
-  border-radius: 1rem;
-}
-.civic-help-popover [role=menuitem] {
-  gap: .75rem;
-  min-height: 2.75rem;
-  font-size: .95rem;
-  padding-inline: .75rem;
-}
