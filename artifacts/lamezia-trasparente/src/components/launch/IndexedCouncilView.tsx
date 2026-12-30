@@ -70,7 +70,7 @@ export function IndexedCouncilView({ sitting, sharedAgenda = false }: { sitting:
               </optgroup>)}
             <option value={sitting.end}>Chiusura</option>
           </select>
-        </label>
+        </label>}
         {player.from === null ?
           <button type="button" onClick={() => seek(0)} className="w-full rounded-lg bg-primary p-6 font-semibold text-primary-foreground">Guarda la registrazione</button> :
           <iframe key={video + player.from} ref={player.frame} onLoad={player.listen}
