@@ -19,6 +19,10 @@ export async function checkHomeCharts({ run, until, go, cdp }) {
       await until("Confronto " + tab, () => run(`
         return document.querySelectorAll(".oggi-zone .oz-scelta button")[arguments[0]].getAttribute("aria-pressed") === "true";
       `, [tab]));
+      // The two zones enter 80 ms apart: measure them once they have landed.
+      await until("Zone ferme " + tab, () => run(`
+        return [...document.querySelectorAll(".oggi-zone .oz-zona")].every((e) => e.getAnimations().every((a) => a.playState === "finished"));
+      `));
       const layout = await run(`
         const card = document.querySelector(".oggi-zone");
         const c = card.getBoundingClientRect(), m = document.querySelector(".oggi-memory").getBoundingClientRect();

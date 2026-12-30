@@ -7,6 +7,7 @@ Il sito può mostrare da subito gli avvisi già revisionati. Per i nuovi documen
 **[Parti da qui · Attivazione locale e criteri di arresto](attivazione.md)**
 
 - [Pacchetto offline](installer.md), [controllo del computer](postazione.md) e [due pratiche in bozza](kit.md).
+- **[Gli interventi in aula, per punto e per persona](interventi.md)**
 - **[Il testo di una seduta, dal file audio alla pagina](testo-nella-scheda.md)**
 - [Valutazione del primo lotto](pilota.md) e [verifica pubblicazione e ritiro](distribuzione.md).
 - [Audit UE e Italia](audit.md) e [fonti comunali, regolamenti e CIG](comune.md).

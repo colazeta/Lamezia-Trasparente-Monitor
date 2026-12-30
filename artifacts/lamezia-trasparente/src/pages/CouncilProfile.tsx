@@ -17,6 +17,7 @@ import {
 } from "@/lib/councilProfile";
 import { listStaticOfficials } from "@/lib/institutionalStaticData";
 import { proposalsFor } from "@/lib/officialProposals";
+import { interventionsBy } from "@/data/sessionInterventions";
 import {
   archiveKinds,
   archiveOrigins,
@@ -188,6 +189,33 @@ function Calendar({ rows, year }: { rows: Ballot[]; year: string }) {
         dated
           .filter((v) => v.day.startsWith(month))
           .map((row, i) => <VoteRow row={row} key={i} />)}
+    </>
+  );
+}
+/** Che cosa ha sostenuto in Consiglio, dai resoconti: ogni riga apre il punto nella seduta. */
+export function CouncilTalk({ slug, year = "", query = "" }: { slug: string; year?: string; query?: string }) {
+  const word = query.trim().toLowerCase();
+  const rows = interventionsBy(slug).filter(
+    (r) => applies(r.day, year) && [r.title, r.as, r.text].join(" ").toLowerCase().includes(word),
+  );
+  if (!rows.length) return null;
+  return (
+    <>
+      <p>Dai resoconti dei giornali, non dal verbale.</p>
+      {rows.map((r) => (
+        <div className="cp-entry" key={r.href + r.as + r.text}>
+          <Link href={r.href}>
+            <span>
+              <small>
+                {fmt(r.day)} · {r.as}
+              </small>
+              {r.title}
+              {r.text && <em>{r.text}</em>}
+            </span>
+            <ChevronRight size={17} aria-hidden />
+          </Link>
+        </div>
+      ))}
     </>
   );
 }
@@ -472,7 +500,9 @@ export function CouncilProfile({
             </section>
             <section>
               <h2>Interventi in aula</h2>
-              {status !== "ready" ? (
+              <CouncilTalk slug={person.slug} year={year} query={query} />
+              {interventionsBy(person.slug).some((r) => applies(r.day, year)) &&
+              !speeches.length ? null : status !== "ready" ? (
                 <p>
                   {status === "loading"
                     ? "Caricamento archivio…"

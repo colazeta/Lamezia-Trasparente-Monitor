@@ -1,6 +1,5 @@
-import { octoberSession } from "@/data/octoberAgenda";
 import { usePlaying } from "@/lib/sessionPlayback";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ChevronDown, PencilLine, Search } from "lucide-react";
 import { decisions } from "@/data/sessionVotes";
@@ -35,34 +34,19 @@ const passaggi = (n: number) => (n === 1 ? "1 passaggio" : `${n} passaggi`);
 /**
  * Il testo della seduta dentro la scheda, un punto alla volta.
  *
- * Ogni punto porta il voto scritto nella delibera e chi ha parlato. Il minuto
+ * Ogni punto porta il voto scritto nella delibera e chi ha parlato. «Ascolta»
  * sposta il video. Un errore si segnala dal passaggio stesso.
  */
-export function SessionText({ text, day, seek, target }: {
-  target?: { key: string };
+export function SessionText({ text, day, seek }: {
   text: SessionDocument;
   day: string;
   seek?: (ms: number) => void;
 }) {
-  const thematic = text.session === octoberSession;
   const parte = text.days.find((d) => d.day === day)!;
   const [cerca, setCerca] = useState("");
   const [voce, setVoce] = useState("");
   const [aperto, apri] = useState<string | null>(parte.chapters[0].key);
   const [tutti, setTutti] = useState<string[]>([]);
-  const list = useRef<HTMLOListElement>(null);
-  useEffect(() => {
-    if (!target) return;
-    setCerca("");
-    setVoce("");
-    apri(target.key);
-    const timer = window.setTimeout(() => {
-      const button = list.current?.querySelector<HTMLButtonElement>(`[id="punto-${target.key}"] > button`);
-      button?.focus({ preventScroll: true });
-      button?.scrollIntoView?.({ block: "center" });
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [target]);
   const nomi = new Map(text.people);
   const nome = (who: string | null) =>
     who === null ? "Voce da riconoscere" : who === "presidenza" ? "Presidenza" : nomi.get(who)!;
@@ -123,14 +107,14 @@ export function SessionText({ text, day, seek, target }: {
             ? "Testo automatico, riletto per intero."
             : `Testo automatico, può contenere errori. Passaggi riletti: ${riletti} su ${turni.length}.`}
       </p>
-      <ol className="session-points" ref={list}>
+      <ol className="session-points">
         {punti.map((c) => {
           const visibile = filtro || aperto === c.key || parte.chapters.length === 1;
           const intero = filtro || tutti.includes(c.key);
           const mostrati = intero ? c.visti : c.visti.slice(0, PRIMI);
           const voto = decisions.find((d) => d.number === c.act && giorni.includes(d.date));
           return (
-            <li key={c.key} id={"punto-" + c.key}>
+            <li key={c.key}>
               <button
                 type="button"
                 aria-expanded={visibile}
@@ -140,7 +124,7 @@ export function SessionText({ text, day, seek, target }: {
                 <span>
                   {/^\d+$/.test(c.key) && <b>{c.key}</b>} {c.title}
                   <small>
-                    {!thematic && clock(c.turns[0].ms) + " · "}{passaggi(c.visti.length)}
+                    {passaggi(c.visti.length)}
                     {voto && ` · Delibera ${voto.number}`}
                   </small>
                 </span>
@@ -159,11 +143,11 @@ export function SessionText({ text, day, seek, target }: {
                         {t.text === null ? (
                           <span />
                         ) : seek ? (
-                          <button type="button" onClick={() => seek(t.ms)} aria-label={thematic ? `Ascolta il passaggio ${i+1} del punto ${c.key}` : `Ascolta da ${clock(t.ms)}`}>
-                            {thematic ? "Ascolta" : clock(t.ms)}
+                          <button type="button" onClick={() => seek(t.ms)} aria-label={`Ascolta il passaggio ${i + 1} del punto ${c.key}`}>
+                            Ascolta
                           </button>
                         ) : (
-                          thematic ? <span /> : <time>{clock(t.ms)}</time>
+                          <span />
                         )}
                         {t.text === null ? (
                           <p className="session-gap">Passaggio in attesa di rilettura.</p>
