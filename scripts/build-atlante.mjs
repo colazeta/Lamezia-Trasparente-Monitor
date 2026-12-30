@@ -5,7 +5,7 @@
 // luoghi.json  la forma di ogni luogo del repertorio territoriale
 // zone.json    il catalogo delle zone, con i dati sommati e la quota di ogni luogo
 // zone-di-analisi.geojson, zone-sezioni.csv  il catalogo da scaricare
-// src/data/zone.json, src/data/zone-forme.json  nomi, sezioni e contorni per le altre pagine
+// src/data/zone{,-forme,-luoghi}.json  nomi, sezioni e contorni per le altre pagine
 //
 // Metodo, fonti e limiti: docs/geo/atlante-unico.md e docs/geo/zone-di-analisi.md
 import assert from "node:assert/strict";
@@ -717,12 +717,14 @@ const principali = (quote) => {
 };
 carta.zone.nomi = zone.map(({ codice }, i) =>
   codice === "R2" ? "Zona rurale (R2)" : principali(quoteOmi[i]).map((z) => catalogo.zone[z].nome).join(", ") + ` (${codice})`);
+const parti = (q) => (q == null ? [] : typeof q === "number" ? [[q, 1]] : q);
+/** Almeno un quarto del luogo, e insieme la metà. Nicastro intera sta in troppe zone: non ne prende nessuna. */
 const inTesta = (q) => {
-  if (q == null) return [];
-  const v = catalogo.zone.map(() => 0);
-  for (const [z, n] of typeof q === "number" ? [[q, 1]] : q) v[z] = n;
-  return principali(v);
+  const z = parti(q).filter(([, n]) => n >= 0.25).sort((a, b) => b[1] - a[1]);
+  return z.reduce((s, [, n]) => s + n, 0) >= 0.5 ? z.map(([k]) => k) : [];
 };
+/** Un foglio sta sempre da qualche parte: se nessuna arriva a un quarto vale la prima. */
+const delFoglio = (q) => { const z = inTesta(q); return z.length ? z : parti(q).sort((a, b) => b[1] - a[1]).slice(0, 1).map(([k]) => k); };
 const caseOmi = zone.map(({ geometria }) => copri(inForma(geometria), MAGLIA).reduce((n, k) => n + (suolo[k] >= 0 ? peso.case[k] : 0), 0));
 /** I voti si dividono come i residenti, poi si rifà la percentuale. */
 function quotaVoto(sopra, sotto) {
@@ -789,25 +791,37 @@ const analisi = {
     ...catasto.map((c, i) => ["foglio:" + c.id, quote({ m: "confine", f: [i] })]),
   ].filter(([, q]) => q !== null)),
 };
+/** Le zone di ogni luogo del repertorio, dalla prima. Sezioni e fogli stanno già in `zone.json`. */
+const zoneDeiLuoghi = Object.fromEntries(Object.entries(analisi.luoghi)
+  .filter(([id]) => !/^(sez|foglio):/.test(id)).map(([id, q]) => [id, inTesta(q)]).filter(([, z]) => z.length));
+/** Le storie del calendario: prima il luogo del repertorio, poi la via, poi la località ISTAT. */
+const calendario = web("src/data/calendario.json"), viario = new Map(web("src/data/atlas-streets.json").streets.map((s) => [s.name, s.bounds]));
+const zonaDelRicordo = ({ atlasIds = [], street, locality }) => {
+  for (const id of atlasIds) if (zoneDeiLuoghi[id]) return zoneDeiLuoghi[id][0];
+  const b = viario.get(street);
+  if (b) return suolo[cellaDi(...inMetri((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2))];
+  return zoneDeiLuoghi["loc:" + locality]?.[0] ?? -1;
+};
 /** Il minimo che serve alle altre pagine: nomi, un punto interno, le sezioni e i contorni. */
 const nomiDelleZone = {
   zone: catalogo.zone.map((z, i) => {
     const [x, y] = analisi.zone[i].centro, [lat, lon] = inGradi(x, y);
     // La zona OMI con più case di questa zona.
     const omi = zone[quoteOmi.map((q, k) => [q[i] * caseOmi[k], k]).sort((a, b) => b[0] - a[0])[0][1]].codice;
-    return { id: z.id, nome: z.nome, tipo: z.tipo, residenti: residentiDi[i], lat: tondo(lat, 5), lon: tondo(lon, 5), omi };
+    return { id: z.id, nome: z.nome, tipo: z.tipo, residenti: residentiDi[i], km2: tondo(kmDiZona[i], 2), lat: tondo(lat, 5), lon: tondo(lon, 5), omi };
   }),
   sezioni: Object.fromEntries(sezioni.map((s) => [numeroDi(s.id), zonaDellaSezione.get(numeroDi(s.id))])),
   // Di un’area più grande o diversa: le zone con almeno un quarto di chi ci vive, dalla prima.
   seggi: Object.fromEntries(seggi.map((s, i) => [s.properties.sezione, principali(quoteSeggi[i])])),
   omi: Object.fromEntries(zone.map((z, i) => [z.codice, principali(quoteOmi[i])])),
+  memorie: Object.fromEntries(Object.entries(calendario.places).map(([id, l]) => [id, zonaDelRicordo(l)]).filter(([, z]) => z >= 0)),
   // Fogli e località ISTAT non contano chi ci vive: qui vale la superficie.
-  fogli: Object.fromEntries(catasto.map((c, i) => [c.id, inTesta(quote({ m: "confine", f: [i] }))])),
+  fogli: Object.fromEntries(catasto.map((c, i) => [c.id, delFoglio(quote({ m: "confine", f: [i] }))])),
   localita: Object.fromEntries([...new Set(sezioni.map((s) => s.loc))].flatMap((loc) => {
     const q = analisi.luoghi["loc:" + loc];
     // Nicastro e Sambiase, per ISTAT, sono una località sola: sta in troppe zone.
-    const larga = Array.isArray(q) && q.every(([, n]) => n < 0.25);
-    return q === undefined || larga ? [] : [[loc, inTesta(q)]];
+    const z = inTesta(q);
+    return z.length ? [[loc, z]] : [];
   })),
 };
 const formeDelleZone = analisi.zone.map((z) => z.forma);
@@ -859,6 +873,7 @@ const uscite = {
   [join(app, "public/data/atlante/zone.json")]: analisi,
   [join(app, "src/data/zone.json")]: nomiDelleZone,
   [join(app, "src/data/zone-forme.json")]: formeDelleZone,
+  [join(app, "src/data/zone-luoghi.json")]: zoneDeiLuoghi,
   [join(app, "public/data/atlante/zone-di-analisi.geojson")]: scaricabile,
   [join(app, "public/data/atlante/zone-sezioni.csv")]: tabella,
 };

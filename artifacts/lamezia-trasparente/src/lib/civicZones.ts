@@ -1,10 +1,9 @@
 import type { CivicIndex, GeoMatch } from "./civicAtlas";
-import type { Zone } from "./atlante/zone";
+import { zonaInPunto } from "./zonaInPunto";
 import { zonaDiSezione, zoneCitta } from "./zoneCitta";
+import { zoneDiLuogo } from "./zoneDiLuogo";
 
 export const zonaPrefix = "zona:";
-/** Un luogo appartiene a una zona se almeno un quarto della sua area ci cade dentro. */
-export const QUOTA_MINIMA = 0.25;
 
 const counts = ["sections", "covered", "previousCovered", "matched"] as const;
 const people = [
@@ -20,10 +19,7 @@ const people = [
  * Porta l’indice civico alle zone del catalogo: ogni luogo citato dice in
  * quali zone cade, ogni zona è un luogo con i suoi residenti.
  */
-export function withZones(
-  index: CivicIndex,
-  data: Pick<Zone, "luoghi">,
-): CivicIndex {
+export function withZones(index: CivicIndex): CivicIndex {
   const ids = zoneCitta.map((z) => zonaPrefix + z.id);
   const places: Record<string, GeoMatch> = {};
   for (const z of zoneCitta) {
@@ -41,13 +37,19 @@ export function withZones(
   }
   for (const [id, place] of Object.entries(index.places)) {
     if (id.startsWith(zonaPrefix)) continue;
-    const share = Object.hasOwn(data.luoghi, id) ? data.luoghi[id] : undefined;
-    const zones =
-      share === undefined
-        ? []
-        : typeof share === "number"
-          ? [ids[share]]
-          : share.flatMap(([z, part]) => (part >= QUOTA_MINIMA ? [ids[z]] : []));
+    const known = zoneDiLuogo(id);
+    // Un edificio fuori dal repertorio ha comunque una sezione o un punto.
+    const own =
+      known.length || place.kind !== "edificio"
+        ? undefined
+        : place.sectionId
+          ? zonaDiSezione(place.sectionId)
+          : place.precision === "punto" && place.lat != null && place.lon != null
+            ? zonaInPunto([place.lat, place.lon])
+            : undefined;
+    const zones = (known.length ? known : own ? [own] : []).map(
+      (z) => zonaPrefix + z.id,
+    );
     places[id] = zones.length ? { ...place, zoneIds: zones } : place;
   }
   if (!index.population) return { ...index, places };

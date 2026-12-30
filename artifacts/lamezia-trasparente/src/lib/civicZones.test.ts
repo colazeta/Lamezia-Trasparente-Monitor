@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { CivicIndex, GeoMatch } from "./civicAtlas";
 import { withZones } from "./civicZones";
@@ -13,12 +11,6 @@ import {
 } from "../../../../lib/civic-atlas/src/memory";
 import { zoneCitta } from "./zoneCitta";
 
-const { luoghi } = JSON.parse(
-  readFileSync(
-    path.resolve(import.meta.dirname, "../../public/data/atlante/zone.json"),
-    "utf8",
-  ),
-);
 const place = (id: string, extra: Partial<GeoMatch> = {}): GeoMatch => ({
   id,
   label: id,
@@ -78,7 +70,7 @@ const index = {
 } as unknown as CivicIndex;
 
 describe("le zone nell’indice civico", () => {
-  const data = withZones(index, { luoghi });
+  const data = withZones(index);
 
   it("aggiunge le 39 zone e le mette per prime fra i livelli", () => {
     const zones = Object.values(data.places).filter((p) => p.kind === "zona");
@@ -105,6 +97,6 @@ describe("le zone nell’indice civico", () => {
   });
 
   it("si può ripetere sull’edizione aggiornata senza contare due volte", () => {
-    expect(withZones(data, { luoghi })).toEqual(data);
+    expect(withZones(data)).toEqual(data);
   });
 });

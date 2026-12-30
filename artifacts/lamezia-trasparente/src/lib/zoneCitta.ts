@@ -23,6 +23,8 @@ export const zoneDiOmi = (codice: string) => cerca(catalogo.omi, codice);
 /** Le zone di un foglio catastale o di una località ISTAT, per superficie. */
 export const zoneDiFoglio = (id: string) => cerca(catalogo.fogli, id);
 export const zoneDiLocalita = (id: string) => cerca(catalogo.localita, id);
+/** La zona di una storia del calendario, dalla chiave del suo luogo. */
+export const zonaDiMemoria = (luogo: string) => cerca(catalogo.memorie, luogo)[0] as ZonaCitta | undefined;
 export const nomiZone = (zone: readonly ZonaCitta[]) => zone.map((z) => z.nome).join(", ");
 
 /** Le scritte sulle mappe, dalle zone più popolate: se due si coprono resta la prima. */

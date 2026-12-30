@@ -9,7 +9,7 @@ import {
   Search,
 } from "lucide-react";
 import { SectionCover } from "@/components/layout/SectionCover";
-import places from "@/data/atlas-places.json";
+import { zonaCitta, zoneDiLocalita } from "@/lib/zoneCitta";
 import { useRomanDay } from "@/components/calendar/AccaddeOggi";
 import { Story } from "@/components/calendar/Story";
 import {
@@ -65,7 +65,9 @@ export function CalendarioCivico() {
       </div>
     );
   }
-  const locality = params.get("localita");
+  const zone =
+    zonaCitta(params.get("zona")) ??
+    zoneDiLocalita(params.get("localita") ?? "")[0];
   const query = params.get("q") ?? "";
   const index = reading ? pool.indexOf(reading) : -1;
   const months = byMonth(pool);
@@ -180,8 +182,7 @@ export function CalendarioCivico() {
           </label>
           {filtered && (
             <p className="memory-result" role="status">
-              {locality &&
-                (places.places[locality as keyof typeof places.places] ?? "Località") + " · "}
+              {zone && zone.nome + " · "}
               {countText(pool.length)}
               <button type="button" onClick={() => go(calendarPath)}>
                 Mostra tutto l’anno

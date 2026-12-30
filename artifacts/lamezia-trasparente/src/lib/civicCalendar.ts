@@ -1,5 +1,6 @@
 import records from "../data/calendario.json";
 import { withPublicBasePath } from "./publicBasePath";
+import { zonaDiMemoria } from "./zoneCitta";
 
 export type Memory = (typeof records.episodes)[number] & {
   historicalSignificance?: string;
@@ -126,6 +127,9 @@ export function placeProfile(place: MemoryPlace) {
     place.atlasIds?.[0] ?? (place.locality ? "loc:" + place.locality : null);
   return id ? "/temi?" + new URLSearchParams({ luogo: id }) : null;
 }
+/** Le storie il cui luogo sta in una zona sola. */
+export const storiesInZone = (zone: string) =>
+  calendar.episodes.filter((e) => zonaDiMemoria(e.place)?.id === zone);
 export function storiesInLocality(locality: string) {
   return calendar.episodes.filter(
     (e) => calendar.places[e.place].locality === locality,
@@ -154,6 +158,7 @@ export const filters = [
   "tema",
   "epoca",
   "localita",
+  "zona",
   "sito",
   "q",
 ] as const;
@@ -161,6 +166,7 @@ export function filterMemories(params: URLSearchParams) {
   const query = fold(params.get("q") ?? "");
   const theme = params.get("tema"),
     locality = params.get("localita"),
+    zone = params.get("zona"),
     site = params.get("sito"),
     era = params.get("epoca");
   return calendar.episodes.filter((e) => {
@@ -168,6 +174,7 @@ export function filterMemories(params: URLSearchParams) {
     if (
       (theme && theme !== e.theme) ||
       (site && !place.atlasIds?.includes(site)) ||
+      (zone && zonaDiMemoria(e.place)?.id !== zone) ||
       (locality && locality !== place.locality)
     )
       return false;

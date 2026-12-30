@@ -1,6 +1,6 @@
 import { returnCache, type AtlasJourney } from "@/lib/spatial/atlasJourney";
 import { Link } from "wouter";
-import { calendarPath, storiesInLocality } from "@/lib/civicCalendar";
+import { calendarPath, storiesInZone } from "@/lib/civicCalendar";
 import {
   useEffect,
   useImperativeHandle,
@@ -41,6 +41,17 @@ import {
   Layers,
 } from "lucide-react";
 import { AtlasSearch, locality } from "@/components/atlas/AtlasSearch";
+import {
+  CensusUnitContext,
+  useUnitWords,
+} from "@/components/atlas/censusUnit";
+import {
+  censusZones,
+  zoneOfFeature,
+  zonePrefix,
+  type CensusUnit,
+} from "@/lib/spatial/censusZones";
+import { etichetteZone, zonaCitta, zoneDiLocalita } from "@/lib/zoneCitta";
 import {
   CivicControls,
   CivicMarkers,
@@ -258,7 +269,17 @@ export function AtlanteTerritoriale({
 
   const layer = loadState.status === "ready" ? loadState.layer : null;
   const collection = layer?.collection ?? null;
-  const features = collection?.features ?? [];
+  const [unit, setUnit] = useState<CensusUnit>(initial.unit);
+  const sections = collection?.features ?? [];
+  const zones = useMemo(
+    () =>
+      collection && layer?.dataStatus === "official"
+        ? censusZones(collection.features)
+        : [],
+    [collection, layer?.dataStatus],
+  );
+  const byZone = unit === "zone" && zones.length > 0;
+  const features = byZone ? zones : sections;
   const metadata = layer?.metadata ?? null;
   const availableIndicators = useMemo(
     () => (collection ? getAvailableIndicators(collection) : []),
@@ -297,6 +318,11 @@ export function AtlanteTerritoriale({
       ) ?? null)
     : null;
   const [focusRequest, setFocusRequest] = useState<AtlanteFeature | null>(null);
+  const chooseUnit = (next: CensusUnit) => {
+    setUnit(next);
+    setSelectedSectionId(null);
+    setDetailOpen(false);
+  };
   const selectSection = (sectionId: string) => {
     setSelectedSectionId(sectionId);
     setDetailOpen(true);
@@ -323,6 +349,7 @@ export function AtlanteTerritoriale({
   };
 
   return (
+    <CensusUnitContext.Provider value={byZone ? "zone" : "sezioni"}>
     <div className="atlas-explorer text-foreground">
       <h1 className="sr-only">Atlante territoriale</h1>
       <div>
@@ -346,6 +373,9 @@ export function AtlanteTerritoriale({
               bounds={bounds}
               dataStatus={layer.dataStatus}
               features={features}
+              sections={sections}
+              unit={byZone ? "zone" : "sezioni"}
+              onUnitChange={zones.length ? chooseUnit : undefined}
               focusConfiscatedAssetId={focusConfiscatedAssetId}
               isDetailOpen={isDetailOpen}
               metadata={metadata}
@@ -418,7 +448,7 @@ export function AtlanteTerritoriale({
                       onClick={() =>
                         saveAtlasFile(
                           buildAtlanteCsv(
-                            features,
+                            sections,
                             availableIndicators,
                             metadata,
                           ),
@@ -456,7 +486,7 @@ export function AtlanteTerritoriale({
                               notes: metadata.knownLimits,
                               indicators: availableIndicators.map((def) => {
                                 const stats = buildAtlanteDistribution(
-                                  features.map((feature) =>
+                                  sections.map((feature) =>
                                     readIndicatorValue(feature, def),
                                   ),
                                 );
@@ -535,6 +565,7 @@ export function AtlanteTerritoriale({
         </div>
       </div>
     </div>
+    </CensusUnitContext.Provider>
   );
 }
 
@@ -579,6 +610,9 @@ function MapExplorer({
   bounds,
   dataStatus,
   features,
+  sections,
+  unit,
+  onUnitChange,
   focusConfiscatedAssetId,
   isDetailOpen,
   metadata,
@@ -603,7 +637,12 @@ function MapExplorer({
   availableIndicators: AtlanteIndicatorDefinition[];
   bounds: GeographicBounds | null;
   dataStatus: AtlanteLoadedLayer["dataStatus"];
+  /** Le aree disegnate: zone o sezioni. */
   features: AtlanteFeature[];
+  /** Le sezioni ISTAT, sempre: da qui vengono anche i dati delle zone. */
+  sections: AtlanteFeature[];
+  unit: CensusUnit;
+  onUnitChange?: (unit: CensusUnit) => void;
   focusConfiscatedAssetId: string | null;
   isDetailOpen: boolean;
   metadata: AtlanteLayerMetadata;
@@ -620,6 +659,7 @@ function MapExplorer({
   summary: ReturnType<typeof buildAtlanteDistribution>;
   visibleLayerIds: string[];
 }) {
+  const words = useUnitWords();
   const mobility = useMobilityLayers(
     dataStatus === "official" ? initial.mobility : [],
   );
@@ -638,11 +678,14 @@ function MapExplorer({
       typeof window === "undefined" ||
       new URLSearchParams(window.location.search).get("profilo") !== "zona"
     ) return null;
-    const whole = !initial.section && !!initial.place;
-    const feature = features.find((f) =>
-      whole
-        ? f.properties?.istat_location_2021?.loc21_id === initial.place && locality(f)
-        : getSectionId(f) === initial.section,
+    const area = initial.section?.startsWith(zonePrefix)
+      ? initial.section.slice(zonePrefix.length)
+      : initial.section
+        ? null
+        : initial.place;
+    const whole = !!area;
+    const feature = sections.find((f) =>
+      whole ? zoneOfFeature(f)?.id === area : getSectionId(f) === initial.section,
     );
     return feature ? { feature, whole } : null;
   });
@@ -707,11 +750,7 @@ function MapExplorer({
   }, [civic.selectedId, civic.selected]);
   const [place, setPlace] = useState<string | null>(
     initial.place &&
-      features.some(
-        (f) =>
-          f.properties?.istat_location_2021?.loc21_id === initial.place &&
-          locality(f),
-      )
+      sections.some((f) => zoneOfFeature(f)?.id === initial.place)
       ? initial.place
       : null,
   );
@@ -741,7 +780,7 @@ function MapExplorer({
             point,
             radius,
             id: getSectionId(f),
-            place: f.properties?.istat_location_2021?.loc21_id,
+            place: zoneOfFeature(f)?.id,
           },
         ];
       })
@@ -781,18 +820,16 @@ function MapExplorer({
   const placeSections = useMemo(
     () =>
       place
-        ? features.filter(
-            (f) => f.properties?.istat_location_2021?.loc21_id === place,
-          )
+        ? sections.filter((f) => zoneOfFeature(f)?.id === place)
         : [],
-    [features, place],
+    [sections, place],
   );
   const localityProfile = useMemo(
     () =>
       placeSections.length ? (
         <details className="mt-1">
           <summary className="cursor-pointer font-semibold text-primary">
-            Profilo della località
+            Profilo della zona per sezioni
           </summary>
           <p>
             Somma dei conteggi disponibili e mediana delle sezioni per gli altri
@@ -949,6 +986,7 @@ function MapExplorer({
       atlasBasePath +
       atlasViewHref(
         {
+          unit,
           layers: visibleLayerIds,
           mobility: mobility.active,
           indicator: activeIndicator?.id ?? null,
@@ -982,13 +1020,15 @@ function MapExplorer({
       </button>
     );
   }
-  const civicLocality = civic.selectedId.startsWith("loc:");
-  const civicFeature = civicLocality
-    ? features.find(
-        (f) => f.properties?.istat_location_2021?.loc21_id === civic.selectedId.slice(4),
-      )
+  const civicZone = civic.selectedId.startsWith(zonePrefix)
+    ? civic.selectedId.slice(zonePrefix.length)
+    : civic.selectedId.startsWith("loc:")
+      ? zoneDiLocalita(civic.selectedId.slice(4))[0]?.id
+      : undefined;
+  const civicFeature = civicZone
+    ? sections.find((f) => zoneOfFeature(f)?.id === civicZone)
     : civic.selectedId.startsWith("sez:")
-      ? features.find((f) => getSectionId(f) === civic.selectedId.slice(4))
+      ? sections.find((f) => getSectionId(f) === civic.selectedId.slice(4))
       : undefined;
   const currentLabel =
     activeIndicator.label +
@@ -1025,6 +1065,7 @@ function MapExplorer({
                   scale,
                   symbols,
                   circles,
+                  words,
                 })
             : undefined
         }
@@ -1042,11 +1083,12 @@ function MapExplorer({
           <AtlasHeading shell={shell} />
           {showCensusSections && dataStatus === "official" && (
             <AtlasSearch
-              features={features}
+              features={sections}
               indicators={availableIndicators}
               onSelect={(id) => {
+                if (unit === "zone") onUnitChange?.("sezioni");
                 selectOnMap(id);
-                focusOn(features.filter((f) => getSectionId(f) === id));
+                focusOn(sections.filter((f) => getSectionId(f) === id));
                 setFocusLabel("");
                 setPlace(null);
               }}
@@ -1055,21 +1097,26 @@ function MapExplorer({
                 if (
                   civic.enabled &&
                   civic.data &&
-                  Object.hasOwn(civic.data.places, "loc:" + code)
+                  Object.hasOwn(civic.data.places, zonePrefix + code)
                 ) {
-                  chooseCivic("loc:" + code);
+                  chooseCivic(zonePrefix + code);
                   return;
                 }
                 const areas = features.filter(
-                  (f) => f.properties?.istat_location_2021?.loc21_id === code,
+                  (f) => zoneOfFeature(f)?.id === code,
                 );
+                if (unit === "zone") {
+                  selectOnMap(zonePrefix + code);
+                  focusOn(areas);
+                  setFocusLabel("");
+                  setPlace(null);
+                  return;
+                }
                 onClearSection();
                 setPlace(code);
                 setTab("Esplora");
                 if (panelBody.current) panelBody.current.scrollTop = 0;
-                setFocusLabel(
-                  locality(areas[0]) + " · località statistica ISTAT 2021",
-                );
+                setFocusLabel(zonaCitta(code)?.nome ?? "");
                 focusOn(areas);
                 closeDetails();
                 closeSmallPanel();
@@ -1110,6 +1157,30 @@ function MapExplorer({
             )}
             {tab === "Esplora" && showCensusSections && (
               <>
+                {onUnitChange && (
+                  <div
+                    className="civic-switch my-2"
+                    role="group"
+                    aria-label="Unità della mappa"
+                  >
+                    {(["zone", "sezioni"] as const).map((u) => (
+                      <button
+                        key={u}
+                        type="button"
+                        aria-pressed={unit === u}
+                        onClick={() => {
+                          if (unit === u) return;
+                          setPlace(null);
+                          setPins([]);
+                          setFocusLabel("");
+                          onUnitChange(u);
+                        }}
+                      >
+                        {u === "zone" ? "Zone" : "Sezioni"}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {showCensusSections && placeSections.length > 0 && (
                   <div className="my-2 rounded-lg bg-muted p-3 text-xs leading-5">
                     <b>{locality(placeSections[0])}</b> ·{" "}
@@ -1127,26 +1198,27 @@ function MapExplorer({
                         activeIndicator.unitLabel,
                       )}
                     </p>
-                    <p>
-                      Località statistica ISTAT 2021. I confini amministrativi
-                      dei quartieri restano da verificare.
-                    </p>
+                    <Link
+                      className="flex min-h-10 items-center text-primary underline"
+                      href={"/zone/" + place}
+                    >
+                      Pagina della zona
+                    </Link>
                     {zoneButton(placeSections[0], true)}
-                    {place && storiesInLocality(place).length > 0 && (
+                    {place && storiesInZone(place).length > 0 && (
                       <Link
                         className="flex min-h-10 items-center text-primary underline"
-                        href={calendarPath + "?localita=" + place}
+                        href={calendarPath + "?zona=" + place}
                       >
-                        Memorie della località (
-                        {storiesInLocality(place).length})
+                        Memorie della zona ({storiesInZone(place).length})
                       </Link>
                     )}
                     <button
                       className="min-h-10 font-semibold text-primary"
                       type="button"
-                      onClick={() => chooseCivic("loc:" + place)}
+                      onClick={() => chooseCivic(zonePrefix + place)}
                     >
-                      Consulta le menzioni della località
+                      Consulta le menzioni della zona
                     </button>
                     {localityProfile}
                   </div>
@@ -1188,7 +1260,7 @@ function MapExplorer({
                         checked={names}
                         onChange={(e) => setNames(e.target.checked)}
                       />{" "}
-                      Nomi delle località
+                      Nomi delle zone
                     </label>
                   )}
                   {allowSymbols && (
@@ -1302,7 +1374,7 @@ function MapExplorer({
                     type="button"
                     onClick={() => go("atlante-dati-censuari")}
                   >
-                    <Table2 /> Tabella delle sezioni <ChevronRight />
+                    <Table2 /> Tabella delle {unit} <ChevronRight />
                   </button>
                 )}
                 <button type="button" onClick={() => go("storia-comunale")}>
@@ -1422,6 +1494,7 @@ function MapExplorer({
             detail={hasDetail}
           />
           <AtlasContext
+            places={dataStatus === "official" ? etichetteZone : undefined}
             features={features}
             base={!selectedBasemap && dataStatus === "official"}
             names={names && showCensusSections}
@@ -1436,6 +1509,7 @@ function MapExplorer({
           ) : null}
           {showCensusSections ? (
             <GeoJSON
+              key={unit}
               ref={census}
               data={mapData as unknown as GeoJSON.GeoJsonObject}
               onEachFeature={(geoFeature, mapLayer) => {
@@ -1507,8 +1581,7 @@ function MapExplorer({
                 (focusLabel || placeSections.length > 0) && (
                   <p>
                     {focusLabel ||
-                      locality(placeSections[0]) +
-                        " · località statistica ISTAT 2021"}
+                      locality(placeSections[0])}
                   </p>
                 )}
               {showCensusSections && place && (
@@ -1559,21 +1632,29 @@ function MapExplorer({
         {zone && (
           <ZoneProfile
             zone={zone}
-            features={features}
+            features={sections}
             civic={civic}
             close={() => setZone(null)}
           />
         )}
         {civic.selectedId ? (
           <CivicProfile model={civic} close={closeProfile}>
-            {zoneButton(civicFeature, civicLocality)}
+            {zoneButton(civicFeature, !!civicZone)}
           </CivicProfile>
         ) : showCensusSections && selectedFeature && isDetailOpen ? (
           <AreaDetail
             civic={
               dataStatus === "official" && (
                 <>
-                  {zoneButton(selectedFeature)}
+                  {unit === "zone"
+                    ? zoneButton(
+                        sections.find(
+                          (f) =>
+                            zoneOfFeature(f) === zoneOfFeature(selectedFeature),
+                        ),
+                        true,
+                      )
+                    : zoneButton(selectedFeature)}
                   <CivicSection
                     section={getSectionId(selectedFeature)}
                     model={civic}
@@ -1639,12 +1720,13 @@ function CoverageStrip({
   metadata: AtlanteLayerMetadata;
   summary: ReturnType<typeof buildAtlanteDistribution>;
 }) {
+  const words = useUnitWords();
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-muted-foreground">
       <span className="font-semibold text-foreground">
-        {formatSectionCount(summary.availableCount)} con dato
+        {unitCount(summary.availableCount, words)} con dato
       </span>
-      <span>{formatSectionCount(summary.missingCount)} senza dato</span>
+      <span>{unitCount(summary.missingCount, words)} senza dato</span>
       <span>
         {metadata.sourceInstitution} · {metadata.sourceYear}
       </span>
@@ -1662,6 +1744,7 @@ function SourceAndLimits({
   metadata: AtlanteLayerMetadata;
   summary: ReturnType<typeof buildAtlanteDistribution>;
 }) {
+  const words = useUnitWords();
   return (
     <details
       id="atlas-sources"
@@ -1712,7 +1795,7 @@ function SourceAndLimits({
         <div>
           <p className="font-semibold text-foreground">Limiti</p>
           <p className="mt-1">
-            {formatInteger(summary.availableCount)} sezioni hanno un valore e{" "}
+            {formatInteger(summary.availableCount)} {words.many} hanno un valore e{" "}
             {formatInteger(summary.missingCount)} no. Il layer non assegna
             punteggi, classifiche o giudizi alle aree.
           </p>
@@ -1744,6 +1827,7 @@ function MapLegend({
   change: boolean;
   symbols: boolean;
 }) {
+  const words = useUnitWords();
   if (symbols) {
     const max = summary.max ?? 0;
     return (
@@ -1775,8 +1859,9 @@ function MapLegend({
             <span>n.d. · {summary.missingCount}</span>
           </span>
         </summary>
-        L’area del cerchio è proporzionale al conteggio della sezione. Il centro
-        serve a posizionare il simbolo. Le {summary.zeroCount} sezioni a zero
+        L’area del cerchio è proporzionale al conteggio della {words.one}. Il
+        centro serve a posizionare il simbolo. Le {summary.zeroCount}{" "}
+        {words.many} a zero
         sono chiare e senza cerchio. In grigio quelle senza dato. Ingrandisci la
         mappa per distinguere i cerchi vicini.
       </details>
@@ -1832,7 +1917,7 @@ function MapLegend({
         </div>
       ))}
       <p>
-        {summary.zeroCount} sezioni a zero. N.d. indica dato assente o non
+        {summary.zeroCount} {words.many} a zero. N.d. indica dato assente o non
         calcolabile.
       </p>
     </details>
@@ -2002,8 +2087,8 @@ function formatInteger(value: number) {
   );
 }
 
-function formatSectionCount(count: number) {
-  return `${formatInteger(count)} ${count === 1 ? "sezione" : "sezioni"}`;
+function unitCount(count: number, words: { one: string; many: string }) {
+  return `${formatInteger(count)} ${count === 1 ? words.one : words.many}`;
 }
 
 function formatProfileValue(value: number | null, unitLabel: string) {
@@ -2044,7 +2129,7 @@ function getFeatureStyle({
   const pinned = pins.includes(id);
   const dim =
     place &&
-    feature.properties?.istat_location_2021?.loc21_id !== place &&
+    zoneOfFeature(feature)?.id !== place &&
     !selected &&
     !pinned;
   return {
@@ -2072,10 +2157,14 @@ function sectionLabel(
   feature: AtlanteFeature,
   indicator: AtlanteIndicatorDefinition,
 ) {
-  return `${getSectionPublicLabel(feature)} (${getSectionId(feature)}): ${formatAtlanteValue(
+  const id = getSectionId(feature);
+  const value = formatAtlanteValue(
     readIndicatorValue(feature, indicator),
     indicator.unitLabel,
-  )}`;
+  );
+  return id.startsWith(zonePrefix)
+    ? `${getSectionPublicLabel(feature)}: ${value}`
+    : `${[getSectionPublicLabel(feature), locality(feature)].filter(Boolean).join(" · ")} (${id}): ${value}`;
 }
 
 function bindSectionLayer({
@@ -2174,7 +2263,9 @@ function downloadMapSvg({
   scale: classes,
   symbols,
   circles,
+  words,
 }: {
+  words: { one: string; many: string };
   activeIndicator: AtlanteIndicatorDefinition;
   bounds: GeographicBounds;
   dataStatus: AtlanteLoadedLayer["dataStatus"];
@@ -2236,14 +2327,15 @@ function downloadMapSvg({
     })
     .join("")}
   <g font-family="Arial, sans-serif" font-size="13" fill="${atlasColors.ink}">
-  ${symbols ? `<circle cx="65" cy="690" r="15" fill="${atlasColors.symbol}"/><text x="90" y="695">${summary.max?.toLocaleString("it-IT", { useGrouping: "always" })} · area proporzionale al conteggio</text><text x="48" y="723">Sezioni chiare senza cerchio · valore zero</text>` : classes.map((bin, i) => `<rect x="${padding + i * 190}" y="690" width="172" height="12" fill="${bin.color}"/><text x="${padding + i * 190}" y="723">${escapeXml(scaleLabel(classes, i, activeIndicator.id.startsWith("variazione-")))}</text>`).join("")}
+  ${symbols ? `<circle cx="65" cy="690" r="15" fill="${atlasColors.symbol}"/><text x="90" y="695">${summary.max?.toLocaleString("it-IT", { useGrouping: "always" })} · area proporzionale al conteggio</text><text x="48" y="723">Aree chiare senza cerchio · valore zero</text>` : classes.map((bin, i) => `<rect x="${padding + i * 190}" y="690" width="172" height="12" fill="${bin.color}"/><text x="${padding + i * 190}" y="723">${escapeXml(scaleLabel(classes, i, activeIndicator.id.startsWith("variazione-")))}</text>`).join("")}
   <rect x="1010" y="690" width="140" height="12" fill="${atlasFill(null, classes)}"/><text x="1010" y="723">Senza dato</text>
-  <text x="48" y="787">${escapeXml(activeIndicator.unitLabel)} · ${symbols ? "Il simbolo rappresenta il totale della sezione. Il punto interno serve soltanto a collocarlo." : activeIndicator.id.startsWith("variazione-") ? "Il confronto risente anche dei cambiamenti di localizzazione ISTAT." : "Classi per quantili. I valori uguali ricadono nella stessa classe."}</text>
+  <text x="48" y="787">${escapeXml(activeIndicator.unitLabel)} · ${symbols ? "Il simbolo rappresenta il totale dell’area. Il punto interno serve soltanto a collocarlo." : activeIndicator.id.startsWith("variazione-") ? "Il confronto risente anche dei cambiamenti di localizzazione ISTAT." : "Classi per quantili. I valori uguali ricadono nella stessa classe."}</text>
   </g>
   <text x="${padding}" y="760" font-family="Arial, sans-serif" font-size="14" fill="hsl(215 25% 27%)">${escapeXml(
-    `Fonte: ${metadata.sourceInstitution}, ${metadata.sourceYear}. ${formatSectionCount(
+    `Fonte: ${metadata.sourceInstitution}, ${metadata.sourceYear}. ${unitCount(
       summary.availableCount,
-    )} con dato; ${formatSectionCount(summary.missingCount)} senza dato.`,
+      words,
+    )} con dato; ${unitCount(summary.missingCount, words)} senza dato.`,
   )}</text>
 </svg>`;
 

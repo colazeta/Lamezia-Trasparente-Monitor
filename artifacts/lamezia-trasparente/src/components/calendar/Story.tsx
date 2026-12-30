@@ -11,7 +11,7 @@ import {
   Check,
 } from "lucide-react";
 import streets from "@/data/atlas-streets.json";
-import localities from "@/data/atlas-places.json";
+import { zonaDiMemoria } from "@/lib/zoneCitta";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
   memoryResources,
@@ -42,9 +42,9 @@ const otherSections: Record<string, [string, string]> = {
   museo: ["Progetti PNRR", "/pnrr"],
 };
 
-export function atlasLink(place: MemoryPlace) {
+export function atlasLink(place: MemoryPlace, zone?: string) {
   const params = new URLSearchParams();
-  if (place.locality) params.set("localita", place.locality);
+  if (zone) params.set("zona", zone);
   // An ANNCSU camera is an indicative street view, never an event coordinate.
   const bounds =
     place.street &&
@@ -110,9 +110,7 @@ export function Story({
   const place = memoryResources.places[event.place];
   const other = otherSections[event.id];
   const profile = placeProfile(place);
-  const area = place.locality
-    ? localities.places[place.locality as keyof typeof localities.places]
-    : undefined;
+  const zone = zonaDiMemoria(event.place);
   return (
     <article
       className="memory-hero"
@@ -129,9 +127,9 @@ export function Story({
         <h2 id="story-title">{event.title}</h2>
         <ArchivePlaces archive="storie" id={event.id} title={event.title} />
         <Link
-          href={atlasLink(place)}
+          href={atlasLink(place, zone?.id)}
           className="memory-map"
-          title={"Apri l’Atlante territoriale" + (area ? " · " + area : "")}
+          title={"Apri l’Atlante territoriale" + (zone ? " · " + zone.nome : "")}
         >
           <MapPin size={16} aria-hidden />
           {place.label}

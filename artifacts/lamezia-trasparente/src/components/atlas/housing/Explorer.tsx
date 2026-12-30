@@ -142,6 +142,7 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
     [...new Set((url.get("zone") ?? "B6").split(","))].slice(0, 4),
   );
   const [filters, show] = useState(false);
+  const [zona, setZona] = useState("");
   const box = useRef<HTMLElement>(null),
     top = useRef<HTMLDivElement>(null);
   const originIndex = s.fixed ? origin : 0,
@@ -152,7 +153,11 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
     usable = selected.filter((z) => quote(z, end, s));
   const picked = ids.filter((z) => selected.includes(z));
   if (!picked.length) picked.push(usable[0] ?? selected[0]);
+  // I nomi delle zone valgono per i confini OMI in vigore dal 2024.
+  const current = ref >= times.indexOf("20242");
   const z = picked[0],
+    inside = zoneDiOmi(z),
+    place = zonaCitta(zona)?.omi === z ? zonaCitta(zona) : inside[0],
     info = stats(z, end, first, s),
     v = info.v;
   const rows = selected.map((id) => ({ id, ...stats(id, end, first, s) }));
@@ -725,8 +730,11 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
             <MapPin size={17} />
             <select
               aria-label="Zona in primo piano"
-              value={current ? (zoneDiOmi(z)[0]?.id ?? z) : z}
-              onChange={(e) => choose(zonaCitta(e.target.value)?.omi ?? e.target.value, true)}
+              value={(current && place?.id) || z}
+              onChange={(e) => {
+                setZona(e.target.value);
+                choose(zonaCitta(e.target.value)?.omi ?? e.target.value, true);
+              }}
             >
               {current
                 ? zoneInOrdine.map(({ id, nome }) => (
@@ -743,8 +751,13 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
           </div>
           <div className="hm-between">
             <h2>
-              {title(z, ref)}
-              <small>Zona OMI {z}</small>
+              {current && place ? place.nome : title(z, ref)}
+              <small>
+                Zona OMI {z}
+                {current && place && title(z, ref) !== place.nome
+                  ? " · " + title(z, ref)
+                  : ""}
+              </small>
             </h2>
             <button
               className="hm-target"

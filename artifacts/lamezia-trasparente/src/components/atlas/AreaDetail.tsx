@@ -18,8 +18,11 @@ import {
   type AtlanteFeature,
   type AtlanteIndicatorDefinition,
 } from "@/data/atlanteTerritoriale";
+import { zonePrefix } from "@/lib/spatial/censusZones";
+import { withPublicBasePath } from "@/lib/publicBasePath";
 import { AtlasComparison } from "./AtlasComparison";
 import { locality } from "./AtlasSearch";
+import { useUnitWords } from "./censusUnit";
 
 type AreaProps = {
   civic?: ReactNode;
@@ -62,7 +65,9 @@ export function AreaDetail({
   summary,
 }: AreaProps) {
   const sectionId = getSectionId(feature);
-  const name = locality(feature);
+  const words = useUnitWords();
+  const isZone = sectionId.startsWith(zonePrefix);
+  const name = isZone ? undefined : locality(feature);
   const value = readIndicatorValue(feature, activeIndicator);
   const unit = activeIndicator.unitLabel;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -118,7 +123,18 @@ export function AreaDetail({
           <p className="mt-1 text-xs leading-4 text-muted-foreground">
             {name && name + " · "}
             <span className="whitespace-nowrap">
-              {official ? "ISTAT" : "Esempio"} {sectionId}
+              {isZone ? (
+                <a
+                  className="font-semibold text-primary underline underline-offset-4"
+                  href={withPublicBasePath(
+                    `/zone/${sectionId.slice(zonePrefix.length)}`,
+                  )}
+                >
+                  Pagina della zona
+                </a>
+              ) : (
+                (official ? "ISTAT " : "Esempio ") + sectionId
+              )}
             </span>
           </p>
         </div>
@@ -151,7 +167,9 @@ export function AreaDetail({
             {value === 0 && " Zero è un valore reale, non un dato mancante."}
           </p>
           <p className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-xl bg-muted px-3 py-2.5">
-            <span>Mediana di {summary.availableCount} sezioni con dato</span>
+            <span>
+              Mediana di {summary.availableCount} {words.many} con dato
+            </span>
             <strong>{profileValue(summary.median, unit)}</strong>
           </p>
         </div>
@@ -236,13 +254,13 @@ export function AreaDetail({
           <details className="group">
             <summary className={rowStyle}>
               <ChartColumn className="size-4 text-primary" aria-hidden />
-              Distribuzione tra sezioni
+              Distribuzione tra {words.many}
               <ChevronDown className={chevronStyle} aria-hidden />
             </summary>
             <dl className="mb-3 grid grid-cols-2 gap-3 rounded-xl bg-muted p-3">
               {[
                 [
-                  "Sezioni con dato",
+                  "Con dato",
                   summary.availableCount.toLocaleString("it-IT", { useGrouping: "always" }),
                 ],
                 ["Senza dato", summary.missingCount.toLocaleString("it-IT", { useGrouping: "always" })],
@@ -271,6 +289,7 @@ function AreaSearch({
   features,
   onSectionSelect,
 }: Pick<AreaProps, "activeIndicator" | "features" | "onSectionSelect">) {
+  const words = useUnitWords();
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const text = normalize(query);
@@ -297,12 +316,14 @@ function AreaSearch({
         <ChevronDown className={chevronStyle} aria-hidden />
       </summary>
       <label className="block pb-2">
-        <span className="sr-only">Cerca sezione censuaria</span>
+        <span className="sr-only">
+          {words.many === "zone" ? "Cerca zona" : "Cerca sezione censuaria"}
+        </span>
         <input
           ref={input}
           className="h-11 w-full rounded-xl bg-muted px-3 text-base sm:text-sm"
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Nome, località o codice"
+          placeholder={words.many === "zone" ? "Nome" : "Zona o codice"}
           type="search"
           value={query}
           onKeyDown={(e) => {

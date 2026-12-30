@@ -26,6 +26,7 @@ import {
   placeProfile,
   readingFor,
   storiesInLocality,
+  storiesInZone,
   storyPath,
 } from "@/lib/civicCalendar";
 import { buildCalendarGraph, graphExport } from "@/lib/calendarGraph";
@@ -194,6 +195,11 @@ describe("Calendario civico lametino", () => {
         new URLSearchParams("localita=07916010008&tema=natura&q=terremoto"),
       ),
     ).toContain(quake);
+    // Il centro storico di Nicastro ha le sue storie, Nicastro intera non è una zona.
+    expect(storiesInZone("nicastro-centro-storico").length).toBeGreaterThan(0);
+    expect(filterMemories(new URLSearchParams("zona=nicastro-centro-storico"))).toEqual(
+      storiesInZone("nicastro-centro-storico"),
+    );
     const pre = filterMemories(new URLSearchParams("epoca=prima"));
     expect(pre).toContain(episode("abbazia"));
     expect(pre.every((e) => e.year !== null && e.year < 1968)).toBe(true);
@@ -326,7 +332,7 @@ describe("Calendario civico lametino", () => {
       screen
         .getByRole("link", { name: /Corso Vittorio Emanuele/ })
         .getAttribute("href"),
-    ).toContain("localita=07916010008");
+    ).toContain("/atlante-territoriale");
     fireEvent.click(screen.getByText("Fonti"));
     expect(container.querySelectorAll(".memory-evidence li a")).toHaveLength(
       snow.evidence.sources.length,

@@ -53,9 +53,11 @@ export function journeyArea(j: AtlasJourney) {
     selected ||
     (section
       ? "sez:" + section
-      : view.place && /^079160\d{5}$/.test(view.place)
-        ? "loc:" + view.place
-        : null);
+      : view.section?.startsWith("zona:")
+        ? view.section
+        : view.place
+          ? "zona:" + view.place
+          : null);
   return { section, place };
 }
 
