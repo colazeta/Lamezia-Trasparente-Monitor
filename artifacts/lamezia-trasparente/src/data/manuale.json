@@ -139,6 +139,11 @@
       "area": "Sambiase",
       "credit": "Santo Sesto, I proverbi a Sambiase, Salute, p. 6, formula 6 dall’alto nella sezione",
       "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=6"
+    },
+    "S86": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, estratto da I proverbi a Sambiase, Quaderni Lametini n. 7, novembre 1986, righe HTML 127–130 e 254–258",
+      "url": "https://www.sambiase.com/index.php?Itemid=28&catid=61&id=264:santo-sesto&option=com_content&view=article"
     }
   },
   "chapters": [
@@ -1009,6 +1014,24 @@
               "ref": "SS6"
             }
           ]
+        },
+        {
+          "title": "Il confronto con mègliu",
+          "text": "Nel proverbio sulla compagnia, mègliu introduce il termine preferito del confronto. La forma non è una desinenza del nome seguente: sulu e accumpagnàtu restano i due elementi messi a paragone. La formula è una testimonianza sambiasina puntuale; non autorizza a ricostruire l’intero paradigma dell’avverbio.",
+          "examples": [
+            {
+              "form": "mègliu sulu",
+              "it": "meglio soli",
+              "note": "Primo membro del confronto",
+              "ref": "S86"
+            },
+            {
+              "form": "ca mal'accumpagnàtu",
+              "it": "che male accompagnati",
+              "note": "Secondo membro introdotto da ca",
+              "ref": "S86"
+            }
+          ]
         }
       ],
       "part": "IV · Parti invariabili",
@@ -1205,6 +1228,24 @@
               "it": "riposati un po’",
               "note": "La reggente contiene l’invito. Il pronome ti segue il verbo, a differenza di ti chiudisti al § 6.5.",
               "ref": "SS6"
+            }
+          ]
+        },
+        {
+          "title": "Una relativa con chini",
+          "text": "Nel detto sul ballo, chini introduce la persona che si trova fuori dall’azione; la principale riprende lo stesso referente con abballa. La punteggiatura della trascrizione e la spiegazione italiana orientano la lettura, ma il passo non basta a fissare tutte le funzioni di chini.",
+          "examples": [
+            {
+              "form": "chini è f fora d' 'abballu",
+              "it": "chi è fuori dal ballo",
+              "note": "Proposizione relativa o identificativa",
+              "ref": "S86"
+            },
+            {
+              "form": "abballa bbeni",
+              "it": "balla bene",
+              "note": "Principale con soggetto sottinteso",
+              "ref": "S86"
             }
           ]
         }
