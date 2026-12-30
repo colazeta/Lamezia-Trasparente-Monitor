@@ -13,7 +13,6 @@ const src = path.resolve(import.meta.dirname, "..");
 // del database ha una grafica propria. programmaElettorale.css è in revisione.
 const DRAWN = new Set([
   "components/atlas/housing/housing.css",
-  "components/opendata/AirTrafficDatasetCard.tsx",
   "pages/ThemeDetail.tsx",
   "pages/admin-database.css",
   "pages/mobilita.css",
