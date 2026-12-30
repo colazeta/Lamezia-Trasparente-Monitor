@@ -1,0 +1,73 @@
+name: Verifica pubblica sedute 2783
+on:
+  push:
+    branches: [qa/sedute-2783-1]
+permissions: {}
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          npm install --ignore-scripts playwright@1.56.1
+          npx playwright install chromium --only-shell
+          node <<'END'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+          const browser=await chromium.launch();
+          for(const width of [390,1440]){
+          const mobile=width===390;
+          const p=await browser.newPage({viewport:{width,height:mobile?844:960},isMobile:mobile,hasTouch:mobile,locale:'it-IT'});
+          p.setDefaultTimeout(12000);
+          const visit=async id=>{await p.goto('https://lamezia-trasparente.pages.dev/convocazioni/albo-2026-'+id,{waitUntil:'domcontentloaded'});await p.locator('#ordine-del-giorno').waitFor()};
+          const check=async label=>{let bounds=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);console.log('QA',width,label,bounds);assert(bounds[1]<=width+1);await p.screenshot({path:width+'-'+label+'.png'})};
+          const click=async l=>mobile?l.tap():l.click();
+          try{
+          await visit('3221-consiglio-comunale-2026-10-09');
+          await p.locator('#interventi').waitFor();
+          assert.equal(await p.locator('#in-breve').count(),0);
+          await click(p.locator('#ordine-del-giorno button').filter({hasText:'Rione Timpone'}).first());
+          await p.locator('#ordine-del-giorno .iv-body').waitFor();
+          await check('agenda');
+          await click(p.locator('#interventi button').filter({hasText:'Massimo Cristiano'}).first());
+          await p.locator('#interventi button[aria-expanded=true]').first().waitFor();
+          await check('persona');
+          await click(p.locator('a[href="#rivedi"]').first());
+          await p.locator('#rivedi').waitFor();
+          console.log('QA',width,'testi',await p.locator('#rivedi .session-text').count(),'video',await p.locator('#rivedi .replay-screen').count());
+          await check('rivedi');
+          await click(p.locator('a[href="#contenuti-collegati"]').first());
+          await p.locator('.press-headline').first().waitFor();
+          await check('articoli');
+          await visit('2491-consiglio-comunale-2026-07-21');
+          await click(p.locator('.sv-item').filter({hasText:'Delibera 61'}));
+          await click(p.getByRole('button',{name:/Voti individuali e assenze/}).first());
+          const person=p.locator('a.sv-person[href^="/amministratori/"]:not([href$="mario-murone"])').first();
+          const people=await p.locator('a.sv-person[href^="/amministratori/"]').evaluateAll(els=>els.map(e=>[e.pathname,e.querySelector('b').innerText]));
+          console.log("QA",width,"appello",people.length);
+          let choice=await person.locator('b').innerText();
+          console.log('QA',width,await person.innerText());
+          await check('appello');
+          await click(person);
+          await click(p.getByRole('button',{name:'Votazioni',exact:true}));
+          const vote=p.locator('a.cp-vote[href*="delibera=61#"]').first();
+          await vote.scrollIntoViewIfNeeded();
+          console.log('QA',width,await vote.innerText());
+          assert.equal(await vote.locator('b').innerText(),choice);
+          await check('profilo');
+          await click(vote);
+          await p.locator('.sv-item[aria-expanded=true]').filter({hasText:'Delibera 61'}).waitFor();
+          await check('ritorno');
+          }catch(e){console.error('QA ERROR',width,e);process.exitCode=1;await p.screenshot({path:width+'-error.png'})}
+          await p.close();
+          }
+          await browser.close();
+          })();
+          END
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sedute-2783
+          path: '*.png'
+          retention-days: 3
