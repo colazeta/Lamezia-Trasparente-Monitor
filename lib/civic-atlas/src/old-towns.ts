@@ -23,8 +23,9 @@ export const oldTown = (id: string) => (Object.hasOwn(OLD_TOWNS, id) ? OLD_TOWNS
 export type Located<Z> = { id: string; zones: readonly Z[]; town?: string };
 /**
  * Which places of a record count. A town adds nothing when the record also
- * names something inside it: «via Piave, Nicastro» is via Piave. The same town
- * under two names counts once, under the one that says more.
+ * names something inside it: «via Piave, Nicastro» is via Piave, and
+ * «Nicastro-Sambiase, Nicastro» is Nicastro. The same town under two names
+ * counts once, under the one that says more.
  */
 export function telling<Z, T extends Located<Z>>(places: readonly T[]): T[] {
   const known = places.filter((p) => p.zones.length);
@@ -32,6 +33,7 @@ export function telling<Z, T extends Located<Z>>(places: readonly T[]): T[] {
   const towns = new Map<string, T>();
   for (const p of known) {
     if (!p.town || precise.some((q) => q.zones.some((z) => p.zones.includes(z)))) continue;
+    if (known.some(({ town }) => town && town !== p.town && p.town!.includes(town))) continue;
     const other = towns.get(p.town);
     if (!other || (oldTown(other.id) && !oldTown(p.id))) towns.set(p.town, p);
   }

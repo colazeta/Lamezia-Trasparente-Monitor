@@ -118,6 +118,8 @@ describe("i luoghi nelle zone", () => {
     expect([parti.size, presunte.size, comune]).toEqual([13, 12, ""]);
     expect([...sicure]).toEqual([bella]);
     expect(parti.get(bella)).toBe(0.5);
+    for (const luoghi of [["loc:07916010008", "quartiere:nicastro"], ["quartiere:nicastro", "loc:07916010008"]])
+      expect(ripartisci(luoghi, zone)).toEqual(ripartisci(["quartiere:nicastro"], zone));
     // Due nomi dello stesso comune contano una volta.
     expect(ripartisci(["catasto:A", "quartiere:nicastro", "quartiere:bella", "quartiere:savutano"], zone).parti.size).toBe(2);
   });

@@ -52,6 +52,7 @@ const index = {
     [
       place("loc:07916010005"),
       place("loc:07916010008"),
+      place("quartiere:nicastro"),
       place("edificio:x", { parentId: "loc:07916010005" }),
     ].map((p) => [p.id, p]),
   ),
@@ -94,6 +95,10 @@ describe("le zone nell’indice civico", () => {
     const weights = zoneWeights(data, ["loc:07916010008"]);
     expect([...weights.values()].reduce((n, w) => n + w, 0)).toBeCloseTo(1, 9);
     expect(weights.get("zona:scina")! / weights.get("zona:fronti")!).toBeCloseTo(5390 / 902, 1);
+    // «Nicastro-Sambiase» e «Nicastro» insieme sono Nicastro, in qualunque ordine.
+    const due = ["loc:07916010008", "quartiere:nicastro"];
+    expect(zoneWeights(data, due).size).toBe(18);
+    expect(zoneWeights(data, due)).toEqual(zoneWeights(data, [...due].reverse()));
     // «Fronti, Nicastro» è Fronti.
     expect([...zoneWeights(data, ["loc:07916010008", "loc:07916010005"])]).toEqual([["zona:fronti", 1]]);
   });

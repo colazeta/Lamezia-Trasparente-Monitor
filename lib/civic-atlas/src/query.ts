@@ -49,10 +49,12 @@ export function geoFilters(data: CivicIndex, row: CivicRecord) {
 export function zoneWeights(data: CivicIndex, placeIds: Iterable<string>) {
   const named = [...placeIds].flatMap((id) => (Object.hasOwn(data.places, id) ? [data.places[id]] : []));
   const weights = new Map(named.flatMap((p) => p.zoneIds ?? []).map((id) => [id, 1]));
-  const precise = new Set(weights.keys());
-  for (const { townZones } of named) {
-    if (!townZones || Object.keys(townZones).some((id) => precise.has(id))) continue;
-    for (const [id, share] of Object.entries(townZones)) weights.set(id, share);
+  // The narrowest town first: a wider one that overlaps says nothing more.
+  const towns = named.flatMap((p) => (p.townZones ? [Object.entries(p.townZones)] : []))
+    .sort((a, b) => a.length - b.length);
+  for (const zones of towns) {
+    if (zones.some(([id]) => weights.has(id))) continue;
+    for (const [id, share] of zones) weights.set(id, share);
   }
   return weights;
 }
