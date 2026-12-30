@@ -76,6 +76,10 @@ it("mostra soltanto fotografie, con autore e licenza", () => {
     open("?storia=" + s.id);
     const photo = calendar.photos[s.photo as keyof typeof calendar.photos];
     expect(screen.getByRole("article").textContent).toContain(photo.author);
+    // Lo spazio è già riservato: la foto non sposta il testo quando arriva.
+    const img = screen.getByRole("img", { name: photo.caption });
+    expect(img.getAttribute("width")).toBe(String(photo.width));
+    expect(img.getAttribute("height")).toBe(String(photo.height));
     cleanup();
   }
 });

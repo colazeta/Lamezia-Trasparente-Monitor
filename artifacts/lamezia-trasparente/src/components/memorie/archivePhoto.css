@@ -1,4 +1,4 @@
 .arch-photo { margin: 0; }
-.arch-photo img { display: block; width: 100%; max-height: 26rem; object-fit: cover; background: hsl(var(--muted)); }
+.arch-photo img { display: block; width: 100%; height: auto; max-height: 26rem; object-fit: cover; background: hsl(var(--muted)); }
 .arch-photo figcaption { margin-top: 7px; color: hsl(var(--muted-foreground)); font-size: var(--type-13); line-height: 1.45; }
 .arch-photo figcaption a { text-decoration: underline; text-underline-offset: .2em; }

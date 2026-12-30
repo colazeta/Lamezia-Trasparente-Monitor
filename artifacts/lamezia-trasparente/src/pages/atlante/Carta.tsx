@@ -23,19 +23,32 @@ const rgb = (colore: string, g: CanvasRenderingContext2D) => {
   return [n[0] ?? 0, n[1] ?? 0, n[2] ?? 0];
 };
 
+/** Un luogo con il suo intorno: abbastanza vicino da riconoscerlo, non da puntarlo. */
+export function vicino(zona: readonly number[], l: number, h: number): Vista {
+  const [x0, y0, x1, y1] = zona;
+  // Una zona di chilometri ha già il suo intorno: troppo margine uscirebbe dalla carta.
+  const v = inquadra(zona, l, h, Math.max(x1 - x0, y1 - y0) > 5000 ? 0.06 : 0.35);
+  return { ...v, mpp: Math.max(v.mpp, 5) };
+}
+
+const NESSUNA: Traccia[] = [];
+
 export function Carta({
-  dati, quadro, statistica, vista, onVista, scelta, onScelta, tracce, intera = false, onIntera,
+  dati, quadro, statistica, vista, onVista, scelta, onScelta, tracce = NESSUNA, intera = false, onIntera, cornice,
 }: {
   dati: Dati;
   quadro: Quadro;
   statistica: Statistica;
-  vista: Vista | null;
-  onVista: (v: Vista) => void;
+  vista?: Vista | null;
+  /** Senza, la carta è una figura ferma: niente comandi e nessun gesto. */
+  onVista?: (v: Vista) => void;
   scelta: Riga | null;
-  onScelta: (riga: Riga | null, testo: string) => void;
-  tracce: Traccia[];
+  onScelta?: (riga: Riga | null, testo: string) => void;
+  tracce?: Traccia[];
   intera?: boolean;
-  onIntera: () => void;
+  onIntera?: () => void;
+  /** Che cosa inquadrare all’apertura, al posto della città. */
+  cornice?: readonly number[];
 }) {
   const ospite = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
@@ -47,7 +60,7 @@ export function Carta({
   const riposo = useRef(0);
   const [fermo, setFermo] = useState(0);
   const [l, h] = misura;
-  const v = vista ?? (l ? inquadra(CITTA, l, h, 0.02) : null);
+  const v = vista ?? (l ? (cornice ? vicino(cornice, l, h) : inquadra(CITTA, l, h, 0.02)) : null);
   const base = useMemo(() => {
     if (typeof Path2D === "undefined") return null;
     const p = (d: string) => new Path2D(d);
@@ -304,7 +317,7 @@ export function Carta({
       inMoto.current = false;
       setFermo((q) => q + 1);
     }, 140);
-    onVista({
+    onVista?.({
       x: Math.min(LATO, Math.max(0, n.x)), y: Math.min(LATO, Math.max(0, n.y)),
       mpp: Math.min(LARGO, Math.max(FINO, n.mpp)),
     });
@@ -319,7 +332,7 @@ export function Carta({
   // La rotella ingrandisce a pagina intera. Nell’anteprima la pagina scorre.
   useEffect(() => {
     const el = tela.current;
-    if (!el) return;
+    if (!el || !onVista) return;
     const rotella = (e: WheelEvent) => {
       if (!intera && !e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
@@ -328,7 +341,7 @@ export function Carta({
     };
     el.addEventListener("wheel", rotella, { passive: false });
     return () => el.removeEventListener("wheel", rotella);
-  }, [ingrandisci, intera]);
+  }, [ingrandisci, intera, onVista]);
 
   const giu = (e: PointerEvent<HTMLCanvasElement>) => {
     if (e.button) return;
@@ -360,7 +373,7 @@ export function Carta({
       quadro, statistica,
       v.x + (e.clientX - r.left - r.width / 2) * v.mpp, v.y + (e.clientY - r.top - r.height / 2) * v.mpp,
     );
-    onScelta(esito?.riga ?? null, esito?.testo ?? "");
+    onScelta?.(esito?.riga ?? null, esito?.testo ?? "");
   };
   const tasti = (e: KeyboardEvent) => {
     if (!v) return;
@@ -377,7 +390,7 @@ export function Carta({
   const tutto = !!v && v.mpp > 40;
   return (
     <div className="au-tela" ref={ospite} data-intera={intera || undefined}>
-      <canvas
+      {!onVista ? <canvas ref={tela} role="img" aria-label={(scelta?.nome ?? statistica.titolo) + ", posizione nel comune"} /> : <><canvas
         ref={tela}
         tabIndex={0}
         role="application"
@@ -399,7 +412,7 @@ export function Carta({
         <button type="button" aria-label={intera ? "Riduci la mappa" : "Mappa a pagina intera"} onClick={onIntera}>
           {intera ? <Minimize2 aria-hidden size={18} /> : <Maximize2 aria-hidden size={18} />}
         </button>
-      </div>
+      </div></>}
       <a className="au-credito" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
     </div>
   );

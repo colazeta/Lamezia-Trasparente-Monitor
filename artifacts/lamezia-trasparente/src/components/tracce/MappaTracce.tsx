@@ -86,6 +86,8 @@ export default function MappaTracce({
   const [vista, setVista] = useState<Vista | null>(null);
   const [dati, setDati] = useState<Dati | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
+  // Resta qui, perché la tela si rimonta passando a pagina intera e ritorno.
+  const ultima = useRef<string | null>(null);
   useEffect(() => {
     let vivo = true;
     // Senza i perimetri la mappa resta leggibile: mancano solo confine e zone.
@@ -109,6 +111,7 @@ export default function MappaTracce({
       dati={dati}
       vista={vista}
       onVista={setVista}
+      ultima={ultima}
       intera={intera}
       onIntera={() => setIntera((v) => !v)}
     />
@@ -116,7 +119,9 @@ export default function MappaTracce({
   if (!intera) return <div className="au tr-mappa">{tela}</div>;
   return (
     <>
-      <div className="au tr-mappa" />
+      <div className="au tr-mappa" aria-hidden>
+        <div className="au-tela" />
+      </div>
       <dialog
         ref={dialogo}
         className="au au-intera tr-intera"
@@ -134,7 +139,7 @@ export default function MappaTracce({
 }
 
 function Tela({
-  segni, scelto, onScelta, tutti, dati, vista, onVista, intera, onIntera,
+  segni, scelto, onScelta, tutti, dati, vista, onVista, ultima, intera, onIntera,
 }: {
   segni: Segno[];
   scelto: string | null;
@@ -143,6 +148,7 @@ function Tela({
   dati: Dati | null;
   vista: Vista | null;
   onVista: (v: Vista) => void;
+  ultima: { current: string | null };
   intera: boolean;
   onIntera: () => void;
 }) {
@@ -168,14 +174,12 @@ function Tela({
     return inquadra(CITTA, l, h, 0.02);
   }, [corrente, tutti, punti, l, h]);
   const chiave = [scelto, tutti && segni.map((s) => s.id).join()].join("|");
-  const ultima = useRef<string | null>(null);
   // La mappa si sposta quando cambia la scelta, non a ogni disegno.
   useEffect(() => {
     if (!casa || ultima.current === chiave) return;
-    const prima = ultima.current === null && vista;
     ultima.current = chiave;
-    if (!prima) onVista(casa);
-  }, [casa, chiave, vista, onVista]);
+    onVista(casa);
+  }, [casa, chiave, ultima, onVista]);
   const v = vista ?? casa;
 
   const base = useMemo(() => {

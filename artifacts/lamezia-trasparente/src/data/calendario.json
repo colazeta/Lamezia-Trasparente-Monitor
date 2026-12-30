@@ -440,7 +440,9 @@
       "license": "CC0",
       "source": "https://commons.wikimedia.org/wiki/File:Castello_Normanno-Svevo_e_rione_di_San_Teodoro_a_Nicastro_-_Lamezia_Terme_(CZ)_-_Italy_-_18.10.2026_-_01.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 960,
+      "height": 720
     },
     "pana": {
       "caption": "Lamezia dalla collina del Soccorso",
@@ -448,7 +450,9 @@
       "license": "Pubblico dominio",
       "source": "https://commons.wikimedia.org/wiki/File:PanoramaLamezia.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 448,
+      "height": 336
     },
     "eolie": {
       "caption": "Le Eolie viste da Lamezia al crepuscolo",
@@ -456,7 +460,9 @@
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Eolie_-_view_from_Lamezia_Terme.jpg",
       "date": "2012-11-08",
-      "episode": "eolie"
+      "episode": "eolie",
+      "width": 1152,
+      "height": 768
     },
     "etna": {
       "caption": "L’Etna oltre le luci di Lamezia",
@@ -464,7 +470,9 @@
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:LameziaEtnaFotoCataudo.jpg",
       "date": "2004-03-30",
-      "episode": "etna"
+      "episode": "etna",
+      "width": 750,
+      "height": 556
     },
     "mare": {
       "caption": "La spiaggia della Marinella, ottobre 2026",
@@ -472,7 +480,9 @@
       "license": "CC0",
       "source": "https://commons.wikimedia.org/wiki/File:Spiaggia_nella_localit%C3%A0_lido_della_Marinella_-_Lamezia_Terme_(CZ)_-_Italy_-_17.10.2026_-_04.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 960,
+      "height": 720
     },
     "snow": {
       "caption": "La neve sui tetti e sulle colline lametine",
@@ -480,7 +490,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Scorcio_panoramico_di_Lamezia_durante_la_nevicata_dell%278_marzo_2005.jpg",
       "date": "2005-03-08",
-      "episode": "neve-a-sambiase"
+      "episode": "neve-a-sambiase",
+      "width": 1000,
+      "height": 750
     },
     "nicotera": {
       "caption": "Corso Vittorio Emanuele e il monumento a Giovanni Nicotera sotto la neve",
@@ -488,7 +500,9 @@
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:NeveSambiase2005Cataudo.jpg",
       "date": "2005-03-08",
-      "episode": "neve-a-sambiase"
+      "episode": "neve-a-sambiase",
+      "width": 1006,
+      "height": 1105
     },
     "color": {
       "caption": "Il pubblico del Color Fest al tramonto sul lungomare",
@@ -496,7 +510,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Color_Fest_2025,_pubblico_davanti_al_palco_principale_al_tramonto.jpg",
       "date": "2025-08-12",
-      "episode": "color-tramonto"
+      "episode": "color-tramonto",
+      "width": 1152,
+      "height": 768
     },
     "color2": {
       "caption": "Il concerto mattutino di Cosmo nella pineta al Color Fest",
@@ -504,7 +520,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Color_Fest_2026,_concerto_al_mattino_di_Cosmo.jpg",
       "date": "2026-08-12",
-      "episode": "color-mattino"
+      "episode": "color-mattino",
+      "width": 1152,
+      "height": 768
     },
     "space": {
       "caption": "La piana di Lamezia dalla Stazione spaziale internazionale",
@@ -512,7 +530,9 @@
       "license": "Pubblico dominio",
       "source": "https://commons.wikimedia.org/wiki/File:ISS018-E-34185_-_View_of_Italy_-_Calabria_in_winter_-_Lamezia_Terme_(cropped).jpg",
       "date": "2009-02-20",
-      "episode": "dalla-stazione-spaziale"
+      "episode": "dalla-stazione-spaziale",
+      "width": 762,
+      "height": 1120
     },
     "sambiase": {
       "caption": "I tetti di Sambiase, settembre 2022",
@@ -520,7 +540,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Centro_storico_di_Sambiase.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 1152,
+      "height": 864
     },
     "pala1": {
       "caption": "Il palasport e lo stadio Carlei dall’alto, ottobre 2026",
@@ -528,7 +550,9 @@
       "license": "CC0",
       "source": "https://commons.wikimedia.org/wiki/File:PalaLamezia_e_Stadio_Antonio_Carlei_-_Lamezia_Terme_(CZ)_-_Foto_aerea_-_Italy_-_16.10.2026_-_01.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 840,
+      "height": 1120
     },
     "aero": {
       "caption": "Pista e terminal dell’aeroporto di Lamezia, 2007",
@@ -536,7 +560,9 @@
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Aeroporto_Lamezia.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 400,
+      "height": 266
     },
     "ab1": {
       "caption": "Ruderi dell’abbazia benedettina di Sant’Eufemia, maggio 2022",
@@ -544,7 +570,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Abbazia_benedettina_di_Sant%27Eufemia_in_Lamezia_Terme_19.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 960,
+      "height": 641
     },
     "dome": {
       "caption": "San Domenico a Nicastro, maggio 2022",
@@ -552,7 +580,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Domenico,_Nicastro,_Lamezia_Terme_01.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 500,
+      "height": 749
     },
     "duomo": {
       "caption": "La cattedrale dei Santi Pietro e Paolo, settembre 2023",
@@ -560,7 +590,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Lamezia_terme,_nicastro,_duomo_dei_santi_pietro_e_paolo,_esterno,_01.JPG",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 960,
+      "height": 769
     },
     "fr": {
       "caption": "Il Frecciarossa in arrivo a Lamezia Terme Centrale",
@@ -568,7 +600,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Frecciarossa_a_Lamezia_Terme.jpg",
       "date": "2020-06-03",
-      "episode": "frecciarossa"
+      "episode": "frecciarossa",
+      "width": 960,
+      "height": 540
     },
     "infermiere": {
       "caption": "Infermiere britanniche al mercato di Nicastro",
@@ -576,7 +610,9 @@
       "license": "Pubblico dominio",
       "source": "https://commons.wikimedia.org/wiki/File:British_Army_Nursing_Sisters_in_Italy,_22_September_1943_TR1401.jpg",
       "date": "1943-09-22",
-      "episode": "fichi-india"
+      "episode": "fichi-india",
+      "width": 330,
+      "height": 248
     },
     "mercato": {
       "caption": "Il mercato di Nicastro in una cartolina del 1941",
@@ -584,7 +620,9 @@
       "license": "Pubblico dominio",
       "source": "https://commons.wikimedia.org/wiki/File:CZ-Nicastro-1941-mercato.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 330,
+      "height": 216
     },
     "museo1": {
       "caption": "Una sala del Museo archeologico lametino, settembre 2023",
@@ -592,7 +630,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Museo_archeologico_lametino,_una_sala_01.JPG",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 960,
+      "height": 707
     },
     "piazza": {
       "caption": "Piazza Italia a Sant’Eufemia Lamezia, aprile 2022",
@@ -600,7 +640,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Sant%27Eufemia_Lamezia_-_Piazza_Italia_0502.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 960,
+      "height": 640
     },
     "samfr": {
       "caption": "Il santuario di San Francesco di Paola a Sambiase",
@@ -608,7 +650,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:San_Francesco_Sambiase.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 500,
+      "height": 643
     },
     "station": {
       "caption": "La stazione di Lamezia Terme Centrale, aprile 2022",
@@ -616,7 +660,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Lamezia_Terme_Centrale.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 960,
+      "height": 720
     },
     "vigore": {
       "caption": "Vigor Lamezia e Cosenza in campo al D’Ippolito",
@@ -624,7 +670,9 @@
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Vigor_Lamezia_-_Cosenza_(29_-_03_-_2015).png",
       "date": "2015-03-29",
-      "episode": "derby"
+      "episode": "derby",
+      "width": 330,
+      "height": 150
     },
     "fontana": {
       "caption": "Fontana di corso Numistrano, ottobre 2026",
@@ -632,7 +680,9 @@
       "license": "CC0",
       "source": "https://commons.wikimedia.org/wiki/File:Fontana_di_Corso_Numistrano_-_Nicastro_-_Lamezia_Terme_(CZ)_-_Italy_-_17.10.2026_-_01.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 500,
+      "height": 666
     },
     "libro": {
       "caption": "Incisioni del Settecento conservate alla Casa del libro antico di Lamezia",
@@ -640,7 +690,9 @@
       "license": "Pubblico dominio",
       "source": "https://commons.wikimedia.org/wiki/File:Esempi_di_illustrazioni_contenute_su_libri_conservati_alla_Casa_Del_libro_antico.jpg",
       "date": null,
-      "episode": null
+      "episode": null,
+      "width": 738,
+      "height": 1120
     }
   },
   "sources": {

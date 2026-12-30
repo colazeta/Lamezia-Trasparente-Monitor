@@ -207,6 +207,7 @@
     flex-wrap: wrap;
   }
   .civic-service-shell .civic-switch > button {
+    min-height: 2.75rem;
     padding-inline: 0.5rem;
     font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
   }

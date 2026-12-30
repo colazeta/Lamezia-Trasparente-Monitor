@@ -121,7 +121,8 @@ Un ciclo può concludersi senza nuove ricorrenze. Per ogni candidato procedere c
    soggetto, autore, condizioni di riuso e data. Conservare il collegamento originale,
    la licenza e una didascalia accessibile. Salvare la versione WebP in
    `artifacts/lamezia-trasparente/public/memorie/<id>.webp` mantenendo le condizioni
-   di attribuzione e condivisione indicate. Il sito converte il formato e adatta
+   di attribuzione e condivisione indicate. Riportare `width` e `height` del file,
+   che riservano lo spazio nella pagina. Il sito converte il formato e adatta
    l'inquadratura nelle anteprime. La vista ingrandita mostra l'intero fotogramma.
    Compilare `photos.episode` e `photos.date` soltanto per uno scatto di data certa che documenta
    l'episodio. Per una veduta di contesto lasciare entrambi i campi nulli e specificare la data
