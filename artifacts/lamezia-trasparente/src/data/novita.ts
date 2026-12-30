@@ -40,6 +40,24 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Il dibattito in Consiglio, punto per punto",
+    text: "Per il 9 e il 12 ottobre puoi confrontare proposte, obiezioni e risposte e cercare una persona o un gruppo.",
+    href: "/convocazioni",
+    ref: 2769,
+  },
+  {
+    on: "2026-12-30",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Dal punto in Consiglio al dibattito",
+    text: "Il 9 ottobre trovi gli esiti con le fonti e puoi riascoltare gli interventi dall’ordine del giorno.",
+    href: "/convocazioni",
+    ref: 2766,
+  },
+  {
+    on: "2026-12-30",
     branch: "mappe",
     kind: "revision",
     title: "Tutta la città, zona per zona",

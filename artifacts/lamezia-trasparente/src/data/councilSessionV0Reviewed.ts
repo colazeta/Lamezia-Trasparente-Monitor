@@ -737,8 +737,8 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
 };
 const december30CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
-  searchNote: "Parallel Search e verifica diretta della parte pubblica di Gazzetta del Sud, dell’Albo e del canale City One. L’anteprima distingue l’ultima seduta, prevista per il 30 dicembre, dal resoconto del 28. Nel controllo prima della seduta non è emerso un link audiovisivo preciso. La stampa non attesta svolgimento o esiti.",
+  checkedAt: "2026-12-30T10:54:00+01:00",
+  searchNote: "Parallel Search, ricerca mirata e verifica diretta dell’articolo di LameziaInforma, dell’Albo e del canale City One. L’anticipazione è coerente con l’avviso 2026/4276. Nel primo controllo dopo l’orario programmato non è emerso un video identificabile. Non è una verifica dello svolgimento o degli esiti.",
   articles: [
     {
       title: "Lamezia, ultimo Consiglio comunale dell'anno il 30 dicembre su mozioni e interrogazioni",
@@ -779,6 +779,15 @@ const december30CouncilContext: CouncilSessionV0ContextResearch = {
     {
       ...DECEMBER_30_GAZZETTA_PREVIEW,
       relevanceNote: "Nel sommario pubblico, l’ultima seduta è annunciata per il 30 dicembre con riferimenti a quartieri, viabilità e portualità, coerenti con l’avviso 2026/4276. Il resoconto nel corpo pubblico riguarda invece il 28. L’annuncio non attesta lo svolgimento della seduta del 30.",
+    },
+    {
+      title: "Domani alle 10 l’ultimo consiglio comunale dell’anno sarà un question time",
+      url: "https://www.lameziainforma.it/politica/2026/12/29/domani-alle-10-lultimo-consiglio-comunale-dellanno-sara-un-question-time/71065/",
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-29T08:00:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "Annuncia le 10 del 30 dicembre e riprende via Raul Morelli e la portualità. Non attesta svolgimento o esiti.",
+      reviewedAt: "2026-12-30T10:54:00+01:00",
     },
   ],
   media: []

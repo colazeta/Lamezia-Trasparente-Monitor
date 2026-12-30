@@ -114,7 +114,7 @@ describe("Che cosa si è detto", () => {
     update(1);
     expect(active()).toHaveTextContent("Prova iniziale");
     const post = vi.spyOn(frame.contentWindow!, "postMessage");
-    fireEvent.click(screen.getByRole("button", { name: /Ascolta da 00:00:00/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Ascolta il passaggio 1 del punto 1/ }));
     expect(post).toHaveBeenCalledWith(expect.stringContaining('"seekTo"'), host);
     expect(container.querySelector("iframe")).toBe(frame);
     fireEvent.click(screen.getByRole("button", { name: "12 ottobre" }));
