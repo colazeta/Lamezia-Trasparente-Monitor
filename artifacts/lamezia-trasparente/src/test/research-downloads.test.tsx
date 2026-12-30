@@ -54,7 +54,7 @@ it("previews only on request, pages the table and exports the selected interval"
   vi.stubEnv("BASE_URL", "/monitor/");
   render(<ResearchDownloads />);
   expect(fetchFile).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", { name: /Anteprima e filtri · Arrivi/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Filtra i dati · Arrivi/ }));
   const table = await screen.findByRole("table");
   expect(fetchFile.mock.calls[0][0]).toBe("/monitor/ricerca/lamezia-tourist-stays-2025/data.json");
   expect(within(table).queryByText("2025-12")).toBeNull();

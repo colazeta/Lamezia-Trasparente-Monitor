@@ -46,9 +46,8 @@ describe("Lamezia tourist stays pilot", () => {
     const january = screen.getByRole("radio", { name: /gennaio, 2\.398 arrivi, 4\.004 notti/ });
     fireEvent.click(january);
     expect(january).toBeChecked();
-    const readout = screen.getByRole("status");
-    expect(readout).toHaveTextContent("2.398 arrivi");
-    expect(readout).toHaveTextContent("4.004 notti");
+    expect(screen.getByText("4.004", { selector: "strong" })).toHaveTextContent("4.004 notti");
+    expect(screen.getByText("2.398 arrivi")).toBeVisible();
   });
 
   it("shows clear definitions, a coverage warning and a traceable CSV", () => {
@@ -56,13 +55,13 @@ describe("Lamezia tourist stays pilot", () => {
     expect(screen.getByText("48.069")).toBeVisible();
     expect(screen.getByText("78.320")).toBeVisible();
     expect(screen.getByText(/non sono direttamente confrontabili/)).toBeVisible();
-    const monthDisclosure = screen.getByText("Dati mese per mese");
+    const monthDisclosure = screen.getByText("Tutti i mesi");
     expect(monthDisclosure.closest("details")?.open).toBe(false);
     fireEvent.click(monthDisclosure);
     expect(monthDisclosure.closest("details")?.open).toBe(true);
     const table = screen.getByRole("table", { name: /Arrivi e pernottamenti per mese/ });
     expect(within(table).getAllByRole("row")).toHaveLength(13);
-    expect(within(table).getByRole("row", { name: /agosto 7\.089 13\.683/ })).toBeVisible();
+    expect(within(table).getByRole("row", { name: /agosto\s*7\.089\s*13\.683/ })).toBeVisible();
     const distribution = OPEN_DATA_DATASET_REGISTRY.find(({ id }) => id === "lamezia-tourist-stays-2025")?.distributions?.[0];
     expect(distribution?.downloadName).toBe("lamezia-arrivi-pernottamenti-2025.csv");
     const rows = csv.trimEnd().split("\n");
@@ -72,6 +71,7 @@ describe("Lamezia tourist stays pilot", () => {
     expect(rows).toHaveLength(13);
     expect(rows[1]).toContain("079160;2025-01;2398;4004;Istat");
     expect(rows[12]).toContain("079160;2025-12;2339;3913;Istat");
+    fireEvent.click(screen.getByText("Copertura e metodo"));
     expect(screen.getByRole("link", { name: /file originale istat/i }).getAttribute("href")).toBe(data.source.url);
   });
 });
