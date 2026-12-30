@@ -58,6 +58,15 @@ export const RELEASES: readonly NewsItem[] = [
   },
   {
     on: "2026-12-30",
+    branch: "decisioni",
+    kind: "revision",
+    title: "Il testo segue il video del Consiglio",
+    text: "Quando il testo è disponibile, il passaggio si evidenzia durante la riproduzione. Scegli un minuto per riascoltarlo.",
+    href: "/convocazioni",
+    ref: 2761,
+  },
+  {
+    on: "2026-12-30",
     branch: "tradizioni",
     kind: "revision",
     title: "Memorie, le persone prima di tutto",
