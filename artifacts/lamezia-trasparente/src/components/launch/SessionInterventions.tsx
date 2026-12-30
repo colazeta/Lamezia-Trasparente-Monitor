@@ -365,6 +365,11 @@ export function SessionInterventions({
     url.hash = value ? "ordine-del-giorno" : "";
     window.history.replaceState(window.history.state, "", url);
   };
+  const show = (next: View) => {
+    setView(next);
+    if (next === "punto") remember("punto", point);
+    else remember("voce", person);
+  };
   const goTo = (key: string) => {
     setView("punto");
     setPoint(key);
@@ -393,10 +398,10 @@ export function SessionInterventions({
         Sintesi dai resoconti dei giornali, non dal verbale. Una posizione in aula non è un voto.
       </p>
       <div className="civic-views" role="group" aria-label="Leggi gli interventi">
-        <button type="button" aria-pressed={view === "punto"} onClick={() => setView("punto")}>
+        <button type="button" aria-pressed={view === "punto"} onClick={() => show("punto")}>
           Per punto
         </button>
-        <button type="button" aria-pressed={view === "persona"} onClick={() => setView("persona")}>
+        <button type="button" aria-pressed={view === "persona"} onClick={() => show("persona")}>
           Per persona
         </button>
       </div>

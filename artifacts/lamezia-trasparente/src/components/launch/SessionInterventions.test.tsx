@@ -125,6 +125,11 @@ it("raccoglie le stesse frasi per persona e riporta al punto", async () => {
   expect(row).toHaveAttribute("aria-expanded", "true");
   await waitFor(() => expect(document.activeElement).toBe(row));
   expect(window.location.search).toBe("?punto=19");
+  // Cambiando vista l’indirizzo segue ciò che si legge.
+  fireEvent.click(talk.getByRole("button", { name: "Per persona" }));
+  expect(window.location.search).toBe("?voce=massimo-cristiano");
+  fireEvent.click(talk.getByRole("button", { name: "Per punto" }));
+  expect(window.location.search).toBe("?punto=19");
 });
 
 it("elenca le persone in ordine alfabetico, mai per numero di interventi", () => {
