@@ -4,6 +4,8 @@ import streets from "./streets.json";
 import hours from "./hours.json";
 import municipality from "./municipality.json";
 import coverage from "./coverage.json";
+import { zonaInPunto, zoneLungo } from "@/lib/zonaInPunto";
+import { nomiZone, zoneCitta, type ZonaCitta } from "@/lib/zoneCitta";
 
 export { hours, municipality, coverage };
 export const outcomes: Record<string, string> = {
@@ -24,6 +26,23 @@ export const reports = articles
       b.month.localeCompare(a.month) || a.place.localeCompare(b.place, "it"),
   );
 export const locations = new Map(streets.map((entry) => [entry.place, entry]));
+const known = new Map<string, ZonaCitta[]>();
+/** Le zone del catalogo in cui cade una via, un incrocio o un chilometro. */
+export function zonesOf(place: string): ZonaCitta[] {
+  const saved = known.get(place);
+  if (saved) return saved;
+  const geo = locations.get(place);
+  const point = geo?.point.length ? zonaInPunto(geo.point) : undefined;
+  const zones = point
+    ? [point]
+    : geo
+      ? zoneLungo(geo.lines)
+      : zoneCitta.filter((z) => z.nome === place);
+  known.set(place, zones);
+  return zones;
+}
+export const inZone = (place: string, zone: string) =>
+  !zone || zonesOf(place).some((z) => z.id === zone);
 export const asOf = "18 dicembre 2026";
 
 export type Source = {
@@ -202,7 +221,7 @@ export function selectReports(year: string, result: string, query: string) {
     (r) =>
       (!year || r.month.startsWith(year)) &&
       (!result || r.outcome === result) &&
-      (r.id === query || matches(r.place + " " + r.kind, query)),
+      (r.id === query || matches(r.place + " " + r.kind + " " + nomiZone(zonesOf(r.place)), query)),
   );
 }
 

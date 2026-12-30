@@ -1,4 +1,4 @@
-import { etichetteZone } from "@/lib/zoneCitta";
+import { etichetteZone, zonaDiSezione } from "@/lib/zoneCitta";
 import { journeyCamera } from "@/lib/spatial/atlasJourney";
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
@@ -30,6 +30,8 @@ type Props = {
   service: Service;
   minutes: number;
   section: string;
+  /** La zona scelta: le altre restano sullo sfondo. */
+  zone: string;
   selected?: Feature;
   street: string;
   segment: number;
@@ -55,6 +57,7 @@ function Layers({
     onlyTracks,
     selected,
     section,
+    zone,
     street,
     segment,
     minutes,
@@ -123,21 +126,31 @@ function Layers({
       for (const s of access.sections) {
         const seconds = s.times[service];
         const active = section === s.id;
+        const place = zonaDiSezione(s.id);
+        const inside = !zone || place?.id === zone;
         const shape = L.polygon(s.polygons, {
           renderer,
           weight: active ? 3 : 0.75,
           color: active ? mapInk.focus : mapInk.outline,
           fillColor: availability(seconds, minutes),
-          fillOpacity: active ? 0.98 : 0.77,
+          fillOpacity: active ? 0.98 : inside ? 0.77 : 0.22,
         });
         plot(
           shape,
-          "Sezione " + Number(s.id.slice(6)) + " · " + timeLabel(seconds),
+          [
+            place?.nome,
+            "Sezione " + Number(s.id.slice(6)),
+            timeLabel(seconds),
+          ]
+            .filter(Boolean)
+            .join(" · "),
           () => setSection(s.id),
         );
         if (
           active ||
+          (!section && zone && inside) ||
           (!section &&
+            !zone &&
             s.population !== null &&
             seconds !== null &&
             seconds <= minutes * 60)
@@ -147,7 +160,7 @@ function Layers({
       }
       for (const s of access.stops.filter((s) => s.kind === service)) {
         dot(s.point, mapInk.service, 6, s.name);
-        if (!section) framing.extend(s.point);
+        if (!section && !zone) framing.extend(s.point);
       }
     }
     if (mode === "pendenze") {
@@ -256,13 +269,14 @@ function Layers({
       onlyTracks,
       route?.id,
       mode === "pendenze" ? street : "",
-      mode === "accesso" ? section : "",
+      mode === "accesso" ? section || zone : "",
       mode === "incidenti" ? segment : "",
       reset,
     ].join("/");
     if (camera.current !== key && framing.isValid()) {
       map.invalidateSize();
-      const center = !camera.current && !section && !route && journeyCamera();
+      const center =
+        !camera.current && !section && !zone && !route && journeyCamera();
       if (center) map.setView([center[0], center[1]], center[2], { animate: false });
       else map.fitBounds(framing, {
         padding: [30, 30],
@@ -285,6 +299,7 @@ function Layers({
     onlyTracks,
     selected,
     section,
+    zone,
     street,
     segment,
     service,

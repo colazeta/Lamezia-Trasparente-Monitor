@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { zonaDiSezione, zoneCitta, type ZonaCitta } from "@/lib/zoneCitta";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   type Data,
@@ -229,15 +230,38 @@ export function AccessPanel({
   service,
   minutes,
   active,
+  zone,
+  selectZone,
   select,
 }: {
   data: Data;
   service: Service;
   minutes: number;
   active?: Section;
+  zone?: ZonaCitta;
+  selectZone: (id: string) => void;
   select: (key: Service) => void;
 }) {
-  const { sections, stops } = data.access;
+  const { stops } = data.access;
+  const sections = zone
+    ? data.access.sections.filter((s) => zonaDiSezione(s.id) === zone)
+    : data.access.sections;
+  const zones = zone
+    ? []
+    : zoneCitta
+        .map((z) => ({
+          z,
+          percent: reach(
+            sections.filter((s) => zonaDiSezione(s.id) === z),
+            service,
+            minutes,
+          ).percent,
+        }))
+        .sort(
+          (a, b) =>
+            (b.percent ?? -1) - (a.percent ?? -1) ||
+            a.z.nome.localeCompare(b.z.nome, "it"),
+        );
   const info = reach(sections, service, minutes);
   const targets = stops.filter((s) => s.kind === service);
   return (
@@ -246,7 +270,9 @@ export function AccessPanel({
         <div className="bike-big">
           {info.percent === null ? "n.d." : decimal(info.percent) + "%"}
         </div>
-        <h2>entro {minutes} minuti in bici</h2>
+        <h2>
+          {zone && zone.nome + " · "}entro {minutes} minuti in bici
+        </h2>
         <p>
           {integer(info.covered)} su {integer(info.estimated)} residenti con
           tempo stimabile verso{" "}
@@ -302,6 +328,24 @@ export function AccessPanel({
           </button>
         );
       })}
+      {zones.length > 0 && (
+        <>
+          <h3>Zone · {services[service]}</h3>
+          {zones.map(({ z, percent }) => (
+            <button
+              key={z.id}
+              className="bike-row"
+              onClick={() => selectZone(z.id)}
+            >
+              <span>{z.nome}</span>
+              <span className="bike-bar">
+                <i style={{ width: (percent || 0) + "%" }} />
+              </span>
+              <b>{percent === null ? "n.d." : decimal(percent) + "%"}</b>
+            </button>
+          ))}
+        </>
+      )}
       <details>
         <summary>Destinazioni considerate ({targets.length})</summary>
         <ul>

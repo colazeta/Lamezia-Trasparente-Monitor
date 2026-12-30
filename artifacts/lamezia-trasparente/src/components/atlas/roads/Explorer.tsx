@@ -1,3 +1,4 @@
+import { nomiZone, zoneInOrdine } from "@/lib/zoneCitta";
 import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight, Download, Search, X } from "lucide-react";
@@ -20,6 +21,8 @@ import {
   reports,
   selectReports,
   selectSegments,
+  inZone,
+  zonesOf,
   sources,
   states,
   sum,
@@ -102,6 +105,7 @@ function Mapped({ local }: { local: boolean }) {
     const id = new URLSearchParams(window.location.search).get("episodio");
     return local && id && reports.some((r) => r.id === id) ? id : "";
   });
+  const [zone, setZone] = useState("");
   const [active, setActive] = useState("");
   const change = (set: (s: string) => void) => (value: string) => {
     set(value);
@@ -109,12 +113,31 @@ function Mapped({ local }: { local: boolean }) {
   };
   const select = (place: string) => setActive(active === place ? "" : place);
   const items = useMemo(
-    () => (local ? selectReports(year, result, query) : []),
-    [local, year, result, query],
+    () =>
+      local
+        ? selectReports(year, result, query).filter((r) =>
+            inZone(r.place, zone),
+          )
+        : [],
+    [local, year, result, query, zone],
   );
   const kms = useMemo(
-    () => (local ? [] : selectSegments(year, result, query)),
-    [local, year, result, query],
+    () =>
+      local
+        ? []
+        : selectSegments(year, result, query).filter((s) =>
+            inZone(s.place, zone),
+          ),
+    [local, year, result, query, zone],
+  );
+  const present = useMemo(
+    () =>
+      new Set(
+        (local ? reports : selectSegments("", "", "")).flatMap((r) =>
+          zonesOf(r.place),
+        ),
+      ),
+    [local],
   );
   const groups = useMemo(
     () => (local ? areas(items) : kms),
@@ -133,6 +156,7 @@ function Mapped({ local }: { local: boolean }) {
         [
           "ID",
           "Mese",
+          "Zona",
           "Luogo",
           "Livello",
           "Dinamica",
@@ -143,6 +167,7 @@ function Mapped({ local }: { local: boolean }) {
         ...news.map((r) => [
           r.id,
           r.month,
+          nomiZone(zonesOf(r.place)),
           r.place,
           locate(r.place),
           r.kind,
@@ -154,6 +179,7 @@ function Mapped({ local }: { local: boolean }) {
     : [
         [
           "Periodo",
+          "Zona",
           "Tratto",
           "Esito selezionato",
           "Incidenti",
@@ -164,6 +190,7 @@ function Mapped({ local }: { local: boolean }) {
         ],
         ...selected.map((s) => [
           year || "2023–2025",
+          nomiZone(zonesOf(s.place)),
           s.place,
           result ? outcome(result) : "Tutti",
           s.count,
@@ -197,6 +224,19 @@ function Mapped({ local }: { local: boolean }) {
           </span>
         </label>
         <Filter
+          label="Zona"
+          value={zone}
+          change={change(setZone)}
+          options={{
+            "": "Tutta la città",
+            ...Object.fromEntries(
+              zoneInOrdine
+                .filter((z) => z.id === zone || present.has(z))
+                .map((z) => [z.id, z.nome]),
+            ),
+          }}
+        />
+        <Filter
           label="Periodo"
           value={year}
           change={change(setYear)}
@@ -226,6 +266,7 @@ function Mapped({ local }: { local: boolean }) {
             setYear("");
             setResult("");
             setQuery("");
+            setZone("");
             setActive("");
           }}
         >
@@ -314,7 +355,8 @@ function Mapped({ local }: { local: boolean }) {
                 <span>
                   {g.place}
                   <small>
-                    {enabled ? locate(g.place) : "Solo elenco"}
+                    {nomiZone(zonesOf(g.place)) ||
+                      (enabled ? locate(g.place) : "Solo elenco")}
                     {g.fatal > 0 && (
                       <strong>
                         {" "}
@@ -401,7 +443,11 @@ function Mapped({ local }: { local: boolean }) {
                         >
                           {r.place}
                         </button>
-                        <small>{locate(r.place)}</small>
+                        <small>
+                          {[nomiZone(zonesOf(r.place)), locate(r.place)]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </small>
                       </td>
                       <td>
                         {r.kind}
@@ -444,7 +490,10 @@ function Mapped({ local }: { local: boolean }) {
                 <tbody>
                   {selected.map((s) => (
                     <tr key={s.place}>
-                      <th scope="row">{s.place}</th>
+                      <th scope="row">
+                        {s.place}
+                        <small>{nomiZone(zonesOf(s.place))}</small>
+                      </th>
                       <td>{s.count}</td>
                       <td>{s.fatal}</td>
                       <td>{s.deaths}</td>

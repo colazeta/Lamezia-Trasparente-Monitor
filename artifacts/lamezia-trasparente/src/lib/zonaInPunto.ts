@@ -25,3 +25,19 @@ export function zonaInPunto(punto: readonly number[] | null | undefined): ZonaCi
   const i = contorni.findIndex((poligoni) => poligoni.some((anelli) => dentro(anelli, x, y)));
   return zoneCitta[i];
 }
+/** Le zone lungo una o più linee [lat, lon]: almeno un quarto della lunghezza, dalla prima. */
+export function zoneLungo(linee: readonly (readonly (readonly number[])[])[]): ZonaCitta[] {
+  const metri = new Map<ZonaCitta, number>();
+  let tutti = 0;
+  for (const linea of linee)
+    for (let i = 1; i < linea.length; i++) {
+      const [ax, ay] = inMetri(linea[i - 1][0], linea[i - 1][1]), [bx, by] = inMetri(linea[i][0], linea[i][1]);
+      const lungo = Math.hypot(bx - ax, by - ay), passi = Math.max(1, Math.round(lungo / 50));
+      tutti += lungo;
+      for (let k = 0; k < passi; k++) {
+        const t = (k + 0.5) / passi, z = zonaInPunto(inGradi(ax + (bx - ax) * t, ay + (by - ay) * t));
+        if (z) metri.set(z, (metri.get(z) ?? 0) + lungo / passi);
+      }
+    }
+  return [...metri].filter(([, m]) => m >= tutti / 4).sort((a, b) => b[1] - a[1]).map(([z]) => z);
+}

@@ -83,6 +83,11 @@ export function journeyTarget(href: string, j: AtlasJourney | null) {
       href: href + "&scala=variazioni&livello=sezioni&area=" + section,
       note: note + " · variazioni stimate",
     };
+  if (href === "/lamezia-ciclabile" && place?.startsWith("zona:"))
+    return {
+      href: href + "?vista=accesso&zona=" + place.slice(5),
+      note: "Servizi in 15 minuti dalla zona",
+    };
   if (href === "/lamezia-ciclabile" && section)
     return {
       href: href + "?vista=accesso&sezione=" + section,
