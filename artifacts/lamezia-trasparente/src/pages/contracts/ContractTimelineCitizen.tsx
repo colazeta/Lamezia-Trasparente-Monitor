@@ -62,7 +62,7 @@ export function ContractTimeline({
       data-tour="contract-timeline"
     >
       <div className="border-b border-border pb-6">
-        <h2 id="contract-timeline-title" className="text-2xl font-semibold tracking-tight md:text-3xl">
+        <h2 id="contract-timeline-title" className="title-section">
           La storia del contratto, atto per atto
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -193,7 +193,7 @@ export function ProgressSection({
     <section aria-labelledby="contract-progress-title">
       <div className="mb-4">
         <span className="eyebrow text-primary">Avanzamento</span>
-        <h2 id="contract-progress-title" className="mt-1 font-display text-2xl font-bold tracking-tight">Dove siamo</h2>
+        <h2 id="contract-progress-title" className="title-section mt-1">Dove siamo</h2>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <IndicatorCard

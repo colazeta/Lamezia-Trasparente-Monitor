@@ -24,6 +24,7 @@ import {
   ThumbsDown,
 } from "lucide-react";
 
+import { SectionCover } from "@/components/layout/SectionCover";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,7 +39,6 @@ import {
 } from "@/components/ui/card";
 import {
   Empty,
-  EmptyContent,
   EmptyDescription,
   EmptyHeader,
 } from "@/components/ui/empty";
@@ -175,25 +175,29 @@ function MonitoraggioNuovoConnesso() {
 
   if (!hasContract && !hasPnrr) {
     return (
-      <div className="container mx-auto px-4 py-8 md:py-12 max-w-3xl">
-        <BackLink />
-        <Empty>
-          <EmptyHeader>
-            <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Scegli prima un progetto da monitorare</h1>
-            <EmptyDescription>
-              Avvia un report dalla scheda di un appalto o dalla pagina dei
-              progetti PNRR.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent className="font-semibold text-primary">
-            <Link href="/contratti" className="inline-flex min-h-11 items-center hover:underline">
-              Vai agli appalti
+      <div className="civic-wrap pb-12">
+        <SectionCover
+          section="partecipa"
+          title="Scegli prima un progetto da monitorare"
+          back={
+            <Link href="/monitoraggio">
+              <ArrowLeft aria-hidden="true" /> Torna ai report
             </Link>
-            <Link href="/pnrr" className="inline-flex min-h-11 items-center hover:underline">
-              Vai ai progetti PNRR
-            </Link>
-          </EmptyContent>
-        </Empty>
+          }
+        >
+          <p>
+            Avvia un report dalla scheda di un appalto o dalla pagina dei
+            progetti PNRR.
+          </p>
+        </SectionCover>
+        <div className="flex flex-wrap gap-x-7 font-semibold text-primary">
+          <Link href="/contratti" className="inline-flex min-h-11 items-center hover:underline">
+            Vai agli appalti
+          </Link>
+          <Link href="/pnrr" className="inline-flex min-h-11 items-center hover:underline">
+            Vai ai progetti PNRR
+          </Link>
+        </div>
       </div>
     );
   }

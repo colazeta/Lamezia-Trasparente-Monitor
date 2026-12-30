@@ -58,7 +58,7 @@ describe("Mappa del sito", () => {
       within(nav).getByRole("link", { name: "Programma del sindaco" }),
     ).toHaveAttribute("href", "/promessometro");
     expect(
-      within(nav).getByRole("link", { name: "Atlante dei temi" }),
+      within(nav).getByRole("link", { name: "Temi" }),
     ).toHaveAttribute("href", "/temi");
     expect(fetch).not.toHaveBeenCalled();
     expect(

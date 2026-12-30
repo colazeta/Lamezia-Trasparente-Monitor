@@ -305,8 +305,8 @@ function AdminEditor({
 
       {isLoading ? (
         <div className="space-y-4">
-          <Skeleton className="h-48 w-full rounded-2xl" />
-          <Skeleton className="h-48 w-full rounded-2xl" />
+          <Skeleton className="h-48 w-full" />
+          <Skeleton className="h-48 w-full" />
         </div>
       ) : !reports || reports.length === 0 ? (
         <Card>

@@ -66,9 +66,9 @@ export type SourceHealthPayload = {
 };
 
 export const SOURCE_STATUS_LABELS: Record<SourceHealthStatus, string> = {
-  ok: "Evidenza aggiornata",
-  warning: "Verifica consigliata",
-  stale: "Evidenza oltre la soglia attesa",
+  ok: "Aggiornata",
+  warning: "Da ricontrollare",
+  stale: "In ritardo",
   error: "Controllo tecnico non riuscito",
   missing: "Evidenza non disponibile",
 };
@@ -619,5 +619,5 @@ export const SOURCE_HEALTH: SourceHealthPayload = {
   sources,
   openDataCoverage,
   methodologyNote:
-    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. Tracciabilità e freschezza descrivono l'evidenza tecnica disponibile nella piattaforma; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
+    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. «Campi compilati» e «Controlli recenti» descrivono i dati tecnici disponibili nella piattaforma; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
 };

@@ -31,6 +31,7 @@ const numberFormat = new Intl.NumberFormat("it-IT", {
   useGrouping: "always",
 });
 const percentFormat = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
@@ -52,7 +53,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
               Popolazione e società
             </span>
             <h2
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
               id="famiglie-componenti-title"
             >
               {title}
@@ -136,7 +137,7 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
             Per l’arrotondamento le quote sommano a 100,1%. I conteggi interi
             tornano.
           </p>
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary">
+          <span className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold">
             <CheckCircle2 className="h-3.5 w-3.5" />
             Quadratura esatta · {formatInteger(data.quality.componentSum)}
           </span>

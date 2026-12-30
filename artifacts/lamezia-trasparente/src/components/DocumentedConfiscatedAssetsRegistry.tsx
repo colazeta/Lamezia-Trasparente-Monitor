@@ -47,14 +47,14 @@ export function DocumentedConfiscatedAssetsRegistry() {
   return (
     <section
       id="censimento-documentato"
-      className="mb-12 space-y-6"
+      className="mb-12 mt-4 space-y-6"
       aria-labelledby="censimento-documentato-title"
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="max-w-3xl space-y-2">
           <h2
             id="censimento-documentato-title"
-            className="font-display text-2xl font-bold tracking-tight"
+            className="title-section"
           >
             Primi siti di riuso documentati
           </h2>

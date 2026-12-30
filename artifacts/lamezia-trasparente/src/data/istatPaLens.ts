@@ -62,7 +62,7 @@ export const ISTAT_PA_DIMENSIONS = [
     localEvidence: ["PIAO", "piano della formazione", "atti su competenze digitali"],
     routes: [
       { href: "/atti-fondamentali", label: "Atti fondamentali" },
-      { href: "/macchina-comunale", label: "Macchina comunale" },
+      { href: "/macchina-comunale", label: "Personale e assunzioni" },
       { href: "/accesso-civico", label: "Accesso civico" },
     ],
     iconName: "book-open-check",
@@ -75,7 +75,7 @@ export const ISTAT_PA_DIMENSIONS = [
       "Assetti organizzativi, lavoro agile, fabbisogni, copertura degli uffici e capacità di presidio dei servizi.",
     localEvidence: ["PIAO", "piano dei fabbisogni", "dotazione organica", "atti organizzativi"],
     routes: [
-      { href: "/macchina-comunale", label: "Macchina comunale" },
+      { href: "/macchina-comunale", label: "Personale e assunzioni" },
       { href: "/atti-fondamentali", label: "Atti fondamentali" },
       { href: "/performance", label: "Performance" },
     ],

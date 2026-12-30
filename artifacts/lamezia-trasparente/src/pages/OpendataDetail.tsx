@@ -1,3 +1,4 @@
+import { PageSkeleton } from "@/components/layout/LoadingSkeleton";
 import { lazy, Suspense, useState } from "react";
 import { Link, useRoute } from "wouter";
 import {
@@ -43,7 +44,7 @@ export function OpendataDetail() {
           description="Prezzi comunicati dai distributori di Lamezia Terme, con mappa e andamento."
           path="/opendata/carburanti"
         />
-        <Suspense fallback={<p role="status" className="civic-wrap py-8 text-muted-foreground">Caricamento prezzi…</p>}>
+        <Suspense fallback={<PageSkeleton path="/opendata/carburanti" />}>
           <Fuel />
         </Suspense>
       </>
@@ -64,13 +65,15 @@ function MunicipalDatasetDetail() {
   } = useGetOpendataDataset(id);
   return (
     <div className="civic-wrap od-page">
-      <Link
-        href="/opendata"
-        className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
-      >
-        <ChevronLeft className="h-4 w-4" />
-        Torna al catalogo
-      </Link>
+      {!(isError || (!isLoading && !dataset)) && (
+        <Link
+          href="/opendata"
+          className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+        >
+          <ChevronLeft className="h-4 w-4" />
+          Torna al catalogo
+        </Link>
+      )}
 
       {isLoading ? (
         <div className="space-y-4">
@@ -83,6 +86,7 @@ function MunicipalDatasetDetail() {
       ) : isError || !dataset ? (
         <RecordUnavailable
           error={error}
+          back={{ href: "/opendata", label: "Torna al catalogo" }}
           missing="Dataset non trovato"
           onRetry={() => void refetch()}
         >
@@ -191,7 +195,7 @@ function MunicipalDatasetDetail() {
           {/* Resources */}
           <div className="mb-4 flex items-center gap-2">
             <Table2 className="h-5 w-5 text-brand" />
-            <h2 className="text-xl font-display font-bold tracking-tight">
+            <h2 className="title-block">
               Risorse
             </h2>
           </div>

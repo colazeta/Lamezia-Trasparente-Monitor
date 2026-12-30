@@ -1,3 +1,5 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
+import { isUnpublishedService } from "@/lib/queryRetry";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -99,7 +101,9 @@ export function BeniConfiscati() {
     return p;
   }, [status, tipologia]);
 
-  const { data, isLoading, isError } = useListConfiscatedAssets(params);
+  const { data, isLoading, isError, error } = useListConfiscatedAssets(params);
+  // Senza archivio la mappa non può comparire: le schede bastano da sole.
+  const unlinked = isUnpublishedService(error);
   const assets = Array.isArray(data) ? data : undefined;
 
   const filtered = status !== "all" || tipologia !== "all";
@@ -119,8 +123,10 @@ export function BeniConfiscati() {
 
       <DocumentedConfiscatedAssetsRegistry />
 
+      {!unlinked && (
+        <>
       <div className="mb-5 max-w-3xl space-y-2">
-        <h2 className="font-display text-2xl font-bold tracking-tight">
+        <h2 className="title-section">
           Sulla mappa
         </h2>
         <p className="text-sm leading-6 text-muted-foreground">
@@ -193,7 +199,7 @@ export function BeniConfiscati() {
       {isError || (!isLoading && !assets) ? (
         <p role="status">Mappa temporaneamente indisponibile. Le schede documentate restano consultabili.</p>
       ) : isLoading ? (
-        <p role="status">Caricamento della mappa…</p>
+        <ListSkeleton label="Caricamento delle schede…" rows={3} />
       ) : assets && assets.length > 0 ? (
         <div className="grid gap-4 md:grid-cols-2">
           {assets.map((a) => (
@@ -211,6 +217,8 @@ export function BeniConfiscati() {
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
+      )}
+        </>
       )}
     </div>
   );

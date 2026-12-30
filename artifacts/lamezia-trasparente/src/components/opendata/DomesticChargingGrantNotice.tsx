@@ -47,7 +47,7 @@ export function DomesticChargingGrantNotice({ now = new Date() }: { now?: Date }
       ref={section}
     >
       <p className="text-xs font-semibold text-primary">Misura nazionale</p>
-      <h2 className="mt-1 font-display text-lg font-bold text-foreground" id="ricarica-domestica-heading">
+      <h2 className="title-block mt-1 text-foreground" id="ricarica-domestica-heading">
         Bonus colonnine domestiche
       </h2>
       <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">

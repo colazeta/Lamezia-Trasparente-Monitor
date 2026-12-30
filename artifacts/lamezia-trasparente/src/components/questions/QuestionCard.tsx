@@ -22,7 +22,7 @@ export function QuestionCard({
   const Icon = iconForTopic(question.topic);
 
   return (
-    <Card className="group flex h-full flex-col gap-4 p-5 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg">
+    <Card className="group flex h-full flex-col gap-4 p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
           <Icon className="h-5 w-5" aria-hidden="true" />

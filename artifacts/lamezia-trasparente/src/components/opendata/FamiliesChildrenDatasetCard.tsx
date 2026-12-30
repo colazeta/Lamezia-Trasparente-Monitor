@@ -29,7 +29,7 @@ const HOUSEHOLD_COMPOSITION_DATASET_URL = withPublicBasePath(
   "/opendata?tema=population-society&dataset=lamezia-household-composition-2023",
 );
 
-const numberFormat = new Intl.NumberFormat("it-IT");
+const numberFormat = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const percentFormat = new Intl.NumberFormat("it-IT", {
   maximumFractionDigits: 1,
   style: "percent",
@@ -55,7 +55,7 @@ export function FamiliesChildrenDatasetCard() {
               Popolazione e società
             </span>
             <h2
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
               id="famiglie-figli-title"
             >
               Famiglie per numero di figli - Lamezia Terme
@@ -383,7 +383,7 @@ function InsightItem({
 
   return (
     <dl
-      className={`rounded-lg border border-border bg-background p-4 shadow-sm ${className}`}
+      className={`rounded-lg border border-border bg-background p-4 ${className}`}
     >
       <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
         <span

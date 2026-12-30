@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { CouncilReader } from "./CouncilReader";
+import { RecordedSessions } from "@/components/launch/SessionReplay";
 import { Link } from "wouter";
 import {
   BookOpen,
@@ -69,7 +70,7 @@ function Activity({ items, person }: { items: ArchiveItem[]; person: string }) {
           <h2
             id="archive-activity"
             tabIndex={-1}
-            className="text-xl font-semibold tracking-tight"
+            className="title-block"
           >
             {person || "Attività documentata"}
           </h2>
@@ -304,18 +305,13 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
           }
         >
           {items.length ? "Cerca nei testi" : "Cerca negli avvisi"}
-          <span className="relative mt-1 block">
-            <Search
-              size={18}
-              aria-hidden="true"
-              className="absolute left-3 top-4 text-muted-foreground"
-            />
+          <span className="civic-search mt-1">
+              <Search aria-hidden="true" />
             <input
               type="search"
               autoComplete="off"
               spellCheck={false}
               maxLength={140}
-              className={control + " pl-10"}
               value={query}
               onChange={(e) => filter({ query: e.target.value })}
               placeholder={
@@ -527,7 +523,7 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
               id="archive-reader"
               ref={reader}
               tabIndex={-1}
-              className="text-2xl font-semibold tracking-tight"
+              className="title-section"
             >
               {heading(selected.record.title.value)}
             </h2>
@@ -626,8 +622,14 @@ export function ArchivioSedute() {
         path="/archivio-sedute"
         noIndex
       />
+      <RecordedSessions />
       <Archive key={feed.revision} {...feed} />
-      <CouncilReader />
+      <section className="mt-8 border-t border-border pt-6" aria-labelledby="archive-local">
+        <h2 id="archive-local" className="title-section">
+          Leggi una trascrizione tua
+        </h2>
+        <CouncilReader />
+      </section>
     </CivicDirectory>
   );
 }

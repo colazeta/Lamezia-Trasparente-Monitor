@@ -1,5 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { z } from "zod";
+import {
+  clock,
+  maxWords,
+  occurrences,
+  readWords,
+  wordsChapters,
+} from "@/lib/sessionWords";
 import "./councilReader.css";
 
 const ms = z.number().int().min(0).max(86400000);
@@ -83,75 +90,110 @@ export const readingSchema = z
     return true;
   });
 type Book = z.infer<typeof readingSchema>;
+type Page = Pick<Book, "mode" | "gaps"> & {
+  title: string;
+  video: string | null;
+  chapters: (Pick<Book["chapters"][number], "key" | "title"> & {
+    decision?: Book["chapters"][number]["decision"];
+    blocks: { ms: number; text: string; label?: string; evidence?: string }[];
+  })[];
+};
 export function sourceLink(video: string, ms: number) {
   const seconds = Math.floor(ms / 1000);
   return video.startsWith("facebook:")
     ? "https://www.facebook.com/watch/?v=" + video.slice(9) + "&t=" + seconds
     : "https://www.youtube.com/watch?v=" + video + "&t=" + seconds + "s";
 }
-function clock(n: number) {
-  return [
-    Math.floor(n / 3600000),
-    Math.floor(n / 60000) % 60,
-    Math.floor(n / 1000) % 60,
-  ]
-    .map((i) => String(i).padStart(2, "0"))
-    .join(":");
+
+function Marked({ text, term }: { text: string; term: string }) {
+  const found = occurrences(text, term);
+  if (!found.length) return text;
+  const size = term.trim().length;
+  return (
+    <>
+      {text.slice(0, found[0])}
+      {found.map((at, i) => (
+        <span key={at}>
+          <mark>{text.slice(at, at + size)}</mark>
+          {text.slice(at + size, found[i + 1])}
+        </span>
+      ))}
+    </>
+  );
 }
-function Reading({ book, close }: { book: Book; close: () => void }) {
+
+const shownResults = 30;
+function around(text: string, at: number) {
+  const from = at > 60 ? text.indexOf(" ", at - 60) + 1 : 0;
+  return (from ? "… " : "") + text.slice(from, at + 110) + (at + 110 < text.length ? " …" : "");
+}
+
+function Reading({ page, close, seek }: {
+  page: Page;
+  close: () => void;
+  /** Porta il video già aperto nella pagina al momento scelto. */
+  seek?: (ms: number) => void;
+}) {
   const [index, select] = useState(0);
   const [query, search] = useState("");
+  const [target, aim] = useState("");
   const top = useRef<HTMLHeadingElement>(null);
-  const current = book.chapters[index]!;
+  const id = useId();
+  const current = page.chapters[index]!;
   const act = current.decision;
   function move(n: number) {
     select(n);
-    search("");
-    top.current?.focus();
-    top.current?.scrollIntoView({ block: "start" });
+    aim("");
+    top.current?.focus({ preventScroll: true });
+    top.current?.scrollIntoView?.({ block: "start" });
   }
-  const term = query.trim().toLocaleLowerCase("it");
-  const matches = term
-    ? book.chapters.flatMap((c, i) =>
-        [
-          c.title,
-          c.decision?.number,
-          c.decision?.proposal,
-          c.decision?.publication,
-          ...c.blocks.flatMap((t) => [t.label, t.text]),
-        ]
-          .join(" ")
-          .toLocaleLowerCase("it")
-          .includes(term)
-          ? [i]
-          : [],
-      )
-    : [];
+  useEffect(() => {
+    if (!target) return;
+    const block = document.getElementById(target);
+    block?.focus({ preventScroll: true });
+    block?.scrollIntoView?.({ block: "center" });
+  }, [target, index]);
+  const term = query.trim();
+  const matches =
+    term.length < 2
+      ? []
+      : page.chapters.flatMap((c, i) => [
+          ...(occurrences(
+            [c.title, c.decision?.number, c.decision?.proposal, c.decision?.publication]
+              .filter(Boolean)
+              .join(" "),
+            term,
+          ).length
+            ? [{ i, j: 0, ms: c.blocks[0]!.ms, text: c.title }]
+            : []),
+          ...c.blocks.flatMap((b, j) => {
+            const text = [b.label, b.text].filter(Boolean).join(" · ");
+            const at = occurrences(text, term);
+            return at.length ? [{ i, j, ms: b.ms, text: around(text, at[0]!) }] : [];
+          }),
+        ]);
   return (
     <>
       <div className="cr-row">
-        <strong>
-          {book.organ === "CC" ? "Consiglio" : "Giunta"} ·{" "}
-          {book.date.split("-").reverse().join("/")}
-        </strong>
+        <strong>{page.title}</strong>
         <button type="button" onClick={close}>
           Chiudi testo
         </button>
       </div>
       <p>
-        {book.mode === "automatic"
-          ? "Sottotitoli automatici per intervalli di tempo."
+        {page.mode === "automatic"
+          ? "Sottotitoli automatici, con errori e senza nomi di chi parla."
           : "Testo organizzato per capitoli. Attribuzioni provvisorie."}{" "}
-        Bozza locale, senza valore di verbale.
+        Non è un verbale.
       </p>
-      {book.gaps.length > 0 && (
+      {page.gaps.length > 0 && (
         <details>
-          <summary>Intervalli senza testo ({book.gaps.length})</summary>
-          {book.gaps.map(([a, b]) => clock(a) + "–" + clock(b)).join(", ")}
+          <summary>Intervalli senza testo ({page.gaps.length})</summary>
+          {page.gaps.map(([a, b]) => clock(a) + "–" + clock(b)).join(", ")}
         </details>
       )}
       <label>
-        Cerca nel testo o negli atti
+        Cerca una parola nella seduta
         <input
           type="search"
           autoComplete="off"
@@ -160,22 +202,38 @@ function Reading({ book, close }: { book: Book; close: () => void }) {
           onChange={(e) => search(e.target.value)}
         />
       </label>
-      {term && (
-        <div>
-          <p role="status">{matches.length} capitoli trovati</p>
-          {matches.map((i) => (
-            <button type="button" key={i} onClick={() => move(i)}>
-              {book.chapters[i]!.title}
-            </button>
-          ))}
+      {term.length > 1 && (
+        <div className="cr-found">
+          <p role="status">
+            {matches.length === 1 ? "Un passaggio" : matches.length + " passaggi"}
+            {matches.length > shownResults && `, i primi ${shownResults} qui sotto`}
+          </p>
+          <ul>
+            {matches.slice(0, shownResults).map(({ i, j, ms, text }, n) => (
+              <li key={n}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    select(i);
+                    aim(id + "-" + i + "-" + j);
+                  }}
+                >
+                  <b>{clock(ms)}</b>
+                  <span>
+                    <Marked text={text} term={term} />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
       <label>
-        {index + 1} di {book.chapters.length} · Sfoglia
+        {index + 1} di {page.chapters.length} · Vai a
         <select value={index} onChange={(e) => move(Number(e.target.value))}>
-          {book.chapters.map((c, i) => (
+          {page.chapters.map((c, i) => (
             <option value={i} key={c.key}>
-              {i + 1}. {c.title}
+              {c.title}
             </option>
           ))}
         </select>
@@ -199,16 +257,27 @@ function Reading({ book, close }: { book: Book; close: () => void }) {
         </details>
       )}
       {current.blocks.map((b, i) => (
-        <article key={current.key + "-" + i}>
+        <article key={current.key + "-" + i} id={id + "-" + index + "-" + i} tabIndex={-1}>
           <div className="cr-row">
-            <strong>{b.label}</strong>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href={sourceLink(book.video, b.ms)}
-            >
-              Video · {clock(b.ms)}
-            </a>
+            {b.label && <strong>{b.label}</strong>}
+            {seek ? (
+              <button type="button" className="cr-time" onClick={() => seek(b.ms)}>
+                {clock(b.ms)}
+                <span className="sr-only"> · ascolta da qui</span>
+              </button>
+            ) : page.video ? (
+              <a
+                className="cr-time"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={sourceLink(page.video, b.ms)}
+              >
+                {clock(b.ms)}
+                <span className="sr-only"> · apri il video da qui</span>
+              </a>
+            ) : (
+              <span className="cr-time">{clock(b.ms)}</span>
+            )}
           </div>
           {b.evidence && (
             <details>
@@ -216,7 +285,9 @@ function Reading({ book, close }: { book: Book; close: () => void }) {
               {b.evidence}
             </details>
           )}
-          <div className="cr-text">{b.text}</div>
+          <div className="cr-text">
+            <Marked text={b.text} term={query} />
+          </div>
         </article>
       ))}
       <div className="cr-row">
@@ -225,7 +296,7 @@ function Reading({ book, close }: { book: Book; close: () => void }) {
         </button>
         <button
           type="button"
-          disabled={index + 1 === book.chapters.length}
+          disabled={index + 1 === page.chapters.length}
           onClick={() => move(index + 1)}
         >
           Successivo →
@@ -234,10 +305,20 @@ function Reading({ book, close }: { book: Book; close: () => void }) {
     </>
   );
 }
-export function CouncilReader() {
-  const [book, set] = useState<Book | null>(null);
+
+const longDate = (day: string) =>
+  new Date(day + "T12:00:00Z").toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" });
+
+export function CouncilReader({ day, video = null, seek }: {
+  day?: string;
+  /** Il video di YouTube della seduta, quando il lettore sta nella sua scheda. */
+  video?: string | null;
+  seek?: (ms: number) => void;
+}) {
+  const [page, set] = useState<Page | null>(null);
   const [error, fail] = useState(false);
   const seq = useRef(0);
+  const box = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     const clear = () => {
       seq.current++;
@@ -250,44 +331,87 @@ export function CouncilReader() {
       window.removeEventListener("pagehide", clear);
     };
   }, []);
-  async function open(file: File) {
+  function read(raw: string): Page {
+    if (raw.trimStart().startsWith("{")) {
+      const book = readingSchema.parse(JSON.parse(raw));
+      return {
+        ...book,
+        title: (book.organ === "CC" ? "Consiglio" : "Giunta") + " · " + longDate(book.date),
+      };
+    }
+    const steps = readWords(raw);
+    if (!steps) throw Error();
+    return {
+      title: day ? "Seduta del " + longDate(day) : "Testo aperto da te",
+      video,
+      mode: "automatic",
+      gaps: [],
+      chapters: wordsChapters(steps),
+    };
+  }
+  async function open(source: File | string) {
     const request = ++seq.current;
     fail(false);
     try {
-      if (file.size > 4000000) throw Error();
-      const parsed = readingSchema.parse(JSON.parse(await file.text()));
-      if (request === seq.current) set(parsed);
+      if (typeof source !== "string" && source.size > maxWords) throw Error();
+      const next = read(typeof source === "string" ? source : await source.text());
+      if (request === seq.current) set(next);
     } catch {
       if (request === seq.current) fail(true);
     }
   }
   return (
-    <section className="council-reader" aria-label="Lettura locale">
-      {book ? (
-        <Reading book={book} close={() => set(null)} />
+    <section className="council-reader" aria-label="Lettura sul dispositivo">
+      {page ? (
+        <Reading page={page} close={() => set(null)} seek={seek} />
       ) : (
         <>
+          <ol>
+            <li>
+              {video ? (
+                <a href={sourceLink(video, 0)} target="_blank" rel="noopener noreferrer">
+                  Apri il video su YouTube
+                </a>
+              ) : (
+                "Apri su YouTube il video della seduta"
+              )}
+              .
+            </li>
+            <li>Nella descrizione scegli «Mostra trascrizione», se il video la offre.</li>
+            <li>Copia il testo e incollalo qui.</li>
+          </ol>
           <label>
-            Apri una trascrizione locale
-            <input
-              type="file"
-              accept=".json,application/json"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                if (file) void open(file);
-              }}
-            />
+            Trascrizione copiata
+            <textarea ref={box} rows={5} spellCheck={false} autoComplete="off" placeholder={"0:00\nBuongiorno a tutti…"} />
           </label>
-          <p>
-            File di lettura JSON di ’a Lumera, fino a 4 MB. Il testo resta sul
-            dispositivo.
-          </p>
+          <div className="cr-row">
+            <button type="button" className="cr-go" onClick={() => void open(box.current?.value ?? "")}>
+              Leggi il testo
+            </button>
+            <label className="cr-file">
+              Oppure apri un file
+              <input
+                type="file"
+                accept=".srt,.vtt,.txt,.json,text/plain,text/vtt,application/json"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (file) void open(file);
+                }}
+              />
+            </label>
+          </div>
           {error && (
             <p role="alert">
-              File troppo grande o formato di lettura non valido.
+              Qui non trovo minuti e parole. Copia l’intera trascrizione, minuti
+              compresi.
             </p>
           )}
+          <p>
+            Il testo resta sul tuo dispositivo e sparisce quando chiudi la
+            pagina.
+          </p>
+          <p>File SRT, VTT, TXT o JSON di ’a Lumera, fino a 4 MB.</p>
         </>
       )}
     </section>

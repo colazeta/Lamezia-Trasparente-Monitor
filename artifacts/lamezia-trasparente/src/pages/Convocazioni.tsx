@@ -1,3 +1,4 @@
+import { RecordedSessions } from "@/components/launch/SessionReplay";
 import { useMemo, useState } from "react";
 import { ReviewedSessionsArchive } from "@/components/launch/ReviewedSessionsArchive";
 import { Link } from "wouter";
@@ -261,6 +262,7 @@ export function Convocazioni() {
         label: "Chi siede in Consiglio e nelle commissioni",
       }}
     >
+      <RecordedSessions />
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
         programme
@@ -288,7 +290,7 @@ export function Convocazioni() {
               <div>
                 <h2
                   id="convocazioni-dashboard-title"
-                  className="font-display text-xl font-bold tracking-tight"
+                  className="title-block"
                 >
                   Documenti delle sedute aggiuntive
                 </h2>
@@ -451,7 +453,7 @@ export function Convocazioni() {
                     {g.name}
                   </Link>
                 ) : (
-                  <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                  <h2 className="title-block">
                     {g.name}
                   </h2>
                 )}

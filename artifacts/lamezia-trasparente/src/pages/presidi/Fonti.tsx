@@ -66,10 +66,10 @@ export function Metodo({ d }: { d: Edizione }) {
         rispondere. Il fatto può essere avvenuto.
       </p>
       <p>
-        La mappa conta ogni scheda una volta. «Casi osservati» richiede almeno
-        un passaggio riscontrato o da chiarire. «Altre fonti» comprende regole,
-        dichiarazioni, atti e indicatori senza quel riscontro. Seguono lacune
-        pubbliche e verifiche interne.
+        Il quadro conta ogni scheda una volta. «Casi esaminati» richiede almeno
+        un passaggio riscontrato o da chiarire. «Fonti senza esempi» comprende
+        regole, dichiarazioni, atti e indicatori senza quel riscontro. Seguono
+        lacune pubbliche e verifiche interne.
       </p>
       <p>
         La vista Casi conta gli abbinamenti tra controllo e unità. Ogni domanda

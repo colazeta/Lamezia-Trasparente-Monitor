@@ -86,6 +86,14 @@ describe("pagina del Terzo settore", () => {
     );
   });
 
+  it("mostra venti enti e apre gli altri a richiesta", () => {
+    render(<TerzoSettore />);
+    const elenco = within(screen.getByRole("region", { name: "Tutti gli enti iscritti" }));
+    expect(elenco.getAllByRole("listitem")).toHaveLength(20);
+    fireEvent.click(elenco.getByRole("button", { name: /Mostra tutti/ }));
+    expect(elenco.getAllByRole("listitem")).toHaveLength(registro.length);
+  });
+
   it("filtra l’elenco per nome e tipo", () => {
     render(<TerzoSettore />);
     fireEvent.change(screen.getByLabelText("Cerca un ente per nome"), {

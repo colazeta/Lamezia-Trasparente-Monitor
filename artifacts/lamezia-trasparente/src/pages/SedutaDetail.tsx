@@ -29,7 +29,6 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import { RecordUnavailable } from "@/components/RecordUnavailable";
 import {
   MacrotemaBadge,
-  macrotemaColors,
   macrotemaLabel,
 } from "@/lib/macrotema";
 import { CouncilSessionV0Detail } from "@/components/launch/CouncilSessionV0Card";
@@ -195,7 +194,9 @@ export function SedutaDetail() {
 
   return (
     <div className="session-detail-page civic-wrap">
-      {!staticSession && <SessionReturnLink key={routeId} />}
+      {!staticSession && (isLoading || (!isError && seduta)) && (
+        <SessionReturnLink key={routeId} />
+      )}
       {staticSession ? (
         <>
           <PageMeta
@@ -246,6 +247,7 @@ export function SedutaDetail() {
       ) : isError || !seduta ? (
         <RecordUnavailable
           error={error}
+          back={<SessionReturnLink key={routeId} />}
           missing="Seduta non trovata"
           unpublished="Non è fra le sedute raccolte dal sito. Il calendario è parziale."
           onRetry={() => void refetch()}
@@ -315,7 +317,7 @@ export function SedutaDetail() {
           {sedutaOdgPoints.length > 0 && (
             <>
               <div className="mb-6 flex items-center gap-2.5">
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   Ordine del giorno
                 </h2>
               </div>
@@ -335,7 +337,7 @@ export function SedutaDetail() {
                         </p>
                         {punto.macrotema && punto.macrotema !== "altro" && (
                           <span
-                            className={`mt-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${macrotemaColors(punto.macrotema)}`}
+                            className="mt-1 block text-sm text-muted-foreground"
                           >
                             {macrotemaLabel(punto.macrotema)}
                           </span>
@@ -355,7 +357,7 @@ export function SedutaDetail() {
                               }
                               className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-brand transition-colors"
                             >
-                              <span className="shrink-0 rounded border px-1 py-0.5 text-xs font-bold uppercase tracking-wide">
+                              <span className="shrink-0 text-xs font-semibold text-foreground">
                                 {out.type === "contract"
                                   ? "Contratto"
                                   : out.type === "delibera"
@@ -382,7 +384,7 @@ export function SedutaDetail() {
           {hasStoria && (
             <>
               <div className="mt-10 mb-6 flex items-center gap-2.5">
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   Storia collegata
                 </h2>
               </div>

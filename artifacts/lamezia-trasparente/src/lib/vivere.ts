@@ -126,8 +126,14 @@ export const endsOn = (e: Appointment) => (e.end ?? e.start).slice(0, 10);
 export function ended(e: Appointment, now: string) {
   return e.end?.includes("T") ? e.end <= now : endsOn(e) < now.slice(0, 10);
 }
-/** Open on more than one day, such as an exhibition. */
+/** Includes every date touched by the event. */
 export const lasting = (e: Appointment) => endsOn(e) !== e.start.slice(0, 10);
+/** Timed overnight events stay with their start date in the Vivere agenda. */
+export function showInMultiDayAgenda(e: Appointment) {
+  if (!lasting(e)) return false;
+  if (!e.start.includes("T") || !e.end?.includes("T")) return true;
+  return e.end >= addDays(e.start, 1) + e.start.slice(10);
+}
 export const available = (e: Appointment) =>
   e.status !== "cancelled" && e.status !== "postponed";
 export interface Filters {
@@ -206,10 +212,10 @@ export function foldRepeats(items: Appointment[]): Row[] {
   const key = (e: Appointment) => clean(e.title) + "|" + e.place;
   const dates = new Map<string, Appointment[]>();
   for (const e of items)
-    if (!lasting(e)) dates.set(key(e), [...(dates.get(key(e)) ?? []), e]);
+    if (!showInMultiDayAgenda(e)) dates.set(key(e), [...(dates.get(key(e)) ?? []), e]);
   return items.flatMap((event): Row[] => {
     const all = dates.get(key(event)) ?? [];
-    if (lasting(event) || all.length < 3) return [{ event, others: [] }];
+    if (showInMultiDayAgenda(event) || all.length < 3) return [{ event, others: [] }];
     return all[0] === event ? [{ event, others: all.slice(1) }] : [];
   });
 }

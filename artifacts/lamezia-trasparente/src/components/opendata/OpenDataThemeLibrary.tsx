@@ -215,7 +215,7 @@ export function OpenDataCatalogOverview() {
     <section aria-labelledby="opendata-catalog-statistics-title" className="od-figures">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 className="mt-2 font-display text-2xl font-bold text-foreground" id="opendata-catalog-statistics-title">
+          <h2 className="title-section mt-2 text-foreground" id="opendata-catalog-statistics-title">
             Una vista unica sui dataset pubblicati
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">

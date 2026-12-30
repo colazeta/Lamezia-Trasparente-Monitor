@@ -1,6 +1,9 @@
 import { useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
+import { SectionCover } from "@/components/layout/SectionCover";
 import {
+  ArrowLeft,
+  ArrowRight,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
@@ -61,12 +64,15 @@ export function CalendarioCivico() {
     return (
       <div className="calendar-page">
         <div className="civic-wrap">
-          <div className="memory-top">
-            <h1>
-              Archivio <em>locale</em>
-            </h1>
-            <Link href={calendarPath}>Calendario storico →</Link>
-          </div>
+          <SectionCover
+            section="tradizioni"
+            title="Archivio locale"
+            back={
+              <Link href={calendarPath}>
+                <ArrowLeft aria-hidden="true" /> Calendario civico
+              </Link>
+            }
+          />
           <Story
             key={archived.id}
             event={archived}
@@ -135,12 +141,14 @@ export function CalendarioCivico() {
   return (
     <div className="calendar-page">
       <div className="civic-wrap">
+        <SectionCover section="tradizioni" title="Calendario civico" accent="lametino">
+          <p>Che cosa è successo a Lamezia, giorno per giorno.</p>
+          <Link href="/tracce/?vista=tempo">
+            Lamezia nel tempo <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </SectionCover>
         <div className="memory-top" ref={anchor} tabIndex={-1}>
-          <h1>
-            Calendario civico <em>lametino</em>
-          </h1>
           <div className="memory-links">
-            <Link href="/tracce/?vista=tempo">Lamezia nel tempo →</Link>
             <button
               className="memory-today-button"
               type="button"
@@ -307,7 +315,7 @@ export function CalendarioCivico() {
               La storia <em>di Lamezia</em>
             </h2>
             <div className="memory-filters">
-              <label>
+              <label className="civic-search">
                 <Search size={16} aria-hidden />
                 <input
                   type="search"

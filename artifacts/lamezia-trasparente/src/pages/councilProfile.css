@@ -7,22 +7,6 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.cp nav {
-  display: flex;
-  gap: 0.25rem clamp(1rem, 4vw, 2rem);
-  border-bottom: 1px solid hsl(var(--border));
-}
-.cp nav button {
-  margin-bottom: -1px;
-  padding: 0.65rem 0;
-  font-size: clamp(0.875rem, 3.6vw, 1rem);
-  font-weight: 600;
-  border-bottom: 2px solid transparent;
-}
-.cp nav button[aria-pressed="true"] {
-  border-color: currentColor;
-  color: hsl(var(--primary));
-}
 .cp button,
 .cp select,
 .cp summary,
@@ -34,7 +18,7 @@
 .cp input,
 .cp-controls > button {
   padding: 0.5rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   background: hsl(var(--muted));
   color: inherit;
   max-width: 100%;
@@ -61,7 +45,7 @@
 }
 .cp-controls {
   flex-wrap: wrap;
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   margin-block: 0.6rem;
 }
 .cp-controls details[open] {
@@ -80,7 +64,7 @@
 .cp-stats > * {
   align-self: start;
   text-align: left;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   padding: 0 0.75rem;
 }
 .cp-stats > :first-child {
@@ -91,7 +75,7 @@
 }
 .cp-stats b {
   display: block;
-  font-size: 1.6rem;
+  font-size: var(--type-24);
   letter-spacing: -0.05em;
   line-height: 1.3;
 }
@@ -100,15 +84,14 @@
   gap: 1.25rem;
 }
 .cp h2 {
-  font-size: 1.35rem;
-  letter-spacing: -0.04em;
-  font-weight: 650;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
   margin-bottom: 0.6rem;
 }
 .cp p,
 .cp small,
 .cp time {
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   color: hsl(var(--muted-foreground));
   margin-bottom: 0.55rem;
 }
@@ -128,7 +111,7 @@
 .cp-topic i {
   display: block;
   height: 6px;
-  border-radius: 4px;
+  border-radius: var(--corner-mark);
   margin-top: 0.4rem;
   background: hsl(172 73% 33%);
 }
@@ -151,7 +134,7 @@
   margin: 0.45rem 0;
 }
 .cp-calendar button {
-  font-size: 0.8125rem;
+  font-size: var(--type-13);
 }
 .cp-calendar button i {
   display: block;
@@ -182,7 +165,7 @@
 .cp-vote b,
 .cp-grid > section > button {
   color: hsl(var(--primary));
-  font-size: 0.86rem;
+  font-size: var(--type-14);
   font-weight: 630;
 }
 .cp-entry .cp-area {
@@ -214,6 +197,6 @@
     gap: 2.4rem;
   }
   .cp-stats b {
-    font-size: 2rem;
+    font-size: var(--type-32);
   }
 }

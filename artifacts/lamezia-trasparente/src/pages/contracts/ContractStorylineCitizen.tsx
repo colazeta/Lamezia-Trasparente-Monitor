@@ -143,20 +143,21 @@ export function ContractStoryline() {
 
   return (
     <div className="civic-wrap contract-detail">
-      {!data && <ContractReturnLink key={params?.id} />}
+      {isLoading && <ContractReturnLink key={params?.id} />}
       {isLoading ? (
         <div className="space-y-6">
-          <Skeleton className="h-56 w-full rounded-3xl" />
+          <Skeleton className="h-56 w-full" />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, index) => (
-              <Skeleton key={index} className="h-28 rounded-2xl" />
+              <Skeleton key={index} className="h-28" />
             ))}
           </div>
-          <Skeleton className="h-96 w-full rounded-2xl" />
+          <Skeleton className="h-96 w-full" />
         </div>
       ) : isError || !data ? (
         <RecordUnavailable
           error={error}
+          back={<ContractReturnLink key={params?.id} />}
           missing="Contratto non trovato"
           onRetry={() => void refetch()}
         />
@@ -316,7 +317,7 @@ function StorylineContent({
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
           <div>
             <span className="eyebrow text-muted-foreground">Verifica</span>
-            <h2 className="mt-1 font-display text-xl font-bold tracking-tight">Dati tecnici, identificativi e fonti</h2>
+            <h2 className="title-block mt-1">Dati tecnici, identificativi e fonti</h2>
             <p className="mt-1 max-w-3xl text-sm font-normal leading-relaxed text-muted-foreground">
               Apri questa sezione se vuoi controllare codici, provenienza,
               documentazione disponibile e limiti del fascicolo.
@@ -359,6 +360,8 @@ function StorylineContent({
                 : process?.type !== "altro" && " Il tipo di contratto è stimato dal CPV o dall’oggetto."}
               {process?.titleSource === "cpv"
                 ? " Il titolo riprende la voce CPV del lotto."
+                : process?.titleSource === "albo"
+                ? " Il titolo riprende l’argomento dell’atto nel registro dell’Albo."
                 : journey.tenderTitle
                 ? " Il titolo riassume l’oggetto del lotto indicato negli atti di gara."
                 : nationalTitle

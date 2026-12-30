@@ -1,3 +1,4 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { useCallback, useEffect, useState } from "react";
 import { useSearch } from "wouter";
@@ -529,7 +530,7 @@ export function LameziaCiclabile() {
           </button>
         </div>
       ) : (
-        <p role="status">Caricamento della rete ciclabile…</p>
+        <ListSkeleton label="Caricamento della rete ciclabile…" rows={6} />
       )}
     </div>
   );

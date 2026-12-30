@@ -45,7 +45,7 @@ import {
   foldRepeats,
   inRome,
   initial,
-  lasting,
+  showInMultiDayAgenda,
   lastEdition,
   localDate,
   periods,
@@ -107,7 +107,7 @@ function exportEvent(e: Appointment) {
 /** How full a day is, without counting what stays open for weeks. */
 const busy = (pool: Appointment[], date: string) => {
   const n = pool.filter(
-    (e) => !lasting(e) && e.start.slice(0, 10) === date,
+    (e) => !showInMultiDayAgenda(e) && e.start.slice(0, 10) === date,
   ).length;
   return n > 5 ? 3 : n > 2 ? 2 : n > 0 ? 1 : 0;
 };
@@ -223,7 +223,7 @@ function Month({ today, day, pool, choose }: DayPicker) {
 
 function When({ e, now }: { e: Appointment; now: string }) {
   const start = e.start.slice(0, 10);
-  if (lasting(e)) {
+  if (showInMultiDayAgenda(e)) {
     const open = start <= now.slice(0, 10);
     return (
       <span className="vl-time">
@@ -239,7 +239,12 @@ function When({ e, now }: { e: Appointment; now: string }) {
       {e.start.includes("T") ? (
         <>
           <time dateTime={e.start}>{e.start.slice(11)}</time>
-          {e.end && <small>fino alle {e.end.slice(11)}</small>}
+          {e.end?.includes("T") && (
+            <small>
+              fino alle {e.end.slice(11)}
+              {endsOn(e) !== start && " del " + shortDate(e.end)}
+            </small>
+          )}
         </>
       ) : (
         <small>Ora da confermare</small>
@@ -461,8 +466,8 @@ export function VivereLamezia() {
   const rows: Row[] = folding
     ? foldRepeats(items)
     : items.map((event) => ({ event, others: [] }));
-  const open = rows.filter((r) => lasting(r.event));
-  const dated = rows.filter((r) => !lasting(r.event));
+  const open = rows.filter((r) => showInMultiDayAgenda(r.event));
+  const dated = rows.filter((r) => !showInMultiDayAgenda(r.event));
   const grouped = new Map<string, Row[]>();
   for (const r of dated.slice(0, limit)) {
     const key = r.event.start.slice(0, 10);

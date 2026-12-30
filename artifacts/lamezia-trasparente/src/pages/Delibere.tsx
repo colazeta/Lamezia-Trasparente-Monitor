@@ -237,7 +237,7 @@ export function Delibere() {
             className="acts-search"
             onSubmit={(event) => event.preventDefault()}
           >
-            <label>
+            <label className="civic-search">
               <Search aria-hidden="true" />
               <input
                 type="search"

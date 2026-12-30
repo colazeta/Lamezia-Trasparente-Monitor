@@ -11,8 +11,11 @@
   --news-legalita: hsl(22 48% 32%);
   --news-dati: hsl(150 65% 29%);
   --news-partecipa: hsl(334 72% 44%);
-  max-width: 54rem;
   padding-block: 1.25rem 2rem;
+}
+/* Il titolo sta sulla griglia del sito, la lettura ha una misura più corta. */
+.news > :not(.lumera-cover) {
+  max-width: 54rem;
 }
 .dark .news {
   --news-oggi: hsl(199 85% 62%);
@@ -58,8 +61,8 @@
   min-height: 2.75rem;
   padding-inline: 0.85rem;
   border: 1px solid hsl(var(--border));
-  border-radius: 99px;
-  font-size: 0.9375rem;
+  border-radius: var(--radius);
+  font-size: var(--type-15);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -123,12 +126,12 @@
   padding-bottom: 0.5rem;
 }
 .news-title h2 {
-  font: 680 1.25rem/1.25 var(--app-font-sans);
+  font: 680 var(--type-20)/1.25 var(--app-font-sans);
   letter-spacing: -0.03em;
 }
 .news-title p {
   margin-top: 0.15rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   color: hsl(var(--muted-foreground));
 }
 .news-now {
@@ -138,16 +141,16 @@
   width: max-content;
   margin-inline-start: 0.3rem;
   padding: 0 0.7rem;
-  border-radius: 0.55rem;
+  border-radius: var(--radius);
   outline: 0.3rem solid hsl(var(--accent));
   outline-offset: -1px;
-  font: 600 0.9375rem/1.25rem var(--app-font-sans);
+  font: 600 var(--type-15)/1.25rem var(--app-font-sans);
   color: hsl(var(--accent-foreground));
   background: hsl(var(--accent));
 }
 .news-map h3 {
   padding-block: 1.25rem 0.2rem;
-  font: 500 0.875rem/1.35 var(--app-font-sans);
+  font: 500 var(--type-14)/1.35 var(--app-font-sans);
   color: hsl(var(--muted-foreground));
 }
 .news-map h3::first-letter {
@@ -168,13 +171,13 @@
 .news-row .row-open {
   display: block;
   width: 100%;
-  font: 600 1rem/1.25rem var(--app-font-sans);
+  font: 600 var(--type-16)/1.25rem var(--app-font-sans);
   text-align: start;
   text-wrap: pretty;
 }
 .news-line p {
   margin-top: 0.1rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   line-height: 1.35;
   color: hsl(var(--muted-foreground));
 }
@@ -187,7 +190,7 @@
   align-items: center;
   gap: 0.45rem;
   width: 8.25rem;
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
   line-height: 1.25rem;
   color: hsl(var(--muted-foreground));
 }
@@ -225,7 +228,7 @@
 .news-others,
 .news-older button {
   min-height: 2.75rem;
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
   font-weight: 600;
   color: hsl(var(--primary));
 }
@@ -257,7 +260,7 @@
 }
 .news-source {
   margin-top: 1.5rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   color: hsl(var(--muted-foreground));
 }
 
@@ -286,7 +289,7 @@
 
 .news-phase {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   color: hsl(var(--foreground));
   margin-block-start: 0.2rem;
 }

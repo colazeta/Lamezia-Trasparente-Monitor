@@ -17,7 +17,7 @@ export function ContractIdentifiersCard({
     <section className="border-t border-border py-5">
       <div className="mb-4 flex items-center gap-2">
         <KeyRound className="h-4 w-4 text-brand" />
-        <h2 className="font-display text-lg font-bold tracking-tight">
+        <h2 className="title-block">
           Identificativi
         </h2>
       </div>

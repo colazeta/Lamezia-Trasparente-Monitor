@@ -1,3 +1,4 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import production from "../../../config/production.json";
 import { lazy, Suspense, useState, useRef, useEffect, useMemo } from "react";
 import type { Map as LeafletMap } from "leaflet";
@@ -93,7 +94,11 @@ export default function Explorer() {
   }
   return (
     <Suspense
-      fallback={<p role="status">Calcolo delle variazioni per foglio…</p>}
+      fallback={
+        <div className="civic-wrap py-6">
+          <ListSkeleton label="Calcolo delle variazioni per foglio…" rows={6} />
+        </div>
+      }
     >
       <Changes />
     </Suspense>

@@ -258,7 +258,7 @@ export function ReviewedSessionsArchive({
       </h2>
       <div className="sessions-toolbar">
         {programme && (
-          <div className="sp-nav" role="group" aria-label="Vista sedute">
+          <div className="sp-nav civic-views" role="group" aria-label="Vista sedute">
             {["Prossime", "Calendario", "Archivio"].map((label) => (
               <button
                 type="button"
@@ -272,7 +272,7 @@ export function ReviewedSessionsArchive({
           </div>
         )}
         <div
-          className="sessions-search"
+          className="sessions-search civic-search"
           role="search"
           aria-label="Archivio delle sedute"
         >

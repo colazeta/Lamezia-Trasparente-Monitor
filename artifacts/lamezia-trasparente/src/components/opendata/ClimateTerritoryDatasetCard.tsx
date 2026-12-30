@@ -50,6 +50,7 @@ const MONTH_LABELS = [
 ];
 
 const formatNumber = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   maximumFractionDigits: 1,
 });
 
@@ -146,7 +147,7 @@ export function ClimateTerritoryDatasetCard() {
             </span>
             <h2
               id="clima-territorio-title"
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
             >
               Anomalie climatiche · Lamezia Terme
             </h2>
@@ -803,7 +804,7 @@ function InsightItem({
 
   return (
     <dl
-      className={`rounded-lg border border-border bg-background p-4 shadow-sm ${className}`}
+      className={`rounded-lg border border-border bg-background p-4 ${className}`}
     >
       <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
         <span
@@ -1281,5 +1282,5 @@ function formatPercent(value: number | null) {
 }
 
 function formatInteger(value: number | null) {
-  return value === null ? "n.d." : new Intl.NumberFormat("it-IT").format(value);
+  return value === null ? "n.d." : new Intl.NumberFormat("it-IT", { useGrouping: "always" }).format(value);
 }

@@ -287,7 +287,7 @@ function MaggiorePerriEvidenceNotice() {
   return (
     <section id={MAGGIORE_PERRI_ID} aria-labelledby="maggiore-perri-title" className="mb-8 border-t border-border scroll-mt-24 py-4 sm:py-5">
       <p className="text-xs font-semibold text-primary">Edilizia scolastica · Albo del Comune</p>
-      <h2 id="maggiore-perri-title" className="mt-1 font-display text-lg font-bold text-foreground">Maggiore Perri: due acconti per incentivi tecnici</h2>
+      <h2 id="maggiore-perri-title" className="title-block mt-1 text-foreground">Maggiore Perri: due acconti per incentivi tecnici</h2>
       <p className="mt-2 max-w-prose text-sm text-muted-foreground">
         Le determine dell’11 dicembre riguardano il personale tecnico. Non sono nuovi stati
         d’avanzamento dei lavori e non attestano una data di riapertura.
@@ -511,7 +511,7 @@ export function Opendata() {
       ) : (
         <>
           <div className="od-tools" role="search" aria-label="Dataset del portale">
-            <div className="od-lookup">
+            <div className="od-lookup civic-search">
               <Search size={21} aria-hidden="true" />
               <label htmlFor="od-query" className="sr-only">Cerca tra i dataset del portale</label>
               <input
@@ -539,7 +539,7 @@ export function Opendata() {
                 </button>
               )}
             </div>
-            <div className="od-formats" role="group" aria-label="Formato di download">
+            <div className="od-formats civic-switch" role="group" aria-label="Formato di download">
               {["", ...downloadFormats].map((format) => (
                 <button
                   key={format}
@@ -604,7 +604,7 @@ export function Opendata() {
               <p className="text-xs font-semibold text-primary">
                 Progetto regionale · schema approvato
               </p>
-              <h2 id="opendata-airport-tourism-project" className="mt-1 font-display text-lg font-bold text-foreground">
+              <h2 id="opendata-airport-tourism-project" className="title-block mt-1 text-foreground">
                 Punto informazioni turistiche negli arrivi
               </h2>
               <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
@@ -633,7 +633,7 @@ export function Opendata() {
               </p>
               <h2
                 id="opendata-rail-reference"
-                className="mt-1 font-display text-lg font-bold text-foreground"
+                className="title-block mt-1 text-foreground"
               >
                 Frequentazione delle stazioni ferroviarie
               </h2>
@@ -893,7 +893,7 @@ function DatasetDetailView({
             <div className="min-w-0">
               {!item.dataset.detailKind && (
                 <h2
-                  className="font-display text-2xl font-bold text-foreground"
+                  className="title-section text-foreground"
                   id="opendata-dataset-detail-title"
                 >
                   {item.dataset.label}
@@ -1092,11 +1092,10 @@ function MunicipalCatalogResults({
         </div>
 
         {showSearch && (
-          <label className="relative mt-4 block">
-            <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <label className="civic-search mt-4">
+            <Search aria-hidden="true" />
             <span className="sr-only">Cerca nel catalogo comunale</span>
             <Input
-              className="h-11 bg-background pl-9"
               onChange={(event) => onSearch(event.target.value)}
               placeholder="Cerca nel catalogo"
               type="search"

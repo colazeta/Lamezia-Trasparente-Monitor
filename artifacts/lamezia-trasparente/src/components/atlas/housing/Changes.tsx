@@ -850,14 +850,14 @@ export default function Changes() {
         <div className="vr-title">
           <div>
             <h1>
-              {metric === "sale" ? "Quotazioni OMI" : "Canoni OMI"}{" "}
+              {metric === "sale" ? "Valori delle case" : "Affitti delle case"}{" "}
               {sheet ? "per foglio catastale" : "· " + layers[layer]}
             </h1>
             <p>
               {metric === "sale"
-                ? "Stime da zone OMI, non prezzi di rogito."
-                : "Stime da zone OMI, non canoni effettivi."}{" "}
-              Agenzia delle Entrate · Abitazioni civili in stato normale.
+                ? "Stime dell’Osservatorio del mercato immobiliare (OMI), non prezzi di rogito."
+                : "Stime dell’Osservatorio del mercato immobiliare (OMI), non canoni effettivi."}{" "}
+              Abitazioni civili in stato normale.
             </p>
           </div>
           <div className="vr-controls">

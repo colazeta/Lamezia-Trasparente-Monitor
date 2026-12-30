@@ -31,7 +31,7 @@
   margin-top: 1.65rem;
 }
 .session-press h3 {
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 650;
   letter-spacing: -0.025em;
 }
@@ -48,7 +48,7 @@
 .press-method {
   color: hsl(var(--muted-foreground));
   line-height: 1.5;
-  font-size: 0.82rem;
+  font-size: var(--type-13);
 }
 .press-caption,
 .press-method p,
@@ -69,7 +69,7 @@
   margin-top: 0.8rem;
 }
 .press-media > li {
-  border-radius: 0.85rem;
+  border-radius: var(--corner-panel);
   background: hsl(var(--primary) / 0.055);
   padding: 0.85rem 1rem;
   position: relative;
@@ -83,7 +83,7 @@
   font-weight: 620;
   line-height: 1.36;
   margin-block: 0.9rem;
-  font-size: 0.96rem;
+  font-size: var(--type-15);
 }
 .press-video-link > span {
   flex: none;
@@ -115,16 +115,16 @@
 }
 .session-player :is(iframe, video) {
   aspect-ratio: 16/9;
-  border-radius: 0.4rem;
+  border-radius: var(--radius);
 }
 .press-top select {
   max-width: 100%;
   min-height: 2.75rem;
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--field-line));
   background: hsl(var(--background));
-  border-radius: 0.55rem;
+  border-radius: var(--radius);
   padding-inline: 0.75rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 .press-list,
 .press-topics {
@@ -150,9 +150,9 @@
   place-items: center;
   width: 2.65rem;
   aspect-ratio: 1;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   font:
-    bold 1.12rem Georgia,
+    bold var(--type-18) Georgia,
     serif;
   letter-spacing: -0.045em;
   --press-tone: var(--chart-3);
@@ -170,7 +170,7 @@
 }
 .press-headline {
   display: block;
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 550;
   line-height: 1.35;
   margin-top: 0.25rem;
@@ -209,7 +209,7 @@
 }
 .press-topics summary {
   font-weight: 550;
-  font-size: 0.94rem;
+  font-size: var(--type-15);
 }
 .press-topics details[open] summary svg,
 .session-expand[aria-expanded="true"] .lucide-chevron-down {
@@ -219,7 +219,7 @@
 .press-method summary {
   min-height: 2.75rem;
   color: hsl(var(--primary));
-  font-size: 0.87rem;
+  font-size: var(--type-14);
   font-weight: 600;
 }
 .session-expand:hover,
@@ -236,8 +236,8 @@
 .sessions-media-filter button {
   min-height: 2.75rem;
   padding: 0.5rem 0.85rem;
-  border-radius: 2rem;
-  font-size: 0.87rem;
+  border-radius: var(--radius);
+  font-size: var(--type-14);
   font-weight: 550;
   border: 1px solid hsl(var(--border));
 }
@@ -262,13 +262,13 @@
   }
   .press-mark {
     width: 1.95rem;
-    font-size: 0.9rem;
+    font-size: var(--type-14);
   }
   .press-list .press-note summary {
     right: -0.45rem;
   }
   .press-headline {
-    font-size: 0.94rem;
+    font-size: var(--type-15);
   }
 }
 .session-actions a.session-media-link {

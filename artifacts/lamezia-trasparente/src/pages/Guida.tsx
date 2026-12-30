@@ -33,11 +33,6 @@ import "./siteMap.css";
 
 const Markdown = lazy(() => import("react-markdown"));
 
-const labels: Record<string, string> = {
-  "/accesso-civico": "Accesso civico e richieste",
-  "/organi": "Consiglio, Giunta e commissioni",
-  "/legalita": "Legalità · Guida alle verifiche",
-};
 const inventory = new Map(
   COMMAND_PALETTE_GROUPS.flatMap(({ items }) =>
     items.map((item) => [item.href, item] as const),
@@ -48,7 +43,8 @@ const housing = atlases.housing.href;
 
 function entry(branch: Branch, href: string, item?: BranchItem) {
   const section = sections.get(href);
-  const title = labels[href] ?? section?.label ?? item?.label ?? href;
+  // Lo stesso nome del menu. Gli altri restano nella ricerca.
+  const title = item?.label ?? section?.label ?? href;
   const about = inventory.get(href)?.description ?? "";
   return {
     href,
@@ -60,7 +56,7 @@ function entry(branch: Branch, href: string, item?: BranchItem) {
       [
         branch.label,
         title,
-        item?.label,
+        section?.label,
         item?.description,
         about,
         section?.keywords,
@@ -167,7 +163,7 @@ export function Guida() {
       />
       <SectionCover section="progetto" title="Mappa del sito" />
       <div className="map-controls">
-        <div className="map-search" role="search" aria-label="Mappa del sito">
+        <div className="map-search civic-search" role="search" aria-label="Mappa del sito">
           <Search aria-hidden="true" size={20} />
           <input
             ref={input}
@@ -192,7 +188,7 @@ export function Guida() {
         </div>
         <div className="map-display">
           <div
-            className="map-order"
+            className="map-order civic-switch"
             role="group"
             aria-label="Ordina le sezioni"
           >

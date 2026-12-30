@@ -1,3 +1,4 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Download, MapPinned } from "lucide-react";
@@ -26,7 +27,7 @@ const series = [
   { id: households, title: "Famiglie per numero di componenti", period: families.referenceYear,
     kind: "household", count: families.byComponents.length, unit: "classi" },
 ] satisfies { id: string; title: string; period: string | number; kind: ResearchKind; count: number; unit: string }[];
-const number = new Intl.NumberFormat("it-IT");
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const summer = tourism.months.slice(5, 8).reduce((sum, month) => sum + month.nights, 0);
 const summerShare = new Intl.NumberFormat("it-IT", {
   style: "percent", maximumFractionDigits: 1,
@@ -62,7 +63,7 @@ export function ResearchPreview({ id }: { id: string }) {
       </button>
       <div id={`preview-${id}`} hidden={!open}>
         {open && (
-          <Suspense fallback={<p role="status">Caricamento della tabella…</p>}>
+          <Suspense fallback={<ListSkeleton label="Caricamento della tabella…" rows={3} />}>
             <PreviewTable key={id} {...item} />
           </Suspense>
         )}
@@ -83,7 +84,7 @@ export function ResearchDownloads() {
     <section ref={section} id="ricerca" tabIndex={-1} aria-labelledby="ricerca-title"
       className="my-8 scroll-mt-24 border-y border-border py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h2 id="ricerca-title" className="font-display text-2xl font-bold">Dati per la ricerca</h2>
+        <h2 id="ricerca-title" className="title-section">Dati per la ricerca</h2>
         <span className="text-sm text-muted-foreground">Lamezia Terme · ISTAT · CC BY 4.0 salvo diversa indicazione</span>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">Ogni ZIP contiene dati, dizionario, fonti, metodo, controlli e citazione.</p>

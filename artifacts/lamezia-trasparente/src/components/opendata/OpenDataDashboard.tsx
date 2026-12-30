@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { LAMEZIA_CLIMATE_DATA } from "@/data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_DATA } from "@/data/lameziaAirTraffic";
 
-const DATASET_COUNT_FORMATTER = new Intl.NumberFormat("it-IT");
+const DATASET_COUNT_FORMATTER = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 
 export function OpenDataDashboard() {
   const climateMetadata = LAMEZIA_CLIMATE_DATA.metadata;
@@ -37,7 +37,7 @@ export function OpenDataDashboard() {
             </span>
             <h2
               id="opendata-dashboard-title"
-              className="mt-2 text-2xl font-display font-bold text-foreground"
+              className="title-section mt-2 text-foreground"
             >
               Dataset con lettura visuale
             </h2>

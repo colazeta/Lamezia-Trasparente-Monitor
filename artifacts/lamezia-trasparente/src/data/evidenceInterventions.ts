@@ -67,7 +67,7 @@ export const EVIDENCE_AREA_LABELS: Record<EvidenceThematicArea, string> = {
   mobilita_spazio_pubblico: "Mobilità e spazio pubblico",
   ambiente_clima_energia: "Ambiente, clima ed energia",
   rifiuti_pulizia_urbana: "Rifiuti e pulizia urbana",
-  housing_politiche_abitative: "Housing e politiche abitative",
+  housing_politiche_abitative: "Casa e politiche abitative",
   urbanistica_rigenerazione: "Urbanistica e rigenerazione",
   sviluppo_economico_commercio_lavoro: "Sviluppo economico, commercio e lavoro",
   fiscalita_entrate_riscossione: "Fiscalità locale, entrate e riscossione",
@@ -107,7 +107,7 @@ export const EVIDENCE_IMPLEMENTABILITY_LABELS: Record<
   EvidenceImplementability,
   string
 > = {
-  quick_win: "Quick win",
+  quick_win: "Effetti rapidi",
   medio_termine: "Medio termine",
   strutturale: "Strutturale",
 };

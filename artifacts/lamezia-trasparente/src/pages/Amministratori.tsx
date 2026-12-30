@@ -22,6 +22,20 @@ const ROLES = [
   ["dipendente", "Dipendenti"],
 ] as const;
 
+/** Chi governa oggi viene prima di chi ha governato. */
+const GROUPS = [
+  ["Sindaco e Giunta", (o: Official) => o.status !== "cessato" && ["sindaco", "assessore"].includes(o.role)],
+  ["Consiglio comunale", (o: Official) => o.status !== "cessato" && o.role === "consigliere"],
+  ["Personale", (o: Official) => o.status !== "cessato" && !["sindaco", "assessore", "consigliere"].includes(o.role)],
+  ["Incarichi cessati", (o: Official) => o.status === "cessato"],
+] as const;
+
+/** In testa a ogni gruppo chi lo guida, poi l’ordine alfabetico. */
+function rank({ role, roleTitle }: Official) {
+  if (role === "sindaco") return 0;
+  return /^(vicesindaco|presidente)/i.test(roleTitle ?? "") ? 1 : 2;
+}
+
 function initials(name: string) {
   return name
     .trim()
@@ -71,31 +85,30 @@ export function Amministratori() {
     : listStaticOfficials(filters);
   const officials = people
     .filter((person) => period === "all" || person.status === period)
-    .sort((a, b) => a.name.localeCompare(b.name, "it"));
+    .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "it"));
+  // Un filtro che non trova mai nessuno non si mostra.
+  const roles = ROLES.filter(
+    ([id]) => id === "all" || id === role || hasFeed || listStaticOfficials({ role: id }).length > 0,
+  );
   const busy = search !== debouncedSearch || (isLoading && !officials.length);
 
   return (
     <CivicDirectory
       section="Rubrica civica"
-      title="Amministratori e personale"
-      description="Incarichi, proposte e risultati ufficiosi delle comunali 2025, sezione per sezione."
+      title="Amministratori"
+      description="Chi governa la città, con incarichi, voti in aula e preferenze ufficiose delle comunali 2025."
       related={{ href: "/organi", label: "Consulta gli organi del Comune" }}
     >
       <div role="search" aria-label="Rubrica civica" className="people-tools">
         <label>
-          <span className="relative block">
-            <Search
-              aria-hidden="true"
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
+          <span className="civic-search">
+              <Search aria-hidden="true" />
             <Input
               ref={field}
               type="search"
               maxLength={120}
               placeholder="Nome o cognome"
               aria-label="Cerca soggetti per nome"
-              className="pl-10 font-normal shadow-none"
               value={search}
               onChange={(e) => update("q", e.target.value)}
             />
@@ -115,9 +128,9 @@ export function Amministratori() {
         <div
           role="group"
           aria-label="Filtra per ruolo"
-          className="people-roles"
+          className="people-roles civic-views"
         >
-          {ROLES.map(([id, label]) => (
+          {roles.map(([id, label]) => (
             <button
               key={id}
               type="button"
@@ -149,8 +162,7 @@ export function Amministratori() {
       </div>
       {!hasFeed && !isLoading && (
         <p className="mb-4 text-sm leading-6 text-muted-foreground">
-          Incarichi alla data delle fonti nei profili. Copertura parziale del
-          personale.
+          Incarichi alla data delle fonti nei profili.
         </p>
       )}
       {busy ? (
@@ -160,53 +172,58 @@ export function Amministratori() {
           ))}
         </div>
       ) : officials.length ? (
-        <ul className="people-list">
-          {officials.map((o) => {
-            const result = electionFor(o);
-            return (
-              <li key={o.id}>
-                <Link
-                  href={`/amministratori/${o.id}`}
-                  state={{ peopleSearch: window.location.search }}
-                  className="people-line"
-                >
-                  <span aria-hidden="true" className="people-initials">
-                    {initials(o.name)}
-                  </span>
-                  <div>
-                    <h2>{o.name}</h2>
-                    <p className="mt-1 text-sm first-letter:uppercase">
-                      {o.roleTitle || o.role}
-                      {result && (
-                        <span className="font-medium text-primary">
-                          {" · "}
-                          {result.total.toLocaleString("it-IT")}{" "}
-                          {result.list
-                            ? "preferenze"
-                            : "voti per la candidatura a sindaco · Primo turno"}
+        GROUPS.map(([title, belongs]) => {
+          const members = officials.filter(belongs);
+          return members.length > 0 && (
+            <section key={title} className="people-group">
+              <h2 className="title-block">
+                {title} <span>{members.length}</span>
+              </h2>
+              <ul className="people-list">
+                {members.map((o) => {
+                  const result = electionFor(o);
+                  return (
+                    <li key={o.id}>
+                      <Link
+                        href={`/amministratori/${o.id}`}
+                        state={{ peopleSearch: window.location.search }}
+                        className="people-line"
+                      >
+                        <span aria-hidden="true" className="people-initials">
+                          {initials(o.name)}
                         </span>
-                      )}
-                    </p>
-                    {o.group && (
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {o.group}
-                      </p>
-                    )}
-                    {o.status === "cessato" && (
-                      <span className="people-historical">
-                        Incarico cessato
-                      </span>
-                    )}
-                  </div>
-                  <ChevronRight aria-hidden="true" size={18} />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                        <div>
+                          <h3>{o.name}</h3>
+                          <p className="mt-1 text-sm first-letter:uppercase">
+                            {o.roleTitle || o.role}
+                            {result && (
+                              <span className="font-medium text-primary">
+                                {" · "}
+                                {result.total.toLocaleString("it-IT", { useGrouping: "always" })}{" "}
+                                {result.list
+                                  ? "preferenze"
+                                  : "voti per la candidatura a sindaco · Primo turno"}
+                              </span>
+                            )}
+                          </p>
+                          {o.group && (
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {o.group}
+                            </p>
+                          )}
+                        </div>
+                        <ChevronRight aria-hidden="true" size={18} />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })
       ) : (
         <div className="border-y border-border py-8">
-          <h2 className="text-lg font-semibold">Nessun soggetto trovato</h2>
+          <h2 className="title-block">Nessun soggetto trovato</h2>
           <p className="mt-1 text-muted-foreground">
             La rubrica disponibile non contiene profili che corrispondono alla
             selezione.

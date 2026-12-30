@@ -1,3 +1,4 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { withPublicBasePath } from "@/lib/publicBasePath";
@@ -87,7 +88,7 @@ export function PreviewTable({ id, title, kind, count }: Props) {
     <button type="button" className="min-h-11 underline" onClick={() => {
       setError(false); setAttempt((n) => n + 1);
     }}>Riprova</button></p>;
-  if (!rows) return <p role="status">Caricamento della tabella…</p>;
+  if (!rows) return <ListSkeleton label="Caricamento della tabella…" rows={3} />;
 
   const fields = schemas[kind];
   const key = fields[0];

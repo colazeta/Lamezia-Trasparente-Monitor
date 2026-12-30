@@ -175,19 +175,21 @@ try {
   console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
 
   const bar = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
-  const trigger = 'header button[aria-label="Cerca nel sito"]';
+  const trigger = 'nav[aria-label="Navigazione principale"] > button';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
-  await until("Mobile header search and bottom bar", async () =>
+  await until("Search in the mobile bottom bar", async () =>
     await has(trigger) && await has(bar));
   await checkLayout(trigger);
   assert.equal(await run(`
     const button = document.querySelector(arguments[0]);
-    const label = button.querySelector("span");
+    const nav = button.parentElement.getBoundingClientRect();
     const box = button.getBoundingClientRect();
-    return label?.textContent.trim() === "Cerca" && getComputedStyle(label).display !== "none" &&
-      box.width >= 44 && box.bottom <= innerHeight;
-  `, [trigger]), true, "Search is labeled and immediately reachable at 390px");
+    const logo = document.querySelector("header .civic-identity > svg").getBoundingClientRect();
+    return button.textContent.trim() === "Cerca" && box.width >= 44 && box.height >= 44 &&
+      box.bottom <= innerHeight && nav.left === 0 && Math.round(nav.right) >= document.documentElement.clientWidth &&
+      Math.abs(nav.bottom - innerHeight) < 1 && logo.width > 0;
+  `, [trigger]), true, "Search is labeled and reachable in a full-width bar, with the lamp in the header, at 390px");
   await tap(trigger);
   await until("Search input", () => has(input));
   const target = await request(`${session}/element`, "POST", { using: "css selector", value: input });
@@ -244,11 +246,12 @@ try {
   await checkLayout(bar);
   assert.equal(await run(`
     const nav = document.querySelector(arguments[0]).closest("nav");
-    const plus = nav.querySelector('a[href="/segnalazioni"]').getBoundingClientRect();
+    const search = nav.querySelector("button").getBoundingClientRect();
     return nav.children.length === 3 && nav.firstElementChild.textContent.trim() === "Oggi" &&
       nav.lastElementChild.textContent.trim() === "Esplora" &&
-      plus.width >= 44 && plus.height >= 44 && Math.abs(plus.left + plus.width / 2 - innerWidth / 2) <= 1;
-  `, [bar]), true, "Oggi, centred participation action and Esplora at 390px");
+      nav.children[1].textContent.trim() === "Cerca" &&
+      search.width >= 44 && search.height >= 44 && Math.abs(search.left + search.width / 2 - innerWidth / 2) <= 1;
+  `, [bar]), true, "Oggi, centred search and Esplora at 390px");
   await tap(bar);
   const decisionsTile = '.lx-grid a[href="/esplora/decisioni"]';
   await until("Nine distinct illustrated collections", () => run(`
@@ -256,6 +259,7 @@ try {
     return links.length === 9 && new Set(links.map(a => a.href)).size === 9 &&
       links.every(a => a.querySelector(".lx-art")?.offsetWidth > 0);
   `));
+  await checkLayout('.lx-list a[href="/esplora/partecipa"]');
   await checkLayout(decisionsTile);
   await tap(decisionsTile);
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
@@ -469,16 +473,16 @@ try {
   const afterStaffingActs = await onOpenActsDay("/macchina-comunale");
   await request(`${session}/url`, "POST", { url: app + "/macchina-comunale" });
   const planLink = '#piano-assunzioni a[href$="/display/289887"]';
-  await until("Official hiring plan is separate from the illustrative staffing table", () => run(`
+  await until("Official hiring plan is shown without sample staffing figures", () => run(`
     const plan = document.querySelector("#piano-assunzioni");
-    const summary = document.querySelector('[aria-label="Sintesi degli indicatori"]');
-    return Boolean(plan && summary &&
+    const page = document.querySelector("main")?.innerText ?? "";
+    return Boolean(plan &&
       plan.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
       plan.innerText.includes("nei totali sono inclusi 4 posti da agente nel 2027 e 4 nel 2028") &&
       plan.innerText.includes("un ispettore e un funzionario di vigilanza esperto informatico") &&
       plan.innerText.includes("9 nel 2028") &&
       plan.innerText.includes("non bandi aperti o assunzioni concluse") &&
-      !summary.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      !/dimostrativo|dati di esempio|simulazione/i.test(page) &&
       document.querySelector(arguments[0]));
   `, [planLink]));
   await checkLayout(planLink);
@@ -1494,7 +1498,7 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
   const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;
-  await until("Mobile header search is available on Home", async () =>
+  await until("Mobile search is available on Home", async () =>
     await has(trigger) && await has(bar));
   await checkLayout(trigger);
   await tap(trigger);
@@ -1508,7 +1512,7 @@ try {
   await tap(proposalResult);
   await until("Dossier opened from the search result", async () =>
     (await request(`${session}/url`)) === app + proposalPath && await has(first));
-  console.log("Mobile Chrome 390px: one tap on header search without opening the menu, then open the labeled 44px proposal result.");
+  console.log("Mobile Chrome 390px: one tap on the search in the bar without opening the menu, then open the labeled 44px proposal result.");
 
   // Reproduce an unavailable compiled route module in this Chrome session only.
   // Block it for the entire failed navigation, including nested preloads; do
@@ -1529,7 +1533,7 @@ try {
       await until("Retry action after a missing route module", async () =>
         await run(`
           const button = document.querySelector(arguments[0]);
-          return document.querySelector("main h1")?.textContent.includes("non è disponibile") &&
+          return document.querySelector("main h1")?.textContent.includes("non si apre") &&
             button?.textContent.trim() === "Ricarica la pagina";
         `, [retry]));
     } catch (error) {

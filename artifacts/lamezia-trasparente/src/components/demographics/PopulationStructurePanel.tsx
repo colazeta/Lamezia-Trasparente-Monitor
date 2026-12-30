@@ -84,19 +84,19 @@ type StructureResponse = {
 };
 
 function formatPeople(value: number) {
-  return new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(value);
 }
 
 function formatPercent(value: number | null) {
   return value === null
     ? "—"
-    : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value)}%`;
+    : `${new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value)}%`;
 }
 
 function formatIndex(value: number | null) {
   return value === null
     ? "—"
-    : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value);
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value);
 }
 
 function statusLabel(status: SourceStatus) {
@@ -248,7 +248,7 @@ export function PopulationStructurePanel() {
             <Users className="h-3.5 w-3.5" />
             Struttura demografica
           </span>
-          <h2 className="mt-2 text-2xl md:text-3xl font-display font-bold tracking-tight">
+          <h2 className="title-section mt-2">
             Chi vive a Lamezia
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">
