@@ -27,7 +27,7 @@ type Base = {
   /** Limiti superiori delle classi. Senza, si ricavano dai valori. */
   soglie?: number[];
   /** Che cosa cambia quando si legge per zona. */
-  zona?: { titolo?: string; unita?: string; limite?: string; cifre?: number };
+  zona?: { titolo?: string; unita?: string; limite?: string; cifre?: number; soglie?: number[] };
 };
 type DiMaglia = Base & {
   tipo: "maglia";
@@ -75,7 +75,6 @@ const sezione = (
 });
 const seggio = (campo: string, nome: string, titolo: string, periodo: string): DiMaglia => ({
   id: campo, nome, titolo, campo,
-  zona: { limite: "Stima: i confini delle sezioni elettorali sono ricostruiti." },
   unita: ["affluenza", "ballottaggio"].includes(campo) ? "% degli elettori" : "% dei voti validi", tipo: "maglia", maglia: "seggi", tessere: "sezioni",
   fonte: "Comune di Lamezia Terme", periodo, limite: "Confini delle sezioni stimati.",
 });
@@ -161,12 +160,12 @@ export const TEMI: Tema[] = [
         unita: "passaggi al giorno entro 400 m", soglie: [10, 25, 50, 100, 200],
         fonte: "Lamezia Multiservizi e OpenStreetMap", periodo: "feriale invernale",
         limite: "Molte fermate hanno una posizione indicativa. In linea d’aria.",
-        zona: { unita: "passaggi al giorno vicino a casa", limite: "In media per residente, entro 400 metri. Molte fermate hanno una posizione indicativa." },
+        zona: { unita: "passaggi al giorno vicino a casa", limite: "In media per residente, entro 400 metri. Molte fermate hanno una posizione indicativa. Sotto i 300 residenti nessun valore." },
       },
       sezione("bici", "Bicicletta", "Che cosa si raggiunge in 15 minuti", "servizi su 5", {
         cifre: 0, soglie: [0, 1, 2, 3, 4], fonte: "OpenStreetMap e ISTAT", periodo: "dicembre 2026",
         limite: "Stazione, scuola, ospedale, municipio e impianto sportivo. Tempi stimati.",
-        zona: { limite: "In media per residente. Stazione, scuola, ospedale, municipio e impianto sportivo.", cifre: 1 },
+        zona: { limite: "In media per residente. Stazione, scuola, ospedale, municipio e impianto sportivo. Tempi stimati. Sotto i 300 residenti nessun valore.", cifre: 1 },
       }),
     ],
   },
@@ -178,7 +177,10 @@ export const TEMI: Tema[] = [
         id: "strade", nome: "A2 e statali", titolo: "Incidenti con lesioni, chilometro per chilometro",
         unita: "incidenti in tre anni", cifre: 0, tipo: "tratti", soglie: [0, 2, 5, 10, 15],
         fonte: "ACI–ISTAT", periodo: "2023–2025", limite: "Solo A2, SS 18 e SS 280.",
-        zona: { titolo: "Incidenti con lesioni su A2, SS 18 e SS 280", limite: "Le altre zone non sono attraversate da queste strade." },
+        zona: {
+          titolo: "Incidenti con lesioni per chilometro di strada", unita: "incidenti per km in tre anni", cifre: 1, soglie: [1, 2, 4, 8],
+          limite: "Solo A2, SS 18 e SS 280, dove passano per almeno mezzo chilometro.",
+        },
       },
       {
         id: "notizie", nome: "Dalla stampa", titolo: "Gli incidenti raccontati dai giornali",
@@ -270,6 +272,8 @@ export type Riga = {
   forma: Forma;
   /** La scheda della zona, quando la riga è una zona. */
   href?: string;
+  /** La riga letta per intero, quando valore e unità non bastano. */
+  detto?: string;
 };
 export type Disegno =
   | { tipo: "maglia"; maglia: Maglia; valori: (number | null)[] }
@@ -458,6 +462,8 @@ export const dettaglioDi = (s: Statistica) =>
     : { fatti: "Luoghi", fermate: "Fermate", tratti: "Chilometri", termici: "Segnali" }[s.tipo];
 /** La stessa statistica, con l’unità e il limite della lettura per zona. */
 export const perZona = (s: Statistica): Statistica => ({ ...s, ...s.zona });
+/** Il voto si conta nel seggio, e i confini dei seggi sono stimati: non dice come vota una zona. */
+export const haZone = (s: Statistica) => !(s.tipo === "maglia" && s.maglia === "seggi");
 
 /** Una zona è vuota se il dato non la copre: su tre strade statali non passa per tutte. */
 function diZona(s: Statistica, dati: Dati): Quadro | null {
@@ -482,29 +488,33 @@ function diZona(s: Statistica, dati: Dati): Quadro | null {
     s.tipo === "fatti" ? pesi[i] / z.km2 : rapporto ? rapporto(z.dati, z.km2) : zone.valori[s.id].zone[i]);
   const maglia = comeMaglia(zone, {});
   const divergente = s.tipo === "maglia" && s.divergente;
-  const soglie = divergente ? s.soglie! : classi(valori);
+  const soglie = divergente ? s.soglie! : s.zona?.soglie ?? classi(valori);
   const conteggi = Array.from({ length: soglie.length + 1 }, () => 0);
   const righe = valori.flatMap((v, i): Riga[] => {
     if (v === null) return [];
     conteggi[classeDi(v, soglie)]++;
     const z = zone.zone[i], n = Math.round(pesi[i]);
+    const base = s.tipo === "tratti" ? zone.valori[s.id].basi?.zone[i] : undefined;
+    const nota = base ? `${conta(Math.round(base[0]), ["incidente", "incidenti"])} su ${numero(base[1])} km` : undefined;
     if (s.tipo === "fatti" && !n) return [];
     return [{
       chiave: "aree:" + z.id, nome: z.nome, valore: s.tipo === "fatti" ? pesi[i] : v, forma: z.forma, href: "/zone/" + z.id,
       testo: s.tipo === "fatti" ? conta(n, s.fatti) : numero(v, s.cifre),
-      nota: s.tipo === "fatti" ? `su ${area(z.km2)}` : undefined,
+      nota: s.tipo === "fatti" ? `su ${area(z.km2)}` : nota,
+      ...(nota ? { detto: `${z.nome}: ${numero(v, s.cifre)} incidenti per km, ${nota}` } : {}),
     }];
   }).sort((a, b) => b.valore - a.valore || a.nome.localeCompare(b.nome, "it"));
   if (s.tipo !== "fatti") {
     const u = s.unita.startsWith("%") ? "%" : s.unita.startsWith("€") ? " €" : "";
     const citta = rapporto ? rapporto(zone.citta, superficie(carta.comune)) : zone.valori[s.id].citta;
-    if (citta !== null) frase = `In tutta la città: ${numero(citta, s.cifre)}${u}.`;
+    const base = s.tipo === "tratti" ? zone.valori[s.id].basi?.citta : undefined;
+    if (citta !== null) frase = `In tutta la città: ${numero(citta, s.cifre)}${u}.${base ? ` Sono ${numero(base[0], 0)} incidenti su ${numero(base[1], 0)} km.` : ""}`;
   }
   return { soglie, conteggi, disegno: { tipo: "maglia", maglia, valori }, righe, frase, nomi: nomiDi(zone) };
 }
 
 export function prepara(s: Statistica, dati: Dati, zone = false): Quadro | null {
-  if (zone) return diZona(perZona(s), dati);
+  if (zone && haZone(s)) return diZona(perZona(s), dati);
   if (s.tipo === "maglia") return diMaglia(s, dati.carta);
   if (s.tipo === "fatti") return diFatti(s, dati);
   if (s.tipo === "termici" && !dati.zone) return null;
@@ -522,6 +532,7 @@ export function leggi(q: Quadro, s: Statistica, x: number, y: number): { riga?: 
     const v = valori[i];
     const riga = q.righe.find((r) => r.forma === maglia.forme[i]);
     if (s.tipo === "fatti") return { riga, testo: `${maglia.nomi[i]}: ${riga ? `${riga.testo} ${riga.nota}` : `nessun ${s.fatti[0]}`}` };
+    if (riga?.detto) return { riga, testo: riga.detto };
     return {
       riga,
       testo: `${maglia.nomi[i]}: ${v === null ? "non disponibile" : numero(v, s.cifre) + (s.unita.startsWith("%") ? "" : " ") + s.unita}`,
