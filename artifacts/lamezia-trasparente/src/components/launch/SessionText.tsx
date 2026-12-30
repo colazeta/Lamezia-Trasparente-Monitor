@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { usePlaying } from "@/lib/sessionPlayback";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ChevronDown, PencilLine, Search } from "lucide-react";
 import { decisions } from "@/data/sessionVotes";
@@ -60,7 +61,16 @@ export function SessionText({ text, day, seek }: {
   const punti = parte.chapters
     .map((c) => ({ ...c, visti: c.turns.filter(passa) }))
     .filter((c) => c.visti.length > 0);
-  const turni = parte.chapters.flatMap((c) => c.turns);
+  const turni = useMemo(() => parte.chapters.flatMap((c) => c.turns), [parte]);
+  const active = usePlaying(turni);
+  useEffect(() => {
+    if (!active?.text || filtro) return;
+    const chapter = parte.chapters.find((c) => c.turns.includes(active));
+    if (!chapter) return;
+    apri(chapter.key);
+    if (chapter.turns.indexOf(active) >= PRIMI)
+      setTutti((keys) => keys.includes(chapter.key) ? keys : [...keys, chapter.key]);
+  }, [active, filtro, parte]);
   const riletti = turni.filter((t) => t.read).length;
   const voci = [...new Set(turni.flatMap((t) => (t.text === null ? [] : [t.who ?? IGNOTA])))].sort(
     (a, b) => Number(!nomi.has(a)) - Number(!nomi.has(b)) || a.localeCompare(b),
@@ -129,7 +139,7 @@ export function SessionText({ text, day, seek }: {
                   )}
                   <ol>
                     {mostrati.map((t, i) => (
-                      <li key={t.ms + "-" + i}>
+                      <li aria-current={active === t && t.text ? "time" : undefined} key={t.ms + "-" + i}>
                         {t.text === null ? (
                           <span />
                         ) : seek ? (
