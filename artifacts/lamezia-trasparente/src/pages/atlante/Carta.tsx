@@ -10,6 +10,14 @@ import { classeDi, leggi, type Quadro, type Riga, type Statistica } from "@/lib/
 
 export type Traccia = { chiave: string; punti?: { x: number; y: number; n: number }[]; linee?: readonly (readonly number[])[] };
 
+/** Un nome lungo va su due righe di lunghezza simile. */
+export function inRighe(nome: string): string[] {
+  if (nome.length < 13) return [nome];
+  const tagli = [...nome.matchAll(/ /g)].map((m) => m.index!);
+  if (!tagli.length) return [nome];
+  const taglio = tagli.reduce((a, b) => (Math.abs(b - nome.length / 2) < Math.abs(a - nome.length / 2) ? b : a));
+  return [nome.slice(0, taglio), nome.slice(taglio + 1)];
+}
 /** Con meno classi la scala resta distesa dal chiaro allo scuro. */
 export function tinta(classe: number, quante: number, divergente = false) {
   if (divergente) return "d" + (classe + 1);
@@ -34,7 +42,7 @@ export function vicino(zona: readonly number[], l: number, h: number): Vista {
 const NESSUNA: Traccia[] = [];
 
 export function Carta({
-  dati, quadro, statistica, vista, onVista, scelta, onScelta, tracce = NESSUNA, intera = false, onIntera, cornice,
+  dati, quadro, statistica, vista, onVista, scelta, onScelta, tracce = NESSUNA, intera = false, onIntera, cornice, margine,
 }: {
   dati: Dati;
   quadro: Quadro;
@@ -49,6 +57,8 @@ export function Carta({
   onIntera?: () => void;
   /** Che cosa inquadrare all’apertura, al posto della città. */
   cornice?: readonly number[];
+  /** Quanto intorno lasciare alla cornice. Senza, abbastanza da riconoscere il posto. */
+  margine?: number;
 }) {
   const ospite = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
@@ -60,7 +70,7 @@ export function Carta({
   const riposo = useRef(0);
   const [fermo, setFermo] = useState(0);
   const [l, h] = misura;
-  const v = vista ?? (l ? (cornice ? vicino(cornice, l, h) : inquadra(CITTA, l, h, 0.02)) : null);
+  const v = vista ?? (l ? (!cornice ? inquadra(CITTA, l, h, 0.02) : margine === undefined ? vicino(cornice, l, h) : inquadra(cornice, l, h, margine)) : null);
   const base = useMemo(() => {
     if (typeof Path2D === "undefined") return null;
     const p = (d: string) => new Path2D(d);
@@ -120,6 +130,7 @@ export function Carta({
       const quante = quadro.soglie.length + 1;
       const divergente = statistica.tipo === "maglia" && !!statistica.divergente;
       const colore = (valore: number) => {
+        if (quadro.tinte) return colori.altra(quadro.tinte[classeDi(valore, quadro.soglie)]);
         const t = tinta(classeDi(valore, quadro.soglie), quante, divergente);
         return t[0] === "d" ? colori.divergente[Number(t[1]) - 1] : colori.rampa[Number(t[1]) - 1];
       };
@@ -131,15 +142,17 @@ export function Carta({
         g.lineWidth = 0.6 * px;
         d.maglia.forme.forEach((forma, i) => {
           const valore = d.valori[i];
-          if (valore === null) return;
+          if (valore === null || quadro.tinte?.[classeDi(valore, quadro.soglie)] === "") return;
           g.fillStyle = g.strokeStyle = colore(valore);
           g.fill(via(forma), "evenodd");
           g.stroke(via(forma));
         });
-        if (px < 26) {
-          g.strokeStyle = colori.fuori;
-          g.lineWidth = 0.5 * px;
+        if (px < 26 || quadro.nomi) {
+          g.strokeStyle = quadro.tinte ? colori.confine : colori.fuori;
+          g.globalAlpha = quadro.tinte ? 0.45 : 1;
+          g.lineWidth = (quadro.nomi ? 1.4 : 0.5) * px;
           d.maglia.forme.forEach((forma, i) => d.valori[i] !== null && g.stroke(via(forma)));
+          g.globalAlpha = 1;
         }
         // Il vuoto è un tratteggio, non il colore più chiaro.
         const trama = document.createElement("canvas");
@@ -291,7 +304,25 @@ export function Carta({
       g.textAlign = "center";
       g.textBaseline = "middle";
       g.lineJoin = "round";
-      for (const { nome, grado, punto } of nomi) {
+      // Con le zone il nome sta dentro il suo perimetro. Se non ci sta, compare ingrandendo.
+      for (const { nome, punto, largo } of quadro.nomi ?? []) {
+        const righe = inRighe(nome);
+        g.font = "620 12px Inter, system-ui, sans-serif";
+        const x = (punto[0] - v.x) / px + l / 2, y = (punto[1] - v.y) / px + h / 2;
+        const m = Math.max(...righe.map((r) => g.measureText(r).width)) / 2 + 4, a = righe.length * 7.5;
+        if (2 * m > (largo / px) * 1.25 || x - m < 4 || x + m > l - 4 || y - a < 4 || y + a > h - 4) continue;
+        if (occupati.some(([x0, y0, x1, y1]) => x - m < x1 && x + m > x0 && y - a < y1 && y + a > y0)) continue;
+        occupati.push([x - m, y - a, x + m, y + a]);
+        g.lineWidth = 3.5;
+        g.strokeStyle = colori.alone;
+        g.fillStyle = colori.testo;
+        righe.forEach((r, i) => {
+          const giu = y + (i - (righe.length - 1) / 2) * 14;
+          g.strokeText(r, x, giu);
+          g.fillText(r, x, giu);
+        });
+      }
+      for (const { nome, grado, punto } of quadro.nomi ? [] : nomi) {
         if (grado === 3 && px > 14) continue;
         if (grado === 2 && px > 48) continue;
         g.font = `${grado === 1 ? 680 : 560} ${grado === 1 ? 13 : 12}px Inter, system-ui, sans-serif`;
@@ -409,9 +440,11 @@ export function Carta({
           onClick={() => l && muovi(inquadra(tutto ? CITTA : estensione(dati.comune), l, h, 0.02))}>
           <Scan aria-hidden size={18} />
         </button>
-        <button type="button" aria-label={intera ? "Riduci la mappa" : "Mappa a pagina intera"} onClick={onIntera}>
-          {intera ? <Minimize2 aria-hidden size={18} /> : <Maximize2 aria-hidden size={18} />}
-        </button>
+        {onIntera && (
+          <button type="button" aria-label={intera ? "Riduci la mappa" : "Mappa a pagina intera"} onClick={onIntera}>
+            {intera ? <Minimize2 aria-hidden size={18} /> : <Maximize2 aria-hidden size={18} />}
+          </button>
+        )}
       </div></>}
       <a className="au-credito" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
     </div>
