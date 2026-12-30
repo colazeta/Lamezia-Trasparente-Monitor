@@ -72,3 +72,24 @@ Il [9 ottobre](https://lamezia-trasparente.pages.dev/convocazioni/albo-2026-3221
 | Rilascio | Il distributore effettua PUT e rilettura. Il formato non impone un predecessore. | Controllare la successione prima della scrittura ed evitare invii concorrenti. Verificare anche la pagina pubblica dopo PUT e DELETE. |
 
 Le sette prove di `tests/test_archivio_session_text.py` della revisione integrata sono state eseguite localmente con dati sintetici, inclusa la prova Node con chiave effimera e trasporto simulato. Il risultato non attesta configurazione o pubblicazione in produzione.
+
+## Dall’ordine del giorno agli interventi
+
+1. **Numerazione.** Conservare l’ordine della convocazione iniziale. Per ogni prosecuzione confrontare gli oggetti e gli identificativi delle proposte nei due avvisi. Registrare entrambe le posizioni. Il 9 ottobre i punti 4–21 dell’avviso 3221 corrispondono ai punti 1–18 dell’avviso 3263 del 12 ottobre. Il giorno del dibattito può precedere quello del voto.
+2. **Esito.** Distinguere le comunicazioni, le interrogazioni, i rinvii e le decisioni. Separare voto procedurale, emendamenti, testo finale e immediata eseguibilità. Un resoconto di stampa può dare un esito attribuito alla testata con collegamento. Una nota di pubblicazione documenta l’atto e il suo oggetto. Per certificare il risultato acquisire il testo della deliberazione.
+3. **Voto individuale.** Verificare organo, data, proposta, deliberazione e appello. Usare solo appelli pubblici espliciti verificati contro i totali con `scripts/civic/councilVotes.mjs`. Tenere separati favorevoli, contrari, astenuti e assenti per ciascun appello. In caso di voto segreto o di soli totali omettere le attribuzioni. Una dichiarazione di voto non prova il voto espresso.
+4. **Interventi.** Indicare registrazione, giornata, inizio e fine nel registro privato. Verificare sull’audio i confini. Etichettare i rimandi provvisori come minuti indicativi. Collegare un dibattito comune a tutti i punti interessati senza moltiplicare le votazioni. Conservare separatamente il testo e le attribuzioni secondo le regole di firma.
+5. **Pagina.** Per un punto con appello usare la data e il numero dell’atto per trovare il capitolo firmato. In assenza di atto usare la chiave del punto solo nella giornata dell’avviso originale. Nelle prosecuzioni con numerazione diversa occorre una corrispondenza esplicita. Un capitolo interamente trattenuto non genera un pulsante di lettura.
+6. **Collaudo.** Provare il salto partendo dalla giornata sbagliata, un emendamento seguito dal voto finale, la ricerca per nome e la pagina senza archivio. Verificare il risultato su telefono e desktop. A ogni nuova edizione controllare i collegamenti dopo una rettifica o un ritiro.
+
+### Restituire il dibattito per punto
+
+Conservare il numero e il titolo della prima convocazione. In caso di rinvio verificare il collegamento per oggetto e atto, indicando la data effettiva. Per ogni punto documentato:
+
+1. Formulare la questione concreta su cui si è discusso.
+2. Attribuire proposta, ragioni, obiezioni e repliche alle persone o ai gruppi esplicitamente identificati dalla fonte. Distinguere il ruolo della Giunta da quello dei consiglieri. Segnalare le discussioni comuni a più punti.
+3. Chiudere con la decisione o, per le interrogazioni, la risposta e gli eventuali impegni. Distinguere le scadenze dichiarate da quelle mancanti.
+4. Citare la fonte. Etichettare le sintesi di stampa come tali. Non usarle come trascrizioni verificate né dedurre voti dalle posizioni espresse. Se manca un riscontro, omettere l’attribuzione.
+5. Conservare i tempi per la sincronizzazione del video. Offrire il riascolto senza esporre minutaggi nell’indice del dibattito. Il filtro per persona deve mantenere anche le repliche degli altri partecipanti.
+
+A ogni revisione ricontrollare nomi, date, fonti ed esiti. La sintesi non modifica i requisiti ERM per pubblicare la trascrizione.
