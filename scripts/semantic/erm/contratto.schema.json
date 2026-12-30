@@ -1,0 +1,1286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lumera:youtube-erm:1.0.0",
+  "title": "Output editoriale YouTube–ERM",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "modello",
+    "revisione",
+    "uso",
+    "seduta",
+    "fonti",
+    "giorni",
+    "registrazioni",
+    "soggetti",
+    "incarichi",
+    "punti",
+    "riprese",
+    "proposte",
+    "discussioni",
+    "interventi",
+    "posizioni",
+    "emendamenti",
+    "votazioni",
+    "voti",
+    "decisioni",
+    "atti",
+    "impegni",
+    "sviluppi"
+  ],
+  "properties": {
+    "modello": {
+      "const": "youtube-erm/1.0.0"
+    },
+    "revisione": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+    },
+    "precedente": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+    },
+    "uso": {
+      "const": "interno"
+    },
+    "seduta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "organo",
+        "ente",
+        "fonti",
+        "verifica"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+        },
+        "organo": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "ente": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "fonti": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "fonti"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "verifica": {
+          "enum": [
+            "avviso",
+            "stampa",
+            "audio",
+            "atto",
+            "da_verificare"
+          ]
+        }
+      },
+      "x-lt": "InstitutionalSession"
+    },
+    "fonti": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo",
+          "url"
+        ],
+        "properties": {
+          "tipo": {
+            "enum": [
+              "avviso",
+              "video",
+              "stampa",
+              "atto",
+              "nota",
+              "verbale",
+              "altro"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^ /]+/[^ ]*$"
+          },
+          "localizzatore": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
+      "x-lt": "DocumentResource"
+    },
+    "giorni": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "registrazioni": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "giorno",
+          "video",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "giorno": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "giorni"
+          },
+          "video": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "fonti"
+          },
+          "durataMs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "soggetti": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo",
+          "nome",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "tipo": {
+            "enum": [
+              "persona",
+              "gruppo",
+              "organo"
+            ]
+          },
+          "nome": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "idCanonico": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "incarichi": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "soggetto",
+          "ruolo",
+          "dal",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "soggetto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "soggetti"
+          },
+          "ruolo": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "dal": {
+            "type": "string",
+            "format": "date"
+          },
+          "al": {
+            "type": "string",
+            "format": "date"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      },
+      "x-lt": "InstitutionalMandate"
+    },
+    "punti": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "numero",
+          "titolo",
+          "giorno",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "titolo": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "giorno": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "giorni"
+          },
+          "contesto": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "conseguenze": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      },
+      "x-lt": "SessionItem"
+    },
+    "riprese": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "punto",
+          "giorno",
+          "numero",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "punto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "punti"
+          },
+          "giorno": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "giorni"
+          },
+          "numero": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "proposte": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "punto",
+          "tipo",
+          "numero",
+          "data",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "punto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "punti"
+          },
+          "tipo": {
+            "enum": [
+              "proposta",
+              "protocollo"
+            ]
+          },
+          "numero": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "proponenti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "soggetti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "discussioni": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "punti",
+          "giorno",
+          "domanda",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "punti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "punti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "giorno": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "giorni"
+          },
+          "domanda": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "conclusione": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "interventi": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "discussione",
+          "soggetto",
+          "sintesi",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "discussione": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "discussioni"
+          },
+          "soggetto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "soggetti"
+          },
+          "incarico": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "incarichi"
+          },
+          "sintesi": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "registrazione": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "registrazioni"
+          },
+          "avvioMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fineMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      },
+      "x-lt": "SessionIntervention"
+    },
+    "posizioni": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "discussione",
+          "soggetti",
+          "ruolo",
+          "sintesi",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "discussione": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "discussioni"
+          },
+          "soggetti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "soggetti"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "ruolo": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sintesi": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "interventi": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "interventi"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "argomenti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "replicaA": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "posizioni"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "registrazione": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "registrazioni"
+          },
+          "avvioMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fineMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "emendamenti": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "punto",
+          "oggetto",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "punto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "punti"
+          },
+          "oggetto": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "proposta": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "proposte"
+          },
+          "autori": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "soggetti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "quantita": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "votazioni": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "punto",
+          "giorno",
+          "oggetto",
+          "fase",
+          "modalita",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "punto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "punti"
+          },
+          "giorno": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "giorni"
+          },
+          "oggetto": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fase": {
+            "enum": [
+              "rinvio",
+              "emendamento",
+              "testo",
+              "elezione",
+              "eseguibilita",
+              "altro"
+            ]
+          },
+          "modalita": {
+            "enum": [
+              "segreta",
+              "nominale",
+              "aggregata"
+            ]
+          },
+          "emendamenti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "emendamenti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "esito": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "totali": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "favorevoli",
+              "contrari",
+              "astenuti"
+            ],
+            "properties": {
+              "favorevoli": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "contrari": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "astenuti": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "scrutinio": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "preferenze",
+              "bianche"
+            ],
+            "properties": {
+              "preferenze": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1,
+                "uniqueItems": false
+              },
+              "bianche": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "nulle": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "presenti": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "registrazione": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "registrazioni"
+          },
+          "avvioMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fineMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "voti": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "votazione",
+          "persona",
+          "scelta",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "votazione": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "votazioni"
+          },
+          "persona": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "soggetti"
+          },
+          "scelta": {
+            "enum": [
+              "favorevole",
+              "contrario",
+              "astenuto"
+            ]
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      },
+      "x-lt": "InstitutionalVote"
+    },
+    "decisioni": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "punto",
+          "giorno",
+          "esito",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "punto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "punti"
+          },
+          "giorno": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "giorni"
+          },
+          "esito": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "votazione": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "votazioni"
+          },
+          "nota": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "fonti"
+          },
+          "atto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "atti"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "atti": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "numero",
+          "data",
+          "organo",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "numero": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "organo": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      },
+      "x-lt": "AdministrativeAct"
+    },
+    "impegni": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "punto",
+          "descrizione",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "punto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "punti"
+          },
+          "descrizione": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "responsabile": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "soggetti"
+          },
+          "scadenza": {
+            "type": "string",
+            "format": "date"
+          },
+          "decisione": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "decisioni"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    },
+    "sviluppi": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "impegno",
+          "data",
+          "esito",
+          "fonti",
+          "verifica"
+        ],
+        "properties": {
+          "impegno": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "impegni"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "esito": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "atto": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "x-ref": "atti"
+          },
+          "fonti": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+              "x-ref": "fonti"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verifica": {
+            "enum": [
+              "avviso",
+              "stampa",
+              "audio",
+              "atto",
+              "da_verificare"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

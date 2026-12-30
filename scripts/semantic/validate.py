@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 from pyshacl import validate
@@ -383,6 +384,7 @@ def check_albo_register(shapes: Graph) -> int:
 
 
 def main() -> None:
+    subprocess.run([sys.executable, "-B", str(ROOT / "scripts/semantic/erm/test_contratto.py")], check=True)
     context = load_context()
     ontology = parse_turtle(SEMANTIC_DIR / "ontology.ttl")
     shapes = parse_turtle(SEMANTIC_DIR / "shapes.ttl")

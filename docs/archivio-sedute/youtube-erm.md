@@ -1,5 +1,7 @@
 # YouTube–ERM · edizioni progressive del Consiglio di Lamezia Terme
 
+**Modello di riferimento.** Per ogni seduta usare il [contratto di output YouTube–ERM](contratto-erm.md). Modificare sempre quel contratto e registrarne la versione.
+
 Protocollo editoriale 1.0 · 30 dicembre 2026 · #2232 e #342
 
 Il titolare adotta la pubblicazione progressiva e versionata. L’unità di lavoro è una giornata di una seduta, identificata da scheda, data e video. È possibile iniziare da pochi passaggi. La decisione sul metodo non autorizza la diffusione di una copia concreta. Restano applicabili [governance](governance.md), [lettura](lettura.md) e [continuità](continuita.md). Alle fonti ammesse in istruttoria si aggiungono espressamente i sottotitoli automatici italiani di YouTube sottoposti a revisione. Per distribuirli occorre documentare il titolo di riuso e aggiornare le condizioni di attivazione. La verifica del modello WhisperX rimane pertinente alle produzioni che lo usano.
