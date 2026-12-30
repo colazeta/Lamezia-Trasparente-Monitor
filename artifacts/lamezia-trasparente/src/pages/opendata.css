@@ -43,7 +43,7 @@
 /* L’atlante statistico arriva dopo: il suo posto è già occupato, l’elenco sotto non salta. */
 .od-wait { min-height: 59rem; }
 @media (min-width: 64rem) { .od-wait { min-height: 40rem; } }
-.od-list-heading h2, .od-themes > h2, .od-detail { scroll-margin-block-start: 6rem; }
+.od-list-heading h2, .od-themes > h2 { scroll-margin-block-start: 6rem; }
 .od-tools {
   gap: .75rem 1rem;
   margin-block: 1.5rem clamp(1.75rem, 3vw, 2.5rem);
@@ -236,8 +236,6 @@
 .od-municipal { border-block: var(--od-rule); }
 .od-figures { margin-top: 1.5rem; }
 .od-figures h2 { font: var(--title-block); letter-spacing: var(--title-track); }
-.od-detail > header h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -.035em; }
-.od-detail > header p { line-height: 1.6; }
 /* Senza un tema scelto i filtri stanno in testa: la raccolta usa tutta la larghezza. */
 @media (min-width: 50.01rem) {
   .od-page { padding-top: 1.25rem; }

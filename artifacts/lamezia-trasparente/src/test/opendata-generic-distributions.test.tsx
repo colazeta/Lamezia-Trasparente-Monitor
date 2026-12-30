@@ -68,9 +68,9 @@ describe("OpenData generic canonical distributions", () => {
             ok: true,
             json: async () => ({
               features: [
-                { properties: { matched_istat_2023_variables: true } },
-                { properties: { matched_istat_2023_variables: true } },
-                { properties: { matched_istat_2023_variables: false } },
+                { properties: { sezione_censimento_id: "0791600000001", indicators_istat_2023: { popolazione_totale: 0 } } },
+                { properties: { sezione_censimento_id: "0791600000002", indicators_istat_2023: { popolazione_totale: 12 } } },
+                { properties: { sezione_censimento_id: "0791600000003" } },
               ],
             }),
           } as Response;
@@ -131,71 +131,43 @@ describe("OpenData generic canonical distributions", () => {
     );
   });
 
-  it("opens confiscated assets with a chart, one primary download and secondary formats", async () => {
+  it("opens confiscated assets by state, with one download and the location limits", async () => {
     render(<Opendata />);
 
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: /Apri scheda dataset Beni confiscati documentati/i,
-      }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: /Apri scheda dataset Beni confiscati documentati/i }));
 
-    expect(
-      screen.getByRole("heading", {
-        name: /Beni confiscati documentati - Lamezia Terme/i,
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute(
-      "href",
-      "/data/curated/territorio/beni_confiscati_lamezia_pilot.json",
-    );
-    expect(
-      await screen.findByRole("heading", {
-        name: "Beni documentati per stato di riuso",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Altri formati e riuso" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Beni confiscati documentati" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
       "href",
       "/data/curated/territorio/beni_confiscati_lamezia_pilot.json",
     );
-    expect(
-      screen.getByRole("link", { name: "Scarica GeoJSON · solo metadati" }),
-    ).toHaveAttribute(
+    // Il file senza posizioni non è tra i pulsanti: sta con il metodo, col suo limite.
+    expect(screen.queryByRole("link", { name: "Scarica GeoJSON" })).toBeNull();
+    const states = await screen.findByRole("list", { name: "Beni documentati per stato di riuso" });
+    expect(within(states).getAllByRole("listitem")[0]).toHaveTextContent(/Riutilizzato.*2/);
+    fireEvent.click(screen.getByText("Copertura e metodo"));
+    expect(screen.getByRole("link", { name: "GeoJSON senza posizioni (solo metadati)" })).toHaveAttribute(
       "href",
       "/data/processed/territorio/beni_confiscati_lamezia.geojson",
     );
-    expect(screen.getByText("GeoJSON senza posizioni")).toBeVisible();
-    expect(screen.queryByText(/Il GeoJSON contiene geometrie/)).toBeNull();
-    expect(
-      screen.getByText(/deliberatamente incompleto/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/deliberatamente incompleto/i)).toBeInTheDocument();
   });
 
-  it("publishes the PNRR registry with a mission chart and simple download", async () => {
+  it("publishes the PNRR registry by mission without presenting amounts as payments", async () => {
     render(<Opendata />);
 
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: /Apri scheda dataset Progetti PNRR/i,
-      }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: /Apri scheda dataset Progetti PNRR/i }));
 
-    expect(
-      screen.getByRole("heading", { name: /Progetti PNRR - Lamezia Terme/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute(
+    expect(screen.getByRole("heading", { level: 1, name: "Progetti PNRR" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
       "href",
       "/data/curated/pnrr/lamezia-pnrr-projects.json",
     );
-    expect(
-      await screen.findByRole("heading", { name: "Progetti per missione PNRR" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /Apri la fonte primaria/i }),
-    ).toHaveAttribute(
+    expect(await screen.findByText("Sono importi di progetto, non pagamenti.")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Progetti" }));
+    const missions = screen.getByRole("list", { name: "Progetti per missione PNRR" });
+    expect(within(missions).getAllByRole("listitem")[0]).toHaveTextContent(/Digitalizzazione.*2/);
+    expect(screen.getByRole("link", { name: "Comune di Lamezia Terme, attuazione misure PNRR" })).toHaveAttribute(
       "href",
       "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr",
     );
@@ -204,25 +176,17 @@ describe("OpenData generic canonical distributions", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows the census coverage chart and downloads the GeoJSON directly", async () => {
+  it("counts census sections with and without 2023 data and downloads the GeoJSON directly", async () => {
     render(<Opendata />);
 
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: /Apri scheda dataset Sezioni di censimento ISTAT 2023/i,
-      }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: /Apri scheda dataset Sezioni di censimento ISTAT 2023/i }));
 
-    expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Scarica GeoJSON" })).toHaveAttribute(
       "href",
       "/data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
     );
-    expect(
-      await screen.findByRole("heading", {
-        name: "Copertura degli indicatori ISTAT 2023",
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Con indicatori 2023")).toBeInTheDocument();
-    expect(screen.getByText("Senza indicatori 2023")).toBeInTheDocument();
+    const withData = await screen.findByText("Con dati 2023");
+    expect(withData.nextElementSibling).toHaveTextContent("2");
+    expect(screen.getByText("1 senza dato")).toBeInTheDocument();
   });
 });

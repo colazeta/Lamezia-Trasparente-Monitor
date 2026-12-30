@@ -1,9 +1,9 @@
+import { ARCHIVE_EMAIL } from "@/lib/archiveContact";
 import { Link } from "wouter";
 import { ArrowUpRight, FileSearch, Megaphone, Scale3D } from "lucide-react";
 import { CivicReader, Chapter } from "./CivicReader";
 import { PageMeta } from "@/components/seo/PageMeta";
 
-const ARCHIVE_EMAIL = "colazeta.research@gmail.com";
 
 const CONTACT_PATHS = [
   {

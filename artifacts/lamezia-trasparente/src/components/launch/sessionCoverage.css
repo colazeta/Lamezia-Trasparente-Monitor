@@ -271,9 +271,6 @@
     font-size: var(--type-15);
   }
 }
-.session-actions a.session-media-link {
-  font-weight: 650;
-}
 .session-media-link svg:not(:first-child) {
   margin-left: 0.3rem;
 }
