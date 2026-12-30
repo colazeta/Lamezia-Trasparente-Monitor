@@ -43,7 +43,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "mappe",
     kind: "section",
     title: "Le zone della città",
-    text: "39 quartieri e frazioni, ognuno con chi ci vive, i lavori, gli atti e gli eventi. L’Atlante si legge anche per zona.",
+    text: "39 quartieri e frazioni, ognuno con residenti, lavori, atti ed eventi. Anche l’Atlante si legge per zona.",
     href: "/zone",
     ref: 2745,
   },
