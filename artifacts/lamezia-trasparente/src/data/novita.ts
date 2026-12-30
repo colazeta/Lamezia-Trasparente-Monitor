@@ -39,6 +39,33 @@ export const UPCOMING: readonly NewsItem[] = [];
 /** Ciò che è online, dalla novità più recente. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    on: "2026-12-30",
+    branch: "tradizioni",
+    kind: "revision",
+    title: "Memorie, le persone prima di tutto",
+    text: "Chi lavorava qui, le leggende con i luoghi veri, i poeti e il loro mestiere, i canti del 1893.",
+    href: "/esplora?raccolta=memorie",
+    ref: 2758,
+  },
+  {
+    on: "2026-12-30",
+    branch: "tradizioni",
+    kind: "revision",
+    title: "Tracce in ordine di tempo, e sulla mappa",
+    text: "Ogni traccia ha la sua data, dalla più antica. Siti e reperti stanno sulla mappa dell’Atlante.",
+    href: "/tracce",
+    ref: 2758,
+  },
+  {
+    on: "2026-12-30",
+    branch: "tradizioni",
+    kind: "addition",
+    title: "Dieci ricette con le dosi",
+    text: "Muzzunata, marro, vrasciole, scirubbetta e altre. Ognuna con ingredienti, passaggi e fonte.",
+    href: "/sapori",
+    ref: 2758,
+  },
+  {
     on: "2026-12-29",
     branch: "sito",
     kind: "revision",
