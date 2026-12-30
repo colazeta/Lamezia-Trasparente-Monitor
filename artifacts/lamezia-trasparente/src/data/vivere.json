@@ -2592,6 +2592,20 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "icierre-lamezia-cus-palermo-2027-01-12",
+      "title": "Icierre Lamezia – CUS Palermo",
+      "category": "Sport",
+      "place": "nuovo-palasport",
+      "start": "2027-01-12T19:00",
+      "cost": "unknown",
+      "sources": [
+        "https://divisionecalcioa5.it/wp-content/uploads/2026/12/Comunicato-Ufficiale-411.pdf#page=2",
+        "https://www.calcioa5sinnai.it/event/icierre-lamezia-cus-palermo/"
+      ],
+      "checked": "2026-12-30",
+      "note": "Primo turno della Coppa Italia di Serie B maschile di calcio a 5."
+    },
+    {
       "id": "7e92f9289573c66b",
       "title": "Figlio, non sei più giglio",
       "category": "Teatro",
@@ -2603,6 +2617,20 @@
       ],
       "end": "2027-01-13T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "icierre-lamezia-reggio-calabria-2027-01-16",
+      "title": "Icierre Lamezia – Reggio Calabria",
+      "category": "Sport",
+      "place": "nuovo-palasport",
+      "start": "2027-01-16T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://divisionecalcioa5.it/partita/?match_id=14.6_IT.K.H.SB&pid=29417&season=2026-27",
+        "https://www.calcioa5sinnai.it/event/54769/"
+      ],
+      "checked": "2026-12-30",
+      "note": "Serie B maschile di calcio a 5, girone H."
     },
     {
       "id": "ff91865341e615a4",
@@ -2739,6 +2767,20 @@
       ],
       "end": "2027-01-24T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "icierre-lamezia-gorgoglione-2027-01-30",
+      "title": "Icierre Lamezia – Gorgoglione Futsal",
+      "category": "Sport",
+      "place": "nuovo-palasport",
+      "start": "2027-01-30T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://divisionecalcioa5.it/partita/?match_id=16.5_IT.K.H.SB&pid=29417&season=2026-27",
+        "https://www.calcioa5sinnai.it/event/54781/"
+      ],
+      "checked": "2026-12-30",
+      "note": "Serie B maschile di calcio a 5, girone H."
     },
     {
       "id": "basket-effe-cestistica-2027-01-30",
