@@ -166,6 +166,7 @@ function Sintesi({ categorie = [], periodi = [], scegli, leggi, ...selezione }: 
             ? " · " +
               (diff > 0 ? "+" : "−") +
               ((100 * Math.abs(diff)) / prima.length).toLocaleString("it-IT", {
+                useGrouping: "always",
                 maximumFractionDigits: 1,
               }) +
               "%"

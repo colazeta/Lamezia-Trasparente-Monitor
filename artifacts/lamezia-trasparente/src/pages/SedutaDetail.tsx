@@ -29,7 +29,6 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import { RecordUnavailable } from "@/components/RecordUnavailable";
 import {
   MacrotemaBadge,
-  macrotemaColors,
   macrotemaLabel,
 } from "@/lib/macrotema";
 import { CouncilSessionV0Detail } from "@/components/launch/CouncilSessionV0Card";
@@ -338,7 +337,7 @@ export function SedutaDetail() {
                         </p>
                         {punto.macrotema && punto.macrotema !== "altro" && (
                           <span
-                            className={`mt-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${macrotemaColors(punto.macrotema)}`}
+                            className="mt-1 block text-sm text-muted-foreground"
                           >
                             {macrotemaLabel(punto.macrotema)}
                           </span>
@@ -358,7 +357,7 @@ export function SedutaDetail() {
                               }
                               className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-brand transition-colors"
                             >
-                              <span className="shrink-0 rounded border px-1 py-0.5 text-xs font-bold uppercase tracking-wide">
+                              <span className="shrink-0 text-xs font-semibold text-foreground">
                                 {out.type === "contract"
                                   ? "Contratto"
                                   : out.type === "delibera"

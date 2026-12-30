@@ -103,7 +103,7 @@ function Guide() {
         {percorsi.map(({ id }) => (
           <Link
             key={id}
-            className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background sm:px-4 sm:text-base"
+            className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background sm:px-4 sm:text-base"
             aria-current={route.id === id ? "page" : undefined}
             href={"/legalita?percorso=" + id}
           >

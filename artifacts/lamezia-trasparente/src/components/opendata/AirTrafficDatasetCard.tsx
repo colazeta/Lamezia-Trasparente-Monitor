@@ -46,12 +46,14 @@ const MONTH_LABELS = [
   "Dic",
 ];
 
-const numberFormat = new Intl.NumberFormat("it-IT");
+const numberFormat = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const compactNumberFormat = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   maximumFractionDigits: 1,
   notation: "compact",
 });
 const decimalFormat = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   maximumFractionDigits: 1,
 });
 
@@ -786,7 +788,7 @@ function InsightItem({
 
   return (
     <dl
-      className={`rounded-lg border border-border bg-background p-4 shadow-sm ${className}`}
+      className={`rounded-lg border border-border bg-background p-4 ${className}`}
     >
       <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
         <span

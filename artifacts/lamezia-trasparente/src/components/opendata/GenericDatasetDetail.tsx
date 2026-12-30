@@ -275,7 +275,7 @@ function SimpleBarChart({ chart }: { chart: ChartDefinition }) {
               />
             </div>
             <strong className="text-sm tabular-nums text-foreground">
-              {item.value.toLocaleString("it-IT")}
+              {item.value.toLocaleString("it-IT", { useGrouping: "always" })}
             </strong>
           </div>
         ))}
@@ -294,7 +294,7 @@ function FilePreview({ preview }: { preview: ChartDefinition["preview"] }) {
       <details>
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
           Anteprima del file · {rows.length} righe su{" "}
-          {count.toLocaleString("it-IT")}
+          {count.toLocaleString("it-IT", { useGrouping: "always" })}
         </summary>
         <div
           tabIndex={0}
@@ -337,7 +337,7 @@ function FilePreview({ preview }: { preview: ChartDefinition["preview"] }) {
 }
 
 function previewCell(value: unknown) {
-  if (typeof value === "number") return value.toLocaleString("it-IT");
+  if (typeof value === "number") return value.toLocaleString("it-IT", { useGrouping: "always" });
   return typeof value === "string" && value.trim() ? value : "—";
 }
 

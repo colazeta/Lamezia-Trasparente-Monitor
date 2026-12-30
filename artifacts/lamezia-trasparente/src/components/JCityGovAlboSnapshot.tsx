@@ -21,7 +21,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "medium",
   timeStyle: "short",
 });
-const NUMBER_FORMAT = new Intl.NumberFormat("it-IT");
+const NUMBER_FORMAT = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 
 export const JCITYGOV_ALBO_HEADING_ID = "albo-comune-rilevazione";
 

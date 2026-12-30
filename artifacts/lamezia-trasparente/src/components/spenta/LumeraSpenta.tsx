@@ -8,12 +8,15 @@ import {
 } from "react";
 import { Pause, Play } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
-import scena from "@/assets/spenta/scena.webp";
-import scenaMedia from "@/assets/spenta/scena-media.webp";
-import buio from "@/assets/spenta/buio.webp";
-import fiamma from "@/assets/spenta/fiamma.webp";
-import finestre from "@/assets/spenta/finestre.webp";
+import { withPublicBasePath } from "@/lib/publicBasePath";
 import "./lumeraSpenta.css";
+
+// Indirizzi fissi: li usa anche `public/senza-rete.js`.
+const scena = withPublicBasePath("/spenta/scena.webp");
+const scenaMedia = withPublicBasePath("/spenta/scena-media.webp");
+const buio = withPublicBasePath("/spenta/buio.webp");
+const fiamma = withPublicBasePath("/spenta/fiamma.webp");
+const finestre = withPublicBasePath("/spenta/finestre.webp");
 
 /** Le finestre accese del manifesto: x, y, larghezza e altezza su 1024 × 1140. */
 const WINDOWS = [
@@ -44,19 +47,6 @@ function windowStyle(
     backgroundPosition: `${percent(left / (WIDTH - width))} ${percent(top / (HEIGHT - height))}`,
     "--n": order,
   } as CSSProperties;
-}
-
-/**
- * Tiene pronta la scena al buio, 20 KB, per quando la rete manca. Parte a pagina
- * ferma e mai con il risparmio dati.
- */
-export function keepDarkScene() {
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-  if (connection?.saveData) return undefined;
-  const timer = window.setTimeout(() => {
-    new Image().src = buio;
-  }, 6000);
-  return () => window.clearTimeout(timer);
 }
 
 const still = () =>
@@ -150,11 +140,10 @@ export function LumeraSpenta({
       data-town={town}
       data-paused={paused}
       data-unsteady={unsteady}
-      data-long={title.length > 24}
       onPointerMove={blow}
     >
       <div className="sp-text civic-wrap">
-        <h1 id="sp-title">{title}</h1>
+        <h1 id="sp-title" aria-live="polite">{title}</h1>
         {children}
       </div>
       <div className="sp-stage">

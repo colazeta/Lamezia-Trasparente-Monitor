@@ -3,7 +3,7 @@ import { serieStorica, testate, type Episodio } from "@/lib/cronaca";
 import indice from "@/data/cronacaSpoglio.json";
 
 const breve = new Intl.DateTimeFormat("it-IT", { month: "short", timeZone: "UTC" });
-const formato = new Intl.NumberFormat("it-IT");
+const formato = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const numero = (n: number) => formato.format(n);
 const mese = (iso: string) => breve.format(new Date(iso + "-01"));
 const temi = [

@@ -1533,7 +1533,7 @@ try {
       await until("Retry action after a missing route module", async () =>
         await run(`
           const button = document.querySelector(arguments[0]);
-          return document.querySelector("main h1")?.textContent.includes("non è disponibile") &&
+          return document.querySelector("main h1")?.textContent.includes("non si apre") &&
             button?.textContent.trim() === "Ricarica la pagina";
         `, [retry]));
     } catch (error) {

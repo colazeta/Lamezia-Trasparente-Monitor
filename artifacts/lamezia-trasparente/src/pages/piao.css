@@ -15,7 +15,7 @@
   gap: 0.45rem;
   min-height: 2.75rem;
   color: var(--pi-blue);
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   font-weight: 630;
 }
 .pi-page a:hover,
@@ -30,7 +30,6 @@
 .pi-top,
 .pi-top div,
 .pi-controls,
-.pi-switch,
 .pi-out,
 .pi-related {
   display: flex;
@@ -66,7 +65,7 @@
   align-items: center;
   column-gap: 1rem;
   padding: 1.4rem clamp(1.45rem, 3.8vw, 3.6rem);
-  border-radius: 1.35rem;
+  border-radius: var(--corner-sheet);
   color: var(--paper);
   background: var(--deep);
   overflow: hidden;
@@ -74,7 +73,7 @@
 .pi-eyebrow,
 .pi-body h3,
 .pi-key h2 {
-  font-size: 0.75rem;
+  font-size: var(--type-12);
   font-weight: 710;
 }
 .pi-key h2 {
@@ -114,7 +113,7 @@
   flex-direction: column;
   gap: 0;
   padding: 0.35rem 0;
-  font-size: 0.886rem;
+  font-size: var(--type-14);
   font-weight: 500;
   border-bottom: 2px solid transparent;
 }
@@ -193,7 +192,7 @@
 }
 .pi-index,
 .pi-name {
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 570;
   letter-spacing: -0.02em;
 }
@@ -228,7 +227,7 @@
   gap: 1.4rem;
   margin: 0.8rem 0 1.75rem;
   background: var(--pi-tint);
-  border-radius: 0.9rem;
+  border-radius: var(--corner-panel);
   padding: 1.2rem clamp(1.1rem, 2vw, 1.8rem);
 }
 .pi-lead .pi-eyebrow {
@@ -252,7 +251,7 @@
 .pi-foot,
 .pi-method p,
 .pi-storia {
-  font-size: 0.94rem;
+  font-size: var(--type-15);
   color: var(--pi-dim);
 }
 .pi-lead p {
@@ -263,7 +262,7 @@
   background: var(--pi-blue);
   color: hsl(var(--background));
   padding: 0.4rem 1rem;
-  border-radius: 0.65rem;
+  border-radius: var(--radius);
   gap: 0.8rem;
 }
 .pi-lead button:hover {
@@ -272,71 +271,16 @@
 .pi-controls {
   gap: 1rem;
 }
-.pi-switch {
-  gap: clamp(1rem, 2.5vw, 2rem);
-}
-.pi-page .pi-switch button {
-  border-bottom: 3px solid transparent;
-  padding: 1rem 0;
-  gap: 0.5rem;
-  color: var(--pi-dim);
-  font-size: 1rem;
-}
-.pi-switch span {
-  font-size: 0.77rem;
-  line-height: 1.6;
-  min-width: 1.6rem;
-  border-radius: 1rem;
-  padding: 0 0.4rem;
-  background: hsl(var(--muted-foreground) / 0.11);
-  font-variant-numeric: tabular-nums;
-}
-.pi-page .pi-switch button:hover {
-  color: var(--pi-ink);
-}
-.pi-page .pi-switch [aria-pressed="true"] {
-  border-bottom-color: var(--pi-blue);
-  color: var(--pi-blue);
-}
-.pi-switch [aria-pressed="true"] span {
-  background: var(--pi-tint);
-}
 .pi-page .pi-filter {
   gap: 0.5rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   padding: 0 0.7rem;
   margin: 0.6rem 1rem 0.6rem 0;
-  border-radius: 0.55rem;
+  border-radius: var(--radius);
   background: var(--pi-tint);
 }
 .pi-filter + .pi-note {
   display: inline;
-}
-.pi-query {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0 0.8rem;
-  border: 1px solid var(--pi-rule);
-  border-radius: 0.5rem;
-  color: var(--pi-dim);
-  min-width: 0;
-}
-.pi-query:focus-within {
-  outline: 2px solid var(--pi-blue);
-}
-.pi-page .pi-query input {
-  min-height: 2.85rem;
-  outline: none;
-  border: none;
-  background: transparent;
-  color: var(--pi-ink);
-  width: 100%;
-  min-width: 0;
-  font: inherit;
-}
-.pi-query input::placeholder {
-  color: var(--pi-dim);
 }
 .pi-note {
   margin: 0.85rem 0;
@@ -363,7 +307,7 @@
 }
 .pi-code {
   white-space: nowrap;
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   color: var(--pi-blue);
   letter-spacing: 0.025em;
   font-variant-numeric: tabular-nums;
@@ -387,7 +331,7 @@
   grid-template-columns: auto 1fr;
   gap: 0.6rem 1.4rem;
   margin-top: 1rem;
-  font-size: 0.94rem;
+  font-size: var(--type-15);
 }
 .pi-body dt {
   font-weight: 650;
@@ -399,7 +343,7 @@
 .pi-check {
   background: var(--pi-tint);
   padding: 1.05rem 1.25rem;
-  border-radius: 0.75rem;
+  border-radius: var(--corner-panel);
   margin-top: 1.3rem;
 }
 .pi-storia {
@@ -433,7 +377,7 @@
   display: flex;
   list-style: none;
   padding: 0.55rem 0;
-  font-size: 1.05rem;
+  font-size: var(--type-17);
   color: var(--pi-ink);
 }
 .pi-method summary svg:last-child {
@@ -462,7 +406,7 @@
   padding: 0.4rem 0;
 }
 .pi-method li span {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   color: var(--pi-dim);
 }
 .pi-out {
@@ -474,13 +418,13 @@
   align-items: center;
   gap: 0.45rem;
   color: var(--pi-dim);
-  font-size: 0.86rem;
+  font-size: var(--type-14);
   font-weight: 560;
 }
 .pi-state[data-stato] {
   color: var(--tone);
   background: color-mix(in srgb, var(--tone) 8%, transparent);
-  border-radius: 1rem;
+  border-radius: var(--corner-sheet);
   padding: 0.28rem 0.7rem;
   width: fit-content;
 }
@@ -521,8 +465,7 @@
   .pi-wheel a .pi-segment,
   .pi-row svg,
   .pi-row,
-  .pi-lead button svg,
-  .pi-switch button {
+  .pi-lead button svg {
     transition:
       color 0.16s,
       background-color 0.16s,
@@ -549,7 +492,7 @@
     grid-template-columns: 1fr 1.13fr;
   }
   .pi-key button {
-    font-size: 0.77rem;
+    font-size: var(--type-12);
   }
   .pi-key button:not(:first-child) {
     padding-left: 0.8rem;
@@ -558,7 +501,7 @@
     width: calc(100% + 1.2rem);
   }
   .pi-name {
-    font-size: 15px;
+    font-size: var(--type-15);
   }
   .pi-controls {
     align-items: stretch;
@@ -593,7 +536,7 @@
     .pi-key h2 {
     justify-content: center;
     gap: 0.55rem;
-    font-size: .75rem;
+    font-size: var(--type-12);
   }
   .pi-wheel {
     width: 105%;
@@ -601,10 +544,10 @@
     margin: 0.5rem 0;
   }
   .pi-name {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
   .pi-index {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
   .pi-key {
     margin: 0 auto;
@@ -621,7 +564,7 @@
     font-size: clamp(.75rem, 3vw, 0.84rem);
   }
   .pi-key button strong {
-    font-size: 1.65rem;
+    font-size: var(--type-28);
     gap: 0.42rem;
   }
   .pi-key button:not(:first-child) {
@@ -652,7 +595,7 @@
   }
   .pi-page .pi-lead button {
     grid-area: 1/2;
-    font-size: 0.875rem;
+    font-size: var(--type-14);
     gap: 0.42rem;
     padding: 0;
     background: transparent;
@@ -660,7 +603,7 @@
   }
   .pi-lead p,
   .pi-note {
-    font-size: 0.88rem;
+    font-size: var(--type-14);
   }
   .pi-lead {
     padding: 0.35rem 1rem 1.1rem;
@@ -686,22 +629,7 @@
   }
   .pi-top :is(button, a) {
     gap: 0.25rem;
-    font-size: 0.8rem;
-  }
-  .pi-switch {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    align-items: stretch;
-    gap: 0.15rem;
-  }
-  .pi-page .pi-switch button {
-    justify-content: space-between;
-    flex-direction: column;
-    font-size: clamp(0.76rem, 3.35vw, 0.92rem);
-    gap: 0.45rem;
-    line-height: 1.2;
-    padding: 0.65rem 0.02rem;
-    hyphens: auto;
+    font-size: var(--type-13);
   }
   .pi-page .pi-row {
     grid-template-columns: 2.7rem 1fr 1.35rem;
@@ -710,7 +638,7 @@
   }
   .pi-state {
     grid-area: 2/2;
-    font-size: 0.78rem;
+    font-size: var(--type-12);
   }
   .pi-state[data-stato] {
     padding: 0.18rem 0.55rem;
@@ -733,7 +661,7 @@
   }
   .pi-feature {
     margin-inline: -0.5rem;
-    border-radius: 1rem;
+    border-radius: var(--corner-sheet);
   }
   .pi-lead {
     margin-inline: -0.5rem;
@@ -745,20 +673,17 @@
     gap: 0.46rem;
   }
   .pi-top :is(button, a) {
-    font-size: 0.76rem;
+    font-size: var(--type-12);
   }
   .pi-top button svg,
   .pi-key button span svg {
     display: none;
   }
   .pi-key button {
-    font-size: .75rem;
+    font-size: var(--type-12);
   }
   .pi-feature {
     padding-inline: 0.6rem;
-  }
-  .pi-switch {
-    grid-template-columns: 1.5fr 1fr 1fr;
   }
 }
 
@@ -780,7 +705,7 @@
   text-align: left;
   font-weight: 650;
   color: var(--pi-ink);
-  font-size: 1rem;
+  font-size: var(--type-16);
 }
 .pi-page .pi-step {
   display: grid;
@@ -796,7 +721,7 @@
 }
 .pi-step small {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   font-weight: 400;
   color: var(--pi-dim);
 }
@@ -832,4 +757,7 @@
   .pi-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
+}
+.civic-service-shell .pi-switch.civic-views {
+  border-bottom-color: transparent;
 }

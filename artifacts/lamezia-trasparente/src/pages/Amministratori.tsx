@@ -101,19 +101,14 @@ export function Amministratori() {
     >
       <div role="search" aria-label="Rubrica civica" className="people-tools">
         <label>
-          <span className="relative block">
-            <Search
-              aria-hidden="true"
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
+          <span className="civic-search">
+              <Search aria-hidden="true" />
             <Input
               ref={field}
               type="search"
               maxLength={120}
               placeholder="Nome o cognome"
               aria-label="Cerca soggetti per nome"
-              className="pl-10 font-normal shadow-none"
               value={search}
               onChange={(e) => update("q", e.target.value)}
             />
@@ -133,7 +128,7 @@ export function Amministratori() {
         <div
           role="group"
           aria-label="Filtra per ruolo"
-          className="people-roles"
+          className="people-roles civic-views"
         >
           {roles.map(([id, label]) => (
             <button
@@ -204,7 +199,7 @@ export function Amministratori() {
                             {result && (
                               <span className="font-medium text-primary">
                                 {" · "}
-                                {result.total.toLocaleString("it-IT")}{" "}
+                                {result.total.toLocaleString("it-IT", { useGrouping: "always" })}{" "}
                                 {result.list
                                   ? "preferenze"
                                   : "voti per la candidatura a sindaco · Primo turno"}

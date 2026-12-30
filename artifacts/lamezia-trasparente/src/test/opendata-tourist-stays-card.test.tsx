@@ -42,13 +42,13 @@ describe("Lamezia tourist stays pilot", () => {
   it("displays the peak night count and lets readers select any other month", () => {
     render(<TouristStaysDatasetCard />);
     expect(screen.getAllByRole("radio")).toHaveLength(data.months.length);
-    expect(screen.getByRole("radio", { name: /agosto, 7089 arrivi, 13\.683 notti/ })).toBeChecked();
-    const january = screen.getByRole("radio", { name: /gennaio, 2398 arrivi, 4004 notti/ });
+    expect(screen.getByRole("radio", { name: /agosto, 7\.089 arrivi, 13\.683 notti/ })).toBeChecked();
+    const january = screen.getByRole("radio", { name: /gennaio, 2\.398 arrivi, 4\.004 notti/ });
     fireEvent.click(january);
     expect(january).toBeChecked();
     const readout = screen.getByRole("status");
-    expect(readout).toHaveTextContent("2398 arrivi");
-    expect(readout).toHaveTextContent("4004 notti");
+    expect(readout).toHaveTextContent("2.398 arrivi");
+    expect(readout).toHaveTextContent("4.004 notti");
   });
 
   it("shows clear definitions, a coverage warning and a traceable CSV", () => {
@@ -62,7 +62,7 @@ describe("Lamezia tourist stays pilot", () => {
     expect(monthDisclosure.closest("details")?.open).toBe(true);
     const table = screen.getByRole("table", { name: /Arrivi e pernottamenti per mese/ });
     expect(within(table).getAllByRole("row")).toHaveLength(13);
-    expect(within(table).getByRole("row", { name: /agosto 7089 13\.683/ })).toBeVisible();
+    expect(within(table).getByRole("row", { name: /agosto 7\.089 13\.683/ })).toBeVisible();
     const distribution = OPEN_DATA_DATASET_REGISTRY.find(({ id }) => id === "lamezia-tourist-stays-2025")?.distributions?.[0];
     expect(distribution?.downloadName).toBe("lamezia-arrivi-pernottamenti-2025.csv");
     const rows = csv.trimEnd().split("\n");
