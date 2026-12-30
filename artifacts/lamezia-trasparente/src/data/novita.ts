@@ -45,7 +45,7 @@ export const RELEASES: readonly NewsItem[] = [
     title: "Un’apertura per ogni zona",
     text: "39 vedute disegnate sul rilievo e sulle case vere. La città è di notte, accesa solo la zona aperta.",
     href: "/zone",
-    ref: 0,
+    ref: 2764,
   },
   {
     on: "2026-12-30",
