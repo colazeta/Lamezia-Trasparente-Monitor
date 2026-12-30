@@ -1168,8 +1168,17 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4276",
       documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
     });
-    expect(last?.contextResearch.checkedAt).toBe("2026-12-30T04:56:00+01:00");
-    expect(last?.contextResearch.articles).toHaveLength(5);
+    expect(last?.contextResearch.checkedAt).toBe("2026-12-30T10:54:00+01:00");
+    expect(last?.contextResearch.articles).toHaveLength(6);
+    expect(last?.contextResearch.articles.filter(({ url }) => url.endsWith("/71065/"))).toEqual([
+      expect.objectContaining({
+        publisher: "LameziaInforma",
+        publishedAt: "2026-12-29T08:00:00+01:00",
+        relationship: "same_session",
+        relevanceNote: expect.stringMatching(/Morelli.*portualità.*Non attesta/),
+      }),
+    ]);
+    expect(first?.contextResearch.articles.some(({ url }) => url.endsWith("/71065/"))).toBe(false);
     const december30Preview = "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/30/lamezia-terme-consiglio-comunale-infuocato-su-attivita-culturali-e-di-fine-anno-12ff085f-5a90-49ac-9784-dfaf76a0b810/";
     expect(first?.contextResearch.articles.filter(({ url }) => url === december30Preview)).toEqual([
       expect.objectContaining({
