@@ -7,6 +7,7 @@ import {
   testate,
   voci,
   vuoti,
+  soloNelComune,
   zoneDellEpisodio,
   type Episodio,
 } from "./cronaca";
@@ -83,7 +84,10 @@ const colonne: [string, (e: Episodio, pagina: string) => string][] = [
   ["descrizione", (e) => e.summary],
   ["codici", (e) => e.tipi.map((t) => t.codice).join(" | ")],
   ["tipologie", (e) => e.tipi.map((t) => t.tipologia).join(" | ")],
-  ["zona", (e) => nomiZone(zoneDellEpisodio(e))],
+  ["zona", (e) => {
+    const comune = soloNelComune(e);
+    return comune ? `${comune.nome}, una delle ${comune.zone.length} zone` : nomiZone(zoneDellEpisodio(e));
+  }],
   ["luogo", (e) => e.luogo.nome],
   ["precisione_luogo", (e) => e.luogo.livello],
   ["fase", (e) => e.fase?.nome ?? ""],

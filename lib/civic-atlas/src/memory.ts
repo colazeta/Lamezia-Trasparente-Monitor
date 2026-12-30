@@ -1,4 +1,4 @@
-import { filterAtlas, geoMode, placeIdsForRecord } from "./query";
+import { filterAtlas, geoMode, placeIdsForRecord, zoneWeights } from "./query";
 import type { CivicIndex, CivicRecord } from "./types";
 import type { GeoMatch } from "./geography";
 
@@ -112,6 +112,7 @@ export function activitySeries(records: CivicRecord[], monthly: boolean) {
 }
 
 type UnitMap = Map<string, Set<string>>;
+/** A meeting has many records: a place that comes back in a debate counts once. */
 function addUnit(units: UnitMap, key: string | undefined, ids: string[]) {
   if (!key || !ids.length) return;
   const set = units.get(key) ?? new Set<string>();
@@ -121,11 +122,13 @@ function addUnit(units: UnitMap, key: string | undefined, ids: string[]) {
 
 // Fractional counting applies to shares only. The profile always shows the
 // complete document in each relevant place. No splitting of actual euros.
-function allocate(units: UnitMap) {
+function allocate(units: UnitMap, weigh: (ids: Set<string>) => Map<string, number>) {
   const weights = new Map<string, number>();
-  for (const areas of units.values()) {
-    for (const id of areas)
-      weights.set(id, (weights.get(id) ?? 0) + 1 / areas.size);
+  for (const ids of units.values()) {
+    const areas = weigh(ids);
+    const total = [...areas.values()].reduce((n, weight) => n + weight, 0);
+    for (const [id, weight] of areas)
+      weights.set(id, (weights.get(id) ?? 0) + weight / total);
   }
   return weights;
 }
@@ -195,11 +198,15 @@ export function territoryComparison(
       if (!grouped.has(id)) grouped.set(id, []);
       grouped.get(id)!.push(row);
     }
-    addUnit(administrative, attentionKey(row), ids);
-    addUnit(demand, demandKey(row), ids);
+    // Zones are weighed on the places of the whole unit, once they are all known.
+    const areas = level !== "zone" ? ids : ids.length ? row.placeIds : [];
+    addUnit(administrative, attentionKey(row), areas);
+    addUnit(demand, demandKey(row), areas);
   }
-  const attentionWeights = allocate(administrative);
-  const demandWeights = allocate(demand);
+  const weigh = (ids: Set<string>) =>
+    level === "zone" ? zoneWeights(data, ids) : new Map([...ids].map((id) => [id, 1]));
+  const attentionWeights = allocate(administrative, weigh);
+  const demandWeights = allocate(demand, weigh);
   // Denominator restricted to the same set of places with positive observed
   // population. Preserve weights assigned outside that set as exclusions.
   const comparableAttention = [...withPopulation].reduce(

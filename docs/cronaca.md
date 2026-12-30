@@ -41,7 +41,10 @@ Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a un
 
 (#2413) Il titolare chiede di non inventare aree geografiche. **Una zona entra solo con il perimetro di una fonte.** Se il nome usato dalla stampa non ne ha uno, vale la zona ufficiale più piccola che lo contiene. L’elenco dichiara sempre di chi è.
 
-Il filtro per [zona di analisi](geo/zone-di-analisi.md) non aggiunge perimetri: dice in quale zona cade il luogo già indicato dalla fonte. Gli episodi noti solo a Nicastro, a Sambiase o nel comune non hanno una zona.
+Il filtro per [zona di analisi](geo/zone-di-analisi.md) non aggiunge perimetri: dice in quale zona cade il luogo già indicato dalla fonte. Anche la mappa parte dalle zone, con i luoghi scritti nelle fonti come dettaglio.
+
+- Un episodio noto solo «a Nicastro», «a Sambiase» o «a Sant’Eufemia» si divide fra le zone comprese, in base ai residenti. La pagina dice quanti sono.
+- Chi è noto solo nel comune non ha una zona.
 
 | Luogo | Perimetro | Fonte |
 | --- | --- | --- |

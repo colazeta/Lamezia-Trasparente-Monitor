@@ -59,15 +59,19 @@ import {
 } from "@/lib/vivere";
 import { zonaInPunto } from "@/lib/zonaInPunto";
 import { zoneInOrdine } from "@/lib/zoneCitta";
+import { comuneScritto, inZona } from "@/lib/zoneDiLuogo";
 import { SectionCover } from "@/components/layout/SectionCover";
 import "./vivere.css";
 
 const zoneOf = (place: EventPlace) => zonaInPunto(place.point);
+/** Senza un punto vale il nome scritto dalla fonte: «a Sant’Eufemia» è una delle sue zone. */
+const isIn = (place: EventPlace, id: string) =>
+  place.point ? zoneOf(place)?.id === id : inZona(comuneScritto(place.area), id);
 const inZone = (id: string) =>
-  id ? events.filter((e) => zoneOf(places[e.place])?.id === id) : events;
+  id ? events.filter((e) => isIn(places[e.place], id)) : events;
 /** Solo le zone che hanno avuto almeno un appuntamento. */
 const zones = zoneInOrdine.filter((z) =>
-  events.some((e) => zoneOf(places[e.place]) === z),
+  events.some((e) => isIn(places[e.place], z.id)),
 );
 
 const AgendaMap = lazy(() => import("@/components/vivere/AgendaMap"));

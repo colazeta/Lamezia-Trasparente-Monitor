@@ -62,10 +62,10 @@ export function Posizioni({ posizioni }: { posizioni: NonNullable<Quadro["posizi
     <>
       <h3>Quanto è precisa la posizione</h3>
       <div className="au-barra" aria-hidden>
-        {posizioni.map(({ nome, n }) => <i key={nome} data-grado={nome} style={{ flexGrow: n }} />)}
+        {posizioni.map(({ nome, n, grado = nome }) => <i key={nome} data-grado={grado} style={{ flexGrow: n }} />)}
       </div>
       <ul className="au-posizioni">
-        {posizioni.map(({ nome, n }) => <li key={nome}><i aria-hidden data-grado={nome} /> {nome} <b>{numero(n, 0)}</b></li>)}
+        {posizioni.map(({ nome, n, grado = nome }) => <li key={nome}><i aria-hidden data-grado={grado} /> {nome} <b>{numero(n, 0)}</b></li>)}
       </ul>
     </>
   );
