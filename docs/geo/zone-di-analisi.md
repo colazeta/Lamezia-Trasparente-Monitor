@@ -153,7 +153,7 @@ Regole comuni:
 
 ## I confronti di Oggi
 
-«Zona per zona», nella pagina iniziale, estrae tre statistiche. Per ognuna mostra dove il valore è più alto, dove è più basso e la città intera. Sotto, una scala con tutte le zone: parte da una zona a caso e si scorre per leggere le altre.
+«Zona per zona», nella pagina iniziale, estrae tre statistiche. Per ognuna mostra dove il valore è più alto, dove è più basso e la città intera. Sotto, una scala con tutte le zone: parte da una zona a caso e si scorre per leggere le altre. Le due frecce passano una zona alla volta, anche fra chi ha lo stesso valore.
 
 - **Una sola unità.** Si parla sempre di zone, tutte insieme. Quartieri e frazioni non fanno due classifiche: lo ha deciso il responsabile il 30 dicembre 2026.
 - **Quando cambiano.** A ogni apertura, a ogni nuovo giorno e con «Altri tre confronti». Il dispositivo ricorda che cosa è già uscito e parte da ciò che manca. L’elenco resta nel browser.

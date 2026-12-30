@@ -43,7 +43,7 @@ export const RELEASES: readonly NewsItem[] = [
     branch: "sito",
     kind: "revision",
     title: "Zona per zona, in Oggi",
-    text: "A ogni apertura tre statistiche diverse: dove il valore è più alto, dove è più basso e tutte le altre zone.",
+    text: "A ogni apertura tre statistiche diverse: il massimo, il minimo e tutte le altre zone da scorrere.",
     href: "/",
     ref: 2781,
   },

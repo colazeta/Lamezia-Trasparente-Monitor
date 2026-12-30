@@ -1886,6 +1886,7 @@ try {
     return scale.querySelector("a").textContent.startsWith(name);
   `));
   await checkLayout(".oggi-zone .oz-scala a");
+  await checkLayout(".oggi-zone .oz-qui button:last-child");
   await checkLayout(".oggi-zone .oz-scelta button:last-child");
   await tap(".oggi-zone .oz-scelta button:last-child");
   await until("Oggi draws again", async () => JSON.stringify(await drawnTopics()) !== JSON.stringify(firstDraw));

@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState, type CSSProperties } from "react";
-import { Shuffle } from "lucide-react";
+import { ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { Link } from "wouter";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { confronti, pariMerito, pescaNuovi, type Estratto, type Voce } from "@/lib/atlante/confronti";
@@ -29,10 +29,11 @@ function Scala({ voci, citta, partenza }: Estratto) {
   const x = (valore: number) => (100 * (valore - basso)) / (alto - basso);
   const vicina = (punto: number) => voci.reduce((scelta, v, i) =>
     Math.abs(x(v.valore) - punto) < Math.abs(x(voci[scelta].valore) - punto) ? i : scelta, 0);
+  const sposta = (passo: number) => vai(Math.max(0, Math.min(ultima, qui + passo)));
   return (
-    <div className="oz-scala" style={{ "--citta": x(citta.valore) + "%", "--qui": x(voce.valore) + "%" } as CSSProperties}>
+    <div className="oz-scala" style={{ "--citta": x(citta.valore) + "%" } as CSSProperties}>
       <p>Tutta Lamezia {citta.testo}</p>
-      <div>
+      <div className="oz-punti">
         <i aria-hidden data-citta />
         {voci.map(({ zona, valore }, i) => (
           <i key={zona.id} aria-hidden data-ruolo={i === 0 ? "Massimo" : i === ultima ? "Minimo" : undefined} style={{ left: x(valore) + "%" }} />
@@ -45,11 +46,16 @@ function Scala({ voci, citta, partenza }: Estratto) {
             const passo = PASSI[e.key];
             if (!passo) return;
             e.preventDefault();
-            vai(Math.max(0, Math.min(ultima, qui + passo)));
+            sposta(passo);
           }}
         />
       </div>
-      <Link href={`/zone/${voce.zona.id}`}>{voce.zona.nome} <span>{voce.testo}</span></Link>
+      {/* I passi raggiungono anche chi è a pari merito, che sulla scala sta nello stesso punto. */}
+      <div className="oz-qui">
+        <button type="button" aria-label="Zona più in basso" disabled={qui === ultima} onClick={() => sposta(1)}><ChevronLeft aria-hidden size={18} /></button>
+        <Link href={`/zone/${voce.zona.id}`}>{voce.zona.nome} <span>{voce.testo}</span></Link>
+        <button type="button" aria-label="Zona più in alto" disabled={qui === 0} onClick={() => sposta(-1)}><ChevronRight aria-hidden size={18} /></button>
+      </div>
     </div>
   );
 }

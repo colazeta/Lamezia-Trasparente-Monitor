@@ -107,6 +107,15 @@ describe("Zona per zona", () => {
     expect(letta()).toHaveAttribute("href", estremo("Massimo"));
     for (let i = 0; i < 40; i++) fireEvent.keyDown(scala, { key: "ArrowLeft" });
     expect(letta()).toHaveAttribute("href", estremo("Minimo"));
+    // Con le frecce a schermo si passa una zona alla volta, anche fra chi ha lo stesso valore.
+    const lette = new Set([letta().getAttribute("href")]);
+    expect(screen.getByRole("button", { name: "Zona più in basso" })).toBeDisabled();
+    const sale = screen.getByRole("button", { name: "Zona più in alto" });
+    while (!sale.hasAttribute("disabled")) {
+      fireEvent.click(sale);
+      lette.add(letta().getAttribute("href"));
+    }
+    expect(lette.size).toBe(Number(/^Fra (\d+) zone/.exec(screen.getByText(/^Fra \d+ zone, /).textContent!)![1]));
     expect(scala.getAttribute("aria-valuetext")).toBe(letta().textContent!.replace(/ (?=\S+( €)?$)/, ", "));
   });
 
