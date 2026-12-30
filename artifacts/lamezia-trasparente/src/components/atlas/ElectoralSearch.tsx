@@ -190,7 +190,7 @@ export function ElectoralSearch({
           spellCheck={false}
           enterKeyHint="search"
           className="block h-11 w-full rounded-xl border border-border bg-slate-100/80 pl-10 pr-9 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/10 sm:text-sm dark:bg-muted [&::-webkit-search-cancel-button]:appearance-none"
-          placeholder="Cerca via, sezione o lista"
+          placeholder="Cerca via, zona o lista"
           value={query}
           onChange={(e) => update(e.target.value)}
         />
