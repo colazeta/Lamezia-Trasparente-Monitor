@@ -49,27 +49,29 @@ describe("precipitation series", () => {
     ]} />);
     const section = screen.getByRole("region", { name: "Precipitazioni · 2026" });
     expect(within(section).getByText(/Totale parziale/)).toBeVisible();
-    expect(within(section).getByText("2/31 giorni · parziale")).toBeVisible();
-    fireEvent.click(within(section).getByRole("button", { name: "Giornaliera" }));
+    expect(within(section).getByText("2 giorni su 31")).toBeVisible();
+    expect(within(section).getByText("2/31 · parziale")).toBeInTheDocument();
+    fireEvent.click(within(section).getByRole("button", { name: "Giorni" }));
     expect(within(section).getByLabelText("Mese delle precipitazioni")).toHaveValue("12");
-    const list = within(section).getByRole("list", { name: "Precipitazioni giornaliere del mese" });
-    expect(within(list).getByText("0 mm")).toBeVisible();
-    expect(within(list).getByText("3,5 mm")).toBeVisible();
-    expect(within(list).getAllByText("Non disponibile")).toHaveLength(29);
+    const days = within(section).getByRole("group", { name: "Precipitazioni giornaliere del mese" });
+    // Zero è un dato; un giorno senza misura non è una colonna a zero.
+    expect(within(days).getAllByRole("radio")).toHaveLength(2);
+    expect(within(days).getByRole("radio", { name: "1 dicembre: 0 mm" })).not.toBeChecked();
+    expect(within(days).getByRole("radio", { name: "2 dicembre: 3,5 mm" })).toBeChecked();
+    expect(days.querySelectorAll("[data-empty]")).toHaveLength(29);
   });
 
   it("uses a single scale for observed and reference bars across months", () => {
     const reference = Array.from({ length: 30 }, (_, i) => monthRecords(1991 + i, 1, 1)).flat();
     render(<PrecipitationSeries year={2026} records={[...reference, ...monthRecords(2026, 1, 2)]} />);
     const section = screen.getByRole("region", { name: "Precipitazioni · 2026" });
-    const tracks = within(section).getByRole("list", { name: "Totali mensili delle precipitazioni" })
-      .querySelectorAll("[data-precipitation-track]");
-    const observed = tracks[0];
-    const normal = tracks[1];
-    expect(observed.firstElementChild).toHaveStyle({ width: "100%" });
-    expect(normal.firstElementChild).toHaveStyle({ width: "50%" });
-    expect(observed.parentElement?.className).toContain("grid-cols-[minmax(0,1fr)_8.5rem]");
-    expect(normal.parentElement?.className).toBe(observed.parentElement?.className);
+    const january = within(section).getByRole("radio", { name: "Gennaio: 62 mm, di solito 31 mm" });
+    const column = january.parentElement!;
+    const observed = column.querySelector<HTMLElement>(".ds-stack i")!;
+    const normal = column.querySelector<HTMLElement>(".ds-before")!;
+    // Stessa scala: la media, metà della pioggia caduta, sta a metà colonna.
+    const height = Number.parseFloat(observed.style.height.replace("calc(", ""));
+    expect(Number.parseFloat(normal.style.bottom) * 2).toBeCloseTo(height, 3);
   });
 
   it("shows the precipitation series in the actual climate card and follows its year selector", () => {

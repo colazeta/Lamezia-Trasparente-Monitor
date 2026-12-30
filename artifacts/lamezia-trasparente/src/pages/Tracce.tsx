@@ -5,7 +5,7 @@ import { textures } from "@/assets/tracce";
 import castle from "@/assets/tracce/castello.webp";
 import { Luoghi } from "@/components/tracce/Luoghi";
 import { MoreLinks } from "@/components/tracce/MoreLinks";
-import type { Sight, Source } from "@/data/tracce";
+import { traceHref, type Sight, type Source } from "@/data/tracce";
 import { placeHref, places } from "@/data/tracceLuoghi";
 import { chronology, dateOf, kindOf, spans, summaries } from "@/data/tracceTempo";
 import { comparisons } from "@/lib/historyInventory";
@@ -82,7 +82,7 @@ function Overview() {
   );
 }
 
-function Trace({ sight, open }: { sight: Sight; open: boolean }) {
+function Trace({ sight, open, found }: { sight: Sight; open: boolean; found: boolean }) {
   return (
     <details className="tr-voce" id={sight.id} data-tipo={kindOf(sight)} open={open || undefined}>
       <summary>
@@ -110,11 +110,19 @@ function Trace({ sight, open }: { sight: Sight; open: boolean }) {
             </Link>
           )}
           {sight.related && <MoreLinks items={sight.related} />}
-          {comparisons(sight.id).map(({ sight: other }) => (
-            <a className="tr-more" href={"#" + other.id} key={other.id}>
-              Confronta con «{other.title}»
-            </a>
-          ))}
+          {comparisons(sight.id).map(({ sight: other }) => {
+            const text = <>Confronta con «{other.title}»</>;
+            // Dentro una ricerca l’altra traccia può non esserci: si torna alla linea intera.
+            return found ? (
+              <Link className="tr-more" href={traceHref(other.id)} key={other.id}>
+                {text}
+              </Link>
+            ) : (
+              <a className="tr-more" href={"#" + other.id} key={other.id}>
+                {text}
+              </a>
+            );
+          })}
           {sight.sources.map((source) => (
             <SourceLink key={source.url} source={source} />
           ))}
@@ -125,7 +133,7 @@ function Trace({ sight, open }: { sight: Sight; open: boolean }) {
 }
 
 /** Le ancore aprono la traccia, da un’altra pagina e da un confronto. */
-function useAnchors() {
+function useAnchors(query: string) {
   useEffect(() => {
     function reach() {
       const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
@@ -136,13 +144,13 @@ function useAnchors() {
     reach();
     window.addEventListener("hashchange", reach);
     return () => window.removeEventListener("hashchange", reach);
-  }, []);
+  }, [query]);
 }
 
 function Timeline() {
-  useAnchors();
   const [path, navigate] = useLocation();
   const query = new URLSearchParams(useSearch()).get("q") ?? "";
+  useAnchors(query);
   const words = fold(query).split(/\s+/).filter(Boolean);
   const layers = chronology
     .map((period) => ({
@@ -191,7 +199,12 @@ function Timeline() {
             </header>
             {!words.length && <p className="tr-inizio">{summaries[p.id]}</p>}
             {sights.map((s) => (
-              <Trace key={s.id} sight={s} open={words.length > 0 && total < 4} />
+              <Trace
+                key={s.id}
+                sight={s}
+                open={words.length > 0 && total < 4}
+                found={words.length > 0}
+              />
             ))}
             {!words.length && p.names && (
               <details className="tr-voce" data-tipo="nome">

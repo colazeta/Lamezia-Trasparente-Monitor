@@ -144,7 +144,7 @@ export function Natale() {
         <h2 id="na-tavola">A tavola</h2>
         <ul className="na-dishes">
           {piatti.map((dish) => (
-            <li key={dish.id}>
+            <li key={dish.id} id={dish.id}>
               <Picture name={dish.image} alt={dish.alt} />
               <h3>
                 {dish.title} <span>{dish.italian}</span>
@@ -160,7 +160,7 @@ export function Natale() {
         <h2 id="na-canti">I canti</h2>
         <div className="na-songs">
           {canti.map((song) => (
-            <article key={song.id}>
+            <article key={song.id} id={song.id}>
               <Picture name={song.image} alt={song.alt} />
               <h3>{song.title}</h3>
               <p>{song.text}</p>

@@ -519,7 +519,47 @@ function safeEdition(body) {
   );
 }
 
-async function archiveResponse(request, env) {
+// One signed text per sitting, replaced or withdrawn on its own. It lasts for
+// years: no-store keeps a withdrawal effective at the next visit.
+const sessionPath = /^\/api\/archivio-sedute\/((?:albo|editorial)-[a-z0-9-]{1,135})$/;
+
+function safeSessionText(body, session) {
+  if (!exactFields(body, "days format maker people session until updated") ||
+      body.format !== "lt-seduta-1" || body.session !== session) return false;
+  const string = (s, max) => typeof s === "string" && s.trim() && s.length <= max &&
+    !/[<>@\u0000-\u0008\u000b-\u000c\u000e-\u001f\u007f\u200b-\u200f\u202a-\u202e]|https?:\/\//i.test(s);
+  const list = (a, min, max, ok) => Array.isArray(a) && a.length >= min && a.length <= max && a.every(ok);
+  const day = d => typeof d === "string" && /^\d{4}-\d\d-\d\d$/.test(d) &&
+    Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d && Date.parse(d) <= Date.now();
+  if (typeof body.until !== "string" || !/^\d{4}-\d\d-\d\dT00:00:00\+00:00$/.test(body.until)) return false;
+  const remaining = Date.parse(body.until) - Date.now();
+  if (!(remaining > 0 && remaining <= 3660 * 86400000)) return false;
+  if (!day(body.updated) || !string(body.maker, 140)) return false;
+  if (!list(body.people, 0, 200, p => list(p, 2, 2, v => string(v, 80)) && /^[a-z]+(?:-[a-z]+)+$/.test(p[0]))) return false;
+  const voices = new Set(["presidenza", ...body.people.map(p => p[0])]);
+  if (voices.size !== body.people.length + 1 ||
+      new Set((body.days ?? []).map?.(d => d?.day)).size !== body.days?.length) return false;
+  return list(body.days, 1, 10, d => {
+    let last = 0;
+    const keys = new Set();
+    return exactFields(d, "chapters day video") && day(d.day) &&
+      (d.video === null || (typeof d.video === "string" && /^[\w-]{11}$/.test(d.video))) &&
+      list(d.chapters, 1, 200, c =>
+        exactFields(c, "act key title turns") && string(c.title, 300) &&
+        typeof c.key === "string" && /^[a-z0-9-]{1,40}$/.test(c.key) && !keys.has(c.key) && keys.add(c.key) &&
+        (c.act === null || (Number.isSafeInteger(c.act) && c.act > 0)) &&
+        list(c.turns, 1, 5000, t => {
+          if (!exactFields(t, "by ms read text who") || !Number.isInteger(t.ms) ||
+              t.ms < last || t.ms > 86400000 || typeof t.read !== "boolean") return false;
+          last = t.ms;
+          if (t.text === null) return t.who === null && t.by === null && !t.read;
+          return string(t.text, 4000) && (t.who === null ? t.by === null :
+            voices.has(t.who) && ["presidenza","rilettura"].includes(t.by));
+        }));
+  });
+}
+
+async function archiveResponse(request, env, session = null) {
   const headers = { ...archiveHeaders, "Content-Type": "application/json; charset=utf-8" };
   const closed = () => new Response(null, {status:503, headers});
   if (!["GET","HEAD"].includes(request.method)) {
@@ -527,15 +567,21 @@ async function archiveResponse(request, env) {
   }
   try {
     if (!env.SEDUTE_VERIFY_KEY || !env.SEDUTE || new URL(request.url).search) return closed();
-    const raw = await env.SEDUTE.get("current");
+    const raw = await env.SEDUTE.get(session ? "seduta:" + session : "current");
+    // No text for this sitting is an ordinary answer, not a failure.
+    if (session && !raw) return new Response(null, {status:204, headers});
     if (!raw || raw.length > 4194304) return closed();
     const envelope = JSON.parse(raw);
     if (!exactFields(envelope, "payload signature") || typeof envelope.payload !== "string") return closed();
     const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const key = await crypto.subtle.importKey("raw", bytes(env.SEDUTE_VERIFY_KEY), "Ed25519", false, ["verify"]);
-    const signed = new TextEncoder().encode("LT-edition-v1\x00" + envelope.payload);
+    const signed = new TextEncoder().encode((session ? "LT-seduta-v1\x00" : "LT-edition-v1\x00") + envelope.payload);
     if (!await crypto.subtle.verify("Ed25519", key, bytes(envelope.signature), signed)) return closed();
     const edition = JSON.parse(envelope.payload);
+    if (session) {
+      if (!safeSessionText(edition, session)) return closed();
+      return new Response(request.method === "HEAD" ? null : JSON.stringify(edition), {headers});
+    }
     if (!safeEdition(edition)) return closed();
     const {version, expires, items} = edition;
     return new Response(request.method === "HEAD" ? null : JSON.stringify({version, expires, items}), {headers});
@@ -550,6 +596,8 @@ export default {
     const pathname = url.pathname;
 
     if (pathname === "/api/archivio-sedute") return archiveResponse(request, env);
+    const sitting = sessionPath.exec(pathname);
+    if (sitting) return archiveResponse(request, env, sitting[1]);
     if (pathname === "/archivio-sedute" || pathname === "/archivio-sedute/") {
       const index = new URL("/", url);
       const shell = await env.ASSETS.fetch(new Request(index, {method: "GET"}));

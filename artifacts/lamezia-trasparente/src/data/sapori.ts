@@ -401,6 +401,10 @@ export type Product = {
   name: string;
   text: string;
   source: FoodSource;
+  /** Identificativi dell’Atlante per i comuni nominati dal disciplinare. */
+  places?: string[];
+  /** Titolo del disciplinare, quando la fonte lo apre. */
+  specification?: string;
 };
 
 export const products: Product[] = [
@@ -436,6 +440,8 @@ export const products: Product[] = [
       label: "Gazzetta Ufficiale",
       url: "https://www.gazzettaufficiale.it/eli/gu/2026/07/30/175/sg/pdf",
     },
+    places: ["comune:079160"],
+    specification: "Disciplinare dell’Olio Lametia DOP",
   },
   {
     id: "vino",
@@ -445,6 +451,8 @@ export const products: Product[] = [
       label: "Disciplinare, copia AIS",
       url: "https://aisitalia.it/Disciplinari/Calabria/Lamezia.pdf",
     },
+    places: ["comune:079160"],
+    specification: "Disciplinare del vino Lamezia DOC",
   },
   {
     id: "clementine",

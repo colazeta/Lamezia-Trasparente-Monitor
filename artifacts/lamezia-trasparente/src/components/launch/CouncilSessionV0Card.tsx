@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import { SessionCoverage, SessionPlayer } from "./SessionCoverage";
+import { SessionCoverage, SessionPlayer, otherMedia } from "./SessionCoverage";
 import { SessionReplay } from "./SessionReplay";
 import { recordingsFor } from "@/data/sessionRecordings";
 import { Link } from "wouter";
@@ -23,9 +23,11 @@ import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { SourceLink } from "@/components/civic/SourceLink";
 import { isClosedAlboAct } from "@/lib/scadenze";
 import "./sessionProgramme.css";
-import { VoteAgenda } from "./SessionVotes";
-import { sittingId } from "@/data/sessionVotes";
-import { ListOrdered, Files, AudioLines, Landmark, BookOpen } from "lucide-react";
+import { SessionVoteList, VoteAgenda } from "./SessionVotes";
+import { decisionsOf } from "@/data/sessionVotes";
+import { summaryOf } from "@/data/sessionSummaries";
+import { SessionBrief } from "./SessionBrief";
+import { ListOrdered, AudioLines, Landmark, BookOpen, Vote, ListChecks } from "lucide-react";
 import {
   councilSessionV0DemoFixture,
   councilSessionV0FieldStatusLabels,
@@ -284,11 +286,14 @@ function SessionMark({ session }: { session: CouncilSessionV0 }) {
 
 function SessionWhen({ session, full = false }: { session: CouncilSessionV0; full?: boolean }) {
   const value = officialSessionDate(session);
+  const press = summaryOf(session.id);
   if (!value) {
     // In elenco lo dice già il calendario barrato accanto al titolo. Nella testata della scheda no.
     return session.isDemoFixture
       ? <span className="session-when session-unconfirmed">Esempio dimostrativo</span>
-      : <span className={full ? "session-when" : "sr-only"}>Senza data</span>;
+      : press ? (
+          <span className="session-when">{formatDate(press.day)}, data dai giornali</span>
+        ) : <span className={full ? "session-when" : "sr-only"}>Senza data</span>;
   }
   const instant = new Date(value);
   const timed = value.includes("T");
@@ -310,10 +315,17 @@ function SessionWhen({ session, full = false }: { session: CouncilSessionV0; ful
 }
 
 function sessionHeading(session: CouncilSessionV0) {
-  const title = session.title.value ?? "Scheda seduta";
+  // «Solo copertura editoriale» lo dice già l’etichetta accanto alla data.
+  const title = (session.title.value ?? "Scheda seduta").replace(/ — segnalazione editoriale$/i, "");
   return officialSessionDate(session)
     ? title.replace(/ — seduta del(?:l[’']| )\d{1,2} [a-z]+ \d{4}$/i, "")
     : title;
+}
+
+/** «Esame della proposta n. 2807 del 14 dicembre: approvazione del…» → «Approvazione del…» */
+function topicLine(point: string) {
+  const subject = /^(?:Esame|Prot\.|Propost[ae]|Mozione|Interrogazione|Interpellanza)[^:]{0,160}: *(\S.{12,})$/s.exec(point)?.[1] ?? point;
+  return subject[0].toUpperCase() + subject.slice(1);
 }
 
 export function CouncilSessionV0SummaryCard({
@@ -328,60 +340,36 @@ export function CouncilSessionV0SummaryCard({
   noticeScope?: "multiple" | "single";
 }) {
   const isDemo = session.isDemoFixture;
-  const reviewedSourceLabel = sourceReviewLabel(
-    session.provenance?.sourceReviewStatus,
-  );
-  const contextArticleCount = session.contextResearch.articles.length;
-  const contextMediaCount = session.contextResearch.media.length;
+  const review = session.provenance?.sourceReviewStatus;
   const verifiedDate = officialSessionDate(session);
   const hasVerifiedAgenda =
     session.agenda.sourceStatus === "verificato" &&
     (session.agenda.value?.length ?? 0) > 0;
+  const summary = summaryOf(session.id);
 
   const titleId = useId();
   const headline = sessionHeading(session).replace(/^(\w+ Commissione) consiliare permanente$/, "$1");
-  const agendaPreview = noticeScope && hasVerifiedAgenda && verifiedDate && session.agenda.value?.[0];
-  const review = session.provenance?.sourceReviewStatus;
-  const note = isDemo
-    ? "Esempio tecnico privo di valore informativo reale."
-    : !session.provenance
-      ? null
-      : !verifiedDate || review === "official_metadata_only"
-        ? null
-        : review === "reviewed_against_official_decisions"
-          ? "Le delibere attestano lo svolgimento, non l’orario convocato o l’ordine del giorno completo."
-          : review === "reviewed_against_later_official_source"
-            ? verifiedDate.includes("T") && hasVerifiedAgenda
-              ? "Data, ora e ordine del giorno sono stati verificati sull’allegato ufficiale. Una fonte istituzionale successiva aggiorna lo stato della seduta."
-              : "Una fonte istituzionale successiva conferma data e svolgimento."
-            : session.provenance.archivedDocumentUrl
-              ? "Consulta l’allegato ufficiale archiviato nella scheda."
-              : "Il documento è consultabile presso il Comune, finché disponibile.";
-
-  const contextSummary =
-    session.contextResearch.status === "reviewed_matches"
-      ? [
-          contextArticleCount > 0
-            ? `${contextArticleCount} ${contextArticleCount === 1 ? "articolo contestuale revisionato" : "articoli contestuali revisionati"}`
-            : null,
-          contextMediaCount > 0
-            ? `${contextMediaCount} ${contextMediaCount === 1 ? "video revisionato" : "video revisionati"}`
-            : null,
-        ]
-          .filter(Boolean)
-          .join(" · ")
-      : "";
-  const availableVideoCount = session.contextResearch.media.filter(
+  const firstTopic = noticeScope && hasVerifiedAgenda && verifiedDate && session.agenda.value?.[0];
+  // Un’etichetta solo per le eccezioni: chi apre la scheda trova fonti e verifiche.
+  const exception = isDemo
+    ? "Esempio dimostrativo"
+    : !verifiedDate || review === "official_metadata_only"
+      ? sourceReviewLabel(review)
+      : null;
+  const articles = session.contextResearch.articles.length;
+  const videos = session.contextResearch.media.filter(
     (item) => item.availability !== "unavailable",
   ).length;
+  const inside = [
+    summary && ([BookOpen, "Riassunto"] as const),
+    videos > 0 && ([Video, `${videos} video`] as const),
+    decisionsOf(session.id).length > 0 && ([Vote, "Voti"] as const),
+    articles > 0 && ([Newspaper, articles === 1 ? "1 articolo" : `${articles} articoli`] as const),
+  ].filter((entry) => !!entry);
   const archiveState = archiveQuery || archiveSearch ? {
     sessionArchiveQuery: archiveQuery,
     sessionArchiveSearch: archiveSearch,
   } : undefined;
-  // Keep the scope of a multi-date notice and the availability of the
-  // document in the list. Longer verification notes are one click away.
-  const showNote = isDemo || !verifiedDate || review !== "reviewed_against_official_attachment" ||
-    !session.provenance?.archivedDocumentUrl;
   return (
     <article data-testid="council-session-summary" className="session-list-item row-target">
       <SessionMark session={session} />
@@ -391,89 +379,36 @@ export function CouncilSessionV0SummaryCard({
           {knownSessionStatus(session) && (
             <span className="session-status">{knownSessionStatus(session)}</span>
           )}
+          {exception && <span className="session-status">{exception}</span>}
         </div>
-        <div className="session-opening">
-          <h3 id={titleId}>{headline}{session.title.value && headline !== session.title.value && (
-            <span className="sr-only">{session.title.value.slice(headline.length)}</span>
-          )}</h3>
-          <Link
-            className="session-open row-open"
-            href={`/convocazioni/${session.id}`}
-            aria-describedby={titleId}
-            state={archiveState}
-          >
-            <span className="sr-only">{isDemo ? "Apri scheda demo" : "Apri scheda"}</span>
-            <ArrowRight size={21} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-      <div className="session-list-body">
-        {agendaPreview && (
+        <h4 id={titleId}>{headline}{session.title.value && headline !== session.title.value && (
+          <span className="sr-only">{session.title.value.slice(headline.length)}</span>
+        )}</h4>
+        {summary ? (
+          <p className="session-agenda-preview" data-whole>{summary.line}</p>
+        ) : firstTopic && (
           <p className="session-agenda-preview">
-            <span>{noticeScope === "multiple" ? "Nell’avviso per più date" : "Primo punto all’ordine del giorno"}</span>
-            {" · "}{agendaPreview}
+            {noticeScope === "multiple" && <><span>Nell’avviso per più date</span> · </>}
+            {topicLine(firstTopic)}
           </p>
         )}
-        {showNote && (
-          <p className="session-source">
-            {(isDemo || !verifiedDate) && <strong>{isDemo ? "Esempio dimostrativo" : reviewedSourceLabel}</strong>}
-            {note && <span>{note}</span>}
-          </p>
+        {inside.length > 0 && (
+          <ul className="session-inside" aria-label="Nella scheda">
+            {inside.map(([Icon, label]) => (
+              <li key={label}><Icon size={15} aria-hidden="true" />{label}</li>
+            ))}
+          </ul>
         )}
-        <div className="session-actions">
-          {(contextArticleCount > 0 || availableVideoCount > 0) && (
-            <Link
-              href={`/convocazioni/${session.id}#contenuti-collegati`}
-              aria-describedby={titleId}
-              state={archiveState}
-              className="session-media-link"
-            >
-              {contextArticleCount > 0 && (
-                <>
-                  <Newspaper size={16} aria-hidden="true" />
-                  <span>{contextArticleCount} {contextArticleCount === 1 ? "articolo" : "articoli"}</span>
-                </>
-              )}
-              {availableVideoCount > 0 && (
-                <>
-                  <Video size={16} aria-hidden="true" />
-                  <span>{availableVideoCount} video</span>
-                </>
-              )}
-            </Link>
-          )}
-          {session.sourceLink.sourceUrl ? (
-            isClosedAlboAct(session.sourceLink.sourceUrl) && session.provenance?.archivedDocumentUrl ? (
-              <a href={session.provenance.archivedDocumentUrl} target="_blank" rel="noreferrer">
-                Copia archiviata
-                <ExternalLink size={14} aria-hidden="true" />
-              </a>
-            ) : (
-              <SourceLink href={session.sourceLink.sourceUrl} target="_blank" rel="noreferrer">
-                Fonte ufficiale
-                <ExternalLink size={14} aria-hidden="true" />
-              </SourceLink>
-            )
-          ) : (
-            <Link href="/fonti-dati">Fonti e limiti</Link>
-          )}
-          {!isDemo && (verifiedDate || contextSummary) && (
-            <details className="session-context">
-              <summary>
-                Verifiche e contesto
-                <ChevronDown size={15} aria-hidden="true" />
-              </summary>
-              {verifiedDate && (
-                <p className="session-source">
-                  <strong>{reviewedSourceLabel}</strong>
-                  {!showNote && note && <span>{note}</span>}
-                </p>
-              )}
-              {contextSummary && <p>{contextSummary}</p>}
-            </details>
-          )}
-        </div>
       </div>
+      <Link
+        className="session-open row-open"
+        href={`/convocazioni/${session.id}`}
+        aria-describedby={titleId}
+        state={archiveState}
+      >
+        <span className="sr-only">{isDemo ? "Apri scheda demo" : "Apri scheda"}</span>
+        <ArrowRight size={21} aria-hidden="true" />
+      </Link>
     </article>
   );
 }
@@ -536,13 +471,14 @@ export function CouncilSessionV0Detail({
           : session.sessionStatus.value === "rinviata"
             ? "Rinviata"
             : null;
-  const hasContextMedia = session.contextResearch.media.length > 0;
+  // La registrazione intera sta già sopra, in «Che cosa si è detto».
+  const contextMedia = otherMedia(session);
+  const hasContextMedia = contextMedia.length > 0;
   const hasContextArticles = session.contextResearch.articles.length > 0;
   const hasEditorialAgenda =
     (session.contextResearch.editorialAgenda?.length ?? 0) > 0;
   const contextItemCount =
-    session.contextResearch.articles.length +
-    session.contextResearch.media.length;
+    session.contextResearch.articles.length + contextMedia.length;
   const hasContextItems = contextItemCount > 0;
   const decisionProvenance =
     session.provenance?.sourceReviewStatus === "reviewed_against_official_decisions"
@@ -561,8 +497,12 @@ export function CouncilSessionV0Detail({
       ]
     : [];
   const hasDocuments = decisionSources.length > 0 || availableFollowUpDocuments.length > 0;
-  const withVotes = session.id === sittingId && !isDemo && !!decisionProvenance && session.agenda.sourceStatus === "verificato";
+  const voted = isDemo ? [] : decisionsOf(session.id);
+  // Where the notice is known the votes sit inside its agenda, otherwise on their own.
+  const withVotes = voted.length > 0 && session.agenda.sourceStatus === "verificato";
+  const votesApart = voted.length > 0 && !withVotes;
   const hasRecording = !isDemo && recordingsFor(session.id).length > 0;
+  const hasSummary = !isDemo && !!summaryOf(session.id);
   const sectionLinkClass = "session-jump";
 
   const documents = (
@@ -676,36 +616,34 @@ export function CouncilSessionV0Detail({
         </SectionCover>
 
         <div className="session-review">
-          <dl>
+          <p>
             {detailStatusLabel && (
-              <div>
-                <dt>Stato della seduta</dt>
-                <dd>{detailStatusLabel}</dd>
-              </div>
+              <>
+                <span className="sr-only">Stato della seduta: </span>
+                <strong>{detailStatusLabel}</strong>
+              </>
             )}
-            <div>
-              <dt>Verifica delle fonti</dt>
-              <dd>{isDemo ? "Scheda demo" : sourceReviewLabel(session.provenance?.sourceReviewStatus)}</dd>
-            </div>
-          </dl>
-          <div className="session-evidence">
-            {!decisionProvenance && session.sourceLink.value && <FieldValue field={session.sourceLink} />}
-            <p className="text-sm leading-5 text-muted-foreground">
-              {isDemo
-                ? "Esempio tecnico: non descrive una seduta reale."
-                : !session.provenance
-                  ? "La copertura editoriale non prova lo svolgimento della seduta."
-                  : session.sessionStatus.value === "svolta" &&
+            <span>
+              <span className="sr-only">Verifica delle fonti: </span>
+              {isDemo ? "Scheda demo" : sourceReviewLabel(session.provenance?.sourceReviewStatus)}
+            </span>
+          </p>
+          {!decisionProvenance && session.sourceLink.value && <FieldValue field={session.sourceLink} />}
+          <p>
+            {isDemo
+              ? "Esempio tecnico: non descrive una seduta reale."
+              : !session.provenance
+                ? "La copertura editoriale non prova lo svolgimento della seduta."
+                : session.sessionStatus.value === "svolta" &&
+                  session.sessionStatus.sourceStatus === "verificato"
+                ? session.provenance.sourceReviewStatus === "reviewed_against_official_decisions"
+                  ? "Le delibere attestano che la seduta si è tenuta."
+                  : "Una fonte istituzionale successiva conferma la seduta."
+                : session.sessionStatus.value === "sospesa" &&
                     session.sessionStatus.sourceStatus === "verificato"
-                  ? session.provenance.sourceReviewStatus === "reviewed_against_official_decisions"
-                    ? "Le delibere attestano che la seduta si è tenuta."
-                    : "Una fonte istituzionale successiva conferma la seduta."
-                  : session.sessionStatus.value === "sospesa" &&
-                      session.sessionStatus.sourceStatus === "verificato"
-                    ? "Una fonte istituzionale successiva conferma che la seduta si è tenuta ed è stata sospesa."
-                    : "La convocazione non prova lo svolgimento della seduta."}
-            </p>
-          </div>
+                  ? "Una fonte istituzionale successiva conferma che la seduta si è tenuta ed è stata sospesa."
+                  : "La convocazione non prova lo svolgimento della seduta."}
+          </p>
         </div>
       </div>
 
@@ -714,32 +652,38 @@ export function CouncilSessionV0Detail({
         className="session-index sv-index"
       >
         <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
+          {hasSummary && (
+            <a href="#in-breve" className={sectionLinkClass}><ListChecks aria-hidden size={20}/>In breve</a>
+          )}
           {hasRecording && (
             <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Che cosa si è detto</a>
           )}
-          {agendaAvailable && (
-            <a href="#ordine-del-giorno" className={sectionLinkClass} aria-label="Ordine del giorno"><ListOrdered aria-hidden size={20}/>{withVotes?"Agenda":"Ordine del giorno"}</a>
+          {votesApart && (
+            <a href="#votazioni" className={sectionLinkClass}><Vote aria-hidden size={20}/>Votazioni</a>
           )}
-          {withVotes && <>
-            <a href="#seduta-documenti" className={sectionLinkClass}><Files aria-hidden size={20}/>Documenti</a>
-            <a href="#seduta-media" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Multimedia</a>
-          </>}
+          {agendaAvailable && (
+            <a href="#ordine-del-giorno" className={sectionLinkClass} ><ListOrdered aria-hidden size={20}/>Ordine del giorno</a>
+          )}
           {hasDocuments && (
             <a href="#documenti-ufficiali" className={sectionLinkClass}>
               <Landmark aria-hidden size={20}/>{decisionSources.length > 0 ? `Delibere (${decisionSources.length})` : "Documenti"}
             </a>
           )}
-          {!withVotes && (hasContextItems || hasEditorialAgenda) && (
+          {(hasContextItems || hasEditorialAgenda) && (
             <a href="#contenuti-collegati" className={sectionLinkClass}>
               <Newspaper aria-hidden size={20}/>{hasContextMedia ? (hasContextArticles ? "Video e articoli" : "Video e interviste")
                 : hasContextArticles ? "Articoli" : "Temi dalla copertura"}
             </a>
           )}
-          {!withVotes && <a href="#fonti-limiti-v0" className={sectionLinkClass}><BookOpen aria-hidden size={20}/>Fonti</a>}
+          <a href="#fonti-limiti-v0" className={sectionLinkClass}><BookOpen aria-hidden size={20}/>Fonti</a>
         </div>
       </nav>
 
-      {hasRecording && <SessionReplay key={session.id} session={session.id} />}
+      {hasSummary && <SessionBrief session={session} />}
+
+      {!isDemo && <SessionReplay key={session.id} session={session.id} />}
+
+      {votesApart && <SessionVoteList session={session.id} />}
 
       {agendaAvailable && (
         <section
@@ -757,18 +701,18 @@ export function CouncilSessionV0Detail({
                   Ordine del giorno
                 </h2>
               </div>
-              <Badge
-                variant={FIELD_BADGE_VARIANTS[session.agenda.sourceStatus]}
-                className="whitespace-normal"
-              >
-                {session.agenda.sourceStatus === "verificato"
-                  ? "Verificato"
-                  : session.agenda.sourceStatus === "parziale"
+              {session.agenda.sourceStatus !== "verificato" && (
+                <Badge
+                  variant={FIELD_BADGE_VARIANTS[session.agenda.sourceStatus]}
+                  className="whitespace-normal"
+                >
+                  {session.agenda.sourceStatus === "parziale"
                     ? "Parziale"
                     : session.agenda.sourceStatus === "fixture_dimostrativa"
                       ? "Dimostrativo"
                       : "Non disponibile"}
-              </Badge>
+                </Badge>
+              )}
             </div>
             {withVotes ? <VoteAgenda items={session.agenda.value ?? []} sources={decisionSources}/> : <SessionAgenda key={session.id} field={session.agenda} />}
             {session.agenda.sourceLinkLabel && (
@@ -789,18 +733,6 @@ export function CouncilSessionV0Detail({
         </section>
       )}
 
-      {withVotes && <div className="sv-support">
-        <section id="seduta-documenti" className="scroll-mt-36">
-          <h2>Documenti</h2>
-          {session.agenda.sourceUrl && <a className="inline-flex items-center gap-2 font-semibold text-primary" href={session.agenda.sourceUrl}>Avviso del 17 luglio · PDF <ExternalLink size={16} aria-hidden/></a>}
-          {!session.minutesOrReport.value && <p>Le quattro delibere non sostituiscono il verbale della seduta.</p>}
-        </section>
-        <section id="seduta-media" className="scroll-mt-36">
-          <h2>Registrazioni e trascrizioni</h2>
-          {session.recording.value ? <a href="#documenti-ufficiali">Consulta la registrazione</a> : <p>Nessuna registrazione istituzionale verificata per questa seduta.</p>}
-          <a className="inline-flex items-center font-semibold text-primary" href="/archivio-sedute">Cerca interventi e trascrizioni nell’archivio</a>
-        </section>
-      </div>}
       {hasDocuments && documents}
 
       <SessionCoverage key={session.id} session={session} />

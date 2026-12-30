@@ -109,6 +109,17 @@ it("cerca fra titoli, testi, date e luoghi, e mostra solo le epoche trovate", ()
   expect(document.querySelectorAll("section.tr-period")).toHaveLength(periods.length);
 });
 
+it("apre il confronto anche quando la ricerca non lo comprende", () => {
+  history.replaceState(null, "", "/tracce/?q=mastio");
+  render(<Tracce />);
+  const link = screen.getAllByRole("link", { name: /^Confronta con/ })[0];
+  const id = link.getAttribute("href")!.split("#")[1];
+  expect(document.getElementById(id)).toBeNull();
+  fireEvent.click(link);
+  expect(location.search).toBe("");
+  expect((document.getElementById(id) as HTMLDetailsElement).open).toBe(true);
+});
+
 it("porta i vecchi indirizzi di Lamezia nel tempo alla linea del tempo", () => {
   history.replaceState(null, "", "/tracce/?vista=tempo&epoca=romani");
   render(<Tracce />);

@@ -33,7 +33,8 @@ describe("dated ISTAT population reference", () => {
     expect(screen.getByRole("link", { name: "Conferma Istat Demo" })).toHaveAttribute(
       "href", "https://demo.istat.it/app/?i=D7B&a=2026&l=it",
     );
-    expect(screen.getByText(/non include la cronologia delle revisioni/i)).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "2026: 67.020 residenti" })).toBeChecked();
+    expect(screen.getByText(/La scala non parte da zero/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "ISTAT, IstatData" })).toHaveAttribute("href", istatReference.sourceUrl);
     expect(screen.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", istatReference.licenceUrl);
     expect(screen.queryByRole("heading", { name: "Lamezia nel tempo" })).not.toBeInTheDocument();
@@ -56,9 +57,8 @@ describe("dated ISTAT population reference", () => {
   it("shows the dated extract immediately, then replaces it only with valid canonical observations", () => {
     query({ data: undefined, isLoading: true, isError: false });
     const { rerender } = render(<PopulationHistoryPanel />);
-    expect(screen.getByText(/verifica dell’archivio delle revisioni in corso/i)).toBeInTheDocument();
+    expect(screen.getByText("67.020", { selector: "strong" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "ISTAT, IstatData" })).toHaveAttribute("href", istatReference.sourceUrl);
-    expect(screen.queryByText(/non è raggiungibile/i)).not.toBeInTheDocument();
 
     query({
       isLoading: false, isError: false,
@@ -71,6 +71,6 @@ describe("dated ISTAT population reference", () => {
     });
     rerender(<PopulationHistoryPanel />);
     expect(screen.getByRole("heading", { name: "Lamezia nel tempo" })).toBeInTheDocument();
-    expect(screen.queryByText(/non include la cronologia delle revisioni/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: /residenti$/ })).not.toBeInTheDocument();
   });
 });

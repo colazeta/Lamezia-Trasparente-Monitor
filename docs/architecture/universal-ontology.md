@@ -52,6 +52,35 @@ riservate o di servizio sono classificate, ma non alimentano fatti civici.
 Un nuovo percorso non classificato compare in `routeAudit.unmapped`.
 Il profilo e il grafo sono accessibili dalla pagina `/semantic/`.
 
+## Legami fra gli archivi
+
+Dal 29 dicembre 2026 il grafo unisce archivi che pubblicavano già i due capi di
+un legame. `artifacts/lamezia-trasparente/scripts/civic-knowledge.ts` legge le
+schede, `lib/civic-atlas/src/knowledge-links.ts` crea nodi e legami, dopo le
+sedute e gli atti e prima della verifica del modello.
+
+| Legame | Prova |
+| --- | --- |
+| Organo → seduta | Tipo di seduta e numero della commissione nel titolo. Una seduta congiunta non ha un solo organo e resta fuori |
+| Organo → atto | Tipo di delibera nel registro dell'Albo o nella scheda. Un atto ha un solo organo |
+| Seduta → atto | Atto del Consiglio, stessa data, una sola seduta quel giorno. La prova è scritta nel grafo come `lt:EvidenceBackedRelation` |
+| Atto → luogo, atto → progetto | Luogo nominato nel testo o in un documento, CUP citato. Un luogo ricavato da un CIG non passa all'atto |
+| Regolamento → testo → documento, atto → testo | `data/public/norme`: atto che introduce il testo e impronta del documento |
+| Bene → progetto, bene → atto | Registro dei beni riusati: CUP, numero e data della delibera di Giunta. La posizione resta esclusa finché è in verifica |
+| Fonte → dataset → file | Registro degli Open Data |
+| Tradizione → parole, versi, ricordi, appuntamenti | Collegamenti già scelti a mano nelle pagine. Un appuntamento finito esce dal grafo |
+| Testo → parole → aree, lezione → parole | Vocabolario. Per le lezioni serve la stessa grafia nello stesso documento |
+| Prodotto → territorio, disciplinare | Comuni nominati dal disciplinare |
+
+Non vale come prova la somiglianza fra due nomi. La regola delle date riguarda
+solo gli atti, che il Consiglio adotta in seduta: non lega una discussione o una
+notizia a una seduta. Persone, versi, testimonianze ed eventi di cronaca non
+entrano da questi archivi.
+
+`relazioni.json` riporta per ogni legame il conteggio e fino a tre esempi, scelti
+con una regola fissa (`model-examples.ts`): due titoli, due pagine da aprire. La
+pagina `/semantic/` li mostra e nasconde i nodi che servono solo al grafo.
+
 ## Integrazioni successive e criteri di accettazione
 
 1. Persone, organi, fornitori, incarichi, mandati: risolvere nel registro

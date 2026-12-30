@@ -18,7 +18,7 @@ const recipeById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
 
 function Source({ source }: { source: FoodSource }) {
   return (
-    <a className="sp-source" href={source.url} target="_blank" rel="noopener noreferrer">
+    <a className="sap-source" href={source.url} target="_blank" rel="noopener noreferrer">
       {source.label} <ArrowUpRight size={15} aria-hidden />
     </a>
   );
@@ -26,7 +26,7 @@ function Source({ source }: { source: FoodSource }) {
 
 function Words({ ids }: { ids: string[] }) {
   return (
-    <ul className="sp-words">
+    <ul className="sap-words">
       {ids.map((id) => {
         const word = wordById.get(id)!;
         return (
@@ -49,8 +49,8 @@ function RecipePage({ recipe }: { recipe: Recipe }) {
   }, [recipe]);
   const next = recipes[(recipes.indexOf(recipe) + 1) % recipes.length];
   return (
-    <article className="sp-page">
-      <div className="sp-top">
+    <article className="sap-page">
+      <div className="sap-top">
         <Link href="/sapori/">
           <ArrowLeft size={18} aria-hidden /> Sapori
         </Link>
@@ -58,24 +58,24 @@ function RecipePage({ recipe }: { recipe: Recipe }) {
       <h1 ref={heading} tabIndex={-1}>
         {recipe.name}
       </h1>
-      <p className="sp-what">{recipe.what}</p>
+      <p className="sap-what">{recipe.what}</p>
       {recipe.story.map((paragraph) => (
-        <p className="sp-testo" key={paragraph}>
+        <p className="sap-testo" key={paragraph}>
           {paragraph}
         </p>
       ))}
-      <div className="sp-recipe">
-        <section aria-labelledby="sp-serve">
-          <h2 id="sp-serve">Che cosa serve</h2>
-          {recipe.serves && <p className="sp-serves">Per {recipe.serves}</p>}
+      <div className="sap-recipe">
+        <section aria-labelledby="sap-serve">
+          <h2 id="sap-serve">Che cosa serve</h2>
+          {recipe.serves && <p className="sap-serves">Per {recipe.serves}</p>}
           <ul>
             {recipe.ingredients.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </section>
-        <section aria-labelledby="sp-fare">
-          <h2 id="sp-fare">Come si fa</h2>
+        <section aria-labelledby="sap-fare">
+          <h2 id="sap-fare">Come si fa</h2>
           <ol>
             {recipe.steps.map((step) => (
               <li key={step}>{step}</li>
@@ -83,15 +83,15 @@ function RecipePage({ recipe }: { recipe: Recipe }) {
           </ol>
         </section>
       </div>
-      {recipe.note && <p className="sp-nota">{recipe.note}</p>}
+      {recipe.note && <p className="sap-nota">{recipe.note}</p>}
       {recipe.words && <Words ids={recipe.words} />}
-      <section aria-labelledby="sp-fonti">
-        <h2 id="sp-fonti">Da dove viene</h2>
+      <section aria-labelledby="sap-fonti">
+        <h2 id="sap-fonti">Da dove viene</h2>
         {recipe.sources.map((source) => (
           <Source key={source.url} source={source} />
         ))}
       </section>
-      <Link className="sp-next" href={recipeHref(next.id)}>
+      <Link className="sap-next" href={recipeHref(next.id)}>
         <small>Un’altra ricetta</small>
         <strong>{next.name}</strong>
         <ArrowRight size={20} aria-hidden />
@@ -105,14 +105,14 @@ export function Sapori() {
   const selected = id ? recipeById.get(id) : undefined;
   if (selected) return <RecipePage recipe={selected} />;
   return (
-    <div className="sp-page">
+    <div className="sap-page">
       <SectionCover section="tradizioni" title="Sapori" accent="del Lametino">
         <p>Ricette con le dosi, e chi mangiava che cosa, quando e dove.</p>
       </SectionCover>
 
-      <section aria-labelledby="sp-ricette">
-        <h2 id="sp-ricette">Ricette</h2>
-        <ul className="sp-list">
+      <section aria-labelledby="sap-ricette">
+        <h2 id="sap-ricette">Ricette</h2>
+        <ul className="sap-list">
           {recipes.map((recipe) => (
             <li key={recipe.id}>
               <Link href={recipeHref(recipe.id)}>
@@ -125,8 +125,8 @@ export function Sapori() {
         </ul>
       </section>
 
-      <section className="sp-menu" aria-labelledby="sp-menu">
-        <h2 id="sp-menu">I piatti scelti dalla città</h2>
+      <section className="sap-menu" aria-labelledby="sap-menu">
+        <h2 id="sap-menu">I piatti scelti dalla città</h2>
         <p>{votedMenu.text}</p>
         <ol>
           {votedMenu.dishes.map((dish) => (
@@ -136,17 +136,17 @@ export function Sapori() {
         <Source source={votedMenu.source} />
       </section>
 
-      <section aria-labelledby="sp-occasioni">
-        <h2 id="sp-occasioni">Quando si mangiava</h2>
+      <section aria-labelledby="sap-occasioni">
+        <h2 id="sap-occasioni">Quando si mangiava</h2>
         {occasions.map((occasion) => (
-          <article className="sp-occasion" key={occasion.id}>
+          <article className="sap-occasion" key={occasion.id} id={"festa-" + occasion.id}>
             <h3>{occasion.title}</h3>
-            <p className="sp-testo">{occasion.text}</p>
+            <p className="sap-testo">{occasion.text}</p>
             {occasion.words.length > 0 && <Words ids={occasion.words} />}
             {occasion.recipes?.map((key) => {
               const recipe = recipeById.get(key)!;
               return (
-                <Link className="sp-more" key={key} href={recipeHref(key)}>
+                <Link className="sap-more" key={key} href={recipeHref(key)}>
                   Ricetta · {recipe.name} <ArrowRight size={16} aria-hidden />
                 </Link>
               );
@@ -156,13 +156,13 @@ export function Sapori() {
         ))}
       </section>
 
-      <section aria-labelledby="sp-prodotti">
-        <h2 id="sp-prodotti">Prodotti</h2>
-        <ul className="sp-products">
+      <section aria-labelledby="sap-prodotti">
+        <h2 id="sap-prodotti">Prodotti</h2>
+        <ul className="sap-products">
           {products.map((product) => (
-            <li key={product.id}>
+            <li key={product.id} id={"prodotto-" + product.id}>
               <h3>{product.name}</h3>
-              <p className="sp-testo">{product.text}</p>
+              <p className="sap-testo">{product.text}</p>
               <Source source={product.source} />
             </li>
           ))}

@@ -62,7 +62,7 @@
 .albo-kinds button span,
 .albo-register .acts-day span {
   color: hsl(var(--muted-foreground));
-  font: 520 0.875rem/1.4 var(--app-font-sans);
+  font: 520 var(--type-14)/1.4 var(--app-font-sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
@@ -71,7 +71,7 @@
   row-gap: 0;
   margin-top: 0;
   justify-content: space-between;
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
 }
 .albo-register .acts-day {
   display: flex;
@@ -121,7 +121,7 @@
   padding: 0.8rem 1rem;
   background: hsl(var(--albo-day));
   color: hsl(var(--albo-ink));
-  font-size: 1rem;
+  font-size: var(--type-16);
   margin: 0;
 }
 .register-results .acts-day span {
@@ -168,17 +168,17 @@
 .acts-row.register-entry a > span:first-child {
   color: hsl(var(--albo-amber));
   background: hsl(var(--albo-petrol));
-  font-size: 0.84rem;
+  font-size: var(--type-13);
   font-weight: 650;
   border-color: hsl(var(--albo-rule));
 }
 .acts-row.register-entry b {
   color: white;
-  font-size: 1.05rem;
+  font-size: var(--type-17);
 }
 .acts-row.register-entry small {
   color: hsl(var(--albo-secondary));
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 .register-calendar > div {
   display: grid;
@@ -191,7 +191,7 @@
   padding-block: 0.4rem;
   background: hsl(var(--albo-petrol));
   color: white;
-  border-radius: 0.35rem;
+  border-radius: var(--corner-mark);
 }
 .register-calendar button:disabled {
   background: hsl(var(--muted));
@@ -203,18 +203,6 @@
 }
 .register-calendar :disabled small {
   color: inherit;
-}
-.register-stats button {
-  display: grid;
-  width: 100%;
-  grid-template-columns: 7rem 1fr 3rem;
-  align-items: center;
-  text-align: left;
-  gap: 0.5rem;
-  min-height: 48px;
-}
-.register-stats meter {
-  width: 100%;
 }
 /* La scheda di un atto: il foglio con l’atto e i suoi dati, accanto ciò che lo collega al resto. */
 .albo-body {
@@ -341,7 +329,7 @@
   width: 100%;
   background: hsl(var(--albo-petrol));
   color: hsl(var(--albo-on));
-  border-radius: 0.7rem;
+  border-radius: var(--corner-panel);
   padding: 0.5rem;
 }
 .albo-sheet .acts-facts > div {
@@ -355,7 +343,7 @@
 }
 /* L’oggetto intero resta nella scheda e nel nome accessibile del link. */
 .acts-row.register-entry strong {
-  font-size: 1rem;
+  font-size: var(--type-16);
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
