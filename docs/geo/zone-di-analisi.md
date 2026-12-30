@@ -2,7 +2,7 @@
 
 Trentanove zone coprono tutto il comune. Sono l’unità con cui il sito somma e confronta: Atlante, schede, atti ed eventi. Pagine: `/zone` e `/zone/:id`.
 
-**Stato: proposta.** I confini sono del progetto, non del Comune. I nomi hanno una fonte. Edizione 1.0, 30 dicembre 2026.
+**Stato: in uso.** Nomi confermati dal responsabile il 30 dicembre 2026. I confini sono del progetto, non del Comune. I nomi hanno una fonte. Edizione 1.0, 30 dicembre 2026.
 
 ## Perché un catalogo nostro
 

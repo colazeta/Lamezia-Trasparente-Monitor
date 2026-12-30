@@ -39,6 +39,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 /** Ciò che è online, dalla novità più recente. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    on: "2026-12-30",
+    branch: "mappe",
+    kind: "section",
+    title: "Le zone della città",
+    text: "39 quartieri e frazioni, ognuno con chi ci vive, i lavori, gli atti e gli eventi. L’Atlante si legge anche per zona.",
+    href: "/zone",
+    ref: 2745,
+  },
+  {
     on: "2026-12-29",
     branch: "legalita",
     kind: "revision",
