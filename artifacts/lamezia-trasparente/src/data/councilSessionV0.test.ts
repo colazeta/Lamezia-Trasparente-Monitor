@@ -1149,7 +1149,22 @@ describe("councilSessionV0", () => {
         relevanceNote: expect.stringMatching(/Non è una registrazione istituzionale/),
       }),
     ]);
-    expect(last?.contextResearch.media).toEqual([]);
+    expect(last?.contextResearch.media).toEqual([
+      expect.objectContaining({
+        url: "https://www.youtube.com/watch?v=-FTKTgPAu9s",
+        publisher: "City One",
+        relationship: "possible_same_session",
+        mediaType: "live_stream",
+        availability: "replay_available",
+      }),
+    ]);
+    expect(first?.provenance?.supplementalEvidence?.map((act) => act.publicationNumber)).toEqual([
+      "2026/4356", "2026/4355", "2026/4354", "2026/4353",
+    ]);
+    for (const act of first?.provenance?.supplementalEvidence ?? []) {
+      expect(act).toMatchObject({ archivedDocumentUrl: null, documentSha256: expect.stringMatching(/^[a-f0-9]{64}$/) });
+    }
+    expect(last?.provenance?.supplementalEvidence).toBeUndefined();
     const lameziaInforma = first?.contextResearch.articles.filter((item) => item.url.endsWith("/71041/"));
     expect(lameziaInforma).toHaveLength(1);
     expect(lameziaInforma?.[0]).toMatchObject({
@@ -1168,8 +1183,14 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4276",
       documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
     });
-    expect(last?.contextResearch.checkedAt).toBe("2026-12-30T10:54:00+01:00");
-    expect(last?.contextResearch.articles).toHaveLength(6);
+    expect(last?.contextResearch.checkedAt).toBe("2026-12-30T16:55:00+01:00");
+    expect(last?.contextResearch.articles).toHaveLength(8);
+    const press = last?.contextResearch.articles.filter(({ url }) => /tra-polemiche-interrogazioni-e-mozioni|interrogazioni-su-viabilita-sicurezza-servizi/.test(url));
+    expect(press).toEqual([
+      expect.objectContaining({ publisher: "il Lametino", relationship: "same_session" }),
+      expect.objectContaining({ publisher: "LameziaTerme.it", relationship: "same_session" }),
+    ]);
+    expect(first?.contextResearch.articles.some(({ url }) => press?.some((item) => item.url === url))).toBe(false);
     expect(last?.contextResearch.articles.filter(({ url }) => url.endsWith("/71065/"))).toEqual([
       expect.objectContaining({
         publisher: "LameziaInforma",
