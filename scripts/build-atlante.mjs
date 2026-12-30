@@ -271,12 +271,7 @@ const carta = {
     valori: Object.fromEntries(misure.map((m) => [m, sezioni.map((s) => s.valori[m])])),
   },
   seggi: {
-    nomi: seggi.map(({ properties: p, geometry }) => {
-      const anello = (geometry.type === "MultiPolygon" ? geometry.coordinates : [geometry.coordinates])
-        .map((g) => g[0]).sort((a, b) => b.length - a.length)[0];
-      const centro = [0, 1].map((k) => anello.reduce((s, q) => s + q[k], 0) / anello.length);
-      return `Sezione ${p.sezione}, ${inZona(centro)}`;
-    }),
+    nomi: [],
     forme: seggi.map((s) => poligoni(s.geometry, 9, 300)),
     valori: Object.fromEntries(Object.entries(voto).map(([m, campo]) => [m, seggi.map((s) => tondo(s.properties[campo]))])),
   },
@@ -718,6 +713,8 @@ const principali = (quote) => {
 };
 carta.zone.nomi = zone.map(({ codice }, i) =>
   codice === "R2" ? "Zona rurale (R2)" : principali(quoteOmi[i]).map((z) => catalogo.zone[z].nome).join(", ") + ` (${codice})`);
+// Il nome segue chi ci abita, come nell’atlante elettorale: il centro di una forma cava può cadere fuori.
+carta.seggi.nomi = seggi.map(({ properties: p }, i) => [`Sezione ${p.sezione}`, ...principali(quoteSeggi[i]).map((z) => catalogo.zone[z].nome)].join(" · "));
 const parti = (q) => (q == null || typeof q === "string" ? [] : typeof q === "number" ? [[q, 1]] : q);
 /** Almeno un quarto del luogo, e insieme la metà. Nicastro intera sta in troppe zone: non ne prende nessuna. */
 const inTesta = (q) => {
@@ -727,12 +724,10 @@ const inTesta = (q) => {
 /** Un foglio sta sempre da qualche parte: se nessuna arriva a un quarto vale la prima. */
 const delFoglio = (q) => { const z = inTesta(q); return z.length ? z : parti(q).sort((a, b) => b[1] - a[1]).slice(0, 1).map(([k]) => k); };
 const caseOmi = zone.map(({ geometria }) => copri(inForma(geometria), MAGLIA).reduce((n, k) => n + (suolo[k] >= 0 ? peso.case[k] : 0), 0));
-/** I voti si dividono come i residenti, poi si rifà la percentuale. */
-function quotaVoto(sopra, sotto) {
-  const somme = (campo) => catalogo.zone.map((_, z) => seggi.reduce((n, s, i) => n + quoteSeggi[i][z] * s.properties[campo], 0));
-  const a = somme(sopra), b = somme(sotto), t = (v) => v.reduce((x, y) => x + y, 0);
-  return { citta: tondo((100 * t(a)) / t(b)), zone: a.map((n, z) => (residentiDi[z] >= 300 && b[z] ? tondo((100 * n) / b[z]) : null)) };
-}
+// Il voto resta ai seggi: si conta lì, e i loro confini sono stimati.
+/** Sotto i 300 residenti una media «per chi abita» racconta poche case. */
+const ABITATA = 300;
+const seAbitata = (valori) => valori.map((v, z) => (residentiDi[z] >= ABITATA ? v : null));
 /** I passaggi delle fermate entro 400 m, visti da chi abita. */
 function vicinoACasa() {
   const n = new Float32Array(suolo.length), raggio = Math.ceil(400 / MAGLIA.passo);
@@ -744,29 +739,33 @@ function vicinoACasa() {
   const somma = catalogo.zone.map(() => 0), chi = catalogo.zone.map(() => 0);
   suolo.forEach((z, k) => { if (z >= 0) { somma[z] += n[k] * peso.residenti[k]; chi[z] += peso.residenti[k]; } });
   const t = (v) => v.reduce((a, b) => a + b, 0);
-  return { citta: tondo(t(somma) / t(chi)), zone: somma.map((s, z) => (chi[z] ? tondo(s / chi[z]) : null)) };
+  return { citta: tondo(t(somma) / t(chi)), zone: seAbitata(somma.map((s, z) => (chi[z] ? tondo(s / chi[z]) : null))) };
 }
-/** Gli incidenti di un chilometro si dividono per la lunghezza che sta in ogni zona. */
+/**
+ * Ogni tratto è un chilometro: incidenti e strada si dividono fra le zone che attraversa.
+ * Il valore è per chilometro, o vincerebbe la zona con più strada. Un incrocio non basta: almeno mezzo chilometro.
+ */
 function lungoLeStrade() {
   const n = catalogo.zone.map(() => 0), passa = catalogo.zone.map(() => 0);
   for (const { incidenti, linee } of tratti) {
     const q = quote({ m: "via", l: linee });
     for (const [z, parte] of typeof q === "number" ? [[q, 1]] : q ?? []) { n[z] += parte * incidenti; passa[z] += parte; }
   }
-  return { citta: tratti.reduce((s, t) => s + t.incidenti, 0), zone: n.map((v, z) => (passa[z] >= 0.2 ? tondo(v, 0) : null)) };
+  const base = n.map((v, z) => (passa[z] >= 0.5 ? [tondo(v, 1), tondo(passa[z], 1)] : null));
+  const tutti = tratti.reduce((s, t) => s + t.incidenti, 0);
+  return { citta: tondo(tutti / tratti.length), zone: n.map((v, z) => (base[z] ? tondo(v / passa[z]) : null)), basi: { citta: [tutti, tratti.length], zone: base } };
 }
 const segnali = catalogo.zone.map(() => 0);
 for (const [x, y] of termici) { const z = suolo[cellaDi(x, y)]; if (z >= 0) segnali[z]++; }
+const bici = media(censimento.map((f) => f.geometry), sezioni.map((s) => s.valori.bici), "residenti");
+bici.zone = seAbitata(bici.zone);
 const valoriDiZona = {
   vendita: media(zone.map((z) => z.geometria), carta.zone.valori.vendita, "case", 0),
   affitto: media(zone.map((z) => z.geometria), carta.zone.valori.affitto, "case", 2),
   luce: media(luce.map((c) => c.geometry), luce.map((c) => c.radianza), "area"),
-  bici: media(censimento.map((f) => f.geometry), sezioni.map((s) => s.valori.bici), "residenti"),
+  bici,
   autobus: vicinoACasa(), strade: lungoLeStrade(),
   termici: { citta: tondo(termici.length / kmDiZona.reduce((a, b) => a + b, 0)), zone: segnali.map((n, z) => tondo(n / kmDiZona[z])) },
-  affluenza: quotaVoto("votanti1", "elettori"), ballottaggio: quotaVoto("votanti2", "elettori"),
-  murone1: quotaVoto("murone1", "validi1"), lomoro1: quotaVoto("lomoro1", "validi1"), bevilacqua1: quotaVoto("bevila1", "validi1"),
-  murone2: quotaVoto("murone2", "validi2"), lomoro2: quotaVoto("lomoro2", "validi2"),
 };
 
 /**

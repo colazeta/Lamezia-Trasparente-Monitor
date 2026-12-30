@@ -507,7 +507,7 @@ function Explorer({ data, map, streets }: Sources) {
                       <h3 className="atlas-kicker">Altri atlanti</h3>
                       <Link href="/esplora/mappe?dato=affluenza">
                         <MapIcon />
-                        Il voto per zona
+                        Affluenza e voti nell’Atlante
                         <ArrowUpRight />
                       </Link>
                       <Link href="/atlante-territoriale">

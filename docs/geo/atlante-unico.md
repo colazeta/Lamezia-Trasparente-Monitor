@@ -69,11 +69,12 @@ Le forme sono costruite da [`build-atlante.mjs`](../../scripts/build-atlante.mjs
 
 ## Per zona
 
-Ogni statistica si apre per [zona](zone-di-analisi.md), l’unità principale del sito. Il selettore sotto la mappa porta al dettaglio di partenza: sezioni, zone OMI, seggi, celle, fermate, chilometri o singoli segnali. L’indirizzo aggiunge `per=dettaglio`.
+Ogni statistica si apre per [zona](zone-di-analisi.md), l’unità principale del sito. Fa eccezione il voto, che resta alle sezioni elettorali. Il selettore sotto la mappa porta al dettaglio di partenza: sezioni, zone OMI, celle, fermate, chilometri o singoli segnali. L’indirizzo aggiunge `per=dettaglio`.
 
 - Censimento, atti, cronaca e incidenti si sommano.
-- Quotazioni, voto, luce, autobus e bici sono medie pesate su quadretti di 20 m: per case, residenti o superficie.
-- Gli incidenti ACI si dividono per la lunghezza del chilometro in ogni zona. I segnali termici diventano segnali per km².
+- Quotazioni, luce, autobus e bici sono medie pesate su quadretti di 20 m: per case, residenti o superficie.
+- Autobus e bici non hanno un valore sotto i 300 residenti.
+- Gli incidenti ACI si leggono per chilometro di strada nella zona, da almeno mezzo chilometro. I segnali termici diventano segnali per km².
 - Il valore della città, nella scheda, usa lo stesso calcolo.
 
 I nomi di sezioni, zone OMI, seggi e celle usano le stesse zone.
@@ -85,7 +86,7 @@ I nomi di sezioni, zone OMI, seggi e celle usano le stesse zone.
 - **Autobus.** Qui non si divide per la superficie: chi sta entro 400 m in linea d’aria conta tutti i passaggi. Molte fermate hanno una posizione indicativa.
 - **Sezioni piccole.** Le quote richiedono almeno 50 residenti, la densità almeno mezzo ettaro. Il tratteggio vuol dire senza dato, non zero.
 - **Prezzi.** Media fra minimo e massimo OMI. Nella zona rurale, senza abitazioni civili quotate, valgono quelle economiche.
-- **Elezioni.** Confini stimati, come nell’[atlante elettorale](atlante-elettorale-2025.md). I candidati seguono l’ordine dei voti e usano la stessa scala di colore.
+- **Elezioni.** Solo per sezione elettorale, mai per zona. Confini stimati, come nell’[atlante elettorale](atlante-elettorale-2025.md). I candidati seguono l’ordine dei voti e usano la stessa scala di colore.
 
 ## Verificare la distribuzione
 

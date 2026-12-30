@@ -61,6 +61,16 @@ it("aggiunge un secondo tema senza ripetere quello in mappa", async () => {
   expect(within(sopra).queryByRole("button", { name: "Atti" })).toBeNull();
 }, 20000);
 
+it("lascia il voto alle sezioni e poi torna alle zone", async () => {
+  window.history.replaceState({}, "", "/esplora/mappe?dato=affluenza");
+  render(<AtlanteUnico />);
+  await screen.findByRole("heading", { name: "Dove di più" });
+  expect(screen.queryByRole("group", { name: "Leggi la mappa per" })).toBeNull();
+  expect(window.location.search).toBe("?dato=affluenza");
+  fireEvent.click(screen.getByRole("button", { name: "Abitare" }));
+  expect(await screen.findByRole("button", { name: "Zone", pressed: true })).toBeVisible();
+}, 20000);
+
 it("ordina le zone dal valore più basso", async () => {
   window.history.replaceState({}, "", "/esplora/mappe?dato=vendita");
   render(<AtlanteUnico />);
