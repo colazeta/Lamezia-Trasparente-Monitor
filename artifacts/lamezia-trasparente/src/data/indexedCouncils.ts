@@ -4,11 +4,14 @@ export type IndexedCouncil = {
   day: string;
   video: string;
   publisher: string;
+  opening?: number;
   end: number;
   points: readonly {
     at: number;
     title: string;
-    note: string;
+    note?: string;
+    number?: string;
+    results?: readonly number[];
     decision?: { number: number; document: string; votes: [number, number, number]; speaker: string };
   }[];
 };
@@ -45,6 +48,128 @@ export const indexedCouncils: readonly IndexedCouncil[] = [{
     { at: 24105, title: "Accessi e sosta in aeroporto", note: "Interrogazione sulle nuove regole di accesso e sulla gestione dei parcheggi." },
     { at: 24505, title: "Acqua potabile a Richetti", note: "Interrogazione sul serbatoio e sulle comunicazioni ai cittadini." },
   ],
+}, {
+  "id": "editorial-consiglio-2026-12-28",
+  "day": "2026-12-28",
+  "video": "R51NsBJswlo",
+  "publisher": "City One",
+  "opening": 1723,
+  "end": 23409,
+  "points": [
+    {
+      "at": 2024,
+      "title": "Verbali delle sedute precedenti"
+    },
+    {
+      "at": 2043,
+      "title": "Composizione della Consulta dei giovani"
+    },
+    {
+      "at": 2200,
+      "title": "Addizionale comunale IRPEF 2027",
+      "results": [
+        6925
+      ]
+    },
+    {
+      "at": 6943,
+      "title": "Aliquote IMU 2027",
+      "results": [
+        8754
+      ]
+    },
+    {
+      "at": 8770,
+      "title": "Tariffe TARI 2027",
+      "results": [
+        9955
+      ]
+    },
+    {
+      "at": 9966,
+      "title": "Prima variazione al bilancio 2026–2028",
+      "results": [
+        11754
+      ]
+    },
+    {
+      "at": 11781,
+      "title": "Seconda variazione al bilancio 2026–2028",
+      "results": [
+        13709
+      ]
+    },
+    {
+      "at": 13722,
+      "title": "Terza variazione al bilancio 2026–2028",
+      "results": [
+        15362
+      ]
+    },
+    {
+      "at": 15375,
+      "title": "Revisione delle partecipazioni societarie",
+      "results": [
+        17696
+      ]
+    },
+    {
+      "at": 17710,
+      "title": "Sanzioni edilizie e paesaggistiche",
+      "results": [
+        20113,
+        20253
+      ]
+    },
+    {
+      "at": 20259,
+      "title": "Programma triennale dei lavori pubblici",
+      "results": [
+        20641
+      ]
+    },
+    {
+      "at": 20659,
+      "title": "Debiti fuori bilancio",
+      "number": "12–19",
+      "results": [
+        21155
+      ]
+    },
+    {
+      "at": 21168,
+      "title": "Debito fuori bilancio",
+      "number": "20",
+      "results": [
+        21394,
+        21540
+      ]
+    },
+    {
+      "at": 21549,
+      "title": "Debiti fuori bilancio",
+      "number": "21–26",
+      "results": [
+        21731
+      ]
+    },
+    {
+      "at": 21745,
+      "title": "Affidamento del trasporto scolastico",
+      "number": "27",
+      "results": [
+        22805
+      ]
+    },
+    {
+      "at": 22813,
+      "title": "Regolamento edilizio urbanistico",
+      "number": "28",
+      "results": [
+        23403
+      ]
+    }
+  ]
 }];
 
 export function councilDay(day: string) {

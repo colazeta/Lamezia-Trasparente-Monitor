@@ -30,7 +30,7 @@ export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
   return (
     <article className="mx-auto max-w-4xl pb-12">
       <PageMeta title={title} path={"/convocazioni/" + id}
-        description="Registrazione del Consiglio con indice per argomento ed esiti documentati." />
+        description="Registrazione del Consiglio con indice per argomento e rimandi ai voti." />
       <h1 className="title-section my-4">{title}</h1>
       <nav aria-label="Sezioni della seduta" className="flex flex-wrap gap-x-6 text-sm font-semibold text-primary">
         <a className="py-3" href="#ordine-del-giorno">Ordine del giorno</a>
@@ -40,18 +40,23 @@ export function IndexedCouncilView({ sitting }: { sitting: IndexedCouncil }) {
       <section id="ordine-del-giorno" className="scroll-mt-36">
         <h2 className="title-section my-4">Ordine del giorno</h2>
         <p className="text-sm text-muted-foreground">Indice ricostruito dalla registrazione. Gli orari indicano il tempo trascorso nel video.</p>
-        {jump(0, "Appello")}
-        {points.map(({ title, note, at, decision: d }, i) => (
+        {jump(sitting.opening ?? 0, "Appello")}
+        {points.map(({ title, note, at, number, results, decision: d }, i) => (
           <details className="border-t border-border" key={at}>
-            <summary className="cursor-pointer py-4 font-semibold">{i + 1}. {title}</summary>
-            <p>{note}</p>
+            <summary className="cursor-pointer py-4 font-semibold">{number ?? i + 1}. {title}</summary>
+            {note && <p>{note}</p>}
             {d && <>
               <p className="mt-2">Relazione di {d.speaker}, come riportato nella delibera.</p>
               <p>Approvata · {d.votes[0]} favorevoli · {d.votes[1]} contrari · {d.votes[2]} astenuti</p>
               <a className="mr-6 inline-block py-3 text-primary underline" target="_blank" rel="noopener noreferrer"
                 href={"https://www.delibo.it/api/documento/" + d.document}>Delibera {d.number} (PDF)</a>
             </>}
-            {jump(at, "Ascolta il punto " + (i + 1))}
+            <div className="flex flex-wrap gap-x-6">
+              {jump(at, (number?.includes("–") ? "Ascolta i punti " : "Ascolta il punto ") + (number ?? i + 1))}
+              {results?.map((t, j) => <span key={t}>
+                {jump(t, results.length > 1 ? "Esito del voto " + (j + 1) : "Esito del voto")}
+              </span>)}
+            </div>
           </details>
         ))}
         {jump(sitting.end, "Chiusura")}

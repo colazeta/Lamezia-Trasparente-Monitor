@@ -42,9 +42,9 @@ export const RELEASES: readonly NewsItem[] = [
     on: "2026-12-30",
     branch: "decisioni",
     kind: "addition",
-    title: "Il Consiglio del 19 maggio, punto per punto",
-    text: "Apri uno dei diciotto punti e ascolta il dibattito dal momento in cui comincia.",
-    href: "/convocazioni/editorial-consiglio-2026-05-19",
+    title: "Il Consiglio del 19 maggio e del 28 dicembre",
+    text: "Scegli una seduta e apri un punto per ascoltare il dibattito. Per dicembre puoi rivedere anche le votazioni.",
+    href: "/convocazioni",
     ref: 2788,
   },
   {

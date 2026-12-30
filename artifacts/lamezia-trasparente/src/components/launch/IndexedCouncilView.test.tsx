@@ -35,3 +35,17 @@ it("compares only documents tied to this recording", async () => {
   expect(screen.getByText("Originale di prova")).toBeTruthy();
   expect(screen.getByText("Revisione di prova")).toBeTruthy();
 });
+
+it("keeps grouped agenda numbers and distinct vote times for the City One recording", () => {
+  vi.stubGlobal("fetch", vi.fn(async () => ({ status: 404 })));
+  const december = indexedCouncils.find(s => s.day === "2026-12-28")!;
+  const times = [december.opening!, ...december.points.flatMap(p => [p.at, ...(p.results ?? [])]), december.end];
+  expect(times).toHaveLength(34);
+  expect(times.every((t, i) => t < 23426 && (!i || t > times[i-1]!))).toBe(true);
+  const {container} = render(<IndexedCouncilView sitting={december} />);
+  expect(screen.getByText("12–19. Debiti fuori bilancio")).toBeTruthy();
+  fireEvent.click(screen.getByText("20. Debito fuori bilancio"));
+  const button = container.querySelectorAll("details")[12]!.querySelectorAll("button")[2]!;
+  fireEvent.click(button);
+  expect(container.querySelector("iframe")?.src).toMatch(/R51NsBJswlo.*start=21540&/);
+});
