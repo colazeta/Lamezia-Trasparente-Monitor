@@ -176,7 +176,7 @@ La cronaca segue la [sua regola](../cronaca.md#luoghi-e-perimetri): perimetri di
 [`zoneLuoghi.json`](../../artifacts/lamezia-trasparente/src/data/zoneLuoghi.json) è l’indice che serve a chi non carica la mappa: la zona di sedi, proposte e luoghi di Cronache. Lo scrive lo stesso generatore, a ogni build.
 
 - **Sedi.** La zona in cui cade il punto. Se il punto è indicativo e la fonte scrive il nome di una zona, vale quel nome.
-- **Proposte.** I punti verificati. Senza, i luoghi nominati che il repertorio riconosce: 75 proposte su 147, prima 21. Una via nota solo dai civici vale se non c’è un luogo più sicuro.
+- **Proposte.** I punti verificati. Senza, o se il punto rappresenta un’area, i luoghi nominati che il repertorio riconosce: 75 proposte su 147, prima 21. Una via nota solo dai civici vale se non c’è un luogo più sicuro.
 
 Ontologia: `lt:AnalysisZone`, sottoclasse di `lt:PlaceIdentity`, in [`territory.ttl`](../../artifacts/lamezia-trasparente/public/semantic/territory.ttl). `lt:composedOfCensusSection` lega la zona alle sue sezioni, `lt:analysisZone` un luogo alle sue zone.
 

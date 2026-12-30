@@ -44,7 +44,7 @@ export const RELEASES: readonly NewsItem[] = [
     kind: "revision",
     title: "Tutto si legge per zona",
     text: "Atlante, Cronache, agenda e proposte usano le stesse zone. Il dettaglio di ogni fonte resta a un tocco.",
-    href: "/esplora/mappe",
+    href: "/zone",
     ref: 2765,
   },
   {

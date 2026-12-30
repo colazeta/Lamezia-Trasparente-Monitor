@@ -799,6 +799,14 @@ function nelTesto(testo) {
   // Un luogo preciso dice in quale tratto della via.
   return [...new Set(usati.filter(({ zone }) => zone.length === 1 || !usati.some((u) => u.zone.length === 1 && zone.includes(u.zone[0]))).flatMap(({ zone }) => zone))];
 }
+/** Un punto rappresentativo serve a mettere un segno: l’area della proposta è quella che la fonte nomina. */
+function zoneDellaProposta(label, points) {
+  const zone = (scelti) => [...new Set(scelti.flatMap((p) => inPunto(p.latitude, p.longitude) ?? []))];
+  const precisi = points.filter((p) => p.precision !== "area_centroid");
+  if (points.length && precisi.length === points.length) return zone(points);
+  const nominate = nelTesto(label);
+  return nominate.length ? [...new Set([...zone(precisi), ...nominate])] : zone(points);
+}
 const leggera = {
   nomi: Object.fromEntries(catalogo.zone.map((z) => [z.id, z.nome])),
   // Una via può stare in più zone, dalla più grande. «A Nicastro» in nessuna.
@@ -811,9 +819,9 @@ const leggera = {
   })),
   punti: Object.fromEntries(Object.entries(PROPOSAL_GEOGRAPHY).flatMap(([id, { points }]) =>
     points.flatMap((p) => { const z = inPunto(p.latitude, p.longitude); return z ? [[id + "/" + p.id, z]] : []; }))),
-  // Prima i punti verificati. Senza, i luoghi che la fonte nomina e che il repertorio conosce.
+  // Prima i punti verificati. Senza, o se il punto rappresenta un’area, i luoghi che la fonte nomina e che il repertorio conosce.
   proposte: senzaVuoti(Object.entries(PROPOSAL_GEOGRAPHY).map(([id, { scope, label, points }]) => [id,
-    scope === "citywide" ? [] : points.length ? [...new Set(points.flatMap((p) => inPunto(p.latitude, p.longitude) ?? []))] : nelTesto(label)])),
+    scope === "citywide" ? [] : zoneDellaProposta(label, points)])),
 };
 
 /** Il repertorio dei luoghi è TypeScript con import senza estensione. */

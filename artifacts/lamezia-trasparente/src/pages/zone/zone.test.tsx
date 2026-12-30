@@ -53,6 +53,7 @@ it("raccoglie in una zona chi ci vive e che cosa la riguarda", async () => {
   const muoversi = screen.getByRole("region", { name: "Abitare e muoversi" });
   expect(within(muoversi).getAllByRole("link")).toHaveLength(4);
   expect(within(muoversi).getByRole("link", { name: /Vendita/ })).toHaveAttribute("href", "/esplora/mappe?dato=vendita");
+  expect(within(muoversi).getByText(/Le quotazioni OMI non sono prezzi di mercato/)).toBeVisible();
   const lavori = await screen.findByRole("region", { name: "Lavori e contratti" }, { timeout: 15000 });
   expect(within(lavori).getAllByRole("listitem")).toHaveLength(4);
   expect(within(lavori).queryByText(/altrove/)).toBeNull();

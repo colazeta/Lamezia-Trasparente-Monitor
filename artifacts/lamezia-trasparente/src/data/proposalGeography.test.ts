@@ -71,7 +71,9 @@ describe("proposal geography", () => {
       if (scope === "citywide") expect(zones, id).toEqual([]);
       for (const zone of zones) expect(nomiZone, id).toHaveProperty(zone);
       for (const point of points)
-        expect(zones, id).toContain(zonaDelPunto(id, point.id));
+        // Un punto rappresentativo segna la mappa, non l’area della proposta.
+        if (point.precision !== "area_centroid")
+          expect(zones, id).toContain(zonaDelPunto(id, point.id));
     }
   });
 
@@ -79,6 +81,8 @@ describe("proposal geography", () => {
     expect(zoneDellaProposta("piazza-italia-sicurezza-prevenzione-2026")).toEqual(["sant-eufemia"]);
     expect(zoneDellaProposta("asili-nido-continuita-servizio-2026")).toHaveLength(3);
     expect(zoneDellaProposta("sant-eufemia-cimitero-accesso-custodia-vitale-2026")).toEqual(["sant-eufemia"]);
+    // Il punto sta a Ginepri, la proposta riguarda anche Marinella.
+    expect(zoneDellaProposta("ginepri-marinella-sicurezza-valorizzazione-2026")).toEqual(expect.arrayContaining(["ginepri", "marinella"]));
     // La fonte scrive «frazione Magolà»: i civici sbagliati della via non contano.
     expect(zoneDellaProposta("via-domenico-curcio-manutenzione-drenaggio-residenti-2026")).toEqual(["magola"]);
     // Un teatro «a Sambiase» senza una posizione non prende una zona a caso.

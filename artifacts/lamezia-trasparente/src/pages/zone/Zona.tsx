@@ -82,7 +82,7 @@ function InNumeri({ zona, zone }: { zona: Dati; zone: Zone }) {
         id, qui: RAPPORTI[id](zona.dati, zona.km2), citta: RAPPORTI[id](zone.citta, superficie),
         valori: zone.zone.map((z) => RAPPORTI[id](z.dati, z.km2)),
       }))} />
-      <Indici titolo="Abitare e muoversi" nota="Medie della zona, pesate sulle case o su chi ci abita."
+      <Indici titolo="Abitare e muoversi" nota="Medie della zona. Le quotazioni OMI non sono prezzi di mercato. Molte fermate hanno una posizione indicativa."
         voci={MEDIE.map((id) => ({
           id, qui: valoreDi(zona, id), citta: mediaCitta(zone, id), valori: zone.zone.map((z) => valoreDi(z, id)),
           cifre: id === "bici" ? 1 : id === "autobus" ? 0 : undefined,
@@ -254,6 +254,10 @@ export function Zona() {
             </>
           )}
           <p>ISTAT, basi territoriali 2021 e censimento permanente 2023. Albo Pretorio, ANAC, OpenCUP, sedute e proposte.</p>
+          {MEDIE.map((id) => {
+            const s = STATISTICHE.find((q) => q.id === id)!;
+            return <p key={id}>{s.nome}: {s.fonte}, {s.periodo}. {s.zona?.come}</p>;
+          })}
           <p>Compaiono solo gli atti che nominano un luogo. Quelli su tutta la città restano fuori.</p>
           <p>Sotto i 300 residenti le percentuali non compaiono: poche famiglie le cambierebbero.</p>
           <p><a href={METODO}>Metodo completo</a></p>
