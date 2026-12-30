@@ -41,6 +41,15 @@ export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-30",
     branch: "mappe",
+    kind: "revision",
+    title: "Un’apertura per ogni zona",
+    text: "39 vedute disegnate sul rilievo e sulle case vere. La città è di notte, accesa solo la zona aperta.",
+    href: "/zone",
+    ref: 2764,
+  },
+  {
+    on: "2026-12-30",
+    branch: "mappe",
     kind: "section",
     title: "Le zone della città",
     text: "39 quartieri e frazioni, ognuno con residenti, lavori, atti ed eventi. Anche l’Atlante si legge per zona.",

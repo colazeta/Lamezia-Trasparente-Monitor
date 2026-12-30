@@ -1,4 +1,16 @@
 /* Le zone: la mappa è quella dell’Atlante, qui stanno elenchi e confronti. */
+/* La veduta della zona è il suo ritratto: sul telefono prende più altezza e meno ombra. */
+.zo-page .lumera-art img { object-position: 60% 62%; }
+.zo-page .lumera-cover:not([data-scheda]) .lumera-art img { object-position: 78% 20%; }
+@media (max-width: 54.99rem) {
+  .zo-page .lumera-cover[data-scheda] .lumera-back { min-height: clamp(10rem, 47vw, 20rem); }
+  .zo-page .lumera-cover[data-scheda] .lumera-art { height: clamp(11.5rem, 53vw, 22rem); }
+  .zo-page .lumera-cover[data-scheda] .lumera-art::after {
+    background:
+      linear-gradient(0deg, hsl(var(--night)) 4%, transparent 38%),
+      linear-gradient(180deg, hsl(var(--night) / .74), transparent 4.2rem);
+  }
+}
 .zo-page { width: min(100% - 2 * var(--civic-gutter, 1rem), 75rem); margin: auto; padding-bottom: 64px; color: hsl(var(--foreground)); }
 .zo-page > section { margin-top: 32px; padding-top: 24px; border-top: 1px solid hsl(var(--border)); }
 .zo-page h2 { margin: 0; font: var(--title-section); letter-spacing: var(--title-track); }
