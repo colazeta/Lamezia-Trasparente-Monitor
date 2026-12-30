@@ -1,8 +1,8 @@
 import { useId, useState, type ReactNode } from "react";
 import { SessionCoverage, SessionPlayer, otherMedia } from "./SessionCoverage";
 import { AgendaLinks, type Jump } from "./AgendaLinks";
-import { discussionFor } from "@/data/octoberDiscussion";
-import { octoberSession } from "@/data/octoberAgenda";
+import { SessionInterventions } from "./SessionInterventions";
+import { interventionsOf } from "@/data/sessionInterventions";
 import { useSessionText } from "@/lib/sessionText";
 import { Replay } from "./SessionReplay";
 import { recordingsFor } from "@/data/sessionRecordings";
@@ -31,7 +31,7 @@ import { SessionVoteList, VoteAgenda } from "./SessionVotes";
 import { decisionsOf, type Decision } from "@/data/sessionVotes";
 import { summaryOf } from "@/data/sessionSummaries";
 import { SessionBrief } from "./SessionBrief";
-import { ListOrdered, AudioLines, Landmark, BookOpen, Vote, ListChecks } from "lucide-react";
+import { ListOrdered, AudioLines, Landmark, BookOpen, Vote, ListChecks, MessagesSquare } from "lucide-react";
 import {
   councilSessionV0DemoFixture,
   councilSessionV0FieldStatusLabels,
@@ -366,6 +366,7 @@ export function CouncilSessionV0SummaryCard({
   ).length;
   const inside = [
     summary && ([BookOpen, "Riassunto"] as const),
+    interventionsOf(session.id) && ([MessagesSquare, "Interventi"] as const),
     videos > 0 && ([Video, `${videos} video`] as const),
     decisionsOf(session.id).length > 0 && ([Vote, "Voti"] as const),
     articles > 0 && ([Newspaper, articles === 1 ? "1 articolo" : `${articles} articoli`] as const),
@@ -421,43 +422,24 @@ export function CouncilSessionV0DemoSummaryCard() {
   return <CouncilSessionV0SummaryCard session={councilSessionV0DemoFixture} />;
 }
 
-function SessionAgenda({ field, links, discussions }: {
-  discussions?: boolean;
+function SessionAgenda({ field, links }: {
   field: CouncilSessionV0["agenda"];
-  links?: (point: number, title: string) => ReactNode;
+  links?: (point: number) => ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
   const items = field.value ?? [];
   const previewSize = 4;
-  const [speaker, selectSpeaker] = useState("");
-  const entries = items.map((title, i) => ({
-    title, point: i + 1,
-    names: discussions ? discussionFor(i + 1, title)?.positions.flatMap(([names]) => names) ?? [] : [],
-  }));
-  const names = [...new Set(entries.flatMap((entry) => entry.names))].sort((a,b) => a.localeCompare(b,"it"));
-  const visible = speaker ? entries.filter((entry) => entry.names.includes(speaker)) :
-    entries.slice(0, expanded ? items.length : previewSize);
+  const visible = items.slice(0, expanded ? items.length : previewSize);
   return (
     <div className="session-agenda-items">
-      {names.length > 0 && (
-        <div className="debate-filter">
-          <label>Posizioni per persona o gruppo
-            <select value={speaker} onChange={(e) => selectSpeaker(e.target.value)}>
-              <option value="">Tutti i punti</option>
-              {names.map(name => <option key={name}>{name}</option>)}
-            </select>
-          </label>
-          {speaker && <span role="status">{visible.length === 1 ? "Un punto" : visible.length + " punti"} · Con le repliche riportate dalle fonti</span>}
-        </div>
-      )}
       {links ? (
         <ol>
-          {visible.map(({title, point}) => (
-            <li key={point} value={point}>{title}{links(point, title)}</li>
+          {visible.map((title, i) => (
+            <li key={title}>{title}{links(i + 1)}</li>
           ))}
         </ol>
-      ) : <FieldValue field={expanded ? field : { ...field, value: items.slice(0, previewSize) }} />}
-      {!speaker && items.length > previewSize && (
+      ) : <FieldValue field={{ ...field, value: visible }} />}
+      {items.length > previewSize && (
         <button type="button" className="session-expand" aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}>
           {expanded ? "Mostra meno punti" : `Tutti i punti (${items.length})`}
@@ -481,13 +463,15 @@ export function CouncilSessionV0Detail({
   const isDemo = session.isDemoFixture;
   const archive = useSessionText(isDemo ? "" : session.id);
   const [jump, go] = useState<Jump>();
-  const links = !isDemo && session.agenda.sourceStatus === "verificato" &&
-    (session.id === octoberSession || archive.text)
-    ? (point: number, title: string, act?: Decision) => (
-        <AgendaLinks session={session.id} point={point} title={title} go={go} text={archive.text} act={act}
+  const text = archive.text;
+  const links = text && session.agenda.sourceStatus === "verificato"
+    ? (point: number, act?: Decision) => (
+        <AgendaLinks session={session.id} point={point} go={go} text={text} act={act}
           dayOfNotice={session.scheduledAt.value?.slice(0, 10)} />
       )
     : undefined;
+  // Con gli interventi l’ordine del giorno diventa il modo di leggerli e viene prima del video.
+  const interventions = isDemo ? undefined : interventionsOf(session.id);
   const followUpDocuments = [
     session.liveStreaming,
     session.recording,
@@ -697,13 +681,16 @@ export function CouncilSessionV0Detail({
           {hasSummary && (
             <a href="#in-breve" className={sectionLinkClass}><ListChecks aria-hidden size={20}/>In breve</a>
           )}
+          {interventions && (
+            <a href="#ordine-del-giorno" className={sectionLinkClass}><MessagesSquare aria-hidden size={20}/>Interventi</a>
+          )}
           {hasRecording && (
-            <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>Che cosa si è detto</a>
+            <a href="#rivedi" className={sectionLinkClass}><AudioLines aria-hidden size={20}/>{interventions ? "Registrazione" : "Che cosa si è detto"}</a>
           )}
           {votesApart && (
             <a href="#votazioni" className={sectionLinkClass}><Vote aria-hidden size={20}/>Votazioni</a>
           )}
-          {agendaAvailable && (
+          {agendaAvailable && !interventions && (
             <a href="#ordine-del-giorno" className={sectionLinkClass} ><ListOrdered aria-hidden size={20}/>Ordine del giorno</a>
           )}
           {hasDocuments && (
@@ -723,11 +710,18 @@ export function CouncilSessionV0Detail({
 
       {hasSummary && <SessionBrief session={session} />}
 
-      {!isDemo && <Replay key={session.id} session={session.id} archive={archive} jump={jump} />}
+      {interventions && (
+        <SessionInterventions key={"interventi-" + session.id} session={session} data={interventions} voted={voted} reading={links} />
+      )}
+
+      {!isDemo && (
+        <Replay key={"video-" + session.id} session={session.id} archive={archive} jump={jump}
+          title={interventions ? "Registrazione" : undefined} />
+      )}
 
       {votesApart && <SessionVoteList session={session.id} />}
 
-      {agendaAvailable && (
+      {agendaAvailable && !interventions && (
         <section
           id="ordine-del-giorno"
           aria-labelledby="session-agenda-title"
@@ -756,13 +750,10 @@ export function CouncilSessionV0Detail({
                 </Badge>
               )}
             </div>
-            {links && session.id === octoberSession && (
-              <p>Sintesi dai resoconti di stampa. Le posizioni espresse in aula non documentano il voto individuale.</p>
-            )}
             {withVotes ? (
               <VoteAgenda items={session.agenda.value ?? []} sources={decisionSources} rowsForSession={voted} links={links} />
             ) : (
-              <SessionAgenda key={session.id} field={session.agenda} links={links} discussions={!!links && session.id === octoberSession} />
+              <SessionAgenda key={session.id} field={session.agenda} links={links} />
             )}
             {session.agenda.sourceLinkLabel && (
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{session.agenda.limit}</p>

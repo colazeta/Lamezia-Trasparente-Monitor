@@ -6,12 +6,12 @@ Nessun testo reale è stato ancora prodotto o pubblicato.
 
 ## Che cosa vede chi legge
 
-Nella scheda della seduta, sotto «Che cosa si è detto»:
+Nella scheda della seduta, accanto al video. Se ci sono gli [interventi](interventi.md), dal punto si apre il capitolo giusto:
 
 - il testo diviso per punto all'ordine del giorno
 - accanto al punto, il voto nominale scritto nella delibera, emendamenti compresi
 - chi parla, con il collegamento al suo profilo
-- il minuto, che sposta il video
+- «Ascolta», che sposta il video. I minuti non si leggono nella pagina
 - ricerca per parola e per voce
 - «Correggi» su ogni passaggio: apre una lettera già pronta con seduta, minuto e frase
 - quanti passaggi sono stati riletti

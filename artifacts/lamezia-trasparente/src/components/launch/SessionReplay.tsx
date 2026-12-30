@@ -1,9 +1,8 @@
-import { Playback, useEmbeddedVideo, usePlaying } from "@/lib/sessionPlayback";
+import { Playback, useEmbeddedVideo } from "@/lib/sessionPlayback";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
 import { CouncilReader, sourceLink } from "@/pages/CouncilReader";
 import type { Jump } from "./AgendaLinks";
-import { references, octoberVideo } from "@/data/octoberAgenda";
 import { useSessionText } from "@/lib/sessionText";
 import {
   recordingLength,
@@ -26,24 +25,9 @@ export function SessionReplay({ session }: { session: string }) {
   return <Replay key={session} session={session} archive={archive} />;
 }
 
-function OctoberGuide({ seek }: { seek: (ms: number) => void }) {
-  const active = usePlaying(references);
-  return (
-    <div className="replay-guide">
-      <strong>Riascolta per argomento</strong>
-      <p>Argomenti dalla{" "}
-        <a href="https://albo.tinnvision.cloud/allegati/2026_3221_1_X?ente=00301390795">convocazione</a>.
-      </p>
-      {references.map((r) => (
-        <button key={r.ms} type="button" onClick={() => seek(r.ms)} aria-current={active === r ? "time" : undefined}>
-          <Play size={15} aria-hidden /> {r.title}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export function Replay({ session, archive, jump }: {
+export function Replay({ session, archive, jump, title = "Che cosa si è detto" }: {
+  /** «Registrazione» se la scheda ha già gli interventi, che dicono che cosa si è detto. */
+  title?: string;
   session: string;
   archive: ReturnType<typeof useSessionText>;
   jump?: Jump;
@@ -67,19 +51,12 @@ export function Replay({ session, archive, jump }: {
     if (!jump || jump.session !== session || jump === handled.current) return;
     handled.current = jump;
     const index = recordings.findIndex((r) => r.day === jump.day);
-    if ("ms" in jump && (index < 0 || youtubeId(recordings[index].url) !== jump.video)) return;
     if (index >= 0 && index !== chosen) {
       player.reset();
       choose(index);
     }
-    if ("ms" in jump) {
-      player.seek(jump.ms);
-      section.current?.focus({ preventScroll: true });
-      section.current?.scrollIntoView?.({ block: "start" });
-    } else {
-      player.reset();
-      show({ day: jump.day, key: jump.chapter });
-    }
+    player.reset();
+    show({ day: jump.day, key: jump.chapter });
   }, [jump, session, recordings, chosen, player]);
   useEffect(() => {
     if (window.location.hash === "#rivedi") section.current?.scrollIntoView?.();
@@ -88,7 +65,7 @@ export function Replay({ session, archive, jump }: {
   if (!recording)
     return text ? (
       <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo">
-        <h2 id="rivedi-titolo">Che cosa si è detto</h2>
+        <h2 id="rivedi-titolo">{title}</h2>
         {text.days.map(({ day }) => (
           <SessionText key={day} text={text} day={day} target={chapter?.day === day ? chapter : undefined} />
         ))}
@@ -102,7 +79,7 @@ export function Replay({ session, archive, jump }: {
   const seek = video && (!source || source === video) ? player.seek : undefined;
   return (
     <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo" data-reading={reading}>
-      <h2 id="rivedi-titolo">Che cosa si è detto</h2>
+      <h2 id="rivedi-titolo">{title}</h2>
       {recordings.length > 1 && (
         <div className="replay-days" role="group" aria-label="Giorni della seduta">
           {recordings
@@ -161,7 +138,6 @@ export function Replay({ session, archive, jump }: {
         </div>
         <div className="replay-words">
           <Playback.Provider value={seek ? player.clock : null}>
-            {!reading && video === octoberVideo && seek && <OctoberGuide seek={seek} />}
             {words ? (
               <SessionText key={recording.day} text={words} day={recording.day} seek={seek} target={chapter?.day === recording.day ? chapter : undefined} />
             ) : reading ? (
@@ -176,7 +152,7 @@ export function Replay({ session, archive, jump }: {
                 <BookOpen size={24} aria-hidden="true" />
                 <span>
                   <strong>Leggi le parole</strong>
-                  Cerca un tema, salta al minuto in cui se ne parla.
+                  Cerca un tema nei sottotitoli e riascoltalo.
                 </span>
                 <ArrowRight size={20} aria-hidden="true" />
               </button>

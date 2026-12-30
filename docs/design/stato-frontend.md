@@ -52,7 +52,7 @@ Sotto la fascia i blocchi si separano con filetti: `Card` nel sito pubblico è u
 | Cronache | Una vista, un compito: Ultime legge, Mappa colloca, Statistiche conta. L’elenco sta solo nella prima | #2746, [confronto](confronti/cronache-viste.webp) |
 | Statistiche dell’Albo | Ogni grafico ha una domanda per titolo e porta agli atti che conta | #2735, [confronto](confronti/albo-statistiche.webp) |
 | Beni confiscati | Una figura per bene, il testo a richiesta | #2736, [confronto](confronti/beni-confiscati.webp) |
-| Sedute | Un elenco solo. Nella scheda prima il riassunto, poi video e parole | #2738 |
+| Sedute | Un elenco solo. Nella scheda prima il riassunto, poi gli interventi per punto e per persona, poi il video. Chi amministra risponde: la sua riga rientra | #2738, [regole](../archivio-sedute/interventi.md) |
 | Dataset | Stesso ordine per tutti: copertina e file, grafico, cifre, tabella, fonte, altri dataset. I pezzi stanno in `components/opendata/sheet/` | #2740, [confronto](confronti/dataset.webp) |
 | Legami fra i dati | `/semantic/` è una mappa da toccare con esempi veri. Le definizioni stanno in fondo | #2741, [confronto](confronti/legami.webp) |
 

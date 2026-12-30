@@ -76,19 +76,6 @@
   .replay[data-reading="true"] .replay-watch:has(iframe) p { display: none; }
 }
 
-.replay-guide { margin-bottom: 1rem; }
-.replay-guide p { font-size: var(--type-14); margin: .35rem 0 .65rem; }
-.replay-guide a, .replay-guide button:hover { text-decoration: underline; }
-.replay-guide button {
-  display: flex;
-  gap: .75rem;
-  align-items: baseline;
-  padding: .75rem .25rem;
-  width: 100%;
-  min-height: 44px;
-  text-align: left;
-}
-.replay-guide time { font-weight: 600; font-variant-numeric: tabular-nums; }
 .replay .replay-words [aria-current="time"] {
   outline: 2px solid currentColor;
   outline-offset: 2px;

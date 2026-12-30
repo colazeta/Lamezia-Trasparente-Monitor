@@ -148,16 +148,14 @@ describe("Che cosa si è detto", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it("offre i riferimenti anche quando l’archivio non risponde", async () => {
+  it("dice quando l’archivio non risponde e lascia leggere i sottotitoli", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ status: 503 }));
-    const { container } = render(<SessionReplay session={october} />);
-    fireEvent.click(screen.getByRole("button", { name: /Collegio dei revisori/ }));
-    expect(container.querySelector("iframe")!.src).toContain("start=4356");
+    render(<SessionReplay session={october} />);
     fireEvent.click(screen.getByRole("button", { name: /Leggi le parole/ }));
     expect(await screen.findByText(/temporaneamente non disponibile/)).toBeTruthy();
   });
 
-  it("mette nella scheda il testo pubblicato: punti, voci, minuto e correzioni", async () => {
+  it("mette nella scheda il testo pubblicato: punti, voci, ascolto e correzioni", async () => {
     const session = "albo-2026-297027-consiglio-comunale-2026-12-28";
     answer(document_(session, "2026-12-28", [
       { key: "apertura", title: "Apertura dei lavori", act: null, turns: [turn(0, "Prima frase sintetica", "presidenza"), turn(20000, null)] },
@@ -194,7 +192,8 @@ describe("Che cosa si è detto", () => {
     fireEvent.change(screen.getByRole("combobox", { name: "Chi parla" }), { target: { value: "annita-vitale" } });
     expect(screen.getByRole("status")).toHaveTextContent("2 passaggi");
     expect(container.querySelector("iframe")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Ascolta da 00:01:35" }));
+    expect(container.querySelector(".session-points")!.textContent).not.toMatch(/\d{2}:\d{2}/);
+    fireEvent.click(screen.getByRole("button", { name: "Ascolta il passaggio 1 del punto 3" }));
     expect(container.querySelector("iframe")!.src).toContain("R51NsBJswlo?autoplay=1&start=95");
     expect(localStorage.length + sessionStorage.length).toBe(0);
   });

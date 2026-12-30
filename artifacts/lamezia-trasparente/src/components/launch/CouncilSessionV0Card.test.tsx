@@ -542,9 +542,11 @@ describe("CouncilSessionV0Card", () => {
     render(<CouncilSessionV0Detail session={session} />);
     const brief = screen.getByRole("region", { name: "In breve" });
     expect(brief).toHaveTextContent("Dai resoconti dei giornali, non dal verbale");
-    const replay = screen.getByRole("region", { name: "Che cosa si è detto" });
-    const agenda = screen.getByRole("region", { name: "Ordine del giorno" });
-    expect(brief.compareDocumentPosition(replay) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(replay.compareDocumentPosition(agenda) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Dopo il riassunto gli interventi, poi il video. L’ordine del giorno non si ripete.
+    const talk = screen.getByRole("region", { name: "Interventi" });
+    const replay = screen.getByRole("region", { name: "Registrazione" });
+    expect(brief.compareDocumentPosition(talk) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(talk.compareDocumentPosition(replay) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Ordine del giorno" })).toBeNull();
   });
 });

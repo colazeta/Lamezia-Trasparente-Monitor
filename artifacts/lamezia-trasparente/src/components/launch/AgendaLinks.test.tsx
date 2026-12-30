@@ -1,21 +1,16 @@
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
-import { octoberSession, octoberVideo, octoberDay } from "@/data/octoberAgenda";
 import { CouncilSessionV0Detail } from "./CouncilSessionV0Card";
 
+const october = "albo-2026-3221-consiglio-comunale-2026-10-09";
 const july = "albo-2026-2491-consiglio-comunale-2026-07-21";
-function show(session: string, days: unknown[] = []) {
+
+function show(session: string, days: unknown[]) {
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue({
-      status: days.length ? 200 : 503,
+      status: 200,
       json: async () => ({
         format: "lt-seduta-1",
         session,
@@ -27,12 +22,7 @@ function show(session: string, days: unknown[] = []) {
       }),
     }),
   );
-  render(
-    <CouncilSessionV0Detail
-      session={findCouncilSessionV0ReviewedRecord(session)!}
-    />,
-  );
-  return within(screen.getByRole("region", { name: "Ordine del giorno" }));
+  render(<CouncilSessionV0Detail session={findCouncilSessionV0ReviewedRecord(session)!} />);
 }
 const chapter = (key: string, act: number | null, text: string | null) => ({
   key,
@@ -43,73 +33,44 @@ const chapter = (key: string, act: number | null, text: string | null) => ({
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  window.history.replaceState(null, "", "/");
 });
 
-it("separa la ripresa del 12 dal video del 9 e non attribuisce voti dalla cronaca", async () => {
-  const agenda = show(octoberSession);
-  expect(agenda.getAllByRole("listitem")).toHaveLength(4);
-  expect(agenda.queryByText(/Voti individuali e assenze/)).toBeNull();
-  expect(agenda.getByText(/Nota di pubblicazione · Delibera 81/)).toBeTruthy();
-  expect(agenda.getByText(/12 ottobre · Debito riconosciuto/)).toBeTruthy();
-  expect(agenda.getByText(/Rinvio al 12 ottobre · Punto 1/)).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "12 ottobre" }));
-  const point = within(agenda.getAllByRole("listitem")[2]);
-  fireEvent.click(point.getByText(/Quali strumenti/));
-  expect(point.getByText("Giancarlo Nicotera e Maria Lucia Raso")).toBeTruthy();
-  expect(point.getByText("Futuro Nazionale")).toBeTruthy();
-  expect(point.queryByText(/\d{2}:\d{2}:\d{2}/)).toBeNull();
-  expect(document.querySelector("iframe")).toBeNull();
-  fireEvent.click(
-    point.getByRole("button", { name: /Riascolta il dibattito/ }),
-  );
-  expect(screen.getByRole("button", { name: "9 ottobre" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  expect(document.querySelector("iframe")!.src).toContain(
-    octoberVideo + "?autoplay=1&start=6057",
-  );
-  fireEvent.click(agenda.getByRole("button", { name: /Tutti i punti/ }));
-  expect(agenda.getAllByRole("listitem")).toHaveLength(21);
-  expect(agenda.getAllByText(/Mozione respinta/)).toHaveLength(3);
-  expect(agenda.getAllByText(/Risposta all’interrogazione/)).toHaveLength(11);
-});
-
-it("apre il capitolo giusto e non confonde le numerazioni delle convocazioni", async () => {
-  const agenda = show(octoberSession, [
+it("apre le parole del punto e non confonde le numerazioni delle convocazioni", async () => {
+  show(october, [
     {
       day: "2026-10-12",
       video: "38oLusBfODw",
       chapters: [chapter("2", null, "Altra giornata")],
     },
     {
-      day: octoberDay,
-      video: octoberVideo,
-      chapters: [
-        chapter("2", null, null),
-        chapter("3", null, "Frase sintetica"),
-      ],
+      day: "2026-10-09",
+      video: "36nih-4G2GA",
+      chapters: [chapter("2", null, null), chapter("3", null, "Frase sintetica")],
     },
   ]);
-  const button = await agenda.findByRole("button", {
-    name: /Leggi gli interventi/,
-  });
-  expect(button).toHaveTextContent("09/10/2026");
+  const talk = within(screen.getByRole("region", { name: "Interventi" }));
+  fireEvent.click(talk.getByRole("button", { name: /Regolamento sui controlli interni/ }));
+  const read = await talk.findByRole("button", { name: /Leggi le parole dette in aula/ });
+  // Il punto 2 ha solo un passaggio trattenuto. Il 12 ottobre la numerazione ricomincia.
+  fireEvent.click(talk.getByRole("button", { name: /Nomina del Collegio/ }));
+  expect(talk.queryByRole("button", { name: /Leggi le parole dette in aula/ })).toBeNull();
+  fireEvent.click(talk.getByRole("button", { name: /Quattro debiti/ }));
+  expect(talk.queryByRole("button", { name: /Leggi le parole dette in aula/ })).toBeNull();
+  expect(read).toHaveTextContent("Leggi le parole dette in aula");
+
+  fireEvent.click(talk.getByRole("button", { name: /Regolamento sui controlli interni/ }));
   fireEvent.click(screen.getByRole("button", { name: "12 ottobre" }));
-  fireEvent.click(button);
+  fireEvent.click(talk.getByRole("button", { name: /Leggi le parole dette in aula/ }));
   expect(await screen.findByText("Frase sintetica")).toBeTruthy();
   expect(document.querySelector("iframe")).toBeNull();
   expect(
-    vi
-      .mocked(fetch)
-      .mock.calls.filter(
-        ([url]) => url === "/api/archivio-sedute/" + octoberSession,
-      ),
+    vi.mocked(fetch).mock.calls.filter(([url]) => url === "/api/archivio-sedute/" + october),
   ).toHaveLength(1);
 });
 
 it("abbina il testo all’atto del 21 luglio anche se cambia l’ordine dei punti", async () => {
-  const agenda = show(july, [
+  show(july, [
     {
       day: "2026-07-21",
       video: null,
@@ -119,38 +80,12 @@ it("abbina il testo all’atto del 21 luglio anche se cambia l’ordine dei punt
       ],
     },
   ]);
-  const link = await agenda.findByRole("button", {
-    name: /Leggi gli interventi/,
-  });
-  expect(link.closest("li")).toHaveTextContent("Delibera 60");
+  const agenda = within(screen.getByRole("region", { name: "Ordine del giorno" }));
+  const read = await agenda.findByRole("button", { name: /Leggi le parole dette in aula/ });
+  expect(read.closest("li")).toHaveTextContent("Delibera 60");
   expect(
     agenda.getByRole("button", { name: /Voti individuali e assenze/ }),
   ).toHaveTextContent("15 favorevoli");
-  fireEvent.click(link);
+  fireEvent.click(read);
   expect(await screen.findByText("Intervento sintetico")).toBeTruthy();
-});
-
-it("filtra per persona conservando la numerazione e le repliche", () => {
-  const agenda = show(octoberSession);
-  const filter = agenda.getByRole("combobox", {
-    name: /Posizioni per persona/,
-  });
-  fireEvent.change(filter, { target: { value: "Massimo Cristiano" } });
-  const rows = agenda.getAllByRole("listitem");
-  expect(rows.map((row) => row.getAttribute("value"))).toEqual([
-    "9",
-    "16",
-    "19",
-    "21",
-  ]);
-  fireEvent.click(within(rows[0]).getByText(/Riparare subito/));
-  expect(within(rows[0]).getByText("Mario Murone")).toBeTruthy();
-  expect(within(rows[0]).getByText("Lidia Vescio")).toBeTruthy();
-  fireEvent.change(filter, { target: { value: "" } });
-  fireEvent.click(agenda.getByRole("button", { name: /Tutti i punti/ }));
-  expect(
-    agenda
-      .getAllByRole("listitem")
-      .filter((row) => row.querySelector("details")),
-  ).toHaveLength(20);
 });

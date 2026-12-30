@@ -1,6 +1,6 @@
 # Lettura locale delle sedute
 
-Nella scheda di una seduta con registrazione, sezione «Che cosa si è detto», oppure in /archivio-sedute (#2716). Si può
+Nella scheda di una seduta con registrazione, sezione «Che cosa si è detto» o «Registrazione», oppure in /archivio-sedute (#2716). Si può
 
 - incollare la trascrizione copiata da YouTube, minuti compresi
 - aprire un file SRT, VTT o TXT con i tempi
