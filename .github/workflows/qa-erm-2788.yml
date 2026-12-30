@@ -1,0 +1,29 @@
+name: Anteprima ERM su produzione
+on:
+  push:
+    branches: [qa/erm-2788-1]
+permissions: {}
+jobs:
+  verifica:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          npm install --ignore-scripts playwright@1.60.0
+          npx playwright install chromium --only-shell
+          node <<'END'
+          const {chromium}=require('playwright');const assert=require('node:assert/strict');(async()=>{const browser=await chromium.launch();for(const width of [390,1440]) {const p=await browser.newPage({viewport:{width,height:width===390?844:960},isMobile:width===390,hasTouch:width===390,locale:"it-IT"});p.setDefaultTimeout(11000);const click=l=>width===390?l.tap():l.click();try{await p.goto('https://lamezia-trasparente.pages.dev/convocazioni',{waitUntil:'domcontentloaded'});const link=p.locator('a[href*="editorial-consiglio-2026-05-19"]').first();await click(link);await click(p.getByText('3. Mensa scolastica',{exact:true}));const n=await p.locator('article details').count(),files=await p.locator('input[type=file]').count(),w=await p.evaluate(()=>document.documentElement.scrollWidth);console.log('QA:',width,p.url(),n,await p.locator('a[href*="delibo.it/api/documento"]').count(),files,w);await p.screenshot({path:width+'-index.png'});await click(p.getByRole('button',{name:/Ascolta il punto 3 /}));await p.locator('iframe[src*="start=1657"]').waitFor();console.log('QA:',width,'iframe',await p.locator('iframe[src*="start=1657"]').getAttribute('src'));assert.equal(n,18);assert.equal(files,0);assert(w<=width);assert.equal(await p.locator('a[href*="delibo.it/api/documento"]').count(),6);
+          await p.route('**/api/archivio-sedute/editorial-consiglio-2026-05-19*',route=>{
+          const session=route.request().url().split('/').pop(),text=session.endsWith('-revisione')?'Revisione di prova':'Originale di prova';
+          return route.fulfill({json:{format:'lt-seduta-1',session,updated:'2026-01-01',until:'2099-01-01T00:00:00+00:00',maker:'Prova',people:[],days:[{day:'2026-05-19',video:'NcoMFxDtCtE',chapters:[{key:'1',title:'Apertura',act:null,turns:[{ms:2000,text,read:true,by:null,who:null}]}]}]}})});
+          await p.reload({waitUntil:'domcontentloaded'});await click(p.getByRole('button',{name:'Confronto',exact:true}));for(const label of ['Originale di prova','Revisione di prova'])await p.getByText(label,{exact:true}).waitFor();console.log('QA:',width,'synthetic comparison',await p.evaluate(()=>document.documentElement.scrollWidth));await p.screenshot({path:width+'-comparison.png'});
+          await p.goto('https://lamezia-trasparente.pages.dev/convocazioni/editorial-consiglio-2026-12-28',{waitUntil:'domcontentloaded'});
+          await click(p.getByText('20. Debito fuori bilancio',{exact:true}));const details=p.locator('article details');assert.equal(await details.count(),16);
+          await click(details.nth(12).getByRole('button',{name:/Esito del voto 2/}));await p.locator('iframe[src*="R51NsBJswlo"][src*="start=21540"]').waitFor();let count=await p.locator('article #ordine-del-giorno button').count();console.log("QA:",width,'December',count,await p.evaluate(()=>document.documentElement.scrollWidth));assert.equal(count,34);assert(await p.evaluate(()=>document.documentElement.scrollWidth)<=width);await p.screenshot({path:width+'-dec.png'})}catch(e){console.error('QA:',width,e);process.exitCode=1;await p.screenshot({path:width+'-error.png'})}await p.close()}await browser.close()})();
+          END
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anteprima
+          path: '*.png'
+          retention-days: 2
