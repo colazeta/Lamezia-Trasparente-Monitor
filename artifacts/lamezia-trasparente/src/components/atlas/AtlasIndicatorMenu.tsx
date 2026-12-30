@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useUnitWords } from "./censusUnit";
+import { inUnit, useUnitWords } from "./censusUnit";
 import {
   BriefcaseBusiness,
   Building2,
@@ -181,7 +181,7 @@ export function AtlasIndicatorMenu({
             <Info size={15} aria-hidden /> Come leggere la mappa{" "}
             <ChevronDown size={15} aria-hidden />
           </summary>
-          <p>{indicator.publicHint}</p>
+          <p>{inUnit(indicator.publicHint, words.one)}</p>
           <p>
             Le {summary.zeroCount} {words.many} a zero sono incluse tra le{" "}
             {summary.availableCount} con dato. In grigio quelle senza dato.

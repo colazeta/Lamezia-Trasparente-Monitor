@@ -22,7 +22,7 @@ import { zonePrefix } from "@/lib/spatial/censusZones";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { AtlasComparison } from "./AtlasComparison";
 import { locality } from "./AtlasSearch";
-import { useUnitWords } from "./censusUnit";
+import { inUnit, useUnitWords } from "./censusUnit";
 
 type AreaProps = {
   civic?: ReactNode;
@@ -163,7 +163,7 @@ export function AreaDetail({
             {profileValue(value, unit)}
           </p>
           <p className="mt-1.5 leading-[1.5] text-muted-foreground">
-            {activeIndicator.publicHint}
+            {inUnit(activeIndicator.publicHint, words.one)}
             {value === 0 && " Zero è un valore reale, non un dato mancante."}
           </p>
           <p className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-xl bg-muted px-3 py-2.5">

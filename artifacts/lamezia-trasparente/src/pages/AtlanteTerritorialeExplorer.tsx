@@ -739,8 +739,16 @@ function MapExplorer({
   );
   const camera = useRef<AtlasCamera | null>(initial.camera);
   const visibleCenter = useRef<(() => AtlasCamera | null) | null>(null);
+  // Un link diretto a una zona o a una sezione la inquadra subito.
   const [focusBounds, setFocusBounds] = useState<LatLngBoundsExpression | null>(
-    null,
+    () => {
+      if (initial.camera || civic.selectedId || !selectedFeature) return null;
+      const box = computeBounds({
+        type: "FeatureCollection",
+        features: [selectedFeature],
+      });
+      return box && toLeafletBounds(box);
+    },
   );
   const [focusLabel, setFocusLabel] = useState("");
   const restoredPlace = useRef(initial.camera ? civic.selectedId : "");
