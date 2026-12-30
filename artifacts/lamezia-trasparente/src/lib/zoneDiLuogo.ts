@@ -1,4 +1,4 @@
-import luoghi from "@/data/zone-luoghi.json";
+import luoghi from "../data/zone-luoghi.json";
 import { zoneCitta, zoneDiFoglio, zonaCitta, zonaDiSezione, type ZonaCitta } from "./zoneCitta";
 
 const tavola = luoghi as Record<string, number[]>;

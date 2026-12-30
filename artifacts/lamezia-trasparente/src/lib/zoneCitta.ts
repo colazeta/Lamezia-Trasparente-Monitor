@@ -1,4 +1,4 @@
-import catalogo from "@/data/zone.json";
+import catalogo from "../data/zone.json";
 
 /**
  * I nomi delle zone per tutto il sito, senza aspettare la mappa. Il file è

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { zonaInPunto } from "@/lib/zonaInPunto";
-import { etichetteRade, zonaCitta, zoneCitta } from "@/lib/zoneCitta";
+import { zonaInPunto } from "../../../lib/zonaInPunto";
+import { etichetteRade, zonaCitta, zoneCitta } from "../../../lib/zoneCitta";
 import history from "./history.json";
 import sir from "./sir.json";
 import snapshot from "./snapshot.json";

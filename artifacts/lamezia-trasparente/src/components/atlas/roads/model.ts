@@ -4,8 +4,8 @@ import streets from "./streets.json";
 import hours from "./hours.json";
 import municipality from "./municipality.json";
 import coverage from "./coverage.json";
-import { zonaInPunto, zoneLungo } from "@/lib/zonaInPunto";
-import { nomiZone, zoneCitta, type ZonaCitta } from "@/lib/zoneCitta";
+import { zonaInPunto, zoneLungo } from "../../../lib/zonaInPunto";
+import { nomiZone, zoneCitta, type ZonaCitta } from "../../../lib/zoneCitta";
 
 export { hours, municipality, coverage };
 export const outcomes: Record<string, string> = {

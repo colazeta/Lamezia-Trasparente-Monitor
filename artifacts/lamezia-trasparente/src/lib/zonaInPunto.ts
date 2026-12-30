@@ -1,4 +1,4 @@
-import forme from "@/data/zone-forme.json";
+import forme from "../data/zone-forme.json";
 import { inGradi, inMetri } from "./atlante/proiezione";
 import { zoneCitta, type ZonaCitta } from "./zoneCitta";
 
