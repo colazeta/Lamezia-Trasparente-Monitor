@@ -59,6 +59,23 @@ jobs:
           await click(vote);
           await p.locator('.sv-item[aria-expanded=true]').filter({hasText:'Delibera 61'}).waitFor();
           await check('ritorno');
+          let results=[];
+          for(const [path,expected] of people){
+          try{
+          await p.goto(new URL(path,p.url()).href,{waitUntil:'domcontentloaded'});
+          await click(p.getByRole('button',{name:'Votazioni',exact:true}));
+          const actual=await vote.locator('b').innerText({timeout:3500});
+          if(actual!==expected)throw Error(actual+' expected '+expected);
+          results.push(path);
+          }catch(err){console.log('QA mismatch',width,path,String(err).slice(0,120));process.exitCode=1;}
+          }
+          console.log('QA matched',width,results.length,people.length);
+          for(const id of ['297027-consiglio-comunale-2026-12-28','3221-consiglio-comunale-2026-10-09']){
+          await visit(id);
+          await p.locator('#rivedi .session-text').first().waitFor({timeout:6000}).catch(()=>{});
+          console.log('QA testo',width,id,await p.locator('#rivedi .session-text').count(),(await p.locator('#rivedi').innerText()).slice(-180).replaceAll('\n',' '));
+          }
+          if(!mobile)try{const response=await p.goto('https://lameziatrasparente.it/convocazioni/albo-2026-2491-consiglio-comunale-2026-07-21');console.log('QA dominio',response.status(),p.url(),await p.title())}catch(e){console.log('QA dominio',String(e).slice(0,140))}
           }catch(e){console.error('QA ERROR',width,e);process.exitCode=1;await p.screenshot({path:width+'-error.png'})}
           await p.close();
           }
