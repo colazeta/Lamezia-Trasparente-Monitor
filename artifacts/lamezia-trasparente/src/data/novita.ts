@@ -44,7 +44,7 @@ export const RELEASES: readonly NewsItem[] = [
     kind: "revision",
     title: "Memorie, le persone prima di tutto",
     text: "Chi lavorava qui, le leggende con i luoghi veri, i poeti e il loro mestiere, i canti del 1893.",
-    href: "/esplora?raccolta=memorie",
+    href: "/esplora?raccolta=tradizioni",
     ref: 2758,
   },
   {

@@ -1,6 +1,6 @@
 # Memorie
 
-La raccolta `/esplora?raccolta=memorie` parla di Lamezia attraverso le persone, il lavoro e i luoghi che si possono controllare. Le regole di questa pagina valgono per Leggende, Poesie, Sapori, Tracce, Calendario civico e Vocabolario.
+La raccolta `/esplora?raccolta=tradizioni` parla di Lamezia attraverso le persone, il lavoro e i luoghi che si possono controllare. Le regole di questa pagina valgono per Leggende, Poesie, Sapori, Tracce, Calendario civico e Vocabolario.
 
 ## Come si racconta
 

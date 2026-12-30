@@ -438,7 +438,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: Utensils,
         state: "available",
         visibility: "primary",
-        keywords: "cibo cucina olio vino clementine crocette pastilli castagne grispelle cuzzupa fragune ricette muzzunata granita olive ammaccate polpette vrasciole marro scirubbetta aglio rosa caprino pane",
+        keywords: "rosa ammaccate granita muzzunata cucina marro aglio vino ricette fragune scirubbetta vrasciole cibo castagne clementine olio crocette capra cuzzupa grispelle pane pastilli",
       },
       {
         href: "/grammatica",
