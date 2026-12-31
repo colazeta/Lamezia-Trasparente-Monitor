@@ -344,6 +344,31 @@ describe("/albo/:id", () => {
     );
   });
 
+  it("never carries meeting links from the previous Albo publication", async () => {
+    const { container, rerender } = render(
+      <AlboPublication record={record("2026/2840")} />,
+    );
+    const firstMeetings = await screen.findAllByRole("link", { name: /La seduta/ });
+    expect(firstMeetings).toHaveLength(2);
+    for (const link of firstMeetings)
+      expect(link).toHaveAttribute("href", expect.stringContaining("albo-2026-2840-"));
+
+    // This determination is linked by topic only, not to the September meetings.
+    rerender(<AlboPublication record={record("2026/4320")} />);
+    expect(screen.queryAllByRole("link", { name: /La seduta/ })).toHaveLength(0);
+    const graph = container.querySelector('.act-dossier script[type="application/ld+json"]');
+    expect(graph).not.toBeNull();
+    expect(graph?.textContent).not.toContain("/convocazioni/albo-2026-2840-");
+
+    // On another convocation, show only its own resolved meetings.
+    rerender(<AlboPublication record={record("2026/2788")} />);
+    const nextMeetings = await screen.findAllByRole("link", { name: /La seduta/ });
+    for (const link of nextMeetings)
+      expect(link).toHaveAttribute("href", expect.stringContaining("albo-2026-2788-"));
+    expect(container.querySelector('.act-dossier script[type="application/ld+json"]')?.textContent)
+      .not.toContain("/convocazioni/albo-2026-2840-");
+  });
+
   it("starts from the act and closes a title with one full stop", () => {
     const { container } = render(<AlboPublication record={record("2026/2840")} />);
     const read = screen.getByRole("link", { name: "Apri il documento" });
