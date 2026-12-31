@@ -1,12 +1,36 @@
 # Archivio delle sedute · regole e responsabilità
 
-**Edizione 0.2 · 13 dicembre 2026 · proposta da validare.** Il codice può essere collaudato con dati sintetici. Il trattamento di documenti reali resta sospeso in attesa delle verifiche qui indicate. Questo fascicolo copre il nuovo archivio di Consiglio e commissioni. Non certifica gli altri archivi del sito, il Comune o il suo fornitore.
+**Edizione 0.3 · 29 dicembre 2026 · proposta da validare.** Il codice può essere collaudato con dati sintetici. Il trattamento di documenti reali resta sospeso in attesa delle verifiche qui indicate. Questo fascicolo copre il nuovo archivio di Consiglio e commissioni. Non certifica gli altri archivi del sito, il Comune o il suo fornitore.
 
 **Situazione documentata.** Il titolare ha indicato nome, Paese e casella di progetto per l’archivio. Sono riportati nell’[informativa per avvisi e richieste](https://lamezia-trasparente.pages.dev/contatti#privacy-archivio). Il recapito serve per richiedere assistenza o esercitare i diritti. La prova della ricezione, la configurazione effettiva dei fornitori e le deleghe restano da documentare. Il modulo G02 qui sotto prepara l’estensione ai futuri documenti. Il [primo lotto](pilota.md) applica G03–G05 a due soli punti. La [console v2](attivazione.md) richiede due decisioni a scadenza, una sul perimetro da acquisire e una per ciascuna copia da diffondere, oltre alla convalida editoriale. Non ci sono autorizzazioni precompilate.
 
 La versione e la data valgono per ciascuna delle schede seguenti. Ogni modifica sostanziale richiede una nuova edizione con autore, motivazione, ambito, data di efficacia e scadenza del riesame. Conservare le approvazioni e i registri compilati in ambiente riservato. In Git mantenere solo regole, modelli vuoti e prove sintetiche.
 
 Fonti e limiti sono approfonditi nell’[audit giuridico](audit.md) e nella [verifica comunale](comune.md). Gli articoli senza altra specificazione si riferiscono al [regolamento (UE) 2016/679](https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02016R0679-20160504).
+
+## Pubblicazione per estratti · 31 dicembre 2026
+
+Per il Consiglio pubblico si può pubblicare un passaggio alla volta nella scheda della seduta. Questa modalità editoriale ha precedenza sulle regole dell’edizione integrale solo per gli estratti qui definiti. L’edizione completa mantiene il proprio percorso di verifica e firma.
+
+1. Usare materiali disponibili per la pubblicazione. Confrontare il passaggio con il testo automatico conservando le parole della fonte nella colonna originale. Verificare che entrambe le versioni riguardino lo stesso intervento, giorno e punto. Per il 19 maggio la fonte testuale è la lettura V9.2 da YouTube. Per il 28 dicembre sono i sottotitoli Facebook con tempi indicativi sul video City One.
+2. Pubblicare solo coppie rilette di interesse pubblico, senza riferimenti personali privati, accuse individuali, appelli o voti desunti dal parlato. Omettere nomi dubbi e trattenere entrambe le versioni se una è problematica. Una lacuna non blocca il resto.
+3. Gli estratti editoriali definitivi possono stare nei dati pubblici del sito con la normale revisione della modifica e i test. Tenere fuori dal repository audio, bozze, sottotitoli completi e note interne. Non serve una seconda firma per questi testi pubblici.
+4. Mostrare la revisione di default, l’originale automatico, il confronto e il minuto del video. Indicare sempre la copertura parziale. Per rettifiche o ritiro aggiornare insieme le due colonne, verificare la pagina pubblicata e riesaminare annualmente la selezione. Non promettere la cancellazione di copie già diffuse.
+
+## Decisioni del titolare · 29 dicembre 2026
+
+Prese dal titolare del progetto per il **testo delle sedute pubbliche del Consiglio** (formato `lt-seduta-1`). Dove una scheda qui sotto dice altro, per quel testo vale questa tabella. Per gli altri documenti dell’archivio non cambia nulla.
+
+| Tema | Decisione | Che cosa resta fermo |
+| --- | --- | --- |
+| Fonte | Il testo prodotto dal progetto con un modello di trascrizione, eseguito sul computer di chi lavora l’audio | Nessun audio, bozza o copia intermedia in Git, in CI o su servizi remoti. File acquisito lecitamente |
+| Chi parla | Si indica, con nome e carica | Solo da prove testuali: la presidenza dà e toglie la parola, l’appello, il verbale, chi ha riletto. Mai dalla voce. Nel dubbio «Voce da riconoscere» |
+| Rilettura | La fa la cittadinanza, dopo la pubblicazione, passaggio per passaggio | La pagina dice che il testo è automatico e quanti passaggi sono riletti. I passaggi a rischio di G06 restano fuori finché qualcuno non li legge |
+| Durata | Anni. Cinque per impostazione, dieci al massimo | Correzione e ritiro in ogni momento. Riesame annuale, da segnare in G07 |
+| Collegamenti | Ogni passaggio sta sotto il suo punto all’ordine del giorno | |
+| Voti | Il dettaglio nominale accanto al punto | Solo dalle delibere pubblicate. Mai dal parlato, mai da presenze o gruppi. Esclusi i voti segreti |
+
+La decisione non sostituisce le verifiche di legge. Prima del primo testo reale servono: titolo per usare la registrazione, informativa G02 aggiornata con la nuova durata, G04 e G05 chiusi per questo uso, e una prova di qualità della trascrizione su audio di Lamezia. Il parere di un professionista resta consigliato. La procedura è in [testo-nella-scheda.md](testo-nella-scheda.md).
 
 ## G01 · Condizioni per l’attivazione
 
@@ -78,7 +102,7 @@ Ipotesi di lavoro per un **titolare privato indipendente**. L’art. 6, par. 1, 
 | Operazione valutata | Esito dell’analisi preliminare |
 | --- | --- |
 | Verifica puntuale di fonte minimizzata e breve estratto istituzionale | Possibile candidata se necessaria, documentata e limitata nel tempo. Nessuna approvazione generale. |
-| Nome in un resoconto o filtro per amministratore | Sospeso finché non si dimostrino utilità specifica, delimitazione al mandato, rispetto dell’art. 9 e controllo degli effetti cumulativi. Valutare ciascuna funzione separatamente. |
+| Nome in un resoconto o filtro per amministratore | Per il testo delle sedute pubbliche il titolare ha deciso di indicarlo il 29 dicembre 2026, con i limiti della tabella iniziale. Altrove sospeso finché non si dimostrino utilità specifica, delimitazione al mandato, rispetto dell’art. 9 e controllo degli effetti cumulativi. Valutare ciascuna funzione separatamente. |
 | Pubblicazione massiva di originali, nomi di terzi, registrazioni, ricerca esterna per persona o inferenze di orientamento | Valutazione negativa per lo scopo indicato. Preferire estratti o dati aggregati adeguatamente protetti. |
 
 I soli obblighi già imposti dalla legge non costituiscono una garanzia aggiuntiva nel bilanciamento. Il legittimo interesse non supera divieti, limiti di riuso, artt. 9–10 o diritti d’autore. Per ogni eccezione invocata annotare norma, fatti e limiti prima del trattamento. La visibilità in aula da sola non risolve la questione. Esito finale, autore, data, documenti considerati e prossima revisione restano da formalizzare.
@@ -111,7 +135,7 @@ La tabella stima il rischio per le persone. La probabilità esprime la plausibil
 3. **Oscurare per significato.** Applicare la matrice sotto anche a titoli, riferimenti, attribuzioni, etichette, collegamenti e combinazioni tra schede. Rimuovere il passaggio completo quando lasciare la sola qualifica consente di risalire al soggetto. Non usare iniziali, pseudonimi stabili o codici derivati da nomi. Annotare posizione e motivo in area riservata.
 4. **Rigenerare e ricontrollare.** Produrre solo testo nuovo e campi pubblici ammessi. Escludere file di partenza, nomi dei file, livelli OCR, revisioni, miniature, proprietà, annotazioni, metadati audiovisivi e allegati. Provare copia e incolla, lettura del payload effettivo, ricerca di frammenti esclusi e ricostruzione da altri dati disponibili. Una copertura grafica o un filtro CSS lascia recuperabile il contenuto. Non inviare materiali a motori di ricerca, modelli di IA, servizi di traduzione, OCR o trascrizione remoti.
 5. **Verificare il significato residuo.** Confrontare l’estratto con la fonte, conservare contesto e negazioni, distinguere presa di parola, proposta, impegno, voto ed esecuzione. Rispettare rettifiche e repliche. Conteggi limitati alle sedute documentate, copertura e denominatore espliciti. Nessuna assenza dedotta da un dato mancante.
-6. **Decidere sulla copia esatta.** Un revisore autorizzato conferma attribuzione, pertinenza, rispetto dei diritti, utilità, esito delle verifiche e durata. Richiedere seconda lettura indipendente prima di ammettere un’attribuzione nominativa. È una misura organizzativa. Se la decisione è incompleta o l’informazione ambigua, sospendere. Ogni modifica sostanziale apre una nuova decisione.
+6. **Decidere sulla copia esatta.** Un revisore autorizzato conferma attribuzione, pertinenza, rispetto dei diritti, utilità, esito delle verifiche e durata. Richiedere seconda lettura indipendente prima di ammettere un’attribuzione nominativa. È una misura organizzativa. Nel testo delle sedute la sostituiscono la doppia formula della presidenza e la rilettura pubblica, decise il 29 dicembre 2026. Se la decisione è incompleta o l’informazione ambigua, sospendere. Ogni modifica sostanziale apre una nuova decisione.
 
 | Contenuto | Decisione predefinita |
 | --- | --- |
@@ -148,6 +172,7 @@ L’archivio parte senza decisioni su documenti reali. Vietati esempi che sembri
 | Consegna e area di ingresso | Solo per la verifica e l’importazione necessaria | Riscontrare l’integrità. Eliminare copie di passaggio, anche da posta, scaricamenti e cestino, appena possibile. |
 | Originali e lavorazioni private | Entro 90 giorni dalla ricezione. Se l’importazione avviene dopo, ridurre i giorni residui o rinunciare al caricamento. | Eliminare file, chiave del documento, segmenti, bozze, posizioni e collegamenti. Verificare assenza di residui e file orfani. |
 | Approvazione e visibilità dei contenuti | Entro 90 giorni e comunque entro la scadenza della fonte | Riesaminare alla rettifica dell’atto o al venir meno dell’interesse. Nessun rinnovo tacito della decisione. |
+| Testo di una seduta pubblica (`lt-seduta-1`) | Cinque anni dalla firma, dieci al massimo. Decisione del 29 dicembre 2026 | Riesame annuale. Ogni correzione è una nuova firma. Ritiro con `publish-session-edition.mjs --withdraw`. |
 | Edizione pubblica firmata | Al massimo 24 ore e mai oltre il termine più breve tra i contenuti inclusi | Rigenerare e sostituire integralmente oppure interrompere la visibilità. Impostare anche la scadenza nello spazio di distribuzione ed eliminare i file di passaggio. |
 | Richieste e gestione dei diritti | Entro 365 giorni dall’ultimo cambio di stato per le richieste al Comune e dalla registrazione per le altre pratiche | Chiudere prima se possibile. Eliminare subito eventuali elementi identificativi divenuti inutili. Riesaminare separatamente le pratiche aperte. |
 | Registro decisioni ed eventi tecnici privati | Entro 365 giorni per evento | Conservare soltanto la prova minima dell’operazione, poi cancellare. |

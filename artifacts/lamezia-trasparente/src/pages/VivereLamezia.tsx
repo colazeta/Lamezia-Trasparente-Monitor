@@ -31,7 +31,6 @@ import {
 import {
   addDays,
   approximate,
-  areas,
   available,
   calendarFile,
   categories,
@@ -53,12 +52,27 @@ import {
   selectEvents,
   sourceName,
   type Appointment,
+  type EventPlace,
   type Filters,
   type Period,
   type Row,
 } from "@/lib/vivere";
+import { zonaInPunto } from "@/lib/zonaInPunto";
+import { zoneInOrdine } from "@/lib/zoneCitta";
+import { comuneScritto, inZona } from "@/lib/zoneDiLuogo";
 import { SectionCover } from "@/components/layout/SectionCover";
 import "./vivere.css";
+
+const zoneOf = (place: EventPlace) => zonaInPunto(place.point);
+/** Senza un punto vale il nome scritto dalla fonte: «a Sant’Eufemia» è una delle sue zone. */
+const isIn = (place: EventPlace, id: string) =>
+  place.point ? zoneOf(place)?.id === id : inZona(comuneScritto(place.area), id);
+const inZone = (id: string) =>
+  id ? events.filter((e) => isIn(places[e.place], id)) : events;
+/** Solo le zone che hanno avuto almeno un appuntamento. */
+const zones = zoneInOrdine.filter((z) =>
+  events.some((e) => isIn(places[e.place], z.id)),
+);
 
 const AgendaMap = lazy(() => import("@/components/vivere/AgendaMap"));
 const path = "/vivere-lamezia";
@@ -269,6 +283,7 @@ function Entry({
   locate: (venue: string) => void;
 }) {
   const place = places[e.place];
+  const area = zoneOf(place)?.nome ?? place.area;
   const Icon = symbols[e.category] ?? CalendarDays;
   const timed = e.start.includes("T");
   const past = ended(e, now);
@@ -288,7 +303,7 @@ function Entry({
           <span className="vl-location">
             <MapPin size={14} aria-hidden />
             {place.name}
-            {!place.name.includes(place.area) && " · " + place.area}
+            {!place.name.includes(area) && " · " + area}
           </span>
           <span className="vl-tags">
             <span className="vl-category">
@@ -442,9 +457,9 @@ export function VivereLamezia() {
     ? one
       ? [one]
       : []
-    : selectEvents(events, filters, now);
+    : selectEvents(inZone(filters.area), filters, now);
   const pool = selectEvents(
-    events,
+    inZone(filters.area),
     { ...filters, period: "next", day: "" },
     now,
     true,
@@ -454,10 +469,10 @@ export function VivereLamezia() {
     () =>
       singleId
         ? events.filter((e) => e.id === singleId)
-        : selectEvents(events, { ...filters, venue: "" }, now),
+        : selectEvents(inZone(filters.area), { ...filters, venue: "" }, now),
     [filters, now, singleId],
   );
-  const kinds = selectEvents(events, { ...filters, category: "" }, now);
+  const kinds = selectEvents(inZone(filters.area), { ...filters, category: "" }, now);
   const [lo, hi] = dateWindow(filters.period, today, filters.day);
   const folding =
     !singleId &&
@@ -549,8 +564,10 @@ export function VivereLamezia() {
               onChange={(ev) => change({ area: ev.target.value, venue: "" })}
             >
               <option value="">Zone</option>
-              {areas.map((a) => (
-                <option key={a}>{a}</option>
+              {zones.map((z) => (
+                <option key={z.id} value={z.id}>
+                  {z.nome}
+                </option>
               ))}
             </select>
             <button

@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { sourceLink, usePlaying } from "@/lib/sessionPlayback";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import {
   clock,
@@ -7,6 +8,8 @@ import {
   readWords,
   wordsChapters,
 } from "@/lib/sessionWords";
+import { SessionText } from "@/components/launch/SessionText";
+import { readSessionText, type SessionDocument } from "@/lib/sessionText";
 import "./councilReader.css";
 
 const ms = z.number().int().min(0).max(86400000);
@@ -37,6 +40,7 @@ const chapter = z
     title: z.string().min(1).max(200),
     type: z.literal("lt:SessionItem").nullable(),
     decision: decision.nullable(),
+    original: z.array(z.object({ ms, text: z.string().min(1).max(32000) }).strict()).min(1).max(12000).optional(),
     blocks: z
       .array(
         z
@@ -71,6 +75,9 @@ export const readingSchema = z
   .strict()
   .refine((b) => {
     let last = -1;
+    let originalTime = -1;
+    const compare = Boolean(b.chapters[0]?.original);
+    if (compare && b.mode !== "editorial") return false;
     const keys = new Set<string>();
     for (const c of b.chapters) {
       if (
@@ -82,6 +89,11 @@ export const readingSchema = z
       )
         return false;
       keys.add(c.key);
+      if (Boolean(c.original) !== compare) return false;
+      for (const row of c.original ?? []) {
+        if (row.ms < originalTime) return false;
+        originalTime = row.ms;
+      }
       for (const line of c.blocks) {
         if (line.ms < last) return false;
         last = line.ms;
@@ -93,18 +105,11 @@ type Book = z.infer<typeof readingSchema>;
 type Page = Pick<Book, "mode" | "gaps"> & {
   title: string;
   video: string | null;
-  chapters: (Pick<Book["chapters"][number], "key" | "title"> & {
+  chapters: (Pick<Book["chapters"][number], "key" | "title" | "original"> & {
     decision?: Book["chapters"][number]["decision"];
     blocks: { ms: number; text: string; label?: string; evidence?: string }[];
   })[];
 };
-export function sourceLink(video: string, ms: number) {
-  const seconds = Math.floor(ms / 1000);
-  return video.startsWith("facebook:")
-    ? "https://www.facebook.com/watch/?v=" + video.slice(9) + "&t=" + seconds
-    : "https://www.youtube.com/watch?v=" + video + "&t=" + seconds + "s";
-}
-
 function Marked({ text, term }: { text: string; term: string }) {
   const found = occurrences(text, term);
   if (!found.length) return text;
@@ -128,14 +133,26 @@ function around(text: string, at: number) {
   return (from ? "… " : "") + text.slice(from, at + 110) + (at + 110 < text.length ? " …" : "");
 }
 
-function Reading({ page, close, seek }: {
+function Reading({ page: source, close, seek }: {
   page: Page;
   close: () => void;
   /** Porta il video già aperto nella pagina al momento scelto. */
   seek?: (ms: number) => void;
 }) {
+  const [version, choose] = useState<"Revisione" | "Originale" | "Confronto">("Revisione");
+  const page = useMemo<Page>(() => version !== "Originale" ? source : {
+    ...source,
+    chapters: source.chapters.map(c => ({ ...c, blocks: c.original ?? c.blocks })),
+  }, [source, version]);
   const [index, select] = useState(0);
   const [query, search] = useState("");
+  const timeline = useMemo(() => page.chapters.flatMap((c) => c.blocks), [page]);
+  const active = usePlaying(timeline, page.gaps);
+  useEffect(() => {
+    if (!active || query) return;
+    const n = page.chapters.findIndex((c) => c.blocks.includes(active));
+    if (n >= 0) select(n);
+  }, [active, query, page]);
   const [target, aim] = useState("");
   const top = useRef<HTMLHeadingElement>(null);
   const id = useId();
@@ -192,8 +209,16 @@ function Reading({ page, close, seek }: {
           {page.gaps.map(([a, b]) => clock(a) + "–" + clock(b)).join(", ")}
         </details>
       )}
+      {current.original && (
+        <div className="cr-row" role="group" aria-label="Versione del testo">
+          {(["Revisione", "Originale", "Confronto"] as const).map(v =>
+            <button type="button" key={v} aria-pressed={version === v}
+              className={version === v ? "cr-go" : undefined}
+              onClick={() => { choose(v); aim(""); search(""); }}>{v}</button>)}
+        </div>
+      )}
       <label>
-        Cerca una parola nella seduta
+        {version === "Confronto" ? "Cerca nella revisione" : "Cerca una parola nella seduta"}
         <input
           type="search"
           autoComplete="off"
@@ -256,8 +281,23 @@ function Reading({ page, close, seek }: {
           </p>
         </details>
       )}
+      <div className={version === "Confronto" ? "cr-compare" : undefined}>
+      {version === "Confronto" && current.original && (
+        <section aria-label="Originale">
+          <h4>Sottotitoli originali</h4>
+          {current.original.map((row, i) => (
+            <p key={i}>
+              {page.video && <a className="cr-time" href={sourceLink(page.video, row.ms)}
+                target="_blank" rel="noopener noreferrer">{clock(row.ms)}</a>}{" "}
+              {row.text}
+            </p>
+          ))}
+        </section>
+      )}
+      <div>
+      {version === "Confronto" && <h4>Revisione editoriale</h4>}
       {current.blocks.map((b, i) => (
-        <article key={current.key + "-" + i} id={id + "-" + index + "-" + i} tabIndex={-1}>
+        <article aria-current={active === b ? "time" : undefined} key={current.key + "-" + i} id={id + "-" + index + "-" + i} tabIndex={-1}>
           <div className="cr-row">
             {b.label && <strong>{b.label}</strong>}
             {seek ? (
@@ -290,6 +330,8 @@ function Reading({ page, close, seek }: {
           </div>
         </article>
       ))}
+      </div>
+      </div>
       <div className="cr-row">
         <button type="button" disabled={!index} onClick={() => move(index - 1)}>
           ← Precedente
@@ -309,13 +351,16 @@ function Reading({ page, close, seek }: {
 const longDate = (day: string) =>
   new Date(day + "T12:00:00Z").toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" });
 
-export function CouncilReader({ day, video = null, seek }: {
+export function CouncilReader({ day, video = null, seek, erm = false }: {
+  erm?: boolean;
   day?: string;
   /** Il video di YouTube della seduta, quando il lettore sta nella sua scheda. */
   video?: string | null;
   seek?: (ms: number) => void;
 }) {
   const [page, set] = useState<Page | null>(null);
+  // Il testo preparato per la firma, da guardare com’è prima di pubblicarlo.
+  const [draft, preview] = useState<SessionDocument | null>(null);
   const [error, fail] = useState(false);
   const seq = useRef(0);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -323,6 +368,7 @@ export function CouncilReader({ day, video = null, seek }: {
     const clear = () => {
       seq.current++;
       set(null);
+      preview(null);
       fail(false);
     };
     window.addEventListener("pagehide", clear);
@@ -331,14 +377,23 @@ export function CouncilReader({ day, video = null, seek }: {
       window.removeEventListener("pagehide", clear);
     };
   }, []);
-  function read(raw: string): Page {
+  function read(raw: string): Page | SessionDocument {
     if (raw.trimStart().startsWith("{")) {
-      const book = readingSchema.parse(JSON.parse(raw));
+      const data = JSON.parse(raw);
+      const ready = readSessionText(data);
+      if (ready && !erm) {
+        if (day && !ready.days.some((d) => d.day === day && (!video || !d.video || d.video === video))) throw Error();
+        return ready;
+      }
+      const book = readingSchema.parse(data);
+      if (erm && (book.authority !== "079160" || book.organ !== "CC")) throw Error();
+      if ((day && book.date !== day) || (video && book.video !== video)) throw Error();
       return {
         ...book,
         title: (book.organ === "CC" ? "Consiglio" : "Giunta") + " · " + longDate(book.date),
       };
     }
+    if (erm) throw Error();
     const steps = readWords(raw);
     if (!steps) throw Error();
     return {
@@ -355,17 +410,36 @@ export function CouncilReader({ day, video = null, seek }: {
     try {
       if (typeof source !== "string" && source.size > maxWords) throw Error();
       const next = read(typeof source === "string" ? source : await source.text());
-      if (request === seq.current) set(next);
+      if (request !== seq.current) return;
+      if ("format" in next) preview(next);
+      else set(next);
     } catch {
       if (request === seq.current) fail(true);
     }
   }
   return (
     <section className="council-reader" aria-label="Lettura sul dispositivo">
-      {page ? (
+      {draft ? (
+        <>
+          <div className="cr-row">
+            <p role="status">
+              Anteprima sul tuo dispositivo. Non è pubblicata.
+            </p>
+            <button type="button" onClick={() => preview(null)}>
+              Chiudi testo
+            </button>
+          </div>
+          {draft.days
+            .filter((d, _, all) => !all.some((x) => x.day === day) || d.day === day)
+            .map((d) => (
+              <SessionText key={d.day} text={draft} day={d.day} seek={seek} />
+            ))}
+        </>
+      ) : page ? (
         <Reading page={page} close={() => set(null)} seek={seek} />
       ) : (
         <>
+          {erm ? <p>Apri il confronto JSON della seduta. Il testo resta sul tuo dispositivo.</p> : <>
           <ol>
             <li>
               {video ? (
@@ -384,15 +458,16 @@ export function CouncilReader({ day, video = null, seek }: {
             Trascrizione copiata
             <textarea ref={box} rows={5} spellCheck={false} autoComplete="off" placeholder={"0:00\nBuongiorno a tutti…"} />
           </label>
+          </>}
           <div className="cr-row">
-            <button type="button" className="cr-go" onClick={() => void open(box.current?.value ?? "")}>
+            {!erm && <button type="button" className="cr-go" onClick={() => void open(box.current?.value ?? "")}>
               Leggi il testo
-            </button>
+            </button>}
             <label className="cr-file">
-              Oppure apri un file
+              {erm ? "Apri confronto" : "Oppure apri un file"}
               <input
                 type="file"
-                accept=".srt,.vtt,.txt,.json,text/plain,text/vtt,application/json"
+                accept={erm ? ".json,application/json" : ".srt,.vtt,.txt,.json,text/plain,text/vtt,application/json"}
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   e.target.value = "";
@@ -403,15 +478,14 @@ export function CouncilReader({ day, video = null, seek }: {
           </div>
           {error && (
             <p role="alert">
-              Qui non trovo minuti e parole. Copia l’intera trascrizione, minuti
-              compresi.
+              {erm ? "Controlla il formato del file e la data della seduta." : "Qui non trovo minuti e parole. Copia l’intera trascrizione, minuti compresi."}
             </p>
           )}
           <p>
             Il testo resta sul tuo dispositivo e sparisce quando chiudi la
             pagina.
           </p>
-          <p>File SRT, VTT, TXT o JSON di ’a Lumera, fino a 4 MB.</p>
+          {!erm && <p>File SRT, VTT, TXT o JSON di ’a Lumera, fino a 4 MB.</p>}
         </>
       )}
     </section>

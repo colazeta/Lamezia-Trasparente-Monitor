@@ -133,14 +133,14 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Persona | Partecipa a organi per intervalli documentati | Appartenenza istituzionale | 1:N | partial | [organi.ts](../../lib/db/src/schema/organi.ts) |
 | Organizzazione o organo | Ha partecipazioni storicizzate | Appartenenza istituzionale | 1:N | partial | [organi.ts](../../lib/db/src/schema/organi.ts) |
 | Fonte | Ha punti di acquisizione qualificati | Endpoint di fonte | 1:N | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
-| Dataset del catalogo | Offre distribuzioni acquisibili | Distribuzione di dataset | 1:N | implemented | [opendataResources.ts](../../lib/db/src/schema/opendataResources.ts) |
+| Dataset del catalogo | Si scarica in file | Distribuzione di dataset | 1:N | implemented | [opendataResources.ts](../../lib/db/src/schema/opendataResources.ts) |
 | Seduta | Ha interventi documentati nei resoconti | Intervento in seduta | 1:N | partial | [sessionReports.ts](../../lib/db/src/schema/sessionReports.ts) |
 | Persona | Ha espressioni di voto documentate | Voto istituzionale | 1:N | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
 | Endpoint di fonte | Restituisce artefatti identificati dai byte | Artefatto | 1:N | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
 | Acquisizione | Può registrare una versione informativa | Versione informativa | N:1 | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
 | Fonte | Ha uno stato operativo osservato | Stato operativo di fonte | 1:N | partial | [feedStatus.ts](../../lib/db/src/schema/feedStatus.ts) |
 | Fonte | Può segnalare cambiamenti da elaborare | Cambiamento rilevato | 1:N | partial | [changeSentinelEvents.ts](../../lib/db/src/schema/changeSentinelEvents.ts) |
-| Fonte | Pubblica dataset nel catalogo | Dataset del catalogo | 1:N | target | — |
+| Fonte | Pubblica dataset | Dataset del catalogo | 1:N | partial | [knowledge-links.ts](../../lib/civic-atlas/src/knowledge-links.ts) |
 | Distribuzione di dataset | Conserva le versioni acquisite | Versione informativa | 1:N | implemented | [opendataSnapshots.ts](../../lib/db/src/schema/opendataSnapshots.ts) |
 | Serie di osservazioni | È aggiornata da versioni di fonte | Versione informativa | 1:N | implemented | [demographics.ts](../../lib/db/src/schema/demographics.ts) |
 | Decisione di riconciliazione | Indica il soggetto riconosciuto, quando esiste | Identità canonica | N:1 | implemented | [assertions.ts](../../lib/db/src/schema/assertions.ts) |
@@ -161,7 +161,7 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Seduta | È l’occasione di voti documentati | Voto istituzionale | 1:N | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
 | Voto istituzionale | Si riferisce a un atto pubblicato | Pubblicazione | N:1 | implemented | [officials.ts](../../lib/db/src/schema/officials.ts) |
 | Seduta | È resa nota da una pubblicazione | Pubblicazione | N:1 | partial | [connections.ts](../../lib/civic-atlas/src/connections.ts) |
-| Seduta | Ha atti collegati da convocazioni e documenti | Atto amministrativo | N:M | partial | [civic-sessions.ts](../../artifacts/lamezia-trasparente/scripts/civic-sessions.ts) |
+| Seduta | Ha atti collegati | Atto amministrativo | N:M | partial | [civic-sessions.ts](../../artifacts/lamezia-trasparente/scripts/civic-sessions.ts) |
 | Intervento in seduta | È riportato in un resoconto | Documento | N:1 | implemented | [sessionReports.ts](../../lib/db/src/schema/sessionReports.ts) |
 | Organizzazione o organo | Adotta atti | Atto amministrativo | 1:N | partial | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
 | Atto amministrativo | È ordinato per tema civico | Classificazione | N:1 | partial | [acts.ts](../../lib/db/src/schema/acts.ts) |
@@ -169,7 +169,7 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Atto amministrativo | Riguarda contratti identificati dal CIG | Contratto pubblico | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
 | Regolamento | Cambia attraverso versioni | Versione di regolamento | 1:N | partial | [registro.json](../../data/public/norme/registro.json) |
 | Atto amministrativo | Introduce il testo di una versione | Versione di regolamento | 1:N | partial | [registro.json](../../data/public/norme/registro.json) |
-| Versione di regolamento | È letta da un documento ufficiale | Documento | N:1 | partial | [registro.json](../../data/public/norme/registro.json) |
+| Versione di regolamento | Si legge in un documento ufficiale | Documento | N:1 | partial | [registro.json](../../data/public/norme/registro.json) |
 | Organizzazione o organo | Conduce procedure di affidamento | Procedura di affidamento | 1:N | partial | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
 | Contratto pubblico | È eseguito da un operatore economico | Operatore economico | N:M | partial | [contracts.ts](../../lib/db/src/schema/contracts.ts) |
 | Contratto pubblico | Riguarda progetti identificati dal CUP | Progetto pubblico | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
@@ -189,8 +189,8 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Osservazione | È misurata in un territorio | Luogo | N:1 | partial | [population.ts](../../lib/civic-atlas/src/population.ts) |
 | Attestazione di localizzazione | Indica un luogo con precisione dichiarata | Luogo | N:1 | partial | [jsonld.ts](../../lib/civic-atlas/src/jsonld.ts) |
 | Bene | Si trova in un luogo, pubblicato solo se autorizzato | Luogo | N:1 | partial | [confiscatedAssets.ts](../../lib/db/src/schema/confiscatedAssets.ts) |
-| Bene | È destinatario di provvedimenti distinti nel tempo | Atto amministrativo | N:M | partial | [beni_confiscati_lamezia_pilot.json](../../data/curated/territorio/beni_confiscati_lamezia_pilot.json) |
-| Bene | Ha interventi identificati dal CUP | Progetto pubblico | N:M | partial | [beni_confiscati_lamezia_pilot.json](../../data/curated/territorio/beni_confiscati_lamezia_pilot.json) |
+| Bene | È oggetto di provvedimenti | Atto amministrativo | N:M | partial | [beni_confiscati_lamezia_pilot.json](../../data/curated/territorio/beni_confiscati_lamezia_pilot.json) |
+| Bene | Ha un progetto con lo stesso CUP | Progetto pubblico | N:M | partial | [beni_confiscati_lamezia_pilot.json](../../data/curated/territorio/beni_confiscati_lamezia_pilot.json) |
 | Raggruppamento documentato | Raggruppa eventi con criterio documentato | Evento documentato | N:M | implemented | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
 | Raggruppamento documentato | È sostenuto da fonti | Evidenza di evento | N:M | implemented | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
 | Evento documentato | È pubblicato solo come proiezione minimizzata | Proiezione pubblica | 1:1 | implemented | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
@@ -216,12 +216,12 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Testo letterario o di tradizione | Può avere una firma da riconciliare | Persona | N:M | target | — |
 | Voce del vocabolario | Ha forme attestate in un’area | Luogo | N:M | partial | [vocabolario.ts](../../artifacts/lamezia-trasparente/src/data/vocabolario.ts) |
 | Voce del vocabolario | Può conservare la traccia di un periodo | Periodo storico | N:M | partial | [tracce.ts](../../artifacts/lamezia-trasparente/src/data/tracce.ts) |
-| Argomento di grammatica | È illustrato da voci del vocabolario | Voce del vocabolario | N:M | target | — |
+| Argomento di grammatica | È illustrato da voci del vocabolario | Voce del vocabolario | N:M | partial | [knowledge-links.ts](../../lib/civic-atlas/src/knowledge-links.ts) |
 | Argomento di grammatica | Ha esempi attribuiti a un’area | Luogo | N:M | partial | [grammatica.json](../../artifacts/lamezia-trasparente/src/data/grammatica.json) |
 | Appuntamento pubblico | Si svolge in un luogo | Luogo | N:1 | partial | [civic-archives.ts](../../artifacts/lamezia-trasparente/scripts/civic-archives.ts) |
 | Appuntamento pubblico | È ordinato per categoria | Classificazione | N:1 | partial | [vivere.json](../../artifacts/lamezia-trasparente/src/data/vivere.json) |
 | Luogo | Conserva tracce di un periodo | Periodo storico | N:M | partial | [tracce.ts](../../artifacts/lamezia-trasparente/src/data/tracce.ts) |
-| Prodotto del territorio | È prodotto in un territorio | Luogo | N:M | target | — |
+| Prodotto del territorio | È prodotto in un territorio | Luogo | N:M | partial | [knowledge-links.ts](../../lib/civic-atlas/src/knowledge-links.ts) |
 | Prodotto del territorio | È descritto da un disciplinare | Documento | N:M | partial | [sapori.ts](../../artifacts/lamezia-trasparente/src/data/sapori.ts) |
 | Seduta | Include un punto documentato all’ordine del giorno | Punto o richiamo di seduta | 1:N | implemented | [connections.ts](../../lib/civic-atlas/src/connections.ts) |
 | Filone di proposte | Raccoglie una proposta del filone | Proposta civica | 1:N | implemented | [connections.ts](../../lib/civic-atlas/src/connections.ts) |
@@ -240,6 +240,7 @@ Fonte unica dei tipi di luogo e dei legami fra luoghi. Il registro li collega ai
 | `lt:Neighbourhood` | Luogo |
 | `lt:StatisticalLocality` | Luogo |
 | `lt:CensusSection` | Luogo |
+| `lt:AnalysisZone` | Luogo |
 | `lt:CadastralSection` | Luogo |
 | `lt:CadastralSheet` | Luogo |
 | `lt:RegisteredOdonym` | Luogo |
@@ -472,6 +473,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Le poesie del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Testo letterario o di tradizione, Voce del vocabolario | `/poesie` | files | — | partial | Antologia dialettale parziale. Le schede distinguono firme, titoli redazionali e fonti dei versi. |
 | Tracce del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Periodo storico, Voce del vocabolario | `/tracce` | files | — | partial | Luoghi, toponimi e parole legati alle dominazioni storiche, con fonti, posizioni e collegamenti a leggende, calendario, vocabolario e atti. Copertura parziale. |
 | Calendario civico lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Memoria civica | `/calendario-civico` | files | — | local | Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale. |
+| Zone | Luogo, Osservazione, Rappresentazione geografica, Relazione documentata | `/zone`, `/zone/:id` | files | — | local | Unità di analisi che uniscono sezioni di censimento intere. Definite dal progetto: non sono confini amministrativi. |
 | Lamezia di notte | Luogo, Osservazione, Rappresentazione geografica | `/atlante-notturno` | files | — | local | Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata. |
 | Atlante della mobilità | Luogo, Osservazione, Rappresentazione geografica | `/atlante-mobilita` | files | — | partial | Schema delle 18 linee e isocrone sperimentali a piedi e in autobus. Le posizioni delle fermate sono parziali. La stima riguarda i residenti nelle zone raggiungibili. |
 | Lamezia ciclabile | Luogo, Osservazione, Rappresentazione geografica | `/lamezia-ciclabile` | files | — | local | Piste OSM, proposte e pendenze. Accessibilità stimata su rete verso i servizi e confronto con i chilometri stradali ACI. |
@@ -545,6 +547,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Tracce del Lametino**: [artifacts/lamezia-trasparente/src/data/tracce.ts](../../artifacts/lamezia-trasparente/src/data/tracce.ts), [artifacts/lamezia-trasparente/src/data/tracceLuoghi.ts](../../artifacts/lamezia-trasparente/src/data/tracceLuoghi.ts), [artifacts/lamezia-trasparente/src/pages/Tracce.tsx](../../artifacts/lamezia-trasparente/src/pages/Tracce.tsx), [docs/tracce-del-lametino.md](../../docs/tracce-del-lametino.md)
 
 - **Calendario civico lametino**: [artifacts/lamezia-trasparente/src/data/calendario.json](../../artifacts/lamezia-trasparente/src/data/calendario.json), [artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx](../../artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx), [docs/calendario-civico.md](../../docs/calendario-civico.md)
+
+- **Zone**: [data/processed/territorio/zone_analisi_lamezia.json](../../data/processed/territorio/zone_analisi_lamezia.json), [scripts/build-atlante.mjs](../../scripts/build-atlante.mjs), [artifacts/lamezia-trasparente/src/pages/zone](../../artifacts/lamezia-trasparente/src/pages/zone), [docs/geo/zone-di-analisi.md](../../docs/geo/zone-di-analisi.md)
 
 - **Lamezia di notte**: [artifacts/lamezia-trasparente/public/notte](../../artifacts/lamezia-trasparente/public/notte), [artifacts/lamezia-trasparente/src/pages/AtlanteNotturno.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteNotturno.tsx)
 

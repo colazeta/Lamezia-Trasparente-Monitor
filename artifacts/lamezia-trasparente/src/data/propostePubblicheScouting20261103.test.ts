@@ -13,7 +13,7 @@ import { getProposalGeography, isProposalGeoreferenced } from "./proposalGeograp
 
 const rows = [
   {id:"corsi-acqua-manutenzione-cristiano-villella-2026", promoter:"massimo-cristiano-carmine-villella-futuro-nazionale", primary:"11", secondary:["8"], first:"2026-10-10", events:5, last:"2026-12-19" },
-  {id:"welfare-tavoli-permanenti-forum-terzo-settore-2025", promoter:"forum-terzo-settore-lametino-reventino", primary:"2", secondary:[], first:"2025-12-10", events:5, last:"2026-12-24" },
+  {id:"welfare-tavoli-permanenti-forum-terzo-settore-2025", promoter:"forum-terzo-settore-lametino-reventino", primary:"2", secondary:[], first:"2025-12-10", events:6, last:"2026-12-29" },
 ] as const;
 
 describe("Scouting 3 novembre — test congiunto per gli stessi proposal ID", () => {
@@ -91,6 +91,9 @@ describe("Scouting 3 novembre — test congiunto per gli stessi proposal ID", ()
     expect(official[0].type).toBe("aggiornamento");
     expect(official[0].sourceUrl).toContain("comune.lamezia-terme.cz.it");
     expect(official[1]).toMatchObject({ date: "2026-12-24", type: "aggiornamento", sourceUrl: "https://comune.lamezia-terme.cz.it/it/news/2101326" });
+    expect(p.events.at(-1)).toMatchObject({ id: "forum-ets-formazione-annunciata-2026-12-29", date: "2026-12-29", type: "aggiornamento", evidenceLevel: "fonte_stampa", sourceUrl: "https://www.lameziaterme.it/terzo-settore-forum-del-lametino-non-siamo-stampella-delle-istituzioni/" });
+    expect(getCanonicalProposalPresentation(p).editorialNote).toContain("percorso formativo");
+    expect(getProposalInstitutionalState(p).implementation).toBe("none");
     expect(p.linkedActs.some(a => a.includes("2168"))).toBe(true);
     expect(getCanonicalProposalPresentation(p).editorialNote).toContain("2168");
     expect(getProposalInstitutionalState({...p, events: [{...p.events[0]!, type: "petizione"}]}).hasFormalization).toBe(false);

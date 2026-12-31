@@ -167,6 +167,53 @@
     "luogo": "comune"
   },
   {
+    "giorno": "2026-10-17",
+    "titolo": "Auto ribaltata in via Conforti",
+    "testo": "Un’auto si è ribaltata sulla carreggiata di via Conforti. I soccorritori sono intervenuti sul posto e il traffico è rimasto temporaneamente bloccato.",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-auto-si-ribalta-in-via-conforti-traffico-bloccato/",
+        "pubblicata": "2026-10-17",
+        "id": "46f5081d-0337-5b12-8a60-019198fb1bd0"
+      },
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-scontro-fra-due-auto-in-via-conforti-una-si-ribalta.html",
+        "pubblicata": "2026-10-17",
+        "id": "bbd62df9-e4c6-5ce7-b11d-cab9edd2c482"
+      }
+    ],
+    "codice": "CG01",
+    "id": "d5b1b6b7-bca2-5edb-9986-0a308bd8d6a9",
+    "verifica": "2026-12-31",
+    "luogo": "conforti"
+  },
+  {
+    "giorno": "2026-10-07",
+    "titolo": "Disservizi idrici a Sambiase",
+    "testo": "Il 7 ottobre Sorical ha segnalato interruzioni dell’acqua nelle utenze a sud di via delle Terme e via Guglielmo Marconi, dopo il danneggiamento di una condotta durante lavori nel quartiere. La nota indicava che il ripristino era in corso e non ne fissava i tempi.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/ultimora/lamezia-grave-danneggiamento-della-rete-idrica-tra-corso-eroi-di-sapri-e-gramsci-senzacqua-diverse-vie.html",
+        "pubblicata": "2026-10-07",
+        "id": "de4a2122-ebef-5372-adb0-78175459d26a"
+      },
+      {
+        "url": "https://www.corrieredellacalabria.it/2026/10/07/grave-danno-alla-rete-idrica-di-lamezia-terme-disservizi-nellerogazione-dellacqua/",
+        "pubblicata": "2026-10-07",
+        "id": "6fbc8767-fc86-54eb-804e-8f61526e0736"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/attualita/2026_10_07/sorical-grave-danneggiamento-della-rete-idrica-nel-quartiere-sambiase-allincrocio-tra-corso-eroi-di-sapri-e-via-antonio-gramsci_67290/",
+        "pubblicata": "2026-10-07",
+        "id": "12c67b77-f480-5384-b980-1143a42070ca"
+      }
+    ],
+    "codice": "CG05",
+    "id": "056939cf-3c39-5d2b-aa33-e16a433dff95",
+    "verifica": "2026-12-30",
+    "luogo": "sambiase"
+  },
+  {
     "giorno": "2026-08-20",
     "titolo": "Incendio di un autotreno sull’A2",
     "testo": "Nella notte un autotreno ha preso fuoco sulla carreggiata nord dell’A2 in prossimità dello svincolo di Lamezia Terme. I vigili del fuoco hanno spento le fiamme. La rimozione del carico e la pulizia della carreggiata hanno rallentato il traffico.",
@@ -338,7 +385,7 @@
     "titolo": "Due feriti in via Prunia",
     "testo": "Due auto si sono scontrate in mattinata e una si è ribaltata. I sanitari del 118 hanno soccorso due persone.",
     "codice": "CG01",
-    "luogo": "comune",
+    "luogo": "prunia",
     "fonti": [
       {
         "url": "https://www.lameziaterme.it/lamezia-violento-scontro-in-via-prunia-auto-si-ribalta-dopo-impatto/",
@@ -357,7 +404,7 @@
       }
     ],
     "id": "a1dc26f6-a7d9-4051-96c1-639d7ca29646",
-    "verifica": "2026-12-27"
+    "verifica": "2026-12-31"
   },
   {
     "giorno": "2025-09-11",

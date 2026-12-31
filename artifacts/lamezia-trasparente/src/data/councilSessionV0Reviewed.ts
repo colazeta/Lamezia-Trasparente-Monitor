@@ -412,6 +412,8 @@ const COUNCIL_OCTOBER_11_GAZZETTA_CONTEXT_URL =
   "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/10/11/lamezia-laffondo-del-centrosinistra-maggioranza-senza-numeri-593af877-017f-4027-bf99-67e88e418fb9/";
 const COUNCIL_OCTOBER_12_REPORT_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-dal-consiglio-comunale-via-libera-a-quattro-debiti-di-bilancio.html";
+const COUNCIL_OCTOBER_12_REPORT_LAMEZIAINFORMA_URL =
+  "https://www.lameziainforma.it/istituzione/2026/10/12/question-time-con-ore-di-epifanie-politiche-amministrative-e-poca-concretezza/69695/";
 const COUNCIL_OCTOBER_13_NTACALABRIA_REPORT_URL =
   "https://www.ntacalabria.it/politica/consiglio-comunale-a-lamezia-bocciate-mozioni-minoranza.html";
 const COUNCIL_OCTOBER_13_TIMPONE_LAMETINO_URL =
@@ -630,6 +632,23 @@ const DECEMBER_30_GAZZETTA_PREVIEW = {
   reviewedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
 };
 
+const DECEMBER_30_EVIDENCE_CHECKED_AT = "2026-12-30T16:55:00+01:00";
+const december28FollowupActs = [
+  { publicationNumber: "2026/4356", recordId: 300178, attachmentId: 770761, determination: 2230, decision: 112, proposal: 2779, documentSha256: "44b95990d281e4c806cf110a1ddd982eedb6041650ab13b9723c0a9c19a6cd2e" },
+  { publicationNumber: "2026/4355", recordId: 300148, attachmentId: 770714, determination: 2227, decision: 113, proposal: 2780, documentSha256: "847f4bd65b4a4137e924ba6d5468fbcd8e27dae01d6f5e0417c0fd6e2b1f5026" },
+  { publicationNumber: "2026/4354", recordId: 300146, attachmentId: 770710, determination: 2226, decision: 114, proposal: 2781, documentSha256: "1f896b415e3b307ceb0b71ee3d353280095924eced252b79094a581b7ab27ba7" },
+  { publicationNumber: "2026/4353", recordId: 300144, attachmentId: 770706, determination: 2225, decision: 115, proposal: 2783, documentSha256: "cafe42a7c98474163182b845b4c78884fb5e9d87cea53fa4adc1fddbfaf97888" },
+].map(({ publicationNumber, recordId, attachmentId, determination, decision, proposal, documentSha256 }) => ({
+  publicationNumber,
+  sourceLabel: "Albo pretorio del Comune di Lamezia Terme",
+  sourceUrl: CURRENT_ALBO_RECORD_URL(recordId),
+  archivedDocumentUrl: null,
+  documentSha256,
+  retrievedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+  reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+  verificationNote: `Determina n. ${determination} del 30 dicembre, allegato ${attachmentId}. Richiama la delibera n. ${decision} del 28 dicembre, sul debito della proposta n. ${proposal}. Non è il verbale né il testo della delibera; il PDF con omissis non è ripubblicato.`,
+}));
+
 const december28CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
   checkedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
@@ -737,8 +756,8 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
 };
 const december30CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: DECEMBER_30_COUNCIL_REVIEWED_AT,
-  searchNote: "Parallel Search e verifica diretta della parte pubblica di Gazzetta del Sud, dell’Albo e del canale City One. L’anteprima distingue l’ultima seduta, prevista per il 30 dicembre, dal resoconto del 28. Nel controllo prima della seduta non è emerso un link audiovisivo preciso. La stampa non attesta svolgimento o esiti.",
+  checkedAt: "2026-12-31T05:41:00+01:00",
+  searchNote: "Parallel Search e verifica di Albo, testate originali e City One. Tre resoconti e una replica editoriale; non certificano voti o esiti.",
   articles: [
     {
       title: "Lamezia, ultimo Consiglio comunale dell'anno il 30 dicembre su mozioni e interrogazioni",
@@ -780,8 +799,56 @@ const december30CouncilContext: CouncilSessionV0ContextResearch = {
       ...DECEMBER_30_GAZZETTA_PREVIEW,
       relevanceNote: "Nel sommario pubblico, l’ultima seduta è annunciata per il 30 dicembre con riferimenti a quartieri, viabilità e portualità, coerenti con l’avviso 2026/4276. Il resoconto nel corpo pubblico riguarda invece il 28. L’annuncio non attesta lo svolgimento della seduta del 30.",
     },
+    {
+      title: "Domani alle 10 l’ultimo consiglio comunale dell’anno sarà un question time",
+      url: "https://www.lameziainforma.it/politica/2026/12/29/domani-alle-10-lultimo-consiglio-comunale-dellanno-sara-un-question-time/71065/",
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-29T08:00:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "Annuncia le 10 del 30 dicembre e riprende via Raul Morelli e la portualità. Non attesta svolgimento o esiti.",
+      reviewedAt: "2026-12-30T10:54:00+01:00",
+    },
+    {
+      title: "Lamezia, ultimo Consiglio comunale dell’anno tra polemiche, interrogazioni e mozioni",
+      url: "https://www.lametino.it/ultime/lamezia-ultimo-consiglio-comunale-dellanno-tra-polemiche-interrogazioni-e-mozioni.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-30T15:05:08+01:00",
+      relationship: "same_session",
+      relevanceNote: "Riconosce l’assise del 30 dicembre dalle mozioni su via Raul Morelli e portualità. Non è un verbale.",
+      reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+    },
+    {
+      title: "Lamezia, Consiglio comunale: mozioni e interrogazioni su viabilità, sicurezza e servizi",
+      url: "https://www.lameziaterme.it/lamezia-consiglio-comunale-mozioni-interrogazioni-su-viabilita-sicurezza-servizi/",
+      publisher: "LameziaTerme.it",
+      publishedAt: "2026-12-30T15:38:12+01:00",
+      relationship: "same_session",
+      relevanceNote: "Riferisce della stessa assise e delle mozioni su via Raul Morelli e approdo turistico. Non certifica voti o esiti.",
+      reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+    },
+    {
+      title: "Lamezia: le criticità del territorio al centro dell’ultimo Consiglio targato 2026",
+      url: "https://catanzaro.gazzettadelsud.it/articoli/cronaca/2026/12/31/lamezia-le-criticita-del-territorio-al-centro-dellultimo-consiglio-targato-2026-e12ac97c-55c6-4e17-8684-83f97c2d48b6/",
+      publisher: "Gazzetta del Sud",
+      publishedAt: "2026-12-31T03:30:01+01:00",
+      relationship: "same_session",
+      relevanceNote: "L’anteprima del 31 riferisce del Consiglio del giorno prima: mozioni, viabilità e illuminazione. Il testo integrale non è pubblico.",
+      reviewedAt: "2026-12-31T05:41:00+01:00",
+    },
   ],
-  media: []
+  media: [
+    {
+      title: "Diretta consiglio comunale del 30 dicembre 2026",
+      url: "https://www.youtube.com/watch?v=-FTKTgPAu9s",
+      publisher: "City One",
+      publishedAt: "2026-12-30",
+      relationship: "possible_same_session",
+      mediaType: "live_stream",
+      availability: "replay_available",
+      relevanceNote: "Titolo, organo e data coincidono. YouTube mostra una replica di 3 ore e 35 minuti; non ne certifica la completezza.",
+      reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+    },
+  ],
 };
 const december22VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
@@ -1756,7 +1823,7 @@ const councilOctober9ContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
   checkedAt: COUNCIL_OCTOBER_9_CONTEXT_RESEARCHED_AT,
   searchNote:
-    "Ricerca eseguita con Parallel Search per discovery e verifica diretta di Albo, Comune, ConsigliCloud, City One, LameziaInforma, LameziaTermeNews, LameziaTerme.it, Lamezia Oggi, La Novità Online, il Lametino, Corriere della Calabria, Gazzetta del Sud, Calabria Diretta News, NtaCalabria e risultati indicizzati, inclusi canali YouTube e Facebook, per il Consiglio comunale convocato il 9 ottobre 2026 alle 09:30 e proseguito in seconda convocazione il 12 ottobre alle 10:30. Ventitré articoli originali sono collegati: ventuno come `same_session` — quattro annunci del 6 ottobre, quattro resoconti del 9 ottobre, due resoconti del 10 ottobre, sei articoli del 10 ottobre sulla nota USB Taxi che annuncia la presenza al Consiglio del 12 ottobre, tre approfondimenti dell'11 ottobre che collegano espressamente la prima convocazione alla prosecuzione del 12 ottobre, un resoconto del 12 ottobre e il resoconto NtaCalabria del 13 ottobre riferiti alla seconda convocazione — e due articoli del 13 ottobre come `agenda_item`, perché riguardano precisamente la mozione sul rione Timpone presente nell'ordine del giorno e discussa nella seconda convocazione. Gli articoli di City One e de il Lametino sul rione Timpone riprendono la stessa nota dei proponenti e non sono conferme indipendenti, come non lo sono i sei articoli USB che riprendono la medesima iniziativa. Tutti restano fonti editoriali e non valorizzano campi ufficiali, presenze, votazioni o risultati. La pubblicazione istituzionale 2026/3263 attesta invece la mancanza del numero legale e il rinvio dei 18 punti non discussi e votati alla seconda convocazione del 12 ottobre alle 10:30. Otto collegamenti audiovisivi editoriali sono stati verificati. Per il 9 ottobre, le dirette YouTube e Facebook di City One, rispettivamente di 4:17:09 e 4:13:05, e la diretta Facebook di LameziaTerme.it di 3:52:52 restano `possible_same_session` e `live_stream`; l'estratto Facebook di LameziaTerme.it di 1:00 resta `possible_same_session` e `excerpt`; la conferenza stampa del centrosinistra di 12:27 è `same_session` e `interview`. Per il 12 ottobre, City One ha pubblicato due URL YouTube con lo stesso titolo esplicito: il primo tentativo di 48 secondi risulta rimosso dall'autore ed è `unavailable`; la diretta principale, iniziata alle 11:10 locali, è terminata ed è disponibile come replay di 5:24:50. La pagina Facebook originale dello stesso editore conserva inoltre un replay distinto con titolo che identifica organo e data. I tre URL del 12 ottobre restano `possible_same_session` e `live_stream` perché non espongono un punto distintivo o il numero Albo. Nessun contenuto editoriale prova completezza, presenze, votazioni o risultati. Il portale istituzionale ConsigliCloud mostrava «No meetings found», quindi non è stato valorizzato alcuno streaming o registrazione istituzionale. L'ordine del giorno ufficiale resta quello dell'allegato istituzionale e non viene ricostruita un'agenda editoriale; la ricerca resta aperta fino al termine della finestra prevista.",
+    "Ricerca eseguita con Parallel Search per discovery e verifica diretta di Albo, Comune, ConsigliCloud, City One, LameziaInforma, LameziaTermeNews, LameziaTerme.it, Lamezia Oggi, La Novità Online, il Lametino, Corriere della Calabria, Gazzetta del Sud, Calabria Diretta News, NtaCalabria e risultati indicizzati, inclusi canali YouTube e Facebook, per il Consiglio comunale convocato il 9 ottobre 2026 alle 09:30 e proseguito in seconda convocazione il 12 ottobre alle 10:30. Ventiquattro articoli originali sono collegati: ventidue come `same_session` — quattro annunci del 6 ottobre, quattro resoconti del 9 ottobre, due resoconti del 10 ottobre, sei articoli del 10 ottobre sulla nota USB Taxi che annuncia la presenza al Consiglio del 12 ottobre, tre approfondimenti dell'11 ottobre che collegano espressamente la prima convocazione alla prosecuzione del 12 ottobre, due resoconti del 12 ottobre e il resoconto NtaCalabria del 13 ottobre riferiti alla seconda convocazione — e due articoli del 13 ottobre come `agenda_item`, perché riguardano precisamente la mozione sul rione Timpone presente nell'ordine del giorno e discussa nella seconda convocazione. Gli articoli di City One e de il Lametino sul rione Timpone riprendono la stessa nota dei proponenti e non sono conferme indipendenti, come non lo sono i sei articoli USB che riprendono la medesima iniziativa. Tutti restano fonti editoriali e non valorizzano campi ufficiali, presenze, votazioni o risultati. La pubblicazione istituzionale 2026/3263 attesta invece la mancanza del numero legale e il rinvio dei 18 punti non discussi e votati alla seconda convocazione del 12 ottobre alle 10:30. Otto collegamenti audiovisivi editoriali sono stati verificati. Per il 9 ottobre, le dirette YouTube e Facebook di City One, rispettivamente di 4:17:09 e 4:13:05, e la diretta Facebook di LameziaTerme.it di 3:52:52 restano `possible_same_session` e `live_stream`; l'estratto Facebook di LameziaTerme.it di 1:00 resta `possible_same_session` e `excerpt`; la conferenza stampa del centrosinistra di 12:27 è `same_session` e `interview`. Per il 12 ottobre, City One ha pubblicato due URL YouTube con lo stesso titolo esplicito: il primo tentativo di 48 secondi risulta rimosso dall'autore ed è `unavailable`; la diretta principale, iniziata alle 11:10 locali, è terminata ed è disponibile come replay di 5:24:50. La pagina Facebook originale dello stesso editore conserva inoltre un replay distinto con titolo che identifica organo e data. I tre URL del 12 ottobre restano `possible_same_session` e `live_stream` perché non espongono un punto distintivo o il numero Albo. Nessun contenuto editoriale prova completezza, presenze, votazioni o risultati. Il portale istituzionale ConsigliCloud mostrava «No meetings found», quindi non è stato valorizzato alcuno streaming o registrazione istituzionale. L'ordine del giorno ufficiale resta quello dell'allegato istituzionale e non viene ricostruita un'agenda editoriale; la ricerca resta aperta fino al termine della finestra prevista.",
   articles: [
     {
       title: "Convocato il Consiglio Comunale per venerdì 9 ottobre 2026",
@@ -1976,6 +2043,17 @@ const councilOctober9ContextResearch: CouncilSessionV0ContextResearch = {
       relevanceNote:
         "Il resoconto identifica la seconda convocazione del Consiglio del 12 ottobre e richiama punti distintivi dell'ordine del giorno ufficiale, inclusi debiti fuori bilancio, mozioni e interrogazioni. Resta una fonte editoriale: non valorizza i campi ufficiali e non certifica presenze, votazioni, deliberazioni, risultati o completezza della seduta.",
       reviewedAt: COUNCIL_OCTOBER_9_CONTEXT_RESEARCHED_AT,
+    },
+    {
+      title:
+        "Question time con ore di epifanie politiche amministrative e poca concretezza",
+      url: COUNCIL_OCTOBER_12_REPORT_LAMEZIAINFORMA_URL,
+      publisher: "LameziaInforma",
+      publishedAt: "2026-10-12",
+      relationship: "same_session",
+      relevanceNote:
+        "Il resoconto identifica la seconda convocazione del Consiglio del 12 ottobre e ne percorre i punti: debiti fuori bilancio, tre mozioni e interrogazioni. Resta una fonte editoriale: non valorizza i campi ufficiali e non certifica presenze, votazioni, deliberazioni, risultati o completezza della seduta.",
+      reviewedAt: "2026-12-30",
     },
     {
       title: "Consiglio comunale a Lamezia, bocciate mozioni minoranza",
@@ -4213,7 +4291,7 @@ const councilOctober9Session: CouncilSessionV0 = {
       'La sede indicata è la Sala Consiliare "Renato Luisi", in via Sen. Arturo Perugini.',
       "L'avviso ufficiale 2026/3263 attesta lo svolgimento parziale e la sospensione per mancanza del numero legale, con passaggio alla seconda convocazione dei 18 punti non discussi e votati; non costituisce un verbale completo.",
       "Streaming istituzionale, registrazione istituzionale e verbale sono indicati come non rilevati, non come inesistenti.",
-      "I ventitré articoli collegati, inclusi sei resoconti tra il 9 e il 10 ottobre, sei articoli sulla nota USB Taxi relativa al 12 ottobre, tre approfondimenti dell'11 ottobre, un resoconto del 12 ottobre e il resoconto NtaCalabria del 13 ottobre sulla seconda convocazione, oltre a due articoli del 13 ottobre classificati `agenda_item` sulla stessa nota relativa alla mozione per il rione Timpone, restano fonti editoriali e non valorizzano campi, presenze, votazioni o risultati ufficiali.",
+      "I ventiquattro articoli collegati, inclusi sei resoconti tra il 9 e il 10 ottobre, sei articoli sulla nota USB Taxi relativa al 12 ottobre, tre approfondimenti dell'11 ottobre, due resoconti del 12 ottobre e il resoconto NtaCalabria del 13 ottobre sulla seconda convocazione, oltre a due articoli del 13 ottobre classificati `agenda_item` sulla stessa nota relativa alla mozione per il rione Timpone, restano fonti editoriali e non valorizzano campi, presenze, votazioni o risultati ufficiali.",
       "Gli otto collegamenti audiovisivi di City One e LameziaTerme.it, inclusi sei live stream, un estratto e un'intervista, sono fonti editoriali esterne: non certificano programmazione istituzionale, completezza, presenze, votazioni o risultati.",
     ],
     sourceStatus: "parziale",
@@ -6488,7 +6566,10 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
       "Ordine del giorno prot. n. 75645: verifica e aggiornamento del Regolamento edilizio urbanistico (REU).",
     ],
     candidate: councilDecember28Notice.candidate,
-    provenance: councilDecember28Notice.provenance,
+    provenance: {
+      ...councilDecember28Notice.provenance,
+      supplementalEvidence: december28FollowupActs,
+    },
     contextResearch: december28CouncilContext,
     sourceLinkLabel: "Apri la convocazione ufficiale del Consiglio comunale",
     calendarSummary: "Il 28 dicembre alle 10:00 è la prima convocazione; il 29 alle 11:30 è la seconda eventuale dello stesso avviso, non una seduta già svolta né una seconda scheda.",

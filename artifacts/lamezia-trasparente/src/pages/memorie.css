@@ -1,17 +1,23 @@
-/* Memorie: la lettura scelta con la sua illustrazione, poi le nove raccolte. */
-.mem-reading { display: grid; grid-template-columns: minmax(0,1fr) 38%; gap: 16px; align-items: start; }
-.mem-reading img { order: 1; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 35%; }
-.mem-reading h2 {
-  margin: 0;
-  color: hsl(var(--foreground));
-  font: 400 clamp(1.625rem,7.4vw,2.25rem)/1.06 Georgia,serif;
-  letter-spacing: -.045em;
-}
-.mem-reading p { margin-top: 9px; color: hsl(var(--muted-foreground)); font-size: var(--type-15); line-height: 1.5; }
-.mem-reading .ap-more { margin-top: 3px; }
-.mem-index { display: grid; gap: 22px; margin-top: 22px; padding-top: 18px; border-top: 1px solid hsl(var(--border)); }
-.mem-index h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font-size: var(--type-17); font-weight: 690; letter-spacing: -.03em; }
-.mem-index h2 i { flex: none; white-space: nowrap; color: hsl(var(--ap-accent)); font: italic var(--type-17)/1 Georgia,serif; letter-spacing: -.055em; }
+/* Memorie: una persona e il suo lavoro, poi le nove raccolte. */
+.mem-people { scroll-margin-top: calc(var(--civic-header, 4rem) + 1rem); }
+.mem-people > h2 { margin: 0 0 12px; font-size: var(--type-18); font-weight: 700; letter-spacing: -.03em; }
+.mem-people article { display: grid; gap: 16px; }
+.mem-people .arch-photo img { aspect-ratio: 4/3; }
+.mem-trade { color: hsl(var(--ap-accent)); font-size: var(--type-15); font-weight: 650; }
+.mem-people h3 { margin: 3px 0 9px; color: hsl(var(--foreground)); font: 400 clamp(1.875rem,8vw,2.75rem)/1.05 Georgia,serif; letter-spacing: -.045em; text-wrap: balance; }
+.mem-people article p:not(.mem-trade) { font-size: var(--type-17); line-height: 1.6; }
+.mem-link, .mem-source { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.mem-link { margin-top: 6px; color: hsl(var(--primary)); font-weight: 620; }
+.mem-source { color: hsl(var(--muted-foreground)); font-size: var(--type-14); line-height: 1.35; text-decoration: underline; text-decoration-color: hsl(var(--border)); text-underline-offset: .2em; }
+.mem-source:hover, .mem-link:hover { color: hsl(var(--primary)); text-decoration: underline; }
+.mem-people svg { flex: none; }
+.mem-next { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 14px; width: 100%; margin-top: 14px; padding: 15px 18px; text-align: left; background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.mem-next small { grid-column: 1; font-size: var(--type-14); opacity: .82; }
+.mem-next strong { grid-column: 1; font: 400 var(--type-22)/1.15 Georgia,serif; letter-spacing: -.035em; }
+.mem-next svg { grid-column: 2; grid-row: 1 / span 2; }
+.mem-people :is(a,button):focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
+.mem-index { display: grid; gap: 22px; margin-top: 30px; }
+.mem-index h2 { margin: 0 0 4px; font-size: var(--type-17); font-weight: 690; letter-spacing: -.03em; }
 .mem-index a {
   display: flex;
   align-items: center;
@@ -27,13 +33,8 @@
 .mem-index + .calendar-today { margin-top: 26px; }
 @media (width > 480px) { .mem-index { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 5%; } }
 @media (width > 880px) {
-  .mem-reading { grid-template-columns: minmax(0,1fr) 46%; gap: clamp(20px,2.6vw,44px); align-items: center; }
-  .mem-reading img { aspect-ratio: 4/3; object-position: 50% 45%; }
-  .mem-reading h2 { font-size: clamp(2rem,2.9vw,3.25rem); }
-  .mem-reading p { margin-top: 14px; font-size: var(--type-17); }
-  .mem-reading .ap-more { margin-top: 10px; }
-  .mem-index { margin-top: 30px; padding-top: 24px; }
+  .mem-people article:has(.arch-photo) { grid-template-columns: 46% minmax(0,1fr); gap: clamp(20px,2.6vw,44px); align-items: start; }
+  .mem-index { margin-top: 38px; }
   .mem-index h2 { font-size: var(--type-18); margin-bottom: 8px; }
-  .mem-index h2 i { font-size: var(--type-20); }
   .mem-index a { min-height: 52px; font-size: var(--type-16); }
 }

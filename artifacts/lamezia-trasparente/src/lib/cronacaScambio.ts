@@ -7,8 +7,11 @@ import {
   testate,
   voci,
   vuoti,
+  soloNelComune,
+  zoneDellEpisodio,
   type Episodio,
 } from "./cronaca";
+import { nomiZone } from "./zoneCitta";
 
 type Filtri = typeof vuoti;
 const parametri: [string, keyof Filtri][] = [
@@ -32,7 +35,12 @@ const ammessi: Record<keyof Filtri, (valore: string) => boolean> = {
   famiglia: (v) => famiglie.includes(v),
   tipo: (v) => voci.some((t) => t.codice === v),
   fonte: (v) => Object.values(testate).includes(v),
-  luogo: (v) => !!archivio?.some((e) => e.luogo.id === v),
+  luogo: (v) =>
+    !!archivio?.some((e) =>
+      v.startsWith("zona:")
+        ? zoneDellEpisodio(e).some((z) => "zona:" + z.id === v)
+        : e.luogo.id === v,
+    ),
   sviluppi: (v) => sviluppiAmmessi.includes(v),
 };
 
@@ -76,6 +84,10 @@ const colonne: [string, (e: Episodio, pagina: string) => string][] = [
   ["descrizione", (e) => e.summary],
   ["codici", (e) => e.tipi.map((t) => t.codice).join(" | ")],
   ["tipologie", (e) => e.tipi.map((t) => t.tipologia).join(" | ")],
+  ["zona", (e) => {
+    const comune = soloNelComune(e);
+    return comune ? `${comune.nome}, una delle ${comune.zone.length} zone` : nomiZone(zoneDellEpisodio(e));
+  }],
   ["luogo", (e) => e.luogo.nome],
   ["precisione_luogo", (e) => e.luogo.livello],
   ["fase", (e) => e.fase?.nome ?? ""],

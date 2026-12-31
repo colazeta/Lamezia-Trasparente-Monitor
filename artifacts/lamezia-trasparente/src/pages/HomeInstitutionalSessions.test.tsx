@@ -134,7 +134,7 @@ it("shows the two documented Council notices on the homepage with verified dates
   expect(screen.getByText("Fonti collegate · 10 articoli · 1 video").closest("a")).toHaveAttribute(
     "href", "/convocazioni/albo-2026-297027-consiglio-comunale-2026-12-28",
   );
-  expect(screen.getByText("Fonti collegate · 5 articoli").closest("a")).toHaveAttribute(
+  expect(screen.getByText("Fonti collegate · 9 articoli · 1 video").closest("a")).toHaveAttribute(
     "href", "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
   );
   for (const link of container.querySelectorAll('a[href^="/convocazioni/"]')) {

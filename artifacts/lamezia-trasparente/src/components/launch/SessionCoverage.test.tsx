@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
+import { sessionRecordings } from "@/data/sessionRecordings";
 import { SedutaDetail } from "@/pages/SedutaDetail";
 import { CouncilSessionV0Detail } from "./CouncilSessionV0Card";
 import { ReviewedSessionsArchive } from "./ReviewedSessionsArchive";
@@ -13,7 +14,7 @@ const october = findCouncilSessionV0ReviewedRecord(
 )!;
 
 describe("Rassegna delle sedute", () => {
-  it("reaches the video section from the archive and restores the content filter", () => {
+  it("opens a session from the filtered list and restores the content filter", () => {
     const initial = { href: window.location.href, state: window.history.state };
     try {
       window.history.replaceState(null, "", "/convocazioni");
@@ -26,18 +27,10 @@ describe("Rassegna delle sedute", () => {
         screen.getByRole("button", { name: "Con articoli" }),
       ).toHaveAttribute("aria-pressed", "false");
       const cards = screen.getAllByTestId("council-session-summary");
-      for (const card of cards) {
-        expect(
-          within(card).getByRole("link", { name: /\d+ video/ }),
-        ).toHaveAttribute(
-          "href",
-          expect.stringMatching(/#contenuti-collegati$/),
-        );
-      }
-      fireEvent.click(
-        within(cards[0]).getByRole("link", { name: /\d+ video/ }),
-      );
-      expect(window.location.hash).toBe("#contenuti-collegati");
+      for (const card of cards)
+        expect(within(card).getByText(/^\d+ video$/)).toBeVisible();
+      fireEvent.click(within(cards[0]).getByRole("link", { name: "Apri scheda" }));
+      expect(window.location.search).toBe("");
       archive.unmount();
       render(
         <QueryClientProvider client={new QueryClient()}>
@@ -54,13 +47,20 @@ describe("Rassegna delle sedute", () => {
 
   it("preserves complete agenda and source links behind short previews", () => {
     const { container } = render(<CouncilSessionV0Detail session={october} />);
-    const agenda = within(
-      screen.getByRole("region", { name: "Ordine del giorno" }),
-    );
-    expect(agenda.getAllByRole("listitem")).toHaveLength(4);
-    fireEvent.click(agenda.getByRole("button", { name: /Tutti i punti/ }));
-    expect(agenda.getAllByRole("listitem")).toHaveLength(
-      october.agenda.value!.length,
+    const talk = within(screen.getByRole("region", { name: "Ordine del giorno" }));
+    const read = new Set<string>();
+    for (const row of talk.getAllByRole("button", { expanded: false })) {
+      fireEvent.click(row);
+      for (const title of october.agenda.value!)
+        if (talk.queryByText((_, el) => el?.tagName === "LI" && !!el.closest(".iv-official") && el.textContent!.includes(title)))
+          read.add(title);
+    }
+    // Il punto 1 non ha interventi riportati: il titolo ufficiale sta già nella riga.
+    expect(talk.getByText(october.agenda.value![0])).toBeTruthy();
+    expect(read.size).toBe(october.agenda.value!.length - 1);
+    expect(talk.getByRole("link", { name: "Convocazione ufficiale" })).toHaveAttribute(
+      "href",
+      october.agenda.sourceUrl,
     );
     const articles = october.contextResearch.articles;
     expect(container.querySelectorAll(".press-headline")).toHaveLength(7);
@@ -94,9 +94,17 @@ describe("Rassegna delle sedute", () => {
     const unavailable = container.querySelector('[data-unavailable="true"]')!;
     expect(unavailable).toHaveTextContent(/Collegamento non disponibile/);
     expect(unavailable.querySelector("button")).toBeNull();
-    const button = screen.getAllByRole("button", {
-      name: /Carica il video da YouTube/,
-    })[0];
+    // Le due registrazioni intere stanno già nel lettore della seduta.
+    const shown = Array.from(container.querySelectorAll(".press-video-link"), (a) => a.getAttribute("href"));
+    for (const { url } of sessionRecordings) expect(shown).not.toContain(url);
+  });
+
+  it("loads YouTube only on request and closes it again", () => {
+    const { container } = render(
+      <SessionPlayer title="Test" url="https://www.youtube.com/watch?v=36nih-4G2GA" />,
+    );
+    expect(container.querySelector("iframe")).toBeNull();
+    const button = screen.getByRole("button", { name: /Carica il video da YouTube/ });
     fireEvent.click(button);
     expect(container.querySelector("iframe")).toHaveAttribute(
       "src",

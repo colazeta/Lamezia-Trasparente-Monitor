@@ -41,8 +41,27 @@ export function geoFilters(data: CivicIndex, row: CivicRecord) {
   return [mode, mapped ? "mappa" : "senza_mappa"];
 }
 
+/**
+ * Zones of the places that a source names, with a weight. A place counts one in
+ * each of its zones. «A Nicastro» counts one over all the zones of Nicastro, by
+ * residents, unless the source also names a place inside it.
+ */
+export function zoneWeights(data: CivicIndex, placeIds: Iterable<string>) {
+  const named = [...placeIds].flatMap((id) => (Object.hasOwn(data.places, id) ? [data.places[id]] : []));
+  const weights = new Map(named.flatMap((p) => p.zoneIds ?? []).map((id) => [id, 1]));
+  // The narrowest town first: a wider one that overlaps says nothing more.
+  const towns = named.flatMap((p) => (p.townZones ? [Object.entries(p.townZones)] : []))
+    .sort((a, b) => a.length - b.length);
+  for (const zones of towns) {
+    if (zones.some(([id]) => weights.has(id))) continue;
+    for (const [id, share] of zones) weights.set(id, share);
+  }
+  return weights;
+}
+
 export function placeIdsForRecord(data: CivicIndex, record: CivicRecord) {
   const ids = new Set(record.placeIds);
+  for (const id of zoneWeights(data, record.placeIds).keys()) ids.add(id);
   for (const id of ids) {
     const p = data.places[id];
     if (

@@ -67,7 +67,10 @@ import { SourceAvailabilityNotice } from "@/components/SourceAvailabilityNotice"
 import { asApiList } from "@/lib/apiList";
 import { BDNCP_APPALTI_URL } from "@/lib/bdncp";
 import { buildContractDossier } from "@/lib/contractDossier";
-import { quartiereLabel } from "@/lib/gis";
+import { zonaCitta } from "@/lib/zoneCitta";
+import { zonaInPunto } from "@/lib/zonaInPunto";
+import { contaZone, useZoneDelleSchede } from "@/lib/zoneDelleSchede";
+import { inZona } from "@/lib/zoneDiLuogo";
 import {
   attentionSignals,
   buildSignalContext,
@@ -145,7 +148,8 @@ export function Contracts() {
   const from = read("from");
   const to = read("to");
   const themeId = read("themeId");
-  const quartiere = read("quartiere");
+  const zona = read("zona");
+  const schede = useZoneDelleSchede();
   const acquisitionTool = read("acquisitionTool");
   const lifecycleFilter = read("lifecycleFilter");
   const identifierFilter = read("identifierFilter");
@@ -174,10 +178,9 @@ export function Contracts() {
     if (configuredApiBaseUrl && procedureType !== "all")
       next.procedureType = procedureType;
     if (themeId !== "all") next.themeId = Number(themeId);
-    if (quartiere !== "all") next.quartiere = quartiere;
     if (acquisitionTool !== "all") next.acquisitionTool = acquisitionTool;
     return next;
-  }, [acquisitionTool, debouncedSearch, procedureType, quartiere, themeId]);
+  }, [acquisitionTool, debouncedSearch, procedureType, themeId]);
 
   const {
     data: contractsData,
@@ -216,9 +219,25 @@ export function Contracts() {
   const localSearch = configuredApiBaseUrl
     ? ""
     : debouncedSearch.trim().toLocaleLowerCase("it");
+  const zones = useMemo(
+    () =>
+      contaZone(
+        schede,
+        asApiList<Contract>(contractsData).map(({ id }) => `/contratti/${id}`),
+      ),
+    [schede, contractsData],
+  );
   const contracts = useMemo(
     () =>
       asApiList<Contract>(contractsData).filter((contract) => {
+        if (
+          zona !== "all" &&
+          !inZona(schede?.get(`/contratti/${contract.id}`), zona) &&
+          (contract.latitude == null ||
+            contract.longitude == null ||
+            zonaInPunto([contract.latitude, contract.longitude])?.id !== zona)
+        )
+          return false;
         const journey = getJourney(contract, journeys);
         const ref = contract.cig ? refs?.[contract.cig] : undefined;
         if (
@@ -281,6 +300,8 @@ export function Contracts() {
       maxAmount,
       from,
       to,
+      zona,
+      schede,
     ],
   );
 
@@ -506,7 +527,7 @@ export function Contracts() {
     from,
     to,
     themeId,
-    quartiere,
+    zona,
     acquisitionTool,
     lifecycleFilter,
     identifierFilter,
@@ -893,26 +914,24 @@ export function Contracts() {
                 </Select>
 
                 <Select
-                  value={quartiere}
-                  onValueChange={(value) => update("quartiere", value)}
+                  value={zona}
+                  onValueChange={(value) => update("zona", value)}
                 >
                   <SelectTrigger
                     className="h-11 bg-background"
-                    aria-label="Filtra per quartiere"
+                    aria-label="Filtra per zona"
                   >
                     <span className="truncate">
-                      {quartiere === "all"
-                        ? "Tutti i quartieri"
-                        : quartiereLabel(quartiere)}
+                      {zonaCitta(zona)?.nome ?? "Tutte le zone"}
                     </span>
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tutti i quartieri</SelectItem>
-                    <SelectItem value="nicastro">Nicastro</SelectItem>
-                    <SelectItem value="sambiase">Sambiase</SelectItem>
-                    <SelectItem value="santeufemia">
-                      Sant&apos;Eufemia
-                    </SelectItem>
+                    <SelectItem value="all">Tutte le zone</SelectItem>
+                    {zones.map(([{ id, nome }, n]) => (
+                      <SelectItem key={id} value={id}>
+                        {nome} ({n})
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
 

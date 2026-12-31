@@ -7,105 +7,86 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { letture } from "@/data/lettureMemorie";
-import { entries, readings } from "@/data/vocabolario";
-import { poems } from "@/data/poesie";
-import { stories } from "@/data/leggende";
 import calendar from "@/data/calendario.json";
+import { stories } from "@/data/leggende";
+import { workers } from "@/data/mestieri";
+import { giorni } from "@/data/natale";
+import { poems } from "@/data/poesie";
+import { poets } from "@/data/poeti";
+import { recipes } from "@/data/sapori";
+import { placeIds } from "@/data/tracceLuoghi";
+import { traces } from "@/data/tracce";
+import { entries, readings } from "@/data/vocabolario";
 import { daysAfter, romeDay } from "@/lib/scadenze";
-import { dailyStories, Memorie } from "./Memorie";
+import { Memorie, workerOf } from "./Memorie";
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
 });
 
-it("links each editorial caption to a published record", () => {
-  for (const story of letture) {
-    const { pathname, searchParams: params } = new URL(
-      story.href,
-      "https://example.org",
-    );
-    expect(story.description.trim().split(/\s+/).length).toBeLessThanOrEqual(
-      20,
-    );
-    const id = params.get("storia");
-    switch (pathname) {
-      case "/vocabolario/":
-        if (params.get("vista") === "proverbi")
-          expect(
-            readings.some(
-              (r) => r.genre === "Proverbio" && r.id === params.get("testo"),
-            ),
-          ).toBe(true);
-        else
-          expect(entries.some((e) => e.id === params.get("voce"))).toBe(true);
-        break;
-      case "/poesie/":
-        expect(poems.some((p) => p.id === params.get("testo"))).toBe(true);
-        break;
-      case "/leggende/":
-        expect(stories.some((s) => s.id === id)).toBe(true);
-        break;
-      case "/calendario-civico/":
-        expect(
-          calendar.episodes.some(
-            (e) => e.id === id && e.day === params.get("giorno"),
-          ),
-        ).toBe(true);
-        break;
-      default:
-        throw new Error(story.href);
+const known: Record<string, Record<string, Set<string>>> = {
+  "/vocabolario/": {
+    voce: new Set(entries.map((e) => e.id)),
+    testo: new Set(readings.map((r) => r.id)),
+  },
+  "/poesie/": {
+    testo: new Set(poems.map((p) => p.id)),
+    firma: new Set(poets.map((p) => p.name)),
+  },
+  "/leggende/": { storia: new Set(stories.map((s) => s.id)) },
+  "/sapori/": { ricetta: new Set(recipes.map((r) => r.id)) },
+  "/tracce/": { luogo: new Set(placeIds) },
+  "/calendario-civico/": { storia: new Set(calendar.episodes.map((e) => e.id)) },
+};
+
+it("racconta persone con un mestiere, una fonte e una pagina esistente", () => {
+  expect(new Set(workers.map((w) => w.id)).size).toBe(workers.length);
+  const sights = new Set(traces.map((t) => t.sight.id));
+  const christmas = new Set(giorni.map((g) => g.id));
+  for (const worker of workers) {
+    expect(worker.trade.trim(), worker.id).not.toBe("");
+    expect(new URL(worker.source.url).protocol, worker.id).toBe("https:");
+    if (worker.photo)
+      expect(Object.hasOwn(calendar.photos, worker.photo), worker.id).toBe(true);
+    if (!worker.link) continue;
+    const { pathname, searchParams, hash } = new URL(worker.link.href, "https://example.org");
+    if (hash) {
+      const anchors = pathname === "/natale/" ? christmas : sights;
+      expect(anchors.has(decodeURIComponent(hash.slice(1))), worker.id).toBe(true);
+      continue;
     }
+    const keys = known[pathname];
+    expect(keys, worker.link.href).toBeDefined();
+    const [key, value] = [...searchParams].find(([k]) => k in keys)!;
+    expect(keys[key].has(value), worker.link.href).toBe(true);
   }
 });
 
-it("cycles through every lead, with no repeats across adjacent days or the year boundary", () => {
-  const leads = new Set<string>();
-  for (let i = 0; i < letture.length; i++) {
-    const day = daysAfter("2026-12-27", i);
-    const current = dailyStories(day);
-    const next = dailyStories(daysAfter(day, 1));
-    expect(new Set(current.map((s) => s.category)).size).toBe(3);
-    expect(new Set([...current, ...next].map((s) => s.href)).size).toBe(6);
-    leads.add(current[0].href);
-  }
-  expect(leads.size).toBe(letture.length);
+it("cambia persona ogni giorno, anche a cavallo dell’anno", () => {
+  const seen = workers.map((_, i) => workerOf(daysAfter("2026-12-27", i)).id);
+  expect(new Set(seen).size).toBe(workers.length);
 });
 
 it.each([
   ["2026-12-28T22:59:30Z", "2026-12-29"],
   ["2027-03-28T21:59:30Z", "2027-03-29"],
   ["2027-10-31T22:59:30Z", "2027-11-01"],
-])(
-  "returns to the first reading after midnight in Italy even on tab restore (%s)",
-  (time, tomorrow) => {
-    vi.useFakeTimers({ toFake: ["Date"], now: new Date(time) });
-    render(<Memorie />);
-    const region = within(
-      screen.getByRole("region", { name: "Le letture del giorno" }),
-    );
-    const current = () => region.getByRole("link").getAttribute("href");
-    const today = dailyStories(romeDay());
-    expect(current()).toBe(today[0].href);
-    const picks = region.getAllByRole("button");
-    expect(picks).toHaveLength(3);
-    for (const i of [1, 2, 0, 2]) {
-      fireEvent.click(picks[i]);
-      expect(current()).toBe(today[i].href);
-      expect(picks.map((b) => b.getAttribute("aria-pressed"))).toEqual(
-        [0, 1, 2].map((n) => String(n === i)),
-      );
-    }
-    fireEvent(window, new Event("pageshow"));
-    expect(current()).toBe(today[2].href);
-    vi.setSystemTime(new Date(Date.now() + 60_000));
-    fireEvent(document, new Event("visibilitychange"));
-    expect(current()).toBe(dailyStories(tomorrow)[0].href);
-  },
-);
+])("torna alla persona del giorno dopo la mezzanotte in Italia (%s)", (time, tomorrow) => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(time) });
+  render(<Memorie />);
+  const region = within(screen.getByRole("region", { name: "Chi lavorava qui" }));
+  const name = () => region.getByRole("heading", { level: 3 }).textContent;
+  const today = workerOf(romeDay());
+  expect(name()).toBe(today.name);
+  fireEvent.click(region.getByRole("button", { name: /^Un’altra persona/ }));
+  expect(name()).toBe(workers[(workers.indexOf(today) + 1) % workers.length].name);
+  vi.setSystemTime(new Date(Date.now() + 60_000));
+  fireEvent(document, new Event("visibilitychange"));
+  expect(name()).toBe(workerOf(tomorrow).name);
+});
 
-it("keeps all nine destinations accessible, independent of the reading", async () => {
+it("apre le nove raccolte e i preferiti", async () => {
   const { container } = render(<Memorie />);
   const index = screen.getByRole("navigation", { name: "Raccolte di Memorie" });
   expect(within(index).getAllByRole("link")).toHaveLength(9);

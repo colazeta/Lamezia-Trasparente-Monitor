@@ -112,3 +112,12 @@
 .council-reader .cr-found b, .council-reader .cr-time { flex: none; font-variant-numeric: tabular-nums; font-weight: 650; color: hsl(var(--primary)); }
 .council-reader button.cr-time { border: 0; min-height: 32px; padding: 0; text-decoration: underline; text-underline-offset: .2em; }
 .council-reader article:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
+
+.council-reader:has(.cr-compare) { max-width: 76rem; }
+.council-reader .cr-compare { display: grid; gap: 1.25rem; margin-block: 1rem; }
+.council-reader .cr-compare > * { min-width: 0; max-height: 60vh; overflow-y: auto; padding: .5rem; }
+.council-reader .cr-compare h4 { font-weight: 700; margin-bottom: .75rem; }
+.council-reader .cr-compare p { line-height: 1.6; margin-bottom: .65rem; }
+@media (min-width: 800px) {
+  .council-reader .cr-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

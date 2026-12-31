@@ -50,7 +50,7 @@ export function displayValue(row: TerritoryProfile, key: Indicator) {
 }
 
 export const hasPopulation = (level: string) =>
-  level === "localita" || level === "sezioni";
+  level === "zone" || level === "localita" || level === "sezioni";
 export function comparisonUrl(
   query: URLSearchParams,
   place?: GeoMatch,
