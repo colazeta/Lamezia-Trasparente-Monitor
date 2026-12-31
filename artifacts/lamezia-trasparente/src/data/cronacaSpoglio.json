@@ -1399,9 +1399,9 @@
     {
       "testata": "www.corrieredellacalabria.it",
       "mese": "2026-12",
-      "attese": 166,
+      "attese": 170,
       "pagine": 2,
-      "lette": 166,
+      "lette": 170,
       "selezionate": 15,
       "stato": "riscontro",
       "errori": [],
@@ -1429,9 +1429,9 @@
     {
       "testata": "www.lameziaterme.it",
       "mese": "2026-12",
-      "attese": 917,
+      "attese": 927,
       "pagine": 10,
-      "lette": 917,
+      "lette": 927,
       "selezionate": 23,
       "stato": "riscontro",
       "errori": [],
