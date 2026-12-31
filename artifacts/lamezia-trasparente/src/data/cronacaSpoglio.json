@@ -1,5 +1,5 @@
 {
-  "al": "2026-12-30",
+  "al": "2026-12-31",
   "verifiche": [
     {
       "testata": "cityonelamezia.it",
@@ -1414,9 +1414,9 @@
     {
       "testata": "www.corrieredilamezia.it",
       "mese": "2026-12",
-      "attese": 369,
+      "attese": 373,
       "pagine": 4,
-      "lette": 369,
+      "lette": 373,
       "selezionate": 15,
       "stato": "riscontro",
       "errori": [],
@@ -1429,10 +1429,10 @@
     {
       "testata": "www.lameziaterme.it",
       "mese": "2026-12",
-      "attese": 895,
-      "pagine": 9,
-      "lette": 895,
-      "selezionate": 22,
+      "attese": 915,
+      "pagine": 10,
+      "lette": 915,
+      "selezionate": 23,
       "stato": "riscontro",
       "errori": [],
       "temi": {
