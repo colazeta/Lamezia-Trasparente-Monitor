@@ -32,6 +32,7 @@ import {
   ANAC_CKAN_PACKAGE_SHOW_URL,
   checkAnacDataResponse,
   AnacSourceRefusal,
+  AnacArchiveAccessGuard,
   buildAnacCigPackageIds,
   selectAnacCigArchiveCandidates,
 } from "./anacCkanDiscovery";
@@ -105,11 +106,17 @@ async function main(): Promise<void> {
   let unavailableArchives = 0;
   let unexpectedFormat = false;
   let sourceUnavailable = false;
+  const accessGuard = new AnacArchiveAccessGuard();
 
   try {
     for (const candidate of candidates) {
       if (Date.now() >= deadline) break;
       if (successfulArchives.length >= maxSuccessfulArchives) break;
+      if (accessGuard.shouldDefer(candidate.url)) {
+        sourceUnavailable = true;
+        console.warn(`ANAC ${candidate.period}: acquisizione rinviata per rifiuto o limite del servizio; non tentata.`);
+        continue;
+      }
       attemptedArchives += 1;
       const archivePath = path.join(
         tempDirectory,
@@ -118,6 +125,7 @@ async function main(): Promise<void> {
 
       try {
         const outcome = await downloadArchive(candidate.url, archivePath);
+        accessGuard.observe(candidate.url);
         if (outcome === "not-published") {
           unavailableArchives += 1;
           console.log(`ANAC ${candidate.period}: pacchetto non pubblicato.`);
@@ -141,6 +149,7 @@ async function main(): Promise<void> {
           `ANAC ${candidate.period}: ${parsed.recordsScanned} righe consultate, ${parsed.records.length} CIG locali collegati.`,
         );
       } catch (error) {
+        accessGuard.observe(candidate.url, error);
         unavailableArchives += 1;
         if (error instanceof UnexpectedArchiveError) {
           unexpectedFormat = true;
