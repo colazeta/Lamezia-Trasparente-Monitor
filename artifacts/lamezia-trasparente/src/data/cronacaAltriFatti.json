@@ -385,7 +385,7 @@
     "titolo": "Due feriti in via Prunia",
     "testo": "Due auto si sono scontrate in mattinata e una si è ribaltata. I sanitari del 118 hanno soccorso due persone.",
     "codice": "CG01",
-    "luogo": "comune",
+    "luogo": "prunia",
     "fonti": [
       {
         "url": "https://www.lameziaterme.it/lamezia-violento-scontro-in-via-prunia-auto-si-ribalta-dopo-impatto/",
@@ -404,7 +404,7 @@
       }
     ],
     "id": "a1dc26f6-a7d9-4051-96c1-639d7ca29646",
-    "verifica": "2026-12-27"
+    "verifica": "2026-12-31"
   },
   {
     "giorno": "2025-09-11",
