@@ -1,3 +1,4 @@
+import { etichetteRade } from "@/lib/zoneCitta";
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import { readNetwork } from "@/pages/mobilita/load";
@@ -24,11 +25,9 @@ type Props = {
   focus: boolean;
 };
 
-const places: [string, Point][] = [
-  ["Nicastro", [38.976, 16.319]],
-  ["Sambiase", [38.971, 16.282]],
-  ["Sant’Eufemia", [38.925, 16.254]],
-];
+const places = etichetteRade(1.4).map(
+  ({ name, lat, lon }): [string, Point] => [name, [lat, lon]],
+);
 
 export function OfferMap({
   rows,

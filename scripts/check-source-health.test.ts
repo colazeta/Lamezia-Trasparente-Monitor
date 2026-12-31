@@ -1,5 +1,5 @@
 import { productionStatus, queueStatus } from "./sourceOperations";
-import { feeds, snapshotAlert, inspect, openCupCoverage, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
+import { alboCopyStatus, feeds, fuelSnapshot, snapshotAlert, inspect, openCupCoverage, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -632,6 +632,46 @@ test("metadata failures are isolated, private error text never reaches the regis
   assert.equal(result.unavailable, false);
 });
 
+test("Actions metadata failure diagnostics retain only safe observed reasons", async () => {
+  const prior = globalThis.fetch;
+  const calls: string[] = [];
+  globalThis.fetch = (async (input, init) => {
+    const url = String(input);
+    calls.push(url);
+    assert.equal(new Headers(init?.headers).get("authorization"), null);
+    if (url.includes("albo-ingestion")) return new Response("do not expose body", {
+      status: 403, headers: { "x-ratelimit-remaining": "0" },
+    });
+    if (url.includes("delibere-ingestion")) return new Response("private response", { status: 403 });
+    if (url.includes("anac-bdncp-sync")) return new Response("do not expose body", { status: 429 });
+    if (url.includes("pnrr-static")) return new Response("not JSON private");
+    if (url.includes("climate-data")) return Response.json({ unexpected: "private" });
+    if (url.includes("open-data-carburanti")) throw new DOMException("private timeout", "TimeoutError");
+    throw new Error("sensitive exception");
+  }) as typeof fetch;
+  try {
+    const result = await report(moment, undefined, async () => "—");
+    assert.equal(result.unavailable, true);
+    assert.equal(calls.length, feeds.length);
+    assert.equal(result.alerts.length, feeds.length);
+    const line = (label: string) => result.markdown.split("\n").find(l => l.startsWith("| " + label + " |")) ?? "";
+    assert.match(line("Albo pretorio"), /HTTP 403 · limite richieste dichiarato/);
+    assert.match(line("Delibere"), /HTTP 403/);
+    assert.doesNotMatch(line("Delibere"), /limite richieste/);
+    assert.match(line("Contratti ANAC"), /HTTP 429 · limite richieste dichiarato/);
+    assert.match(line("PNRR"), /risposta non interpretabile come JSON/);
+    assert.match(line("Clima"), /struttura metadati non valida/);
+    assert.match(line("Archivio carburanti"), /scadenza richiesta/);
+    assert.match(line("Ambiente"), /trasporto non disponibile/);
+    assert.doesNotMatch(result.markdown, /private|sensitive|do not expose/);
+    let writes = 0;
+    await assert.rejects(publishHealth(false, async () => { writes++; return {}; }, async () => result),
+      /registro precedente conservato/);
+    assert.equal(writes, 0);
+    assert.equal(calls.length, feeds.length);
+  } finally { globalThis.fetch = prior; }
+});
+
 test("the tracker preserves manual text and refuses missing or repeated markers", async () => {
   const body =
     "Manual\n<!-- scheduled-health:start -->\nold\n<!-- scheduled-health:end -->\nFooter";
@@ -728,6 +768,18 @@ test("deployment identity checks the repository, origin and full revision", () =
   assert.throws(() => productionStatus({ ...sample, repository: "wrong" }, sample.commitSha, url));
 });
 
+test("MIMIT snapshot reports extraction day and flags stale or future copies in Rome", () => {
+  const localMidnight = Date.parse("2026-12-29T23:10:00Z");
+  assert.equal(fuelSnapshot("2026-12-29", localMidnight), "Prezzi delle 8 · 2026-12-29");
+  assert.equal(fuelSnapshot("2026-12-28", localMidnight), "Prezzi delle 8 · 2026-12-28 · estrazione non recente");
+  assert.equal(fuelSnapshot("2026-12-31", localMidnight), "Prezzi delle 8 · 2026-12-31 · data futura da verificare");
+  assert.equal(fuelSnapshot("2026-02-31", localMidnight), "Data assente");
+  assert.equal(fuelSnapshot(null, localMidnight), "Data assente");
+  assert.equal(snapshotAlert(fuelSnapshot("2026-12-29", localMidnight)), false);
+  assert.equal(snapshotAlert(fuelSnapshot("2026-12-28", localMidnight)), true);
+  assert.equal(snapshotAlert(fuelSnapshot("2026-12-31", localMidnight)), true);
+});
+
 test("scheduled inventory includes every other cron workflow and real snapshot evidence", async () => {
   const { readdir, readFile } = await import("node:fs/promises");
   const workflows = new URL("../.github/workflows/", import.meta.url);
@@ -783,4 +835,22 @@ test("publish confirmation requires live SHA, successful Pages and complete comp
   assert.match(view, /Registro Albo .*Copia diversa/);
   assert.match(view, /Aeroporto .*2026-12-26 21:40/);
   assert.equal(verifiedRelease(live, live, run, undefined)?.changed.size, 0);
+});
+
+test("Albo copy lag requires comparable changed active count, not age alone", () => {
+  const officialUrl = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713";
+  const now = Date.parse("2026-12-29T18:00:00Z");
+  const aggregate = { schemaVersion: 1, provider: "jcitygov", officialUrl, observedAt: "2026-12-21T16:50:20.135Z", total: 2, categoryCounts: [{category: "Atti amministrativi", count: 2}] };
+  const registry = { schemaVersion: "albo-registro.v1", officialUrl, observedAt: "2026-12-29T08:39:24.212Z", records: [
+    { number: "2026/1", source: "jcitygov", start: "2026-12-10", end: "2026-12-29" },
+    { number: "2026/2", source: "tinnvision", start: "2026-09-10", end: "2026-09-22" },
+  ] };
+  const alert = (a: unknown, r: unknown) => snapshotAlert(alboCopyStatus(a, r, now));
+  assert.match(alboCopyStatus(aggregate, registry, now), /2 contro 1 nel registro del 2026-12-29/);
+  assert.equal(alert(aggregate, registry), true);
+  assert.equal(alert({...aggregate, total: 1, categoryCounts: [{category: "Atti amministrativi", count: 1}]}, registry), false);
+  assert.equal(alert({...aggregate, observedAt: "2026-12-29T07:30:00Z"}, registry), false);
+  assert.equal(alert({...aggregate, observedAt: "2026-12-29T17:00:00Z"}, registry), false);
+  assert.equal(alboCopyStatus(aggregate, {...registry, records: [...registry.records, registry.records[0]]}, now), "Albo: confronto non verificabile");
+  assert.equal(alboCopyStatus(aggregate, {...registry, records: [registry.records[0], {...registry.records[1], end: "2026-12-29"}]}, now), "Albo: confronto non verificabile");
 });

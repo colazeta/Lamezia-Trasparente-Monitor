@@ -167,7 +167,7 @@ function SourceRow({ source }: { source: SourceHealthItem }) {
             {SOURCE_STATUS_LABELS[source.status]}
           </span>
           <span className="src-checked">
-            <span>Ultimo controllo</span>
+            <span>{source.status === "error" ? "Ultima evidenza" : "Ultimo controllo"}</span>
             {formatDateTime(source.lastCheckedAt)}
           </span>
           <ChevronDown size={18} aria-hidden="true" />

@@ -1,4 +1,5 @@
-import { RecordedSessions } from "@/components/launch/SessionReplay";
+import { canonicalCouncil } from "@/data/councilReadings";
+import { indexedCouncils, councilDay } from "@/data/indexedCouncils";
 import { useMemo, useState } from "react";
 import { ReviewedSessionsArchive } from "@/components/launch/ReviewedSessionsArchive";
 import { Link } from "wouter";
@@ -13,8 +14,6 @@ import {
   Vote,
   Link2,
   ClipboardList,
-  BookOpen,
-  ArrowUpRight,
 } from "lucide-react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 
@@ -45,6 +44,7 @@ import {
   type SedutaPublication,
 } from "@/lib/convocazioniCoverage";
 import { asApiList } from "@/lib/apiList";
+import { useSessionArchive } from "@/lib/sessionArchive";
 import { isCurrent } from "@/lib/scadenze";
 
 function MacrotemasRow({ macrotemi }: { macrotemi: string[] }) {
@@ -145,6 +145,20 @@ function CouncilTranscriptEvidence() {
         Leggi la determina nell’Albo ufficiale
       </a>
     </details>
+  );
+}
+
+/** La ricerca nei testi ha senso solo quando un’edizione firmata ne pubblica. */
+function TextSearchLink() {
+  const { items } = useSessionArchive();
+  if (!items.length) return null;
+  return (
+    <Link
+      href="/archivio-sedute"
+      className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
+    >
+      Cerca nei testi delle sedute
+    </Link>
   );
 }
 
@@ -256,26 +270,21 @@ export function Convocazioni() {
     <CivicDirectory
       section="Sedute e decisioni"
       title="Sedute del Comune"
-      description="Il calendario è parziale. Una convocazione non conferma che la seduta si sia svolta."
+      description="Consiglio e commissioni. Una convocazione non conferma che la seduta si sia svolta."
       related={{
         href: "/organi",
         label: "Chi siede in Consiglio e nelle commissioni",
       }}
     >
-      <RecordedSessions />
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
-        programme
-        archiveLink={
-          <Link
-            href="/archivio-sedute"
-            className="mb-3 mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-          >
-            <BookOpen size={18} aria-hidden="true" />
-            Archivio consiliare · verbali e interventi
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        }
+        footer={<>
+          {indexedCouncils.map(s => <Link key={s.id} href={"/convocazioni/" + canonicalCouncil(s.id)}
+            className="block border-t border-border py-4 font-semibold text-primary hover:underline">
+            Consiglio del {councilDay(s.day)} · Trascrizione e video
+          </Link>)}
+          <TextSearchLink />
+        </>}
         sourceNote={<CouncilTranscriptEvidence />}
       />
 

@@ -1,8 +1,18 @@
 # Tracce del Lametino
 
-Selezione del 22 dicembre 2026. La pagina `/tracce/` aiuta a riconoscere ciò che le dominazioni storiche hanno lasciato nel territorio: luoghi e oggetti da vedere, nomi e parole da ascoltare. Si legge come un carotaggio sotto il castello di Nicastro, dal Novecento fino ai Lametìnoi. L’indice in alto porta a ogni periodo.
+La pagina `/tracce/` raccoglie ciò che chi è passato di qui ha lasciato: siti, reperti, persone e nomi. Le regole comuni sono in [`memorie.md`](memorie.md).
 
-La vista «Per luogo» (`/tracce/?vista=luoghi`) mostra le stesse tracce sulla mappa. Ogni luogo ha una scheda con i suoi strati, dal più recente. Il filtro per epoca e il luogo aperto restano nell’indirizzo: `epoca=normanni`, `luogo=castello`.
+## Due letture
+
+**Linea del tempo** (`/tracce/`). Le epoche vanno dalla più antica alla più recente. In cima la scala degli anni le mette tutte sulla stessa misura, così si vede quanto è durata ciascuna. Dentro un’epoca le tracce seguono la data, che sta sempre prima del titolo. La ricerca (`?q=`) guarda titoli, testi, date e luoghi. Un’àncora, per esempio `/tracce/#enrico`, apre la scheda.
+
+**Mappa** (`/tracce/?vista=luoghi`). Usa il fondo, i colori e i comandi dell’Atlante: il disegno condiviso sta in `src/lib/atlante/fondo.ts`. Il segno dice che cosa si trova: tondo un sito, rombo un reperto, quadrato una persona o un fatto, vuoto un nome. Dove il punto è solo indicativo si vede anche la zona. I luoghi vicini stanno in un cerchio con il numero finché non si ingrandisce. Epoca, tipo e luogo restano nell’indirizzo: `epoca=normanni`, `tipo=reperto`, `luogo=castello`. CSV e GeoJSON seguono i filtri.
+
+I vecchi indirizzi con `?vista=tempo` e `?percorso=` aprono la linea del tempo.
+
+## Date e tipi
+
+`src/data/tracceTempo.ts` contiene l’estensione di ogni epoca, un riassunto e, per ogni traccia, un numero d’ordine e la data da leggere. Il numero serve solo a mettere in fila. La data scritta è quella della fonte, anche quando è un secolo o un’ipotesi. Una traccia nuova senza data ferma i test.
 
 ## Fonti
 
@@ -45,7 +55,7 @@ Ogni parola apre la sua voce del Vocabolario, che conserva grafie e citazioni.
 
 I luoghi sono in `src/data/tracceLuoghi.ts`. Le coordinate vengono dagli oggetti OpenStreetMap indicati in `osm`, letti il 22 dicembre 2026 (© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)). Bucolia, Carrà, Caria, Bosco Amatello e Zinnavo usano il centro della località ISTAT 2021. Santa Maria Maggiore usa il punto della scheda di catalogo, ricavato da cartografia senza sopralluogo. La Casa del Libro Antico usa il punto di [Palazzo Nicotera](https://comune.lamezia-terme.cz.it/it/vivere/751221), che la [ospita](https://comune.lamezia-terme.cz.it/it/vivere/702719): la posizione precedente era a circa 450 metri.
 
-`approximate: true` disegna un cerchio tratteggiato e dice che il punto indica la zona, non un edificio. Vale per rioni, contrade e paesi. Il Timpone orienta sulla Giudecca, di cui le fonti consultate non danno i confini. Un punto non è un confine e non indica che il luogo sia aperto o raggiungibile.
+`approximate: true` colora la zona e dice che il punto è indicativo, non un edificio. Vale per rioni, contrade e paesi. Il Timpone orienta sulla Giudecca, di cui le fonti consultate non danno i confini. Un punto non è un confine e non indica che il luogo sia aperto o raggiungibile.
 
 Restano senza posizione le tracce che non hanno un luogo unico o verificato: i boschi dei conventi, il lago Imbutillo, Pitizzanni, il tesoro al British Museum, Maida Vale, i nomi di Nicastro e di Lamezia.
 
@@ -62,7 +72,7 @@ L’Atlante territoriale riceve una inquadratura per abbazia di Santa Maria, San
 - Nelle fonti consultate non emerge un dominio arabo stabile sul Lametino. La pagina lo dichiara.
 - Albanesi di Zangarona ed ebrei della Giudecca sono comunità, non dominatori. Il testo lo rende chiaro.
 - Alcune tracce sono state scavate e non risultano visitabili, per esempio San Sidero e il mosaico del Carmine. Verificare prima di proporre una visita.
-- Il Novecento non è una dominazione. Chiude il racconto con la bonifica, che ha dato forma alla piana di oggi.
+- Il Novecento non è una dominazione. Chiude la linea del tempo con la bonifica e con chi ci lavorò.
 - Il collegamento agli atti elenca i documenti che citano il luogo. Non prova un nesso con la sua storia.
 
 ## Come ampliare la raccolta
@@ -75,13 +85,13 @@ Testi in `src/data/tracce.ts`, luoghi in `src/data/tracceLuoghi.ts`. Aggiungere 
 
 ## Atlante storico e censimento del 26 dicembre 2026
 
-La vista `/tracce/?vista=tempo` usa le stesse schede della cronologia. Il periodo è un raggruppamento editoriale. La datazione di un reperto non è un intervallo di sovranità, occupazione o esistenza del sito. La presenza di un gruppo linguistico non equivale a dominio politico. Le undici tappe sono una guida di lettura separata e non vengono contate due volte.
+Il periodo è un raggruppamento editoriale. La datazione di un reperto non è un intervallo di sovranità, occupazione o esistenza del sito. La presenza di un gruppo linguistico non equivale a dominio politico.
 
 Il campo facoltativo `site` riguarda una testimonianza. L'identificatore coincide con `place` quando il riferimento geografico è documentato. Un sito noto solo per nome ha il proprio ID locale e nessun punto. Lo stato riguarda l'interpretazione, non la precisione delle coordinate. «Attestato» indica un riscontro esplicito nella fonte citata, «ipotizzato» una proposta dell'autore, «discusso» più letture incompatibili o ubicazioni alternative. «Memoria locale» segnala una testimonianza familiare. La revisione scientifica resta aperta.
 
-Il filtro sugli insediamenti comprende nuclei abitati, rioni, complessi monastici, edifici residenziali e ville, anche ipotetiche se indicate come tali. Esclude i reperti isolati, le necropoli, gli approdi e le strutture di funzione controversa. Il CSV UTF-8 separato da punto e virgola segue i filtri. Ogni riga rappresenta una testimonianza, anche toponomastica. Un valore vuoto per insediamento significa ancora da classificare. Per contare gli insediamenti distinguere gli ID dei luoghi e separare i dintorni, come Acconia e Vena di Maida. Le colonne delle fonti e degli URL mantengono lo stesso ordine.
+La classificazione degli insediamenti, nei dati scaricabili, comprende nuclei abitati, rioni, complessi monastici, edifici residenziali e ville, anche ipotetiche se indicate come tali. Esclude i reperti isolati, le necropoli, gli approdi e le strutture di funzione controversa. Il CSV UTF-8 separato da punto e virgola segue i filtri. Ogni riga rappresenta una testimonianza, anche toponomastica. Un valore vuoto per insediamento significa ancora da classificare. Per contare gli insediamenti distinguere gli ID dei luoghi e separare i dintorni, come Acconia e Vena di Maida. Le colonne delle fonti e degli URL mantengono lo stesso ordine.
 
-Il grafo JSON della vista conserva le identità locali e i collegamenti inversi. La generazione dell'Atlante civico aggiunge al JSON-LD le testimonianze, i periodi e le voci lessicali di Tracce. Solo `atlas` identifica direttamente un luogo civico. `within` fornisce contesto e non attribuisce al contenitore le testimonianze del sito. L'associazione lessicale a un'epoca rimanda alla lettura di Tracce. Nessun aggiornamento ai conteggi amministrativi.
+Il grafo civico conserva le identità locali e i collegamenti inversi. La generazione dell'Atlante civico aggiunge al JSON-LD le testimonianze, i periodi e le voci lessicali di Tracce. Solo `atlas` identifica direttamente un luogo civico. `within` fornisce contesto e non attribuisce al contenitore le testimonianze del sito. L'associazione lessicale a un'epoca rimanda alla lettura di Tracce. Nessun aggiornamento ai conteggi amministrativi.
 
 ### Fonti e aggiornamento
 
@@ -95,9 +105,9 @@ Sintesi editoriali di schede e studi pubblicamente consultabili, senza ripubblic
 
 ## La piana greca e romana
 
-Il percorso [nell’atlante](/tracce/?vista=tempo&percorso=piana) raccoglie le testimonianze dei tre periodi Greci, Brettii e Romani. I periodi si sovrappongono. La collocazione delle fattorie ellenistiche fra le tracce di età greca non attribuisce un’identità ai loro abitanti. Allo stesso modo, il modello della costa copre più secoli. Il percorso riguarda la piana e il territorio circostante, anche oltre i confini comunali odierni.
+Il tema `piana` raccoglie le testimonianze dei tre periodi Greci, Brettii e Romani. I periodi si sovrappongono. La collocazione delle fattorie ellenistiche fra le tracce di età greca non attribuisce un’identità ai loro abitanti. Allo stesso modo, il modello della costa copre più secoli. Il percorso riguarda la piana e il territorio circostante, anche oltre i confini comunali odierni.
 
-La classificazione editoriale `Sight.plain` alimenta filtri, CSV e GeoJSON (`tema_piana`), grafo delle memorie (`metadata.plain`) e federazione RDF (`dct:subject`). La ricerca nel percorso include il testo delle schede. Le singole testimonianze conservano gli identificativi e i riferimenti alle fonti. Per contare gli insediamenti, filtrare `insediamento` e contare una sola volta ogni `id_luogo`. L'indicazione di un'ipotesi rimane anche nei dati scaricabili.
+La classificazione editoriale `Sight.plain` alimenta CSV e GeoJSON (`tema_piana`), grafo delle memorie (`metadata.plain`) e federazione RDF (`dct:subject`). Le singole testimonianze conservano gli identificativi e i riferimenti alle fonti. Per contare gli insediamenti, filtrare `insediamento` e contare una sola volta ogni `id_luogo`. L'indicazione di un'ipotesi rimane anche nei dati scaricabili.
 
 Il GeoJSON segue RFC 7946. Una feature per testimonianza, anche quando più testimonianze condividono il medesimo riferimento moderno. Coordinate WGS84 in ordine longitudine, latitudine. `geometry: null` conserva i casi senza punto. Si applicano le attribuzioni delle coordinate sopra riportate. Il punto di Zinnavo indica la zona moderna. Le ipotesi sulla via Annia, sugli ormeggi, sulla linea di costa e sulle stazioni di sosta non generano geometrie.
 
@@ -113,7 +123,7 @@ Lettura e sintesi redazionale di studi consultabili pubblicamente, con rimando a
 
 ## Da Bisanzio ai Normanni
 
-Il [percorso medievale](/tracce/?vista=tempo&percorso=medioevo) affianca le schede bizantine e normanne, con le testimonianze di transizione dalla tarda antichità. Le etichette sono indici di lettura. Non attribuiscono al dominio bizantino tutti gli eventi delle schede, né fissano una data per l'origine di Sambiase.
+Le schede bizantine e normanne si confrontano fra loro, con le testimonianze di transizione dalla tarda antichità. Le etichette sono indici di lettura. Non attribuiscono al dominio bizantino tutti gli eventi delle schede, né fissano una data per l'origine di Sambiase.
 
 Ogni coppia di schede da confrontare è dichiarata una sola volta in `Sight.compare`. Il grafo civico espone la relazione simmetrica `memory_related_to_memory`, la federazione JSON-LD le due direzioni di `dct:relation`, CSV e GeoJSON gli identificativi in `id_confronti`. Anche quando la scheda di destinazione è fuori filtro, l'identificativo rimanda all'inventario completo. I confronti sono editoriali. Non implicano identità, continuità insediativa o successione istituzionale. Gli identificativi territoriali restano quelli dell'Atlante. La diocesi di Neókastron resta senza punto e non eredita le coordinate del castello.
 

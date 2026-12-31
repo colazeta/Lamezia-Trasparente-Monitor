@@ -143,7 +143,7 @@ function Shapes({ s, colour, tile, select, zoom }: { zoom: number } & Props) {
         });
       }
       if (selected) {
-        feature.bindTooltip(name.replace("Sezione ", ""), {
+        feature.bindTooltip(name.replace(/^.*sezione /, ""), {
           permanent: true,
           direction: "center",
           className: "md-number",

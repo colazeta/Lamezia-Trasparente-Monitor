@@ -96,10 +96,10 @@ describe("Open Data catalogue and files", () => {
     });
     const asset = /Apri scheda dataset Sezioni di censimento/;
     fireEvent.click(screen.getByRole("button", { name: asset }));
-    expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute(
-      "href",
-      file.getAttribute("href"),
-    );
+    // Il formato scelto nel catalogo è il primo pulsante della scheda.
+    const first = screen.getByRole("list", { name: "Scarica i dati" }).querySelector("a");
+    expect(first).toHaveAccessibleName("Scarica GeoJSON");
+    expect(first).toHaveAttribute("href", file.getAttribute("href"));
     fireEvent.click(screen.getByRole("button", { name: "Torna ai dataset" }));
     expect(screen.getByRole("button", { name: asset })).toHaveFocus();
     expect(screen.getByRole("button", { name: "GeoJSON" })).toHaveAttribute(
@@ -136,7 +136,7 @@ describe("Open Data catalogue and files", () => {
     window.history.replaceState({}, "", "/opendata?dataset=istat-census-sections-lamezia-2023");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<Opendata />);
-    const preview = await screen.findByRole("button", { name: /Anteprima e filtri · Residenti, famiglie/ }, { timeout: 5000 });
+    const preview = await screen.findByRole("button", { name: /Filtra i dati · Residenti, famiglie/ }, { timeout: 5000 });
     const limit = screen.getByText(/La geocodifica è cambiata/);
     expect(limit).toBeVisible();
     expect(preview).toHaveAccessibleDescription(/Confronta solo le 242 sezioni con dati in entrambi gli anni/);
@@ -156,7 +156,7 @@ describe("Open Data catalogue and files", () => {
   });
 
   it("computes coverage and shows zero separately from missing values in the census preview", async () => {
-    await import("@/components/opendata/GenericDatasetDetail");
+    await import("@/components/opendata/CensusSectionsDatasetCard");
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -179,9 +179,11 @@ describe("Open Data catalogue and files", () => {
     fireEvent.click(
       screen.getByRole("button", { name: /Apri scheda dataset Sezioni/ }),
     );
-    expect(await screen.findByText(/Il file contiene 2 sezioni/)).toBeVisible();
-    fireEvent.click(screen.getByText(/Anteprima del file/));
-    const table = screen.getByRole("table", { name: /Prime righe/ });
+    const sections = await screen.findByText("Sezioni");
+    expect(sections.nextElementSibling).toHaveTextContent("2");
+    expect(screen.getByText("1 senza dato")).toBeVisible();
+    fireEvent.click(screen.getByText("Le sezioni con più residenti"));
+    const table = screen.getByRole("table", { name: /Prime dieci sezioni/ });
     expect(within(table).getByText("0")).toBeVisible();
     expect(within(table).getAllByText("—")).toHaveLength(3);
   });

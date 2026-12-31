@@ -1,4 +1,7 @@
+import type { Episodio } from "@/lib/cronaca";
+import type { Luogo as LuogoCronaca } from "@/lib/cronacaLuoghi";
 import { withPublicBasePath } from "@/lib/publicBasePath";
+import { inMetri } from "./proiezione";
 import { estensione, type Forma, type Tracciato } from "./spalma";
 
 /** Come è stata riconosciuta la posizione, dalla più precisa alla più larga. */
@@ -147,7 +150,36 @@ export function leggiFatti(): Promise<Fatti> {
   attesaFatti.catch(() => { attesaFatti = undefined; });
   return attesaFatti;
 }
-let attesaCronaca: Promise<{ nomi: Record<string, string>; tutti: Fatto[]; ipotesi: Fatto[] }> | undefined;
+export type FattiCronaca = {
+  nomi: Record<string, string>;
+  /** Di chi è il perimetro di una zona. */
+  perimetri: Record<string, string>;
+  /** Dove mettere un cerchio, se la cronaca si aggiunge a un’altra mappa. */
+  centri: Record<string, { x: number; y: number }>;
+  tutti: Fatto[];
+  ipotesi: Fatto[];
+};
+/** La forma di un luogo di Cronache: la stessa qui e nella sua mappa. */
+export const formaDi = (l: LuogoCronaca) => (l.livello === "Comune" ? "comune" : l.area ?? l.id);
+export function daEpisodi(tutti: readonly Episodio[], ipotesi: readonly Episodio[] = tutti): FattiCronaca {
+  const luoghi = new Map(tutti.map(({ luogo }) => [formaDi(luogo), luogo]));
+  const per = <T,>(f: (l: LuogoCronaca) => T | undefined) =>
+    Object.fromEntries([...luoghi].flatMap(([id, l]) => { const v = f(l); return v === undefined ? [] : [[id, v]]; }));
+  const fatti = (e: readonly Episodio[]): Fatto[] => e.map((x) => ({
+    luoghi: [formaDi(x.luogo)], tipo: "cronaca", titolo: x.title, data: x.temporal.start, href: "/cronaca/#fatto-" + x.event_id,
+  }));
+  return {
+    nomi: per((l) => l.nome),
+    perimetri: per((l) => l.perimetro),
+    centri: per(({ bounds: [[s, o], [n, e]] }) => {
+      const [x, y] = inMetri((s + n) / 2, (o + e) / 2);
+      return { x, y };
+    }),
+    tutti: fatti(tutti),
+    ipotesi: fatti(ipotesi),
+  };
+}
+let attesaCronaca: Promise<FattiCronaca> | undefined;
 /** Le schede restano quelle di Cronache: qui si leggono e basta. */
 export function leggiCronaca() {
   attesaCronaca ??= Promise.all([
@@ -155,21 +187,7 @@ export function leggiCronaca() {
     import("@/data/cronacaIpotesi.json"),
   ]).then(([{ archivio }, { default: ipotesi }]) => {
     if (!archivio) throw new Error("cronaca");
-    const tutti = archivio.map((e) => ({
-      id: e.event_id,
-      fatto: {
-        luoghi: [e.luogo.livello === "Comune" ? "comune" : e.luogo.id],
-        tipo: "cronaca",
-        titolo: e.title,
-        data: e.temporal.start,
-        href: "/cronaca/#fatto-" + e.event_id,
-      },
-    }));
-    return {
-      nomi: Object.fromEntries(archivio.map((e) => [e.luogo.livello === "Comune" ? "comune" : e.luogo.id, e.luogo.nome])),
-      tutti: tutti.map((t) => t.fatto),
-      ipotesi: tutti.filter((t) => Object.hasOwn(ipotesi, t.id)).map((t) => t.fatto),
-    };
+    return daEpisodi(archivio, archivio.filter((e) => Object.hasOwn(ipotesi, e.event_id)));
   });
   attesaCronaca.catch(() => { attesaCronaca = undefined; });
   return attesaCronaca;

@@ -26,6 +26,7 @@ import {
   type Road,
 } from "@/lib/spatial/zoneProfile";
 import { locality } from "./AtlasSearch";
+import { zoneOfFeature, zonePrefix } from "@/lib/spatial/censusZones";
 import { themesHref, type useCivicLayer } from "./CivicMapLayer";
 
 const cache = new QueryClient();
@@ -164,18 +165,16 @@ export function ZoneProfile({
   );
   const { feature } = zone;
   const section = getSectionId(feature);
-  const area = feature.properties?.istat_location_2021?.loc21_id;
+  const area = zoneOfFeature(feature)?.id;
   const name = locality(feature);
   const rows = whole
-    ? features.filter(
-        (f) => f.properties?.istat_location_2021?.loc21_id === area,
-      )
+    ? features.filter((f) => zoneOfFeature(f)?.id === area)
     : [feature];
-  const id = whole ? "loc:" + area : "sez:" + section;
+  const id = whole ? zonePrefix + area : "sez:" + section;
   const params = new URLSearchParams(civic.query());
   params.delete("luogo");
   params.set("profilo", "zona");
-  if (whole && area) params.set("localita", area);
+  if (whole && area) params.set("zona", area);
   else params.set("sezione", section);
   const permalink = withPublicBasePath(`/atlante-territoriale?${params}`);
   const [copied, setCopied] = useState("");
@@ -221,7 +220,7 @@ export function ZoneProfile({
           <div>
             <p className="text-xs font-medium text-muted-foreground">
               Profilo della zona ·{" "}
-              {whole ? "Località ISTAT 2021" : name || "Sezione ISTAT 2021"}
+              {whole ? "sezioni ISTAT 2021" : name || "Sezione ISTAT 2021"}
             </p>
             <h2
               className="title-block"
@@ -249,7 +248,7 @@ export function ZoneProfile({
               {whole
                 ? rows.length +
                   (rows.length === 1 ? " sezione" : " sezioni") +
-                  " · confini statistici"
+                  " intere"
                 : "Sezione " + section}{" "}
               · dati ISTAT 2023
             </span>
@@ -259,7 +258,7 @@ export function ZoneProfile({
                 className="min-h-10 font-semibold text-primary underline underline-offset-4"
                 onClick={() => setWhole(!whole)}
               >
-                {whole ? "Torna alla sezione" : "Vedi tutta la località"}
+                {whole ? "Torna alla sezione" : "Vedi tutta la zona"}
               </button>
             )}
           </div>
@@ -423,7 +422,7 @@ export function ZoneProfile({
                   <p className="mb-2 text-xs text-muted-foreground">
                     {civic.interpretation || "Tutto l’archivio indicizzato"} ·{" "}
                     {whole
-                      ? "località e relative sezioni, senza duplicati"
+                      ? "zona e relative sezioni, senza duplicati"
                       : "solo riferimenti alla sezione e ai siti collegati"}
                   </p>
                   <dl className="grid gap-2 sm:grid-cols-3">
@@ -455,7 +454,7 @@ export function ZoneProfile({
                       )}
                     >
                       Consulta i riferimenti{" "}
-                      {whole ? "della località" : "della sezione"} ↗
+                      {whole ? "della zona" : "della sezione"} ↗
                     </a>
                   )}
                 </>

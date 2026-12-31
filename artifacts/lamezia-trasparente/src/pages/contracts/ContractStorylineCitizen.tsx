@@ -51,7 +51,9 @@ import {
 } from "@/components/contracts";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buildContractDossier } from "@/lib/contractDossier";
-import { quartiereLabel } from "@/lib/gis";
+import { zonaInPunto } from "@/lib/zonaInPunto";
+import { useZoneDelleSchede } from "@/lib/zoneDelleSchede";
+import { nomiIndicati } from "@/lib/zoneDiLuogo";
 import { MACROTEMA_LABELS } from "@/lib/macrotema";
 import { ContractTimeline, ProgressSection } from "./ContractTimelineCitizen";
 import { SectionCover } from "@/components/layout/SectionCover";
@@ -178,6 +180,7 @@ function StorylineContent({
   indicators: StorylineIndicators;
 }) {
   const index = useContractIndex("register");
+  const schede = useZoneDelleSchede();
   const {data:feed} = useGetContractsFeedStatus();
   const register=index?.generatedAt===feed?.lastUpdatedAt?index:undefined;
   const observation=register?.observation;
@@ -202,11 +205,14 @@ function StorylineContent({
   const macrotemaLabel = contract.macrotema
     ? (MACROTEMA_LABELS[contract.macrotema] ?? null)
     : null;
-  const locationLabel = contract.geoAddress
-    ? contract.geoAddress
-    : contract.geoQuartiere
-      ? quartiereLabel(contract.geoQuartiere)
-      : null;
+  const dove = schede?.get(`/contratti/${contract.id}`);
+  const zone = dove
+    ? nomiIndicati(dove)
+    : contract.latitude != null && contract.longitude != null
+      ? zonaInPunto([contract.latitude, contract.longitude])?.nome
+      : undefined;
+  const locationLabel =
+    [contract.geoAddress, zone].filter(Boolean).join(" · ") || null;
 
   return (
     <div className="space-y-8">

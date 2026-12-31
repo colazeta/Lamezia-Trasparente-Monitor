@@ -10,11 +10,11 @@ La ricerca parte da una domanda familiare. Come si diceva a casa tua e in quale 
 
 ## Consultazione
 
-La home introduce il confronto tra *atu* e *autu*. Nella pagina del Vocabolario si può scegliere una voce o un testo a caso fra i risultati filtrati. I nomi dei centri aprono le rispettive schede nell’Atlante. Il pulsante «Fonti» porta ai criteri di lettura e alla bibliografia senza perdere la ricerca.
+La pagina legge la città come una sola: non ci sono filtri o etichette per Nicastro, Sambiase e Sant’Eufemia, e le grafie diverse stanno in una riga, «Si trova scritto anche». Nel registro ogni forma conserva l’area della fonte. I vecchi indirizzi con `?area=` mostrano tutte le voci. Si può scegliere una voce o un testo a caso fra i risultati filtrati. Il pulsante «Fonti» porta ai criteri di lettura, alla bibliografia e al modulo per proporre una parola, senza perdere la ricerca.
 
 Il cuore nella scheda salva una parola, un proverbio o un testo nei [Preferiti](homepage-navigation-architecture.md#preferiti), solo nel browser di chi legge.
 
-Le letture illustrate sono scelte dalla redazione tramite gli identificativi `rosa-costabile`, `vendemmia` e `trottole`. Titoli, autori, luoghi e conteggi vengono dal registro. Il panorama ispirato a Nicastro e le tre vignette sono illustrazioni decorative generate per questa pagina. Non hanno valore di ricostruzione storica o di fonte linguistica.
+Le letture illustrate sono scelte dalla redazione tramite gli identificativi `rosa-costabile`, `vendemmia` e `trottole`. Titoli, autori e conteggi vengono dal registro. Il panorama ispirato a Nicastro e le tre vignette sono illustrazioni decorative generate per questa pagina. Non hanno valore di ricostruzione storica o di fonte linguistica.
 
 ## Proverbi e modi di dire
 
@@ -38,13 +38,13 @@ Per le schede già presenti sono stati controllati i passi di Santo Sesto, il de
 - 20 formule sambiasine da [Santo Sesto, pp. 5–6](https://www.sambiase.com/documenti/proverbi.pdf#page=5), con numerazione dei punti per sezione. Le formule sui malanni e sul tempo documentano credenze popolari. Le interpretazioni sono redazionali.
 - Le 33 letture aggiungono 21 accezioni e 12 attestazioni a lemmi esistenti. Restano 18 proverbi per Nicastro, 111 per Sambiase e 21 per il Lametino senza centro specificato.
 
-Nel [catalogo della Banca della memoria](https://sblametino.it/banca-della-memoria-del-lametino-2/) e negli indici DIALECTUS per [mestieri e agricoltura](https://www.labfon.it/dialectus/natura-agricoltura-artigianato/) la sola indicazione comunale non consente l'attribuzione a Sant’Eufemia. Proseguire con le singole registrazioni e con le testimonianze locali. Nella vista `/vocabolario?vista=proverbi&area=eufemia` il modulo distingue Vetere, centro ferroviario e zona da precisare. Chiedere prima il racconto spontaneo, annotare eventuali suggerimenti e dubbi di pronuncia. La scheda scaricata rimane privata e da verificare.
+Nel [catalogo della Banca della memoria](https://sblametino.it/banca-della-memoria-del-lametino-2/) e negli indici DIALECTUS per [mestieri e agricoltura](https://www.labfon.it/dialectus/natura-agricoltura-artigianato/) la sola indicazione comunale non consente l'attribuzione a Sant’Eufemia. Proseguire con le singole registrazioni e con le testimonianze locali. Il modulo chiede il luogo con le parole di chi scrive. Chiedere prima il racconto spontaneo, annotare eventuali suggerimenti e dubbi di pronuncia. La scheda scaricata rimane privata e da verificare.
 
 ### Nicastro · le pagine di Luisa De Fazio
 
 Alle 100 formule precedenti si aggiungono 17 proverbi dalla [fotografia delle pagine 14 e 15](https://www.ilblogdelmarchese.com/wp-content/uploads/2020/09/proverbi-1024x695.jpg) di *Cumu dicia Mammama!*. La [recensione](https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/) identifica il vernacolo come nicastrese, precisazione della più ampia indicazione lametina. La localizzazione riguarda questa testimonianza familiare, senza attribuire a Nicastro l’origine esclusiva delle massime. Si contano i pallini a partire da uno su ciascuna pagina. Traduzioni, titoli e situazioni sono redazionali. Le formule sulla fortuna in mare e sul cane che morde lo straccione (p. 14, nn. 5 e 7) sono varianti di schede già presenti e restano fuori dal conteggio delle novità.
 
-Le 17 attestazioni comprendono cinque nuovi lemmi. A chiusura di questa fase il filtro restituiva 18 proverbi per Nicastro, 91 per Sambiase e 8 per il Lametino. A Sant’Eufemia resta da verificare una prima formula integrale. Tenere separati il centro ferroviario e Vetere, escludendo omonimi, semplici menzioni del golfo e sedi di manifestazioni. La verifica del filtro non deve impedire di aggiungere in futuro una testimonianza localizzata.
+Le 17 attestazioni comprendono cinque nuovi lemmi. A chiusura di questa fase il registro contava 18 proverbi per Nicastro, 91 per Sambiase e 8 per il Lametino. A Sant’Eufemia resta da verificare una prima formula integrale. Tenere separati il centro ferroviario e Vetere, escludendo omonimi, semplici menzioni del golfo e sedi di manifestazioni. La verifica non deve impedire di aggiungere in futuro una testimonianza localizzata.
 
 ### Sambiase · le prime cento formule della raccolta
 
@@ -176,7 +176,7 @@ Rivedere i passi a ogni modifica. Si usano brevi forme commentate, sintesi origi
 1. Raccogliere una forma per volta. Chiedere il significato, un esempio spontaneo, il rione o la frazione dove la si è sentita, in quale periodo e in quale situazione. A Sant’Eufemia distinguere, quando documentabile, il centro sorto intorno alla stazione e Sant’Eufemia Vetere. Evitare di suggerire ai parlanti la risposta attesa.
 2. «Proponi una voce» produce un file di testo locale. La pagina non trasmette le risposte. Per l’invio volontario si può usare il recapito del progetto. Tenere separati i dati di contatto, omettere nomi di privati e indirizzi. Una testimonianza orale richiede l’accordo del parlante alla diffusione della forma e del contesto. Non pubblicare registrazioni in questa sezione.
 3. Per una fonte scritta registrare la pagina o il passo controllato. Conservare accenti, apostrofi, consonanti e maiuscole in `forms[].spelling`. Usare `detail` per il tipo di variante o di flessione. La normalizzazione serve soltanto alla ricerca. Per una nuova accezione usare un identificativo distinto. Mantenere i precedenti identificativi così da preservare gli indirizzi condivisi.
-4. Registrare separatamente il luogo d’uso e il referente geografico. I collegamenti all’Atlante usano le chiavi del registro geografico comune. I punti di navigazione non tracciano confini dialettali. Per le varianti lessicali usare il rinvio reciproco `compare`. Annotare ciascuna proposta di etimologia in `origins`, con lingua, termine, livello e riferimento. Lasciare assente il campo se mancano riscontri.
+4. Registrare separatamente il luogo d’uso e il referente geografico. Per le varianti lessicali usare il rinvio reciproco `compare`. Annotare ciascuna proposta di etimologia in `origins`, con lingua, termine, livello e riferimento. Lasciare assente il campo se mancano riscontri.
 5. Per i testi usare una sintesi originale, un riferimento verificabile e, quando appropriato, un breve estratto a commento. Collegare solo le voci effettivamente rintracciate nella fonte. Il percorso inverso si ricava dagli identificativi. La disponibilità sul web non implica una licenza aperta. Evitare copie integrali, immagini, audio e importazioni massive. Verificare le condizioni di riuso prima di ogni ampliamento.
 6. Il controllo è redazionale a ogni revisione in Git. Verificare i rinvii, annotare eventuali varianti o rettifiche e aggiornare la data di controllo solo dopo la verifica della raccolta. Nessuna estrazione automatica al caricamento della pagina. Prima delle prossime integrazioni, confrontare con gli esemplari del repertorio di Santo Sesto e di [Parole come segni di Domenico Mete](https://www.lameziaterme.it/parole-come-segni-un-viaggio-nel-dialetto-del-lametino/). Le presentazioni editoriali non sostituiscono le voci dei volumi.
 
@@ -190,7 +190,7 @@ pnpm run typecheck
 pnpm run build
 ```
 
-Dopo una modifica ai percorsi, rigenerare il catalogo con `node scripts/architecture/renderConceptualCatalog.mjs --write`. Verificare in browser la ricerca, i collegamenti di ritorno, il filtro per area, la tastiera e lo scaricamento della scheda.
+Dopo una modifica ai percorsi, rigenerare il catalogo con `node scripts/architecture/renderConceptualCatalog.mjs --write`. Verificare in browser la ricerca, i collegamenti di ritorno, la tastiera e lo scaricamento della scheda.
 
 ## 26 dicembre 2026 · Cortili, cantieri e risaie
 

@@ -30,15 +30,16 @@
   --note: hsl(36 30% 20%);
   --accent: 200 34% 20%;
 }
-.cr-page a,
-.cr-page summary,
-.cr-page button {
+/* La carta dell’Atlante porta i suoi comandi. */
+.cr-page a:where(:not(.au *)),
+.cr-page summary:where(:not(.au *)),
+.cr-page button:where(:not(.au *)) {
   color: hsl(var(--primary));
   font-weight: 600;
 }
-.cr-page a:hover,
-.cr-page button:enabled:hover,
-.cr-page summary:hover {
+.cr-page a:where(:not(.au *)):hover,
+.cr-page button:where(:not(.au *)):enabled:hover,
+.cr-page summary:where(:not(.au *)):hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -333,6 +334,11 @@
   padding-block: 0.85rem 0.65rem;
   border-bottom: 2px solid currentColor;
 }
+.cr-result p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--type-14);
+}
 .cr-result h2 {
   font: var(--title-block);
   letter-spacing: var(--title-track);
@@ -517,13 +523,11 @@
 .cr-panel h2 { font-size: var(--type-24); font-weight: 650; letter-spacing: -.025em; }
 .cr-panel h3 { margin-bottom: .85rem; font-weight: 700; }
 .cr-panel p { margin: .65rem 0; max-width: 90ch; font-size: var(--type-15); line-height: 1.6; }
-.cr-charts, .cr-geo {
+.cr-charts {
   display: grid;
   gap: 1.4rem;
   margin-block: 1.25rem;
 }
-.cr-map { isolation: isolate; z-index: 0; }
-.cr-page .cr-map a { color: hsl(var(--primary)); }
 .cr-charts { grid-template-columns: .8fr 1fr 1.3fr; gap: 2rem; }
 .cr-charts > div > div + div { margin-top: 2rem; }
 .cr-bars li {
@@ -552,24 +556,17 @@
   align-items: center;
   gap: .55rem 1rem;
 }
-.cr-series-controls { margin-top: 1.5rem; }
+.cr-series-controls { margin-top: .6rem; }
 .cr-series-controls label { display: grid; gap: .35rem; font-size: var(--type-14); font-weight: 600; }
 .cr-series-controls select, .cr-values select {
   color: hsl(var(--foreground));
-  border: var(--cr-rule);
-  background: hsl(var(--card));
+  border: 1px solid hsl(var(--field-line));
+  background-color: hsl(var(--background));
   padding: .5rem;
-  min-height: 42px;
+  min-height: 44px;
   border-radius: var(--radius);
 }
-.cr-times {
-  margin-block: 1.3rem;
-  border: var(--cr-rule);
-  border-radius: var(--corner-panel);
-  background: hsl(var(--card));
-  padding: clamp(.85rem, 2vw, 1.45rem);
-}
-.cr-times h3 { font-size: var(--type-18); margin-bottom: .4rem; }
+.cr-times:not(:first-child) { margin-top: 2rem; }
 .cr-times p, .cr-times .cr-key, .cr-times .cr-values { font-size: var(--type-14); }
 .cr-key { margin-block: 1rem .5rem; }
 .cr-key span { gap: .45rem; }
@@ -748,9 +745,7 @@
 .cr-dossier aside { margin:.85rem 0; background:var(--note); padding:.85rem 1rem; }
 .cr-dossier aside p { margin-top:.2rem; }
 .cr-dossier figure { margin-top:1.15rem; }
-.cr-dossier .cr-mini .atlas-canvas,.cr-dossier .cr-mini .cr-map { height:14rem; }
-.cr-dossier .cr-mini { min-height:14rem; border-radius:var(--corner-panel); overflow:hidden; isolation:isolate; }
-.cr-dossier .cr-mini .leaflet-control-attribution a { display:inline; padding:0; border:0; }
+.cr-dossier .cr-mini { min-height:14rem; }
 .cr-dossier figcaption { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
 .cr-dossier figcaption button { color:inherit; }
 .cr-dossier figcaption small { margin:0; }

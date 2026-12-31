@@ -754,7 +754,7 @@ export const entries: Entry[] = [
     category: "aggettivo",
     italian: "alto",
     definition:
-      "Per dire «alto», una testimonianza raccolta da Rosalba Nodari distingue la forma breve di Nicastro da quella di Sambiase, dove dopo la a si sente una u.",
+      "Per dire «alto» Rosalba Nodari ha raccolto due forme. Nella seconda, dopo la a, si sente una u.",
     forms: [
       reported("atu", "nicastro", 170),
       reported("autu", "sambiase", 170, "Variante locale"),
@@ -767,7 +767,7 @@ export const entries: Entry[] = [
         source: "nodari",
         page: 129,
         locator: "§ 7.2.2, p. 129 e commento a p. 170",
-        note: "Nodari collega la differenza al modo in cui si è trasformata la l davanti alla t. A Sambiase ne resta una traccia vocalica in autu.",
+        note: "Nodari collega la differenza al modo in cui si è trasformata la l davanti alla t. In autu ne resta una traccia.",
       },
     ],
   },
@@ -777,7 +777,7 @@ export const entries: Entry[] = [
     category: "aggettivo",
     italian: "piccolo",
     definition:
-      "È la parola che una persona intervistata associa a Nicastro per dire «piccolo». Nello stesso confronto cita un’altra parola per Sambiase.",
+      "È la parola con cui una persona intervistata dice «piccolo». Nella stessa risposta ne cita anche un’altra.",
     forms: [
       reported("NINNU", "nicastro", 185, "Maiuscole della fonte"),
       attested(
@@ -1953,7 +1953,7 @@ export const entries: Entry[] = [
     italian: "Sant’Eufemia Lamezia",
     placeNamed: "eufemia",
     definition:
-      "Due pagine della stessa enciclopedia riportano il nome con e senza accento. Manca una testimonianza che ne localizzi l’uso tra i parlanti di Sant’Eufemia.",
+      "Due pagine della stessa enciclopedia riportano il nome con e senza accento. Manca la testimonianza di chi la usa.",
     forms: [
       {
         spelling: "Santafhémia",
@@ -2907,7 +2907,7 @@ export const entries: Entry[] = [
     category: "nome maschile",
     italian: "fazzoletto",
     definition:
-      "Fazzoletto di stoffa. A Nicastro fa parte dell’abito e copre le spalle. Nel racconto funebre di Sambiase si lega al capo del defunto per tenere ferma la mandibola.",
+      "Fazzoletto di stoffa. Fa parte dell’abito e copre le spalle. In un racconto funebre si lega al capo del defunto per tenere ferma la mandibola.",
     forms: [
       attested(
         "ù maccaturu",
@@ -4411,7 +4411,7 @@ export const entries: Entry[] = [
     category: "locuzione verbale",
     italian: "fare caso, notare",
     definition:
-      "Accorgersi di qualcosa, prestarvi attenzione. Il repertorio riferisce l’espressione a Sambiase e registra caviàli soltanto in questa combinazione.",
+      "Accorgersi di qualcosa, prestarvi attenzione. Il repertorio registra caviàli soltanto in questa combinazione.",
     forms: [
       {
         spelling: "fhari caviàli",
@@ -9581,7 +9581,7 @@ export const readings: Reading[] = [
     "area": "sambiase",
     "byline": "Cesare Teodoro Mercuri",
     "excerpt": "Tri ppaisi hanù jungiùtu,\nma ccu’ ccòlla assài ‘mbalùsa…",
-    "meaning": "Quale colla tiene insieme tre paesi? Mercuri, in arte mecete, torna sulla nascita di Lamezia e misura la distanza che ancora separa Nicastro, Sambiase e Sant’Eufemia.",
+    "meaning": "Mercuri, in arte mecete, torna sulla nascita di Lamezia. L’idea era buona, scrive, ma la colla con cui i tre paesi furono uniti non ha tenuto.",
     "source": "mercuriPoeta",
     "locator": "Intervista di Marco Foti · Corriere di Lamezia, 29 agosto 2025 · Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta",
     "words": ["tri", "paisi", "rricchizzi", "carta", "chjana", "vicchjizzi", "puru", "assai", "spiranza", "tutti", "terra", "mmai", "supra", "randi", "tiampu", "buanu", "capu", "antoni", "santi", "cialu", "nicastrisi", "sutta", "mari", "muntagna", "mintumari", "sambiasi", "vinu", "postu", "ppua", "cca", "juarnu", "dopu", "nicastru", "vigni"]

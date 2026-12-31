@@ -11,7 +11,7 @@ import {
   Check,
 } from "lucide-react";
 import streets from "@/data/atlas-streets.json";
-import localities from "@/data/atlas-places.json";
+import { memoryZone } from "@/lib/calendarZones";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
   memoryResources,
@@ -21,7 +21,6 @@ import {
   type Memory,
   type MemoryPlace,
 } from "@/lib/civicCalendar";
-import { samePlace } from "@/lib/calendarGraph";
 import { traceHref, tracesLinkedTo } from "@/data/tracce";
 import { Photograph } from "./Photograph";
 
@@ -43,9 +42,9 @@ const otherSections: Record<string, [string, string]> = {
   museo: ["Progetti PNRR", "/pnrr"],
 };
 
-export function atlasLink(place: MemoryPlace) {
+export function atlasLink(place: MemoryPlace, zone?: string) {
   const params = new URLSearchParams();
-  if (place.locality) params.set("localita", place.locality);
+  if (zone) params.set("zona", zone);
   // An ANNCSU camera is an indicative street view, never an event coordinate.
   const bounds =
     place.street &&
@@ -104,22 +103,21 @@ function Share({ event }: { event: Memory }) {
 export function Story({
   event,
   eyebrow,
-  select,
 }: {
   event: Memory;
   eyebrow: string;
-  select?: (e: Memory) => void;
 }) {
-  const place = memoryResources.places[event.place],
-    other = otherSections[event.id];
-  const nearby = select ? samePlace(event) : [];
+  const place = memoryResources.places[event.place];
+  const other = otherSections[event.id];
   const profile = placeProfile(place);
-  const area = place.locality
-    ? localities.places[place.locality as keyof typeof localities.places]
-    : undefined;
+  const zone = memoryZone(event.place);
   return (
-    <article className="memory-hero" aria-labelledby="story-title">
-      <Photograph event={event} />
+    <article
+      className="memory-hero"
+      data-foto={event.photos.length ? "" : undefined}
+      aria-labelledby="story-title"
+    >
+      {event.photos.length > 0 && <Photograph event={event} />}
       <div className="memory-text">
         <div className="memory-byline">
           <span className="memory-kicker">{eyebrow}</span>
@@ -129,15 +127,20 @@ export function Story({
         <h2 id="story-title">{event.title}</h2>
         <ArchivePlaces archive="storie" id={event.id} title={event.title} />
         <Link
-          href={atlasLink(place)}
+          href={atlasLink(place, zone?.id)}
           className="memory-map"
-          title={"Apri l’Atlante territoriale" + (area ? " · " + area : "")}
+          title={"Apri l’Atlante territoriale" + (zone ? " · " + zone.nome : "")}
         >
           <MapPin size={16} aria-hidden />
           {place.label}
           <ArrowUpRight size={15} aria-hidden />
         </Link>
         <p className="memory-story">{event.story}</p>
+        {event.historicalSignificance && (
+          <p className="memory-why">
+            <b>Perché lo ricordiamo</b> {event.historicalSignificance}
+          </p>
+        )}
         {tracesLinkedTo("/calendario-civico/?storia=" + event.id).map(
           ({ sight }) => (
             <Link
@@ -154,17 +157,12 @@ export function Story({
           <details className="memory-evidence">
             <summary>
               <BookOpen size={16} aria-hidden />
-              Fonti e testimonianze
+              Fonti
               <ChevronDown size={16} aria-hidden />
             </summary>
             <div>
-              {event.historicalSignificance && (
-                <p>
-                  <b>Perché lo ricordiamo</b> · {event.historicalSignificance}
-                </p>
-              )}
               <p>
-                <b>{event.evidence.kind}</b> · {event.evidence.note}
+                {event.evidence.note}
               </p>
               <ul>
                 {event.evidence.sources.map((id) => {
@@ -182,18 +180,9 @@ export function Story({
                   );
                 })}
               </ul>
-              <p>
-                Atlante ·{" "}
-                {area
-                  ? "Località ISTAT 2021 di riferimento (" + area + ")."
-                  : "Vista comunale."}{" "}
-                {place.street
-                  ? "Inquadratura indicativa dalla via nell’indirizzario ANNCSU."
-                  : ""}
-              </p>
               {profile && (
                 <p>
-                  <Link href={profile}>Memoria amministrativa del luogo ↗</Link>
+                  <Link href={profile}>Atti e lavori in questo luogo ↗</Link>
                 </p>
               )}
               {other && <Link href={other[1]}>{other[0]} su Lumera ↗</Link>}
@@ -201,16 +190,6 @@ export function Story({
           </details>
           <Share event={event} />
         </div>
-        {select && nearby.length > 0 && (
-          <div className="memory-place">
-            <span>Qui anche</span>
-            {nearby.map((e) => (
-              <button type="button" key={e.id} onClick={() => select(e)}>
-                {e.title} · {e.year ?? "Tradizione"} ↗
-              </button>
-            ))}
-          </div>
-        )}
       </div>
     </article>
   );

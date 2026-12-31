@@ -41,7 +41,7 @@
 .sv-item,
 .sv-person {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) 1.25rem;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1.25rem;
   align-items: center;
   text-align: left;
   width: 100%;
@@ -51,7 +51,9 @@
   line-height: 1.3;
 }
 .sv-item i {
-  font: italic var(--type-24) Georgia;
+  align-self: start;
+  font: 650 var(--type-16)/1.3 var(--app-font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
   color: hsl(var(--primary));
 }
 .sv-item small {
@@ -65,7 +67,8 @@
   transform: rotate(180deg);
 }
 .sv-body {
-  padding: 0 0.8rem 0 clamp(0.8rem, 9vw, 3.25rem);
+  /* Sullo stesso filo del titolo: margine, numero e distanza. */
+  padding: 0 0.65rem 0 2.75rem;
 }
 .sv-result {
   width: 100%;
@@ -91,8 +94,40 @@
   height: 100%;
   background: hsl(172 76% 32%);
 }
-.sv-bar i:nth-child(2) {
+.sv-bar i[data-choice="Contrario"] {
   background: hsl(13 71% 49%);
+}
+.sv-bar i[data-choice="Astenuto"] {
+  background: hsl(var(--muted-foreground) / 0.55);
+}
+.sv-before {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  border-top: 1px solid hsl(var(--border));
+  font-size: var(--type-13);
+  text-align: left;
+}
+.sv-before > span {
+  display: flex;
+  justify-content: space-between;
+  grid-row: 2;
+}
+.sv-before > svg {
+  grid-area: 1 / 2 / span 2;
+  color: hsl(var(--primary));
+}
+.sv-vote {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.sv-vote h2 {
+  margin-bottom: 0.6rem;
 }
 .sv-result .sv-see,
 .sv-actions > * {
@@ -187,6 +222,7 @@
 }
 .sv-person:hover,
 .sv-actions > *:hover,
+.sv-before:hover strong,
 .sv-result:hover .sv-see {
   text-decoration: underline;
 }
@@ -196,15 +232,6 @@
   gap: 0.6rem;
   padding: 1rem 0;
   border-bottom: 1px solid hsl(var(--border));
-}
-.sv-support {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 1.4rem;
-  font-size: var(--type-15);
-}
-.sv-support h2 {
-  margin-bottom: 0.55rem;
 }
 @media (max-width: 380px) {
   .sv-body {
@@ -230,10 +257,7 @@
   .sv-body {
     padding: 0.75rem;
   }
-  .sv-support {
-    grid-template-columns: 1fr 1fr;
-  }
-  .sv-index .session-jump {
+    .sv-index .session-jump {
     display: flex;
     align-items: center;
     justify-content: center;

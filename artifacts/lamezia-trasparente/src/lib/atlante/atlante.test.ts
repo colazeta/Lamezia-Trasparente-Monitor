@@ -121,7 +121,7 @@ describe("statistiche dell’Atlante", () => {
   it("legge il valore nel punto toccato", () => {
     const s = STATISTICHE.find((x) => x.id === "vendita")!;
     const q = prepara(s, { carta })!;
-    expect(leggi(q, s, ...inMetri(38.9195, 16.254))?.testo).toMatch(/^Sant’Eufemia: \d+ € al m²$/);
+    expect(leggi(q, s, ...inMetri(38.9195, 16.254))?.testo).toMatch(/^Sant’Eufemia Lamezia \(E21\): \d+ € al m²$/);
     expect(leggi(q, s, 0, 0)).toBeNull();
   });
 

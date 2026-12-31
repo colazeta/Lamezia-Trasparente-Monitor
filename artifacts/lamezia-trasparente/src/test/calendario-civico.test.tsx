@@ -28,11 +28,7 @@ import {
   storiesInLocality,
   storyPath,
 } from "@/lib/civicCalendar";
-import {
-  buildCalendarGraph,
-  graphExport,
-  samePlace,
-} from "@/lib/calendarGraph";
+import { buildCalendarGraph, graphExport } from "@/lib/calendarGraph";
 import {
   getOutgoingRelations,
   makeCivicNodeId,
@@ -41,6 +37,7 @@ import {
 import { CIVIC_SEARCH_INDEX, searchCivicIndex } from "@/lib/civicSearchIndex";
 import records from "@/data/calendario.json";
 import places from "@/data/atlas-places.json";
+import { storiesInZone } from "@/lib/calendarZones";
 import streets from "@/data/atlas-streets.json";
 
 const episode = (id: string) => calendar.episodes.find((e) => e.id === id)!;
@@ -165,7 +162,7 @@ describe("Calendario civico lametino", () => {
     expect(container.querySelector(".memory-kicker")).toBeNull();
     expect(screen.queryByText(archivedStory("porta-santa")!.title)).toBeNull();
     const next = readingFor(new URLSearchParams(), "12-13").next;
-    fireEvent.click(screen.getByRole("button", { name: /Vai al/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^La prossima/ }));
     expect(screen.getByRole("heading", { name: next.title })).toBeTruthy();
     expect(screen.getByText("In questo giorno")).toBeTruthy();
   });
@@ -198,6 +195,8 @@ describe("Calendario civico lametino", () => {
         new URLSearchParams("localita=07916010008&tema=natura&q=terremoto"),
       ),
     ).toContain(quake);
+    // Il centro storico di Nicastro ha le sue storie, Nicastro intera non è una zona.
+    expect(storiesInZone("nicastro-centro-storico").length).toBeGreaterThan(0);
     const pre = filterMemories(new URLSearchParams("epoca=prima"));
     expect(pre).toContain(episode("abbazia"));
     expect(pre.every((e) => e.year !== null && e.year < 1968)).toBe(true);
@@ -255,35 +254,55 @@ describe("Calendario civico lametino", () => {
         ).toBe(true);
       }
     }
-    const title = episode("titolo-citta");
-    expect(samePlace(union)).toContain(title);
-    expect(samePlace(title)).toContain(union);
-    expect(samePlace(union).map((e) => e.id)).not.toContain("commissione");
     const exported = JSON.parse(graphExport());
     expect(exported.episodes).toEqual(calendar.episodes);
     expect(exported.places.stadio).toBeUndefined();
     expect(exported.sources.brindisi).toBeUndefined();
     expect(exported.photos.snow).toBeUndefined();
-    expect(graphExport()).not.toContain("neve-a-sambiase");
+    expect(exported.episodes.map((e: { id: string }) => e.id)).not.toContain(
+      "neve-a-sambiase",
+    );
   });
-  it("presents the editorial reason and links only to historical stories at the same place", () => {
+  it("says why each date is remembered and pages through the year in order", () => {
     openPage("?giorno=01-04&storia=tre-comuni");
     expect(screen.getByRole("article").getAttribute("aria-labelledby")).toBe(
       "story-title",
     );
-    fireEvent.click(screen.getByText("Fonti e testimonianze"));
     expect(
       screen.getByText("Perché lo ricordiamo").parentElement?.textContent,
     ).toContain(union.historicalSignificance);
-    const title = episode("titolo-citta");
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: /^Lamezia Terme ottiene il titolo di città/,
-      }),
+    for (const event of [...calendar.episodes.slice(1), calendar.episodes[0]]) {
+      fireEvent.click(screen.getByRole("button", { name: /^Dopo/ }));
+      expect(new URLSearchParams(window.location.search).get("storia")).toBe(event.id);
+      expect(screen.getByRole("heading", { level: 2, name: event.title })).toBeTruthy();
+    }
+    fireEvent.click(screen.getByRole("button", { name: /^Prima/ }));
+    expect(new URLSearchParams(window.location.search).get("storia")).toBe(
+      calendar.episodes.at(-1)!.id,
     );
-    expect(screen.getByRole("heading", { name: title.title })).toBeTruthy();
-    expect(window.location.search).toContain("storia=titolo-citta");
-    expect(screen.getByText("Foto di contesto")).toBeTruthy();
+  });
+  it("lists every date once, month by month", () => {
+    openPage("");
+    const year = screen.getByRole("region", { name: "Tutto l’anno" });
+    const links = Array.from(year.querySelectorAll("li a"), (a) => a.getAttribute("href"));
+    expect(links).toEqual(calendar.episodes.map(storyPath));
+    const months = Array.from(
+      screen.getByRole("navigation", { name: "Mesi" }).querySelectorAll("a"),
+      (a) => a.getAttribute("href")!.slice(1),
+    );
+    expect(months.length).toBeGreaterThan(9);
+    for (const id of months) expect(document.getElementById(id)?.tagName).toBe("SECTION");
+  });
+  it("shows a date without a photograph instead of an unrelated picture", () => {
+    const plain = calendar.episodes.filter((e) => !e.photos.length);
+    expect(plain.length).toBeGreaterThan(0);
+    for (const event of plain) {
+      openPage("?storia=" + event.id);
+      const card = screen.getByRole("article");
+      expect(card.querySelector("img")).toBeNull();
+      expect(card.textContent).toContain(event.story);
+      cleanup();
+    }
   });
   it("keeps an archived permalink distinct even on a selected anniversary", () => {
     vi.useFakeTimers();
@@ -310,8 +329,8 @@ describe("Calendario civico lametino", () => {
       screen
         .getByRole("link", { name: /Corso Vittorio Emanuele/ })
         .getAttribute("href"),
-    ).toContain("localita=07916010008");
-    fireEvent.click(screen.getByText("Fonti e testimonianze"));
+    ).toContain("/atlante-territoriale");
+    fireEvent.click(screen.getByText("Fonti"));
     expect(container.querySelectorAll(".memory-evidence li a")).toHaveLength(
       snow.evidence.sources.length,
     );
@@ -323,33 +342,37 @@ describe("Calendario civico lametino", () => {
     ).toEqual([]);
   }, 15000);
   it("keeps the historical reader and unfilled dates accessible", async () => {
-    const { container } = openPage("?giorno=04-08&storia=santa-eufemia");
-    for (const query of ["04-08", "12-18"]) {
-      if (query === "12-18") {
-        fireEvent.click(screen.getByRole("button", { name: /^dicembre ·/ }));
-        fireEvent.click(screen.getByRole("button", { name: /^18 dicembre ·/ }));
-      }
+    for (const query of ["?giorno=04-08&storia=santa-eufemia", "?giorno=12-18"]) {
+      const { container } = openPage(query);
       const result = await axe.run(container, {
         rules: { "color-contrast": { enabled: false } },
       });
       expect(
         result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
       ).toEqual([]);
+      cleanup();
     }
   }, 20000);
-  it("recovers from an empty search and keeps leap day navigable", () => {
-    openPage("?q=zzznointrovabile");
-    fireEvent.click(
-      screen.getByRole("button", { name: "Rivedi tutte le storie" }),
-    );
-    fireEvent.click(screen.getByRole("button", { name: /^febbraio ·/ }));
-    fireEvent.click(screen.getByRole("button", { name: /^29 febbraio ·/ }));
-    expect(window.location.search).toContain("giorno=02-29");
+  it("finds a person and starts again from an empty search", () => {
+    openPage("");
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "costabile" } });
+    const found = filterMemories(new URLSearchParams("q=costabile"));
+    expect(found.map((e) => e.id)).toContain("costabile");
+    const year = screen.getByRole("region", { name: "Tutto l’anno" });
     expect(
-      screen
-        .getByRole("button", { name: /^29 febbraio ·/ })
-        .getAttribute("aria-pressed"),
-    ).toBe("true");
+      Array.from(year.querySelectorAll("li a"), (a) => a.getAttribute("href")),
+    ).toEqual(found.map(storyPath));
+    fireEvent.change(search, { target: { value: "zzznointrovabile" } });
+    expect(screen.getByRole("heading", { name: "Nessuna data trovata" })).toBeTruthy();
+    fireEvent.click(screen.getAllByRole("button", { name: "Mostra tutto l’anno" })[0]);
+    expect(window.location.search).toBe("");
+  });
+  it("keeps leap day readable without turning an archive entry into an anniversary", () => {
+    openPage("?giorno=02-29");
+    expect(document.querySelector(".memory-notice")?.textContent).toContain(
+      "29 febbraio",
+    );
     expect(
       screen.queryByRole("heading", {
         name: archivedStory("giorno-che-non-ce")!.title,

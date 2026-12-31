@@ -17,6 +17,7 @@ import {
   percent,
   points,
   section,
+  zonesOf,
   share,
   type indicator,
   type List,
@@ -372,6 +373,12 @@ export function VoteDetail({
             {section(id)}
           </h2>
           <p className="mt-1 text-xs leading-4 text-muted-foreground">
+            {zonesOf(id) && (
+              <>
+                {zonesOf(id)}
+                <br />
+              </>
+            )}
             Comunali 2025 · {turn === 1 ? "Primo turno" : "Ballottaggio"}
           </p>
         </div>
@@ -447,6 +454,7 @@ export function VoteDetail({
                     onClick={() => select(n)}
                   >
                     {section(n)}
+                    {zonesOf(n) && <small>{zonesOf(n)}</small>}
                   </button>
                   <b>
                     {view.value(x, quality(n))}

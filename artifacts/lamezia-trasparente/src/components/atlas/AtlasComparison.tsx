@@ -1,3 +1,4 @@
+import { useUnitWords } from "./censusUnit";
 import { ChevronDown, Pin, PinOff, X } from "lucide-react";
 import {
   buildAtlanteDistribution,
@@ -37,6 +38,7 @@ export function AtlasComparison({
   const signed = active.id.startsWith("variazione-");
   const isCount = active.valueKind === "conteggio";
   const Icon = included ? PinOff : Pin;
+  const words = useUnitWords();
   return (
     <div className="mt-3 text-xs">
       <button
@@ -49,12 +51,12 @@ export function AtlasComparison({
         {included
           ? "Rimuovi dal confronto"
           : pinned.length === 3
-            ? "Tre sezioni fissate"
+            ? `Tre ${words.many} fissate`
             : "Fissa per il confronto"}
       </button>
       {pinned.length > 0 && (
         <div
-          aria-label="Confronto tra sezioni"
+          aria-label={`Confronto tra ${words.many}`}
           role="region"
           className="mt-3 border-b border-border pb-3"
         >
@@ -66,7 +68,7 @@ export function AtlasComparison({
           </div>
           {group.length === 1 ? (
             <p className="mt-1 text-muted-foreground">
-              Scegli un’altra sezione sulla mappa o cercala qui sotto.
+              Scegli un’altra {words.one} sulla mappa o cercala qui sotto.
             </p>
           ) : (
             <>
@@ -153,7 +155,7 @@ export function AtlasComparison({
                   Con dato {summary.availableCount} su {group.length}
                 </span>
                 <span>
-                  {isCount ? "Somma osservata" : "Mediana tra sezioni"}{" "}
+                  {isCount ? "Somma osservata" : `Mediana tra ${words.many}`}{" "}
                   <strong>
                     {formatAtlanteValue(
                       isCount ? summary.sum : summary.median,

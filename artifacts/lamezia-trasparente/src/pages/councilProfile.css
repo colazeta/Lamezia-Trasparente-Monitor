@@ -108,6 +108,11 @@
 .cp-topic span {
   flex: 1;
 }
+.cp-entry em {
+  display: block;
+  margin-top: 0.25rem;
+  font: var(--type-15) / 1.5 Georgia, serif;
+}
 .cp-topic i {
   display: block;
   height: 6px;

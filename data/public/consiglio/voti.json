@@ -1,0 +1,883 @@
+{
+ "schemaVersion": "voti-consiglio.v1",
+ "acts": [
+  {
+   "number": 65,
+   "date": "2026-08-13",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "11:07",
+     "present": 23,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "annita-vitale",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "francesco-caruso",
+       "giancarlo-nicotera",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "maria-lucia-raso",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [],
+      "astenuto": [
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "lidia-vescio"
+      ],
+      "assente": [
+       "antonio-lorena",
+       "oscar-branca"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2828",
+   "source": "https://albo.tinnvision.cloud/allegati/2026_2828_11_ALLEG?ente=00301390795",
+   "sha256": "e177180d5b0c5afc8fb87c362ed518bfc4127b68fad2434a39a60ec31812f4c8"
+  },
+  {
+   "number": 66,
+   "date": "2026-08-13",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "11:30",
+     "present": 23,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "francesco-caruso",
+       "giancarlo-nicotera",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "maria-lucia-raso",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [],
+      "astenuto": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "lidia-vescio"
+      ],
+      "assente": [
+       "antonio-lorena",
+       "oscar-branca"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2829",
+   "source": "https://albo.tinnvision.cloud/allegati/2026_2829_19_ALLEG?ente=00301390795",
+   "sha256": "c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02"
+  },
+  {
+   "number": 67,
+   "date": "2026-08-13",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "12:34",
+     "present": 24,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "lidia-vescio",
+       "maria-lucia-raso",
+       "oscar-branca"
+      ],
+      "astenuto": [
+       "giancarlo-nicotera"
+      ],
+      "assente": [
+       "antonio-lorena"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2830",
+   "source": "https://albo.tinnvision.cloud/allegati/2026_2830_13_ALLEG?ente=00301390795",
+   "sha256": "4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c"
+  },
+  {
+   "number": 68,
+   "date": "2026-08-13",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "14:06",
+     "present": 21,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "oscar-branca"
+      ],
+      "astenuto": [
+       "davide-mastroianni"
+      ],
+      "assente": [
+       "antonio-lorena",
+       "carmine-villella",
+       "maria-lucia-raso",
+       "massimo-cristiano"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2822",
+   "source": "https://albo.tinnvision.cloud/allegati/2026_2822_19_ALLEG?ente=00301390795",
+   "sha256": "1baf2a53b55964d3ee9df9e34a6d0cc03e1a2ba46941358235f4c848ef431ec1"
+  },
+  {
+   "number": 78,
+   "date": "2026-08-13",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "14:30",
+     "present": 20,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "davide-mastroianni",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "matteo-folino",
+       "michele-rosato",
+       "oscar-branca",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "lidia-vescio"
+      ],
+      "astenuto": [],
+      "assente": [
+       "antonio-lorena",
+       "carmine-villella",
+       "giancarlo-nicotera",
+       "maria-lucia-raso",
+       "massimo-cristiano"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2825",
+   "source": "https://albo.tinnvision.cloud/allegati/2026_2825_14_ALLEG?ente=00301390795",
+   "sha256": "6e58c3d5a9c8baa69c8d603ea0bcffba4fbac36885733cb33e8ef9d410c012b1"
+  },
+  {
+   "number": 64,
+   "date": "2026-07-30",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "emendamento",
+     "time": "14:39",
+     "present": 23,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "lidia-vescio"
+      ],
+      "astenuto": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "giancarlo-nicotera",
+       "maria-lucia-raso"
+      ],
+      "assente": [
+       "alessandro-saullo",
+       "oscar-branca"
+      ]
+     }
+    },
+    {
+     "stage": "testo emendato",
+     "time": "14:42",
+     "present": 23,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "maria-lucia-raso"
+      ],
+      "astenuto": [],
+      "assente": [
+       "alessandro-saullo",
+       "oscar-branca"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2567",
+   "sha256": "7c850963191975b6e8680f314083cb262e0a90422d1c2c07d44ff5acd1f3d99f"
+  },
+  {
+   "number": 60,
+   "date": "2026-07-21",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "14:50",
+     "present": 24,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "maria-lucia-raso",
+       "oscar-branca"
+      ],
+      "astenuto": [],
+      "assente": [
+       "davide-mastroianni"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2491",
+   "sha256": "7494d97191856e5d960f388c363fc29c8eb67ece4f3e1a923a2d015837274389"
+  },
+  {
+   "number": 61,
+   "date": "2026-07-21",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "15:26",
+     "present": 24,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "maria-lucia-raso",
+       "oscar-branca"
+      ],
+      "astenuto": [],
+      "assente": [
+       "davide-mastroianni"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2492",
+   "sha256": "4c818a2f53355996f933ca2703c39c59a427f968db479af044daf6bd8957efb3"
+  },
+  {
+   "number": 62,
+   "date": "2026-07-21",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "emendamento",
+     "time": "19:09",
+     "present": 19,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "gennarino-masi",
+       "lidia-vescio"
+      ],
+      "astenuto": [
+       "oscar-branca"
+      ],
+      "assente": [
+       "davide-mastroianni",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "giancarlo-nicotera",
+       "maria-lucia-raso",
+       "matteo-folino"
+      ]
+     }
+    },
+    {
+     "stage": "testo emendato",
+     "time": "19:21",
+     "present": 19,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "gennarino-masi",
+       "lidia-vescio"
+      ],
+      "astenuto": [
+       "oscar-branca"
+      ],
+      "assente": [
+       "davide-mastroianni",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "giancarlo-nicotera",
+       "maria-lucia-raso",
+       "matteo-folino"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2503",
+   "sha256": "406dbd6fa543aee38a893729ca7f4840ead7e1bfc08a2cbf04d3d08241980b8a"
+  },
+  {
+   "number": 63,
+   "date": "2026-07-21",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "emendamento",
+     "time": "19:37",
+     "present": 15,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "michele-rosato",
+       "oscar-branca",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [],
+      "astenuto": [],
+      "assente": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "davide-mastroianni",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "maria-lucia-raso",
+       "matteo-folino"
+      ]
+     }
+    },
+    {
+     "stage": "testo emendato",
+     "time": "19:40",
+     "present": 15,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "francesco-caruso",
+       "giovanni-manuel-raso",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "michele-rosato",
+       "oscar-branca",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [],
+      "astenuto": [],
+      "assente": [
+       "annita-vitale",
+       "bernadette-serratore",
+       "davide-mastroianni",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "maria-lucia-raso",
+       "matteo-folino"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2504",
+   "sha256": "96e4afc4141306fdd411bc69a4f8880783b39bde540b73bed051361e50c02b51"
+  },
+  {
+   "number": 59,
+   "date": "2026-07-17",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "11:41",
+     "present": 20,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "annita-vitale",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "francesco-caruso",
+       "giancarlo-nicotera",
+       "maria-grandinetti",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "titina-caruso"
+      ],
+      "contrario": [],
+      "astenuto": [
+       "fabrizio-muraca",
+       "gennarino-masi",
+       "lidia-vescio",
+       "salvatore-gennaro-vescio"
+      ],
+      "assente": [
+       "bernadette-serratore",
+       "doris-lo-moro",
+       "giovanni-manuel-raso",
+       "maria-lucia-raso",
+       "oscar-branca"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2458",
+   "sha256": "8ad3c9d09095d9086d62016d60e20b04fc507edae6b1dbca6804970c9420c735"
+  },
+  {
+   "number": 45,
+   "date": "2026-07-10",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "testo",
+     "time": "13:43",
+     "present": 20,
+     "roll": {
+      "favorevole": [
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "bernadette-serratore",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "francesco-caruso",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "maria-grandinetti",
+       "maria-lucia-raso",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "salvatore-gennaro-vescio",
+       "titina-caruso"
+      ],
+      "contrario": [],
+      "astenuto": [],
+      "assente": [
+       "adelaide-colosimo",
+       "annita-vitale",
+       "gennarino-masi",
+       "giovanni-manuel-raso",
+       "oscar-branca"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2403",
+   "sha256": "b1d77f08262aed36c55f02ffd02be134947b92cefda280e47a10758f266def43"
+  },
+  {
+   "number": 47,
+   "date": "2026-07-10",
+   "members": 25,
+   "votes": [
+    {
+     "stage": "emendamento",
+     "time": "14:18",
+     "present": 20,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "bernadette-serratore",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "francesco-caruso",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "maria-grandinetti",
+       "maria-lucia-raso",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "titina-caruso"
+      ],
+      "contrario": [],
+      "astenuto": [],
+      "assente": [
+       "annita-vitale",
+       "gennarino-masi",
+       "giovanni-manuel-raso",
+       "oscar-branca",
+       "salvatore-gennaro-vescio"
+      ]
+     }
+    },
+    {
+     "stage": "testo emendato",
+     "time": "14:20",
+     "present": 20,
+     "roll": {
+      "favorevole": [
+       "adelaide-colosimo",
+       "alessandro-saullo",
+       "antonio-lorena",
+       "antonio-mastroianni",
+       "bernadette-serratore",
+       "carmelina-isa-muraca",
+       "carmine-villella",
+       "davide-mastroianni",
+       "doris-lo-moro",
+       "fabrizio-muraca",
+       "francesco-caruso",
+       "giancarlo-nicotera",
+       "lidia-vescio",
+       "maria-grandinetti",
+       "maria-lucia-raso",
+       "mario-murone",
+       "massimo-cristiano",
+       "matteo-folino",
+       "michele-rosato",
+       "titina-caruso"
+      ],
+      "contrario": [],
+      "astenuto": [],
+      "assente": [
+       "annita-vitale",
+       "gennarino-masi",
+       "giovanni-manuel-raso",
+       "oscar-branca",
+       "salvatore-gennaro-vescio"
+      ]
+     }
+    }
+   ],
+   "publication": "2026/2389",
+   "sha256": "287e29f0c21cbbf345b4983853f526c0f02ec9f5397d1b592590ab3a9a5c85be"
+  }
+ ],
+ "withoutText": [
+  {
+   "publication": "2026/2390"
+  },
+  {
+   "publication": "2026/2391"
+  },
+  {
+   "publication": "2026/2392"
+  },
+  {
+   "publication": "2026/2393"
+  },
+  {
+   "publication": "2026/2394"
+  },
+  {
+   "publication": "2026/2395"
+  },
+  {
+   "publication": "2026/2396"
+  },
+  {
+   "publication": "2026/2398"
+  },
+  {
+   "publication": "2026/2399"
+  },
+  {
+   "publication": "2026/2400"
+  },
+  {
+   "publication": "2026/2401"
+  },
+  {
+   "publication": "2026/2402"
+  },
+  {
+   "publication": "2026/2815",
+   "number": 75,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2816",
+   "number": 69,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2817",
+   "number": 70,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2818",
+   "number": 71,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2819",
+   "number": 72,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2820",
+   "number": 73,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2821",
+   "number": 74,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2823",
+   "number": 76,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2824",
+   "number": 77,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2826",
+   "number": 79,
+   "date": "2026-08-13"
+  },
+  {
+   "publication": "2026/2827",
+   "number": 80,
+   "date": "2026-08-13"
+  }
+ ]
+}
