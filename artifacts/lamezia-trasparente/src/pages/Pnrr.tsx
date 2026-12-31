@@ -536,11 +536,11 @@ export function Pnrr() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Dati ReGiS su Lamezia (JSON)
+                  ReGiS (JSON)
                 </a>
-                {" · AgID, edizione del "}{formatDate(agidEdition.current.date)}{": "}
-                {agidEdition.current.projects} CUP, {agidEdition.current.concluded} indicati come conclusi dalla fonte.
-                Fonte separata: non aggiorna le schede OpenCUP né i pagamenti ReGiS.
+                {" · AgID, "}{formatDate(agidEdition.current.date)}{": "}
+                {agidEdition.current.projects} CUP, {agidEdition.current.concluded} conclusi secondo fonte;
+                {" "}non aggiorna le schede OpenCUP né i pagamenti.
               </p>
             )}
             {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
@@ -622,7 +622,8 @@ export function Pnrr() {
                           : `${openCupStaleCount} schede OpenCUP potrebbero non essere aggiornate`}
                         : l’ultimo controllo non ha trovato dati più recenti. I
                         dati ReGiS vengono da AgID, CC BY 4.0, edizione del{" "}
-                        {formatDate(agidEdition.current.date)}; la tabella dei pagamenti ha un’altra data.
+                        {formatDate(agidEdition.current.date)}. Gli stati sono quelli dichiarati dalla fonte; l’edizione non
+                        aggiorna le schede OpenCUP né i pagamenti ReGiS, che hanno date proprie.
                       </p>
                     )}
                     {importSourceLabel &&
