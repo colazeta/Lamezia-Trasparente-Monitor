@@ -339,7 +339,7 @@ describe("/albo, statistiche", () => {
   it("conta ogni atto una volta sola in ogni grafico", () => {
     const settimane = perSettimana(ALBO_RECORDS);
     expect(settimane.reduce((n, r) => n + r.atti, 0)).toBe(ALBO_RECORDS.length);
-    expect(settimane.filter((r) => !r.letta).every((r) => r.atti === 0)).toBe(true);
+    expect(settimane.filter((r) => !r.conAttiInArchivio).every((r) => r.atti === 0)).toBe(true);
     expect(perGiornoSettimana(ALBO_RECORDS).reduce((a, b) => a + b, 0)).toBe(ALBO_RECORDS.length);
     for (const { classi, totale } of attesaPerTipo(ALBO_RECORDS))
       expect(classi.reduce((a, b) => a + b, 0)).toBe(totale);
@@ -362,11 +362,11 @@ describe("/albo, statistiche", () => {
     expect(attesaPerTipo(dopo.slice(1))).toEqual([]);
   });
 
-  it("dice quali settimane non abbiamo letto e porta agli atti", () => {
+  it("distingue le settimane senza atti osservati e porta agli atti", () => {
     apri();
     expect(document.querySelectorAll(".acts-row")).toHaveLength(0);
-    const mute = screen.getAllByRole("button", { name: /non letta$/ });
-    expect(mute.length).toBe(perSettimana(ALBO_RECORDS).filter((r) => !r.letta).length);
+    const mute = screen.getAllByRole("button", { name: /assenza non verificata$/ });
+    expect(mute.length).toBe(perSettimana(ALBO_RECORDS).filter((r) => !r.conAttiInArchivio).length);
     expect(mute[0]).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: /^Scuola, educazione/ }));
     const params = new URLSearchParams(window.location.search);
