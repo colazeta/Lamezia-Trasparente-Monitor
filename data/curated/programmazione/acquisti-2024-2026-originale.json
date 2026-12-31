@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "programme-source-review.v1",
+  "municipalityTaxId": "00301390795",
+  "period": "2024-2026",
+  "source": "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup-2024-26/93-delibera-piano-degli-acquisti.zip",
+  "adoptedBy": "Giunta n. 93 del 21/03/2024",
+  "status": "initial-adopted-version",
+  "verifiedAt": "2026-12-29T10:38:55.994114+00:00",
+  "zipSha256": "12b754d787681b36d765c0d0634a383fbe03f3c4d94c6debb82e1ee4b462ebea",
+  "annexSha256": "3e722535a32971bd9db57b71d91b0ff06368258b8547bd5674be5153f17a56c6",
+  "annexBytes": 28913,
+  "annexPages": 4,
+  "schemeHPages": [
+    2,
+    3
+  ],
+  "actSha256": "018a38a91298c76020f2f40c9cea773cbb15eefc6c83089144cb8b2dc1af28b8",
+  "cigColumnPresent": false,
+  "counts": {
+    "rows": 21,
+    "codedCUPs": 2,
+    "2024Start": 19,
+    "2025Start": 2
+  },
+  "annualAmountsEUR": {
+    "2024": "5463047.32",
+    "2025": "5238468.55",
+    "2026": "7444718.52",
+    "later": "6958662.87",
+    "total": "25104897.26"
+  },
+  "reviewedAgainst": {
+    "base": "3cd356dfdab095f67bcb08225c9defb7d82610d3",
+    "outsideProgramme": 65,
+    "availableCigDetails": 65,
+    "authorityRecordsMatched": 45,
+    "directCodeMatches": 0,
+    "explicitNoChange": true
+  },
+  "limitations": [
+    "Initial adoption only; later revisions and signed Council approval of this version not verified. DUP approved 22/04/2024 but not proof of annex unchanged.",
+    "No CIG column in original. No exact common CUI or CUP observed in retained data; this does not establish absence from all programme editions.",
+    "Possible thematic affinities not reclassified. Energy integrated service CPV 71314200-4 vs electricity supply 65300000-6, different sector/object; road works above threshold distinct from sign supplies; no inference of wrongdoing.",
+    "Values are programme forecasts, not awards or payments."
+  ],
+  "records": [
+    {
+      "cui": "S00301390795202200009",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "85310000-5",
+      "title": "Progetto per l'erogazione di servizi per l'inclusione attiva delle persone con disabilità attraverso la presa in carico multiprofessionale",
+      "durationMonths": 12,
+      "amounts": [
+        "268101.00",
+        "0.00",
+        "0.00",
+        "0.00"
+      ],
+      "total": "268101.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202200010",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "85310000-5",
+      "title": "Misura di politica attiva per l'assunzione (borse lavoro) finalizzata all'inclusione lavorativa di persone che per diversi motivi sono presi in carico dai servizi sociali",
+      "durationMonths": 12,
+      "amounts": [
+        "300000.00",
+        "0.00",
+        "0.00",
+        "0.00"
+      ],
+      "total": "300000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202200011",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "85310000-5",
+      "title": "Servizio di inclusione digitale e alfabetizzazione informatica",
+      "durationMonths": 12,
+      "amounts": [
+        "300000.00",
+        "0.00",
+        "0.00",
+        "0.00"
+      ],
+      "total": "300000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202400001",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "90900000-6",
+      "title": "Servizio Pulizia",
+      "durationMonths": 36,
+      "amounts": [
+        "366904.13",
+        "366904.16",
+        "366904.13",
+        "0.00"
+      ],
+      "total": "1100712.42",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202200012",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "85312400-3",
+      "title": "Servizio di Educativa domiciliare",
+      "durationMonths": 12,
+      "amounts": [
+        "400000.00",
+        "0.00",
+        "0.00",
+        "0.00"
+      ],
+      "total": "400000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202400002",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "66510000-8",
+      "title": "Assicurazioni",
+      "durationMonths": 36,
+      "amounts": [
+        "100000.00",
+        "100000.00",
+        "100000.00",
+        "0.00"
+      ],
+      "total": "300000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202400003",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "66510000-8",
+      "title": "Assicurazioni contro infortuni a terzi su strade, parchi, villette e scuole",
+      "durationMonths": 36,
+      "amounts": [
+        "145000.00",
+        "145000.00",
+        "145000.00",
+        "0.00"
+      ],
+      "total": "435000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202400004",
+      "page": 2,
+      "startYear": 2024,
+      "cup": "C89J22000540001",
+      "kind": "Servizi",
+      "cpv": "90520000-8",
+      "title": "Servizio rimozione rifiuti presenti in loc. Scordovillo ed aree limitrofe",
+      "durationMonths": 12,
+      "amounts": [
+        "299540.16",
+        "0.00",
+        "0.00",
+        "0.00"
+      ],
+      "total": "299540.16",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202400005",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "85310000-5",
+      "title": "Progetto SAI MSNA",
+      "durationMonths": 36,
+      "amounts": [
+        "0.00",
+        "13000.00",
+        "400000.00",
+        "800000.00"
+      ],
+      "total": "1213000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202400006",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "85310000-5",
+      "title": "Progetto SAI Ordinario",
+      "durationMonths": 36,
+      "amounts": [
+        "0.00",
+        "20000.00",
+        "800000.00",
+        "1600000.00"
+      ],
+      "total": "2420000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "F00301390795202400001",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Forniture",
+      "cpv": "64110000-0",
+      "title": "Gestione, stampa e postalizzazione delle sanzioni amministrative di competenza della Polizia Locale",
+      "durationMonths": 48,
+      "amounts": [
+        "50000.00",
+        "50000.00",
+        "100000.00",
+        "0.00"
+      ],
+      "total": "200000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202300001",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "55523100-3",
+      "title": "Servizio di refezione scolastica",
+      "durationMonths": 36,
+      "amounts": [
+        "650159.78",
+        "1614248.00",
+        "1614248.00",
+        "1037031.72"
+      ],
+      "total": "4915687.50",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202200021",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "79950000-8",
+      "title": "Servizio hostess per fiere",
+      "durationMonths": 24,
+      "amounts": [
+        "0.00",
+        "85000.00",
+        "85000.00",
+        "0.00"
+      ],
+      "total": "170000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "F00301390795202300002",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Forniture",
+      "cpv": "48900000-7",
+      "title": "Suite Software Applicativi",
+      "durationMonths": 48,
+      "amounts": [
+        "0.00",
+        "25000.00",
+        "100000.00",
+        "275000.00"
+      ],
+      "total": "400000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "F00301390795202300003",
+      "page": 2,
+      "startYear": 2024,
+      "cup": "C81E23000070006",
+      "kind": "Forniture",
+      "cpv": "90000000-7",
+      "title": "PNRR M5C1.I.1.1 Acquisto di 29 ecopiazzole per la raccolta differenziata",
+      "durationMonths": 12,
+      "amounts": [
+        "994407.00",
+        "0.00",
+        "0.00",
+        "0.00"
+      ],
+      "total": "994407.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "F00301390795202200013",
+      "page": 2,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Forniture",
+      "cpv": "34992200-9",
+      "title": "Segnaletica stradale",
+      "durationMonths": 24,
+      "amounts": [
+        "73750.00",
+        "147500.00",
+        "73750.00",
+        "0.00"
+      ],
+      "total": "295000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "F00301390795202300005",
+      "page": 3,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Forniture",
+      "cpv": "65300000-6",
+      "title": "Fornitura energia elettrica",
+      "durationMonths": 12,
+      "amounts": [
+        "1165800.00",
+        "1120800.00",
+        "1165800.00",
+        "0.00"
+      ],
+      "total": "3452400.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202200025",
+      "page": 3,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "72250000-2",
+      "title": "Manutenzione Pdl -server ed hardware",
+      "durationMonths": 48,
+      "amounts": [
+        "0.00",
+        "85000.00",
+        "85000.00",
+        "170000.00"
+      ],
+      "total": "340000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202200029",
+      "page": 3,
+      "startYear": 2024,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "77310000-6",
+      "title": "Manutenzione verde pubblico",
+      "durationMonths": 36,
+      "amounts": [
+        "349385.25",
+        "559016.39",
+        "559016.39",
+        "209631.15"
+      ],
+      "total": "1677049.18",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202400007",
+      "page": 3,
+      "startYear": 2025,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "80110000-8",
+      "title": "Servizio di gestione asilo nido",
+      "durationMonths": 36,
+      "amounts": [
+        "0.00",
+        "657000.00",
+        "1600000.00",
+        "2617000.00"
+      ],
+      "total": "4874000.00",
+      "privateCapital": "0.00"
+    },
+    {
+      "cui": "S00301390795202300003",
+      "page": 3,
+      "startYear": 2025,
+      "cup": null,
+      "kind": "Servizi",
+      "cpv": "66600000-6",
+      "title": "Servizio di Tesoreria",
+      "durationMonths": 24,
+      "amounts": [
+        "0.00",
+        "250000.00",
+        "250000.00",
+        "250000.00"
+      ],
+      "total": "750000.00",
+      "privateCapital": "0.00"
+    }
+  ]
+}
