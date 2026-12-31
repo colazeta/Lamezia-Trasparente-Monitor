@@ -47,24 +47,34 @@ const inText = (name: string) =>
 
 /** Le sedute pesano: si caricano solo per una convocazione. */
 function useSessions(record: AlboRecord) {
-  const [ids, setIds] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState<{
+    record: AlboRecord;
+    ids: string[];
+  } | null>(null);
   useEffect(() => {
     if (familyOf(record) !== "convocazioni_istituzionali") return;
     let live = true;
-    void import("@/data/councilSessionV0Reviewed").then((module) => {
-      if (live)
-        setIds(
-          sessionsOf(
+    void import("@/data/councilSessionV0Reviewed")
+      .then((module) => {
+        if (live)
+          setLoaded({
             record,
-            module.councilSessionV0ReviewedRecords.map(({ id }) => id),
-          ),
-        );
-    });
+            ids: sessionsOf(
+              record,
+              module.councilSessionV0ReviewedRecords.map(({ id }) => id),
+            ),
+          });
+      })
+      .catch(() => {
+        if (live) setLoaded({ record, ids: [] });
+      });
     return () => {
       live = false;
     };
   }, [record]);
-  return ids;
+  // The route may reuse this component. Never expose a previous act's
+  // resolved relationships, even before the next asynchronous lookup.
+  return loaded?.record === record ? loaded.ids : [];
 }
 
 /** Una pubblicazione dell’Albo, con ciò che la collega al resto del sito. */
