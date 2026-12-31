@@ -1,0 +1,39 @@
+name: Verifica schede pubbliche
+on:
+  push:
+    branches: [qa/estratti-2789-1]
+permissions: {}
+jobs:
+  verifica:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          npm install --ignore-scripts playwright@1.60.0
+          npx playwright install chromium --only-shell
+          node <<'END'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{const browser=await chromium.launch();
+          for(const width of [390,1440])for(const [date,id,count] of [['05-19','editorial-consiglio-2026-05-19',16],['12-28','albo-2026-297027-consiglio-comunale-2026-12-28',17]]){
+           const p=await browser.newPage({viewport:{width,height:width===390?844:960},isMobile:width===390,hasTouch:width===390,locale:"it-IT"});
+           p.setDefaultTimeout(12000);
+           const click=l=>width===390?l.tap():l.click();
+           try{
+           const base='https://lamezia-trasparente.pages.dev/convocazioni';
+           await p.goto(base,{waitUntil:'domcontentloaded'});
+           await click(p.locator('a[href$="'+id+'"]').filter({hasText:'Trascrizione e video'}).first());
+           const area=p.locator('.session-programme #resoconto'),blocks=area.locator('[data-passage]');
+           await area.waitFor();assert.equal(await blocks.count(),count);
+           assert.equal(await p.locator('#ordine-del-giorno').count(),1);
+           assert.equal(await p.locator('input[type=file]').count(),0);
+           assert.equal(await area.getByRole('button',{name:'Revisione',exact:true}).getAttribute('aria-pressed'),'true');
+           for(const name of ['Originale','Revisione','Confronto']){await click(area.getByRole('button',{name,exact:true}));assert.equal(await blocks.locator('p').count(),count*(name==='Confronto'?2:1))}
+           const w=await p.evaluate(()=>document.documentElement.scrollWidth);console.log('QA:',width,date,count,w,p.url());assert(w<=width);
+           await area.locator('select').selectOption('1');assert.equal(await blocks.count(),1);
+           await click(blocks.locator('button'));await p.locator('iframe[src*="start='+(date==='05-19'?231:2024)+'&"]').waitFor();
+           if(date==='12-28'){await p.goto(base+'/editorial-consiglio-2026-12-28',{waitUntil:'domcontentloaded'});await p.waitForURL('**/'+id);await area.waitFor()}
+           console.log('QA:',width,date,'OK')
+           }catch(e){console.error('QA:',width,date,e);process.exitCode=1}finally{await p.close()}
+          }
+          await browser.close()})();
+          END
