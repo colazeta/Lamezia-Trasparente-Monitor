@@ -12,8 +12,8 @@ const iso = (time: number) => new Date(time).toISOString().slice(0, 10);
 const giornoSettimana = (day: string) => (new Date(ms(day)).getUTCDay() + 6) % 7;
 const lunedi = (day: string) => iso(ms(day) - giornoSettimana(day) * GIORNO);
 
-/** Le settimane in cui l’archivio ha almeno un atto: le altre non le abbiamo lette. */
-const lette = new Set(ALBO_RECORDS.map((record) => lunedi(record.start)));
+/** Settimane con almeno un atto nella copia, non prove di lettura completa. */
+const settimaneConAtti = new Set(ALBO_RECORDS.map((record) => lunedi(record.start)));
 
 export function perSettimana(records: readonly AlboRecord[]) {
   const totali = new Map<string, number>();
@@ -21,14 +21,14 @@ export function perSettimana(records: readonly AlboRecord[]) {
     const chiave = lunedi(start);
     totali.set(chiave, (totali.get(chiave) ?? 0) + 1);
   }
-  const estremi = [...lette].sort();
-  const righe: { lunedi: string; atti: number; letta: boolean }[] = [];
+  const estremi = [...settimaneConAtti].sort();
+  const righe: { lunedi: string; atti: number; conAttiInArchivio: boolean }[] = [];
   for (let t = ms(estremi[0]); t <= ms(estremi.at(-1)!); t += 7 * GIORNO) {
     const chiave = iso(t);
     righe.push({
       lunedi: chiave,
       atti: totali.get(chiave) ?? 0,
-      letta: lette.has(chiave),
+      conAttiInArchivio: settimaneConAtti.has(chiave),
     });
   }
   return righe;
