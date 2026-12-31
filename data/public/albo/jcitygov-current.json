@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "provider": "jcitygov",
-  "observedAt": "2026-12-31T12:41:17.410Z",
+  "observedAt": "2026-12-31T15:15:10.217Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
-  "total": 221,
+  "total": 241,
   "categoryCounts": [
     {
       "category": "Atti amministrativi",
-      "count": 202
+      "count": 221
     },
     {
       "category": "Pubblicazioni generali",
-      "count": 19
+      "count": 20
     }
   ]
 }
