@@ -62,6 +62,7 @@ const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
     if (item.href === "/opendata") return [entry, {
       ...entry,
       label: "TARI e rifiuti",
+      statusLabel: undefined,
       href: "/opendata?tema=climate-territory#opendata-waste-calendars",
       keywords: "tari 2027 tari rifiuti raccolta differenziata calendario calendari compostiera bonus tariffe",
     }];

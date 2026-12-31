@@ -191,6 +191,7 @@ describe("public navigation audit", () => {
     const href = "/opendata?tema=climate-territory#opendata-waste-calendars";
     for (const query of ["TARI", "TARI 2027", "calendario rifiuti", "compostiera"]) {
       expect(findSections(query)?.shortcut?.href, query).toBe(href);
+      expect(findSections(query)?.shortcut?.statusLabel, query).toBeUndefined();
     }
     expect(findSections("TARI")?.related.map(({ href }) => href)).toContain("/regolamenti");
   });
