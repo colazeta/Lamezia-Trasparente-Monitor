@@ -28,7 +28,11 @@
       "url": "https://trasparenza.tinnvision.cloud/traspamm/documenti/00301390795/2026/987/DOC_2026_987_Piano_degli_acquisti2026_2028.pdf",
       "adoptedBy": "Giunta 45 del 13/02/2026",
       "updatedBy": "Giunta 110 del 13/04/2026",
-      "firstVersionUrl": "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/dup/2026-2028/dg-45_2026_.pdf"
+      "firstVersionUrl": "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/dup/2026-2028/dg-45_2026_.pdf",
+      "verifiedAt": "2026-12-29",
+      "sha256": "35917e7496c8683b5be32645be0fb1e2798368e998553bf57ac2e955ff972f0d",
+      "bytes": 633525,
+      "pages": 8
     }
   ],
   "officialTotals": {
@@ -60,7 +64,7 @@
     "La pagina dell'albo con le schede di dicembre è pubblicata fino al 05/01/2027.",
     "I titoli sono sintesi redazionali: il testo ufficiale è nella pagina indicata.",
     "I CIG sono collegati per CUP: uno stesso CUP può riguardare più lotti o acquisti.",
-    "Otto acquisti Digital Land sono riscontrati fra testo della delibera, scheda e totali, non sulla pagina originale."
+    "Scheda H verificata il 29/12/2026: tutti i 22 acquisti, inclusi gli otto lotti Digital Land, riscontrati sulle pagine originali 6-7."
   ],
   "works": [
     {
@@ -2398,7 +2402,7 @@
       "purchasingBody": "CUC di Reggio Calabria",
       "addedBy": "Giunta 110 del 13/04/2026",
       "page": 6,
-      "check": "doppio riscontro",
+      "check": "originale",
       "note": null,
       "links": {
         "cigs": [
@@ -2441,7 +2445,7 @@
       "purchasingBody": "CUC di Reggio Calabria",
       "addedBy": "Giunta 110 del 13/04/2026",
       "page": 6,
-      "check": "doppio riscontro",
+      "check": "originale",
       "note": null,
       "links": {
         "cigs": [
@@ -2484,7 +2488,7 @@
       "purchasingBody": "CUC di Reggio Calabria",
       "addedBy": "Giunta 110 del 13/04/2026",
       "page": 6,
-      "check": "doppio riscontro",
+      "check": "originale",
       "note": null,
       "links": {
         "cigs": [
@@ -2527,7 +2531,7 @@
       "purchasingBody": "CUC di Reggio Calabria",
       "addedBy": "Giunta 110 del 13/04/2026",
       "page": 6,
-      "check": "doppio riscontro",
+      "check": "originale",
       "note": null,
       "links": {
         "cigs": [
@@ -2570,7 +2574,7 @@
       "purchasingBody": "CUC di Reggio Calabria",
       "addedBy": "Giunta 110 del 13/04/2026",
       "page": 6,
-      "check": "doppio riscontro",
+      "check": "originale",
       "note": "La scheda non indica responsabile e priorità.",
       "links": {
         "cigs": [
@@ -2613,7 +2617,7 @@
       "purchasingBody": "CUC di Reggio Calabria",
       "addedBy": "Giunta 110 del 13/04/2026",
       "page": 6,
-      "check": "doppio riscontro",
+      "check": "originale",
       "note": null,
       "links": {
         "cigs": [
@@ -2656,7 +2660,7 @@
       "purchasingBody": "CUC di Reggio Calabria",
       "addedBy": "Giunta 110 del 13/04/2026",
       "page": 6,
-      "check": "doppio riscontro",
+      "check": "originale",
       "note": null,
       "links": {
         "cigs": [
@@ -2699,7 +2703,7 @@
       "purchasingBody": "CUC di Reggio Calabria",
       "addedBy": "Giunta 110 del 13/04/2026",
       "page": 7,
-      "check": "doppio riscontro",
+      "check": "originale",
       "note": "Nel testo della delibera 234.972,99 euro; nella scheda 234.973,00.",
       "links": {
         "cigs": [
