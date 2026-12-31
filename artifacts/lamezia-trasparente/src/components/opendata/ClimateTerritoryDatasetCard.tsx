@@ -82,6 +82,8 @@ export function ClimateTerritoryDatasetCard() {
   const annual = getLameziaClimateAnnualMetrics(year);
   const { metadata } = LAMEZIA_CLIMATE_DATA;
   const latest = records.at(-1) ?? null;
+  const expectedDays = climateYearDays(year);
+  const partial = records.length < expectedDays;
   const current = year === Number(metadata.latest_complete_date.slice(0, 4));
   const forecastStart = metadata.source_recent_fetch_start_date;
   const fromForecast = current && Boolean(metadata.source_recent_url) &&
@@ -96,7 +98,7 @@ export function ClimateTerritoryDatasetCard() {
     <>
       <div id="clima-territorio">
         <Night
-          caption={`${year} rispetto al 1991–2020`}
+          caption={`${year}${partial ? " · periodo parziale" : ""} rispetto al 1991–2020`}
           control={
             <YearSelect label="Anno del dataset climatico" years={LAMEZIA_CLIMATE_YEARS} value={year} onChange={setYear} />
           }
@@ -129,6 +131,9 @@ export function ClimateTerritoryDatasetCard() {
 
       <section className="ds-part" aria-labelledby="climate-year">
         <h2 id="climate-year">Il {year} in numeri</h2>
+        {partial && (
+          <p className="mt-2 text-sm">{count(records.length)} di {count(expectedDays)} giorni disponibili · periodo parziale</p>
+        )}
         <Figures items={[
           { label: "Notti tropicali", value: count(annual?.tropicalNights), detail: "Mai sotto i 20 °C" },
           { label: "Giorni oltre 30 °C", value: count(annual?.warmDaysOver30C) },
@@ -168,6 +173,10 @@ export function ClimateTerritoryDatasetCard() {
   );
 }
 
+export function climateYearDays(year: number) {
+  return new Date(Date.UTC(year, 2, 0)).getUTCDate() === 29 ? 366 : 365;
+}
+
 const MONTHS = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
 
 /** Sopra lo scarto dalla normale, sotto la temperatura. Largo quanto la pagina, mai tagliato. */
@@ -180,7 +189,7 @@ function ClimateChart({ records, year, summary }: {
   const width = useWidth(box, 960);
   const left = 44, right = 8;
   const upper = { top: 24, height: 130 }, lower = { top: 214, height: 140 };
-  const days = new Date(Date.UTC(year, 2, 0)).getUTCDate() === 29 ? 366 : 365;
+  const days = climateYearDays(year);
   const x = (day: number) => left + ((day - 1) / (days - 1)) * (width - left - right);
 
   const reach = Math.max(4, Math.ceil(records.reduce((max, { anomalyTMean }) =>
