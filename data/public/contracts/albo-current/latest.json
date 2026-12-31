@@ -1,6 +1,6 @@
 {
   "schemaVersion": "albo-current-contracts.v1",
-  "observedAt": "2026-12-31T15:39:00.123Z",
+  "observedAt": "2026-12-31T15:58:02.088Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
     {
@@ -16,6 +16,16 @@
     {
       "cig": "BE8D3372A5",
       "publicationNumber": "2026/4371",
+      "actDate": "2026-12-31",
+      "publicationDate": "2026-12-31",
+      "expiresOn": "2027-01-15",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BD80348ABC",
+      "publicationNumber": "2026/4370",
       "actDate": "2026-12-31",
       "publicationDate": "2026-12-31",
       "expiresOn": "2027-01-15",

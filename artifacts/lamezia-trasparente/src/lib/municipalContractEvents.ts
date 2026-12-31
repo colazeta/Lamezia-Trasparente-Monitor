@@ -10,6 +10,7 @@ import {
   type CanonicalProcurementEvent,
 } from "./canonicalContractsDataset";
 import { reviewedActCig } from "./contractActEvidence";
+import { regionalProjectForAct } from "./regionalContractProjects";
 import type { AlboPublicSnapshot } from "./contractsSource";
 
 export type MunicipalActs = {
@@ -84,6 +85,8 @@ function currentEvent(act: Act): CanonicalProcurementEvent {
   event.description =
     event.title +
     (act.direct && act.kind !== "award" ? " · Affidamento diretto" : "");
+  const regional = regionalProjectForAct(act);
+  if (regional) event.cups = [regional.cup];
   event.procurementPhase = phase;
   event.administrativeActions =
     act.kind === "progress" ? [action, "liquidazione"] : [action];
