@@ -1183,8 +1183,19 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4276",
       documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
     });
-    expect(last?.contextResearch.checkedAt).toBe("2026-12-30T16:55:00+01:00");
-    expect(last?.contextResearch.articles).toHaveLength(8);
+    expect(last?.contextResearch.checkedAt).toBe("2026-12-31T05:41:00+01:00");
+    expect(last?.contextResearch.articles).toHaveLength(9);
+    const gazzettaDecember31 = "https://catanzaro.gazzettadelsud.it/articoli/cronaca/2026/12/31/lamezia-le-criticita-del-territorio-al-centro-dellultimo-consiglio-targato-2026-e12ac97c-55c6-4e17-8684-83f97c2d48b6/";
+    expect(last?.contextResearch.articles.filter(({ url }) => url === gazzettaDecember31)).toEqual([
+      expect.objectContaining({
+        publisher: "Gazzetta del Sud",
+        publishedAt: "2026-12-31T03:30:01+01:00",
+        relationship: "same_session",
+        reviewedAt: "2026-12-31T05:41:00+01:00",
+        relevanceNote: expect.stringMatching(/testo integrale non è pubblico/),
+      }),
+    ]);
+    expect(first?.contextResearch.articles.some(({ url }) => url === gazzettaDecember31)).toBe(false);
     const press = last?.contextResearch.articles.filter(({ url }) => /tra-polemiche-interrogazioni-e-mozioni|interrogazioni-su-viabilita-sicurezza-servizi/.test(url));
     expect(press).toEqual([
       expect.objectContaining({ publisher: "il Lametino", relationship: "same_session" }),
