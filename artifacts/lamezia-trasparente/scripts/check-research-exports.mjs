@@ -193,3 +193,32 @@ test("Reject a stale geography, duplicate section or incompatible household rele
   assert.throws(() => generate(dir), assert.AssertionError);
   assert.throws(() => read(join(dir, "public/ricerca/manifest.json")), { code: "ENOENT" });
 });
+
+test("Reject a catalogue that omits an edition, duplicates it or redirects its distributions", (t) => {
+  const dir = fixture(t);
+  generate(dir);
+  const output = join(dir, "dist/public");
+  cpSync(join(dir, "public"), output, { recursive: true });
+  const relative = "ricerca/manifest.json";
+  const original = read(join(dir, "public", relative));
+  const rewrite = (mutate) => {
+    const manifest = JSON.parse(original);
+    mutate(manifest.datasets);
+    for (const root of [join(dir, "public"), output]) {
+      writeFileSync(join(root, relative), JSON.stringify(manifest));
+    }
+  };
+  rewrite((rows) => rows.pop());
+  assert.throws(() => checkBuild(dir), /Catalogo della ricerca incompleto o duplicato/);
+  rewrite((rows) => { rows[1] = rows[0]; });
+  assert.throws(() => checkBuild(dir), /Catalogo della ricerca incompleto o duplicato/);
+  rewrite((rows) => {
+    rows[0].csv = rows[1].csv;
+    rows[0].distributionSha256.csv = rows[1].distributionSha256.csv;
+  });
+  assert.throws(() => checkBuild(dir), /Percorso della distribuzione non canonico/);
+  rewrite((rows) => { rows[0].version = "000000000000"; });
+  assert.throws(() => checkBuild(dir), /Metadati dell’edizione non allineati/);
+  for (const root of [join(dir, "public"), output]) writeFileSync(join(root, relative), original);
+  checkBuild(dir);
+});
