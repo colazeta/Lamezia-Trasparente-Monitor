@@ -2,6 +2,7 @@ import { spendingLabels } from "@/lib/contractSpending";
 import { stageLabels, typeLabels } from "@/lib/contractProcess";
 import { isFilter } from "@/lib/contractJourney";
 import { useSearch } from "wouter";
+import { zonaCitta } from "@/lib/zoneCitta";
 import { isRoute } from "@/lib/contractRoute";
 import { isSignalFilter } from "./signalGuide";
 
@@ -24,7 +25,7 @@ const defaults = {
   from: "",
   to: "",
   themeId: "all",
-  quartiere: "all",
+  zona: "all",
   acquisitionTool: "all",
   lifecycleFilter: "all",
   identifierFilter: "all",
@@ -77,10 +78,8 @@ function valueOf(params: URLSearchParams, name: Filter) {
         : "";
     case "themeId":
       return /^\d{1,10}$/.test(value) ? value : "all";
-    case "quartiere":
-      return ["nicastro", "sambiase", "santeufemia"].includes(value)
-        ? value
-        : "all";
+    case "zona":
+      return zonaCitta(value) ? value : "all";
     case "lifecycleFilter":
       return [
         "complete",

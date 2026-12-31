@@ -1,3 +1,4 @@
+import { etichetteZone } from "@/lib/zoneCitta";
 import { journeyCamera } from "@/lib/spatial/atlasJourney";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -26,17 +27,20 @@ function tone(n: number) {
 }
 
 // Label anchors are only for orientation, never for geocoding reports.
-const labels: Array<[string, number, number, number]> = [
-  ["Nicastro", 38.974, 16.3194, 10],
-  ["Sambiase", 38.969, 16.2805, 10],
-  ["S. Eufemia", 38.924, 16.251, 10],
-  ["Aeroporto", 38.903, 16.241, 11],
-  ["San Pietro Lametino", 38.87, 16.278, 11],
-  ["Mar Tirreno", 38.895, 16.195, 10],
-  ["Marinella", 38.927, 16.218, 13],
-  ["Gabella", 38.984, 16.274, 12],
-  ["Zangarona", 38.97, 16.348, 12],
+const labels: Array<[string, number, number]> = [
+  ["Mar Tirreno", 38.895, 16.195],
+  ...etichetteZone.map(({ name, lat, lon }): [string, number, number] => [name, lat, lon]),
 ];
+/** Un nome compare se non ne copre un altro già scritto. */
+function visibili(posto: (lat: number, lon: number) => { x: number; y: number }, corpo: number) {
+  const presi: { x: number; y: number; m: number }[] = [];
+  return labels.flatMap(([name, lat, lon]) => {
+    const { x, y } = posto(lat, lon), m = name.length * corpo * 0.29 + 4;
+    if (presi.some((p) => Math.abs(p.x - x) < p.m + m && Math.abs(p.y - y) < corpo * 1.7)) return [];
+    presi.push({ x, y, m });
+    return [{ name, x, y }];
+  });
+}
 function Background() {
   const map = useMap();
   const [zoom, setZoom] = useState(map.getZoom());
@@ -122,14 +126,12 @@ function Background() {
               preserveAspectRatio: "none",
             }}
           >
-            {labels.map(([name, lat, lon, min]) => {
-              const anchor = map.project([lat, lon], zoom).subtract(corner);
-              if (zoom < min) return null;
+            {visibili((lat, lon) => map.project([lat, lon], zoom).subtract(corner), zoom < 12 ? 10 : 12).map(({ name, x, y }) => {
               return (
                 <text
                   key={name}
-                  x={anchor.x}
-                  y={anchor.y - 6}
+                  x={x}
+                  y={y}
                   textAnchor="middle"
                   paintOrder="stroke"
                   stroke="var(--rs-road)"

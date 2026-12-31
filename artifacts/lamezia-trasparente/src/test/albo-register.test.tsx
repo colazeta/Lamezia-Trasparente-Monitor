@@ -22,6 +22,12 @@ import {
   topicOf,
   type AlboRecord,
 } from "@/lib/alboRegister";
+import {
+  attesaPerTipo,
+  letturaRegistro,
+  perGiornoSettimana,
+  perSettimana,
+} from "@/lib/alboStatistiche";
 import { Albo } from "@/pages/Albo";
 import { AlboPublication } from "@/pages/AlboPublication";
 import { renderPage } from "./pages-harness";
@@ -136,7 +142,7 @@ describe("/albo", () => {
       `/albo/${publicationId(ALBO_RECORDS[0].number)}`,
     );
     expect(screen.getByRole("status")).toHaveTextContent(
-      `${ALBO_RECORDS.length} atti`,
+      `${ALBO_RECORDS.length.toLocaleString("it-IT", { useGrouping: "always" })} atti`,
     );
   });
 
@@ -167,7 +173,9 @@ describe("/albo", () => {
       family: "ordinanze",
       theme: "mobilita_sicurezza",
     });
-    expect(screen.getByRole("status")).toHaveTextContent(`${expected.length} atti`);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      `${expected.length.toLocaleString("it-IT", { useGrouping: "always" })} atti`,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Azzera" }));
     expect(window.location.search).toBe("");
   });
@@ -253,8 +261,8 @@ describe("/albo", () => {
     const method = screen
       .getByText("Che cosa c’è e che cosa manca")
       .closest("details")!;
-    expect(method).toHaveTextContent(String(last));
-    expect(method).toHaveTextContent(String(collected));
+    expect(method).toHaveTextContent(last.toLocaleString("it-IT", { useGrouping: "always" }));
+    expect(method).toHaveTextContent(collected.toLocaleString("it-IT", { useGrouping: "always" }));
     expect(
       screen.getByRole("link", { name: "Albo ufficiale" }),
     ).toHaveAttribute("href", expect.stringContaining("trasparenza-valutazione-merito.it"));
@@ -319,5 +327,62 @@ describe("/albo/:id", () => {
     render(<AlboPublication record={item} />);
     expect(document.body).toHaveTextContent(/riguardare una persona/);
     expect(document.querySelectorAll(".acts-row")).toHaveLength(0);
+  });
+});
+
+describe("/albo, statistiche", () => {
+  const apri = (query = "") => {
+    visit(`/albo/?vista=Statistiche${query}`);
+    return renderPage(Albo);
+  };
+
+  it("conta ogni atto una volta sola in ogni grafico", () => {
+    const settimane = perSettimana(ALBO_RECORDS);
+    expect(settimane.reduce((n, r) => n + r.atti, 0)).toBe(ALBO_RECORDS.length);
+    expect(settimane.filter((r) => !r.letta).every((r) => r.atti === 0)).toBe(true);
+    expect(perGiornoSettimana(ALBO_RECORDS).reduce((a, b) => a + b, 0)).toBe(ALBO_RECORDS.length);
+    for (const { classi, totale } of attesaPerTipo(ALBO_RECORDS))
+      expect(classi.reduce((a, b) => a + b, 0)).toBe(totale);
+    const { collected, last } = registerCoverage("2026");
+    const blocchi = letturaRegistro("2026");
+    expect(blocchi.reduce((n, b) => n + b.letti, 0)).toBe(collected);
+    expect(blocchi.at(-1)!.a).toBe(last);
+  });
+
+  it("misura i giorni tra la data dell’atto e la pubblicazione", () => {
+    const base = ALBO_RECORDS.find((r) => familyOf(r) === "determinazioni" && r.act)!;
+    const dopo = [0, 2, 3, 5, 30].map((n) => ({
+      ...base,
+      start: `2026-07-${String(1 + n).padStart(2, "0")}`,
+      act: { number: "1", date: "2026-07-01" },
+    }));
+    expect(attesaPerTipo(dopo)).toEqual([
+      expect.objectContaining({ totale: 5, meta: 3, classi: [1, 2, 1, 1] }),
+    ]);
+    expect(attesaPerTipo(dopo.slice(1))).toEqual([]);
+  });
+
+  it("dice quali settimane non abbiamo letto e porta agli atti", () => {
+    apri();
+    expect(document.querySelectorAll(".acts-row")).toHaveLength(0);
+    const mute = screen.getAllByRole("button", { name: /non letta$/ });
+    expect(mute.length).toBe(perSettimana(ALBO_RECORDS).filter((r) => !r.letta).length);
+    expect(mute[0]).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /^Scuola, educazione/ }));
+    const params = new URLSearchParams(window.location.search);
+    expect(Object.fromEntries(params)).toMatchObject({ tema: "scuola_educazione" });
+    expect(params.get("vista")).toBeNull();
+  });
+
+  it("segue i filtri attivi", () => {
+    apri("&tipo=ordinanze");
+    const ordinanze = ALBO_RECORDS.filter((r) => familyOf(r) === "ordinanze");
+    expect(screen.getByRole("status")).toHaveTextContent(`${ordinanze.length} atti`);
+    expect(screen.queryByText("Delibere", { selector: "h3" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^il giorno più pieno/ }));
+    const giorno = new URLSearchParams(window.location.search).get("giorno");
+    expect(document.querySelectorAll(".acts-row")).toHaveLength(
+      ordinanze.filter((r) => r.start === giorno).length,
+    );
   });
 });

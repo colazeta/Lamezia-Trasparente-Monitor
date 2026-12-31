@@ -1,5 +1,5 @@
 
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, type ComponentType, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import {
   useGetOpendataFeedStatus,
@@ -18,7 +18,6 @@ import {
   ExternalLink,
   FileJson,
   Landmark,
-  Link2,
   Search,
   X,
 } from "lucide-react";
@@ -30,16 +29,16 @@ import {
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
+import { datasetTitle } from "@/components/opendata/sheet/datasetTitle";
+import { Nearby, SheetBar, SheetCover, type NearbyDataset } from "@/components/opendata/sheet/SheetFrame";
 import "./opendata.css";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import airportTourismDesk from "@/data/lameziaAirportTourismDesk.json";
 import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "@/data/lameziaOpenDataSeriesStatus";
 import {
   getOpenDataDownloads,
-  getOpenDataPrimaryDownload,
   type OpenDataPrimaryDownload,
 } from "@/data/openDataPrimaryDownload";
 import { getOpenDataDatasetFormats, OPEN_DATA_SOURCE_REGISTRY } from "@/data/openDataDatasetRegistry";
@@ -64,16 +63,8 @@ const MAGGIORE_PERRI_VALIDITY = { from: "2026-12-12", until: "2026-12-27" };
 const THEME_LIBRARY_HEADING_ID = "opendata-theme-library-title";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
-const research = () => import("@/components/opendata/ResearchDownloads");
-const ResearchDownloads = lazy(async () => ({ default: (await research()).ResearchDownloads }));
-const ResearchPreview = lazy(async () => ({ default: (await research()).ResearchPreview }));
-
-const GenericDatasetDetail = lazy(async () => ({
-  default: (await import("@/components/opendata/GenericDatasetDetail")).GenericDatasetDetail,
-}));
-
-const TouristStaysDatasetCard = lazy(async () => ({
-  default: (await import("@/components/opendata/TouristStaysDatasetCard")).TouristStaysDatasetCard,
+const ResearchDownloads = lazy(async () => ({
+  default: (await import("@/components/opendata/ResearchDownloads")).ResearchDownloads,
 }));
 
 const MobilityTravelInformation = lazy(async () => ({
@@ -100,35 +91,42 @@ const NurserySourceReferences = lazy(async () => ({
   default: (await import("@/components/opendata/NurserySourceReferences")).NurserySourceReferences,
 }));
 
-const AirTrafficDatasetCard = lazy(async () => ({
-  default: (await import("@/components/opendata/AirTrafficDatasetCard"))
-    .AirTrafficDatasetCard,
-}));
-const BoneMarrowDonationDatasetCard = lazy(async () => ({
-  default: (await import("@/components/opendata/BoneMarrowDonationDatasetCard")).BoneMarrowDonationDatasetCard,
-}));
-const ClimateTerritoryDatasetCard = lazy(async () => ({
-  default: (await import("@/components/opendata/ClimateTerritoryDatasetCard"))
-    .ClimateTerritoryDatasetCard,
-}));
-const DemographicTrendDatasetCard = lazy(async () => ({
-  default: (await import("@/components/opendata/DemographicTrendDatasetCard"))
-    .DemographicTrendDatasetCard,
-}));
-const FamiliesChildrenDatasetCard = lazy(async () => ({
-  default: (await import("@/components/opendata/FamiliesChildrenDatasetCard"))
-    .FamiliesChildrenDatasetCard,
-}));
-// Source metadata and limitations are rendered by the dedicated dataset card.
-const HouseholdCompositionDatasetCard = lazy(async () => ({
-  default: (
-    await import("@/components/opendata/HouseholdCompositionDatasetCard")
-  ).HouseholdCompositionDatasetCard,
-}));
-const ForeignResidentsDatasetCard = lazy(async () => ({
-  default: (await import("@/components/opendata/ForeignResidentsDatasetCard"))
-    .ForeignResidentsDatasetCard,
-}));
+// Ogni dataset ha una vista propria dentro la stessa scheda.
+const DATASET_VIEWS: Record<string, ComponentType> = {
+  "lamezia-air-traffic-monthly": lazy(async () => ({
+    default: (await import("@/components/opendata/AirTrafficDatasetCard")).AirTrafficDatasetCard,
+  })),
+  "ibmdr-donazione-midollo-2025": lazy(async () => ({
+    default: (await import("@/components/opendata/BoneMarrowDonationDatasetCard")).BoneMarrowDonationDatasetCard,
+  })),
+  "lamezia-climate-daily": lazy(async () => ({
+    default: (await import("@/components/opendata/ClimateTerritoryDatasetCard")).ClimateTerritoryDatasetCard,
+  })),
+  "lamezia-tourist-stays-2025": lazy(async () => ({
+    default: (await import("@/components/opendata/TouristStaysDatasetCard")).TouristStaysDatasetCard,
+  })),
+  "lamezia-demographic-trend": lazy(async () => ({
+    default: (await import("@/components/opendata/DemographicTrendDatasetCard")).DemographicTrendDatasetCard,
+  })),
+  "lamezia-household-composition-2023": lazy(async () => ({
+    default: (await import("@/components/opendata/HouseholdCompositionDatasetCard")).HouseholdCompositionDatasetCard,
+  })),
+  "lamezia-foreign-residents-age-sex": lazy(async () => ({
+    default: (await import("@/components/opendata/ForeignResidentsDatasetCard")).ForeignResidentsDatasetCard,
+  })),
+  "lamezia-families-children": lazy(async () => ({
+    default: (await import("@/components/opendata/FamiliesChildrenDatasetCard")).FamiliesChildrenDatasetCard,
+  })),
+  "istat-census-sections-lamezia-2023": lazy(async () => ({
+    default: (await import("@/components/opendata/CensusSectionsDatasetCard")).CensusSectionsDatasetCard,
+  })),
+  "beni-confiscati-lamezia-documentati": lazy(async () => ({
+    default: (await import("@/components/opendata/ConfiscatedAssetsDatasetCard")).ConfiscatedAssetsDatasetCard,
+  })),
+  "lamezia-pnrr-projects": lazy(async () => ({
+    default: (await import("@/components/opendata/PnrrProjectsDatasetCard")).PnrrProjectsDatasetCard,
+  })),
+};
 
 type OpenDataArchiveItem = {
   theme: OpenDataThemeCategory;
@@ -156,7 +154,7 @@ function getArchiveItems(): OpenDataArchiveItem[] {
 
 const archiveItems = getArchiveItems();
 const StatisticalAtlas = lazy(() => import("@/components/opendata/StatisticalAtlas"));
-const atlasCatalog = archiveItems.map(({dataset}) => ({id: dataset.id, label: dataset.label.replace(/ [·-] Lamezia Terme$/, "")}));
+const atlasCatalog = archiveItems.map(({dataset}) => ({id: dataset.id, label: datasetTitle(dataset.label)}));
 const downloadFormats = [...new Set(
   archiveItems.flatMap(({ files }) => files.map((file) => file.format)),
 )].sort();
@@ -440,9 +438,9 @@ export function Opendata() {
   );
 
   return (
-    <div className="civic-wrap od-page">
+    <div className={selectedArchiveItem ? undefined : "civic-wrap od-page"}>
 
-      {selectedArchiveItem ? <h1 className="sr-only">Open Data</h1> : (
+      {!selectedArchiveItem && (
       <>
         {selectedTheme && <h1>Open Data</h1>}
         {selectedTheme && !selectedArchiveItem && (
@@ -507,11 +505,12 @@ export function Opendata() {
           item={selectedArchiveItem}
           fileFormat={fileFormat}
           onBack={closeDataset}
+          onOpenDataset={(id) => selectDataset(id)}
         />
       ) : (
         <>
           <div className="od-tools" role="search" aria-label="Dataset del portale">
-            <div className="od-lookup">
+            <div className="od-lookup civic-search">
               <Search size={21} aria-hidden="true" />
               <label htmlFor="od-query" className="sr-only">Cerca tra i dataset del portale</label>
               <input
@@ -539,7 +538,7 @@ export function Opendata() {
                 </button>
               )}
             </div>
-            <div className="od-formats" role="group" aria-label="Formato di download">
+            <div className="od-formats civic-switch" role="group" aria-label="Formato di download">
               {["", ...downloadFormats].map((format) => (
                 <button
                   key={format}
@@ -800,7 +799,7 @@ function DatasetRow({
 }) {
   const metadataId = `${datasetButtonId(dataset.id)}-metadata`;
   const source = OPEN_DATA_SOURCE_REGISTRY.find((entry) => entry.id === dataset.sourceId);
-  const title = dataset.label.replace(/ [·-] Lamezia Terme$/, "").replace(/ ed eta$/, " ed età");
+  const title = datasetTitle(dataset.label);
   const period = datasetPeriod(dataset);
 
   return (
@@ -846,174 +845,79 @@ function DatasetRow({
   );
 }
 
+// In copertina bastano luogo, periodo e fonte: per questi il catalogo è più lungo del necessario.
+const COVERS: Record<string, { place?: string; when?: string; source?: string }> = {
+  "ibmdr-donazione-midollo-2025": { place: "Calabria e Italia" },
+  "istat-census-sections-lamezia-2023": { when: "2021 e 2023" },
+  "beni-confiscati-lamezia-documentati": { when: "Registro in corso", source: "ANBSC e fonti pubbliche" },
+  "lamezia-pnrr-projects": { when: "2021–2026", source: "Comune e OpenCUP" },
+  "lamezia-foreign-residents-age-sex": { source: "Comune, Open Data" },
+  "lamezia-families-children": { source: "Comune, Open Data" },
+};
+const coverPeriod = (dataset: OpenDataThemeDataset) =>
+  COVERS[dataset.id]?.when ?? datasetPeriod(dataset).replace(/^Periodo: /, "").replace(" (estratto ISTAT)", "");
+const NEARBY = 4;
+
+function nearbyDatasets({ dataset, theme }: OpenDataArchiveItem): NearbyDataset[] {
+  const others = archiveItems.filter((item) => item.dataset.id !== dataset.id);
+  const close = others.filter((item) => item.theme.id === theme.id);
+  const rest = others.filter((item) => item.theme.id !== theme.id);
+  const items = [...close, ...rest].map(({ dataset: next }) => ({
+    id: next.id, title: datasetTitle(next.label), detail: coverPeriod(next),
+  }));
+  return theme.id === "mobility-connections"
+    ? [{ id: "carburanti", title: "Carburanti", detail: "Prezzi per distributore", href: "/opendata/carburanti" }, ...items].slice(0, NEARBY)
+    : items.slice(0, NEARBY);
+}
+
 function DatasetDetailView({
   item,
   fileFormat,
   onBack,
+  onOpenDataset,
 }: {
   item: OpenDataArchiveItem;
   fileFormat: string;
   onBack: () => void;
+  onOpenDataset: (datasetId: string) => void;
 }) {
-  const isAirport = item.dataset.detailKind === "air-traffic-monthly";
-  const ownDownload =
-    isAirport ||
-    item.dataset.detailKind === "families-children" ||
-    (item.dataset.detailKind === "household-composition-2023" && (!fileFormat || fileFormat === "JSON")) ||
-    item.dataset.detailKind === "foreign-residents-age-sex";
-  const primaryDownload = ownDownload
-    ? null
-    : item.files.find((file) => file.format === fileFormat) ??
-      getOpenDataPrimaryDownload(item.dataset);
+  const { dataset, theme, files } = item;
+  const source = OPEN_DATA_SOURCE_REGISTRY.find((entry) => entry.id === dataset.sourceId);
+  const cover = COVERS[dataset.id];
+  const View = DATASET_VIEWS[dataset.id];
 
-  return (
-    <section
-      aria-label={`Scheda dataset: ${item.dataset.label}`}
-      className="od-detail scroll-mt-24 space-y-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-      id={DATASET_DETAIL_FOCUS_ID}
-      tabIndex={-1}
-    >
-      <div className="flex flex-wrap items-center gap-2">
-        <Button className="min-h-11" onClick={onBack} type="button" variant="ghost">
-          <ArrowLeft className="h-4 w-4" />
-          Torna ai dataset
-        </Button>
-        {item.files.filter((file) => file !== primaryDownload && file.url !== primaryDownload?.url
-          && ["XLSX", "ZIP"].includes(file.format)).map((file) => (
-          <a key={file.format} className="od-inline-link" href={file.url} download={file.downloadName}>
-            <Download size={16} aria-hidden="true" />{file.format === "ZIP" ? "ZIP ricerca" : "Excel"}
-          </a>
-        ))}
-        <DatasetShareLink item={item} key={item.dataset.id} />
-      </div>
-
-      {!isAirport ? (
-        <header className="border-b border-border pb-4">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="min-w-0">
-              {!item.dataset.detailKind && (
-                <h2
-                  className="title-section text-foreground"
-                  id="opendata-dataset-detail-title"
-                >
-                  {item.dataset.label}
-                </h2>
-              )}
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                <span>{item.dataset.sourceLabel}</span>
-                <span>{datasetPeriod(item.dataset)}</span>
-                {primaryDownload?.scope && <span>{primaryDownload.scope}</span>}
-              </div>
-              {item.dataset.id === "lamezia-pnrr-projects" && (
-                <Link href="/pnrr" className="od-inline-link">
-                  Esplora i progetti e le spese PNRR <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-              )}
-            </div>
-
-            {primaryDownload ? (
-              <Button asChild className="min-h-11 w-full shrink-0 md:w-auto" size="lg">
-                <a
-                  download={primaryDownload.downloadName}
-                  href={primaryDownload.url}
-                >
-                  <Download className="h-4 w-4" />
-                  Scarica dati <span aria-hidden="true">· {primaryDownload.format}</span>
-                </a>
-              </Button>
-            ) : null}
-          </div>
-        </header>
-      ) : null}
-
-      {item.files.some(({ format }) => format === "ZIP") && (
-        <Suspense fallback={null}>
-          <ResearchPreview key={item.dataset.id} id={item.dataset.id} />
-        </Suspense>
-      )}
-      <Suspense
-        fallback={
-          <ListSkeleton label="Caricamento dataset…" />
-        }
-      >
-        {item.dataset.detailKind === "climate-daily" ? (
-          <ClimateTerritoryDatasetCard />
-        ) : item.dataset.detailKind === "tourist-stays-2025" ? (
-          <TouristStaysDatasetCard />
-        ) : isAirport ? (
-          <AirTrafficDatasetCard />
-        ) : item.dataset.detailKind === "demographic-trend" ? (
-          <DemographicTrendDatasetCard />
-        ) : item.dataset.detailKind === "foreign-residents-age-sex" ? (
-          <ForeignResidentsDatasetCard />
-        ) : item.dataset.detailKind === "families-children" ? (
-          <FamiliesChildrenDatasetCard />
-        ) : item.dataset.detailKind === "bone-marrow-donation" ? (
-          <BoneMarrowDonationDatasetCard />
-        ) : item.dataset.detailKind === "household-composition-2023" ? (
-          <HouseholdCompositionDatasetCard title={item.dataset.label} />
-        ) : (
-          <GenericDatasetDetail dataset={item.dataset} />
-        )}
-      </Suspense>
-      {!isAirport && item.dataset.detailKind && (
-        <details className="border-t border-border text-sm text-muted-foreground">
-          <summary className="cursor-pointer py-3 font-semibold text-foreground">Descrizione del dataset</summary>
-          <p className="max-w-prose leading-6">{item.dataset.description}</p>
-        </details>
-      )}
-    </section>
-  );
-}
-
-function DatasetShareLink({ item }: { item: OpenDataArchiveItem }) {
-  const [copied, setCopied] = useState(false);
-  const [manualLink, setManualLink] = useState<string | null>(null);
-
-  async function copyLink() {
-    const appBase = new URL(import.meta.env.BASE_URL, window.location.origin);
-    const url = new URL("opendata/", appBase);
-    url.searchParams.set("tema", item.theme.id);
-    url.searchParams.set("dataset", item.dataset.id);
-    const shareUrl = url.href;
-
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setManualLink(null);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-      setManualLink(shareUrl);
-    }
+  function shareUrl() {
+    const url = new URL("opendata/", new URL(import.meta.env.BASE_URL, window.location.origin));
+    url.searchParams.set("tema", theme.id);
+    url.searchParams.set("dataset", dataset.id);
+    return url.href;
   }
 
   return (
-    <>
-      <Button
-        className="min-h-11"
-        id="opendata-copy-dataset-link"
-        onClick={copyLink}
-        type="button"
-        variant="outline"
-      >
-        <Link2 aria-hidden="true" className="h-4 w-4" />
-        Copia link
-      </Button>
-      <div className={copied || manualLink ? "w-full" : "sr-only"}>
-        <p className="text-sm text-muted-foreground" role="status">
-          {copied ? "Link copiato." : manualLink ? "Copia il link dalla casella qui sotto." : ""}
-        </p>
-        {manualLink ? (
-          <Input
-            aria-label="Link alla scheda Open Data"
-            className="mt-1 h-11 max-w-lg"
-            onFocus={(event) => event.currentTarget.select()}
-            readOnly
-            value={manualLink}
-          />
-        ) : null}
+    <section
+      aria-label={`Scheda dataset: ${dataset.label}`}
+      className="ds"
+      data-dataset={dataset.id}
+      id={DATASET_DETAIL_FOCUS_ID}
+      tabIndex={-1}
+    >
+      <SheetBar onBack={onBack} shareUrl={shareUrl} />
+      <SheetCover
+        id={dataset.id}
+        title={datasetTitle(dataset.label)}
+        place={cover?.place ?? "Lamezia Terme"}
+        facts={[coverPeriod(dataset), cover?.source ?? source?.label.replace(/^Fonte: /, "") ?? dataset.sourceLabel]}
+        files={files}
+        format={fileFormat}
+        scope={files[0]?.scope}
+      />
+      <div className="civic-wrap ds-body">
+        <Suspense fallback={<ListSkeleton label="Caricamento dataset…" />}>
+          {View && <View />}
+        </Suspense>
+        <Nearby items={nearbyDatasets(item)} onOpen={onOpenDataset} />
       </div>
-    </>
+    </section>
   );
 }
 
@@ -1092,11 +996,10 @@ function MunicipalCatalogResults({
         </div>
 
         {showSearch && (
-          <label className="relative mt-4 block">
-            <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <label className="civic-search mt-4">
+            <Search aria-hidden="true" />
             <span className="sr-only">Cerca nel catalogo comunale</span>
             <Input
-              className="h-11 bg-background pl-9"
               onChange={(event) => onSearch(event.target.value)}
               placeholder="Cerca nel catalogo"
               type="search"

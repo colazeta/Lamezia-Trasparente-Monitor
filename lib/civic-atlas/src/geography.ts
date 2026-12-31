@@ -24,6 +24,7 @@ export type GeoMatch = {
   label: string;
   kind:
     | "comune"
+    | "zona"
     | "quartiere"
     | "frazione"
     | "localita"
@@ -37,6 +38,10 @@ export type GeoMatch = {
   frameSource?: string;
   frameSourceUrl?: string;
   parentId?: string;
+  /** Zone del catalogo in cui cade, aggiunte dal sito: docs/geo/zone-di-analisi.md */
+  zoneIds?: string[];
+  /** Di un vecchio comune, come Nicastro: le sue zone, con la quota di residenti. La somma fa uno. */
+  townZones?: Record<string, number>;
   loc21?: string;
   sectionId?: string;
   /** Indicative INSPIRE map sheet of a public building point, not a parcel. */

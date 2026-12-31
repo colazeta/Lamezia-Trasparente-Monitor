@@ -2,7 +2,7 @@ import type { CSSProperties, MouseEventHandler, ReactNode, RefObject } from "rea
 import {
   Activity, ArrowLeft, BookOpen, Braces, BriefcaseBusiness, CalendarDays, ChartNoAxesCombined, ChevronRight,
   ClipboardList, CloudSun, Database, FileCheck, FileSearch, Handshake, HeartHandshake, Landmark, Lightbulb,
-  Library, ListChecks, ListTree, Mail, MapPin, Megaphone, Newspaper, PencilLine, Radar, Rss, Scale, ShieldCheck,
+  Library, ListChecks, ListTree, Mail, MapPin, MapPinned, Megaphone, Newspaper, PencilLine, Radar, Rss, Scale, ShieldCheck,
   Signpost, UsersRound,
   type LucideIcon,
 } from "lucide-react";
@@ -45,6 +45,7 @@ const icons = new Map<string, LucideIcon>([
   ["/opendata#ricerca", MapPin],
   ["/cronaca", Newspaper],
   ["/presidi", ShieldCheck],
+  ["/zone", MapPinned],
   ...Object.values(atlases).map(({ href, Icon }): [string, LucideIcon] => [href, Icon]),
 ]);
 
@@ -56,9 +57,9 @@ export interface Path {
 }
 
 /** Le strade che partono dalla raccolta: tutta la riga è cliccabile. */
-export function Paths({ label, items, wide = false }: { label: string; items: readonly Path[]; wide?: boolean }) {
+export function Paths({ label, items }: { label: string; items: readonly Path[] }) {
   return (
-    <nav className={wide ? "lx-list ap-paths ap-doors" : "lx-list ap-paths"} aria-label={label}>
+    <nav className="lx-list ap-paths" aria-label={label}>
       {items.map((item) => {
         const Icon = icons.get(item.href);
         return (

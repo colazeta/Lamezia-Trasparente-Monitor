@@ -37,13 +37,17 @@ describe("Collegamenti della memoria territoriale", () => {
   });
 
   it("esplicita l'unità statistica comune e non assegna sezioni dai quartieri o dalle sole inquadrature", () => {
-    const [context] = details("quartiere:sambiase");
-    expect(context.detail).toContain("Nicastro-Sambiase");
-    expect(readAtlasView(url(context.href).search)).toMatchObject({
-      place: "07916010008",
-      section: null,
-    });
+    // Sambiase intera sta in più zone: nessuna la rappresenta.
+    expect(details("quartiere:sambiase").map((l) => l.label)).not.toContain(
+      "Popolazione",
+    );
     const capizzaglie = details("quartiere:capizzaglie");
+    expect(capizzaglie[0].detail).toBe("Zona · Capizzaglie");
+    expect(readAtlasView(url(capizzaglie[0].href).search)).toMatchObject({
+      unit: "zone",
+      place: null,
+      section: "zona:capizzaglie",
+    });
     expect(capizzaglie.map((l) => l.label)).not.toContain("Calendario civico");
     const library = details("edificio:biblioteca-comunale").find(
       (l) => l.label === "Calendario civico",

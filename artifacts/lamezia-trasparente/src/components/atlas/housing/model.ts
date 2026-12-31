@@ -1,3 +1,4 @@
+import { nomiZone, zoneDiOmi } from "@/lib/zoneCitta";
 import market from "@/data/casa/market.json?raw";
 import spatial from "@/data/casa/geo.json?raw";
 import ctx from "@/data/casa/context.json?raw";
@@ -122,30 +123,11 @@ export const ratio = (
 export const unit = (m: Measure) => (m === "sale" ? "€/m²" : "€/m² al mese");
 export const basis = (v?: string) =>
   v === "L" ? "lorda" : v === "N" ? "netta" : "—";
-export const places: Dict<string> = {
-  B5: "Centro storico di Nicastro",
-  B6: "Centro di Nicastro",
-  C4: "Nicastro alta",
-  C5: "Bella · Madonna della Spina",
-  C6: "Nicastro ovest · Stadio e ospedale",
-  C7: "Nicastro sud · Via dei Bizantini",
-  D18: "Via del Progresso est",
-  D19: "Nicastro sud · Via Perugini",
-  D20: "Nicastro e Sambiase · Savutano",
-  D21: "Nicastro e Sambiase · Via Marconi",
-  D22: "Sambiase · Via delle Terme",
-  D23: "Centro di Sambiase",
-  E21: "Sant’Eufemia",
-  E25: "Area aeroportuale",
-  E26: "Lungomare",
-  E27: "Terme di Caronte · Bagni",
-  E28: "Via del Progresso sud",
-  E29: "Nicastro e Sambiase sud",
-  E9: "Magolà",
-  R2: "Zona rurale",
-};
+/** Il nome di una zona OMI viene dalle zone del catalogo che la abitano. */
+export const placeName = (z: string) =>
+  z === "R2" ? "Zona rurale" : nomiZone(zoneDiOmi(z)) || undefined;
 export const title = (z: string, i = last) =>
-  (G.index[times[i]] && i >= times.indexOf("20242") && places[z]) ||
+  (G.index[times[i]] && i >= times.indexOf("20242") && placeName(z)) ||
   (M.names[times[i]]?.[z] || z)
     .toLowerCase()
     .replace(/\x60/g, "’")

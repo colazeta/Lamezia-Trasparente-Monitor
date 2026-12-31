@@ -163,10 +163,10 @@ describe("PopulationHouseholdsPanel", () => {
     expect(onePersonCard).not.toBeNull();
     expect(fivePlusCard).not.toBeNull();
     expect(
-      within(onePersonCard as HTMLElement).getByText("8713"),
+      within(onePersonCard as HTMLElement).getByText("8.713"),
     ).toBeInTheDocument();
     expect(
-      within(fivePlusCard as HTMLElement).getByText("1603"),
+      within(fivePlusCard as HTMLElement).getByText("1.603"),
     ).toBeInTheDocument();
     expect(within(composition).getByText(/PF3–PF8 = PF1/i)).toBeInTheDocument();
     expect(
@@ -208,52 +208,13 @@ describe("PopulationHouseholdsPanel", () => {
     });
   });
 
-  it("keeps the verified 2023 composition visible when the annual API is unavailable", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: false,
-      status: 503,
-    });
+  it("stays out of the page when the annual API has nothing to show", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 503 });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<PopulationHouseholdsPanel />);
+    const { container } = render(<PopulationHouseholdsPanel />);
 
-    expect(
-      await screen.findByRole("heading", { name: "Come cambiano le famiglie" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Serie annuale non disponibile in questa sessione"),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("img", {
-        name: /Famiglie di Lamezia Terme per numero di componenti nel 2023/i,
-      }),
-    ).toBeInTheDocument();
-
-    const total = screen.getByText("Famiglie totali").closest("dl");
-    const onePerson = screen.getByText("Famiglie unipersonali").closest("dl");
-    const fivePlus = screen.getByText("Almeno 5 componenti").closest("dl");
-    expect(total).not.toBeNull();
-    expect(onePerson).not.toBeNull();
-    expect(fivePlus).not.toBeNull();
-    expect(
-      within(total as HTMLElement).getByText("27.591"),
-    ).toBeInTheDocument();
-    expect(
-      within(onePerson as HTMLElement).getByText("8.713"),
-    ).toBeInTheDocument();
-    expect(
-      within(fivePlus as HTMLElement).getByText("1.603"),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Scarica JSON/i })).toHaveAttribute(
-      "download",
-      "lamezia-famiglie-componenti-2023.json",
-    );
-    expect(
-      screen.getByRole("link", { name: /Verifica API annuale/i }),
-    ).toHaveAttribute("href", "/api/demographics/households");
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/demographics/households",
-      undefined,
-    );
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/demographics/households", undefined));
+    expect(container).toBeEmptyDOMElement();
   });
 });

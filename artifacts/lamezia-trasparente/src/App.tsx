@@ -3,7 +3,6 @@ import { Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 
-import { CivicHelperProvider } from "@/components/helper/CivicHelperContext";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { isProtectedAppPath } from "@/lib/authRouteMode";
@@ -72,7 +71,7 @@ function AppShell({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <TooltipProvider>
-          <CivicHelperProvider>{children}</CivicHelperProvider>
+          {children}
           <Toaster position="top-right" />
         </TooltipProvider>
       </ThemeProvider>

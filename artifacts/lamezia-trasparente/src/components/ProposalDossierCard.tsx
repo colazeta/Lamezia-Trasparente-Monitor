@@ -23,12 +23,13 @@ import {
   getCanonicalProposalPresentation,
 } from "@/data/propostePubbliche";
 import {
-  PROPOSAL_GEO_AREA_LABELS,
   PROPOSAL_GEO_PRECISION_LABELS,
   PROPOSAL_GEO_SCOPE_LABELS,
   getProposalGeography,
   isProposalGeoreferenced,
 } from "@/data/proposalGeography";
+import { useZoneDelleSchede } from "@/lib/zoneDelleSchede";
+import { nomiIndicati } from "@/lib/zoneDiLuogo";
 import {
   getProposalPaSemanticProfile,
   getProposalPrimaryPaSubject,
@@ -75,13 +76,27 @@ function MetadataItem({
 
 function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
   const geography = getProposalGeography(proposal.id);
+  const dove = useZoneDelleSchede()?.get(proposalDossierHref(proposal.id));
   if (!geography) return null;
+  // Il vecchio comune, quando la fonte non dice altro, vale per tutte le sue zone.
+  const zones = [
+    ...(dove?.precise ?? []).map(({ id, nome }) => ({ href: `/zone/${id}`, nome })),
+    ...(dove?.comuni ?? []).map(({ nome, zone }) => ({ href: "/zone", nome: `${nome}, ${zone.length} zone` })),
+  ].map(({ href, nome }) => (
+    <Link key={nome} className="font-semibold text-primary hover:underline" href={href}>
+      {nome}
+    </Link>
+  ));
 
   if (!isProposalGeoreferenced(proposal.id)) {
     return (
       <div className="border-t border-border flex flex-wrap items-baseline gap-x-3 gap-y-1 py-4 text-sm">
-        <span className="font-semibold text-foreground">Ambito cittadino</span>
-        <span>Non georeferenziata</span>
+        {zones.length ? zones : (
+          <>
+            <span className="font-semibold text-foreground">Ambito cittadino</span>
+            <span>Non georeferenziata</span>
+          </>
+        )}
         <span className="text-muted-foreground">{geography.label}</span>
       </div>
     );
@@ -94,11 +109,7 @@ function TerritoryBlock({ proposal }: { proposal: PublicProposal }) {
         <span>
           {PROPOSAL_GEO_SCOPE_LABELS[geography.scope]}
         </span>
-        {geography.areas.map((area) => (
-          <span key={area}>
-            {PROPOSAL_GEO_AREA_LABELS[area]}
-          </span>
-        ))}
+        {zones}
         <span className="text-muted-foreground">{geography.label}</span>
       </div>
 
@@ -364,7 +375,8 @@ export function ProposalDossierCard({
         : displayedEvent
           ? PROPOSAL_EVENT_LABELS[displayedEvent.type]
           : "Ultimo aggiornamento";
-  const locationLabel = georeferenced
+  const dove = useZoneDelleSchede()?.get(proposalDossierHref(proposal.id));
+  const locationLabel = dove ? nomiIndicati(dove) : georeferenced
     ? "Georeferenziata"
     : "Intera città · non georeferenziata";
   const statusLabel =

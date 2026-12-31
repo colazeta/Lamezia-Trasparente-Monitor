@@ -296,7 +296,7 @@ function Elenco({
         <p>Un fascicolo può avere più esiti. I segnali non provano irregolarità.</p>
       </div>
       <div className="mc-filters">
-        <label className="mc-search">
+        <label className="civic-search">
           <Search size={18} aria-hidden />
           <input
             aria-label="Cerca nei fascicoli"

@@ -246,10 +246,10 @@ function Equity({
           <Link
             href={
               comparisonUrl(query, undefined, "populationGap") +
-              "&livello=localita"
+              "&livello=zone"
             }
           >
-            località ISTAT
+            zona della città
           </Link>
           . Le altre aree hanno confini diversi.
         </p>

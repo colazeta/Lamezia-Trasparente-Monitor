@@ -4,6 +4,7 @@ import type { CivicSearchResult } from "@/lib/civicSearchIndex";
 export const MIN_CIVIC_QUERY_LENGTH = 2;
 
 export const CIVIC_RESULT_KIND_LABELS = {
+  zona: "Zona",
   memoria: "Memoria lametina",
   poesia: "Poesia dialettale",
   seduta: "Seduta",

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { zonaInPunto } from "../../../lib/zonaInPunto";
+import { etichetteRade, zonaCitta, zoneCitta } from "../../../lib/zoneCitta";
 import history from "./history.json";
 import sir from "./sir.json";
 import snapshot from "./snapshot.json";
@@ -108,18 +110,18 @@ export function distance(a: XY, b: XY) {
   return Math.hypot((a.x - b.x) * 86700, (a.y - b.y) * 111100);
 }
 // Orientation only. These anchors give no information on the source of a signal.
-export const places: [string, number, number][] = [
-  ["Nicastro", 38.974, 16.3194],
-  ["Sambiase", 38.969, 16.2805],
-  ["S. Eufemia", 38.924, 16.251],
-  ["Aeroporto", 38.903, 16.241],
-  ["S. Pietro Lametino", 38.87, 16.278],
-];
+export const places = etichetteRade(2.4).map(
+  ({ name, lat, lon }): [string, number, number] => [name, lat, lon],
+);
+/** I punti di riferimento per l’orientamento: frazioni e centri storici. */
+const anchors = zoneCitta
+  .filter((z) => z.tipo === "frazioni" || /centro storico|Lamezia$/.test(z.nome))
+  .map((z) => ({ name: z.nome, x: z.lon, y: z.lat }));
+export const zoneOf = (p: XY) => zonaInPunto([p.y, p.x]);
 export function relative(p: XY) {
-  const anchors = places.map(([name, y, x]) => ({ name, x, y }));
-  const closest = anchors.sort((a, b) => distance(a, p) - distance(b, p))[0];
+  const closest = [...anchors].sort((a, b) => distance(a, p) - distance(b, p))[0];
   const d = distance(closest, p);
-  if (d < 500) return "Entro 0,5 km dal riferimento " + closest.name;
+  if (d < 500) return "Entro 0,5 km da " + closest.name;
   const a = Math.atan2((p.x - closest.x) * 86700, (p.y - closest.y) * 111100);
   const sector = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][
     (Math.round((a * 4) / Math.PI) + 8) % 8
@@ -128,7 +130,8 @@ export function relative(p: XY) {
     fmt(d / 1000) +
     " km a " +
     sector +
-    (closest.name === "Aeroporto" ? " dell’aeroporto" : " di " + closest.name)
+    " di " +
+    closest.name
   );
 }
 export function inTown(p: XY) {
@@ -339,27 +342,17 @@ export const gridId = (p: XY) =>
   [Math.floor((p.x - 16.19) * 86.7), Math.floor((p.y - 38.82) * 111.1)].join(
     "-",
   );
-export function bounds(id: string): [[number, number], [number, number]] {
-  const [x, y] = id.split("-").map(Number);
-  return [
-    [38.82 + y / 111.1, 16.19 + x / 86.7],
-    [38.82 + (y + 1) / 111.1, 16.19 + (x + 1) / 86.7],
-  ];
-}
-export function cellLocation(id: string) {
-  const [[south, west], [north, east]] = bounds(id);
-  return relative({ x: (west + east) / 2, y: (south + north) / 2 });
-}
+/** Giorni distinti con episodi in ogni zona del catalogo. */
 export function recurrence(events: Episode[]) {
-  const cells = new Map<string, Episode[]>();
-  for (const e of events)
-    if (e.origin) {
-      const id = gridId(e.origin);
-      cells.set(id, [...(cells.get(id) ?? []), e]);
-    }
-  return [...cells]
+  const zones = new Map<string, Episode[]>();
+  for (const e of events) {
+    const zone = e.origin && zoneOf(e.origin);
+    if (zone) zones.set(zone.id, [...(zones.get(zone.id) ?? []), e]);
+  }
+  return [...zones]
     .map(([id, list]) => ({
       id,
+      name: zonaCitta(id)!.nome,
       list,
       days: new Set(list.map((e) => e.date)).size,
       years: new Set(list.map((e) => e.date.slice(0, 4))).size,
@@ -367,7 +360,7 @@ export function recurrence(events: Episode[]) {
     .filter((c) => c.days >= 2)
     .sort(
       (a, b) =>
-        b.days - a.days || b.years - a.years || a.id.localeCompare(b.id),
+        b.days - a.days || b.years - a.years || a.name.localeCompare(b.name),
     );
 }
 export function sourceFor(p: Reading) {
@@ -417,7 +410,9 @@ export function sourceFor(p: Reading) {
 export const at = (p: XY) => p.y.toFixed(3) + "° N · " + p.x.toFixed(3) + "° E";
 export const label = (e: Episode) =>
   e.record?.place ??
-  (e.origin ? "Zona " + gridId(e.origin) : "Luogo non localizzato");
+  (e.origin
+    ? (zoneOf(e.origin)?.nome ?? "Vicino al confine comunale")
+    : "Luogo non localizzato");
 export function polygon(o: Origin) {
   const ring = Array.from({ length: 48 }, (_, i) => {
     const a = (2 * Math.PI * i) / 48;
@@ -456,7 +451,8 @@ export function geo(events: Episode[]) {
           fonte_innesco: proof?.url ?? null,
           riferimento: proof?.locator ?? null,
           ente: proof?.authority ?? null,
-          zona: o ? gridId(o) : null,
+          zona: (o && zoneOf(o)?.nome) ?? null,
+          cella: o ? gridId(o) : null,
           limite: proof
             ? "Punto da fonte documentale"
             : o

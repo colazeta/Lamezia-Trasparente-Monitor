@@ -16,13 +16,15 @@ describe("Ricerca dei fogli", () => {
     }
     expect(ids("A-999")).toEqual([]);
   });
-  it("matches the actual OMI place queried, including secondary parts", () => {
-    expect(sheetPlace("B-75")).toBe("Centro di Sambiase");
-    expect(sheetPlace("C-14")).toBe("Sant’Eufemia");
-    expect(sheetPlace("A-21")).toBe("Centro di Nicastro");
+  it("trova la zona del catalogo, anche se occupa solo una parte del foglio", () => {
+    expect(sheetPlace("B-75")).toBe("Sambiase, centro storico");
+    expect(sheetPlace("C-14")).toBe("Sant’Eufemia Lamezia");
+    expect(sheetPlace("A-21")).toBe(
+      "Nicastro centro, Stazione di Nicastro, Nicastro, centro storico",
+    );
     expect(findSheets("nicastro storico")).toContainEqual({
       id: "A-21",
-      hint: "Centro storico di Nicastro",
+      hint: "Nicastro, centro storico",
       road: false,
     });
     for (const q of [
@@ -31,13 +33,13 @@ describe("Ricerca dei fogli", () => {
       "sant eufemia",
       "santeufemìa",
     ]) {
-      expect(findSheets(q)[0]).toEqual({
-        id: "C-14",
-        hint: "Sant’Eufemia",
+      expect(ids(q)).toContain("C-14");
+      expect(findSheets(q)[0]).toMatchObject({
+        hint: "Sant’Eufemia Lamezia",
         road: false,
       });
     }
-    expect(ids("sambiase").length).toBeGreaterThan(12);
+    expect(ids("sambiase")).toContain("B-75");
   });
   it("uses only street cells far from boundaries, deduplicating by sheet", () => {
     expect(findSheets("Corso Giovanni Nicotéra")).toEqual(

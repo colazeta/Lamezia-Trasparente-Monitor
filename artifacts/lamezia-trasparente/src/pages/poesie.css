@@ -1,354 +1,64 @@
-.poetry {
-  --ink: hsl(var(--foreground));
-  --paper: hsl(var(--background));
-  --sheet: color-mix(in srgb, hsl(var(--warning)) 4%, hsl(var(--card)));
-  --rust: color-mix(in srgb, hsl(var(--brand)) 72%, var(--ink));
-  --line: color-mix(in srgb, var(--ink) 16%, var(--sheet));
-  --faint: hsl(var(--muted-foreground));
-  --serif: Georgia, "Times New Roman", serif;
-  color: var(--ink);
-  padding: 0 0 3rem;
-  font-size: 1rem;
-  line-height: 1.55;
+/* Poesie e canti: un elenco di persone, poi la lettura a tutta pagina. */
+.pz-page {
+  width: min(100% - 2 * var(--civic-gutter, 1rem), 46rem);
+  margin: auto;
+  padding-bottom: 4rem;
   overflow-wrap: anywhere;
 }
-.poetry :is(button, a, summary, select) {
-  cursor: pointer;
+.pz-page a:focus-visible, .pz-page input:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
+.pz-page svg { flex: none; }
+.pz-count { margin-top: 12px; color: hsl(var(--muted-foreground)); font-size: var(--type-15); }
+.pz-page section { margin-top: 34px; }
+.pz-page section > h2 { font-size: var(--type-20); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+.pz-lead { margin-top: 6px; color: hsl(var(--muted-foreground)); font-size: var(--type-16); line-height: 1.5; }
+.pz-lead a { color: hsl(var(--primary)); font-weight: 600; }
+.pz-list { margin: 6px 0 0; padding: 0; list-style: none; }
+.pz-list a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 16px; min-height: 64px; padding: 13px 0; border-bottom: 1px solid hsl(var(--border)); }
+.pz-list strong { font: 400 var(--type-20)/1.2 Georgia, serif; letter-spacing: -.03em; }
+.pz-list small { grid-row: 2; font-size: var(--type-15); line-height: 1.45; color: hsl(var(--muted-foreground)); }
+.pz-list svg { grid-column: 2; grid-row: 1 / span 2; color: hsl(var(--primary)); }
+.pz-list a:hover strong { color: hsl(var(--primary)); }
+.pz-people small { color: hsl(var(--foreground)); }
+.pz-first small { font-family: Georgia, serif; font-style: italic; font-size: var(--type-16); }
+
+.pz-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0 18px; }
+.pz-top > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--type-15); font-weight: 600; }
+.pz-page article h1, article.pz-page > h1 { font: 400 clamp(2rem, 8.5vw, 3.375rem)/1.06 Georgia, serif; letter-spacing: -.05em; outline: none; text-wrap: balance; }
+.pz-by { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; font-size: var(--type-16); line-height: 1.6; }
+.pz-by a { color: hsl(var(--primary)); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.pz-by span { color: hsl(var(--muted-foreground)); }
+.pz-by b { font-weight: 650; }
+.pz-verses { margin: 26px 0 0; padding: 0; list-style: none; }
+.pz-verses li { padding: 9px 0; }
+.pz-verses span { display: block; }
+.pz-verses span:first-child { font: 400 var(--type-20)/1.35 Georgia, serif; letter-spacing: -.012em; }
+.pz-verses span:last-child { margin-top: 1px; color: hsl(var(--muted-foreground)); font-size: var(--type-16); line-height: 1.45; }
+.pz-glosses { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid hsl(var(--border)); font-size: var(--type-15); }
+.pz-glosses div { display: flex; gap: 7px; }
+.pz-glosses dt { font-weight: 700; }
+.pz-page blockquote { margin: 26px 0; font: 400 clamp(1.4375rem, 6vw, 1.9375rem)/1.35 Georgia, serif; letter-spacing: -.02em; white-space: pre-line; }
+.pz-note { margin-top: 14px; font-size: var(--type-17); line-height: 1.6; }
+.pz-credit { margin-top: 14px; color: hsl(var(--muted-foreground)); font-size: var(--type-14); line-height: 1.5; }
+.pz-method { margin-top: 34px; }
+.pz-source { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; margin-top: 8px; border-bottom: 1px solid hsl(var(--border)); color: hsl(var(--primary)); font-size: var(--type-15); font-weight: 600; }
+.pz-source:hover { text-decoration: underline; text-underline-offset: .2em; }
+.pz-words { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.pz-words a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 13px; border: 1px solid hsl(var(--border)); border-radius: var(--radius); background: hsl(var(--card)); font-size: var(--type-15); line-height: 1.3; }
+.pz-words a:hover { border-color: hsl(var(--primary)); color: hsl(var(--primary)); }
+.pz-more { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-top: 6px; color: hsl(var(--primary)); font-size: var(--type-15); font-weight: 600; }
+.pz-books { margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--type-17); line-height: 1.75; }
+.pz-next { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 14px; margin-top: 38px; padding: 18px; background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.pz-next small { grid-column: 1; font-size: var(--type-14); opacity: .82; }
+.pz-next strong { grid-column: 1; font: 400 var(--type-24)/1.15 Georgia, serif; letter-spacing: -.035em; }
+.pz-next svg { grid-column: 2; grid-row: 1 / span 2; }
+@media (min-width: 48rem) {
+  .pz-verses li { display: grid; grid-template-columns: 1.15fr 1fr; align-items: baseline; gap: 28px; padding: 6px 0; }
+  .pz-verses span:last-child { margin: 0; }
 }
-.poetry :is(button, a, input, select, summary):focus-visible {
-  outline: 3px solid hsl(var(--primary));
-  outline-offset: -3px;
-  border-radius: 4px;
-}
-.poetry :is(a, button):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.poetry svg {
-  flex-shrink: 0;
-}
-.pz-head,
-.pz-spread {
-  display: grid;
-  align-items: center;
-}
-.pz-head {
-  grid-template-columns: 58% 42%;
-  padding: 1rem 0;
-}
-.pz-head img {
-  width: 100%;
-  height: auto;
-  mix-blend-mode: multiply;
-}
-.dark .pz-head img {
-  mix-blend-mode: screen;
-  filter: invert(1) hue-rotate(180deg);
-}
-.pz-label {
-  font-size: .75rem;
-  font-weight: 700;
-  color: var(--rust);
-}
-.pz-head h1 {
-  font: bold clamp(2.4rem, 4.6vw, 4.5rem)/1.07 var(--serif);
-  letter-spacing: -0.05em;
-  margin: 0.55rem 0;
-}
-.pz-head h1 em {
-  color: var(--rust);
-  font-weight: 400;
-}
-.pz-head a,
-.pz-source,
-.pz-controls button,
-.pz-turn button,
-.pz-search,
-.pz-controls,
-.pz-turn,
-.pz-words {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.pz-head a,
-.pz-source {
-  width: fit-content;
-  font-size: 0.88rem;
-  font-weight: 600;
-  min-height: 44px;
-}
-.pz-spread {
-  grid-template-columns: minmax(18rem, 32%) 1fr;
-  align-items: stretch;
-  background: var(--sheet);
-  border-block: 1px solid var(--line);
-  box-shadow: 0 8px 24px -16px hsl(var(--foreground) / 0.22);
-}
-.pz-catalog {
-  background: hsl(var(--card));
-  border-right: 1px solid var(--line);
-  min-width: 0;
-  padding: 1.15rem 1rem 0;
-}
-.pz-filters {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 0.45rem;
-  margin-top: 0.55rem;
-}
-.pz-search,
-.pz-filters select {
-  border: 1px solid color-mix(in srgb, var(--ink) 32%, var(--sheet));
-  background: var(--sheet);
-  border-radius: 0.4rem;
-  padding: 0 0.6rem;
-  min-height: 44px;
-  min-width: 0;
-  color: var(--ink);
-}
-.pz-filters select {
-  font-size: 0.875rem;
-  text-overflow: ellipsis;
-}
-.pz-search input {
-  width: 100%;
-  min-width: 0;
-  height: 44px;
-  background: transparent;
-}
-.pz-search input::placeholder {
-  color: var(--faint);
-}
-.pz-controls {
-  justify-content: space-between;
-  font-size: 0.85rem;
-  color: var(--faint);
-  min-height: 3rem;
-}
-.pz-controls button {
-  font-weight: 600;
-  color: var(--rust);
-  min-height: 44px;
-}
-.pz-controls .pz-toggle {
-  display: none;
-}
-.pz-index {
-  position: relative;
-  max-height: clamp(28rem, 63vh, 42rem);
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.pz-index button {
-  display: grid;
-  grid-template-columns: 1.9rem 1fr;
-  width: 100%;
-  border-top: 1px solid var(--line);
-  padding: 0.9rem 0.65rem;
-  text-align: left;
-}
-.pz-index strong {
-  display: block;
-  font: 600 1.15rem/1.2 var(--serif);
-}
-.pz-index small,
-.pz-index button > span:first-child {
-  color: var(--faint);
-  font-size: 0.82rem;
-}
-.pz-index small {
-  display: block;
-  margin-top: 0.22rem;
-}
-.pz-index button[aria-current] {
-  background: color-mix(in srgb, var(--rust) 7%, var(--sheet));
-}
-.pz-index button[aria-current] strong {
-  color: var(--rust);
-}
-.poetry article {
-  min-width: 0;
-  background: linear-gradient(
-    90deg,
-    hsl(var(--warning) / 0.045),
-    transparent 4%
-  );
-  scroll-margin-top: 6rem;
-}
-.pz-turn {
-  justify-content: space-between;
-  padding: 0.75rem 1.2rem 0;
-  color: var(--faint);
-  font: italic 1rem var(--serif);
-}
-.pz-turn button {
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--ink);
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-}
-.pz-turn button:disabled {
-  opacity: 0.42;
-  cursor: default;
-}
-.pz-turn button:not(:disabled):hover {
-  background: var(--ink);
-  color: var(--sheet);
-}
-.pz-page,
-.pz-empty {
-  max-width: 44rem;
-  margin: auto;
-  padding: 0 clamp(1.25rem, 4vw, 4rem) 2rem;
-  text-align: center;
-}
-.pz-page h2 {
-  font: 600 clamp(2rem, 3.55vw, 3.3rem)/1.06 var(--serif);
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  margin: 0.6rem 0;
-}
-.pz-sign {
-  font: italic 1.3rem var(--serif);
-}
-.pz-page .save-button {
-  margin-top: 0.9rem;
-}
-.pz-page blockquote {
-  white-space: pre-line;
-  margin: 1.65rem auto 1.5rem;
-  width: fit-content;
-  max-width: 100%;
-  text-align: left;
-  font: italic clamp(1.35rem, 2.1vw, 1.85rem)/1.37 var(--serif);
-  color: var(--rust);
-}
-.pz-page blockquote::before {
-  content: "";
-  display: block;
-  width: 2.5rem;
-  height: 1px;
-  background: var(--rust);
-  margin: 0 auto 1.3rem;
-}
-.pz-note {
-  font: 1.14rem/1.55 var(--serif);
-  text-wrap: pretty;
-  text-align: left;
-}
-.pz-source {
-  background: var(--ink);
-  color: var(--sheet);
-  border-radius: 0.35rem;
-  padding: 0.65rem 1.1rem;
-  margin: 1.3rem auto 0.65rem;
-}
-.pz-credit {
-  color: var(--faint);
-  font-size: 0.84rem;
-  margin-top: 0.55rem;
-  text-wrap: balance;
-}
-.pz-page section {
-  border-top: 1px solid var(--line);
-  margin-top: 1.35rem;
-  padding-top: 1.1rem;
-}
-.pz-words {
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.1rem 1.1rem;
-  margin-top: 0.35rem;
-}
-.pz-words a {
-  font-size: 0.86rem;
-  padding: 0.6rem 0.15rem;
-  color: var(--faint);
-}
-.pz-words b {
-  font: 600 1.08rem var(--serif);
-  color: var(--ink);
-  margin-right: 0.2rem;
-}
-.pz-words .pz-all,
-.pz-empty button {
-  color: var(--rust);
-  font-weight: 600;
-}
-.poetry details {
-  font-size: 0.9rem;
-  max-width: 70ch;
-  color: var(--faint);
-  margin: 1rem 0;
-}
-.poetry summary {
-  font-weight: 600;
-  color: var(--ink);
-  padding: 0.75rem 0;
-}
-.poetry details p {
-  margin-bottom: 0.55rem;
-}
-@media (max-width: 780px) {
-  .pz-head {
-    grid-template-columns: 1fr;
-    padding-bottom: 0.5rem;
-    position: relative;
-  }
-  .pz-head h1 {
-    font-size: clamp(2rem, 7.8vw, 3.5rem);
-  }
-  .pz-head img {
-    position: absolute;
-    width: 37%;
-    right: 0;
-    bottom: 0.4rem;
-    max-width: 10rem;
-  }
-  .pz-head a {
-    margin-top: 0.7rem;
-  }
-  .pz-spread {
-    display: block;
-  }
-  .pz-catalog {
-    padding: 0.75rem 0.75rem 0;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-  .pz-controls .pz-toggle {
-    display: flex;
-  }
-  .pz-index[data-expanded="false"] {
-    display: none;
-  }
-  .pz-index {
-    max-height: 45vh;
-  }
-  .pz-turn {
-    padding: 0.6rem 0.85rem 0;
-  }
-  .pz-page {
-    padding: 0 1.1rem 1.25rem;
-  }
-  .pz-page h2 {
-    font-size: clamp(1.9rem, 7vw, 2.5rem);
-  }
-  .pz-page blockquote {
-    margin: 1.1rem auto;
-    font-size: 1.35rem;
-  }
-  .pz-empty {
-    padding-top: 2rem;
-  }
-  .pz-filters select {
-    font-size: 1rem;
-    padding: 0 0.3rem;
-  }
-  .pz-sign {
-    font-size: 1.13rem;
-  }
+
+/* La testata sta sulla griglia del sito, la lettura di una poesia è più stretta. */
+.pz-index { width: min(100% - 2 * var(--civic-gutter, 1rem), 75rem); }
+@media (min-width: 60rem) {
+  .pz-index > .civic-search { max-width: 32rem; }
+  .pz-index .pz-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
 }

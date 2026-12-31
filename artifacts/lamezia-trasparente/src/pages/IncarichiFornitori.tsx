@@ -33,7 +33,7 @@ function SearchBox({
   change: (value: string) => void;
 }) {
   return (
-    <div className="work-search">
+    <div className="work-search civic-search">
       <Search size={18} aria-hidden="true" />
       <input
         type="search"

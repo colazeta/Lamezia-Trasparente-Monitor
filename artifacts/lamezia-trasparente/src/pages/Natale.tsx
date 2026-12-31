@@ -6,7 +6,6 @@ import {
   giorni,
   pastorali,
   piatti,
-  versi,
   type Fonte,
   type Rimando,
 } from "@/data/natale";
@@ -110,8 +109,7 @@ export function Natale() {
             Natale <em>lametino</em>
           </h1>
           <p>
-            Le feste, i cibi, i canti e i versi di Nicastro, Sambiase e Sant’Eufemia,
-            dall’Immacolata all’Epifania.
+            Le feste, i cibi, i canti e i versi dall’Immacolata all’Epifania.
           </p>
           <nav aria-label="In questa pagina">
             <a href="#giorni">I giorni</a>
@@ -146,7 +144,7 @@ export function Natale() {
         <h2 id="na-tavola">A tavola</h2>
         <ul className="na-dishes">
           {piatti.map((dish) => (
-            <li key={dish.id}>
+            <li key={dish.id} id={dish.id}>
               <Picture name={dish.image} alt={dish.alt} />
               <h3>
                 {dish.title} <span>{dish.italian}</span>
@@ -162,7 +160,7 @@ export function Natale() {
         <h2 id="na-canti">I canti</h2>
         <div className="na-songs">
           {canti.map((song) => (
-            <article key={song.id}>
+            <article key={song.id} id={song.id}>
               <Picture name={song.image} alt={song.alt} />
               <h3>{song.title}</h3>
               <p>{song.text}</p>
@@ -181,41 +179,6 @@ export function Natale() {
 
       <section id="versi" aria-labelledby="na-versi">
         <h2 id="na-versi">I versi</h2>
-        <article className="na-poem" aria-labelledby="na-poem">
-          <img
-            src={imageOf(versi.image)}
-            alt={versi.alt}
-            width={1440}
-            height={720}
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="na-poem-body">
-            <header>
-              <h3 id="na-poem">{versi.title}</h3>
-              <p>{versi.intro}</p>
-              <p className="na-poem-note">{versi.notice}</p>
-            </header>
-            <div className="na-stanzas">
-              {versi.stanzas.map((lines) => (
-                <p key={lines[0]}>
-                  {lines.map((line) => (
-                    <span key={line}>{line} </span>
-                  ))}
-                </p>
-              ))}
-            </div>
-            <nav aria-labelledby="na-parole">
-              <p id="na-parole">Parole nel Vocabolario</p>
-              {versi.words.map((word) => (
-                <a key={word.href} href={word.href}>
-                  {word.label}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </article>
-        <h3 className="na-poets-title">Dai poeti lametini</h3>
         <Suspense fallback={null}>
           <NatalePoeti />
         </Suspense>
@@ -223,7 +186,7 @@ export function Natale() {
 
       <footer className="na-foot">
         <details>
-          <summary>Fonti, versi e illustrazioni</summary>
+          <summary>Fonti e illustrazioni</summary>
           <p>
             Raccolta parziale, basata sulla stampa locale e sui testi già
             presenti nel sito. Le usanze cambiano da un rione all’altro e da una
@@ -231,8 +194,7 @@ export function Natale() {
             appartiene la versione. Ultimo controllo delle fonti: {checkedLabel}.
           </p>
           <p>
-            «{versi.title}» e le illustrazioni sono realizzate con IA. Le immagini
-            sono di fantasia. La veduta
+            Le illustrazioni sono realizzate con IA e di fantasia. La veduta
             iniziale accosta luoghi che dal vero non si vedono insieme.
           </p>
         </details>

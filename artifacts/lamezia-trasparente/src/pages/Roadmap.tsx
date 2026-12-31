@@ -34,7 +34,7 @@ export function Roadmap() {
             key={status}
             href={status ? "/novita?vista=sezioni&stato=" + encodeURIComponent(status) : "/novita?vista=sezioni"}
             aria-current={(current?.status ?? "") === status ? "page" : undefined}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background"
           >
             {status ? status.charAt(0).toUpperCase() + status.slice(1) : "Tutte"}
             <span className="tabular-nums">{count}</span>

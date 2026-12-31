@@ -33,7 +33,7 @@
 .inc-sum small,
 .civic-workforce .inc-head {
   color: hsl(var(--muted-foreground));
-  font-size: 0.84rem;
+  font-size: var(--type-13);
   line-height: 1.35;
 }
 .inc-note {
@@ -45,21 +45,17 @@
   margin-block: 1.3rem 0.3rem;
 }
 .inc-controls > :is(select, button[aria-pressed]) {
-  border: var(--work-line);
-  border-radius: 0.65rem;
-  min-height: 2.875rem;
+  border: 1px solid hsl(var(--field-line));
+  border-radius: var(--radius);
+  min-height: var(--control-height);
   padding-inline: 0.8rem;
   background: hsl(var(--background));
-  font-size: 0.925rem;
+  font-size: var(--type-15);
 }
 .inc-controls > button[aria-pressed="true"] {
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
   border-color: transparent;
-}
-.inc-controls .work-search:focus-within {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
 }
 .inc-row {
   border-bottom: var(--work-line);
@@ -88,7 +84,7 @@
   width: 100%;
   color: hsl(var(--muted-foreground));
   font-weight: 400;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   scroll-margin-block: 6rem;
 }
 .civic-workforce .inc-row:hover {
@@ -99,7 +95,7 @@
   color: hsl(var(--primary));
 }
 .inc-row strong {
-  font-size: 1rem;
+  font-size: var(--type-16);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -119,7 +115,7 @@
 .inc-track span {
   display: block;
   height: 0.4rem;
-  border-radius: 1rem;
+  border-radius: var(--corner-sheet);
   background: hsl(var(--primary) / 0.1);
 }
 .inc-track {
@@ -142,7 +138,7 @@
 }
 .inc-stats dt {
   color: hsl(var(--muted-foreground));
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   line-height: 1.35;
 }
 .inc-stats dd {
@@ -164,7 +160,7 @@
   min-height: 2.75rem;
 }
 .inc-method small {
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 .inc-row + .work-fold {
   margin-top: 1rem;
@@ -183,7 +179,7 @@
   min-height: 2.75rem;
   border: var(--work-line);
   padding-inline: 0.5rem;
-  border-radius: 0.4rem;
+  border-radius: var(--radius);
   background: hsl(var(--background));
 }
 .supplier-actions,
@@ -202,7 +198,7 @@
 .supplier-profile .inc-stats small {
   display: block;
   font-weight: 400;
-  font-size: 0.84rem;
+  font-size: var(--type-13);
   letter-spacing: 0;
 }
 .supplier-overview {
@@ -236,7 +232,7 @@
   color: hsl(var(--primary));
 }
 .supplier-check-line span {
-  font-size: 0.8125rem;
+  font-size: var(--type-13);
   line-height: 1.35;
   font-weight: 580;
 }
@@ -250,7 +246,7 @@
 .supplier-check-info summary,
 .supplier-check-info a,
 .inc-evidence .work-links a {
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 .supplier-check-info > p,
 .supplier-check-info details[open] {
@@ -258,7 +254,7 @@
 }
 .supplier-check-info p,
 .supplier-manual dd {
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   color: hsl(var(--muted-foreground));
 }
 .supplier-hit {
@@ -278,11 +274,11 @@
 }
 .supplier-hit strong {
   color: hsl(var(--primary));
-  font-size: 1.05rem;
+  font-size: var(--type-17);
 }
 .supplier-hit small,
 .supplier-hit p {
-  font-size: 0.85rem;
+  font-size: var(--type-13);
 }
 .supplier-manual {
   margin-top: 0.65rem;
@@ -300,7 +296,7 @@
   grid-template-columns: 4.7rem minmax(0, 1fr);
   align-items: center;
   padding-block: 0.375rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
 }
 .supplier-years dd {
   display: grid;
@@ -324,7 +320,7 @@
   flex-wrap: wrap;
   padding: 0.65rem 0.8rem;
   background: hsl(var(--primary) / 0.055);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
 }
 .supplier-tender h3 span {
   font-weight: 500;
@@ -341,11 +337,11 @@
   align-items: flex-start;
   justify-content: space-between;
   padding-block: 0.3rem;
-  font-size: 1.025rem;
+  font-size: var(--type-16);
 }
 .supplier-tender .work-entry p {
   margin-block: 0.1rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
 }
 .supplier-tender .work-entry h4 + p {
   margin-top: 0;
@@ -368,7 +364,7 @@
 }
 @media (max-width: 46rem) {
   .inc-nav a {
-    font-size: 0.88rem;
+    font-size: var(--type-14);
   }
   .civic-workforce .inc-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 1.125rem;
@@ -393,23 +389,23 @@
   }
   .inc-controls > :is(select, button[aria-pressed]) {
     flex: 1 1 40%;
-    font-size: 0.87rem;
+    font-size: var(--type-14);
     padding-inline: 0.5rem;
     justify-content: center;
   }
   .inc-row strong {
-    font-size: 0.96rem;
+    font-size: var(--type-15);
   }
   .inc-row .inc-name small,
   .inc-count {
-    font-size: 0.84rem;
+    font-size: var(--type-13);
   }
   .supplier-tender .work-entry {
     padding-inline: 0;
     gap: 0.625rem;
   }
   .supplier-tender h3 {
-    font-size: 0.95rem;
+    font-size: var(--type-15);
   }
   .supplier-actions {
     margin-bottom: 0.65rem;
@@ -427,10 +423,10 @@
     grid-column: 1/-1;
   }
   .inc-stats dt {
-    font-size: 0.82rem;
+    font-size: var(--type-13);
   }
   .inc-stats dd {
-    font-size: 1.6rem;
+    font-size: var(--type-24);
   }
   .supplier-check-line {
     grid-template-columns: auto minmax(0, 1fr);
@@ -442,7 +438,7 @@
     gap: 0 1rem;
   }
   .supplier-hit strong {
-    font-size: 0.975rem;
+    font-size: var(--type-15);
   }
   .supplier-hit a {
     min-width: 0;
@@ -456,7 +452,7 @@
 }
 @media (max-width: 23rem) {
   .inc-controls > :is(select, button[aria-pressed]) {
-    font-size: 0.8125rem;
+    font-size: var(--type-13);
     padding-inline: 0.35rem;
   }
   .inc-nav {
@@ -464,13 +460,13 @@
   }
   .inc-nav a,
   .supplier-actions :is(a, button) {
-    font-size: 0.82rem;
+    font-size: var(--type-13);
   }
   .inc-row strong {
-    font-size: 0.88rem;
+    font-size: var(--type-14);
   }
   .inc-count,
   .inc-sum small {
-    font-size: 0.8rem;
+    font-size: var(--type-13);
   }
 }

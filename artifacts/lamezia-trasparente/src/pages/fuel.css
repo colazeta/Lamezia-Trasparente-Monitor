@@ -32,7 +32,7 @@
     margin: 0;
     color: var(--fuel-ink);
     background: var(--fuel-surface);
-    font: 16px/1.35 var(--app-font-sans);
+    font: var(--type-16)/1.35 var(--app-font-sans);
     --r: var(--fuel-rust);
     --n: var(--fuel-night);
     --l: var(--fuel-rule);
@@ -53,7 +53,7 @@
   button,
   select {
     min-height: 44px;
-    font-size: 14px;
+    font-size: var(--type-14);
     font-weight: 600;
   }
   a {
@@ -80,10 +80,10 @@
   }
   header {
     height: 60px;
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   header b {
-    font-size: 23px;
+    font-size: var(--type-22);
     letter-spacing: -1px;
   }
   header i {
@@ -100,7 +100,7 @@
     padding-block: 21px 23px;
   }
   .cap {
-    font-size: 12px;
+    font-size: var(--type-12);
     font-weight: bold;
     letter-spacing: 1.2px;
     color: var(--r);
@@ -121,7 +121,7 @@
   small,
   .muted {
     color: var(--fuel-muted);
-    font-size: 13px;
+    font-size: var(--type-13);
     font-weight: 400;
   }
   .hero small {
@@ -161,7 +161,7 @@
     margin-left: auto;
     background: var(--fuel-wash);
     color: var(--fuel-accent-deep);
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 0 9px;
     min-height: 38px;
   }
@@ -169,7 +169,7 @@
     background: var(--n);
     color: var(--fuel-panel-ink);
     padding: 19px;
-    border-radius: 14px;
+    border-radius: var(--corner-panel);
   }
   .panel small {
     color: var(--fuel-chart-label);
@@ -182,7 +182,7 @@
     letter-spacing: -2px;
   }
   .big i {
-    font: 16px var(--app-font-sans);
+    font: var(--type-16) var(--app-font-sans);
     letter-spacing: 0;
   }
   .panel select {
@@ -196,7 +196,7 @@
   .legend {
     justify-content: flex-start;
     flex-wrap: wrap;
-    font-size: 12px;
+    font-size: var(--type-12);
     gap: 15px;
     margin-top: 8px;
   }
@@ -232,7 +232,7 @@
     border: 0;
   }
   .summary strong {
-    font-size: 20px;
+    font-size: var(--type-20);
     display: block;
   }
   .row {
@@ -258,38 +258,38 @@
     background: var(--fuel-wash);
   }
   .date {
-    font-size: 14px;
+    font-size: var(--type-14);
     color: var(--b);
   }
   .title {
     margin: 13px 0;
   }
   .note {
-    font-size: 13px;
+    font-size: var(--type-13);
     line-height: 1.5;
     color: var(--fuel-muted);
   }
   .bar {
     height: 6px;
-    border-radius: 4px;
+    border-radius: var(--corner-mark);
     background: var(--fuel-fog);
     margin-top: 7px;
   }
   .bar div {
     height: 100%;
     background: var(--fuel-accent);
-    border-radius: 4px;
+    border-radius: var(--corner-mark);
   }
   .search {
     width: 100%;
     border: 1px solid var(--fuel-border);
     padding: 12px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     margin: 8px 0;
   }
   #map {
     height: 430px;
-    border-radius: 12px;
+    border-radius: var(--corner-panel);
     isolation: isolate;
     background: var(--fuel-fog);
   }
@@ -305,7 +305,7 @@
     min-height: 0;
   }
   footer {
-    font-size: 13px;
+    font-size: var(--type-13);
     padding: 18px 0 38px;
     border-top: 1px solid var(--l);
     margin-top: 24px;
@@ -322,7 +322,7 @@
   }
   dialog {
     border: none;
-    border-radius: 16px;
+    border-radius: var(--corner-sheet);
     padding: 20px;
     width: min(94vw, 510px);
     color: inherit;
@@ -337,7 +337,7 @@
   table {
     width: 100%;
     text-align: right;
-    font-size: 14px;
+    font-size: var(--type-14);
     border-collapse: collapse;
   }
   td,
@@ -369,7 +369,7 @@
     flex-wrap: wrap;
   }
   .panel p {
-    font-size: 13px;
+    font-size: var(--type-13);
     margin: 4px 0 12px;
   }
   .hero .cap {
@@ -396,7 +396,7 @@
     }
     nav button,
     .filters button {
-      font-size: 16px;
+      font-size: var(--type-16);
     }
     .filters {
       margin: 17px 0;
@@ -430,7 +430,7 @@
       margin-top: 23px;
     }
     .hero small {
-      font-size: 12px;
+      font-size: var(--type-12);
     }
     .hero .wrap {
       padding-left: 18px;
@@ -460,13 +460,13 @@
     }
     nav button,
     .filters button {
-      font-size: 13px;
+      font-size: var(--type-13);
     }
     .hero small {
-      font-size: 12px;
+      font-size: var(--type-12);
     }
     .summary strong {
-      font-size: 17px;
+      font-size: var(--type-17);
     }
   }
   .legend span:last-child {

@@ -1,12 +1,18 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
-import { DocumentedConfiscatedAssetsRegistry } from "@/components/DocumentedConfiscatedAssetsRegistry";
 import {
   DOCUMENTED_CONFISCATED_ASSETS_DATA_PATH,
   documentedConfiscatedAssetsRegistry,
   parseDocumentedConfiscatedAssetsRegistry,
 } from "@/data/documentedConfiscatedAssets";
+import { NOMI, immobili, lotti, titoloLotto } from "@/lib/beniImmobili";
+import { BeniConfiscati } from "@/pages/BeniConfiscati";
+
+vi.mock("@workspace/api-client-react", async (original) => ({
+  ...(await original<typeof import("@workspace/api-client-react")>()),
+  useListConfiscatedAssets: () => ({ data: undefined }),
+}));
 
 describe("documented confiscated-assets registry", () => {
   it("keeps evidence, map eligibility and ANBSC matching separate", () => {
@@ -57,23 +63,23 @@ describe("documented confiscated-assets registry", () => {
     );
   });
 
-  it("shows both contextual records, their sources and the mapping caveat", () => {
-    render(<DocumentedConfiscatedAssetsRegistry />);
-
-    expect(
-      screen.getByRole("heading", { name: "Primi siti di riuso documentati" }),
-    ).toBeInTheDocument();
+  it("shows each reopened asset as a card with its uses, manager and sources", () => {
+    render(<BeniConfiscati />);
     expect(screen.getAllByRole("article")).toHaveLength(2);
 
     const pensieri = screen.getByTestId(
       "documented-asset-pensieri-e-parole-via-dei-bizantini",
     );
+    expect(pensieri).toHaveAttribute("id", "pensieri-e-parole-via-dei-bizantini");
     expect(
       within(pensieri).getByRole("heading", { name: "Pensieri e Parole" }),
     ).toBeInTheDocument();
+    const usi = within(pensieri).getByRole("list", { name: "A che cosa serve oggi" });
     expect(
-      within(pensieri).getByText(/Via dei Bizantini 97–101/),
-    ).toBeVisible();
+      within(usi).getAllByRole("listitem").map((li) => li.textContent),
+    ).toEqual(["Autismo", "Contro l’azzardo", "Accoglienza"]);
+    expect(within(pensieri).getByText(/Via dei Bizantini 97–101/)).toBeVisible();
+    expect(within(pensieri).getByText("Comunità Progetto Sud", { selector: "dd" })).toBeVisible();
     expect(within(pensieri).getByText(/570\.000/)).toBeVisible();
 
     const lucky = screen.getByTestId(
@@ -81,24 +87,48 @@ describe("documented confiscated-assets registry", () => {
     );
     expect(within(lucky).getByText(/Via Sebastiano Guzzi 70/)).toBeVisible();
     expect(within(lucky).getByText(/599\.900/)).toBeVisible();
-
-    const coordinateLabels = screen.getAllByText("Coordinate:");
-    expect(coordinateLabels).toHaveLength(2);
-    for (const label of coordinateLabels) {
-      expect(label.closest("p")).toHaveTextContent(
-        /Coordinate: non pubblicate; verifica puntuale aperta/i,
-      );
-    }
-    expect(
-      screen.getAllByText(/nessun identificativo individuale attribuito/i),
-    ).toHaveLength(2);
-    expect(
-      screen.getByRole("link", { name: "Scarica il registro JSON" }),
-    ).toHaveAttribute("href", DOCUMENTED_CONFISCATED_ASSETS_DATA_PATH);
+    expect(screen.getAllByText(/Nessun codice ANBSC\s+collegato/)).toHaveLength(2);
     expect(
       screen.getAllByRole("link", {
         name: /Lamezia Terme, conclusi due interventi/i,
       }),
     ).toHaveLength(2);
+  });
+
+  it("keeps the published path of the pilot registry", () => {
+    expect(DOCUMENTED_CONFISCATED_ASSETS_DATA_PATH).toBe(
+      "/data/curated/territorio/beni_confiscati_lamezia_pilot.json",
+    );
+  });
+});
+
+describe("immobili confiscati", () => {
+  it("mette ogni immobile in una sola scheda", () => {
+    const schede = lotti();
+    expect(new Set(schede.map((s) => s.id)).size).toBe(schede.length);
+    expect(schede.flatMap((s) => s.immobili.map((i) => i.codice)).sort()).toEqual(
+      immobili.map((i) => i.codice).sort(),
+    );
+    for (const { immobili: gruppo, tipi, destinazione } of schede) {
+      expect(gruppo.every((i) => i.destinazione === destinazione)).toBe(true);
+      expect(tipi.reduce((n, [, v]) => n + v, 0)).toBe(gruppo.length);
+      expect(tipi.every(([tipo]) => NOMI[tipo])).toBe(true);
+    }
+  });
+
+  it("filtra per destinazione e apre il dettaglio della scheda", async () => {
+    render(<BeniConfiscati />);
+    const filtri = screen.getByRole("group", { name: "Destinazione" });
+    const vendita = within(filtri).getByRole("button", { name: /Alla vendita/ });
+    fireEvent.click(vendita);
+    expect(vendita).toHaveAttribute("aria-pressed", "true");
+    const attese = lotti().filter((s) => s.destinazione === "vendita");
+    const schede = [...document.querySelectorAll<HTMLButtonElement>(".bc-schede button")];
+    expect(schede).toHaveLength(attese.length);
+    expect(schede.every((s) => s.textContent!.includes("Alla vendita"))).toBe(true);
+    fireEvent.click(schede[0]);
+    const finestra = await screen.findByRole("dialog");
+    expect(finestra).toHaveTextContent(titoloLotto(attese[0]));
+    expect(within(finestra).getAllByRole("row")).toHaveLength(attese[0].immobili.length + 1);
   });
 });

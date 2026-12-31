@@ -14,21 +14,21 @@ import {
   type AtlanteIndicatorDefinition,
 } from "@/data/atlanteTerritoriale";
 import streets from "@/data/atlas-streets.json";
-import places from "@/data/atlas-places.json";
+import { zoneOfFeature } from "@/lib/spatial/censusZones";
+import { zoneCitta } from "@/lib/zoneCitta";
 
-export function locality(feature: AtlanteFeature) {
-  const id = feature.properties?.istat_location_2021?.loc21_id;
-  return id ? (places.places as Record<string, string>)[id] : undefined;
-}
+/** Il nome della zona in cui si trova una sezione. */
+export const locality = (feature: AtlanteFeature) =>
+  zoneOfFeature(feature)?.nome;
 
 type Street = (typeof streets.streets)[number];
 type Target =
-  | { type: "Indicatore" | "Località" | "Sezione"; value: string }
+  | { type: "Indicatore" | "Zona" | "Sezione"; value: string }
   | { type: "Via · circa"; value: Street };
 
 const icons = {
   Indicatore: ChartColumn,
-  Località: MapPin,
+  Zona: MapPin,
   Sezione: Pentagon,
   "Via · circa": Signpost,
 };
@@ -57,16 +57,15 @@ function entry(label: string, target: Target, category = "") {
 const roads = streets.streets.map((value) =>
   entry(value.name, { type: "Via · circa", value }),
 );
-const shortcuts = ["Nicastro-Sambiase", "Santa Eufemia Lamezia", "Fronti"];
+/** Prima di scrivere si vedono le zone più popolate. */
+const shortcuts = 4;
 type Entry = ReturnType<typeof entry>;
 
 function search(index: Entry[], query: string) {
   if (!query.trim()) {
-    return shortcuts.flatMap((name) =>
-      index.filter(
-        ({ label, target }) => target.type === "Località" && label === name,
-      ),
-    );
+    return index
+      .filter(({ target }) => target.type === "Zona")
+      .slice(0, shortcuts);
   }
   const words = fold(query);
   if (!words) return [];
@@ -119,13 +118,12 @@ export function AtlasSearch({
   const [open, setOpen] = useState(Boolean(query));
   const [limit, setLimit] = useState(pageSize);
   const index = useMemo(() => {
-    const linked = new Set(
-      features.map((f) => f.properties?.istat_location_2021?.loc21_id),
-    );
+    const linked = new Set(features.map(zoneOfFeature));
     return [
-      ...Object.entries(places.places)
-        .filter(([code]) => linked.has(code))
-        .map(([value, name]) => entry(name, { type: "Località", value })),
+      ...zoneCitta
+        .filter((zone) => linked.has(zone))
+        .sort((a, b) => b.residenti - a.residenti)
+        .map(({ id, nome }) => entry(nome, { type: "Zona", value: id })),
       ...indicators.map((x) =>
         entry(x.label, { type: "Indicatore", value: x.id }, x.categoryLabel),
       ),
@@ -178,7 +176,7 @@ export function AtlasSearch({
         return onSelect(target.value);
       case "Indicatore":
         return onIndicator(target.value);
-      case "Località":
+      case "Zona":
         return onLocality(target.value);
       case "Via · circa":
         return onStreet(target.value);
@@ -232,11 +230,11 @@ export function AtlasSearch({
         />
         <input
           ref={input}
-          aria-label="Cerca via, località, sezione o indicatore"
+          aria-label="Cerca via, zona, sezione o indicatore"
           aria-controls={expanded ? id : undefined}
           aria-describedby={id + "-help"}
           className="block h-11 w-full rounded-xl border border-border bg-slate-100/80 pl-10 pr-9 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/10 sm:text-sm dark:bg-muted"
-          placeholder="Cerca via, località o sezione"
+          placeholder="Cerca via, zona o sezione"
           type="text"
           autoComplete="off"
           enterKeyHint="search"
@@ -268,7 +266,7 @@ export function AtlasSearch({
         <div className="mt-2 text-xs" id={id}>
           <p role="status" className="mb-1 px-1 text-muted-foreground">
             {!query.trim()
-              ? "Località ISTAT 2021"
+              ? "Zone della città"
               : matches.length
                 ? matches.length === 1
                   ? "1 risultato"
@@ -319,9 +317,9 @@ export function AtlasSearch({
           </div>
           {query.trim() && (
             <p className="mt-1 px-1 leading-relaxed text-muted-foreground">
-              Località ISTAT 2021. Inquadrature indicative per{" "}
+              Inquadrature indicative per{" "}
               {streets.streets.length} di{" "}
-              {streets.total.toLocaleString("it-IT")} voci, senza attribuzione
+              {streets.total.toLocaleString("it-IT", { useGrouping: "always" })} voci, senza attribuzione
               alle sezioni.{" "}
               <a className="underline" href={streets.url}>
                 ANNCSU · 02/06/2026 · CC BY 4.0
