@@ -1,70 +1,94 @@
 import { useState } from "react";
 import snapshot from "@/data/donazioneMidollo2025.json";
+import { Bars, Choice, count, decimal, Figures, Night, Source, Values } from "./sheet/parts";
 
-const fmt = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
-type Metric = "recruitment_index" | "donation_index";
+const indexes = {
+  recruitment_index: {
+    title: "Nuovi donatori", unit: "ogni 10.000 residenti tra 18 e 35 anni",
+  },
+  donation_index: {
+    title: "Prime donazioni", unit: "ogni 10.000 donatori selezionabili",
+  },
+} as const;
+type Metric = keyof typeof indexes;
+
+const day = new Intl.DateTimeFormat("it-IT", { dateStyle: "medium", timeZone: "UTC" });
+const date = (value: string) => day.format(new Date(`${value}T00:00:00Z`));
 
 export function BoneMarrowDonationDatasetCard() {
   const [metric, setMetric] = useState<Metric>("recruitment_index");
   const calabria = snapshot.regions.find((row) => row.name === "Calabria")!;
-  const rows = [...snapshot.regions].sort((a, b) => b[metric] - a[metric]);
-  const max = Math.max(...rows.map((row) => row[metric]), snapshot.national[metric]);
-  const unit = metric === "recruitment_index" ? snapshot.units.recruitment : snapshot.units.donation;
+  const rows = [...snapshot.regions].sort((a, b) => b[metric] - a[metric] || a.name.localeCompare(b.name, "it"));
+  // A pari valore si divide la posizione.
+  const place = 1 + rows.filter((row) => row[metric] > calabria[metric]).length;
+  const { local } = snapshot;
   return (
-    <section className="space-y-5" aria-labelledby="donazione-midollo-heading">
-      <div>
-        <h3 id="donazione-midollo-heading" className="text-xl font-bold">Donazione di midollo osseo · {snapshot.year}</h3>
-        <p className="text-sm text-muted-foreground mt-1">Registro IBMDR: confronto territoriale, non numero di soci ADMO.</p>
-      </div>
-      <dl className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-border p-3">
-          <dt className="text-sm text-muted-foreground">Reclutamento · Calabria / Italia</dt>
-          <dd className="text-2xl font-bold">{fmt.format(calabria.recruitment_index)} / {fmt.format(snapshot.national.recruitment_index)}</dd>
-          <dd className="text-xs text-muted-foreground">per 10.000 residenti 18–35 anni</dd>
-        </div>
-        <div className="rounded-lg border border-border p-3">
-          <dt className="text-sm text-muted-foreground">Donazione · Calabria / Italia</dt>
-          <dd className="text-2xl font-bold">{fmt.format(calabria.donation_index)} / {fmt.format(snapshot.national.donation_index)}</dd>
-          <dd className="text-xs text-muted-foreground">per 10.000 donatori selezionabili</dd>
-        </div>
-      </dl>
-      <div>
-        <label htmlFor="donazione-midollo-metric" className="block text-sm font-semibold">Indicatore da confrontare</label>
-        <select id="donazione-midollo-metric" className="mt-1 min-h-11 rounded-md border border-border bg-background px-3 text-foreground" value={metric} onChange={(e) => setMetric(e.target.value as Metric)}>
-          <option value="recruitment_index">Indice di reclutamento</option>
-          <option value="donation_index">Indice di donazione</option>
-        </select>
-        <p className="mt-2 text-sm text-muted-foreground">{unit}. Italia: <strong>{fmt.format(snapshot.national[metric])}</strong>.</p>
-        <ul className="mt-3 space-y-2" aria-label="Confronto regionale">
-          {rows.map((row) => (
-            <li key={row.name} className={"grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_3rem] items-center gap-2 text-sm " + (row.name === "Calabria" ? "font-bold" : "")}>
-              <span>{row.name}</span>
-              <span aria-hidden="true" className="h-3 rounded bg-muted overflow-hidden"><span className="block h-full rounded bg-primary" style={{ width: `${100 * row[metric] / max}%`, opacity: row.name === "Calabria" ? 1 : .55 }} /></span>
-              <span className="text-right tabular-nums">{fmt.format(row[metric])}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <section className="rounded-lg border border-border p-4" aria-labelledby="donazione-midollo-local">
-        <h4 id="donazione-midollo-local" className="font-bold">Lamezia Terme</h4>
-        <p className="mt-1 text-sm">Donatori attivi, nuove iscrizioni e donazioni dei residenti: <strong>dato comunale non disponibile</strong>.</p>
-        <p className="mt-2 text-sm text-muted-foreground">Polo di reclutamento: {snapshot.local.recruitment_site.name}, {snapshot.local.recruitment_site.address}.</p>
-        <a className="inline-flex min-h-11 items-center text-sm text-primary underline" href={snapshot.local.recruitment_site.source_url}>Elenco ufficiale dei poli IBMDR</a>
+    <>
+      <Night
+        caption="Calabria"
+        control={
+          <Choice label="Indicatore da confrontare" value={metric} onChange={setMetric}
+            options={[["recruitment_index", "Reclutamento"], ["donation_index", "Donazione"]]} />
+        }
+        value={decimal(calabria[metric])}
+        unit={indexes[metric].unit}
+        aside={`Italia ${decimal(snapshot.national[metric])}`}
+        legend={[{ label: `Media italiana: ${decimal(snapshot.national[metric])}`, tone: "var(--ds-ink)", line: "solid" }]}
+        note={`${indexes[metric].title} nel ${snapshot.year}. La Calabria è ${place}ª su ${rows.length} territori.`}
+      >
+        <Bars
+          label="Confronto regionale"
+          mark={snapshot.national[metric]}
+          rows={rows.map((row) => ({
+            label: row.name.replace("Provincia autonoma di", "P. A."), value: row[metric],
+            text: decimal(row[metric]), strong: row === calabria,
+          }))}
+        />
+      </Night>
+
+      <section className="ds-part" aria-labelledby="marrow-italy">
+        <h2 id="marrow-italy">In Italia nel {snapshot.year}</h2>
+        <Figures items={[
+          { label: "Donatori attivi", value: count(snapshot.national.active_donors) },
+          { label: "Nuovi donatori", value: count(snapshot.national.new_donors) },
+          { label: "Prime donazioni", value: count(snapshot.national.first_donations) },
+        ]} />
       </section>
-      <details className="rounded-lg border border-border px-4">
-        <summary className="min-h-11 cursor-pointer content-center font-semibold">Iniziative locali rintracciate ({snapshot.local.campaigns.length})</summary>
-        <p className="text-sm text-muted-foreground">Inventario parziale di eventi annunciati o documentati; nessun conteggio di nuovi iscritti pubblicato nelle fonti citate.</p>
-        <ul className="divide-y divide-border">
-          {snapshot.local.campaigns.map((event) => (
-            <li key={event.start} className="py-3 text-sm">
-              <a className="text-primary underline" href={event.source_url}>{event.start}{event.end !== event.start ? ` – ${event.end}` : ""} · {event.venue}</a>
-              <p>{event.kind} · {event.status}</p>
-            </li>
-          ))}
-        </ul>
-      </details>
-      <p className="text-sm text-muted-foreground">I tassi descrivono il reclutamento e le donazioni, non la solidarietà individuale. I denominatori sono diversi; il confronto non dimostra le cause delle differenze. Abruzzo e Molise sono accorpati dalla fonte.</p>
-      <a className="inline-flex min-h-11 items-center text-sm text-primary underline" href={snapshot.source.url}>Fonte: IBMDR, Annual Report 2025, pp. 3 e 8</a>
-    </section>
+
+      <section className="ds-part" aria-labelledby="donazione-midollo-local">
+        <h2 id="donazione-midollo-local">A Lamezia Terme</h2>
+        <p>
+          Ci si iscrive al {local.recruitment_site.name}, {local.recruitment_site.address}. Non abbiamo
+          trovato i numeri dei residenti.
+        </p>
+        <a className="ds-link" href={local.recruitment_site.source_url}>Elenco ufficiale dei poli IBMDR</a>
+      </section>
+
+      <Values
+        title={`Iniziative in città (${local.campaigns.length})`}
+        caption="Iniziative locali rintracciate, elenco parziale"
+        head={["Quando", "Dove", "Che cosa"]}
+        text={[1, 2]}
+        rows={[...local.campaigns].reverse().map((event) => [
+          event.end !== event.start ? `${date(event.start)} – ${date(event.end)}` : date(event.start),
+          <a key="place" className="text-primary underline" href={event.source_url}>{event.venue}</a>,
+          `${event.kind} · ${event.status}`,
+        ])}
+      >
+        <p>Elenco parziale. Le fonti non dicono quanti si sono iscritti.</p>
+      </Values>
+
+      <Source id="ibmdr-donazione-midollo-2025"
+        from={[{ label: `${snapshot.source.publisher}, ${snapshot.source.title}, pp. 3 e 8`, url: snapshot.source.url }]}
+        licence={{ label: "Licenza aperta non dichiarata" }}
+      >
+        <p>{snapshot.units.recruitment}. {snapshot.units.donation}.</p>
+        <p>
+          I due indici hanno denominatori diversi. Il confronto non dimostra le cause delle
+          differenze e non misura la solidarietà delle persone.
+        </p>
+        <p>Abruzzo e Molise sono accorpati dalla fonte. I numeri non riguardano i soci ADMO.</p>
+      </Source>
+    </>
   );
 }

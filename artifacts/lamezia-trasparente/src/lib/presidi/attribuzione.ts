@@ -7,6 +7,8 @@ import { originiContratti } from "./originiContratti";
 import { originiPnrr, anagrafichePnrr } from "./originiPnrr";
 
 const criteri: Record<string, string> = {
+  "patrocini-importi": "Pubblicazione degli allegati della determina",
+  "piao-conteggio": "Aggiornamento del piano",
   "rinvii-bdncp": "Inizio pubblicazione dell’atto",
   "piano-superfici": "Approvazione del piano",
   "anac-avvio": "Inizio effettivo",

@@ -1,52 +1,8 @@
-.sessions-archive[data-view="prossime"] .sessions-index,
-.sessions-types[data-open="false"],
-.sessions-archive[data-view="archivio"] .sessions-calendar-column {
-  display: none;
-}
-.sessions-archive[data-view="archivio"] .sessions-index {
-  display: block;
-}
-@media (min-width: 64rem) {
-  .sessions-archive[data-view="calendario"] .sessions-index {
-    grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr);
-  }
-}
-.sessions-archive:has(.sp-nav) .sessions-toolbar {
-  gap: 0 0.5rem;
-  margin: 0 0 0.5rem;
-}
-.sp-nav,
-.sp-nav button,
-.sp-filter,
+/* Le sedute in arrivo stanno in cima all’elenco, con data e ora in evidenza. */
 .sp-month,
 .sp-topics strong {
   display: flex;
   align-items: center;
-}
-.sp-nav {
-  flex: 1;
-  justify-content: space-between;
-  gap: 0.45rem;
-}
-.sp-nav button,
-.sp-filter {
-  justify-content: center;
-  min-height: 3rem;
-  font-weight: 650;
-  font-size: clamp(0.78rem, 3.5vw, 0.95rem);
-  border-bottom: 3px solid transparent;
-}
-.sp-nav button[aria-pressed="true"],
-.sp-filter[aria-expanded="true"] {
-  border-color: currentColor;
-  color: hsl(var(--primary));
-}
-.sp-filter {
-  width: 44px;
-}
-.sp-nav ~ .sessions-types {
-  flex: 1 0 100%;
-  flex-wrap: wrap;
 }
 .sp-month,
 .sp-topics strong {
@@ -56,7 +12,7 @@
 .sp-month {
   padding: 0.65rem 1rem;
   background: hsl(var(--primary) / 0.09);
-  font-size: 0.9rem;
+  font-size: var(--type-14);
 }
 .sp-month strong::first-letter {
   text-transform: uppercase;
@@ -64,13 +20,13 @@
 .sp-month span,
 .sp-note,
 .sp-info p {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
 }
 .sp-row {
   display: grid;
   grid-template-columns: clamp(4.6rem, 20vw, 7.5rem) minmax(0, 1fr);
   border-bottom: 1px solid hsl(var(--border));
-  font-size: 0.95rem;
+  font-size: var(--type-15);
   overflow-wrap: anywhere;
 }
 .sp-row:hover,
@@ -89,12 +45,10 @@
 }
 .sp-row small {
   color: hsl(39 95% 78%);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   font-weight: 700;
 }
 .sp-row b {
-  font-size: 2rem;
+  font-size: var(--type-32);
   line-height: 1.15;
 }
 .sp-row time strong {
@@ -107,7 +61,7 @@
   padding: 1rem 1rem 0;
 }
 .sp-info h4 {
-  font-size: 1.15rem;
+  font-size: var(--type-18);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.03em;
@@ -132,7 +86,7 @@
 }
 .sp-topics strong {
   color: hsl(var(--primary));
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   margin-top: 0.45rem;
 }
 .sp-topics svg {
@@ -151,36 +105,13 @@
   .sp-topics {
     padding: 1.4rem;
   }
-  .sp-nav {
-    max-width: 28rem;
-    margin-right: 2rem;
-  }
 }
-@media (max-width: 47.99rem) {
-  .sessions-archive:has(.sp-nav) .sessions-toolbar {
-    gap: 0;
-  }
-  .sp-nav ~ .sessions-search {
-    flex: 0 0 44px;
-  }
-  .sp-nav ~ .sessions-search svg {
-    pointer-events: none;
-    left: 12px;
-  }
-  .sp-nav
-    ~ .sessions-search:not(:focus-within):has(input:placeholder-shown)
-    input {
-    width: 44px;
-    padding: 0;
-    color: transparent;
-    background: transparent;
-  }
-  .sp-nav ~ .sessions-search:not(:focus-within) input::placeholder {
-    color: transparent;
-  }
-  .sp-nav
-    ~ .sessions-search:is(:focus-within, :has(input:not(:placeholder-shown))) {
-    order: 1;
-    flex-basis: 100%;
-  }
+.sp-next { margin-bottom: 1.75rem; }
+.sp-all {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--type-15);
+  font-weight: 600;
+  color: hsl(var(--primary));
 }

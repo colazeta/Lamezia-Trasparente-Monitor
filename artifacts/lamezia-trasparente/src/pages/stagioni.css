@@ -37,7 +37,7 @@
   --sand: hsl(38 28% 62%);
   --win: hsl(39 100% 77%);
   --text: hsl(0 0% 100%);
-  border-radius: 20px;
+  border-radius: var(--corner-sheet);
   overflow: hidden;
   background: var(--sea);
   color: var(--text);
@@ -233,7 +233,7 @@
 }
 /* Due righe pronte: cambiando settimana il disegno non si sposta. */
 .sg-meaning {
-  font-size: 17px;
+  font-size: var(--type-17);
   line-height: 1.4;
   min-height: 2.8em;
   max-width: 22em;
@@ -244,11 +244,11 @@
   margin: 14px 0 0;
 }
 .sg-text dt {
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 .sg-text dd {
   margin: 0;
-  font-size: 21px;
+  font-size: var(--type-20);
   font-weight: 600;
 }
 .sg-pause {
@@ -311,8 +311,8 @@
   gap: 7px;
   min-height: 46px;
   border: 1px solid hsl(0 0% 100% / 40%);
-  border-radius: 12px;
-  font-size: 15px;
+  border-radius: var(--corner-panel);
+  font-size: var(--type-15);
   font-weight: 600;
   cursor: pointer;
 }
@@ -372,7 +372,7 @@
 .sg-year input:focus-visible {
   outline: 3px solid hsl(0 0% 100%);
   outline-offset: 3px;
-  border-radius: 9px;
+  border-radius: var(--radius);
 }
 .sg-year input::-webkit-slider-runnable-track {
   height: 92px;
@@ -382,21 +382,21 @@
   width: 26px;
   height: 92px;
   border: 2px solid hsl(0 0% 100%);
-  border-radius: 9px;
+  border-radius: var(--radius);
   background: hsl(0 0% 100% / 12%);
 }
 .sg-year input::-moz-range-thumb {
   width: 22px;
   height: 88px;
   border: 2px solid hsl(0 0% 100%);
-  border-radius: 9px;
+  border-radius: var(--radius);
   background: hsl(0 0% 100% / 12%);
 }
 .sg-months {
   display: flex;
   margin: 6px 0 0;
   padding: 0 13px;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .sg-months span {
   flex: 1;
@@ -409,7 +409,7 @@
   gap: 16px;
   min-height: 44px;
   margin: 12px 0 0;
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.4;
 }
 .sg-note button {
@@ -430,11 +430,11 @@
 }
 .sg-reading {
   margin: 24px 0 18px;
-  font-size: 18px;
+  font-size: var(--type-18);
 }
 .sg-reading strong {
   margin-right: 6px;
-  font: 400 26px/1 var(--serif);
+  font: 400 var(--type-24)/1 var(--serif);
 }
 .sg-plot {
   --plot: 240px;
@@ -451,11 +451,11 @@
 .sg-plot i {
   position: relative;
   flex: 1;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--corner-mark) var(--corner-mark) 0 0;
   background: hsl(var(--primary));
 }
 .sg-plot[data-floating] i {
-  border-radius: 4px;
+  border-radius: var(--corner-mark);
 }
 .sg-plot i[data-on] {
   background: hsl(var(--brand));
@@ -469,7 +469,7 @@
   position: absolute;
   left: calc(100% + 8px);
   color: var(--dim);
-  font-size: 13px;
+  font-size: var(--type-13);
   line-height: 0;
   white-space: nowrap;
 }
@@ -478,7 +478,7 @@
   justify-content: space-between;
   margin: 6px 58px 0 0;
   color: var(--dim);
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 
 .sg-memories {
@@ -497,7 +497,7 @@
 }
 .sg-memories h3 {
   margin: 0;
-  font-size: 24px;
+  font-size: var(--type-24);
   line-height: 1.2;
 }
 .sg-memories p {
@@ -512,7 +512,7 @@
   font-weight: 600;
 }
 .sg-memories a {
-  font-size: 15px;
+  font-size: var(--type-15);
   color: var(--dim);
 }
 .sg-link:hover {
@@ -551,7 +551,7 @@
 @media (max-width: 40rem) {
   .sg-modes button {
     gap: 5px;
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   .sg-memories li {
     grid-template-columns: minmax(0, 1fr);

@@ -23,6 +23,7 @@
   --fuel-fog: hsl(216.9 31.7% 92%);
   --fuel-border: hsl(215.6 26.2% 79.8%);
   --fuel-overlay: hsl(216.6 69.5% 11.6% / 0.6);
+  --fuel-panel-ink: hsl(0 0% 100%);
 
   * {
     box-sizing: border-box;
@@ -31,9 +32,7 @@
     margin: 0;
     color: var(--fuel-ink);
     background: var(--fuel-surface);
-    font:
-      16px/1.35 Arial,
-      sans-serif;
+    font: var(--type-16)/1.35 var(--app-font-sans);
     --r: var(--fuel-rust);
     --n: var(--fuel-night);
     --l: var(--fuel-rule);
@@ -54,7 +53,7 @@
   button,
   select {
     min-height: 44px;
-    font-size: 14px;
+    font-size: var(--type-14);
     font-weight: 600;
   }
   a {
@@ -73,7 +72,7 @@
     gap: 8px;
   }
   header,
-  main,
+  .body,
   .wrap {
     max-width: 1070px;
     margin: auto;
@@ -81,10 +80,10 @@
   }
   header {
     height: 60px;
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   header b {
-    font-size: 23px;
+    font-size: var(--type-22);
     letter-spacing: -1px;
   }
   header i {
@@ -101,26 +100,28 @@
     padding-block: 21px 23px;
   }
   .cap {
-    font-size: 11px;
+    font-size: var(--type-12);
     font-weight: bold;
     letter-spacing: 1.2px;
-    text-transform: uppercase;
     color: var(--r);
   }
+  :is(h1, h2, h3) {
+    color: inherit;
+  }
   h1 {
-    font: normal 46px/1 Georgia;
+    font: normal 46px/1 Georgia, serif;
     letter-spacing: -2.3px;
     margin: 9px 0;
   }
   h2 {
-    font-size: 21px;
-    letter-spacing: -0.7px;
+    font: var(--title-section);
+    letter-spacing: var(--title-track);
     margin: 0;
   }
   small,
   .muted {
     color: var(--fuel-muted);
-    font-size: 13px;
+    font-size: var(--type-13);
     font-weight: 400;
   }
   .hero small {
@@ -160,15 +161,15 @@
     margin-left: auto;
     background: var(--fuel-wash);
     color: var(--fuel-accent-deep);
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 0 9px;
     min-height: 38px;
   }
   .panel {
     background: var(--n);
-    color: var(--fuel-surface);
+    color: var(--fuel-panel-ink);
     padding: 19px;
-    border-radius: 14px;
+    border-radius: var(--corner-panel);
   }
   .panel small {
     color: var(--fuel-chart-label);
@@ -177,11 +178,11 @@
     color: var(--fuel-minimum);
   }
   .big {
-    font: 44px/1.25 Georgia;
+    font: 44px/1.25 Georgia, serif;
     letter-spacing: -2px;
   }
   .big i {
-    font: 16px Arial;
+    font: var(--type-16) var(--app-font-sans);
     letter-spacing: 0;
   }
   .panel select {
@@ -195,7 +196,7 @@
   .legend {
     justify-content: flex-start;
     flex-wrap: wrap;
-    font-size: 12px;
+    font-size: var(--type-12);
     gap: 15px;
     margin-top: 8px;
   }
@@ -231,7 +232,7 @@
     border: 0;
   }
   .summary strong {
-    font-size: 20px;
+    font-size: var(--type-20);
     display: block;
   }
   .row {
@@ -257,38 +258,38 @@
     background: var(--fuel-wash);
   }
   .date {
-    font-size: 14px;
+    font-size: var(--type-14);
     color: var(--b);
   }
   .title {
     margin: 13px 0;
   }
   .note {
-    font-size: 13px;
+    font-size: var(--type-13);
     line-height: 1.5;
     color: var(--fuel-muted);
   }
   .bar {
     height: 6px;
-    border-radius: 4px;
+    border-radius: var(--corner-mark);
     background: var(--fuel-fog);
     margin-top: 7px;
   }
   .bar div {
     height: 100%;
     background: var(--fuel-accent);
-    border-radius: 4px;
+    border-radius: var(--corner-mark);
   }
   .search {
     width: 100%;
     border: 1px solid var(--fuel-border);
     padding: 12px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     margin: 8px 0;
   }
   #map {
     height: 430px;
-    border-radius: 12px;
+    border-radius: var(--corner-panel);
     isolation: isolate;
     background: var(--fuel-fog);
   }
@@ -298,13 +299,13 @@
     border-radius: 100%;
   }
   .leaflet-popup-content button {
-    color: var(--b);
+    color: hsl(223.6 84.4% 47.6%);
   }
   .leaflet-control button {
     min-height: 0;
   }
   footer {
-    font-size: 13px;
+    font-size: var(--type-13);
     padding: 18px 0 38px;
     border-top: 1px solid var(--l);
     margin-top: 24px;
@@ -321,10 +322,11 @@
   }
   dialog {
     border: none;
-    border-radius: 16px;
+    border-radius: var(--corner-sheet);
     padding: 20px;
     width: min(94vw, 510px);
     color: inherit;
+    background: var(--fuel-surface);
   }
   dialog::backdrop {
     background: var(--fuel-overlay);
@@ -335,7 +337,7 @@
   table {
     width: 100%;
     text-align: right;
-    font-size: 14px;
+    font-size: var(--type-14);
     border-collapse: collapse;
   }
   td,
@@ -367,7 +369,7 @@
     flex-wrap: wrap;
   }
   .panel p {
-    font-size: 13px;
+    font-size: var(--type-13);
     margin: 4px 0 12px;
   }
   .hero .cap {
@@ -394,7 +396,7 @@
     }
     nav button,
     .filters button {
-      font-size: 16px;
+      font-size: var(--type-16);
     }
     .filters {
       margin: 17px 0;
@@ -428,7 +430,7 @@
       margin-top: 23px;
     }
     .hero small {
-      font-size: 12px;
+      font-size: var(--type-12);
     }
     .hero .wrap {
       padding-left: 18px;
@@ -439,7 +441,7 @@
     }
   }
   @media (max-width: 365px) {
-    main,
+    .body,
     header {
       padding-inline: 14px;
     }
@@ -458,13 +460,13 @@
     }
     nav button,
     .filters button {
-      font-size: 13px;
+      font-size: var(--type-13);
     }
     .hero small {
-      font-size: 11px;
+      font-size: var(--type-12);
     }
     .summary strong {
-      font-size: 17px;
+      font-size: var(--type-17);
     }
   }
   .legend span:last-child {
@@ -483,9 +485,6 @@
   .row b {
     white-space: nowrap;
   }
-  h2 {
-    font-weight: bold;
-  }
   header select {
     color: var(--b);
   }
@@ -494,4 +493,31 @@
       display: grid;
     }
   }
+}
+
+.dark .fuel {
+  --fuel-vermillion: hsl(14 92% 60%);
+  --fuel-accent: hsl(var(--primary));
+  --fuel-ink: hsl(var(--foreground));
+  --fuel-rust: hsl(14 80% 70%);
+  --fuel-surface: hsl(var(--background));
+  --fuel-rule: hsl(220 22% 24%);
+  --fuel-paper: hsl(24 22% 13%);
+  --fuel-umber: hsl(36 48% 93%);
+  --fuel-muted: hsl(var(--muted-foreground));
+  --fuel-caption: hsl(30 22% 76%);
+  --fuel-wash: hsl(220 40% 17%);
+  --fuel-accent-deep: hsl(216 94% 80%);
+  --fuel-fog: hsl(220 22% 20%);
+  --fuel-border: hsl(220 18% 42%);
+
+  /* La pompa resta la stessa: cambia solo il tratto, che sul fondo scuro sparirebbe. */
+  .pump {
+    --fuel-ink: hsl(212 30% 56%);
+    --fuel-rust: hsl(11.2 72.8% 33.1%);
+    --fuel-vermillion: hsl(10.4 77.7% 42.2%);
+  }
+}
+@media (pointer: coarse) {
+  .fuel > header a, .fuel footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }

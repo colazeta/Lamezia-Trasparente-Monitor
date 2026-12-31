@@ -31,7 +31,6 @@ import {
 import {
   addDays,
   approximate,
-  areas,
   available,
   calendarFile,
   categories,
@@ -45,7 +44,7 @@ import {
   foldRepeats,
   inRome,
   initial,
-  lasting,
+  showInMultiDayAgenda,
   lastEdition,
   localDate,
   periods,
@@ -53,11 +52,27 @@ import {
   selectEvents,
   sourceName,
   type Appointment,
+  type EventPlace,
   type Filters,
   type Period,
   type Row,
 } from "@/lib/vivere";
+import { zonaInPunto } from "@/lib/zonaInPunto";
+import { zoneInOrdine } from "@/lib/zoneCitta";
+import { comuneScritto, inZona } from "@/lib/zoneDiLuogo";
+import { SectionCover } from "@/components/layout/SectionCover";
 import "./vivere.css";
+
+const zoneOf = (place: EventPlace) => zonaInPunto(place.point);
+/** Senza un punto vale il nome scritto dalla fonte: «a Sant’Eufemia» è una delle sue zone. */
+const isIn = (place: EventPlace, id: string) =>
+  place.point ? zoneOf(place)?.id === id : inZona(comuneScritto(place.area), id);
+const inZone = (id: string) =>
+  id ? events.filter((e) => isIn(places[e.place], id)) : events;
+/** Solo le zone che hanno avuto almeno un appuntamento. */
+const zones = zoneInOrdine.filter((z) =>
+  events.some((e) => isIn(places[e.place], z.id)),
+);
 
 const AgendaMap = lazy(() => import("@/components/vivere/AgendaMap"));
 const path = "/vivere-lamezia";
@@ -103,62 +118,10 @@ function exportEvent(e: Appointment) {
   window.setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
 
-function Masthead() {
-  return (
-    <header className="vl-head">
-      <div>
-        <p>Agenda della città</p>
-        <h1>
-          Vivere <em>Lamezia</em>
-        </h1>
-        <div>Cosa fare in città, dal palco ai sentieri.</div>
-      </div>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 450 174"
-        preserveAspectRatio="xMaxYMax meet"
-      >
-        <circle cx="302" cy="85" r="67" fill="var(--poster-sun)" />
-        <path
-          d="M0 174Q88 142 154 84Q194 54 246 79L350 125L450 60V174Z"
-          fill="var(--poster-hills)"
-        />
-        <path
-          d="M40 174Q128 113 210 132T352 96T450 92V174Z"
-          fill="var(--poster-ridge)"
-        />
-        <g fill="var(--poster-ink)">
-          <path d="M176 174V99H191V86H203V99H218V86H230V99H247V174Z" />
-          <path d="M0 174Q120 129 234 151Q349 101 450 113V174Z" />
-          <path d="M92 174V115L118 98L144 115V174Z" />
-          <path d="M132 174V84H157V174ZM132 80L144 51L157 80Z" />
-        </g>
-        <path
-          d="M190 125V117A4 4 0 0 1 198 117V125ZM139 104V95A5 5 0 0 1 149 95V104Z"
-          fill="var(--poster-windows)"
-        />
-        <path
-          fill="var(--poster-arches)"
-          fillRule="evenodd"
-          d="M256 174V119H450V174ZM270 174V150a15 15 0 0 1 30 0V174ZM316 174V150a15 15 0 0 1 30 0V174ZM362 174V150a15 15 0 0 1 30 0V174ZM408 174V150a15 15 0 0 1 30 0V174Z"
-        />
-        <g
-          stroke="var(--poster-ink)"
-          fill="none"
-          strokeWidth="3"
-          strokeLinecap="round"
-        >
-          <path d="M186 43q12-4 18 7q3-13 18-14M362 39q10-2 17 7q2-12 16-14" />
-        </g>
-      </svg>
-    </header>
-  );
-}
-
 /** How full a day is, without counting what stays open for weeks. */
 const busy = (pool: Appointment[], date: string) => {
   const n = pool.filter(
-    (e) => !lasting(e) && e.start.slice(0, 10) === date,
+    (e) => !showInMultiDayAgenda(e) && e.start.slice(0, 10) === date,
   ).length;
   return n > 5 ? 3 : n > 2 ? 2 : n > 0 ? 1 : 0;
 };
@@ -274,7 +237,7 @@ function Month({ today, day, pool, choose }: DayPicker) {
 
 function When({ e, now }: { e: Appointment; now: string }) {
   const start = e.start.slice(0, 10);
-  if (lasting(e)) {
+  if (showInMultiDayAgenda(e)) {
     const open = start <= now.slice(0, 10);
     return (
       <span className="vl-time">
@@ -290,7 +253,12 @@ function When({ e, now }: { e: Appointment; now: string }) {
       {e.start.includes("T") ? (
         <>
           <time dateTime={e.start}>{e.start.slice(11)}</time>
-          {e.end && <small>fino alle {e.end.slice(11)}</small>}
+          {e.end?.includes("T") && (
+            <small>
+              fino alle {e.end.slice(11)}
+              {endsOn(e) !== start && " del " + shortDate(e.end)}
+            </small>
+          )}
         </>
       ) : (
         <small>Ora da confermare</small>
@@ -315,6 +283,7 @@ function Entry({
   locate: (venue: string) => void;
 }) {
   const place = places[e.place];
+  const area = zoneOf(place)?.nome ?? place.area;
   const Icon = symbols[e.category] ?? CalendarDays;
   const timed = e.start.includes("T");
   const past = ended(e, now);
@@ -334,7 +303,7 @@ function Entry({
           <span className="vl-location">
             <MapPin size={14} aria-hidden />
             {place.name}
-            {!place.name.includes(place.area) && " · " + place.area}
+            {!place.name.includes(area) && " · " + area}
           </span>
           <span className="vl-tags">
             <span className="vl-category">
@@ -488,9 +457,9 @@ export function VivereLamezia() {
     ? one
       ? [one]
       : []
-    : selectEvents(events, filters, now);
+    : selectEvents(inZone(filters.area), filters, now);
   const pool = selectEvents(
-    events,
+    inZone(filters.area),
     { ...filters, period: "next", day: "" },
     now,
     true,
@@ -500,10 +469,10 @@ export function VivereLamezia() {
     () =>
       singleId
         ? events.filter((e) => e.id === singleId)
-        : selectEvents(events, { ...filters, venue: "" }, now),
+        : selectEvents(inZone(filters.area), { ...filters, venue: "" }, now),
     [filters, now, singleId],
   );
-  const kinds = selectEvents(events, { ...filters, category: "" }, now);
+  const kinds = selectEvents(inZone(filters.area), { ...filters, category: "" }, now);
   const [lo, hi] = dateWindow(filters.period, today, filters.day);
   const folding =
     !singleId &&
@@ -512,8 +481,8 @@ export function VivereLamezia() {
   const rows: Row[] = folding
     ? foldRepeats(items)
     : items.map((event) => ({ event, others: [] }));
-  const open = rows.filter((r) => lasting(r.event));
-  const dated = rows.filter((r) => !lasting(r.event));
+  const open = rows.filter((r) => showInMultiDayAgenda(r.event));
+  const dated = rows.filter((r) => !showInMultiDayAgenda(r.event));
   const grouped = new Map<string, Row[]>();
   for (const r of dated.slice(0, limit)) {
     const key = r.event.start.slice(0, 10);
@@ -548,7 +517,9 @@ export function VivereLamezia() {
   const groups = [...grouped];
   return (
     <div className="vl civic-wrap">
-      <Masthead />
+      <SectionCover section="oggi" title="Vivere" accent="Lamezia">
+        <p>Cosa fare in città, dal palco ai sentieri.</p>
+      </SectionCover>
       {lastEdition && addDays(lastEdition, 7) < today && (
         <p className="vl-warning">
           L’ultima edizione risale al {localDate(lastEdition)}. Verifica
@@ -593,8 +564,10 @@ export function VivereLamezia() {
               onChange={(ev) => change({ area: ev.target.value, venue: "" })}
             >
               <option value="">Zone</option>
-              {areas.map((a) => (
-                <option key={a}>{a}</option>
+              {zones.map((z) => (
+                <option key={z.id} value={z.id}>
+                  {z.nome}
+                </option>
               ))}
             </select>
             <button

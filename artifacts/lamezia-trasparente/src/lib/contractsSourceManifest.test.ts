@@ -35,6 +35,21 @@ describe("contracts source manifest", () => {
     );
   });
 
+  it("keeps the municipal transparency migration visible without claiming ingestion", () => {
+    const source = getContractSourceById(
+      "comune-lamezia-amministrazione-trasparente",
+    );
+    expect(source?.official_url).toBe(
+      "https://comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente",
+    );
+    expect(source?.ingestion_status).toBe("not_implemented");
+    expect(source?.public_claim_level).toBe("none");
+    expect(source?.limitations.join(" ")).toMatch(/migrazione.*precedente/i);
+    expect(listIngestionReadySources().map((entry) => entry.id)).not.toContain(
+      source?.id,
+    );
+  });
+
   it("requires identity, authority and status fields for every source", () => {
     for (const source of contractsSourceManifest.sources) {
       expect(source.id.trim()).not.toBe("");

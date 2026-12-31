@@ -1,3 +1,4 @@
+import { zonaInPunto } from "@/lib/zonaInPunto";
 import { useEffect, useMemo } from "react";
 import {
   CircleMarker,
@@ -12,7 +13,6 @@ import "leaflet/dist/leaflet.css";
 
 import type { PublicProposal } from "@/data/propostePubbliche";
 import {
-  PROPOSAL_GEO_AREA_LABELS,
   PROPOSAL_GEO_PRECISION_LABELS,
   getProposalGeography,
   type ProposalGeoPoint,
@@ -110,12 +110,12 @@ export function ProposalMap({ proposals }: { proposals: readonly PublicProposal[
                   {point.label}
                 </div>
                 <div className="text-xs font-medium">
-                  {PROPOSAL_GEO_AREA_LABELS[point.area]}
+                  {zonaInPunto([point.latitude, point.longitude])?.nome}
                 </div>
-                <div className="font-mono text-[11px] text-muted-foreground">
+                <div className="font-mono text-xs text-muted-foreground">
                   {point.latitude.toFixed(5)}, {point.longitude.toFixed(5)}
                 </div>
-                <div className="text-[11px] text-muted-foreground">
+                <div className="text-xs text-muted-foreground">
                   {PROPOSAL_GEO_PRECISION_LABELS[point.precision]}
                 </div>
                 <div className="border-t border-border pt-2 text-xs text-muted-foreground">

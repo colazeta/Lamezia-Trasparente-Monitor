@@ -17,7 +17,7 @@ import {
 } from "@/lib/incarichiConsulenze";
 
 const euro = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
 });
 const day = (value: string) => value.split("-").reverse().join("/");
@@ -33,7 +33,7 @@ function SearchBox({
   change: (value: string) => void;
 }) {
   return (
-    <div className="work-search">
+    <div className="work-search civic-search">
       <Search size={18} aria-hidden="true" />
       <input
         type="search"

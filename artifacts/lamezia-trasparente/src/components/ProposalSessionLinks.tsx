@@ -9,7 +9,7 @@ import {
 
 function RelationEvidence({ relation }: { relation: ProposalSessionRelation }) {
   return (
-    <div className="mt-1 space-y-1 text-xs leading-relaxed text-muted-foreground">
+    <div className="mt-1 max-w-3xl space-y-1 text-sm leading-relaxed text-muted-foreground">
       <p>
         {relation.kind === "official_agenda_topic"
           ? "Calendarizzazione documentata · ordine del giorno ufficiale"
@@ -29,12 +29,19 @@ function RelationEvidence({ relation }: { relation: ProposalSessionRelation }) {
   );
 }
 
-export function ProposalSessionLinks({ proposalId }: { proposalId: string }) {
+export function ProposalSessionLinks({
+  proposalId,
+  heading: Heading = "h4",
+}: {
+  proposalId: string;
+  /** h2 nella pagina del dossier, h4 dentro una riga dell’archivio. */
+  heading?: "h2" | "h4";
+}) {
   const relations = getProposalSessionRelations(proposalId);
   if (!relations.length) return null;
   return (
-    <section aria-label="Sedute collegate" className="mt-3 rounded-lg border border-border p-3">
-      <h4 className="text-sm font-semibold">Sedute collegate</h4>
+    <section aria-label="Sedute collegate" className="mt-3 border-t border-border py-3">
+      <Heading className={Heading === "h2" ? "title-block" : "text-sm font-semibold"}>Sedute collegate</Heading>
       <ul className="mt-2 space-y-3">
         {relations.map((relation) => (
           <li key={relation.id}>
@@ -57,8 +64,8 @@ export function SessionProposalLinks({ sessionId }: { sessionId: string }) {
   const relations = getSessionProposalRelations(sessionId);
   if (!relations.length) return null;
   return (
-    <section aria-label="Proposte civiche collegate" className="mt-5 rounded-xl border border-border bg-card p-4 sm:p-5">
-      <h2 className="text-lg font-semibold">Proposte civiche collegate</h2>
+    <section aria-label="Proposte civiche collegate" className="mt-5 border-t border-border py-4 sm:py-5">
+      <h2 className="title-block">Proposte civiche collegate</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Consulta i dossier correlati senza confondere il collegamento con una decisione o un esito amministrativo.
       </p>

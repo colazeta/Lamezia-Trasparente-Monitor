@@ -30,20 +30,29 @@ import {
   searchPublications,
   type AlboRecord,
 } from "@/lib/alboRegister";
-import { romeDay } from "@/lib/scadenze";
+import { isPublicationAtReading, romeDay } from "@/lib/scadenze";
 import { isServiceFragment } from "@/lib/serviceFragments";
+import { AlboStatistiche } from "./AlboStatistiche";
 import "@/components/layout/civicDirectory.css";
 import "@/components/acts/acts.css";
 import "./alboRegistro.css";
 
 const STEP = 40;
-const count = new Intl.NumberFormat("it-IT");
+const count = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const actCount = (n: number) =>
   n === 1 ? "1 atto" : `${count.format(n)} atti`;
 const shortDay = new Intl.DateTimeFormat("it-IT", {
   day: "numeric",
   month: "short",
   year: "numeric",
+  timeZone: "Europe/Rome",
+});
+const readingTime = new Intl.DateTimeFormat("it-IT", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
   timeZone: "Europe/Rome",
 });
 const dayName = new Intl.DateTimeFormat("it-IT", {
@@ -74,6 +83,11 @@ const dates = [...new Set(ALBO_RECORDS.map((record) => record.start))]
 const months = [...new Set(dates.map((d) => d.day.slice(0, 7)))];
 const year = ALBO_RECORDS[0].number.slice(0, 4);
 const coverage = registerCoverage(year);
+const activeAtReading = new Set(
+  ALBO_RECORDS.filter((record) =>
+    isPublicationAtReading(record, alboRegister.observedAt),
+  ).map((record) => record.number),
+);
 
 /** Conta tutto il giorno anche quando il pulsante «Mostra altri» lo divide. */
 function byDay(records: readonly AlboRecord[], limit: number) {
@@ -115,6 +129,7 @@ export function Albo() {
   const cig = params.get("cig") === "1" ? "1" : "";
   const office = params.get("ufficio") ?? "";
   const view = params.get("vista") ?? "";
+  const activeOnly = params.get("attivi") === "1";
   const month =
     months.find((m) => m === params.get("mese")) ||
     date.slice(0, 7) ||
@@ -130,14 +145,17 @@ export function Albo() {
 
   const matches = useMemo(() => {
     const records = searchPublications({ q, theme }, TITLES).filter(
-      (r) => (!cig || r.cig) && (!office || officeName(r) === office),
+      (r) =>
+        (!cig || r.cig) &&
+        (!office || officeName(r) === office) &&
+        (!activeOnly || activeAtReading.has(r.number)),
     );
     if (date && view !== "Calendario")
       return records.filter((r) => r.start === date);
     // L’ordine dei numeri non coincide sempre con il giorno di pubblicazione.
     // Ordinare prima di paginare mantiene ogni giorno in un solo gruppo.
     return [...records].sort((a, b) => b.start.localeCompare(a.start));
-  }, [q, theme, date, cig, office, view]);
+  }, [q, theme, date, cig, office, view, activeOnly]);
   const familyCounts = useMemo(() => {
     const totals = new Map<string, number>();
     for (const record of matches) {
@@ -169,6 +187,7 @@ export function Albo() {
       cig,
       ufficio: office,
       vista: view,
+      attivi: activeOnly ? "1" : "",
       mese: params.get("mese") || "",
       mostra: "",
       ...patch,
@@ -178,12 +197,12 @@ export function Albo() {
     navigate(`/albo/${next.size ? `?${next}` : ""}`, { replace });
   }
 
-  const filtered = Boolean(cig || office || q || family || theme || date);
+  const filtered = Boolean(cig || office || q || family || theme || date || activeOnly);
   const observed = (
     <span>
       Ultima lettura{" "}
       <time dateTime={alboRegister.observedAt}>
-        {shortDay.format(new Date(alboRegister.observedAt))}
+        {readingTime.format(new Date(alboRegister.observedAt))}
       </time>
     </span>
   );
@@ -205,11 +224,31 @@ export function Albo() {
           <a className="acts-official" href={alboRegister.officialUrl}>
             Albo ufficiale <ExternalLink aria-hidden="true" />
           </a>
-          .
         </p>
       </SectionCover>
 
-      <div className="register-tools">
+      <div className="albo-window">
+        <div className="civic-switch" role="group" aria-label="Finestra delle pubblicazioni">
+          <button
+            type="button"
+            aria-pressed={!activeOnly}
+            onClick={() => update({ attivi: "", giorno: "", vista: "" })}
+          >
+            Archivio
+            <strong>{count.format(ALBO_RECORDS.length)}</strong>
+          </button>
+          <button
+            type="button"
+            aria-pressed={activeOnly}
+            onClick={() => update({ attivi: "1", giorno: "", vista: "" })}
+          >
+            In pubblicazione
+            <strong>{count.format(activeAtReading.size)}</strong>
+          </button>
+        </div>
+        <p>Atti nella finestra indicata dal Comune all’ultima lettura dell’archivio.</p>
+      </div>
+      <div className="register-tools civic-views">
         {["Registro", "Calendario", "Statistiche"].map((name) => (
           <button
             key={name}
@@ -249,7 +288,7 @@ export function Albo() {
             className="acts-search albo-search"
             onSubmit={(event) => event.preventDefault()}
           >
-            <label>
+            <label className="civic-search">
               <Search aria-hidden="true" />
               <input
                 type="search"
@@ -300,6 +339,7 @@ export function Albo() {
             </select>
             <button
               type="button"
+              className="albo-only"
               aria-pressed={!!cig}
               onClick={() => update({ cig: cig ? "" : "1" })}
             >
@@ -345,6 +385,7 @@ export function Albo() {
           <div className="acts-count">
             <p role="status">
               {actCount(found.length)}
+              {activeOnly && " · In pubblicazione all’ultima lettura"}
               {[
                 q,
                 office,
@@ -431,29 +472,7 @@ export function Albo() {
               </p>
             </section>
           ) : stats ? (
-            <section className="register-stats">
-              <h2>Atti per tipo</h2>
-              <p>Solo le pubblicazioni raccolte, con i filtri attivi.</p>
-              {ALBO_FAMILIES.filter((f) => !family || family === f.id).map(
-                (f) => {
-                  const n = familyCounts.get(f.id) || 0;
-                  return n ? (
-                    <button
-                      key={f.id}
-                      onClick={() => update({ tipo: f.id, vista: "" })}
-                    >
-                      {f.label}
-                      <meter
-                        aria-label={f.label}
-                        max={found.length}
-                        value={n}
-                      />
-                      {n}
-                    </button>
-                  ) : null;
-                },
-              )}
-            </section>
+            <AlboStatistiche records={found} anno={year} vai={update} />
           ) : (
             days.map(([day, { rows, total }]) => (
               <section key={day} aria-labelledby={`giorno-${day}`}>

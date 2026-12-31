@@ -1,115 +1,250 @@
-import { useEffect, useRef, useState } from "react";
-import { useLocation, useSearch } from "wouter";
-import {
-  ArrowUpRight,
-  BookA,
-  ChevronLeft,
-  ChevronRight,
-  List,
-  MapPin,
-  Search,
-  X,
-} from "lucide-react";
-import { localities } from "@/data/vocabolario";
-import hill from "@/assets/vocabolario.webp";
-import {
-  poems,
-  scopes,
-  searchPoems,
-  signatures,
-  type Poem,
-} from "@/data/poesie";
-import { nameOf, wordById } from "@/lib/vocabolario";
+import { useEffect, useRef, type ReactNode } from "react";
+import { Link, useLocation, useSearch } from "wouter";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { SectionCover } from "@/components/layout/SectionCover";
 import { SaveButton } from "@/components/favorites/SaveButton";
+import { canti, cantoById, collections, type Canto } from "@/data/canti";
+import { poems, searchPoems, signatures, type Poem } from "@/data/poesie";
+import { poets, type Poet } from "@/data/poeti";
+import { normalise, wordById } from "@/lib/vocabolario";
 import "./poesie.css";
 
-const unsigned = "Firma non indicata";
-const areaLabel = (area: Poem["area"]) =>
-  area === "lametino" ? "Lametino · area generica" : nameOf(area);
+const poemHref = (id: string) => "/poesie/?testo=" + encodeURIComponent(id);
+const poetHref = (name: string) => "/poesie/?firma=" + encodeURIComponent(name);
+const unsigned = "Dai giornali di primo Novecento";
+const poetByName = new Map(poets.map((poet) => [poet.name, poet]));
+const countOf = (n: number) => n + (n === 1 ? " poesia" : " poesie");
 
-function Reading({ poem }: { poem: Poem }) {
+// Prima chi ha una biografia, poi le firme di cui restano solo i versi.
+const names = [
+  ...poets.map((poet) => poet.name),
+  ...signatures.filter((name) => !poetByName.has(name)),
+];
+const cantoText = new Map(
+  canti.map((canto) => [
+    canto,
+    normalise(
+      [canto.title, collections[canto.group].title, ...canto.verses.flat()].join(" "),
+    ),
+  ]),
+);
+const poetText = new Map(
+  poets.map((poet) => [
+    poet.name,
+    normalise([poet.name, poet.trade, ...poet.life, ...(poet.books ?? [])].join(" ")),
+  ]),
+);
+
+function Row({ href, title, detail }: { href: string; title: string; detail: ReactNode }) {
   return (
-    <div className="po-page">
-      {poem.area === "lametino" ? (
-        <p className="po-label">{areaLabel(poem.area)}</p>
-      ) : (
-        <a
-          className="po-label inline-flex min-h-11 items-center gap-1"
-          href={"/atlante-territoriale/?luogo=" + encodeURIComponent(localities[poem.area].atlas)}
-          aria-label={nameOf(poem.area) + " nell’Atlante"}
-        >
-          <MapPin size={15} aria-hidden /> {nameOf(poem.area)}
-        </a>
+    <li>
+      <Link href={href}>
+        <strong>{title}</strong>
+        <small>{detail}</small>
+        <ArrowRight size={18} aria-hidden />
+      </Link>
+    </li>
+  );
+}
+
+function Source({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a className="pz-source" href={href} target="_blank" rel="noopener noreferrer">
+      {children} <ArrowUpRight size={16} aria-hidden />
+    </a>
+  );
+}
+
+/** Chi apre una scheda parte dall’inizio, con il titolo annunciato. */
+function useTop(key: string) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo?.({ top: 0, behavior: "instant" });
+  }, [key]);
+  return heading;
+}
+
+function Back({ children, save }: { children?: ReactNode; save?: ReactNode }) {
+  return (
+    <div className="pz-top">
+      {children ?? (
+        <Link href="/poesie/">
+          <ArrowLeft size={18} aria-hidden /> Poesie e canti
+        </Link>
       )}
-      <h2>{poem.title}</h2>
-      <p className="po-sign">{poem.author ?? unsigned}</p>
-      <SaveButton item={`p.${poem.id}`} />
+      {save}
+    </div>
+  );
+}
+
+function CantoReading({ canto }: { canto: Canto }) {
+  const heading = useTop(canto.id);
+  const collection = collections[canto.group];
+  const next = canti[(canti.indexOf(canto) + 1) % canti.length];
+  return (
+    <article className="pz-page">
+      <Back />
+      <h1 ref={heading} tabIndex={-1}>
+        {canto.title}
+      </h1>
+      <p className="pz-by">{collection.title} · 1893</p>
+      <ol className="pz-verses">
+        {canto.verses.map(([line, translation]) => (
+          <li key={line}>
+            <span lang="it-x-lametino">{line}</span>
+            <span lang="it">{translation}</span>
+          </li>
+        ))}
+      </ol>
+      {canto.glosses && (
+        <dl className="pz-glosses">
+          {canto.glosses.map(([word, meaning]) => (
+            <div key={word}>
+              <dt lang="it-x-lametino">{word}</dt>
+              <dd>{meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p className="pz-credit">{collection.credit}. La traduzione è nostra.</p>
+      <Source href={collection.url}>Guarda la pagina del 1893</Source>
+      <Link className="pz-next" href={poemHref(next.id)}>
+        <small>Il prossimo canto</small>
+        <strong>{next.title}</strong>
+        <ArrowRight size={20} aria-hidden />
+      </Link>
+    </article>
+  );
+}
+
+function PoemReading({ poem }: { poem: Poem }) {
+  const heading = useTop(poem.id);
+  const others = poems.filter((p) => p.author === poem.author);
+  const next = others[(others.indexOf(poem) + 1) % others.length];
+  const poet = poem.author ? poetByName.get(poem.author) : undefined;
+  return (
+    <article className="pz-page">
+      <Back save={<SaveButton item={`p.${poem.id}`} />} />
+      <h1 ref={heading} tabIndex={-1}>
+        {poem.title}
+      </h1>
+      <p className="pz-by">
+        {poem.author ? (
+          <Link href={poetHref(poem.author)}>{poem.author}</Link>
+        ) : (
+          "Firma non indicata"
+        )}
+        {poet && <span>{poet.trade}</span>}
+      </p>
       {poem.excerpt && (
         <blockquote cite={poem.url} aria-label="Estratto" lang="it-x-lametino">
           {poem.excerpt}
         </blockquote>
       )}
-      <p className="po-note">{poem.note}</p>
-      {poem.caution && <p className="po-credit">{poem.caution}</p>}
-      <a
-        className="po-source"
-        href={poem.url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Leggi nella fonte <ArrowUpRight size={17} aria-hidden />
-      </a>
-      <p className="po-credit">{poem.credit}</p>
-      {poem.author && poems.some((other) => other.id !== poem.id && other.author === poem.author) && (
-        <a
-          className="po-all inline-flex min-h-11 items-center text-sm font-semibold"
-          href={"/poesie/?firma=" + encodeURIComponent(poem.author) + "&testo=" + encodeURIComponent(poem.id)}
-        >
-          Sfoglia le poesie di {poem.author} →
-        </a>
-      )}
-      <section>
-        <h3 className="po-label">
-          {poem.dictionary ? "Parole del testo" : "Rimandi al Vocabolario"}
-        </h3>
-        <div className="po-words">
-          {poem.words.slice(0, 4).map((id) => {
+      <p className="pz-note">{poem.note}</p>
+      {poem.caution && <p className="pz-credit">{poem.caution}</p>}
+      <Source href={poem.url}>Leggi tutta la poesia nella fonte</Source>
+      <p className="pz-credit">{poem.credit}</p>
+      <section aria-labelledby="pz-words">
+        <h2 id="pz-words">Parole del testo</h2>
+        <ul className="pz-words">
+          {poem.words.slice(0, 8).map((id) => {
             const word = wordById.get(id)!;
             return (
-              <a key={id} href={"/vocabolario/?voce=" + encodeURIComponent(id)}>
-                <b>{word.lemma}</b> {word.italian}
-              </a>
+              <li key={id}>
+                <Link href={"/vocabolario/?voce=" + encodeURIComponent(id)}>
+                  <b>{word.lemma}</b> {word.italian}
+                </Link>
+              </li>
             );
           })}
-          {poem.dictionary && (
-            <a
-              className="po-all"
-              href={"/vocabolario/?testo=" + encodeURIComponent(poem.id)}
-            >
-              Tutte le voci ({poem.words.length}) →
-            </a>
-          )}
-        </div>
-        {!!poem.comparisons?.length && (
-          <details>
-            <summary className="po-label cursor-pointer">Per confronto</summary>
-            <div className="po-words">
-              {poem.comparisons.map((id) => {
-                const word = wordById.get(id)!;
-                return (
-                  <a key={id} href={"/vocabolario/?voce=" + encodeURIComponent(id)}>
-                    <b>{word.lemma}</b> {word.italian}
-                  </a>
-                );
-              })}
-            </div>
-          </details>
+        </ul>
+        {poem.words.length > 8 && (
+          <Link
+            className="pz-more"
+            href={"/vocabolario/?testo=" + encodeURIComponent(poem.id)}
+          >
+            Tutte e {poem.words.length} nel Vocabolario{" "}
+            <ArrowRight size={16} aria-hidden />
+          </Link>
         )}
-        <a className="po-credit inline-flex min-h-11 items-center underline" href="/vocabolario/?vista=proverbi">
-          Proverbi del Lametino
-        </a>
       </section>
-    </div>
+      {next !== poem && (
+        <Link className="pz-next" href={poemHref(next.id)}>
+          <small>{poem.author ? "Ancora " + poem.author : unsigned}</small>
+          <strong>{next.title}</strong>
+          <ArrowRight size={20} aria-hidden />
+        </Link>
+      )}
+    </article>
+  );
+}
+
+function PoetPage({ name }: { name: string }) {
+  const heading = useTop(name);
+  const poet: Poet | undefined = poetByName.get(name);
+  const own = searchPoems("", name);
+  return (
+    <article className="pz-page">
+      <Back />
+      <h1 ref={heading} tabIndex={-1}>
+        {name === "-" ? unsigned : name}
+      </h1>
+      {poet && (
+        <p className="pz-by">
+          <b>{poet.trade}</b>
+          {poet.years && <span>{poet.years}</span>}
+        </p>
+      )}
+      {name === "-" && (
+        <p className="pz-note">
+          Preghiere in versi a sant’Antonio, stampate su ’A Sbumba e su La
+          Nuova Stampa nei giorni della festa di giugno. Chiedono un marito, il
+          vino, meno tasse. Le ha trascritte Gaia Materazzo.
+        </p>
+      )}
+      {poet?.life.map((paragraph) => (
+        <p className="pz-note" key={paragraph}>
+          {paragraph}
+        </p>
+      ))}
+      {own.length > 0 && (
+        <section aria-labelledby="pz-own">
+          <h2 id="pz-own">Poesie</h2>
+          <ul className="pz-list">
+            {own.map((poem) => (
+              <Row key={poem.id} href={poemHref(poem.id)} title={poem.title} detail={poem.note} />
+            ))}
+          </ul>
+        </section>
+      )}
+      {poet?.reading && (
+        <Link className="pz-more" href={poet.reading.href}>
+          {poet.reading.label} <ArrowRight size={16} aria-hidden />
+        </Link>
+      )}
+      {poet?.books && (
+        <section aria-labelledby="pz-books">
+          <h2 id="pz-books">Libri</h2>
+          <ul className="pz-books">
+            {poet.books.map((book) => (
+              <li key={book}>{book}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {poet && (
+        <section aria-labelledby="pz-life">
+          <h2 id="pz-life">Fonti</h2>
+          {poet.sources.map((source) => (
+            <Source key={source.url} href={source.url}>
+              {source.label}
+            </Source>
+          ))}
+        </section>
+      )}
+    </article>
   );
 }
 
@@ -118,201 +253,122 @@ export function Poesie() {
   const params = new URLSearchParams(useSearch());
   const query = params.get("q") ?? "";
   const author = params.get("firma") ?? "";
-  const area = params.get("area") ?? "";
   const requestedId = params.get("testo");
   const requested = requestedId === "passata" ? "vita-passata" : requestedId;
-  const results = searchPoems(query, author, area);
-  const position = requested ? results.findIndex((p) => p.id === requested) : 0;
-  const active = results[position];
-  const [expanded, setExpanded] = useState(false);
-  const index = useRef<HTMLDivElement>(null);
-  const reader = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const list = index.current;
-    const row = list?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (
-      list &&
-      row &&
-      (row.offsetTop < list.scrollTop ||
-        row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight)
-    ) {
-      list.scrollTop = row.offsetTop - list.clientHeight / 3;
-    }
-  }, [active, expanded]);
+  const canto = requested ? cantoById.get(requested) : undefined;
+  if (canto) return <CantoReading canto={canto} />;
+  const poem = requested ? poems.find((p) => p.id === requested) : undefined;
+  if (poem) return <PoemReading poem={poem} />;
+  if (author === "-" || names.includes(author)) return <PoetPage name={author} />;
 
-  function change(key: string, value: string) {
-    const next = new URLSearchParams(params);
-    next.delete("testo");
-    if (value) next.set(key, value);
-    else next.delete(key);
-    navigate(path + (next.size ? "?" + next : ""), { replace: key === "q" });
-    setExpanded(true);
-  }
-  function select(poem: Poem, fromIndex = false) {
-    const next = new URLSearchParams(params);
-    next.set("testo", poem.id);
-    navigate(path + "?" + next);
-    setExpanded(false);
-    if (fromIndex)
-      requestAnimationFrame(() => {
-        reader.current?.focus({ preventScroll: true });
-        reader.current?.scrollIntoView?.({ block: "start" });
-      });
-  }
-  function reset() {
-    navigate(path);
-    setExpanded(false);
-  }
+  const tokens = normalise(query).split(" ").filter(Boolean);
+  const has = (text = "") => tokens.every((token) => text.includes(token));
+  const foundCanti = canti.filter((c) => has(cantoText.get(c)));
+  const foundPoems = tokens.length ? searchPoems(query) : [];
+  const foundPoets = names.filter((name) => has(poetText.get(name) ?? normalise(name)));
+  const papers = poems.filter((p) => !p.author);
+  const total = foundCanti.length + foundPoems.length + foundPoets.length;
+
   return (
-    <div className="poetry">
-      <div className="civic-wrap">
-        <header className="po-head">
-          <div>
-            <p className="po-label">
-              Antologia dialettale · {poems.length} poesie
-            </p>
-            <h1>
-              Le poesie <em>del Lametino</em>
-            </h1>
-            <a href="/grammatica/">Manuale di grammatica →</a>{" "}
-            <a href="/vocabolario/">
-              <BookA size={16} aria-hidden /> Vocabolario lametino
-            </a>
-          </div>
-          <img src={hill} width="1380" height="460" alt="" />
-        </header>
-        <div className="po-spread">
-          <div className="po-catalog">
-            <div className="po-search">
-              <Search size={18} aria-hidden />
-              <input
-                type="search"
-                aria-label="Cerca nelle poesie"
-                placeholder="Titolo, autore o parola"
-                value={query}
-                onChange={(e) => change("q", e.target.value)}
+    <div className="pz-page pz-index">
+      <SectionCover section="tradizioni" title="Poesie" accent="e canti">
+        <p>
+          Muratori, operai, geometri, impiegati. Quasi nessuno viveva di versi.
+        </p>
+      </SectionCover>
+      <label className="civic-search">
+        <Search size={18} aria-hidden />
+        <input
+          type="search"
+          aria-label="Cerca nelle poesie"
+          placeholder="Titolo, poeta, mestiere o parola"
+          value={query}
+          onChange={(e) =>
+            navigate(path + (e.target.value ? "?q=" + encodeURIComponent(e.target.value) : ""), {
+              replace: true,
+            })
+          }
+        />
+      </label>
+      {tokens.length > 0 && (
+        <p className="pz-count" role="status">
+          {total === 0 ? "Nessun risultato" : total === 1 ? "1 risultato" : total + " risultati"}
+        </p>
+      )}
+      {foundPoems.length > 0 && (
+        <section aria-labelledby="pz-found">
+          <h2 id="pz-found">Poesie</h2>
+          <ul className="pz-list">
+            {foundPoems.map((p) => (
+              <Row
+                key={p.id}
+                href={poemHref(p.id)}
+                title={p.title}
+                detail={p.author ?? "Firma non indicata"}
               />
-            </div>
-            <div className="po-filters">
-              <select
-                aria-label="Firma"
-                value={author}
-                onChange={(e) => change("firma", e.target.value)}
-              >
-                <option value="">Tutte le firme</option>
-                {signatures.map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-                <option value="-">{unsigned}</option>
-              </select>
-              <select
-                aria-label="Area documentata"
-                value={area}
-                onChange={(e) => change("area", e.target.value)}
-              >
-                <option value="">Tutte le aree</option>
-                {scopes.map((a) => (
-                  <option key={a} value={a}>
-                    {areaLabel(a)}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="po-controls">
-              <button
-                type="button"
-                className="po-toggle"
-                aria-expanded={expanded}
-                aria-controls="po-index"
-                onClick={() => setExpanded(!expanded)}
-              >
-                <List size={17} aria-hidden />{" "}
-                {expanded ? "Chiudi indice" : "Indice"}
-              </button>
-              <span role="status">
-                {results.length} {results.length === 1 ? "poesia" : "poesie"}
-              </span>
-              {(query || author || area) && (
-                <button onClick={reset}>
-                  <X size={14} aria-hidden /> Azzera
-                </button>
-              )}
-            </div>
-            <div
-              ref={index}
-              id="po-index"
-              className="po-index"
-              data-expanded={expanded}
-            >
-              {results.map((poem, i) => (
-                <button
-                  key={poem.id}
-                  aria-current={active === poem ? "true" : undefined}
-                  onClick={() => select(poem, true)}
-                >
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <strong>{poem.title}</strong>
-                    <small>{poem.author ?? unsigned}</small>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-          {active ? (
-            <article ref={reader} tabIndex={-1} aria-label="Lettura">
-              <div className="po-turn">
-                <button
-                  aria-label="Poesia precedente"
-                  disabled={position === 0}
-                  onClick={() => select(results[position - 1])}
-                >
-                  <ChevronLeft aria-hidden size={21} />
-                </button>
-                <span aria-live="polite">
-                  <span className="sr-only">{active.title} · </span>
-                  {position + 1} / {results.length}
-                </span>
-                <button
-                  aria-label="Poesia successiva"
-                  disabled={position === results.length - 1}
-                  onClick={() => select(results[position + 1])}
-                >
-                  <ChevronRight aria-hidden size={21} />
-                </button>
-              </div>
-              <Reading poem={active} />
-            </article>
-          ) : (
-            <div className="po-empty">
-              <p>
-                {requested
-                  ? "Poesia non trovata nella selezione."
-                  : "Nessuna poesia trovata."}
-              </p>
-              <button onClick={reset}>Mostra tutte le poesie</button>
-            </div>
+            ))}
+          </ul>
+        </section>
+      )}
+      {foundPoets.length > 0 && (
+        <section aria-labelledby="pz-poets">
+          <h2 id="pz-poets">I poeti</h2>
+          <ul className="pz-list pz-people">
+            {foundPoets.map((name) => {
+              const poet = poetByName.get(name);
+              const own = poems.filter((p) => p.author === name);
+              return (
+                <Row
+                  key={name}
+                  href={own.length === 1 && !poet ? poemHref(own[0].id) : poetHref(name)}
+                  title={name}
+                  detail={
+                    poet
+                      ? [poet.trade, poet.years].filter(Boolean).join(" · ")
+                      : own.length === 1
+                        ? own[0].title
+                        : countOf(own.length)
+                  }
+                />
+              );
+            })}
+            {!tokens.length && (
+              <Row href={poetHref("-")} title={unsigned} detail={countOf(papers.length) + " senza firma, dal 1904 al 1925"} />
+            )}
+          </ul>
+        </section>
+      )}
+      {foundCanti.length > 0 && (
+        <section aria-labelledby="pz-canti">
+          <h2 id="pz-canti">Canti raccolti nel 1893</h2>
+          {!tokens.length && (
+            <p className="pz-lead">
+              Li cantavano persone di cui nessuno scrisse il nome. Qui ci sono
+              per intero, con la traduzione.
+            </p>
           )}
-        </div>
-        <details>
-          <summary>Fonti e criteri di lettura</summary>
-          <p>
-            La raccolta è parziale. Le citazioni conservano la grafia delle
-            fonti. Per leggere il testo nel suo contesto, apri la fonte e cerca
-            il titolo o la pagina indicata.
-          </p>
-          <p>
-            L’area indica l’ambito documentato per i versi. «Lametino» raccoglie
-            i casi senza una localizzazione più precisa. Le firme seguono le
-            pubblicazioni, anche quando i nomi si somigliano.
-          </p>
-          <p>
-            Le parole del testo hanno un riscontro nel Vocabolario. Gli altri
-            rimandi suggeriscono confronti con voci documentate altrove.
-          </p>
-        </details>
-      </div>
+          <ul className="pz-list pz-first">
+            {foundCanti.map((c) => (
+              <Row
+                key={c.id}
+                href={poemHref(c.id)}
+                title={c.title}
+                detail={<span lang="it-x-lametino">{c.verses[0][0].replace(/[,:;]$/, "")}</span>}
+              />
+            ))}
+          </ul>
+        </section>
+      )}
+      {!total && (
+        <p className="pz-lead">
+          <Link href="/poesie/">Mostra tutto</Link>
+        </p>
+      )}
+      <p className="pz-credit pz-method">
+        Per i testi ancora protetti mostriamo pochi versi e rimandiamo alla
+        fonte. Le grafie sono quelle pubblicate.
+      </p>
     </div>
   );
 }

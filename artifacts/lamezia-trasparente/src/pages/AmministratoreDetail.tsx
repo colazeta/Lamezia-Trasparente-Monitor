@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { CouncilProfile } from "./CouncilProfile";
+import { CouncilProfile, CouncilTalk } from "./CouncilProfile";
+import { interventionsBy } from "@/data/sessionInterventions";
 import { applies, overlaps } from "@/lib/councilProfile";
 import { ProfileVotes } from "@/components/launch/SessionVotes";
 import { useRoute, Link } from "wouter";
@@ -16,7 +17,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowLeft,
-  CalendarClock,
   Briefcase,
   Euro,
   FileText,
@@ -26,13 +26,11 @@ import {
   History,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -41,6 +39,7 @@ import {
   isOfficialProfile,
   isOfficialList,
 } from "@/lib/institutionalStaticData";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 // Only approved, locally hosted portraits. No requests to third-party image servers.
 const portraits = import.meta.glob<string>("../assets/consiglieri/*.webp", {eager:true, import:"default"});
@@ -76,18 +75,10 @@ function formatDateRange(
 function formatAmount(value: number | null | undefined) {
   if (value === null || value === undefined) return "—";
   return new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(value);
-}
-
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p.charAt(0).toUpperCase())
-    .join("");
 }
 
 function Section({
@@ -213,12 +204,26 @@ function ProfilePage() {
   );
   if (!official && routeId === "salvatore-gennaro-vescio") {
     return <div className="civic-wrap people-profile">
-      <PageMeta title="Salvatore Gennaro Vescio" path="/amministratori/salvatore-gennaro-vescio" description="Voti documentati nel Consiglio comunale del 21 luglio 2026." />
+      <PageMeta title="Salvatore Gennaro Vescio" path="/amministratori/salvatore-gennaro-vescio" description="Voti documentati nel Consiglio comunale tra luglio e agosto 2026." />
       <h1 className="civic-title">Salvatore Gennaro Vescio</h1>
-      <p>Consigliere nella seduta del 21 luglio 2026. Questa scheda storica non attesta incarichi attuali.</p>
+      <p>Consigliere nelle sedute di luglio e agosto 2026. Questa scheda storica non attesta incarichi attuali.</p>
       <CouncilProfile person={{name:"Salvatore Gennaro Vescio",slug:routeId,organi:[],activities:[],votes:[],declarations:[],remunerations:[]}} year={year} setYear={setYear} tab={tab} setTab={setTab}/>
     </div>
   }
+  const back = (
+    <>
+      <Link href={`/amministratori${fromList}`} className="people-return">
+        <ArrowLeft className="h-4 w-4" />
+        Torna agli amministratori
+      </Link>
+      {typeof fromOrgano === "string" && /^[a-z0-9-]+$/.test(fromOrgano) && (
+        <Link className="people-return" href={`/organi/${fromOrgano}`}>
+          <ArrowLeft aria-hidden="true" size={16} />
+          Torna all’organo
+        </Link>
+      )}
+    </>
+  );
   return (
     <div className="civic-wrap people-profile">
       <PageMeta
@@ -226,20 +231,9 @@ function ProfilePage() {
         description="Incarichi, documenti, proposte censite e dati elettorali disponibili nel registro civico di Lamezia Terme."
         path={`/amministratori/${encodeURIComponent(routeId)}`}
       />
-      <div className="flex flex-wrap gap-x-6">
-        <Link href={`/amministratori${fromList}`} className="people-return">
-          <ArrowLeft className="h-4 w-4" />
-          Torna agli amministratori
-        </Link>
-        {typeof fromOrgano === "string" && /^[a-z0-9-]+$/.test(fromOrgano) && (
-          <Link className="people-return" href={`/organi/${fromOrgano}`}>
-            <ArrowLeft aria-hidden="true" size={16} />
-            Torna all’organo
-          </Link>
-        )}
-      </div>
+      {!official && back}
       {showLoading ? (
-        <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8">
+        <div className="border-t border-border py-6 md:py-8">
           <div className="flex flex-col sm:flex-row sm:items-start gap-5">
             <Skeleton className="h-16 w-16 rounded-full" />
             <div className="flex-1 space-y-3">
@@ -250,11 +244,8 @@ function ProfilePage() {
           </div>
         </div>
       ) : (isError && !official) || !official ? (
-        <Empty className="border bg-muted/20">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <User />
-            </EmptyMedia>
             <EmptyTitle className="font-display">
               Soggetto non trovato
             </EmptyTitle>
@@ -265,46 +256,36 @@ function ProfilePage() {
         </Empty>
       ) : (
         <>
-          <header className={council?"people-head cp-hero":"people-head"}>
-            <span className="people-initials" aria-hidden="true">
-              {portrait ? <img src={portrait} alt="" width={100} height={100}/> : initials(official.name)}
-            </span>
-            <div>
-              <h1 className="civic-title">{official.name}</h1>
-              <div className="flex flex-wrap items-baseline gap-2">
-                <p className="text-xl font-semibold">
-                  {official.roleTitle ||
-                    ROLE_LABELS[official.role] ||
-                    official.role}
-                </p>
-                {official.status === "cessato" && (
-                  <Badge variant="outline">Incarico cessato</Badge>
-                )}
-                {official.group && (
-                  <span className="text-muted-foreground">
-                    {official.group}
-                  </span>
-                )}
-              </div>
-              {civilDayKey(official.appointmentDate) && (
-                <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                  <CalendarClock className="h-4 w-4" aria-hidden="true" />
-                  Inizio incarico · {formatDate(official.appointmentDate)}
-                </div>
-              )}
-            </div>
-          </header>
+          <SectionCover
+            section="chi-governa"
+            back={back}
+            kicker={official.roleTitle || ROLE_LABELS[official.role] || official.role}
+            title={official.name}
+          >
+            {official.status === "cessato" && <p>Incarico cessato</p>}
+            {official.group && <p>{official.group}</p>}
+            {civilDayKey(official.appointmentDate) && (
+              <p>Inizio incarico · {formatDate(official.appointmentDate)}</p>
+            )}
+            {portrait && <img className="lumera-portrait" src={portrait} alt="" width={100} height={100} />}
+          </SectionCover>
 
           {council && <CouncilProfile person={official} year={year} setYear={setYear} tab={tab} setTab={setTab}/>}
           {showMandate && (!council || tab===3) && (
             <>
               {!council && <ProfileVotes slug={official.slug} />}
+              {!council && interventionsBy(official.slug).length > 0 && (
+                <section className="people-section cp">
+                  <h2>Interventi in Consiglio</h2>
+                  <div><CouncilTalk slug={official.slug} /></div>
+                </section>
+              )}
               <OfficialMandate key={official.slug} person={official} year={year} />
               <Link
-                href="/archivio-sedute"
+                href="/convocazioni"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
-                Consulta l’attività documentata nell’archivio consiliare
+                Tutte le sedute del Comune
                 <ChevronRight size={16} aria-hidden="true" />
               </Link>
             </>

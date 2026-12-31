@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { DemographicHouseholdsResponse } from "@workspace/api-client-react";
 import { FileJson, Home, Info, UsersRound } from "lucide-react";
-import { HouseholdCompositionDatasetCard } from "@/components/opendata/HouseholdCompositionDatasetCard";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -10,8 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { apiFetch, apiUrl } from "@/lib/apiBaseUrl";
+import { apiFetch } from "@/lib/apiBaseUrl";
 
 type SourceStatus = DemographicHouseholdsResponse["sourceStatus"];
 type HouseholdResponse = DemographicHouseholdsResponse;
@@ -19,7 +17,7 @@ type HouseholdResponse = DemographicHouseholdsResponse;
 function formatInteger(value: number | null) {
   return value === null
     ? "—"
-    : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(
         value,
       );
 }
@@ -28,6 +26,7 @@ function formatDecimal(value: number | null, digits = 2) {
   return value === null
     ? "—"
     : new Intl.NumberFormat("it-IT", {
+        useGrouping: "always",
         minimumFractionDigits: digits,
         maximumFractionDigits: digits,
       }).format(value);
@@ -36,7 +35,7 @@ function formatDecimal(value: number | null, digits = 2) {
 function formatPercent(value: number | null) {
   return value === null
     ? "—"
-    : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value)}%`;
+    : `${new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value)}%`;
 }
 
 function formatSourceDate(value: string) {
@@ -65,17 +64,14 @@ function statusLabel(status: SourceStatus) {
   }
 }
 
+/** Compare solo quando l’archivio risponde: senza dati non annuncia l’assenza. */
 export function PopulationHouseholdsPanel() {
   const [selectedPeriod, setSelectedPeriod] = useState("latest");
   const [data, setData] = useState<HouseholdResponse | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
 
   useEffect(() => {
     let active = true;
     const load = async () => {
-      setIsLoading(true);
-      setIsError(false);
       try {
         const query =
           selectedPeriod === "latest"
@@ -88,9 +84,8 @@ export function PopulationHouseholdsPanel() {
         const payload = (await response.json()) as HouseholdResponse;
         if (active) setData(payload);
       } catch {
-        if (active) setIsError(true);
-      } finally {
-        if (active) setIsLoading(false);
+        // Un anno che non si carica riporta all’ultimo disponibile.
+        if (active) setSelectedPeriod("latest");
       }
     };
     void load();
@@ -113,21 +108,7 @@ export function PopulationHouseholdsPanel() {
     [data],
   );
 
-  if (isLoading && !data) {
-    return (
-      <section
-        className="space-y-4"
-        aria-label="Caricamento dati sulle famiglie"
-      >
-        <Skeleton className="h-8 w-72" />
-        <Skeleton className="h-64 w-full rounded-xl" />
-      </section>
-    );
-  }
-
-  if (isError || !data) {
-    return <StaticHouseholdCompositionFallback />;
-  }
+  if (!data) return null;
 
   return (
     <section
@@ -153,7 +134,7 @@ export function PopulationHouseholdsPanel() {
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
-          <span className="mb-1.5 block text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="mb-1.5 block text-xs text-muted-foreground">
             Anno
           </span>
           <select
@@ -274,7 +255,7 @@ export function PopulationHouseholdsPanel() {
               )}`}
               detail="componenti per famiglia"
             />
-            <div className="rounded-lg border border-border bg-muted/20 p-4 text-sm leading-6 text-muted-foreground">
+            <div className="border-t border-border py-4 text-sm leading-6 text-muted-foreground">
               <Home className="mb-2 h-4 w-4 text-primary" />
               La famiglia anagrafica può essere composta anche da una sola
               persona. Non coincide necessariamente con un nucleo familiare.
@@ -368,7 +349,7 @@ export function PopulationHouseholdsPanel() {
                   detail={`${formatPercent(data.composition.indicators.fivePlusShare)} del totale censuario`}
                 />
               </div>
-              <div className="rounded-lg border border-border bg-muted/20 p-4 text-sm leading-6 text-muted-foreground">
+              <div className="border-t border-border py-4 text-sm leading-6 text-muted-foreground">
                 <p>
                   Totale di controllo:{" "}
                   {formatInteger(data.composition.totalHouseholds)} famiglie;
@@ -432,61 +413,6 @@ export function PopulationHouseholdsPanel() {
   );
 }
 
-function StaticHouseholdCompositionFallback() {
-  return (
-    <section
-      id="famiglie-lamezia"
-      className="space-y-6"
-      aria-labelledby="households-title"
-    >
-      <div>
-        <span className="eyebrow text-primary">
-          <UsersRound className="h-3.5 w-3.5" />
-          Famiglie
-        </span>
-        <h3
-          className="mt-2 text-xl md:text-2xl font-display font-bold tracking-tight"
-          id="households-title"
-        >
-          Come cambiano le famiglie
-        </h3>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          Serie annuale e fotografia 2023 sono dati distinti. Se la prima non
-          risponde, la seconda resta disponibile.
-        </p>
-      </div>
-
-      <Card className="border-dashed" role="status">
-        <CardContent className="flex flex-col gap-3 p-5 text-sm leading-6 text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex gap-3">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            <div>
-              <p className="font-medium text-foreground">
-                Serie annuale non disponibile in questa sessione
-              </p>
-              <p>
-                I conteggi annuali non sono disponibili ora. Qui sotto trovi la
-                fotografia ISTAT 2023.
-              </p>
-            </div>
-          </div>
-          <a
-            className="inline-flex shrink-0 items-center gap-1.5 font-medium text-primary hover:underline"
-            href={apiUrl("/api/demographics/households")}
-            rel="noreferrer"
-            target="_blank"
-          >
-            <FileJson className="h-4 w-4" />
-            Verifica API annuale
-          </a>
-        </CardContent>
-      </Card>
-
-      <HouseholdCompositionDatasetCard />
-    </section>
-  );
-}
-
 function MetricCard({
   label,
   value,
@@ -499,7 +425,7 @@ function MetricCard({
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         <p className="mt-2 text-2xl font-display font-bold tabular-nums text-foreground">

@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import {
-  BarChart3,
   Download,
   ExternalLink,
-  FileJson,
   Loader2,
   MapPinned,
 } from "lucide-react";
@@ -79,8 +77,8 @@ export function GenericDatasetDetail({
         </dl>
 
         {dataset.methodNote ? (
-          <div className="mt-4 rounded-lg border border-border bg-muted/20 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-foreground">
+          <div className="mt-4 border-t border-border py-4">
+            <p className="text-xs font-semibold text-foreground">
               Metodo e limiti
             </p>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
@@ -106,9 +104,6 @@ export function GenericDatasetDetail({
         className="border-t border-border pt-5"
       >
         <div className="flex items-start gap-3">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <FileJson className="h-5 w-5" />
-          </span>
           <div>
             <h3
               className="font-display text-xl font-bold text-foreground"
@@ -127,7 +122,7 @@ export function GenericDatasetDetail({
         </div>
 
         {distributions.length > 0 ? (
-          <ul className="mt-4 divide-y divide-border rounded-lg border border-border">
+          <ul className="mt-4 border-t border-border divide-y divide-border">
             {distributions.map((distribution) => (
               <li
                 className="grid gap-3 p-4 sm:grid-cols-[1fr_auto] sm:items-center"
@@ -161,7 +156,7 @@ export function GenericDatasetDetail({
             ))}
           </ul>
         ) : (
-          <p className="mt-4 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
+          <p className="mt-4 border-t border-border py-4 text-sm text-muted-foreground">
             La scheda è registrata, ma non ha ancora una distribuzione
             scaricabile dichiarata nel registry.
           </p>
@@ -216,11 +211,8 @@ function GenericDatasetChart({ dataset }: { dataset: OpenDataThemeDataset }) {
   return (
     <section className="pt-2">
       <div className="flex items-start gap-3">
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <BarChart3 className="h-5 w-5" />
-        </span>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+          <p className="text-xs font-semibold text-primary">
             Vista rapida
           </p>
           <h3 className="mt-1 font-display text-xl font-bold text-foreground">
@@ -238,7 +230,7 @@ function GenericDatasetChart({ dataset }: { dataset: OpenDataThemeDataset }) {
 
       {state.status === "loading" ? (
         <div
-          className="mt-5 flex min-h-40 items-center justify-center rounded-lg border border-dashed border-border bg-muted/15 text-sm text-muted-foreground"
+          className="mt-5 border-t border-border flex min-h-40 items-center justify-center text-sm text-muted-foreground"
           role="status"
         >
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -250,7 +242,7 @@ function GenericDatasetChart({ dataset }: { dataset: OpenDataThemeDataset }) {
           <FilePreview preview={state.chart.preview} />
         </>
       ) : (
-        <div className="mt-5 rounded-lg border border-dashed border-border bg-muted/15 p-4 text-sm leading-6 text-muted-foreground">
+        <div className="mt-5 border-t border-border py-4 text-sm leading-6 text-muted-foreground">
           Non è stato possibile leggere il file per il grafico. Puoi riprovare
           il download o verificare le informazioni della scheda.
         </div>
@@ -283,7 +275,7 @@ function SimpleBarChart({ chart }: { chart: ChartDefinition }) {
               />
             </div>
             <strong className="text-sm tabular-nums text-foreground">
-              {item.value.toLocaleString("it-IT")}
+              {item.value.toLocaleString("it-IT", { useGrouping: "always" })}
             </strong>
           </div>
         ))}
@@ -302,13 +294,13 @@ function FilePreview({ preview }: { preview: ChartDefinition["preview"] }) {
       <details>
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
           Anteprima del file · {rows.length} righe su{" "}
-          {count.toLocaleString("it-IT")}
+          {count.toLocaleString("it-IT", { useGrouping: "always" })}
         </summary>
         <div
           tabIndex={0}
           role="region"
           aria-label="Anteprima dei dati"
-          className="overflow-x-auto rounded-lg border border-border focus-visible:outline-2 focus-visible:outline-primary"
+          className="border-t border-border overflow-x-auto focus-visible:outline-2 focus-visible:outline-primary"
         >
           <table className="w-full min-w-96 text-left text-sm">
             <caption className="sr-only">
@@ -345,7 +337,7 @@ function FilePreview({ preview }: { preview: ChartDefinition["preview"] }) {
 }
 
 function previewCell(value: unknown) {
-  if (typeof value === "number") return value.toLocaleString("it-IT");
+  if (typeof value === "number") return value.toLocaleString("it-IT", { useGrouping: "always" });
   return typeof value === "string" && value.trim() ? value : "—";
 }
 
@@ -492,7 +484,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function MetadataItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="py-2">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <dt className="text-xs font-semibold text-muted-foreground">
         {label}
       </dt>
       <dd className="mt-1 text-sm leading-5 text-foreground">{value}</dd>

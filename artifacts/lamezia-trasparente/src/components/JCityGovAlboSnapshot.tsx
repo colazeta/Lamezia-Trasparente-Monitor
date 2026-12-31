@@ -21,7 +21,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "medium",
   timeStyle: "short",
 });
-const NUMBER_FORMAT = new Intl.NumberFormat("it-IT");
+const NUMBER_FORMAT = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 
 export const JCITYGOV_ALBO_HEADING_ID = "albo-comune-rilevazione";
 
@@ -77,7 +77,7 @@ export function JCityGovAlboSnapshot() {
   return (
     <section
       aria-labelledby={JCITYGOV_ALBO_HEADING_ID}
-      className="mt-8 rounded-2xl border border-primary/20 bg-primary/5 p-5 md:p-6"
+      className="mt-8 border-t border-border py-5 md:py-6"
     >
       <h2
         id={JCITYGOV_ALBO_HEADING_ID}
@@ -130,7 +130,7 @@ export function JCityGovAlboSnapshot() {
       {showBreakdown ? (
         <dl className="mt-3 grid gap-2 sm:grid-cols-3">
           {snapshot.categoryCounts.map(({ category, count }) => (
-            <div key={category} className="rounded-lg border border-border p-3">
+            <div key={category} className="border-t border-border py-3">
               <dt className="text-sm text-muted-foreground">{category}</dt>
               <dd className="text-lg font-semibold">
                 {NUMBER_FORMAT.format(count)}

@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { ActExport } from "./PnrrExport";
 import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
@@ -13,9 +14,10 @@ import {
   type ProjectSpending,
   type PnrrSpending,
 } from "@/lib/pnrrSpending";
+import { PartTitle } from "./pnrrPart";
 
 const euro = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
 });
 const percent = new Intl.NumberFormat("it-IT", {
@@ -50,6 +52,7 @@ export function PnrrOverview({
   onMission,
   acquired,
   registerDate,
+  registerPending = false,
   payments,
   onPayment,
   authorityFilter,
@@ -60,6 +63,8 @@ export function PnrrOverview({
   onMission: (value: string) => void;
   acquired: string | null;
   registerDate?: string;
+  /** Il registro sta arrivando: né un importo né la sua assenza. */
+  registerPending?: boolean;
   authorityFilter?: string;
   payments?: Map<string, PaymentRecord>;
   onPayment?: (value: string) => void;
@@ -109,7 +114,7 @@ export function PnrrOverview({
         <div className="funds-top">
           <h3>Progetti per missione</h3>
           <div
-            className="pnrr-measure"
+            className="pnrr-measure civic-switch"
             role="group"
             aria-label="Valore dei grafici per missione"
           >
@@ -224,7 +229,13 @@ export function PnrrOverview({
           <div>
             <dt>Aggiudicazioni</dt>
             <dd>
-              {registerDate ? money(totals.awards.amount) : "Dato assente"}
+              {registerDate ? (
+                money(totals.awards.amount)
+              ) : registerPending ? (
+                <Skeleton aria-hidden="true" className="h-[1em] w-40 max-w-full" />
+              ) : (
+                "Dato assente"
+              )}
             </dd>
             <dt>
               {registerDate ? (
@@ -236,6 +247,8 @@ export function PnrrOverview({
                     · Registro del {day(registerDate)}
                   </span>
                 </>
+              ) : registerPending ? (
+                "Lettura del registro…"
               ) : (
                 "Registro non disponibile"
               )}
@@ -316,7 +329,7 @@ export function PnrrActExplorer({
             ? "Un atto di liquidazione"
             : rows.length + " atti di liquidazione"}
         </h3>
-        <div className="funds-switch" role="group" aria-label="Anno dell’atto">
+        <div className="funds-switch civic-switch" role="group" aria-label="Anno dell’atto">
           {["all", ...years].map((y) => (
             <button
               type="button"
@@ -355,7 +368,7 @@ export function PnrrContracts({
       aria-labelledby={"pnrr-ledger-" + project.id}
     >
       <div className="pnrr-ledger-title">
-        <h4 id={"pnrr-ledger-" + project.id}>Contratti e spese del progetto</h4>
+        <PartTitle id={"pnrr-ledger-" + project.id}>Contratti e spese del progetto</PartTitle>
         {project.cup && (
           <Link href={"/contratti?q=" + encodeURIComponent(project.cup)}>
             Cerca il CUP nei contratti{" "}

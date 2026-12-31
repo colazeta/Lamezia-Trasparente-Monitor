@@ -22,10 +22,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261118 = [
     "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_11_17/luminarie-di-natale-marialucia-raso-una-luce-in-ogni-frazione-e-contrada-di-lamezia-nessuno-deve-sentirsi-dimenticato_68409/",
     "status": "proposta_emersa",
     "linkedActs": [],
-    "verificationNote": "Il 17 novembre il Corriere di Lamezia e il Lametino riportano la richiesta della consigliera. Il termine 'formalizzata' è un'affermazione della fonte editoriale, non una verifica indipendente del deposito: mancano testo protocollato, estremi, risposta comunale e prova di installazione in tutte le località. Le esclusioni di anni precedenti sono dichiarazioni della promotrice, non audit svolti. Competenza sulla concreta programmazione/contrattualizzazione non valutata sulla sola base del destinatario: not_assessed. Scope citywide senza coordinate; l'elenco dei luoghi è descrittivo e non costituisce punti georeferenziati.",
+    "verificationNote": "Il 17 novembre il Corriere di Lamezia e il Lametino riportano la richiesta della consigliera. Il termine 'formalizzata' è un'affermazione della fonte editoriale, non una verifica indipendente del deposito: mancano testo protocollato, estremi, risposta comunale e prova di installazione in tutte le località. Le esclusioni di anni precedenti sono dichiarazioni della promotrice, non audit svolti. Competenza sulla concreta programmazione/contrattualizzazione non valutata sulla sola base del destinatario: not_assessed. Scope citywide senza coordinate; l'elenco dei luoghi è descrittivo e non costituisce punti georeferenziati. Aggiornamento del 28 dicembre: la promotrice riferisce una risposta negativa per insufficienza delle risorse e la donazione personale di tre alberi in altrettante zone periferiche; nessuna risposta istituzionale originale, rigetto formale, installazione o attuazione comunale verificati.",
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-11-17",
-    "lastUpdated": "2026-11-17",
+    "lastUpdated": "2026-12-28",
     "events": [
       {
         "id": "raso-luminarie-frazioni-richiesta-2026-11-17",
@@ -35,6 +35,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261118 = [
         "summary": "Almeno una luminaria per frazione, località e contrada, con richiesta di conoscere i territori che saranno interessati. La pubblicazione non contiene protocollo o esito amministrativo.",
         "sourceLabel": "Corriere di Lamezia — comunicazione di Marialucia Raso, 17 novembre 2026",
         "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_11_17/luminarie-di-natale-marialucia-raso-una-luce-in-ogni-frazione-e-contrada-di-lamezia-nessuno-deve-sentirsi-dimenticato_68409/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "raso-luminarie-frazioni-aggiornamento-2026-12-28",
+        "date": "2026-12-28",
+        "type": "aggiornamento",
+        "title": "Raso riferisce una risposta negativa per carenza di risorse e donazioni private",
+        "summary": "La consigliera riferisce di aver ricevuto una risposta di insufficienza delle risorse e di aver donato personalmente tre alberi di Natale in tre zone periferiche. Non sono acquisiti risposta istituzionale originale, provvedimento di rigetto, prova di installazione o localizzazione delle donazioni. Nessuna attuazione comunale accertata.",
+        "sourceLabel": "LameziaTerme.it — comunicato di Marialucia Raso, 28 dicembre 2026",
+        "sourceUrl": "https://www.lameziaterme.it/capodanno-lamezia-raso-90mila-euro-per-tony-effe-ma-non-cerano-le-risorse-per-una-stella-nelle-periferie/",
         "evidenceLevel": "fonte_stampa"
       }
     ]

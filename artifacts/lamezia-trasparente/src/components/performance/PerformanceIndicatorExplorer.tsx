@@ -8,7 +8,6 @@ import {
   Building2,
   ChevronRight,
   Filter,
-  Gauge,
   Layers,
   Minus,
   TrendingDown,
@@ -21,7 +20,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -52,12 +50,12 @@ export function PerformanceIndicatorExplorer({
     <section aria-labelledby="indicator-explorer-heading">
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+          <p className="text-xs font-semibold text-brand">
             Esplora
           </p>
           <h2
             id="indicator-explorer-heading"
-            className="mt-1 text-2xl font-display font-bold tracking-tight"
+            className="title-section mt-1"
           >
             Indicatori disponibili
           </h2>
@@ -122,11 +120,8 @@ export function PerformanceIndicatorExplorer({
           ))}
         </div>
       ) : (
-        <Empty className="border border-dashed border-border bg-muted/20">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-              <Gauge className="h-6 w-6" />
-            </EmptyMedia>
             <EmptyTitle className="font-display">
               Nessun indicatore disponibile
             </EmptyTitle>
@@ -159,7 +154,7 @@ function CategoryChip({
       variant={active ? "brand" : "outline"}
       onClick={onClick}
       aria-pressed={active}
-      className="h-9 rounded-full"
+      className="min-h-11 rounded-lg"
     >
       {label}
       {count !== undefined ? (
@@ -297,14 +292,14 @@ function IndicatorCard({ indicator }: { indicator: PerformanceIndicator }) {
   return (
     <Link
       href={`/performance/${indicator.id}`}
-      className="group flex flex-col rounded-xl border border-card-border bg-card p-5 shadow-sm transition-colors hover-elevate hover:border-brand/40"
+      className="group flex flex-col rounded-lg border border-border bg-card p-5 hover-elevate"
     >
       <div className="flex items-start justify-between gap-3">
         <h4 className="line-clamp-2 font-display font-bold leading-snug text-foreground">
           {indicator.title}
         </h4>
         {indicator.updateMode === "automatic" ? (
-          <Badge variant="outline" className="shrink-0 text-[10px] shadow-none">
+          <Badge variant="outline" className="shrink-0 text-xs shadow-none">
             Auto
           </Badge>
         ) : null}

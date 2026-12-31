@@ -7,7 +7,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowLeft,
-  Telescope,
   FileText,
   Landmark,
   ThumbsUp,
@@ -15,9 +14,6 @@ import {
   ThumbsDown,
   Paperclip,
   ExternalLink,
-  Search,
-  Gauge,
-  Sparkles,
 } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
@@ -26,13 +22,8 @@ import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 
 const ASSESSMENT_META: Record<
   MonitoringReport["overallAssessment"],
@@ -73,7 +64,7 @@ function MonitoraggioDetailConnesso() {
   const [, params] = useRoute("/monitoraggio/:id");
   const id = params?.id ? Number(params.id) : NaN;
 
-  const { data, isLoading, isError } = useGetMonitoringReport(id, {
+  const { data, isLoading, isError, error, refetch } = useGetMonitoringReport(id, {
     query: {
       enabled: !Number.isNaN(id),
       queryKey: getGetMonitoringReportQueryKey(id),
@@ -82,32 +73,29 @@ function MonitoraggioDetailConnesso() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-3xl">
-      <Link
-        href="/monitoraggio"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Torna ai report
-      </Link>
+      {!(isError || (!isLoading && !data)) && (
+        <Link
+          href="/monitoraggio"
+          className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Torna ai report
+        </Link>
+      )}
 
       {isLoading ? (
         <div className="space-y-6">
-          <Skeleton className="h-40 w-full rounded-2xl" />
-          <Skeleton className="h-32 w-full rounded-2xl" />
-          <Skeleton className="h-32 w-full rounded-2xl" />
+          <Skeleton className="h-40 w-full" />
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-32 w-full" />
         </div>
       ) : isError || !data ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Telescope className="h-6 w-6" />
-            </EmptyMedia>
-            <EmptyTitle>Report non trovato</EmptyTitle>
-            <EmptyDescription>
-              Il report richiesto non esiste o non è ancora stato pubblicato.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          back={{ href: "/monitoraggio", label: "Torna ai report" }}
+          missing="Report non trovato"
+          onRetry={() => void refetch()}
+        />
       ) : (
         <ReportContent report={data} />
       )}
@@ -127,7 +115,12 @@ function ReportContent({ report }: { report: MonitoringReport }) {
 
   return (
     <div className="space-y-8">
-      <header className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+      <PageMeta
+        title={report.title}
+        description="Report civico: analisi, valutazione di efficacia e risultati."
+        path={`/monitoraggio/${report.id}`}
+      />
+      <header className="border-t border-border py-6 md:py-8">
         <div className="flex flex-wrap items-center gap-1.5">
           <Badge className={`gap-1 text-xs shadow-none ${assessment.className}`}>
             <AssessmentIcon className="h-3 w-3" />
@@ -166,8 +159,8 @@ function ReportContent({ report }: { report: MonitoringReport }) {
           )}
 
         {/* Progetto monitorato, con link bidirezionale alla scheda. */}
-        <div className="mt-5 rounded-xl border border-border bg-muted/40 p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className="mt-5 border-t border-border py-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             {report.subjectType === "pnrr" ? (
               <Landmark className="h-3.5 w-3.5" />
             ) : (
@@ -195,21 +188,18 @@ function ReportContent({ report }: { report: MonitoringReport }) {
       </header>
 
       <Phase
-        icon={Search}
         index={1}
         title="Analisi desk"
         description="Cosa prevedeva il progetto e cosa risulta dai documenti ufficiali."
         body={report.deskAnalysis}
       />
       <Phase
-        icon={Gauge}
         index={2}
         title="Valutazione di efficacia"
         description="Il progetto sta rispondendo ai bisogni per cui era stato pensato?"
         body={report.effectivenessEvaluation}
       />
       <Phase
-        icon={Sparkles}
         index={3}
         title="Impatto e risultati"
         description="Quali effetti concreti si vedono sul territorio e sulle persone."
@@ -217,8 +207,8 @@ function ReportContent({ report }: { report: MonitoringReport }) {
       />
 
       {report.attachments.length > 0 && (
-        <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-          <h2 className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+        <section className="border-t border-border py-6">
+          <h2 className="title-block flex items-center gap-2">
             <Paperclip className="h-5 w-5 text-brand" />
             Allegati
           </h2>
@@ -244,29 +234,24 @@ function ReportContent({ report }: { report: MonitoringReport }) {
 }
 
 function Phase({
-  icon: Icon,
   index,
   title,
   description,
   body,
 }: {
-  icon: typeof Search;
   index: number;
   title: string;
   description: string;
   body: string;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+    <section className="border-t border-border py-6 md:py-8">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-          <Icon className="h-5 w-5" />
-        </div>
         <div>
-          <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+          <div className="text-xs text-muted-foreground">
             Fase {index}
           </div>
-          <h2 className="font-display text-xl font-bold tracking-tight">
+          <h2 className="title-block">
             {title}
           </h2>
           <p className="text-sm text-muted-foreground">{description}</p>

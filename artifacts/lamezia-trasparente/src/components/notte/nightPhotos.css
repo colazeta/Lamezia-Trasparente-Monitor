@@ -14,17 +14,17 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr) 1.5fr;
   background: hsl(var(--muted));
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
   padding: 4px;
   margin-bottom: 10px;
 }
 .nt-photo-tabs button,
 .nt-photo-range button {
-  font-size: 13px;
+  font-size: var(--type-13);
   line-height: 1.25;
   font-weight: 650;
   min-height: 38px;
-  border-radius: 9px;
+  border-radius: var(--radius);
 }
 .nt-photo-tabs button:hover,
 .nt-photo-range button:hover {
@@ -39,7 +39,7 @@
   position: relative;
   width: 100%;
   margin-inline: auto;
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
   overflow: hidden;
   color: var(--nt-halo);
   background: var(--nt-contrast);
@@ -67,7 +67,7 @@
 .nt-photo-pin {
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 700;
   width: 36px;
   height: 36px;
@@ -83,18 +83,18 @@
   position: absolute;
   bottom: 8px;
   left: 8px;
-  font-size: 11px;
+  font-size: var(--type-12);
   line-height: 1.35;
   font-weight: 600;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--nt-banner);
   pointer-events: none;
 }
 .nt-photos .nt-photo-note {
   margin: 9px 0 0;
   color: hsl(var(--muted-foreground));
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.5;
 }
 .nt-photo-detail {
@@ -113,7 +113,7 @@
     inset 0 0 0 1px var(--nt-mask);
 }
 .nt-photo-check {
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.45;
   margin: 11px 0 4px;
 }
@@ -138,7 +138,7 @@
   align-items: center;
   min-height: 36px;
   color: hsl(var(--primary));
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -179,13 +179,13 @@
 }
 .nt-photo-legend {
   justify-content: center;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: hsl(var(--muted-foreground));
 }
 .nt-photo-legend span {
   width: 42%;
   height: 9px;
-  border-radius: 5px;
+  border-radius: var(--corner-mark);
   background: linear-gradient(
     to right,
     var(--nt-photo-step-1) 0 16.66%,
@@ -200,7 +200,7 @@
   .nt-photo-tabs button,
   .nt-photo-range button,
   .nt-photo-links a {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .nt-photo-range button {
     padding-inline: 5px;

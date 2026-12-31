@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import {
@@ -26,6 +26,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { count, delta, Night, Steps, Values } from "@/components/opendata/sheet/parts";
 import istatReference from "@/data/generated/lameziaIstatResidentsReference.json";
 import censusReference from "@/data/lameziaIstatCensusReconciliation.json";
 
@@ -90,7 +91,7 @@ async function fetchPopulationHistory(): Promise<PopulationHistoryResponse> {
 }
 
 function formatPopulation(value: number) {
-  return new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(value);
 }
 
 function changeSince(points: PopulationPoint[], years: number) {
@@ -143,78 +144,58 @@ function referenceStatus(point: ReferencePoint) {
   return "Stato non indicato nella fonte";
 }
 
-type ArchiveState = "checking" | "unavailable" | "empty";
-
-function IstatPopulationReference({ archiveState }: { archiveState: ArchiveState }) {
+function IstatPopulationReference() {
   const { observations, retrievedAt } = istatReference;
-  const latest = observations[observations.length - 1]!;
+  const [year, setYear] = useState(observations.at(-1)!.year);
+  const first = observations[0]!, latest = observations.at(-1)!;
+  const selected = observations.find((point) => point.year === year) ?? latest;
   const date = new Intl.DateTimeFormat("it-IT", {
     dateStyle: "long", timeZone: "Europe/Rome",
   }).format(new Date(retrievedAt));
+  const change = selected.residents - first.residents;
   return (
-    <Card className="mb-8 border-dashed">
-      <CardHeader>
-        <CardTitle>Popolazione residente al 1° gennaio</CardTitle>
-        <CardDescription>
-          {archiveState === "checking"
-            ? "Verifica dell’archivio delle revisioni in corso."
-            : archiveState === "unavailable"
-              ? "L’archivio delle revisioni non è raggiungibile."
-              : "L’archivio delle revisioni non contiene ancora osservazioni per questa serie."}{" "}
-          L’estratto ISTAT non include la cronologia delle revisioni.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <strong className="text-xl tabular-nums text-foreground">
-            {formatPopulation(latest.residents)}
-          </strong>{" "}
-          residenti al 1° gennaio {latest.year} · {referenceStatus(latest)}.
-        </p>
-        <details id="istat-resident-years" className="text-sm">
-          <summary className="cursor-pointer py-3 font-medium">
-            Mostra gli anni {observations[0]!.year}–{latest.year}
-          </summary>
-          <table className="mt-2 w-full table-fixed text-left">
-            <caption className="sr-only">Residenti al 1° gennaio, Comune di Lamezia Terme</caption>
-            <thead>
-              <tr className="border-b">
-                <th scope="col" className="py-2 pr-2">Anno</th>
-                <th scope="col" className="py-2 pr-2">Residenti</th>
-                <th scope="col" className="w-1/2 py-2">Stato del dato</th>
-              </tr>
-            </thead>
-            <tbody>
-              {observations.map((point) => (
-                <tr key={point.year} className="border-b">
-                  <th scope="row" className="py-2 pr-2">{point.year}</th>
-                  <td className="py-2 pr-2 tabular-nums">{formatPopulation(point.residents)}</td>
-                  <td className="py-2">{referenceStatus(point)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Fonte: <a className="underline" href={istatReference.sourceUrl}>ISTAT, IstatData</a>.{" "}
-          Estratto consultato il <time dateTime={retrievedAt}>{date}</time>.{" "}
-          {istatReference.transformation}.{" "}
-          <a className="underline" href={istatReference.licenceUrl}>{istatReference.licence}</a>.
-        </p>
-        {observations.some(matchesCensus) && (
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            <a className="underline" href={censusReference.sourceUrl}>Conferma Istat Demo</a>: il valore iniziale
-            di gennaio {censusReference.publicationYear} è definitivo e corrisponde al censimento
-            al 31 dicembre {censusReference.censusYear}.
-          </p>
-        )}
-      </CardContent>
-    </Card>
+    <div>
+      <Night
+        caption={`Residenti · 1° gennaio ${selected.year}`}
+        value={count(selected.residents)}
+        aside={selected === first ? "Primo anno della serie" : `${delta(change)} dal ${first.year}`}
+        note="La scala non parte da zero: serve a vedere le differenze tra un anno e l’altro."
+      >
+        <Steps
+          legend="Residenti al 1° gennaio, anno per anno"
+          shape="line"
+          scale={count}
+          selected={String(selected.year)}
+          onSelect={(key) => setYear(Number(key))}
+          steps={observations.map((point) => ({
+            key: String(point.year), short: String(point.year), parts: [point.residents],
+            text: `${point.year}: ${count(point.residents)} residenti`,
+          }))}
+        />
+      </Night>
+      <Values
+        id="istat-resident-years"
+        title={`Tutti gli anni, ${first.year}–${latest.year}`}
+        caption="Residenti al 1° gennaio, Comune di Lamezia Terme"
+        head={["Anno", "Residenti", "Stato del dato"]}
+        text={[2]}
+        rows={observations.map((point) => [point.year, count(point.residents), referenceStatus(point)])}
+      />
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        Fonte: <a className="text-primary underline" href={istatReference.sourceUrl}>ISTAT, IstatData</a>, consultata
+        il <time dateTime={retrievedAt}>{date}</time>.{" "}
+        <a className="text-primary underline" href={istatReference.licenceUrl}>{istatReference.licence}</a>.
+        {observations.some(matchesCensus) && <>
+          {" "}<a className="text-primary underline" href={censusReference.sourceUrl}>Conferma Istat Demo</a>: il valore di
+          gennaio {censusReference.publicationYear} è definitivo.
+        </>}
+      </p>
+    </div>
   );
 }
 
 export function PopulationHistoryPanel() {
-  const { data, isLoading, isError } = useQuery({
+  const { data } = useQuery({
     queryKey: ["demographics", SERIES_KEY],
     queryFn: fetchPopulationHistory,
     staleTime: 30 * 60 * 1000,
@@ -230,11 +211,7 @@ export function PopulationHistoryPanel() {
   );
 
   if (!data || points.length === 0) {
-    return (
-      <IstatPopulationReference
-        archiveState={isLoading ? "checking" : isError ? "unavailable" : "empty"}
-      />
-    );
+    return <IstatPopulationReference />;
   }
 
   return (
@@ -244,7 +221,7 @@ export function PopulationHistoryPanel() {
           <Archive className="h-3.5 w-3.5" />
           Archivio demografico
         </span>
-        <h2 className="mt-2 text-2xl md:text-3xl font-display font-bold tracking-tight">
+        <h2 className="title-section mt-2">
           Lamezia nel tempo
         </h2>
         <p className="mt-2 max-w-3xl text-muted-foreground">
@@ -255,7 +232,7 @@ export function PopulationHistoryPanel() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               Ultimo valore
             </p>
             <p className="mt-1 text-3xl font-display font-bold tabular-nums">
@@ -270,7 +247,7 @@ export function PopulationHistoryPanel() {
         <ChangeCard label="Variazione 10 anni" change={change10} />
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               Release conservate
             </p>
             <p className="mt-1 text-3xl font-display font-bold tabular-nums">
@@ -350,7 +327,7 @@ export function PopulationHistoryPanel() {
                 <div key={`${point.period}-${point.releaseId}`} className="grid grid-cols-[1fr_auto] gap-3 px-5 py-3 text-sm sm:grid-cols-[90px_1fr_auto]">
                   <span className="font-mono text-muted-foreground">{point.period}</span>
                   <div className="hidden items-center gap-2 sm:flex">
-                    <Badge variant="outline" className="text-[10px] shadow-none">
+                    <Badge variant="outline" className="text-xs shadow-none">
                       {statusLabel(point.sourceStatus)}
                     </Badge>
                     {point.revisionCount > 0 ? (
@@ -444,7 +421,7 @@ function ChangeCard({
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         {change ? (
@@ -452,6 +429,7 @@ function ChangeCard({
             <p className="mt-1 text-2xl font-display font-bold tabular-nums">
               {change.percent > 0 ? "+" : ""}
               {change.percent.toLocaleString("it-IT", {
+                useGrouping: "always",
                 minimumFractionDigits: 1,
                 maximumFractionDigits: 1,
               })}%

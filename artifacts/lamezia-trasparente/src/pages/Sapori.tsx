@@ -1,85 +1,178 @@
-import { ArrowUpRight, ChevronRight } from "lucide-react";
-import { feasts, products, type Product } from "@/data/sapori";
+import { useEffect, useRef } from "react";
+import { Link, useSearch } from "wouter";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { SectionCover } from "@/components/layout/SectionCover";
+import {
+  occasions,
+  products,
+  recipeHref,
+  recipes,
+  votedMenu,
+  type FoodSource,
+  type Recipe,
+} from "@/data/sapori";
+import { wordById } from "@/lib/vocabolario";
 import "./sapori.css";
 
-const drawings: Record<Product["id"], React.ReactNode> = {
-  olio: (
-    <>
-      <path className="sp-line" d="M10 14C28 8 46 10 62 20M34 11C35 17 35 20 34 25" />
-      <path className="sp-olive" d="M44 12C50 2 60 2 66 6C63 15 54 18 44 12Z" />
-      <ellipse className="sp-olive" cx="34" cy="44" rx="14" ry="19" />
-    </>
-  ),
-  vino: (
-    <>
-      <path className="sp-line" d="M36 20C36 13 38 9 43 6" />
-      {[
-        [22, 26],
-        [36, 26],
-        [50, 26],
-        [29, 38],
-        [43, 38],
-        [36, 50],
-      ].map(([x, y]) => (
-        <circle className="sp-grape" key={x + "-" + y} cx={x} cy={y} r="7" />
+const recipeById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
+
+function Source({ source }: { source: FoodSource }) {
+  return (
+    <a className="sap-source" href={source.url} target="_blank" rel="noopener noreferrer">
+      {source.label} <ArrowUpRight size={15} aria-hidden />
+    </a>
+  );
+}
+
+function Words({ ids }: { ids: string[] }) {
+  return (
+    <ul className="sap-words">
+      {ids.map((id) => {
+        const word = wordById.get(id)!;
+        return (
+          <li key={id}>
+            <Link href={"/vocabolario/?voce=" + encodeURIComponent(id)}>
+              <b>{word.lemma.toLocaleLowerCase("it")}</b> {word.italian}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function RecipePage({ recipe }: { recipe: Recipe }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo?.({ top: 0, behavior: "instant" });
+  }, [recipe]);
+  const next = recipes[(recipes.indexOf(recipe) + 1) % recipes.length];
+  return (
+    <article className="sap-page">
+      <div className="sap-top">
+        <Link href="/sapori/">
+          <ArrowLeft size={18} aria-hidden /> Sapori
+        </Link>
+      </div>
+      <h1 ref={heading} tabIndex={-1}>
+        {recipe.name}
+      </h1>
+      <p className="sap-what">{recipe.what}</p>
+      {recipe.story.map((paragraph) => (
+        <p className="sap-testo" key={paragraph}>
+          {paragraph}
+        </p>
       ))}
-    </>
-  ),
-  clementine: (
-    <>
-      <circle className="sp-citrus" cx="35" cy="42" r="21" />
-      <path className="sp-olive" d="M35 21C38 10 50 6 61 10C56 20 46 24 35 21Z" />
-    </>
-  ),
-};
+      <div className="sap-recipe">
+        <section aria-labelledby="sap-serve">
+          <h2 id="sap-serve">Che cosa serve</h2>
+          {recipe.serves && <p className="sap-serves">Per {recipe.serves}</p>}
+          <ul>
+            {recipe.ingredients.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="sap-fare">
+          <h2 id="sap-fare">Come si fa</h2>
+          <ol>
+            {recipe.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </section>
+      </div>
+      {recipe.note && <p className="sap-nota">{recipe.note}</p>}
+      {recipe.words && <Words ids={recipe.words} />}
+      <section aria-labelledby="sap-fonti">
+        <h2 id="sap-fonti">Da dove viene</h2>
+        {recipe.sources.map((source) => (
+          <Source key={source.url} source={source} />
+        ))}
+      </section>
+      <Link className="sap-next" href={recipeHref(next.id)}>
+        <small>Un’altra ricetta</small>
+        <strong>{next.name}</strong>
+        <ArrowRight size={20} aria-hidden />
+      </Link>
+    </article>
+  );
+}
 
 export function Sapori() {
+  const id = new URLSearchParams(useSearch()).get("ricetta");
+  const selected = id ? recipeById.get(id) : undefined;
+  if (selected) return <RecipePage recipe={selected} />;
   return (
-    <div className="sp-page">
-      <h1>Sapori del Lametino</h1>
+    <div className="sap-page">
+      <SectionCover section="tradizioni" title="Sapori" accent="del Lametino">
+        <p>Ricette con le dosi, e chi mangiava che cosa, quando e dove.</p>
+      </SectionCover>
 
-      <section aria-labelledby="sp-prodotti">
-        <h2 id="sp-prodotti">Prodotti</h2>
-        <ul>
-          {products.map((p) => (
-            <li key={p.id}>
-              <a href={p.url} target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 70 70" aria-hidden="true">
-                  {drawings[p.id]}
-                </svg>
-                <div>
-                  <h3>{p.name}</h3>
-                  <p>{p.text}</p>
-                  <small>
-                    {p.source} <ArrowUpRight size={15} aria-hidden="true" />
-                  </small>
-                </div>
-              </a>
+      <section aria-labelledby="sap-ricette">
+        <h2 id="sap-ricette">Ricette</h2>
+        <ul className="sap-list">
+          {recipes.map((recipe) => (
+            <li key={recipe.id}>
+              <Link href={recipeHref(recipe.id)}>
+                <strong>{recipe.name}</strong>
+                <small>{recipe.what}</small>
+                <ArrowRight size={18} aria-hidden />
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      {feasts.map((feast, i) => (
-        <section key={feast.title} aria-labelledby={"sp-festa-" + i}>
-          <h2 id={"sp-festa-" + i}>{feast.title}</h2>
-          <ul>
-            {feast.dishes.map((d) => (
-              <li key={d.voce}>
-                <a href={"/vocabolario/?voce=" + encodeURIComponent(d.voce)}>
-                  <div>
-                    <h3>{d.name}</h3>
-                    <p>{d.text}</p>
-                  </div>
-                  <ChevronRight size={20} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <section className="sap-menu" aria-labelledby="sap-menu">
+        <h2 id="sap-menu">I piatti scelti dalla città</h2>
+        <p>{votedMenu.text}</p>
+        <ol>
+          {votedMenu.dishes.map((dish) => (
+            <li key={dish}>{dish}</li>
+          ))}
+        </ol>
+        <Source source={votedMenu.source} />
+      </section>
 
-      <p className="sp-note">Raccolta parziale, senza fini commerciali.</p>
+      <section aria-labelledby="sap-occasioni">
+        <h2 id="sap-occasioni">Quando si mangiava</h2>
+        {occasions.map((occasion) => (
+          <article className="sap-occasion" key={occasion.id} id={"festa-" + occasion.id}>
+            <h3>{occasion.title}</h3>
+            <p className="sap-testo">{occasion.text}</p>
+            {occasion.words.length > 0 && <Words ids={occasion.words} />}
+            {occasion.recipes?.map((key) => {
+              const recipe = recipeById.get(key)!;
+              return (
+                <Link className="sap-more" key={key} href={recipeHref(key)}>
+                  Ricetta · {recipe.name} <ArrowRight size={16} aria-hidden />
+                </Link>
+              );
+            })}
+            {occasion.source && <Source source={occasion.source} />}
+          </article>
+        ))}
+      </section>
+
+      <section aria-labelledby="sap-prodotti">
+        <h2 id="sap-prodotti">Prodotti</h2>
+        <ul className="sap-products">
+          {products.map((product) => (
+            <li key={product.id} id={"prodotto-" + product.id}>
+              <h3>{product.name}</h3>
+              <p className="sap-testo">{product.text}</p>
+              <Source source={product.source} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="sapori-nota">
+        Raccolta parziale, senza fini commerciali. Se la tua famiglia fa una di
+        queste ricette in un altro modo, <Link href="/contatti/">raccontacelo</Link>.
+      </p>
     </div>
   );
 }

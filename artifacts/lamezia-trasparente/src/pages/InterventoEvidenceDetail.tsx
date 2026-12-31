@@ -11,6 +11,7 @@ import {
 } from "@/lib/evidenceDirectory";
 import { topicsForEvidence } from "@/lib/civicEvidence";
 import "./evidence.css";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const sections = {
   intervento: "L’intervento",
@@ -97,23 +98,25 @@ export function InterventoEvidenceDetail() {
           description="Archivio degli interventi locali valutati."
           path="/interventi-locali"
         />
-        {returnLink}
-        <h1 className="civic-title" aria-live="polite">
-          {title}
-        </h1>
-        {error ? (
-          <p className="civic-intro-text">
-            Riprova tra poco o torna all’elenco per consultare le altre schede.
-          </p>
-        ) : (
-          !loading && (
-            <p className="civic-intro-text">
-              La scheda non esiste oppure è ancora in verifica. In questo
-              archivio pubblichiamo solo gli interventi con una valutazione
-              documentata.
+        <SectionCover
+          section="partecipa"
+          back={returnLink}
+          title={<span aria-live="polite">{title}</span>}
+        >
+          {error ? (
+            <p>
+              Riprova tra poco o torna all’elenco per consultare le altre schede.
             </p>
-          )
-        )}
+          ) : (
+            !loading && (
+              <p>
+                La scheda non esiste oppure è ancora in verifica. In questo
+                archivio pubblichiamo solo gli interventi con una valutazione
+                documentata.
+              </p>
+            )
+          )}
+        </SectionCover>
       </div>
     );
   }
@@ -126,16 +129,16 @@ export function InterventoEvidenceDetail() {
         description={`${item.authority}, ${item.territory} · Misura, valutazione empirica, risultati, limiti e trasferibilità potenziale.`}
         path={`/interventi-locali/${item.id}`}
       />
-      {returnLink}
-      <header>
-        <p className="evidence-area">
-          {EVIDENCE_AREA_LABELS[item.primaryArea]}
-        </p>
-        <h1 className="civic-title">{item.title}</h1>
-        <p className="civic-intro-text">
+      <SectionCover
+        section="partecipa"
+        back={returnLink}
+        kicker={EVIDENCE_AREA_LABELS[item.primaryArea]}
+        title={item.title}
+      >
+        <p>
           {item.territory} · {item.country}
         </p>
-      </header>
+      </SectionCover>
       <div className="evidence-layout">
         <aside>
           <nav

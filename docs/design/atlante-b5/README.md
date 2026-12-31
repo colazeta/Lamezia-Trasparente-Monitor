@@ -1,0 +1,11 @@
+# Atlante unico · B5 approvata il 28 dicembre 2026
+
+[Prototipo locale, scegliere B5](Lumera-Atlante-B456.html) · [Dossier, pagine 7–8 per B5 e 2 per le sovrapposizioni](Lumera-Atlante-B456.pdf). B4 e B6 sono alternative escluse. Ramo di archivio, da non unire a main.
+
+## Decisione per Codex
+
+- Realizzare un solo Atlante per /esplora/mappe. Mantenere la copertina illustrata, l’anteprima dinamica subito sotto, la griglia 3 × 3 senza categorie e il pulsante Apri mappa con il numero di livelli attivi. Nove accessi visibili sopra la barra a dimensione del testo standard. Conservare ricerca, navigazione, temi e ritorno.
+- Ordine per riga: Territorio, Abitare, Ambiente / Trasporti, Ciclabilità, Incidenti / Illuminazione, Atti e proposte, Elezioni. Ogni casella attiva o disattiva il proprio livello senza perdere gli altri. Supportare qualsiasi combinazione, anche tutti e nove insieme, e Azzera. Mostrare lo stato anche senza colore.
+- Un solo stato condiviso tra anteprima e mappa estesa. Mantenere centro, zoom, livelli e opacità indipendenti durante cambi e ritorno. Offrire legenda, fonti, periodo, copertura, dettagli e ripristino dell’inquadratura comunale. Preservare URL, filtri e funzioni specialistiche esistenti con collegamenti diretti alla vista pertinente.
+- L’HTML è un riferimento grafico. Non distribuire dati dimostrativi, geometrie di anteprima come dati analitici, iframe o copie del prototipo. Per tutti i livelli usare fonti reali verificate, coordinate compatibili e aggiornamenti della piattaforma. Trasporti, Ambiente e Atti e proposte sono simulati nel file e vanno integrati realmente. In particolare verificare le geometrie della rete, le osservazioni ambientali geolocalizzate e i legami documentati fra atti e luoghi. Non attribuire coordinate arbitrarie. Esplicitare dati mancanti, copertura parziale, sezioni elettorali stimate e differenza fra luminosità satellitare e lampioni.
+- Confrontare con B5 in chiaro e scuro a 320×568, 360×640, 375×667, 360×740, 390×844, 412×915 e 1440×900. Verificare contrasto, tastiera, focus, testo ingrandito con scorrimento, touch, prestazioni e regressioni. Testare i nove livelli singoli, le sovrapposizioni, tutti attivi, nessuno attivo e persistenza al ritorno. Allegare prove e indicare eventuali lacune per livello. Completamento solo con tutti i nove livelli reali sovrapponibili.

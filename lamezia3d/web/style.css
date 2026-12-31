@@ -1,0 +1,81 @@
+:root {
+  font: 15px Inter, system-ui, sans-serif;
+  color: #17383d;
+  --green: #095d58;
+  --paper: #fffef9f5;
+  --shadow: 0 3px 14px #14303a15, 0 1px 3px #14303a12;
+  --pad: clamp(14px, 3vw, 42px);
+}
+* { box-sizing: border-box }
+body { margin: 0; background: radial-gradient(ellipse at 42% 60%,#fcf9ef,#deeceb 70%,#cfdfdf); }
+main, canvas { position: fixed; inset: 0; width: 100%; height: 100% }
+header, footer { position: absolute; left: var(--pad); right: var(--pad); pointer-events: none }
+header { top: var(--pad); display: flex; justify-content: space-between; align-items: flex-start }
+footer { bottom: var(--pad) }
+header > div { text-shadow: 0 0 9px #fff }
+h1, h2, p { margin: 0 }
+h1 { font: bold clamp(30px, 3.5vw, 54px)/1.15 "Space Grotesk",Inter,system-ui,sans-serif; letter-spacing: -.065em }
+h1 span, .kicker { color: var(--green) }
+.kicker { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: .19em }
+nav, .layers, #tools { display: flex; gap: 8px; pointer-events: auto }
+select, button, .layers, #status, aside {
+  font: 600 14px Inter, system-ui, sans-serif; color: inherit;
+  background: var(--paper); border: none; border-radius: 12px; box-shadow: var(--shadow);
+}
+button, select { cursor: pointer; min-height: 44px; padding: 0 15px }
+button:hover, select:hover { background: #e2f4ee }
+:focus-visible { outline: 3px solid #ba4a09 }
+nav select { max-width: min(33vw, 275px) }
+#dashboard { color: white; background: var(--green) }
+#dashboard:hover { background: #084540 }
+#tools { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); flex-direction: column; gap: 3px }
+#tools button { width: 44px; padding: 0; font-size: 22px }
+#tools #top { font-size: 14px }
+#tools #north { font-size: 10px }
+#needle { display: block; font-size: 14px; color: #a4441e }
+.layers { width: fit-content; gap: 0 }
+label { display: flex; align-items: center; cursor: pointer; min-height: 44px; padding: 0 14px; gap: 6px }
+input { accent-color: var(--green); margin: 0; width: 16px; height: 16px }
+p, #metrics { font: 13px/1.45 Inter, system-ui, sans-serif }
+footer p { display: table; background: #edf4f2e8; padding: 3px 6px; margin-top: 8px; border-radius: 5px }
+#status { position: absolute; left: 50%; top: 48%; transform: translate(-50%,-50%); padding: 14px; pointer-events: none }
+#status:empty { display: none }
+aside { position: absolute; right: var(--pad); top: calc(var(--pad) + 60px); z-index: 1; width: min(340px,100% - 2 * var(--pad)); max-height: calc(100% - 2 * var(--pad) - 60px); padding: 16px; overflow: auto }
+.row, .legend { display: flex; justify-content: space-between; align-items: center }
+#close { box-shadow: none; font-size: 22px }
+svg { display: block; width: 100%; height: 32vh; margin-block: 10px }
+rect { cursor: pointer; stroke: white; stroke-width: .035 }
+rect:hover, rect.selected { fill: #d85418 }
+.legend { font-size: 11px; gap: 8px }
+i { flex: 1; height: 8px; background: linear-gradient(90deg,#f9de96,#046258) }
+#cell { width: 100%; margin-top: 12px; box-shadow: none; border: 1px solid #bccbc5 }
+output { display: block; margin-block: 8px }
+@media (max-width: 700px) {
+  header { gap: 10px; flex-wrap: wrap }
+  nav { width: 100% }
+  nav select { max-width: unset; min-width: 0; flex: 1 }
+  label { font-size: 12px; padding-inline: 8px }
+  footer p { font-size: 11px }
+  aside { top: var(--pad); max-height: calc(100% - 2 * var(--pad)) }
+  #tools { gap: 1px }
+}
+@media (max-height: 540px) {
+  #tools { right: 6px; flex-wrap: wrap; max-height: 135px; align-content: end }
+  header { flex-wrap: nowrap }
+  nav { width: 55% }
+  #credits { font-size: 10px }
+}
+[hidden] { display: none !important }
+body { height: 100dvh }
+aside { background: #fffef9 }
+#credits a { pointer-events: auto; color: var(--green); font-weight: bold }
+#feature:not(:empty) { display: table; background: var(--paper); padding: 8px 12px; border-radius: 10px; font-weight: 600; overflow-wrap: anywhere }
+#feature:empty { display: none }
+#needle { margin-inline: auto; width: 14px; height: 18px; line-height: 18px }
+@media (max-width: 370px) {
+  label { padding-inline: 5px; font-size: 11px }
+}
+#diagnostic { max-width: 100%; margin-bottom: 6px; flex-wrap: wrap; align-items: center }
+#key { padding: 6px 12px; font-size: 12px }
+#key b { color: #006466 }
+#key em { font-style: normal; color: #9c3d00 }

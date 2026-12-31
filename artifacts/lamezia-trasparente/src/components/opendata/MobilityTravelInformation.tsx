@@ -22,7 +22,7 @@ function HolidayIntercityNotice({ today }: { today: string }) {
   return (
     <section
       aria-labelledby="opendata-intercity-holidays"
-      className="mt-2 max-w-prose rounded-lg border border-card-border bg-muted/50 p-3"
+      className="mt-2 border-t border-border max-w-prose py-3"
     >
       <h4 id="opendata-intercity-holidays" className="text-sm font-bold text-foreground">
         Intercity delle feste: fermata a Lamezia Centrale
@@ -75,7 +75,7 @@ function PaolaRailWorksNotice({ today }: { today: string }) {
   return (
     <section
       aria-labelledby="opendata-paola-rail-works"
-      className="mt-2 max-w-prose rounded-lg border border-card-border bg-muted/50 p-3"
+      className="mt-2 border-t border-border max-w-prose py-3"
     >
       <h4 id="opendata-paola-rail-works" className="text-sm font-bold text-foreground">
         Paola–Cosenza: bus al posto dei treni
@@ -134,7 +134,7 @@ function AcquafreddaRoadWorks({ today }: { today: string }) {
   // Keep the link only while the original is in its official publication window.
   if (today < acquafreddaWorks.published || today > acquafreddaWorks.publicationEnds) return null;
   return (
-    <details id="opendata-acquafredda-road-works" className="mt-3 rounded-lg border border-card-border px-3">
+    <details id="opendata-acquafredda-road-works" className="mt-3 border-t border-border">
       <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
         Acquafredda: concluso l’intervento in via Borboni di Napoli
       </summary>
@@ -175,11 +175,11 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
   return (
     <section
       aria-labelledby="opendata-travel-information"
-      className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="mb-6 border-t border-border py-4 sm:py-5"
     >
       <h2
         id="opendata-travel-information"
-        className="scroll-mt-24 font-display text-lg font-bold text-foreground"
+        className="title-block scroll-mt-24 text-foreground"
         ref={travelHeading}
         tabIndex={-1}
       >
@@ -343,7 +343,7 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
       </div>
       <TemporaryRoadNotices now={now} />
       <AcquafreddaRoadWorks today={today} />
-      <details className="mt-3 rounded-lg border border-card-border px-3" id="opendata-mobility-project-status">
+      <details className="mt-3 border-t border-border" id="opendata-mobility-project-status">
         <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           Progetti di mobilità: a che punto sono
         </summary>

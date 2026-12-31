@@ -1,28 +1,12 @@
-import { SectionCover } from "@/components/layout/SectionCover";
-import { withPublicBasePath } from "@/lib/publicBasePath";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "wouter";
-import {
-  Play,
-  Loader2,
-  Check,
-  Copy,
-  ExternalLink,
-  Braces,
-  FileJson,
-  Bot,
-  ChevronDown,
-  AlertCircle,
-  AlertTriangle,
-  Database,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Download, Loader2, Play } from "lucide-react";
 
+import { AddressField, CopyButton } from "@/components/AddressField";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
+import { SectionCover } from "@/components/layout/SectionCover";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import { absoluteApiUrl, apiUrl } from "@/lib/apiBaseUrl";
-import { cn } from "@/lib/utils";
 import {
   CKAN_ENDPOINTS,
   DCAT_ENDPOINTS,
@@ -32,6 +16,9 @@ import {
   type CkanEndpoint,
   type TransparencyDataset,
 } from "@/data/apiTransparency";
+import { absoluteApiUrl, apiUrl } from "@/lib/apiBaseUrl";
+import { withPublicBasePath } from "@/lib/publicBasePath";
+import "./sviluppatori.css";
 
 const PUBLIC_API_BASE = "/api/public/v1";
 const OPENAPI_URL = apiUrl(`${PUBLIC_API_BASE}/openapi.json`);
@@ -73,86 +60,70 @@ type OpenApiSpec = {
   >;
 };
 
-function useCopy(): [boolean, (text: string) => void] {
-  const [copied, setCopied] = useState(false);
-  const copy = (text: string) => {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1800);
-      })
-      .catch(() => setCopied(false));
-  };
-  return [copied, copy];
-}
+const DATA_KINDS = [
+  {
+    label: "Dato ufficiale",
+    text: "Viene da una fonte pubblica istituzionale o da una banca dati indicata nella documentazione. Per un uso ufficiale va verificato sulla fonte.",
+  },
+  {
+    label: "Dato derivato",
+    text: "Raggruppamento o indicatore creato dal portale per la consultazione civica. Non è una classificazione ufficiale dell’ente.",
+  },
+  {
+    label: "Dato arricchito",
+    text: "Metadati, testo Markdown, collegamenti tematici o coordinate aggiunti per ricerca e accessibilità. In caso di dubbio vale il documento originale.",
+  },
+];
 
-function CopyButton({ text }: { text: string }) {
-  const [copied, copy] = useCopy();
+function AddressRow({
+  title,
+  note,
+  description,
+  url,
+  children,
+}: {
+  title: string;
+  note?: string;
+  description: string;
+  url?: string;
+  children?: ReactNode;
+}) {
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      onClick={() => copy(text)}
-      aria-label={copied ? "Copiato" : "Copia"}
-      className="h-7 w-7 shrink-0 text-muted-foreground"
-    >
-      {copied ? (
-        <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-      ) : (
-        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-      )}
-    </Button>
-  );
-}
-
-function UrlBox({ url }: { url: string }) {
-  return (
-    <div className="flex items-center gap-2 rounded-md border border-border bg-muted/40 px-2.5 py-1.5">
-      <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
-        {url}
-      </code>
-      <CopyButton text={url} />
-      <Button
-        asChild
-        variant="ghost"
-        size="icon"
-        className="h-7 w-7 shrink-0 text-muted-foreground"
-      >
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Apri in una nuova scheda"
-        >
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
-      </Button>
-    </div>
-  );
-}
-
-function CodeExample({ label, code }: { label: string; code: string }) {
-  return (
-    <div className="rounded-xl border border-card-border bg-card p-4 shadow-sm">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-sm font-semibold text-foreground">{label}</span>
-        <CopyButton text={code} />
+    <li className="dv-row">
+      <div>
+        <h3>{title}</h3>
+        <p>{description}</p>
+        {note && <p className="dv-note">{note}</p>}
       </div>
-      <pre className="overflow-x-auto rounded-lg border border-border bg-muted/40 p-3 font-mono text-xs leading-relaxed text-foreground">
+      {url ? <AddressField url={url} name={title} open /> : children}
+    </li>
+  );
+}
+
+function CodeExample({
+  title,
+  description,
+  code,
+}: {
+  title: string;
+  description: string;
+  code: string;
+}) {
+  return (
+    <div className="dv-example">
+      <div>
+        <h3>{title}</h3>
+        <CopyButton text={code} label={`Copia: ${title}`} />
+      </div>
+      <p>{description}</p>
+      <pre role="group" tabIndex={0} aria-label={`Esempio ${title}`}>
         <code>{code}</code>
       </pre>
     </div>
   );
 }
 
-const METHOD_STYLES: Record<string, string> = {
-  GET: "bg-primary/10 text-primary border-primary/20",
-  POST: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400",
-};
-
-function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
+function EndpointRow({ endpoint }: { endpoint: Endpoint }) {
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
@@ -210,101 +181,59 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
     }
   };
 
+  const succeeded = status !== null && status >= 200 && status < 300;
+
   return (
-    <div className="rounded-xl border border-card-border bg-card shadow-sm">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-3 px-4 py-3 text-left hover-elevate"
-        aria-expanded={open}
-      >
-        <Badge
-          variant="status"
-          className={cn(
-            "shrink-0 font-mono text-[11px] shadow-none",
-            METHOD_STYLES[method] ?? "",
-          )}
-        >
-          {method}
-        </Badge>
-        <code className="min-w-0 flex-1 truncate font-mono text-sm text-foreground">
-          {endpoint.path}
+    <details
+      className="dv-line"
+      open={open}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>
+        <code>
+          <span>{method}</span> {endpoint.path}
         </code>
-        <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">
-          {endpoint.summary}
-        </span>
-        <ChevronDown
-          className={cn(
-            "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
-            open && "rotate-180",
-          )}
-          aria-hidden="true"
-        />
-      </button>
-
+        <span className="dv-kind">{endpoint.summary}</span>
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
       {open && (
-        <div className="space-y-4 border-t border-border px-4 py-4">
-          {endpoint.summary && (
-            <p className="text-sm font-medium text-foreground sm:hidden">
-              {endpoint.summary}
-            </p>
-          )}
-          {endpoint.description && (
-            <p className="text-sm text-muted-foreground">
-              {endpoint.description}
-            </p>
-          )}
-
+        <div className="dv-body">
+          {endpoint.description && <p>{endpoint.description}</p>}
           {endpoint.parameters.length > 0 && (
-            <div className="space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                Parametri
-              </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {endpoint.parameters.map((param) => {
-                  const type = Array.isArray(param.schema?.type)
-                    ? param.schema?.type.join(" | ")
-                    : param.schema?.type;
-                  return (
-                    <label key={param.name} className="block space-y-1">
-                      <span className="flex items-center gap-1.5 text-xs">
-                        <code className="font-mono font-semibold text-foreground">
-                          {param.name}
-                        </code>
-                        <span className="text-muted-foreground">
-                          {param.in}
-                          {type ? ` · ${type}` : ""}
-                        </span>
-                        {param.required && (
-                          <span className="text-brand">obbligatorio</span>
-                        )}
-                      </span>
-                      <Input
-                        value={values[param.name] ?? ""}
-                        onChange={(e) =>
-                          setValues((v) => ({
-                            ...v,
-                            [param.name]: e.target.value,
-                          }))
-                        }
-                        placeholder={
-                          param.schema?.enum
-                            ? param.schema.enum.join(" | ")
-                            : (param.description ?? "")
-                        }
-                        className="h-9 font-mono text-xs"
-                      />
-                    </label>
-                  );
-                })}
-              </div>
+            <div className="dv-params">
+              {endpoint.parameters.map((param) => {
+                const type = Array.isArray(param.schema?.type)
+                  ? param.schema?.type.join(" | ")
+                  : param.schema?.type;
+                return (
+                  <label key={param.name}>
+                    <span>
+                      <code>{param.name}</code> {param.in}
+                      {type ? ` · ${type}` : ""}
+                      {param.required ? " · obbligatorio" : ""}
+                    </span>
+                    <Input
+                      value={values[param.name] ?? ""}
+                      onChange={(event) =>
+                        setValues((current) => ({
+                          ...current,
+                          [param.name]: event.target.value,
+                        }))
+                      }
+                      placeholder={
+                        param.schema?.enum
+                          ? param.schema.enum.join(" | ")
+                          : (param.description ?? "")
+                      }
+                    />
+                  </label>
+                );
+              })}
             </div>
           )}
-
-          <UrlBox url={fullUrl} />
-
-          <div className="flex items-center gap-2">
-            <Button type="button" size="sm" onClick={run} disabled={loading}>
+          <AddressField url={fullUrl} name={endpoint.summary ?? endpoint.path} open />
+          <div className="dv-run">
+            <Button type="button" onClick={run} disabled={loading}>
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
@@ -312,122 +241,58 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
               )}
               Esegui
             </Button>
-            {status !== null && (
-              <Badge
-                variant="status"
-                className={cn(
-                  "font-mono text-[11px] shadow-none",
-                  status >= 200 && status < 300
-                    ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                    : "border-destructive/20 bg-destructive/10 text-destructive",
-                )}
-              >
-                HTTP {status}
-              </Badge>
-            )}
+            <p role="status" data-failed={(status !== null && !succeeded) || !!error || undefined}>
+              {error ?? (status !== null ? `Risposta HTTP ${status}` : "")}
+            </p>
           </div>
-
-          {error && (
-            <div className="flex items-center gap-2 rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {error}
-            </div>
-          )}
-
           {response !== null && (
-            <pre className="max-h-96 overflow-auto rounded-lg border border-border bg-muted/40 p-3 font-mono text-xs leading-relaxed text-foreground">
+            <pre role="group" tabIndex={0} aria-label="Risposta">
               {response}
             </pre>
           )}
         </div>
       )}
-    </div>
+    </details>
   );
 }
 
-function CoverageBadge({
-  value,
-}: {
-  value: TransparencyDataset["coverageStatus"];
-}) {
-  const style =
-    value === "API pubblica + MCP"
-      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-      : value === "Sito/API di servizio"
-        ? "border-sky-500/20 bg-sky-500/10 text-sky-700 dark:text-sky-400"
-        : value === "Sito o documentazione"
-          ? "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-400"
-          : "border-muted-foreground/20 bg-muted/60 text-muted-foreground";
-
+function DatasetLine({ dataset }: { dataset: TransparencyDataset }) {
+  const rows = [
+    ["Fonte", dataset.sourceNote],
+    ["Aggiornamento", dataset.updateCadenceNote],
+    ["Campi principali", dataset.fields],
+    ["Accesso documentato", dataset.access],
+    ["Limiti noti", dataset.knownLimits],
+  ];
   return (
-    <Badge variant="status" className={cn("w-fit shadow-none", style)}>
-      {value}
-    </Badge>
-  );
-}
-
-function TransparencyDatasetCard({
-  dataset,
-}: {
-  dataset: TransparencyDataset;
-}) {
-  return (
-    <article className="rounded-xl border border-card-border bg-card p-4 shadow-sm">
-      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h3 className="font-display text-base font-bold tracking-tight text-foreground">
-            {dataset.datasetName}
-          </h3>
-          <p className="mt-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            {dataset.dataKindLabel}
-          </p>
-        </div>
-        <CoverageBadge value={dataset.coverageStatus} />
-      </div>
-      <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold text-foreground">Fonte</dt>
-          <dd className="mt-1 text-muted-foreground">{dataset.sourceNote}</dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-foreground">Aggiornamento</dt>
-          <dd className="mt-1 text-muted-foreground">
-            {dataset.updateCadenceNote}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-foreground">Campi principali</dt>
-          <dd className="mt-1 text-muted-foreground">{dataset.fields}</dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-foreground">Accesso documentato</dt>
-          <dd className="mt-1 text-muted-foreground">{dataset.access}</dd>
-        </div>
-        <div className="sm:col-span-2">
-          <dt className="font-semibold text-foreground">Limiti noti</dt>
-          <dd className="mt-1 text-muted-foreground">{dataset.knownLimits}</dd>
-        </div>
+    <details className="dv-line">
+      <summary>
+        <h3>{dataset.datasetName}</h3>
+        <span className="dv-kind">
+          {dataset.dataKindLabel} · {dataset.coverageStatus}
+        </span>
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      <dl className="dv-definition dv-body">
+        {rows.map(([label, text]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
       </dl>
-    </article>
+    </details>
   );
 }
 
-function CkanCard({ ep }: { ep: CkanEndpoint }) {
+function CkanRow({ endpoint }: { endpoint: CkanEndpoint }) {
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-card-border bg-card p-4 shadow-sm">
-      <div className="flex items-center justify-between gap-2">
-        <code className="font-mono text-sm font-semibold text-foreground">
-          {ep.title}
-        </code>
-        {ep.params && (
-          <span className="font-mono text-[11px] text-muted-foreground">
-            {ep.params}
-          </span>
-        )}
-      </div>
-      <p className="text-sm text-muted-foreground">{ep.description}</p>
-      <UrlBox url={absoluteApiUrl(ep.example)} />
-    </div>
+    <AddressRow
+      title={endpoint.title}
+      description={endpoint.description}
+      note={endpoint.params && `Parametri: ${endpoint.params}`}
+      url={absoluteApiUrl(endpoint.example)}
+    />
   );
 }
 
@@ -509,225 +374,113 @@ export function Sviluppatori() {
   }, [endpoints, spec]);
 
   return (
-    <div className="container mx-auto min-w-0 max-w-5xl px-4 py-8 [overflow-wrap:anywhere] md:py-12">
-      {/* Header */}
+    <div className="civic-wrap dv-page">
       <SectionCover data-tour="api-intro" section="dati" title="API e riuso dei dati">
-        <p>Consulta dati ufficiali, derivati e arricchiti tramite REST, MCP e catalogo open data. La copertura è parziale.</p>
+        <p>Dati ufficiali, derivati e arricchiti tramite REST, MCP e catalogo open data. La copertura è parziale.</p>
       </SectionCover>
 
-      {/* Quick links */}
-      <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="flex flex-col gap-2 rounded-xl border border-card-border bg-muted/30 p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <FileJson className="h-4 w-4 text-primary" aria-hidden="true" />
-            Specifica OpenAPI
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Definizione OpenAPI 3.1 leggibile dalle macchine.
-          </p>
-          <UrlBox url={absoluteApiUrl(OPENAPI_URL)} />
-        </div>
-        <div className="flex flex-col gap-2 rounded-xl border border-card-border bg-muted/30 p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Braces className="h-4 w-4 text-primary" aria-hidden="true" />
-            Base dell'API
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Gli endpoint REST pubblici documentati sono relativi a questo
-            indirizzo.
-          </p>
-          <UrlBox url={absoluteApiUrl(PUBLIC_API_BASE)} />
-        </div>
-        <div className="flex flex-col gap-2 rounded-xl border border-card-border bg-muted/30 p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Bot className="h-4 w-4 text-primary" aria-hidden="true" />
-            Server MCP
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Endpoint compatibile MCP per assistenti AI (POST).
-          </p>
-          <UrlBox url={absoluteApiUrl(MCP_ENDPOINT)} />
-        </div>
-      </div>
+      <section aria-labelledby="api-indirizzi">
+        <h2 id="api-indirizzi">Indirizzi</h2>
+        <ul role="list" className="dv-list">
+          <AddressRow
+            title="Specifica OpenAPI"
+            description="Definizione OpenAPI 3.1 leggibile dalle macchine."
+            url={absoluteApiUrl(OPENAPI_URL)}
+          />
+          <AddressRow
+            title="Base dell’API"
+            description="Gli endpoint REST documentati partono da questo indirizzo."
+            url={absoluteApiUrl(PUBLIC_API_BASE)}
+          />
+          <AddressRow
+            title="Server MCP"
+            description="Per assistenti AI compatibili con MCP. Accetta richieste POST."
+            url={absoluteApiUrl(MCP_ENDPOINT)}
+          />
+          <AddressRow
+            title="Atlante dei temi"
+            description="Edizione statica con identificativi, fonti, fasi e collegamenti tra luoghi e documenti. Segnalazioni e temi redazionali restano separati."
+          >
+            <div className="dv-links">
+              <Link href="/temi">
+                Esplora <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <a href={withPublicBasePath("/data/atlante-civico.json")} download>
+                <Download size={16} aria-hidden="true" /> Indice JSON
+              </a>
+              <a href={withPublicBasePath("/data/atlante-civico.jsonld")} download>
+                <Download size={16} aria-hidden="true" /> Grafo JSON-LD
+              </a>
+            </div>
+          </AddressRow>
+        </ul>
+      </section>
 
-      <section className="mb-8 rounded-xl border border-card-border p-5">
-        <h2 className="font-display text-xl font-bold">Atlante dei temi</h2>
-        <p className="my-2 text-sm text-muted-foreground">
-          Edizione statica con identificativi, fonti, fasi e collegamenti tra luoghi e documenti.
-          Le integrazioni in linea delle segnalazioni e dei temi redazionali restano separate.
-        </p>
-        <div className="flex flex-wrap gap-5 text-sm font-semibold text-primary">
-          <Link href="/temi">Esplora</Link>
-          <a href={withPublicBasePath("/data/atlante-civico.json")} download>Indice JSON</a>
-          <a href={withPublicBasePath("/data/atlante-civico.jsonld")} download>Grafo JSON-LD</a>
+      <section aria-labelledby="api-esempi">
+        <h2 id="api-esempi">Esempi</h2>
+        <div className="dv-examples">
+          <CodeExample
+            title="REST"
+            description="Un elenco documentato, in sola lettura."
+            code={REST_EXAMPLE}
+          />
+          <CodeExample
+            title="MCP"
+            description="L’elenco degli strumenti disponibili. Non serve Authorization. Content-Type e Accept sono richiesti dal trasporto."
+            code={MCP_EXAMPLE}
+          />
         </div>
       </section>
 
-      {/* API / dataset transparency */}
-      <section className="mb-12 rounded-2xl border border-card-border bg-muted/20 p-5 md:p-6">
-        <div className="mb-5">
-          <span className="eyebrow text-primary">API Transparency Hub</span>
-          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight">
-            Copertura API pubblica e dataset
-          </h2>
-          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            La tabella distingue le risorse esposte nella REST pubblica
-            <code className="mx-1 rounded bg-muted px-1 py-0.5 font-mono text-xs">
-              /api/public/v1
-            </code>
-            e nel server MCP dalle sezioni disponibili solo nel sito o tramite
-            API di servizio. Le informazioni riusano la documentazione API, la
-            specifica OpenAPI e le pagine pubbliche esistenti: non aggiungono
-            promesse su completezza, freschezza o copertura.
-          </p>
-          <p className="mt-2 max-w-3xl text-xs text-muted-foreground">
-            Nota di manutenzione: il catalogo ripetibile è centralizzato in
-            <code className="mx-1 rounded bg-muted px-1 py-0.5 font-mono text-[11px]">
-              src/data/apiTransparency.ts
-            </code>
-            e un controllo Vitest verifica gli endpoint e i tool principali
-            rispetto a PUBLIC_API.md.
-          </p>
-        </div>
-
-        <div className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-3">
-          <div className="rounded-xl border border-border bg-background/70 p-4">
-            <h3 className="text-sm font-semibold text-foreground">
-              Dato ufficiale
-            </h3>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Informazione proveniente da una fonte pubblica istituzionale o da
-              una banca dati indicata dalla documentazione. Va comunque
-              verificata sulla fonte quando serve valore ufficiale.
-            </p>
-          </div>
-          <div className="rounded-xl border border-border bg-background/70 p-4">
-            <h3 className="text-sm font-semibold text-foreground">
-              Dato derivato
-            </h3>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Organizzazione, raggruppamento o indicatore creato dal portale per
-              facilitare consultazione e monitoraggio civico. Non è una
-              classificazione ufficiale dell'ente.
-            </p>
-          </div>
-          <div className="rounded-xl border border-border bg-background/70 p-4">
-            <h3 className="text-sm font-semibold text-foreground">
-              Dato arricchito
-            </h3>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Metadati tecnici, testo Markdown, collegamenti tematici o
-              coordinate aggiunti per ricerca e accessibilità. Richiedono
-              controllo sul documento originale in caso di dubbio.
-            </p>
-          </div>
-        </div>
-
-        <div className="mb-5 flex flex-wrap gap-2 text-xs text-muted-foreground">
-          <Link
-            href="/fonti-dati"
-            className="font-medium text-primary hover:underline"
-          >
-            Fonti dati
-          </Link>
-          <span aria-hidden="true">·</span>
-          <Link
-            href="/metodologia"
-            className="font-medium text-primary hover:underline"
-          >
-            Metodologia
-          </Link>
-          <span aria-hidden="true">·</span>
-          <Link
-            href="/note-legali"
-            className="font-medium text-primary hover:underline"
-          >
-            Note legali
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4">
+      <section aria-labelledby="api-copertura">
+        <h2 id="api-copertura">Che cosa copre l’API</h2>
+        <p>
+          Che cosa sta nella REST, nel server MCP o solo nel sito. Nessuna garanzia su completezza e tempestività.
+        </p>
+        <div className="dv-list">
           {TRANSPARENCY_DATASETS.map((dataset) => (
-            <TransparencyDatasetCard
-              key={dataset.datasetName}
-              dataset={dataset}
-            />
+            <DatasetLine key={dataset.datasetName} dataset={dataset} />
           ))}
         </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-border bg-background/70 p-4">
-            <h3 className="font-display text-base font-bold tracking-tight">
-              Esempio REST minimale
-            </h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Richiesta in sola lettura verso un elenco documentato della REST
-              pubblica.
-            </p>
-            <pre className="mt-3 overflow-auto rounded-lg border border-border bg-muted/40 p-3 font-mono text-xs text-foreground">
-              {REST_EXAMPLE}
-            </pre>
-          </div>
-          <div className="rounded-xl border border-border bg-background/70 p-4">
-            <h3 className="font-display text-base font-bold tracking-tight">
-              Esempio MCP minimale
-            </h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Chiamata generica al server MCP per elencare i tool disponibili.
-              L'endpoint è stateless: non richiede Authorization, ma l'esempio
-              include gli header Content-Type e Accept richiesti dal trasporto.
-            </p>
-            <pre className="mt-3 overflow-auto rounded-lg border border-border bg-muted/40 p-3 font-mono text-xs text-foreground">
-              {MCP_EXAMPLE}
-            </pre>
-          </div>
+        <dl className="dv-definition dv-kinds">
+          {DATA_KINDS.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="dv-links">
+          <Link href="/fonti-dati">
+            Fonti <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <Link href="/note-legali">
+            Note legali <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
-      {/* Interactive explorer */}
-      <section className="mb-12">
-        <h2 className="mb-1 font-display text-xl font-bold tracking-tight">
-          Esploratore API
-        </h2>
-        <p className="mb-4 text-sm text-muted-foreground">
-          {spec?.info?.description ??
-            "Espandi un endpoint, compila i parametri e premi «Esegui» per vedere la risposta live."}
-        </p>
-
+      <section aria-labelledby="api-prova">
+        <h2 id="api-prova">Prova l’API</h2>
         {loading ? (
-          <div className="space-y-3">
-            {Array(5)
-              .fill(0)
-              .map((_, i) => (
-                <Skeleton key={i} className="h-12 w-full rounded-xl" />
-              ))}
-          </div>
+          <ListSkeleton label="Caricamento della specifica…" rows={4} />
         ) : loadError ? (
-          <div className="flex items-center gap-2 rounded-xl border border-destructive/20 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            Impossibile caricare la specifica dell'API. Riprova più tardi oppure
-            consulta la specifica grezza.
-          </div>
+          <p role="status">
+            La specifica dell’API non risponde: per ora la prova non è disponibile. Riprova più tardi.
+          </p>
         ) : (
-          <div data-tour="api-docs" className="space-y-8">
+          <div data-tour="api-docs">
+            <p>
+              {spec?.info?.description ??
+                "Apri un endpoint, compila i parametri e premi «Esegui» per vedere la risposta."}
+            </p>
             {grouped.map((group) => (
-              <div key={group.tag}>
-                <div className="mb-3">
-                  <h3 className="font-display text-base font-bold capitalize tracking-tight text-foreground">
-                    {group.tag}
-                  </h3>
-                  {group.description && (
-                    <p className="text-xs text-muted-foreground">
-                      {group.description}
-                    </p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  {group.endpoints.map((ep) => (
-                    <EndpointCard
-                      key={`${ep.method}-${ep.path}`}
-                      endpoint={ep}
-                    />
+              <div key={group.tag} className="dv-group">
+                <h3>{group.tag}</h3>
+                {group.description && <p>{group.description}</p>}
+                <div className="dv-list">
+                  {group.endpoints.map((endpoint) => (
+                    <EndpointRow key={`${endpoint.method}-${endpoint.path}`} endpoint={endpoint} />
                   ))}
                 </div>
               </div>
@@ -736,49 +489,17 @@ export function Sviluppatori() {
         )}
       </section>
 
-      {/* DCAT-AP_IT / CKAN section */}
-      <section className="mb-8">
-        <h2 className="mb-1 font-display text-xl font-bold tracking-tight">
-          Catalogo Opendata: DCAT-AP_IT e API CKAN
-        </h2>
-        <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
-          Il catalogo dei dataset è esposto con metadati standard DCAT-AP_IT e
-          un'API di lettura compatibile CKAN, per il riuso e la federazione con
-          i portali nazionali. Gli esempi con parentesi graffe richiedono la
-          sostituzione del placeholder con valori restituiti dal catalogo.
+      <section aria-labelledby="api-catalogo">
+        <h2 id="api-catalogo">Catalogo DCAT-AP_IT e CKAN</h2>
+        <p>
+          Metadati standard e lettura compatibile CKAN. Le parentesi graffe vanno sostituite con un valore del catalogo.
         </p>
-
-        <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-          Metadati DCAT-AP_IT (JSON-LD)
-        </h3>
-        <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {DCAT_ENDPOINTS.map((ep) => (
-            <CkanCard key={ep.example} ep={ep} />
+        <ul role="list" className="dv-list">
+          {[...DCAT_ENDPOINTS, ...CKAN_ENDPOINTS].map((endpoint) => (
+            <CkanRow key={endpoint.example} endpoint={endpoint} />
           ))}
-        </div>
-
-        <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-          API CKAN (Action API)
-        </h3>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {CKAN_ENDPOINTS.map((ep) => (
-            <CkanCard key={ep.example} ep={ep} />
-          ))}
-        </div>
+        </ul>
       </section>
-
-      {/* Footer note */}
-      <div className="rounded-xl border border-card-border bg-muted/30 p-4 text-sm text-muted-foreground">
-        I dati sono raccolti da fonti pubbliche e offerti per il riuso. Cerchi
-        aggiornamenti automatici? Consulta la pagina{" "}
-        <Link
-          href="/feeds"
-          className="font-medium text-primary hover:underline"
-        >
-          Feed e abbonamenti
-        </Link>
-        .
-      </div>
     </div>
   );
 }

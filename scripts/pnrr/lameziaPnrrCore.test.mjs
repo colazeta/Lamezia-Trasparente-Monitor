@@ -830,3 +830,106 @@ test("PNRR fetch only retries explicitly transient HTTP outcomes", () => {
   for (const status of [401, 403, 404, 410, 418]) assert.equal(pnrrShouldRetryHttpStatus(status), false);
   for (const status of [408, 429, 500, 503]) assert.equal(pnrrShouldRetryHttpStatus(status), true);
 });
+
+import { EventEmitter } from "node:events";
+import { Readable } from "node:stream";
+import { acquisitionSummary, readOpenCupAfterTimeout } from "./openCupRefresh.mjs";
+
+test("OpenCUP: a retained copy is never a successful live acquisition", () => {
+  const counts = { projects_with_cup: 30, projects_with_opencup_fresh: 0,
+    projects_with_opencup_stale: 30, projects_pending_opencup: 0 };
+  assert.equal(acquisitionSummary(counts).complete, false);
+  assert.equal(acquisitionSummary({ ...counts, projects_with_opencup_fresh: 29, projects_with_opencup_stale: 0, projects_pending_opencup: 1 }).complete, false);
+  assert.equal(acquisitionSummary({ ...counts, projects_with_opencup_fresh: 30, projects_with_opencup_stale: 0 }).complete, true);
+  assert.throws(() => acquisitionSummary({ ...counts, projects_with_opencup_fresh: 30 }));
+});
+
+test("OpenCUP: bounded connection recovery accepts only complete HTML on the official project route", async () => {
+  const url = buildOpenCupProjectUrl("C12A12345678901");
+  const fake = (statusCode, complete = true, mime = "text/html; charset=UTF-8") => (target, options, callback) => {
+    assert.equal(target, url);
+    assert.ok(options.signal);
+    const stream = Readable.from([Buffer.from("<p>progetto</p>")]);
+    Object.assign(stream, { statusCode, complete, headers: { "content-type": mime } });
+    callback(stream);
+    return new EventEmitter();
+  };
+  assert.equal(await readOpenCupAfterTimeout(url, fake(200)), "<p>progetto</p>");
+  for (const code of [301, 403, 429, 500])
+    await assert.rejects(readOpenCupAfterTimeout(url, fake(code)), /unexpected response/);
+  await assert.rejects(readOpenCupAfterTimeout(url, fake(200, false)), /incomplete/);
+  await assert.rejects(readOpenCupAfterTimeout(url, fake(200, true, "application/json")), /unexpected response/);
+  assert.throws(() => readOpenCupAfterTimeout(url + "/other", fake(200)), /Invalid/);
+});
+
+test("live builder reports OpenCUP completeness even for unchanged payload, never for local repair", async () => {
+  const { mkdtemp, mkdir, writeFile, readFile, copyFile, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const path = await import("node:path");
+  const { spawnSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const dir = await mkdtemp(path.join(tmpdir(), "opencup-output-test-"));
+  try {
+    const source = fileURLToPath(new URL("../", import.meta.url));
+    await mkdir(path.join(dir, "scripts/pnrr"), { recursive: true });
+    for (const name of ["build-lamezia-pnrr-static-data.mjs", "pnrr/lameziaPnrrCore.mjs",
+                        "pnrr/openCupRefresh.mjs"]) {
+      await copyFile(path.join(source, name), path.join(dir, "scripts", name));
+    }
+    const albo = path.join(dir, "data/public/albo");
+    await mkdir(albo, { recursive: true });
+    for (const file of ["latest.json", "delibere-archive.json", "documents-manifest.json",
+                       "reviewed-document-serving-allowlist.json"]) {
+      await writeFile(path.join(albo, file), JSON.stringify({ items: [], excluded: [], documents: [] }));
+    }
+    const preload = path.join(dir, "fixture.mjs");
+    await writeFile(preload, `
+      globalThis.fetch = async input => {
+        const url = String(input);
+        if (url === "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr")
+          return new Response('<a href="/it/attuazione-misure-pnrr/3281">Synthetic</a>');
+        if (url.endsWith("/attuazione-misure-pnrr/3281"))
+          return new Response('<h1 data-element="attuator-title">Progetto sintetico</h1><p><b>CUP:</b> C81B21003520001</p>');
+        if (url.endsWith("/cup/C81B21003520001"))
+          return process.env.FIXTURE_OPENCUP === "missing" ? new Response("", {status: 403})
+            : new Response('<div id="resRicerca"><h2>Progetto sintetico</h2>CUP: <strong>C81B21003520001</strong></div>');
+        throw new Error("Unexpected synthetic request");
+      };
+    `);
+    const output = path.join(dir, "github-output");
+    const summary = path.join(dir, "github-summary");
+    const feed = path.join(dir, "artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json");
+    async function run(mode, ...flags) {
+      await writeFile(output, "");
+      await writeFile(summary, "");
+      const result = spawnSync(process.execPath, ["--import", preload,
+        path.join(dir, "scripts/build-lamezia-pnrr-static-data.mjs"), ...flags], {
+        cwd: dir, encoding: "utf8", timeout: 15000,
+        env: { ...process.env, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary,
+               FIXTURE_OPENCUP: mode, LAMEZIA_PNRR_MIN_PROJECTS: "1",
+               LAMEZIA_PNRR_FETCH_CONCURRENCY: "1", LAMEZIA_PNRR_OPENCUP_FETCH_CONCURRENCY: "1" },
+      });
+      assert.equal(result.status, 0, result.stderr + result.stdout);
+      return { text: result.stdout, output: await readFile(output, "utf8"),
+               summary: await readFile(summary, "utf8"),
+               feed: JSON.parse(await readFile(feed, "utf8")) };
+    }
+    const fresh = await run("fresh");
+    assert.equal(fresh.output, "opencup_complete=true\n");
+    assert.match(fresh.summary, /OpenCUP: 1\/1 aggiornate, 0 conservate, 0 in attesa/);
+    const unchanged = await run("fresh");
+    assert.match(unchanged.text, /already matches/);
+    assert.equal(unchanged.output, "opencup_complete=true\n");
+    const retained = await run("missing");
+    assert.equal(retained.output, "opencup_complete=false\n");
+    assert.match(retained.summary, /OpenCUP: 0\/1 aggiornate, 1 conservate, 0 in attesa/);
+    assert.deepEqual(retained.feed.projects[0].opencup, fresh.feed.projects[0].opencup);
+    assert.equal(retained.feed.projects[0].opencup_acquisition.status, "stale");
+    const local = await run("missing", "--reconcile-local");
+    assert.equal(local.output, "");
+    assert.equal(local.summary, "");
+    assert.deepEqual(local.feed.projects, retained.feed.projects);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

@@ -32,12 +32,10 @@ import {
   type ProposalTimelineRange,
 } from "@/data/proposalArchiveTimeline";
 import {
-  PROPOSAL_GEO_AREA_LABELS,
-  getProposalLocalGeoAreas,
   isProposalGeoreferenced,
-  proposalMatchesGeoArea,
-  type ProposalGeoArea,
 } from "@/data/proposalGeography";
+import { contaZone, useZoneDelleSchede } from "@/lib/zoneDelleSchede";
+import { inZona } from "@/lib/zoneDiLuogo";
 import {
   getAvailablePrimaryPaSubjects,
   proposalMatchesPrimaryPaSubject,
@@ -60,6 +58,7 @@ import {
   type ProposalPublicState,
   type PublicProposal,
 } from "@/data/propostePubbliche";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const ProposalMap = lazy(() =>
   import("@/components/ProposalMap").then(({ ProposalMap }) => ({
@@ -165,30 +164,35 @@ function ProposalDetail({
         description="Dossier civico e fonti documentate."
         path={proposal ? proposalDossierHref(proposal.id) : "/proposte-civiche"}
       />
-      <Link
-        href={
-          returnPage > 1
-            ? "/proposte-civiche?pagina=" + returnPage
-            : "/proposte-civiche"
+      <SectionCover
+        section="partecipa"
+        titleId="proposal-detail-heading"
+        back={
+          <Link
+            href={
+              returnPage > 1
+                ? "/proposte-civiche?pagina=" + returnPage
+                : "/proposte-civiche"
+            }
+          >
+            <ArrowLeft size={17} aria-hidden="true" />
+            Torna all’archivio delle proposte
+          </Link>
         }
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-      >
-        <ArrowLeft size={17} aria-hidden="true" />
-        Torna all’archivio delle proposte
-      </Link>
-      <h1
-        id="proposal-detail-heading"
-        tabIndex={-1}
-        className="civic-directory-section mt-5 border-b border-border pb-4"
-      >
-        Dossier della proposta
-      </h1>
+        kicker={proposal && "Dossier della proposta"}
+        title={proposal ? getCanonicalProposalPresentation(proposal).title : "Dossier della proposta"}
+      />
       {proposal ? (
-        <ProposalDossierCard key={proposal.id} proposal={proposal} focused />
+        <ProposalDossierCard
+          key={proposal.id}
+          proposal={proposal}
+          headingId="proposal-detail-heading"
+          focused
+        />
       ) : (
         <p
           role="status"
-          className="rounded-lg border border-border p-4 text-sm"
+          className="border-t border-border py-4 text-sm"
         >
           Proposta non trovata nell’archivio disponibile. Consulta l’archivio
           completo.
@@ -227,7 +231,8 @@ export function PropostePubbliche() {
   const [year, setYear] = useState(ALL);
   const [status, setStatus] = useState<SelectFilter<ProposalPublicState>>(ALL);
   const [channel, setChannel] = useState<SelectFilter<ProposalChannel>>(ALL);
-  const [geoArea, setGeoArea] = useState<SelectFilter<ProposalGeoArea>>(ALL);
+  const [zona, setZona] = useState(ALL);
+  const schede = useZoneDelleSchede();
   const [geoMode, setGeoMode] = useState<GeoMode>("all");
   const [view, setView] = useState<ArchiveView>("proposte");
   const [timelineMode, setTimelineMode] =
@@ -245,7 +250,14 @@ export function PropostePubbliche() {
   );
   const promoters = useMemo(() => getProposalPromoters(), []);
   const years = useMemo(() => getProposalYears(), []);
-  const geoAreas = useMemo(() => getProposalLocalGeoAreas(), []);
+  const zones = useMemo(
+    () =>
+      contaZone(
+        schede,
+        PUBLIC_PROPOSALS.map(({ id }) => proposalDossierHref(id)),
+      ),
+    [schede],
+  );
 
   const baseFilteredProposals = useMemo(() => {
     let filtered = filterPublicProposals(PUBLIC_PROPOSALS, {
@@ -280,16 +292,24 @@ export function PropostePubbliche() {
         (proposal) => !isProposalGeoreferenced(proposal.id),
       );
     }
-    if (geoArea !== ALL) {
-      filtered = filtered.filter(
-        (proposal) =>
-          isProposalGeoreferenced(proposal.id) &&
-          proposalMatchesGeoArea(proposal.id, geoArea),
+    if (zona !== ALL) {
+      filtered = filtered.filter((proposal) =>
+        inZona(schede?.get(proposalDossierHref(proposal.id)), zona),
       );
     }
 
     return filtered;
-  }, [channel, geoArea, geoMode, paSubject, promoter, query, status, year]);
+  }, [
+    channel,
+    geoMode,
+    paSubject,
+    promoter,
+    query,
+    schede,
+    status,
+    year,
+    zona,
+  ]);
 
   const filteredProposals = useMemo(
     () =>
@@ -354,7 +374,7 @@ export function PropostePubbliche() {
   );
 
   const activeFilters =
-    [geoMode, geoArea, paSubject, promoter, year, status, channel].filter(
+    [geoMode, zona, paSubject, promoter, year, status, channel].filter(
       (item) => item !== ALL,
     ).length + Number(!!timelineRange);
   const hasContext = filteredProposals.some((proposal) =>
@@ -369,7 +389,7 @@ export function PropostePubbliche() {
     setYear(ALL);
     setStatus(ALL);
     setChannel(ALL);
-    setGeoArea(ALL);
+    setZona(ALL);
     setGeoMode("all");
     setTimelineRange(null);
   };
@@ -441,7 +461,7 @@ export function PropostePubbliche() {
       >
         <div className="proposal-archive">
           <div className="proposal-tools">
-            <label className="proposal-search">
+            <label className="proposal-search civic-search">
               <Search size={19} aria-hidden="true" />
               <input
                 type="search"
@@ -457,7 +477,7 @@ export function PropostePubbliche() {
             <div
               role="group"
               aria-label="Modalità di visualizzazione"
-              className="proposal-switch"
+              className="proposal-switch civic-switch"
             >
               {(["proposte", "promotori", "filoni"] as const).map((value) => (
                 <button
@@ -561,31 +581,30 @@ export function PropostePubbliche() {
                       onChange={(event) => {
                         const value = event.target.value as GeoMode;
                         setGeoMode(value);
-                        if (value !== "georeferenced") setGeoArea(ALL);
+                        if (value === "citywide") setZona(ALL);
                       }}
                     >
                       <option value="all">Tutte</option>
-                      <option value="georeferenced">Georeferenziate</option>
+                      <option value="georeferenced">Con un luogo</option>
                       <option value="citywide">
-                        Intera città / non georeferenziate
+                        Intera città o senza luogo
                       </option>
                     </select>
                   </label>
                   <label>
-                    Area locale
+                    Zona
                     <select
-                      value={geoArea}
+                      value={zona}
+                      disabled={!zones.length}
                       onChange={(event) => {
-                        const value = event.target
-                          .value as SelectFilter<ProposalGeoArea>;
-                        setGeoArea(value);
-                        if (value !== ALL) setGeoMode("georeferenced");
+                        setZona(event.target.value);
+                        if (event.target.value !== ALL) setGeoMode("all");
                       }}
                     >
-                      <option value={ALL}>Tutte le aree</option>
-                      {geoAreas.map((item) => (
-                        <option key={item} value={item}>
-                          {PROPOSAL_GEO_AREA_LABELS[item]}
+                      <option value={ALL}>Tutta la città</option>
+                      {zones.map(([{ id, nome }, n]) => (
+                        <option key={id} value={id}>
+                          {nome} ({n})
                         </option>
                       ))}
                     </select>

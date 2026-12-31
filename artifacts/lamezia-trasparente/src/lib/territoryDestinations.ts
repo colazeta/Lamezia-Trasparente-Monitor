@@ -1,7 +1,12 @@
-import { calendarPath, storiesAtAtlasPlace, storiesInLocality } from "./civicCalendar";
+import {
+  calendarPath,
+  storiesAtAtlasPlace,
+  storiesInLocality,
+} from "./civicCalendar";
+import { storiesInZone } from "./calendarZones";
+import { zoneDiLuogo } from "./zoneDiLuogo";
 import type { CivicRecord, GeoMatch } from "./civicAtlas";
 import {
-  locations,
   sections,
   sheets,
 } from "../../../../lib/civic-atlas/src/geo-data.generated";
@@ -48,12 +53,7 @@ export function territoryDestinations(
     : place.kind === "edificio" && place.precision === "punto"
       ? place.sectionId
       : undefined;
-  const context = place.parentId ?? place.contextId;
-  const locality = id.startsWith("loc:")
-    ? id.slice(4)
-    : context?.startsWith("loc:")
-      ? context.slice(4)
-      : undefined;
+  const zone = zoneDiLuogo(id)[0];
   if (section && Object.hasOwn(sections, section)) {
     const context = "sezione ISTAT " + Number(section.slice(6));
     links.push(
@@ -64,13 +64,19 @@ export function territoryDestinations(
       },
       housing("sezioni", section, context),
     );
-  } else if (locality && Object.hasOwn(locations, locality)) {
+  } else if (zone) {
     links.push({
       label: "Popolazione",
-      href: atlas({ localita: locality, indicatore: "popolazione-residente" }),
-      detail: "Località ISTAT · " + locations[locality][0],
+      href: atlas({ zona: zone.id, indicatore: "popolazione-residente" }),
+      detail: "Zona · " + zone.nome,
     });
   }
+  if (id.startsWith("zona:"))
+    links.push({
+      label: "Pagina della zona",
+      href: "/zone/" + zone!.id,
+      detail: "Statistiche, atti e notizie",
+    });
   if (id.startsWith("foglio:") && Object.hasOwn(sheets, id.slice(7))) {
     links.push(housing("fogli", id.slice(7), "foglio " + id.slice(7)));
   } else if (id.startsWith("anncsu:") && place.housingStreet) {
@@ -126,11 +132,19 @@ export function territoryDestinations(
   }
   // Context only. Never count historical stories as administrative references.
   const loc = id.startsWith("loc:") ? id.slice(4) : null;
-  const memories = loc ? storiesInLocality(loc) : storiesAtAtlasPlace(id);
+  const memories = id.startsWith("zona:")
+    ? storiesInZone(id.slice(5))
+    : loc
+      ? storiesInLocality(loc)
+      : storiesAtAtlasPlace(id);
   if (memories.length) {
-    const params = loc
-      ? new URLSearchParams({ localita: loc })
-      : new URLSearchParams({ sito: id });
+    const params = new URLSearchParams(
+      id.startsWith("zona:")
+        ? { zona: id.slice(5) }
+        : loc
+          ? { localita: loc }
+          : { sito: id },
+    );
     links.push({
       label: "Calendario civico",
       href: calendarPath + "?" + params,

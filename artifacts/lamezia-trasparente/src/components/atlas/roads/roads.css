@@ -20,7 +20,7 @@
   margin: 0 auto;
   padding: 18px clamp(14px, 3.2vw, 42px) 48px;
   color: var(--ink);
-  font-size: 0.93rem;
+  font-size: var(--type-15);
   font-variant-numeric: tabular-nums;
 }
 .rs a:not(.atlas-choices a, .leaflet-container a),
@@ -51,7 +51,7 @@
   margin-bottom: 16px;
 }
 .rs-header > a {
-  font-size: 0.87rem;
+  font-size: var(--type-14);
 }
 .rs .atlas-switch {
   position: relative;
@@ -70,7 +70,7 @@
 .rs-modes button {
   padding: 10px 4px;
   color: var(--dim);
-  font-size: 0.96rem;
+  font-size: var(--type-15);
   font-weight: 600;
   border-bottom: 3px solid transparent;
   min-height: 45px;
@@ -88,7 +88,7 @@
 .rs-description,
 .rs-explain,
 .rs #rs-sources {
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   line-height: 1.55;
   color: var(--dim);
   margin: 14px 0 20px;
@@ -110,7 +110,7 @@
   display: grid;
   gap: 6px;
   min-width: 0;
-  font-size: 0.78rem;
+  font-size: var(--type-12);
   color: var(--dim);
   font-weight: 600;
 }
@@ -120,11 +120,11 @@
   min-height: 42px;
   min-width: 0;
   padding: 0 12px;
-  font-size: 0.91rem;
+  font-size: var(--type-14);
   font-weight: 500;
   color: var(--ink);
   border: 1px solid var(--hair);
-  border-radius: 9px;
+  border-radius: var(--radius);
   background: var(--sheet);
 }
 .rs-search > span:last-child:focus-within {
@@ -149,7 +149,7 @@
   margin-block: 20px;
   padding: 16px 0;
   background: var(--tint);
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
 }
 .rs-stats div {
   display: flex;
@@ -163,7 +163,7 @@
   border-left: 0;
 }
 .rs-stats dt {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   font-weight: 500;
   color: var(--dim);
 }
@@ -180,7 +180,7 @@
   flex-wrap: wrap;
   margin-top: 14px;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--tint);
 }
 .rs-choice strong {
@@ -204,7 +204,7 @@
 .rs-places {
   min-height: 0;
   border: 1px solid var(--hair);
-  border-radius: 14px;
+  border-radius: var(--corner-panel);
   overflow: hidden;
   background: var(--sheet);
 }
@@ -233,7 +233,7 @@
   z-index: 600;
   top: 10px;
   right: 10px;
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: var(--rs-road);
   box-shadow: var(--lift);
 }
@@ -244,22 +244,22 @@
   right: 56px;
   left: 54px;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: hsl(var(--warning-foreground));
   background: color-mix(in srgb, hsl(var(--warning)) 18%, var(--rs-road));
-  border-radius: 5px;
+  border-radius: var(--corner-mark);
 }
 .rs-legend {
   gap: 8px 18px;
   padding: 11px 16px;
   flex-wrap: wrap;
-  font-size: 0.8rem;
+  font-size: var(--type-13);
 }
 .rs-legend i {
   display: inline-block;
   width: 19px;
   height: 5px;
-  border-radius: 5px;
+  border-radius: var(--corner-mark);
   margin-right: 6px;
   vertical-align: middle;
 }
@@ -281,14 +281,13 @@
   border-bottom: 1px solid var(--hair);
 }
 .rs h2 {
-  font-size: 1.12rem;
-  font-weight: 650;
-  letter-spacing: -0.023em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .rs-places p,
 .rs small {
   display: block;
-  font-size: 0.79rem;
+  font-size: var(--type-13);
   line-height: 1.42;
   font-weight: 400;
   margin-top: 3px;
@@ -318,7 +317,7 @@
   background: var(--tint);
 }
 .rs-ranking b {
-  font-size: 1.22rem;
+  font-size: var(--type-20);
   color: var(--blue);
 }
 .rs-ranking strong {
@@ -334,14 +333,14 @@
   max-height: 610px;
   margin: 14px 0;
   border: 1px solid var(--hair);
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
 }
 .rs table {
   width: 100%;
   border-spacing: 0;
   border-collapse: separate;
   text-align: left;
-  font-size: 0.89rem;
+  font-size: var(--type-14);
   line-height: 1.4;
 }
 .rs td,
@@ -355,7 +354,7 @@
   top: 0;
   z-index: 1;
   background: hsl(var(--muted));
-  font-size: 0.8rem;
+  font-size: var(--type-13);
   font-weight: 600;
 }
 .rs tr:hover {
@@ -368,7 +367,7 @@
   max-width: 320px;
 }
 .rs-source {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   margin-bottom: 5px;
   gap: 2px;
 }
@@ -380,9 +379,9 @@
 .rs-outcome {
   display: inline-block;
   padding: 4px 9px;
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: hsl(var(--muted));
-  font-size: 0.79rem;
+  font-size: var(--type-13);
   font-weight: 600;
 }
 .rs-M {
@@ -408,7 +407,7 @@
 }
 .rs summary {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 600;
 }
 .rs #rs-sources :is(p, li) {
@@ -436,7 +435,7 @@
     padding-inline: 10px;
   }
   .rs-stats dt {
-    font-size: 0.74rem;
+    font-size: var(--type-12);
   }
   .rs-modes {
     gap: 6px;
@@ -444,7 +443,7 @@
   }
   .rs-field select,
   .rs-field input {
-    font-size: 1rem;
+    font-size: var(--type-16);
     width: 100%;
   }
   .rs-filters {
@@ -472,7 +471,7 @@
     margin-bottom: 8px;
   }
   .rs-header > a {
-    font-size: 0.76rem;
+    font-size: var(--type-12);
     gap: 2px;
   }
   .rs-modes {
@@ -482,9 +481,9 @@
     border: 0;
   }
   .rs-modes button {
-    font-size: 0.88rem;
+    font-size: var(--type-14);
     border: 1px solid var(--hair);
-    border-radius: 7px;
+    border-radius: var(--radius);
     padding: 6px;
   }
   .rs-modes button[aria-pressed="true"] {
@@ -492,7 +491,7 @@
   }
   .rs-description,
   .rs-explain {
-    font-size: 0.84rem;
+    font-size: var(--type-13);
     margin-block: 12px;
   }
   .rs-filters {
@@ -500,7 +499,7 @@
   }
   .rs-filters .rs-action {
     min-height: 34px;
-    font-size: 0.83rem;
+    font-size: var(--type-13);
   }
   .rs-stats {
     padding: 12px 0;
@@ -512,26 +511,26 @@
     justify-content: start;
   }
   .rs-stats dd {
-    font-size: 1.38rem;
+    font-size: var(--type-22);
     margin-bottom: 4px;
   }
   .rs-stats dt {
-    font-size: 0.73rem;
+    font-size: var(--type-12);
     line-height: 1.26;
   }
   .rs-legend {
     gap: 6px 11px;
     padding: 9px;
-    font-size: 0.74rem;
+    font-size: var(--type-12);
   }
   .rs-legend i {
     width: 14px;
   }
   .rs-line h2 {
-    font-size: 1rem;
+    font-size: var(--type-16);
   }
   .rs .rs-action {
-    font-size: 0.79rem;
+    font-size: var(--type-12);
   }
   .rs-choice strong {
     flex-basis: 100%;
@@ -547,9 +546,9 @@
   top: 10px;
   height: 38px;
   background: var(--rs-road);
-  border-radius: 7px;
+  border-radius: var(--radius);
   padding: 0 10px;
-  font-size: 0.8rem;
+  font-size: var(--type-13);
   font-weight: 600;
   box-shadow: var(--lift);
 }
@@ -589,7 +588,7 @@
     grid-column: 1;
     grid-row: 1;
     color: var(--dim);
-    font-size: 0.82rem;
+    font-size: var(--type-13);
   }
   .rs .rs-register td:first-child small {
     display: inline;
@@ -608,4 +607,7 @@
     gap: 4px 12px;
     margin-top: 6px;
   }
+}
+@media (pointer: coarse) {
+  .rs-source, .rs td button, .rs td li a, .rs-header a { display: inline-flex; align-items: center; min-height: 2rem; }
 }

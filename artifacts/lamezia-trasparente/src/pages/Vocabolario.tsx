@@ -1,6 +1,5 @@
 import {
   useLayoutEffect,
-  useEffect,
   useRef,
   useState,
   type FormEvent,
@@ -16,14 +15,12 @@ import {
   BookA,
   MessagesSquare,
   LibraryBig,
-  MapPin,
   ArrowDownAZ,
   ChevronDown,
   ScrollText,
   Shuffle,
   Check,
   ChevronLeft,
-  ChevronRight,
   Download,
   Link2,
   SlidersHorizontal,
@@ -34,29 +31,25 @@ import {
 import {
   checked,
   entries,
-  localities,
   readings,
   sources,
   type Entry,
-  type Locality,
   type Reading,
   type Reference,
 } from "@/data/vocabolario";
 import {
-  areas,
   dictionaryPath,
   dictionaryView,
   displayForms,
   formsIn,
   genres,
   itemKey,
-  nameOf,
   parallelsFor,
-  places,
   readingKeys,
   readingLabel,
   sayings,
   sayingGenres,
+  spellingsOf,
   topics,
   sourceUrl,
   textsFor,
@@ -64,7 +57,7 @@ import {
   type Item,
 } from "@/lib/vocabolario";
 import { poems } from "@/data/poesie";
-import { periodOfWord, traceHref, tracesLinkedTo } from "@/data/tracce";
+import { traceHref, tracesLinkedTo } from "@/data/tracce";
 import { SaveButton } from "@/components/favorites/SaveButton";
 import { favoriteKeyOf } from "@/lib/favoriteItems";
 import panorama from "@/assets/lessico.webp";
@@ -95,89 +88,8 @@ function Citation({ cite, full = false }: { cite: Reference; full?: boolean }) {
   );
 }
 
-function AtlasLink({
-  place,
-  compact = false,
-}: {
-  place: Locality;
-  compact?: boolean;
-}) {
-  return (
-    <a
-      className={compact ? "voc-place" : "voc-cite"}
-      aria-label={nameOf(place) + " nell’Atlante"}
-      title={compact ? nameOf(place) + " nell’Atlante" : undefined}
-      href={
-        "/atlante-territoriale?luogo=" +
-        encodeURIComponent(localities[place].atlas)
-      }
-    >
-      {compact ? (
-        <>
-          <MapPin size={15} aria-hidden />
-          {nameOf(place)}
-        </>
-      ) : (
-        <>
-          {nameOf(place)} nell’Atlante <ArrowRight size={14} aria-hidden />
-        </>
-      )}
-    </a>
-  );
-}
-
-// These illustrations identify specific readings. The texts and credits always
-// come from the same register as the alphabetical index.
-const suggestions = ["rosa-costabile", "vendemmia", "trottole"].flatMap((id) =>
-  readings.filter((t) => t.id === id),
-);
-
-function ReadingShelf({ open }: { open: Open }) {
-  return (
-    <section className="voc-shelf" aria-labelledby="voc-shelf-title">
-      <h2 id="voc-shelf-title">Dalle parole ai testi</h2>
-      <div>
-        {suggestions.map((t) => (
-          <button key={t.id} onClick={() => open(t)}>
-            <span className="voc-engraving" data-reading={t.id} aria-hidden />
-            <span>
-              <small>{readingLabel(t)}</small>
-              <strong>{t.title}</strong>
-              {t.byline}
-            </span>
-            <ArrowRight size={17} aria-hidden />
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-// Only mark a single insertion in an explicitly attested local variant.
-function Variant({ base, spelling }: { base: string; spelling: string }) {
-  const letters = Array.from(spelling);
-  if (letters.length !== Array.from(base).length + 1) return <>{spelling}</>;
-  const i = letters.findIndex(
-    (_, k) =>
-      letters
-        .slice(0, k)
-        .concat(letters.slice(k + 1))
-        .join("") === base,
-  );
-  return i < 0 ? (
-    <>{spelling}</>
-  ) : (
-    <>
-      {letters.slice(0, i).join("")}
-      <u>{letters[i]}</u>
-      {letters.slice(i + 1).join("")}
-    </>
-  );
-}
-
 function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
-  const layer = periodOfWord(entry.id);
   const relatedPoems = poems.filter((poem) =>
     (poem.dictionary ? poem.comparisons : poem.words)?.includes(entry.id),
   );
@@ -190,14 +102,12 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const bibliography = [
     ...new Set([...refs, ...(entry.origins ?? []).map((o) => o.source)]),
   ];
-  const specific = entry.forms.some((f) => f.area !== "lametino");
+  const spellings = spellingsOf(entry).filter((form) => form !== entry.lemma);
   return (
     <>
-      <div className="voc-lemma">
-        <h2 aria-label={displayForms(entry)}>{entry.lemma}</h2>
-        <p className="voc-italian">{entry.italian}</p>
-      </div>
-      <p className="voc-prose">{entry.definition}</p>
+      <h2 className="voc-accessible" aria-label={displayForms(entry)}>
+        {entry.lemma}
+      </h2>
       {senses.map((sense) => (
         <button
           className="voc-cross"
@@ -211,7 +121,7 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           <ArrowRight size={18} aria-hidden="true" />
         </button>
       ))}
-      {!specific && related && (
+      {related && (
         <button className="voc-cross" onClick={() => open(related)}>
           <span>
             <small>Altra parola per «{entry.italian}»</small>
@@ -220,97 +130,63 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           <ArrowRight size={18} aria-hidden="true" />
         </button>
       )}
-      {entry.placeNamed && <AtlasLink place={entry.placeNamed} />}
-      <section>
-        <h3>{specific ? "Varianti locali" : "Forme e grafie"}</h3>
-        <dl className="voc-attestations">
-          {areas.map((area) => {
-            const matches = entry.forms.filter((f) => f.area === area);
-            if (!matches.length && (!specific || area === "lametino"))
-              return null;
-            return (
-              <div key={area}>
-                <dt>
-                  {area === "lametino" ? (
-                    nameOf(area)
-                  ) : (
-                    <AtlasLink place={area} compact />
-                  )}
-                </dt>
-                <dd>
-                  {matches.length === 0 ? (
-                    <span className="voc-muted">
-                      {related?.forms.some((f) => f.area === area) ? (
-                        <button
-                          className="voc-cite"
-                          onClick={() => open(related)}
-                        >
-                          Altra parola per «{entry.italian}» · {related.lemma} →
-                        </button>
-                      ) : (
-                        "Da documentare"
-                      )}
-                    </span>
-                  ) : (
-                    matches.map((form, i) => (
-                      <div className="voc-form" key={i}>
-                        <span>
-                          <b>
-                            {form.detail === "Variante locale" ? (
-                              <Variant
-                                base={entry.lemma}
-                                spelling={form.spelling}
-                              />
-                            ) : (
-                              form.spelling
-                            )}
-                          </b>{" "}
-                          <small>
-                            {[form.kind, form.detail]
-                              .filter(Boolean)
-                              .join(" · ")}
-                          </small>
-                        </span>
-                        <Citation cite={form} />
-                      </div>
-                    ))
-                  )}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
-        {!specific && (
-          <p className="voc-note">
-            Le fonti non precisano in quale dei tre centri si usi questa forma.
+      {spellings.length > 0 && (
+        <p className="voc-spellings">
+          Si trova scritto anche{" "}
+          {spellings.map((form, i) => (
+            <span key={form}>
+              {i > 0 && (i === spellings.length - 1 ? " e " : ", ")}
+              <b>{form}</b>
+            </span>
+          ))}
+        </p>
+      )}
+      {!entry.origins?.length && (
+        <p className="voc-prose">{entry.definition}</p>
+      )}
+      <section className="voc-etymology" aria-label="Etimologia">
+        {entry.origins?.map((o, i) => (
+          <p key={i}>
+            {o.status} · {o.language} <em>{o.term}</em>
+            {o.note && <>. {o.note}</>}
           </p>
-        )}
+        ))}
       </section>
-      <section>
-        <h3>Etimologia</h3>
-        {entry.origins?.length ? (
-          entry.origins.map((o, i) => (
-            <div className="voc-origin" key={i}>
-              <p>
-                <span className="voc-muted">{o.status} · </span>
-                {o.language} <em>{o.term}</em>
-              </p>
-              {o.note && <p>{o.note}</p>}
-              <Citation cite={o} />
-            </div>
-          ))
-        ) : (
-          <p className="voc-note">
-            Etimo da documentare. Le fonti citate riguardano la forma o il
-            significato.
-          </p>
-        )}
-        {layer && (
-          <a className="voc-cite" href={"/tracce/#" + layer.id}>
-            Tracce del Lametino · {layer.name} →
-          </a>
-        )}
-      </section>
+      <details className="voc-references" key={entry.id}>
+        <summary>Fonti e attestazioni</summary>
+        {!!entry.origins?.length && <p>{entry.definition}</p>}
+        {!entry.origins?.length && <p>Etimo da documentare.</p>}
+        <ul className="voc-biblio">
+          {bibliography.map((id) => (
+            <li key={id}>
+              <a
+                href={sources[id].url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {sources[id].author}, <i>{sources[id].title}</i>{" "}
+                <ArrowUpRight size={14} aria-hidden />
+              </a>
+              <small>{sources[id].publication}</small>
+              {entry.forms
+                .filter((f) => f.source === id)
+                .map((f, i) => (
+                  <p key={i}>
+                    {f.spelling} · {f.kind} ·{" "}
+                    <Citation cite={f} />
+                  </p>
+                ))}
+              {entry.origins
+                ?.filter((o) => o.source === id)
+                .map((o, i) => (
+                  <p key={"origin" + i}>
+                    Etimologia · <Citation cite={o} />
+                  </p>
+                ))}
+            </li>
+          ))}
+        </ul>
+      </details>
       {tracesLinkedTo("/vocabolario/?voce=" + entry.id).map(({ sight }) => (
         <a key={sight.id} className="voc-cite" href={traceHref(sight.id)}>
           Traccia storica · {sight.title} →
@@ -346,15 +222,6 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
                 </span>
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
-              {t.genre === "Poesia" && (
-                <a
-                  className="voc-cite"
-                  aria-label={"Leggi nell’antologia · " + t.title}
-                  href={"/poesie/?testo=" + encodeURIComponent(t.id)}
-                >
-                  Leggi nell’antologia →
-                </a>
-              )}
             </div>
           ))}
         </section>
@@ -395,24 +262,6 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           ))}
         </section>
       )}
-      <section>
-        <h3>Fonti della voce</h3>
-        <ul className="voc-biblio">
-          {bibliography.map((id) => (
-            <li key={id}>
-              <a
-                href={sources[id].url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {sources[id].author}, <i>{sources[id].title}</i>{" "}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <small>{sources[id].publication}</small>
-            </li>
-          ))}
-        </ul>
-      </section>
     </>
   );
 }
@@ -431,7 +280,7 @@ function TextCard({ reading, open }: { reading: Reading; open: Open }) {
             <h2 className="voc-text-title">{reading.title}</h2>
             <p className="voc-byline">{reading.byline}</p>
           </div>
-          {suggestions.includes(reading) && (
+          {["rosa-costabile", "vendemmia", "trottole"].includes(reading.id) && (
             <span
               className="voc-engraving"
               data-reading={reading.id}
@@ -529,12 +378,10 @@ function saveProposal(event: FormEvent<HTMLFormElement>) {
 
 function Proposal({
   proverbs,
-  eufemia,
   dialogRef,
   onOpen,
 }: {
   proverbs: boolean;
-  eufemia: boolean;
   dialogRef: Ref<HTMLDialogElement>;
   onOpen: () => void;
 }) {
@@ -545,16 +392,9 @@ function Proposal({
       <button
         className="voc-propose"
         onClick={onOpen}
-        aria-label={title}
-        title={title}
       >
         <PenLine size={16} aria-hidden="true" />{" "}
-        <span>
-          Proponi
-          <span className="voc-long">
-            {proverbs ? " un detto" : " una voce"}
-          </span>
-        </span>
+        <span>{title}</span>
       </button>
       <dialog ref={dialogRef} aria-labelledby="voc-propose">
         <div className="voc-bar">
@@ -583,29 +423,15 @@ function Proposal({
             Altre grafie, se le conosci
             <input name="Varianti grafiche" maxLength={180} />
           </label>
-          {eufemia ? (
-            <label>
-              Dove hai sentito il detto?
-              <select name="Luogo" required defaultValue="">
-                <option value="" disabled>
-                  Scegli il luogo d’uso
-                </option>
-                <option>Sant’Eufemia Vetere</option>
-                <option>Sant’Eufemia Lamezia · centro ferroviario</option>
-                <option>Sant’Eufemia · zona da precisare</option>
-              </select>
-            </label>
-          ) : (
-            <label>
-              Luogo d’uso
-              <input
-                required
-                name="Luogo"
-                placeholder="Centro, rione o frazione"
-                maxLength={120}
-              />
-            </label>
-          )}
+          <label>
+            Luogo d’uso
+            <input
+              required
+              name="Luogo"
+              placeholder="Quartiere, rione o frazione"
+              maxLength={120}
+            />
+          </label>
           {proverbs && (
             <label>
               Come hai recuperato la frase?
@@ -718,8 +544,6 @@ export function Vocabolario() {
     proverbs,
     topic,
     italian,
-    comparisons,
-    area,
     genre,
     query,
     letters,
@@ -740,62 +564,36 @@ export function Vocabolario() {
     !unavailable &&
     params.has(itemKey(selected)) &&
     !params.has("indice");
-  // Only pop a history entry created by this mounted index. Direct links
-  // and cross-references must also work in a fresh tab.
-  const origin = useRef<{
-    query: string;
-    top: number;
-    row: HTMLElement | null;
-    expanded: boolean;
-  } | null>(null);
-  const mobile = () => window.matchMedia?.("(max-width: 46rem)").matches;
-  useLayoutEffect(() => {
-    const saved = origin.current;
-    if (detail || !saved) return;
-    origin.current = null;
-    if (saved.query !== queryString || !mobile()) return;
-    setExpanded(saved.expanded);
-    const frame = requestAnimationFrame(() => {
-      saved.row?.focus({ preventScroll: true });
-      window.scrollTo({ top: saved.top, behavior: "instant" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [detail, queryString]);
-
-  function backToList() {
-    if (origin.current && mobile()) {
-      window.history.back();
-      return;
-    }
-    const next = new URLSearchParams(params);
-    next.set("indice", "1");
-    go(next, true);
-    requestAnimationFrame(() => {
-      const active = index.current?.querySelector<HTMLButtonElement>(
-        '[aria-current="true"]',
-      );
-      active?.focus({ preventScroll: true });
-      if (mobile()) active?.scrollIntoView?.({ block: "center" });
-    });
-  }
   const proposal = useRef<HTMLDialogElement>(null);
   const openProposal = () => proposal.current?.showModal();
   const method = useRef<HTMLDetailsElement>(null);
   const search = useRef<HTMLInputElement>(null);
-  const card = useRef<HTMLElement>(null);
   const index = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const list = index.current;
-    const active = list?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!active || !list) return;
-    if (
-      active.offsetTop < list.scrollTop ||
-      active.offsetTop + active.offsetHeight >
-        list.scrollTop + list.clientHeight
-    )
-      list.scrollTop = active.offsetTop - list.clientHeight / 3;
-  }, [selected, detail, queryString]);
+  const anchor = useRef<number | null>(null);
+  // Keep the touched row in place when an earlier expansion closes.
+  useLayoutEffect(() => {
+    if (!detail) return;
+    const trigger = index.current?.querySelector<HTMLButtonElement>(
+      '[aria-expanded="true"]',
+    );
+    if (!trigger) return;
+    const before = anchor.current;
+    anchor.current = null;
+    const top = trigger.getBoundingClientRect().top;
+    const target = Math.max(
+      84,
+      Math.min(before ?? top, Math.max(84, window.innerHeight - 340)),
+    );
+    if (trigger.offsetHeight && Math.abs(top - target) > 1) {
+      window.scrollBy({ top: top - target, behavior: "instant" });
+    }
+    trigger.focus({ preventScroll: true });
+  }, [detail, selected]);
+  function collapse() {
+    const next = new URLSearchParams(params);
+    next.set("indice", "1");
+    go(next, true);
+  }
 
   function go(p: URLSearchParams, replace = false) {
     navigate(path + (p.size ? "?" + p : ""), { replace });
@@ -821,31 +619,7 @@ export function Vocabolario() {
       next.set("vista", "proverbi");
     next.delete("indice");
     next.set(itemKey(item), item.id);
-    if (mobile() && !detail) {
-      origin.current = {
-        query: queryString,
-        top: window.scrollY,
-        expanded,
-        row:
-          index.current?.querySelector<HTMLElement>(
-            '[data-item="' + CSS.escape(item.id) + '"]',
-          ) ?? null,
-      };
-    } else if (!keep) origin.current = null;
     go(next, detail && keep);
-    setExpanded(false);
-    requestAnimationFrame(() => {
-      card.current?.focus({ preventScroll: true });
-      if (mobile()) {
-        card.current
-          ?.closest(".voc")
-          ?.scrollIntoView?.({ block: "start", behavior: "instant" });
-        return;
-      }
-      const top = card.current?.getBoundingClientRect().top;
-      if (top !== undefined && (top < 76 || top > window.innerHeight - 120))
-        card.current?.scrollIntoView?.({ block: "start" });
-    });
   }
   function jumpTo(start: number) {
     const item = results[start]?.item;
@@ -854,7 +628,7 @@ export function Vocabolario() {
     next.set(itemKey(item), item.id);
     next.set("indice", "1");
     go(next);
-    if (index.current) index.current.scrollTop = 0;
+
     requestAnimationFrame(() =>
       index.current
         ?.querySelector<HTMLButtonElement>('[aria-current="true"]')
@@ -874,7 +648,7 @@ export function Vocabolario() {
   }
 
   const filters = Boolean(
-    comparisons || area || letter || genre || topic || query || italian,
+    letter || genre || topic || query || italian,
   );
   const shuffleLabel = proverbs
     ? "Una frase a caso"
@@ -885,21 +659,15 @@ export function Vocabolario() {
     <div
       className="voc"
       data-texts={texts}
-      data-detail={detail}
+
       data-expanded={expanded}
       data-proverbs={proverbs}
     >
       <div className="civic-wrap">
         <header className="voc-cover">
-          {detail ? (
-            <button aria-label="Torna all’indice" onClick={backToList}>
-              <ChevronLeft aria-hidden />
-            </button>
-          ) : (
-            <Link href="/esplora/tradizioni" aria-label="Torna a Memorie">
-              <ChevronLeft aria-hidden />
-            </Link>
-          )}
+          <Link href="/esplora/tradizioni" aria-label="Torna a Memorie">
+            <ChevronLeft aria-hidden />
+          </Link>
           <h1>
             {proverbs ? (
               <>
@@ -974,7 +742,7 @@ export function Vocabolario() {
           </div>
           <div className="voc-actions">
             <span aria-live="polite">
-              {results.length.toLocaleString("it-IT")}{" "}
+              {results.length.toLocaleString("it-IT", { useGrouping: "always" })}{" "}
               {filters
                 ? results.length === 1
                   ? "risultato"
@@ -991,28 +759,13 @@ export function Vocabolario() {
               onClick={() => setExpanded(!expanded)}
             >
               <SlidersHorizontal size={17} aria-hidden /> Filtri
-              {filters ? " · attivi" : ""}
+              {letter || genre || topic || italian
+                ? " · attivi"
+                : ""}
             </button>
           </div>
           <div id="voc-filters">
             <div className="voc-tools">
-              <label className="voc-select">
-                <MapPin size={17} aria-hidden />
-                <select
-                  aria-label="Area di attestazione"
-                  value={comparisons ? "confronti" : (area ?? "")}
-                  onChange={(e) => change("area", e.target.value)}
-                >
-                  <option value="">Tutte le aree</option>
-                  {!texts && <option value="confronti">Più centri</option>}
-                  {areas.map((a) => (
-                    <option key={a} value={a}>
-                      {a === "lametino" ? "Senza zona" : nameOf(a)}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={16} aria-hidden />
-              </label>
               <label className="voc-select">
                 {texts ? (
                   <ScrollText size={17} aria-hidden />
@@ -1098,152 +851,116 @@ export function Vocabolario() {
           </p>
         )}
         {selected ? (
-          <div className="voc-layout">
-            <div className="voc-index">
-              <div id="voc-index" className="voc-list" ref={index}>
-                {pageStart > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => jumpTo(pageStart - pageSize)}
-                  >
-                    <span>← Precedenti</span>
-                    <small>
-                      {pageStart - pageSize + 1}–{pageStart}
-                    </small>
-                  </button>
-                )}
-                {results
-                  .slice(pageStart, pageEnd)
-                  .map(({ item, label, sub }) => (
-                    <div className="voc-row" key={item.id}>
-                      <button
-                        data-item={item.id}
-                        aria-current={item === selected}
-                        onClick={() => open(item, true)}
-                      >
-                        <span>{label}</span>
-                        <small>{sub}</small>
-                      </button>
-                      <SaveButton
-                        item={favoriteKeyOf(item)}
-                        name={label + " · " + sub}
-                      />
-                    </div>
-                  ))}
-                {pageEnd < results.length && (
-                  <button type="button" onClick={() => jumpTo(pageEnd)}>
-                    <span>Successivi →</span>
-                    <small>
-                      {pageEnd + 1}–
-                      {Math.min(pageEnd + pageSize, results.length)}
-                    </small>
-                  </button>
-                )}
-              </div>
-            </div>
-            <article
-              className="voc-card"
-              tabIndex={-1}
-              ref={card}
-              aria-label="Scheda selezionata"
-            >
-              <div className="voc-bar">
-                <p className="voc-label">
-                  {"genre" in selected
-                    ? readingLabel(selected)
-                    : selected.category}
-                </p>
-                <SaveButton item={favoriteKeyOf(selected)} />
-                <CopyLink
-                  key={selected.id + String(proverbs)}
-                  item={selected}
-                  proverbs={proverbs}
-                />
-                {results.length > 1 && (
-                  <div className="voc-step">
+          <div id="voc-index" className="voc-results" ref={index}>
+            {pageStart > 0 && (
+              <button
+                type="button"
+                onClick={() => jumpTo(pageStart - pageSize)}
+              >
+                <span>← Precedenti</span>
+                <small>
+                  {pageStart - pageSize + 1}–{pageStart}
+                </small>
+              </button>
+            )}
+            {results
+              .slice(pageStart, pageEnd)
+              .flatMap(({ item, label, sub }) => {
+                const active = detail && item === selected;
+                const word = !("genre" in item);
+                const row = (
+                  <div className="voc-row" key={itemKey(item) + ":" + item.id}>
                     <button
-                      disabled={position <= 0}
-                      aria-label="Scheda precedente"
-                      onClick={() => open(results[position - 1].item, true)}
+                      type="button"
+                      className="voc-trigger"
+                      aria-expanded={active}
+                      aria-controls={active ? "voc-panel" : undefined}
+                      aria-current={item === selected}
+                      onClick={(event) => {
+                        if (active) {
+                          collapse();
+                          return;
+                        }
+                        anchor.current =
+                          event.currentTarget.getBoundingClientRect().top;
+                        open(item, true);
+                      }}
                     >
-                      <ChevronLeft size={17} aria-hidden="true" />
+                      <span>
+                        {active && !word
+                          ? "Chiudi testo"
+                          : active && word && !italian
+                            ? item.lemma
+                            : label}
+                      </span>
+                      {(!active || word) && (
+                        <span>
+                          {sub}
+                          {active && word && <i>{item.category}</i>}
+                        </span>
+                      )}
                     </button>
-                    <span>
-                      {position + 1} di {results.length}
-                    </span>
-                    <button
-                      disabled={position === results.length - 1}
-                      aria-label="Scheda successiva"
-                      onClick={() => open(results[position + 1].item, true)}
-                    >
-                      <ChevronRight size={17} aria-hidden="true" />
-                    </button>
+                    <SaveButton
+                      item={favoriteKeyOf(item)}
+                      name={label + " · " + sub}
+                    />
                   </div>
-                )}
-              </div>
-              {"genre" in selected ? (
-                <TextCard reading={selected} open={open} />
-              ) : (
-                <WordCard entry={selected} open={open} />
-              )}
-            </article>
+                );
+                if (!active) return [row];
+                return [
+                  row,
+                  <article
+                    key="panel"
+                    id="voc-panel"
+                    className="voc-card"
+                    aria-label={label}
+                  >
+                    {"genre" in item ? (
+                      <>
+                        <p className="voc-label">{readingLabel(item)}</p>
+                        <TextCard reading={item} open={open} />
+                      </>
+                    ) : (
+                      <WordCard entry={item} open={open} />
+                    )}
+                    <div className="voc-footer">
+                      <CopyLink
+                        key={item.id + String(proverbs)}
+                        item={item}
+                        proverbs={proverbs}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          index.current
+                            ?.querySelector<HTMLButtonElement>(
+                              '[aria-expanded="true"]',
+                            )
+                            ?.focus();
+                          collapse();
+                        }}
+                      >
+                        Chiudi
+                      </button>
+                    </div>
+                  </article>,
+                ];
+              })}
+            {pageEnd < results.length && (
+              <button type="button" onClick={() => jumpTo(pageEnd)}>
+                <span>Successivi →</span>
+                <small>
+                  {pageEnd + 1}–{Math.min(pageEnd + pageSize, results.length)}
+                </small>
+              </button>
+            )}
           </div>
         ) : (
           <div className="voc-empty">
-            {area === "eufemia" &&
-            proverbs &&
-            !query &&
-            !topic &&
-            !sayings.some((t) => t.area === "eufemia") ? (
-              <>
-                <h2>Ti ricordi un proverbio di Sant’Eufemia?</h2>
-                <p role="status">
-                  Cerchiamo il primo proverbio in dialetto. A Vetere, cosa si
-                  diceva durante la raccolta? In zona stazione, quale frase si
-                  ripeteva fra un turno e l’altro?
-                </p>
-                <p>
-                  Scrivila come l’hai sentita e racconta in quale occasione.
-                  Anche una parola incerta si può segnalare.
-                </p>
-                <button className="voc-outline" onClick={openProposal}>
-                  <PenLine size={16} aria-hidden="true" /> Ricorda un detto
-                </button>
-              </>
-            ) : area === "eufemia" && !proverbs ? (
-              <>
-                <h2>Le voci di Sant’Eufemia</h2>
-                <p role="status">
-                  Nessun risultato con questi filtri. Alla stazione è
-                  documentato l’appellativo ’U zzu Peppi.
-                </p>
-                <p>
-                  Nodari segnala una pronuncia locale della doppia l latina.
-                  Cerchiamo esempi con luogo, periodo e fonte.
-                </p>
-                <Citation
-                  cite={{
-                    source: "nodari",
-                    locator: "Nodari, § 7.2.2, p. 129",
-                    page: 129,
-                  }}
-                />
-                <button
-                  className="voc-cross"
-                  onClick={() => open(wordById.get("santafhemia")!)}
-                >
-                  Il toponimo Santafhémia{" "}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-              </>
-            ) : (
-              <>
-                <h2>Nessun risultato</h2>
-                <p role="status">
-                  Prova una grafia più breve o cerca il significato in italiano.
-                </p>
-              </>
-            )}
+            <h2>Nessun risultato</h2>
+            <p role="status">
+              Prova una grafia più breve o cerca il significato in italiano.
+            </p>
             <button className="voc-outline" onClick={() => reset()}>
               Mostra{" "}
               {proverbs
@@ -1254,21 +971,6 @@ export function Vocabolario() {
             </button>
           </div>
         )}
-        <div className="voc-related">
-          <Link className="voc-cite" href="/grammatica">
-            Manuale di grammatica <ArrowRight size={16} aria-hidden />
-          </Link>
-          <Link className="voc-cite" href="/poesie">
-            Sfoglia le poesie del Lametino <ArrowRight size={16} aria-hidden />
-          </Link>
-          <Proposal
-            proverbs={proverbs}
-            eufemia={proverbs && area === "eufemia"}
-            dialogRef={proposal}
-            onOpen={openProposal}
-          />{" "}
-        </div>
-        {!proverbs && <ReadingShelf open={open} />}
         <details id="voc-method" ref={method} className="voc-method">
           <summary>
             <BookOpen size={18} aria-hidden="true" /> Come leggere il
@@ -1284,19 +986,12 @@ export function Vocabolario() {
             accanto ai riferimenti.
           </p>
           <p>
-            Nicastro, Sambiase e Sant’Eufemia indicano l’area documentata.
-            «Lametino» raccoglie gli usi senza una localizzazione più precisa.
-            Una lacuna riguarda le fonti disponibili e non esclude che una
-            parola si usi anche altrove.
-          </p>
-          <p>
             Una testimonianza riporta la percezione di chi ha risposto a un
             questionario. Un testo conserva un uso scritto. Per l’origine
             distinguiamo analisi linguistiche, ipotesi e confronti con
             l’italiano. Le sintesi dei testi sono redazionali. I confronti con
             le poesie in italiano rimandano alle voci del vocabolario e restano
-            fuori dai conteggi delle attestazioni dialettali e dai filtri per
-            area.
+            fuori dai conteggi delle attestazioni dialettali.
           </p>
           <p>
             Nei proverbi e nei modi di dire le frasi tra caporali seguono la
@@ -1324,12 +1019,12 @@ export function Vocabolario() {
           >
             <Search size={16} aria-hidden /> Torna alla ricerca
           </button>
+          <Proposal
+            proverbs={proverbs}
+            dialogRef={proposal}
+            onOpen={openProposal}
+          />
         </details>
-        <nav className="voc-atlas" aria-label="I luoghi del Vocabolario">
-          {places.map((p) => (
-            <AtlasLink key={p} place={p} />
-          ))}
-        </nav>
       </div>
     </div>
   );

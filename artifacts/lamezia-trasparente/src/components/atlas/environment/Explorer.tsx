@@ -10,7 +10,6 @@ import { AtlasSwitcher } from "../AtlasShell";
 import { Air, Details, SirFacts, Sources } from "./Evidence";
 import ObservationMap from "./Map";
 import {
-  cellLocation,
   geo,
   relative,
   hour,
@@ -19,6 +18,7 @@ import {
   recurrence,
   registry,
   shortDate,
+  satelliteCycleLabel,
   when,
   type Episode,
 } from "./model";
@@ -27,7 +27,7 @@ import "./observatory.css";
 
 const modes = {
   events: "Episodi",
-  zones: "Zone ricorrenti",
+  zones: "Zone",
   air: "Aria e vento",
 };
 type Mode = keyof typeof modes;
@@ -111,8 +111,6 @@ export default function Explorer() {
       Date.now() - Date.parse(e.repeat) < 3 * 3600000 &&
       Date.parse(e.repeat) <= Date.now(),
   );
-  const stale =
-    !feed.cycle || Date.now() - Date.parse(feed.cycle) > 2 * 3600000;
   const zoneList = mode === "zones" && !cell;
   const downloadable = zoneList ? cells.flatMap((c) => c.list) : list;
   useEffect(() => {
@@ -202,13 +200,7 @@ export default function Explorer() {
         <div className="oa-state">
           <div>
             <Satellite size={16} aria-hidden />{" "}
-            {status === "loading"
-              ? "Verifica del flusso…"
-              : status === "offline"
-                ? "Ultima copia disponibile"
-                : stale
-                  ? "Dati in ritardo"
-                  : "Ultimo ciclo Meteosat"}
+            {satelliteCycleLabel(status, feed.cycle)}
           </div>
           <strong>{when(feed.cycle)}</strong>
           <small>Ora italiana · Servizio sperimentale</small>
@@ -294,10 +286,8 @@ export default function Explorer() {
           </div>
           {mode === "zones" ? (
             <p className="oa-hint">
-              Celle di circa 1 km² con osservazioni in almeno due giorni
-              distinti. Le distanze partono dal centro della cella. Il calore
-              persistente può produrre più segnali. Le celle non misurano il
-              rischio.
+              Zone con segnali in almeno due giorni. Le più estese ne raccolgono
+              di più: i giorni non misurano il rischio.
             </p>
           ) : (
             <p className="oa-hint">
@@ -409,7 +399,7 @@ export default function Explorer() {
                       {zoneList
                         ? "Zone ricorrenti"
                         : cell
-                          ? "Zona " + cell.id
+                          ? cell.name
                           : "Registro degli episodi"}
                     </h2>
                     {cell ? (
@@ -444,8 +434,7 @@ export default function Explorer() {
                             onClick={() => toCell(c.id)}
                           >
                             <span>
-                              <b>Zona {c.id}</b>
-                              <small>{cellLocation(c.id)}</small>
+                              <b>{c.name}</b>
                               <small>
                                 {c.list.length} episodi · {c.years}{" "}
                                 {c.years === 1 ? "anno" : "anni"}

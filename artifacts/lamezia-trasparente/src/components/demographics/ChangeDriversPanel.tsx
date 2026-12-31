@@ -131,6 +131,7 @@ async function fetchDrivers(granularity: Granularity): Promise<ChangeDriversResp
 function formatSigned(value: number | null) {
   if (value === null) return "—";
   const formatted = new Intl.NumberFormat("it-IT", {
+    useGrouping: "always",
     maximumFractionDigits: 0,
   }).format(value);
   return value > 0 ? `+${formatted}` : formatted;
@@ -168,7 +169,8 @@ function reconciliationMeta(status: ChangeDriverPoint["reconciliation"]) {
   return { label: "Quadratura parziale", Icon: CircleHelp, className: "text-muted-foreground" };
 }
 
-export function ChangeDriversPanel() {
+/** `quiet`: senza dati non occupa spazio e non annuncia l’assenza. */
+export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) {
   const [granularity, setGranularity] = useState<Granularity>("annual");
   const [summaryWindow, setSummaryWindow] = useState<SummaryWindow>("last5");
   const {
@@ -215,7 +217,7 @@ export function ChangeDriversPanel() {
             <Scale className="h-3.5 w-3.5" />
             Bilancio demografico
           </span>
-          <h2 className="mt-2 text-2xl md:text-3xl font-display font-bold tracking-tight">
+          <h2 className="title-section mt-2">
             Perché cambia Lamezia
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">
@@ -246,6 +248,7 @@ export function ChangeDriversPanel() {
       </div>
   );
 
+  if (quiet && !liveData?.current.length) return null;
   if (!data?.current.length) {
     return (
       <section id="perche-cambia" className="space-y-6">
@@ -305,7 +308,7 @@ export function ChangeDriversPanel() {
               variant={summaryWindow === value ? "brand" : "outline"}
               onClick={() => setSummaryWindow(value)}
               aria-pressed={summaryWindow === value}
-              className="h-8 rounded-full"
+              className="min-h-11 rounded-lg"
             >
               {label}
             </Button>
@@ -339,7 +342,7 @@ export function ChangeDriversPanel() {
         />
         <Card>
           <CardContent className="p-5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               Ultimo periodo
             </p>
             <p className="mt-1 text-xl font-display font-bold tabular-nums">
@@ -514,7 +517,7 @@ function DriverCard({
       <CardContent className="p-5">
         <div className="flex items-center gap-2 text-muted-foreground">
           <Icon className="h-4 w-4 text-brand" />
-          <p className="text-[11px] font-medium uppercase tracking-wide">{label}</p>
+          <p className="text-xs font-medium">{label}</p>
         </div>
         <p className="mt-2 text-2xl font-display font-bold tabular-nums">
           {formatSigned(value)}

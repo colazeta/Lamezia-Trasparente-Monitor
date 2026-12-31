@@ -1,21 +1,14 @@
+import { PageSkeleton } from "@/components/layout/LoadingSkeleton";
 import { lazy, Suspense, useState } from "react";
-import { Link, useRoute } from "wouter";
+import { useLocation, useRoute } from "wouter";
 import {
   useGetOpendataDataset,
   type OpendataResource,
 } from "@workspace/api-client-react";
 import {
-  Database,
   ExternalLink,
   Download,
-  ChevronLeft,
-  Layers,
-  Tag,
-  Calendar,
-  RefreshCw,
   FileSpreadsheet,
-  ScrollText,
-  Building2,
   Table2,
   ChevronDown,
   Braces,
@@ -27,14 +20,10 @@ import "./opendata.css";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { ResourceTable } from "@/components/opendata/ResourceTable";
+import { SheetBar, SheetCover } from "@/components/opendata/sheet/SheetFrame";
 import { apiUrl } from "@/lib/apiBaseUrl";
 
 const Fuel = lazy(() => import("./Fuel").then(({ Fuel }) => ({ default: Fuel })));
@@ -43,9 +32,16 @@ export function OpendataDetail() {
   const [, params] = useRoute("/opendata/:id");
   if (params?.id === "carburanti") {
     return (
-      <Suspense fallback={<p role="status">Caricamento prezzi…</p>}>
-        <Fuel />
-      </Suspense>
+      <>
+        <PageMeta
+          title="Prezzi dei carburanti"
+          description="Prezzi comunicati dai distributori di Lamezia Terme, con mappa e andamento."
+          path="/opendata/carburanti"
+        />
+        <Suspense fallback={<PageSkeleton path="/opendata/carburanti" />}>
+          <Fuel />
+        </Suspense>
+      </>
     );
   }
   return <MunicipalDatasetDetail />;
@@ -53,6 +49,7 @@ export function OpendataDetail() {
 
 function MunicipalDatasetDetail() {
   const [, params] = useRoute("/opendata/:id");
+  const [, navigate] = useLocation();
   const id = params?.id ? Number(params.id) : NaN;
   const {
     data: dataset,
@@ -61,161 +58,62 @@ function MunicipalDatasetDetail() {
     error,
     refetch,
   } = useGetOpendataDataset(id);
-  const missing =
-    !Number.isSafeInteger(id) ||
-    id < 1 ||
-    (error &&
-      typeof error === "object" &&
-      "status" in error &&
-      error.status === 404);
+  const back = { href: "/opendata", label: "Torna al catalogo" };
 
+  if (isLoading) {
+    return (
+      <div className="civic-wrap od-page space-y-4">
+        <Skeleton className="h-10 w-3/4" />
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="mt-6 h-40 w-full" />
+      </div>
+    );
+  }
+  if (isError || !dataset) {
+    return (
+      <div className="civic-wrap od-page">
+        <RecordUnavailable error={error} back={back} missing="Dataset non trovato" onRetry={() => void refetch()}>
+          <a
+            className="inline-flex min-h-11 items-center gap-1.5 hover:underline"
+            href="https://opendata.comune.lamezia-terme.cz.it"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portale comunale <ExternalLink size={16} aria-hidden="true" />
+          </a>
+        </RecordUnavailable>
+      </div>
+    );
+  }
+
+  const modified = formatDate(dataset.metadataModified);
   return (
-    <div className="civic-wrap od-page">
-      <Link
-        href="/opendata"
-        className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
-      >
-        <ChevronLeft className="h-4 w-4" />
-        Torna al catalogo
-      </Link>
-
-      {isLoading ? (
-        <div className="space-y-4">
-          <Skeleton className="h-5 w-24" />
-          <Skeleton className="h-10 w-3/4" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-2/3" />
-          <Skeleton className="h-40 w-full mt-6" />
-        </div>
-      ) : isError || !dataset ? (
-        <Empty className="border border-dashed border-border bg-muted/20">
-          <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-              <Database className="h-6 w-6" />
-            </EmptyMedia>
-            <EmptyTitle className="font-display">
-              {missing
-                ? "Dataset non trovato"
-                : "Scheda comunale non disponibile"}
-            </EmptyTitle>
-            <EmptyDescription>
-              {missing
-                ? "Verifica l’indirizzo o cerca il titolo nel catalogo."
-                : "Non è stato possibile recuperare la scheda. Puoi riprovare o cercarla sul portale comunale."}
-            </EmptyDescription>
-            <div className="flex flex-wrap justify-center gap-3">
-              {!missing && (
-                <Button className="min-h-11" onClick={() => void refetch()}>
-                  Riprova
-                </Button>
-              )}
-              <a
-                className="od-inline-link"
-                href="https://opendata.comune.lamezia-terme.cz.it"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Portale comunale <ExternalLink size={16} aria-hidden="true" />
-              </a>
-            </div>
-          </EmptyHeader>
-        </Empty>
-      ) : (
-        <>
-          {/* Header */}
-          <div className="mb-6">
-            <div className="mb-3 flex flex-wrap items-center gap-1.5">
-              {dataset.category ? (
-                <Badge variant="outline">
-                  <Layers className="mr-1 h-3 w-3" />
-                  {dataset.category}
-                </Badge>
-              ) : null}
-              {dataset.theme ? (
-                <Badge variant="outline">
-                  <Tag className="mr-1 h-3 w-3" />
-                  {dataset.theme}
-                </Badge>
-              ) : null}
-            </div>
-            <h1 className="civic-title">{dataset.title}</h1>
-            {dataset.description ? (
-              <p className="mt-3 whitespace-pre-line text-muted-foreground leading-relaxed max-w-3xl">
-                {dataset.description}
-              </p>
-            ) : null}
-          </div>
-
-          {/* Metadata + portal link */}
-          <div className="mb-6 grid gap-4 border-y border-border py-5 sm:grid-cols-2">
-            <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-4 sm:col-span-2">
-              <MetaRow
-                label="Risorse"
-                value={String(dataset.resourceCount)}
-                icon={FileSpreadsheet}
-              />
-              <MetaRow
-                label="Modifica dei metadati"
-                value={formatDate(dataset.metadataModified)}
-                icon={RefreshCw}
-              />
-              <MetaRow
-                label="Frequenza"
-                value={dataset.frequency}
-                icon={Calendar}
-              />
-              <MetaRow
-                label="Titolare"
-                value={dataset.holderName}
-                icon={Building2}
-              />
-              <MetaRow
-                label="Licenza"
-                value={dataset.licenseTitle ?? dataset.licenseId}
-                icon={ScrollText}
-              />
-            </dl>
-            {dataset.tags && dataset.tags.length > 0 ? (
-              <div className="sm:col-span-2">
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Tag
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {dataset.tags.map((t) => (
-                    <Badge
-                      key={t}
-                      variant="outline"
-                      className="text-[11px] shadow-none"
-                    >
-                      {t}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-            {dataset.portalUrl ? (
-              <div className="sm:col-span-2 border-t border-border/60 pt-4">
-                <a
-                  href={dataset.portalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="od-inline-link"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  Scheda ufficiale sul portale Opendata
-                </a>
-              </div>
-            ) : null}
-          </div>
-
-          {/* Resources */}
-          <div className="mb-4 flex items-center gap-2">
-            <Table2 className="h-5 w-5 text-brand" />
-            <h2 className="text-xl font-display font-bold tracking-tight">
-              Risorse
-            </h2>
-          </div>
-          <div className="divide-y divide-border">
+    <div className="ds">
+      <PageMeta
+        title={dataset.title}
+        description="Dataset del Comune di Lamezia Terme: risorse, formati e aggiornamento."
+        path={`/opendata/${dataset.id}`}
+      />
+      <SheetBar
+        backLabel={back.label}
+        onBack={() => navigate(back.href)}
+        shareUrl={() => window.location.href}
+      />
+      <SheetCover
+        id="catalogo-comunale"
+        title={dataset.title}
+        place={dataset.holderName ?? "Comune di Lamezia Terme"}
+        facts={[
+          dataset.category ?? dataset.theme,
+          modified !== "—" && `Aggiornato il ${modified}`,
+        ]}
+        files={[]}
+      />
+      <div className="civic-wrap ds-body">
+        <section className="ds-part" aria-labelledby="dataset-files">
+          <h2 id="dataset-files">{dataset.resources.length === 1 ? "Il file" : `I file (${dataset.resources.length})`}</h2>
+          {dataset.description && <p className="whitespace-pre-line">{dataset.description}</p>}
+          <div className="mt-3 divide-y divide-border border-y border-border">
             {!dataset.resources.length && (
               <p className="py-4 text-sm text-muted-foreground">
                 La scheda comunale non elenca file scaricabili.
@@ -225,15 +123,27 @@ function MunicipalDatasetDetail() {
               <ResourceItem key={r.id} resource={r} />
             ))}
           </div>
-          {/* Interoperabilità: metadati DCAT-AP_IT e API CKAN */}
-          <InteropLinks
-            dcatUrl={apiUrl(`/api/opendata/datasets/${dataset.id}/dcat.jsonld`)}
-            apiUrl={apiUrl(
-              `/api/3/action/package_show?id=${encodeURIComponent(dataset.sourceId)}`,
-            )}
-          />
-        </>
-      )}
+        </section>
+        {/* Interoperabilità: metadati DCAT-AP_IT e API CKAN */}
+        <InteropLinks
+          dcatUrl={apiUrl(`/api/opendata/datasets/${dataset.id}/dcat.jsonld`)}
+          apiUrl={apiUrl(
+            `/api/3/action/package_show?id=${encodeURIComponent(dataset.sourceId)}`,
+          )}
+        />
+        <footer className="ds-source">
+          <p>
+            Fonte · {dataset.portalUrl
+              ? <a href={dataset.portalUrl}>Scheda ufficiale sul portale Opendata</a>
+              : "Portale Open Data del Comune"}
+            {(dataset.licenseTitle ?? dataset.licenseId) && <> · {dataset.licenseTitle ?? dataset.licenseId}</>}
+          </p>
+          <dl className="mt-3">
+            {[["Aggiornamento", dataset.frequency], ["Tema", dataset.theme], ["Parole chiave", dataset.tags?.join(", ")]]
+              .map(([label, value]) => value && [<dt key={label}>{label}</dt>, <dd key={`${label}-v`}>{value}</dd>])}
+          </dl>
+        </footer>
+      </div>
     </div>
   );
 }
@@ -252,7 +162,7 @@ function ResourceItem({ resource }: { resource: OpendataResource }) {
             {resource.format ? (
               <Badge
                 variant="outline"
-                className="font-mono text-[10px] shadow-none"
+                className="font-mono text-xs shadow-none"
               >
                 <FileSpreadsheet className="mr-1 h-3 w-3" />
                 {resource.format.toUpperCase()}
@@ -348,28 +258,5 @@ function InteropLinks({
         </Button>
       </div>
     </details>
-  );
-}
-
-function MetaRow({
-  label,
-  value,
-  icon: Icon,
-}: {
-  label: string;
-  value: string | null | undefined;
-  icon: React.ComponentType<{ className?: string }>;
-}) {
-  if (!value || value === "—") return null;
-  return (
-    <div className="flex items-start gap-2">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-      <div className="flex flex-col">
-        <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          {label}
-        </dt>
-        <dd className="text-sm text-foreground">{value}</dd>
-      </div>
-    </div>
   );
 }

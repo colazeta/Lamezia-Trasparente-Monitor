@@ -24,7 +24,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Bars, count, Night, percent, Values } from "@/components/opendata/sheet/parts";
 import structureReference from "@/data/generated/lameziaIstatPopulationStructureReference.json";
 
 export const POPULATION_STRUCTURE_ANCHOR = "chi-vive";
@@ -84,19 +84,19 @@ type StructureResponse = {
 };
 
 function formatPeople(value: number) {
-  return new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(value);
 }
 
 function formatPercent(value: number | null) {
   return value === null
     ? "—"
-    : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value)}%`;
+    : `${new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value)}%`;
 }
 
 function formatIndex(value: number | null) {
   return value === null
     ? "—"
-    : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value);
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value);
 }
 
 function statusLabel(status: SourceStatus) {
@@ -116,16 +116,58 @@ function statusLabel(status: SourceStatus) {
   }
 }
 
+function AgeReference() {
+  const { counts, bands, year, retrievedDate } = structureReference;
+  const retrieved = new Intl.DateTimeFormat("it-IT", {
+    dateStyle: "long", timeZone: "UTC",
+  }).format(new Date(retrievedDate));
+  const share = (total: number) => percent((100 * total) / counts.total);
+  const [young, , old] = bands;
+  return (
+    <section id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="ds-part" aria-labelledby="chi-vive-titolo">
+      <Night
+        caption={<span id="chi-vive-titolo">Età · 1° gennaio {year}</span>}
+        value={share(old!.total)}
+        unit="ha 65 anni o più"
+        aside={`${share(young!.total)} ne ha meno di 15`}
+      >
+        <Bars
+          label="Residenti per fascia d’età"
+          rows={bands.map((band) => ({
+            label: `${band.label} anni`, value: band.total, text: count(band.total), detail: share(band.total),
+          }))}
+        />
+      </Night>
+      <Values
+        title="Maschi e femmine"
+        caption={`Residenti per fascia d’età e sesso, estratto ISTAT ${year}`}
+        head={["Età", "Maschi", "Femmine", "Totale"]}
+        rows={[
+          ...bands.map((band) => [band.label, count(band.male), count(band.female), count(band.total)]),
+          ["Tutte", count(counts.male), count(counts.female), count(counts.total)],
+        ]}
+      />
+      <a href={CRUSCOTTO_ITALIA_AGE_DATA_URL} className="ds-link">
+        Dati per singola età · Cruscotto Italia (JSON)
+        <ExternalLink size={16} aria-hidden="true" />
+      </a>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Fonte: <a className="text-primary underline" href={structureReference.metadataUrl}>{structureReference.dataSource}</a>, consultata
+        il <time dateTime={retrievedDate}>{retrieved}</time>. La fonte non indica se il dato è definitivo.{" "}
+        <a className="text-primary underline" href={structureReference.licenceUrl}>{structureReference.licence}</a>.
+      </p>
+    </section>
+  );
+}
+
 export function PopulationStructurePanel() {
   const [selectedPeriod, setSelectedPeriod] = useState("latest");
   const [data, setData] = useState<StructureResponse | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 
   useEffect(() => {
     let active = true;
     const load = async () => {
-      setIsLoading(true);
       setIsError(false);
       try {
         const query = selectedPeriod === "latest"
@@ -137,8 +179,6 @@ export function PopulationStructurePanel() {
         if (active) setData(payload);
       } catch {
         if (active) setIsError(true);
-      } finally {
-        if (active) setIsLoading(false);
       }
     };
     void load();
@@ -158,15 +198,7 @@ export function PopulationStructurePanel() {
     [data],
   );
 
-  if (isLoading && !data) {
-    return (
-      <section id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 space-y-4" aria-label="Caricamento struttura demografica">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-96 w-full rounded-xl" />
-      </section>
-    );
-  }
-
+  // L’estratto datato c’è sempre: l’archivio, quando risponde, prende il suo posto.
   if (isError || !data) {
     if (selectedPeriod !== "latest") {
       return (
@@ -180,61 +212,7 @@ export function PopulationStructurePanel() {
         </Card>
       );
     }
-    const { counts, bands, year, retrievedDate } = structureReference;
-    const retrievedLabel = new Intl.DateTimeFormat("it-IT", {
-      dateStyle: "long", timeZone: "UTC",
-    }).format(new Date(retrievedDate));
-    return (
-      <Card id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 border-dashed">
-        <CardHeader>
-          <CardTitle>Residenti per età e sesso al 1° gennaio {year}</CardTitle>
-          <CardDescription>
-            Estratto ISTAT per Lamezia Terme. Un solo anno; la fonte non indica se il dato è definitivo.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-sm">Totale: <strong>{formatPeople(counts.total)} residenti</strong></p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm tabular-nums">
-              <caption className="sr-only">Residenti per fascia d’età e sesso, estratto ISTAT {year}</caption>
-              <thead>
-                <tr className="border-b">
-                  <th scope="col" className="py-2 pr-2">Età</th>
-                  <th scope="col" className="py-2 pr-2">Maschi</th>
-                  <th scope="col" className="py-2 pr-2">Femmine</th>
-                  <th scope="col" className="py-2">Totale</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bands.map((band) => (
-                  <tr className="border-b" key={band.label}>
-                    <th scope="row" className="py-2 pr-2">{band.label}</th>
-                    <td className="py-2 pr-2">{formatPeople(band.male)}</td>
-                    <td className="py-2 pr-2">{formatPeople(band.female)}</td>
-                    <td className="py-2">{formatPeople(band.total)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <a
-            href={CRUSCOTTO_ITALIA_AGE_DATA_URL}
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Dati per singola età · Cruscotto Italia (JSON)
-            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            Fonte: <a className="underline" href={structureReference.metadataUrl}>{structureReference.dataSource}</a>.{" "}
-            Estratto consultato il <time dateTime={retrievedDate}>{retrievedLabel}</time>.{" "}
-            {structureReference.methodology}{" "}
-            <a className="underline" href={structureReference.licenceUrl}>{structureReference.licence}</a>.
-          </p>
-        </CardContent>
-      </Card>
-    );
+    return <AgeReference />;
   }
 
   const band = (key: StructureResponse["bands"][number]["key"]) =>
@@ -248,7 +226,7 @@ export function PopulationStructurePanel() {
             <Users className="h-3.5 w-3.5" />
             Struttura demografica
           </span>
-          <h2 className="mt-2 text-2xl md:text-3xl font-display font-bold tracking-tight">
+          <h2 className="title-section mt-2">
             Chi vive a Lamezia
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">
@@ -257,7 +235,7 @@ export function PopulationStructurePanel() {
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
-          <span className="mb-1.5 block text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="mb-1.5 block text-xs text-muted-foreground">
             Anno
           </span>
           <select
@@ -436,7 +414,7 @@ function BandCard({
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         <p className="mt-1 text-2xl font-display font-bold tabular-nums">
@@ -462,7 +440,7 @@ function IndexCard({
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         <p className="mt-1 text-2xl font-display font-bold tabular-nums">

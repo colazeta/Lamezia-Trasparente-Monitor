@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   cases,
-  cellLocation,
   day,
   geo,
   group,
@@ -16,6 +15,7 @@ import {
   visibleReadings,
   sourceFor,
   sources,
+  satelliteCycleLabel,
   validUpdate,
   type Reading,
 } from "./model";
@@ -153,9 +153,15 @@ describe("Casi e aggiornamenti", () => {
     const events = registry({ ...initial, points: [] });
     expect(events.filter((e) => !e.record)).toHaveLength(231);
     const zones = recurrence(events);
-    expect(zones).toHaveLength(50);
-    expect(zones[0]).toMatchObject({ id: "7-8", days: 13, years: 10 });
-    expect(cellLocation(zones[0].id)).toContain("Pietro Lametino");
+    expect(zones.length).toBeGreaterThan(10);
+    expect(zones[0]).toMatchObject({
+      name: "Statale 280",
+      days: 25,
+      years: 12,
+    });
+    // Ogni episodio localizzato nel comune sta in una zona sola.
+    const once = zones.flatMap((z) => z.list.map((e) => e.id));
+    expect(new Set(once).size).toBe(once.length);
   });
   it("rifiuta dati fuori comune, vecchi, futuri e unità di confidenza incoerenti", () => {
     const now = Date.parse(initial.checked);
@@ -171,5 +177,17 @@ describe("Casi e aggiornamenti", () => {
         validUpdate({ ...initial, ...diff }, initial, now),
       ).toThrow();
     }
+  });
+});
+
+
+describe("Aggiornamento delle fonti ambientali", () => {
+  it("attribuisce il ritardo esclusivamente al ciclo Meteosat", () => {
+    const now = Date.parse("2026-12-28T11:00:00Z");
+    expect(satelliteCycleLabel("updated", "2026-12-28T07:20:00Z", now)).toBe("Ciclo Meteosat in ritardo");
+    expect(satelliteCycleLabel("updated", "2026-12-28T10:20:00Z", now)).toBe("Ultimo ciclo Meteosat");
+    expect(satelliteCycleLabel("offline", "2026-12-28T07:20:00Z", now)).toBe("Ultimo ciclo Meteosat in archivio");
+    expect(satelliteCycleLabel("updated", undefined, now)).toBe("Ciclo Meteosat non disponibile");
+    expect(satelliteCycleLabel("loading", undefined, now)).toBe("Verifica Meteosat…");
   });
 });

@@ -15,7 +15,7 @@
   gap: 0.45rem;
   min-height: 2.75rem;
   color: var(--pi-blue);
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   font-weight: 630;
 }
 .pi-page a:hover,
@@ -30,7 +30,6 @@
 .pi-top,
 .pi-top div,
 .pi-controls,
-.pi-switch,
 .pi-out,
 .pi-related {
   display: flex;
@@ -57,85 +56,31 @@
 .pi-feature {
   --paper: hsl(var(--coverage-text));
   --faint: hsl(var(--coverage-text) / 0.2);
-  --fine: hsl(var(--coverage-text) / 0.065);
   --deep: var(--coverage-surface);
   isolation: isolate;
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1.05fr;
-  grid-template-areas: "head wheel" "key wheel";
+  grid-template-areas: "key wheel";
   align-items: center;
   column-gap: 1rem;
   padding: 1.4rem clamp(1.45rem, 3.8vw, 3.6rem);
-  border-radius: 1.35rem;
+  border-radius: var(--corner-sheet);
   color: var(--paper);
-  background:
-    radial-gradient(
-      ellipse at 82% 25%,
-      color-mix(
-        in srgb,
-        var(--coverage-highlight) 62%,
-        hsl(var(--sidebar-primary))
-      ),
-      transparent 68%
-    ),
-    linear-gradient(118deg, var(--deep), hsl(var(--atlas-panel)));
+  background: var(--deep);
   overflow: hidden;
-}
-.pi-feature::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(to right, var(--fine) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--fine) 1px, transparent 1px);
-  background-size: 2rem 2rem;
-  background-position: center;
-  mask-image: linear-gradient(90deg, transparent 12%, black 70%);
-}
-.pi-head {
-  grid-area: head;
-  align-self: end;
 }
 .pi-eyebrow,
 .pi-body h3,
 .pi-key h2 {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: var(--type-12);
   font-weight: 710;
 }
-.pi-head .pi-eyebrow,
 .pi-key h2 {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   color: hsl(var(--coverage-text) / 0.87);
-}
-.pi-head .pi-eyebrow::before {
-  content: "";
-  height: 2px;
-  width: 1.6rem;
-  background: var(--coverage-ring-source);
-}
-.pi-head .pi-eyebrow span {
-  opacity: 0.55;
-}
-.pi-head h1 {
-  color: inherit;
-  font-size: clamp(2rem, 4.6vw, 4.35rem);
-  font-weight: 655;
-  letter-spacing: -0.061em;
-  line-height: 1.08;
-  margin: 0.75rem 0;
-}
-.pi-head p:last-child {
-  font-size: clamp(1rem, 1.37vw, 1.125rem);
-  line-height: 1.45;
-  color: hsl(var(--coverage-text) / 0.86);
-  max-width: 38ch;
-  text-wrap: pretty;
 }
 .pi-key {
   grid-area: key;
@@ -168,7 +113,7 @@
   flex-direction: column;
   gap: 0;
   padding: 0.35rem 0;
-  font-size: 0.886rem;
+  font-size: var(--type-14);
   font-weight: 500;
   border-bottom: 2px solid transparent;
 }
@@ -247,7 +192,7 @@
 }
 .pi-index,
 .pi-name {
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 570;
   letter-spacing: -0.02em;
 }
@@ -282,7 +227,7 @@
   gap: 1.4rem;
   margin: 0.8rem 0 1.75rem;
   background: var(--pi-tint);
-  border-radius: 0.9rem;
+  border-radius: var(--corner-panel);
   padding: 1.2rem clamp(1.1rem, 2vw, 1.8rem);
 }
 .pi-lead .pi-eyebrow {
@@ -298,17 +243,15 @@
 .pi-lead h2,
 .pi-method h2 {
   color: var(--pi-ink);
-  font-size: clamp(1.1rem, 1.65vw, 1.3rem);
-  line-height: 1.25;
-  letter-spacing: -0.035em;
-  font-weight: 670;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .pi-lead p,
 .pi-note,
 .pi-foot,
 .pi-method p,
 .pi-storia {
-  font-size: 0.94rem;
+  font-size: var(--type-15);
   color: var(--pi-dim);
 }
 .pi-lead p {
@@ -319,7 +262,7 @@
   background: var(--pi-blue);
   color: hsl(var(--background));
   padding: 0.4rem 1rem;
-  border-radius: 0.65rem;
+  border-radius: var(--radius);
   gap: 0.8rem;
 }
 .pi-lead button:hover {
@@ -328,71 +271,16 @@
 .pi-controls {
   gap: 1rem;
 }
-.pi-switch {
-  gap: clamp(1rem, 2.5vw, 2rem);
-}
-.pi-page .pi-switch button {
-  border-bottom: 3px solid transparent;
-  padding: 1rem 0;
-  gap: 0.5rem;
-  color: var(--pi-dim);
-  font-size: 1rem;
-}
-.pi-switch span {
-  font-size: 0.77rem;
-  line-height: 1.6;
-  min-width: 1.6rem;
-  border-radius: 1rem;
-  padding: 0 0.4rem;
-  background: hsl(var(--muted-foreground) / 0.11);
-  font-variant-numeric: tabular-nums;
-}
-.pi-page .pi-switch button:hover {
-  color: var(--pi-ink);
-}
-.pi-page .pi-switch [aria-pressed="true"] {
-  border-bottom-color: var(--pi-blue);
-  color: var(--pi-blue);
-}
-.pi-switch [aria-pressed="true"] span {
-  background: var(--pi-tint);
-}
 .pi-page .pi-filter {
   gap: 0.5rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   padding: 0 0.7rem;
   margin: 0.6rem 1rem 0.6rem 0;
-  border-radius: 0.55rem;
+  border-radius: var(--radius);
   background: var(--pi-tint);
 }
 .pi-filter + .pi-note {
   display: inline;
-}
-.pi-query {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0 0.8rem;
-  border: 1px solid var(--pi-rule);
-  border-radius: 0.5rem;
-  color: var(--pi-dim);
-  min-width: 0;
-}
-.pi-query:focus-within {
-  outline: 2px solid var(--pi-blue);
-}
-.pi-page .pi-query input {
-  min-height: 2.85rem;
-  outline: none;
-  border: none;
-  background: transparent;
-  color: var(--pi-ink);
-  width: 100%;
-  min-width: 0;
-  font: inherit;
-}
-.pi-query input::placeholder {
-  color: var(--pi-dim);
 }
 .pi-note {
   margin: 0.85rem 0;
@@ -419,7 +307,7 @@
 }
 .pi-code {
   white-space: nowrap;
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   color: var(--pi-blue);
   letter-spacing: 0.025em;
   font-variant-numeric: tabular-nums;
@@ -443,7 +331,7 @@
   grid-template-columns: auto 1fr;
   gap: 0.6rem 1.4rem;
   margin-top: 1rem;
-  font-size: 0.94rem;
+  font-size: var(--type-15);
 }
 .pi-body dt {
   font-weight: 650;
@@ -455,7 +343,7 @@
 .pi-check {
   background: var(--pi-tint);
   padding: 1.05rem 1.25rem;
-  border-radius: 0.75rem;
+  border-radius: var(--corner-panel);
   margin-top: 1.3rem;
 }
 .pi-storia {
@@ -489,7 +377,7 @@
   display: flex;
   list-style: none;
   padding: 0.55rem 0;
-  font-size: 1.05rem;
+  font-size: var(--type-17);
   color: var(--pi-ink);
 }
 .pi-method summary svg:last-child {
@@ -497,7 +385,6 @@
 }
 .pi-method h2 {
   margin: 1.6rem 0 0.75rem;
-  font-size: 1.3rem;
 }
 .pi-method p {
   max-width: 80ch;
@@ -519,7 +406,7 @@
   padding: 0.4rem 0;
 }
 .pi-method li span {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   color: var(--pi-dim);
 }
 .pi-out {
@@ -531,13 +418,13 @@
   align-items: center;
   gap: 0.45rem;
   color: var(--pi-dim);
-  font-size: 0.86rem;
+  font-size: var(--type-14);
   font-weight: 560;
 }
 .pi-state[data-stato] {
   color: var(--tone);
   background: color-mix(in srgb, var(--tone) 8%, transparent);
-  border-radius: 1rem;
+  border-radius: var(--corner-sheet);
   padding: 0.28rem 0.7rem;
   width: fit-content;
 }
@@ -578,8 +465,7 @@
   .pi-wheel a .pi-segment,
   .pi-row svg,
   .pi-row,
-  .pi-lead button svg,
-  .pi-switch button {
+  .pi-lead button svg {
     transition:
       color 0.16s,
       background-color 0.16s,
@@ -605,11 +491,8 @@
     padding: 1.65rem 1.45rem;
     grid-template-columns: 1fr 1.13fr;
   }
-  .pi-head h1 {
-    font-size: clamp(2rem, 4.35vw, 3rem);
-  }
   .pi-key button {
-    font-size: 0.77rem;
+    font-size: var(--type-12);
   }
   .pi-key button:not(:first-child) {
     padding-left: 0.8rem;
@@ -618,7 +501,7 @@
     width: calc(100% + 1.2rem);
   }
   .pi-name {
-    font-size: 15px;
+    font-size: var(--type-15);
   }
   .pi-controls {
     align-items: stretch;
@@ -637,7 +520,7 @@
     padding-top: 0.45rem;
   }
   .pi-feature {
-    grid-template-areas: "head" "wheel" "key";
+    grid-template-areas: "wheel" "key";
     grid-template-columns: minmax(0, 1fr);
     padding: 1.5rem 1.05rem 1rem;
     text-align: center;
@@ -650,24 +533,10 @@
       transparent 100%
     );
   }
-  .pi-head .pi-eyebrow,
-  .pi-key h2 {
+    .pi-key h2 {
     justify-content: center;
     gap: 0.55rem;
-    font-size: 0.7rem;
-  }
-  .pi-head .pi-eyebrow::before {
-    display: none;
-  }
-  .pi-head h1 {
-    font-size: clamp(1.95rem, 8.85vw, 2.85rem);
-    margin: 0.42rem 0;
-  }
-  .pi-head p:last-child {
-    font-size: 0.93rem;
-    max-width: 39ch;
-    text-wrap: balance;
-    margin: auto;
+    font-size: var(--type-12);
   }
   .pi-wheel {
     width: 105%;
@@ -675,10 +544,10 @@
     margin: 0.5rem 0;
   }
   .pi-name {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
   .pi-index {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
   .pi-key {
     margin: 0 auto;
@@ -692,10 +561,10 @@
   }
   .pi-key button {
     align-items: center;
-    font-size: clamp(0.7rem, 3vw, 0.84rem);
+    font-size: clamp(.75rem, 3vw, 0.84rem);
   }
   .pi-key button strong {
-    font-size: 1.65rem;
+    font-size: var(--type-28);
     gap: 0.42rem;
   }
   .pi-key button:not(:first-child) {
@@ -726,7 +595,7 @@
   }
   .pi-page .pi-lead button {
     grid-area: 1/2;
-    font-size: 0.875rem;
+    font-size: var(--type-14);
     gap: 0.42rem;
     padding: 0;
     background: transparent;
@@ -734,7 +603,7 @@
   }
   .pi-lead p,
   .pi-note {
-    font-size: 0.88rem;
+    font-size: var(--type-14);
   }
   .pi-lead {
     padding: 0.35rem 1rem 1.1rem;
@@ -760,22 +629,7 @@
   }
   .pi-top :is(button, a) {
     gap: 0.25rem;
-    font-size: 0.8rem;
-  }
-  .pi-switch {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    align-items: stretch;
-    gap: 0.15rem;
-  }
-  .pi-page .pi-switch button {
-    justify-content: space-between;
-    flex-direction: column;
-    font-size: clamp(0.76rem, 3.35vw, 0.92rem);
-    gap: 0.45rem;
-    line-height: 1.2;
-    padding: 0.65rem 0.02rem;
-    hyphens: auto;
+    font-size: var(--type-13);
   }
   .pi-page .pi-row {
     grid-template-columns: 2.7rem 1fr 1.35rem;
@@ -784,7 +638,7 @@
   }
   .pi-state {
     grid-area: 2/2;
-    font-size: 0.78rem;
+    font-size: var(--type-12);
   }
   .pi-state[data-stato] {
     padding: 0.18rem 0.55rem;
@@ -807,7 +661,7 @@
   }
   .pi-feature {
     margin-inline: -0.5rem;
-    border-radius: 1rem;
+    border-radius: var(--corner-sheet);
   }
   .pi-lead {
     margin-inline: -0.5rem;
@@ -819,23 +673,17 @@
     gap: 0.46rem;
   }
   .pi-top :is(button, a) {
-    font-size: 0.76rem;
+    font-size: var(--type-12);
   }
   .pi-top button svg,
   .pi-key button span svg {
     display: none;
   }
-  .pi-head h1 {
-    font-size: clamp(1.75rem, 8.65vw, 2.3rem);
-  }
   .pi-key button {
-    font-size: 0.695rem;
+    font-size: var(--type-12);
   }
   .pi-feature {
     padding-inline: 0.6rem;
-  }
-  .pi-switch {
-    grid-template-columns: 1.5fr 1fr 1fr;
   }
 }
 
@@ -857,7 +705,7 @@
   text-align: left;
   font-weight: 650;
   color: var(--pi-ink);
-  font-size: 1rem;
+  font-size: var(--type-16);
 }
 .pi-page .pi-step {
   display: grid;
@@ -873,7 +721,7 @@
 }
 .pi-step small {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   font-weight: 400;
   color: var(--pi-dim);
 }
@@ -909,4 +757,7 @@
   .pi-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
+}
+.civic-service-shell .pi-switch.civic-views {
+  border-bottom-color: transparent;
 }

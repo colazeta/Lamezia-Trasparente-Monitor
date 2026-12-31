@@ -9,9 +9,10 @@ import {
   type PaymentProject,
   type PaymentRecord,
 } from "@/lib/pnrrPayments";
+import { PartTitle } from "./pnrrPart";
 
 const euro = new Intl.NumberFormat("it-IT", {
-  style: "currency",
+  style: "currency", useGrouping: "always",
   currency: "EUR",
 });
 const pct = new Intl.NumberFormat("it-IT", {
@@ -96,7 +97,7 @@ export function PaymentSummary({
         <span>{paymentPeriod}</span>
       </div>
       <div
-        className="funds-switch"
+        className="funds-switch civic-switch"
         role="group"
         aria-label="Soggetto attuatore dei pagamenti"
       >
@@ -166,7 +167,7 @@ export function ProjectPayment({
       aria-label="Finanziamenti e pagamenti ReGiS"
     >
       <div className="funds-top">
-        <h4>Pagamenti · {row.implementer}</h4>
+        <PartTitle>Pagamenti · {row.implementer}</PartTitle>
         <span>{paymentPeriod}</span>
       </div>
       <table>

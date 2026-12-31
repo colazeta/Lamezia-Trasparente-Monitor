@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import {
@@ -360,6 +361,16 @@ export function Piao() {
   }
   return (
     <div className="civic-wrap pi-page">
+      <SectionCover
+        section="legalita"
+        title={presidi ? "I presìdi del PIAO" : "Il PIAO alla prova dei numeri"}
+      >
+        <p>
+          {presidi
+            ? "Quali controlli prevede il Comune nel 2026–2028 e che cosa possiamo verificare."
+            : "Piano 2026–2028: dove i conti non tornano, cosa misurano gli indicatori e quali atti servono per chiarire i dubbi."}
+        </p>
+      </SectionCover>
       <header>
         <div className="pi-top">
           <Link href="/presidi" aria-label="Presìdi comunali">
@@ -379,7 +390,7 @@ export function Piao() {
             </button>
           </div>
         </div>
-        <nav className="pi-views" aria-label="Viste del PIAO">
+        <nav className="pi-views civic-views" aria-label="Viste del PIAO">
           <Link href="/piao" aria-current={!presidi ? "page" : undefined}>
             Lettura critica
           </Link>
@@ -396,17 +407,6 @@ export function Piao() {
       ) : (
         <>
           <div className="pi-feature">
-            <div className="pi-head">
-              <p className="pi-eyebrow">
-                Lamezia Terme <span aria-hidden="true">/</span> 2026–2028
-              </p>
-              <h1>I presìdi del PIAO</h1>
-              <p>
-                Quali controlli prevede il Comune?
-                <br />
-                Cosa possiamo verificare?
-              </p>
-            </div>
             <GraficoPiao
               apri={evidenzia}
               filtro={stato?.[0]}
@@ -475,7 +475,7 @@ export function Piao() {
           >
             <div className="pi-controls">
               <div
-                className="pi-switch"
+                className="pi-switch civic-views"
                 role="group"
                 aria-label="Ambito del piano"
               >
@@ -502,7 +502,7 @@ export function Piao() {
                   </button>
                 ))}
               </div>
-              <label className="pi-query">
+              <label className="civic-search">
                 <Search size={18} aria-hidden />
                 <input
                   type="search"

@@ -167,6 +167,79 @@
     "luogo": "comune"
   },
   {
+    "giorno": "2026-10-17",
+    "titolo": "Auto ribaltata in via Conforti",
+    "testo": "Un’auto si è ribaltata sulla carreggiata di via Conforti. I soccorritori sono intervenuti sul posto e il traffico è rimasto temporaneamente bloccato.",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-auto-si-ribalta-in-via-conforti-traffico-bloccato/",
+        "pubblicata": "2026-10-17",
+        "id": "46f5081d-0337-5b12-8a60-019198fb1bd0"
+      },
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-scontro-fra-due-auto-in-via-conforti-una-si-ribalta.html",
+        "pubblicata": "2026-10-17",
+        "id": "bbd62df9-e4c6-5ce7-b11d-cab9edd2c482"
+      }
+    ],
+    "codice": "CG01",
+    "id": "d5b1b6b7-bca2-5edb-9986-0a308bd8d6a9",
+    "verifica": "2026-12-31",
+    "luogo": "conforti"
+  },
+  {
+    "giorno": "2026-10-07",
+    "titolo": "Disservizi idrici a Sambiase",
+    "testo": "Il 7 ottobre Sorical ha segnalato interruzioni dell’acqua nelle utenze a sud di via delle Terme e via Guglielmo Marconi, dopo il danneggiamento di una condotta durante lavori nel quartiere. La nota indicava che il ripristino era in corso e non ne fissava i tempi.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/ultimora/lamezia-grave-danneggiamento-della-rete-idrica-tra-corso-eroi-di-sapri-e-gramsci-senzacqua-diverse-vie.html",
+        "pubblicata": "2026-10-07",
+        "id": "de4a2122-ebef-5372-adb0-78175459d26a"
+      },
+      {
+        "url": "https://www.corrieredellacalabria.it/2026/10/07/grave-danno-alla-rete-idrica-di-lamezia-terme-disservizi-nellerogazione-dellacqua/",
+        "pubblicata": "2026-10-07",
+        "id": "6fbc8767-fc86-54eb-804e-8f61526e0736"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/attualita/2026_10_07/sorical-grave-danneggiamento-della-rete-idrica-nel-quartiere-sambiase-allincrocio-tra-corso-eroi-di-sapri-e-via-antonio-gramsci_67290/",
+        "pubblicata": "2026-10-07",
+        "id": "12c67b77-f480-5384-b980-1143a42070ca"
+      }
+    ],
+    "codice": "CG05",
+    "id": "056939cf-3c39-5d2b-aa33-e16a433dff95",
+    "verifica": "2026-12-30",
+    "luogo": "sambiase"
+  },
+  {
+    "giorno": "2026-08-20",
+    "titolo": "Incendio di un autotreno sull’A2",
+    "testo": "Nella notte un autotreno ha preso fuoco sulla carreggiata nord dell’A2 in prossimità dello svincolo di Lamezia Terme. I vigili del fuoco hanno spento le fiamme. La rimozione del carico e la pulizia della carreggiata hanno rallentato il traffico.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/cronaca/autotreno-carico-di-pellet-prende-fuoco-su-a2-tra-lamezia-e-falerna.html",
+        "pubblicata": "2026-08-20",
+        "id": "e0f461df-94c2-5379-a7d0-3256c0eb6239"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_08_20/a2-traffico-rallentato-in-direzione-nord-a-lamezia-terme-operazioni-di-pulizia-dopo-lincendio-di-un-camion-si-transita-solo-in-corsia-di-sorpasso_65850/",
+        "pubblicata": "2026-08-20",
+        "id": "546ecbe6-7972-54e0-811c-d04e958e1d79"
+      },
+      {
+        "url": "https://cityonelamezia.it/2026/08/20/a2-incendio-nella-notte-autotreno-carico-di-pellet-in-fiamme-tra-lamezia-e-falerna/",
+        "pubblicata": "2026-08-20",
+        "id": "c24dab4d-d04a-5499-b202-30920db54164"
+      }
+    ],
+    "codice": "CG04",
+    "id": "3cc869e7-5a04-56d0-ab69-59d889da5112",
+    "verifica": "2026-12-28",
+    "luogo": "comune"
+  },
+  {
     "giorno": "2026-06-05",
     "titolo": "Soccorso lungo la linea ferroviaria per Reggio Calabria",
     "testo": "Nella notte i vigili del fuoco sono intervenuti nel territorio comunale per soccorrere una persona ferita lungo i binari dopo il passaggio di un treno merci.",
@@ -312,7 +385,7 @@
     "titolo": "Due feriti in via Prunia",
     "testo": "Due auto si sono scontrate in mattinata e una si è ribaltata. I sanitari del 118 hanno soccorso due persone.",
     "codice": "CG01",
-    "luogo": "comune",
+    "luogo": "prunia",
     "fonti": [
       {
         "url": "https://www.lameziaterme.it/lamezia-violento-scontro-in-via-prunia-auto-si-ribalta-dopo-impatto/",
@@ -331,7 +404,106 @@
       }
     ],
     "id": "a1dc26f6-a7d9-4051-96c1-639d7ca29646",
-    "verifica": "2026-12-27"
+    "verifica": "2026-12-31"
+  },
+  {
+    "giorno": "2025-09-11",
+    "titolo": "Nuovo cedimento nello stabile già evacuato",
+    "testo": "Una seconda parte dell’edificio già colpito dal crollo del 2 settembre ha ceduto. Sul posto sono intervenuti i vigili del fuoco e le forze dell’ordine.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-nuovo-crollo-al-palazzo-di-via-galluppi-paura-e-apprensione-tra-i-residenti.html",
+        "pubblicata": "2025-09-11",
+        "id": "3e1e9459-5f8b-581f-b442-e56496feb5ec"
+      },
+      {
+        "url": "https://www.lacnews24.it/cronaca/palazzo-crollato-a-lamezia-attimi-di-paura-tra-i-residenti-per-un-nuovo-cedimento-rrkc19rp",
+        "pubblicata": "2025-09-11",
+        "id": "8eeff6c0-56e0-5d6b-9b1b-e939cb044756"
+      },
+      {
+        "url": "https://cityonelamezia.it/2025/09/11/cede-ancora-il-palazzo-di-via-galluppi-cresce-la-preoccupazione/",
+        "pubblicata": "2025-09-11",
+        "id": "0e9cb05f-8a79-5074-a2fd-3f9ebabc2df2"
+      }
+    ],
+    "codice": "CG05",
+    "id": "ff681375-488e-5913-b55a-31d7c44e8b70",
+    "verifica": "2026-12-29",
+    "luogo": "comune"
+  },
+  {
+    "giorno": "2025-09-02",
+    "titolo": "Crollo parziale di una facciata",
+    "testo": "È crollata la facciata laterale di un edificio residenziale. I soccorritori non hanno riscontrato feriti. Il Comune ha disposto accertamenti e lo sgombero precauzionale degli immobili interessati.",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-crollo-facciata-laterale-di-un-edificio-nessun-ferito/",
+        "pubblicata": "2025-09-02",
+        "id": "ecc86a67-0ae5-521b-88ee-fc88db32f537"
+      },
+      {
+        "url": "https://www.lacnews24.it/cronaca/lamezia-terme-crolla-un-facciata-laterale-di-un-palazzo-non-si-registrano-feriti-ym9ty7x0",
+        "pubblicata": "2025-09-02",
+        "id": "aff2ae03-2b1d-506f-9dd3-6cd88c007df3"
+      },
+      {
+        "url": "https://www.lametino.it/ultimora/crollo-facciata-a-lamezia-procura-apre-un-inchiesta-salgono-a-15-le-famiglie-sgomberate.html",
+        "pubblicata": "2025-09-03",
+        "id": "9ee9e66c-42d3-5915-9dcf-8983b556faf6"
+      },
+      {
+        "url": "https://cityonelamezia.it/2025/09/05/crollo-a-sambiase-il-sindaco-firma-ordinanza-urgente-30-giorni-per-messa-in-sicurezza/",
+        "pubblicata": "2025-09-05",
+        "id": "fd59ab7b-d6d9-5485-81c2-94eb17f1314c"
+      }
+    ],
+    "codice": "CG05",
+    "id": "bfe3cf34-6056-51b9-8144-c18f1dd5d29e",
+    "verifica": "2026-12-29",
+    "luogo": "comune"
+  },
+  {
+    "giorno": "2025-08-18",
+    "titolo": "Due auto si scontrano in via delle Rose",
+    "testo": "Due auto si sono scontrate in serata. Quattro persone sono state soccorse e portate in ospedale.",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-incidente-stradale-su-via-delle-rose-quattro-feriti/",
+        "pubblicata": "2025-08-18",
+        "id": "0222b891-3ef9-5d80-9bad-4a10ab0dbfd6"
+      },
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-incidente-tra-due-auto-nella-notte-in-via-delle-rose-feriti.html",
+        "pubblicata": "2025-08-19",
+        "id": "4cf61b11-3e04-5e2b-9ba1-7a39fe8ae1dc"
+      }
+    ],
+    "codice": "CG01",
+    "id": "01a2bb43-f036-7122-ae23-d7eaa188b5ef",
+    "verifica": "2026-12-28",
+    "luogo": "rose"
+  },
+  {
+    "giorno": "2025-08-14",
+    "titolo": "Scontro tra auto e moto in via delle Terme",
+    "testo": "Un’auto e una moto si sono scontrate. I soccorritori hanno assistito la persona ferita che viaggiava sulla moto.",
+    "fonti": [
+      {
+        "url": "https://www.lameziaterme.it/lamezia-incidente-tra-auto-moto-centauro-ferito-su-via-delle-terme/",
+        "pubblicata": "2025-08-14",
+        "id": "c4b40bf2-4d9d-5253-bf9c-bd4b291754dd"
+      },
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-incidente-tra-auto-e-moto-in-via-delle-terme-due-feriti.html",
+        "pubblicata": "2025-08-14",
+        "id": "9b7119b8-dfa2-51da-b4c3-3f884c5e882e"
+      }
+    ],
+    "codice": "CG01",
+    "id": "01a2bb43-f036-77fc-9da6-5f6eac49ee15",
+    "verifica": "2026-12-28",
+    "luogo": "terme"
   },
   {
     "giorno": "2025-03-14",

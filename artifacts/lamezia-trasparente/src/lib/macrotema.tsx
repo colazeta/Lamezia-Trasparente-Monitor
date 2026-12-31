@@ -65,7 +65,7 @@ export function MacrotemaBadge({
   const sizeClasses =
     size === "lg"
       ? "gap-1.5 px-3 py-1 text-xs"
-      : "gap-1 px-2 py-0.5 text-[10px]";
+      : "gap-1 px-2 py-0.5 text-xs";
   const iconClasses = size === "lg" ? "h-3.5 w-3.5" : "h-3 w-3";
   return (
     <span

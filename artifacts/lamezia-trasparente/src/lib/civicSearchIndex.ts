@@ -10,10 +10,11 @@ import { PUBLIC_PROPOSALS, type PublicProposal } from "@/data/propostePubbliche"
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
 
 import { poems } from "@/data/poesie";
-import { nameOf, wordById } from "@/lib/vocabolario";
+import { wordById } from "@/lib/vocabolario";
 import { calendar, dateLabel, storyPath } from "./civicCalendar";
+import { zoneCitta } from "./zoneCitta";
 
-export type CivicSearchKind = "poesia" | "memoria" | "dataset" | "organo" | "persona" | "seduta" | "proposta";
+export type CivicSearchKind = "zona" | "poesia" | "memoria" | "dataset" | "organo" | "persona" | "seduta" | "proposta";
 
 export interface CivicSearchItem {
   id: string;
@@ -30,6 +31,7 @@ export interface CivicSearchResult extends CivicSearchItem {
 }
 
 const KIND_PRIORITY: Record<CivicSearchKind, number> = {
+  zona: -1,
   seduta: 0,
   persona: 1,
   organo: 2,
@@ -171,7 +173,7 @@ export function buildCivicSearchIndex(): CivicSearchItem[] {
     id: "poesia:" + p.id,
     kind: "poesia",
     label: p.title,
-    detail: [p.author ?? "Firma non indicata", nameOf(p.area)].join(" · "),
+    detail: p.author ?? "Firma non indicata",
     href: "/poesie/?testo=" + encodeURIComponent(p.id),
     keywords: [
       "poesia poesie dialetto lametino",
@@ -183,7 +185,16 @@ export function buildCivicSearchIndex(): CivicSearchItem[] {
     ].join(" "),
     statusLabel: "Versi e fonte",
   }));
-  return [...sessions, ...officials, ...organi, ...datasets, ...proposals, ...memories, ...poetry];
+  const zones: CivicSearchItem[] = zoneCitta.map((z) => ({
+    id: "zona:" + z.id,
+    kind: "zona",
+    label: z.nome,
+    detail: `${z.residenti.toLocaleString("it-IT", { useGrouping: "always" })} residenti nel 2023`,
+    href: "/zone/" + z.id,
+    keywords: "zona quartiere rione frazione contrada",
+    statusLabel: "Pagina della zona",
+  }));
+  return [...zones, ...sessions, ...officials, ...organi, ...datasets, ...proposals, ...memories, ...poetry];
 }
 
 export const CIVIC_SEARCH_INDEX = buildCivicSearchIndex();

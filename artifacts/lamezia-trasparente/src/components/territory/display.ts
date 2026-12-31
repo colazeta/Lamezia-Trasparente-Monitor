@@ -14,7 +14,7 @@ export const gapText = (n: number) =>
       ? (n > 0 ? "+" : "−") + "<0,1 p.p."
       : (n > 0 ? "+" : "") + num(n, 1) + " p.p.";
 export const euros = (n: number) =>
-  n.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
+  n.toLocaleString("it-IT", { style: "currency", useGrouping: "always", currency: "EUR" });
 export const compactEuros = (n: number) =>
   n >= 1000000
     ? num(n / 1000000, 2) + " mln €"
@@ -50,7 +50,7 @@ export function displayValue(row: TerritoryProfile, key: Indicator) {
 }
 
 export const hasPopulation = (level: string) =>
-  level === "localita" || level === "sezioni";
+  level === "zone" || level === "localita" || level === "sezioni";
 export function comparisonUrl(
   query: URLSearchParams,
   place?: GeoMatch,

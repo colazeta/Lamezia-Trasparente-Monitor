@@ -46,8 +46,7 @@ desired:
 
 - Secret: `CLOUDFLARE_API_TOKEN`
 - Secret or variable: `CLOUDFLARE_ACCOUNT_ID`
-- Optional variable: `CLOUDFLARE_PROJECT_NAME` (defaults to `lamezia-trasparente`)
-- Optional variable: `PUBLIC_SITE_URL` (defaults to `https://lamezia-trasparente.pages.dev`)
+- Production origin: [production.json](../../artifacts/lamezia-trasparente/src/config/production.json). Both manual runs and pushes validate this value against the project in `wrangler.toml`. Repository variables and dispatch inputs cannot override either value.
 - Optional variable: `VITE_API_BASE_URL` (public API origin; if omitted, the static edge fallback remains intentionally active)
 
 Create both values in GitHub at `Settings -> Secrets and variables -> Actions`.
@@ -63,7 +62,7 @@ credentials and otherwise fails immediately with an explicit error.
 The other workflows have different jobs:
 
 - `CI` verifies install, typecheck, build and tests.
-- `deploy smoke` builds locally and smoke-checks the currently configured public URL.
+- `deploy smoke` checks the static fallback locally. Cloudflare Pages deploy verifies the public site.
 - `GitHub Pages static fallback` verifies the static fallback artifact.
 
 Those workflows can be green without proving which commit is public. The deploy
@@ -92,3 +91,34 @@ The shared script `scripts/check-public-contracts-page.mjs` enforces this public
 smoke. Pass `--expected-commit <full-sha>` when the check must prove a specific
 deployment. The `deploy smoke` workflow and the Cloudflare deploy workflow both
 use the shared contract checks.
+
+## Confronto manuale tra Git e pubblicazione · #2590
+
+Dal repository con Node 24.2 o successivo, eseguire `node --test scripts/check-public-parity.test.mjs` senza rete e poi `node scripts/check-public-parity.mjs` in lettura sul dominio configurato. Non richiede chiavi, scritture, installazione di dipendenze o un nuovo scheduler. Affianca lo smoke di rilascio. Per verificare che sia uscita la versione attesa confrontare separatamente lo SHA del rapporto con quello del deploy e della PR integrata.
+
+Il comando legge `deploy-provenance.json` prima e dopo otto risorse. Se il commit cambia scarta le misure. Se manca localmente, recuperare la cronologia di main da origin e riprovare dopo la fine del deploy. Per ogni file usa il contenuto Git del commit pubblicato anche con modifiche locali. Confronta robots e sitemap ignorando CRLF e un solo a capo finale, i dati di mappe, orari e manifesto elettorale, lo snapshot civico e le sue due proiezioni PNRR definite in `vite.config.ts`. Nei JSON contano tipi, valori e ordine delle liste, non l'ordine delle chiavi.
+
+Solo `match` complessivo termina con codice zero. Per `different` verificare trasformazioni di build e cache. Per `unverified` controllare risposta, formato, disponibilità del file e rete. Un fallback HTML con HTTP 200 non è un JSON valido. Non pubblicare righe dei dataset nel tracker. Registrare su #2590 solo variazioni sostanziali con data UTC, SHA, PR, run, percorso, esito e prossima azione. Non avviare riacquisizioni durante la diagnosi. Il confronto non certifica tempestività delle fonti, API, contenuto visualizzato o percorsi fuori campione.
+
+## Verifica delle rotte e ripresa dopo un deploy · #2590
+
+Per distinguere la disponibilità del documento da quella dell'applicazione usare questi test offline dalla radice. Il primo usa soltanto la libreria standard Python, il secondo Node 24 e un worker senza servizi configurati.
+
+```sh
+python3 -B -m unittest scripts.test_public_routes
+node scripts/public-service-availability.test.mjs
+```
+
+Per la verifica facoltativa online usare un ambiente di test con Python 3.11+, Playwright Python e Chromium già disponibili. Il comando usa Chromium di sistema se presente, altrimenti quello di Playwright. Non richiede chiavi e non viene eseguito dalla CI. Scegliere una verifica mirata oppure la scansione di tutta la sitemap.
+
+```sh
+python3 -B scripts/public_routes.py --rehearse /avvisi /feeds /atlante-mobilita
+python3 -B scripts/public_routes.py
+```
+
+Il JSON è destinato alla diagnosi. Prima e dopo la scansione il browser legge la ricevuta di produzione. Se cambia, non attribuire le anomalie a una singola versione. Un errore di lettura, una visita incompleta o una versione cambiata comportano un codice di uscita diverso da zero. Per ogni pagina leggere anche flags, scripts e http. Un controllo informativo non blocca un rilascio.
+
+- Il campione usa al massimo tre schede concorrenti e ridimensiona ogni pagina a 320, 360, 390, 768, 1024, 1280, 1440 e 1920 px. Non sono otto caricamenti indipendenti. Il trasferimento dei sottoelementi è sensibile alla cache. L'attesa del titolo e la verifica dello stato di errore completano il controllo del canonical.
+- I collegamenti interni visibili al DOM sono raggruppati per percorso, senza query e frammenti. Il confronto con le dichiarazioni letterali del router segnala candidati alla revisione. Non segue destinazioni dinamiche, non prova l'esistenza di ogni record e non attraversa gli shadow root. Verificare anche API e risorse, separatamente. Una risposta 503 del worker statico non dimostra l'indisponibilità della fonte originaria.
+- In una scheda isolata, --rehearse sostituisce localmente le risposte al modulo Avvisi con HTML di stato 200. Nessuna modifica al server. Verifica la schermata di errore, toglie la sostituzione e aziona una volta il pulsante di ricarica. Deve ritrovare pagina, query e frammento senza ulteriori navigazioni. Se cambiano nome del chunk, percorso o testo del pulsante, ricontrollare la prova. Non certifica la conservazione di moduli compilati né di stato non presente nell'URL.
+- Per una verifica reale tenere aperta una scheda tra due build diverse e visitare una sezione non ancora caricata. Confrontare lo stesso URL in sessione pulita. Annotare revisione, nome del modulo, stato e MIME. Un HTTP 200 con HTML al posto di JavaScript impedisce l'importazione. Evitare ricariche automatiche ripetute. Prima del recupero preservare eventuali dati non salvati e coordinarsi con chi mantiene PublicErrorBoundary.

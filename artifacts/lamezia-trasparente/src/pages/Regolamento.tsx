@@ -19,6 +19,8 @@ import {
 import type { Atto, Norma, Versione } from "@/lib/norme/tipi";
 import NotFound from "@/pages/not-found";
 import "./regolamenti.css";
+import { SectionCover } from "@/components/layout/SectionCover";
+import { ArrowLeft, Search } from "lucide-react";
 
 const NORME: Record<string, Norma> = { tari: tari as Norma };
 
@@ -366,7 +368,8 @@ function TestoVigente({ norma }: { norma: Norma }) {
 
   return (
     <div className="norma-testo">
-      <label className="norma-cerca">
+      <label className="norma-cerca civic-search">
+              <Search aria-hidden="true" />
         <span className="sr-only">Cerca nel regolamento</span>
         <input
           type="search"
@@ -440,13 +443,17 @@ export function Regolamento() {
         description={`${norma.descrizione} Tutte le versioni pubblicate dal Comune a confronto, con gli atti che le hanno cambiate.`}
         path={percorso}
       />
-      <header className="norma-testata">
-        <Link className="norma-link" href="/regolamenti">
-          Regolamenti
-        </Link>
-        <h1 className="civic-title">{norma.titolo}</h1>
-        <p className="civic-intro-text">{norma.descrizione}</p>
-      </header>
+      <SectionCover
+        section="decisioni"
+        back={
+          <Link href="/regolamenti">
+            <ArrowLeft aria-hidden="true" /> Regolamenti
+          </Link>
+        }
+        title={norma.titolo}
+      >
+        <p>{norma.descrizione}</p>
+      </SectionCover>
       <nav className="norma-viste" aria-label="Viste del regolamento">
         <Link href={percorso} aria-current={testo ? undefined : "page"}>
           Modifiche

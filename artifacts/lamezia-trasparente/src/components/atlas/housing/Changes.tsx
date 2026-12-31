@@ -1,3 +1,4 @@
+import production from "../../../config/production.json";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -414,8 +415,8 @@ function Finder({ rows, v, choose }: { rows: Row[]; v: View; choose: Select }) {
       )
       .sort(
         (a, b) =>
-          Number(norm(b.id) === query || b.name === "Sezione " + query) -
-          Number(norm(a.id) === query || a.name === "Sezione " + query),
+          Number(norm(b.id) === query || b.name.endsWith("sezione " + query)) -
+          Number(norm(a.id) === query || a.name.endsWith("sezione " + query)),
       )
       .map((r) => ({ r, hint: "", road: false }));
   }, [rows, v.layer, query, txt]);
@@ -443,11 +444,11 @@ function Finder({ rows, v, choose }: { rows: Row[]; v: View; choose: Select }) {
       <input
         aria-label={
           v.layer === "fogli"
-            ? "Cerca un foglio, una località o una via"
+            ? "Cerca un foglio, una zona o una via"
             : "Cerca nella mappa"
         }
         placeholder={
-          v.layer === "fogli" ? "Foglio, località o via" : "Cerca nella mappa"
+          v.layer === "fogli" ? "Foglio, zona o via" : "Cerca nella mappa"
         }
         type="search"
         autoComplete="off"
@@ -778,7 +779,7 @@ export default function Changes() {
   async function share() {
     const link =
       (location.protocol === "file:"
-        ? "https://lamezia-trasparente.pages.dev/atlante-territoriale/"
+        ? `${production.origin}/atlante-territoriale/`
         : location.origin + location.pathname) + url;
     try {
       await navigator.clipboard.writeText(link);
@@ -849,14 +850,14 @@ export default function Changes() {
         <div className="vr-title">
           <div>
             <h1>
-              {metric === "sale" ? "Quotazioni OMI" : "Canoni OMI"}{" "}
+              {metric === "sale" ? "Valori delle case" : "Affitti delle case"}{" "}
               {sheet ? "per foglio catastale" : "· " + layers[layer]}
             </h1>
             <p>
               {metric === "sale"
-                ? "Stime da zone OMI, non prezzi di rogito."
-                : "Stime da zone OMI, non canoni effettivi."}{" "}
-              Agenzia delle Entrate · Abitazioni civili in stato normale.
+                ? "Stime dell’Osservatorio del mercato immobiliare (OMI), non prezzi di rogito."
+                : "Stime dell’Osservatorio del mercato immobiliare (OMI), non canoni effettivi."}{" "}
+              Abitazioni civili in stato normale.
             </p>
           </div>
           <div className="vr-controls">

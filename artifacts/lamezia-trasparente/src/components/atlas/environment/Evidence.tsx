@@ -5,7 +5,7 @@ import {
   day,
   relative,
   fmt,
-  gridId,
+  zoneOf,
   hour,
   label,
   level,
@@ -96,7 +96,7 @@ export function Details({
           )}
           <p>{relative(o)}</p>
           <span>
-            Zona {gridId(o)} ·{" "}
+            {zoneOf(o)?.nome ?? "Vicino al confine comunale"} ·{" "}
             {proof ? "Innesco documentato" : "Innesco non accertato"}
           </span>
         </div>
@@ -220,6 +220,9 @@ export function Air({ feed }: { feed: Feed }) {
           Stazione IT2087A · Medie orarie dei gas e giornaliere delle polveri.
           Ogni riga riporta l’inizio della misura o il giorno di riferimento.
         </p>
+        {feed.airChecked && (
+          <p>Ultimo controllo aria: {when(feed.airChecked)}.</p>
+        )}
         {!feed.air.length ? (
           <p role="status">Nessuna misura disponibile.</p>
         ) : (

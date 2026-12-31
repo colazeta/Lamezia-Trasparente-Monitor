@@ -16,6 +16,7 @@ import {
   firma,
   giorno,
   leggiSeguiti,
+  nome,
   raggruppa,
   segnali,
   type Fascicolo,
@@ -103,8 +104,8 @@ export function Registro() {
   if (!edizione)
     return (
       <>
-        <Incroci />
         <ListSkeleton label="Caricamento delle verifiche…" />
+        <Incroci />
       </>
     );
   const { p, s } = edizione;
@@ -117,7 +118,6 @@ export function Registro() {
   const parziale = !p || (!configuredApiBaseUrl && !s);
   return (
     <>
-      <Incroci archivio={archivio} />
       <section className="mc" aria-label="Fascicoli di verifica">
         {parziale && (
           <div role="status" className="mc-alert">
@@ -148,6 +148,7 @@ export function Registro() {
           />
         )}
       </section>
+      <Incroci archivio={archivio} />
     </>
   );
 }
@@ -295,7 +296,7 @@ function Elenco({
         <p>Un fascicolo può avere più esiti. I segnali non provano irregolarità.</p>
       </div>
       <div className="mc-filters">
-        <label className="mc-search">
+        <label className="civic-search">
           <Search size={18} aria-hidden />
           <input
             aria-label="Cerca nei fascicoli"
@@ -410,6 +411,7 @@ function Elenco({
         <div ref={lista} tabIndex={-1} className="mc-list">
           {risultati.slice(0, visibili).map((f) => {
             const v = f.verifiche.find(match) ?? f.verifiche[0];
+            const [titolo, codice] = nome(f);
             return (
               <button
                 type="button"
@@ -428,8 +430,8 @@ function Elenco({
                   {v.ambito} ·{" "}
                   {f.verifiche.length === 1 ? "1 verifica" : f.verifiche.length + " verifiche"}
                 </span>
-                <b>{f.titolo}</b>
-                {f.contesto && <span className="mc-context">{f.contesto}</span>}
+                <b>{titolo}</b>
+                {codice && <span className="mc-context">{codice}</span>}
                 <span>{v.domanda}</span>
                 {salvati[f.id] && (
                   <small>

@@ -1,4 +1,6 @@
 import { CivicRecordLink } from "@/components/CivicRecordLink";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { useMemo, useState, type ComponentType } from "react";
 import { Link, useRoute } from "wouter";
 import "./contractRegister.css";
@@ -18,7 +20,6 @@ import {
   Euro,
   ExternalLink,
   FileSearch,
-  FileText,
   Gavel,
   History,
   Landmark,
@@ -48,19 +49,14 @@ import {
   ContractPublicLimitsBox,
   ContractWorkAxisCard,
 } from "@/components/contracts";
-import { Badge } from "@/components/ui/badge";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buildContractDossier } from "@/lib/contractDossier";
-import { quartiereLabel } from "@/lib/gis";
+import { zonaInPunto } from "@/lib/zonaInPunto";
+import { useZoneDelleSchede } from "@/lib/zoneDelleSchede";
+import { nomiIndicati } from "@/lib/zoneDiLuogo";
 import { MACROTEMA_LABELS } from "@/lib/macrotema";
 import { ContractTimeline, ProgressSection } from "./ContractTimelineCitizen";
+import { SectionCover } from "@/components/layout/SectionCover";
 
 const STATUS_META: Record<StorylineStatus, { label: string; className: string }> = {
   liquidato: {
@@ -129,7 +125,7 @@ function ContractReturnLink() {
   return (
     <Link
       href={backToList}
-      className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
     >
       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       Torna ai contratti
@@ -140,7 +136,7 @@ function ContractReturnLink() {
 export function ContractStoryline() {
   const [, params] = useRoute("/contratti/:id");
   const id = params?.id ? Number(params.id) : NaN;
-  const { data, isLoading, isError } = useGetContractStoryline(id, {
+  const { data, isLoading, isError, error, refetch } = useGetContractStoryline(id, {
     query: {
       enabled: !Number.isNaN(id),
       queryKey: getGetContractStorylineQueryKey(id),
@@ -149,30 +145,26 @@ export function ContractStoryline() {
 
   return (
     <div className="civic-wrap contract-detail">
-      <ContractReturnLink key={params?.id} />
-
+      {isLoading && <ContractReturnLink key={params?.id} />}
       {isLoading ? (
         <div className="space-y-6">
-          <Skeleton className="h-56 w-full rounded-3xl" />
+          <Skeleton className="h-56 w-full" />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, index) => (
-              <Skeleton key={index} className="h-28 rounded-2xl" />
+              <Skeleton key={index} className="h-28" />
             ))}
           </div>
-          <Skeleton className="h-96 w-full rounded-2xl" />
+          <Skeleton className="h-96 w-full" />
         </div>
       ) : isError || !data ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon"><FileText className="h-6 w-6" /></EmptyMedia>
-            <EmptyTitle>Contratto non trovato</EmptyTitle>
-            <EmptyDescription>
-              Il contratto richiesto non esiste o non è disponibile nel perimetro corrente.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          back={<ContractReturnLink key={params?.id} />}
+          missing="Contratto non trovato"
+          onRetry={() => void refetch()}
+        />
       ) : (
-        <StorylineContent contract={data.contract} timeline={data.timeline} indicators={data.indicators} />
+        <StorylineContent key={params?.id} contract={data.contract} timeline={data.timeline} indicators={data.indicators} />
       )}
     </div>
   );
@@ -188,6 +180,7 @@ function StorylineContent({
   indicators: StorylineIndicators;
 }) {
   const index = useContractIndex("register");
+  const schede = useZoneDelleSchede();
   const {data:feed} = useGetContractsFeedStatus();
   const register=index?.generatedAt===feed?.lastUpdatedAt?index:undefined;
   const observation=register?.observation;
@@ -212,31 +205,45 @@ function StorylineContent({
   const macrotemaLabel = contract.macrotema
     ? (MACROTEMA_LABELS[contract.macrotema] ?? null)
     : null;
-  const locationLabel = contract.geoAddress
-    ? contract.geoAddress
-    : contract.geoQuartiere
-      ? quartiereLabel(contract.geoQuartiere)
-      : null;
+  const dove = schede?.get(`/contratti/${contract.id}`);
+  const zone = dove
+    ? nomiIndicati(dove)
+    : contract.latitude != null && contract.longitude != null
+      ? zonaInPunto([contract.latitude, contract.longitude])?.nome
+      : undefined;
+  const locationLabel =
+    [contract.geoAddress, zone].filter(Boolean).join(" · ") || null;
 
   return (
     <div className="space-y-8">
-      <header data-tour="contract-detail" className="contract-cover">
-        {process ? (
-          <p className="contract-scope">
-            <strong title="Ambito di spesa indicativo">{process.categoryLabel}</strong>
-            <span title={source?.contractType ? "Tipo di contratto dichiarato in ANAC" : "Tipo di contratto"}>
-              {process.typeLabel}{!source?.contractType && process.type !== "altro" && " (tipo stimato)"}
-            </span>
-          </p>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge className={`text-xs shadow-none ${status.className}`}>{status.label}</Badge>
-            {macrotemaLabel && <Badge variant="outline" className="text-xs font-normal shadow-none">{macrotemaLabel}</Badge>}
-          </div>
-        )}
-        <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] md:text-[2rem]">
-          {process?.title || contract.title}
-        </h1>
+      <PageMeta
+        title={process?.title || contract.title}
+        description={`Contratto pubblico del Comune di Lamezia Terme${contract.cig ? `, CIG ${contract.cig}` : ""}. Fasi, importi e fonti documentate.`}
+        path={`/contratti/${contract.id}`}
+        type="article"
+      />
+      <SectionCover
+        section="contratti"
+        data-tour="contract-detail"
+        back={<ContractReturnLink />}
+        kicker={
+          process ? (
+            <p className="contract-scope">
+              <span title="Ambito di spesa indicativo">{process.categoryLabel}</span>
+              <span title={source?.contractType ? "Tipo di contratto dichiarato in ANAC" : "Tipo di contratto"}>
+                {process.typeLabel}{!source?.contractType && process.type !== "altro" && " (tipo stimato)"}
+              </span>
+            </p>
+          ) : (
+            <p className="contract-scope">
+              <span>{status.label}</span>
+              {macrotemaLabel && <span>{macrotemaLabel}</span>}
+            </p>
+          )
+        }
+        title={process?.title || contract.title}
+      />
+      <div>
         {flags && (
           <a href="#da-verificare" className="signal-jump">
             <SignalLines flags={flags} />
@@ -268,7 +275,7 @@ function StorylineContent({
             Monitora questo contratto
           </Link>
         </div>
-      </header>
+      </div>
 
       {process ? (
         <ContractSpendingSummary
@@ -316,7 +323,7 @@ function StorylineContent({
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
           <div>
             <span className="eyebrow text-muted-foreground">Verifica</span>
-            <h2 className="mt-1 font-display text-xl font-bold tracking-tight">Dati tecnici, identificativi e fonti</h2>
+            <h2 className="title-block mt-1">Dati tecnici, identificativi e fonti</h2>
             <p className="mt-1 max-w-3xl text-sm font-normal leading-relaxed text-muted-foreground">
               Apri questa sezione se vuoi controllare codici, provenienza,
               documentazione disponibile e limiti del fascicolo.
@@ -359,6 +366,8 @@ function StorylineContent({
                 : process?.type !== "altro" && " Il tipo di contratto è stimato dal CPV o dall’oggetto."}
               {process?.titleSource === "cpv"
                 ? " Il titolo riprende la voce CPV del lotto."
+                : process?.titleSource === "albo"
+                ? " Il titolo riprende l’argomento dell’atto nel registro dell’Albo."
                 : journey.tenderTitle
                 ? " Il titolo riassume l’oggetto del lotto indicato negli atti di gara."
                 : nationalTitle
@@ -431,7 +440,7 @@ function MetaRow({
     <div className="flex items-start gap-2">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
       <div>
-        <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
+        <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
         <dd className="mt-0.5 text-sm text-foreground">{value}</dd>
       </div>
     </div>

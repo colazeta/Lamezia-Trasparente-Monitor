@@ -2,14 +2,10 @@ import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import type { OfficialProfile } from "@workspace/api-client-react";
 import {
-  UserRound,
-  Vote,
-  Mic,
-  Landmark,
   ChevronRight,
   MapPin,
-  CalendarDays,
   Files,
+  Search,
 } from "lucide-react";
 import {
   applies,
@@ -21,6 +17,7 @@ import {
 } from "@/lib/councilProfile";
 import { listStaticOfficials } from "@/lib/institutionalStaticData";
 import { proposalsFor } from "@/lib/officialProposals";
+import { interventionsBy } from "@/data/sessionInterventions";
 import {
   archiveKinds,
   archiveOrigins,
@@ -158,10 +155,7 @@ function Calendar({ rows, year }: { rows: Ballot[]; year: string }) {
     <>
       {years.map((y) => (
         <div key={y} className="cp-calendar">
-          <strong>
-            <CalendarDays size={18} aria-hidden />
-            Presenze agli appelli · {y}
-          </strong>
+          <h2>Presenze agli appelli · {y}</h2>
           <div>
             {months.map((label, i) => {
               const key = y + "-" + String(i + 1).padStart(2, "0");
@@ -195,6 +189,33 @@ function Calendar({ rows, year }: { rows: Ballot[]; year: string }) {
         dated
           .filter((v) => v.day.startsWith(month))
           .map((row, i) => <VoteRow row={row} key={i} />)}
+    </>
+  );
+}
+/** Che cosa ha sostenuto in Consiglio, dai resoconti: ogni riga apre il punto nella seduta. */
+export function CouncilTalk({ slug, year = "", query = "" }: { slug: string; year?: string; query?: string }) {
+  const word = query.trim().toLowerCase();
+  const rows = interventionsBy(slug).filter(
+    (r) => applies(r.day, year) && [r.title, r.as, r.text].join(" ").toLowerCase().includes(word),
+  );
+  if (!rows.length) return null;
+  return (
+    <>
+      <p>Dai resoconti dei giornali, non dal verbale.</p>
+      {rows.map((r) => (
+        <div className="cp-entry" key={r.href + r.as + r.text}>
+          <Link href={r.href}>
+            <span>
+              <small>
+                {fmt(r.day)} · {r.as}
+              </small>
+              {r.title}
+              {r.text && <em>{r.text}</em>}
+            </span>
+            <ChevronRight size={17} aria-hidden />
+          </Link>
+        </div>
+      ))}
     </>
   );
 }
@@ -327,16 +348,15 @@ export function CouncilProfile({
   };
   return (
     <div className="cp">
-      <nav aria-label="Profilo del consigliere">
-        {[UserRound, Vote, Mic, Landmark].map((Icon, i) => (
+      <nav className="civic-views" aria-label="Profilo del consigliere">
+        {tabs.map((label, i) => (
           <button
             type="button"
-            key={i}
+            key={label}
             aria-pressed={tab === i}
             onClick={() => navigate(i)}
           >
-            <Icon aria-hidden size={21} />
-            {tabs[i]}
+            {label}
           </button>
         ))}
       </nav>
@@ -383,7 +403,7 @@ export function CouncilProfile({
               Presenze agli appelli
             </span>
             <button type="button" onClick={() => navigate(1)}>
-              <b>{counts.known ? counts.present : "—"}</b>Voti noti
+              <b>{counts.known ? counts.present : "—"}</b>Voti espressi
             </button>
             <button type="button" onClick={() => navigate(2)}>
               <b>{initiatives.length || "—"}</b>Iniziative
@@ -455,13 +475,16 @@ export function CouncilProfile({
       {tab === 1 && <Ballots key={year} rows={rows} />}
       {tab === 2 && (
         <>
-          <input
-            type="search"
-            aria-label="Cerca iniziative e interventi"
-            placeholder="Cerca temi, luoghi o parole"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          <label className="civic-search">
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Cerca iniziative e interventi"
+              placeholder="Cerca temi, luoghi o parole"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
           <div className="cp-grid">
             <section>
               <h2>Iniziative</h2>
@@ -477,7 +500,9 @@ export function CouncilProfile({
             </section>
             <section>
               <h2>Interventi in aula</h2>
-              {status !== "ready" ? (
+              <CouncilTalk slug={person.slug} year={year} query={query} />
+              {interventionsBy(person.slug).some((r) => applies(r.day, year)) &&
+              !speeches.length ? null : status !== "ready" ? (
                 <p>
                   {status === "loading"
                     ? "Caricamento archivio…"
@@ -510,8 +535,8 @@ export function CouncilProfile({
                     </Link>
                   </details>
                 ))}
-              <Link className="cp-area" href="/archivio-sedute">
-                Archivio degli interventi <ChevronRight size={16} />
+              <Link className="cp-area" href="/convocazioni">
+                Tutte le sedute <ChevronRight size={16} />
               </Link>
             </section>
           </div>

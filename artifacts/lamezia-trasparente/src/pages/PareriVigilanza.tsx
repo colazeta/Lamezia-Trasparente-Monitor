@@ -6,7 +6,6 @@ import { format } from "date-fns";
 import { it } from "date-fns/locale";
 import {
   Search,
-  ShieldCheck,
   ChevronRight,
   Calendar,
   Building2,
@@ -24,16 +23,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { focusContent } from "@/components/layout/focusContent";
+import { ListUnavailable } from "@/components/ListUnavailable";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
 
 const ALL_BODIES = "__all__";
 const ALL_YEARS = "__all__";
+
+const directory = {
+  section: "Controllo e vigilanza",
+  illustration: "decisioni",
+  title: "Pareri degli Organi di Vigilanza",
+  description:
+    "Pareri e atti di controllo sul Comune del Collegio dei Revisori, OIV, Nucleo di Valutazione, Corte dei Conti e ANAC.",
+  related: { href: "/performance", label: "Risultati del Comune" },
+} as const;
 
 export function PareriVigilanza() {
   const [issuingBody, setIssuingBody] = useState<string>(ALL_BODIES);
@@ -70,21 +79,33 @@ export function PareriVigilanza() {
     ).sort((a, b) => b - a);
   }, [allOpinions]);
 
-  const { data: opinions, isLoading, isError, refetch } = useListOversightOpinions({
+  const { data: opinions, isLoading, isError, error, refetch } = useListOversightOpinions({
     issuingBody: issuingBody !== ALL_BODIES ? issuingBody : undefined,
     year: year !== ALL_YEARS ? Number(year) : undefined,
     search: debouncedSearch || undefined,
     sort,
   });
 
+  // Senza elenco completo cercare e filtrare non serve.
+  if (isError && !allOpinions && !opinions?.length)
+    return (
+      <CivicDirectory {...directory}>
+        <ListUnavailable
+          error={error}
+          title="Pareri non disponibili"
+          subject="i pareri"
+          onRetry={() => void refetch()}
+          alternatives={[
+            { href: "/performance", label: "Risultati del Comune", note: "Obiettivi, passaggi e documenti che li dimostrano" },
+            { href: "/piao", label: "PIAO", note: "Il piano 2026–2028 alla prova dei numeri" },
+            { href: "/delibere", label: "Delibere", note: "Giunta e Consiglio" },
+          ]}
+        />
+      </CivicDirectory>
+    );
+
   return (
-    <CivicDirectory
-      section="Controllo e vigilanza"
-      illustration="decisioni"
-      title="Pareri degli Organi di Vigilanza"
-      description="Pareri e atti di controllo sul Comune del Collegio dei Revisori, OIV, Nucleo di Valutazione, Corte dei Conti e ANAC."
-      related={{ href: "/performance", label: "Risultati del Comune" }}
-    >
+    <CivicDirectory {...directory}>
       <div className="flex flex-col gap-3 mb-5">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -182,9 +203,9 @@ export function PareriVigilanza() {
       </div>
       <div className="grid gap-3">
         {isError && !opinions?.length ? (
-          <div role="status" className="rounded-xl border border-border p-5">
+          <div role="status" className="border-t border-border py-5">
             <p>Impossibile caricare i pareri.</p>
-            <button type="button" className="min-h-11 text-primary font-semibold underline" onClick={() => void refetch()}>Riprova</button>
+            <button type="button" className="min-h-11 text-primary font-semibold underline" onClick={() => { focusContent(); void refetch(); }}>Riprova</button>
           </div>
         ) : isLoading ? (
           Array(4)
@@ -192,7 +213,7 @@ export function PareriVigilanza() {
             .map((_, i) => (
               <div
                 key={i}
-                className="p-5 rounded-xl border border-border bg-card shadow-sm"
+                className="border-t border-border py-5"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Skeleton className="h-5 w-40 rounded-md" />
@@ -210,9 +231,6 @@ export function PareriVigilanza() {
               href={`/pareri/${o.id}`}
               className="group flex items-start gap-3 py-4 sm:px-3 border-b border-border hover:bg-muted/40 focus-visible:ring-2"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <Badge variant="secondary" className="text-xs">
@@ -249,11 +267,8 @@ export function PareriVigilanza() {
             </Link>
           ))
         ) : (
-          <Empty className="border bg-muted/20">
+          <Empty>
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <ShieldCheck />
-              </EmptyMedia>
               <EmptyTitle className="font-display">
                 Nessun parere disponibile
               </EmptyTitle>

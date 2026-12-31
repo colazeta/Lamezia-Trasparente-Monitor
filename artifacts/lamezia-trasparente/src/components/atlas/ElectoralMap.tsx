@@ -13,26 +13,15 @@ import {
   useMap,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { contornoZona } from "@/lib/zonaInPunto";
+import { etichetteZone } from "@/lib/zoneCitta";
 import { AtlasContext, atlasPadding } from "./AtlasContext";
 
 type Area = GeoJSON.MultiPolygon | GeoJSON.Polygon;
 
-// Navigation anchors only. They are neither polling stations nor boundaries.
-const centres = {
-  Nicastro: [38.97023, 16.31925],
-  Sambiase: [38.96284, 16.28442],
-  "Sant’Eufemia": [38.92013, 16.25221],
-} satisfies Record<string, LatLngTuple>;
-const places = Object.entries(centres).map(([name, [lat, lon]]) => ({
-  name,
-  lat,
-  lon,
-  tier: 1,
-  side: name === "Sambiase" ? ("left" as const) : ("right" as const),
-}));
-
 export type ElectoralFocus = {
-  target: "all" | "selected" | keyof typeof centres;
+  /** "all", "selected" o l’identificativo di una zona del catalogo. */
+  target: string;
   seq: number;
 };
 
@@ -93,8 +82,8 @@ function ElectoralViewport({
         ? (focus?.target ?? (selectedBounds ? "selected" : "all"))
         : before.target;
       const area = target === "selected" ? selectedBounds : undefined;
-      const town =
-        target === "selected" || target === "all" ? undefined : centres[target];
+      const zone = contornoZona(target).flat(2);
+      const town = zone.length ? new LatLngBounds(zone) : undefined;
       const padding = atlasPadding(
         size,
         panel,
@@ -116,10 +105,10 @@ function ElectoralViewport({
         height: size.y,
       };
       if (requested || before.width !== size.x || before.height !== size.y) {
-        map.fitBounds(town ? new LatLngBounds(town, town) : (area ?? bounds), {
+        map.fitBounds(town ?? area ?? bounds, {
           ...padding,
           animate: false,
-          maxZoom: town ? 14.5 : 17,
+          maxZoom: town ? 15.5 : 17,
         });
       } else {
         // Keep a manually panned view when the user collapses a panel.
@@ -263,7 +252,7 @@ export function ElectoralMap({
           detail={detail}
           focus={focus}
         />
-        <AtlasContext places={places} base names={names} />
+        <AtlasContext places={etichetteZone} base names={names} />
         <ZoomControl zoomInTitle="Ingrandisci" zoomOutTitle="Riduci" />
         {sections.map(({ id, positions }) => (
           <ElectoralSection

@@ -1,7 +1,7 @@
 .hm {
   color: var(--ink);
   background: hsl(var(--background));
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.55;
   --sea: hsl(176 92% 24%);
   --hm-water: hsl(197 68% 88%);
@@ -47,29 +47,27 @@
   display: block;
   color: var(--dim);
   font-weight: 620;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .hm h2 {
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 720;
-  letter-spacing: -0.04em;
-  line-height: 1.16;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
   text-wrap: balance;
 }
 .hm h3 {
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--type-15);
   line-height: 1.25;
 }
 .hm .hm-note,
 .hm small,
 .hm-credit {
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--dim);
   line-height: 1.52;
 }
 .hm .hm-credit {
-  font-size: 11px;
+  font-size: var(--type-12);
   text-align: center;
   padding: 0 12px 9px;
 }
@@ -77,11 +75,11 @@
 .hm input[type="number"] {
   background: var(--sheet);
   border: 1px solid var(--hair);
-  border-radius: 8px;
+  border-radius: var(--radius);
   display: block;
   margin-top: 3px;
   color: var(--ink);
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 560;
   padding: 7px;
   min-height: 37px;
@@ -150,7 +148,7 @@
 }
 .hm-group {
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: hsl(var(--muted));
   gap: 1px;
 }
@@ -162,8 +160,8 @@
 .hm-pills button,
 .hm-add {
   padding: 7px 12px;
-  border-radius: 8px;
-  font-size: 13px;
+  border-radius: var(--radius);
+  font-size: var(--type-13);
   color: var(--dim);
   white-space: nowrap;
 }
@@ -205,7 +203,7 @@
   right: 24px;
   top: 94%;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow-wrap: anywhere;
   box-shadow: var(--lift);
 }
@@ -252,14 +250,14 @@
 }
 .hm-meta {
   padding: 3px 17px;
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 600;
 }
 .hm-meta button,
 .hm-between button,
 .hm-link {
   font-weight: 650;
-  font-size: 13px;
+  font-size: var(--type-13);
   color: var(--blue);
 }
 .hm .hm-link {
@@ -312,9 +310,9 @@
   position: absolute;
   z-index: 1;
   background: var(--sheet);
-  border-radius: 10px;
+  border-radius: var(--radius);
   box-shadow: var(--lift);
-  font-size: 13px;
+  font-size: var(--type-13);
   top: 12px;
   left: 12px;
   padding: 7px 11px;
@@ -342,14 +340,14 @@
 .hm-pills {
   flex-wrap: wrap;
   gap: 6px 12px;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--dim);
 }
 .hm-legend {
   justify-content: center;
   padding: 10px 12px;
   border-bottom: 1px solid var(--hair);
-  font-size: 11px;
+  font-size: var(--type-12);
 }
 .hm-legend b,
 .hm-keys b {
@@ -391,7 +389,7 @@
 .hm-timehead select {
   margin: 0;
   width: auto;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .hm-timehead button {
   padding: 5px;
@@ -411,17 +409,17 @@
   background: hsl(219 81% 34%);
 }
 .hm-time .hm-between {
-  font-size: 11px;
+  font-size: var(--type-12);
   color: var(--dim);
 }
 .hm-time .hm-between button {
-  font-size: 12px;
+  font-size: var(--type-12);
   min-height: 25px;
 }
 .hm-zone {
   background: hsl(var(--muted));
   padding-left: 12px;
-  border-radius: 9px;
+  border-radius: var(--radius);
   color: var(--blue);
 }
 .hm-zone select {
@@ -435,7 +433,7 @@
   background: var(--sheet);
 }
 .hm-value {
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.08;
   display: flex;
   align-items: baseline;
@@ -450,11 +448,11 @@
 }
 .hm-value span {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 680;
 }
 .hm-range {
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--dim);
 }
 .hm-range b {
@@ -463,7 +461,7 @@
 }
 .hm-rail {
   height: 5px;
-  border-radius: 4px;
+  border-radius: var(--corner-mark);
   background: linear-gradient(
     to right,
     var(--hm-range-low),
@@ -486,7 +484,7 @@
 .hm-alert {
   background: var(--tint);
   padding: 11px;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 .hm-plot svg,
 .hm-scatter {
@@ -508,7 +506,7 @@
   stroke-width: 3;
 }
 .hm-keys {
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .hm-pills {
   gap: 6px;
@@ -518,7 +516,7 @@
 .hm .hm-add {
   padding: 5px 9px;
   min-height: 32px;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .hm .hm-add {
   display: inline-flex;
@@ -573,7 +571,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(28px, 5vw, 90px);
   line-height: 1.65;
-  font-size: 15px;
+  font-size: var(--type-15);
 }
 .hm-split > * {
   display: flex;
@@ -586,13 +584,13 @@
   max-width: 620px;
 }
 .hm-split > * .hm-note {
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .hm-facts {
   display: grid;
   grid-template-columns: auto max-content;
   gap: 0;
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 .hm-facts > * {
   border-bottom: 1px solid var(--hair);
@@ -610,7 +608,7 @@
 .hm table {
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
-  font-size: 13px;
+  font-size: var(--type-13);
   border-collapse: collapse;
   min-width: 100%;
 }
@@ -636,10 +634,10 @@
 .hm th button {
   text-align: left;
   color: var(--blue);
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .hm article {
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 .hm article h3 {
   margin: 3px 0 5px;
@@ -661,11 +659,11 @@
     gap: 6px;
   }
   .hm-head button {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding-inline: 8px;
   }
   .hm .atlas-name {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
   .hm-side {
     width: 335px;
@@ -713,7 +711,7 @@
     padding: 7px 10px;
   }
   .hm .atlas-name {
-    font-size: 15px;
+    font-size: var(--type-15);
   }
   .hm .atlas-emblem {
     display: none;
@@ -731,7 +729,7 @@
     gap: 4px 9px;
   }
   .hm .hm-meta {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding-inline: 12px;
   }
   .hm-layout,
@@ -743,10 +741,10 @@
   }
   .hm select,
   .hm input[type="number"] {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
   .hm-timehead select {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding: 4px;
   }
   .hm-timehead label {
@@ -759,7 +757,7 @@
     gap: 2px;
   }
   .hm-time .hm-between button {
-    font-size: 11px;
+    font-size: var(--type-12);
   }
   .hm-quick button {
     white-space: normal;
@@ -771,20 +769,20 @@
     padding: 6px 9px;
   }
   .hm-split {
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   .hm-facts {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .hm .hm-credit {
-    font-size: 10px;
+    font-size: var(--type-12);
   }
   .hm :is(td, th, caption) {
-    font-size: 12px;
+    font-size: var(--type-12);
     padding: 7px 5px;
   }
   .hm-side h2 {
-    font-size: 22px;
+    font-size: var(--type-22);
   }
   .hm-side {
     gap: 10px;
@@ -817,7 +815,7 @@
     padding: 0;
   }
   .hm-head .atlas-name {
-    font-size: 14px;
+    font-size: var(--type-14);
   }
 }
 @media (max-width: 380px) {
@@ -825,20 +823,20 @@
     flex-basis: 44%;
   }
   .hm-head .atlas-name {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .hm .hm-head button {
-    font-size: 11px;
+    font-size: var(--type-12);
     padding: 4px;
   }
   .hm-timehead label {
     font-size: 0;
   }
   .hm-time .hm-between button {
-    font-size: 10px;
+    font-size: var(--type-12);
   }
   .hm-time .hm-between {
-    font-size: 10px;
+    font-size: var(--type-12);
   }
 }
 @media print {
@@ -897,7 +895,7 @@
   min-height: 39px;
   line-height: 1.35;
   padding: 0 6px;
-  font-family: Arial, sans-serif;
+  font-family: var(--app-font-sans);
 }
 .hm .hm-timehead select {
   min-width: 80px;
@@ -908,34 +906,26 @@
 .hm .hm-meta button {
   white-space: nowrap;
 }
-.hm .hm-zonejump {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: -3px;
-}
-.hm .hm-zonejump button {
-  color: var(--blue);
-  font-size: 12px;
-  min-height: 28px;
-  padding: 0 5px;
-}
-.hm .hm-zonejump button[aria-pressed="true"] {
-  color: var(--ink);
-  border-bottom: 2px solid var(--blue);
+.hm .hm-between h2 small {
+  display: block;
+  margin-top: 2px;
+  color: var(--dim);
+  font-size: var(--type-12);
+  font-weight: 500;
+  letter-spacing: 0;
 }
 .hm .atlas-emblem {
   color: hsl(var(--primary-foreground));
 }
 .hm .hm-credit button {
   color: var(--blue);
-  font-size: 11px;
+  font-size: var(--type-12);
   min-height: 24px;
 }
 @media (max-width: 380px) {
   .hm .hm-timehead select {
     min-width: 72px;
-    font-size: 11px;
+    font-size: var(--type-12);
     padding: 0;
   }
   .hm .hm-timehead button {
@@ -945,19 +935,19 @@
 
 .hm .hm-story {
   text-align: center;
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 550;
   padding: 4px 10px;
 }
 .hm .hm-story b {
   color: var(--sea);
-  font-size: 15px;
+  font-size: var(--type-15);
   margin-left: 4px;
 }
 .hm .hm-split summary {
   color: var(--blue);
   font-weight: 620;
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 .hm .hm-head .hm-micro {
   color: var(--blue);
@@ -982,7 +972,7 @@
 .hm-mini-change {
   display: flex;
   align-items: center;
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 650;
   text-decoration: none;
   background: var(--blue);
@@ -999,7 +989,7 @@
 }
 .hm .hm-mini-change {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   color: var(--blue);
   background: var(--tint);
   border: 1px solid var(--hair);
@@ -1010,7 +1000,7 @@
   margin-top: 3px;
 }
 .hm-mini-change b {
-  font-size: 21px;
+  font-size: var(--type-20);
   margin-left: auto;
 }
 @media (max-width: 740px) {

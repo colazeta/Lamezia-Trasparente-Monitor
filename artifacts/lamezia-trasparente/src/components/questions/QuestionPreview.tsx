@@ -47,7 +47,7 @@ export function QuestionPreview({
 
 function formatEuro(value: number): string {
   return new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     notation: "compact",
     maximumFractionDigits: 1,
@@ -97,7 +97,7 @@ function ActsPreview() {
   return (
     <PreviewShell icon={FileSearch} label="Atti pubblicati">
       <span className="font-bold tabular-nums text-foreground">
-        {data.acts.toLocaleString("it-IT")}
+        {data.acts.toLocaleString("it-IT", { useGrouping: "always" })}
       </span>
     </PreviewShell>
   );
@@ -113,7 +113,7 @@ function PreviewShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs">
+    <div className="border-t border-border flex items-center gap-2 py-2 text-xs">
       <Icon className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
       <span className="text-muted-foreground">{label}</span>
       <span className="ml-auto">{children}</span>

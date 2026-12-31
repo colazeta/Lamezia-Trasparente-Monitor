@@ -17,7 +17,6 @@ export async function checkAtlas({ run, until, go, cdp }) {
       "lamezia-household-composition-2023": ["Famiglie"],
       "lamezia-families-children": ["Famiglie"],
       "lamezia-foreign-residents-age-sex": ["Residenti stranieri","Maschi","Femmine"],
-      "istat-census-sections-lamezia-2023": ["Residenti","Famiglie","Abitazioni"],
       "ibmdr-donazione-midollo-2025": ["Reclutamento","Donazione"],
       "lamezia-pnrr-projects": ["Progetti","Importi comunali noti (€)","Pagamenti confrontabili (€)","Finanziamenti confrontabili (€)","Avanzamento (%)","CUP confrontabili"],
       "beni-confiscati-lamezia-documentati": ["Siti"],
@@ -47,7 +46,6 @@ export async function checkAtlas({ run, until, go, cdp }) {
           selects: Array.from(root.querySelectorAll("select"), s => s.getAttribute("aria-label")),
           plot: !!root.querySelector(".sa-plot[role=slider]"),
           link: !!root.querySelector("#atlas-more, a[href$='/opendata/carburanti']"),
-          filters: !!root.querySelector("input[inputmode=numeric]") && !!root.querySelector("input[type=checkbox]"),
           bands: root.querySelectorAll(".sa-side .sa-tabs button").length,
           categories: root.querySelectorAll(".sa-bars button").length,
         };
@@ -66,11 +64,6 @@ export async function checkAtlas({ run, until, go, cdp }) {
         await run('document.querySelector(".sa-plot").dispatchEvent(new KeyboardEvent("keydown",{key:"End",bubbles:true}))');
         await until("Ultimo periodo", () => run('const p = document.querySelector(".sa-plot"); return p.getAttribute("aria-valuenow") === p.getAttribute("aria-valuemax")'));
       } else assert.ok(controls.categories > 0, id);
-      if (id === "istat-census-sections-lamezia-2023") {
-        assert.ok(controls.filters);
-        await until("Geometrie ISTAT", () => run('return document.querySelectorAll(".sa figure svg path").length > 300'));
-        assert.ok(result.headers.includes("Residenti 2021"));
-      }
       if (id === "lamezia-pnrr-projects")
         assert.ok(await run('return !!document.querySelector(".sa-side details:not(.sa-table)")'));
       if (id !== "lamezia-demographic-trend") {

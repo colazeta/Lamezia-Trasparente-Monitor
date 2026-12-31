@@ -66,7 +66,7 @@ export const giorni: Giorno[] = [
     id: "immacolata",
     when: "8 dicembre",
     title: "Si prepara il presepe",
-    text: "Per Nicastro, Sambiase e Sant’Eufemia il Natale cominciava qui. Grandi e bambini si alzavano presto per la prima messa, e in casa si montavano il presepe e gli addobbi. In alcune cucine, alla vigilia della festa, si friggono ancora le grispelle.",
+    text: "Il Natale cominciava qui. Grandi e bambini si alzavano presto per la prima messa, e in casa si montavano il presepe e gli addobbi. In alcune cucine, alla vigilia della festa, si friggono ancora le grispelle.",
     image: "presepe",
     alt: "Un presepe nella grotta, con la stella sul tetto",
     sources: [immacolata],
@@ -76,7 +76,7 @@ export const giorni: Giorno[] = [
     id: "lucia",
     when: "13 dicembre",
     title: "Le porte aperte di Santa Lucia",
-    text: "Il rione di Nicastro che porta il suo nome aspettava la santa come si aspetta il Natale. Fuori le bancarelle e i giochi, dentro le grispelle, e la porta aperta a chi passava. Poi la statua faceva il giro delle strade, portata a spalla. Chi lo raccontava nel 2018 parlava di vent’anni prima. La statua, in legno, è di un maestro napoletano del Settecento.",
+    text: "Il rione che porta il suo nome aspettava la santa come si aspetta il Natale. Fuori le bancarelle e i giochi, dentro le grispelle, e la porta aperta a chi passava. Poi la statua faceva il giro delle strade, portata a spalla. Chi lo raccontava nel 2018 parlava di vent’anni prima. La statua, in legno, è di un maestro napoletano del Settecento.",
     image: "lucia",
     alt: "Sei candele accese su una tovaglia ricamata",
     sources: [
@@ -294,64 +294,6 @@ export const pastorali = {
   title: "Le pastorali del filosofo",
   text: "Alcuni canti che a Natale si sentono nelle chiese della città sono attribuiti a Francesco Fiorentino, il filosofo nato a Sambiase nel 1834. Li avrebbe scritti da ragazzo per la famiglia, da cantare in casa al pianoforte o alla spinetta. C’è quello per la novena, quello per l’Epifania e una ninna a Gesù Bambino. Nell’articolo citato c’è la foto di due testi.",
   source: fiorentino,
-};
-
-/**
- * Testo originale scritto con IA per questa pagina, in endecasillabi.
- * Non è un canto della tradizione e la pagina lo dichiara.
- */
-export const versi = {
-  title: "La strina dei tre portoni",
-  intro:
-    "Nicastro, Sambiase e Sant’Eufemia bussano insieme, come facevano i cantori della strina.",
-  notice:
-    "Versi nuovi, scritti con IA per questa pagina. Non è un canto della tradizione.",
-  image: "portoni",
-  alt: "Tre portoni su una strada innevata. Quello al centro è socchiuso e lascia uscire la luce.",
-  stanzas: [
-    [
-      "Apri la porta, siamo tre paesi,",
-      "veniamo a piedi, col fiato che gela.",
-      "Abbiamo i nasi rossi, i lumi accesi",
-      "e per cantare basta una candela.",
-    ],
-    [
-      "Nicastro scende piano dal castello,",
-      "Sambiase porta in braccio il vino cotto,",
-      "Sant’Eufemia, col sale sul cappello,",
-      "aspetta un treno e prende ogni fagotto.",
-    ],
-    [
-      "Dentro si sente friggere. Grispelle!",
-      "L’odore arriva prima del saluto.",
-      "La pignolata è un mucchietto di stelle",
-      "e il gatto, sotto il tavolo, sta muto.",
-    ],
-    [
-      "Metti una sedia in più, che non si sa",
-      "chi bussa tardi, chi è rimasto solo.",
-      "Stanotte una vinella è la città",
-      "e la fhocara le fa da lenzuolo.",
-    ],
-    [
-      "E se non apri, attento, la cantiamo",
-      "la strofa brutta, quella dei tirchioni.",
-      "Ma tu già ridi, e noi già ti sentiamo",
-      "aprire, uno per uno, i tre portoni.",
-    ],
-    [
-      "Buon Natale a chi parte e a chi ritorna,",
-      "a chi la strina non l’ha mai sentita.",
-      "La notte è lunga, e intanto che raggiorna",
-      "si canta ancora, in cima alla salita.",
-    ],
-  ],
-  words: [
-    { label: "strina", href: "/vocabolario/?voce=strina-canto" },
-    { label: "vinella", href: "/vocabolario/?voce=vinella" },
-    { label: "grispèlli", href: "/vocabolario/?voce=grispelli" },
-    { label: "pignulata", href: "/vocabolario/?voce=pignulata" },
-  ],
 };
 
 /** Poesie già pubblicate nella raccolta del sito, nell’ordine di lettura. */

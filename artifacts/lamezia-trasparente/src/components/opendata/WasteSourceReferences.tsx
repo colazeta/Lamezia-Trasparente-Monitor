@@ -4,8 +4,8 @@ import { SourceLink } from "@/components/civic/SourceLink";
 import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
 import { DATED_CHECK_DAYS, daysAfter, isCurrent } from "@/lib/scadenze";
 
-const percent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const tonnes = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const percent = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tonnes = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const sourceDate = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" });
 const WASTE_OPERATOR_REPORT =
   "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12";
@@ -49,18 +49,18 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
   return (
     <section
       aria-labelledby="opendata-waste-sources"
-      className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="mb-8 border-t border-border py-4 sm:py-5"
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+      <p className="text-xs font-semibold text-primary">
         Servizi e dati
       </p>
       <h2
         id="opendata-waste-sources"
-        className="mt-1 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 text-foreground"
       >
         Rifiuti e raccolta differenziata
       </h2>
-      <div className="mt-3 rounded-lg border border-border bg-muted/40 px-3 pt-3">
+      <div className="mt-3 border-t border-border pt-3">
         <h3 className="text-sm font-semibold">Bar e ristoranti serali a Nicastro</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           Solo per gli esercizi aperti la sera nelle vie indicate,
@@ -72,7 +72,7 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
           <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
       </div>
-      <details className="mt-3 rounded-lg border border-border px-3">
+      <details className="mt-3 border-t border-border">
         <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           Apri il calendario per zona
         </summary>
@@ -101,7 +101,7 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
         </a>
         .
       </p>
-      {isCurrent(BENEFITS_VALIDITY, now) && <details className="mb-4 rounded-lg border border-border px-3" id="rifiuti-tari-compostiera">
+      {isCurrent(BENEFITS_VALIDITY, now) && <details className="mb-4 border-t border-border" id="rifiuti-tari-compostiera">
         <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           Bonus TARI e compostiera: due misure distinte
         </summary>
@@ -140,7 +140,7 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
           </div>
         </div>
       </details>}
-      {isCurrent(TARI_VALIDITY, now) && <div id="rifiuti-tari-2027" className="mb-4 rounded-lg border border-border bg-muted/40 px-3 pt-3">
+      {isCurrent(TARI_VALIDITY, now) && <div id="rifiuti-tari-2027" className="mb-4 border-t border-border pt-3">
         <h3 className="text-sm font-semibold">TARI 2027: tariffe definitive non confermate</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le

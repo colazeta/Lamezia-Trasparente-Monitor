@@ -1,0 +1,40 @@
+/* Memorie: una persona e il suo lavoro, poi le nove raccolte. */
+.mem-people { scroll-margin-top: calc(var(--civic-header, 4rem) + 1rem); }
+.mem-people > h2 { margin: 0 0 12px; font-size: var(--type-18); font-weight: 700; letter-spacing: -.03em; }
+.mem-people article { display: grid; gap: 16px; }
+.mem-people .arch-photo img { aspect-ratio: 4/3; }
+.mem-trade { color: hsl(var(--ap-accent)); font-size: var(--type-15); font-weight: 650; }
+.mem-people h3 { margin: 3px 0 9px; color: hsl(var(--foreground)); font: 400 clamp(1.875rem,8vw,2.75rem)/1.05 Georgia,serif; letter-spacing: -.045em; text-wrap: balance; }
+.mem-people article p:not(.mem-trade) { font-size: var(--type-17); line-height: 1.6; }
+.mem-link, .mem-source { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.mem-link { margin-top: 6px; color: hsl(var(--primary)); font-weight: 620; }
+.mem-source { color: hsl(var(--muted-foreground)); font-size: var(--type-14); line-height: 1.35; text-decoration: underline; text-decoration-color: hsl(var(--border)); text-underline-offset: .2em; }
+.mem-source:hover, .mem-link:hover { color: hsl(var(--primary)); text-decoration: underline; }
+.mem-people svg { flex: none; }
+.mem-next { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 14px; width: 100%; margin-top: 14px; padding: 15px 18px; text-align: left; background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.mem-next small { grid-column: 1; font-size: var(--type-14); opacity: .82; }
+.mem-next strong { grid-column: 1; font: 400 var(--type-22)/1.15 Georgia,serif; letter-spacing: -.035em; }
+.mem-next svg { grid-column: 2; grid-row: 1 / span 2; }
+.mem-people :is(a,button):focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
+.mem-index { display: grid; gap: 22px; margin-top: 30px; }
+.mem-index h2 { margin: 0 0 4px; font-size: var(--type-17); font-weight: 690; letter-spacing: -.03em; }
+.mem-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  border-top: 1px solid hsl(var(--border));
+  font-size: var(--type-15);
+  font-weight: 560;
+  letter-spacing: -.02em;
+}
+.mem-index a svg { color: hsl(var(--primary)); }
+.mem-index + .calendar-today { margin-top: 26px; }
+@media (width > 480px) { .mem-index { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 5%; } }
+@media (width > 880px) {
+  .mem-people article:has(.arch-photo) { grid-template-columns: 46% minmax(0,1fr); gap: clamp(20px,2.6vw,44px); align-items: start; }
+  .mem-index { margin-top: 38px; }
+  .mem-index h2 { font-size: var(--type-18); margin-bottom: 8px; }
+  .mem-index a { min-height: 52px; font-size: var(--type-16); }
+}

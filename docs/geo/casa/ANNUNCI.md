@@ -2,6 +2,37 @@
 
 Percorso nel sito `/atlante-territoriale/?tema=casa&scala=annunci`. Il campione risponde a tre domande. Quanto chiedono per gli appartamenti osservati? Quanto distano i servizi dalla via indicata? Fra due mesi cambiano le richieste degli stessi annunci o gli immobili in offerta?
 
+## Verifica del 30 dicembre 2026
+
+### Controllo delle locazioni ordinarie
+
+L’indice scende da 201 a **196 rimandi**. Restano 178 vendite e 18 affitti, di cui rispettivamente 138 e 15 in mappa. Le distanze coprono 90 vie, con 630 intervalli. Undici riscontri confermano quattro vendite e sette affitti. Il campione dei prezzi resta invariato.
+
+Cinque affitti passano a `uncertain`. Tre risultati indicizzati riguardano un uso ufficio, posti letto e un contratto esclusivamente transitorio. In via Capitano Manfredi il numero di locali è discordante. In via Antonello da Messina le superfici dell’abitazione non coincidono neppure separando i balconi. Nessuno di questi casi documenta un ritiro. Per riammetterli occorre una scheda coerente per un intero appartamento in locazione ordinaria.
+
+### Completamento della rotazione
+
+Il registro arriva a **32 schede distinte** su 200 previste e 57 osservazioni. La [scheda RE/MAX di viale dei Mille](https://platinum.remax.it/vendita-appartamento/lamezia-terme/nicastro-sambiase-52771008-20) corrisponde a un rimando già censito, ora marcato `promoted`. Conserviamo i 114 m² calpestabili. La fonte indica anche 117 m² totali senza definirli commerciali. Il prezzo richiesto entra nel registro ma resta fuori dal calcolo al m².
+
+Delle 20 schede iniziali rimaste da controllare dopo la prima verifica, 16 hanno la stessa richiesta. Tre dettagli non sono stati reperiti. Per [via Trento](https://www.consimmlameziaterme.it/34157-Vendita-Appartamento-Lamezia-Terme) la superficie dichiarata è ora 185 m² contro 182 registrati. Si conserva la rilevazione del 26 dicembre, già esclusa dai rapporti al m². Nessuna nuova osservazione per questi quattro casi. Le due nuove schede Infocasa sono state riscontrate senza duplicare la data.
+
+Le vendite sono 26, di cui 21 in mappa e 15 confrontabili. La mediana resta 987 €/m². I sei affitti sono in mappa e quattro confrontabili. Restano 161 intervalli su 23 vie. I ricontrolli dello stesso mese non misurano un andamento mensile.
+
+Sette rimandi riconfermati. Oltre al passaggio nel registro, un affitto è sospeso per indicazioni discordanti sul numero di locali. Restano 178 vendite e 23 affitti nell’indice, con 156 riferimenti in mappa e 637 intervalli. Nessun ritiro desunto dall’assenza di una scheda.
+
+### Prima verifica della giornata
+
+Il registro passa da 29 a **31 schede distinte** su 200 previste. Le 40 osservazioni comprendono nove ricontrolli. Otto richieste sono riconfermate. Il prezzo di via Perugini resta in verifica per la discordanza fra catalogo e dettaglio. Le due nuove vendite di Infocasa hanno una superficie commerciale esplicita. In via Francesco Cilea il piano coincide con quello della scheda FRIMM, ma metratura, distribuzione, pertinenze e importo differiscono. Per l’attico con box e terrazzi si lascia vuota la categoria delle pertinenze perché non c’è una voce combinata.
+
+| Contratto | Schede | In mappa | Richieste confrontabili | Mediana |
+| --- | ---: | ---: | ---: | ---: |
+| Vendita | 25 | 20 | 15 | 987 €/m² |
+| Affitto | 6 | 6 | 4 | Sotto soglia |
+
+La mediana di vendita resta invariata con due ingressi. I ricontrolli avvengono nello stesso mese e non consentono una stima della variazione mensile. Le richieste restano distinte dai prezzi degli atti. Su 26 vie, 23 hanno celle utilizzabili e 161 intervalli di distanza.
+
+Nel repertorio separato si confermano dieci rimandi. Entra un solo riferimento di via dei Bizantini. Si sospende quello di via del Mare datato 2020, senza dedurne il ritiro. Restano 203 rimandi, 157 in mappa e 637 intervalli. Nessun prezzo dei portali viene pubblicato.
+
 ## Prima rilevazione del 26 dicembre 2026
 
 Il [registro](../../../scripts/territorio/casa/annunci/osservazioni.jsonl) comprende 29 schede distinte di cinque fonti. La disponibilità degli alloggi e l'unicità fisica non sono garantite. Il campione copre 25 vie. Per 22 di queste conserviamo sette intervalli di distanza, 154 in totale, associati a 24 annunci.

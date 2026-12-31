@@ -8,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 
 type SourceStatus =
   | "final"
@@ -72,13 +71,13 @@ type BirthCountryResponse = {
 function formatPeople(value: number | null) {
   return value === null
     ? "—"
-    : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(value);
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(value);
 }
 
 function formatPercent(value: number | null) {
   return value === null
     ? "—"
-    : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(value)}%`;
+    : `${new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 }).format(value)}%`;
 }
 
 function statusLabel(status: SourceStatus) {
@@ -98,17 +97,14 @@ function statusLabel(status: SourceStatus) {
   }
 }
 
+/** Compare solo quando l’archivio risponde: senza dati non annuncia l’assenza. */
 export function PopulationBirthCountryPanel() {
   const [selectedPeriod, setSelectedPeriod] = useState("latest");
   const [data, setData] = useState<BirthCountryResponse | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
 
   useEffect(() => {
     let active = true;
     const load = async () => {
-      setIsLoading(true);
-      setIsError(false);
       try {
         const query =
           selectedPeriod === "latest"
@@ -121,9 +117,8 @@ export function PopulationBirthCountryPanel() {
         const payload = (await response.json()) as BirthCountryResponse;
         if (active) setData(payload);
       } catch {
-        if (active) setIsError(true);
-      } finally {
-        if (active) setIsLoading(false);
+        // Un anno che non si carica riporta all’ultimo disponibile.
+        if (active) setSelectedPeriod("latest");
       }
     };
     void load();
@@ -141,26 +136,7 @@ export function PopulationBirthCountryPanel() {
     [data],
   );
 
-  if (isLoading && !data) {
-    return (
-      <section className="space-y-4" aria-label="Caricamento dati sul paese di nascita">
-        <Skeleton className="h-8 w-72" />
-        <Skeleton className="h-72 w-full rounded-xl" />
-      </section>
-    );
-  }
-
-  if (isError || !data) {
-    return (
-      <Card className="border-dashed">
-        <CardContent className="p-6 text-sm text-muted-foreground">
-          I dati sul paese di nascita non sono ancora disponibili nell'archivio
-          demografico versionato. Il pannello comparirà dopo il primo ciclo di
-          acquisizione della tavola ISTAT RCS dedicata.
-        </CardContent>
-      </Card>
-    );
-  }
+  if (!data) return null;
 
   const firstHistory = data.history[0] ?? null;
   const selectedHistory =
@@ -199,7 +175,7 @@ export function PopulationBirthCountryPanel() {
           </p>
         </div>
         <label className="text-sm font-medium text-foreground">
-          <span className="mb-1.5 block text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="mb-1.5 block text-xs text-muted-foreground">
             Anno
           </span>
           <select
@@ -252,6 +228,7 @@ export function PopulationBirthCountryPanel() {
             shareDelta === null
               ? "—"
               : `${shareDelta >= 0 ? "+" : ""}${new Intl.NumberFormat("it-IT", {
+                  useGrouping: "always",
                   maximumFractionDigits: 1,
                 }).format(shareDelta)} p.p.`
           }
@@ -366,7 +343,7 @@ function MetricCard({
   return (
     <Card>
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         <p className="mt-2 text-2xl font-display font-bold tabular-nums text-foreground">

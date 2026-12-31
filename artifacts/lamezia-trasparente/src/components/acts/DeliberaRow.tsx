@@ -7,7 +7,6 @@ import {
   NO_SUBJECT,
   type DeliberaListItem,
 } from "@/lib/delibereView";
-import { ThemeIcon } from "./ThemeIcon";
 import "./acts.css";
 
 const dayMonth = new Intl.DateTimeFormat("it-IT", {
@@ -47,7 +46,7 @@ export function DeliberaRow({
           href={deliberaHref(item)}
           state={{ decisionsSearch: returnSearch }}
         >
-          <span>
+          <span className="decision-act">
             {item.organ === "giunta"
               ? "Giunta"
               : item.organ === "consiglio"
@@ -57,6 +56,7 @@ export function DeliberaRow({
           </span>
           <div>
             <strong>{known ? item.subject : "Oggetto non riportato"}</strong>
+            {item.themeLabel && <small>{item.themeLabel}</small>}
             {!item.actDate && day && <small>data di pubblicazione</small>}
             {item.origin === "citation" && (
               <small>Citata in un altro atto</small>
@@ -68,7 +68,6 @@ export function DeliberaRow({
   return (
     <li className="acts-row" data-testid="delibera-card">
       <Link href={deliberaHref(item)}>
-        <ThemeIcon theme={item.themeId} />
         <span>
           <strong className="line-clamp-3">
             {known ? item.subject : deliberaName(item)}

@@ -1,27 +1,11 @@
 .contract-scope {
   display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.3rem 0.8rem;
-  color: hsl(var(--muted-foreground));
-  font-size: 0.95rem;
+  gap: 0.1rem 0.8rem;
 }
-.contract-scope strong {
-  color: hsl(var(--primary));
-  font-weight: 650;
-}
-.contract-scope span {
+.contract-scope span + span {
   padding-inline-start: 0.8rem;
-  border-inline-start: 1px solid hsl(var(--border));
-}
-@media (max-width: 27rem) {
-  .contract-scope {
-    gap: 0.1rem 1rem;
-  }
-  .contract-scope span {
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
+  border-inline-start: 1px solid currentColor;
 }
 .contract-spending {
   border-block: 1px solid hsl(var(--border));
@@ -47,11 +31,11 @@
 .contract-last-step h2 {
   color: hsl(var(--muted-foreground));
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 .contract-spending dd {
   margin-top: 0.25rem;
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 550;
   line-height: 1.4;
 }
@@ -66,7 +50,7 @@
 }
 .contract-amounts + p {
   margin-top: 0.5rem;
-  font-size: 0.825rem;
+  font-size: var(--type-13);
   color: hsl(var(--muted-foreground));
 }
 .contract-last-step {
@@ -76,25 +60,25 @@
 }
 .contract-last-step p {
   margin-top: 0.25rem;
-  font-size: 1.2rem;
+  font-size: var(--type-20);
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.025em;
 }
 .contract-last-step > div > span {
   color: hsl(var(--primary));
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 .contract-parties {
   margin-top: 1.35rem;
 }
 .municipal-record {
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   font-variant-numeric: tabular-nums;
 }
 .municipal-record h2 {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--type-16);
 }
 .municipal-publication {
   display: flex;
@@ -108,7 +92,7 @@
   flex: 1 1 18rem;
 }
 .municipal-publication h3 {
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -129,7 +113,7 @@
   min-height: 44px;
   padding-block: 0.7rem;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 .municipal-record a:hover {
   text-decoration: underline;
@@ -161,7 +145,7 @@
     margin-inline-start: 4.125rem;
   }
   .municipal-publication p {
-    font-size: 0.85rem;
+    font-size: var(--type-13);
   }
 }
 @media (max-width: 23rem) {
@@ -178,7 +162,7 @@
   display: block;
   max-width: 34ch;
   margin-top: 0.25rem;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: 0;

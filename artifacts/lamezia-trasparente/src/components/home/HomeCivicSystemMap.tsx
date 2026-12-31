@@ -85,7 +85,7 @@ function SectionItem({ item }: { item: NavItem }) {
           {item.state !== "available" ? (
             <span
               className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide",
+                "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold",
                 meta.badgeClassName,
               )}
             >
@@ -203,7 +203,7 @@ export function HomeCivicSystemMap({
             <span className="eyebrow text-primary">Mappa civica</span>
             <h2
               id="home-civic-system-map"
-              className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl"
+              className="title-section mt-2"
             >
               {title}
             </h2>

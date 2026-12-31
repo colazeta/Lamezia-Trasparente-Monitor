@@ -12,14 +12,14 @@ export function ContractSourcePipelinePanel() {
   const summary = summarizeContractDossiers(contracts);
 
   return (
-    <section className="mb-8 rounded-2xl border border-card-border bg-card p-5 shadow-sm md:p-6">
+    <section className="mb-8 border-t border-border py-5 md:py-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="max-w-3xl">
           <span className="eyebrow text-primary">
             <FileText className="h-3.5 w-3.5" />
             Fonti dei contratti
           </span>
-          <h2 className="mt-2 font-display text-xl font-bold tracking-tight md:text-2xl">
+          <h2 className="title-block mt-2">
             Dati pubblici, con la fonte sempre raggiungibile
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -30,8 +30,8 @@ export function ContractSourcePipelinePanel() {
           </p>
         </div>
 
-        <div className="shrink-0 rounded-xl border border-border bg-muted/25 px-4 py-3 text-sm">
-          <div className="text-xs uppercase tracking-wide text-muted-foreground">
+        <div className="border-t border-border shrink-0 py-3 text-sm">
+          <div className="text-xs text-muted-foreground">
             Fascicoli correnti
           </div>
           <div className="mt-1 font-display text-2xl font-bold tabular-nums text-foreground">

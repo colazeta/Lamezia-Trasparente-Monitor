@@ -1,4 +1,6 @@
 import { CivicPublicationLink } from "@/components/CivicPublicationLink";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { RecordUnavailable } from "@/components/RecordUnavailable";
 import { useState, type ReactNode } from "react";
 import { useRoute, Link } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
@@ -18,19 +20,15 @@ import {
   FileText,
   ExternalLink,
   Building2,
-  BookOpen,
   GitMerge,
-  AlertCircle,
   ChevronRight,
   Vote,
-  Sparkles,
   Pencil,
   Loader2,
   Save,
   X,
   RotateCw,
   ShieldCheck,
-  Hash,
   Landmark,
   BadgeEuro,
   UserRound,
@@ -46,7 +44,6 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
@@ -76,7 +73,7 @@ function readStoredToken(): string {
 
 function formatEuro(value: number): string {
   return new Intl.NumberFormat("it-IT", {
-    style: "currency",
+    style: "currency", useGrouping: "always",
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(value);
@@ -103,7 +100,7 @@ const DATA_STATUS_LABELS: Record<DataStatus, string> = {
 function DataStatusBadge({ status }: { status: DataStatus }) {
   const variant = status === "official" ? "secondary" : status === "to-verify" ? "outline" : "warning";
   return (
-    <Badge variant={variant} className="text-[10px] uppercase tracking-wide">
+    <Badge variant={variant} className="text-xs">
       {DATA_STATUS_LABELS[status]}
     </Badge>
   );
@@ -123,8 +120,8 @@ function ProfileField({
   status: DataStatus;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-background p-3">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+    <div className="border-t border-border py-3">
+      <dt className="text-xs font-semibold text-muted-foreground">
         {label}
       </dt>
       <dd className="mt-1 flex flex-wrap items-center gap-2 text-sm text-foreground">
@@ -156,7 +153,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
     (typeof id === "string" &&
       /^albo-(?:\d{4}-[1-9]\d*|raw-(?:[a-f0-9]{4})+)$/u.test(id));
 
-  const { data: publication, isLoading, isError } = useGetPublication(id, {
+  const { data: publication, isLoading, isError, error, refetch } = useGetPublication(id, {
     query: {
       enabled: hasValidId,
       queryKey: getGetPublicationQueryKey(id),
@@ -172,39 +169,43 @@ function ApiPublication({ routeId }: { routeId: string }) {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
-      <Link
-        href="/albo/"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors mb-6"
-      >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Torna all'Albo
-      </Link>
+      {!(isError || (!isLoading && !publication)) && (
+        <Link
+          href="/albo/"
+          className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Torna all'Albo
+        </Link>
+      )}
 
       {isLoading ? (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-4">
+          <div className="border-t border-border py-6 md:py-8 space-y-4">
             <Skeleton className="h-5 w-40" />
             <Skeleton className="h-9 w-3/4" />
             <Skeleton className="h-4 w-1/2" />
           </div>
-          <Skeleton className="h-32 w-full rounded-2xl" />
+          <Skeleton className="h-32 w-full" />
         </div>
       ) : isError || !publication ? (
-        <Empty className="border bg-muted/20">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <FileText aria-hidden="true" />
-            </EmptyMedia>
-            <EmptyTitle>Atto non trovato</EmptyTitle>
-            <EmptyDescription>
-              L'atto richiesto non esiste o non è più disponibile.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RecordUnavailable
+          error={error}
+          back={{ href: "/albo/", label: "Torna all’Albo" }}
+          missing="Atto non trovato"
+          unpublished="Non è nel registro raccolto dal sito, che è parziale. Può essere sull’Albo comunale."
+          onRetry={() => void refetch()}
+        />
       ) : (
         <div className="space-y-8">
+          <PageMeta
+            title={publication.oggetto}
+            description={`${publication.tipologia}, Albo pretorio del Comune di Lamezia Terme.`}
+            path={`/albo/${routeId}`}
+            noIndex
+          />
           {/* Header */}
-          <header className="overflow-hidden rounded-2xl border border-border bg-muted/30">
+          <header className="border-t border-border overflow-hidden">
             <span className="block h-1.5 w-full bg-brand" />
             <div className="p-6 md:p-8 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -260,14 +261,11 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {publication.brief && (
             <section>
               <div className="mb-3 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <BookOpen className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <h2 className="text-xl font-display font-bold tracking-tight">
+                <h2 className="title-block">
                   In breve
                 </h2>
               </div>
-              <div className="rounded-xl border border-brand/20 bg-brand/5 px-5 py-4 text-sm leading-relaxed text-foreground">
+              <div className="border-t border-border py-4 text-sm leading-relaxed text-foreground">
                 {publication.brief}
               </div>
             </section>
@@ -283,14 +281,11 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {/* Allegati e link */}
           <section>
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <h2 className="text-xl font-display font-bold tracking-tight">
+              <h2 className="title-block">
                 Documenti e allegati
               </h2>
             </div>
-            <div className="rounded-xl border border-border bg-card p-4">
+            <div className="border-t border-border py-4">
               <AlboLink attachments={publication.attachments} />
             </div>
           </section>
@@ -298,10 +293,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
           {/* Storia collegata */}
           <section>
             <div className="mb-4 flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                <GitMerge className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <h2 className="text-xl font-display font-bold tracking-tight">
+              <h2 className="title-block">
                 Storia collegata
               </h2>
             </div>
@@ -328,12 +320,12 @@ function ApiPublication({ routeId }: { routeId: string }) {
                 {/* Seduta di origine */}
                 {storia.originatingSeduta && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <Vote className="h-3.5 w-3.5" aria-hidden="true" />
                       Seduta di origine
                     </h3>
                     <Link href={`/convocazioni/${storia.originatingSeduta.id}`} className="block">
-                      <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                      <Card className="group p-4">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex-1 min-w-0">
                             <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2">
@@ -344,11 +336,11 @@ function ApiPublication({ routeId }: { routeId: string }) {
                                 <span>{formatDate(storia.originatingSeduta.pubStart)}</span>
                               )}
                               {storia.originatingSeduta.subcategory && (
-                                <Badge variant="secondary" className="text-[10px] px-1.5 py-0.5 capitalize">
+                                <Badge variant="secondary" className="text-xs px-1.5 py-0.5 capitalize">
                                   {storia.originatingSeduta.subcategory}
                                 </Badge>
                               )}
-                              <span className="text-[10px] rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                              <span className="text-xs text-muted-foreground">
                                 via seduta
                               </span>
                             </div>
@@ -363,14 +355,14 @@ function ApiPublication({ routeId }: { routeId: string }) {
                 {/* Contratti */}
                 {storia.contracts.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                       Appalti e contratti ({storia.contracts.length})
                     </h3>
                     <div className="space-y-2">
                       {storia.contracts.map((c) => (
                         <Link key={c.id} href={`/contratti/${c.id}`} className="block">
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <div className="flex flex-wrap items-start justify-between gap-2">
                               <div className="flex-1 min-w-0">
                                 <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2">
@@ -383,7 +375,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                                   {c.amount > 0 && (
                                     <span>{formatEuro(c.amount)}</span>
                                   )}
-                                  <span className="text-[10px] rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                                  <span className="text-xs text-muted-foreground">
                                     {describeAlboMatchCriterion(c.matchedBy)}
                                   </span>
                                 </div>
@@ -400,21 +392,21 @@ function ApiPublication({ routeId }: { routeId: string }) {
                 {/* Progetti PNRR */}
                 {storia.pnrrProjects.length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       Progetti PNRR ({storia.pnrrProjects.length})
                     </h3>
                     <div className="space-y-2">
                       {storia.pnrrProjects.map((p) => (
                         <Link key={p.id} href="/pnrr" className="block">
-                          <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                          <Card className="group p-4">
                             <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors">
                               {p.title}
                             </p>
                             <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                               <span className="font-mono">CUP {p.cup}</span>
                               {p.mission && <span>{p.mission}</span>}
-                              <span className="text-[10px] rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                              <span className="text-xs text-muted-foreground">
                                 {describeAlboMatchCriterion(p.matchedBy)}
                               </span>
                             </div>
@@ -428,7 +420,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                 {/* Delibere collegate — risultati/esiti */}
                 {storia.siblings.filter((s) => s.category === "delibera").length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                       Delibere collegate ({storia.siblings.filter((s) => s.category === "delibera").length})
                     </h3>
@@ -437,7 +429,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                         .filter((s) => s.category === "delibera")
                         .map((s) => (
                           <Link key={s.publicId} href={`/albo/${s.publicId}`} className="block">
-                            <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                            <Card className="group p-4">
                               <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div className="flex-1 min-w-0">
                                   <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2">
@@ -445,7 +437,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                                   </p>
                                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                                     {s.pubStart && <span>{formatDate(s.pubStart)}</span>}
-                                    <span className="text-[10px] rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                                    <span className="text-xs text-muted-foreground">
                                       {describeAlboMatchCriterion(s.matchedBy)}
                                     </span>
                                   </div>
@@ -462,7 +454,7 @@ function ApiPublication({ routeId }: { routeId: string }) {
                 {/* Altri atti dello stesso filone */}
                 {storia.siblings.filter((s) => s.category !== "delibera").length > 0 && (
                   <div>
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                       <GitMerge className="h-3.5 w-3.5" aria-hidden="true" />
                       Altri atti dello stesso filone ({storia.siblings.filter((s) => s.category !== "delibera").length})
                     </h3>
@@ -471,20 +463,20 @@ function ApiPublication({ routeId }: { routeId: string }) {
                         .filter((s) => s.category !== "delibera")
                         .map((s) => (
                           <Link key={s.publicId} href={`/albo/${s.publicId}`} className="block">
-                            <Card className="group p-4 transition-all hover:shadow-md hover:-translate-y-0.5 hover:border-brand/40">
+                            <Card className="group p-4">
                               <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div className="flex-1 min-w-0">
                                   <p className="font-medium text-foreground text-sm leading-snug group-hover:text-brand transition-colors line-clamp-2">
                                     {s.oggetto}
                                   </p>
                                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0.5">
+                                    <Badge variant="secondary" className="text-xs px-1.5 py-0.5">
                                       {s.tipologia}
                                     </Badge>
                                     {s.pubStart && (
                                       <span>{formatDate(s.pubStart)}</span>
                                     )}
-                                    <span className="text-[10px] rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                                    <span className="text-xs text-muted-foreground">
                                       {describeAlboMatchCriterion(s.matchedBy)}
                                     </span>
                                   </div>
@@ -499,11 +491,8 @@ function ApiPublication({ routeId }: { routeId: string }) {
                 )}
               </div>
             ) : (
-              <Empty className="border border-dashed bg-muted/10">
+              <Empty>
                 <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <AlertCircle aria-hidden="true" />
-                  </EmptyMedia>
                   <EmptyTitle>Nessun collegamento trovato</EmptyTitle>
                   <EmptyDescription>
                     Non sono stati trovati atti collegabili a questa pubblicazione
@@ -537,15 +526,12 @@ function StructuredActProfile({ publication }: { publication: Publication }) {
   return (
     <section>
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-          <Hash className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <h2 className="text-xl font-display font-bold tracking-tight">
+        <h2 className="title-block">
           Scheda strutturata dell'atto
         </h2>
       </div>
 
-      <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
+      <div className="mb-4 border-t border-border py-3 text-sm text-amber-950 dark:text-amber-100">
         I campi marcati come estratti, segnali rilevati, arricchiti o da verificare
         derivano dal testo della pubblicazione, da classificazioni automatiche o
         da dati incompleti: devono essere controllati sulla fonte prima di usarli
@@ -698,7 +684,7 @@ function BriefAdmin({ publication }: { publication: Publication }) {
 
   return (
     <section
-      className="rounded-xl border border-dashed border-brand/30 bg-muted/20 p-4 md:p-5"
+      className="border-t border-border py-4 md:py-5"
       data-testid="brief-admin"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -710,13 +696,13 @@ function BriefAdmin({ publication }: { publication: Publication }) {
           {publication.brief ? (
             <Badge
               variant={publication.briefManual ? "secondary" : "outline"}
-              className="text-[10px]"
+              className="text-xs"
               data-testid="badge-brief-source"
             >
               {publication.briefManual ? "Scritta a mano" : "Generata AI"}
             </Badge>
           ) : (
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-xs">
               Nessuna sintesi
             </Badge>
           )}

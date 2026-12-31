@@ -88,7 +88,7 @@
   pointer-events: none;
   user-select: none;
   line-height: 1;
-  font-size: 12px;
+  font-size: var(--type-12);
   letter-spacing: -0.02em;
   color: hsl(220 52% 12%);
   font-weight: 680;
@@ -98,12 +98,12 @@
   paint-order: stroke fill;
 }
 .atlas-tier-1 {
-  font-size: 14px;
+  font-size: var(--type-14);
   letter-spacing: -0.03em;
   font-weight: 750;
 }
 .atlas-tier-4 {
-  font-size: 12px;
+  font-size: var(--type-12);
   color: hsl(215 13% 42%);
   font-weight: 550;
   --halo: hsl(54 14% 94%);
@@ -118,17 +118,17 @@
   outline: none;
 }
 .atlas-canvas .leaflet-tooltip {
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 580;
   border: 0;
   background: var(--sheet);
   color: var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 8px 12px;
   box-shadow: var(--lift);
 }
 .atlas-canvas .leaflet-control-attribution {
-  font-size: 10px;
+  font-size: var(--type-12);
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -141,7 +141,7 @@
   border-width: 0 1.5px 1.5px;
   text-align: center;
   background: none;
-  font-size: 10px;
+  font-size: var(--type-12);
 }
 .dark .atlas-canvas .leaflet-control-scale-line {
   color: white;
@@ -169,7 +169,7 @@
   ) {
   border: 0;
   box-shadow: var(--lift);
-  border-radius: 14px;
+  border-radius: var(--corner-panel);
   background: var(--sheet);
   color: var(--ink);
 }
@@ -183,7 +183,7 @@
   background: var(--sheet);
   color: var(--ink);
   font:
-    500 24px/42px var(--app-font-sans),
+    500 var(--type-24)/42px var(--app-font-sans),
     sans-serif;
   border-color: var(--hair);
   text-decoration: none;
@@ -219,7 +219,7 @@
   top: 82px;
   max-height: calc(100% - 110px);
   width: min(356px, calc(100% - 88px));
-  border-radius: 18px;
+  border-radius: var(--corner-sheet);
 }
 .atlas-frame .atlas-reopen {
   display: flex;
@@ -241,7 +241,7 @@
   height: 44px;
   border: 0;
   background: none;
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -262,7 +262,7 @@
   width: auto;
   padding-inline: 14px;
   color: var(--blue);
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 650;
 }
 .atlas-toolbar button[aria-pressed="true"] {
@@ -288,13 +288,13 @@
   gap: 7px;
   padding: 0 12px;
   height: 44px;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--dim);
   font-weight: 500;
   cursor: pointer;
 }
 .atlas-basemap select {
-  font: 650 13px var(--app-font-sans);
+  font: 650 var(--type-13) var(--app-font-sans);
   color: var(--ink);
   background-color: var(--sheet);
 }
@@ -303,7 +303,7 @@
   top: var(--edge);
   max-width: min(326px, calc(100% - var(--free) - 235px));
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.55;
 }
 .atlas-note p:first-child {
@@ -317,7 +317,7 @@
   max-height: 65%;
   overflow-y: auto;
   line-height: 1.55;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .atlas-legend summary,
 .atlas-read summary {
@@ -328,7 +328,7 @@
   display: none;
 }
 .atlas-legend-title {
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 680;
   display: flex;
   align-items: center;
@@ -355,7 +355,7 @@
   margin-block: 8px;
 }
 .atlas-legend summary > span:last-child {
-  font-size: 11px;
+  font-size: var(--type-12);
   font-weight: 550;
 }
 .atlas-launch {
@@ -372,9 +372,9 @@
   justify-content: center;
   height: 44px;
   gap: 7px;
-  font-size: 13px;
+  font-size: var(--type-13);
   padding: 0 12px;
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
   color: var(--blue);
   font-weight: 620;
 }
@@ -398,7 +398,7 @@
   top: var(--edge);
   bottom: var(--edge);
   width: var(--panel);
-  border-radius: 20px;
+  border-radius: var(--corner-sheet);
   overflow: hidden;
 }
 .atlas-panel-heading {
@@ -416,7 +416,7 @@
   align-items: center;
   gap: 11px;
   padding: 6px;
-  border-radius: 13px;
+  border-radius: var(--corner-panel);
   text-align: left;
   min-height: 44px;
   max-width: 100%;
@@ -430,12 +430,12 @@
 .atlas-emblem {
   width: 40px;
   height: 40px;
-  border-radius: 13px;
+  border-radius: var(--corner-panel);
   color: hsl(var(--primary-foreground));
   background: var(--blue);
 }
 .atlas-name {
-  font: 700 19px/1.2 var(--app-font-display);
+  font: 700 var(--type-18)/1.2 var(--app-font-display);
   letter-spacing: -0.043em;
   display: flex;
   gap: 6px;
@@ -451,28 +451,28 @@
 .atlas-subtitle {
   display: block;
   color: var(--dim);
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.4;
   margin-top: 2px;
 }
 .atlas-collapse {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   color: var(--dim);
 }
 .atlas-launch .atlas-current {
   gap: 8px;
 }
 .atlas-launch .atlas-name {
-  font-size: 14px;
+  font-size: var(--type-14);
   letter-spacing: -0.02em;
   gap: 5px;
 }
 .atlas-launch .atlas-emblem {
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 .atlas-launch .atlas-emblem svg {
   width: 19px;
@@ -491,7 +491,7 @@
   padding: 6px;
   background: var(--sheet);
   border: 1px solid var(--hair);
-  border-radius: 16px;
+  border-radius: var(--corner-sheet);
   box-shadow: 0 14px 36px hsl(219 34% 20% / 0.18);
 }
 @media (max-height: 520px) {
@@ -504,7 +504,7 @@
 }
 .atlas-choices .atlas-group-title {
   color: var(--dim);
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 650;
   padding: 8px 9px 3px;
 }
@@ -525,8 +525,8 @@
   gap: 11px;
   width: 100%;
   padding: 8px 9px;
-  border-radius: 11px;
-  font-size: 14px;
+  border-radius: var(--corner-panel);
+  font-size: var(--type-14);
   line-height: 1.5;
   text-align: left;
 }
@@ -536,7 +536,7 @@
 .atlas-choices small {
   display: block;
   color: var(--dim);
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .atlas-choices svg {
   flex-shrink: 0;
@@ -585,7 +585,7 @@
   justify-content: center;
   height: 48px;
   color: var(--dim);
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 590;
   position: relative;
 }
@@ -609,7 +609,7 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--hair) transparent;
-  font-size: 13px;
+  font-size: var(--type-13);
   flex: 1;
   padding: 16px 18px 20px;
 }
@@ -639,10 +639,10 @@
   gap: 8px;
   padding: 8px 12px;
   border: 1px solid var(--hair);
-  border-radius: 11px;
+  border-radius: var(--corner-panel);
   font-weight: 630;
   line-height: 1.45;
-  font-size: 14px;
+  font-size: var(--type-14);
   letter-spacing: -0.015em;
 }
 .atlas-picker:hover {
@@ -663,16 +663,16 @@
   background: hsl(var(--muted));
   margin-top: 9px;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 .atlas-years button {
-  font-size: 12px;
+  font-size: var(--type-12);
   padding: 7px 5px;
   flex: 1;
   min-width: 0;
   font-weight: 620;
   color: var(--dim);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .atlas-years button[aria-pressed="true"] {
   color: var(--blue);
@@ -685,7 +685,7 @@
 .atlas-figure {
   padding-top: 16px;
   line-height: 1.5;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--dim);
   font-variant-numeric: tabular-nums;
 }
@@ -693,7 +693,7 @@
   align-items: baseline;
   color: var(--ink);
   gap: 7px;
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 550;
 }
 .atlas-amount b {
@@ -707,21 +707,21 @@
 .atlas-movement b {
   display: block;
   color: var(--ink);
-  font: 700 26px/1.3 var(--app-font-display);
+  font: 700 var(--type-24)/1.3 var(--app-font-display);
 }
 .atlas-track {
   margin-block: 12px 6px;
   display: flex;
   height: 6px;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: var(--corner-mark);
   background: hsl(var(--muted-foreground) / 0.23);
 }
 .atlas-track span:first-child {
   background: var(--blue);
 }
 .atlas-coverage {
-  font-size: 11px;
+  font-size: var(--type-12);
   gap: 8px;
   justify-content: space-between;
 }
@@ -732,7 +732,7 @@
 .atlas-read {
   margin-top: 8px;
   color: var(--dim);
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .atlas-read summary {
   gap: 7px;
@@ -756,14 +756,14 @@
 .atlas-kicker {
   justify-content: space-between;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 680;
   letter-spacing: -0.02em;
   line-height: 1.45;
   margin-bottom: 9px;
 }
 .atlas-kicker span {
-  font-size: 11px;
+  font-size: var(--type-12);
   font-weight: 530;
   letter-spacing: 0;
   color: var(--dim);
@@ -779,7 +779,7 @@
   text-align: left;
   line-height: 1.35;
   padding: 9px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-weight: 540;
 }
 .atlas-group + .atlas-group {
@@ -794,7 +794,7 @@
 .atlas-theme-row span {
   margin-left: auto;
   color: var(--dim);
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .atlas-theme-row svg:first-child,
 .atlas-resources svg:first-child,
@@ -817,7 +817,7 @@
 }
 .atlas-subitems button {
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--type-12);
   min-height: 38px;
 }
 .atlas-panel-body svg {
@@ -845,7 +845,7 @@
   appearance: none;
   width: 36px;
   height: 22px;
-  border-radius: 18px;
+  border-radius: var(--corner-sheet);
   cursor: pointer;
   position: relative;
   background: hsl(var(--muted-foreground) / 0.52);
@@ -868,7 +868,7 @@
 }
 .atlas-fine,
 .atlas-restore {
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--dim);
   line-height: 1.6;
   margin-block: 14px;
@@ -886,7 +886,7 @@
   margin-top: 20px;
 }
 .atlas-table-link {
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 640;
   border-top: 1px solid var(--hair);
   width: 100%;
@@ -897,7 +897,7 @@
 .atlas-table-link span {
   margin-left: auto;
   color: var(--dim);
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .atlas-skip:focus {
   position: absolute;
@@ -906,27 +906,27 @@
   left: 18px;
   background: var(--sheet);
   padding: 12px;
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
 }
 .atlas-jumps {
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 590;
   background: var(--sheet);
   padding: 8px;
-  border-radius: 14px;
+  border-radius: var(--corner-panel);
 }
 .atlas-jumps button,
 .atlas-back {
   padding: 10px;
-  border-radius: 9px;
+  border-radius: var(--radius);
   gap: 8px;
 }
 .atlas-jumps button:first-child,
 .atlas-back {
   color: var(--blue);
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 650;
 }
 .atlas-downloads {
@@ -939,10 +939,10 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--tint);
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 620;
   color: var(--blue);
 }
@@ -1037,7 +1037,7 @@
   }
   .atlas-tab {
     min-height: 44px;
-    font-size: 13px;
+    font-size: var(--type-13);
     font-weight: 620;
     gap: 5px;
   }
@@ -1049,14 +1049,14 @@
     inset-inline: var(--edge);
     width: auto;
     padding: 10px 14px;
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--corner-sheet) var(--corner-sheet) 0 0;
     max-height: calc(100% - 145px);
   }
   .atlas-key:not([open]) .atlas-legend-unit {
     display: none;
   }
   .atlas-key:not([open]) .atlas-legend-title {
-    font-size: 13px;
+    font-size: var(--type-13);
     margin-bottom: 6px;
   }
   .atlas-frame:has(.atlas-legend) .atlas-dock {
@@ -1069,7 +1069,7 @@
     top: 68px;
     left: var(--edge);
     max-width: calc(100% - 86px);
-    font-size: 11px;
+    font-size: var(--type-12);
     max-height: 27%;
     overflow: auto;
   }
@@ -1150,7 +1150,7 @@
     width: 40px;
   }
   .atlas-tab {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .atlas-toolbar button,
   .atlas-toolbar .atlas-share-button {
@@ -1160,10 +1160,10 @@
     width: 15px;
   }
   .atlas-coverage {
-    font-size: 10px;
+    font-size: var(--type-12);
   }
   .atlas-name {
-    font-size: 17px;
+    font-size: var(--type-17);
   }
 }
 @media (max-height: 520px) {
@@ -1191,7 +1191,7 @@
     animation: atlas-in 0.18s ease-out;
   }
   .atlas-setting input::before {
-    transition: transform 0.15s ease-out;
+    transition: transform var(--motion-panel) var(--motion-ease);
   }
   @keyframes atlas-in {
     from {
@@ -1208,8 +1208,8 @@
   padding: 0 0 5px;
   min-height: 32px;
   border: 0;
-  border-radius: 4px;
-  font-size: 13px;
+  border-radius: var(--corner-mark);
+  font-size: var(--type-13);
   font-weight: 650;
 }
 .atlas-legend > .atlas-picker svg {
@@ -1220,7 +1220,7 @@
 }
 .atlas-picker + .atlas-key[open] .atlas-legend-title {
   color: var(--blue);
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .atlas-frame[data-profile="true"] .atlas-detail:has(details[open]) {
   max-height: calc(100% - 108px);
@@ -1253,7 +1253,7 @@
     padding-block: 6px 9px;
   }
   .atlas-legend .atlas-picker {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .atlas-frame[data-profile="true"] .atlas-detail:has(details[open]) {
     max-height: calc(100% - 92px);
@@ -1265,16 +1265,16 @@
     pointer-events: none;
   }
   .atlas-tier-1 {
-    font-size: 12.5px;
+    font-size: var(--type-12);
   }
   .atlas-tier-2,
   .atlas-tier-3,
   .atlas-tier-4 {
-    font-size: 11px;
+    font-size: var(--type-12);
   }
   .atlas-coverage {
     gap: 3px;
-    font-size: 11px;
+    font-size: var(--type-12);
   }
 }
 .atlas-picker + .atlas-key:not([open]) summary:hover {
@@ -1293,7 +1293,7 @@
 }
 @media (max-width: 365px) {
   .atlas-coverage {
-    font-size: 10px;
+    font-size: var(--type-12);
     flex-wrap: wrap;
   }
   .atlas-key summary {
@@ -1309,7 +1309,7 @@
     display: none;
   }
   .atlas-launch .atlas-name {
-    font-size: 13px;
+    font-size: var(--type-13);
     gap: 2px;
   }
   .atlas-launch .atlas-current {
@@ -1326,13 +1326,13 @@
   .atlas-panel-heading .atlas-emblem {
     width: 34px;
     height: 34px;
-    border-radius: 11px;
+    border-radius: var(--corner-panel);
   }
   .atlas-name {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
   .atlas-launch .atlas-name {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 }
 @media (min-width: 761px) and (max-width: 1070px) {
@@ -1340,7 +1340,7 @@
     padding-inline: 10px;
   }
   .atlas-name {
-    font-size: 17px;
+    font-size: var(--type-17);
   }
   .atlas-current {
     gap: 8px;
@@ -1362,7 +1362,7 @@
   width: 230px;
   padding: 6px;
   border: 1px solid var(--hair);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .atlas-legend,
 .atlas-panel-body,
@@ -1389,7 +1389,7 @@
   }
   .atlas-frame .atlas-picker select,
   .atlas-frame .atlas-basemap select {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
 }
 @media (min-width: 761px) and (max-height: 520px) {
@@ -1456,12 +1456,12 @@
 }
 @media (min-width: 761px) and (max-width: 1070px) {
   .atlas-panel .atlas-search input::placeholder {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
 }
 @media (max-width: 365px) {
   .atlas-panel .atlas-search input::placeholder {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
 }
 

@@ -1,0 +1,123 @@
+.council-reader {
+  margin: .5rem 0 2rem;
+  max-width: 44rem;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.council-reader label {
+  display: block;
+  font-weight: 600;
+  margin: 0.6rem 0;
+}
+.council-reader :is(input, select, textarea, button) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--radius);
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  max-width: 100%;
+}
+.council-reader :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  font-weight: 400;
+  font-size: var(--type-16);
+}
+.council-reader option {
+  background: Canvas;
+  color: CanvasText;
+}
+.council-reader :is(button, input[type="file"], summary) {
+  cursor: pointer;
+}
+.council-reader button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.council-reader :is(button:not(:disabled):hover, summary:hover) {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.council-reader h3 {
+  font:
+    500 clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia,
+    serif;
+  scroll-margin-top: 9rem;
+  margin: 1.2em 0 0.55em;
+}
+.council-reader article {
+  padding: 1.25rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.council-reader :is(summary, p, details) {
+  font-size: var(--type-15);
+  margin: 0.5rem 0;
+}
+.council-reader summary {
+  display: list-item;
+  padding: 0.45rem 0;
+}
+.council-reader a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+.council-reader .cr-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: var(--type-15);
+}
+.council-reader .cr-text {
+  white-space: pre-line;
+  font:
+    var(--type-18)/1.72 Georgia,
+    serif;
+  margin-top: 0.7rem;
+}
+.council-reader ol { padding-left: 1.3rem; list-style: decimal; }
+.council-reader ol li { padding-block: .3rem; }
+.council-reader ol li::marker { font-weight: 700; }
+.council-reader .cr-go {
+  border-color: transparent;
+  padding-inline: 1.25rem;
+  font-weight: 650;
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+}
+.council-reader button.cr-go:hover { background: hsl(var(--primary) / .88); }
+.council-reader .cr-file { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: hsl(var(--primary)); cursor: pointer; }
+.council-reader .cr-file input { position: absolute; inset: 0; margin: 0; opacity: 0; }
+.council-reader .cr-file:focus-within { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; border-radius: var(--corner-mark); }
+.council-reader .cr-file:hover { text-decoration: underline; text-underline-offset: .2em; }
+.council-reader mark { color: inherit; background: hsl(42 96% 62% / .5); border-radius: .15em; }
+.council-reader .cr-found ul { max-height: 22rem; overflow: auto; border-block: 1px solid hsl(var(--border)); }
+.council-reader .cr-found button {
+  display: flex;
+  align-items: baseline;
+  gap: .9rem;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: .6rem .25rem;
+  text-align: left;
+  font-size: var(--type-15);
+  line-height: 1.45;
+}
+.council-reader .cr-found li + li { border-top: 1px solid hsl(var(--border)); }
+.council-reader .cr-found b, .council-reader .cr-time { flex: none; font-variant-numeric: tabular-nums; font-weight: 650; color: hsl(var(--primary)); }
+.council-reader button.cr-time { border: 0; min-height: 32px; padding: 0; text-decoration: underline; text-underline-offset: .2em; }
+.council-reader article:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
+
+.council-reader:has(.cr-compare) { max-width: 76rem; }
+.council-reader .cr-compare { display: grid; gap: 1.25rem; margin-block: 1rem; }
+.council-reader .cr-compare > * { min-width: 0; max-height: 60vh; overflow-y: auto; padding: .5rem; }
+.council-reader .cr-compare h4 { font-weight: 700; margin-bottom: .75rem; }
+.council-reader .cr-compare p { line-height: 1.6; margin-bottom: .65rem; }
+@media (min-width: 800px) {
+  .council-reader .cr-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

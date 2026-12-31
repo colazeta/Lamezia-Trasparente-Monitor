@@ -10,7 +10,6 @@ import {
   Filter,
   Landmark,
   MapPin,
-  Scale,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
@@ -21,7 +20,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import {
@@ -115,7 +113,7 @@ export function LegalitaTimeline() {
     <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
       <Link
         href="/legalita"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+        className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
       >
         <ArrowLeft className="h-4 w-4" />
         Torna a Legalità
@@ -143,7 +141,7 @@ export function LegalitaTimeline() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
             <div className="space-y-2">
-              <h2 className="font-display text-lg font-semibold">
+              <h2 className="title-block">
                 Nota metodologica visibile
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -161,7 +159,7 @@ export function LegalitaTimeline() {
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
             <div className="space-y-2">
-              <h2 className="font-display text-lg font-semibold">
+              <h2 className="title-block">
                 Stato della versione pubblica
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -247,11 +245,8 @@ export function LegalitaTimeline() {
           ))}
         </section>
       ) : (
-        <Empty className="border border-dashed border-border bg-muted/20">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-              <Scale className="h-6 w-6" />
-            </EmptyMedia>
             <EmptyTitle>Nessun evento pubblicato nella versione pubblica</EmptyTitle>
             <EmptyDescription>
               La struttura è pronta per schede verificate, ma non mostra eventi
@@ -264,7 +259,7 @@ export function LegalitaTimeline() {
       <section className="mt-10" aria-labelledby="timeline-schema">
         <h2
           id="timeline-schema"
-          className="font-display text-xl font-bold tracking-tight"
+          className="title-block"
         >
           Schema redazionale prima della pubblicazione
         </h2>
@@ -396,8 +391,8 @@ function InfoBlock({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-border bg-muted/20 p-4">
-      <dt className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+    <div className="border-t border-border py-4">
+      <dt className="mb-2 flex items-center gap-2 text-xs font-bold text-muted-foreground">
         <Icon className="h-3.5 w-3.5" />
         {label}
       </dt>

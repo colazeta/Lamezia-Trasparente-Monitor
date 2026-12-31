@@ -37,6 +37,11 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - name: Verify public domain and redirects
+        run: |
+          node scripts/check-production-site.mjs
+          node --test scripts/production-site.test.mjs
+
       - name: Set up Python for semantic validation
         uses: actions/setup-python@v7
         with:

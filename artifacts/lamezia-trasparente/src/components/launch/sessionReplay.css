@@ -1,0 +1,68 @@
+/* Che cosa si è detto: prima la registrazione, accanto le parole. */
+.replay {
+  --replay-night: hsl(218 70% 13%);
+  --replay-gold: hsl(38 82% 78%);
+  padding-block: .5rem 2rem;
+}
+.replay-days { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .35rem; }
+.replay-days button {
+  min-height: 44px;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 2px solid transparent;
+}
+.replay-days button[aria-pressed="true"] { color: hsl(var(--foreground)); border-color: currentColor; }
+.replay-body { display: grid; gap: 1.25rem 2.5rem; margin-top: 1rem; }
+.replay-watch, .replay-words { min-width: 0; }
+.replay-watch:only-child { max-width: 42rem; }
+.replay-watch iframe, .replay-screen {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--corner-panel);
+  background: var(--replay-night);
+}
+.replay-watch iframe { display: block; height: auto; }
+.replay-screen {
+  place-content: center;
+  justify-items: center;
+  gap: .3rem;
+  padding: 1rem;
+  text-align: center;
+  color: hsl(41 100% 93%);
+}
+.replay-screen svg { color: var(--replay-gold); margin-bottom: .45rem; }
+.replay-screen strong { font-size: var(--type-20); letter-spacing: -.02em; }
+.replay-screen span { font-variant-numeric: tabular-nums; }
+.replay-screen:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.replay-screen:focus-visible { outline-offset: 3px; }
+.replay-watch p {
+  margin-top: .6rem;
+  font-size: var(--type-13);
+  line-height: 1.45;
+  color: hsl(var(--muted-foreground));
+}
+.replay-out { display: inline-flex; align-items: center; gap: .3rem; font-size: var(--type-14); font-weight: 600; color: hsl(var(--primary)); }
+.replay-out:hover { text-decoration: underline; text-underline-offset: .2em; }
+.replay .council-reader { margin: 0; padding-top: .25rem; border-top: 0; }
+@media (min-width: 60rem) {
+  .replay-body:has(.replay-words) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .replay[data-reading="true"] .replay-watch { position: sticky; top: calc(var(--civic-header) + 1rem); }
+}
+@media (max-width: 59.99rem) {
+  .replay[data-reading="true"] .replay-watch:has(iframe) {
+    position: sticky;
+    top: var(--civic-header);
+    z-index: 2;
+    background: hsl(var(--background));
+    padding-bottom: .5rem;
+  }
+  .replay[data-reading="true"] .replay-watch:has(iframe) p { display: none; }
+}
+
+.replay .replay-words [aria-current="time"] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  background: hsl(var(--primary) / .09);
+}

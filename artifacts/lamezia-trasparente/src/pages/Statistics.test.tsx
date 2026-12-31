@@ -15,14 +15,25 @@ vi.mock("@workspace/api-client-react", () => {
 });
 
 describe("Statistics source availability", () => {
-  it("does not present a failed API as observed zero activity", () => {
+  it("states a full outage once and offers the pages that do have data", () => {
     state.stats = undefined;
     state.failed = true;
     render(<Statistics />);
+    expect(screen.getByRole("heading", { name: "Statistiche non disponibili" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Non vuol dire che i dati non esistano.");
+    expect(screen.queryByText("0")).not.toBeInTheDocument();
+    expect(screen.queryByText("Non disponibile")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Contratti pubblici/ })).toHaveAttribute("href", "/contratti");
+  });
+
+  it("does not present a failed API as observed zero activity", () => {
+    state.stats = { totalRelevance: 3, totalShares: 2, contracts: 1, monitoredAmount: 0 };
+    state.failed = true;
+    render(<Statistics />);
     expect(screen.getByRole("status")).toHaveTextContent("Alcune statistiche non sono disponibili");
-    expect(screen.getAllByText("Non disponibile")).toHaveLength(5);
     expect(screen.queryByText("Nessuna pubblicazione registrata nel periodo selezionato.")).not.toBeInTheDocument();
     expect(screen.getByText("Serie delle pubblicazioni non disponibile.")).toBeInTheDocument();
+    expect(screen.getByText("Attività recente non disponibile.")).toBeInTheDocument();
   });
 
   it("retains genuine observed zero values", () => {
@@ -30,7 +41,7 @@ describe("Statistics source availability", () => {
     state.failed = false;
     render(<Statistics />);
     expect(screen.getAllByText("0")).toHaveLength(3);
-    expect(screen.getByText("€ 0.00M")).toBeInTheDocument();
+    expect(screen.getByText("0,00 mln €")).toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });

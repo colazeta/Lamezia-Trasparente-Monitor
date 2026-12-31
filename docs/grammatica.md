@@ -21,3 +21,8 @@ I §§ 3.5, 4.5, 5.6 e 6.4 confrontano 12 forme isolate in [Lumini, Studi calabr
 ## 27 dicembre 2026 · La parola data e il rimprovero
 
 I §§ 3.6, 6.5, 7.4 e 9.5 aggiungono 15 esempi distinti da cinque formule di [Santo Sesto](https://www.sambiase.com/documenti/proverbi.pdf#page=3), contate dall’alto sotto ciascun titolo. Filosofia 37 e 51, Amicizia 11, Varie 46 e Salute 6. I segmenti della condizionale e l’intera subordinata sono due livelli della stessa testimonianza. Le 15 stringhe nuove non equivalgono a 15 lemmi né a 15 frasi indipendenti. Nessun paradigma ricostruito. Tre esercizi con correzione motivata. Nei confronti successivi tenere separati il plurale vua e il verbo omografo, e verificare altre grafie di tindi prima di segmentarlo.
+
+
+## 30 dicembre 2026 · confronto e relativa da una fonte sambiasina
+
+Il manuale passa da 39 a 41 paragrafi: il capitolo sugli avverbi aggiunge il confronto *mègliu sulu / ca mal'accumpagnàtu* e il capitolo sulle proposizioni analizza *chini è f fora d' 'abballu / abballa bbeni*. Sono due esempi distinti, con limiti espliciti e rinvio alla fonte S86. Il corso aggiunge una sola lezione separata, sesto86-ballo, senza conteggiarla come paragrafo del manuale. La fonte è l’estratto web di Santo Sesto, *Quaderni Lametini* 7 (novembre 1986), righe 127–130 e 254–258; le citazioni restano brevi e non ricostruiscono paradigmi completi.

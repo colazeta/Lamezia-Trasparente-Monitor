@@ -318,7 +318,7 @@ export function PerformanceCompare() {
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
       <Link
         href="/performance"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+        className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
       >
         <ChevronLeft className="h-4 w-4" />
         Torna agli indicatori
@@ -794,7 +794,7 @@ function ComparisonTooltip({
 }) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded-lg border border-border bg-popover p-3 text-xs shadow-md">
+    <div className="border-t border-border py-3 text-xs">
       <p className="mb-2 font-mono text-muted-foreground">{label}</p>
       <div className="space-y-1.5">
         {payload.map((entry) => {

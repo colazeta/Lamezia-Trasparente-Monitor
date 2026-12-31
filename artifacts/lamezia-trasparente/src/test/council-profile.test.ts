@@ -7,17 +7,17 @@ import {
   groups,
   totals,
 } from "../lib/councilProfile";
-import { participants } from "../data/sessionVotes";
+import { decisions, participants } from "../data/sessionVotes";
 import { getStaticOfficial } from "../lib/institutionalStaticData";
 it("keeps all nominal participants distinct and treats missing counts separately", () => {
   for (const [slug, name] of Object.entries(participants)) {
     const rows = ballots({ slug, name, votes: [] });
-    expect(totals(rows).known).toBe(3);
-    expect(totals(rows).missing).toBe(1);
+    expect(rows).toHaveLength(decisions.length);
+    expect(totals(rows)).toMatchObject({ known: decisions.length, missing: 0 });
   }
-  expect(
-    totals(ballots(getStaticOfficial("davide-mastroianni")!)).present,
-  ).toBe(0);
+  // Absent at every roll call of 21 July, not at every roll call on record.
+  const rows = ballots(getStaticOfficial("davide-mastroianni")!);
+  expect(totals(rows.filter((r) => r.day === "2026-07-21")).present).toBe(0);
   expect(
     ballots({
       slug: "lidia-vescio",

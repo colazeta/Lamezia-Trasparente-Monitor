@@ -50,6 +50,23 @@ const documentedReuseSiteSchema = z
     manager: z.string().min(1),
     context: z.string().min(80),
     public_uses: z.array(z.string().min(1)).min(1),
+    // Gli usi in poche parole, uno per finestra della scheda.
+    window_labels: z
+      .array(
+        z.object({
+          icon: z.enum([
+            "cura",
+            "gioco",
+            "accoglienza",
+            "ascolto",
+            "ludoteca",
+            "laboratorio",
+          ]),
+          label: z.string().min(1).max(24),
+        }),
+      )
+      .min(1)
+      .max(3),
     refunctionalization: z.object({
       programme: z.string().min(1),
       project_title: z.string().min(1),

@@ -95,7 +95,7 @@
 }
 .of-geography .of-between {
   color: var(--dim);
-  font-size: 12px;
+  font-size: var(--type-12);
   flex-wrap: wrap;
 }
 .of-geography i {
@@ -113,17 +113,15 @@
 }
 .of-map.leaflet-container {
   background: hsl(202 29% 95%);
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
   font-family: inherit;
   min-height: 360px;
   flex: 1;
 }
 .of-map .of-place {
   color: hsl(213 27% 32%);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: var(--type-12);
   text-align: center;
-  text-transform: uppercase;
   font-weight: 700;
   text-shadow: 0 0 3px hsl(0 0% 100%);
 }
@@ -132,12 +130,12 @@
   color: hsl(0 0% 100%);
   border: 1.5px solid currentColor;
   box-shadow: 0 2px 6px hsl(215 50% 20% / 0.18);
-  border-radius: 20px;
+  border-radius: var(--corner-sheet);
   line-height: 25px;
   font-weight: 680;
   white-space: nowrap;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .of-map .of-marker.is-current {
   background: hsl(16 84% 40%);
@@ -146,10 +144,10 @@
   padding: 6px 0;
 }
 .hm .of-detail h2 {
-  font-size: 21px;
+  font-size: var(--type-20);
 }
 .of-amount {
-  font-size: 22px;
+  font-size: var(--type-22);
   font-weight: 710;
   letter-spacing: -0.035em;
   margin: 10px 0 4px;
@@ -157,7 +155,7 @@
 }
 .of-amount b {
   color: var(--sea);
-  font-size: 16px;
+  font-size: var(--type-16);
 }
 .of-detail p {
   margin: 3px 0;
@@ -170,7 +168,7 @@
 }
 .hm .of-near button {
   padding: 7px 8px;
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 490;
 }
 .of-near b {
@@ -187,11 +185,11 @@
   margin: 22px 0;
 }
 .hm .of-read h2 {
-  font-size: 18px;
+  font-size: var(--type-18);
   margin-bottom: 9px;
 }
 .of-read strong {
-  font-size: 24px;
+  font-size: var(--type-24);
   letter-spacing: -0.035em;
   color: var(--sea);
 }
@@ -202,7 +200,7 @@
 .of-method {
   border-top: 1px solid var(--hair);
   padding: 14px 0;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .of-method a {
   text-decoration: underline;
@@ -235,7 +233,7 @@
     display: flex;
     align-items: baseline;
     gap: 9px;
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .of-filters {
     gap: 7px;
@@ -249,7 +247,7 @@
     margin: 10px 0;
   }
   .of-top p {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .of-top .hm-group,
   .of-top .hm-group button {
@@ -274,10 +272,10 @@
     width: 93%;
   }
   .of-filters label {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .hm .of-filters select {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .hm .of-list button {
     min-width: min(77vw, 258px);
@@ -299,7 +297,7 @@
     min-height: 42px;
   }
   .of-back {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 }
 .of-map .of-marker[hidden] {
