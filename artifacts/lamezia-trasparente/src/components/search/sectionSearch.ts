@@ -59,6 +59,12 @@ const rentalsHref = housing.href + "&mercato=rent";
 const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
   group.items.flatMap((item) => {
     const entry = section(item, group.label);
+    if (item.href === "/opendata") return [entry, {
+      ...entry,
+      label: "TARI e rifiuti",
+      href: "/opendata?tema=climate-territory#opendata-waste-calendars",
+      keywords: "tari 2027 tari rifiuti raccolta differenziata calendario calendari compostiera bonus tariffe",
+    }];
     if (item.href !== atlases.territory.href) return [entry];
     return [
       { ...entry, keywords: [item.label, item.keywords].join(" ") },

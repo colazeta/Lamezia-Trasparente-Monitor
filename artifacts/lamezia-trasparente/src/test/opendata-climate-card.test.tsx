@@ -661,6 +661,25 @@ describe("OpenData climate territory card", () => {
       .not.toBeInTheDocument();
   });
 
+  it("reveals the waste section after a direct fragment navigation", async () => {
+    const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    const scroll = vi.fn(function (this: Element) { return this.id; });
+    Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scroll });
+    try {
+      window.history.replaceState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars");
+      render(<Opendata />);
+      await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "opendata-waste-calendars")).toBe(true));
+      scroll.mockClear();
+      act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory"));
+      act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars"));
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "opendata-waste-calendars")).toBe(true));
+    } finally {
+      if (descriptor) Object.defineProperty(Element.prototype, "scrollIntoView", descriptor);
+      else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    }
+  });
+
   it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
