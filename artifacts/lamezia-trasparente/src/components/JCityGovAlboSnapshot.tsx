@@ -25,7 +25,7 @@ const NUMBER_FORMAT = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 
 export const JCITYGOV_ALBO_HEADING_ID = "albo-comune-rilevazione";
 
-export function JCityGovAlboSnapshot() {
+export function JCityGovAlboSnapshot({ compact = false }: { compact?: boolean }) {
   const [state, setState] = useState<State>({ kind: "loading" });
 
   useEffect(() => {
@@ -73,6 +73,29 @@ export function JCityGovAlboSnapshot() {
     snapshot &&
     freshness === "fresh" &&
     snapshot.categoryCounts[0]?.category !== "Pubblicazioni";
+
+  // Nel registro la rilevazione aggregata non è un conteggio delle righe.
+  // Riutilizziamo la stessa validazione e la stessa soglia di freschezza.
+  if (compact) return (
+    <p className="text-sm text-muted-foreground" aria-live="polite">
+      <strong className="text-foreground">Albo ufficiale</strong>{" · "}
+      {state.kind === "loading" ? "Verifica in corso…" :
+        !snapshot || freshness === "future" ? "Rilevazione non disponibile." : (
+          <>
+            {freshness === "fresh" && (
+              <>
+                <strong className="text-foreground">
+                  {NUMBER_FORMAT.format(snapshot.total)}{" "}
+                  {snapshot.total === 1 ? "pubblicazione rilevata" : "pubblicazioni rilevate"}
+                </strong>{" · "}
+              </>
+            )}
+            <time dateTime={snapshot.observedAt}>{DATE_FORMAT.format(new Date(snapshot.observedAt))}</time>
+            {freshness === "stale" && " · Conteggio non aggiornato."}
+          </>
+        )}
+    </p>
+  );
 
   return (
     <section
