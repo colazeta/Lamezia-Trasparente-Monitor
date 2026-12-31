@@ -288,6 +288,15 @@ async function fetchText(url, openCupGuard = null) {
         signal: AbortSignal.timeout(30_000),
       });
       if (response.status === 429) {
+        if (openCup) {
+          // Announce the rate limit before awaiting body disposal so other
+          // admitted projects cannot start an additional request in the meantime.
+          openCupGuard?.noteRateLimit();
+          await response.body?.cancel().catch(() => undefined);
+          lastError = "HTTP 429";
+          lastOriginFault = "rate-limit";
+          break;
+        }
         // Avoid retrying three times within a second during a rate limit.
         // Leave long pauses to the next scheduled check.
         const retryAfter = response.headers.get("Retry-After");
@@ -296,11 +305,6 @@ async function fetchText(url, openCupGuard = null) {
           : Date.parse(retryAfter) - Date.now();
         await response.body?.cancel();
         lastError = "HTTP 429";
-        if (openCup) {
-          openCupGuard?.noteRateLimit();
-          lastOriginFault = openCupHttpFault(response.status);
-          break;
-        }
         if (attempt === 3 || delay > 60_000 || !Number.isFinite(delay)) break;
         await new Promise((resolve) => setTimeout(resolve, Math.max(delay, 1_000)));
         continue;

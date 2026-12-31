@@ -744,6 +744,8 @@ describe("PNRR page static feed", () => {
       screen.getByText("OpenCUP in acquisizione automatica"),
     ).toBeInTheDocument();
     expect(screen.getByText(/Riproviamo al prossimo controllo/i)).toBeInTheDocument();
+    expect(screen.getByText(/OpenCUP non verificato al/i)).toBeInTheDocument();
+    expect(screen.queryByText(/OpenCUP non lo mostrava/i)).not.toBeInTheDocument();
 
     rerender(
       <OpenCupProjectDetails
@@ -760,6 +762,7 @@ describe("PNRR page static feed", () => {
     );
 
     expect(screen.getByText(/ultimo corredo valido/i)).toBeInTheDocument();
+    expect(screen.getByText(/OpenCUP non verificato al/i)).toBeInTheDocument();
     expect(
       screen.getByText("Acquisizione del corredo OpenCUP"),
     ).toBeInTheDocument();

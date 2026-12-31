@@ -1403,7 +1403,7 @@ export function OpenCupProjectDetails({
       >
         <p className="font-semibold">OpenCUP in acquisizione automatica</p>
         <p className="mt-1 text-xs">
-          Il CUP è nella scheda comunale, ma OpenCUP non lo mostrava il{" "}
+          Il CUP è nella scheda comunale. OpenCUP non verificato al{" "}
           {formatDate(acquisition.status_observed_at)}. Riproviamo al prossimo controllo.
         </p>
       </div>
@@ -1468,13 +1468,12 @@ export function OpenCupProjectDetails({
         <div className="border-t border-sky-200/70 px-4 py-4 dark:border-sky-500/20">
           {acquisition?.status === "stale" && (
             <p className="mb-4 border-t border-border py-2 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
-              OpenCUP non era disponibile quando lo stato è stato registrato il{" "}
-              {formatDate(acquisition.status_observed_at)}. È mostrato l'ultimo
-              corredo valido, acquisito il{" "}
+              OpenCUP non verificato al{" "}
+              {formatDate(acquisition.status_observed_at)}. Ultimo corredo valido, acquisito il{" "}
               {acquisition.acquired_at
                 ? `${formatDate(acquisition.acquired_at)}.`
                 : "data non disponibile."}{" "}
-              Il flusso proverà di nuovo automaticamente.
+              Prossimo controllo automatico.
             </p>
           )}
           <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
