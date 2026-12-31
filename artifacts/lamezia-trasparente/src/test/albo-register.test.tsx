@@ -6,6 +6,7 @@ import { ALBO_PUBLIC_RUN_ITEMS } from "@/data/alboPublicRun";
 import {
   ALBO_FAMILIES,
   ALBO_RECORDS,
+  alboRegister,
   familyOf,
   findPublication,
   isPersonal,
@@ -28,6 +29,7 @@ import {
   perGiornoSettimana,
   perSettimana,
 } from "@/lib/alboStatistiche";
+import { isPublicationAtReading } from "@/lib/scadenze";
 import { Albo } from "@/pages/Albo";
 import { AlboPublication } from "@/pages/AlboPublication";
 import { renderPage } from "./pages-harness";
@@ -144,6 +146,36 @@ describe("/albo", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       `${ALBO_RECORDS.length.toLocaleString("it-IT", { useGrouping: "always" })} atti`,
     );
+  });
+
+  it("distinguishes the dated official aggregate from the archive filter", async () => {
+    const snapshot = {
+      schemaVersion: 1, provider: "jcitygov", observedAt: "2026-12-31T11:10:29.845Z",
+      officialUrl: alboRegister.officialUrl, total: 217,
+      categoryCounts: [{ category: "Atti amministrativi", count: 198 }, { category: "Pubblicazioni generali", count: 19 }],
+    };
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-31T11:30:00Z"));
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(snapshot), {
+      headers: { "content-type": "application/json" },
+    })));
+    try {
+      renderPage(Albo);
+      const official = await screen.findByText(/217 pubblicazioni rilevate/);
+      expect(official.closest("p")).toHaveTextContent("Albo ufficiale");
+      expect(official.closest("p")?.querySelector("time")).toHaveAttribute("datetime", snapshot.observedAt);
+      const filter = screen.getByRole("button", { name: /In pubblicazione/ });
+      const date = document.getElementById(filter.getAttribute("aria-describedby")!);
+      expect(date?.querySelector("time")).toHaveAttribute("datetime", alboRegister.observedAt);
+      expect(date).toHaveTextContent("Registro");
+      const active = ALBO_RECORDS.filter((record) => isPublicationAtReading(record, alboRegister.observedAt));
+      expect(filter).toHaveTextContent(active.length.toLocaleString("it-IT", { useGrouping: "always" }));
+      fireEvent.click(filter);
+      expect(window.location.search).toContain("attivi=1");
+      expect(screen.getByRole("status")).toHaveTextContent("In pubblicazione all’ultima lettura");
+    } finally {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    }
   });
 
   it("shows no deadline and no service notice", () => {
