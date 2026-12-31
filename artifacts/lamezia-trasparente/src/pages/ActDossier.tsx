@@ -45,7 +45,7 @@ const date = (day: string) =>
   });
 const monitorHref = (id: string) =>
   "/monitoraggio?fascicolo=" + encodeURIComponent(id);
-const contractHref = (cig: string) => "/contratti?q=" + cig;
+const contractHref = (cig: string) => "/contratti?q=" + encodeURIComponent(cig);
 const park = "https://www.openstreetmap.org/way/916182483";
 const osm = (name: string) =>
   name === "Parco Gancia"
@@ -81,7 +81,7 @@ function Procurement({ d, sessions }: { d: Data; sessions: string[] }) {
     <>
       {d.cigs.map((cig) => (
         <div key={cig}>
-          <Link href={contractHref(cig)}>Il contratto · CIG {cig} →</Link>
+          <Link href={contractHref(cig)}>Cerca CIG nel registro contratti · {cig} →</Link>
           {names
             .filter((s) => s.cig === cig)
             .map((s) => (
