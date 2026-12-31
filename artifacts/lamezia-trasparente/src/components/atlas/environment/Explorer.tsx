@@ -23,6 +23,7 @@ import {
   type Episode,
 } from "./model";
 import { useFeed } from "./useFeed";
+import { partialAcquisitionMessage } from "./monitorStatus";
 import "./observatory.css";
 
 const modes = {
@@ -208,9 +209,7 @@ export default function Explorer() {
       </div>
       {(feed.problems.length > 0 || feed.missing.length > 0) && (
         <p className="oa-note" role="status">
-          Acquisizione parziale. {feed.problems.join(", ")} ·{" "}
-          {feed.missing.length} cicli da recuperare. Restano visibili i dati
-          precedenti.
+          {partialAcquisitionMessage(feed.problems, feed.missing.length)}
         </p>
       )}
       {repeat && (
