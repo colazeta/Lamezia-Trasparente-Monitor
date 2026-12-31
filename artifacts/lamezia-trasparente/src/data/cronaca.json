@@ -5560,6 +5560,62 @@
         },
         "updated_at": "2026-12-27T11:40:00+00:00"
       }
+    },
+    {
+      "codici": [
+        "D01"
+      ],
+      "evento": {
+        "event_id": "01a2cd48-6d5b-7806-b939-9f1355979c19",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Stupefacenti sequestrati durante un intervento di polizia",
+        "summary": "Secondo i resoconti, durante un intervento di polizia a Lamezia Terme il 31 ottobre è stato sequestrato oltre un chilogrammo di sostanze stupefacenti. Le testate riprendono informazioni diffuse dai sindacati di polizia.",
+        "temporal": {
+          "start": "2026-10-31",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a2cd48-6d5b-7837-af1b-bbcb91323bc0",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a2cd48-6d5b-7061-97b0-6f795613c97d",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/colpo-allo-spaccio-a-lamezia-sequestrati-hashish-cocaina-e-marijuana-il-plauso-dei-sindacati-di-polizia.html",
+            "published_at": "2026-11-02"
+          },
+          {
+            "source_id": "01a2cd48-6d5b-7c17-bbec-017475b0d2a8",
+            "source_type": "press_secondary",
+            "url": "https://cn24tv.it/news/operazione-antidroga-a-lamezia-tre-arresti-sequestrato-oltre-un-chilo-di-stupefacenti/",
+            "published_at": "2026-11-02"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-31T18:06:45+00:00"
+      }
     }
   ]
 }
