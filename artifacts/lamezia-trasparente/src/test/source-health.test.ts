@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { assessSourceHealth, SOURCE_HEALTH } from "@/data/sourceHealth";
+import { LAMEZIA_OPEN_DATA_SERIES } from "@/data/lameziaOpenDataSeriesStatus";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
@@ -107,6 +108,31 @@ describe("SOURCE_HEALTH", () => {
       status: "warning",
       reason: expect.stringMatching(/controllo manuale/i),
     });
+  });
+
+  it("does not treat a failed source check as fresh merely because the snapshot is recent", () => {
+    for (const value of [new Date().toISOString(), null]) {
+      expect(assessSourceHealth({
+        value, expectedDays: 14, traceability: 100, sourceCheckFailed: true,
+      })).toMatchObject({
+        status: "error",
+        reason: expect.stringMatching(/ultimo dato verificato conservato/i),
+      });
+    }
+  });
+
+  it("propagates the series check outcome without fabricating a new check date", () => {
+    for (const series of LAMEZIA_OPEN_DATA_SERIES) {
+      const row = SOURCE_HEALTH.sources.find(
+        source => source.openDataDatasetId === series.id,
+      );
+      if (!row) continue;
+      expect(row.status === "error").toBe(series.source_check_status === "failed");
+      if (series.source_check_status === "failed") {
+        expect(row.lastCheckedAt).toBe(series.materialised_at);
+        expect(row.statusReason).toMatch(/non indica l’orario/);
+      }
+    }
   });
 
   it("does not expose synthetic runtime sources", () => {
