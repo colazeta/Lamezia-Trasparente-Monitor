@@ -1,8 +1,15 @@
 {
   "schemaVersion": "albo-registro.v1",
-  "observedAt": "2026-12-31T00:03:42.047Z",
+  "observedAt": "2026-12-31T12:41:17.410Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {"number":"2026/4366","start":"2026-12-31","end":"2027-01-15","kind":"determina","office":"patrimonio","act":{"number":"2235","date":"2026-12-31"},"topic":"mensa","detail":300674,"source":"jcitygov"},
+    {"number":"2026/4365","start":"2026-12-31","end":"2027-01-15","kind":"determina","office":"patrimonio","act":{"number":"2243","date":"2026-12-31"},"topic":"teatro","detail":300652,"source":"jcitygov"},
+    {"number":"2026/4364","start":"2026-12-31","end":"2027-01-15","kind":"ordinanza-dirigenziale","office":"polizia-locale","act":{"number":"341","date":"2026-12-31"},"topic":"circolazione","detail":300650,"source":"jcitygov"},
+    {"number":"2026/4363","start":"2026-12-31","end":"2027-01-15","kind":"determina","office":"finanze","act":{"number":"2234","date":"2026-12-31"},"topic":"tributi","detail":300629,"source":"jcitygov"},
+    {"number":"2026/4362","start":"2026-12-31","end":"2027-01-15","kind":"ordinanza-dirigenziale","office":"urbanistica","act":{"number":"340","date":"2026-12-31"},"topic":"fiere","detail":300453,"source":"jcitygov"},
+    {"number":"2026/4361","start":"2026-12-31","end":"2027-01-15","kind":"determina","office":"servizi-persona","act":{"number":"2232","date":"2026-12-31"},"topic":"assistenza","source":"jcitygov"},
+    {"number":"2026/4360","start":"2026-12-31","end":"2027-01-30","kind":"avviso","office":"demografici","detail":300303,"source":"jcitygov"},
     {"number":"2026/4359","start":"2026-12-30","end":"2027-01-14","kind":"determina","act":{"number":"2220","date":"2026-12-30"},"topic":"assicurazioni","source":"jcitygov"},
     {"number":"2026/4358","start":"2026-12-30","end":"2027-01-14","kind":"determina","office":"avvocatura","act":{"number":"2224","date":"2026-12-30"},"topic":"contenzioso","source":"jcitygov"},
     {"number":"2026/4357","start":"2026-12-30","end":"2027-01-14","kind":"determina","office":"patrimonio","act":{"number":"2231","date":"2026-12-30"},"topic":"stadio","cig":"BE7B12EA6C","detail":300184,"source":"jcitygov"},
