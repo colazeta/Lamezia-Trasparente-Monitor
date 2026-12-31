@@ -756,8 +756,8 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
 };
 const december30CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
-  searchNote: "Parallel Search e verifica di Albo, testate originali e canale City One. Due resoconti e una replica editoriale si riferiscono al Consiglio del 30 dicembre. Non sono verbali né fonti per verificare voti o esiti.",
+  checkedAt: "2026-12-31T05:41:00+01:00",
+  searchNote: "Parallel Search e verifica di Albo, testate originali e City One. Tre resoconti e una replica editoriale; non certificano voti o esiti.",
   articles: [
     {
       title: "Lamezia, ultimo Consiglio comunale dell'anno il 30 dicembre su mozioni e interrogazioni",
@@ -825,6 +825,15 @@ const december30CouncilContext: CouncilSessionV0ContextResearch = {
       relationship: "same_session",
       relevanceNote: "Riferisce della stessa assise e delle mozioni su via Raul Morelli e approdo turistico. Non certifica voti o esiti.",
       reviewedAt: DECEMBER_30_EVIDENCE_CHECKED_AT,
+    },
+    {
+      title: "Lamezia: le criticità del territorio al centro dell’ultimo Consiglio targato 2026",
+      url: "https://catanzaro.gazzettadelsud.it/articoli/cronaca/2026/12/31/lamezia-le-criticita-del-territorio-al-centro-dellultimo-consiglio-targato-2026-e12ac97c-55c6-4e17-8684-83f97c2d48b6/",
+      publisher: "Gazzetta del Sud",
+      publishedAt: "2026-12-31T03:30:01+01:00",
+      relationship: "same_session",
+      relevanceNote: "L’anteprima del 31 riferisce del Consiglio del giorno prima: mozioni, viabilità e illuminazione. Il testo integrale non è pubblico.",
+      reviewedAt: "2026-12-31T05:41:00+01:00",
     },
   ],
   media: [
