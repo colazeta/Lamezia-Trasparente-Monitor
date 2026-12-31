@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 1,
+  "municipalityIstat": "079160",
+  "source": "https://cruscotto-italia.dati.gov.it/data/dashboard/079160.json",
+  "federator": "AgID · Cruscotto Italia",
+  "sourceDashboardGeneratedAt": "2026-12-29T10:06:38+00:00",
+  "sourceDashboardEtlVersion": "0.3.0",
+  "sourceDashboardSha256": "6eb3feb2ccb8c38e04fa7e1f6837544b97ef65e3a37e46820f8144bf10a053cd",
+  "programmeSha256": "3901b17942811aa672aae83fffb8edc8911bdcfa354be3750dde91ab4097f7ed",
+  "municipalPnrrSha256": "0208557f1c6fa9cb73f261a3a6c40e7f80b100e7b052be765fb9ff5ddfa3f054",
+  "anac": {
+    "primarySource": "ANAC · BDNCP, aggiudicazioni e CIG",
+    "license": "CC BY 4.0",
+    "windowFrom": "2025-12-01",
+    "windowTo": "2026-11-30",
+    "firstAwardDate": "2025-12-02",
+    "lastAwardDate": "2026-11-25",
+    "qualifyingAwards": 91,
+    "includedAmount": 17242804.12,
+    "distinctCpv": 64,
+    "sourceExcludedCount": 0,
+    "sourceExcludedAmount": 0,
+    "cpv": [
+      {
+        "code": "71314200-4",
+        "desc": "SERVIZI DI GESTIONE ENERGIA",
+        "count": 2,
+        "importo": 5761090.92
+      },
+      {
+        "code": "85310000-5",
+        "desc": "SERVIZI DI ASSISTENZA SOCIALE",
+        "count": 2,
+        "importo": 2735323.7
+      },
+      {
+        "code": "80110000-8",
+        "desc": "SERVIZI DI ISTRUZIONE PRESCOLASTICA",
+        "count": 2,
+        "importo": 2038956.59
+      },
+      {
+        "code": "45450000-6",
+        "desc": "ALTRI LAVORI DI COMPLETAMENTO DI EDIFICI",
+        "count": 3,
+        "importo": 1114025.51
+      },
+      {
+        "code": "45454000-4",
+        "desc": "LAVORI DI RISTRUTTURAZIONE",
+        "count": 1,
+        "importo": 989697.87
+      },
+      {
+        "code": "32322000-6",
+        "desc": "ATTREZZATURE MULTIMEDIALI",
+        "count": 1,
+        "importo": 794360.79
+      },
+      {
+        "code": "45262522-6",
+        "desc": "LAVORI EDILI",
+        "count": 4,
+        "importo": 547463.08
+      },
+      {
+        "code": "45312000-7",
+        "desc": "LAVORI DI INSTALLAZIONE DI SISTEMI DI ALLARME E DI ANTENNE",
+        "count": 1,
+        "importo": 239789.9
+      },
+      {
+        "code": "45262600-7",
+        "desc": "LAVORI SPECIALIZZATI DI COSTRUZIONE VARI",
+        "count": 2,
+        "importo": 172486.56
+      },
+      {
+        "code": "79823000-9",
+        "desc": "SERVIZI DI STAMPA E DI CONSEGNA",
+        "count": 2,
+        "importo": 154695.0
+      },
+      {
+        "code": "66510000-8",
+        "desc": "SERVIZI ASSICURATIVI",
+        "count": 3,
+        "importo": 149138.72
+      },
+      {
+        "code": "79952000-2",
+        "desc": "SERVIZI DI ORGANIZZAZIONE DI EVENTI",
+        "count": 3,
+        "importo": 145000.0
+      },
+      {
+        "code": "30199770-8",
+        "desc": "BUONI PASTO",
+        "count": 4,
+        "importo": 125430.76
+      },
+      {
+        "code": "90511000-2",
+        "desc": "SERVIZI DI RACCOLTA DI RIFIUTI",
+        "count": 1,
+        "importo": 123362.31
+      },
+      {
+        "code": "66600000-6",
+        "desc": "SERVIZI DI TESORERIA",
+        "count": 1,
+        "importo": 120000.0
+      },
+      {
+        "code": "71356000-8",
+        "desc": "SERVIZI TECNICI",
+        "count": 1,
+        "importo": 113369.64
+      },
+      {
+        "code": "71000000-8",
+        "desc": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE",
+        "count": 2,
+        "importo": 108000.0
+      },
+      {
+        "code": "72700000-7",
+        "desc": "SERVIZI PER RETE INFORMATICA",
+        "count": 1,
+        "importo": 104522.88
+      },
+      {
+        "code": "38430000-8",
+        "desc": "APPARECCHI PER ANALISI E RIVELAZIONE",
+        "count": 1,
+        "importo": 104522.88
+      },
+      {
+        "code": "64210000-1",
+        "desc": "SERVIZI TELEFONICI E DI TRASMISSIONE DATI",
+        "count": 1,
+        "importo": 102225.12
+      },
+      {
+        "code": "79940000-5",
+        "desc": "SERVIZI DI ORGANISMI DI RISCOSSIONE",
+        "count": 1,
+        "importo": 99000.0
+      },
+      {
+        "code": "45233140-2",
+        "desc": "LAVORI STRADALI",
+        "count": 2,
+        "importo": 96611.83
+      },
+      {
+        "code": "72400000-4",
+        "desc": "SERVIZI DI INTERNET",
+        "count": 2,
+        "importo": 90499.84
+      },
+      {
+        "code": "98000000-3",
+        "desc": "ALTRI SERVIZI DI COMUNITÀ, SOCIALI E PERSONALI",
+        "count": 1,
+        "importo": 88200.0
+      },
+      {
+        "code": "45233294-6",
+        "desc": "INSTALLAZIONE DI SEGNALI STRADALI",
+        "count": 1,
+        "importo": 86963.13
+      },
+      {
+        "code": "71632000-7",
+        "desc": "SERVIZI DI COLLAUDO TECNICO",
+        "count": 2,
+        "importo": 72067.27
+      },
+      {
+        "code": "71356100-9",
+        "desc": "SERVIZI DI CONTROLLO TECNICO",
+        "count": 1,
+        "importo": 65894.4
+      },
+      {
+        "code": "71240000-2",
+        "desc": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE",
+        "count": 2,
+        "importo": 58800.0
+      },
+      {
+        "code": "45210000-2",
+        "desc": "LAVORI GENERALI DI COSTRUZIONE DI EDIFICI",
+        "count": 1,
+        "importo": 58000.0
+      },
+      {
+        "code": "85100000-0",
+        "desc": "SERVIZI SANITARI",
+        "count": 1,
+        "importo": 48500.0
+      },
+      {
+        "code": "72322000-8",
+        "desc": "SERVIZI DI GESTIONE DATI",
+        "count": 1,
+        "importo": 48000.0
+      },
+      {
+        "code": "39161000-8",
+        "desc": "ARREDO PER SCUOLE D'INFANZIA",
+        "count": 1,
+        "importo": 45300.0
+      },
+      {
+        "code": "30211300-4",
+        "desc": "PIATTAFORME INFORMATICHE",
+        "count": 1,
+        "importo": 44400.0
+      },
+      {
+        "code": "71354100-5",
+        "desc": "SERVIZI DI CARTOGRAFIA DIGITALE",
+        "count": 1,
+        "importo": 42525.0
+      },
+      {
+        "code": "50000000-5",
+        "desc": "SERVIZI DI RIPARAZIONE E MANUTENZIONE",
+        "count": 1,
+        "importo": 40903.0
+      },
+      {
+        "code": "09130000-9",
+        "desc": "PETROLIO E DISTILLATI",
+        "count": 1,
+        "importo": 39000.0
+      },
+      {
+        "code": "71351914-3",
+        "desc": "SERVIZI ARCHEOLOGICI",
+        "count": 5,
+        "importo": 38367.26
+      },
+      {
+        "code": "30121100-4",
+        "desc": "FOTOCOPIATRICI",
+        "count": 1,
+        "importo": 35643.6
+      },
+      {
+        "code": "92312240-5",
+        "desc": "SERVIZI PRESTATI DA ARTISTI DELLO SPETTACOLO",
+        "count": 1,
+        "importo": 32700.0
+      },
+      {
+        "code": "79411000-8",
+        "desc": "SERVIZI GENERALI DI CONSULENZA GESTIONALE",
+        "count": 1,
+        "importo": 30000.0
+      },
+      {
+        "code": "39150000-8",
+        "desc": "ARREDI ED ATTREZZATURE VARIE",
+        "count": 1,
+        "importo": 28000.0
+      },
+      {
+        "code": "71354300-7",
+        "desc": "SERVIZI CATASTALI",
+        "count": 2,
+        "importo": 25112.8
+      },
+      {
+        "code": "39160000-1",
+        "desc": "ARREDO SCOLASTICO",
+        "count": 1,
+        "importo": 24590.0
+      },
+      {
+        "code": "71335000-5",
+        "desc": "STUDI DI INGEGNERIA",
+        "count": 1,
+        "importo": 24198.02
+      },
+      {
+        "code": "45111100-9",
+        "desc": "LAVORI DI DEMOLIZIONE",
+        "count": 1,
+        "importo": 23421.92
+      },
+      {
+        "code": "79212100-4",
+        "desc": "SERVIZI DI VERIFICA CONTABILE FINANZIARIA",
+        "count": 1,
+        "importo": 21600.0
+      },
+      {
+        "code": "50730000-1",
+        "desc": "SERVIZI DI RIPARAZIONE E MANUTENZIONE DI GRUPPI DI RAFFREDDAMENTO",
+        "count": 1,
+        "importo": 20692.0
+      },
+      {
+        "code": "71311220-9",
+        "desc": "SERVIZI DI INGEGNERIA STRADALE",
+        "count": 1,
+        "importo": 19800.0
+      },
+      {
+        "code": "98392000-7",
+        "desc": "SERVIZI DI TRASLOCO",
+        "count": 1,
+        "importo": 15912.0
+      },
+      {
+        "code": "72267100-0",
+        "desc": "MANUTENZIONE DI SOFTWARE DI TECNOLOGIA DELL'INFORMAZIONE",
+        "count": 1,
+        "importo": 15620.0
+      },
+      {
+        "code": "71300000-1",
+        "desc": "SERVIZI DI INGEGNERIA",
+        "count": 1,
+        "importo": 14862.36
+      },
+      {
+        "code": "71250000-5",
+        "desc": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E MISURAZIONE",
+        "count": 1,
+        "importo": 13319.23
+      },
+      {
+        "code": "72000000-5",
+        "desc": "SERVIZI INFORMATICI: CONSULENZA, SVILUPPO DI SOFTWARE, INTERNET E SUPPORTO",
+        "count": 1,
+        "importo": 11931.6
+      },
+      {
+        "code": "79211000-6",
+        "desc": "SERVIZI DI CONTABILITÀ",
+        "count": 1,
+        "importo": 11000.0
+      },
+      {
+        "code": "34114200-1",
+        "desc": "AUTOVEICOLI DELLA POLIZIA",
+        "count": 1,
+        "importo": 10500.0
+      },
+      {
+        "code": "32344280-2",
+        "desc": "RADIO PORTATILI",
+        "count": 1,
+        "importo": 9500.0
+      },
+      {
+        "code": "90919200-4",
+        "desc": "SERVIZI DI PULIZIA DI UFFICI",
+        "count": 1,
+        "importo": 8800.0
+      },
+      {
+        "code": "48771000-3",
+        "desc": "PACCHETI SOFTWARE GENERALI",
+        "count": 1,
+        "importo": 8271.6
+      },
+      {
+        "code": "79220000-2",
+        "desc": "SERVIZI FISCALI",
+        "count": 1,
+        "importo": 7900.0
+      },
+      {
+        "code": "55100000-1",
+        "desc": "SERVIZI ALBERGHIERI",
+        "count": 1,
+        "importo": 7560.0
+      },
+      {
+        "code": "92320000-0",
+        "desc": "SERVIZI DI GESTIONE DI INFRASTRUTTURE ARTISTICHE",
+        "count": 1,
+        "importo": 5838.0
+      },
+      {
+        "code": "71315400-3",
+        "desc": "SERVIZI DI COLLAUDO E VERIFICA DI EDIFICI",
+        "count": 1,
+        "importo": 4937.03
+      },
+      {
+        "code": "71314300-5",
+        "desc": "SERVIZI DI CONSULENZA IN EFFICIENZA ENERGETICA",
+        "count": 1,
+        "importo": 4600.0
+      },
+      {
+        "code": "34144000-8",
+        "desc": "AUTOVEICOLI PER USI SPECIALI",
+        "count": 1,
+        "importo": 0.0
+      }
+    ],
+    "limitation": "Aggregato per CIG comunicato e CPV; non contiene il registro CIG individuale. Nessuna deduzione su pagamenti, irregolarità o copertura integrale."
+  },
+  "bdap": {
+    "primarySource": "BDAP MOP - Progetti Opere Pubbliche - Totale (dettaglio)",
+    "license": "CC BY 4.0",
+    "dataDownloadedAt": "2026-11-05",
+    "sourceFilter": "only_2025",
+    "sourceEtlVersion": "0.2.0",
+    "etlMethod": "https://github.com/AgID/cruscotto-italia/blob/250df04201aadb378a77f5893cdbbdc6bc5a67ea/etl/sources/bdap.py",
+    "sourceRows": 93,
+    "distinctCups": 87,
+    "multiRowCups": 6,
+    "sourceCupStatesByRow": {
+      "ATTIVO": 93
+    },
+    "sentinelEndValidityRows": 93,
+    "zeroEffectiveCostRows": 81,
+    "zeroPlannedCostRows": 69,
+    "matchesProgrammeWorks": 7,
+    "matchesProgrammePurchases": 0,
+    "matchesMunicipalPnrr": 0,
+    "notInComparedRegisters": 80,
+    "records": [
+      {
+        "cup": "C52H06000120004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C52H06000130004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C52H06000140004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C53D06000050004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C56J06000140004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81B04000460006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81B08000220004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81B09000200006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81B10000210006",
+        "sourceRows": 2,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": [],
+        "differingSourceFields": [
+          "fin_enti_terr",
+          "fin_europei",
+          "fin_statali"
+        ]
+      },
+      {
+        "cup": "C81B12000220001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81B21012030001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [
+          "L00301390795202100002"
+        ],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81E14000290002",
+        "sourceRows": 2,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": [],
+        "differingSourceFields": [
+          "fin_statali"
+        ]
+      },
+      {
+        "cup": "C81E16000090001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81E17000060006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81E17000070006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81H14000220001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [
+          "L00301390795201900008"
+        ],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C81J10000060006",
+        "sourceRows": 2,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": [],
+        "differingSourceFields": [
+          "fin_enti_terr",
+          "fin_europei",
+          "fin_statali"
+        ]
+      },
+      {
+        "cup": "C82B20000090003",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C82F21000820001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C82F22000410001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C82F23000410001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83B10000370002",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83D16000350005",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83E09000020001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83E12000180001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83G05000180001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83G17000330006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83J07000190001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83J09000100006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83J10000060006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C83J11000990003",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C84B06000090006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C84E14000580004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C84H14000040004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C84H20001420006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C84I11000040005",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C84J18000000002",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C84J22000090009",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [
+          "L00301390795202200003"
+        ],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85D12000090006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85E20000560002",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85E20000570002",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85E22000260009",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [
+          "L00301390795202200005"
+        ],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85F12000020006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85I10000250006",
+        "sourceRows": 2,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": [],
+        "differingSourceFields": [
+          "fin_enti_terr",
+          "fin_europei",
+          "fin_statali"
+        ]
+      },
+      {
+        "cup": "C85I17000050002",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85I17000170005",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85J08000000004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C85J10000040004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C86C22000070009",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C86C22000080009",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C86D18000230007",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C86E10000140001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C86F22000160009",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [
+          "L00301390795202200004"
+        ],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C86F22000170009",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C86J08000170001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87B22000120009",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [
+          "L00301390795202200002"
+        ],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87D07000020001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87E08000090001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87E11000470006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87E13000260005",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87G22001010001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87G24001540001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [
+          "L00301390795202500004"
+        ],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H08000760004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H09000730001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H09000750001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H13000310004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H13000370004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H19000900001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H19000910001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H19000920001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H22001190005",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C87H23000970005",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C88B23000230002",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C88C09000120001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C88C10000140006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C88D08000050004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C88E22000180002",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C88F08000040004",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C88F12000030006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C89B06000410005",
+        "sourceRows": 2,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": [],
+        "differingSourceFields": [
+          "fin_altri",
+          "fin_enti_terr",
+          "fin_europei",
+          "fin_statali"
+        ]
+      },
+      {
+        "cup": "C89B09000220006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C89B10000110006",
+        "sourceRows": 2,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": [],
+        "differingSourceFields": [
+          "fin_enti_terr",
+          "fin_europei",
+          "fin_statali"
+        ]
+      },
+      {
+        "cup": "C89D09000090001",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C89D09000170008",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C89G19000510006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C89H17000060002",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      },
+      {
+        "cup": "C89H19000590006",
+        "sourceRows": 1,
+        "sourceCupStates": [
+          "ATTIVO"
+        ],
+        "programmeWorksCui": [],
+        "programmePurchasesCui": [],
+        "municipalPnrrSourceIds": []
+      }
+    ],
+    "limitation": "Il filtro è quello del fornitore; stato, date di validità CUP e valori non provano avanzamento lavori. Il suo ETL converte i null economici in zero e conserva righe multiple. Non effettuare somme di costi o finanziamenti senza riconciliare il significato delle righe."
+  }
+}

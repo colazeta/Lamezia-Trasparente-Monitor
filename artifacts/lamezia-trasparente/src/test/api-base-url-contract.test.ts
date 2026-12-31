@@ -10,7 +10,6 @@ const PUBLIC_API_CONSUMERS = [
   "artifacts/lamezia-trasparente/src/main.tsx",
   "artifacts/lamezia-trasparente/src/components/FeedSubscribeButton.tsx",
   "artifacts/lamezia-trasparente/src/components/admin/MigrationStatusBanner.tsx",
-  "artifacts/lamezia-trasparente/src/components/helper/CivicAssistant.tsx",
   "artifacts/lamezia-trasparente/src/hooks/useSiteStrings.ts",
   "artifacts/lamezia-trasparente/src/lib/gis.ts",
   "artifacts/lamezia-trasparente/src/lib/postImages.ts",

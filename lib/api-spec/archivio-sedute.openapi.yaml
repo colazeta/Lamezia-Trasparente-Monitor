@@ -60,6 +60,36 @@ paths:
               $ref: "#/components/headers/NoStore"
             X-Robots-Tag:
               $ref: "#/components/headers/NoIndex"
+  /archivio-sedute/{seduta}:
+    get:
+      operationId: readSessionText
+      tags: [archivio-sedute]
+      summary: Legge il testo pubblicato di una seduta
+      description: >-
+        Testo automatico della registrazione, diviso per punto all'ordine del
+        giorno. Firmato, sostituibile e ritirabile in ogni momento. I voti non
+        sono qui: il campo act rimanda alla delibera.
+      parameters:
+        - name: seduta
+          in: path
+          required: true
+          schema: {type: string, pattern: '^(?:albo|editorial)-[a-z0-9-]{1,135}$'}
+      responses:
+        "200":
+          description: Testo firmato e in corso di validità.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+            X-Robots-Tag:
+              $ref: "#/components/headers/NoIndex"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionText"
+        "204":
+          description: Nessun testo pubblicato per questa seduta.
+        "503":
+          description: Servizio spento, firma non valida o testo scaduto.
 components:
   headers:
     NoStore:
@@ -89,6 +119,65 @@ components:
           description: Identificativi unici. Ogni relazione deve risolversi nella stessa edizione.
           items:
             $ref: "#/components/schemas/Extract"
+    SessionText:
+      type: object
+      additionalProperties: false
+      required: [format, session, maker, updated, until, people, days]
+      properties:
+        format: {type: string, const: lt-seduta-1}
+        session: {type: string, pattern: '^(?:albo|editorial)-[a-z0-9-]{1,135}$'}
+        maker: {type: string, maxLength: 140, description: Programma e modello che hanno scritto il testo.}
+        updated: {type: string, format: date}
+        until: {type: string, format: date-time, description: Al massimo dieci anni.}
+        people:
+          type: array
+          description: Coppie identificativo e nome di chi risulta aver parlato.
+          items: {type: array, minItems: 2, maxItems: 2, items: {type: string, maxLength: 80}}
+        days:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            type: object
+            additionalProperties: false
+            required: [day, video, chapters]
+            properties:
+              day: {type: string, format: date}
+              video: {type: [string, "null"], pattern: '^[\w-]{11}$'}
+              chapters:
+                type: array
+                minItems: 1
+                maxItems: 200
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [key, title, act, turns]
+                  properties:
+                    key: {type: string, pattern: '^[a-z0-9-]{1,40}$'}
+                    title: {type: string, maxLength: 300}
+                    act: {type: [integer, "null"], description: Numero della delibera.}
+                    turns:
+                      type: array
+                      minItems: 1
+                      maxItems: 5000
+                      items:
+                        type: object
+                        additionalProperties: false
+                        required: [ms, who, by, text, read]
+                        properties:
+                          ms: {type: integer, minimum: 0, maximum: 86400000}
+                          who:
+                            type: [string, "null"]
+                            description: Persona dell'elenco, presidenza oppure null se non si sa.
+                          by:
+                            type: [string, "null"]
+                            enum: [presidenza, rilettura, null]
+                            description: Come si sa chi parla. Mai dalla voce.
+                          text:
+                            type: [string, "null"]
+                            maxLength: 4000
+                            description: Null se il passaggio attende una rilettura.
+                          read: {type: boolean}
     ExtractId:
       type: string
       pattern: '^[a-f0-9]{32}$'

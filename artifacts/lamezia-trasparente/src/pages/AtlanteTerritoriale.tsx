@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { useSearch } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { GeoLibreAtlasPilot } from "@/components/atlas/GeoLibreAtlasPilot";
-import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
+import { ListSkeleton, MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { isGeoLibrePilotEnabled } from "@/lib/spatial/geoLibrePilot";
 import { AtlanteTerritoriale as LeafletAtlanteTerritoriale } from "./AtlanteTerritorialeExplorer";
 
@@ -26,7 +26,13 @@ export function AtlanteTerritoriale() {
   if (params.get("tema") === "plastico") return <Plastico />;
   if (params.get("tema") === "ambiente") {
     return (
-      <Suspense fallback={<p role="status" className="p-6">Caricamento delle osservazioni ambientali…</p>}>
+      <Suspense
+        fallback={
+          <div className="civic-wrap py-6">
+            <ListSkeleton label="Caricamento delle osservazioni ambientali…" rows={6} />
+          </div>
+        }
+      >
         <Environment />
       </Suspense>
     );

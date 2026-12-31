@@ -35,6 +35,7 @@ import vivere from "@/assets/raccolte/vivere-piazza.webp";
 const Osservatorio = lazy(() => import("./obs/Osservatorio"));
 const ChiGoverna = lazy(() => import("./ChiGoverna"));
 const DecisionAgenda = lazy(() => import("./DecisionAgenda"));
+const AtlanteUnico = lazy(() => import("./atlante/AtlanteUnico"));
 const CityAgenda = lazy(() => import("./openings/CityAgenda"));
 const CityNote = lazy(() => import("./openings/CityNote"));
 const CityNumbers = lazy(() => import("./openings/CityNumbers"));
@@ -45,6 +46,11 @@ const HomeContracts = lazy(async () => ({
   default: (await import("@/components/home/HomeContracts")).HomeContracts,
 }));
 
+const participate: BranchItem = {
+  href: "/esplora/partecipa",
+  label: "Partecipa",
+  description: "Segnalazioni, richieste di documenti e proposte",
+};
 function art(i: number): CSSProperties {
   const stops = [0, 50, 100];
   return {
@@ -107,7 +113,7 @@ export function Esplora() {
           <Heart size={20} aria-hidden /> Preferiti
         </Link>
       </div>
-      <label className="lx-search">
+      <label className="lx-search civic-search">
         <Search size={20} aria-hidden />
         <input
           type="search"
@@ -130,21 +136,24 @@ export function Esplora() {
           </button>
         </>
       ) : (
-        <div className="lx-groups">
-          {groups.map((title, i) => (
-            <section key={title}>
-              <h2>{title}</h2>
-              <div className="lx-grid">
-                {collections.slice(i * 3, i * 3 + 3).map((c) => (
-                  <Link key={c.slug} href={c.href} state={{ lumeraFrom: id }}>
-                    <span className="lx-art" aria-hidden style={art(c.index)} />
-                    {c.label}
-                  </Link>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <>
+          <div className="lx-groups">
+            {groups.map((title, i) => (
+              <section key={title}>
+                <h2>{title}</h2>
+                <div className="lx-grid">
+                  {collections.slice(i * 3, i * 3 + 3).map((c) => (
+                    <Link key={c.slug} href={c.href} state={{ lumeraFrom: id }}>
+                      <span className="lx-art" aria-hidden style={art(c.index)} />
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+          <Rows items={[participate]} />
+        </>
       )}
     </div>
   );
@@ -278,16 +287,21 @@ export function Raccolta() {
         list={list}
         slug={ramo}
         title={label}
-        description={"Le mappe di Lamezia Terme: " + items.map((i) => i.label.toLowerCase()).join(", ") + "."}
+        description="Una sola mappa di Lamezia Terme per residenti, case, ambiente, mobilità, incidenti, luce, atti, cronaca ed elezioni, con la distribuzione di ogni dato."
         heading={label}
         poster={atlante}
         focus="80%"
         anchor="100%"
       >
-        <div className="ap-top">
-          <h2>Scegli una mappa</h2>
-        </div>
-        <Paths label={label} items={described(items)} wide />
+        <Suspense fallback={<Waiting label="Carico l’Atlante…" />}>
+          <AtlanteUnico />
+        </Suspense>
+        <section aria-labelledby="approfondimenti" style={{ marginTop: "2rem" }}>
+          <div className="ap-top">
+            <h2 id="approfondimenti">Approfondimenti</h2>
+          </div>
+          <Paths label={label} items={bare(items)} />
+        </section>
       </Opening>
     );
   if (ramo === "dati")

@@ -14,8 +14,9 @@ const periods = years.flatMap((start, from) =>
   })),
 );
 
-const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 });
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 2 });
 const signed = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   maximumFractionDigits: 2,
   signDisplay: "exceptZero",
 });
@@ -85,7 +86,7 @@ export function MunicipalHistory() {
         <div className="min-w-0">
           <h2
             id="storia-comunale-titolo"
-            className="font-display text-xl font-bold"
+            className="title-block"
           >
             Lamezia ai censimenti
           </h2>

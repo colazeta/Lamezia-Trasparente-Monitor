@@ -29,7 +29,7 @@
 .norma-fonti a,
 .norma-origine a {
   color: hsl(var(--primary));
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
   font-weight: 600;
 }
 :is(.norma-link, .norma-fonti a, .norma-origine a):hover {
@@ -107,7 +107,7 @@
 .norma-cronologia li > * {
   display: grid;
   padding: 0.6rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   line-height: 1.4;
 }
 .norma-cronologia a:hover {
@@ -121,7 +121,7 @@
 }
 .norma-cronologia :is(time, span) {
   color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 
 /* Confronto */
@@ -129,9 +129,8 @@
   min-width: 0;
 }
 .norma-confronto h2 {
-  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
-  font-weight: 640;
-  letter-spacing: -0.03em;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
   outline: none;
 }
 .norma-scelta {
@@ -140,7 +139,7 @@
   align-items: center;
   gap: 0.25rem 1rem;
   margin-top: 0.5rem;
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
 }
 .norma-scelta label {
   display: inline-flex;
@@ -151,10 +150,10 @@
 .norma-scelta select {
   min-height: 2.5rem;
   padding: 0 0.6rem;
-  border: 1px solid hsl(var(--muted-foreground) / 0.45);
-  border-radius: 0.5rem;
+  border: 1px solid hsl(var(--field-line));
+  border-radius: var(--radius);
   background: hsl(var(--background));
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 600;
 }
 .norma-spunta input {
@@ -177,9 +176,9 @@
   max-width: 68ch;
   margin-block: 0.75rem;
   padding: 0.65rem 0.875rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   background: hsl(var(--warning) / 0.12);
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
   line-height: 1.5;
 }
 .norma-articolo {
@@ -190,7 +189,7 @@
 .norma :is(.norma-articolo, .norma-vigente) h3 {
   max-width: 60ch;
   margin-bottom: 0.75rem;
-  font-size: 1.125rem;
+  font-size: var(--type-18);
   font-weight: 620;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -211,7 +210,7 @@
 .norma-segno {
   padding-left: 0.6rem;
   color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -267,19 +266,9 @@
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  padding-left: 3.05rem;
+  padding-left: 1.4rem;
   color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
-}
-.norma-fermi summary::before {
-  content: "+";
-  width: 1rem;
-  margin-left: -1.65rem;
-  margin-right: 0.65rem;
-  text-align: center;
-}
-.norma-fermi[open] summary::before {
-  content: "−";
+  font-size: var(--type-14);
 }
 .norma-articolo > .norma-link {
   display: inline-flex;
@@ -289,14 +278,6 @@
 }
 
 /* Testo più recente */
-.norma-cerca input {
-  width: min(100%, 26rem);
-  margin-top: 1.5rem;
-  padding: 0 0.9rem;
-  border: 1px solid;
-  border-radius: 0.6rem;
-  background: hsl(var(--background));
-}
 .norma-esito {
   margin-top: 0.75rem;
   color: hsl(var(--muted-foreground));
@@ -316,12 +297,12 @@
   align-items: baseline;
   gap: 0.15rem 0.75rem;
   color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 .norma-limiti {
   margin-top: 2rem;
   max-width: 68ch;
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
 }
 
 @media (min-width: 56rem) {
@@ -341,4 +322,8 @@
     flex-direction: column;
     padding-top: 0.2rem;
   }
+}
+.norma-cerca {
+  max-width: 26rem;
+  margin-top: 1.5rem;
 }

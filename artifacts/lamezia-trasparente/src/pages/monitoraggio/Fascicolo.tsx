@@ -20,6 +20,7 @@ import {
   revisioni,
   fasi,
   giorno,
+  nome,
   schedaTesto,
   valore,
   type Fascicolo,
@@ -249,6 +250,7 @@ export function Dettaglio({
   preferita?: Verifica;
 }) {
   const Icon = fase ? BookmarkCheck : Bookmark;
+  const [titolo, codice] = nome(f);
   function scarica() {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(
@@ -263,8 +265,8 @@ export function Dettaglio({
     : f.verifiche;
   return (
     <article className="mc-detail" aria-label={f.titolo}>
-      <h3>{f.titolo}</h3>
-      {f.contesto && <p className="mc-context">{f.contesto}</p>}
+      <h3>{titolo}</h3>
+      {codice && <p className="mc-context">{codice}</p>}
       <div className="mc-tools">
         <button
           type="button"
@@ -276,7 +278,6 @@ export function Dettaglio({
         </button>
         {/^(?:cup:[A-Z]\d{2}[A-Z]\d{11}|cig:[A-Z0-9]{10})$/.test(f.id) && (
           <Link
-            className="mc-more"
             href={"/monitoraggio?incrocio=" + encodeURIComponent(f.id.slice(4))}
           >
             Cerca atti collegati
@@ -285,7 +286,6 @@ export function Dettaglio({
         <Copia link testo={() => assoluto("/monitoraggio?fascicolo=" + encodeURIComponent(f.id))} />
         {usaSchedeLocali() && f.verifiche.some((v) => v.codice === "cronologie") && (
           <Link
-            className="mc-more"
             href={"/monitoraggio/nuovo?fascicolo=" + encodeURIComponent(f.id)}
           >
             Aggiungi appunti

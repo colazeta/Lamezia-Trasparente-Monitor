@@ -1,3 +1,4 @@
+import { zonaDiSezione } from "@/lib/zoneCitta";
 import census from "@/data/casa/micro.json?raw";
 import maps from "@/data/casa/fogli.json?raw";
 import links from "@/data/casa/strade.json?raw";
@@ -72,7 +73,9 @@ export const display = (layer: Selection["layer"], id: string) =>
     ? roadName(id)
     : layer === "fogli"
       ? "Foglio " + id
-      : "Sezione " + numberOf(id);
+      : [zonaDiSezione(id)?.nome, "sezione " + numberOf(id)]
+          .filter(Boolean)
+          .join(", ");
 const norm = (s: string) =>
   s
     .normalize("NFD")

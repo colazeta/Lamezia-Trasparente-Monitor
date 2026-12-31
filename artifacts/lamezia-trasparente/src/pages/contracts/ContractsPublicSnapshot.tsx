@@ -113,7 +113,7 @@ export function ContractsPublicSnapshot({ fallback, inputRef, onReset }: {
 
   return (
     <section aria-labelledby="contratti-copia-titolo" className="space-y-3">
-      <h2 id="contratti-copia-titolo" className="text-xl font-semibold">Cerca nell’ultima copia pubblicata</h2>
+      <h2 id="contratti-copia-titolo" className="title-block">Cerca nell’ultima copia pubblicata</h2>
       <p>Questa copia del {formatDateTime(snapshot.generatedAt)} include {snapshot.rows.length} CIG da fonti pubbliche. Non è un elenco completo.</p>
       <p className="text-sm text-muted-foreground" id="contratti-copia-limiti">
         Registro temporaneamente indisponibile. La copia consente solo la ricerca testuale. I segnali e gli altri filtri non si applicano.

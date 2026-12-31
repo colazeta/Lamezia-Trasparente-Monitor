@@ -6,7 +6,7 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-size: .8125rem;
+  font-size: var(--type-13);
   font-weight: 650;
 }
 .spesa-doors {
@@ -62,16 +62,16 @@
 .spesa-head h2 {
   margin: 0;
   line-height: 1.5;
-  font-size: clamp(1.0625rem, 5.13vw, 1.25rem);
-  font-weight: 750;
+  font-size: clamp(1.125rem, 5.25vw, 1.5rem);
+  font-weight: 710;
   letter-spacing: -.045em;
 }
 .spesa-head a,
 .spesa-recent > a,
 .spesa-page .ap-column svg,
 .spesa-doors a:hover strong { color: hsl(var(--primary)); }
-.spesa-head a { font-size: .78125rem; }
-.spesa-recent > a { margin-top: 6px; font-size: .875rem; }
+.spesa-head a { font-size: var(--type-12); }
+.spesa-recent > a { margin-top: 6px; font-size: var(--type-14); }
 .spesa-recent li + li { border-top: 1px solid hsl(var(--border)); }
 .spesa-recent li a {
   display: grid;
@@ -81,7 +81,7 @@
   padding-block: 11px;
   min-height: 80px;
   color: hsl(var(--muted-foreground));
-  font-size: .75rem;
+  font-size: var(--type-12);
   line-height: 1.35;
 }
 .spesa-detail { display: grid; gap: 4px; }
@@ -89,7 +89,7 @@
 .spesa-detail small:empty { display: none; }
 .spesa-detail strong,
 .spesa-value b {
-  font-size: .9375rem;
+  font-size: var(--type-15);
   letter-spacing: -.025em;
   color: hsl(var(--foreground));
 }
@@ -104,11 +104,11 @@
 .spesa-recent > a:hover { text-decoration: underline; }
 @media (width <= 360px) {
   .spesa-doors { grid-template-columns: 1.45fr 1fr .8fr; }
-  .spesa-head a { font-size: .75rem; gap: 3px; }
+  .spesa-head a { font-size: var(--type-12); gap: 3px; }
   .spesa-recent li a { column-gap: 5px; }
 }
 @media (width > 880px) {
-  .spesa-head a { font-size: .875rem; }
+  .spesa-head a { font-size: var(--type-14); }
   .spesa-doors {
     display: block;
     margin: 0 0 clamp(26px, 4.6vh, 60px);
@@ -126,25 +126,25 @@
   .spesa-stamp {
     min-width: 34px;
     color: hsl(var(--brand));
-    font: italic 1.875rem Georgia, serif;
+    font: italic var(--type-28) Georgia, serif;
   }
-  .spesa-doors strong { font-size: 1.25rem; }
+  .spesa-doors strong { font-size: var(--type-20); }
   .spesa-doors small {
     display: block;
     margin-top: 4px;
     color: hsl(var(--muted-foreground));
-    font-size: .875rem;
+    font-size: var(--type-14);
     line-height: 1.35;
   }
   .spesa-doors svg { display: block; flex-shrink: 0; margin-left: auto; }
-  .spesa-head h2 { font-size: clamp(1.5625rem,2.14vw,2.125rem); }
+  .spesa-head h2 { font-size: clamp(1.6875rem,2.45vw,2.5rem); }
   .spesa-head { padding-bottom: 8px; }
   .spesa-recent li a {
     padding-block: 14px;
     min-height: 92px;
     column-gap: 14px;
-    font-size: .8125rem;
+    font-size: var(--type-13);
   }
-  .spesa-detail strong { font-size: 1rem; }
-  .spesa-value b { font-size: 1.0625rem; }
+  .spesa-detail strong { font-size: var(--type-16); }
+  .spesa-value b { font-size: var(--type-17); }
 }

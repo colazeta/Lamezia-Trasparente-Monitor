@@ -2,8 +2,8 @@ import { LAMEZIA_CLIMATE_DATA } from "@/data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_DATA } from "@/data/lameziaAirTraffic";
 import residents from "@/data/generated/lameziaIstatResidentsReference.json";
 
-// Le tre serie di Lamezia in numeri: Oggi e la raccolta Dati leggono da qui.
-export const fmt=(n:number)=>n.toLocaleString("it-IT",{maximumFractionDigits:1});
+// Le tre serie di Lamezia in numeri, nell’apertura della raccolta Dati.
+export const fmt=(n:number)=>n.toLocaleString("it-IT",{maximumFractionDigits:1,useGrouping:"always"});
 const signed=(n:number)=>(n>0?"+":"")+fmt(n);
 export const short=(iso:string,monthOnly=false)=>new Date(iso+"T12:00Z").toLocaleDateString("it-IT",{
   day:monthOnly?undefined:"numeric",month:"short",year:"numeric",timeZone:"Europe/Rome"

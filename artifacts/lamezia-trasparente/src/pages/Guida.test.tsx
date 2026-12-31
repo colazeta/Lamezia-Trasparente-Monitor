@@ -2,7 +2,6 @@ import axe from "axe-core";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
-import { CivicHelperProvider } from "@/components/helper/CivicHelperContext";
 import { BRANCHES, OFF_MENU } from "@/components/layout/branches";
 import {
   COUNCIL_SESSION_V0_DEMO_PATH,
@@ -15,9 +14,7 @@ function visit(suffix = "") {
   window.history.replaceState(null, "", "/guida/" + suffix);
   const { container } = render(
     <Router>
-      <CivicHelperProvider>
-        <Guida />
-      </CivicHelperProvider>
+      <Guida />
     </Router>,
   );
   const nav = screen.getByRole("navigation", { name: "Pagine del sito" });
@@ -58,7 +55,7 @@ describe("Mappa del sito", () => {
       within(nav).getByRole("link", { name: "Programma del sindaco" }),
     ).toHaveAttribute("href", "/promessometro");
     expect(
-      within(nav).getByRole("link", { name: "Atlante dei temi" }),
+      within(nav).getByRole("link", { name: "Temi" }),
     ).toHaveAttribute("href", "/temi");
     expect(fetch).not.toHaveBeenCalled();
     expect(

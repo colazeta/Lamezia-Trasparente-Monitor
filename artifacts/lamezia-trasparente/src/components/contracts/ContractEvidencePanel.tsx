@@ -19,7 +19,7 @@ export function ContractEvidencePanel({
             <ShieldCheck className="h-3.5 w-3.5" />
             Fonti e metodo
           </span>
-          <h2 className="mt-2 font-display text-lg font-bold tracking-tight">
+          <h2 className="title-block mt-2">
             Verifica le fonti del fascicolo
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

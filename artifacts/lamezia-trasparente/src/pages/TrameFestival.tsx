@@ -74,7 +74,7 @@ export function TrameFestival() {
           <div>
             <h2
               id="trame-public-cards"
-              className="font-display text-2xl font-bold tracking-tight"
+              className="title-section"
             >
               Idee, proposte e analisi approvate
             </h2>

@@ -10,7 +10,6 @@ import { AtlasSwitcher } from "../AtlasShell";
 import { Air, Details, SirFacts, Sources } from "./Evidence";
 import ObservationMap from "./Map";
 import {
-  cellLocation,
   geo,
   relative,
   hour,
@@ -24,11 +23,12 @@ import {
   type Episode,
 } from "./model";
 import { useFeed } from "./useFeed";
+import { partialAcquisitionMessage } from "./monitorStatus";
 import "./observatory.css";
 
 const modes = {
   events: "Episodi",
-  zones: "Zone ricorrenti",
+  zones: "Zone",
   air: "Aria e vento",
 };
 type Mode = keyof typeof modes;
@@ -209,9 +209,7 @@ export default function Explorer() {
       </div>
       {(feed.problems.length > 0 || feed.missing.length > 0) && (
         <p className="oa-note" role="status">
-          Acquisizione parziale. {feed.problems.join(", ")} ·{" "}
-          {feed.missing.length} cicli da recuperare. Restano visibili i dati
-          precedenti.
+          {partialAcquisitionMessage(feed.problems, feed.missing.length)}
         </p>
       )}
       {repeat && (
@@ -287,10 +285,8 @@ export default function Explorer() {
           </div>
           {mode === "zones" ? (
             <p className="oa-hint">
-              Celle di circa 1 km² con osservazioni in almeno due giorni
-              distinti. Le distanze partono dal centro della cella. Il calore
-              persistente può produrre più segnali. Le celle non misurano il
-              rischio.
+              Zone con segnali in almeno due giorni. Le più estese ne raccolgono
+              di più: i giorni non misurano il rischio.
             </p>
           ) : (
             <p className="oa-hint">
@@ -402,7 +398,7 @@ export default function Explorer() {
                       {zoneList
                         ? "Zone ricorrenti"
                         : cell
-                          ? "Zona " + cell.id
+                          ? cell.name
                           : "Registro degli episodi"}
                     </h2>
                     {cell ? (
@@ -437,8 +433,7 @@ export default function Explorer() {
                             onClick={() => toCell(c.id)}
                           >
                             <span>
-                              <b>Zona {c.id}</b>
-                              <small>{cellLocation(c.id)}</small>
+                              <b>{c.name}</b>
                               <small>
                                 {c.list.length} episodi · {c.years}{" "}
                                 {c.years === 1 ? "anno" : "anni"}

@@ -1,11 +1,10 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
-import { Newspaper, Search, Video, X } from "lucide-react";
+import { BookOpen, Newspaper, Search, Video, X } from "lucide-react";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { SessionsCalendar, labelForMonth } from "./SessionsCalendar";
 import "./sessionsCalendar.css";
-import { SessionProgramme } from "./SessionProgramme";
-import { SlidersHorizontal } from "lucide-react";
+import { SessionProgramme, selectProgramme } from "./SessionProgramme";
 import "./sessionRegister.css";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,9 +14,10 @@ import {
 } from "@/components/launch/CouncilSessionV0Card";
 import { formatSessionDate } from "@/components/launch/UpcomingSessions";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
+import { summaryOf } from "@/data/sessionSummaries";
 import { summarizeReviewedCommissions } from "@/lib/reviewedCommissionSummary";
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 12;
 const reviewedRecords = councilSessionV0ReviewedRecords.filter(
   (session) => !session.isDemoFixture,
 );
@@ -66,6 +66,11 @@ function sessionDayKeys(value: string | null) {
 const searchableRecords = reviewedRecords.map((record) => ({
   record,
   day: civilDayKey(officialSessionDate(record)),
+  // In elenco il giorno dei giornali vale quando manca l’avviso. Nel calendario no.
+  listDay:
+    civilDayKey(officialSessionDate(record)) ??
+    summaryOf(record.id)?.day ??
+    null,
   days: sessionDayKeys(record.scheduledAt.value),
   text: normalize(
     [
@@ -96,9 +101,14 @@ const months = [
   ),
 ].sort();
 const typeOptions = [
-  ["", "Tutti"],
+  ["", "Tutte"],
   ["consiglio", "Consiglio"],
   ["commissioni", "Commissioni"],
+] as const;
+const contentOptions = [
+  ["riassunto", "Con riassunto", BookOpen],
+  ["video", "Con video", Video],
+  ["articoli", "Con articoli", Newspaper],
 ] as const;
 const formatDay = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "long",
@@ -110,25 +120,37 @@ function bySchedule(
   a: (typeof searchableRecords)[number],
   b: (typeof searchableRecords)[number],
 ) {
-  if (!a.day || !b.day) return Number(!!b.day) - Number(!!a.day);
+  if (!a.listDay || !b.listDay) return Number(!!b.listDay) - Number(!!a.listDay);
   return (
-    b.day.localeCompare(a.day) ||
-    Date.parse(a.record.scheduledAt.value!) -
-      Date.parse(b.record.scheduledAt.value!)
+    b.listDay.localeCompare(a.listDay) ||
+    (Date.parse(a.record.scheduledAt.value ?? "") || 0) -
+      (Date.parse(b.record.scheduledAt.value ?? "") || 0)
   );
 }
 
+/** Le schede di fila, con un titolo ogni volta che cambia il mese. */
+function byMonth(entries: typeof searchableRecords) {
+  const groups: { month: string; entries: typeof searchableRecords }[] = [];
+  for (const entry of entries) {
+    const month = entry.listDay?.slice(0, 7) ?? "";
+    const last = groups.at(-1);
+    if (last?.month === month) last.entries.push(entry);
+    else groups.push({ month, entries: [entry] });
+  }
+  return groups;
+}
+
+/**
+ * Tutte le sedute in un solo elenco: prima quelle in arrivo, poi le altre per
+ * mese. Il calendario accanto serve a scegliere il giorno, non è un’altra lista.
+ */
 export function ReviewedSessionsArchive({
-  programme = false,
-  archiveLink,
-  upcoming,
   sourceNote,
+  footer,
   showAdvancedFilters = false,
 }: {
-  programme?: boolean;
-  archiveLink?: ReactNode;
-  upcoming?: ReactNode;
   sourceNote?: ReactNode;
+  footer?: ReactNode;
   showAdvancedFilters?: boolean;
 }) {
   const search = useSearch();
@@ -138,9 +160,7 @@ export function ReviewedSessionsArchive({
     typeOptions.find(([key]) => key === params.get("tipo"))?.[0] ?? "";
   const requestedContent = params.get("contenuti");
   const content =
-    requestedContent === "articoli" || requestedContent === "video"
-      ? requestedContent
-      : "";
+    contentOptions.find(([key]) => key === requestedContent)?.[0] ?? "";
   const onlyUndated = params.get("senzaData") === "1";
   const requested = params.get("giorno") ?? "";
   const selectedDay =
@@ -176,6 +196,7 @@ export function ReviewedSessionsArchive({
     )
       continue;
     const { articles, media } = entry.record.contextResearch;
+    if (content === "riassunto" && !summaryOf(entry.record.id)) continue;
     if (content === "articoli" && !articles.length) continue;
     if (
       content === "video" &&
@@ -198,17 +219,17 @@ export function ReviewedSessionsArchive({
     }
   }
   const allMatches = [...exact.sort(bySchedule), ...other.sort(bySchedule)];
-  const undatedCount = allMatches.filter(({ day }) => !day).length;
+  const undatedCount = allMatches.filter(({ listDay }) => !listDay).length;
   const month =
     selectedMonth ||
     allMatches.find(({ day }) => day)?.day?.slice(0, 7) ||
     months[months.length - 1];
-  const matches = allMatches.filter(({ day }) =>
+  const matches = allMatches.filter(({ day, listDay }) =>
     onlyUndated
-      ? !day
+      ? !listDay
       : selectedDay
         ? selectedDay === day
-        : !selectedMonth || day?.startsWith(selectedMonth + "-"),
+        : !selectedMonth || listDay?.startsWith(selectedMonth + "-"),
   );
   const hasSelection = Boolean(selectedMonth || onlyUndated);
   const filtered = hasSelection || !!content || !!type || tokens.length > 0;
@@ -220,23 +241,21 @@ export function ReviewedSessionsArchive({
         ? labelForMonth(selectedMonth)
         : "";
 
-  const [filters, setFilters] = useState(!!type);
-  const view =
-    params.get("vista") ||
-    (selectedMonth ? "calendario" : "") ||
-    (filtered ||
-    query ||
-    (typeof window !== "undefined" &&
-      window.location.hash === "#archivio-sedute")
-      ? "archivio"
-      : "prossime");
-  const mode = !programme
-    ? "classic"
-    : view === "calendario" || view === "prossime"
-      ? view
-      : "archivio";
+  // Senza una ricerca, le sedute in arrivo stanno in cima e non si ripetono sotto.
+  const upcoming =
+    hasSelection || content || query
+      ? []
+      : selectProgramme(
+          matches.map((entry) => entry.record),
+          Date.now(),
+        ).map(({ record }) => record);
+  const listed = upcoming.length
+    ? matches.filter(({ record }) => !upcoming.includes(record))
+    : matches;
   function update(values: Record<string, string>, clearDate = false) {
     const url = new URL(window.location.href);
+    // «vista» distingueva tre elenchi delle stesse sedute.
+    url.searchParams.delete("vista");
     if (clearDate) calendarKeys.forEach((key) => url.searchParams.delete(key));
     for (const [name, value] of Object.entries(values)) {
       if (value) url.searchParams.set(name, value);
@@ -249,7 +268,6 @@ export function ReviewedSessionsArchive({
   return (
     <section
       id="archivio-sedute"
-      data-view={mode}
       className="sessions-archive mb-8 scroll-mt-24"
       aria-labelledby="reviewed-sessions-title"
     >
@@ -257,29 +275,15 @@ export function ReviewedSessionsArchive({
         Cerca nell’archivio
       </h2>
       <div className="sessions-toolbar">
-        {programme && (
-          <div className="sp-nav" role="group" aria-label="Vista sedute">
-            {["Prossime", "Calendario", "Archivio"].map((label) => (
-              <button
-                type="button"
-                key={label}
-                aria-pressed={mode === label.toLowerCase()}
-                onClick={() => update({ vista: label.toLowerCase() }, true)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        )}
         <div
-          className="sessions-search"
+          className="sessions-search civic-search"
           role="search"
           aria-label="Archivio delle sedute"
         >
           <label htmlFor="archivio-sedute-ricerca" className="sr-only">
             Data, commissione o argomento
           </label>
-          <Search size={19} aria-hidden="true" />
+          <Search size={18} aria-hidden="true" />
           <Input
             ref={searchInput}
             id="archivio-sedute-ricerca"
@@ -288,80 +292,44 @@ export function ReviewedSessionsArchive({
             placeholder="Data, commissione o argomento"
             value={query}
             maxLength={160}
-            onChange={(event) =>
-              update({
-                q: event.currentTarget.value,
-                ...(mode === "prossime" ? { vista: "" } : {}),
-              })
-            }
+            onChange={(event) => update({ q: event.currentTarget.value })}
           />
         </div>
-        {programme && (
-          <button
-            type="button"
-            className="sp-filter"
-            aria-label="Filtra per organo"
-            aria-expanded={filters}
-            onClick={() => setFilters(!filters)}
-          >
-            <SlidersHorizontal size={19} />
-          </button>
-        )}
-        <div
-          data-open={!programme || filters}
-          className="sessions-types"
-          role="group"
-          aria-label="Tipo di seduta"
-        >
-          {typeOptions.map(([value, label]) => (
-            <button
-              type="button"
-              key={value}
-              aria-pressed={type === value}
-              onClick={() =>
-                update({
-                  tipo: value,
-                  ...(mode === "prossime" ? { vista: "prossime" } : {}),
-                })
-              }
-            >
-              {label}
-            </button>
-          ))}
+        <div className="sessions-choices">
+          <div role="group" aria-label="Tipo di seduta">
+            {typeOptions.map(([value, label]) => (
+              <button
+                type="button"
+                key={value}
+                aria-pressed={type === value}
+                onClick={() => update({ tipo: value })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label="Che cosa c’è nella scheda">
+            {contentOptions.map(([value, label, Icon]) => (
+              <button
+                type="button"
+                key={value}
+                aria-pressed={content === value}
+                onClick={() =>
+                  update({ contenuti: content === value ? "" : value })
+                }
+              >
+                <Icon size={16} aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-        {(filtered || query) && (
-          <button
-            className="sessions-clear"
-            type="button"
-            onClick={() => {
-              update({ q: "", tipo: "", contenuti: "" }, true);
-              searchInput.current?.focus();
-            }}
-          >
-            <X size={16} aria-hidden="true" />
-            Azzera
-          </button>
-        )}
       </div>
-      {mode === "prossime" && (
-        <SessionProgramme
-          records={matches.map((x) => x.record)}
-          noticeDays={noticeDays}
-        />
-      )}
       <div className="sessions-index">
         <div className="sessions-calendar-column">
           {month && (
             <SessionsCalendar
-              initiallyExpanded={params.get("vista") === "calendario"}
-              key={
-                String(params.get("vista") === "calendario") +
-                type +
-                "-" +
-                content +
-                "-" +
-                Boolean(query)
-              }
+              key={type + "-" + content + "-" + Boolean(query)}
               records={allMatches}
               month={month}
               months={months}
@@ -390,32 +358,9 @@ export function ReviewedSessionsArchive({
           )}
         </div>
         <div className="sessions-results">
-          <div
-            className="sessions-media-filter"
-            role="group"
-            aria-label="Copertura editoriale"
-          >
-            <button
-              type="button"
-              aria-pressed={content === "articoli"}
-              onClick={() =>
-                update({ contenuti: content === "articoli" ? "" : "articoli" })
-              }
-            >
-              <Newspaper size={16} aria-hidden="true" />
-              Con articoli
-            </button>
-            <button
-              type="button"
-              aria-pressed={content === "video"}
-              onClick={() =>
-                update({ contenuti: content === "video" ? "" : "video" })
-              }
-            >
-              <Video size={16} aria-hidden="true" />
-              Con video
-            </button>
-          </div>
+          {upcoming.length > 0 && (
+            <SessionProgramme records={upcoming} noticeDays={noticeDays} />
+          )}
           {rangeLabel && (
             <div className="sessions-selected">
               <strong>{rangeLabel}</strong>
@@ -424,58 +369,79 @@ export function ReviewedSessionsArchive({
               </button>
             </div>
           )}
-          <p className="sessions-result-count" role="status">
-            {matches.length === 0
-              ? "Nessuna scheda trovata. Prova con un’altra parola o una data."
-              : filtered
-                ? `${matches.length} ${matches.length === 1 ? "scheda trovata" : "schede trovate"}`
-                : `${matches.length} schede in archivio`}
-            {!hasSelection &&
-              exact.length > 0 &&
-              other.length > 0 &&
-              ". Prima le schede del giorno cercato, poi le altre corrispondenze."}
-          </p>
+          <div className="sessions-count">
+            <p
+              className={filtered ? "sessions-result-count" : "sr-only"}
+              role="status"
+            >
+              {matches.length === 0
+                ? "Nessuna scheda trovata. Prova con un’altra parola o una data."
+                : filtered
+                  ? `${matches.length} ${matches.length === 1 ? "scheda trovata" : "schede trovate"}`
+                  : `${matches.length} sedute`}
+              {!hasSelection &&
+                exact.length > 0 &&
+                other.length > 0 &&
+                ". Prima le schede del giorno cercato, poi le altre corrispondenze."}
+            </p>
+            {(filtered || query) && (
+              <button
+                className="sessions-clear"
+                type="button"
+                onClick={() => {
+                  update({ q: "", tipo: "", contenuti: "" }, true);
+                  searchInput.current?.focus();
+                }}
+              >
+                <X size={16} aria-hidden="true" />
+                Azzera
+              </button>
+            )}
+          </div>
           <div className="sessions-agenda">
-            {matches.slice(0, visibleCount).map(({ record }) => (
-              <CouncilSessionV0SummaryCard
-                key={record.id}
-                session={record}
-                archiveQuery={tokens.length > 0 ? query : undefined}
-                archiveSearch={search || undefined}
-                noticeScope={
-                  record.provenance?.noticeId
-                    ? (noticeDays.get(record.provenance.noticeId)?.size ?? 0) >
-                      1
-                      ? "multiple"
-                      : "single"
-                    : undefined
-                }
-              />
+            {byMonth(listed.slice(0, visibleCount)).map((group, index) => (
+              <section key={group.month + index}>
+                <h3 className="sessions-month-name">
+                  {group.month
+                    ? labelForMonth(group.month)
+                    : "Senza una data ufficiale"}
+                </h3>
+                {group.entries.map(({ record }) => (
+                  <CouncilSessionV0SummaryCard
+                    key={record.id}
+                    session={record}
+                    archiveQuery={tokens.length > 0 ? query : undefined}
+                    archiveSearch={search || undefined}
+                    noticeScope={
+                      record.provenance?.noticeId
+                        ? (noticeDays.get(record.provenance.noticeId)?.size ??
+                            0) > 1
+                          ? "multiple"
+                          : "single"
+                        : undefined
+                    }
+                  />
+                ))}
+              </section>
             ))}
           </div>
-          {visibleCount < matches.length && (
+          {visibleCount < listed.length && (
             <Button
               className="my-4 min-h-11 w-full"
               variant="outline"
               type="button"
               onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
             >
-              Mostra altre schede
+              Mostra altre sedute
             </Button>
           )}
         </div>
-        {!programme && !filtered && (
-          <div className="sessions-extra">
-            {upcoming}
-            {sourceNote}
-          </div>
-        )}
       </div>
-      {archiveLink}
-      {programme && !filtered && sourceNote}
+      {!filtered && sourceNote}
+      {!filtered && footer}
       <details className="border-y border-border text-sm leading-6 text-muted-foreground marker:text-primary">
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground">
-          Copertura delle schede raccolte
+          Che cosa c’è e che cosa manca
         </summary>
         <p id="archivio-sedute-limiti">
           L’archivio è parziale. Le segnalazioni senza fonte istituzionale sono

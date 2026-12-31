@@ -16,14 +16,6 @@ vi.mock("@/components/admin/MigrationStatusBanner", () => ({
   MigrationStatusBanner: () => null,
 }));
 
-vi.mock("@/components/helper/CivicHelperFAB", () => ({
-  CivicHelperFAB: () => null,
-}));
-
-vi.mock("@/components/helper/CivicHelperOverlays", () => ({
-  CivicHelperOverlays: () => null,
-}));
-
 function renderLayout(path = "/") {
   window.history.pushState({}, "", path);
 

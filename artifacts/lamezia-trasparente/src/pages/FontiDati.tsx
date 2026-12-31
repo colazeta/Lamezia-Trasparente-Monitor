@@ -93,7 +93,7 @@ export function FontiDati() {
             quali dati possono mancare.
           </p>
           <Link href="/stato-monitoraggio">
-            Stato del monitoraggio <ArrowRight size={17} aria-hidden="true" />
+            Stato delle fonti <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </SectionCover>
 

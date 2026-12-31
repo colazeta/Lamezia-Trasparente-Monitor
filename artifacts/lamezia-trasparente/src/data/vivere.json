@@ -463,6 +463,17 @@
       ],
       "precision": "strada",
       "geoSource": "https://icperripitagoradonmilani.edu.it/indirizzo-di-studio/maggiore-perri/"
+    },
+    "santuario-sant-antonio": {
+      "name": "Santuario di Sant’Antonio di Padova",
+      "area": "Nicastro",
+      "address": "Piazza Sant’Antonio",
+      "point": [
+        38.97389,
+        16.32302
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/1373611167"
     }
   },
   "events": [
@@ -1924,23 +1935,6 @@
       "series": "Tempo nostro"
     },
     {
-      "id": "bresh-30",
-      "title": "Bresh",
-      "category": "Musica",
-      "place": "numistrano",
-      "start": "2026-12-30",
-      "cost": "unknown",
-      "sources": [
-        "https://www.lameziaterme.it/lamezia-terme-protagonista-del-capodanno-di-rai-radio2/",
-        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/17/il-29-e-30-dicembre-concerti-organizzati-su-corso-numistrano-per-il-3-gennaio-in-piazza-5-dicembre/70901/",
-        "https://www.lametino.it/ultimora/lamezia-il-29-dicembre-samurai-jay-e-il-30-dicembre-bresh-confermata-presenza-di-tony-effe.html",
-        "https://www.lametino.it/ultimora/capodanno-a-lamezia-palco-montato-samurai-jay-e-bresh-anticiperanno-la-notte-di-san-silvestro.html",
-        "https://www.corrieredilamezia.it/attualita/2026_12_26/capodanno-calabrese-straordinario-con-radio-2-dal-27-dicembre-cambia-la-viabilita-a-lamezia-terme-ecco-divieti-e-strade-interessate_69577/"
-      ],
-      "checked": "2026-12-29",
-      "note": "L’orario non è indicato nelle fonti controllate. Viabilità: chiusure in alcune strade del centro dalle 12 a mezzanotte."
-    },
-    {
       "id": "visita-30-1100",
       "title": "Visita accompagnata al museo",
       "category": "Arte",
@@ -1986,6 +1980,19 @@
       "series": "Ritrovarsi al Museo"
     },
     {
+      "id": "amore-e-distruzione-2026-12-30",
+      "title": "Amore e distruzione",
+      "category": "Libri",
+      "place": "chiostro",
+      "start": "2026-12-30T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/amore-distruzione-danilo-sirianni-presenta-lamezia-suo-primo-romanzo/"
+      ],
+      "checked": "2026-12-30",
+      "note": "Presentazione del romanzo di Danilo Sirianni al Chiostro Caffè Letterario."
+    },
+    {
       "id": "50aab594540b2b62",
       "title": "Era meglio domani",
       "category": "Cinema",
@@ -1998,6 +2005,25 @@
       ],
       "checked": "2026-12-27",
       "note": "Ingresso incluso per i soci UNA. Tessera da 10 euro sul posto, valida per le tre proiezioni."
+    },
+    {
+      "id": "bresh-30",
+      "title": "Bresh",
+      "category": "Musica",
+      "place": "numistrano",
+      "start": "2026-12-30T21:00",
+      "end": "2026-12-30T22:00",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/capodanno-a-lamezia-terme-bresh",
+        "https://www.lameziaterme.it/lamezia-terme-protagonista-del-capodanno-di-rai-radio2/",
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/17/il-29-e-30-dicembre-concerti-organizzati-su-corso-numistrano-per-il-3-gennaio-in-piazza-5-dicembre/70901/",
+        "https://www.lametino.it/ultimora/lamezia-il-29-dicembre-samurai-jay-e-il-30-dicembre-bresh-confermata-presenza-di-tony-effe.html",
+        "https://www.lametino.it/ultimora/capodanno-a-lamezia-palco-montato-samurai-jay-e-bresh-anticiperanno-la-notte-di-san-silvestro.html",
+        "https://www.corrieredilamezia.it/attualita/2026_12_26/capodanno-calabrese-straordinario-con-radio-2-dal-27-dicembre-cambia-la-viabilita-a-lamezia-terme-ecco-divieti-e-strade-interessate_69577/"
+      ],
+      "checked": "2026-12-30",
+      "note": "La serata comprende artisti lametini e DJ set. Viabilità: chiusure in alcune strade del centro dalle 12 a mezzanotte."
     },
     {
       "id": "spiritual-front-30",
@@ -2014,22 +2040,6 @@
       "series": "Sound & Vision",
       "note": "Concerto in versione acustica.",
       "checked": "2026-12-25"
-    },
-    {
-      "id": "capodanno-radio2-31",
-      "title": "Capodanno con Tony Effe, Anna Tatangelo e Luigi Strangis",
-      "category": "Musica",
-      "place": "numistrano",
-      "start": "2026-12-31",
-      "cost": "unknown",
-      "sources": [
-        "https://calabriastraordinaria.it/en/events/new-years-eve-minute-by-minute",
-        "https://www.lametino.it/ultimora/lamezia-il-29-dicembre-samurai-jay-e-il-30-dicembre-bresh-confermata-presenza-di-tony-effe.html",
-        "https://www.lametino.it/ultimora/capodanno-a-lamezia-palco-montato-samurai-jay-e-bresh-anticiperanno-la-notte-di-san-silvestro.html",
-        "https://www.corrieredilamezia.it/attualita/2026_12_26/capodanno-calabrese-straordinario-con-radio-2-dal-27-dicembre-cambia-la-viabilita-a-lamezia-terme-ecco-divieti-e-strade-interessate_69577/"
-      ],
-      "checked": "2026-12-29",
-      "note": "Sul palco anche Nicola Fasano. Dalle 23 collegamento in diretta con Rai Radio2. Viabilità: chiusure in alcune strade del centro dalle 12 a mezzanotte."
     },
     {
       "id": "mulino-racconto31",
@@ -2105,6 +2115,26 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "capodanno-radio2-31",
+      "title": "Capodanno con Tony Effe, Anna Tatangelo e Luigi Strangis",
+      "category": "Musica",
+      "place": "numistrano",
+      "start": "2026-12-31T23:45",
+      "end": "2027-01-01T01:00",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/capodanno-a-lamezia-terme",
+        "https://calabriastraordinaria.it/en/events/new-years-eve-minute-by-minute",
+        "https://www.lametino.it/ultimora/lamezia-il-29-dicembre-samurai-jay-e-il-30-dicembre-bresh-confermata-presenza-di-tony-effe.html",
+        "https://www.lametino.it/ultimora/capodanno-a-lamezia-palco-montato-samurai-jay-e-bresh-anticiperanno-la-notte-di-san-silvestro.html",
+        "https://www.corrieredilamezia.it/attualita/2026_12_26/capodanno-calabrese-straordinario-con-radio-2-dal-27-dicembre-cambia-la-viabilita-a-lamezia-terme-ecco-divieti-e-strade-interessate_69577/",
+        "https://www.corrieredilamezia.it/cultura/2026_12_29/la-calabria-a-poche-ore-dal-piu-grande-capodanno-diffuso-ditalia-sette-citta-ununica-grande-festa_69675/",
+        "https://www.lametino.it/ultimora/lamezia-aspettando-capodanno-piano-di-sicurezza-mappa-delle-uscite-e-divieti.html"
+      ],
+      "checked": "2026-12-31",
+      "note": "Ospite Nicola Fasano. Ingresso da piazza Ardito. Diretta Rai Radio2 dalle 23. Chiusure in centro dalle 12 alle 24."
     },
     {
       "id": "mulino-festa1",
@@ -2184,6 +2214,21 @@
       "note": "Annunciato dal Comune nel programma di Natale."
     },
     {
+      "id": "domenica-al-museo-2027-01-03",
+      "title": "Domenica al Museo archeologico lametino",
+      "category": "Arte",
+      "place": "museo",
+      "start": "2027-01-03",
+      "cost": "free",
+      "sources": [
+        "https://musei.cultura.gov.it/notizie/notifiche/i-musei-italiani-augurano-buone-feste-3",
+        "https://cultura.gov.it/luogo/museo-archeologico-lametino",
+        "https://comune.lamezia-terme.cz.it/it/eventi/736992"
+      ],
+      "checked": "2026-12-30",
+      "note": "Ingresso gratuito ai luoghi della cultura statali per la prima domenica del mese."
+    },
+    {
       "id": "mulino-riconnessione3",
       "title": "Riconnessione: spazio, tempo, silenzio",
       "category": "Natura",
@@ -2243,6 +2288,21 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "presepe-sant-antonio-2027-01-03",
+      "title": "Presepe vivente di Santa Maria degli Angeli",
+      "category": "Tradizioni",
+      "place": "santuario-sant-antonio",
+      "start": "2027-01-03T17:30",
+      "end": "2027-01-03T20:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+        "https://cappuccinidicalabria.com/lamezia-terme-convento"
+      ],
+      "checked": "2026-12-30",
+      "note": "Quarta edizione del presepe della parrocchia, al santuario dei Cappuccini."
     },
     {
       "id": "690ff90173bf34d5",
@@ -2330,6 +2390,21 @@
       "series": "Insieme per Savutano"
     },
     {
+      "id": "presepe-sant-antonio-2027-01-05",
+      "title": "Presepe vivente di Santa Maria degli Angeli",
+      "category": "Tradizioni",
+      "place": "santuario-sant-antonio",
+      "start": "2027-01-05T17:30",
+      "end": "2027-01-05T20:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+        "https://cappuccinidicalabria.com/lamezia-terme-convento"
+      ],
+      "checked": "2026-12-30",
+      "note": "Quarta edizione del presepe della parrocchia, al santuario dei Cappuccini."
+    },
+    {
       "id": "sav-spettacolo-magia",
       "title": "Spettacolo di magia e bolle",
       "category": "Teatro",
@@ -2390,6 +2465,21 @@
       "end": "2027-01-06T20:30"
     },
     {
+      "id": "presepe-sant-antonio-2027-01-06",
+      "title": "Presepe vivente di Santa Maria degli Angeli",
+      "category": "Tradizioni",
+      "place": "santuario-sant-antonio",
+      "start": "2027-01-06T17:30",
+      "end": "2027-01-06T20:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+        "https://cappuccinidicalabria.com/lamezia-terme-convento"
+      ],
+      "checked": "2026-12-30",
+      "note": "Quarta edizione del presepe della parrocchia, al santuario dei Cappuccini."
+    },
+    {
       "id": "presepe-raffaele-6",
       "title": "Presepe vivente · Un Natale che scomoda",
       "category": "Tradizioni",
@@ -2432,6 +2522,19 @@
       ],
       "end": "2027-01-08T22:30",
       "checked": "2026-12-29"
+    },
+    {
+      "id": "basket-effe-belvedere-2027-01-09",
+      "title": "Effe Basket Lamezia – Basket Belvedere",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-09T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 57."
     },
     {
       "id": "basket-cestistica-sideco-2027-01-10",
@@ -2490,6 +2593,20 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "icierre-lamezia-cus-palermo-2027-01-12",
+      "title": "Icierre Lamezia – CUS Palermo",
+      "category": "Sport",
+      "place": "nuovo-palasport",
+      "start": "2027-01-12T19:00",
+      "cost": "unknown",
+      "sources": [
+        "https://divisionecalcioa5.it/wp-content/uploads/2026/12/Comunicato-Ufficiale-411.pdf#page=2",
+        "https://www.calcioa5sinnai.it/event/icierre-lamezia-cus-palermo/"
+      ],
+      "checked": "2026-12-30",
+      "note": "Primo turno della Coppa Italia di Serie B maschile di calcio a 5."
+    },
+    {
       "id": "7e92f9289573c66b",
       "title": "Figlio, non sei più giglio",
       "category": "Teatro",
@@ -2501,6 +2618,20 @@
       ],
       "end": "2027-01-13T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "icierre-lamezia-reggio-calabria-2027-01-16",
+      "title": "Icierre Lamezia – Reggio Calabria",
+      "category": "Sport",
+      "place": "nuovo-palasport",
+      "start": "2027-01-16T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://divisionecalcioa5.it/partita/?match_id=14.6_IT.K.H.SB&pid=29417&season=2026-27",
+        "https://www.calcioa5sinnai.it/event/54769/"
+      ],
+      "checked": "2026-12-30",
+      "note": "Serie B maschile di calcio a 5, girone H."
     },
     {
       "id": "ff91865341e615a4",
@@ -2559,6 +2690,19 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "basket-sideco-myenergy-2027-01-17",
+      "title": "Sideco Basketball Lamezia – MyEnergy Pallacanestro Viola",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-17T19:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 62."
+    },
+    {
       "id": "01bd05a2adc7fcf6",
       "title": "Un ponte per due",
       "category": "Teatro",
@@ -2583,6 +2727,19 @@
       ],
       "end": "2027-01-23T22:00",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "basket-cestistica-belvedere-2027-01-24",
+      "title": "Cestistica Lamezia – Basket Belvedere",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-24T11:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 67."
     },
     {
       "id": "calcio-sambiase-milazzo-2027-01-24",
@@ -2611,6 +2768,33 @@
       ],
       "end": "2027-01-24T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "icierre-lamezia-gorgoglione-2027-01-30",
+      "title": "Icierre Lamezia – Gorgoglione Futsal",
+      "category": "Sport",
+      "place": "nuovo-palasport",
+      "start": "2027-01-30T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://divisionecalcioa5.it/partita/?match_id=16.5_IT.K.H.SB&pid=29417&season=2026-27",
+        "https://www.calcioa5sinnai.it/event/54781/"
+      ],
+      "checked": "2026-12-30",
+      "note": "Serie B maschile di calcio a 5, girone H."
+    },
+    {
+      "id": "basket-effe-cestistica-2027-01-30",
+      "title": "Effe Basket Lamezia – Cestistica Lamezia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-30T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 72."
     },
     {
       "id": "teatro-p3-5",
@@ -2666,6 +2850,19 @@
       "end": "2027-01-31T19:30",
       "series": "AMA Calabria",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "basket-sideco-vis-reggio-2027-01-31",
+      "title": "Sideco Basketball Lamezia – Vis Reggio Calabria",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-31T19:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6"
+      ],
+      "checked": "2026-12-30",
+      "note": "Divisione Regionale 1 maschile, gara FIP 75."
     },
     {
       "id": "1961c3c640ae2414",

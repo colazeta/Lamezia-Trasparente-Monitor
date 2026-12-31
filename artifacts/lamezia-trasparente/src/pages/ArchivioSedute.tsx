@@ -1,7 +1,6 @@
-import { useMemo, useRef, useState } from "react";
 import { CouncilReader } from "./CouncilReader";
-import { RecordedSessions } from "@/components/launch/SessionReplay";
-import { Link } from "wouter";
+import { useMemo, useRef, useState } from "react";
+import { Link, Redirect } from "wouter";
 import {
   BookOpen,
   ChevronLeft,
@@ -70,7 +69,7 @@ function Activity({ items, person }: { items: ArchiveItem[]; person: string }) {
           <h2
             id="archive-activity"
             tabIndex={-1}
-            className="text-xl font-semibold tracking-tight"
+            className="title-block"
           >
             {person || "Attività documentata"}
           </h2>
@@ -305,18 +304,13 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
           }
         >
           {items.length ? "Cerca nei testi" : "Cerca negli avvisi"}
-          <span className="relative mt-1 block">
-            <Search
-              size={18}
-              aria-hidden="true"
-              className="absolute left-3 top-4 text-muted-foreground"
-            />
+          <span className="civic-search mt-1">
+              <Search aria-hidden="true" />
             <input
               type="search"
               autoComplete="off"
               spellCheck={false}
               maxLength={140}
-              className={control + " pl-10"}
               value={query}
               onChange={(e) => filter({ query: e.target.value })}
               placeholder={
@@ -528,7 +522,7 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
               id="archive-reader"
               ref={reader}
               tabIndex={-1}
-              className="text-2xl font-semibold tracking-tight"
+              className="title-section"
             >
               {heading(selected.record.title.value)}
             </h2>
@@ -612,8 +606,26 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
   );
 }
 
+/**
+ * La ricerca dentro i testi pubblicati. Senza testi sarebbe una seconda lista
+ * delle stesse sedute: si va all’elenco, che le ha già tutte.
+ */
 export function ArchivioSedute() {
   const feed = useSessionArchive();
+  const day = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("anteprima");
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day))) {
+    const date = new Date(day + "T12:00:00Z").toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" });
+    return (
+      <CivicDirectory section="Anteprima privata" title={"Consiglio comunale · " + date}
+        description="Lettura per punto dell’ordine del giorno. Le revisioni possono riunire più interventi."
+        related={{ href: "/convocazioni", label: "Calendario delle sedute" }}>
+        <PageMeta title={"Anteprima · " + date} description="Confronto locale della seduta." path="/archivio-sedute" noIndex />
+        <CouncilReader key={day} day={day} erm />
+      </CivicDirectory>
+    );
+  }
+  if (feed.status !== "loading" && !feed.revision && !feed.items.length)
+    return <Redirect to="/convocazioni" replace />;
   return (
     <CivicDirectory
       section="Sedute e decisioni"
@@ -627,14 +639,7 @@ export function ArchivioSedute() {
         path="/archivio-sedute"
         noIndex
       />
-      <RecordedSessions />
       <Archive key={feed.revision} {...feed} />
-      <section className="mt-8 border-t border-border pt-6" aria-labelledby="archive-local">
-        <h2 id="archive-local" className="text-2xl font-semibold tracking-tight">
-          Leggi una trascrizione tua
-        </h2>
-        <CouncilReader />
-      </section>
     </CivicDirectory>
   );
 }

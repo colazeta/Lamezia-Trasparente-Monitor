@@ -56,12 +56,12 @@ describe("Passaggi dall'Atlante territoriale", () => {
       readAtlasView(new URL(to("territory"), "https://example.test").search),
     ).toEqual(readAtlasView(view.search));
   });
-  it("preserves locality and civic IDs without using a hidden or obsolete section", () => {
+  it("preserves zone and civic IDs without using a hidden or obsolete section", () => {
     const local = {
       ...view,
-      search: "?vista=1&localita=07916010008&sezione=" + id,
+      search: "?vista=1&zona=bella&sezione=" + id,
     };
-    expect(to("themes", local)).toBe("/temi?luogo=loc%3A07916010008");
+    expect(to("themes", local)).toBe("/temi?luogo=zona%3Abella");
     expect(to("housing", local)).toBe(atlases.housing.href);
     const civic = {
       ...view,

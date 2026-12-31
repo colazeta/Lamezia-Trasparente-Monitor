@@ -69,7 +69,7 @@ export function RegisterTools({
         aria-label="Cerca tra le fonti"
         className={comparison ? "src-tools src-lookup" : "src-tools"}
       >
-        <label>
+        <label className="civic-search">
           <Search size={19} aria-hidden="true" />
           <input
             ref={field}

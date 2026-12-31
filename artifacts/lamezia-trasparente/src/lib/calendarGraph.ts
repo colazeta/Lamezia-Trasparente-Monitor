@@ -1,9 +1,7 @@
-import { calendar, type Memory, storyPath } from "./civicCalendar";
+import { calendar, storyPath } from "./civicCalendar";
 import {
   buildCivicGraph,
-  getOutgoingRelations,
   makeCivicNodeId,
-  normalizeCivicId,
   makeInverseEdge,
   type CivicGraph,
   type CivicNode,
@@ -75,23 +73,6 @@ export function buildCalendarGraph() {
 }
 
 const { graph } = buildCalendarGraph();
-const stories = new Map(
-  calendar.episodes.map((e) => [
-    normalizeCivicId(makeCivicNodeId("memory", e.id)),
-    e,
-  ]),
-);
-export function samePlace(event: Memory) {
-  return getOutgoingRelations(
-    graph,
-    makeCivicNodeId("place", "memory-" + event.place),
-  )
-    .flatMap((edge) => {
-      const other = stories.get(edge.targetId);
-      return other && other.id !== event.id ? [other] : [];
-    })
-    .sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
-}
 export function graphExport() {
   return JSON.stringify({ ...calendar, graph }, null, 2);
 }

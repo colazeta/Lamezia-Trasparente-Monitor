@@ -12,6 +12,7 @@ import canonicalSnapshot from "../../../../data/public/canonical/civic-snapshot.
 const pnrrProjects=canonicalSnapshot.pnrr;
 import householdComposition from "../../../api-server/src/data/lameziaHouseholdComposition2023.json";
 import { OPEN_DATA_THEME_LIBRARY } from "./opendataThemeCategories";
+import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "./lameziaOpenDataSeriesStatus";
 
 export type SourceHealthStatus =
   | "ok"
@@ -66,9 +67,9 @@ export type SourceHealthPayload = {
 };
 
 export const SOURCE_STATUS_LABELS: Record<SourceHealthStatus, string> = {
-  ok: "Evidenza aggiornata",
-  warning: "Verifica consigliata",
-  stale: "Evidenza oltre la soglia attesa",
+  ok: "Aggiornata",
+  warning: "Da ricontrollare",
+  stale: "In ritardo",
   error: "Controllo tecnico non riuscito",
   missing: "Evidenza non disponibile",
 };
@@ -116,12 +117,20 @@ export function assessSourceHealth({
   expectedDays,
   traceability,
   hasWarnings = false,
+  sourceCheckFailed = false,
 }: {
   value: string | null;
   expectedDays: number;
   traceability: number;
   hasWarnings?: boolean;
+  sourceCheckFailed?: boolean;
 }): { status: SourceHealthStatus; reason: string } {
+  if (sourceCheckFailed) {
+    return {
+      status: "error",
+      reason: "Controllo della fonte non riuscito; ultimo dato verificato conservato. Il manifest non indica l’orario del tentativo.",
+    };
+  }
   if (!value || !Number.isFinite(new Date(value).getTime())) {
     return {
       status: "missing",
@@ -275,6 +284,7 @@ function buildOpenDataHealthItem({
     value: checkedAt,
     expectedDays,
     traceability,
+    sourceCheckFailed: LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(datasetId)?.source_check_status === "failed",
   });
 
   return {
@@ -619,5 +629,5 @@ export const SOURCE_HEALTH: SourceHealthPayload = {
   sources,
   openDataCoverage,
   methodologyNote:
-    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. Tracciabilità e freschezza descrivono l'evidenza tecnica disponibile nella piattaforma; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
+    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. «Campi compilati» e «Controlli recenti» descrivono i dati tecnici disponibili nella piattaforma; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
 };

@@ -97,7 +97,7 @@ function ActsPreview() {
   return (
     <PreviewShell icon={FileSearch} label="Atti pubblicati">
       <span className="font-bold tabular-nums text-foreground">
-        {data.acts.toLocaleString("it-IT")}
+        {data.acts.toLocaleString("it-IT", { useGrouping: "always" })}
       </span>
     </PreviewShell>
   );

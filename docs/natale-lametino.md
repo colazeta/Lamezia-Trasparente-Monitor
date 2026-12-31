@@ -1,6 +1,6 @@
 # Natale lametino
 
-Sezione pubblica `/natale/`, aperta il 23 dicembre 2026. Racconta le feste dall’Immacolata all’Epifania, i cibi, i canti e i versi di Nicastro, Sambiase e Sant’Eufemia. La raccolta è parziale e non stabilisce origine, antichità o diffusione di un’usanza.
+Sezione pubblica `/natale/`, aperta il 23 dicembre 2026. Racconta le feste dall’Immacolata all’Epifania, i cibi, i canti e i versi. La raccolta è parziale e non stabilisce origine, antichità o diffusione di un’usanza.
 
 - Testi e fonti: `artifacts/lamezia-trasparente/src/data/natale.ts`
 - Pagina: `artifacts/lamezia-trasparente/src/pages/Natale.tsx`
@@ -27,7 +27,7 @@ I testi sono riscritture brevi di articoli della stampa locale, con autore, test
 
 ## Versi
 
-«La strina dei tre portoni» è un testo originale, scritto con IA il 23 dicembre 2026 per questa pagina. Sono sei quartine di endecasillabi in italiano, con alcune parole lametine. Non è un canto della tradizione e la pagina lo dice accanto al titolo. Una versione in dialetto va affidata a chi lo parla.
+La pagina porta solo versi di poeti che hanno un nome. «La strina dei tre portoni», scritta con IA per l’apertura, è stata tolta il 29 dicembre 2026.
 
 Gli estratti di Borelli, Muraca e La Scala vengono da `src/data/poesie.ts` e non sono ricopiati qui. Il testo completo resta nella fonte.
 

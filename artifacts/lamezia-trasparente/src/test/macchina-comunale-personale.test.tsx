@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MacchinaComunale } from "../pages/MacchinaComunale";
 
-describe("Macchina comunale: programmazione del personale", () => {
+describe("Personale e assunzioni: programmazione del personale", () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
@@ -12,7 +12,7 @@ describe("Macchina comunale: programmazione del personale", () => {
     vi.useRealTimers();
   });
 
-  it("shows the dated citywide staffing figures without mixing them with hires or sample indicators", () => {
+  it("shows the dated citywide staffing figures without mixing them with hires", () => {
     render(<MacchinaComunale />);
 
     const sector = screen.getByRole("region", { name: "Posti coperti e vacanti nel Comune" });
@@ -25,11 +25,9 @@ describe("Macchina comunale: programmazione del personale", () => {
       .toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/289887");
     expect(within(screen.getByRole("region", { name: "Assunzioni previste dal Comune" }))
       .queryByText("218")).not.toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "Sintesi degli indicatori" }))
-      .queryByText("147")).not.toBeInTheDocument();
   });
 
-  it("shows the two years and sources separately from the demonstrative staffing data", () => {
+  it("shows the two years and sources, with no sample figures beside them", () => {
     render(<MacchinaComunale />);
 
     const card = within(screen.getByRole("region", { name: "Assunzioni previste dal Comune" }));
@@ -44,9 +42,8 @@ describe("Macchina comunale: programmazione del personale", () => {
       .toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/289887");
     expect(card.getByRole("link", { name: "Testo archiviato della delibera" }))
       .toHaveAttribute("href", "https://www.delibo.it/lamezia-terme-079160/delibere/variazione-al-piao-2026-2028-approvazione-modifica-alla-sottosezione-3-z30tekfSVs3q3Eqb");
-    expect(screen.getByText("Dataset dimostrativo")).toBeInTheDocument();
-    const indicators = within(screen.getByRole("region", { name: "Sintesi degli indicatori" }));
-    expect(indicators.queryByText(/28 posti a tempo indeterminato/)).not.toBeInTheDocument();
+    // Accanto ai dati del Comune non compaiono numeri di prova.
+    expect(screen.queryByText(/dimostrativo|di esempio|simulazione/i)).not.toBeInTheDocument();
   });
 
   it("keeps the act cited, without a dead link, once the Albo publication ends", () => {

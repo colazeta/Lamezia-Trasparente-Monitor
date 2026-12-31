@@ -134,7 +134,7 @@ describe("OpenData climate territory card", () => {
       `${window.location.origin}/opendata/?tema=tourism-stays&dataset=lamezia-tourist-stays-2025`,
     );
     expect(window.location.href).toBe(`${window.location.origin}${sourcePath}`);
-    expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute("download");
+    expect(screen.getByRole("link", { name: "Scarica CSV" })).toHaveAttribute("download");
   });
 
   it("offers a selectable dataset URL with the configured base if clipboard access is blocked", async () => {
@@ -188,16 +188,11 @@ describe("OpenData climate territory card", () => {
     );
 
     expect(
-      screen.getAllByRole("heading", {
-        name: /Osservatorio demografico.*Lamezia Terme/i,
-      }).length,
-    ).toBeGreaterThan(0);
+      screen.getByRole("heading", { level: 1, name: "Osservatorio demografico" }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Perché cambia Lamezia" }),
     ).toBeInTheDocument();
-    expect(
-      document.querySelectorAll("#trend-demografico-lamezia"),
-    ).toHaveLength(1);
     expect(window.location.search).toContain(
       "dataset=lamezia-demographic-trend",
     );
@@ -324,24 +319,15 @@ describe("OpenData climate territory card", () => {
       screen.queryByRole("heading", { name: "Dati disponibili" }),
     ).not.toBeInTheDocument();
 
-    const climateHeadings = screen.getAllByRole("heading", {
-      name: /Anomalie climatiche.*Lamezia Terme/,
-    });
-    const climateHeading = climateHeadings[climateHeadings.length - 1];
-    expect(
-      screen.getAllByText(/Temperatura media giornaliera rispetto alla normale/)
-        .length,
-    ).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { level: 1, name: "Anomalie climatiche" })).toBeInTheDocument();
     expect(screen.getByLabelText("Anno del dataset climatico")).toHaveValue(
       String(LAMEZIA_CLIMATE_LATEST_YEAR),
     );
 
-    const climateSection = climateHeading.closest("section");
-    expect(climateSection).not.toBeNull();
-    const section = within(climateSection as HTMLElement);
+    const section = within(screen.getByRole("region", { name: /Scheda dataset: Anomalie climatiche/ }));
 
     expect(
-      screen.getByText("Open-Meteo: archivio ERA5 e dati recenti Forecast"),
+      section.getByRole("link", { name: "Open-Meteo, archivio ERA5 e Forecast" }),
     ).toBeInTheDocument();
     const meta = LAMEZIA_CLIMATE_DATA.metadata;
     const latestForecastNote = section.queryByText(/ultimo giorno disponibile proviene da Open-Meteo Forecast/i);
@@ -357,13 +343,11 @@ describe("OpenData climate territory card", () => {
         name: /Grafico delle anomalie climatiche giornaliere/i,
       }),
     ).toBeInTheDocument();
-    expect(
-      section.getByText("Scarto dalla normale 1991-2020"),
-    ).toBeInTheDocument();
-    expect(section.getByText("Linea zero")).toBeInTheDocument();
+    expect(section.getByText("Scarto dalla normale")).toBeInTheDocument();
+    expect(section.getAllByText("Normale 1991–2020").length).toBeGreaterThan(0);
 
     const quick = section.getByRole("region", { name: "Ultimo giorno completo" });
-    const details = section.getByText("Dettagli del dataset");
+    const details = section.getByText("Copertura e metodo");
     expect(details.closest("details")).not.toHaveAttribute("open");
     expect(quick.querySelector("time")).toHaveAttribute("datetime", meta.latest_complete_date);
     expect(within(quick).getByText("Temperatura media")).toBeVisible();
@@ -401,15 +385,9 @@ describe("OpenData climate territory card", () => {
 
     fireEvent.click(details);
 
-    expect(section.getByText("Bilancio dell'anno")).toBeInTheDocument();
-    expect(section.getByText("Quota sopra normale")).toBeInTheDocument();
-    expect(section.getByText("Stress termico")).toBeInTheDocument();
-    expect(
-      section.getByText("Distribuzione delle anomalie"),
-    ).toBeInTheDocument();
-    expect(
-      section.getAllByText(/ultimo giorno completo disponibile/i).length,
-    ).toBeGreaterThan(0);
+    expect(section.getByText("Notti tropicali")).toBeInTheDocument();
+    expect(section.getByText("Di fila sopra la normale")).toBeInTheDocument();
+    expect(section.getByText("Quanti giorni fuori dalla normale")).toBeInTheDocument();
     expect(
       section.getByRole("link", { name: /Scarica JSON/i }),
     ).toHaveAttribute("href", expect.stringContaining("lameziaClimateDaily"));
@@ -419,9 +397,7 @@ describe("OpenData climate territory card", () => {
     expect(
       section.getByText(/Aggiornamento giornaliero pianificato/i),
     ).toBeInTheDocument();
-    expect(
-      section.getByText("Fonte, metodo e limiti del dato"),
-    ).toBeInTheDocument();
+    expect(section.getByText(/non sostituiscono misurazioni certificate di stazione/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
     expect(
@@ -449,7 +425,7 @@ describe("OpenData climate territory card", () => {
         name: /Apri scheda dataset Anomalie climatiche/i,
       }),
     );
-    fireEvent.click(await screen.findByText("Dettagli del dataset"));
+    await screen.findByLabelText("Anno del dataset climatico");
 
     expect(screen.getByRole("link", { name: /Scarica JSON/i })).toHaveAttribute(
       "download",
@@ -468,26 +444,18 @@ describe("OpenData climate territory card", () => {
     await screen.findByLabelText("Anno del dataset sul traffico aeroportuale");
 
     expect(
-      screen.getAllByRole("heading", {
-        name: /Traffico aeroportuale mensile - Lamezia Terme/i,
-      }),
-    ).toHaveLength(1);
+      screen.getByRole("heading", { level: 1, name: "Traffico aeroportuale mensile" }),
+    ).toBeInTheDocument();
     expect(window.location.search).toContain("dataset=lamezia-air-traffic-monthly");
     expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute("download");
     expect(
       screen.getByLabelText("Anno del dataset sul traffico aeroportuale"),
     ).toHaveValue(String(LAMEZIA_AIR_TRAFFIC_LATEST_YEAR));
     expect(
-      screen.getByRole("img", {
-        name: /Grafico del traffico aeroportuale mensile/i,
-      }),
+      screen.getByRole("group", { name: `Passeggeri per mese, ${LAMEZIA_AIR_TRAFFIC_LATEST_YEAR}` }),
     ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByText("Dettagli del dataset"));
-    expect(screen.getByText("Ultimo mese completo")).toBeInTheDocument();
-    expect(screen.getByText("Passeggeri da gennaio")).toBeInTheDocument();
-    expect(screen.getByText("Quota internazionale")).toBeInTheDocument();
-    expect(screen.getByText("Mese piu trafficato")).toBeInTheDocument();
+    expect(screen.getByText("Verso o dall’estero")).toBeInTheDocument();
+    expect(screen.getByText("Mese più affollato")).toBeInTheDocument();
     expect(
       screen.getByText(/La fonte misura traffico aeroportuale mensile/i),
     ).toBeInTheDocument();
@@ -501,7 +469,7 @@ describe("OpenData climate territory card", () => {
     render(<Opendata />);
 
     expect(await screen.findByRole("heading", {
-      name: "Traffico aeroportuale mensile - Lamezia Terme",
+      name: "Traffico aeroportuale mensile",
     })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Scarica JSON" })).toBeInTheDocument();
 
@@ -793,7 +761,7 @@ describe("OpenData climate territory card", () => {
     window.history.replaceState({}, "", "/opendata/?dataset=lamezia-air-traffic-monthly");
     render(<Opendata />);
     await screen.findByRole("heading", {
-      name: "Traffico aeroportuale mensile - Lamezia Terme",
+      name: "Traffico aeroportuale mensile",
     });
     expect(useListOpendataDatasets).not.toHaveBeenCalled();
     expect(useGetOpendataFeedStatus).not.toHaveBeenCalled();
@@ -922,6 +890,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("opens the canonical demographic observatory from the OpenData archive", async () => {
+    // The verified annual and census copies stay accessible during a real service outage.
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503 }));
     render(<Opendata />);
 
     fireEvent.click(
@@ -937,20 +907,18 @@ describe("OpenData climate territory card", () => {
     );
 
     expect(
-      screen.getAllByRole("heading", {
-        name: /Osservatorio demografico.*Lamezia Terme/i,
-      }).length,
-    ).toBeGreaterThan(0);
+      screen.getByRole("heading", { level: 1, name: "Osservatorio demografico" }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Perché cambia Lamezia" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
-    expect(
-      screen.getByText(/vedi un estratto ISTAT con la sua data/i),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Fonte canonica: ISTAT")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Vai ai dati per età" })).toHaveAttribute("href", "#chi-vive");
+    expect(screen.getByRole("region", { name: "Perché cambia" })).toHaveTextContent(/Dati provvisori ISTAT/);
+    // The outage is explicit only alongside the actual verified copies; no placeholder.
+    expect(await screen.findByRole("table", { name: "Famiglie e residenti in famiglia per anno" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Composizione delle famiglie nel 2023" })).toBeInTheDocument();
+    expect(screen.getByText("Serie annuale non disponibile in questa sessione")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /API popolazione/i }),
     ).toHaveAttribute(
@@ -961,9 +929,6 @@ describe("OpenData climate territory card", () => {
       "href",
       "/api/demographics/households",
     );
-    expect(
-      screen.getByRole("link", { name: /JSON famiglie 2023/i }),
-    ).toHaveAttribute("download", "lamezia-famiglie-componenti-2023.json");
     expect(screen.getByRole("link", { name: /API bilancio/i })).toHaveAttribute(
       "href",
       "/api/demographics/change-drivers?granularity=annual",
@@ -984,28 +949,14 @@ describe("OpenData climate territory card", () => {
       }),
     );
 
-    await screen.findByRole("img", {
-      name: /Piramide per eta e sesso dei residenti stranieri/i,
+    const ages = await screen.findByRole("list", {
+      name: `Residenti stranieri per età e sesso, ${LAMEZIA_FOREIGN_RESIDENTS_LATEST_YEAR}`,
     });
-
-    expect(
-      screen.getAllByRole("heading", {
-        name: /Stranieri per sesso ed eta - Lamezia Terme/i,
-      }).length,
-    ).toBeGreaterThan(0);
-    expect(
-      screen.getByRole("img", {
-        name: /Piramide per eta e sesso dei residenti stranieri/i,
-      }),
-    ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByText("Dettagli del dataset"));
-    expect(screen.getByText("Residenti stranieri")).toBeInTheDocument();
-    expect(screen.getByText("Classe piu numerosa")).toBeInTheDocument();
-    expect(screen.getByText("Eta 15-64")).toBeInTheDocument();
-    expect(
-      screen.getAllByText(String(LAMEZIA_FOREIGN_RESIDENTS_LATEST_YEAR)).length,
-    ).toBeGreaterThan(0);
+    expect(within(ages).getAllByRole("listitem")[0]).toHaveTextContent(/Maschi 127.*0–4.*Femmine 117/);
+    expect(screen.getByRole("heading", { level: 1, name: "Stranieri per sesso ed età" })).toBeInTheDocument();
+    expect(screen.getByText("Tra 15 e 64 anni")).toBeInTheDocument();
+    expect(screen.getByText("Età più numerosa")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Copertura e metodo"));
     expect(
       screen.getByText(/Distribuzione aggregata per sesso e classi d'eta/i),
     ).toBeInTheDocument();
@@ -1023,49 +974,31 @@ describe("OpenData climate territory card", () => {
       }),
     );
 
-    await screen.findByRole("img", {
-      name: /Grafico delle famiglie per numero di figli/i,
-    });
-
+    const bars = await screen.findByRole("list", { name: "Famiglie per numero di figli a Lamezia Terme" });
+    expect(within(bars).getAllByRole("listitem")[0]).toHaveTextContent(/1 figlio.*6\.746.*50,7%/);
+    expect(screen.getByRole("heading", { level: 1, name: "Famiglie per numero di figli" })).toBeInTheDocument();
     expect(
-      screen.getAllByRole("heading", {
-        name: /Famiglie per numero di figli - Lamezia Terme/i,
-      }).length,
-    ).toBeGreaterThan(0);
-    expect(
-      screen.getByRole("img", {
-        name: /Grafico delle famiglie per numero di figli/i,
-      }),
+      screen.getByText(LAMEZIA_FAMILIES_CHILDREN_SUMMARY.total.toLocaleString("it-IT"), { selector: "strong" }),
     ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByText("Dettagli del dataset"));
-    expect(
-      screen.getByText("Famiglie nella distribuzione"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Con 1 figlio")).toBeInTheDocument();
-    expect(screen.getByText("Con 2 figli")).toBeInTheDocument();
-    expect(screen.getByText("Con 3 o piu figli")).toBeInTheDocument();
+    expect(screen.getByText("Anno non indicato dal Comune")).toBeVisible();
+    expect(screen.getByText("Tre figli o più")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Copertura e metodo"));
     expect(
       screen.getByText(/non espone l'anno di riferimento/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /ISTAT è il riferimento/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(`${LAMEZIA_FAMILIES_CHILDREN_SUMMARY.total.toLocaleString("it-IT")} famiglie classificate`),
-    ).toBeInTheDocument();
-    expect(screen.getByText("27.591 famiglie totali")).toBeInTheDocument();
-    expect(
       screen.getByText(/I due totali non si confrontano/i),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /Apri il dato ISTAT/i }),
-    ).toHaveAttribute(
-      "href",
-      "/opendata?tema=population-society&dataset=lamezia-household-composition-2023",
-    );
     expect(screen.getByRole("link", { name: /Scarica JSON/i })).toHaveAttribute(
       "download",
     );
+    // Il dato ISTAT per componenti è a un tocco, in una scheda sua.
+    fireEvent.click(screen.getByRole("button", { name: /Famiglie per numero di componenti 2023/ }));
+    expect(window.location.search).toBe(
+      "?tema=population-society&dataset=lamezia-household-composition-2023",
+    );
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Famiglie per numero di componenti 2023" }),
+    ).toBeInTheDocument();
   });
 });

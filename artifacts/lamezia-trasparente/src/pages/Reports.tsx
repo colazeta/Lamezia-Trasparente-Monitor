@@ -237,7 +237,7 @@ export function Reports() {
   return (
     <CivicDirectory
       section="Partecipa"
-      title={isRegistry ? "Criticità pubbliche" : "Segnalazioni"}
+      title={isRegistry ? "Criticità pubbliche" : "Prepara una segnalazione"}
       description={
         isRegistry
           ? "Segui le verifiche della redazione, dalle fonti iniziali alle risposte degli uffici."
@@ -246,7 +246,9 @@ export function Reports() {
       related={
         isRegistry
           ? { href: "/segnalazioni", label: "Prepara una segnalazione" }
-          : { href: "/criticita-pubbliche", label: "Consulta il registro" }
+          : isStatic
+            ? { href: "/proposte-civiche", label: "Leggi le proposte" }
+            : { href: "/criticita-pubbliche", label: "Consulta il registro" }
       }
     >
       <div className="reports-page">
@@ -452,7 +454,7 @@ function ReportRegistry({ reports }: { reports: Report[] }) {
         disfunzioni accertate.
       </p>
       <div className="reports-actions">
-        <label className="reports-search">
+        <label className="reports-search civic-search">
           <Search size={19} aria-hidden="true" />
           <input
             ref={search}

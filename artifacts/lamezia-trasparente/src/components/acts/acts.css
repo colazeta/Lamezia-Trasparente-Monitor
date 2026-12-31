@@ -3,8 +3,8 @@
   max-width: 62rem;
 }
 .acts-page h2 {
-  font: 680 1.25rem/1.25 var(--app-font-sans);
-  letter-spacing: -0.03em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
 }
 .acts-page > section {
   margin-top: 2rem;
@@ -35,32 +35,13 @@
 .acts-search {
   margin-top: 0.75rem;
 }
-.acts-search label {
-  position: relative;
-  display: block;
-}
-.acts-search label > svg {
-  position: absolute;
-  top: 50%;
-  left: 1rem;
-  translate: 0 -50%;
-  color: hsl(var(--muted-foreground));
-}
-.acts-search input {
-  width: 100%;
-  min-height: 3rem;
-  padding: 0 1rem 0 2.75rem;
-  border: 1px solid hsl(var(--border));
-  border-radius: 1.5rem;
-  font-size: 1rem;
-  background: hsl(var(--card));
-}
 .acts-count select {
+  field-sizing: content;
   min-width: 0;
   max-width: min(14rem, 42vw);
   min-height: 2.75rem;
   margin-left: auto;
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 600;
   color: hsl(var(--foreground));
   background: hsl(var(--background));
@@ -80,7 +61,7 @@
   flex: none;
   min-height: 2.75rem;
   padding-inline: 1.05rem;
-  border-radius: 1.375rem;
+  border-radius: var(--radius);
   font-weight: 600;
   background: hsl(var(--muted));
 }
@@ -131,7 +112,7 @@
   width: 100%;
   min-height: 3rem;
   margin-top: 1.5rem;
-  border-radius: 1.5rem;
+  border-radius: var(--radius);
   font-weight: 600;
   background: hsl(var(--muted));
 }
@@ -183,7 +164,7 @@
 }
 .acts-filters label {
   min-width: 0;
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   color: hsl(var(--muted-foreground));
 }
 .acts-filters :is(select, input:not([type="checkbox"])) {
@@ -192,9 +173,9 @@
   min-height: 2.875rem;
   margin-top: 0.25rem;
   padding-inline: 0.75rem;
-  border: 1px solid hsl(var(--border));
-  border-radius: 0.75rem;
-  font-size: 1rem;
+  border: 1px solid hsl(var(--field-line));
+  border-radius: var(--radius);
+  font-size: var(--type-16);
   color: hsl(var(--foreground));
   background: hsl(var(--card));
 }
@@ -203,7 +184,7 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
-  font-size: 1rem;
+  font-size: var(--type-16);
   color: hsl(var(--foreground));
 }
 .acts-check input {
@@ -214,7 +195,7 @@
 .acts-method details ul {
   max-width: 42rem;
   padding: 0 0 0.75rem 1.1rem;
-  font-size: 0.9375rem;
+  font-size: var(--type-15);
   line-height: 1.5;
   list-style: disc;
 }
@@ -223,7 +204,7 @@
 .acts-subject {
   max-width: 44rem;
   margin-top: 1rem;
-  font-size: 1.0625rem;
+  font-size: var(--type-17);
   line-height: 1.5;
 }
 .acts-facts {
@@ -276,7 +257,7 @@
   line-height: 1.4;
 }
 .acts-links small {
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   color: hsl(var(--muted-foreground));
 }
 .acts-links a > svg {
@@ -326,13 +307,13 @@
   line-height: 1.4;
 }
 .acts-row strong {
-  font-size: 1.0625rem;
+  font-size: var(--type-17);
   font-weight: 620;
   letter-spacing: -0.01em;
 }
 .acts-row small {
   color: hsl(var(--muted-foreground));
-  font-size: 0.875rem;
+  font-size: var(--type-14);
 }
 @media (hover: hover) {
   .acts-row > a:hover strong {

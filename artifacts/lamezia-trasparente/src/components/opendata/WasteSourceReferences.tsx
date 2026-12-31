@@ -4,8 +4,8 @@ import { SourceLink } from "@/components/civic/SourceLink";
 import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
 import { DATED_CHECK_DAYS, daysAfter, isCurrent } from "@/lib/scadenze";
 
-const percent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const tonnes = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const percent = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tonnes = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const sourceDate = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" });
 const WASTE_OPERATOR_REPORT =
   "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12";
@@ -40,12 +40,16 @@ const WASTE_ZONE_CALENDARS = [
 const BENEFITS_VALIDITY = { until: "2027-12-31" };
 // Dal 2027 una nuova DSU riguarda l’ISEE 2027.
 const ISEE_2026_VALIDITY = { until: "2026-12-31" };
-const TARI_CHECKED_ON = "2026-12-12";
-const TARI_VALIDITY = { until: daysAfter(TARI_CHECKED_ON, DATED_CHECK_DAYS) };
+const TARI_CHECKED_ON = "2026-12-30";
+const TARI_VALIDITY = { from: TARI_CHECKED_ON, until: daysAfter(TARI_CHECKED_ON, DATED_CHECK_DAYS) };
+const TARI_PREVIOUS_VALIDITY = { from: "2026-12-12", until: "2026-12-29" };
+const TARI_COUNCIL_REPORT =
+  "https://www.lametino.it/ultime/consiglio-comunale-di-lamezia-conferma-aliquote-irpef-imu-e-tari-approvate-anche-alcune-variazioni-di-bilancio.html";
 const LINK_CLASS =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {}) {
+  const tariUpdated = isCurrent(TARI_VALIDITY, now);
   return (
     <section
       aria-labelledby="opendata-waste-sources"
@@ -56,7 +60,7 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
       </p>
       <h2
         id="opendata-waste-sources"
-        className="mt-1 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 text-foreground"
       >
         Rifiuti e raccolta differenziata
       </h2>
@@ -140,16 +144,34 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
           </div>
         </div>
       </details>}
-      {isCurrent(TARI_VALIDITY, now) && <div id="rifiuti-tari-2027" className="mb-4 border-t border-border pt-3">
+      {(tariUpdated || isCurrent(TARI_PREVIOUS_VALIDITY, now)) && <div id="rifiuti-tari-2027" className="mb-4 border-t border-border pt-3">
         <h3 className="text-sm font-semibold">TARI 2027: tariffe definitive non confermate</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le
-          tariffe 2026. Al 12 dicembre sul portale del MEF non risultano delibere
-          TARI 2027 di Lamezia. Per
-          importo e scadenza vale l’avviso di pagamento del Comune.
-        </p>
+        {tariUpdated ? <>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Secondo il Lametino, il 28 dicembre il Consiglio ha confermato provvisoriamente le tariffe 2026
+            (14 favorevoli e 8 contrari).
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Al 30 dicembre sul portale del MEF non risultano delibere TARI 2027 di Lamezia.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Il testo definitivo non è stato verificato. Per importo e scadenza vale l’avviso
+            di pagamento del Comune.
+          </p>
+        </> : <>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le tariffe 2026.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Al 12 dicembre sul portale del MEF non risultano delibere TARI 2027 di Lamezia.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Per importo e scadenza vale l’avviso di pagamento del Comune.
+          </p>
+        </>}
         <div className="flex flex-wrap gap-x-4">
           <SourceLink className={LINK_CLASS} href={MUNICIPAL_TARI_PROPOSAL} now={now}>Proposta di Giunta n. 287</SourceLink>
+          {tariUpdated && <a className={LINK_CLASS} href={TARI_COUNCIL_REPORT}>Resoconto del Consiglio (il Lametino)</a>}
           <a className={LINK_CLASS} href={MEF_TARI_2027}>Verifica le delibere 2027 (MEF)</a>
         </div>
       </div>}

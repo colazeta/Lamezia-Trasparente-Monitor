@@ -165,7 +165,7 @@ export function Incarichimetro() {
             description="Trova i fornitori più ricorrenti del Comune, consulta le aggiudicazioni e verifica incarichi e consulenze."
             path="/incarichimetro"
           />
-          <SectionCover section="spesa" title="Incarichi e consulenze">
+          <SectionCover section="spesa" title="Fornitori e incarichi">
             <p>
               {section === "fornitori"
                 ? "Confronta le gare e apri un fornitore per verificarne i dati."
@@ -339,7 +339,7 @@ function ArchivioIncarichi({
           Filtri pubblici
         </h2>
         <div className="work-tools">
-          <div className="work-search">
+          <div className="work-search civic-search">
             <Search size={19} aria-hidden="true" />
             <input
               ref={inputRef}
@@ -447,7 +447,7 @@ function ArchivioIncarichi({
           </p>
         </div>
       </section>
-      {loading && <p role="status">Caricamento delle fonti…</p>}
+      {loading && <ListSkeleton label="Caricamento delle fonti…" />}
       {!loading && unavailable && (
         <p role="status">
           Le fonti non sono disponibili in questo momento. Riprova più tardi.

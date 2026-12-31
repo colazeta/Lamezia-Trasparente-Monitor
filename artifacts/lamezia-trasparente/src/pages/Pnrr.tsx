@@ -5,6 +5,7 @@ import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { memo, useMemo, useState } from "react";
 import "./pnrr.css";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
+import agidEdition from "@/data/generated/pnrrAgidEdition.json";
 import { normalizePnrrComparableText } from "@/lib/pnrrCivicTwin";
 import { usePnrrQuery } from "@/lib/pnrrQuery";
 import { topics, describeProject } from "@/lib/pnrrTopics";
@@ -217,7 +218,8 @@ export function Pnrr() {
   const verification = pnrrVerificationFor(dataset);
   const openCupStaleCount = dataset.coverage.projects_with_opencup_stale ?? 0;
   const payments = useMemo(() => matchPayments(projects), [projects]);
-  const register = useContractIndex("register");
+  const [registerSettled, setRegisterSettled] = useState(false);
+  const register = useContractIndex("register", () => setRegisterSettled(true));
   const spending = useMemo(
     () =>
       linkPnrrSpending(
@@ -518,35 +520,27 @@ export function Pnrr() {
       <div className="pnrr-page civic-wrap">
         <section className="pnrr-heading" aria-labelledby="v0-section-title">
           <SectionCover section="spesa" title="PNRR e progetti finanziati" titleId="v0-section-title">
+            <p>Quali progetti, quanti fondi e quanto è già stato pagato.</p>
             <p className="funds-verified">
-              {openCupStaleCount > 0 ? (
-                <>
-                  {openCupStaleCount === 1
-                    ? "1 scheda OpenCUP potrebbe non essere aggiornata"
-                    : `${openCupStaleCount} schede OpenCUP potrebbero non essere aggiornate`}
-                  : l’ultimo controllo non ha trovato dati più recenti.
-                </>
-              ) : verification ? (
-                <>
-                  Comune e OpenCUP · Verifica del{" "}
-                  {formatDate(verification.checkedAt)}
-                </>
-              ) : (
-                <>Edizione comunale del {formatDate(censusLastUpdatedAt)}</>
-              )}
+              {openCupStaleCount > 0
+                ? "OpenCUP: l’ultimo controllo non ha trovato dati più recenti."
+                : verification
+                  ? `Comune e OpenCUP · Verifica del ${formatDate(verification.checkedAt)}`
+                  : `Edizione comunale del ${formatDate(censusLastUpdatedAt)}`}
             </p>
             {openCupStaleCount > 0 && (
               <p className="funds-verified">
                 <a
                   className="py-3.5 underline underline-offset-2"
-                  href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"
+                  href={agidEdition.source}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Dati ReGiS su Lamezia (JSON)
-                </a>{" "}
-                · AgID, CC BY 4.0. Fonte separata, con una propria data: non
-                aggiorna le schede OpenCUP.
+                  ReGiS (JSON)
+                </a>
+                {" · AgID, "}{formatDate(agidEdition.current.date)}{": "}
+                {agidEdition.current.projects} CUP, {agidEdition.current.concluded} conclusi secondo fonte;
+                {" "}non aggiorna le schede OpenCUP né i pagamenti.
               </p>
             )}
             {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
@@ -591,6 +585,7 @@ export function Pnrr() {
               authorityFilter={financeFilter}
               acquired={censusLastUpdatedAt}
               registerDate={register?.observation && register.generatedAt}
+              registerPending={!register && !registerSettled}
             />
 
             <div className="pnrr-tools">
@@ -620,6 +615,17 @@ export function Pnrr() {
                         </>
                       )}
                     </p>
+                    {openCupStaleCount > 0 && (
+                      <p>
+                        {openCupStaleCount === 1
+                          ? "1 scheda OpenCUP potrebbe non essere aggiornata"
+                          : `${openCupStaleCount} schede OpenCUP potrebbero non essere aggiornate`}
+                        : l’ultimo controllo non ha trovato dati più recenti. I
+                        dati ReGiS vengono da AgID, CC BY 4.0, edizione del{" "}
+                        {formatDate(agidEdition.current.date)}. Gli stati sono quelli dichiarati dalla fonte; l’edizione non
+                        aggiorna le schede OpenCUP né i pagamenti ReGiS, che hanno date proprie.
+                      </p>
+                    )}
                     {importSourceLabel &&
                       (importSourceUrl ? (
                         <a
@@ -731,7 +737,7 @@ export function Pnrr() {
                 >
                   Filtra i progetti
                 </h2>
-                <div role="group" aria-label="Consulta il PNRR">
+                <div className="civic-views" role="group" aria-label="Consulta il PNRR">
                   {[
                     ["progetti", "Progetti"],
                     ["pagamenti", "Pagamenti"],
@@ -765,7 +771,7 @@ export function Pnrr() {
                 )}
               </div>
               <div className="pnrr-controls">
-                <label className="pnrr-search">
+                <label className="pnrr-search civic-search">
                   <Search size={19} aria-hidden="true" />
                   <span className="sr-only">
                     Cerca per titolo, CUP, CIG, CPV, missione o soggetto
@@ -1115,7 +1121,7 @@ function PnrrProjectPermalinkPage({
         {sourceLoading ? (
           <div className="space-y-4" role="status">
             <Skeleton className="h-7 w-48" />
-            <Skeleton className="h-40 w-full rounded-2xl" />
+            <Skeleton className="h-40 w-full" />
           </div>
         ) : sourceUnavailable ? (
           <SourceAvailabilityNotice
@@ -1765,7 +1771,7 @@ function MunicipalDocumentArchive({
                   >
                     {group.label}
                   </PartTitle>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
+                  <span className="text-sm tabular-nums text-muted-foreground">
                     {group.items.length}
                   </span>
                   <p className="basis-full text-xs text-muted-foreground">
@@ -1808,16 +1814,16 @@ function MunicipalDocumentItem({
       {(attachment.sequence != null || attachment.documentYear != null) && (
         <div className="mt-1.5 flex flex-wrap gap-1.5 pl-5 text-xs text-muted-foreground">
           {attachment.sequence != null && (
-            <span className="rounded-full bg-muted px-2 py-0.5">
+            <span data-badge="plain">
               n. {attachment.sequence} nel titolo
             </span>
           )}
           {attachment.documentDate ? (
-            <span className="rounded-full bg-muted px-2 py-0.5">
+            <span data-badge="plain">
               data nel titolo: {formatDate(attachment.documentDate)}
             </span>
           ) : attachment.documentYear != null ? (
-            <span className="rounded-full bg-muted px-2 py-0.5">
+            <span data-badge="plain">
               anno nel titolo/file: {attachment.documentYear}
             </span>
           ) : null}
@@ -2302,7 +2308,7 @@ const PnrrCard = memo(function PnrrCard({
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     Atti Albo Pretorio importati per CUP
-                    <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
+                    <span className="ml-auto text-sm tabular-nums">
                       {project.documentsCount}
                     </span>
                   </PartTitle>
@@ -2630,7 +2636,7 @@ function LinkedContractsSection({ project }: { project: PnrrViewProject }) {
       >
         <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
         Contratti / affidamenti collegati
-        <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
+        <span className="ml-auto text-sm tabular-nums">
           {linkedContracts.length}
         </span>
       </PartTitle>

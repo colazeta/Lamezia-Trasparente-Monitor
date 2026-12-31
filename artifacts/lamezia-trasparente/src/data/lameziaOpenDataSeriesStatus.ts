@@ -28,6 +28,7 @@ export interface LameziaOpenDataSeriesStatusItem {
   monitoring_cadence_label: string;
   automation_status: OpenDataSeriesAutomationStatus;
   automation_status_label: string;
+  source_check_status?: "checked" | "failed" | "integrity_only";
   update_policy: string;
 }
 

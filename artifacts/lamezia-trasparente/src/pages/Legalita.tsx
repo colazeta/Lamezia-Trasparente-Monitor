@@ -103,7 +103,7 @@ function Guide() {
         {percorsi.map(({ id }) => (
           <Link
             key={id}
-            className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background sm:px-4 sm:text-base"
+            className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background sm:px-4 sm:text-base"
             aria-current={route.id === id ? "page" : undefined}
             href={"/legalita?percorso=" + id}
           >
@@ -114,7 +114,7 @@ function Guide() {
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
         <section aria-labelledby="guide-title">
           <div aria-live="polite" aria-atomic="true">
-            <h2 id="guide-title" className="text-2xl font-bold tracking-tight">{route.titolo}</h2>
+            <h2 id="guide-title" className="title-section">{route.titolo}</h2>
             <p className="mt-1 text-muted-foreground">{route.intro}</p>
           </div>
           <ol className="mt-4 grid gap-x-6 lg:grid-cols-2">
@@ -141,7 +141,7 @@ function Guide() {
           </p>
         </section>
         <section aria-labelledby="guide-references">
-          <h2 id="guide-references" className="text-2xl font-bold tracking-tight">Dove cercare</h2>
+          <h2 id="guide-references" className="title-section">Dove cercare</h2>
           <ul className="mt-2">
             {references.map(([href, title, caption]) => (
               <li key={href}>
@@ -222,7 +222,7 @@ function OverallJudgment({
     >
       <div className="flex items-center gap-2 text-brand">
         <ShieldCheck className="h-5 w-5" />
-        <h2 className="font-display text-lg font-bold tracking-tight">
+        <h2 className="title-block">
           Giudizio complessivo della Redazione
         </h2>
       </div>
@@ -245,7 +245,7 @@ function AreaSection({ area }: { area: LegalityAreaWithRequirements }) {
   return (
     <section>
       <div className="mb-4">
-        <h2 className="flex items-center gap-2 text-xl font-display font-bold tracking-tight">
+        <h2 className="title-block flex items-center gap-2">
           <Scale className="h-5 w-5 text-brand" />
           {area.title}
         </h2>

@@ -1,0 +1,30 @@
+// Mayor and councillors named in the roll calls of July and August 2026.
+// It says who was called to vote then, not who holds the office today.
+export const participants = {
+  "adelaide-colosimo": "Adelaide Colosimo",
+  "alessandro-saullo": "Alessandro Saullo",
+  "annita-vitale": "Annita Vitale",
+  "antonio-lorena": "Antonio Lorena",
+  "antonio-mastroianni": "Antonio Mastroianni",
+  "bernadette-serratore": "Bernadette Serratore",
+  "carmelina-isa-muraca": "Carmelina Isa Muraca",
+  "carmine-villella": "Carmine Villella",
+  "davide-mastroianni": "Davide Mastroianni",
+  "doris-lo-moro": "Doris Lo Moro",
+  "fabrizio-muraca": "Fabrizio Muraca",
+  "francesco-caruso": "Francesco Caruso",
+  "gennarino-masi": "Gennarino Masi",
+  "giancarlo-nicotera": "Giancarlo Nicotera",
+  "giovanni-manuel-raso": "Giovanni Manuel Raso",
+  "lidia-vescio": "Lidia Vescio",
+  "maria-grandinetti": "Maria Grandinetti",
+  "maria-lucia-raso": "Maria Lucia Raso",
+  "mario-murone": "Mario Murone",
+  "massimo-cristiano": "Massimo Cristiano",
+  "matteo-folino": "Matteo Folino",
+  "michele-rosato": "Michele Rosato",
+  "oscar-branca": "Oscar Branca",
+  "titina-caruso": "Titina Caruso",
+  "salvatore-gennaro-vescio": "Salvatore Gennaro Vescio",
+} as const;
+export type Person = keyof typeof participants;

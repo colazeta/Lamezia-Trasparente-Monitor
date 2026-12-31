@@ -64,7 +64,7 @@ describe("MunicipalHistory", () => {
     fireEvent.change(to, { target: { value: String(last) } });
     fireEvent.change(from, { target: { value: String(first) } });
     expect(screen.getByText("Differenza 2001–2011")).toHaveTextContent(
-      `+${(annual[last].population_resident - annual[first].population_resident).toLocaleString("it-IT")} residenti`,
+      `+${(annual[last].population_resident - annual[first].population_resident).toLocaleString("it-IT", { useGrouping: "always" })} residenti`,
     );
     expect(screen.getByText("+222 persone")).toBeVisible();
     expect(

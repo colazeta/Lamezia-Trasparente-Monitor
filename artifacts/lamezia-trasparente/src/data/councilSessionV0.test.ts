@@ -1102,8 +1102,8 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4260",
       documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
     });
-    expect(first?.contextResearch.checkedAt).toBe("2026-12-29T04:53:00+01:00");
-    expect(first?.contextResearch.articles).toHaveLength(9);
+    expect(first?.contextResearch.checkedAt).toBe("2026-12-30T04:56:00+01:00");
+    expect(first?.contextResearch.articles).toHaveLength(10);
     const gazzettaReplayDay = "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/29/lamezia-seduta-monstre-del-consiglio-nuove-aliquote-per-i-tributi-locali-dc882dc8-3260-412a-a68b-d81c3812bc9f/";
     expect(first?.contextResearch.articles.filter(({ url }) => url === gazzettaReplayDay)).toEqual([
       expect.objectContaining({
@@ -1149,7 +1149,22 @@ describe("councilSessionV0", () => {
         relevanceNote: expect.stringMatching(/Non è una registrazione istituzionale/),
       }),
     ]);
-    expect(last?.contextResearch.media).toEqual([]);
+    expect(last?.contextResearch.media).toEqual([
+      expect.objectContaining({
+        url: "https://www.youtube.com/watch?v=-FTKTgPAu9s",
+        publisher: "City One",
+        relationship: "possible_same_session",
+        mediaType: "live_stream",
+        availability: "replay_available",
+      }),
+    ]);
+    expect(first?.provenance?.supplementalEvidence?.map((act) => act.publicationNumber)).toEqual([
+      "2026/4356", "2026/4355", "2026/4354", "2026/4353",
+    ]);
+    for (const act of first?.provenance?.supplementalEvidence ?? []) {
+      expect(act).toMatchObject({ archivedDocumentUrl: null, documentSha256: expect.stringMatching(/^[a-f0-9]{64}$/) });
+    }
+    expect(last?.provenance?.supplementalEvidence).toBeUndefined();
     const lameziaInforma = first?.contextResearch.articles.filter((item) => item.url.endsWith("/71041/"));
     expect(lameziaInforma).toHaveLength(1);
     expect(lameziaInforma?.[0]).toMatchObject({
@@ -1168,7 +1183,49 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4276",
       documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
     });
-    expect(last?.contextResearch.articles).toHaveLength(4);
+    expect(last?.contextResearch.checkedAt).toBe("2026-12-31T05:41:00+01:00");
+    expect(last?.contextResearch.articles).toHaveLength(9);
+    const gazzettaDecember31 = "https://catanzaro.gazzettadelsud.it/articoli/cronaca/2026/12/31/lamezia-le-criticita-del-territorio-al-centro-dellultimo-consiglio-targato-2026-e12ac97c-55c6-4e17-8684-83f97c2d48b6/";
+    expect(last?.contextResearch.articles.filter(({ url }) => url === gazzettaDecember31)).toEqual([
+      expect.objectContaining({
+        publisher: "Gazzetta del Sud",
+        publishedAt: "2026-12-31T03:30:01+01:00",
+        relationship: "same_session",
+        reviewedAt: "2026-12-31T05:41:00+01:00",
+        relevanceNote: expect.stringMatching(/testo integrale non è pubblico/),
+      }),
+    ]);
+    expect(first?.contextResearch.articles.some(({ url }) => url === gazzettaDecember31)).toBe(false);
+    const press = last?.contextResearch.articles.filter(({ url }) => /tra-polemiche-interrogazioni-e-mozioni|interrogazioni-su-viabilita-sicurezza-servizi/.test(url));
+    expect(press).toEqual([
+      expect.objectContaining({ publisher: "il Lametino", relationship: "same_session" }),
+      expect.objectContaining({ publisher: "LameziaTerme.it", relationship: "same_session" }),
+    ]);
+    expect(first?.contextResearch.articles.some(({ url }) => press?.some((item) => item.url === url))).toBe(false);
+    expect(last?.contextResearch.articles.filter(({ url }) => url.endsWith("/71065/"))).toEqual([
+      expect.objectContaining({
+        publisher: "LameziaInforma",
+        publishedAt: "2026-12-29T08:00:00+01:00",
+        relationship: "same_session",
+        relevanceNote: expect.stringMatching(/Morelli.*portualità.*Non attesta/),
+      }),
+    ]);
+    expect(first?.contextResearch.articles.some(({ url }) => url.endsWith("/71065/"))).toBe(false);
+    const december30Preview = "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/30/lamezia-terme-consiglio-comunale-infuocato-su-attivita-culturali-e-di-fine-anno-12ff085f-5a90-49ac-9784-dfaf76a0b810/";
+    expect(first?.contextResearch.articles.filter(({ url }) => url === december30Preview)).toEqual([
+      expect.objectContaining({
+        publishedAt: "2026-12-30T03:30:00+01:00",
+        relationship: "same_session",
+        relevanceNote: expect.stringMatching(/28 dicembre.*2026\/4260.*non certifica/),
+      }),
+    ]);
+    expect(last?.contextResearch.articles.filter(({ url }) => url === december30Preview)).toEqual([
+      expect.objectContaining({
+        publishedAt: "2026-12-30T03:30:00+01:00",
+        relationship: "same_session",
+        relevanceNote: expect.stringMatching(/30 dicembre.*portualità.*2026\/4276.*non attesta/),
+      }),
+    ]);
     for (const session of [first, last]) {
       const preview = session?.contextResearch.articles.filter((item) => item.url.includes("6648f60e-f620-4e4e-b4ed-186ae56eebe1"));
       expect(preview).toHaveLength(1);
@@ -2668,6 +2725,12 @@ describe("councilSessionV0", () => {
               ),
             }),
             expect.objectContaining({
+              publisher: "LameziaInforma",
+              publishedAt: "2026-10-12",
+              relationship: "same_session",
+              url: expect.stringContaining("69695"),
+            }),
+            expect.objectContaining({
               title: expect.stringContaining("bocciate mozioni minoranza"),
               publisher: "NtaCalabria",
               publishedAt: "2026-10-13",
@@ -2790,15 +2853,15 @@ describe("councilSessionV0", () => {
       /Sala Consiliare.*Renato Luisi.*via Sen\. Arturo Perugini/i,
     );
     expect(council?.dataLimits.value?.join(" ")).toMatch(
-      /ventitré articoli.*resoconto del 12 ottobre.*NtaCalabria.*due articoli del 13 ottobre.*agenda_item.*Timpone.*fonti editoriali.*non valorizzano.*risultati ufficiali/i,
+      /ventiquattro articoli.*due resoconti del 12 ottobre.*NtaCalabria.*due articoli del 13 ottobre.*agenda_item.*Timpone.*fonti editoriali.*non valorizzano.*risultati ufficiali/i,
     );
     expect(council?.dataLimits.value?.join(" ")).not.toMatch(
       /non sono emersi collegamenti editoriali/i,
     );
-    expect(council?.contextResearch.articles).toHaveLength(23);
+    expect(council?.contextResearch.articles).toHaveLength(24);
     expect(council?.contextResearch.media).toHaveLength(8);
     expect(council?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*ventitré articoli.*ventuno come `same_session`.*USB Taxi.*tre approfondimenti.*resoconto del 12 ottobre.*NtaCalabria.*due articoli del 13 ottobre.*`agenda_item`.*Timpone.*City One.*il Lametino.*stessa nota.*non sono conferme indipendenti.*2026\/3263.*18 punti.*otto collegamenti audiovisivi.*City One.*LameziaTerme\.it.*possible_same_session.*live_stream.*excerpt.*same_session.*interview.*12 ottobre.*48 secondi.*rimosso.*unavailable.*11:10.*replay.*5:24:50.*Facebook.*replay distinto/is,
+      /Parallel Search.*ventiquattro articoli.*ventidue come `same_session`.*USB Taxi.*tre approfondimenti.*due resoconti del 12 ottobre.*NtaCalabria.*due articoli del 13 ottobre.*`agenda_item`.*Timpone.*City One.*il Lametino.*stessa nota.*non sono conferme indipendenti.*2026\/3263.*18 punti.*otto collegamenti audiovisivi.*City One.*LameziaTerme\.it.*possible_same_session.*live_stream.*excerpt.*same_session.*interview.*12 ottobre.*48 secondi.*rimosso.*unavailable.*11:10.*replay.*5:24:50.*Facebook.*replay distinto/is,
     );
     expect(council?.liveStreaming.value).toBeNull();
     expect(council?.recording.value).toBeNull();

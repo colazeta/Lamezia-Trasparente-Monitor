@@ -68,7 +68,7 @@ afterEach(() => {
 it("carica solo su richiesta e conserva il filtro dei fascicoli", async () => {
   const request = open("?verifica=segnale");
   expect(request).not.toHaveBeenCalled();
-  const button = screen.getByRole("button", { name: "Atti, gare e progetti" });
+  const button = screen.getByRole("button", { name: "Cerca atti, gare e progetti collegati" });
   fireEvent.click(button);
   expect(await screen.findByText("6 pubblicazioni")).toBeTruthy();
   expect(request).toHaveBeenCalledTimes(1);

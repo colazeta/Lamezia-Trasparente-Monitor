@@ -1,17 +1,18 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "wouter";
-import { ArrowRight, ArrowUpRight, BookOpen, Play } from "lucide-react";
-import { CouncilReader } from "@/pages/CouncilReader";
-import { archiveKinds, archiveOrigins, useSessionArchive } from "@/lib/sessionArchive";
-import { clock } from "@/lib/sessionWords";
+import { Playback, sourceLink, useEmbeddedVideo } from "@/lib/sessionPlayback";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
+import { useSessionText } from "@/lib/sessionText";
 import {
   recordingLength,
   recordingsFor,
-  sessionRecordings,
   youtubeId,
-  type SessionRecording,
 } from "@/data/sessionRecordings";
+import { SessionText } from "./SessionText";
 import "./sessionReplay.css";
+
+const CouncilReader = lazy(() =>
+  import("@/pages/CouncilReader").then((m) => ({ default: m.CouncilReader })),
+);
 
 const longDay = (day: string, year = true) =>
   new Date(day + "T12:00:00Z").toLocaleDateString("it-IT", {
@@ -21,51 +22,17 @@ const longDay = (day: string, year = true) =>
     timeZone: "UTC",
   });
 
-/** I testi firmati dell'archivio, se ci sono. Altrimenti la lettura sul dispositivo. */
-function Words({ session, recording, seek }: {
-  session: string;
-  recording: SessionRecording;
-  seek?: (ms: number) => void;
-}) {
-  const { items, status } = useSessionArchive();
-  const published = items.filter((item) => item.session === session);
-  if (published.length)
-    return (
-      <div className="replay-published">
-        {published.map((item) => (
-          <article key={item.id}>
-            <p>
-              {[archiveKinds[item.kind], item.person, item.start !== null && clock(item.start * 1000)]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-            <h4>{item.topic}</h4>
-            <div>{item.text}</div>
-            <p>
-              {archiveOrigins[item.origin]} · {item.source}
-            </p>
-          </article>
-        ))}
-      </div>
-    );
-  return (
-    <>
-      <p role="status">
-        {status === "loading"
-          ? "Controllo i testi pubblicati…"
-          : "Questo sito non pubblica ancora il testo della seduta. Puoi leggerlo dai sottotitoli del video."}
-      </p>
-      <CouncilReader
-        key={recording.url}
-        day={recording.day}
-        video={youtubeId(recording.url)}
-        seek={seek}
-      />
-    </>
-  );
+export function SessionReplay({ session }: { session: string }) {
+  const text = useSessionText(session);
+  return <Replay key={session} session={session} text={text} />;
 }
 
-export function SessionReplay({ session }: { session: string }) {
+export function Replay({ session, text, title = "Che cosa si è detto" }: {
+  /** «Rivedi la seduta» se la scheda ha già gli interventi, che dicono che cosa si è detto. */
+  title?: string;
+  session: string;
+  text: ReturnType<typeof useSessionText>;
+}) {
   const recordings = recordingsFor(session);
   const section = useRef<HTMLElement>(null);
   const [chosen, choose] = useState(() => {
@@ -74,18 +41,33 @@ export function SessionReplay({ session }: { session: string }) {
     // Without a choice, the first day of the sitting.
     return asked === -1 ? recordings.length - 1 : asked;
   });
-  const [from, play] = useState<number | null>(null);
-  const [reading, read] = useState(false);
+  const player = useEmbeddedVideo();
+  const { from } = player;
+  // Solo per chi prepara il testo: `?anteprima` lo apre dal dispositivo prima della firma.
+  const [preparing] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("anteprima"),
+  );
   useEffect(() => {
     if (window.location.hash === "#rivedi") section.current?.scrollIntoView?.();
   }, [session]);
   const recording = recordings[chosen];
-  if (!recording) return null;
+  if (!recording)
+    return text ? (
+      <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo">
+        <h2 id="rivedi-titolo">{title}</h2>
+        {text.days.map(({ day }) => (
+          <SessionText key={day} text={text} day={day} />
+        ))}
+      </section>
+    ) : null;
+  const words = text?.days.some((d) => d.day === recording.day) ? text : null;
   const video = youtubeId(recording.url);
   const length = recordingLength(recording);
+  const source = words?.days.find((d) => d.day === recording.day)?.video;
+  const seek = video && (!source || source === video) ? player.seek : undefined;
   return (
-    <section id="rivedi" ref={section} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo" data-reading={reading}>
-      <h2 id="rivedi-titolo">Che cosa si è detto</h2>
+    <section id="rivedi" ref={section} tabIndex={-1} className="replay scroll-mt-36" aria-labelledby="rivedi-titolo" data-reading={words !== null || preparing}>
+      <h2 id="rivedi-titolo">{title}</h2>
       {recordings.length > 1 && (
         <div className="replay-days" role="group" aria-label="Giorni della seduta">
           {recordings
@@ -98,7 +80,7 @@ export function SessionReplay({ session }: { session: string }) {
                 aria-pressed={i === chosen}
                 onClick={() => {
                   choose(i);
-                  play(null);
+                  player.reset();
                 }}
               >
                 {longDay(r.day, false)}
@@ -111,14 +93,16 @@ export function SessionReplay({ session }: { session: string }) {
           {video && from !== null ? (
             <iframe
               key={video + from}
-              src={`https://www.youtube-nocookie.com/embed/${video}?autoplay=1&start=${from}`}
+              ref={player.frame}
+              onLoad={player.listen}
+              src={`${player.host}/embed/${video}?autoplay=1&start=${from}&enablejsapi=1&playsinline=1&origin=${encodeURIComponent(window.location.origin)}`}
               title={`Consiglio comunale, ${longDay(recording.day)}`}
               allow="autoplay; fullscreen; picture-in-picture"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
             />
           ) : video ? (
-            <button type="button" className="replay-screen" onClick={() => play(0)}>
+            <button type="button" className="replay-screen" onClick={() => player.seek(0)}>
               <Play size={30} fill="currentColor" aria-hidden="true" />
               <strong>Guarda la registrazione</strong>
               {length && <span>{length}</span>}
@@ -134,50 +118,26 @@ export function SessionReplay({ session }: { session: string }) {
             Ripresa di {recording.publisher}, non del Comune. Può essere incompleta.
             {video && from === null && " Il video si carica da YouTube dopo il clic."}
           </p>
-        </div>
-        <div className="replay-words">
-          {reading ? (
-            <Words session={session} recording={recording}
-              seek={video ? (ms) => play(Math.floor(ms / 1000)) : undefined} />
-          ) : (
-            <button type="button" className="replay-read" onClick={() => read(true)}>
-              <BookOpen size={24} aria-hidden="true" />
-              <span>
-                <strong>Leggi le parole</strong>
-                Cerca un tema, salta al minuto in cui se ne parla.
-              </span>
-              <ArrowRight size={20} aria-hidden="true" />
-            </button>
+          {video && from !== null && (
+            <a className="replay-out" href={sourceLink(video, player.target)} target="_blank" rel="noreferrer">
+              Non parte? Apri su YouTube <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           )}
         </div>
+        {(words || preparing) && (
+          <div className="replay-words">
+            <Playback.Provider value={seek ? player.clock : null}>
+              {words ? (
+                <SessionText key={recording.day} text={words} day={recording.day} seek={seek} />
+              ) : (
+                <Suspense fallback={null}>
+                  <CouncilReader key={recording.url} day={recording.day} video={video} seek={seek} />
+                </Suspense>
+              )}
+            </Playback.Provider>
+          </div>
+        )}
       </div>
-    </section>
-  );
-}
-
-/** Le sedute che si possono riascoltare, dalla più recente. */
-export function RecordedSessions() {
-  const [all, showAll] = useState(false);
-  return (
-    <section className="replay-list" aria-labelledby="riascolta-titolo">
-      <h2 id="riascolta-titolo">Riascolta il Consiglio</h2>
-      <ul data-all={all}>
-        {sessionRecordings.map((r) => {
-          const video = youtubeId(r.url);
-          return (
-            <li key={r.url}>
-              <Link href={`/convocazioni/${r.session}${video ? "?video=" + video : ""}#rivedi`}>
-                <Play size={16} fill="currentColor" aria-hidden="true" />
-                <strong>{longDay(r.day)}</strong>
-                <span>{recordingLength(r) || "Durata non indicata"}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <button type="button" aria-expanded={all} onClick={() => showAll(!all)}>
-        {all ? "Mostra meno" : `Altre ${sessionRecordings.length - 2} registrazioni`}
-      </button>
     </section>
   );
 }

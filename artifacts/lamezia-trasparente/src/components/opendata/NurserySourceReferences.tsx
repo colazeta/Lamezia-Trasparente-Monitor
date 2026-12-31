@@ -21,7 +21,7 @@ export function NurserySourceReferences() {
       </p>
       <h2
         id="opendata-nursery-sources"
-        className="mt-1 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 text-foreground"
       >
         Asili nido: posti, fondi e obiettivi
       </h2>

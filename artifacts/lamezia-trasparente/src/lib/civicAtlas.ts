@@ -1,6 +1,7 @@
 import { QueryClient, useQuery } from "@tanstack/react-query";
 import type { CivicIndex } from "../../../../lib/civic-atlas/src/types";
 import { withPublicBasePath } from "./publicBasePath";
+import { withZones } from "./civicZones";
 
 export * from "../../../../lib/civic-atlas/src/types";
 export * from "../../../../lib/civic-atlas/src/query";
@@ -29,7 +30,7 @@ export function useCivicAtlas(enabled = true) {
   const edition = useQuery(
     {
       queryKey: [atlasUrl],
-      queryFn: ({ signal }) => fetchAtlas(signal),
+      queryFn: async ({ signal }) => withZones(await fetchAtlas(signal)),
       enabled,
       staleTime: 120000,
       refetchInterval: 300000,
@@ -41,7 +42,9 @@ export function useCivicAtlas(enabled = true) {
     {
       queryKey: [atlasUrl, "live", edition.dataUpdatedAt],
       queryFn: async ({ signal }) =>
-        (await import("./civicLive")).refreshAtlas(edition.data!, signal),
+        withZones(
+          await (await import("./civicLive")).refreshAtlas(edition.data!, signal),
+        ),
       enabled: enabled && !!edition.data,
       staleTime: 120000,
       retry: false,

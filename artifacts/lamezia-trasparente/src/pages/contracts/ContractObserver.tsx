@@ -244,7 +244,7 @@ export function ContractObserver({
           <div className="process-head">
             <h2 id="process-categories">Categorie di spesa</h2>
             <div
-              className="process-metric"
+              className="process-metric civic-switch"
               role="group"
               aria-label="Misura per categoria"
             >

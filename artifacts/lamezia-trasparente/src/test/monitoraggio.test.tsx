@@ -215,7 +215,7 @@ describe("Monitoraggio (public list)", () => {
     const paths = within(screen.getByRole("navigation", { name: "Scegli una domanda" }));
     expect(paths.getAllByRole("listitem")).toHaveLength(7);
     expect(paths.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      "/presidi", "/piao", "/presidi?vista=casi&stato=da_verificare", "/criticita-pubbliche",
+      "/presidi", "/piao", "/presidi?vista=casi&stato=da_verificare", "/proposte-civiche",
       "/promessometro", "/delibere", "/albo/", "/contratti", "/incarichimetro",
       "/pnrr", "/legalita", "/beni-confiscati", "/accesso-civico",
     ]);

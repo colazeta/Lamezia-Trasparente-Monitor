@@ -1,3 +1,4 @@
+import { PageSkeleton } from "@/components/layout/LoadingSkeleton";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -256,7 +257,6 @@ function QuadroGenerale({
   vai: Salva;
 }) {
   const [sezione, cambia] = useState<"aree" | "percorsi">("aree");
-  const [anteprima, mostra] = useState<Quadro | null>(null);
   const selezione = daSeguire(elenco);
   const rilevazione = lettura(d);
   const formali = d.attuali.some(
@@ -296,7 +296,7 @@ function QuadroGenerale({
                     {den ? (
                       <>
                         {num}
-                        <small> / {den}</small>
+                        <small> su {den}</small>
                       </>
                     ) : (
                       "n.d."
@@ -311,8 +311,7 @@ function QuadroGenerale({
                           ? "Progetti con liquidazioni esaminate"
                           : id === "pareri-preventivi"
                             ? "Delibere esaminate"
-                            : p.unita + " esaminati"}{" "}
-                      · {p.scheda}
+                            : p.unita + " esaminati"}
                     </span>
                   </span>
                   <ArrowUpRight />
@@ -343,7 +342,7 @@ function QuadroGenerale({
         <div
           role="group"
           aria-label="Organizza le verifiche"
-          className="po-pick"
+          className="po-pick civic-switch"
         >
           <button
             type="button"
@@ -365,72 +364,45 @@ function QuadroGenerale({
       </div>
       {sezione === "aree" ? (
         <>
-          <div className="po-tip" aria-live="polite">
-            {anteprima ? (
-              <>
-                <b>{anteprima.s.id}</b> {anteprima.s.titolo} ·{" "}
-                {livelli[copertura(anteprima)]}
-              </>
-            ) : (
-              <>Seleziona una funzione o un numero.</>
-            )}
-          </div>
-          <div className="po-map">
-            {Object.entries(funzioni).map(([codice, nome]) => {
-              const area = elenco
-                .filter((q) => q.s.id.startsWith(codice + "-"))
-                .sort((a, b) => a.s.id.localeCompare(b.s.id));
-              const Icon = simboli[codice] ?? Landmark;
-              return (
-                <div
-                  key={codice}
-                  className={"po-area" + (area.length > 6 ? " po-wide" : "")}
-                >
-                  <button
-                    type="button"
-                    className="po-name"
-                    onClick={() => imposta({ area: codice })}
-                  >
-                    <Icon />
-                    <span>{nome}</span>
-                    <ChevronRight />
-                  </button>
-                  <div className="po-cells">
-                    {area.map((q) => {
-                      const label =
-                        q.s.id +
-                        " · " +
-                        q.s.titolo +
-                        " · " +
-                        livelli[copertura(q)];
-                      return (
-                        <button
-                          type="button"
-                          key={q.s.id}
-                          className={copertura(q)}
-                          title={label}
-                          aria-label={label}
-                          onFocus={() => mostra(q)}
-                          onBlur={() => mostra(null)}
-                          onMouseEnter={() => mostra(q)}
-                          onMouseLeave={() => mostra(null)}
-                          onClick={() => apri(q.s.id)}
-                        >
-                          {q.s.id.split("-")[1]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
           <div className="po-legend">
             {colori.map((c) => (
               <span className={c} key={c}>
                 {livelli[c]}
               </span>
             ))}
+          </div>
+          <div className="po-map">
+            {Object.entries(funzioni).map(([codice, nome]) => {
+              // Una casella per scheda, come nell’apertura di Legalità.
+              const caselle = elenco
+                .filter((q) => q.s.id.startsWith(codice + "-"))
+                .map(copertura)
+                .sort((a, b) => colori.indexOf(a) - colori.indexOf(b));
+              const Icon = simboli[codice] ?? Landmark;
+              return (
+                <button
+                  key={codice}
+                  type="button"
+                  className="po-area"
+                  onClick={() => imposta({ area: codice })}
+                >
+                  <Icon />
+                  <span>{nome}</span>
+                  <span className="po-squares" aria-hidden="true">
+                    {caselle.map((c, k) => (
+                      <i key={k} className={c} />
+                    ))}
+                  </span>
+                  <b>
+                    {caselle.length}
+                    <span className="sr-only">
+                      {caselle.length === 1 ? " scheda" : " schede"}
+                    </span>
+                  </b>
+                  <ChevronRight size={16} />
+                </button>
+              );
+            })}
           </div>
         </>
       ) : (
@@ -679,6 +651,10 @@ export function Quaderno({ d: archivio }: { d: Edizione }) {
       ) : (
         <>
           <SectionCover section="presidi" title="Presìdi comunali">
+            <p>
+              I controlli che spettano al Comune e che cosa ne mostrano le fonti
+              pubbliche.
+            </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
               <Link href="/piao" className="inline-flex min-h-11 items-center gap-2 text-sm">
                 PIAO 2026–2028 · Misure e scadenze <ArrowRight size={16} aria-hidden />
@@ -700,7 +676,7 @@ export function Quaderno({ d: archivio }: { d: Edizione }) {
               </button>
             </div>
           </SectionCover>
-          <nav className="po-nav" aria-label="Presìdi comunali">
+          <nav className="po-nav civic-views" aria-label="Presìdi comunali">
             {viste.map(([id, nome, Icon]) => (
               <button
                 key={id}
@@ -987,17 +963,12 @@ export function Presidi() {
       return d;
     },
   });
+  if (!d && !isError) return <PageSkeleton path="/presidi" />;
   if (!d)
     return (
       <div className="civic-wrap presidi" role="status">
-        {isError ? (
-          <>
-            Dati dei presìdi non disponibili.{" "}
-            <button onClick={() => refetch()}>Riprova</button>
-          </>
-        ) : (
-          "Caricamento delle schede…"
-        )}
+        Dati dei presìdi non disponibili.{" "}
+        <button onClick={() => refetch()}>Riprova</button>
       </div>
     );
   return <Quaderno d={d} />;

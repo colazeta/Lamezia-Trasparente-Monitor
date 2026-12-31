@@ -49,19 +49,23 @@ interface CoverProps {
   /** Solo nelle schede: il ritorno all’elenco e che cosa si sta leggendo. */
   back?: ReactNode;
   kicker?: ReactNode;
+  /** Una figura della pagina, al posto del particolare della sezione. */
+  art?: string;
   children?: ReactNode;
 }
 
 /** Title first, with the caption and actions in normal reading order. */
-export function SectionCover({ section, title, accent, titleId, back, kicker, children, ...attributes }: CoverProps) {
+export function SectionCover({ section, title, accent, titleId, back, kicker, art, children, ...attributes }: CoverProps) {
   const [path] = useLocation();
   const [branch, reserve] = editions[section];
-  const own = details.get(path.split("/")[1] ?? "");
+  // Figura e fondo vengono dalla stessa voce, anche nelle pagine che il menu non elenca.
+  const root = path.split("/")[1] ?? "";
+  const own = details.get(root);
   return (
     <header
       className="lumera-cover"
       data-section={section}
-      data-ramo={(own && findPlace(path)?.branch.slug) || branch}
+      data-ramo={(own && findPlace(`/${root}`)?.branch.slug) || branch}
       data-scheda={!!(back || kicker) || undefined}
       {...attributes}
     >
@@ -71,7 +75,7 @@ export function SectionCover({ section, title, accent, titleId, back, kicker, ch
         {typeof title === "string" ? title.replace(/\.$/, "") : title}{accent && <> <i>{accent}</i></>}
       </h1>
       <div className="lumera-art" aria-hidden="true">
-        <img src={own ?? details.get(reserve)} alt="" decoding="async" />
+        <img src={art ?? own ?? details.get(reserve)} alt="" decoding="async" />
       </div>
       {children && <div className="lumera-caption">{children}</div>}
     </header>

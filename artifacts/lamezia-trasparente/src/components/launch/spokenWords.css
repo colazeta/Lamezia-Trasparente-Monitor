@@ -1,0 +1,18 @@
+/* Le parole dette in aula, dentro il punto. */
+.spoken { max-width: 42rem; }
+.spoken > * + * { margin-top: .6rem; }
+.spoken h4 { margin-top: 1.25rem; font-size: var(--type-16); font-weight: 700; line-height: 1.35; }
+.spoken p { margin-top: .25rem; font: var(--type-17)/1.6 Georgia, serif; overflow-wrap: anywhere; }
+.spoken .spoken-limit, .spoken .spoken-gap { font: var(--type-14)/1.45 var(--app-font-sans); color: hsl(var(--muted-foreground)); }
+.spoken button, .spoken-open {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  font-size: var(--type-14);
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+:is(.spoken button, .spoken-open):hover { text-decoration: underline; text-underline-offset: .2em; }
+.spoken-open svg { transition: transform var(--motion-quick) var(--motion-ease); }
+.spoken-open[aria-expanded="true"] svg { transform: rotate(180deg); }

@@ -1,3 +1,4 @@
+import { etichetteZone, zonaDiSezione } from "@/lib/zoneCitta";
 import { journeyCamera } from "@/lib/spatial/atlasJourney";
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
@@ -29,6 +30,8 @@ type Props = {
   service: Service;
   minutes: number;
   section: string;
+  /** La zona scelta: le altre restano sullo sfondo. */
+  zone: string;
   selected?: Feature;
   street: string;
   segment: number;
@@ -38,16 +41,6 @@ type Props = {
   setSection: (id: string) => void;
   setSegment: (index: number) => void;
 };
-const places = [
-  { name: "Nicastro", lat: 38.97006, lon: 16.31684, tier: 1 },
-  { name: "Sambiase", lat: 38.96542, lon: 16.28359, tier: 1 },
-  { name: "Sant’Eufemia", lat: 38.92712, lon: 16.24582, tier: 1 },
-  { name: "Marinella", lat: 38.92032, lon: 16.215, tier: 2 },
-  { name: "Ginepri", lat: 38.9008, lon: 16.222, tier: 2 },
-  { name: "Zangarona", lat: 38.9878, lon: 16.338, tier: 2 },
-  { name: "Caronte", lat: 38.9761, lon: 16.25, tier: 2 },
-  { name: "San Pietro Lametino", lat: 38.8694, lon: 16.27946, tier: 3 },
-];
 function textNode(label: string) {
   const el = document.createElement("span");
   el.textContent = label;
@@ -64,6 +57,7 @@ function Layers({
     onlyTracks,
     selected,
     section,
+    zone,
     street,
     segment,
     minutes,
@@ -132,21 +126,31 @@ function Layers({
       for (const s of access.sections) {
         const seconds = s.times[service];
         const active = section === s.id;
+        const place = zonaDiSezione(s.id);
+        const inside = !zone || place?.id === zone;
         const shape = L.polygon(s.polygons, {
           renderer,
           weight: active ? 3 : 0.75,
           color: active ? mapInk.focus : mapInk.outline,
           fillColor: availability(seconds, minutes),
-          fillOpacity: active ? 0.98 : 0.77,
+          fillOpacity: active ? 0.98 : inside ? 0.77 : 0.22,
         });
         plot(
           shape,
-          "Sezione " + Number(s.id.slice(6)) + " · " + timeLabel(seconds),
+          [
+            place?.nome,
+            "Sezione " + Number(s.id.slice(6)),
+            timeLabel(seconds),
+          ]
+            .filter(Boolean)
+            .join(" · "),
           () => setSection(s.id),
         );
         if (
           active ||
+          (!section && zone && inside) ||
           (!section &&
+            !zone &&
             s.population !== null &&
             seconds !== null &&
             seconds <= minutes * 60)
@@ -156,7 +160,7 @@ function Layers({
       }
       for (const s of access.stops.filter((s) => s.kind === service)) {
         dot(s.point, mapInk.service, 6, s.name);
-        if (!section) framing.extend(s.point);
+        if (!section && !zone) framing.extend(s.point);
       }
     }
     if (mode === "pendenze") {
@@ -265,13 +269,14 @@ function Layers({
       onlyTracks,
       route?.id,
       mode === "pendenze" ? street : "",
-      mode === "accesso" ? section : "",
+      mode === "accesso" ? section || zone : "",
       mode === "incidenti" ? segment : "",
       reset,
     ].join("/");
     if (camera.current !== key && framing.isValid()) {
       map.invalidateSize();
-      const center = !camera.current && !section && !route && journeyCamera();
+      const center =
+        !camera.current && !section && !zone && !route && journeyCamera();
       if (center) map.setView([center[0], center[1]], center[2], { animate: false });
       else map.fitBounds(framing, {
         padding: [30, 30],
@@ -294,6 +299,7 @@ function Layers({
     onlyTracks,
     selected,
     section,
+    zone,
     street,
     segment,
     service,
@@ -332,7 +338,7 @@ export function BikeMap(props: Props) {
             attribution='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>'
           />
         )}
-        <AtlasContext places={places} names base={!tiles} />
+        <AtlasContext places={etichetteZone} names base={!tiles} />
         <Layers {...props} reset={reset} tiles={tiles} />
       </MapContainer>
       <div className="bike-map-tools">

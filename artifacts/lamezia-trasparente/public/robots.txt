@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+# Sitting texts are read on the page, not collected by crawlers.
+Disallow: /api/archivio-sedute
 
 # Static sitemap for the public civic routes served by the web app.
 Sitemap: https://lamezia-trasparente.pages.dev/sitemap.xml

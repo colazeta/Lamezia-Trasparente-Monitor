@@ -17,11 +17,11 @@
           "url": "https://open-meteo.com/en/docs"
         }
       ],
-      "latest_observation": "2026-12-27",
-      "latest_observation_label": "27 dic 2026",
+      "latest_observation": "2026-12-30",
+      "latest_observation_label": "30 dic 2026",
       "latest_observation_note": "I giorni più recenti possono provenire da Forecast. La scheda indica la fonte del dato.",
       "source_modified_at": null,
-      "materialised_at": "2026-12-28T12:39:46.409Z",
+      "materialised_at": "2026-12-31T05:16:16.078Z",
       "cadence": "daily",
       "cadence_label": "Fonte giornaliera",
       "source_cadence": "daily",
@@ -124,9 +124,9 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Fonte verificata; aggiornamento automatico previsto",
+      "automation_status_label": "Controllo non riuscito; ultimo dato verificato conservato",
       "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia.",
-      "source_check_status": "checked"
+      "source_check_status": "failed"
     },
     {
       "id": "lamezia-families-children",

@@ -223,7 +223,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       },
       {
         href: "/macchina-comunale",
-        label: "Macchina comunale",
+        label: "Personale e assunzioni",
         description:
           "Organico, capacità amministrativa, scoperture e stato delle fonti disponibili.",
         icon: Network,
@@ -308,7 +308,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       },
       {
         href: "/incarichimetro",
-        label: "Incarichi e consulenze",
+        label: "Fornitori e incarichi",
         description:
           "Scopri quali fornitori e consulenti ricevono più incarichi dal Comune e per quali importi.",
         icon: ClipboardList,
@@ -360,7 +360,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/atlante-territoriale",
         label: "Atlante territoriale",
         description:
-          "Mappa per sezioni censuarie ISTAT con indicatori, fonte, anno e limiti di lettura.",
+          "Mappa per zone e sezioni ISTAT, con fonte, anno e limiti di lettura.",
         icon: MapPinned,
         state: "in_progress",
         visibility: "primary",
@@ -416,7 +416,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/vocabolario",
         label: "Vocabolario lametino",
-        description: "Parole in dialetto, varianti locali, poesie e filastrocche.",
+        description: "Parole in dialetto, proverbi, poesie e filastrocche.",
         icon: BookA,
         state: "available",
         visibility: "primary",
@@ -425,7 +425,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/leggende",
         label: "Leggende del Lametino",
-        description: "Miti, racconti popolari e luoghi sulla mappa.",
+        description: "I racconti, chi li ha raccolti e che cosa c’è davvero in quei luoghi.",
         icon: MoonStar,
         state: "available",
         visibility: "primary",
@@ -434,11 +434,11 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/sapori",
         label: "Sapori del Lametino",
-        description: "Olio, vino e piatti di festa con le fonti.",
+        description: "Ricette con le dosi, piatti delle feste e prodotti, con le fonti.",
         icon: Utensils,
         state: "available",
         visibility: "primary",
-        keywords: "cibo cucina olio vino clementine crocette pastilli castagne grispelle cuzzupa fragune ricette",
+        keywords: "rosa ammaccate granita muzzunata cucina marro aglio vino ricette fragune scirubbetta vrasciole cibo castagne clementine olio crocette capra cuzzupa grispelle pane pastilli",
       },
       {
         href: "/grammatica",
@@ -452,16 +452,16 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/poesie",
         label: "Le poesie del Lametino",
-        description: "Versi in dialetto, poeti e parole del territorio.",
+        description: "Chi erano i poeti, che mestiere facevano e i canti raccolti nel 1893.",
         icon: Feather,
         state: "available",
         visibility: "primary",
-        keywords: "antologia poesia dialettale vernacolo poeti dialetto nicastro sambiase borelli muraca la scala agatone",
+        keywords: "antologia poesia dialettale vernacolo poeti dialetto canti popolari costabile borelli galli muraca la scala agatone d’ippolito mercuri davoli",
       },
       {
         href: "/tracce",
         label: "Tracce del Lametino",
-        description: "Monumenti, nomi e parole lasciati da chi ha governato qui, anche sulla mappa.",
+        description: "Siti, reperti, nomi e persone in ordine di tempo, dal Neolitico al Novecento, e sulla mappa.",
         icon: Layers,
         state: "available",
         visibility: "primary",
@@ -470,7 +470,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/calendario-civico",
         label: "Calendario civico lametino",
-        description: "Accadde oggi e le date che hanno segnato la storia di Lamezia.",
+        description: "Accadde oggi e tutte le date della città, mese per mese.",
         icon: CalendarDays,
         state: "available",
         visibility: "primary",
@@ -502,6 +502,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "atlante mobilità bicicletta ciclabili bici incidenti sicurezza stradale isocrone stazioni",
+      },
+      {
+        href: "/zone",
+        label: "Zone",
+        description: "Quartieri e frazioni: chi ci vive, lavori, atti ed eventi. Confini del progetto, non del Comune.",
+        icon: MapPinned,
+        state: "available",
+        visibility: "primary",
+        keywords: "quartiere quartieri zona rione frazione contrada Bella Capizzaglie Savutano Scinà Barbuto Ferrantazzo Razionale Calvario Misà Canneto Chianta Anzaro Magolà Fronti Zangarona Gabella Bucolia Caronte Acquafredda San Minà Acquadauzano Serra Castagna Carrà Marinella Ginepri San Pietro Lametino centro storico residenti confini",
       },
       {
         href: "/atlante-notturno",
@@ -914,7 +923,7 @@ export const COMMAND_PALETTE_GROUPS: NavSection[] = ALL_NAV_GROUPS.map(
 const sectionLabels: Record<string, string> = {
   "/promessometro": "Programma del sindaco",
   "/amministratori": "Profili degli amministratori",
-  "/interventi-locali": "Interventi locali valutati",
+  "/interventi-locali": "Che cosa funziona altrove",
   "/macchina-comunale": "Personale e assunzioni",
   "/performance": "Risultati del Comune",
   "/stato-monitoraggio": "Stato delle fonti",
