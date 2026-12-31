@@ -25,6 +25,7 @@ export const luoghi: Record<string, Luogo> = {
   miceli: { id: "anncsu:1245828", nome: "Via Salvatore Miceli", livello: "Strada", bounds: [[38.964, 16.307], [38.972, 16.314]], area: "strada:Via Salvatore Miceli" },
   settembre: { id: "anncsu:1246068", nome: "Via XX Settembre", livello: "Strada", bounds: [[38.966, 16.318], [38.973, 16.322]], area: "strada:Via Venti Settembre" },
   conforti: { id: "anncsu:1245178", nome: "Via Conforti", livello: "Strada", bounds: [[38.97532, 16.313412], [38.979423, 16.321276]], area: "strada:Via Conforti" },
+  prunia: { id: "anncsu:1245781", nome: "Via Prunia", livello: "Strada", bounds: [[38.96, 16.282], [38.968, 16.289]], area: "strada:Via Prunia" },
   piave: { id: "anncsu:1245744", nome: "Via Piave", livello: "Strada", bounds: [[38.968, 16.318], [38.973, 16.322]], area: "strada:Via Piave" },
   fusco: { id: "anncsu:1245975", nome: "Via Tommaso Maria Fusco", livello: "Strada", bounds: [[38.966, 16.32], [38.973, 16.325]], area: "strada:Via Tommaso Fusco" },
   ospedale: { id: "edificio:ospedale-giovanni-paolo-ii", nome: "Ospedale Giovanni Paolo II", livello: "Edificio", bounds: [[38.954, 16.295], [38.963, 16.306]] },
