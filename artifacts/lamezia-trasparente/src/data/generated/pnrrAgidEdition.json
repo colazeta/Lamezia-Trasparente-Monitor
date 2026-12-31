@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "source": "https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json",
+  "publisher": "AgID · Cruscotto Italia",
+  "origin": "Italia Domani / Sistema ReGiS",
+  "licence": "CC BY 4.0",
+  "municipalityIstat": "079160",
+  "previous": {
+    "date": "2026-06-13",
+    "sha256": "84731557b08a6053988e2a2b362754be5c58b71c1eaab2bd15a3c898474b320c",
+    "projects": 20,
+    "concluded": 3,
+    "inProgress": 17,
+    "other": 0,
+    "fundedPnrr": 46385340,
+    "fundedTotal": 57879654
+  },
+  "current": {
+    "date": "2026-11-16",
+    "sha256": "34629397bd87f26d749c327fbd4c6304e786a47b6cf59b5aaead304e777ec6ca",
+    "projects": 20,
+    "concluded": 5,
+    "inProgress": 15,
+    "other": 0,
+    "fundedPnrr": 42370763,
+    "fundedTotal": 54506681
+  },
+  "addedCups": [],
+  "removedCups": [],
+  "changes": [
+    {
+      "cup": "C34H22000300006",
+      "fields": {
+        "fase_iter": {
+          "previous": "ESECUZIONE FORNITURA",
+          "current": "STIPULA CONTRATTO"
+        },
+        "stato_fase_iter": {
+          "previous": "Fase in corso da previsione",
+          "current": "Fase da avviare"
+        }
+      }
+    },
+    {
+      "cup": "C51F24004830006",
+      "fields": {
+        "data_inizio_effettiva": {
+          "previous": "2025-01-24",
+          "current": "2026-03-23"
+        },
+        "data_fine_prevista": {
+          "previous": "2026-03-23",
+          "current": "2025-01-24"
+        }
+      }
+    },
+    {
+      "cup": "C51J25003200006",
+      "fields": {
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-12-31"
+        }
+      }
+    },
+    {
+      "cup": "C81B21003460001",
+      "fields": {
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-11-30"
+        }
+      }
+    },
+    {
+      "cup": "C81B21003510001",
+      "fields": {
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-08-14"
+        }
+      }
+    },
+    {
+      "cup": "C81B21003520001",
+      "fields": {
+        "finanziamento_pnrr": {
+          "previous": 8645132,
+          "current": 4630555
+        },
+        "finanziamento_totale": {
+          "previous": 10374159,
+          "current": 6359581
+        },
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-08-14"
+        }
+      }
+    },
+    {
+      "cup": "C81B21003550001",
+      "fields": {
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-08-14"
+        }
+      }
+    },
+    {
+      "cup": "C81E23000070006",
+      "fields": {
+        "fase_iter": {
+          "previous": "COLLAUDO",
+          "current": "STIPULA CONTRATTO"
+        },
+        "stato_fase_iter": {
+          "previous": "Fase in corso da previsione",
+          "current": "Fase da avviare"
+        },
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-07-31"
+        }
+      }
+    },
+    {
+      "cup": "C82C22000050006",
+      "fields": {
+        "finanziamento_totale": {
+          "previous": 2568500,
+          "current": 3210105
+        }
+      }
+    },
+    {
+      "cup": "C83I22000170006",
+      "fields": {
+        "stato_avanzamento": {
+          "previous": "In Corso",
+          "current": "Concluso"
+        },
+        "stato_fase_iter": {
+          "previous": "Fase in corso",
+          "current": "Progetto con iter concluso"
+        },
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-07-31"
+        },
+        "data_fine_effettiva": {
+          "previous": null,
+          "current": "2026-08-13"
+        }
+      }
+    },
+    {
+      "cup": "C84E21000290001",
+      "fields": {
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-08-14"
+        }
+      }
+    },
+    {
+      "cup": "C85E24000220006",
+      "fields": {
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-09-15"
+        }
+      }
+    },
+    {
+      "cup": "C88C22000350006",
+      "fields": {
+        "stato_avanzamento": {
+          "previous": "In Corso",
+          "current": "Concluso"
+        },
+        "stato_fase_iter": {
+          "previous": "Fase in corso",
+          "current": "Progetto con iter concluso"
+        },
+        "data_fine_prevista": {
+          "previous": "2026-06-30",
+          "current": "2026-07-31"
+        },
+        "data_fine_effettiva": {
+          "previous": null,
+          "current": "2026-08-26"
+        }
+      }
+    }
+  ],
+  "projects": [
+    {
+      "cup": "C34H22000290006",
+      "titolo": "1.1.2 C34H22000290006",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I1.01.02",
+      "submisura_descrizione": "Sostegno alle persone vulnerabili e prevenzione dell'istituzionalizzazione- Intervento 2) Azioni per una vita autonoma e deistituzionalizzazione per gli anziani",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 2460000,
+      "finanziamento_totale": 2460000,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "Fase non disponibile",
+      "stato_fase_iter": "Iter da compilare",
+      "data_inizio_prevista": null,
+      "data_inizio_effettiva": null,
+      "data_fine_prevista": "2026-06-30",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C34H22000300006",
+      "titolo": "ADATTAMENTO DEGLI SPAZI DOMICILIARI DEGL",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I1.02.00",
+      "submisura_descrizione": "Percorsi di autonomia per persone con disabilità",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 332424,
+      "finanziamento_totale": 332424,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "STIPULA CONTRATTO",
+      "stato_fase_iter": "Fase da avviare",
+      "data_inizio_prevista": "2022-02-15",
+      "data_inizio_effettiva": "2022-02-15",
+      "data_fine_prevista": "2026-06-30",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C51F24004830006",
+      "titolo": "1.4.4c_m208Comune di Lamezia Terme",
+      "missione": "M1",
+      "componente": "M1C1",
+      "submisura": "M1C1I1.04.04",
+      "submisura_descrizione": "Rafforzamento dell'adozione delle piattaforme nazionali di identità digitale (SPID, CIE) e dell'Anagrafe nazionale (ANPR)",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 16275,
+      "finanziamento_totale": 16275,
+      "stato_avanzamento": "Concluso",
+      "fase_iter": "VERIFICA DI CONFORMITÀ/REGOLARE ESECUZIONE",
+      "stato_fase_iter": "Progetto con iter concluso",
+      "data_inizio_prevista": "2025-01-24",
+      "data_inizio_effettiva": "2026-03-23",
+      "data_fine_prevista": "2025-01-24",
+      "data_fine_effettiva": "2026-03-23"
+    },
+    {
+      "cup": "C51J25003200006",
+      "titolo": "1.3.1c_m208Comune di Lamezia Terme",
+      "missione": "M1",
+      "componente": "M1C1",
+      "submisura": "M1C1I1.03.01",
+      "submisura_descrizione": "Piattaforma Digitale Nazionale Dati",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 37662,
+      "finanziamento_totale": 37662,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2025-11-27",
+      "data_inizio_effettiva": "2025-11-27",
+      "data_fine_prevista": "2026-12-31",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C81B21003460001",
+      "titolo": "M5C2I2.3.2 - ID 580 - Comune di Lamezia",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I2.03.01",
+      "submisura_descrizione": "PINQUA - Programma innovativo della qualità dellabitare",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 4290387,
+      "finanziamento_totale": 5148464,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "COLLAUDO",
+      "stato_fase_iter": "Fase in corso da previsione",
+      "data_inizio_prevista": "2021-01-01",
+      "data_inizio_effettiva": "2021-01-01",
+      "data_fine_prevista": "2026-11-30",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C81B21003510001",
+      "titolo": "M5C2I2.3.2 - ID 580 - Comune di Lamezia",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I2.03.01",
+      "submisura_descrizione": "PINQUA - Programma innovativo della qualità dellabitare",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 5698166,
+      "finanziamento_totale": 6837799,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2020-11-16",
+      "data_inizio_effettiva": "2020-11-16",
+      "data_fine_prevista": "2026-08-14",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C81B21003520001",
+      "titolo": "M5C2I2.3.2 - ID 580 - Comune di Lamezia",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I2.03.01",
+      "submisura_descrizione": "PINQUA - Programma innovativo della qualità dellabitare",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 4630555,
+      "finanziamento_totale": 6359581,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2020-11-16",
+      "data_inizio_effettiva": "2020-11-16",
+      "data_fine_prevista": "2026-08-14",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C81B21003550001",
+      "titolo": "M5C2I2.3.2 - ID 580 - Comune di Lamezia",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I2.03.01",
+      "submisura_descrizione": "PINQUA - Programma innovativo della qualità dellabitare",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 6500000,
+      "finanziamento_totale": 7800000,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2020-11-16",
+      "data_inizio_effettiva": "2020-11-16",
+      "data_fine_prevista": "2026-08-14",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C81C22001090006",
+      "titolo": "1.2c_m208comune di lamezia terme",
+      "missione": "M1",
+      "componente": "M1C1",
+      "submisura": "M1C1I1.02.00",
+      "submisura_descrizione": "Abilitazione al cloud per le PA locali",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 419124,
+      "finanziamento_totale": 419124,
+      "stato_avanzamento": "Concluso",
+      "fase_iter": "VERIFICA DI CONFORMITÀ/REGOLARE ESECUZIONE",
+      "stato_fase_iter": "Progetto con iter concluso",
+      "data_inizio_prevista": "2022-09-05",
+      "data_inizio_effettiva": "2022-09-05",
+      "data_fine_prevista": "2026-02-02",
+      "data_fine_effettiva": "2026-02-02"
+    },
+    {
+      "cup": "C81E23000070006",
+      "titolo": "IGLIORAMENTO RD - STRUTTURE INTELLIGENTI",
+      "missione": "M2",
+      "componente": "M2C1",
+      "submisura": "M2C1I1.01.00",
+      "submisura_descrizione": "Realizzazione nuovi impianti di gestione rifiuti e ammodernamento di impianti esistenti e progetti 'faro' di economia circolare",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 975644,
+      "finanziamento_totale": 975644,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "STIPULA CONTRATTO",
+      "stato_fase_iter": "Fase da avviare",
+      "data_inizio_prevista": "2023-03-30",
+      "data_inizio_effettiva": "2025-06-05",
+      "data_fine_prevista": "2026-07-31",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C81F22000650006",
+      "titolo": "1.4.1cm208comune di lamezia terme",
+      "missione": "M1",
+      "componente": "M1C1",
+      "submisura": "M1C1I1.04.01",
+      "submisura_descrizione": "Esperienza dei cittadini - Miglioramento della qualità e dell'utilizzabilità dei servizi pubblici digitali",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 328160,
+      "finanziamento_totale": 328160,
+      "stato_avanzamento": "Concluso",
+      "fase_iter": "VERIFICA DI CONFORMITÀ/REGOLARE ESECUZIONE",
+      "stato_fase_iter": "Progetto con iter concluso",
+      "data_inizio_prevista": "2022-09-19",
+      "data_inizio_effettiva": "2022-09-19",
+      "data_fine_prevista": "2025-05-15",
+      "data_fine_effettiva": "2025-05-15"
+    },
+    {
+      "cup": "C82C22000050006",
+      "titolo": "INTERVENTO DI DEMOLIZIONE E RICOSTRUZIONE DEL PLESSO SCOLASTICO DI VIA DELLE ROSE APPARTENENTE ALLISTITUTO COMPRENSIVO NICOTERA",
+      "missione": "M2",
+      "componente": "M2C3",
+      "submisura": "M2C3I1.01.00",
+      "submisura_descrizione": "Costruzione di nuove scuole mediante la sostituzione di edifici",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 2335000,
+      "finanziamento_totale": 3210105,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2022-05-05",
+      "data_inizio_effettiva": "2022-05-05",
+      "data_fine_prevista": "2026-08-31",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C83I22000170006",
+      "titolo": "RISTRUTTURAZIONE EDILIZIA, RIGENERAZIONE COMPRENDENTE MANUTENZIONE STRAORDINARIA E ORDINARIA PRESSO LO STADIO ROCCO RIGA DI LAMEZIA TERME. VIA BOCCIONI SNC -88046 LAMEZIA TERME INTERVENTO DI RISTRUTTURAZIONE EDILIZIA PREVEDENDO DEMOLIZIONE E RICOSTRUZIONE",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I3.01.00",
+      "submisura_descrizione": "Progetto Sport e inclusione sociale",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 1000000,
+      "finanziamento_totale": 1000000,
+      "stato_avanzamento": "Concluso",
+      "fase_iter": "COLLAUDO",
+      "stato_fase_iter": "Progetto con iter concluso",
+      "data_inizio_prevista": "2022-08-05",
+      "data_inizio_effettiva": "2022-08-05",
+      "data_fine_prevista": "2026-07-31",
+      "data_fine_effettiva": "2026-08-13"
+    },
+    {
+      "cup": "C84E21000290001",
+      "titolo": "M5C2I2.3.2 - ID 580 - Comune di Lamezia",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I2.03.01",
+      "submisura_descrizione": "PINQUA - Programma innovativo della qualità dellabitare",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 840946,
+      "finanziamento_totale": 1725209,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2020-11-16",
+      "data_inizio_effettiva": "2020-11-16",
+      "data_fine_prevista": "2026-08-14",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C85E22000130006",
+      "titolo": "COSTRUZIONE DELLA MICROSTRUTTURA PER LA PRIMA INFANZIA VIA CROCE 6B 39026 PRATO ALLO STELVIO BZ",
+      "missione": "M4",
+      "componente": "M4C1",
+      "submisura": "M4C1I1.01.00",
+      "submisura_descrizione": "Piano per asili nido e scuole dell'infanzia e servizi di educazione e cura per la prima infanzia",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 1679304,
+      "finanziamento_totale": 1907234,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2022-02-01",
+      "data_inizio_effettiva": "2022-02-01",
+      "data_fine_prevista": "2026-08-31",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C85E24000220006",
+      "titolo": "REALIZZAZIONE DELLA MENSA ADIACENTE ALLI",
+      "missione": "M4",
+      "componente": "M4C1",
+      "submisura": "M4C1I1.02.00",
+      "submisura_descrizione": "Piano di estensione del tempo pieno",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 480000,
+      "finanziamento_totale": 480000,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "COLLAUDO",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2024-12-12",
+      "data_inizio_effettiva": "2024-12-12",
+      "data_fine_prevista": "2026-09-15",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C86F24000150006",
+      "titolo": "REALIZZAZIONE DELL'ASILO NIDO NIKE MEDIA",
+      "missione": "M4",
+      "componente": "M4C1",
+      "submisura": "M4C1I1.01.00",
+      "submisura_descrizione": "Piano per asili nido e scuole dell'infanzia e servizi di educazione e cura per la prima infanzia",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 1512000,
+      "finanziamento_totale": 1512000,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2024-06-13",
+      "data_inizio_effettiva": "2024-06-13",
+      "data_fine_prevista": "2026-08-31",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C86F24000180006",
+      "titolo": "REALIZZAZIONE DELL'ASILO NIDO ESTIA MEDI",
+      "missione": "M4",
+      "componente": "M4C1",
+      "submisura": "M4C1I1.01.00",
+      "submisura_descrizione": "Piano per asili nido e scuole dell'infanzia e servizi di educazione e cura per la prima infanzia",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 1512000,
+      "finanziamento_totale": 1512000,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2024-06-13",
+      "data_inizio_effettiva": "2024-06-13",
+      "data_fine_prevista": "2026-08-31",
+      "data_fine_effettiva": null
+    },
+    {
+      "cup": "C88C22000350006",
+      "titolo": "NUOVA COSTRUZIONE DI TRIBUNE E IMPIANTI PRESSO LO STADIO GIANNI RENDA DI LAMEZIA TERME. VIA SAVUTANO SNC -88046 LAMEZIA TERME - REALIZZAZIONE STRUTTURA DI COPERTURA TRIBUNA LATO OVEST CAMPO A 11  - REALIZZAZIONE MANUFATTO LOCALE TECNICO/DEPOSITO  - REAL",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I3.01.00",
+      "submisura_descrizione": "Progetto Sport e inclusione sociale",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 1500000,
+      "finanziamento_totale": 1500000,
+      "stato_avanzamento": "Concluso",
+      "fase_iter": "COLLAUDO",
+      "stato_fase_iter": "Progetto con iter concluso",
+      "data_inizio_prevista": "2023-02-07",
+      "data_inizio_effettiva": "2023-02-07",
+      "data_fine_prevista": "2026-07-31",
+      "data_fine_effettiva": "2026-08-26"
+    },
+    {
+      "cup": "C88I21000370001",
+      "titolo": "MIGLIORAMENTO DELLA QUALIT DEL DECORO",
+      "missione": "M5",
+      "componente": "M5C2",
+      "submisura": "M5C2I2.01.00",
+      "submisura_descrizione": "Investimenti in progetti di rigenerazione urbana, volti a ridurre situazioni di emarginazione e degrado sociale",
+      "soggetto_attuatore": "COMUNE DI LAMEZIA TERME",
+      "finanziamento_pnrr": 5823116,
+      "finanziamento_totale": 10945000,
+      "stato_avanzamento": "In Corso",
+      "fase_iter": "ESECUZIONE LAVORI",
+      "stato_fase_iter": "Fase in corso",
+      "data_inizio_prevista": "2021-04-01",
+      "data_inizio_effettiva": "2021-04-01",
+      "data_fine_prevista": "2026-06-30",
+      "data_fine_effettiva": null
+    }
+  ],
+  "limitation": "Edizioni amministrative distinte dal registro comunale, da OpenCUP e dai pagamenti ReGiS. Stati, fasi e importi sono quelli della fonte; non sono verifiche di lavori conclusi, liquidazioni o revoche."
+}
