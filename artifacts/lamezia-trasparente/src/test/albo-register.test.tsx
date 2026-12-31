@@ -317,7 +317,7 @@ describe("/albo/:id", () => {
     expect(page).toHaveTextContent("2026/4282");
     expect(screen.getByRole("link", { name: /^Pubblicazioni del / }))
       .toHaveAttribute("href", `/albo/?giorno=${item.start}`);
-    expect(screen.getByRole("link", { name: /Il contratto/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Cerca CIG nel registro contratti/ })).toHaveAttribute(
       "href",
       `/contratti?q=${item.cig}`,
     );
