@@ -262,6 +262,7 @@ export function buildJourneys(
         ? regionalProjectForContract(cig, cup, data.procurementEvents)
         : undefined;
     if (regional) {
+      row.regionalProject = { cup: regional.cup, title: regional.title };
       const source = regionalProjectSource(regional);
       events.push({
         kinds: ["programme"],

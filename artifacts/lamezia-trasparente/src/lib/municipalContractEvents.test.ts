@@ -8,6 +8,7 @@ import {
 } from "./staticContractsDataset";
 import { buildJourneys } from "./buildJourneys";
 import { buildContractIndex } from "./contractIndex";
+import { contractProcess } from "./contractProcess";
 import { hasEvidence } from "./contractJourney";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "./jcitygovAlboSnapshot";
 
@@ -117,6 +118,15 @@ describe("regional project evidence in municipal references", () => {
     expect(sample.publicationNumber).toBe("2026/4370");
     expect(row.cup).toBe(cup);
     expect(row.project).toBeUndefined();
+    expect(row.regionalProject?.title).toContain("stazione Carabinieri");
+    const contract = data.contracts.find((item) => item.cig === cig)!;
+    const { register } = buildContractIndex(data, { journeys, awardsAt: current.observedAt, executionAt: current.observedAt }, undefined, [], new Map([[cig, "Mare e demanio"]]));
+    expect(register.refs[cig]?.subject).toBeUndefined();
+    const process = contractProcess(contract, row, { ...register.refs[cig]!, subject: "Mare e demanio" });
+    expect(process.titleSource).toBe("context");
+    expect(process.title).toBe("Atto collegato al progetto · Manutenzione straordinaria stazione Carabinieri · Aeroporto");
+    expect(process.category).toBe("altro");
+    expect(process.stage).toBe("altro");
     const evidence = row.events.find((event) => event.source === "Regione Calabria · DDG 21881/2026");
     expect(evidence).toMatchObject({
       context: true, kinds: ["programme"], date: "2026-12-11",
