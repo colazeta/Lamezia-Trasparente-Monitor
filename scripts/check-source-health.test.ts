@@ -611,6 +611,8 @@ test("Rome guard skips are neutral only behind a fresh confirmed Albo reading", 
 test("metadata failures are isolated, private error text never reaches the register", async () => {
   const result = await report(moment, async (path) => {
     if (path.includes("anac-bdncp")) throw new Error("sensitive content");
+    if (path.startsWith("workflows/civic-operations.yml/"))
+      return { workflow_runs: [{ ...success, created_at: at(0), updated_at: at(0) }] };
     if (path.endsWith("/jobs"))
       return {
         jobs: [
@@ -628,8 +630,22 @@ test("metadata failures are isolated, private error text never reaches the regis
   }, async () => "—");
   assert.equal(result.alerts.length, 1);
   assert.doesNotMatch(result.markdown, /sensitive content/);
-  assert.match(result.markdown, /1 su 17/);
+  assert.match(result.markdown, new RegExp(`1 su ${feeds.length}`));
   assert.equal(result.unavailable, false);
+});
+
+test("civic operations health alerts after two hours without a scheduled run", async () => {
+  const feed = feeds.find(([id]) => id === "civic-operations");
+  assert.ok(feed);
+  const read = (run: typeof success) => async (path: string) => {
+    if (path.endsWith("/runs?event=schedule&per_page=10")) return { workflow_runs: [run] };
+    return { state: "active", created_at: at(0) };
+  };
+  const fresh = await inspect(feed, moment, read({ ...success, created_at: at(1), updated_at: at(1) }));
+  assert.equal(fresh.alert, false);
+  const stale = await inspect(feed, moment, read({ ...success, created_at: at(3), updated_at: at(3) }));
+  assert.equal(stale.alert, true);
+  assert.match(stale.state, /Nessun avvio nelle ultime 2 ore/);
 });
 
 test("the tracker preserves manual text and refuses missing or repeated markers", async () => {

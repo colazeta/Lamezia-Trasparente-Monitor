@@ -12,6 +12,7 @@ const hour = 3600000;
 export const feeds = [
   ["albo-ingestion", "Albo pretorio", 24],
   ["delibere-ingestion", "Delibere", 48],
+  ["civic-operations", "Coordinamento civico", 2],
   ["anac-bdncp-sync", "Contratti ANAC", 36],
   ["lamezia-opendata-series", "Open Data e ISTAT", 48],
   ["lamezia-pnrr-static-data", "PNRR", 24],
@@ -296,6 +297,10 @@ async function snapshot(id: Feed[0]) {
         label = "Ultima aggiunta";
         break;
       }
+      case "civic-operations":
+        value = (await load("scripts/operations/civic-cycles.json")).latestCycle?.at;
+        label = "Ultimo ciclo";
+        break;
       case "anac-bdncp-sync":
         value = (await load("data/public/contracts/anac-authority/latest.json"))
           .lastSuccessAt;

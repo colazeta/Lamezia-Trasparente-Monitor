@@ -26,6 +26,18 @@ Read the current main revision, the last checkpoint and all relevant open PRs be
 3. For transient failures use at most one retry per unchanged input in a cycle after checking the upstream service. For refusal, ambiguous evidence or repeat failure, keep the last verified version and record the reason. Never clear a failed check to make a run green.
 4. Record material changes on the existing tracker. Include UTC time, scope, last verified revision, run/PR link, next action and blocker. Distinguish no change, queued, failed, merged and verified live. Never paste source rows, secrets or private logs. Suppress duplicate notifications. Keep the existing head-specific merge and publication checks.
 
+## Civic operations coordinator
+
+[civic-operations.yml](../../.github/workflows/civic-operations.yml) declares an hourly schedule at minute 52 UTC. The schedule becomes active only after the workflow reaches `main`; a dispatch from another branch remains a dry-run. Apply requires both `CIVIC_OPERATIONS_APPLY=true` and `CIVIC_OPERATIONS_ALLOW_PUBLISH=true`, and the workflow sets the latter only on `main`.
+
+The coordinator rotates enabled domains deterministically using cadence, staleness, priority, documented gaps, consecutive failures and update likelihood. Commands and monitored workflows are allowlisted in `scripts/operations/civicOperations.mjs`; mutable registry content cannot introduce arbitrary commands. Manual domains produce `review-required` and do not acquire or publish content. Existing source publication policies, including JCityGov and council-session review, remain unchanged.
+
+Before selection it checks open PR paths/branches and active runs of monitored sources. The workflow concurrency group serializes the coordinator's own read-only or offline commands. Equivalent work is skipped rather than dispatched again. Live read-only acquisition updates `lastAcquiredAt`; offline validation does not. A monitored workflow result does not prove data freshness, integration, merge or verified-live publication.
+
+Persistent state lives in `scripts/operations/civic-cycles.json`; daily append-only evidence lives in `scripts/operations/cycles/YYYY-MM-DD.json`. The registry records priorities, failures, residual gaps and the latest cycle. GitHub run IDs make retries idempotent. Registry updates use the `data/civic-operations-registry-` branch prefix and one draft PR labelled `automerge:off`; the coordinator never merges. The code uses `issues: write` only to apply that label and does not create or edit issues. A non-draft registry PR, a missing label, another owner or multiple registry PRs stops later cycles fail-closed until a person resolves the condition.
+
+After a separate merge approval, verify main CI, manually dispatch one apply cycle on `main`, observe a real scheduled run at minute 52 and inspect its draft registry PR. Verify any public data release independently through the deployment receipt and the affected public journey; coordinator success alone is not evidence of hourly continuity or publication.
+
 ## Scheduled Actions at initial review
 
 Cron expressions use UTC. Check current workflow files for changes.
@@ -35,6 +47,7 @@ Cron expressions use UTC. Check current workflow files for changes.
 - [anac-bdncp-sync.yml](../../.github/workflows/anac-bdncp-sync.yml) `40 5,17 * * *`
 - [atlante-fonti.yml](../../.github/workflows/atlante-fonti.yml) `15 5 * * 1`
 - [carburanti.yml](../../.github/workflows/carburanti.yml) `37 10,15 * * *`
+- [civic-operations.yml](../../.github/workflows/civic-operations.yml) `52 * * * *`
 - [contracts-albo.yml](../../.github/workflows/contracts-albo.yml) `23 9,16 * * *`
 - [cronaca-lamezia.yml](../../.github/workflows/cronaca-lamezia.yml) `37 */3 * * *`, `17 3 * * *`
 - [database-source-sync.yml](../../.github/workflows/database-source-sync.yml) `35 20 * * *`

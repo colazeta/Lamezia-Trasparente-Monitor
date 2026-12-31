@@ -1,0 +1,66 @@
+name: Civic operations coordinator
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Esegui il ciclo e aggiorna la PR draft del registro; su branch diversi da main resta dry-run"
+        required: true
+        default: false
+        type: boolean
+      domain:
+        description: "ID dominio allowlistato opzionale"
+        required: false
+        type: string
+  schedule:
+    - cron: "52 * * * *"
+
+permissions:
+  actions: read
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: civic-operations-registry
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    name: Rotate and record civic operations
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      CIVIC_OPERATIONS_APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+      CIVIC_OPERATIONS_ALLOW_PUBLISH: ${{ github.ref == 'refs/heads/main' }}
+      CIVIC_OPERATIONS_DOMAIN: ${{ inputs.domain }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test coordinator
+        run: |
+          node --check scripts/operations/civicOperations.mjs
+          node --test scripts/operations/civicOperations.test.mjs scripts/operations/civicOperations.cli.test.mjs
+          node scripts/hooks/zero-cost-policy-check.mjs
+
+      - name: Run civic operations cycle
+        run: node scripts/operations/civicOperations.mjs
