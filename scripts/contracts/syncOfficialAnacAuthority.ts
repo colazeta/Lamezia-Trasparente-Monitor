@@ -23,6 +23,7 @@ import {
 import {
   ANAC_CKAN_PACKAGE_SHOW_URL,
   checkAnacDataResponse,
+  AnacArchiveAccessGuard,
   selectAnacCigArchiveCandidates,
 } from "./anacCkanDiscovery";
 import { AnacAuthorityCsvMatcher } from "./anacAuthorityCsv";
@@ -145,10 +146,16 @@ async function main(): Promise<void> {
   let failedResources = 0;
   let unexpectedFormat = false;
   let sourceUnavailable = catalogUnavailable;
+  const accessGuard = new AnacArchiveAccessGuard();
 
   try {
     for (const candidate of selectedCandidates) {
       if (Date.now() >= deadline) { sourceUnavailable = true; break; }
+      if (accessGuard.shouldDefer(candidate.url)) {
+        sourceUnavailable = true;
+        console.warn(`ANAC authority ${candidate.period}: acquisizione rinviata per rifiuto o limite del servizio; non tentata.`);
+        continue;
+      }
       attemptedResources += 1;
       const archivePath = path.join(
         tempDirectory,
@@ -156,6 +163,7 @@ async function main(): Promise<void> {
       );
       try {
         await downloadArchive(candidate.url, archivePath);
+        accessGuard.observe(candidate.url);
         const parsed = await parseArchive(
           archivePath,
           targetTaxId,
@@ -177,6 +185,7 @@ async function main(): Promise<void> {
           `ANAC authority ${candidate.period}: ${parsed.recordsScanned} righe consultate, ${parsed.records.length} CIG del Comune individuati.`,
         );
       } catch (error) {
+        accessGuard.observe(candidate.url, error);
         failedResources += 1;
         if (error instanceof UnexpectedArchiveError) {
           unexpectedFormat = true;
