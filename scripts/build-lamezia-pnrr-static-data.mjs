@@ -1,4 +1,4 @@
-import { readOpenCupAfterTimeout, acquisitionSummary } from "./pnrr/openCupRefresh.mjs";
+import { readOpenCupAfterTimeout, acquisitionSummary, openCupHttpFault, openCupTransportFault, openCupBatchStart, runOpenCupBatch } from "./pnrr/openCupRefresh.mjs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -151,52 +151,48 @@ console.log(
     : "No new municipal CUP detected; existing OpenCUP records will be refreshed.",
 );
 const openCupWarnings = [];
-const projects = await mapWithConcurrency(
+function retainedProject(project) {
+  if (!project.cup) return { ...project, opencup: null, opencup_acquisition: null };
+  const previousProject = existingProjectByCup.get(project.cup) ?? null;
+  return {
+    ...project,
+    ...reconcileOpenCupAcquisition({
+      fetchedOpenCup: null,
+      previousOpenCup: previousProject?.opencup ?? null,
+      previousAcquisition: previousProject?.opencup_acquisition ?? legacyOpenCupAcquisition(previousProject, existing),
+      attemptedAt: materializationAttemptedAt,
+    }),
+  };
+}
+const batch = await runOpenCupBatch(
   municipalProjects,
   openCupConcurrency,
-  async (project) => {
-    if (!project.cup) {
-      return { ...project, opencup: null, opencup_acquisition: null };
-    }
+  async (project, guard) => {
     const previousProject = existingProjectByCup.get(project.cup) ?? null;
     const previousOpenCup = previousProject?.opencup ?? null;
-    const previousAcquisition =
-      previousProject?.opencup_acquisition ??
-      legacyOpenCupAcquisition(previousProject, existing);
+    const previousAcquisition = previousProject?.opencup_acquisition ?? legacyOpenCupAcquisition(previousProject, existing);
     const sourceUrl = buildOpenCupProjectUrl(project.cup);
     try {
-      const html = await fetchText(sourceUrl);
-      const fetchedOpenCup = parseOpenCupProject({
-        cup: project.cup,
-        sourceUrl,
-        html,
-      });
-      return {
+      const html = await fetchText(sourceUrl, guard);
+      const fetchedOpenCup = parseOpenCupProject({ cup: project.cup, sourceUrl, html });
+      return { project: {
         ...project,
-        ...reconcileOpenCupAcquisition({
-          fetchedOpenCup,
-          previousOpenCup,
-          previousAcquisition,
-          attemptedAt: materializationAttemptedAt,
-        }),
-      };
+        ...reconcileOpenCupAcquisition({ fetchedOpenCup, previousOpenCup, previousAcquisition, attemptedAt: materializationAttemptedAt }),
+      }, originFault: null };
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
       openCupWarnings.push(
         `${project.cup}: ${detail}; ${previousOpenCup ? "retained previous OpenCUP record and marked it stale" : "marked OpenCUP acquisition pending for automatic retry"}`,
       );
-      return {
-        ...project,
-        ...reconcileOpenCupAcquisition({
-          fetchedOpenCup: null,
-          previousOpenCup,
-          previousAcquisition,
-          attemptedAt: materializationAttemptedAt,
-        }),
-      };
+      return { project: retainedProject(project), originFault: error?.openCupOriginFault ?? null };
     }
   },
+  retainedProject,
+  { start: openCupBatchStart(materializationAttemptedAt), priorityCups: newCups },
 );
+const projects = batch.projects;
+const batchSummary = `OpenCUP batch: ${batch.attempted} project acquisitions started, ${batch.deferred} deferred without a request${batch.stopReason ? `; batch stopped (${batch.stopReason})` : ""}.`;
+console.log(batchSummary);
 
 for (const warning of openCupWarnings) {
   console.warn(`OpenCUP enrichment warning: ${warning}`);
@@ -238,7 +234,7 @@ if (process.env.GITHUB_OUTPUT) {
   const { complete, summary } = acquisitionSummary(candidate.coverage);
   await appendFile(process.env.GITHUB_OUTPUT, "opencup_complete=" + complete + "\n");
   if (process.env.GITHUB_STEP_SUMMARY)
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n" + batchSummary + "\n");
 }
 
 if (
@@ -270,9 +266,18 @@ function legacyOpenCupAcquisition(previousProject, previousDataset) {
   };
 }
 
-async function fetchText(url) {
-  let lastError;
+async function fetchText(url, openCupGuard = null) {
+  let lastError, lastOriginFault = null;
+  const openCup = url.startsWith(OPENCUP_PROJECT_BASE_URL + "/");
+  function requireRequest() {
+    if (openCup && openCupGuard && !openCupGuard.mayRequest()) {
+      const error = new Error("OpenCUP: additional request suppressed after batch rate limit");
+      error.openCupOriginFault = "rate-limit";
+      throw error;
+    }
+  }
   for (let attempt = 1; attempt <= 3; attempt += 1) {
+    requireRequest();
     try {
       const response = await fetch(url, {
         headers: {
@@ -291,6 +296,11 @@ async function fetchText(url) {
           : Date.parse(retryAfter) - Date.now();
         await response.body?.cancel();
         lastError = "HTTP 429";
+        if (openCup) {
+          openCupGuard?.noteRateLimit();
+          lastOriginFault = openCupHttpFault(response.status);
+          break;
+        }
         if (attempt === 3 || delay > 60_000 || !Number.isFinite(delay)) break;
         await new Promise((resolve) => setTimeout(resolve, Math.max(delay, 1_000)));
         continue;
@@ -298,6 +308,7 @@ async function fetchText(url) {
       if (!response.ok) {
         await response.body?.cancel().catch(() => undefined);
         lastError = `HTTP ${response.status}`;
+        lastOriginFault = openCup ? openCupHttpFault(response.status) : null;
         if (!pnrrShouldRetryHttpStatus(response.status)) break;
         if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
         continue;
@@ -305,16 +316,24 @@ async function fetchText(url) {
       return await response.text();
     } catch (error) {
       if (attempt === 1 && error?.cause?.code === "UND_ERR_CONNECT_TIMEOUT" &&
-          url.startsWith(OPENCUP_PROJECT_BASE_URL + "/")) {
-        return readOpenCupAfterTimeout(url);
+          openCup) {
+        requireRequest();
+        try { return await readOpenCupAfterTimeout(url); }
+        catch (recoveryError) {
+          if (recoveryError?.openCupOriginFault === "rate-limit") openCupGuard?.noteRateLimit();
+          throw recoveryError;
+        }
       }
       lastError = pnrrFetchFailureLabel(error);
+      lastOriginFault = openCup ? openCupTransportFault(error) : null;
       if (attempt < 3) {
         await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
       }
     }
   }
-  throw new Error(`Unable to fetch ${url}: ${lastError ?? "unclassified fetch failure"}`);
+  const error = new Error(`Unable to fetch ${url}: ${lastError ?? "unclassified fetch failure"}`);
+  if (lastOriginFault) error.openCupOriginFault = lastOriginFault;
+  throw error;
 }
 
 async function readJson(filePath, fallback) {
