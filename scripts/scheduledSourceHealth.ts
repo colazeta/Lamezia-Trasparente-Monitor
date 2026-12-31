@@ -50,17 +50,47 @@ type Row = {
   completed?: number;
 };
 
+// Keep diagnostics limited to fixed classifications and numeric HTTP statuses.
+// Never include response bodies, URLs, credentials or arbitrary exception messages.
+class MetadataReadFailure extends Error {
+  readonly publicReason: string;
+  constructor(publicReason: string) {
+    super("Actions metadata unavailable");
+    this.publicReason = publicReason;
+  }
+}
+
 // Public metadata only. Never pass the issues token to the Actions reader.
 async function readPublic(path: string) {
-  const response = await fetch(
-    "https://api.github.com/repos/" + repository + "/actions/" + path,
-    {
-      redirect: "error",
-      signal: AbortSignal.timeout(15000),
-    },
-  );
-  if (!response.ok) throw new Error("Actions metadata unavailable");
-  return response.json();
+  let response: Response;
+  try {
+    response = await fetch(
+      "https://api.github.com/repos/" + repository + "/actions/" + path,
+      {
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+      },
+    );
+  } catch (error) {
+    throw new MetadataReadFailure(
+      error instanceof Error && error.name === "TimeoutError"
+        ? "scadenza richiesta"
+        : "trasporto non disponibile",
+    );
+  }
+  if (!response.ok) {
+    const limit = response.status === 429 ||
+      (response.status === 403 && response.headers.get("x-ratelimit-remaining") === "0");
+    try { await response.body?.cancel(); } catch { /* status already observed */ }
+    throw new MetadataReadFailure(
+      "HTTP " + response.status + (limit ? " · limite richieste dichiarato" : ""),
+    );
+  }
+  try {
+    return await response.json();
+  } catch {
+    throw new MetadataReadFailure("risposta non interpretabile come JSON");
+  }
 }
 
 function validTime(value: string) {
@@ -154,7 +184,8 @@ export async function inspect(
     const payload = (await read(
       workflow + "/runs?event=schedule&per_page=10",
     )) as { workflow_runs: Run[] };
-    if (!Array.isArray(payload.workflow_runs)) throw new Error();
+    if (!payload || !Array.isArray(payload.workflow_runs))
+      throw new MetadataReadFailure("struttura metadati non valida");
     const runs = payload.workflow_runs
       .filter((r) => r.event === "schedule" && r.head_branch === "main")
       .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
@@ -238,10 +269,12 @@ export async function inspect(
       return { ...row, state: "Lettura Albo non confermata", alert: true };
     }
     return { ...row, state: "Ciclo riuscito", alert: false };
-  } catch {
+  } catch (error) {
     return {
       label,
-      state: "Verifica non disponibile",
+      state: "Verifica non disponibile" + (error instanceof MetadataReadFailure
+        ? " · " + error.publicReason
+        : ""),
       alert: true,
       unavailable: true,
     };
@@ -271,7 +304,57 @@ export function openCupCoverage(coverage: unknown): string {
   return `OpenCUP nella copia: ${fresh}/${total} aggiornate, ${stale} non aggiornate, ${pending} in attesa`;
 }
 
-async function snapshot(id: Feed[0]) {
+// Only a newer, comparable register observation with a changed active count
+// establishes a lag; the age of a stable snapshot is not by itself a failure.
+const alboOfficial = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713";
+const romeDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" });
+const asRecord = (x: unknown): Record<string, unknown> | undefined => x && typeof x === "object" && !Array.isArray(x) ? x as Record<string, unknown> : undefined;
+function strictDay(x: unknown): x is string {
+  return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) && validTime(x) && new Date(x).toISOString().slice(0, 10) === x;
+}
+function strictObservation(x: unknown): number {
+  return typeof x === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(x) && strictDay(x.slice(0,10)) ? Date.parse(x) : NaN;
+}
+export function alboCopyStatus(aggregate: unknown, register: unknown, now = Date.now()): string {
+  const a = asRecord(aggregate), r = asRecord(register);
+  const invalid = "Albo: confronto non verificabile";
+  if (!a || !r || a.officialUrl !== alboOfficial || r.officialUrl !== alboOfficial || a.schemaVersion !== 1 || a.provider !== "jcitygov" || r.schemaVersion !== "albo-registro.v1") return invalid;
+  const ad = strictObservation(a.observedAt), rd = strictObservation(r.observedAt), total = a.total;
+  if (!Number.isFinite(now) || !Number.isFinite(ad) || !Number.isFinite(rd) || ad > now + 60_000 || rd > now + 60_000 || typeof total !== "number" || !Number.isSafeInteger(total) || total < 0 || !Array.isArray(r.records) || !r.records.length || !Array.isArray(a.categoryCounts) || !a.categoryCounts.length) return invalid;
+  let sum = 0;
+  const categories = new Set<string>();
+  for (const raw of a.categoryCounts) {
+    const c = asRecord(raw);
+    if (!c || typeof c.category !== "string" || categories.has(c.category) || typeof c.count !== "number" || !Number.isSafeInteger(c.count) || c.count < 0) return invalid;
+    categories.add(c.category); sum += c.count;
+  }
+  if (sum !== total) return invalid;
+  let active = 0;
+  const ids = new Set<string>(), day = romeDay.format(rd);
+  for (const raw of r.records) {
+    const row = asRecord(raw);
+    if (!row || (row.source !== "jcitygov" && row.source !== "tinnvision") || typeof row.number !== "string" || !/^20\d\d\/[1-9]\d*$/.test(row.number) || ids.has(row.number) || !strictDay(row.start) || !strictDay(row.end) || row.start > row.end || row.start > day) return invalid;
+    ids.add(row.number);
+    if (row.start <= day && day <= row.end) { if (row.source !== "jcitygov") return invalid; active++; }
+  }
+  const date = "Rilevazione · " + new Date(ad).toISOString().slice(0,10);
+  if (rd > ad && rd - ad >= 2 * hour && active !== total)
+    return date + ` · Albo: copia aggregata da riallineare (${total} contro ${active} nel registro del ${day})`;
+  return date;
+}
+
+
+// Day of the 8:00 MIMIT extraction, not the date of the successful workflow.
+export function fuelSnapshot(value: unknown, now = Date.now()) {
+  if (!strictDay(value) || !Number.isFinite(now)) return "Data assente";
+  const observed = Date.parse(value + "T00:00:00Z");
+  const localDay = romeDay.format(now);
+  const age = (Date.parse(localDay + "T00:00:00Z") - observed) / 86400000;
+  const label = "Prezzi delle 8 · " + value;
+  return label + (age < 0 ? " · data futura da verificare" : age >= 2 ? " · estrazione non recente" : "");
+}
+
+async function snapshot(id: Feed[0], now = Date.now()) {
   const generated = "artifacts/lamezia-trasparente/src/data/generated/";
   const load = async (path: string) =>
     JSON.parse(await readFile(new URL("../" + path, import.meta.url), "utf8"));
@@ -280,10 +363,7 @@ async function snapshot(id: Feed[0]) {
     let label: string;
     switch (id) {
       case "albo-ingestion":
-        value = (await load("data/public/albo/jcitygov-current.json"))
-          .observedAt;
-        label = "Rilevazione";
-        break;
+        return alboCopyStatus(await load("data/public/albo/jcitygov-current.json"), await load("data/public/albo/registro.json"), now);
       case "albo-registro":
         value = (await load("data/public/albo/registro.json")).observedAt;
         label = "Osservazione registro";
@@ -301,6 +381,8 @@ async function snapshot(id: Feed[0]) {
           .lastSuccessAt;
         label = "Scansione ente";
         break;
+      case "carburanti":
+        return fuelSnapshot((await load("artifacts/lamezia-trasparente/src/data/carburanti/oggi.json")).date, now);
       case "lamezia-airport-monthly": {
         const month = (await load(generated + "lameziaAirTrafficMonthly.metadata.json")).latest_data_point;
         return typeof month === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? "Ultimo mese · " + month : "Data assente";
@@ -336,7 +418,9 @@ async function snapshot(id: Feed[0]) {
 }
 
 export function snapshotAlert(value: string) {
-  if (value === "Copia non leggibile" || value === "Data assente") return true;
+  if (value === "Copia non leggibile" || value === "Data assente" || value.includes("Albo: copia aggregata da riallineare") || value === "Albo: confronto non verificabile") return true;
+  if (value.startsWith("Prezzi delle 8 · ") &&
+      / · (estrazione non recente|data futura da verificare)$/.test(value)) return true;
   if (!value.includes("OpenCUP")) return false;
   const counts = value.match(/OpenCUP nella copia: (\d+)\/(\d+) aggiornate/);
   return !counts || counts[1] !== counts[2] || counts[2] === "0";
@@ -344,7 +428,7 @@ export function snapshotAlert(value: string) {
 
 export async function report(now = Date.now(), read: Read = readPublic, readSnapshot = snapshot) {
   const rows = await Promise.all(feeds.map((feed) => inspect(feed, now, read)));
-  const dates = await Promise.all(feeds.map(([id]) => readSnapshot(id)));
+  const dates = await Promise.all(feeds.map(([id]) => readSnapshot(id, now)));
   rows.forEach((row, i) => {
     if (snapshotAlert(dates[i])) {
       row.alert = true;

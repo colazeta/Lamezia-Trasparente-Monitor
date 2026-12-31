@@ -41,7 +41,7 @@ import { comparisonUrl, profileUrl } from "@/components/territory/display";
 import { memoryGroups, inGroup, type MemoryGroup } from "@/lib/territoryMemory";
 import "@/components/territory/territoryMemory.css";
 
-const format = (n: number) => n.toLocaleString("it-IT");
+const format = (n: number) => n.toLocaleString("it-IT", { useGrouping: "always" });
 const day = new Intl.DateTimeFormat("it-IT", {
   day: "numeric",
   month: "short",
@@ -459,6 +459,7 @@ function Explorer({
   const kinds = new Map(distribution(except("tipo"), (r) => [r.kind]));
   const topics = distribution(rows, (r) => r.themes.map((t) => t.id));
   const places = distribution(rows, (r) => placeIdsForRecord(index, r));
+  const zones = places.filter(([id]) => id.startsWith("zona:"));
   const geocoded = rows.filter((r) => r.placeIds.length).length;
   const catalogue = useMemo(() => {
     const themes = new Map(
@@ -496,7 +497,7 @@ function Explorer({
       <div className="ct-filters">
         <label>
           <span>Cerca nei riferimenti</span>
-          <span className="ct-query">
+          <span className="civic-search">
             <Search size={17} aria-hidden />
             <input
               type="search"
@@ -531,10 +532,18 @@ function Explorer({
             {place && !catalogue.locations.has(area) && (
               <option value={area}>{place.label}</option>
             )}
-            {catalogue.areaChoices.map(([id, name]) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
+            {(["Zone", "Altri luoghi"] as const).map((group) => (
+              <optgroup key={group} label={group}>
+                {catalogue.areaChoices
+                  .filter(
+                    ([id]) => id.startsWith("zona:") === (group === "Zone"),
+                  )
+                  .map(([id, name]) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+              </optgroup>
             ))}
           </select>
         </label>
@@ -602,7 +611,20 @@ function Explorer({
           {place && (
             <p>
               {place.kind === "localita" ? "località" : place.kind} ·{" "}
-              {place.source}
+              {place.id.startsWith("zona:") ? (
+                <Link href={place.sourceUrl!}>{place.source}</Link>
+              ) : (
+                place.source
+              )}
+              {place.zoneIds?.map((id) => (
+                <span key={id}>
+                  {" "}
+                  ·{" "}
+                  <Link href={profileUrl(query, id)}>
+                    {index.places[id].label}
+                  </Link>
+                </span>
+              ))}
             </p>
           )}
         </div>
@@ -647,8 +669,8 @@ function Explorer({
           select={(id) => change("argomento", id)}
         />
         <Ranking
-          title="Luoghi"
-          items={places}
+          title={zones.length ? "Zone" : "Luoghi"}
+          items={zones.length ? zones : places}
           names={catalogue.locations}
           active={area}
           select={(id) => change("luogo", id)}
@@ -902,7 +924,7 @@ export function Themes() {
     >
       {data ? (
         <>
-          <nav className="ct tm-nav" aria-label="Viste dell’atlante">
+          <nav className="civic-views tm-nav" aria-label="Viste dell’atlante">
             {journey && (
               <Link href={territoryHref(journey)} state={{ ltAtlas: journey }}>
                 Riprendi la mappa

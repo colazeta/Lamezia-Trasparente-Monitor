@@ -90,7 +90,7 @@ describe("proposte civiche", () => {
     expect(timeline.getByRole("button", { name: "Sviluppi" })).toBeInTheDocument();
     const filters = within(screen.getByRole("region", { name: "Filtri" }));
     expect(filters.getByLabelText("Localizzazione")).toBeInTheDocument();
-    expect(filters.getByLabelText("Area locale")).toBeInTheDocument();
+    expect(filters.getByLabelText("Zona")).toBeInTheDocument();
     expect(filters.getByLabelText("Materia")).toBeInTheDocument();
     expect(filters.queryByLabelText("Materia PA")).not.toBeInTheDocument();
     expect(filters.queryByLabelText("Tema")).not.toBeInTheDocument();

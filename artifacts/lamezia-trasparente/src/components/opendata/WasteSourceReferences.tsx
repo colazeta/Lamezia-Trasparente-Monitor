@@ -4,8 +4,8 @@ import { SourceLink } from "@/components/civic/SourceLink";
 import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
 import { DATED_CHECK_DAYS, daysAfter, isCurrent } from "@/lib/scadenze";
 
-const percent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const tonnes = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const percent = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tonnes = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const sourceDate = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" });
 const WASTE_OPERATOR_REPORT =
   "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12";
@@ -56,7 +56,7 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
       </p>
       <h2
         id="opendata-waste-sources"
-        className="mt-1 font-display text-lg font-bold text-foreground"
+        className="title-block mt-1 text-foreground"
       >
         Rifiuti e raccolta differenziata
       </h2>

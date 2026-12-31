@@ -57,7 +57,8 @@ export function plainTitle(
   anacTitle: string | null | undefined,
   cpvDescription: string | null | undefined,
   type: PurchaseType,
-): { title: string; source: "oggetto" | "anac" | "cpv" | null } {
+  alboSubject?: string | null,
+): { title: string; source: "oggetto" | "anac" | "cpv" | "albo" | null } {
   if (!vague(title))
     return {
       title: withoutCup(title),
@@ -70,6 +71,7 @@ export function plainTitle(
     const lot = title.match(lotCode)?.[1];
     return { title: lot ? `${cpv} · lotto ${lot}` : cpv, source: "cpv" };
   }
+  if (alboSubject) return { title: alboSubject, source: "albo" };
   return {
     title:
       type === "altro"
@@ -219,7 +221,7 @@ export function contractProcess(
     if (lastDay && lastDay === ref?.publication) latest = "publication";
   }
   const stage = stageOf(journey, steps);
-  const heading = plainTitle(title, journey?.anacTitle, ref?.cpvDescription, type);
+  const heading = plainTitle(title, journey?.anacTitle, ref?.cpvDescription, type, ref?.subject);
   return {
     title: heading.title,
     titleSource: heading.source,

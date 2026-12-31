@@ -179,7 +179,7 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
     >
       <h2
         id="opendata-travel-information"
-        className="scroll-mt-24 font-display text-lg font-bold text-foreground"
+        className="title-block scroll-mt-24 text-foreground"
         ref={travelHeading}
         tabIndex={-1}
       >

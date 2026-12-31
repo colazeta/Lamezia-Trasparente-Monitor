@@ -12,7 +12,7 @@
   --inside: var(--coverage-internal);
   --softinside: var(--coverage-internal-bg);
   padding-block: clamp(1.7rem, 3.3vw, 2.7rem) 5rem;
-  font-size: 1rem;
+  font-size: var(--type-16);
   line-height: 1.55;
   overflow-wrap: anywhere;
   outline: none;
@@ -39,14 +39,13 @@
 .pr-esiti,
 .po-note,
 .po-heading p,
-.po-tip,
 .po-itinerary p {
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   color: var(--dim);
 }
 .presidi details summary {
   padding-block: 0.65rem;
-  font-size: 0.92rem;
+  font-size: var(--type-15);
   cursor: pointer;
 }
 .presidi details p {
@@ -54,15 +53,13 @@
   max-width: 83ch;
 }
 .presidi h2 {
-  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
-  font-weight: 670;
-  letter-spacing: -0.043em;
-  line-height: 1.18;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .po-kicker,
 .po-sub,
 .po-label {
-  font-size: .75rem;
+  font-size: var(--type-12);
   font-weight: 720;
   line-height: 1.4;
   color: var(--blue);
@@ -70,22 +67,17 @@
 .po-header,
 .po-heading,
 .po-tools,
-.po-nav,
 .po-flags,
-.po-pick,
 .po-action,
 .po-star,
 .po-back,
 .po-primary,
-.po-nav button,
 .po-ref,
-.po-pick button,
 .po-band,
 .po-legend,
 .po-entry,
 .po-find,
-.po-kicker,
-.po-name {
+.po-kicker {
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -112,22 +104,20 @@
   justify-items: end;
   gap: 0.1rem;
   color: var(--dim);
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   flex: none;
 }
 .po-meta {
-  font-size: 0.98rem;
+  font-size: var(--type-16);
   color: var(--ink);
   font-weight: 650;
 }
 .po-back,
 .po-action,
 .po-primary,
-.po-star,
-.po-pick button,
-.po-nav button {
+.po-star {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   min-height: 2.55rem;
   justify-content: center;
   line-height: 1.2;
@@ -150,7 +140,7 @@
 .po-action,
 .po-primary {
   border: 1px solid var(--rule);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   padding: 0.53rem 0.8rem;
 }
 .po-action:disabled {
@@ -167,8 +157,6 @@
 }
 .po-action:hover,
 .po-star:hover,
-.po-nav button:hover,
-.po-pick button:hover,
 .po-entry:hover,
 .po-altre button:hover,
 .po-area:hover {
@@ -181,30 +169,7 @@
   border-color: var(--blue);
 }
 .po-nav {
-  gap: clamp(1.1rem, 3vw, 2.55rem);
-  border-bottom: 1px solid var(--rule);
   margin: 1.55rem 0 1.65rem;
-  align-items: stretch;
-}
-.po-nav button {
-  font-size: 0.96rem;
-  font-weight: 620;
-  padding: 0.8rem 0.1rem;
-  border-bottom: 3px solid transparent;
-  color: var(--dim);
-  margin-bottom: -1px;
-}
-.po-nav button[aria-current] {
-  color: var(--blue);
-  border-color: currentColor;
-}
-.po-nav b {
-  font-size: 0.76rem;
-  min-width: 1.2rem;
-  padding: 0.17rem 0.3rem;
-  border-radius: 0.32rem;
-  color: var(--blue);
-  background: var(--tint);
 }
 .po-hero {
   display: grid;
@@ -212,25 +177,14 @@
   gap: clamp(2rem, 4vw, 4rem);
   align-items: stretch;
 }
-.po-hero h2 {
-  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-}
 .po-cover {
-  --ring-a: var(--coverage-ring-source);
-  --ring-b: var(--coverage-ring-gap);
-  --ring-c: var(--coverage-ring-internal);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.2rem;
   background: var(--coverage-surface);
-  background-image: radial-gradient(
-    ellipse at 10% 110%,
-    var(--coverage-highlight) 0%,
-    transparent 68%
-  );
   color: hsl(var(--coverage-text));
-  border-radius: 1.2rem;
+  border-radius: var(--corner-sheet);
   padding: clamp(1.35rem, 2.4vw, 2rem);
   min-width: 0;
 }
@@ -247,7 +201,7 @@
   border: 1px solid hsl(var(--coverage-text) / 0.16);
 }
 .po-cover p {
-  font-size: 0.83rem;
+  font-size: var(--type-13);
   color: hsl(var(--coverage-text) / 0.81);
   max-width: 56ch;
 }
@@ -287,23 +241,14 @@
   font-variant-numeric: tabular-nums;
 }
 .po-wheel span {
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   font-weight: 560;
   color: hsl(var(--coverage-text) / 0.9);
   text-align: center;
   max-width: 75%;
 }
-.po-cover .fonti {
-  color: hsl(var(--coverage-text));
-}
-.po-cover .fatti {
-  color: var(--ring-a);
-}
-.po-cover .lacune {
-  color: var(--ring-b);
-}
-.po-cover .interne {
-  color: var(--ring-c);
+.po-cover :is(.fatti, .fonti, .lacune, .interne) {
+  color: var(--tone);
 }
 .po-key button {
   display: grid;
@@ -332,11 +277,11 @@
   color: hsl(var(--coverage-text) / 0.79);
 }
 .po-key button span {
-  font-size: 0.93rem;
+  font-size: var(--type-15);
   font-weight: 520;
 }
 .po-key button b {
-  font-size: 1.32rem;
+  font-size: var(--type-22);
   font-weight: 630;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
@@ -367,7 +312,7 @@
 }
 .po-open strong,
 .po-paths strong {
-  font-size: 1.18rem;
+  font-size: var(--type-18);
   line-height: 1.25;
   font-weight: 660;
   letter-spacing: -0.025em;
@@ -382,7 +327,6 @@
 }
 .po-open button:hover strong,
 .po-paths button:hover strong,
-.po-name:hover,
 .po-openitem:hover b {
   color: var(--blue);
 }
@@ -393,11 +337,11 @@
 .po-task,
 .po-paths button > span:last-child {
   color: var(--dim);
-  font-size: 0.912rem;
+  font-size: var(--type-14);
   line-height: 1.4;
 }
 .po-sub {
-  font-size: .75rem;
+  font-size: var(--type-12);
   letter-spacing: 0.06em;
 }
 .po-heading {
@@ -408,34 +352,8 @@
 .po-heading h2 + p {
   margin-top: 0.35rem;
 }
-.po-pick {
-  background: hsl(var(--muted) / 0.8);
-  padding: 0.22rem;
-  border-radius: 0.65rem;
-  gap: 0.15rem;
-}
-.po-pick button {
-  color: var(--dim);
-  padding: 0.5rem 0.85rem;
-  font-size: 0.87rem;
-  min-height: 2.25rem;
-  border-radius: 0.5rem;
-  border: 1px solid transparent;
-}
-.po-pick button[aria-pressed="true"] {
-  color: var(--blue);
-  background: var(--paper);
-  box-shadow: 0 1px 4px hsl(var(--foreground) / 0.11);
-  border-color: var(--rule);
-}
 .po-switch {
   margin-bottom: 0.55rem;
-}
-.po-tip {
-  min-height: 1.7rem;
-}
-.po-tip b {
-  color: var(--blue);
 }
 .po-map,
 .po-paths {
@@ -446,56 +364,74 @@
   border-top: 1px solid var(--rule);
 }
 .po-area {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.2rem minmax(0, 1fr) auto 1.6rem 1rem;
   align-items: center;
   gap: 0.7rem;
-  justify-content: space-between;
-  padding: 0.64rem 0;
+  min-height: 3.35rem;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--rule);
-}
-.po-area.po-wide {
-  grid-column: 1/-1;
-}
-.po-name {
-  flex: 1;
   text-align: left;
-  font-weight: 600;
-  font-size: 0.95rem;
-  min-height: 2.55rem;
+  font-size: var(--type-15);
   line-height: 1.35;
+}
+.po-area > span:nth-child(2) {
+  font-weight: 600;
   letter-spacing: -0.014em;
 }
-.po-name svg {
+.po-area > svg:first-child {
   width: 1.2rem;
   height: 1.2rem;
   color: var(--blue);
 }
-.po-name svg:last-child {
-  width: 1rem;
-  height: 1rem;
+.po-area > svg:last-child {
   color: var(--dim);
 }
-.po-cells {
-  display: flex;
-  gap: 0.24rem;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.po-cells button {
-  font-size: 0.8rem;
-  border-radius: 0.38rem;
-  width: 2.18rem;
-  height: 2.18rem;
+.po-area > b {
+  text-align: right;
   font-variant-numeric: tabular-nums;
-  font-weight: 640;
 }
-.po-cells button:hover {
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
+.po-area:hover > span:nth-child(2) {
+  color: var(--blue);
 }
-.po-tag,
-.po-legend span,
-.po-cells button {
+/* Le tinte della matrice di Legalità (C8), con la luminosità adatta al fondo.
+   Il riquadro blu usa quelle del tema scuro: stesso gruppo, stessa tinta in tutta la pagina. */
+.presidi :is(.po-squares, .po-legend) .fatti { --tone: hsl(176 100% 25%); }
+.presidi :is(.po-squares, .po-legend) .fonti { --tone: hsl(218 48% 52%); }
+.presidi :is(.po-squares, .po-legend) .lacune { --tone: hsl(36 67% 48%); }
+.presidi :is(.po-squares, .po-legend) .interne { --tone: hsl(214 18% 66%); }
+:is(.dark .presidi :is(.po-squares, .po-legend), .presidi .po-cover) .fatti { --tone: hsl(168 64% 59%); }
+:is(.dark .presidi :is(.po-squares, .po-legend), .presidi .po-cover) .fonti { --tone: hsl(220 98% 75%); }
+:is(.dark .presidi :is(.po-squares, .po-legend), .presidi .po-cover) .lacune { --tone: hsl(36 91% 65%); }
+:is(.dark .presidi :is(.po-squares, .po-legend), .presidi .po-cover) .interne { --tone: hsl(216 18% 62%); }
+/* Dieci caselle per riga: la quantità si legge a colpo d’occhio. */
+.po-squares {
+  display: grid;
+  grid-auto-flow: row dense;
+  grid-template-columns: repeat(10, 0.7rem);
+  gap: 3px;
+  direction: rtl;
+}
+.po-squares i {
+  aspect-ratio: 1;
+  background: var(--tone);
+}
+@media (max-width: 40rem) {
+  .po-area {
+    row-gap: 0.4rem;
+    padding: 0.75rem 0;
+  }
+  .po-squares {
+    grid-area: 2 / 2;
+    direction: ltr;
+  }
+  .po-area > :is(b, svg:last-child) {
+    grid-row: 1;
+  }
+  .po-area > b { grid-column: 4; }
+  .po-area > svg:last-child { grid-column: 5; }
+}
+.po-tag {
   color: var(--tone);
   background: var(--wash);
 }
@@ -517,15 +453,22 @@
 }
 .po-legend {
   flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
   margin-top: 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 570;
+  font-size: var(--type-14);
 }
-.po-legend span,
+.po-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.45rem;
+  background: var(--tone);
+}
 .po-tag {
-  font-size: 0.78rem;
+  font-size: var(--type-12);
   padding: 0.25rem 0.55rem;
-  border-radius: 0.35rem;
+  border-radius: var(--radius);
   line-height: 1.4;
   font-weight: 620;
 }
@@ -574,7 +517,7 @@
 }
 .po-responses strong {
   font-weight: 660;
-  font-size: 1.4rem;
+  font-size: var(--type-22);
   letter-spacing: -0.04em;
 }
 .po-band {
@@ -582,11 +525,11 @@
   width: 100%;
   background: var(--tint);
   color: var(--blue);
-  border-radius: 0.7rem;
+  border-radius: var(--corner-panel);
   text-align: left;
   padding: 1.1rem 1.25rem;
   gap: 0.85rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
 }
 .po-band span {
   color: var(--ink);
@@ -614,7 +557,7 @@
   margin: 0.9rem 0;
 }
 .pr-layout h3 {
-  font-size: 1.22rem;
+  font-size: var(--type-20);
   letter-spacing: -0.025em;
   font-weight: 650;
   line-height: 1.3;
@@ -628,7 +571,7 @@
   color: var(--ink);
 }
 .pr-atteso {
-  font-size: 1.03rem;
+  font-size: var(--type-16);
 }
 .pr-atteso b {
   color: var(--blue);
@@ -642,7 +585,7 @@
   grid-template-columns: 9rem 1fr;
   gap: 0.75rem 1rem;
   padding: 0.45rem 0 1rem;
-  font-size: 0.935rem;
+  font-size: var(--type-15);
 }
 .pr-layout dt {
   font-weight: 600;
@@ -651,9 +594,9 @@
 .pr-caveat {
   margin-top: 0.95rem;
   background: hsl(var(--brand) / 0.06);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   padding: 0.85rem 1rem;
-  font-size: 0.94rem;
+  font-size: var(--type-15);
 }
 .pr-misure {
   padding: 0.85rem 0 1rem;
@@ -673,7 +616,7 @@
   font-variant-numeric: tabular-nums;
 }
 .pr-dato span {
-  font-size: 0.875rem;
+  font-size: var(--type-14);
   color: var(--dim);
   margin-right: auto;
 }
@@ -722,13 +665,13 @@
 .po-find {
   background: var(--paper);
   color: var(--ink);
-  border: 1px solid hsl(var(--muted-foreground) / 0.48);
+  border: 1px solid hsl(var(--field-line));
   min-height: 2.9rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   padding: 0 0.7rem;
   max-width: 100%;
   min-width: 0;
-  font-size: 0.92rem;
+  font-size: var(--type-15);
 }
 .po-find {
   color: var(--dim);
@@ -754,7 +697,7 @@
   margin: 1rem 0 0.65rem;
 }
 .po-results [role="status"] {
-  font-size: 0.92rem;
+  font-size: var(--type-15);
   font-weight: 650;
 }
 .po-results .po-tools {
@@ -794,30 +737,30 @@
 .po-refno {
   justify-items: center;
   gap: 0.4rem;
-  font-size: 0.8rem;
+  font-size: var(--type-13);
   color: var(--dim);
   font-weight: 620;
   font-variant-numeric: tabular-nums;
 }
 .po-step {
-  font-size: 1.45rem;
+  font-size: var(--type-24);
   color: var(--blue);
   line-height: 1.1;
 }
 .po-text b {
-  font-size: 1.075rem;
+  font-size: var(--type-17);
   font-weight: 640;
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 .po-text span {
-  font-size: 0.95rem;
+  font-size: var(--type-15);
   color: var(--dim);
   line-height: 1.4;
 }
 .po-text small,
 .po-info small {
-  font-size: 0.805rem;
+  font-size: var(--type-13);
   font-weight: 510;
 }
 .po-info {
@@ -826,7 +769,7 @@
 .po-star {
   width: 2.5rem;
   color: var(--dim);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
 }
 .po-star svg {
   width: 1.24rem;
@@ -868,7 +811,7 @@
   border-top: 1px solid var(--rule);
 }
 .po-flags {
-  font-size: 0.87rem;
+  font-size: var(--type-14);
   font-weight: 600;
   color: var(--dim);
 }
@@ -877,7 +820,7 @@
   font-weight: 680;
   letter-spacing: 0.03em;
   color: var(--blue);
-  font-size: 0.8rem;
+  font-size: var(--type-13);
 }
 .po-sheet h1 {
   font-size: clamp(1.7rem, 3vw, 2.4rem);
@@ -885,18 +828,18 @@
   line-height: 1.13;
 }
 .po-sheet .po-piano {
-  border-radius: 1rem;
+  border-radius: var(--corner-sheet);
   background: var(--tint);
   padding: clamp(1.05rem, 2vw, 1.65rem);
-  font-size: 0.95rem;
+  font-size: var(--type-15);
 }
 .po-piano h3 {
   margin: 0.8rem 0 1.2rem;
-  font-size: 1.23rem;
+  font-size: var(--type-20);
   letter-spacing: -0.026em;
 }
 .po-piano h4 {
-  font-size: 0.89rem;
+  font-size: var(--type-14);
   letter-spacing: 0;
   margin: 1.1rem 0 0.16rem;
 }
@@ -912,7 +855,7 @@
 .po-piano small,
 .po-guida {
   display: block;
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   margin-top: 0.7rem;
   line-height: 1.4;
 }
@@ -924,7 +867,7 @@
   align-items: baseline;
   border-top: 1px solid var(--rule);
   padding: 0.75rem 0.4rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   line-height: 1.4;
   width: 100%;
 }
@@ -947,7 +890,7 @@
 }
 .po-method h3,
 .po-edition h3 {
-  font-size: 1.15rem;
+  font-size: var(--type-18);
   font-weight: 650;
   letter-spacing: -0.025em;
   margin: 1.4rem 0 0.45rem;
@@ -957,11 +900,11 @@
 }
 .po-edition {
   background: var(--tint);
-  border-radius: 1rem;
+  border-radius: var(--corner-sheet);
   padding: 1.6rem;
 }
 .po-edition p {
-  font-size: 0.91rem;
+  font-size: var(--type-14);
   color: var(--dim);
 }
 .po-stats {
@@ -973,7 +916,7 @@
 .po-stats > div {
   display: grid;
   gap: 0.2rem;
-  font-size: 0.94rem;
+  font-size: var(--type-15);
   align-content: start;
 }
 .po-stats strong {
@@ -986,7 +929,7 @@
 .po-ref {
   display: inline-flex;
   gap: 0.18rem;
-  font-size: 0.83rem;
+  font-size: var(--type-13);
   font-weight: 630;
   min-height: 2rem;
   margin-right: 0.45rem;
@@ -1002,19 +945,19 @@
   gap: 1rem;
   padding: 0.7rem 0.18rem;
   border-top: 1px solid var(--rule);
-  font-size: 0.92rem;
+  font-size: var(--type-15);
 }
 .po-gridline {
   grid-template-columns: minmax(0, 2.25fr) 0.85fr 1fr 1.15fr;
 }
 .po-gridline > span,
 .po-doc > span {
-  font-size: 0.865rem;
+  font-size: var(--type-14);
   color: var(--dim);
   font-variant-numeric: tabular-nums;
 }
 .po-label span {
-  font-size: .75rem;
+  font-size: var(--type-12);
 }
 .po-doc {
   grid-template-columns: 7rem 1fr 6rem;
@@ -1024,11 +967,11 @@
   align-items: center;
 }
 .po-sources details {
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   color: var(--dim);
 }
 .po-sources details summary {
-  font-size: 0.83rem;
+  font-size: var(--type-13);
   font-weight: 530;
   padding: 0.2rem 0;
   color: var(--dim);
@@ -1047,21 +990,11 @@
   .po-cover-body {
     gap: 1rem;
   }
-  .po-area.po-wide {
-    flex-wrap: wrap;
-  }
-  .po-wide .po-cells {
-    justify-content: flex-start;
-  }
   .po-cover {
     padding: 1.25rem;
   }
   .po-wheel span {
-    font-size: 0.78rem;
-  }
-  .po-cells button {
-    width: 1.98rem;
-    height: 1.98rem;
+    font-size: var(--type-12);
   }
   .po-filters {
     grid-template-columns: 1fr 1fr;
@@ -1081,7 +1014,7 @@
     align-items: center;
     gap: 0 1rem;
     color: var(--blue);
-    font-size: 0.875rem;
+    font-size: var(--type-14);
     font-weight: 650;
     margin-top: 0.5rem;
   }
@@ -1109,11 +1042,7 @@
     padding: 0.85rem 0;
   }
   .po-open strong {
-    font-size: 1.07rem;
-  }
-  .po-area {
-    flex-wrap: wrap;
-    gap: 0.2rem 0.7rem;
+    font-size: var(--type-17);
   }
   .po-map {
     grid-template-columns: 1fr;
@@ -1176,13 +1105,13 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.15rem 0.72rem;
-    font-size: 0.79rem;
+    font-size: var(--type-12);
   }
   .po-meta {
-    font-size: 0.86rem;
+    font-size: var(--type-14);
   }
   .po-head-right .po-back {
-    font-size: 0.82rem;
+    font-size: var(--type-13);
     min-height: 1.75rem;
   }
   .po-head-right .po-back svg {
@@ -1193,24 +1122,24 @@
     margin: 0.75rem 0 1.3rem;
     justify-content: space-between;
   }
-  .po-nav button {
+  .civic-service-shell .po-nav > button {
     flex-wrap: wrap;
     align-content: center;
     gap: 0.16rem 0.25rem;
-    font-size: 0.84rem;
+    font-size: var(--type-13);
     padding: 0.55rem 0.12rem;
   }
-  .po-nav button > svg {
+  .civic-service-shell .po-nav > button > svg {
     width: 100%;
     height: 1.1rem;
   }
   .po-nav b {
-    font-size: .75rem;
+    font-size: var(--type-12);
     min-width: 1rem;
   }
   .po-cover {
     gap: 0.9rem;
-    border-radius: 1rem;
+    border-radius: var(--corner-sheet);
   }
   .po-cover-body {
     grid-template-columns: minmax(0, 1fr) minmax(11.25rem, 1.55fr);
@@ -1224,42 +1153,34 @@
     font-size: clamp(1.85rem, 8vw, 2.8rem);
   }
   .po-wheel span {
-    font-size: .75rem;
+    font-size: var(--type-12);
   }
   .po-key button {
-    grid-template-columns: 1fr auto 0.8rem;
+    grid-template-columns: 0.58rem 1fr auto 0.8rem;
     gap: 0.45rem;
     min-height: 2.8rem;
   }
   .po-key button span {
-    font-size: 0.86rem;
+    font-size: var(--type-14);
   }
   .po-key button b {
-    font-size: 1.13rem;
+    font-size: var(--type-18);
   }
   .po-key button svg:first-child {
-    display: none;
-  }
-  .po-key button span::before {
-    content: "";
-    display: inline-block;
+    display: block;
     width: 0.58rem;
     height: 0.58rem;
     border-radius: 50%;
-    background: var(--ring-a);
-    margin-right: 0.45rem;
+    background: currentColor;
   }
-  .po-key button:has(.lacune) span::before {
-    background: var(--ring-b);
-  }
-  .po-key button:has(.interne) span::before {
-    background: var(--ring-c);
+  .po-key button svg:first-child > * {
+    display: none;
   }
   .po-open h2 {
     padding-bottom: 0.8rem;
   }
   .po-cover p {
-    font-size: 0.8rem;
+    font-size: var(--type-13);
   }
   .po-heading {
     margin-top: 2rem;
@@ -1269,30 +1190,8 @@
     justify-content: stretch;
     gap: 0.8rem;
   }
-  .po-pick button {
-    flex: 1;
-    padding: 0.42rem 0.3rem;
-    min-height: 2.5rem;
-  }
-  .po-name {
-    min-width: 9rem;
-    font-size: 0.9rem;
-  }
-  .po-name svg:first-child {
-    display: none;
-  }
   .po-map {
     margin-top: 0.7rem;
-  }
-  .po-cells {
-    gap: 0.32rem;
-  }
-  .po-cells button {
-    width: 2.16rem;
-    height: 2.16rem;
-  }
-  .po-wide .po-name {
-    flex-basis: 100%;
   }
   .po-responses {
     grid-template-columns: 1fr;
@@ -1307,7 +1206,7 @@
     border: none;
   }
   .po-responses strong {
-    font-size: 1.05rem;
+    font-size: var(--type-17);
   }
   .po-responses svg {
     bottom: 0.06rem;
@@ -1326,7 +1225,7 @@
   .po-filters select,
   .po-select,
   .po-find input {
-    font-size: 1rem;
+    font-size: var(--type-16);
   }
   .po-filters select {
     padding-inline: 0.4rem;
@@ -1354,7 +1253,7 @@
     gap: 0.5rem;
   }
   .po-step {
-    font-size: 1.05rem;
+    font-size: var(--type-17);
   }
   .po-text {
     gap: 0.32rem;
@@ -1377,7 +1276,7 @@
   .po-action,
   .po-star,
   .po-back {
-    font-size: 0.84rem;
+    font-size: var(--type-13);
   }
   .po-action {
     padding: 0.48rem 0.6rem;
@@ -1405,7 +1304,7 @@
     width: 100%;
   }
   .po-stats > div {
-    font-size: 0.81rem;
+    font-size: var(--type-13);
   }
   .po-edition {
     padding: 1.05rem;
@@ -1439,34 +1338,27 @@
     gap: 0.8rem;
   }
   .po-key button span {
-    font-size: 0.8rem;
+    font-size: var(--type-13);
   }
   .po-key button {
     gap: 0.15rem;
   }
   .po-wheel strong {
-    font-size: 1.65rem;
+    font-size: var(--type-24);
   }
   .po-wheel span {
-    font-size: .75rem;
+    font-size: var(--type-12);
     line-height: 1.1;
   }
-  .po-nav button {
-    font-size: 0.75rem;
+  .civic-service-shell .po-nav > button {
+    font-size: var(--type-12);
   }
   .po-action,
   .po-back {
-    font-size: 0.79rem;
+    font-size: var(--type-12);
   }
   .po-pick svg {
     display: none;
-  }
-  .po-name {
-    min-width: 8rem;
-  }
-  .po-cells button {
-    width: 1.85rem;
-    height: 2.1rem;
   }
   .po-key button span::before {
     margin-right: 0.25rem;
@@ -1528,7 +1420,7 @@
 .po-open button > span.pf-fraction {
   display: block;
   min-width: 5.2rem;
-  font-size: 2rem;
+  font-size: var(--type-32);
   font-variant-numeric: tabular-nums;
   color: var(--blue);
   letter-spacing: -0.045em;
@@ -1536,7 +1428,7 @@
   white-space: nowrap;
 }
 .pf-fraction small {
-  font-size: 1.04rem;
+  font-size: var(--type-17);
   letter-spacing: -0.01em;
 }
 .po-open button > span:nth-child(2) {
@@ -1549,7 +1441,7 @@
   gap: 0.2rem 1.4rem;
   border-bottom: 1px solid var(--rule);
   padding: 1rem 0;
-  font-size: 0.92rem;
+  font-size: var(--type-15);
 }
 .pf-controls {
   display: grid;
@@ -1575,13 +1467,13 @@
   align-items: center;
   gap: 0.4rem;
   color: var(--tone, var(--blue));
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   font-weight: 620;
   line-height: 1.35;
 }
 .pf-stati button {
   padding: 0.51rem 0.73rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   border: 1px solid var(--rule);
 }
 .pf-stati button:hover,
@@ -1597,7 +1489,7 @@
   font-weight: 720;
 }
 .pf-tag {
-  border-radius: 0.38rem;
+  border-radius: var(--radius);
   background: var(--wash);
   padding: 0.33rem 0.56rem;
   white-space: nowrap;
@@ -1616,7 +1508,7 @@
 }
 .pf-caption {
   color: var(--dim);
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   margin: 0.8rem 0 1.05rem;
 }
 .pf-row,
@@ -1648,16 +1540,16 @@
   min-width: 0;
 }
 .pf-unit b {
-  font-size: 1rem;
+  font-size: var(--type-16);
   font-weight: 650;
 }
 .pf-unit small {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   font-weight: 500;
   line-height: 1.4;
 }
 .pf-evidence {
-  font-size: 0.94rem;
+  font-size: var(--type-15);
 }
 .pf-more {
   margin: 1rem auto;
@@ -1667,7 +1559,7 @@
   margin: 1.55rem 0 1rem;
 }
 .pf-check h2 {
-  font-size: 1.22rem;
+  font-size: var(--type-20);
   letter-spacing: -0.025em;
   line-height: 1.3;
   margin-bottom: 0.3rem;
@@ -1677,7 +1569,7 @@
   gap: 0.35rem;
 }
 .pf-check .pf-stati button {
-  font-size: 0.8rem;
+  font-size: var(--type-13);
   padding: 0.38rem 0.5rem;
 }
 .pf-bar {
@@ -1685,7 +1577,7 @@
   gap: 2px;
   height: 0.5rem;
   overflow: hidden;
-  border-radius: 0.25rem;
+  border-radius: var(--corner-mark);
   margin: 0.9rem 0;
 }
 .pf-bar span {
@@ -1698,7 +1590,7 @@
 .pf-limit {
   margin: 0.5rem 0 1rem;
   line-height: 1.45;
-  font-size: 0.86rem;
+  font-size: var(--type-14);
 }
 .presidi .pf-cases summary {
   grid-template-columns: minmax(0, 1fr) auto 1.15rem;
@@ -1725,7 +1617,7 @@
 }
 .pf-acts {
   margin: 0.1rem 0 1rem;
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   line-height: 1.43;
 }
 .pf-acts ol {
@@ -1738,7 +1630,7 @@
   gap: 0.55rem;
 }
 .pf-acts time {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   color: var(--dim);
 }
 .pf-acts p,
@@ -1767,7 +1659,7 @@
 .pf-disclose,
 .pf-rule,
 .pf-dossier {
-  font-size: 0.92rem;
+  font-size: var(--type-15);
 }
 .pf-dossier summary small {
   font-weight: 520;
@@ -1788,7 +1680,7 @@
   padding-bottom: 1rem;
 }
 .pf-none {
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   margin-top: 0.9rem;
 }
 .pf-reply summary {
@@ -1800,7 +1692,7 @@
     grid-template-columns: 1fr 1fr 10rem 1.1rem;
   }
   .po-open button > span.pf-fraction {
-    font-size: 1.7rem;
+    font-size: var(--type-28);
     min-width: 4.15rem;
   }
 }
@@ -1832,11 +1724,11 @@
     gap: 0.42rem;
   }
   .pf-stati button {
-    font-size: 0.79rem;
+    font-size: var(--type-12);
     padding: 0.43rem 0.56rem;
   }
   .pf-tag {
-    font-size: 0.75rem;
+    font-size: var(--type-12);
     padding: 0.22rem 0.45rem;
   }
   .pf-acts li {
@@ -1859,10 +1751,10 @@
     grid-row: 1/4;
   }
   .pf-unit b {
-    font-size: 0.97rem;
+    font-size: var(--type-15);
   }
   .po-open button > span.pf-fraction {
-    font-size: 1.58rem;
+    font-size: var(--type-24);
     min-width: 3.85rem;
   }
   .pf-follow {
@@ -1874,7 +1766,7 @@
     text-align: left;
   }
   .pf-fraction small {
-    font-size: 0.9rem;
+    font-size: var(--type-14);
   }
   .po-nav {
     gap: 0.2rem;
@@ -1886,10 +1778,10 @@
     display: none;
   }
   .po-key button span {
-    font-size: 0.81rem;
+    font-size: var(--type-13);
   }
   .po-cover h2 {
-    font-size: 1.18rem;
+    font-size: var(--type-18);
   }
 }
 @media print {
@@ -1907,8 +1799,6 @@
 
 /* Il periodo selezionato vale per il quadro, le schede e le esportazioni. */
 .pm-period,
-.pm-choices,
-.pm-choices button,
 .pm-scope,
 .pm-stamp {
   display: flex;
@@ -1923,42 +1813,13 @@
 .po-nav:has(+ .pm-period) {
   margin-bottom: 1.12rem;
 }
-.pm-choices {
-  gap: 0.2rem;
-  background: var(--tint);
-  padding: 0.25rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.8rem;
-}
-.pm-choices button {
-  color: var(--dim);
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 0.45rem 0.8rem;
-  min-height: 2.4rem;
-  gap: 0.47rem;
-  border-radius: 0.58rem;
-  justify-content: center;
-}
-.pm-choices button b {
-  font-weight: 680;
-  font-variant-numeric: tabular-nums;
-}
-.pm-choices button:hover {
-  color: var(--blue);
-  background: var(--paper);
-}
-.pm-choices button[aria-pressed="true"] {
-  color: var(--paper);
-  background: var(--blue);
-}
 .pm-scope {
   gap: 0.4rem 1.15rem;
   flex-wrap: wrap;
 }
 .pm-scope strong,
 .pm-scope .po-back {
-  font-size: 0.87rem;
+  font-size: var(--type-14);
   font-weight: 600;
 }
 .pm-scope .po-back svg {
@@ -1972,23 +1833,23 @@
 .pm-stamp span {
   font-weight: 600;
   color: var(--blue);
-  border-radius: 0.32rem;
+  border-radius: var(--corner-mark);
   background: var(--tint);
   padding: 0.12rem 0.4rem;
-  font-size: 0.77rem;
+  font-size: var(--type-12);
 }
 .pm-history {
   display: grid;
   gap: 0.3rem;
   padding: 0.7rem 0.85rem;
   background: var(--tint);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   line-height: 1.55;
   margin: 0 0 0.85rem;
 }
 .presidi .pm-then {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--type-13);
   margin-top: 0.15rem;
 }
 @media (max-width: 1020px) {
@@ -2004,14 +1865,14 @@
   }
 }
 @media (max-width: 650px) {
-  .pm-choices {
+  .civic-service-shell .pm-choices {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1.25fr 1.55fr 0.85fr;
     gap: 0.05rem;
     padding: 0.15rem;
   }
-  .pm-choices button {
+  .civic-service-shell .pm-choices > button {
     flex-direction: column-reverse;
     gap: 0.12rem;
     align-self: stretch;
@@ -2020,11 +1881,11 @@
     line-height: 1.3;
   }
   .pm-choices button b {
-    font-size: 1rem;
+    font-size: var(--type-16);
   }
   .pm-scope .po-back,
   .pm-scope strong {
-    font-size: 0.79rem;
+    font-size: var(--type-12);
   }
   .pm-scope .po-back {
     min-height: 1.9rem;

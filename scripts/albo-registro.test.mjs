@@ -174,3 +174,29 @@ test("la sola scadenza verificata aggiorna la lettura senza rimuovere atti", () 
   const added = mergeRegister("2026-12-29T08:00:00.000Z", next.records, [current, addition]);
   assert.equal(shouldReplaceRegister(next, added, [current, addition]), true);
 });
+
+test("una nuova riga non nasconde un atto ancora attivo mancante", () => {
+  const prior = projectRow(row());
+  const addition = projectRow(row({6: "4282"}));
+  const saved = mergeRegister("2026-12-29T08:00:00.000Z", [prior]);
+  const next = mergeRegister("2026-12-29T09:00:00.000Z", saved.records, [addition]);
+  assert.throws(() => shouldReplaceRegister(saved, next, [addition]), /finestra non riconciliata/);
+  assert.throws(() => shouldReplaceRegister(saved, next, [prior, addition, addition]), /finestra non riconciliata/);
+  assert.equal(shouldReplaceRegister(saved, next, [prior, addition]), true);
+});
+
+test("una riga nuova fuori finestra non diventa una lettura riconciliata", () => {
+  const prior = projectRow(row());
+  const expired = projectRow(row({6: "4282", 22: "13/12/2026", 23: "28/12/2026"}));
+  const saved = mergeRegister("2026-12-29T08:00:00.000Z", [prior]);
+  const next = mergeRegister("2026-12-29T09:00:00.000Z", saved.records, [prior, expired]);
+  assert.throws(() => shouldReplaceRegister(saved, next, [prior, expired]), /finestra non riconciliata/);
+});
+
+test("una rettifica durante una lettura completa resta proponibile", () => {
+  const prior = projectRow(row());
+  const corrected = {...prior, end: "2027-01-09"};
+  const saved = mergeRegister("2026-12-29T08:00:00.000Z", [prior]);
+  const next = mergeRegister("2026-12-29T09:00:00.000Z", saved.records, [corrected]);
+  assert.equal(shouldReplaceRegister(saved, next, [corrected]), true);
+});

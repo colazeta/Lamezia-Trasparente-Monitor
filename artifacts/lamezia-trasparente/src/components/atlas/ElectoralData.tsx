@@ -6,6 +6,7 @@ import {
   count,
   percent,
   section,
+  zonesOf,
   type indicator,
   type Result,
   type Round,
@@ -92,7 +93,7 @@ export function ElectoralTable({
         <div>
           <h2
             id="titolo-confronto"
-            className="font-display text-xl font-bold tracking-tight"
+            className="title-block"
           >
             Confronta le 78 sezioni
           </h2>
@@ -138,6 +139,9 @@ export function ElectoralTable({
                 className="sticky left-0 bg-muted px-3 py-3 text-left"
               >
                 Sezione
+              </th>
+              <th scope="col" className="px-3 py-3 text-left">
+                Zona
               </th>
               <th
                 scope="col"
@@ -200,6 +204,9 @@ export function ElectoralTable({
                       )}
                     </button>
                   </th>
+                  <td className="min-w-36 max-w-56 px-3 text-left">
+                    {zonesOf(r.id) || "—"}
+                  </td>
                   <td className="px-3 font-semibold">
                     <span className="inline-flex items-center gap-2">
                       {score !== null && (
@@ -264,7 +271,7 @@ export function ElectoralSources({ back }: { back: () => void }) {
       <div className="flex flex-wrap items-center justify-between gap-x-3">
         <h2
           id="titolo-fonti-elettorali"
-          className="font-display text-xl font-bold tracking-tight"
+          className="title-block"
         >
           Fonti, metodo e dati
         </h2>

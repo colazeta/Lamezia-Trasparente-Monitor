@@ -303,7 +303,7 @@ function Results({
         </small>
       )}
       <div className="mc-filters">
-        <label className="mc-search">
+        <label className="civic-search">
           <Search size={18} aria-hidden />
           <input
             type="search"
@@ -435,7 +435,7 @@ export function Incroci({ archivio = [] }: { archivio?: Fascicolo[] }) {
           aria-expanded={open}
           onClick={() => change(open ? null : "", "")}
         >
-          Atti, gare e progetti <ChevronDown size={20} aria-hidden />
+          Cerca atti, gare e progetti collegati <ChevronDown size={20} aria-hidden />
         </button>
       </h2>
       <div id="incroci-elenco" hidden={!open}>

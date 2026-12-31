@@ -92,6 +92,8 @@ const Novita = lazyNamed(() => import("./pages/Novita"), "Novita");
 const NoteLegali = lazyNamed(() => import("./pages/NoteLegali"), "NoteLegali");
 const ChiSiamo = lazyNamed(() => import("./pages/ChiSiamo"), "ChiSiamo");
 const Contatti = lazyNamed(() => import("./pages/Contatti"), "Contatti");
+const Zone = lazyNamed(() => import("./pages/zone/Zone"), "Zone");
+const Zona = lazyNamed(() => import("./pages/zone/Zona"), "Zona");
 const Statistics = lazyNamed(() => import("./pages/Statistics"), "Statistics");
 const Subscriptions = lazyNamed(() => import("./pages/Subscriptions"), "Subscriptions");
 const Guida = lazyNamed(() => import("./pages/Guida"), "Guida");
@@ -102,7 +104,7 @@ const Redazione = lazyNamed(() => import("./pages/Redazione"), "Redazione");
 const AdminDatabase = lazyNamed(() => import("./pages/AdminDatabase"), "AdminDatabase");
 const NotFound = lazy(() => import("./pages/not-found"));
 import { PageMeta } from "./components/seo/PageMeta";
-import { PublicErrorBoundary } from "./components/PublicErrorBoundary";
+import { PageErrorBoundary, PublicErrorBoundary } from "./components/PublicErrorBoundary";
 
 function RouteLoading() {
   const [location] = useLocation();
@@ -194,6 +196,7 @@ export function Router() {
       <Route>
         <PublicErrorBoundary>
           <MainLayout>
+            <PageErrorBoundary>
             <Suspense fallback={<RouteLoading />}>
               <Switch>
               <Route path="/" component={Home} />
@@ -302,8 +305,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/macchina-comunale"
                 component={MacchinaComunale}
-                title="Macchina comunale"
-                description="Modulo prudente sulla capacità amministrativa, organico, scoperture e stato delle fonti, senza valutazioni individuali."
+                title="Personale e assunzioni"
+                description="Posti coperti e vacanti nel Comune di Lamezia Terme e assunzioni programmate, con gli atti."
               />
               <Route path="/monitoraggio/:id" component={MonitoraggioDetail} />
               <PublicRouteWithMeta
@@ -529,6 +532,13 @@ export function Router() {
                 description="Piste mappate, progetti e pendenze a Lamezia Terme. Esplora i servizi raggiungibili in 15 minuti in bici e i tratti stradali con dati sugli incidenti."
               />
               <PublicRouteWithMeta
+                path="/zone"
+                component={Zone}
+                title="Le zone di Lamezia Terme"
+                description="Quartieri e frazioni di Lamezia Terme: confini, residenti, lavori, atti ed eventi. Da consultare e scaricare."
+              />
+              <Route path="/zone/:id" component={Zona} />
+              <PublicRouteWithMeta
                 path="/atlante-notturno"
                 component={AtlanteNotturno}
                 title="Lamezia di notte · Luce e traffico"
@@ -537,7 +547,7 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/stato-monitoraggio"
                 component={StatoMonitoraggio}
-                title="Stato del monitoraggio"
+                title="Stato delle fonti"
                 description="Dashboard prudente sulla freschezza e copertura operativa delle fonti censite dal monitoraggio civico."
               />
               <PublicRouteWithMeta
@@ -591,6 +601,7 @@ export function Router() {
               <Route component={NotFound} />
               </Switch>
             </Suspense>
+            </PageErrorBoundary>
           </MainLayout>
         </PublicErrorBoundary>
       </Route>

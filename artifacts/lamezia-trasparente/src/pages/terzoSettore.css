@@ -1,23 +1,26 @@
 /* Un quadrato per ente: pieno se riceve il 5 per mille, vuoto se solo ammesso. */
 .ets-page {
   --ets: hsl(var(--primary));
-  width: min(100% - 2 * var(--civic-gutter, 1rem), 57.5rem);
+  width: min(100% - 2 * var(--civic-gutter, 1rem), 75rem);
   margin: auto;
   padding-bottom: 64px;
   color: hsl(var(--foreground));
 }
-.ets-page section,
+.ets-page section + section,
 .ets-metodo {
-  margin-top: 48px;
-  padding-top: 18px;
-  border-top: 2px solid hsl(var(--foreground));
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid hsl(var(--border));
+}
+.ets-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
 }
 .ets-page h2 {
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
   margin: 0;
-  font-size: clamp(22px, 4vw, 28px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
 }
 .ets-page section > p {
   margin: 6px 0 0;
@@ -49,7 +52,7 @@
   flex: none;
   width: 20px;
   height: 20px;
-  border-radius: 4px;
+  border-radius: var(--corner-mark);
 }
 .ets-legenda .ets-q {
   width: 14px;
@@ -87,7 +90,7 @@
   justify-content: space-between;
   gap: 12px;
   margin: 0 0 10px;
-  font-size: 16px;
+  font-size: var(--type-16);
   font-weight: 600;
 }
 .ets-gruppo h3 span {
@@ -112,11 +115,11 @@
   max-width: 264px;
   padding: 9px 12px;
   border: 1px solid hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: hsl(var(--card));
   box-shadow: 0 6px 20px hsl(222 47% 11% / 0.16);
   color: hsl(var(--muted-foreground));
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.35;
   pointer-events: none;
 }
@@ -170,7 +173,7 @@
   display: block;
   margin-top: 5px;
   color: hsl(var(--muted-foreground));
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 .ets-confronto {
   margin-top: 12px;
@@ -181,9 +184,9 @@
 
 .ets-page button,
 .ets-filtri > * {
-  min-height: 44px;
-  border: 1.5px solid hsl(var(--foreground));
-  border-radius: 8px;
+  min-height: var(--control-height);
+  border: 1px solid hsl(var(--field-line));
+  border-radius: var(--radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -201,16 +204,15 @@
 .ets-filtri {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 0.75rem;
   margin-top: 16px;
 }
 .ets-filtri > * {
   flex: 1 1 240px;
   min-width: 0;
   padding: 0 14px;
-  border-color: hsl(var(--border));
   background: hsl(var(--card));
-  font-size: 16px;
+  font-size: var(--type-16);
 }
 .ets-elenco {
   margin-top: 8px;
@@ -225,14 +227,14 @@
 }
 .ets-elenco h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--type-16);
   font-weight: 500;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 .ets-elenco span {
   color: hsl(var(--muted-foreground));
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 
 .ets-metodo {
@@ -256,5 +258,14 @@
 @media (min-width: 760px) {
   .ets-page {
     padding-top: 56px;
+  }
+}
+@media (min-width: 64rem) {
+  .ets-elenco {
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .ets-elenco li {
+    break-inside: avoid;
   }
 }

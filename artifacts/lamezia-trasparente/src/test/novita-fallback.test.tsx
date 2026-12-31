@@ -7,7 +7,6 @@ const api = vi.hoisted(() => ({ data: "<html>Anteprima statica</html>" as unknow
 vi.mock("@workspace/api-client-react", async (original) => ({
   ...await original<typeof import("@workspace/api-client-react")>(),
   useListThemes: () => api,
-  useGetConfiscatedAssetsSummary: () => api,
   useListConfiscatedAssets: () => api,
 }));
 
@@ -18,8 +17,8 @@ afterEach(() => {
 
 it("mantiene le schede documentate quando l’API della mappa restituisce HTML", () => {
   render(<BeniConfiscati />);
-  expect(screen.getByText("Primi siti di riuso documentati")).toBeVisible();
-  expect(screen.getByText(/Mappa temporaneamente indisponibile/)).toBeVisible();
+  expect(screen.getAllByRole("article")).toHaveLength(2);
+  expect(screen.queryByText("Sulla mappa")).toBeNull();
 });
 
 it("distingue un RSS raggiungibile da un errore 503 e da una pagina HTML", async () => {

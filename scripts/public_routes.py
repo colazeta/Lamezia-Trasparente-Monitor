@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 WEB = Path(__file__).resolve().parents[1] / "artifacts/lamezia-trasparente"
 ORIGIN = json.loads((WEB / "src/config/production.json").read_text())["origin"]
 WIDTHS = (320, 360, 390, 768, 1024, 1280, 1440, 1920)
-ERROR = "Questa sezione non è disponibile al momento"
+ERROR = "Questa pagina non si apre"
 
 
 def routes():

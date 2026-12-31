@@ -99,7 +99,7 @@ export function AttiFondamentali() {
                 data-testid={`card-atto-${act.slug}`}
               >
                 <div className="min-w-0 space-y-1">
-                  <h2 className="font-display text-lg font-semibold leading-tight">
+                  <h2 className="title-block">
                     {title}
                   </h2>
                   {act.title?.trim() && (

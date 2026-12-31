@@ -44,6 +44,8 @@
   "/poesie": "Mappe e beni",
   "/tracce": "Mappe e beni",
   "/calendario-civico": "Mappe e beni",
+  "/zone": "Mappe e beni",
+  "/zone/:id": "Mappe e beni",
   "/atlante-notturno": "Mappe e beni",
   "/atlante-mobilita": "Mappe e beni",
   "/lamezia-ciclabile": "Mappe e beni",

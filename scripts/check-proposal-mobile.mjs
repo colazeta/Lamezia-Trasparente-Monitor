@@ -1,7 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -175,19 +175,21 @@ try {
   console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
 
   const bar = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
-  const trigger = 'header button[aria-label="Cerca nel sito"]';
+  const trigger = 'nav[aria-label="Navigazione principale"] > button';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
-  await until("Mobile header search and bottom bar", async () =>
+  await until("Search in the mobile bottom bar", async () =>
     await has(trigger) && await has(bar));
   await checkLayout(trigger);
   assert.equal(await run(`
     const button = document.querySelector(arguments[0]);
-    const label = button.querySelector("span");
+    const nav = button.parentElement.getBoundingClientRect();
     const box = button.getBoundingClientRect();
-    return label?.textContent.trim() === "Cerca" && getComputedStyle(label).display !== "none" &&
-      box.width >= 44 && box.bottom <= innerHeight;
-  `, [trigger]), true, "Search is labeled and immediately reachable at 390px");
+    const logo = document.querySelector("header .civic-identity > svg").getBoundingClientRect();
+    return button.textContent.trim() === "Cerca" && box.width >= 44 && box.height >= 44 &&
+      box.bottom <= innerHeight && nav.left === 0 && Math.round(nav.right) >= document.documentElement.clientWidth &&
+      Math.abs(nav.bottom - innerHeight) < 1 && logo.width > 0;
+  `, [trigger]), true, "Search is labeled and reachable in a full-width bar, with the lamp in the header, at 390px");
   await tap(trigger);
   await until("Search input", () => has(input));
   const target = await request(`${session}/element`, "POST", { using: "css selector", value: input });
@@ -244,11 +246,12 @@ try {
   await checkLayout(bar);
   assert.equal(await run(`
     const nav = document.querySelector(arguments[0]).closest("nav");
-    const plus = nav.querySelector('a[href="/segnalazioni"]').getBoundingClientRect();
+    const search = nav.querySelector("button").getBoundingClientRect();
     return nav.children.length === 3 && nav.firstElementChild.textContent.trim() === "Oggi" &&
       nav.lastElementChild.textContent.trim() === "Esplora" &&
-      plus.width >= 44 && plus.height >= 44 && Math.abs(plus.left + plus.width / 2 - innerWidth / 2) <= 1;
-  `, [bar]), true, "Oggi, centred participation action and Esplora at 390px");
+      nav.children[1].textContent.trim() === "Cerca" &&
+      search.width >= 44 && search.height >= 44 && Math.abs(search.left + search.width / 2 - innerWidth / 2) <= 1;
+  `, [bar]), true, "Oggi, centred search and Esplora at 390px");
   await tap(bar);
   const decisionsTile = '.lx-grid a[href="/esplora/decisioni"]';
   await until("Nine distinct illustrated collections", () => run(`
@@ -256,6 +259,7 @@ try {
     return links.length === 9 && new Set(links.map(a => a.href)).size === 9 &&
       links.every(a => a.querySelector(".lx-art")?.offsetWidth > 0);
   `));
+  await checkLayout('.lx-list a[href="/esplora/partecipa"]');
   await checkLayout(decisionsTile);
   await tap(decisionsTile);
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
@@ -338,7 +342,7 @@ try {
   const municipalHouseholds = 'section[aria-labelledby="municipal-households-reference"]';
   await until("Municipal 2025 household number with separate historical scope", () => run(`
     const reference = document.querySelector(arguments[0]);
-    const census = document.querySelector("#famiglie-componenti-title");
+    const census = document.querySelector("#opendata-dataset-detail-title");
     return reference?.innerText.includes("28.885 famiglie") &&
       reference.innerText.includes("Non è una misura della variazione dal 2023") &&
       census?.innerText.includes("Famiglie per numero di componenti 2023") &&
@@ -348,7 +352,7 @@ try {
   console.log("Mobile Chrome 390px: municipal households in 2025 are sourced and separate from the ISTAT 2023 composition.");
 
   const touristId = "lamezia-tourist-stays-2025";
-  const tourist = 'section[aria-labelledby="tourist-stays-heading"]';
+  const tourist = `[data-dataset="${touristId}"]`;
   const months = `${tourist} summary`;
   await request(`${session}/url`, "POST", { url: app + "/opendata/" });
   const tourismFilter = 'button[aria-label="Turismo: 1 dataset"]';
@@ -469,16 +473,16 @@ try {
   const afterStaffingActs = await onOpenActsDay("/macchina-comunale");
   await request(`${session}/url`, "POST", { url: app + "/macchina-comunale" });
   const planLink = '#piano-assunzioni a[href$="/display/289887"]';
-  await until("Official hiring plan is separate from the illustrative staffing table", () => run(`
+  await until("Official hiring plan is shown without sample staffing figures", () => run(`
     const plan = document.querySelector("#piano-assunzioni");
-    const summary = document.querySelector('[aria-label="Sintesi degli indicatori"]');
-    return Boolean(plan && summary &&
+    const page = document.querySelector("main")?.innerText ?? "";
+    return Boolean(plan &&
       plan.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
       plan.innerText.includes("nei totali sono inclusi 4 posti da agente nel 2027 e 4 nel 2028") &&
       plan.innerText.includes("un ispettore e un funzionario di vigilanza esperto informatico") &&
       plan.innerText.includes("9 nel 2028") &&
       plan.innerText.includes("non bandi aperti o assunzioni concluse") &&
-      !summary.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      !/dimostrativo|dati di esempio|simulazione/i.test(page) &&
       document.querySelector(arguments[0]));
   `, [planLink]));
   await checkLayout(planLink);
@@ -915,7 +919,7 @@ try {
     const viMeetingPath = `/convocazioni/albo-2026-290179-commissione-vi-2026-12-${day}`;
     const viMeeting = `#archivio-sedute a[href="${viMeetingPath}"]`;
     await request(`${session}/url`, "POST", { url: app + "/convocazioni/#archivio-sedute" });
-    // The archive shows just four cards until filtered. Search rather than assuming a card's position.
+    // The archive shows the latest cards until filtered. Search rather than assuming a card's position.
     await until("Reviewed archive search is available", () => has(sessionsInput));
     const viSearch = await request(`${session}/element`, "POST", {
       using: "css selector", value: sessionsInput,
@@ -925,12 +929,9 @@ try {
     await request(`${session}/element/${viSearchId}/value`, "POST", {
       text: `${day} dicembre 2026 infrastrutture di ricarica`,
     });
-    await until(`Official-source-only VI Commission card for December ${day}`, () => run(`
+    await until(`One tappable VI Commission card for December ${day}`, () => run(`
       const card = document.querySelector(arguments[0])?.closest('[data-testid="council-session-summary"]');
-      const source = card?.querySelector('a[href*="id=748650"]');
-      return Boolean(card?.innerText.includes("consultabile presso il Comune") &&
-        !card.innerText.includes("allegato ufficiale archiviato") &&
-        source && innerWidth === 390 &&
+      return Boolean(card?.querySelectorAll("a, button").length === 1 && innerWidth === 390 &&
         document.documentElement.scrollWidth <= innerWidth + 1);
     `, [viMeeting]));
     await tap(viMeeting);
@@ -941,6 +942,7 @@ try {
         return Boolean(main?.querySelector("h1")?.textContent.includes("VI Commissione") &&
           main.innerText.includes(arguments[0] + " dicembre 2026 alle ore 10:00") &&
           main.innerText.includes("infrastrutture di ricarica per veicoli elettrici") &&
+          main.querySelector('a[href*="id=748650"]') &&
           !Array.from(main.querySelectorAll("a")).some(link => link.textContent.trim() === "Copia archiviata") &&
           innerWidth === 390 && document.documentElement.scrollWidth <= innerWidth + 1);
       `, [day]));
@@ -1481,20 +1483,19 @@ try {
   await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society&dataset=lamezia-demographic-trend",
   });
-  const structureJump = 'a[href="#chi-vive"]';
   const singleAge = '#chi-vive a[href="https://cruscotto-italia.dati.gov.it/data/demografia/079160.json"]';
-  await until("Demographic fallback and age-section shortcut", async () =>
-    await has(structureJump) && await has(singleAge));
-  await checkLayout(structureJump);
-  await tap(structureJump);
-  await until("Age structure anchor", () => run(`return location.hash === "#chi-vive"`));
+  await until("Dated age structure", () => has(singleAge));
   await checkLayout(singleAge);
-  console.log("Mobile Chrome 390px: opens the age structure from Open Data and exposes the verified single-age JSON.");
+  assert.equal(await run(`
+    const sheet = document.querySelector('[data-dataset="lamezia-demographic-trend"]');
+    return sheet.innerText.includes("67.020") && !/non sono ancora disponibili|non è raggiungibile/.test(sheet.innerText);
+  `), true, "The population sheet opens on dated ISTAT values and does not announce missing archives");
+  console.log("Mobile Chrome 390px: dated population and age structure, with the verified single-age JSON.");
 
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
   const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;
-  await until("Mobile header search is available on Home", async () =>
+  await until("Mobile search is available on Home", async () =>
     await has(trigger) && await has(bar));
   await checkLayout(trigger);
   await tap(trigger);
@@ -1508,7 +1509,7 @@ try {
   await tap(proposalResult);
   await until("Dossier opened from the search result", async () =>
     (await request(`${session}/url`)) === app + proposalPath && await has(first));
-  console.log("Mobile Chrome 390px: one tap on header search without opening the menu, then open the labeled 44px proposal result.");
+  console.log("Mobile Chrome 390px: one tap on the search in the bar without opening the menu, then open the labeled 44px proposal result.");
 
   // Reproduce an unavailable compiled route module in this Chrome session only.
   // Block it for the entire failed navigation, including nested preloads; do
@@ -1529,7 +1530,7 @@ try {
       await until("Retry action after a missing route module", async () =>
         await run(`
           const button = document.querySelector(arguments[0]);
-          return document.querySelector("main h1")?.textContent.includes("non è disponibile") &&
+          return document.querySelector("main h1")?.textContent.includes("non si apre") &&
             button?.textContent.trim() === "Ricarica la pagina";
         `, [retry]));
     } catch (error) {
@@ -1660,7 +1661,8 @@ try {
     return innerWidth === 390 && navigator.maxTouchPoints > 0 &&
       document.documentElement.scrollWidth <= innerWidth + 1 &&
       Boolean(summary.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-      !card.querySelector('details').open && values.length === 3 && values.every(value => {
+      [...card.closest('[data-dataset]').querySelectorAll('details')].every(item => !item.open) &&
+      chart.getBoundingClientRect().right <= innerWidth + 1 && values.length === 3 && values.every(value => {
         const rect = value.getBoundingClientRect();
         return rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth + 1 &&
           /°C|mm/.test(value.textContent);
@@ -1684,45 +1686,48 @@ try {
   console.log("Mobile Chrome 390px: October regional comparison with distinct grid and ARPACAL sources.");
 
   const rainRegion = 'section[aria-labelledby="precipitation-series-title"]';
-  const rainMonths = rainRegion + ' ul[aria-label="Totali mensili delle precipitazioni"]';
-  const rainDays = rainRegion + ' ul[aria-label="Precipitazioni giornaliere del mese"]';
-  const rainDaily = rainRegion + ' button:nth-of-type(2)';
-  const rainMonthly = rainRegion + ' button:first-of-type';
+  const rainChart = rainRegion + " .ds-steps";
+  const rainDaily = rainRegion + ' .ds-choice button:nth-of-type(2)';
+  const rainMonthly = rainRegion + ' .ds-choice button:first-of-type';
+  const rainMode = (steps) => run(`
+    const chart = document.querySelector(arguments[0]);
+    return chart?.querySelectorAll(".ds-col").length === arguments[1];
+  `, [rainChart, steps]);
   async function checkRainLayout(expectedViewport) {
-    await until("Monthly precipitation chart", () => has(rainMonths));
+    await until("Monthly precipitation chart", () => rainMode(12));
     const metrics = await run(`
       const root = document.querySelector(arguments[0]);
-      const list = document.querySelector(arguments[1]);
-      const widths = [...list.querySelectorAll('[data-precipitation-track]')]
-        .map(bar => bar.getBoundingClientRect().width);
-      const labels = [...list.querySelectorAll('li span')];
+      const plot = root.querySelector(".ds-plot").getBoundingClientRect();
+      const columns = [...root.querySelectorAll(".ds-col")];
+      const labels = [...root.querySelectorAll(".ds-axis > *")];
+      const rows = [...root.querySelectorAll("tbody tr")];
       return {
         viewport: innerWidth,
         overflow: document.documentElement.scrollWidth - innerWidth,
-        rows: list.children.length,
-        observed: list.querySelectorAll('[data-precipitation-track="observed"]').length,
-        reference: list.querySelectorAll('[data-precipitation-track="normal"]').length,
-        width: Math.min(...widths),
-        widthDifference: Math.max(...widths) - Math.min(...widths),
-        labelsVisible: labels.every(label => {
+        columns: columns.length,
+        observed: columns.filter(column => column.querySelector("input")).length,
+        reference: root.querySelectorAll(".ds-before").length,
+        inside: [...root.querySelectorAll(".ds-stack i, .ds-before")].every(mark => {
+          const r = mark.getBoundingClientRect();
+          return r.width > 0 && r.top >= plot.top - 2 && r.bottom <= plot.bottom + 2;
+        }),
+        labelsVisible: labels.length === 12 && labels.every(label => {
           const r = label.getBoundingClientRect();
-          return r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1 &&
-            label.scrollWidth <= label.clientWidth + 1;
+          return r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1 && label.scrollWidth <= label.clientWidth + 1;
         }),
         partial: root.innerText.includes("Totale parziale"),
-        expectedPartial: [...list.children].some(row => {
-          const coverage = row.querySelector("span.block")?.textContent.match(/(\\d+)\\s*\\/\\s*(\\d+) giorni/);
+        expectedPartial: rows.some(row => {
+          const coverage = row.lastElementChild.textContent.match(/(\\d+)\\s*\\/\\s*(\\d+)/);
           return coverage && Number(coverage[1]) < Number(coverage[2]);
         }),
         source: root.innerText.includes("non misure di un pluviometro locale")
       };
-    `, [rainRegion, rainMonths]);
+    `, [rainRegion]);
     assert.ok(expectedViewport === "mobile" ? metrics.viewport === 390 : metrics.viewport >= 1200);
     assert.ok(metrics.overflow <= 1 && metrics.labelsVisible, "Rainfall labels must fit without horizontal overflow");
-    assert.equal(metrics.rows, 12);
-    assert.equal(metrics.observed, 12);
-    assert.ok(metrics.reference > 0 && metrics.width > 0 && metrics.widthDifference <= 1,
-      "All rainfall bars, including the climate normal, must use the same physical track width");
+    assert.equal(metrics.columns, 12);
+    assert.ok(metrics.observed > 0 && metrics.reference > 0 && metrics.inside,
+      "Rain and the climate normal must share the same plot and scale");
     assert.equal(metrics.partial, metrics.expectedPartial, "Partial coverage must match the month counts");
     assert.ok(metrics.source, "Source limits must remain visible");
     console.log("Precipitation monthly layout " + expectedViewport + ": " + JSON.stringify(metrics));
@@ -1731,7 +1736,7 @@ try {
   await checkLayout(rainDaily);
   await checkLayout(rainMonthly);
   await tap(rainDaily);
-  await until("Daily rainfall on mobile", () => has(rainDays));
+  await until("Daily rainfall on mobile", () => rainMode(31));
   await checkLayout(rainRegion + " select");
   assert.equal(await run(`
     const select = document.querySelector(arguments[0] + " select");
@@ -1740,11 +1745,11 @@ try {
     return select.value;
   `, [rainRegion]), "2");
   await until("February daily rainfall", () => run(`
-    const list = document.querySelector(arguments[0]);
-    return list?.children.length === 28 &&
-      list.querySelector("time")?.dateTime === "2026-02-01" &&
+    const chart = document.querySelector(arguments[0]);
+    return chart?.querySelectorAll(".ds-col").length === 28 &&
+      chart.querySelector("input")?.value === "2026-02-01" &&
       document.documentElement.scrollWidth <= innerWidth + 1;
-  `, [rainDays]));
+  `, [rainChart]));
   await tap(rainMonthly);
   await checkRainLayout("mobile");
   console.log("Mobile Chrome 390px: precipitation monthly/daily touch navigation, month selection and equal chart scale.");
@@ -1809,10 +1814,11 @@ try {
       document.documentElement.scrollWidth <= innerWidth + 1;
   `));
   await tap('.cr-views [data-mode="Mappa"]');
-  await until("Cronaca heat layer loaded", () => run(`
-    const layer = document.querySelector(".cr-map img.cr-density");
-    return layer?.complete && layer.naturalWidth > 0;
+  await until("Atlante card with the episodes", () => run(`
+    return document.querySelector(".cr-mappa .au-tela canvas")?.width > 0 &&
+      !!document.querySelector(".cr-mappa .au-righe button");
   `));
+  assert.equal(await has(".cr-entry, .cr-stat"), false, "The map does not repeat the episodes or the statistics");
   async function captureCronaca(view) {
     if (!process.env.OGGI_PREVIEW) return;
     await sleep(600);
@@ -1820,35 +1826,28 @@ try {
     await writeFile("oggi-cronaca-"+view+".png", Buffer.from(data,"base64"));
   }
   await captureCronaca("mappa");
-  await checkLayout(".cr-map-expand");
-  await tap(".cr-places-mode");
-  await until("Street view without density", () => run(`
-    return !!document.querySelector('.cr-places-mode[aria-pressed="true"]') &&
-      !document.querySelector(".cr-map img.cr-density");
-  `));
-  await until("Place counts", () => has(".cr-local"));
-  await captureCronaca("luoghi");
-  await tap(".cr-local");
-  console.log("Place selection",await run(`return [document.querySelector('.cr-local')?.outerHTML,document.querySelector('.cr-sheet h3')?.textContent, document.activeElement?.className]`));
-  await until("Territorial profile", () => has(".cr-sheet .cr-annata button"));
-  await tap(".cr-sheet .cr-annata button");
-  await until("Selected month", () => has('.cr-annata button[aria-pressed="true"]'));
-  await captureCronaca("profilo");
-  await tap(".cr-sheet > button");
-  await until("Profile dismissed", async () => !(await has(".cr-sheet")));
-  await tap(".cr-heat-mode");
-  await tap(".cr-map-expand");
-  await until("Expanded heatmap", () => has(".cr-map-dialog[open] .cr-density"));
+  await checkLayout(".cr-map-comandi select");
+  await checkLayout(".cr-mappa .au-comandi button:last-child");
+  await tap(".cr-mappa .au-righe button");
+  await until("Selected place", () => has('.cr-mappa .au-righe button[aria-pressed="true"]'));
+  await captureCronaca("luogo");
+  await tap(".cr-mappa .au-comandi button:last-child");
+  await until("Expanded map", () => run(`return document.querySelector(".au-intera[open] canvas")?.width > 0`));
   await captureCronaca("estesa");
-  await checkLayout(".cr-map-close");
+  await checkLayout(".au-intera .au-comandi button:last-child");
   assert.ok(await run(`
-    const note = document.querySelector(".cr-map-dialog[open] .cr-map-note");
+    const note = document.querySelector(".au-intera[open] .au-limite");
     return note?.getBoundingClientRect().height > 0 && note.textContent.includes("Non misura il rischio");
   `), "The coverage caveat must remain in the fullscreen map");
-  await tap(".cr-map-close");
-  await until("Back to map", () => has(".cr-map-expand"));
+  await tap(".au-intera .au-comandi button:last-child");
+  await until("Back to map", async () => !(await has(".au-intera")));
   await tap('.cr-views [data-mode="Statistiche"]');
   await until("Monthly charts", () => has(".cr-month-grid button[data-month]"));
+  assert.equal(await has(".cr-entry"), false, "The statistics view does not repeat the episodes");
+  const categories = ".cr-stat-nav button:nth-child(2)";
+  await checkLayout(categories);
+  await tap(categories);
+  await until("Ranking of the categories", () => has(".cr-rank button"));
   await checkLayout(".cr-rank button");
   console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
@@ -1856,40 +1855,41 @@ try {
   await until("Oggi sections", () => run(`
     return ['.oggi-week','.oggi-city','.oggi-comune','.oggi-memory']
       .every(s => document.querySelector(s+' .oggi-page a')) &&
-      !!document.querySelector('.oggi-numbers .od-source a');
+      !!document.querySelector('.oggi-zone .oz-fonte a');
   `));
   await checkLayout('.oggi-city .civic-row');
-  assert.equal(await run('return getComputedStyle(document.getElementById("oggi-data")).color'),
+  assert.equal(await run('return getComputedStyle(document.getElementById("oggi-zone")).color'),
     "rgb(255, 255, 255)", "The data heading stays white against the navy background");
-  const homeData = async name => JSON.parse(await readFile(new URL(
-    "../artifacts/lamezia-trasparente/src/data/generated/"+name+".json", import.meta.url), "utf8"));
-  const expectedPeriod = {
-    "air-traffic-monthly": (await homeData("lameziaAirTrafficMonthly.metadata")).latest_data_point,
-    "climate-daily": (await homeData("lameziaClimateDaily")).daily.filter(d => d.tMean != null).at(-1).date,
-    "demographic-trend": String((await homeData("lameziaIstatResidentsReference")).observations.at(-1).year),
-  };
-  for (const [tab, dataset] of [[2,"air-traffic-monthly"],[3,"climate-daily"],[1,"demographic-trend"]]) {
-    const choice = ".oggi-numbers .od-choice:nth-child("+tab+")";
+  const drawnTopics = () => run(`
+    return [...document.querySelectorAll(".oggi-zone .oz-scelta button[aria-pressed]")].map(b => b.textContent);
+  `);
+  const firstDraw = await drawnTopics();
+  assert.equal(new Set(firstDraw).size, 3, "Oggi draws three different comparisons");
+  for (const tab of [2, 3, 1]) {
+    const choice = ".oggi-zone .oz-scelta button:nth-child("+tab+")";
     await tap(choice);
-    await until("Oggi switches to "+dataset, () => run(`
-      const box = document.querySelector(".oggi-numbers");
-      const link = box.querySelector(".od-source a");
+    await until("Oggi switches comparison "+tab, () => run(`
+      const box = document.querySelector(".oggi-zone");
+      const zones = [...box.querySelectorAll(".oz-zona")].map(a => new URL(a.href).pathname);
       return document.querySelector(arguments[0]).getAttribute("aria-pressed") === "true"
-        && new URL(link.href).searchParams.get("dataset") === "lamezia-"+arguments[1]
-        && !box.querySelector("[download]") && box.scrollWidth <= box.clientWidth + 1;
-    `,[choice,dataset]));
-    for (const end of ["first","last"]) {
-      const tick = ".oggi-numbers .od-ticks button:"+end+"-child";
-      await tap(tick);
-      await until("Data point "+end, () => run(`
-        const btn = document.querySelector(arguments[0]);
-        const date = document.querySelector(".oggi-numbers time").textContent;
-        return btn.getAttribute("aria-pressed") === "true" && btn.getAttribute("aria-label").startsWith(date+",");
-      `,[tick]));
-    }
-    assert.equal(await run('return document.querySelector(".oggi-numbers time").dateTime'),
-      expectedPeriod[dataset], "Oggi uses the latest published observation for "+dataset);
+        && zones.length === 2 && zones[0] !== zones[1] && zones.every(p => p.startsWith("/zone/"))
+        && new URL(box.querySelector(".oz-fonte a").href).searchParams.has("dato")
+        && box.scrollWidth <= box.clientWidth + 1;
+    `, [choice]));
   }
+  await checkLayout(".oggi-zone .oz-scala input");
+  await run('document.querySelector(".oggi-zone .oz-scala input").scrollIntoView({ block: "center" })');
+  await tap(".oggi-zone .oz-scala input");
+  await until("The scale reads a zone", () => run(`
+    const scale = document.querySelector(".oggi-zone .oz-scala");
+    const [name] = scale.querySelector("input").getAttribute("aria-valuetext").split(/, (?=\\S+( €)?$)/);
+    return scale.querySelector("a").textContent.startsWith(name);
+  `));
+  await checkLayout(".oggi-zone .oz-scala a");
+  await checkLayout(".oggi-zone .oz-qui button:last-child");
+  await checkLayout(".oggi-zone .oz-scelta button:last-child");
+  await tap(".oggi-zone .oz-scelta button:last-child");
+  await until("Oggi draws again", async () => JSON.stringify(await drawnTopics()) !== JSON.stringify(firstDraw));
   const nextMemory = '.oggi-memory .oggi-pages button:last-child';
   await checkLayout(nextMemory);
   async function captureHome(view, width, height) {
@@ -2079,7 +2079,7 @@ try {
   await until("Desktop rainfall 2026", () => run('return document.getElementById("precipitation-series-title")?.textContent.includes("2026")'));
   await checkRainLayout("desktop");
   await clickDesktop(rainDaily);
-  await until("Daily rainfall on desktop", () => has(rainDays));
+  await until("Daily rainfall on desktop", () => rainMode(31));
   assert.equal(await run(`
     const select = document.querySelector(arguments[0] + " select");
     select.value = "2";
@@ -2087,11 +2087,11 @@ try {
     return select.value;
   `, [rainRegion]), "2");
   await until("February daily rainfall on desktop", () => run(`
-    const list = document.querySelector(arguments[0]);
-    return list?.children.length === 28 &&
-      list.querySelector("time")?.dateTime === "2026-02-01" &&
+    const chart = document.querySelector(arguments[0]);
+    return chart?.querySelectorAll(".ds-col").length === 28 &&
+      chart.querySelector("input")?.value === "2026-02-01" &&
       document.documentElement.scrollWidth <= innerWidth + 1;
-  `, [rainDays]));
+  `, [rainChart]));
   await clickDesktop(rainMonthly);
   await checkRainLayout("desktop");
   await request(session + "/refresh", "POST", {});

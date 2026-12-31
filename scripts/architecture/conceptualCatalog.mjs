@@ -201,7 +201,8 @@ export async function checkConceptualCatalog(root, registry, tableNames) {
   );
   routes.push(
     ...publicFiles
-      .filter((file) => file.endsWith(".html"))
+      // Una pagina d’errore non è una sezione del sito.
+      .filter((file) => file.endsWith(".html") && path.basename(file) !== "404.html")
       .map((file) => `/${file.replace(/index\.html$/, "")}`),
   );
   const classes = [...ontology.matchAll(/(lt:\w+) a owl:Class/g)].map(

@@ -1,6 +1,7 @@
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Download, MapPinned } from "lucide-react";
+import { ChevronDown, Download, MapPinned } from "lucide-react";
 import tourism from "@/data/lameziaTouristStays2025.json";
 import population from "@/data/generated/lameziaIstatResidentsReference.json";
 import { researchFile } from "@/data/openDataPrimaryDownload";
@@ -26,9 +27,10 @@ const series = [
   { id: households, title: "Famiglie per numero di componenti", period: families.referenceYear,
     kind: "household", count: families.byComponents.length, unit: "classi" },
 ] satisfies { id: string; title: string; period: string | number; kind: ResearchKind; count: number; unit: string }[];
-const number = new Intl.NumberFormat("it-IT");
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const summer = tourism.months.slice(5, 8).reduce((sum, month) => sum + month.nights, 0);
 const summerShare = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   style: "percent", maximumFractionDigits: 1,
 }).format(summer / tourism.totals.nights);
 
@@ -48,21 +50,21 @@ export function ResearchPreview({ id }: { id: string }) {
   const [open, setOpen] = useState(false);
   if (!item) return null;
   return (
-    <div className="min-w-0">
+    <div className="ds-explore min-w-0">
       {item.kind === "section" && (
         <p id="census-comparison-limit" className="mt-1 text-sm text-muted-foreground">
           La geocodifica è cambiata. Confronta solo le {census.counts.matchedBoth} sezioni con dati in entrambi gli anni.
         </p>
       )}
-      <button type="button" className="od-inline-link font-medium" aria-expanded={open}
+      <button type="button" aria-expanded={open}
         aria-describedby={item.kind === "section" ? "census-comparison-limit" : undefined}
         aria-controls={`preview-${id}`} onClick={() => setOpen(!open)}>
-        {open ? "Chiudi anteprima" : "Anteprima e filtri"}
-        <span className="sr-only"> · {item.title}</span>
+        <span>{open ? "Chiudi i filtri" : "Filtra i dati"}<span className="sr-only"> · {item.title}</span></span>
+        <ChevronDown size={18} aria-hidden="true" />
       </button>
       <div id={`preview-${id}`} hidden={!open}>
         {open && (
-          <Suspense fallback={<p role="status">Caricamento della tabella…</p>}>
+          <Suspense fallback={<ListSkeleton label="Caricamento della tabella…" rows={3} />}>
             <PreviewTable key={id} {...item} />
           </Suspense>
         )}
@@ -83,7 +85,7 @@ export function ResearchDownloads() {
     <section ref={section} id="ricerca" tabIndex={-1} aria-labelledby="ricerca-title"
       className="my-8 scroll-mt-24 border-y border-border py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h2 id="ricerca-title" className="font-display text-2xl font-bold">Dati per la ricerca</h2>
+        <h2 id="ricerca-title" className="title-section">Dati per la ricerca</h2>
         <span className="text-sm text-muted-foreground">Lamezia Terme · ISTAT · CC BY 4.0 salvo diversa indicazione</span>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">Ogni ZIP contiene dati, dizionario, fonti, metodo, controlli e citazione.</p>

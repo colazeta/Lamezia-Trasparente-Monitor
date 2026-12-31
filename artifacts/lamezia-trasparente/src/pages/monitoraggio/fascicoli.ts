@@ -35,6 +35,11 @@ export type Verifica = {
   traccia?: string;
   lotti?: Lotto[];
 };
+/** Il codice non dice di che cosa si parla: se c’è un oggetto, viene prima. */
+export function nome(f: { titolo: string; contesto?: string }) {
+  if (!f.contesto || !/^(?:CIG|CUP) [A-Z0-9]+$/.test(f.titolo)) return [f.titolo, f.contesto];
+  return [f.contesto.charAt(0).toLocaleUpperCase("it") + f.contesto.slice(1), f.titolo];
+}
 export type Fascicolo = { contesto?: string; id: string; titolo: string; verifiche: Verifica[] };
 const versioni: Record<string, (typeof storico)[keyof typeof storico]> = storico;
 export function revisioni(id: string, v: Verifica) {

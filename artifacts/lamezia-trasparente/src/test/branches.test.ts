@@ -55,7 +55,7 @@ describe("the tree of the site", () => {
       "Decisioni",
       "Spesa",
       "Chi governa",
-      "Tradizioni",
+      "Memorie",
       "Legalità",
     ]);
     const archived = ARCHIVE.flatMap(({ items }) => items.map(({ href }) => href));
@@ -78,15 +78,14 @@ describe("the tree of the site", () => {
   it("lists every published map with its limits", () => {
     const maps = SHELF.find(({ slug }) => slug === "mappe")!;
     expect(maps.items.map(({ href }) => href).sort()).toEqual(
-      Object.values(atlases)
-        .map(({ href }) => href)
-        .sort(),
+      [...Object.values(atlases).map(({ href }) => href), "/zone"].sort(),
     );
     const about = (href: string) =>
       maps.items.find((item) => item.href === href)?.description;
     expect(about(atlases.elections.href)).toMatch(/Confini stimati/);
     expect(about(atlases.roads.href)).toMatch(/Copertura parziale/);
     expect(about(atlases.night.href)).toMatch(/da verificare/);
+    expect(about("/zone")).toMatch(/non del Comune/);
   });
 
   it("keeps descriptions within the reading rule", () => {

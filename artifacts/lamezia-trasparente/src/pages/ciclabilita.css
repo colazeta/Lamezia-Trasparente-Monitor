@@ -7,7 +7,7 @@
   margin: auto;
   padding: 14px clamp(14px, 3vw, 48px) 40px;
   color: var(--ink);
-  font-size: 0.94rem;
+  font-size: var(--type-15);
   line-height: 1.5;
 }
 .dark .bike-atlas {
@@ -57,13 +57,13 @@
   font-size: clamp(20px, 2vw, 28px);
 }
 .bike-header .atlas-subtitle {
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .bike-tabs {
   border: 1px solid var(--hair);
   padding: 4px;
   gap: 4px;
-  border-radius: 16px;
+  border-radius: var(--corner-sheet);
   box-shadow: 0 1px 3px hsl(214 30% 25% / 0.05);
 }
 .bike-tabs button,
@@ -75,8 +75,8 @@
   gap: 7px;
   min-height: 40px;
   padding: 0 14px;
-  border-radius: 11px;
-  font-size: 0.88rem;
+  border-radius: var(--corner-panel);
+  font-size: var(--type-14);
   font-weight: 650;
 }
 .bike-atlas .bike-tabs button[aria-pressed="true"] {
@@ -101,7 +101,7 @@
   display: grid;
   gap: 4px;
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 620;
   color: var(--dim);
   flex: 0 1 235px;
@@ -112,10 +112,10 @@
 .bike-controls select,
 .bike-clear {
   border: 1px solid var(--hair);
-  border-radius: 11px;
+  border-radius: var(--corner-panel);
   color: var(--ink);
   background: var(--sheet);
-  font-size: 0.94rem;
+  font-size: var(--type-15);
   min-width: 0;
   height: 44px;
   width: 100%;
@@ -131,7 +131,7 @@
   min-width: 0;
   width: 100%;
   height: 100%;
-  border-radius: 19px;
+  border-radius: var(--corner-sheet);
   border: 1px solid var(--hair);
   overflow: hidden;
   background: var(--sheet);
@@ -152,7 +152,7 @@
   z-index: 2;
   left: var(--edge);
   background: var(--sheet);
-  border-radius: 10px;
+  border-radius: var(--radius);
   box-shadow: var(--lift);
 }
 .bike-map-tools {
@@ -161,19 +161,19 @@
 }
 .bike-map-tools button {
   padding: 0 11px;
-  font-size: 0.8rem;
+  font-size: var(--type-13);
 }
 .bike-credit {
   bottom: 10px;
   padding: 3px 6px;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 .bike-legend {
   flex-wrap: wrap;
   gap: 6px 19px;
   padding: 12px 16px;
   font-weight: 540;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .bike-legend i {
   width: 12px;
@@ -183,7 +183,7 @@
 }
 .bike-warning {
   grid-area: warning;
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   line-height: 1.55;
   padding: 12px 3px 0;
   color: var(--dim);
@@ -193,21 +193,21 @@
   min-width: 0;
   background: var(--sheet);
   border: 1px solid var(--hair);
-  border-radius: 19px;
+  border-radius: var(--corner-sheet);
   padding: 20px;
   max-height: clamp(560px, calc(58dvh + 110px), 850px);
   overflow: auto;
   scrollbar-width: thin;
 }
 .bike-panel h2 {
-  font: 670 1.38rem/1.18 var(--app-font-display);
-  letter-spacing: -0.03em;
+  font: var(--title-block);
+  letter-spacing: var(--title-track);
   margin: 4px 0 10px;
 }
 .bike-atlas h3 {
   font-weight: 680;
   letter-spacing: -0.01em;
-  font-size: 1.02rem;
+  font-size: var(--type-16);
   margin: 18px 0 6px;
 }
 .bike-panel p,
@@ -217,12 +217,12 @@
 .bike-panel small {
   display: block;
   color: var(--dim);
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   line-height: 1.5;
   margin: 8px 0;
 }
 .bike-tag {
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   font-weight: 650;
   color: var(--accent);
 }
@@ -238,7 +238,7 @@
   min-height: 43px;
   padding: 8px 4px;
   border-top: 1px solid var(--hair);
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   text-align: left;
   letter-spacing: -0.015em;
 }
@@ -251,7 +251,7 @@
   flex: 1;
   background: hsl(var(--muted));
   height: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   max-width: 90px;
   margin-left: auto;
 }
@@ -272,10 +272,10 @@
 .bike-focus,
 .bike-stats {
   padding: 12px;
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
   background: var(--light);
   margin: 14px 0;
-  font-size: 13px;
+  font-size: var(--type-13);
 }
 .bike-stats {
   display: flex;
@@ -284,11 +284,11 @@
 }
 .bike-stats b {
   display: block;
-  font-size: 1.03rem;
+  font-size: var(--type-16);
   color: var(--accent);
 }
 .bike-profile {
-  font-size: 0.85rem;
+  font-size: var(--type-13);
   margin: 14px 0;
 }
 .bike-profile svg,
@@ -309,7 +309,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
   gap: 22px;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
 }
 .bike-atlas summary {
   font-weight: 620;
@@ -317,7 +317,7 @@
   padding: 12px 0;
 }
 .bike-atlas details li {
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   padding: 0.3rem 0;
 }
 .bike-link,
@@ -334,7 +334,7 @@
   gap: 8px 12px;
 }
 .bike-sources a {
-  font-size: 0.8rem;
+  font-size: var(--type-13);
   gap: 2px;
   max-width: 100%;
 }
@@ -368,7 +368,7 @@
     margin-bottom: 10px;
   }
   .bike-header .atlas-name {
-    font-size: 22px;
+    font-size: var(--type-22);
   }
   .bike-tabs {
     width: 100%;
@@ -397,24 +397,24 @@
   .bike-controls label:first-child {
     flex: 1 1 0;
     gap: 3px;
-    font-size: 0.76rem;
+    font-size: var(--type-12);
   }
   .bike-controls label:first-child:nth-last-child(4) {
     flex: 1 1 100%;
   }
   .bike-controls select {
-    font-size: 16px;
+    font-size: var(--type-16);
     padding: 0 4px;
   }
   .bike-visual {
-    border-radius: 15px;
+    border-radius: var(--corner-sheet);
   }
   .bike-map.atlas-canvas {
     height: clamp(255px, 43svh, 450px);
     min-height: 0;
   }
   .bike-legend {
-    font-size: 0.77rem;
+    font-size: var(--type-12);
     gap: 5px 13px;
     padding: 9px 10px;
   }
@@ -427,7 +427,7 @@
   }
   .bike-warning {
     order: 2;
-    font-size: 0.81rem;
+    font-size: var(--type-13);
     padding: 9px 0 11px;
   }
   .bike-panel {
@@ -438,7 +438,7 @@
   .bike-credit {
     left: 4px;
     bottom: 4px;
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .bike-header .atlas-choices {
     top: 100%;
@@ -448,14 +448,14 @@
 .bike-gradients table {
   width: 100%;
   margin-bottom: 16px;
-  font-size: 0.79rem;
+  font-size: var(--type-13);
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
 .bike-gradients caption {
   padding: 8px 0;
   color: var(--accent);
-  font-size: 0.9rem;
+  font-size: var(--type-14);
   font-weight: 650;
   text-align: left;
 }

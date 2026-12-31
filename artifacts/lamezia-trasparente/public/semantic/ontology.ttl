@@ -16,7 +16,7 @@
     "Ontologia civica di LameziaTrasparente"@it ;
   dct:description "Local definitions for every civic concept in the versioned model, retaining legacy API vocabulary. Class coverage does not certify populated tables, complete RDF exports or public-release approval. External alignments remain conservative."@en ;
   dct:issued "2026-09-03"^^xsd:date ;
-  dct:modified "2026-12-26"^^xsd:date ;
+  dct:modified "2026-12-29"^^xsd:date ;
   owl:versionInfo "1.6.0" ;
   rdfs:seeAlso <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> ,
     <https://www.w3.org/TR/vocab-dcat-3/> ,
@@ -921,7 +921,7 @@ lt:hasSourceEndpoint a owl:ObjectProperty ;
   lt:implementationStatus "implemented" .
 
 lt:hasDatasetDistribution a owl:ObjectProperty ;
-  rdfs:label "Offre distribuzioni acquisibili"@it ;
+  rdfs:label "Si scarica in file"@it ;
   rdfs:domain lt:DatasetDefinition ;
   rdfs:range lt:DatasetDistribution ;
   lt:modelCardinality "1:N" ;
@@ -970,11 +970,11 @@ lt:hasSourceChange a owl:ObjectProperty ;
   lt:implementationStatus "partial" .
 
 lt:publishesDataset a owl:ObjectProperty ;
-  rdfs:label "Pubblica dataset nel catalogo"@it ;
+  rdfs:label "Pubblica dataset"@it ;
   rdfs:domain lt:InformationSource ;
   rdfs:range lt:DatasetDefinition ;
   lt:modelCardinality "1:N" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
 
 lt:hasDistributionRelease a owl:ObjectProperty ;
   rdfs:label "Conserva le versioni acquisite"@it ;
@@ -1117,7 +1117,7 @@ lt:isAnnouncedBy a owl:ObjectProperty ;
   lt:implementationStatus "partial" .
 
 lt:hasSessionDecision a owl:ObjectProperty ;
-  rdfs:label "Ha atti collegati da convocazioni e documenti"@it ;
+  rdfs:label "Ha atti collegati"@it ;
   rdfs:domain lt:InstitutionalSession ;
   rdfs:range lt:AdministrativeDecision ;
   lt:modelCardinality "N:M" ;
@@ -1173,7 +1173,7 @@ lt:introducesRegulationVersion a owl:ObjectProperty ;
   lt:implementationStatus "partial" .
 
 lt:regulationVersionDocument a owl:ObjectProperty ;
-  rdfs:label "È letta da un documento ufficiale"@it ;
+  rdfs:label "Si legge in un documento ufficiale"@it ;
   rdfs:domain lt:RegulationVersion ;
   rdfs:range lt:DocumentResource ;
   lt:modelCardinality "N:1" ;
@@ -1313,14 +1313,14 @@ lt:hasAssetPlace a owl:ObjectProperty ;
   lt:implementationStatus "partial" .
 
 lt:isSubjectOfDecision a owl:ObjectProperty ;
-  rdfs:label "È destinatario di provvedimenti distinti nel tempo"@it ;
+  rdfs:label "È oggetto di provvedimenti"@it ;
   rdfs:domain lt:AssetIdentity ;
   rdfs:range lt:AdministrativeDecision ;
   lt:modelCardinality "N:M" ;
   lt:implementationStatus "partial" .
 
 lt:hasAssetProject a owl:ObjectProperty ;
-  rdfs:label "Ha interventi identificati dal CUP"@it ;
+  rdfs:label "Ha un progetto con lo stesso CUP"@it ;
   rdfs:domain lt:AssetIdentity ;
   rdfs:range lt:PublicProject ;
   lt:modelCardinality "N:M" ;
@@ -1506,7 +1506,7 @@ lt:topicIllustratedBy a owl:ObjectProperty ;
   rdfs:domain lt:GrammarTopic ;
   rdfs:range lt:LexicalEntry ;
   lt:modelCardinality "N:M" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
 
 lt:topicAttestedIn a owl:ObjectProperty ;
   rdfs:label "Ha esempi attribuiti a un’area"@it ;
@@ -1541,7 +1541,7 @@ lt:producedIn a owl:ObjectProperty ;
   rdfs:domain lt:LocalProduct ;
   rdfs:range lt:PlaceIdentity ;
   lt:modelCardinality "N:M" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
 
 lt:hasProductSpecification a owl:ObjectProperty ;
   rdfs:label "È descritto da un disciplinare"@it ;

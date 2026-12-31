@@ -7,6 +7,8 @@ Il sito può mostrare da subito gli avvisi già revisionati. Per i nuovi documen
 **[Parti da qui · Attivazione locale e criteri di arresto](attivazione.md)**
 
 - [Pacchetto offline](installer.md), [controllo del computer](postazione.md) e [due pratiche in bozza](kit.md).
+- **[Gli interventi in aula, per punto e per persona](interventi.md)**
+- **[Il testo di una seduta, dal file audio alla pagina](testo-nella-scheda.md)**
 - [Valutazione del primo lotto](pilota.md) e [verifica pubblicazione e ritiro](distribuzione.md).
 - [Audit UE e Italia](audit.md) e [fonti comunali, regolamenti e CIG](comune.md).
 - [Informativa, registro dei trattamenti, LIA, DPIA, scadenze, diritti e incidenti](governance.md).
@@ -85,7 +87,7 @@ La seconda edizione deve contenere zero elementi. Entrambe devono essere rifiuta
 
 ## Prima di ricevere materiale reale
 
-Completare [G01–G05](governance.md), incluse la verifica del recapito privato e le condizioni del singolo lotto. La console è riservata al titolare o agli incaricati autorizzati. È un’interfaccia locale a utente singolo. Il codice operatore documenta la sessione, senza autenticare da solo la persona. Usare identità OS nominative, volume cifrato e swap disattivato, postazione isolata senza rete, registrazione terminale, backup automatici, telemetria, indicizzazione o sincronizzazione. Tenere il supporto di firma separato. Non riusare chiavi o directory di collaudo. Non usare il dev server sulla postazione riservata. Tenere aggiornati sistema e parser e isolare l’apertura di file non fidati. Non usare Docling, WhisperX, le pipeline Albo, notebook online, embedding o modelli esterni per il materiale.
+Completare [G01–G05](governance.md), incluse la verifica del recapito privato e le condizioni del singolo lotto. La console è riservata al titolare o agli incaricati autorizzati. È un’interfaccia locale a utente singolo. Il codice operatore documenta la sessione, senza autenticare da solo la persona. Usare identità OS nominative, volume cifrato e swap disattivato, postazione isolata senza rete, registrazione terminale, backup automatici, telemetria, indicizzazione o sincronizzazione. Tenere il supporto di firma separato. Non riusare chiavi o directory di collaudo. Non usare il dev server sulla postazione riservata. Tenere aggiornati sistema e parser e isolare l’apertura di file non fidati. Non usare Docling, le pipeline Albo, notebook online, embedding o modelli esterni per il materiale. WhisperX è ammesso solo in locale, su registrazioni di sedute pubbliche, con la [procedura del testo](testo-nella-scheda.md).
 
 Seguire la [procedura di attivazione](attivazione.md). Il deposito nasce senza autorizzazioni. In produzione occorrono una postazione verificata, una chiave dedicata e riferimenti a decisioni firmate con scadenza. Directory dell’utente 0700, file 0600, nessun link, nessun albero Git. Preparare sulla postazione pubblica l’inventario minimo usando una revisione verificata del repository.
 

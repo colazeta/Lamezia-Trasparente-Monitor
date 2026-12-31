@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { serieStorica, testate, type Episodio } from "@/lib/cronaca";
 import indice from "@/data/cronacaSpoglio.json";
 
 const breve = new Intl.DateTimeFormat("it-IT", { month: "short", timeZone: "UTC" });
-const formato = new Intl.NumberFormat("it-IT");
+const formato = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 const numero = (n: number) => formato.format(n);
 const mese = (iso: string) => breve.format(new Date(iso + "-01"));
 const temi = [
@@ -16,11 +16,14 @@ const temi = [
   { nome: "Stupefacenti", codici: ["D01", "D02", "D03"] },
 ];
 type Serie = { nome: string; valori: (number | null)[] };
+/** I colori di Cronache, con un tratto diverso per ciascuno. */
+const tinte = ["var(--teal)", "var(--sand)", "var(--ink)", "var(--rust)"];
 
-function Grafico({ asse, serie, titolo, nota }: {
-  asse: string[]; serie: Serie[]; titolo: string; nota: string;
+function Grafico({ asse, serie, titolo, nota, comandi }: {
+  asse: string[]; serie: Serie[]; titolo: string; nota: string; comandi?: ReactNode;
 }) {
   const [indiceScelto, seleziona] = useState<number | null>(null);
+  useEffect(() => seleziona(null), [asse.length]);
   if (!asse.length || !serie.length) return null;
   const max = Math.max(1, ...serie.flatMap(s => s.valori.map(n => n ?? 0)));
   const larghezza = Math.max(540, asse.length * 38 + 62);
@@ -32,9 +35,10 @@ function Grafico({ asse, serie, titolo, nota }: {
   return (
     <div className="cr-times">
       <h3>{titolo}</h3>
+      {comandi}
       <div className="cr-key">
         {serie.map((s, j) => <span key={s.nome}>
-          <i style={{ background: "hsl(var(--chart-" + (j + 1) + "))" }} />{s.nome}
+          <i style={{ background: tinte[j] }} />{s.nome}
         </span>)}
       </div>
       <div className="cr-scroll" tabIndex={0} role="group" aria-label={titolo + ", scorri per periodo"}>
@@ -53,18 +57,18 @@ function Grafico({ asse, serie, titolo, nota }: {
               <text x={x(i)} y="201" textAnchor="middle">{t.slice(-4)}</text>}
           </g>)}
           {serie.map((s, j) => (
-            <g key={s.nome} stroke={"hsl(var(--chart-" + (j + 1) + "))"} fill="none" strokeWidth="3">
+            <g key={s.nome} stroke={tinte[j]} fill="none" strokeWidth="3">
               {s.valori.map((v, i) => {
                 if (v === null) return null;
                 const prev = s.valori[i-1];
                 return <g key={asse[i]}>
                   {serie.length === 1 && <rect x={x(i)-dx*.32} width={dx*.64}
                     y={y(v)} height={y(0)-y(v)} rx="3" stroke="none"
-                    fill="hsl(var(--chart-1))" opacity={attivo === i ? .32 : .13} />}
+                    fill={tinte[0]} opacity={attivo === i ? .32 : .13} />}
                   {prev != null && <line x1={x(i-1)} x2={x(i)} y1={y(prev)} y2={y(v)}
                     strokeDasharray={j === 0 ? undefined : j === 1 ? "6 3" : j === 2 ? "2 3" : "9 3 2 3"} />}
                   <circle cx={x(i)} cy={y(v)} r={i === attivo ? 5 : 3.3}
-                    fill="hsl(var(--card))" />
+                    fill="hsl(var(--background))" />
                 </g>;
               })}
             </g>
@@ -103,14 +107,14 @@ export function SerieEpisodi({ items, fino, filtro }: { items: Episodio[]; fino:
   const { righe, esclusi } = serieStorica(items, fino, periodo, filtro);
   const asse = righe.map(r => (periodo === 1 ? mese(r.mese) :
     "T" + Math.ceil(Number(r.mese.slice(-2)) / 3)) + " " + r.mese.slice(0, 4));
-  const valori = (codici?: string[]) => righe.map(r => {
-    if (!r.eventi.length) return null;
-    return codici ? r.eventi.filter(e => e.tipi.some(t => codici.includes(t.codice))).length : r.eventi.length;
-  });
+  const valori = (codici: string[]) => righe.map(r => r.eventi.length
+    ? r.eventi.filter(e => e.tipi.some(t => codici.includes(t.codice))).length : null);
   const principali = temi.filter(t => t.nome === tema || t.nome === "Incendi" || t.nome === "Aggressioni e risse");
   return (
-    <>
-      <div className="cr-series-controls">
+    <div className="cr-fenomeni">
+      <Grafico titolo="Confronto tra fenomeni" asse={asse}
+        serie={principali.map(t => ({ nome: t.nome, valori: valori(t.codici) }))}
+        comandi={<div className="cr-series-controls">
         <label>Intervallo
           <select value={periodo} disabled={filtro.length === 7} onChange={e => cadenza(e.target.value === "1" ? 1 : 3)}>
             <option value="1">Mensile</option><option value="3">Trimestrale</option>
@@ -121,18 +125,13 @@ export function SerieEpisodi({ items, fino, filtro }: { items: Episodio[]; fino:
             {temi.filter(t => !["Incendi", "Aggressioni e risse"].includes(t.nome)).map(t => <option key={t.nome}>{t.nome}</option>)}
           </select>
         </label>
-      </div>
-      <Grafico key={asse.join()} titolo="Episodi nel tempo" asse={asse}
-        serie={[{ nome: "Tutta la selezione", valori: valori() }]}
-        nota="Per data del fatto o del riscontro. Il tratto si interrompe nei periodi senza schede selezionate. Il periodo in corso è parziale." />
-      <Grafico key={"temi" + asse.join()} titolo="Confronto tra fenomeni" asse={asse}
-        serie={principali.map(t => ({ nome: t.nome, valori: valori(t.codici) }))}
-        nota="Lo zero indica che fra le schede disponibili in quel periodo nessuna rientra nella voce. Lo stesso fatto può comparire in più serie. Le cause degli incendi possono essere ignote." />
+      </div>}
+        nota="Lo zero indica che fra le schede disponibili in quel periodo nessuna rientra nella voce. Lo stesso fatto può comparire in più serie. Il periodo in corso è parziale. Le cause degli incendi possono essere ignote." />
       <details><summary>Codici ed esclusioni ({esclusi})</summary>
         <p>Intervalli che attraversano più periodi e restano fuori dai grafici delle schede: {esclusi}.
         {" "}{principali.map(t => t.nome + " (" + t.codici.join(", ") + ")").join(" · ")}.</p>
       </details>
-    </>
+    </div>
   );
 }
 

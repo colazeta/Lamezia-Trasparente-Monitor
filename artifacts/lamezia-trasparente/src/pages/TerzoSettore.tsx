@@ -1,5 +1,6 @@
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import {
   SEZIONI,
   beneficiari,
@@ -202,20 +203,27 @@ function scarica() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const ALLA_VOLTA = 20;
+
 function Elenco() {
   const [testo, setTesto] = useState("");
   const [sezione, setSezione] = useState("");
+  const [interi, setInteri] = useState(false);
   const trovati = useMemo(() => cerca(testo, sezione), [testo, sezione]);
+  const visibili = interi ? trovati : trovati.slice(0, ALLA_VOLTA);
   return (
     <>
       <div className="ets-filtri">
-        <input
-          type="search"
-          value={testo}
-          onChange={(e) => setTesto(e.target.value)}
-          placeholder="Cerca un ente"
-          aria-label="Cerca un ente per nome"
-        />
+        <label className="civic-search">
+          <Search aria-hidden="true" />
+          <input
+            type="search"
+            value={testo}
+            onChange={(e) => setTesto(e.target.value)}
+            placeholder="Cerca un ente"
+            aria-label="Cerca un ente per nome"
+          />
+        </label>
         <select
           value={sezione}
           onChange={(e) => setSezione(e.target.value)}
@@ -230,8 +238,8 @@ function Elenco() {
       <p role="status">
         {trovati.length === 1 ? "1 ente" : `${trovati.length} enti`}
       </p>
-      <ul className="ets-elenco">
-        {trovati.map((e) => (
+      <ul className="ets-elenco" id="ets-elenco">
+        {visibili.map((e) => (
           <li key={e.registro}>
             <div>
               <h3>{e.nome}</h3>
@@ -243,9 +251,21 @@ function Elenco() {
           </li>
         ))}
       </ul>
-      <button type="button" onClick={scarica}>
-        Scarica i dati (CSV)
-      </button>
+      <div className="ets-azioni">
+        {trovati.length > ALLA_VOLTA && (
+          <button
+            type="button"
+            aria-expanded={interi}
+            aria-controls="ets-elenco"
+            onClick={() => setInteri(!interi)}
+          >
+            {interi ? `Mostra i primi ${ALLA_VOLTA}` : `Mostra tutti i ${trovati.length}`}
+          </button>
+        )}
+        <button type="button" onClick={scarica}>
+          Scarica i dati (CSV)
+        </button>
+      </div>
     </>
   );
 }

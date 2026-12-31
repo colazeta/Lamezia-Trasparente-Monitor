@@ -1,6 +1,6 @@
 import { Link, useLocation, useSearch } from "wouter";
-import { Menu } from "lucide-react";
-import { Participation } from "./Participation";
+import { Menu, Search } from "lucide-react";
+import { openCivicSearch } from "@/components/search/searchLauncher";
 import { currentTab, destinations } from "./navState";
 import "./branches.css";
 import "./bottomBar.css";
@@ -24,12 +24,15 @@ export function BottomBar() {
         <today.Icon size={21} aria-hidden="true" />
         {today.label}
       </Link>
-      <Participation current={tab === "partecipa"} />
+      <button type="button" aria-haspopup="dialog" onClick={() => openCivicSearch("")}>
+        <Search size={21} aria-hidden="true" />
+        Cerca
+      </button>
       <Link
         href="/esplora"
         aria-current={
           location.startsWith("/esplora") ||
-          (!!tab && tab !== "oggi" && tab !== "partecipa")
+          (!!tab && tab !== "oggi")
             ? "page"
             : undefined
         }

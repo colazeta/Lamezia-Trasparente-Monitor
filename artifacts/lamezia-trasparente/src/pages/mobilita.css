@@ -12,9 +12,7 @@
   margin: auto;
   padding: 16px;
   font:
-    16px/1.35 Arial,
-    Helvetica,
-    sans-serif;
+    var(--type-16)/1.35 var(--app-font-sans);
   container-type: inline-size;
 }
 .dark .lt-bus {
@@ -35,7 +33,7 @@
   color: var(--bus-ink);
   background: var(--bus-paper);
   border: 1px solid var(--bus-rule);
-  border-radius: 14px;
+  border-radius: var(--corner-panel);
   overflow: hidden;
 }
 .lt-bus header,
@@ -59,28 +57,27 @@
   padding: 22px 2.5%;
 }
 .lt-bus header p {
-  font-size: 12px;
+  font-size: var(--type-12);
   letter-spacing: 2px;
   color: hsl(203.3 62.8% 83.1%);
   margin: 0 0 5px;
 }
 .lt-bus h1 {
   font:
-    bold clamp(28px, 3.8cqw, 52px)/1.05 Arial,
-    sans-serif;
+    bold clamp(28px, 3.8cqw, 52px)/1.05 var(--app-font-sans);
   letter-spacing: -0.04em;
   margin: 0;
   color: white;
 }
 .bus-brand {
-  font-size: 21px;
+  font-size: var(--type-20);
   font-weight: 700;
 }
 .bus-brand small {
   display: block;
   color: hsl(203.3 62.8% 83.1%);
   font-weight: 400;
-  font-size: 15px;
+  font-size: var(--type-15);
 }
 .lt-bus button,
 .lt-bus summary,
@@ -114,7 +111,7 @@
   padding: 10px 2%;
   border-bottom: 1px solid var(--bus-rule);
   flex-wrap: wrap;
-  font-size: 15px;
+  font-size: var(--type-15);
 }
 .bus-tools label,
 .bus-tools select {
@@ -122,7 +119,7 @@
   min-width: 0;
   height: 42px;
   border: 1px solid var(--bus-field);
-  border-radius: 7px;
+  border-radius: var(--radius);
   padding: 0 10px;
   background: var(--bus-white);
 }
@@ -139,7 +136,7 @@
   justify-content: center;
   min-width: 38px;
   min-height: 40px;
-  border-radius: 7px;
+  border-radius: var(--radius);
 }
 .bus-tools button svg {
   width: 19px;
@@ -170,14 +167,14 @@
   gap: 22px;
   border-block: 1px solid var(--bus-rule);
   padding: 13px 2%;
-  font-size: 15px;
+  font-size: var(--type-15);
   flex-wrap: wrap;
 }
 .bus-key i {
   width: 13px;
   height: 13px;
   border: 3px solid;
-  border-radius: 12px;
+  border-radius: var(--corner-panel);
 }
 .bus-key span:nth-child(2) i {
   width: 24px;
@@ -199,10 +196,10 @@
   gap: 2px;
 }
 .bus-grid button {
-  font-size: 15px;
+  font-size: var(--type-15);
   text-align: left;
   padding: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   min-height: 42px;
   font-weight: 600;
 }
@@ -214,9 +211,8 @@
   padding: 0 5px;
   height: 29px;
   font:
-    bold 16px/1 Arial,
-    sans-serif;
-  border-radius: 6px;
+    bold var(--type-16)/1 var(--app-font-sans);
+  border-radius: var(--radius);
   color: white;
 }
 .bus-grid button.bus-muted {
@@ -228,8 +224,7 @@
 .lt-bus .bus-source,
 .bus-detail p {
   font:
-    400 14px/1.6 system-ui,
-    sans-serif;
+    400 var(--type-14)/1.6 var(--app-font-sans);
   margin: 12px 0;
 }
 .lt-bus a {
@@ -238,7 +233,7 @@
   color: inherit;
 }
 .lt-bus h2 {
-  font-size: 21px;
+  font-size: var(--type-20);
   font-weight: 700;
   margin: 26px 0 8px;
 }
@@ -246,20 +241,9 @@
   border-bottom: 1px solid hsl(206.4 11.1% 55.9% / 0.333);
 }
 .lt-bus summary {
-  list-style: none;
+  list-style: none; justify-content: space-between;
   padding: 10px 0;
-  font-size: 16px;
-}
-.lt-bus summary::-webkit-details-marker {
-  display: none;
-}
-.lt-bus summary:after {
-  content: "+";
-  margin-left: auto;
-  font-size: 22px;
-}
-.lt-bus details[open] summary:after {
-  content: "−";
+  font-size: var(--type-16);
 }
 .lt-bus ol {
   margin: 12px 0 24px 15px;
@@ -269,7 +253,7 @@
 }
 .lt-bus li {
   position: relative;
-  font-size: 15px;
+  font-size: var(--type-15);
   line-height: 20px;
   margin: 12px 0;
 }
@@ -309,18 +293,18 @@
     padding: 18px;
   }
   .lt-bus header p {
-    font-size: 12px;
+    font-size: var(--type-12);
     letter-spacing: 1px;
   }
   .bus-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .bus-grid button {
-    font-size: 13px;
+    font-size: var(--type-13);
     gap: 6px;
   }
   .bus-key {
-    font-size: 12px;
+    font-size: var(--type-12);
     gap: 10px;
   }
   .bus-key span:last-child {
@@ -366,21 +350,21 @@
     padding: 6px;
   }
   .lt-bus .bus-grid button {
-    font-size: 12px;
+    font-size: 9pt;
     padding: 2px;
     min-height: 22px;
   }
   .lt-bus b {
-    font-size: 12px;
+    font-size: 9pt;
     min-width: 21px;
     height: 18px;
   }
   .lt-bus h1 {
-    font-size: 20px;
+    font-size: 15pt;
   }
   .lt-bus .bus-source,
   .bus-key {
-    font-size: 12px;
+    font-size: 9pt;
   }
 }
 .lt-bus .bus-detail li {
@@ -400,11 +384,11 @@
 .bus-detail li button {
   min-height: 34px;
   padding: 2px;
-  border-radius: 4px;
+  border-radius: var(--corner-mark);
 }
 .bus-detail li button b {
   min-width: 30px;
-  font-size: 14px;
+  font-size: var(--type-14);
   height: 24px;
 }
 .bus-detail h2 {
@@ -418,10 +402,10 @@
     display: none;
   }
   .bus-tools input {
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   .bus-tools select {
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   .bus-grid button {
     overflow-wrap: anywhere;

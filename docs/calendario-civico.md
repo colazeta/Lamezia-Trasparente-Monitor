@@ -1,8 +1,12 @@
 # Calendario civico lametino
 
 La rubrica «Accadde oggi» e la pagina `/calendario-civico` raccolgono le date
-che hanno segnato Lamezia, i tre comuni storici e le frazioni. Le 366 date
-servono alla navigazione. Non ci sono quote di pubblicazione.
+che hanno segnato Lamezia, i tre comuni storici e le frazioni, e le persone che
+c’erano. Non ci sono quote di pubblicazione. Le regole comuni sono in
+[`memorie.md`](memorie.md).
+
+La pagina apre con la storia del giorno. Sotto c’è tutto l’anno, mese per mese.
+Se il giorno non ha ricorrenze lo dice e propone la prossima.
 
 ## Criterio di selezione
 
@@ -26,7 +30,8 @@ certa e la presenza di una fonte, da sole, non dimostrano l’importanza storica
 
 Il repertorio è in `artifacts/lamezia-trasparente/src/data/calendario.json`.
 Ogni storia selezionata richiede ID permanente, giorno, mese, anno, tema, luogo,
-titolo, racconto, fotografie, riscontro e fonti. Aggiungere solo dopo la verifica
+titolo, racconto, riscontro e fonti. `photos` può essere vuoto: meglio nessuna
+fotografia che una veduta qualunque. Aggiungere solo dopo la verifica
 `historicalSignificance`, una breve motivazione originale fondata su quelle fonti.
 Appare sotto «Perché lo ricordiamo». Il validatore controlla la struttura,
 mentre la scelta rimane editoriale. Non cambiare gli ID quando si ritocca un titolo.
@@ -42,17 +47,17 @@ all’archivio. Una tradizione senza anno resta esclusa dalle ricorrenze storich
   spostato al 28 febbraio o al 1° marzo. Più eventi selezionati nella stessa
   data restano distinti e il loro ordine determina la prima lettura.
 - `?epoca=prima` seleziona gli anni precedenti al 1968. Sono disponibili anche
-  `epoca=dopo`, `tema`, `luogo`, `localita`, `sito` e `q`.
+  `epoca=dopo`, `tema`, `localita`, `sito` e `q`.
 - La data locale segue Europe/Rome all’apertura, a mezzanotte, al ritorno
   sulla pagina e al ripristino della cronologia. Senza ricorrenze la home
-  offre il solo accesso alla storia della città. Nella pagina il lettore può
-  passare alla prossima data con una storia o sfogliare la selezione.
+  offre il solo accesso alla storia della città. Nella pagina si passa alla
+  data prima e a quella dopo, che girano intorno all’anno.
 
 ## Luoghi e relazioni
 
 `src/lib/calendarGraph.ts` usa il validatore di `civicGraph.ts` e le sue relazioni inverse.
 La memoria rinvia al luogo narrato, alla località ISTAT se pertinente, a un tema del
-calendario e ai documenti. Le schede nello stesso luogo si richiamano a vicenda. La
+calendario e ai documenti. La
 ricerca civica indicizza ogni storia selezionata con il collegamento stabile. La vista dell'Atlante
 rinvia alle memorie della località. Il campo `atlasIds` elenca gli identificativi verificati del repertorio geografico
 condiviso, a partire dal più specifico. Il parametro `sito` riapre le sole storie
@@ -61,8 +66,7 @@ la biblioteca. Dal profilo in Memoria amministrativa si torna al calendario. Le 
 sono collegamenti di contesto e non contribuiscono agli indicatori di attenzione
 o di equità. Lo scaricamento JSON comprende la selezione storica, i relativi riferimenti e il grafo.
 
-I codici LOC21 e le vie ANNCSU sono riferimenti odierni. Nicastro e Sambiase condividono
-una località statistica, ma restano distinguibili nell'album. Usare il livello comunale
+I codici LOC21 e le vie ANNCSU sono riferimenti odierni. Usare il livello comunale (`citta`)
 se l'evento è diffuso o la localizzazione è incerta. Il centro dell'inquadratura di
 una via serve a orientarsi. Evitare di attribuirgli precisione storica o catastale.
 
@@ -117,7 +121,8 @@ Un ciclo può concludersi senza nuove ricorrenze. Per ogni candidato procedere c
    soggetto, autore, condizioni di riuso e data. Conservare il collegamento originale,
    la licenza e una didascalia accessibile. Salvare la versione WebP in
    `artifacts/lamezia-trasparente/public/memorie/<id>.webp` mantenendo le condizioni
-   di attribuzione e condivisione indicate. Il sito converte il formato e adatta
+   di attribuzione e condivisione indicate. Riportare `width` e `height` del file,
+   che riservano lo spazio nella pagina. Il sito converte il formato e adatta
    l'inquadratura nelle anteprime. La vista ingrandita mostra l'intero fotogramma.
    Compilare `photos.episode` e `photos.date` soltanto per uno scatto di data certa che documenta
    l'episodio. Per una veduta di contesto lasciare entrambi i campi nulli e specificare la data
@@ -138,6 +143,14 @@ documenta la continuità del festival. Il [ricordo del sindaco nel 2013](https:/
 punto di vista di chi li ha prodotti. Usiamo collegamenti pubblici e sintesi
 originali, senza riprodurre le fotografie delle testate. Ricontrollare i
 riferimenti a rotazione e quando si modifica la relativa scheda.
+
+## Sedici date aggiunte il 29 dicembre 2026
+
+Fra queste gli omicidi di Salvatore Aversa e Lucia Precenzano e dei netturbini
+Pasquale Cristiano e Francesco Tramonte, gli otto ciclisti della statale 18, il
+bombardamento del 13 agosto 1943, l’alluvione del 1782, il primo sindaco, il terzo
+scioglimento e la ferrovia. Il testo riferisce i fatti e i nomi pubblicati dalle
+fonti, senza attribuire responsabilità oltre a quelle stabilite.
 
 ## Verifiche prima della pubblicazione
 

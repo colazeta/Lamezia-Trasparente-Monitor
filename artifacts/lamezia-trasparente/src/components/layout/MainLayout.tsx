@@ -1,14 +1,13 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import "./civicService.css";
+import "./controls.css";
 import { listenForNavigation } from "./navigationIntent";
 import { BottomBar } from "./BottomBar";
 import { BranchStrip } from "./BranchStrip";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { MigrationStatusBanner } from "@/components/admin/MigrationStatusBanner";
-import { CivicHelperFAB } from "@/components/helper/CivicHelperFAB";
-import { CivicHelperOverlays } from "@/components/helper/CivicHelperOverlays";
 
 export function MainLayout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
@@ -38,7 +37,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
       <a className="civic-skip" href="#contenuto-principale">
         Vai al contenuto
       </a>
-      <Navbar helper={!isAtlas && <CivicHelperFAB />} />
+      <Navbar />
       <MigrationStatusBanner />
       <main
         className="flex-1 bg-background outline-none"
@@ -51,7 +50,6 @@ export function MainLayout({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <BottomBar />
-      {!isAtlas && <CivicHelperOverlays />}
     </div>
   );
 }

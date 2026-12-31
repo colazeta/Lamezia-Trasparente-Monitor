@@ -79,8 +79,8 @@ const HUB_MODULES = [
   },
   {
     id: "criticita-pubbliche",
-    title: "Quali problemi sono stati segnalati?",
-    links: [{ href: "/criticita-pubbliche", label: "Criticità pubbliche" }],
+    title: "Che cosa chiede la città?",
+    links: [{ href: "/proposte-civiche", label: "Proposte civiche" }],
     icon: MessageSquareWarning,
   },
   {
@@ -108,7 +108,7 @@ const HUB_MODULES = [
     title: "Come vengono spesi i fondi pubblici?",
     links: [
       { href: "/contratti", label: "Contratti" },
-      { href: "/incarichimetro", label: "Incarichi e consulenze" },
+      { href: "/incarichimetro", label: "Fornitori e incarichi" },
       { href: "/pnrr", label: "PNRR" },
     ],
     icon: ClipboardList,
@@ -144,7 +144,7 @@ function formatDate(value: string | null | undefined) {
 
 export function Monitoraggio() {
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-5 md:py-8">
+    <div className="civic-wrap pb-12">
       <SectionCover section="partecipa" title="Monitor civico" data-tour="monitoring-intro">
         <p className="mt-2 max-w-3xl text-muted-foreground">
           Segui atti e risposte del Comune. Verifica le segnalazioni sulle fonti
@@ -172,7 +172,7 @@ export function Monitoraggio() {
       <Registro />
 
       <nav aria-labelledby="monitor-civico-moduli" className="mt-10">
-        <h2 id="monitor-civico-moduli" className="mb-4 scroll-mt-24 font-display text-2xl font-bold">
+        <h2 id="monitor-civico-moduli" className="title-section mb-4 scroll-mt-24">
           Scegli una domanda
         </h2>
         <ul className="divide-y divide-border border-y border-border">
@@ -228,7 +228,7 @@ function ReportConnessi() {
           <h2
             id="monitor-civico-report"
             tabIndex={-1}
-            className="scroll-mt-24 font-display text-2xl font-bold tracking-tight"
+            className="title-section scroll-mt-24"
           >
             Report civici
           </h2>
@@ -248,7 +248,7 @@ function ReportConnessi() {
         {isLoading ? (
           <div className="grid gap-4 sm:grid-cols-2">
             {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-44 w-full rounded-2xl" />
+              <Skeleton key={i} className="h-44 w-full" />
             ))}
           </div>
         ) : isError && reports.length === 0 ? (
@@ -310,7 +310,7 @@ function ReportCard({ report }: { report: MonitoringReport }) {
           ) : null}
         </div>
 
-        <h2 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight">
+        <h2 className="title-block mt-3">
           {report.title}
         </h2>
         <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">

@@ -1,3 +1,4 @@
+import { nomiZone, zoneDiSeggio } from "@/lib/zoneCitta";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
   getSpatialLayer,
@@ -59,8 +60,9 @@ export type MapData = {
   geo: GeoJSON.FeatureCollection<Area, Evidence>;
   far: GeoJSON.Feature<Area>;
 };
-const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
+const number = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 });
 const percentage = new Intl.NumberFormat("it-IT", {
+  useGrouping: "always",
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
@@ -77,6 +79,8 @@ export const section = (id: number) =>
     : id === 78
       ? "Sezione 78 · Ospedale"
       : "Sezione " + id;
+/** Le zone del catalogo dove vivono gli elettori della sezione. */
+export const zonesOf = (id: number) => nomiZone(zoneDiSeggio(id));
 
 function check(condition: unknown): asserts condition {
   if (!condition) throw Error("Edizione elettorale incoerente");

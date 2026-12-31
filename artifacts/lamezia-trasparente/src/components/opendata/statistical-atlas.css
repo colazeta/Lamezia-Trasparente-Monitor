@@ -20,7 +20,7 @@
   background: var(--oggi-navy);
   color: var(--paper);
   padding: 16px 19px 6px;
-  border-radius: 20px;
+  border-radius: var(--corner-sheet);
   min-width: 0;
 }
 .sa-line,
@@ -38,7 +38,7 @@
 .sa select,
 .sa summary,
 .sa a {
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 650;
   cursor: pointer;
   min-height: 44px;
@@ -53,10 +53,8 @@
 .sa h2,
 .sa .sa-line :is(h2, h3) {
   margin: 0;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.7px;
-  line-height: 1.2;
+  font: var(--title-section);
+  letter-spacing: var(--title-track);
 }
 .sa h2 {
   margin-block: 14px;
@@ -64,20 +62,20 @@
 .sa h1 {
   white-space: nowrap;
   letter-spacing: -1px;
-  font-size: 25px;
+  font-size: var(--type-24);
 }
 .sa select,
 .sa input {
   background: var(--oggi-navy);
   color: var(--sun);
   max-width: 100%;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 4px;
   min-width: 0;
 }
 .sa label {
   display: block;
-  font-size: 14px;
+  font-size: var(--type-14);
   margin: 6px 0;
 }
 .sa label input {
@@ -113,7 +111,7 @@
   display: block;
   color: var(--sun);
   font-weight: bold;
-  font-size: 12px;
+  font-size: var(--type-12);
   letter-spacing: 0.6px;
   max-width: 65%;
 }
@@ -135,7 +133,7 @@
   margin: 4px 0;
 }
 .sa p {
-  font-size: 13px;
+  font-size: var(--type-13);
   line-height: 1.45;
   margin: 9px 0;
 }
@@ -156,7 +154,7 @@
   pointer-events: none;
 }
 .sa-key {
-  font-size: 12px;
+  font-size: var(--type-12);
   flex-wrap: wrap;
   margin: 8px 0 3px;
 }
@@ -190,24 +188,13 @@
 .sa-side small,
 .sa-side p {
   color: hsl(var(--muted-foreground));
-  font-size: 13px;
-}
-.sa-side .sa-tabs {
-  background: hsl(var(--muted));
-  border-radius: 12px;
-  padding: 4px;
-  margin-top: 12px;
-}
-.sa-side .sa-tabs button[aria-pressed="true"] {
-  background: hsl(var(--background));
-  border-radius: 9px;
-  color: hsl(var(--primary));
+  font-size: var(--type-13);
 }
 .sa-band {
   display: flex;
   height: 12px;
   overflow: hidden;
-  border-radius: 7px;
+  border-radius: var(--radius);
   gap: 2px;
   margin: 14px 0 4px;
 }
@@ -237,7 +224,7 @@
 }
 .sa-side summary b,
 .sa-measure b {
-  font-size: 17px;
+  font-size: var(--type-17);
 }
 .sa-measure small {
   display: block;
@@ -264,7 +251,7 @@
   position: absolute;
   bottom: 2px;
   background: var(--ice);
-  border-radius: 4px;
+  border-radius: var(--corner-mark);
 }
 .sa-bars button[aria-pressed="true"] {
   color: var(--sun);
@@ -272,19 +259,12 @@
 .sa-bars button[aria-pressed="true"] i {
   background: var(--sun);
 }
-.sa-table summary:after,
-.sa details:not(.sa-table) summary:after {
-  content: "+";
-}
-.sa details[open] summary:after {
-  content: "−";
-}
 .sa-table > div {
   max-height: 285px;
   overflow: auto;
 }
 .sa-table table {
-  font-size: 13px;
+  font-size: var(--type-13);
   width: 100%;
 }
 .sa-table th,
@@ -301,19 +281,19 @@
 @media (max-width: 520px) {
   .sa-main {
     border-radius: 0;
-    margin-inline: -16px;
+    margin-inline: calc(-1 * var(--civic-gutter));
   }
   .sa-side {
     padding-inline: 0;
   }
   .sa-tabs button {
-    font-size: 13px;
+    font-size: var(--type-13);
   }
   .sa-key {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
   .sa-main {
-    padding-inline: 16px;
+    padding-inline: var(--civic-gutter);
   }
 }
 @media (min-width: 840px) {
@@ -336,15 +316,16 @@
   }
   .sa-key,
   .sa p {
-    font-size: 14px;
+    font-size: var(--type-14);
   }
   .sa h1 {
-    font-size: 32px;
-  }
-  .sa .sa-line :is(h2, h3) {
-    font-size: 24px;
+    font-size: var(--type-32);
   }
   .sa-tabs button {
-    font-size: 16px;
+    font-size: var(--type-16);
   }
+}
+.civic-service-shell .sa-side .civic-switch {
+  display: flex;
+  margin-top: 12px;
 }

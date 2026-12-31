@@ -69,7 +69,7 @@ export function MonitoringReportsSection({
   return (
     <section className="border-t border-border py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
+        <h2 className="title-block flex items-center gap-2">
           <Telescope className="h-5 w-5 text-brand" />
           Report di monitoraggio civico
         </h2>

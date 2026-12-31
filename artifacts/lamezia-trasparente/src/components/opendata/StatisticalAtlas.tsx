@@ -1,4 +1,3 @@
-import { SectionMap } from "./SectionMap";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import {
@@ -6,7 +5,6 @@ import {
   air,
   weather,
   marrow,
-  census,
   fuel,
   topics,
   getSeries,
@@ -32,7 +30,7 @@ function AgeBands() {
         <h2>Età e sesso</h2>
         <small>ISTAT · 1° gen {ages.year}</small>
       </div>
-      <div className="sa-tabs">
+      <div className="sa-tabs civic-switch">
         {(["total", "male", "female"] as const).map((s, i) => (
           <button
             type="button"
@@ -74,15 +72,13 @@ function DataTable({
   id: string;
 }) {
   const columns = [
-    id === census ? "Sezione" : series.category ? "Categoria" : "Periodo",
+    series.category ? "Categoria" : "Periodo",
     ...series.fields,
   ];
   const previous = rows.some((r) => r.previous);
   if (previous)
     columns.push(
-      ...series.fields.map(
-        (f) => f + (id === census ? " 2021" : " anno precedente"),
-      ),
+      ...series.fields.map((f) => f + " anno precedente"),
     );
   const data = rows.map((r) => [
     r.label,
@@ -115,7 +111,6 @@ function DataTable({
         <table>
           <caption>
             {series.source}
-            {id === census ? " · 2023 e 2021" : ""}
           </caption>
           <thead>
             <tr>
@@ -154,9 +149,7 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
   const [period, setPeriod] = useState(""),
     [point, pick] = useState(-1),
     [field, setField] = useState(0),
-    [base, setBase] = useState(""),
-    [both, setBoth] = useState(true),
-    [code, search] = useState("");
+    [base, setBase] = useState("");
   useEffect(() => {
     let active = true;
     fail(false);
@@ -178,7 +171,6 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
     setPeriod("");
     setField(0);
     setBase("");
-    search("");
     fail(false);
   };
   const series = loaded?.id === id ? loaded.s : null;
@@ -189,10 +181,7 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
     : [];
   const selected = period || periods[0];
   const rows = (series?.rows ?? []).filter((r) =>
-    id === census
-      ? r.label.includes(code) &&
-        (!both || (r.values[field] != null && r.previous?.[field] != null))
-      : !len || r.label.startsWith(selected!),
+    !len || r.label.startsWith(selected!),
   );
   const index =
     point >= 0 && point < rows.length
@@ -226,10 +215,9 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
   const sum = rows.reduce((n, p) => n + (p.values[field] ?? 0), 0);
   const hasShare =
     series?.category && !(series.projects && field === 4) &&
-    ![census, marrow, "beni-confiscati-lamezia-documentati"].includes(id);
+    ![marrow, "beni-confiscati-lamezia-documentati"].includes(id);
   const next = (i: number) => {
     setField(i);
-    if (id === census) pick(0);
   };
   return (
     <section
@@ -292,32 +280,6 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
                 ))}
               </select>
             )}
-            {id === census && (
-              <>
-                <label>
-                  Codice sezione{" "}
-                  <input
-                    value={code}
-                    inputMode="numeric"
-                    onChange={(e) => {
-                      search(e.target.value.replace(/\D/g, ""));
-                      pick(0);
-                    }}
-                  />
-                </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={both}
-                    onChange={(e) => {
-                      setBoth(e.target.checked);
-                      pick(0);
-                    }}
-                  />{" "}
-                  Solo confrontabili · {rows.length}
-                </label>
-              </>
-            )}
             {r ? (
               <>
                 <div className="sa-value" aria-live="polite">
@@ -330,11 +292,7 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
                     <p>
                       {rate(v, prior)} · {sign(v - prior)} su{" "}
                       {ref?.label ??
-                        (id === census
-                          ? "2021"
-                          : dateLabel(
-                              +r.label.slice(0, 4) - 1 + r.label.slice(4),
-                            ))}
+                        dateLabel(+r.label.slice(0, 4) - 1 + r.label.slice(4))}
                     </p>
                   ) : id === weather && r.values[4] != null ? (
                     <p>{sign(r.values[4])} °C sulla normale 1991–2020</p>
@@ -344,7 +302,6 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
                     <p>Confronto non disponibile</p>
                   ) : null}
                 </div>
-                {id === census && <SectionMap {...{rows, field, index, pick}} />}
                 {series.category ? (
                   <div className="sa-bars">
                     {rows.map((p, j) => (
@@ -415,9 +372,9 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
                     indipendentemente dall’anno selezionato.
                   </p>
                 )}
-                <button className="sa-link" onClick={() => change(census)}>
-                  Sezioni di censimento · 2021 e 2023 →
-                </button>
+                <Link className="sa-link" href="/esplora/mappe">
+                  Dove vivono i residenti, sull’Atlante →
+                </Link>
               </>
             ) : (
               r && (
@@ -428,9 +385,7 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
                         ? "Traffico aereo"
                         : id === weather
                           ? "Temperature"
-                          : id === census
-                            ? "Sezione"
-                            : title}
+                          : title}
                     </h3>
                     <small>{dateLabel(r.label)}</small>
                   </div>
@@ -467,9 +422,7 @@ export default function StatisticalAtlas({ catalog, open }: Props) {
                               ? rate(n, prev) +
                                 " su " +
                                 (+r.label.slice(0, 4) - 1)
-                              : id === census
-                                ? "2021 · " + fmt(prev)
-                                : ""}
+                              : ""}
                           </small>
                         </span>
                         <b>{fmt(n)}</b>

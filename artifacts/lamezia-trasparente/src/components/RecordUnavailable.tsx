@@ -1,8 +1,10 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { onlineManager } from "@tanstack/react-query";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 
 import { focusContent } from "@/components/layout/focusContent";
+import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { isMissingRecord, isUnpublishedService } from "@/lib/queryRetry";
 
@@ -36,8 +38,8 @@ export function RecordUnavailable({
   missing: string;
   /** Motivo proprio, quando il sito pubblica una parte dell’archivio. */
   unpublished?: string;
-  /** Solo se la pagina non ha già un collegamento all’elenco. */
-  back?: { href: string; label: string };
+  /** Il ritorno all’elenco, nella fascia come nelle schede. */
+  back?: { href: string; label: string } | ReactElement;
   onRetry?: () => void;
   children?: ReactNode;
 }) {
@@ -53,11 +55,22 @@ export function RecordUnavailable({
   return (
     <div data-record-state={state}>
       <PageMeta title={title} description={reason} noIndex={state !== "failed"} />
-      <h1 className="civic-title">{title}</h1>
-      <p className="civic-intro-text" role={state === "failed" ? "alert" : undefined}>
-        {reason}
-      </p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 font-medium text-primary">
+      <SectionCover
+        section="progetto"
+        title={title}
+        back={
+          back && "href" in back ? (
+            <Link href={back.href}>
+              <ArrowLeft aria-hidden="true" /> {back.label}
+            </Link>
+          ) : (
+            back
+          )
+        }
+      >
+        <p role={state === "failed" ? "alert" : undefined}>{reason}</p>
+      </SectionCover>
+      <div className="flex min-h-24 flex-wrap items-start gap-x-7 gap-y-2 font-medium text-primary">
         {state === "failed" && onRetry && (
           <button
             type="button"
@@ -69,11 +82,6 @@ export function RecordUnavailable({
           >
             Riprova
           </button>
-        )}
-        {back && (
-          <Link href={back.href} className="inline-flex min-h-11 items-center hover:underline">
-            {back.label}
-          </Link>
         )}
         {children}
       </div>
