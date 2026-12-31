@@ -474,6 +474,17 @@
       ],
       "precision": "sede",
       "geoSource": "https://www.openstreetmap.org/way/1373611167"
+    },
+    "anfiteatro-emanuela-loi": {
+      "name": "Area davanti all’anfiteatro Emanuela Loi",
+      "area": "Marinella",
+      "address": "Lungomare Falcone e Borsellino",
+      "point": [
+        38.9180626,
+        16.2201195
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/264308803"
     }
   },
   "events": [
@@ -2137,6 +2148,19 @@
       "note": "Ospite Nicola Fasano. Ingresso da piazza Ardito. Diretta Rai Radio2 dalle 23. Chiusure in centro dalle 12 alle 24."
     },
     {
+      "id": "bagno-capodanno-lungomare-2027-01-01",
+      "title": "Corsa e bagno di Capodanno",
+      "category": "Sport",
+      "place": "anfiteatro-emanuela-loi",
+      "start": "2027-01-01T10:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/sport/lamezia-bagno-a-mare-il-primo-gennaio-per-i-podisti-sul-lungomare-falcone-borsellino.html"
+      ],
+      "checked": "2026-12-31",
+      "note": "Corsa di gruppo dal ritrovo. Tuffo previsto alle 11:30. Appuntamento aperto a tutti."
+    },
+    {
       "id": "mulino-festa1",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -2634,6 +2658,32 @@
       "note": "Serie B maschile di calcio a 5, girone H."
     },
     {
+      "id": "volley-fipav-12944622",
+      "title": "Pink Volo Lamezia – Ford D’Aquila Avolio Nova Volley",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-16T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944490",
+      "title": "Volo Virtus Lamezia – Volley Pianopoli",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-16T20:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C maschile · FIPAV Calabria"
+    },
+    {
       "id": "ff91865341e615a4",
       "title": "Les Virtuoses",
       "category": "Teatro",
@@ -2716,6 +2766,32 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "volley-fipav-12944496",
+      "title": "Raffaele & Arpaia Lamezia – Luck Volley Palmi",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-23T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C maschile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944628",
+      "title": "Raffaele & Arpaia Lamezia – Sporting Magna Graecia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-23T19:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "9535c44adffccae7",
       "title": "Le cattive stelle",
       "category": "Teatro",
@@ -2757,6 +2833,19 @@
       "note": "21ª giornata di Serie D, girone I."
     },
     {
+      "id": "volley-fipav-12944626",
+      "title": "Top Volley Lamezia – Craticam Volley Academy",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-24T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "40634d2c1a5de290",
       "title": "Il modo tuo d'amare",
       "category": "Musica",
@@ -2782,6 +2871,19 @@
       ],
       "checked": "2026-12-30",
       "note": "Serie B maschile di calcio a 5, girone H."
+    },
+    {
+      "id": "volley-fipav-12944636",
+      "title": "Pink Volo Lamezia – Italgp Volley Rogliano",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-30T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C femminile · FIPAV Calabria"
     },
     {
       "id": "basket-effe-cestistica-2027-01-30",
