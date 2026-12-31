@@ -5,7 +5,7 @@ lavori pubblici e gli acquisti di beni e servizi che il Comune di Lamezia Terme
 prevede per il 2026-2028. Lo legge la pagina `/programmazione/`.
 
 - **Stato:** verificato sulle fonti indicate, con i limiti descritti sotto.
-- **Ultima verifica:** 24 dicembre 2026.
+- **Ultima verifica:** lavori 24 dicembre 2026; acquisti 29 dicembre 2026.
 - **Contenuto:** 57 lavori e 22 acquisti, uno per codice CUI.
 
 ## Fonti
@@ -18,7 +18,9 @@ prevede per il 2026-2028. Lo legge la pagina `/programmazione/`.
 | Acquisti, prima versione | [Delibera 45](https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/dup/2026-2028/dg-45_2026_.pdf), scheda H | Giunta 45 del 13/02/2026 |
 
 La pagina dell'albo con la variazione è pubblicata fino al **5 gennaio 2027**.
-Il PDF non è nel repository: va salvato prima di quella data.
+Il PDF non è nel repository. La copia originale dei lavori è stata conservata
+separatamente il 24 dicembre 2026 (11 pagine, 96.074 byte, SHA-256
+`af47afc0ac4b91b2196f02f7bebf260cbe517a0836fe68a9d95191f9a7f393a8`).
 
 ## Totali ufficiali
 
@@ -49,9 +51,17 @@ confronto fra le due versioni.
 
 - **Lavori:** codici, responsabili, anni e importi letti sulle pagine originali.
   L'elenco annuale 2026 (scheda E) conferma i 26 lavori con avvio nel 2026.
-- **Acquisti con `check: "originale"`:** 14 righe lette sulla pagina originale.
-- **Acquisti con `check: "doppio riscontro"`:** 8 righe Digital Land confrontate
-  fra testo della delibera, scheda e totali, non sulla pagina originale.
+- **Acquisti con `check: "originale"`:** tutte le 22 righe lette sulle pagine
+  originali 6 e 7 della scheda H, recuperata il 29 dicembre 2026 (8 pagine,
+  633.525 byte, SHA-256
+  `35917e7496c8683b5be32645be0fb1e2798368e998553bf57ac2e955ff972f0d`).
+  Gli otto lotti Digital Land da 6.668.380,60 euro, prima a doppio riscontro,
+  hanno ora conferma diretta di CUI, CUP, CPV, titolo sintetico, anni e importi.
+  Le 22 righe coincidono al centesimo con il totale originale della scheda.
+  Il refuso `CUC REGGIO CALBRIA` al lotto 7 è riconciliato dal codice AUSA
+  `0000235089`, senza alterare la denominazione normalizzata. La differenza
+  di un centesimo tra testo della delibera e scheda per il lotto 10 resta
+  segnalata. Nessun campo economico o collegamento è stato modificato.
 
 ## Campi da leggere con attenzione
 
