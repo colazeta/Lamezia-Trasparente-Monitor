@@ -129,3 +129,16 @@ test("JCityGov refresh branches stay manual even when shared auto-merge scans ma
     assert.ok(block.includes(exit));
   }
 });
+
+test("Albo preserves a validated observation even while a proposal awaits review", () => {
+  const acquire = workflow.indexOf("node scripts/albo-jcitygov-current.mjs | tee");
+  const receipt = workflow.indexOf("node scripts/albo-aggregate-receipt.mjs");
+  const upload = workflow.indexOf("uses: actions/upload-artifact@v4");
+  const propose = workflow.indexOf("bash scripts/submit-data-refresh-pr.sh jcitygov");
+  assert.ok(acquire >= 0 && acquire < receipt && receipt < upload && upload < propose);
+  const artifact = workflow.slice(upload, propose);
+  assert.match(artifact, /name: albo-aggregate-observation/);
+  assert.match(artifact, /path: \$\{\{ runner.temp \}\}\/albo-aggregate-observation.json/);
+  assert.match(artifact, /if-no-files-found: error/);
+  assert.doesNotMatch(artifact, /path:.*data\/|path:.*\.\*|path:.*\.csv/);
+});
