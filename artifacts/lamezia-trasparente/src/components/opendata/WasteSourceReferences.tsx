@@ -63,15 +63,14 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
         }
       });
     }
-    // The lazy component may mount after fragment navigation. The same
-    // shortcut can also navigate from an already-open climate view.
+    // The lazy component may mount after fragment navigation. Wouter
+    // pushState also handles the shortcut from an already-open climate view.
+    // Native fragment links scroll by themselves; do not scroll twice.
     reveal();
     window.addEventListener("pushState", reveal);
-    window.addEventListener("hashchange", reveal);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("pushState", reveal);
-      window.removeEventListener("hashchange", reveal);
     };
   }, []);
   return (

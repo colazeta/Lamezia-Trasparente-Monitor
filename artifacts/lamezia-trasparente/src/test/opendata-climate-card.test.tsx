@@ -674,6 +674,14 @@ describe("OpenData climate territory card", () => {
       act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory"));
       act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars"));
       await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "opendata-waste-calendars")).toBe(true));
+      scroll.mockClear();
+      // A native fragment click already scrolls. A second queued scroll can
+      // pull the viewport away from the next mobile tap.
+      await act(async () => {
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+        await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+      });
+      expect(scroll).not.toHaveBeenCalled();
     } finally {
       if (descriptor) Object.defineProperty(Element.prototype, "scrollIntoView", descriptor);
       else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
