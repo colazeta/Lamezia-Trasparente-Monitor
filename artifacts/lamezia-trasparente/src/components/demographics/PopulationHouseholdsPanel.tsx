@@ -168,7 +168,10 @@ export function PopulationHouseholdsPanel() {
   if (isLoading && !data) return null;
 
   if (isError || !data) {
-    return <StaticHouseholdCompositionFallback showAnnualCopy={allowAnnualCopy} />;
+    return <StaticHouseholdCompositionFallback
+      showAnnualCopy={allowAnnualCopy}
+      onReturnLatest={selectedPeriod !== "latest" ? () => setSelectedPeriod("latest") : undefined}
+    />;
   }
 
   return (
@@ -474,7 +477,13 @@ export function PopulationHouseholdsPanel() {
   );
 }
 
-function StaticHouseholdCompositionFallback({ showAnnualCopy }: { showAnnualCopy: boolean }) {
+function StaticHouseholdCompositionFallback({
+  showAnnualCopy,
+  onReturnLatest,
+}: {
+  showAnnualCopy: boolean;
+  onReturnLatest?: () => void;
+}) {
   return (
     <section
       id="famiglie-lamezia"
@@ -522,6 +531,12 @@ function StaticHouseholdCompositionFallback({ showAnnualCopy }: { showAnnualCopy
             <FileJson className="h-4 w-4" />
             Verifica API annuale
           </a>
+          {onReturnLatest && (
+            <button type="button" className="min-h-11 shrink-0 rounded-md border border-input px-3 text-primary"
+              onClick={onReturnLatest}>
+              Torna all’anno più recente
+            </button>
+          )}
         </CardContent>
       </Card>
 
@@ -579,11 +594,11 @@ function AnnualHouseholdP02CopyCard() {
             ))}
           </tbody>
         </table>
-        <p className="text-xs leading-5 text-muted-foreground">
-          Le medie sono ricalcolate dagli stock; le famiglie anagrafiche sono
-          distinte dalle convivenze. La composizione censuaria 2023 esclude le
-          sezioni fittizie, resta separata e non viene estesa agli altri anni.
-        </p>
+        <details className="text-xs leading-5 text-muted-foreground">
+          <summary className="cursor-pointer font-medium text-foreground">Fonti e metodo</summary>
+          <p>Medie ricalcolate dagli stock; famiglie anagrafiche distinte dalle convivenze.</p>
+          <p>Il censimento 2023 esclude le sezioni fittizie e non si estende agli altri anni.</p>
+        </details>
         <p className="text-xs text-muted-foreground">
           Elaborazione su dati <a href={annualHouseholdP02Source.url}
             className="font-medium text-primary hover:underline" target="_blank" rel="noreferrer">ISTAT P02</a>

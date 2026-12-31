@@ -300,3 +300,20 @@ it("does not display another period as the selected year", async () => {
   expect(screen.queryByRole("table",{name:"Famiglie e residenti in famiglia per anno"})).not.toBeInTheDocument();
   expect(screen.queryByText("28.600")).not.toBeInTheDocument();
 });
+
+it("returns to the latest household year after a failed historical request", async () => {
+  const fetchMock = vi.fn(async (url: string) => url.includes("?period=2023")
+    ? { ok: false, status: 503 }
+    : { ok: true, status: 200, json: async () => payload });
+  vi.stubGlobal("fetch", fetchMock);
+  render(<PopulationHouseholdsPanel />);
+  await screen.findByLabelText("Anno dei dati sulle famiglie");
+  fireEvent.change(screen.getByLabelText("Anno dei dati sulle famiglie"), { target: { value: "2023" } });
+  await screen.findByText("Serie annuale non disponibile in questa sessione");
+  expect(screen.queryByText("28.600")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Torna all’anno più recente" }));
+  await screen.findByLabelText("Anno dei dati sulle famiglie");
+  expect(fetchMock).toHaveBeenLastCalledWith("/api/demographics/households", undefined);
+  expect(screen.getByText("28.600")).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Torna all’anno più recente" })).not.toBeInTheDocument();
+});

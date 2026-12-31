@@ -296,9 +296,9 @@ export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) 
 
       {useSnapshot && granularity === "annual" && (
         <p role="status" className="text-sm text-muted-foreground">
-          Copia ISTAT verificata il {p02SnapshotVerifiedAt}: bilanci annuali
-          definitivi 2019–2025. Il servizio non ha fornito dati in questa sessione.{" "}
-          <a className="underline" href={annualP02Snapshot.source.url}>Elaborazione su dati ISTAT · P02</a>{" · "}
+          Copia ISTAT verificata il {p02SnapshotVerifiedAt}: P02 definitivo 2019–2025,
+          non dati del servizio corrente.{" "}
+          <a className="underline" href={annualP02Snapshot.source.url}>Fonte</a>{" · "}
           <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
         </p>
       )}
