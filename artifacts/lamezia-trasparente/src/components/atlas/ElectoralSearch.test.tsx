@@ -101,16 +101,16 @@ describe("ElectoralSearch", () => {
 
   it("retains separate sections for the same name and focuses the next batch", () => {
     const { type, field, select } = setup(
-      Array.from({ length: 10 }, (_, i): Street => [i + 1, "C.DA GABELLA"]),
+      Array.from({ length: 10 }, (_, i): Street => [i + 1, "C.DA PRUNIA"]),
     );
-    type("gabella");
+    type("prunia");
     fireEvent.click(screen.getByRole("button", { name: /Altri risultati/ }));
-    const ninth = screen.getByRole("button", { name: "C.DA GABELLA Sez. 9" });
+    const ninth = screen.getByRole("button", { name: "C.DA PRUNIA Sez. 9" });
     expect(ninth).toHaveFocus();
     fireEvent.click(ninth);
     expect(select).toHaveBeenCalledWith(9);
-    type("gabella");
-    expect(screen.getAllByText("C.DA GABELLA")).toHaveLength(8);
+    type("prunia");
+    expect(screen.getAllByText("C.DA PRUNIA")).toHaveLength(8);
     fireEvent.click(screen.getByRole("button", { name: "Cancella ricerca" }));
     expect(field).toHaveFocus();
   });

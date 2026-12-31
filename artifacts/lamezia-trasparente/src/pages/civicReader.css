@@ -18,7 +18,7 @@
   top: calc(var(--civic-header) + 1.75rem);
   max-height: calc(100dvh - var(--civic-header) - 3rem);
   overflow-y: auto;
-  font-size: .9375rem;
+  font-size: var(--type-15);
   background: hsl(var(--background));
 }
 .civic-reader .reader-index button { display: none; }
@@ -28,13 +28,13 @@
   align-items: center;
   gap: .85rem;
   padding: .5rem .75rem;
-  border-radius: .5rem;
+  border-radius: var(--radius);
   color: hsl(var(--muted-foreground));
   outline-offset: -3px;
   line-height: 1.35;
 }
 .civic-reader .reader-index a span {
-  font-size: .8125rem;
+  font-size: var(--type-13);
   font-variant-numeric: tabular-nums;
 }
 .civic-reader .reader-index a[aria-current] {
@@ -87,7 +87,7 @@
 .civic-reader .reader-text a:hover { text-decoration-thickness: .14em; }
 .civic-reader .reader-text details {
   margin-top: 1rem;
-  font-size: .9375rem;
+  font-size: var(--type-15);
 }
 .civic-reader .reader-text details summary {
   min-height: 2.75rem;
@@ -100,7 +100,7 @@
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  font-size: .95rem;
+  font-size: var(--type-15);
   min-height: 2.75rem;
   font-weight: 600;
 }
@@ -114,7 +114,7 @@
   color: hsl(var(--primary));
   font-variant-numeric: tabular-nums;
   letter-spacing: -.045em;
-  font-size: 1.35rem;
+  font-size: var(--type-22);
   line-height: 1.25;
 }
 .civic-reader .reader-step h3 { margin-top: 0; }
@@ -129,14 +129,14 @@
 }
 .civic-reader .reader-text .reader-note {
   padding: .75rem 1rem;
-  border-radius: .5rem;
+  border-radius: var(--radius);
   background: hsl(var(--muted) / .6);
   margin-top: 1rem;
   color: hsl(var(--foreground));
 }
 .civic-reader .reader-version {
   margin-top: 1rem;
-  font-size: .9375rem;
+  font-size: var(--type-15);
   color: hsl(var(--primary));
   font-weight: 600;
 }
@@ -153,8 +153,8 @@
 .civic-reader .reader-path h3 { margin: 0; }
 .civic-reader .reader-path:hover h3,
 .civic-reader .reader-return:hover { text-decoration: underline; text-underline-offset: .2em; }
-.civic-reader .reader-path p { margin-top: .3rem; font-size: .95rem; }
-.civic-reader .reader-path small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 600; }
+.civic-reader .reader-path p { margin-top: .3rem; font-size: var(--type-15); }
+.civic-reader .reader-path small { display: block; margin-top: .4rem; font-size: var(--type-14); font-weight: 600; }
 @media (max-width: 52rem) {
   .civic-reader .reader-layout {
     display: block;

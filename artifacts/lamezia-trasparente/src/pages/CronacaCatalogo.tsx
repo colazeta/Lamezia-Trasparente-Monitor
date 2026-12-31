@@ -86,7 +86,7 @@ export function Catalogo({ fino, scegli, scegliFamiglia, items }: {
             {visibili.length} {visibili.length === 1 ? "famiglia" : "famiglie"} ·{" "}
             {numeroTipi} {numeroTipi === 1 ? "tipologia" : "tipologie"}
           </div>
-          <label className="cr-category-search">
+          <label className="civic-search">
             <Search size={18} aria-hidden="true" />
             <input type="search" maxLength={100} value={query} onChange={e => setQuery(e.target.value)}
               placeholder="Famiglia, tipologia o codice" aria-label="Cerca una categoria" />

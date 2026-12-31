@@ -36,7 +36,7 @@ function setup() {
     />,
   );
   const field = screen.getByLabelText(
-    "Cerca via, località, sezione o indicatore",
+    "Cerca via, zona, sezione o indicatore",
   );
   const type = (value: string) =>
     fireEvent.change(field, { target: { value } });
@@ -44,12 +44,12 @@ function setup() {
 }
 
 describe("AtlasSearch", () => {
-  it("only offers shortcuts for represented localities and restores the input on Escape", () => {
+  it("only offers shortcuts for represented zones and restores the input on Escape", () => {
     const { field } = setup();
     fireEvent.focus(field);
-    expect(screen.queryByText("Nicastro-Sambiase")).toBeNull();
+    expect(screen.queryByText("Bella")).toBeNull();
     const first = screen.getByRole("button", {
-      name: "Santa Eufemia Lamezia Località",
+      name: "Barbuto e Ferrantazzo Zona",
     });
     fireEvent.keyDown(field, { key: "ArrowDown" });
     expect(first).toHaveFocus();
@@ -77,9 +77,9 @@ describe("AtlasSearch", () => {
   it("handles accents, abbreviated streets, indicator categories and approximate locations", () => {
     const { field, type, onLocality, onStreet, onIndicator, onSelect } =
       setup();
-    type("san mina");
-    fireEvent.click(screen.getByRole("button", { name: "San Minà Località" }));
-    expect(onLocality).toHaveBeenCalledWith("07916010009");
+    type("calvario");
+    fireEvent.click(screen.getByRole("button", { name: "Calvario Zona" }));
+    expect(onLocality).toHaveBeenCalledWith("calvario");
     type("corso nicotera");
     expect(screen.getByRole("link", { name: /ANNCSU/ })).toHaveAttribute(
       "href",

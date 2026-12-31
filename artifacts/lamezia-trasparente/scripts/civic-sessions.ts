@@ -523,6 +523,7 @@ export function institutionalSources(records: CivicRecord[]) {
     sessions: sessions.map((s) => ({
       id: s.id,
       kind: s.kind,
+      day: scheduledDay(s),
       title:
         s.title.value ??
         (s.kind === "commission" ? "Commissione" : "Consiglio comunale"),

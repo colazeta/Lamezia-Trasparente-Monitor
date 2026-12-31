@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   cases,
-  cellLocation,
   day,
   geo,
   group,
@@ -154,9 +153,15 @@ describe("Casi e aggiornamenti", () => {
     const events = registry({ ...initial, points: [] });
     expect(events.filter((e) => !e.record)).toHaveLength(231);
     const zones = recurrence(events);
-    expect(zones).toHaveLength(50);
-    expect(zones[0]).toMatchObject({ id: "7-8", days: 13, years: 10 });
-    expect(cellLocation(zones[0].id)).toContain("Pietro Lametino");
+    expect(zones.length).toBeGreaterThan(10);
+    expect(zones[0]).toMatchObject({
+      name: "Statale 280",
+      days: 25,
+      years: 12,
+    });
+    // Ogni episodio localizzato nel comune sta in una zona sola.
+    const once = zones.flatMap((z) => z.list.map((e) => e.id));
+    expect(new Set(once).size).toBe(once.length);
   });
   it("rifiuta dati fuori comune, vecchi, futuri e unità di confidenza incoerenti", () => {
     const now = Date.parse(initial.checked);

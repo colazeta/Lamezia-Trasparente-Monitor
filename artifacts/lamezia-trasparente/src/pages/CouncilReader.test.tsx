@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readingSchema, sourceLink } from "./CouncilReader";
+import { sourceLink } from "@/lib/sessionPlayback";
+import { readingSchema } from "./CouncilReader";
 
 const draft = {
   version: "lt-reading-1",
@@ -51,4 +52,18 @@ it("keeps local Facebook readings distinct from YouTube", () => {
   expect(sourceLink(draft.video, 12345)).toBe(
     "https://www.youtube.com/watch?v=abcdefghijk&t=12s",
   );
+});
+
+it("accepts aligned local originals only for editorial readings, in time order", () => {
+  const original = [{ ms: 10, text: "Uno" }, { ms: 20, text: "Due" }];
+  const chapter = { ...draft.chapters[0], original };
+  const page = { ...draft, mode: "editorial", chapters: [chapter] };
+  expect(readingSchema.safeParse(page).success).toBe(true);
+  expect(readingSchema.safeParse({ ...page, mode: "automatic" }).success).toBe(false);
+  expect(readingSchema.safeParse({ ...page, chapters: [
+    { ...chapter, original: original.slice().reverse() },
+  ] }).success).toBe(false);
+  expect(readingSchema.safeParse({ ...page, chapters: [
+    chapter, { ...draft.chapters[0], key: "2" },
+  ] }).success).toBe(false);
 });

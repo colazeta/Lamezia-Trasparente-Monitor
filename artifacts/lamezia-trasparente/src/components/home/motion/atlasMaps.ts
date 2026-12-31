@@ -90,7 +90,7 @@ export const captions: Record<string, string> = {
     "Piste mappate su OpenStreetMap, zona Municipio e ospedale.",
   "/atlante-territoriale?tema=incidenti":
     "Incidenti con lesioni per chilometro, 2023–2025, su A2, SS 18 e SS 280. Copertura parziale.",
-  "/temi": "Quartieri e luoghi della città.",
+  "/temi": "Zone e luoghi della città.",
   "/atlante-elettorale":
     "Affluenza al primo turno, comunali 2025. Confini delle sezioni stimati.",
 };

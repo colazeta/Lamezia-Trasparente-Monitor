@@ -178,6 +178,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atlante-mobilita": "Atlante della mobilità",
   "/lamezia-ciclabile": "Lamezia ciclabile",
   "/atlante-notturno": "Lamezia di notte",
+  "/zone": "Zone",
   "/criticita-pubbliche": "Criticita pubbliche",
   "/atti-fondamentali": "Atti fondamentali",
   "/regolamenti": "Regolamenti",
@@ -602,7 +603,7 @@ const priorityPageImplementations: Record<
   "/atlante-territoriale": {
     isPriorityPage: true,
     primaryDataObject:
-      "Unita territoriale: sezione censuaria ISTAT, indicatore, anno, fonte, geometria, limiti mappa ed export.",
+      "Unita territoriale: zona del catalogo o sezione censuaria ISTAT, indicatore, anno, fonte, geometria, limiti mappa ed export.",
     contentHierarchy: [
       "mappa e lista territori",
       "indicatore, anno e fonte",
@@ -757,7 +758,7 @@ function groupFor(path: PublicPath) {
   if (path === "/poesie") return GROUPS.places;
   if (path === "/tracce") return GROUPS.places;
   if (path === "/calendario-civico") return GROUPS.places;
-  if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-mobilita" || path === "/lamezia-ciclabile" || path === "/atlante-notturno") return GROUPS.places;
+  if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-mobilita" || path === "/lamezia-ciclabile" || path === "/atlante-notturno" || path === "/zone") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
     /^\/(accesso-civico|monitoraggio|presidi|piao|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
@@ -812,15 +813,16 @@ function filtersFor(group: string, path: PublicPath) {
   if (path === "/programmazione") return ["Anno", "Ambito", "Stato", "Fuori programma"];
   if (path === "/natale") return ["Giorno", "Piatto", "Canto"];
   if (path === "/stagioni") return ["Settimana", "Stagione", "Anno"];
-  if (path === "/vocabolario") return ["Parola", "Iniziale", "Area", "Genere"];
-  if (path === "/leggende") return ["Parola", "Zona"];
-  if (path === "/sapori") return ["Prodotti", "Vigilia", "Pasqua"];
+  if (path === "/vocabolario") return ["Parola", "Iniziale", "Genere"];
+  if (path === "/leggende") return ["Parola"];
+  if (path === "/sapori") return ["Ricetta"];
   if (path === "/grammatica") return ["Lezione"];
-  if (path === "/poesie") return ["Titolo o parola", "Firma", "Area"];
-  if (path === "/tracce") return ["Epoca", "Luogo"];
-  if (path === "/calendario-civico") return ["Giorno", "Tema", "Luogo", "Periodo"];
+  if (path === "/poesie") return ["Titolo o parola", "Firma"];
+  if (path === "/tracce") return ["Parola", "Epoca", "Tipo", "Luogo"];
+  if (path === "/calendario-civico") return ["Giorno", "Parola"];
   if (path === "/atlante-mobilita") return ["Partenza", "Orario", "Linea", "Tempo di viaggio"];
   if (path === "/lamezia-ciclabile") return ["Percorso", "Pendenza", "Servizio", "Anno"];
+  if (path === "/zone") return ["Zona", "Comune storico"];
   if (path === "/atlante-notturno") return ["Strada", "Località", "Anno", "Indicatore"];
   if (path === "/atlante-elettorale") return ["Turno", "Sezione", "Via", "Indicatore"];
   if (path === "/") return ["Sezione", "Fonte", "Stato"];
@@ -861,8 +863,9 @@ function relatedFor(path: PublicPath) {
     "/atlante-mobilita": ["/lamezia-ciclabile", "/atlante-territoriale", "/fonti-dati"],
     "/lamezia-ciclabile": ["/atlante-mobilita", "/atlante-territoriale", "/atlante-notturno", "/metodologia"],
     "/atlante-notturno": ["/atlante-territoriale", "/fonti-dati", "/metodologia"],
+    "/zone": ["/atlante-territoriale", "/temi", "/metodologia"],
     "/temi": ["/atlante-territoriale", "/delibere", "/convocazioni", "/proposte-civiche"],
-    "/atlante-territoriale": ["/temi", "/atlante-elettorale", "/atlante-mobilita", "/lamezia-ciclabile", "/atlante-notturno", "/fonti-dati", "/metodologia"],
+    "/atlante-territoriale": ["/zone", "/temi", "/atlante-elettorale", "/atlante-mobilita", "/lamezia-ciclabile", "/atlante-notturno", "/fonti-dati", "/metodologia"],
     "/atlante-elettorale": ["/atlante-territoriale", "/organi", "/metodologia"],
     "/fonti-dati": ["/stato-monitoraggio", "/metodologia", "/opendata"],
   };

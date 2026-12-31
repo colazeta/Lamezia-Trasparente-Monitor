@@ -1,7 +1,9 @@
+import { indexedCouncils } from "@/data/indexedCouncils";
+import { canonicalCouncil, editorialCouncil } from "@/data/councilReadings";
 import { CivicPublicationLink } from "@/components/CivicPublicationLink";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState } from "react";
-import { useRoute, Link } from "wouter";
+import { useRoute, Link, Redirect } from "wouter";
 import {
   useGetSeduta,
   useGetPublicationStoria,
@@ -12,7 +14,6 @@ import {
   ArrowLeft,
   Calendar,
   FileText,
-  BookOpen,
   Building2,
   GitMerge,
   ChevronRight,
@@ -29,26 +30,13 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import { RecordUnavailable } from "@/components/RecordUnavailable";
 import {
   MacrotemaBadge,
-  macrotemaColors,
   macrotemaLabel,
 } from "@/lib/macrotema";
 import { CouncilSessionV0Detail } from "@/components/launch/CouncilSessionV0Card";
 import { SessionProposalLinks } from "@/components/ProposalSessionLinks";
 import { councilSessionV0DemoFixture } from "@/data/councilSessionV0";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
-
-function ArchiveLink({ session }: { session?: string }) {
-  return (
-    <Link
-      href="/archivio-sedute"
-      state={session ? { archiveSession: session } : undefined}
-      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-    >
-      <BookOpen size={18} aria-hidden="true" />
-      Consulta l’archivio consiliare
-    </Link>
-  );
-}
+import { sessions } from "@/lib/sessionArchive";
 
 function formatDate(value: string | null | undefined) {
   if (!value) return "—";
@@ -97,6 +85,32 @@ function SessionShareLink({ sessionId }: { sessionId: string }) {
   );
 }
 
+/** La seduta prima e quella dopo, dello stesso tipo. */
+function SessionNeighbours({ id }: { id: string }) {
+  const kind = findCouncilSessionV0ReviewedRecord(id)?.kind;
+  const same = sessions.filter(({ record }) => record.kind === kind);
+  const at = same.findIndex(({ record }) => record.id === id);
+  if (at === -1) return null;
+  const links = [
+    ["Precedente", same[at + 1]],
+    ["Successiva", same[at - 1]],
+  ] as const;
+  return (
+    <nav className="session-neighbours" aria-label="Altre sedute">
+      {links.map(([label, other]) =>
+        other ? (
+          <Link key={label} href={`/convocazioni/${other.record.id}`} rel={label === "Precedente" ? "prev" : "next"}>
+            <small>{label}</small>
+            {formatDate(other.day)}
+          </Link>
+        ) : (
+          <span key={label} />
+        ),
+      )}
+    </nav>
+  );
+}
+
 function archiveLinkOnEntry() {
   const historyState = typeof window === "undefined" ? null : window.history.state;
   const filters = new URLSearchParams(historyState?.sessionArchiveSearch);
@@ -110,7 +124,7 @@ function archiveLinkOnEntry() {
   if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) back.set("giorno", day);
   if (kind === "consiglio" || kind === "commissioni") back.set("tipo", kind);
   const content = filters.get("contenuti");
-  if (content === "articoli" || content === "video") back.set("contenuti", content);
+  if (content === "articoli" || content === "video" || content === "riassunto") back.set("contenuti", content);
   if (filters.get("senzaData") === "1") back.set("senzaData", "1");
   return back.size ? `/convocazioni?${back}` : "/convocazioni";
 }
@@ -133,13 +147,15 @@ function SessionReturnLink() {
 export function SedutaDetail() {
   const [, params] = useRoute("/convocazioni/:id");
   const routeId = params?.id ?? "";
-  const reviewedSession = findCouncilSessionV0ReviewedRecord(routeId);
+  const canonical = canonicalCouncil(routeId);
+  const indexed = indexedCouncils.find(s => s.id === canonical);
+  const reviewedSession = findCouncilSessionV0ReviewedRecord(canonical);
   const staticSession =
     reviewedSession ??
     (routeId === councilSessionV0DemoFixture.id
       ? councilSessionV0DemoFixture
-      : undefined);
-  const isStaticRoute = staticSession !== undefined;
+      : indexed ? editorialCouncil(indexed) : undefined);
+  const isStaticRoute = staticSession !== undefined || !!indexed;
   const hasPublicReference =
     reviewedSession &&
     !reviewedSession.isDemoFixture &&
@@ -193,6 +209,8 @@ export function SedutaDetail() {
       storiaSiblings.length > 0 ||
       storia.originatingSeduta !== null);
 
+  if (canonical !== routeId) return <Redirect replace to={"/convocazioni/" + canonical} />;
+
   return (
     <div className="session-detail-page civic-wrap">
       {!staticSession && (isLoading || (!isError && seduta)) && (
@@ -210,6 +228,7 @@ export function SedutaDetail() {
             description={
               staticSession.isDemoFixture
                 ? "Fixture dimostrativa per verificare il formato minimo di una scheda seduta. Non rappresenta una convocazione reale."
+                : indexed ? "Ordine del giorno, registrazione e trascrizione parziale con confronto editoriale."
                 : staticSession.provenance
                   ? "Data, ordine del giorno, atti ufficiali e rassegna della seduta del Consiglio o della Commissione, quando disponibili."
                   : "Rassegna su una possibile seduta consiliare. La fonte istituzionale è ancora da acquisire."
@@ -236,7 +255,7 @@ export function SedutaDetail() {
               ) : null
             }
           />
-          {reviewedSession?.provenance && <ArchiveLink session={reviewedSession.id} />}
+          {reviewedSession && <SessionNeighbours id={reviewedSession.id} />}
           <SessionProposalLinks sessionId={staticSession.id} />
         </>
       ) : isLoading ? (
@@ -338,7 +357,7 @@ export function SedutaDetail() {
                         </p>
                         {punto.macrotema && punto.macrotema !== "altro" && (
                           <span
-                            className={`mt-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${macrotemaColors(punto.macrotema)}`}
+                            className="mt-1 block text-sm text-muted-foreground"
                           >
                             {macrotemaLabel(punto.macrotema)}
                           </span>
@@ -358,7 +377,7 @@ export function SedutaDetail() {
                               }
                               className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-brand transition-colors"
                             >
-                              <span className="shrink-0 rounded border px-1 py-0.5 text-xs font-bold uppercase tracking-wide">
+                              <span className="shrink-0 text-xs font-semibold text-foreground">
                                 {out.type === "contract"
                                   ? "Contratto"
                                   : out.type === "delibera"
@@ -378,8 +397,6 @@ export function SedutaDetail() {
               </ol>
             </>
           )}
-
-          <ArchiveLink />
 
           {/* Storia collegata — contratti, PNRR e atti fratelli */}
           {hasStoria && (

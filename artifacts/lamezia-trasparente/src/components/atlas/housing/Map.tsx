@@ -1,3 +1,4 @@
+import { etichetteZone } from "@/lib/zoneCitta";
 import { useEffect, useRef } from "react";
 import { MapContainer, useMap, TileLayer } from "react-leaflet";
 import {
@@ -23,25 +24,6 @@ import {
 import { atlasColors } from "@/lib/spatial/atlasView";
 import { LocateFixed } from "lucide-react";
 
-const places = [
-  {
-    name: "Nicastro",
-    lat: 38.97006,
-    lon: 16.31684,
-    tier: 1,
-    side: "right" as const,
-  },
-  {
-    name: "Sambiase",
-    lat: 38.96542,
-    lon: 16.28359,
-    tier: 1,
-    side: "left" as const,
-  },
-  { name: "Sant’Eufemia", lat: 38.92712, lon: 16.24582, tier: 1 },
-  { name: "Fronti", lat: 38.97968, lon: 16.34798, tier: 3 },
-  { name: "San Pietro Lametino", lat: 38.8694, lon: 16.27946, tier: 3 },
-];
 export type ViewMap = { id: number; focus: string };
 export type LayerProps = {
   i: number;
@@ -229,7 +211,7 @@ export function HousingMap(p: LayerProps & { reset: () => void }) {
               attribution='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>'
             />
           )}
-          <AtlasContext places={places} names base={!p.roads} />
+          <AtlasContext places={etichetteZone} names base={!p.roads} />
           <LeafLayer {...p} />
         </MapContainer>
       )}

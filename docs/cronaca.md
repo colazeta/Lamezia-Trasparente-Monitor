@@ -37,27 +37,54 @@ La selezione per anno include gli intervalli interamente contenuti in quell’an
 
 Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a una sola chiave di `src/lib/cronacaLuoghi.ts`. Dopo aver letto le fonti della scheda, scegliere la strada, la piazza, la zona o il comune del fatto o del riscontro. Escludere luoghi di arresto e residenze incidentali. Generalizzare se necessario. Nessun civico, punto o centroide di comodo. Conservare solo il comune in caso di incertezza, contrasto o rischio di identificazione. Per esempio il 17 maggio le fonti indicano piazze differenti per il salone. Per la rapina di gennaio si conserva Nicastro, evitando di equiparare luogo dell’intervento e luogo preciso del fatto. Nel caso del distretto in piazza Borelli si usa Nicastro per mancanza di inquadratura della piazza nel repertorio.
 
-Per la rappresentazione si riusano il livello comunale dell’Atlante con attribuzione dai metadati, il fondo locale e i tracciati di `components/atlas/roads` (© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL). Finestre WGS84 in ordine latitudine e longitudine tratte da `lib/civic-atlas/src/geo-data.generated.ts`, `geo-frames.generated.ts` e riferimenti di `geo-frames.ts`. Per Sambiase e Nicastro sono viste ampie attorno ai riferimenti di quartiere, per San Teodoro si usa il riferimento della zona di via Santissimo Salvatore. Per la zona industriale si combinano le due finestre ISTAT dell’Atlante. Per via D’Ippolito il rione citato nelle due cronache disambigua il nome ([riscontro toponomastico](https://www.waze.com/live-map/directions/it/calabria/lamezia-terme/rione-ciampa-di-cavallo?to=place.ChIJGTKoGfzlPxMRdL8rebGaBuw), solo per il nome, inquadratura dall’Atlante). Per le strade presenti nello stradario cartografico l’inquadratura comprende i segmenti rappresentati. I riquadri servono per orientarsi e non delimitano quartieri o superfici di rischio. Verificare nuovamente identificatori e inquadrature quando cambiano le basi territoriali. La selezione per luogo è esatta, senza aggregazione spaziale tra livelli sovrapposti.
+### Luoghi e perimetri
 
-### Densità degli episodi
+(#2413) Il titolare chiede di non inventare aree geografiche. **Una zona entra solo con il perimetro di una fonte.** Se il nome usato dalla stampa non ne ha uno, vale la zona ufficiale più piccola che lo contiene. L’elenco dichiara sempre di chi è.
+
+Il filtro per [zona di analisi](geo/zone-di-analisi.md) non aggiunge perimetri: dice in quale zona cade il luogo già indicato dalla fonte. Anche la mappa parte dalle zone, con i luoghi scritti nelle fonti come dettaglio.
+
+- Un episodio noto solo «a Nicastro», «a Sambiase» o «a Sant’Eufemia» si divide fra le zone comprese, in base ai residenti. La pagina dice quanti sono.
+- Chi è noto solo nel comune non ha una zona.
+
+| Luogo | Perimetro | Fonte |
+| --- | --- | --- |
+| Marinella, Sant’Eufemia, Aeroporto | Località omonime | ISTAT, basi territoriali 2021 |
+| Area industriale Papa Benedetto XVI | Località «Zona Industriale I» e «II» | ISTAT, basi territoriali 2021 |
+| Nicastro, Sambiase | Sezioni catastali A e B, i comuni uniti nel 1968 | Agenzia delle Entrate, INSPIRE |
+| Lungomare | Zona OMI E26 | Agenzia delle Entrate, primo semestre 2026 |
+| San Teodoro | Zona OMI B5, centro storico di Nicastro | Agenzia delle Entrate, primo semestre 2026 |
+| Vie e piazze | Tracciato, più 60 m intorno | OpenStreetMap |
+| Via Saverio D’Ippolito | Celle con almeno un civico, tutte nell’inquadratura verificata | ANNCSU, 2 giugno 2026 |
+| Ospedale Giovanni Paolo II | Intorno di 150 m dell’edificio | Repertorio dei luoghi pubblici |
+
+- Prima Nicastro, Sambiase e San Teodoro usavano gruppi di sezioni ISTAT scelti da noi. Non erano confini di nessuno.
+- Prima le vie usavano i civici ANNCSU, che spesso hanno coordinate sbagliate. Entro 150 m dal tracciato cadevano 1 cella su 16 per via delle Rose, 33 su 115 per via dei Bizantini, 62 su 143 per via del Progresso. La mappa accendeva pezzi di città estranei al fatto.
+- Le sezioni catastali sono grandi, circa 53 km² ciascuna. Un episodio noto solo «a Nicastro» pesa poco ovunque: è quello che sappiamo.
+- Nella fonte catastale manca il foglio 22 di Nicastro, circa 1,4 km² a ovest di Zangarona. Il vuoto resta visibile.
+- `perimetro` e `area` in `cronacaLuoghi.ts` registrano la fonte e la forma. `node scripts/build-atlante.mjs` si ferma se un luogo manca o usa un perimetro ricostruito. Le finestre `bounds` servono solo a mettere un cerchio quando la cronaca si aggiunge a un altro tema dell’Atlante.
+- Per via D’Ippolito il rione citato nelle due cronache disambigua il nome ([riscontro toponomastico](https://www.waze.com/live-map/directions/it/calabria/lamezia-terme/rione-ciampa-di-cavallo?to=place.ChIJGTKoGfzlPxMRdL8rebGaBuw), solo per il nome).
+
+La selezione per luogo è esatta, senza aggregazione spaziale tra livelli sovrapposti.
+
+### Mappa degli episodi
 
 La scheda Mappa si apre anche da `/cronaca/#mappa`. La vista iniziale considera gli episodi della rassegna che suggeriscono una possibile fattispecie di reato. Per ogni nuova scheda e a ogni rettifica, leggere le fonti e aggiornare `src/data/cronacaIpotesi.json` con l’identificativo e il motivo sintetico di inclusione. Occorre un atto descritto dalle fonti (per esempio un furto), una specifica ipotesi o un riscontro investigativo pertinente. Il solo verificarsi di un incendio o di un incidente non basta. In caso di dubbio lasciare la scheda nella sola vista «Tutta la cronaca». La selezione editoriale è distinta dalla classificazione giudiziaria e non modifica il catalogo o le schede.
 
-Su richiesta del titolare la mappa di calore è stata sostituita dal motore dell’[Atlante unico](geo/atlante-unico.md). Ogni evento distinto contribuisce con peso uno, indipendentemente da articoli, testate e tipologie. Il peso si divide per la superficie del luogo: il perimetro della zona, le celle con i civici della via, l’intorno di un punto. Nessun filtro gaussiano e nessuna sfumatura oltre il perimetro. I luoghi sovrapposti si sommano.
+**È la carta dell’[Atlante unico](geo/atlante-unico.md), non una seconda mappa**: stesso componente, stessi colori, stesse classi, stessi perimetri. Cronache aggiunge i filtri della rassegna: ipotesi o tutta la cronaca, categoria, periodo. A parità di selezione i conti coincidono con il tema Cronaca dell’Atlante, e un test lo verifica. Ogni evento distinto contribuisce con peso uno, indipendentemente da articoli, testate e tipologie. Il peso si divide per la superficie del luogo. Nessuna sfumatura oltre il perimetro. I luoghi sovrapposti si sommano.
 
-I casi noti solo a livello comunale si dividono su tutti i 161 km² del comune. Il contributo è uguale ovunque e non indica una posizione. La nota sotto la mappa ne riporta il numero.
+I casi noti solo a livello comunale si dividono su tutti i 161 km² del comune. Il contributo è uguale ovunque e non indica una posizione. «Quanto è precisa la posizione» ne riporta il numero.
 
-La griglia è di 25 m, Mercatore con scala calibrata a 38,93° N. Le classi sono fisse, da 0,5 a oltre 8 episodi per km², e non cambiano con lo zoom o con i filtri. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità. Non si può dedurre la posizione del singolo fatto.
-
-Un luogo nuovo in `cronacaLuoghi.ts` richiede di rigenerare le forme con `node scripts/build-atlante.mjs`. Il comando si ferma se il luogo non ha un perimetro nel repertorio. Le finestre `bounds` restano solo per l’inquadratura.
+Le classi sono fisse, da 0,5 a oltre 8 episodi per km², e non cambiano con lo zoom o con i filtri. La frequenza dipende anche dalla copertura della stampa, dalla disponibilità di riferimenti geografici e dalla loro precisione. Non rappresenta il rischio né un tasso di criminalità. Non si può dedurre la posizione del singolo fatto.
 
 ### Forma delle tre viste
 
-(#2713, [confronto](design/confronti/cronache.webp)) Seguono i prototipi in `design/riferimenti-2026-12-28`: registro v2, mappa v3, scheda, statistiche v3. Le statistiche riprendono la logica della PR #2624.
+(#2713, [confronto](design/confronti/cronache.webp)) Seguono i prototipi in `design/riferimenti-2026-12-28`: registro v2, scheda, statistiche v3. La mappa v3 è stata sostituita dalla carta dell’Atlante su richiesta del titolare. Le statistiche riprendono la logica della PR #2624.
 
 - **Ultime.** Data e categoria sul petrolio, titolo sulla carta. Sotto il titolo il luogo, se è più preciso del comune, e il numero di articoli. Dal computer si legge anche l’inizio del racconto. La riga aperta diventa la testata della scheda, con l’episodio più recente e il precedente in fondo.
-- **Mappa.** I comandi stanno sulla carta. Sopra, che cosa si conta e l’anno. Sotto, quanti episodi hanno una zona e quanti no. Il profilo di un luogo prende il posto dell’elenco.
-- **Statistiche.** Stesso periodo dei due anni, mesi conclusi. Il 2025 non ha un anno di confronto perché l’archivio comincia lì. Sabbia l’anno prima, verde petrolio l’anno scelto, in ogni grafico.
+- **Mappa.** Dice dove. La carta dell’Atlante, la scala, l’elenco dei luoghi e quanto è precisa la posizione. Un luogo scelto si accende sulla carta e porta alle sue schede in Ultime.
+- **Statistiche.** Dice quanti. Una domanda per volta: andamento, categorie, esiti, fonti. Stesso periodo dei due anni, mesi conclusi. Il 2025 non ha un anno di confronto perché l’archivio comincia lì. Sabbia l’anno prima, verde petrolio l’anno scelto, in ogni grafico.
+
+Ogni vista mostra solo il proprio contenuto ([confronto](design/confronti/cronache-viste.webp)). Nella mappa non ci sono schede, ricerca o grafici. Nelle statistiche non ci sono luoghi, mappe o schede. I filtri restano gli stessi passando da una all’altra.
 
 La palette (`--stamp`, `--paper`, `--teal`, `--sand`, `--rust`) sta in testa a `cronaca.css`. Dentro la pagina i comandi usano il petrolio, di sera la sabbia, al posto del blu del sito.
 

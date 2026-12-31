@@ -113,7 +113,7 @@ export function Esplora() {
           <Heart size={20} aria-hidden /> Preferiti
         </Link>
       </div>
-      <label className="lx-search">
+      <label className="lx-search civic-search">
         <Search size={20} aria-hidden />
         <input
           type="search"

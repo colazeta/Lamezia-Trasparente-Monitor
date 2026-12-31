@@ -98,6 +98,7 @@ export function photoType(e: Memory, photo: Photo) {
 }
 export function photoCredit(e: Memory) {
   const photo = memoryResources.photos[e.photos[0]];
+  if (!photo) return undefined;
   return [photo.caption, photo.author, photo.license, "Wikimedia Commons"].join(
     " · ",
   );
@@ -130,6 +131,12 @@ export function storiesInLocality(locality: string) {
     (e) => calendar.places[e.place].locality === locality,
   );
 }
+/** I dodici mesi, anche quelli ancora vuoti. */
+export const byMonth = (pool = calendar.episodes) =>
+  months.map((name, i) => ({
+    name,
+    stories: pool.filter((e) => Number(e.day.slice(0, 2)) === i + 1),
+  }));
 export function onDay(day: string, pool = calendar.episodes) {
   return pool.filter((e) => e.day === day);
 }
@@ -145,24 +152,25 @@ export const fold = (q: string) =>
     .trim();
 export const filters = [
   "tema",
-  "luogo",
   "epoca",
   "localita",
+  "zona",
   "sito",
   "q",
 ] as const;
-export function filterMemories(params: URLSearchParams) {
+export function filterMemories(
+  params: URLSearchParams,
+  episodes = calendar.episodes,
+) {
   const query = fold(params.get("q") ?? "");
   const theme = params.get("tema"),
-    area = params.get("luogo"),
     locality = params.get("localita"),
     site = params.get("sito"),
     era = params.get("epoca");
-  return calendar.episodes.filter((e) => {
+  return episodes.filter((e) => {
     const place = calendar.places[e.place];
     if (
       (theme && theme !== e.theme) ||
-      (area && !place.areas.includes(area)) ||
       (site && !place.atlasIds?.includes(site)) ||
       (locality && locality !== place.locality)
     )
@@ -178,7 +186,7 @@ export function filterMemories(params: URLSearchParams) {
         e.historicalSignificance,
         dateLabel(e),
         place.label,
-        ...place.areas.map((key) => calendar.areas[key]),
+        ...place.areas.map((key) => memoryResources.areas[key]),
         calendar.themes[e.theme],
         e.evidence.note,
         ...e.evidence.sources.map((k) => calendar.sources[k].label),
@@ -187,8 +195,12 @@ export function filterMemories(params: URLSearchParams) {
     return query.split(" ").every((part) => haystack.includes(part));
   });
 }
-export function readingFor(params: URLSearchParams, today: string) {
-  const pool = filterMemories(params);
+export function readingFor(
+  params: URLSearchParams,
+  today: string,
+  episodes = calendar.episodes,
+) {
+  const pool = filterMemories(params, episodes);
   const preferred = pool.find((e) => e.id === params.get("storia"));
   const request = params.get("giorno");
   const filtered = filters.some((k) => params.get(k));

@@ -131,6 +131,7 @@ async function fetchDrivers(granularity: Granularity): Promise<ChangeDriversResp
 function formatSigned(value: number | null) {
   if (value === null) return "—";
   const formatted = new Intl.NumberFormat("it-IT", {
+    useGrouping: "always",
     maximumFractionDigits: 0,
   }).format(value);
   return value > 0 ? `+${formatted}` : formatted;
@@ -168,7 +169,8 @@ function reconciliationMeta(status: ChangeDriverPoint["reconciliation"]) {
   return { label: "Quadratura parziale", Icon: CircleHelp, className: "text-muted-foreground" };
 }
 
-export function ChangeDriversPanel() {
+/** `quiet`: senza dati non occupa spazio e non annuncia l’assenza. */
+export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) {
   const [granularity, setGranularity] = useState<Granularity>("annual");
   const [summaryWindow, setSummaryWindow] = useState<SummaryWindow>("last5");
   const {
@@ -246,6 +248,7 @@ export function ChangeDriversPanel() {
       </div>
   );
 
+  if (quiet && !liveData?.current.length) return null;
   if (!data?.current.length) {
     return (
       <section id="perche-cambia" className="space-y-6">
@@ -305,7 +308,7 @@ export function ChangeDriversPanel() {
               variant={summaryWindow === value ? "brand" : "outline"}
               onClick={() => setSummaryWindow(value)}
               aria-pressed={summaryWindow === value}
-              className="h-8 rounded-full"
+              className="min-h-11 rounded-lg"
             >
               {label}
             </Button>

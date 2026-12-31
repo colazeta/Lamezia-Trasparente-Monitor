@@ -47,14 +47,15 @@ export const TODAY = branch("oggi", "Oggi", [
 ]);
 
 export const ATLAS = branch("mappe", "Atlante", [
-  [atlases.territory.href, "Territorio", "Popolazione e sezioni ISTAT"],
+  ["/zone", "Zone", "Quartieri e frazioni, uno per uno. Confini nostri, non del Comune"],
+  [atlases.territory.href, "Territorio", "Popolazione, zona per zona"],
   [atlases.housing.href, "Abitare", "Quotazioni e affitti, zona per zona"],
   [atlases.mobility.href, "Mobilità", "Le 18 linee urbane e i tempi di viaggio"],
   [atlases.bike.href, "In bici", "Piste, pendenze e servizi vicini"],
   [atlases.roads.href, "Incidenti", "Sicurezza stradale. Copertura parziale"],
   [atlases.environment.href, "Ambiente", "Segnali termici e qualità dell’aria. Copertura parziale"],
   [atlases.night.href, "Notte", "Luce e traffico. 30 tratti da verificare"],
-  [atlases.themes.href, "Temi", "Atti e proposte, quartiere per quartiere"],
+  [atlases.themes.href, "Temi", "Atti e proposte, zona per zona"],
   [atlases.elections.href, "Elezioni", "Comunali 2025 per sezione. Confini stimati"],
 ]);
 
@@ -109,13 +110,13 @@ export const SHELF: readonly Branch[] = [
   ATLAS,
   branch("tradizioni", "Memorie", [
     ["/natale", "Natale lametino", "Feste, cibi e canti dall’Immacolata all’Epifania"],
-    ["/vocabolario", "Vocabolario", "Le parole del dialetto, con le varianti"],
+    ["/vocabolario", "Vocabolario", "Le parole del dialetto, con le fonti"],
     ["/grammatica", "Grammatica", "Come funziona il lametino"],
-    ["/poesie", "Poesie", "I poeti del Lametino"],
-    ["/leggende", "Leggende", "Miti e racconti, con i luoghi"],
-    ["/sapori", "Sapori", "Olio, vino e piatti di festa"],
-    ["/tracce", "Tracce", "Che cosa hanno lasciato greci, normanni e gli altri"],
-    ["/calendario-civico", "Calendario civico", "Le date che hanno segnato la città"],
+    ["/poesie", "Poesie", "I poeti, il loro mestiere e i canti del 1893"],
+    ["/leggende", "Leggende", "I racconti e che cosa c’è davvero in quei luoghi"],
+    ["/sapori", "Sapori", "Dieci ricette con le dosi, e che cosa si mangiava"],
+    ["/tracce", "Tracce", "Dal Neolitico al Novecento, anche sulla mappa"],
+    ["/calendario-civico", "Calendario civico", "Le date della città e chi c’era"],
     ["/preferiti", "Preferiti", "Le parole, i proverbi e i testi che hai salvato"],
   ]),
   branch("legalita", "Legalità", [

@@ -18,11 +18,11 @@
 }
 .leg-compare { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: end; gap: 12px 20px; margin: 14px 0 12px; }
 .leg-compare dl { display: flex; gap: 18px; margin: 0; }
-.leg-compare dt { display: flex; align-items: center; gap: 6px; font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+.leg-compare dt { display: flex; align-items: center; gap: 6px; font-size: var(--type-13); color: hsl(var(--muted-foreground)); }
 .leg-compare dt::before { content: ""; width: 10px; height: 10px; background: hsl(var(--leg-now)); }
 .leg-compare dl > :last-child dt::before { background: hsl(var(--leg-before)); }
 .leg-compare dd { margin: 0; font: 2.625rem/1.05 Georgia,serif; letter-spacing: -.055em; font-variant-numeric: lining-nums; }
-.leg-months { display: flex; gap: 2.4%; font-size: .75rem; text-align: center; color: hsl(var(--muted-foreground)); }
+.leg-months { display: flex; gap: 2.4%; font-size: var(--type-12); text-align: center; color: hsl(var(--muted-foreground)); }
 .leg-months > span { flex: 1; min-width: 0; }
 .leg-months > span > span { display: flex; align-items: flex-end; gap: 1px; height: 58px; margin-bottom: 4px; border-bottom: 1px solid hsl(var(--border)); }
 .leg-months i { flex: 1; background: hsl(var(--leg-now)); }
@@ -43,14 +43,14 @@
   min-height: 48px;
   text-align: left;
   letter-spacing: -.02em;
-  font-size: .90625rem;
+  font-size: var(--type-14);
 }
 .leg-key + .leg-key { border-top: 1px solid hsl(var(--border)); }
-.leg-key b { font: 1.375rem/1 Georgia,serif; letter-spacing: -.055em; font-variant-numeric: lining-nums; }
+.leg-key b { font: var(--type-22)/1 Georgia,serif; letter-spacing: -.055em; font-variant-numeric: lining-nums; }
 .leg-key svg { color: hsl(var(--primary)); }
 .leg-key:hover span { text-decoration: underline; text-underline-offset: .22em; }
-.leg-scroll table { width: 100%; font-size: .9375rem; font-variant-numeric: tabular-nums; }
-.leg-scroll caption { padding-bottom: 8px; text-align: left; font-size: .8125rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
+.leg-scroll table { width: 100%; font-size: var(--type-15); font-variant-numeric: tabular-nums; }
+.leg-scroll caption { padding-bottom: 8px; text-align: left; font-size: var(--type-13); line-height: 1.45; color: hsl(var(--muted-foreground)); }
 .leg-scroll :is(th,td) { padding: 7px 4px; border-top: 1px solid hsl(var(--border)); text-align: right; font-weight: 450; }
 .leg-scroll :is(th:first-child) { text-align: left; }
 .leg-scroll tr:last-child > * { font-weight: 680; }
@@ -58,21 +58,21 @@
 .ap-scroll.leg-scroll ul { list-style: none; margin: 0 0 6px; padding: 0; }
 .ap-scroll.leg-scroll li { padding: 0; }
 .leg-scroll li a { display: flex; justify-content: space-between; width: 100%; padding-block: 11px; color: inherit; font-weight: 560; }
-.leg-scroll li small { display: block; margin-top: 2px; font-size: .8125rem; font-weight: 450; color: hsl(var(--muted-foreground)); }
+.leg-scroll li small { display: block; margin-top: 2px; font-size: var(--type-13); font-weight: 450; color: hsl(var(--muted-foreground)); }
 .leg-scroll li svg { flex: none; color: hsl(var(--primary)); }
 @media (width <= 365px) {
-  .leg-key { grid-template-columns: 9px 1.5rem minmax(0,1fr); gap: 6px; font-size: .84375rem; }
+  .leg-key { grid-template-columns: 9px 1.5rem minmax(0,1fr); gap: 6px; font-size: var(--type-13); }
   .leg-key svg { display: none; }
 }
 @media (width > 880px) {
   .leg-compare { gap: 24px 9%; margin: 22px 0 16px; }
   .leg-compare dl { gap: 34px; }
-  .leg-compare dt { font-size: .9375rem; }
+  .leg-compare dt { font-size: var(--type-15); }
   .leg-compare dd { font-size: clamp(3.25rem,4.4vw,4.75rem); }
   .leg-months > span > span { height: clamp(76px,11vh,116px); gap: 2px; }
   .leg-controls { margin-top: 26px; padding-top: 28px; }
   .leg-grid { grid-template-columns: 30% minmax(0,1fr); gap: 9%; margin: 18px 0 26px; }
   .leg-matrix { grid-template-columns: repeat(10,minmax(0,1fr)); gap: 4px; }
-  .leg-key { grid-template-columns: 13px 2.5rem minmax(0,1fr) auto; gap: 12px; min-height: 52px; font-size: 1.0625rem; }
-  .leg-key b { font-size: 1.75rem; }
+  .leg-key { grid-template-columns: 13px 2.5rem minmax(0,1fr) auto; gap: 12px; min-height: 52px; font-size: var(--type-17); }
+  .leg-key b { font-size: var(--type-28); }
 }
