@@ -12,6 +12,7 @@ import canonicalSnapshot from "../../../../data/public/canonical/civic-snapshot.
 const pnrrProjects=canonicalSnapshot.pnrr;
 import householdComposition from "../../../api-server/src/data/lameziaHouseholdComposition2023.json";
 import { OPEN_DATA_THEME_LIBRARY } from "./opendataThemeCategories";
+import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "./lameziaOpenDataSeriesStatus";
 
 export type SourceHealthStatus =
   | "ok"
@@ -116,12 +117,20 @@ export function assessSourceHealth({
   expectedDays,
   traceability,
   hasWarnings = false,
+  sourceCheckFailed = false,
 }: {
   value: string | null;
   expectedDays: number;
   traceability: number;
   hasWarnings?: boolean;
+  sourceCheckFailed?: boolean;
 }): { status: SourceHealthStatus; reason: string } {
+  if (sourceCheckFailed) {
+    return {
+      status: "error",
+      reason: "Controllo della fonte non riuscito; ultimo dato verificato conservato. Il manifest non indica l’orario del tentativo.",
+    };
+  }
   if (!value || !Number.isFinite(new Date(value).getTime())) {
     return {
       status: "missing",
@@ -275,6 +284,7 @@ function buildOpenDataHealthItem({
     value: checkedAt,
     expectedDays,
     traceability,
+    sourceCheckFailed: LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(datasetId)?.source_check_status === "failed",
   });
 
   return {
