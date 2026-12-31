@@ -41,6 +41,7 @@ export const EVIDENCE_INTERVENTIONS_2026_12_31_CHILE_LIGHTING: readonly Evidence
       "Possibile confondimento non osservato e selezione delle municipalità; il propensity score non elimina questi rischi.",
       "Solo un anno pre e uno post nel confronto degli esiti; non si verifica robustamente la dinamica antecedente e successiva.",
       "Denunce e registrazioni possono risentire di variazioni nella rilevazione; eterogeneità attuativa.",
+      "Gli autori non distinguono nuove installazioni da ammodernamenti di sistemi esistenti.",
       "Categorie di reato e disordine dipendono dal contesto giuridico cileno; non equivalgono automaticamente alle fattispecie italiane.",
       "Microdati non riprodotti indipendentemente; gli autori indicano disponibilità su richiesta."
     ],
