@@ -423,3 +423,28 @@ describe("Contract detail by spending and process", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
   });
 });
+
+it("shows a regional grant as investment context, never a PNRR link or payment", () => {
+  render(
+    <ContractTrail
+      cig="BD80348ABC"
+      journey={{
+        id: 1, method: null, outcome: null, cup: "C82D26000140004",
+        events: [{
+          source: "Regione Calabria · DDG 21881/2026",
+          date: "2026-12-11",
+          label: "PAC 2007–2013 · Contratti locali di sicurezza",
+          note: "Finanziamento regionale 130.000 €; anticipazione autorizzata 117.000 €. Pagamento e conclusione dei lavori non attestati.",
+          context: true, kinds: ["programme"],
+          url: "https://www.regione.calabria.it/wp-content/uploads/2026/12/Decreto-21881_2026.pdf",
+        }],
+      }}
+    />,
+  );
+  expect(screen.getByText("Contesto dell’investimento")).toBeVisible();
+  expect(screen.getByText("Solo contesto")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Regione Calabria · DDG 21881/2026" })).toHaveAttribute(
+    "href", "https://www.regione.calabria.it/wp-content/uploads/2026/12/Decreto-21881_2026.pdf",
+  );
+  expect(screen.queryByRole("link", { name: /Progetto PNRR/ })).toBeNull();
+});

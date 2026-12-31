@@ -13,6 +13,7 @@ import { buildJourneys } from "../src/lib/buildJourneys";
 import { buildContractIndex } from "../src/lib/contractIndex";
 import { contractProcess } from "../src/lib/contractProcess";
 import { contractPlan } from "../src/lib/contractPlans";
+import { regionalProjectForContract, regionalProjectSource, regionalProjectSummary } from "../src/lib/regionalContractProjects";
 import { buyerPages } from "../src/lib/contractBuyerActs";
 import { priorActs } from "../src/lib/contractPriorActs";
 import { procurementText } from "../src/lib/procurementText";
@@ -299,6 +300,7 @@ function procurement(): CivicInput[] {
   );
   const rows: CivicInput[] = [];
   const planIds = new Set<string>();
+  const regionalIds = new Set<string>();
   const urls = new Map<string, string>();
   for (const contract of data.contracts) {
     const cig = contract.cig;
@@ -336,6 +338,34 @@ function procurement(): CivicInput[] {
             url: plan.url + "#page=" + plan.page,
           },
         ],
+      });
+    }
+
+    const regional =
+      !journey.withheld && !isCancelled(journey) && !ref.discrepancies?.length
+        ? regionalProjectForContract(cig, cup, data.procurementEvents)
+        : undefined;
+    if (
+      regional &&
+      !regionalIds.has(regional.cup) &&
+      !canonical.pnrr.projects.some((project) => project.cup === regional.cup)
+    ) {
+      regionalIds.add(regional.cup);
+      const source = regionalProjectSource(regional);
+      rows.push({
+        id: "progetto:" + regional.cup,
+        kind: "progetto",
+        title: regional.title,
+        body: regionalProjectSummary(regional),
+        date: regional.date,
+        href: source.url,
+        phase: "finanziato",
+        phaseEvidence: "PAC regionale, non PNRR. Anticipazione autorizzata; pagamento non verificato.",
+        relations: ["contratto:" + cig],
+        sources: [source, {
+          label: "Albo · " + regional.binding.publicationNumber,
+          url: JCITYGOV_ALBO_OFFICIAL_URL,
+        }],
       });
     }
 

@@ -368,6 +368,8 @@ function StorylineContent({
                 ? " Il titolo riprende la voce CPV del lotto."
                 : process?.titleSource === "albo"
                 ? " Il titolo riprende l’argomento dell’atto nel registro dell’Albo."
+                : process?.titleSource === "context"
+                ? " Il titolo identifica il progetto collegato, non l’oggetto del contratto."
                 : journey.tenderTitle
                 ? " Il titolo riassume l’oggetto del lotto indicato negli atti di gara."
                 : nationalTitle
