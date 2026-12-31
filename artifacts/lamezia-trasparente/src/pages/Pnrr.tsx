@@ -217,6 +217,8 @@ export function Pnrr() {
   const projects = view.projects;
   const verification = pnrrVerificationFor(dataset);
   const openCupStaleCount = dataset.coverage.projects_with_opencup_stale ?? 0;
+  const openCupPendingCount = dataset.coverage.projects_pending_opencup ?? 0;
+  const openCupIncompleteCount = openCupStaleCount + openCupPendingCount;
   const payments = useMemo(() => matchPayments(projects), [projects]);
   const [registerSettled, setRegisterSettled] = useState(false);
   const register = useContractIndex("register", () => setRegisterSettled(true));
@@ -522,13 +524,13 @@ export function Pnrr() {
           <SectionCover section="spesa" title="PNRR e progetti finanziati" titleId="v0-section-title">
             <p>Quali progetti, quanti fondi e quanto è già stato pagato.</p>
             <p className="funds-verified">
-              {openCupStaleCount > 0
-                ? "OpenCUP: l’ultimo controllo non ha trovato dati più recenti."
+              {openCupIncompleteCount > 0
+                ? `OpenCUP: verifica incompleta (${openCupIncompleteCount} ${openCupIncompleteCount === 1 ? "scheda" : "schede"}).`
                 : verification
                   ? `Comune e OpenCUP · Verifica del ${formatDate(verification.checkedAt)}`
                   : `Edizione comunale del ${formatDate(censusLastUpdatedAt)}`}
             </p>
-            {openCupStaleCount > 0 && (
+            {openCupIncompleteCount > 0 && (
               <p className="funds-verified">
                 <a
                   className="py-3.5 underline underline-offset-2"
@@ -615,16 +617,13 @@ export function Pnrr() {
                         </>
                       )}
                     </p>
-                    {openCupStaleCount > 0 && (
-                      <p>
-                        {openCupStaleCount === 1
-                          ? "1 scheda OpenCUP potrebbe non essere aggiornata"
-                          : `${openCupStaleCount} schede OpenCUP potrebbero non essere aggiornate`}
-                        : l’ultimo controllo non ha trovato dati più recenti. I
-                        dati ReGiS vengono da AgID, CC BY 4.0, edizione del{" "}
-                        {formatDate(agidEdition.current.date)}. Gli stati sono quelli dichiarati dalla fonte; l’edizione non
-                        aggiorna le schede OpenCUP né i pagamenti ReGiS, che hanno date proprie.
-                      </p>
+                    {openCupIncompleteCount > 0 && (
+                      <>
+                        <p>OpenCUP: {openCupStaleCount} schede conservate; {openCupPendingCount} da acquisire.</p>
+                        <p>I dati ReGiS vengono da AgID, CC BY 4.0, edizione del{" "}
+                          {formatDate(agidEdition.current.date)}. Gli stati sono quelli dichiarati dalla fonte; l’edizione non
+                          aggiorna le schede OpenCUP né i pagamenti ReGiS, che hanno date proprie.</p>
+                      </>
                     )}
                     {importSourceLabel &&
                       (importSourceUrl ? (
@@ -1403,7 +1402,7 @@ export function OpenCupProjectDetails({
       >
         <p className="font-semibold">OpenCUP in acquisizione automatica</p>
         <p className="mt-1 text-xs">
-          Il CUP è nella scheda comunale, ma OpenCUP non lo mostrava il{" "}
+          Il CUP è nella scheda comunale. OpenCUP non verificato al{" "}
           {formatDate(acquisition.status_observed_at)}. Riproviamo al prossimo controllo.
         </p>
       </div>
@@ -1468,13 +1467,12 @@ export function OpenCupProjectDetails({
         <div className="border-t border-sky-200/70 px-4 py-4 dark:border-sky-500/20">
           {acquisition?.status === "stale" && (
             <p className="mb-4 border-t border-border py-2 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
-              OpenCUP non era disponibile quando lo stato è stato registrato il{" "}
-              {formatDate(acquisition.status_observed_at)}. È mostrato l'ultimo
-              corredo valido, acquisito il{" "}
+              OpenCUP non verificato al{" "}
+              {formatDate(acquisition.status_observed_at)}. Ultimo corredo valido, acquisito il{" "}
               {acquisition.acquired_at
                 ? `${formatDate(acquisition.acquired_at)}.`
                 : "data non disponibile."}{" "}
-              Il flusso proverà di nuovo automaticamente.
+              Prossimo controllo automatico.
             </p>
           )}
           <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
