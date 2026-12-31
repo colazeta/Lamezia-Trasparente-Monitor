@@ -351,3 +351,17 @@ describe("Valori di aggiudicazione", () => {
     ).toEqual({ known: 0, amount: null });
   });
 });
+
+it("uses a reviewed regional project as context only, ahead of a coarse Albo topic", () => {
+  const local = { ...contract, title: "Determina comunale", description: "" };
+  const regionalProject = { cup: "C82D26000140004", title: "Manutenzione stazione Carabinieri · Aeroporto" };
+  const context = journey({ headline: "Determina comunale", regionalProject });
+  const result = contractProcess(local, context, { ...ref, subject: "Mare e demanio" });
+  expect(result).toMatchObject({
+    title: "Atto collegato al progetto · Manutenzione stazione Carabinieri · Aeroporto",
+    titleSource: "context", category: "altro", type: "altro", stage: "altro",
+  });
+  expect(contractProcess(local, { ...context, anacTitle: "Fornitura di libri" }, ref).title).toBe("Fornitura di libri");
+  expect(contractProcess(local, context, { ...ref, cpvDescription: "Servizi di assistenza sociale" }).titleSource).toBe("cpv");
+  expect(contractProcess({ ...local, title: "Fornitura di libri" }, { ...context, headline: "Fornitura di libri" }, ref).titleSource).toBe("oggetto");
+});
