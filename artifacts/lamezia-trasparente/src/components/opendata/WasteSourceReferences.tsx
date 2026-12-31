@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { useEffect } from "react";
 
 import { SourceLink } from "@/components/civic/SourceLink";
 import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
@@ -50,6 +51,28 @@ const LINK_CLASS =
 
 export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {}) {
   const tariUpdated = isCurrent(TARI_VALIDITY, now);
+  useEffect(() => {
+    const id = "opendata-waste-calendars";
+    let frame = 0;
+    function reveal() {
+      if (window.location.hash !== `#${id}`) return;
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        if (window.location.hash === `#${id}`) {
+          document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+        }
+      });
+    }
+    // The lazy component may mount after fragment navigation. Wouter
+    // pushState also handles the shortcut from an already-open climate view.
+    // Native fragment links scroll by themselves; do not scroll twice.
+    reveal();
+    window.addEventListener("pushState", reveal);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pushState", reveal);
+    };
+  }, []);
   return (
     <section
       aria-labelledby="opendata-waste-sources"
