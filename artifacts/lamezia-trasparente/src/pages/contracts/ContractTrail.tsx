@@ -24,6 +24,8 @@ import {
 } from "@/lib/contractJourney";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { bdncpUrlForCig } from "@/lib/bdncp";
+import { findPublication, isPersonal, publicationHref, publicationId } from "@/lib/alboRegister";
+import { JCITYGOV_ALBO_OFFICIAL_URL } from "@/lib/jcitygovAlboSnapshot";
 import { formatDate, formatEuro } from "./contractValues";
 import "./contractJourney.css";
 
@@ -75,6 +77,24 @@ function sourceHref(event: JourneyEvent, cig: string) {
   if (href?.startsWith("https://")) return href;
   return event.archive ? bdncpUrlForCig(cig) : null;
 }
+// Only link a public register row when both projections identify the same
+// municipal publication. A numbered label is not sufficient by itself.
+function municipalPublicationHref(event: JourneyEvent, cig: string, journey: Journey) {
+  if (event.url !== JCITYGOV_ALBO_OFFICIAL_URL || event.context || !event.date)
+    return null;
+  const number = /^Albo (\d{4}\/\d+)$/.exec(event.source)?.[1];
+  if (!number) return null;
+  const record = findPublication(publicationId(number));
+  if (!record || record.source !== "jcitygov" || isPersonal(record) || record.cig !== cig ||
+      (record.act?.date !== event.date && record.start !== event.date))
+    return null;
+  const references = (journey.acts ?? []).filter((act) =>
+    act.provider === "jcitygov" && act.number === number);
+  if (references.length !== 1 || references[0].date !== event.date ||
+      references[0].published !== record.start || references[0].expires !== record.end)
+    return null;
+  return publicationHref(record);
+}
 function EventLine({
   event,
   cig,
@@ -85,6 +105,8 @@ function EventLine({
   journey: Journey;
 }) {
   const href = sourceHref(event, cig);
+  const publication = municipalPublicationHref(event, cig, journey);
+  const isOfficialListing = href === JCITYGOV_ALBO_OFFICIAL_URL;
   const phase = phaseKeys
     .filter((k) => eventInPhase(event, k))
     .map((k) => phaseName[k])
@@ -124,9 +146,12 @@ function EventLine({
             </p>
           )}
         <div className="journey-links">
+          {publication && <Link href={publication}>{event.source}</Link>}
           {href ? (
-            <a href={href} target="_blank" rel="noopener noreferrer">
-              {event.source} <ArrowUpRight aria-hidden="true" size={14} />
+            <a href={href} target="_blank" rel="noopener noreferrer"
+              aria-label={publication ? "Albo ufficiale · " + event.source.slice(5) : undefined}>
+              {publication ? "Albo ufficiale" : event.source + (isOfficialListing ? " · elenco ufficiale" : "")}
+              <ArrowUpRight aria-hidden="true" size={14} />
             </a>
           ) : (
             <span>{event.source} · Solo riferimento</span>
