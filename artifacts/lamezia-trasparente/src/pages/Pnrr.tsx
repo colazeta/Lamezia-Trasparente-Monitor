@@ -5,6 +5,7 @@ import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { memo, useMemo, useState } from "react";
 import "./pnrr.css";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
+import agidEdition from "@/data/generated/pnrrAgidEdition.json";
 import { normalizePnrrComparableText } from "@/lib/pnrrCivicTwin";
 import { usePnrrQuery } from "@/lib/pnrrQuery";
 import { topics, describeProject } from "@/lib/pnrrTopics";
@@ -531,13 +532,15 @@ export function Pnrr() {
               <p className="funds-verified">
                 <a
                   className="py-3.5 underline underline-offset-2"
-                  href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"
+                  href={agidEdition.source}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Dati ReGiS su Lamezia (JSON)
+                  ReGiS (JSON)
                 </a>
-                , fonte separata: non aggiorna le schede OpenCUP.
+                {" · AgID, "}{formatDate(agidEdition.current.date)}{": "}
+                {agidEdition.current.projects} CUP, {agidEdition.current.concluded} conclusi secondo fonte;
+                {" "}non aggiorna le schede OpenCUP né i pagamenti.
               </p>
             )}
             {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
@@ -618,8 +621,9 @@ export function Pnrr() {
                           ? "1 scheda OpenCUP potrebbe non essere aggiornata"
                           : `${openCupStaleCount} schede OpenCUP potrebbero non essere aggiornate`}
                         : l’ultimo controllo non ha trovato dati più recenti. I
-                        dati ReGiS vengono da AgID, CC BY 4.0, con una propria
-                        data.
+                        dati ReGiS vengono da AgID, CC BY 4.0, edizione del{" "}
+                        {formatDate(agidEdition.current.date)}. Gli stati sono quelli dichiarati dalla fonte; l’edizione non
+                        aggiorna le schede OpenCUP né i pagamenti ReGiS, che hanno date proprie.
                       </p>
                     )}
                     {importSourceLabel &&
