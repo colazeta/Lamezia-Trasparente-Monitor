@@ -1967,11 +1967,11 @@ try {
   const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';
   await until("PNRR heading and search", async () =>
     await has(pnrrHeader + " h1") && await has(pnrrHeader + ' a[href="#pnrr-filters"]'));
-  const usingOlderOpenCup = await run(`
-    return document.querySelector(arguments[0]).innerText.includes("l’ultimo controllo non ha trovato dati più recenti.");
+  const incompleteOpenCup = await run(`
+    return document.querySelector(arguments[0]).innerText.includes("OpenCUP: verifica incompleta (");
   `, [pnrrHeader]);
-  assert.equal(await has(regisLink), usingOlderOpenCup, "Show ReGiS only when OpenCUP uses an earlier acquisition");
-  if (usingOlderOpenCup) {
+  assert.equal(await has(regisLink), incompleteOpenCup, "Show ReGiS only when OpenCUP verification is incomplete");
+  if (incompleteOpenCup) {
     await checkLayout(regisLink);
     assert.equal(await run(`
       const link = document.querySelector(arguments[0]);
