@@ -147,11 +147,16 @@ it("distingue il confronto dai programmi non esaminati e cita la scheda storica"
   expect(
     screen.getByText(/Verifica del 29 dicembre 2026: nessun CUI o CUP comune alle 65 voci esaminate/i),
   ).toBeTruthy();
-  expect(
-    screen.getByText(
-      /testo consiliare finale e le eventuali variazioni non sono stati verificati/,
-    ),
-  ).toBeTruthy();
+  expect(screen.getByRole("link", { name: /elenco delle delibere del Consiglio/i })).toHaveAttribute(
+    "href", "https://trasparenza.tinnvision.cloud/traspamm/sezioni/interactive/00301390795/213/?idperiodosezioni=2",
+  );
+  expect(screen.getByText(/DUP approvato il 22 aprile 2024 [(]delibera 8[)]/)).toBeTruthy();
+  expect(screen.getByText(/testo consiliare finale e gli allegati degli acquisti non sono stati verificati/)).toBeTruthy();
+  expect(screen.getByRole("link", { name: /repertorio delle opere pubbliche/i })).toHaveAttribute(
+    "href", "https://trasparenza.tinnvision.cloud/traspamm/sezioni/00301390795/236/?idperiodosezioni=2&idannopubblicazione=2024&rows=10&page=1",
+  );
+  expect(screen.getByText(/prima variazione approvata il 30 luglio 2024 e una seconda adottata il 20 dicembre 2024/)).toBeTruthy();
+  expect(screen.getByText(/gli allegati delle due variazioni non sono stati verificati in questo confronto/i)).toBeTruthy();
   expect(screen.queryByText(/degli acquisti dal 2025/)).toBeNull();
 });
 it("spiega perché una voce è fuori programma, senza accuse", () => {
