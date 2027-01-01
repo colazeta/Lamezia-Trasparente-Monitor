@@ -19,11 +19,11 @@ describe("Scouting 14 novembre: tutti i gate per lo stesso proposal ID", () => {
     expect(p.promoterType).toBe("cittadino_comitato");
     expect(p.institutionalRecipient).toContain("Regione Calabria");
     expect(p.firstSeen).toBe("2026-11-09");
-    expect(p.lastUpdated).toBe("2026-12-06");
+    expect(p.lastUpdated).toBe("2026-12-22");
     expect(p.status).toBe("proposta_emersa");
     expect(p.channel).toBe("comunicato");
     expect(p.sourceUrl).toMatch(/^https:\/\//);
-    expect(p.events).toHaveLength(2);
+    expect(p.events).toHaveLength(3);
     expect(p.events[0]?.type).toBe("emersione");
     expect(p.events[0]?.date).toBe(p.firstSeen);
     expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl);

@@ -1,4 +1,5 @@
 import { SCOUTED_PUBLIC_PROPOSALS_20261130 } from "./propostePubblicheScouting20261130";
+import { applyScoutingUpdates20270101DueMari } from "./proposalScoutingUpdates20270101DueMari";
 import { SCOUTED_PUBLIC_PROPOSALS_20261128 } from "./propostePubblicheScouting20261128";
 import { SCOUTED_PUBLIC_PROPOSALS_20261126 } from "./propostePubblicheScouting20261126";
 import { SCOUTED_PUBLIC_PROPOSALS_20261125, applyScoutingUpdates20261125CorsiAcqua } from "./propostePubblicheScouting20261125";
@@ -262,7 +263,7 @@ export const PUBLIC_PROPOSALS = [
   ...SCOUTED_PUBLIC_PROPOSALS_20261111.map(applyScoutingUpdates20261120Scordovillo),
   ...SCOUTED_PUBLIC_PROPOSALS_20261112,
   ...SCOUTED_PUBLIC_PROPOSALS_20261113,
-  ...SCOUTED_PUBLIC_PROPOSALS_20261114,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261114.map(applyScoutingUpdates20270101DueMari),
   ...SCOUTED_PUBLIC_PROPOSALS_20261114_B,
   ...SCOUTED_PUBLIC_PROPOSALS_20261116.map(applyScoutingUpdates20261121Montello),
   ...SCOUTED_PUBLIC_PROPOSALS_20261117,
