@@ -151,6 +151,14 @@ describe("Open Data catalogue and files", () => {
     ).toHaveLength(11);
   });
 
+  it("finds the official IDISE area supplement in the census dataset", () => {
+    window.history.replaceState({}, "", "/opendata");
+    render(<Opendata />);
+    fireEvent.change(screen.getByRole("searchbox", {name:/Cerca/i}), {target:{value:"IDISE disagio"}});
+    expect(screen.getAllByRole("button", {name:/^Apri scheda dataset/})).toHaveLength(1);
+    expect(screen.getByRole("button", {name:/Apri scheda dataset Sezioni/})).toBeVisible();
+  });
+
   it("keeps the geocoding caveat beside the preview on a direct link to the census", async () => {
     window.history.replaceState({}, "", "/opendata?dataset=istat-census-sections-lamezia-2023");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
