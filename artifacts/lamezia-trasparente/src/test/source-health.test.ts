@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { assessSourceHealth, SOURCE_HEALTH } from "@/data/sourceHealth";
 import { LAMEZIA_OPEN_DATA_SERIES } from "@/data/lameziaOpenDataSeriesStatus";
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
+import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
+import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
@@ -98,6 +100,19 @@ describe("SOURCE_HEALTH", () => {
     expect(source?.cautionNote).toMatch(/Forecast/);
     expect(source?.cautionNote).toMatch(/ERA5/);
     expect(source?.cautionNote).toMatch(/non sostituiscono.*misurazioni certificate.*allerte/i);
+  });
+
+  it("separates OpenCUP retained evidence, acquisition state and an exact verification receipt", () => {
+    const row = SOURCE_HEALTH.sources.find(source => source.id === "opendata-pnrr-progetti");
+    const { coverage, metadata } = pnrr;
+    const receipt = pnrrVerificationFor(pnrr);
+    expect(row?.summaryNote).toBe(`OpenCUP: ${coverage.projects_with_opencup_fresh} aggiornati · ${coverage.projects_with_opencup_stale} conservati non aggiornati · ${coverage.projects_pending_opencup} in attesa.`);
+    expect(row?.lastCheckedAt).toBe(receipt?.checkedAt ?? metadata.materialized_at);
+    expect(row?.checkKind).toBe(receipt ? undefined : "materialization");
+    if (!receipt) expect(row?.statusReason).toMatch(/non.*ultimo tentativo/i);
+    if (coverage.projects_with_opencup_fresh < coverage.projects_with_cup) {
+      expect(row?.status).not.toBe("ok");
+    }
   });
 
   it("explains missing, stale and warning states without substantive claims", () => {
