@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-07-06",
+  "checkedAt": "2027-01-01",
   "scope": "current-electoral-context-2025",
-  "coverageNote": "Contesto elettorale 2025 per 28 amministratori correnti: tutti i componenti correnti del Consiglio comunale hanno un riferimento di candidatura sindaco o consigliere; tre componenti correnti della Giunta non risultano nelle righe candidato Maggioli elaborate. Il dato e' contesto di candidatura/lista, non gruppo consiliare, proclamazione o atto di nomina.",
+  "coverageNote": "Contesto elettorale 2025 per 27 amministratori correnti: tutti i componenti correnti del Consiglio comunale hanno un riferimento di candidatura sindaco o consigliere; quattro componenti correnti della Giunta non risultano nelle righe candidato Maggioli elaborate. Il dato e' contesto di candidatura/lista, non gruppo consiliare, proclamazione o atto di nomina.",
   "sources": {
     "comunePage": "https://www.comune.lamezia-terme.cz.it/it/page/elezioni-comunali-del-25-e-26-maggio-2025",
     "sourceDocumentsCsv": "data/processed/source_documents.csv"
@@ -86,14 +86,6 @@
       "candidateName": "MASTROIANNI DAVIDE",
       "listName": "FORZA ITALIA",
       "sourceDocId": "maggioli_2025_preferences_section_l12_xml"
-    },
-    {
-      "slug": "donatella-amicarelli",
-      "name": "Donatella Amicarelli",
-      "contextType": "candidato_consigliere",
-      "candidateName": "AMICARELLI DONATELLA detta MICARELLI",
-      "listName": "LEGA SALVINI CALABRIA",
-      "sourceDocId": "maggioli_2025_preferences_section_l13_xml"
     },
     {
       "slug": "doris-lo-moro",
@@ -233,6 +225,7 @@
   "unmatchedCurrentGiuntaSlugs": [
     "maria-nardo",
     "michelangelo-cardamone",
-    "salvatore-pirelli"
+    "salvatore-pirelli",
+    "rachele-vanessa-gatto"
   ]
 }
