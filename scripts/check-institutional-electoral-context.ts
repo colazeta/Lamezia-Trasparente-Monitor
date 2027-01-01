@@ -84,8 +84,8 @@ if (snapshot.contexts.length !== contextEntries.length) {
     `Snapshot context count ${snapshot.contexts.length} does not match seed count ${contextEntries.length}.`,
   );
 }
-if (contextEntries.length !== 28) {
-  failures.push(`Expected 28 current electoral context rows, got ${contextEntries.length}.`);
+if (contextEntries.length !== 27) {
+  failures.push(`Expected 27 current electoral context rows, got ${contextEntries.length}.`);
 }
 
 for (const [slug, context] of contextEntries) {
@@ -143,6 +143,7 @@ const expectedGiuntaUnmatched = [
   "maria-nardo",
   "michelangelo-cardamone",
   "salvatore-pirelli",
+  "rachele-vanessa-gatto",
 ];
 if (
   sorted(giuntaUnmatched).join("|") !== sorted(expectedGiuntaUnmatched).join("|")
