@@ -29,7 +29,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { monthlyD7bSnapshot, d7bSnapshotEdition } from "@/data/monthlyD7bSnapshot";
+import { monthlyD7bSnapshot, d7bSnapshotEdition, d7bSnapshotPeriod, d7bSnapshotVerifiedAt, d7bSnapshotReleaseUrl } from "@/data/monthlyD7bSnapshot";
 import { annualP02Snapshot, p02SnapshotVerifiedAt } from "@/data/annualP02Snapshot";
 
 type Granularity = "annual" | "monthly";
@@ -288,9 +288,11 @@ export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) 
       {header}
       {useSnapshot && granularity === "monthly" && (
         <p role="status" className="text-sm text-muted-foreground">
-          Ultima edizione ISTAT disponibile sul portale: gennaio–agosto 2026,
-          dati provvisori del {d7bSnapshotEdition}.{" "}
-          <a className="underline" href={monthlyD7bSnapshot.source.url}>Fonte ISTAT · CC BY 4.0</a>
+          Ultima edizione ISTAT disponibile sul portale: {d7bSnapshotPeriod},
+          dati provvisori del {d7bSnapshotEdition}, copia verificata il {d7bSnapshotVerifiedAt}.
+          La popolazione iniziale di gennaio è definitiva; i mesi successivi sono provvisori. Non è una risposta del servizio corrente.{" "}
+          <a className="underline" href={monthlyD7bSnapshot.source.url}>Fonte ISTAT · CC BY 4.0</a>{" · "}
+          <a className="underline" href={d7bSnapshotReleaseUrl}>Diffusione ISTAT</a>
         </p>
       )}
 
