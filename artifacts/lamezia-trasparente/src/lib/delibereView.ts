@@ -16,8 +16,15 @@ export type DeliberaOrigin =
   | "api"
   | "archive+api"
   | "jcitygov"
+  | "tinnvision"
+  | "albo"
   | "trasparenza"
   | "citation";
+
+/** Righe osservate all’Albo, a prescindere dal gestore storico o attuale. */
+export function isMunicipalAlboOrigin(origin: DeliberaOrigin) {
+  return origin === "jcitygov" || origin === "tinnvision" || origin === "albo";
+}
 
 /** Titolo di un atto di cui non conosciamo né oggetto né argomento. */
 export const NO_SUBJECT = "Oggetto non riprodotto";
@@ -277,11 +284,18 @@ export function mergeDelibere(
       ? [item.organ, item.actDate.slice(0, 4), item.actNumber].join("/")
       : null;
   const acts = new Set([...merged.values()].map(actKey).filter(Boolean));
-  for (const origin of ["jcitygov", "trasparenza", "citation"]) {
+  // All municipal Albo providers share one precedence group and retain their
+  // input order. Changing the provider must not select a different duplicate.
+  const groups = [
+    isMunicipalAlboOrigin,
+    (origin: DeliberaOrigin) => origin === "trasparenza",
+    (origin: DeliberaOrigin) => origin === "citation",
+  ];
+  for (const includesOrigin of groups) {
     for (const item of additions) {
       const key = actKey(item);
       if (
-        item.origin !== origin ||
+        !includesOrigin(item.origin) ||
         !key ||
         acts.has(key) ||
         merged.has(item.publicId)
