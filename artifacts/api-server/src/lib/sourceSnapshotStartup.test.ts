@@ -3,7 +3,7 @@ import type { SnapshotImportReport } from "@workspace/db/source-snapshots";
 import { createSnapshotStartupController } from "./sourceSnapshotStartup";
 
 const report = (status: "verified" | "failed"): SnapshotImportReport => ({
-  schemaVersion: "lt-source-import-report.v1",
+  schemaVersion: "lt-source-import-report.v2",
   importerVersion: "test",
   repositoryCommit: "a".repeat(40),
   mode: "execute",

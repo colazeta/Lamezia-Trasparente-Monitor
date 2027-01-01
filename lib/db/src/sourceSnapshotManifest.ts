@@ -5,6 +5,8 @@ export type SnapshotSource = {
   role: "public_projection" | "derived_dataset" | "source_snapshot";
   upstreamUrls: string[];
   collections: Record<string, string>;
+  /** Typed producer observation semantics; distinct from source edition dates. */
+  observationKind?: "dataset_observed_at" | "latest_row_observed_on";
 };
 
 /** Explicit scope: adding a file requires a reviewed source/collection mapping. */
@@ -52,5 +54,39 @@ export const sourceSnapshotManifest: SnapshotSource[] = [
     role: "source_snapshot",
     upstreamUrls: ["https://dati.anticorruzione.it/"],
     collections: { records: "cig" },
+  },
+
+  {
+    key: "lamezia.albo.jcitygov.registry",
+    title: "Registro Albo JCityGov — proiezione pubblica",
+    path: "data/public/albo/registro.json",
+    role: "public_projection",
+    upstreamUrls: [
+      "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+    ],
+    collections: { records: "number" },
+    observationKind: "dataset_observed_at",
+  },
+  {
+    key: "lamezia.albo.jcitygov.aggregate",
+    title: "Albo JCityGov — conteggi attivi per categoria",
+    path: "data/public/albo/jcitygov-current.json",
+    role: "public_projection",
+    upstreamUrls: [
+      "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+    ],
+    collections: { categoryCounts: "category" },
+    observationKind: "dataset_observed_at",
+  },
+  {
+    key: "lamezia.albo.jcitygov.delibere",
+    title: "Delibere JCityGov — proiezione pubblica",
+    path: "data/public/albo/delibere-jcitygov.json",
+    role: "public_projection",
+    upstreamUrls: [
+      "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+    ],
+    collections: { records: "registration" },
+    observationKind: "latest_row_observed_on",
   },
 ];
