@@ -1,5 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFile } from "node:fs/promises";
+
+import {
+  CURRENT_COUNCIL_SOURCE,
+  CURRENT_GIUNTA_SOURCE,
+  INSTITUTIONAL_POLITICI_SOURCE,
+} from "../lib/db/src/institutional-officials-data";
 
 import {
   parseOrganoMembers,
@@ -70,4 +77,23 @@ test("still parses organo cards that keep the legacy p.card-title markup", () =>
   const parsed = parseOrganoMembers(organoPage("p", "Mario Murone"));
   assert.equal(parsed.length, 1);
   assert.equal(parsed[0]?.name, "Mario Murone");
+});
+
+// The current roster and its visible consultation date describe the same
+// retained official evidence, rather than a separate individual profile.
+test("current roster source dates match the retained official snapshot", async () => {
+  const snapshot = JSON.parse(
+    await readFile(
+      new URL("../data/sources/organi-istituzionali-source-snapshot.json", import.meta.url),
+      "utf8",
+    ),
+  ) as { checkedAt: string };
+  assert.deepEqual(
+    [
+      INSTITUTIONAL_POLITICI_SOURCE.checkedAt,
+      CURRENT_COUNCIL_SOURCE.checkedAt,
+      CURRENT_GIUNTA_SOURCE.checkedAt,
+    ],
+    [snapshot.checkedAt, snapshot.checkedAt, snapshot.checkedAt],
+  );
 });
