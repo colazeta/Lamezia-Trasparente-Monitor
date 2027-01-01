@@ -337,9 +337,14 @@ try {
     `, [recentHref]));
   } catch (error) {
     await report("Spesa · diagnostica apertura", await run(`
-      return { path: location.pathname, detail: !!document.querySelector("main .contract-detail"),
-        detailHeading: !!document.querySelector("main .contract-detail h1"), trace: window.spesaTrace };
+      const main = document.querySelector("main");
+      return { path: location.pathname, detail: !!main?.querySelector(".contract-detail"),
+        detailHeading: !!main?.querySelector(".contract-detail h1"),
+        loading: !!main?.querySelector(".loading-page"), heading: main?.querySelector("h1")?.textContent?.slice(0,120),
+        mainText: main?.innerText?.slice(0,180), trace: window.spesaTrace };
     `));
+    const errors = await request(session + "/log", "POST", { type: "browser" }).catch(() => []);
+    await report("Spesa · errori console locale", errors.filter(e => e.level === "SEVERE").slice(-8).map(e => ({ level: e.level, message: String(e.message).slice(0,300) })));
     throw error;
   }
   await request(session + "/back", "POST", {});
@@ -355,6 +360,66 @@ try {
   `, [recentTarget, settledTop]);
   await report("Spesa · ritorno dal percorso montato", settledReturn);
   assert.ok(settledReturn.focused && settledReturn.deltaPx <= 8, "Lost settled recent-contract context");
+
+  // The financial reading is a separate, partial reviewed registry. Follow
+  // the exact Albo identity to its fragment and back, not a search by title.
+  await go("/albo/albo-2026-4298");
+  const readingLink = 'main a[href="/atti-con-importo/#det-2183-2026"]';
+  await wait(readingLink);
+  await tap(readingLink);
+  await until("Verified amount reading", () => run(`
+    const card = document.querySelector("main #det-2183-2026");
+    return (location.pathname === "/atti-con-importo" || location.pathname === "/atti-con-importo/")
+      && location.hash === "#det-2183-2026" && card && document.activeElement === card
+      && card.getBoundingClientRect().top >= 0 && card.getBoundingClientRect().top < innerHeight * 0.75;
+  `));
+  await report("Albo · frammento importi", { exactFragment: true, focused: true });
+  const civicBack = 'main #det-2183-2026 a[href="/albo/albo-2026-4298"]';
+  await wait(civicBack);
+  await point(civicBack);
+  // The fragment jump and the subsequent scroll to the return link can be
+  // followed by browser scroll restoration. Touch an actually stable hit box.
+  let returnPoint;
+  let returnHeight;
+  let lastPosition;
+  let stablePosition = 0;
+  try {
+    await until("Civic register return tappable", async () => {
+      const p = await run(`
+        const a = document.querySelector(arguments[0]);
+        if (!a) return null;
+        const r = a.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        return a.contains(document.elementFromPoint(x,y)) ? { x,y,scrollY,height:r.height } : null;
+      `, [civicBack]);
+      const pos = p && JSON.stringify(p);
+      stablePosition = pos && pos === lastPosition ? stablePosition + 1 : 0;
+      lastPosition = pos;
+      if (stablePosition < 3) return false;
+      returnPoint = [p.x,p.y];
+      returnHeight = p.height;
+      return true;
+    });
+    await report("Albo · bersaglio ritorno", { height:returnHeight, stable:true });
+    assert.ok(returnHeight >= 44, "Civic return target too small");
+    await touch(...returnPoint);
+    await until("Exact civic Albo return", () => run(`
+      return (location.pathname === "/albo/albo-2026-4298" || location.pathname === "/albo/albo-2026-4298/")
+        && !!document.querySelector(arguments[0]);
+    `, [readingLink]));
+  } catch (error) {
+    await report("Albo · diagnostica ritorno", await run(`
+      const a = document.querySelector(arguments[0]);
+      const r = a?.getBoundingClientRect();
+      const hit = r ? document.elementFromPoint(r.left+r.width/2,r.top+r.height/2) : null;
+      return { path:location.pathname, hash:location.hash, heading:document.querySelector("main h1")?.textContent?.slice(0,100),
+        found:!!a, hit:hit?.tagName, hitHref:hit?.closest("a")?.getAttribute("href"),
+        active:document.activeElement?.tagName, activeHref:document.activeElement?.getAttribute("href"),
+        box:r ? {top:r.top,height:r.height,left:r.left,width:r.width} : null, scrollY };
+    `, [civicBack]));
+    throw error;
+  }
+  await report("Albo · lettura importi", { exactFragment: true, focused: true, civicReturn: true });
 
   await go("/atlante-territoriale/");
   const map = "main .leaflet-container";
