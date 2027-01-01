@@ -284,6 +284,17 @@ const RAW_NAV_GROUPS: NavSection[] = [
           "contratti appalti gare affidamenti bandi e avvisi fornitori cig cpv categorie di spesa fasi pagamenti",
       },
       {
+        href: "/atti-con-importo",
+        label: "Atti con importo",
+        description:
+          "Atti letti sul PDF originale, con gli importi, la fonte Albo e i limiti.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "primary",
+        keywords:
+          "atti importo determina delibera albo spesa liquidazione impegno",
+      },
+      {
         href: "/programmazione",
         label: "Che cosa prevede il Comune",
         description:
