@@ -92,22 +92,38 @@ export async function confirmMunicipalCopy(series, local, request = fetch) {
   }
   const payload = JSON.parse((await bytes("CKAN catalogue", ckan + "/api/3/action/package_show?id=" + dataset,
     "application/json", 512 * 1024)).toString("utf8"));
-  const catalog = payload.result;
-  const rows = catalog?.resources?.filter(x => x.id === series.resourceId) ?? [];
+  const catalog = payload?.result;
+  const rows = Array.isArray(catalog?.resources)
+    ? catalog.resources.filter(x => x?.id === series.resourceId) : [];
   const row = rows[0];
   const license = "Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)";
-  if (payload.success !== true || catalog?.state !== "active" || catalog.private !== false ||
-      catalog.organization?.name !== m.organization || catalog.organization?.state !== "active" ||
-      catalog.id !== dataset || catalog.name !== m.dataset_name ||
-      catalog.license_id !== license || catalog.license_title !== license ||
-      m.license_id !== license || m.license_title !== license || m.license_type !== LICENSE_CCBY40 ||
-      rows.length !== 1 || row.package_id !== dataset || row.state !== "active" ||
-      row.license_type !== LICENSE_CCBY40 || row.format !== "CSV" || row.mimetype !== "text/csv" ||
-      row.url !== ckan + csv.pathname || !Number.isSafeInteger(row.size) || row.size <= 0 ||
-      !/^[a-f0-9]{32}$/.test(row.hash) || row.hash !== m.resource_hash ||
-      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(row.last_modified) ||
-      row.last_modified.slice(0, 19) + ".000Z" !== m.resource_last_modified)
-    throw new Error("CKAN cannot confirm the exact retained municipal edition");
+  // Fixed reason codes only: never log upstream values or treat a mismatch
+  // as proof that a newer edition is safe to download or publish.
+  const mismatches = [];
+  if (payload?.success !== true || catalog?.state !== "active" || catalog?.private !== false)
+    mismatches.push("catalogue-state");
+  if (catalog?.organization?.name !== m.organization || catalog?.organization?.state !== "active" ||
+      catalog?.id !== dataset || catalog?.name !== m.dataset_name)
+    mismatches.push("dataset-identity");
+  if (catalog?.license_id !== license || catalog?.license_title !== license ||
+      m.license_id !== license || m.license_title !== license || m.license_type !== LICENSE_CCBY40)
+    mismatches.push("dataset-licence");
+  if (rows.length !== 1 || row?.package_id !== dataset || row?.state !== "active")
+    mismatches.push("resource-binding");
+  if (row) {
+    if (row.license_type !== LICENSE_CCBY40) mismatches.push("resource-licence");
+    if (row.format !== "CSV" || row.mimetype !== "text/csv") mismatches.push("resource-format");
+    if (row.url !== ckan + csv.pathname) mismatches.push("resource-location");
+    if (!Number.isSafeInteger(row.size) || row.size <= 0) mismatches.push("resource-size");
+    if (!/^[a-f0-9]{32}$/.test(row.hash) || row.hash !== m.resource_hash)
+      mismatches.push("resource-checksum");
+    if (typeof row.last_modified !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(row.last_modified) ||
+        row.last_modified.slice(0, 19) + ".000Z" !== m.resource_last_modified)
+      mismatches.push("resource-version");
+  }
+  if (mismatches.length)
+    throw new Error("CKAN cannot confirm the exact retained municipal edition (" + mismatches.join(", ") + ")");
   const content = await bytes("municipal CSV", csv.href, "text/csv", 2 * 1024 * 1024);
   // Compare the publisher's CKAN checksum, never use it to authenticate a source.
   if (content.length !== row.size || createHash("md5").update(content).digest("hex") !== row.hash)
