@@ -91,10 +91,14 @@ export function AttiConImporto() {
                 </SourceLink>
                 {" · "}
                 pubblicazione fino al {formatDay(record.publicationEnd)}
-                {civicHref ? (
-                  <> · <Link href={civicHref}>Registro civico {record.alboPublication}</Link></>
-                ) : null}
               </p>
+              {civicHref ? (
+                <p className="atti-importo-civic-return">
+                  <Link className="atti-importo-civic-link" href={civicHref}>
+                    Registro civico {record.alboPublication}
+                  </Link>
+                </p>
+              ) : null}
               {record.followUpNotes.length > 0 ? (
                 <ul className="atti-importo-note">
                   {record.followUpNotes.map((note) => (
