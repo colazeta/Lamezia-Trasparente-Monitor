@@ -25,9 +25,9 @@ test("complete registered inventory and traceable non-exclusive street-area asse
   assert.equal(index.coverage.roads, 1078);
   assert.equal(index.coverage.otherRoadProfiles, 17);
   assert.ok(!Object.hasOwn(index.resolution, "area:sp-73"));
-  assert.equal(index.coverage.linkedOdonyms, 335);
-  assert.equal(index.coverage.sourceAssertions, 383);
-  assert.equal(index.coverage.linkedRoads, 323);
+  assert.equal(index.coverage.linkedOdonyms, 339);
+  assert.equal(index.coverage.sourceAssertions, 387);
+  assert.equal(index.coverage.linkedRoads, 327);
   assert.equal(
     index.associations.filter((a) => a.method === "anncsu-locality").length,
     20,
@@ -95,7 +95,7 @@ test("homonyms, historical cadastral sources and multiple references stay distin
   assert.ok(links.every((a) => a.extent === "undetermined"));
   assert.equal(places["anncsu:1245818"].parentId, undefined);
   assert.ok(index.coverage.uniquePairs < index.coverage.sourceAssertions);
-  assert.equal(index.coverage.documentedLocalityRoads, 319);
+  assert.equal(index.coverage.documentedLocalityRoads, 323);
   assert.throws(
     () =>
       buildStreetAreaIndex({
@@ -135,13 +135,17 @@ test("the pinned spatial edition reconciles without changing administrative atte
       c.referenceOnlyRoads,
       c.noContextRoads,
     ],
-    [92, 231, 644, 63, 48],
+    [96, 231, 644, 60, 47],
   );
   assert.equal(c.linkedRoads, c.documentedRoads + c.spatialOnlyRoads);
   assert.equal(c.unresolvedRoads + c.linkedRoads, c.roads);
   assert.equal(c.spatialRoads, c.bothRoads + c.spatialOnlyRoads);
-  assert.equal(c.sourceAssertions, 3220);
-  assert.equal(c.uniquePairs, 3187);
+  assert.equal(c.sourceAssertions, 3224);
+  assert.equal(c.uniquePairs, 3191);
+  assert.equal(c.linkedRoads, 971);
+  assert.equal(c.unresolvedRoads, 107);
+  assert.equal(c.reviewLabels, 92);
+  assert.equal(c.spatialRoads, 875);
   assert.equal(index.spatial?.audit.excludedFlagged, 345);
   assert.equal(index.spatial?.audit.accesses, 22757);
   assert.ok(!("relations" in index.spatial!));
@@ -217,4 +221,32 @@ test("the pinned spatial edition reconciles without changing administrative atte
       }),
     /Incomplete street/,
   );
+});
+
+test("four individually verified service and institutional address contexts remain non-exclusive", () => {
+  const places = Object.fromEntries([...registeredPlaces()].map((p) => [p.id, p]));
+  addCadastralContexts(places);
+  const index = buildStreetAreaIndex(places);
+  const expected = [
+    ["anncsu:1244987", "loc:07916010011", "reported-document-context", "2025-11-18", "Via Aeroporto"],
+    ["anncsu:1245041", "quartiere:savutano", "reported-document-context", "2027-01-01", "Via Basilio Sposato"],
+    ["anncsu:1245624", "loc:07916010011", "historical-service-context", "2016-12-09", "Via Massimo Campigli"],
+    ["anncsu:1245727", "quartiere:nicastro", "municipal-service-context", "2025-07-28", "Via Papa Marcello II"],
+  ];
+  for (const [id, area, method, date, reported] of expected) {
+    const relation = index.associations.find((a) => a.odonymId === id && a.areaId === area);
+    assert.ok(relation, id);
+    assert.equal(relation.method, method);
+    assert.equal(relation.source.date, date);
+    assert.equal(relation.reportedLabel, reported);
+    assert.equal(relation.extent, "undetermined");
+    assert.equal(places[id].parentId, undefined);
+    assert.ok(streetAreaRelations(index, area).includes(relation));
+    assert.ok(streetAreaRelations(index, id).includes(relation));
+  }
+  assert.ok(!index.unmatchedSourceLabels.some((row) => row.sourceId === "municipal2025" && row.reportedLabel === "Via Papa Marcello II"));
+  assert.ok(index.unmatchedSourceLabels.some((row) => row.reportedLabel === "Via Cefaly"));
+  assert.ok(index.unmatchedSourceLabels.some((row) => row.reportedLabel === "Via Campigli"));
+  assert.ok(index.unmatchedSourceLabels.some((row) => row.reportedLabel === "Via Luigi De Sarro"));
+  assert.ok(!index.associations.some((row) => row.odonymId === "anncsu:1244977" || row.odonymId === "anncsu:1245582"));
 });
