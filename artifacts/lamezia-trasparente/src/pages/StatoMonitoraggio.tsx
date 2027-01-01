@@ -21,6 +21,7 @@ import {
   SOURCE_PRIORITY_LABELS,
   SOURCE_STATUS_LABELS,
   SOURCE_TYPE_LABELS,
+  sourceNeedsReview,
   type OpenDataHealthCoverage,
   type SourceHealthItem,
   type SourceHealthStatus,
@@ -46,7 +47,9 @@ const counts = statuses.map((key) => ({
   key,
   count: sources.filter((source) => source.status === key).length,
 }));
-const needsReview = sources.filter((source) => source.status !== "ok").length;
+const needsReview = sources.filter((source) =>
+  sourceNeedsReview(source.status),
+).length;
 
 function OpenDataCoveragePanel({
   coverage,
@@ -167,7 +170,13 @@ function SourceRow({ source }: { source: SourceHealthItem }) {
             {SOURCE_STATUS_LABELS[source.status]}
           </span>
           <span className="src-checked">
-            <span>{source.status === "error" ? "Ultima evidenza" : "Ultimo controllo"}</span>
+            <span>
+              {source.status === "archived"
+                ? "Rilevazione storica"
+                : source.status === "error" || source.checkKind === "materialization"
+                  ? "Ultima evidenza"
+                  : "Ultimo controllo"}
+            </span>
             {formatDateTime(source.lastCheckedAt)}
           </span>
           <ChevronDown size={18} aria-hidden="true" />
@@ -231,7 +240,8 @@ function SourceRow({ source }: { source: SourceHealthItem }) {
           </details>
         </div>
       </details>
-      {climate && <p className="src-climate">{source.cautionNote}</p>}
+      {climate && <p className="src-source-note">{source.cautionNote}</p>}
+      {source.summaryNote && <p className="src-source-note">{source.summaryNote}</p>}
     </article>
   );
 }
@@ -242,7 +252,7 @@ export function StatoMonitoraggio() {
     (source) =>
       (!register.filter ||
         (register.filter === "verifica"
-          ? source.status !== "ok"
+          ? sourceNeedsReview(source.status)
           : source.status === register.filter)) &&
       register.matches(
         source.name,
@@ -270,7 +280,7 @@ export function StatoMonitoraggio() {
         </h2>
         <dl className="src-stats">
           <div>
-            <dt>Fonti seguite</dt>
+            <dt>Fonti censite</dt>
             <dd>{sources.length}</dd>
           </div>
           <div>
@@ -307,12 +317,13 @@ export function StatoMonitoraggio() {
             «Campi compilati» misura quante informazioni minime ci sono, come
             fonte, data, cadenza e limiti. «Controlli recenti» confronta la data
             del controllo con la frequenza attesa. Una fonte è in ritardo quando
-            la supera. Le percentuali riguardano tutte le fonti, anche quando si
-            filtra l’elenco.
+            la supera. Gli archivi storici non entrano nella percentuale dei
+            controlli recenti; i filtri non cambiano le percentuali.
           </p>
           <p>
-            Tra le fonti da verificare rientrano tutti i flussi senza evidenza
-            aggiornata, inclusi quelli con avvisi o copertura parziale.
+            Tra le fonti da verificare rientrano i flussi attivi senza evidenza
+            aggiornata, inclusi quelli con avvisi o copertura parziale. Gli
+            avvisi storici restano nella scheda dell’archivio.
           </p>
           <ul>
             {counts.map(({ key, count }) => (

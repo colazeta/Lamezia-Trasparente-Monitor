@@ -6,6 +6,16 @@ Specifica prima dell'implementazione. Issue #1101; assessment #1096; programma #
 
 Il primo popolamento registra i cinque snapshot versionati già disponibili: Albo corrente, archivio delibere, PNRR, ANAC per CIG e ANAC per amministrazione. Sono artefatti prodotti dal progetto, alcuni minimizzati o arricchiti: non vengono presentati come acquisizioni nuove o copie integrali delle fonti ufficiali. Gli upstream dichiarati restano nei metadati e nei payload originari.
 
+### Estensione del registro JCityGov (protocollo v2)
+
+Il protocollo di riconciliazione v2 amplia il manifest da cinque a otto fonti, senza modificare il formato persistito delle release già verificate. Registra separatamente il registro degli atti (`records`), il conteggio attivo per categoria (`categoryCounts`) e le delibere JCityGov (`records`). Il conteggio dei record grezzi è un conteggio di osservazioni, non di atti unici; le tre proiezioni possono sovrapporsi a quelle storiche.
+
+Il registro cumulativo contiene osservazioni di entrambi i gestori: lo storico Tinnvision e le acquisizioni JCityGov. Conserva la chiave stabile della fonte (per non duplicare le release) e il campo `source` di ogni riga. L'istante del dataset riguarda il controllo corrente, non la riacquisizione degli atti storici. La sola descrizione della fonte e i due upstream sono correggibili in transazione dal predecessore esatto documentato; un valore diverso e inatteso blocca la riconciliazione, senza sostituire metadati editoriali né modificare release o record immutabili.
+
+Per registro e aggregato, `observation.kind = dataset_observed_at` riporta l'istante dichiarato dal produttore. Per le delibere, `latest_row_observed_on` è il massimo delle date di osservazione esplicite delle righe, non un'asserzione di aggiornamento dell'intero archivio. Queste informazioni sono distinte da `sourceTimestampRaw` e non certificano la data di adozione degli atti, l'attualità di ogni riga o l'acquisizione di originali. Il checkpoint confronta tutti e otto gli input, i conteggi, gli hash, questi metadati e la riconciliazione canonica esistente.
+
+Il progetto mantiene il formato di persistenza `source-snapshot-import.v1` per confrontare e riusare i record immutabili preesistenti. Il numero di versione del report cambia invece a `source-snapshot-import.v2`; un vecchio checkpoint non vale come verifica del nuovo perimetro. Il supporto canonico pubblico resta deliberatamente limitato alle due serie Albo storiche e al PNRR, con gli stessi filtri e la stessa politica di pubblicabilità. Nessun dato JCityGov grezzo viene promosso automaticamente a elemento canonico. La cadenza e le autorizzazioni operative del workflow non cambiano.
+
 Questa tranche realizza una parte delle fasi 3–4. Il modello delle asserzioni, la risoluzione canonica dei domini, il passaggio delle pagine pubbliche al DB e il censimento di tutti gli altri flussi restano espliciti. In particolare non si riempie `contracts` inventando importi, fornitori o date richiesti dal vecchio schema ma assenti dagli input.
 
 ## Modello logico e fisico
@@ -23,7 +33,7 @@ Sei tabelle nel contesto `source`, fisicamente con prefisso `public.source_` com
 
 Gli ID sono UUIDv7; le unicità naturali rendono l'import ripetibile. Le FK composte impediscono di collegare release o tentativi a un endpoint diverso da quello dell'artefatto. I record sono identificati anche dalla posizione nella collezione: eventuali chiavi native duplicate non causano una perdita silenziosa. La loro presenza resta misurabile prima della futura risoluzione.
 
-Il JSON sorgente è scomposto soltanto nelle collezioni registrate dal manifest. Tutti gli altri campi, incluse copertura, limiti, esclusioni e stati di acquisizione, restano nei metadati. Ricomponendo metadati e collezioni ordinate si deve ottenere lo stesso valore JSON dell'input. Per questi cinque JSON di dimensioni limitate si conserva anche il testo UTF-8 originale nel database, con vincoli PostgreSQL che verificano hash SHA-256 e dimensione dei byte; il permalink Git identifica inoltre la versione nel repository. Il limite per artefatto è 4 MiB. File grandi e binari richiedono un adattatore di storage distinto: non vengono caricati da questo importatore. La serializzazione canonica dei record usa un hash distinto.
+Il JSON sorgente è scomposto soltanto nelle collezioni registrate dal manifest. Tutti gli altri campi, incluse copertura, limiti, esclusioni e stati di acquisizione, restano nei metadati. Ricomponendo metadati e collezioni ordinate si deve ottenere lo stesso valore JSON dell'input. Per questi JSON di dimensioni limitate si conserva anche il testo UTF-8 originale nel database, con vincoli PostgreSQL che verificano hash SHA-256 e dimensione dei byte; il permalink Git identifica inoltre la versione nel repository. Il limite per artefatto è 4 MiB. File grandi e binari richiedono un adattatore di storage distinto: non vengono caricati da questo importatore. La serializzazione canonica dei record usa un hash distinto.
 
 ## Scrittura e riconciliazione
 

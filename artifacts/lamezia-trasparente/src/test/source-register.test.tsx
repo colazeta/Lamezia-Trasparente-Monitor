@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import axe from "axe-core";
 import { DATA_SOURCES } from "@/data/dataSources";
 import { SOURCE_HEALTH, SOURCE_STATUS_LABELS } from "@/data/sourceHealth";
+import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
+import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
 import { FontiDati } from "@/pages/FontiDati";
 import { StatoMonitoraggio } from "@/pages/StatoMonitoraggio";
 
@@ -85,6 +87,31 @@ describe("Registri delle fonti", () => {
     expect(
       within(climate).getByRole("link", { name: "Apri nella piattaforma" }),
     ).toHaveAttribute("href", expect.stringContaining("dataset="));
+  });
+  it("keeps the historic Albo accessible but out of recurring review needs", () => {
+    window.history.replaceState(null, "", "/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const filter = screen.getByRole("combobox", { name: "Stato della fonte" });
+    const historical = screen.getByRole("heading", { name: /acquisizione storica Tinnvision/ });
+    const row = historical.closest("article")!;
+    expect(within(row).getByText("Archivio storico")).toBeVisible();
+    expect(within(row).getByText("Rilevazione storica")).toBeVisible();
+    fireEvent.change(filter, { target: { value: "verifica" } });
+    expect(screen.queryByRole("heading", { name: /acquisizione storica Tinnvision/ })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Albo corrente" })).toBeVisible();
+    fireEvent.change(filter, { target: { value: "archived" } });
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("article")).toHaveTextContent("Tinnvision");
+  });
+  it("shows the OpenCUP acquisition balance before expanding its source row", () => {
+    window.history.replaceState(null, "", "/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const heading = screen.getByRole("heading", { name: /progetti PNRR/ });
+    const row = heading.closest("article")!;
+    const { coverage } = pnrr;
+    expect(within(row).getByText(`OpenCUP: ${coverage.projects_with_opencup_fresh} aggiornati · ${coverage.projects_with_opencup_stale} conservati non aggiornati · ${coverage.projects_pending_opencup} in attesa.`)).toBeVisible();
+    if (!pnrrVerificationFor(pnrr)) expect(within(row).getByText("Ultima evidenza")).toBeVisible();
+    expect(row.querySelector("details")).not.toHaveAttribute("open");
   });
   for (const [path, Page] of [
     ["/fonti-dati", FontiDati],

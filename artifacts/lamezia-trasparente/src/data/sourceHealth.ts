@@ -9,17 +9,22 @@ import demographicTrend from "./generated/lameziaDemographicTrend.json";
 import familiesChildren from "./generated/lameziaFamiliesChildren.json";
 import foreignResidents from "./generated/lameziaForeignResidentsAgeSex.json";
 import canonicalSnapshot from "../../../../data/public/canonical/civic-snapshot.json";
-const pnrrProjects=canonicalSnapshot.pnrr;
+import type { LameziaPnrrStaticDataset } from "./lameziaPnrr";
+import { pnrrVerificationFor } from "./lameziaPnrrVerification";
 import householdComposition from "../../../api-server/src/data/lameziaHouseholdComposition2023.json";
 import { OPEN_DATA_THEME_LIBRARY } from "./opendataThemeCategories";
 import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "./lameziaOpenDataSeriesStatus";
+
+const pnrrProjects = canonicalSnapshot.pnrr as LameziaPnrrStaticDataset;
+const pnrrReceipt = pnrrVerificationFor(pnrrProjects);
 
 export type SourceHealthStatus =
   | "ok"
   | "warning"
   | "stale"
   | "error"
-  | "missing";
+  | "missing"
+  | "archived";
 export type SourceHealthType = "acquisition" | "dataset" | "catalogue";
 export type SourceHealthPriority = "alta" | "media" | "bassa";
 
@@ -37,9 +42,11 @@ export type SourceHealthItem = {
   status: SourceHealthStatus;
   statusReason: string;
   lastCheckedAt: string | null;
+  checkKind?: "materialization";
+  summaryNote?: string;
   lastUpdatedAt: string | null;
   traceabilityScore: number;
-  freshnessScore: number;
+  freshnessScore: number | null;
   metricLabel: string;
   evidenceLabel: string;
   expectedRefresh: string;
@@ -72,7 +79,12 @@ export const SOURCE_STATUS_LABELS: Record<SourceHealthStatus, string> = {
   stale: "In ritardo",
   error: "Controllo tecnico non riuscito",
   missing: "Evidenza non disponibile",
+  archived: "Archivio storico",
 };
+
+export function sourceNeedsReview(status: SourceHealthStatus): boolean {
+  return status !== "ok" && status !== "archived";
+}
 
 export const SOURCE_TYPE_LABELS: Record<SourceHealthType, string> = {
   acquisition: "Acquisizione ufficiale",
@@ -215,9 +227,12 @@ function average(
   items: SourceHealthItem[],
   key: "traceabilityScore" | "freshnessScore",
 ) {
-  if (items.length === 0) return 0;
+  const values = items
+    .map((item) => item[key])
+    .filter((value): value is number => value !== null);
+  if (values.length === 0) return 0;
   return clampScore(
-    items.reduce((total, item) => total + item[key], 0) / items.length,
+    values.reduce((total, value) => total + value, 0) / values.length,
   );
 }
 
@@ -262,6 +277,9 @@ function buildOpenDataHealthItem({
   metricLabel,
   cautionNote,
   evidenceValues,
+  checkKind,
+  summaryNote,
+  coverageWarning,
   evidenceLabel =
     "Snapshot JSON generato dalla pipeline locale con metadati di fonte separati e versionati.",
 }: {
@@ -277,6 +295,9 @@ function buildOpenDataHealthItem({
   metricLabel: string;
   cautionNote: string;
   evidenceValues: unknown[];
+  checkKind?: SourceHealthItem["checkKind"];
+  summaryNote?: string;
+  coverageWarning?: string;
   evidenceLabel?: string;
 }): SourceHealthItem {
   const traceability = evidenceCompleteness(evidenceValues);
@@ -284,9 +305,14 @@ function buildOpenDataHealthItem({
     value: checkedAt,
     expectedDays,
     traceability,
+    hasWarnings: Boolean(coverageWarning),
     sourceCheckFailed: LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(datasetId)?.source_check_status === "failed",
   });
 
+  const reason =
+    assessment.status === "warning" && coverageWarning
+      ? coverageWarning
+      : assessment.reason;
   return {
     id,
     openDataDatasetId: datasetId,
@@ -294,8 +320,14 @@ function buildOpenDataHealthItem({
     sourceType: "dataset",
     priority,
     status: assessment.status,
-    statusReason: assessment.reason,
+    statusReason:
+      reason +
+      (checkKind === "materialization"
+        ? " La data indica l’ultima evidenza salvata, non l’orario dell’ultimo tentativo."
+        : ""),
     lastCheckedAt: checkedAt,
+    checkKind,
+    summaryNote,
     lastUpdatedAt: updatedAt,
     traceabilityScore: traceability,
     freshnessScore: freshnessScore(checkedAt, expectedDays),
@@ -479,13 +511,20 @@ const openDataItems: SourceHealthItem[] = [
     id: "opendata-pnrr-progetti",
     datasetId: "lamezia-pnrr-projects",
     name: "Open Data — progetti PNRR",
-    checkedAt: pnrrProjects.metadata.materialized_at,
+    checkedAt: pnrrReceipt?.checkedAt ?? pnrrProjects.metadata.materialized_at,
+    checkKind: pnrrReceipt ? undefined : "materialization",
+    summaryNote: `OpenCUP: ${pnrrProjects.coverage.projects_with_opencup_fresh} aggiornati · ${pnrrProjects.coverage.projects_with_opencup_stale} conservati non aggiornati · ${pnrrProjects.coverage.projects_pending_opencup} in attesa.`,
+    coverageWarning:
+      pnrrProjects.coverage.projects_with_opencup_fresh <
+      pnrrProjects.coverage.projects_with_cup
+        ? "Le acquisizioni OpenCUP non sono aggiornate per tutti i CUP."
+        : undefined,
     updatedAt: pnrrProjects.metadata.materialized_at,
     sourceUrl: pnrrProjects.metadata.source_url,
     expectedRefresh: pnrrProjects.metadata.update_policy,
     expectedDays: 2,
     priority: "alta",
-    metricLabel: `${pnrrProjects.coverage.projects} progetti; ${pnrrProjects.coverage.projects_with_cup} con CUP; ${pnrrProjects.coverage.projects_with_opencup} arricchiti OpenCUP`,
+    metricLabel: `${pnrrProjects.coverage.projects} progetti; ${pnrrProjects.coverage.projects_with_cup} con CUP; ${pnrrProjects.coverage.projects_with_opencup} con corredo OpenCUP`,
     cautionNote: `${pnrrProjects.metadata.coverage_note} ${pnrrProjects.metadata.caveat}`,
     evidenceLabel:
       "Feed JSON materializzato dalla sezione PNRR comunale, arricchito con OpenCUP e riconciliato agli atti Albo solo tramite CUP condiviso.",
@@ -527,12 +566,6 @@ const openDataItems: SourceHealthItem[] = [
   }),
 ];
 
-const alboAssessment = assessSourceHealth({
-  value: alboLastChecked,
-  expectedDays: 1,
-  traceability: alboTraceability,
-  hasWarnings: ALBO_OPERATIONAL_STATUS.warnings.length > 0,
-});
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -546,12 +579,13 @@ const sources: SourceHealthItem[] = [
     name: "Albo Pretorio — acquisizione storica Tinnvision",
     sourceType: "acquisition",
     priority: "alta",
-    status: alboAssessment.status,
-    statusReason: alboAssessment.reason,
+    status: "archived",
+    statusReason:
+      "Archivio storico non soggetto a cadenza ricorrente; gli avvisi di acquisizione restano consultabili. La rilevazione corrente JCityGov è nel riquadro dedicato.",
     lastCheckedAt: alboLastChecked,
     lastUpdatedAt: ALBO_OPERATIONAL_STATUS.last_update,
     traceabilityScore: alboTraceability,
-    freshnessScore: freshnessScore(alboLastChecked, 1),
+    freshnessScore: null,
     metricLabel: `${ALBO_OPERATIONAL_STATUS.counts.acquired} acquisiti; ${ALBO_OPERATIONAL_STATUS.counts.publishable} pubblicabili`,
     evidenceLabel:
       "Ultima rilevazione storica in XML: conteggi, confronto e classificazione del periodo Tinnvision, non del portale comunale corrente.",
@@ -629,5 +663,5 @@ export const SOURCE_HEALTH: SourceHealthPayload = {
   sources,
   openDataCoverage,
   methodologyNote:
-    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. «Campi compilati» e «Controlli recenti» descrivono i dati tecnici disponibili nella piattaforma; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
+    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. «Campi compilati» include tutte le fonti censite; «Controlli recenti» considera soltanto quelle con cadenza di controllo; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
 };

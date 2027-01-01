@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
 import { sourceSnapshotManifest } from "./sourceSnapshotManifest";
 import {
   planSourceSnapshot,
@@ -160,4 +161,139 @@ test("failed reconciliation rolls back data and leaves a failed attempt rather t
   assert.ok(rollback > statements.indexOf("COMMIT"));
   assert.ok(statements[rollback + 1].includes("status='failed'"));
   assert.ok(!statements.some((s) => s.includes("status='succeeded'")));
+});
+
+test("JCityGov publication observation is not a source edition date", () => {
+  const sources = sourceSnapshotManifest.filter((s) => s.observationKind);
+  assert.equal(sources.length, 3);
+  for (const s of sources) {
+    const bytes = readFileSync(new URL(`../../../${s.path}`, import.meta.url));
+    const p = planSourceSnapshot(s, bytes, commit);
+    assert.equal(p.sourceTimestampRaw, null);
+    assert.equal(p.observation?.kind, s.observationKind);
+    const input = JSON.parse(bytes.toString());
+    assert.equal(
+      p.observation?.value,
+      s.observationKind === "dataset_observed_at"
+        ? input.observedAt
+        : input.records
+            .map((r: any) => r.observedOn)
+            .sort()
+            .at(-1),
+    );
+    if (s.observationKind === "dataset_observed_at")
+      input.observedAt = "2026-02-31T12:00:00.000Z";
+    else input.records[0].observedOn = "2026-02-31";
+    assert.throws(
+      () => planSourceSnapshot(s, Buffer.from(JSON.stringify(input)), commit),
+      /INVALID_.*_OBSERVATION/,
+    );
+  }
+  assert.equal(plan({ items: [], excluded: [] }).observation, null);
+});
+
+test("mixed-provider registry descriptor is corrected from exact predecessor without changing immutable releases", async () => {
+  const descriptor = sourceSnapshotManifest.find(
+    (s) => s.key === "lamezia.albo.jcitygov.registry",
+  )!;
+  const previous = {
+    ...descriptor,
+    ...descriptor.previousDescriptor!,
+    previousDescriptor: undefined,
+  };
+  const bytes = readFileSync(
+    new URL(`../../../${descriptor.path}`, import.meta.url),
+  );
+  const planRegistry = (s: typeof descriptor) =>
+    planSourceSnapshot(s, bytes, commit);
+  assert.deepEqual(
+    new Set(planRegistry(descriptor).records.map((r) => r.payload.source)),
+    new Set(["tinnvision", "jcitygov"]),
+  );
+  const migration = readFileSync(
+    new URL("../migrations/0020_source_snapshot_registry.sql", import.meta.url),
+    "utf8",
+  );
+  const db = new PGlite();
+  const client: SnapshotQueryClient = {
+    query: async (sql, values) =>
+      db.query<Record<string, unknown>>(sql, values),
+  };
+  try {
+    await db.exec(migration);
+    const old = await persistSourceSnapshot(client, planRegistry(previous));
+    const identity = async () =>
+      (
+        await db.query<{
+          id: string;
+          source_key: string;
+          title: string;
+          upstream_urls: string[];
+        }>("SELECT id,source_key,title,upstream_urls FROM source_sources")
+      ).rows;
+    const immutable = async () =>
+      (
+        await db.query(
+          "SELECT id,artifact_id,metadata,collections,source_status,source_timestamp_raw,importer_version FROM source_releases",
+        )
+      ).rows;
+    const before = await identity(),
+      releases = await immutable();
+    const upgraded = await persistSourceSnapshot(
+      client,
+      planRegistry(descriptor),
+    );
+    assert.equal(upgraded.inserted, 0);
+    assert.equal(upgraded.releaseId, old.releaseId);
+    assert.deepEqual(await immutable(), releases);
+    assert.deepEqual(await identity(), [
+      {
+        ...before[0],
+        title: descriptor.title,
+        upstream_urls: descriptor.upstreamUrls,
+      },
+    ]);
+    const repeated = await persistSourceSnapshot(
+      client,
+      planRegistry(descriptor),
+    );
+    assert.equal(repeated.inserted, 0);
+    assert.equal(repeated.releaseId, old.releaseId);
+    await db.query(
+      "UPDATE source_sources SET title='unexplained manual descriptor'",
+    );
+    await assert.rejects(
+      () => persistSourceSnapshot(client, planRegistry(descriptor)),
+      /SNAPSHOT_SOURCE_DESCRIPTOR_CONFLICT/,
+    );
+    assert.deepEqual(await immutable(), releases);
+    assert.equal((await identity())[0].title, "unexplained manual descriptor");
+    const count = (
+      await db.query<{ n: number }>(
+        "SELECT count(*)::int AS n FROM source_records",
+      )
+    ).rows[0].n;
+    assert.equal(count, planRegistry(descriptor).records.length);
+  } finally {
+    await db.close();
+  }
+  const fresh = new PGlite();
+  try {
+    await fresh.exec(migration);
+    const result = await persistSourceSnapshot(
+      {
+        query: async (sql, values) =>
+          fresh.query<Record<string, unknown>>(sql, values),
+      },
+      planRegistry(descriptor),
+    );
+    assert.equal(result.verified, planRegistry(descriptor).records.length);
+    assert.deepEqual(
+      (await fresh.query("SELECT title,upstream_urls FROM source_sources"))
+        .rows,
+      [{ title: descriptor.title, upstream_urls: descriptor.upstreamUrls }],
+    );
+  } finally {
+    await fresh.close();
+  }
 });
