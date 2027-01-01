@@ -337,9 +337,14 @@ try {
     `, [recentHref]));
   } catch (error) {
     await report("Spesa · diagnostica apertura", await run(`
-      return { path: location.pathname, detail: !!document.querySelector("main .contract-detail"),
-        detailHeading: !!document.querySelector("main .contract-detail h1"), trace: window.spesaTrace };
+      const main = document.querySelector("main");
+      return { path: location.pathname, detail: !!main?.querySelector(".contract-detail"),
+        detailHeading: !!main?.querySelector(".contract-detail h1"),
+        loading: !!main?.querySelector(".loading-page"), heading: main?.querySelector("h1")?.textContent?.slice(0,120),
+        mainText: main?.innerText?.slice(0,180), trace: window.spesaTrace };
     `));
+    const errors = await request(session + "/log", "POST", { type: "browser" }).catch(() => []);
+    await report("Spesa · errori console locale", errors.filter(e => e.level === "SEVERE").slice(-8).map(e => ({ level: e.level, message: String(e.message).slice(0,300) })));
     throw error;
   }
   await request(session + "/back", "POST", {});
