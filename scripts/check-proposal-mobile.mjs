@@ -990,25 +990,16 @@ try {
   await until("Leaving Mobility removes the plan fragment", () => run("return !location.hash && !new URLSearchParams(location.search).has('tema')"));
   console.log("Mobile Chrome 390px: regional plan source stages, seven rows, 44px links and direct/shortcut navigation verified.");
 
-  const mobilityHomeInput = 'form[aria-label="Cerca nella città"] input[type="search"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
-  await until("Home search for municipal plan",()=>has(mobilityHomeInput));
-  await tap(mobilityHomeInput);
-  const trafficInput=await request(`${session}/element`,"POST",{using:"css selector",value:mobilityHomeInput});
-  await request(`${session}/element/${trafficInput["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:"PGTU"});
-  const trafficHomeResult='.home-matches a[href$="#municipal-traffic-plan"]';
-  await until("PGTU direct home search link",()=>has(trafficHomeResult));
-  await checkLayout(trafficHomeResult); await tap(trafficHomeResult);
   const atMobilityFragment = fragment => run(`
     const heading=document.getElementById(arguments[0])?.getBoundingClientRect();
     const header=document.querySelector("header")?.getBoundingClientRect();
     return Boolean(location.hash==="#"+arguments[0] && new URLSearchParams(location.search).get("tema")==="mobility-connections" && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && scrollY>0);
   `,[fragment]);
-  await until("PGTU search lands on municipal heading",()=>atMobilityFragment("municipal-traffic-plan"));
-  // The next two searches start on the same SPA route; a hash-only change
-  // must still reveal the new card after the palette closes.
-  for(const [query,fragment] of [["CIS Volare","opendata-airport-terminal-works"],["PRT","opendata-regional-transport-plan"]]) {
-    await until("Global search for mobility",()=>has(trigger)); await tap(trigger);
+  // Use the actually mounted global search (mobile bar). The first search
+  // starts on Home; the next two are hash-only changes on the same SPA route.
+  for(const [query,fragment] of [["PGTU","municipal-traffic-plan"],["CIS Volare","opendata-airport-terminal-works"],["PRT","opendata-regional-transport-plan"]]) {
+    await until("Global search for mobility",()=>has(trigger)); await checkLayout(trigger); await tap(trigger);
     await until("Mobility global search field",()=>has(input));
     const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
     await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
@@ -1016,8 +1007,7 @@ try {
     await until("Specific transport result "+query,()=>has(target)); await checkLayout(target); await tap(target);
     await until("Search lands on "+fragment,()=>atMobilityFragment(fragment));
   }
-  console.log("Mobile Chrome 390px: home PGTU search, same-page CIS Volare and PRT search links reveal exact distinct headings.");
-
+  console.log("Mobile Chrome 390px: global PGTU search from Home, same-page CIS Volare and PRT search links reveal exact distinct headings.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {

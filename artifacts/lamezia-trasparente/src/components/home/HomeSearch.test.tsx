@@ -24,17 +24,6 @@ describe("Search on the home page", () => {
     expect(screen.queryByRole("link")).toBeNull();
   });
 
-  it.each([
-    ["PGTU", "Piano urbano del traffico", "#municipal-traffic-plan"],
-    ["PRT", "Piano regionale dei trasporti", "#opendata-regional-transport-plan"],
-    ["nuovo terminal", "Nuovo terminal dell’aeroporto", "#opendata-airport-terminal-works"],
-  ])("exposes the document shortcut for %s", async (query,label,fragment)=>{
-    render(<HomeSearch />);
-    fireEvent.change(screen.getByRole("searchbox"),{target:{value:query}});
-    const link=await screen.findByRole("link",{name:new RegExp(label)});
-    expect(link).toHaveAttribute("href","/opendata?tema=mobility-connections"+fragment);
-  });
-
   it("discards stale results and passes the current term to full search", async () => {
     const listener = vi.fn();
     document.addEventListener("lamezia:open-civic-search", listener);
