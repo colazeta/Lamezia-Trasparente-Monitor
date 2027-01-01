@@ -177,3 +177,26 @@ it("quiet non perde la copia mensile esistente dopo aver aperto il bilancio annu
   fireEvent.click(screen.getByRole("button",{name:"Mensile"}));
   expect(await screen.findByText(/Ultima edizione ISTAT disponibile/i)).toBeInTheDocument();
 });
+
+
+it("pubblica la copia mensile di settembre, con la nuova base definitiva P02 e date distinte", async () => {
+  const { annualP02Snapshot } = await import("@/data/annualP02Snapshot");
+  expect(monthlyD7bSnapshot.current[0]?.populationStart).toBe(annualP02Snapshot.current.at(-1)?.populationEnd);
+  expect(monthlyD7bSnapshot.current[0]?.populationStart).toBe(67020);
+  expect(monthlyD7bSnapshot.current.at(-1)?.populationEnd).toBe(67085);
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(null, {status: 503})));
+  const client = new QueryClient({defaultOptions:{queries:{retry:false}}});
+  render(<QueryClientProvider client={client}><ChangeDriversPanel /></QueryClientProvider>);
+  fireEvent.click(await screen.findByRole("button", {name:"Mensile"}));
+  const label = await screen.findByText(/Ultima edizione ISTAT disponibile sul portale:/i);
+  expect(label).toHaveTextContent(/gennaio–settembre 2026.*provvisoria.*17 dicembre 2026.*Copia, non servizio corrente/);
+  expect(label.textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(20);
+  const disclosure = screen.getByText("Fonti e metodo", {exact:true});
+  expect(disclosure.closest("details")).not.toHaveAttribute("open");
+  fireEvent.click(disclosure);
+  expect(disclosure.closest("details")).toHaveAttribute("open");
+  expect(disclosure.closest("details")).toHaveTextContent(/Copia verificata il 1 gennaio 2027.*popolazione iniziale di gennaio è definitiva.*mesi successivi sono provvisori/);
+  expect(screen.getByText("2026-01–2026-09 · persone")).toBeInTheDocument();
+  expect(screen.getByText("2026-09 · provvisorio")).toBeInTheDocument();
+  expect(screen.getByRole("link",{name:"Diffusione ISTAT"})).toHaveAttribute("href","https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");
+});

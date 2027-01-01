@@ -141,6 +141,21 @@ try {
       details.scrollWidth <= details.clientWidth + 1;
   `, [censusDetails]));
   console.log("Mobile Chrome 390px: definitive Istat series, touch disclosure and visible proof link.");
+  const d7bBalance = 'section[aria-labelledby="perche-cambia-titolo"]';
+  const d7bSource = d7bBalance + ' a[href="https://demo.istat.it/app/?a=2026&i=D7B&l=it"]';
+  const d7bRelease = d7bBalance + ' a[href="https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/"]';
+  await until("Verified September D7B balance and edition in the demographic sheet", () => run(`
+    const section = document.querySelector(arguments[0]);
+    if (!section) return false;
+    const values = [...section.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim());
+    return section.innerText.includes("gennaio–settembre 2026") &&
+      section.innerText.includes("17 dicembre 2026") && section.innerText.includes("1 gennaio 2027") &&
+      section.innerText.includes("Base di gennaio definitiva") &&
+      values.join("|") === "+65|−157|−144|+366";
+  `, [d7bBalance]));
+  await checkLayout(d7bSource);
+  await checkLayout(d7bRelease);
+  console.log("Mobile Chrome 390px: verified D7B September release, reconciled values and both 44px source links.");
 
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));

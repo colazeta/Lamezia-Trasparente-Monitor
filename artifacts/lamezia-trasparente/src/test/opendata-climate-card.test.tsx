@@ -941,7 +941,15 @@ describe("OpenData climate territory card", () => {
     ).toBeInTheDocument();
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Perché cambia" })).toHaveTextContent(/Dati provvisori ISTAT/);
+    const balance = screen.getByRole("region", { name: "Perché cambia" });
+    expect(balance).toHaveTextContent(/gennaio–settembre 2026.*Dati provvisori ISTAT del 17 dicembre 2026.*1 gennaio 2027/);
+    expect(balance).toHaveTextContent(/Base di gennaio definitiva/);
+    expect(balance.querySelector("p")!.textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(20);
+    expect(within(balance).getByText("+65")).toBeVisible();
+    expect(within(balance).getByText("−157")).toBeVisible();
+    expect(within(balance).getByText("−144")).toBeVisible();
+    expect(within(balance).getByText("+366")).toBeVisible();
+    expect(within(balance).getByRole("link", {name: "Diffusione ISTAT"})).toHaveAttribute("href", "https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");
     // The outage is explicit only alongside the actual verified copies; no placeholder.
     expect(await screen.findByRole("table", { name: "Famiglie e residenti in famiglia per anno" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Composizione delle famiglie nel 2023" })).toBeInTheDocument();
