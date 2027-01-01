@@ -583,7 +583,21 @@ function Method() {
         nessun CUI o CUP comune alle{" "}
         {historicalPurchases.reviewedAgainst.outsideProgramme} voci esaminate.
       </p>
-      <p>Il testo consiliare finale e le eventuali variazioni non sono stati verificati.</p>
+      <p>
+        L’<a href="https://trasparenza.tinnvision.cloud/traspamm/sezioni/interactive/00301390795/213/?idperiodosezioni=2">
+          elenco delle delibere del Consiglio
+        </a>{" "}
+        registra il DUP approvato il 22 aprile 2024 (delibera 8). Il testo
+        consiliare finale e gli allegati degli acquisti non sono stati verificati.
+      </p>
+      <p>
+        Il{" "}<a href="https://trasparenza.tinnvision.cloud/traspamm/sezioni/00301390795/236/?idperiodosezioni=2&amp;idannopubblicazione=2024&amp;rows=10&amp;page=1">
+          repertorio delle opere pubbliche
+        </a>{" "}
+        indica una prima variazione approvata il 30 luglio 2024 e una seconda
+        adottata il 20 dicembre 2024. Gli allegati delle due variazioni non sono
+        stati verificati in questo confronto.
+      </p>
       <p>
         I dati ANAC non coprono tutti gli affidamenti del Comune. Un affidamento
         piccolo può dipendere da una voce più grande senza dichiararlo.
