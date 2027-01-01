@@ -248,6 +248,114 @@ try {
   const retained = await run("return document.querySelector(arguments[0]).value === 'albo'", [search]);
   await report("Ricerca Esplora", { retained });
   assert.ok(retained, "Lost search after history traversal");
+
+  // HomeContracts arrives asynchronously inside the Spesa collection. The
+  // remembered row must receive focus when it becomes available, not only
+  // when the collection's initial fallback commits.
+  // Local lab-only diagnostics identify who moves focus and whether history
+  // captured the source. Never retain query text, full history state or data.
+  await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
+    window.spesaTrace = [];
+    function trace(kind, target, recorded) {
+      if (!location.pathname.startsWith("/esplora/spesa") && !location.pathname.startsWith("/contratti/")) return;
+      if (spesaTrace.length >= 60) spesaTrace.shift();
+      spesaTrace.push({ kind, at: Math.round(performance.now()), path: location.pathname,
+        tag: target?.tagName, id: target?.id, href: target?.getAttribute?.("href"), recorded });
+    }
+    for (const kind of ["focusin", "pointerdown", "keydown", "wheel", "touchstart", "popstate"])
+      window.addEventListener(kind, e => trace(kind, e.target, !!history.state?.lumeraList), true);
+    const focus = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (...args) {
+      trace("focus-call", this, !!history.state?.lumeraList);
+      return focus.apply(this, args);
+    };
+    const replace = history.replaceState.bind(history);
+    history.replaceState = function (state, ...args) {
+      trace("replace-state", document.activeElement, !!state?.lumeraList);
+      return replace(state, ...args);
+    };
+  ` });
+  await go("/esplora/spesa");
+  const recent = 'main .spesa-recent li a[href^="/contratti/"]';
+  await wait(recent);
+  const recentHref = await run(`
+    const links = [...document.querySelectorAll(arguments[0])];
+    return links.at(-1).getAttribute("href");
+  `, [recent]);
+  const recentTarget = 'main .spesa-recent a[href="' + recentHref + '"]';
+  const recentCoords = await point(recentTarget);
+  const recentOrigin = await run(`
+    return { top: document.querySelector(arguments[0]).getBoundingClientRect().top,
+      path: location.pathname + location.search };
+  `, [recentTarget]);
+  await touch(...recentCoords);
+  await until("Contract navigation started", () => run(`
+    return (location.pathname === arguments[0] || location.pathname === arguments[0] + "/") && !!document.querySelector("main h1");
+  `, [recentHref]));
+  await request(session + "/back", "POST", {});
+  try {
+    await until("Recent contract focus restored", () => run(`
+      const link = document.querySelector(arguments[0]);
+      return link && document.activeElement === link && location.pathname + location.search === arguments[1];
+    `, [recentTarget, recentOrigin.path]));
+  } catch (error) {
+    await report("Spesa · diagnostica ritorno", await run(`
+      const link = document.querySelector(arguments[0]);
+      return { path: location.pathname, found: !!link, activeTag: document.activeElement?.tagName,
+        activeId: document.activeElement?.id, activeHref: document.activeElement?.getAttribute("href"),
+        rememberedEntry: !!history.state?.lumeraList, scrollY,
+        top: link?.getBoundingClientRect().top, originTop: arguments[1],
+        expectedPath: arguments[2], trace: window.spesaTrace };
+    `, [recentTarget, recentOrigin.top, recentOrigin.path]));
+    throw error;
+  }
+  await sleep(350);
+  const recentReturn = await run(`
+    const link = document.querySelector(arguments[0]);
+    return { focused: document.activeElement === link,
+      deltaPx: Math.round(Math.abs(link.getBoundingClientRect().top - arguments[1])) };
+  `, [recentTarget, recentOrigin.top]);
+  await report("Spesa · ritorno dal fascicolo", recentReturn);
+  assert.ok(recentReturn.focused && recentReturn.deltaPx <= 8, "Lost recent-contract context");
+
+  // Also traverse after the detail route really commits (not a retained
+  // Spesa heading). The offline Vite preview does not run the Pages API
+  // worker; the mounted detail wrapper is the testable navigation boundary,
+  // regardless of whether its separate data request settles.
+  const settledCoords = await point(recentTarget);
+  await until("Recent contract tappable", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return link?.contains(document.elementFromPoint(arguments[1], arguments[2]));
+  `, [recentTarget, ...settledCoords]));
+  const settledTop = await run(`return document.querySelector(arguments[0]).getBoundingClientRect().top`, [recentTarget]);
+  await touch(...settledCoords);
+  try {
+    await until("Contract route committed", () => run(`
+      const detail = document.querySelector("main .contract-detail");
+      return (location.pathname === arguments[0] || location.pathname === arguments[0] + "/")
+        && detail?.getClientRects().length > 0;
+    `, [recentHref]));
+  } catch (error) {
+    await report("Spesa · diagnostica apertura", await run(`
+      return { path: location.pathname, detail: !!document.querySelector("main .contract-detail"),
+        detailHeading: !!document.querySelector("main .contract-detail h1"), trace: window.spesaTrace };
+    `));
+    throw error;
+  }
+  await request(session + "/back", "POST", {});
+  await until("Recent contract focus restored after detail route", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return link && document.activeElement === link && location.pathname + location.search === arguments[1];
+  `, [recentTarget, recentOrigin.path]));
+  await sleep(350);
+  const settledReturn = await run(`
+    const link = document.querySelector(arguments[0]);
+    return { focused: document.activeElement === link,
+      deltaPx: Math.round(Math.abs(link.getBoundingClientRect().top - arguments[1])) };
+  `, [recentTarget, settledTop]);
+  await report("Spesa · ritorno dal percorso montato", settledReturn);
+  assert.ok(settledReturn.focused && settledReturn.deltaPx <= 8, "Lost settled recent-contract context");
+
   await go("/atlante-territoriale/");
   const map = "main .leaflet-container";
   await wait(map);
