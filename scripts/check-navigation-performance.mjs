@@ -248,6 +248,41 @@ try {
   const retained = await run("return document.querySelector(arguments[0]).value === 'albo'", [search]);
   await report("Ricerca Esplora", { retained });
   assert.ok(retained, "Lost search after history traversal");
+
+  // HomeContracts arrives asynchronously inside the Spesa collection. The
+  // remembered row must receive focus when it becomes available, not only
+  // when the collection's initial fallback commits.
+  await go("/esplora/spesa");
+  const recent = 'main .spesa-recent li a[href^="/contratti/"]';
+  await wait(recent);
+  const recentHref = await run(`
+    const links = [...document.querySelectorAll(arguments[0])];
+    return links.at(-1).getAttribute("href");
+  `, [recent]);
+  const recentTarget = 'main .spesa-recent a[href="' + recentHref + '"]';
+  const recentCoords = await point(recentTarget);
+  const recentOrigin = await run(`
+    return { top: document.querySelector(arguments[0]).getBoundingClientRect().top,
+      path: location.pathname + location.search };
+  `, [recentTarget]);
+  await touch(...recentCoords);
+  await until("Contract dossier", () => run(`
+    return (location.pathname === arguments[0] || location.pathname === arguments[0] + "/") && !!document.querySelector("main h1");
+  `, [recentHref]));
+  await request(session + "/back", "POST", {});
+  await until("Recent contract focus restored", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return link && document.activeElement === link && location.pathname + location.search === arguments[1];
+  `, [recentTarget, recentOrigin.path]));
+  await sleep(350);
+  const recentReturn = await run(`
+    const link = document.querySelector(arguments[0]);
+    return { focused: document.activeElement === link,
+      deltaPx: Math.round(Math.abs(link.getBoundingClientRect().top - arguments[1])) };
+  `, [recentTarget, recentOrigin.top]);
+  await report("Spesa · ritorno dal fascicolo", recentReturn);
+  assert.ok(recentReturn.focused && recentReturn.deltaPx <= 8, "Lost recent-contract context");
+
   await go("/atlante-territoriale/");
   const map = "main .leaflet-container";
   await wait(map);

@@ -69,24 +69,63 @@ export function useListReturn() {
 
   useLayoutEffect(() => {
     if (!saved || saved.source !== location.href) return;
-    const link = Array.from(root.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [])
-      .find(a => a.href === saved.target);
-    if (link) {
+    const point = saved;
+    const container = root.current;
+    const findLink = () => Array.from(container?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [])
+      .find(a => a.href === point.target);
+    let link = findLink();
+    let frame = 0;
+    let observer: MutationObserver | undefined;
+    let timer: number | undefined;
+    const interactionEvents = ["pointerdown", "keydown", "wheel", "touchstart", "focusin"] as const;
+    const align = () => {
+      if (location.href !== point.source) return;
+      const top = link?.isConnected
+        ? window.scrollY + link.getBoundingClientRect().top - point.top
+        : point.y;
+      if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
+    };
+    function stopWaiting() {
+      observer?.disconnect();
+      if (timer !== undefined) window.clearTimeout(timer);
+      for (const event of interactionEvents) document.removeEventListener(event, stopWaiting, true);
+      cancelAnimationFrame(frame);
+    }
+    function alignAfterCommit() {
+      cancelAnimationFrame(frame);
+      align();
+      // A traversal can reapply native scroll after React commits the list.
+      frame = requestAnimationFrame(align);
+    }
+    function restore() {
+      if (!link || location.href !== point.source) return;
+      stopWaiting();
       const details = link.closest("details");
       if (details) details.open = true;
       link.focus({ preventScroll: true });
+      alignAfterCommit();
     }
-    const align = () => {
-      if (location.href !== saved.source) return;
-      const top = link?.isConnected
-        ? window.scrollY + link.getBoundingClientRect().top - saved.top
-        : saved.y;
-      if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
-    };
-    align();
-    // A traversal can reapply native scroll after React commits the list.
-    const frame = requestAnimationFrame(align);
-    return () => cancelAnimationFrame(frame);
+    if (link) restore();
+    else {
+      alignAfterCommit();
+      if (container) {
+        // A lazy collection can initially commit its fallback before the saved
+        // row exists. Watch only this collection, stop after one restoration,
+        // and never take control back from the reader after they interact.
+        observer = new MutationObserver(() => {
+          if (location.href !== point.source || !container.isConnected) {
+            stopWaiting();
+            return;
+          }
+          link = findLink();
+          if (link) restore();
+        });
+        observer.observe(container, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+        for (const event of interactionEvents) document.addEventListener(event, stopWaiting, { capture: true, passive: true });
+        timer = window.setTimeout(stopWaiting, 3000);
+      }
+    }
+    return stopWaiting;
   }, [saved]);
 
   return { value, setValue, root, remember, id };

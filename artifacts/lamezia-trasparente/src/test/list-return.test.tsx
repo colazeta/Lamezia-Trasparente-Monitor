@@ -1,13 +1,13 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { returnToList, useListReturn } from "@/components/layout/useListReturn";
 
-function List() {
+function List({ ready = true }: { ready?: boolean }) {
   const { root, remember, setValue, value, id } = useListReturn();
   return (
     <div ref={root} onClickCapture={remember}>
       <input value={value} onChange={(e) => setValue(e.target.value)} />
-      <a href="/detail" data-entry={id} onClick={(e) => e.preventDefault()}>Record</a>
+      {ready && <a href="/detail" data-entry={id} onClick={(e) => e.preventDefault()}>Record</a>}
     </div>
   );
 }
@@ -61,4 +61,61 @@ it("only traverses history for the matching direct visit", () => {
   history.replaceState({ lumeraFrom }, "", "/related");
   fireEvent.click(link);
   expect(back).toHaveBeenCalledTimes(1);
+});
+
+function rememberRecord() {
+  history.replaceState(null, "", "/list");
+  const list = render(<List />);
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "query" } });
+  fireEvent.click(screen.getByRole("link"));
+  list.unmount();
+}
+
+it("restores focus when the remembered link is rendered late", async () => {
+  rememberRecord();
+  const view = render(<List ready={false} />);
+  expect(screen.getByRole("textbox")).toHaveValue("query");
+  expect(screen.queryByRole("link")).toBeNull();
+  view.rerender(<List />);
+  await waitFor(() => expect(screen.getByRole("link")).toHaveFocus());
+});
+
+it("does not steal focus after the reader resumes interacting", async () => {
+  rememberRecord();
+  const view = render(<List ready={false} />);
+  const input = screen.getByRole("textbox");
+  input.focus();
+  fireEvent.keyDown(input, { key: "Tab" });
+  await act(async () => view.rerender(<List />));
+  expect(input).toHaveFocus();
+  expect(screen.getByRole("link")).not.toHaveFocus();
+});
+
+it("does not restore late links from another route", async () => {
+  rememberRecord();
+  const view = render(<List ready={false} />);
+  history.replaceState(null, "", "/another");
+  await act(async () => view.rerender(<List />));
+  expect(screen.getByRole("link")).not.toHaveFocus();
+});
+
+it("does not focus a late link after the reader scrolls", async () => {
+  rememberRecord();
+  const view = render(<List ready={false} />);
+  fireEvent.wheel(screen.getByRole("textbox"), { deltaY: 100 });
+  await act(async () => view.rerender(<List />));
+  expect(screen.getByRole("link")).not.toHaveFocus();
+});
+
+it("bounds the wait for a missing link", async () => {
+  vi.useFakeTimers();
+  try {
+    rememberRecord();
+    const view = render(<List ready={false} />);
+    act(() => vi.advanceTimersByTime(3100));
+    await act(async () => view.rerender(<List />));
+    expect(screen.getByRole("link")).not.toHaveFocus();
+  } finally {
+    vi.useRealTimers();
+  }
 });
