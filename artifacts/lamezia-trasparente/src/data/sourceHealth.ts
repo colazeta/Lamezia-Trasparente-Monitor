@@ -19,7 +19,8 @@ export type SourceHealthStatus =
   | "warning"
   | "stale"
   | "error"
-  | "missing";
+  | "missing"
+  | "archived";
 export type SourceHealthType = "acquisition" | "dataset" | "catalogue";
 export type SourceHealthPriority = "alta" | "media" | "bassa";
 
@@ -39,7 +40,7 @@ export type SourceHealthItem = {
   lastCheckedAt: string | null;
   lastUpdatedAt: string | null;
   traceabilityScore: number;
-  freshnessScore: number;
+  freshnessScore: number | null;
   metricLabel: string;
   evidenceLabel: string;
   expectedRefresh: string;
@@ -72,7 +73,12 @@ export const SOURCE_STATUS_LABELS: Record<SourceHealthStatus, string> = {
   stale: "In ritardo",
   error: "Controllo tecnico non riuscito",
   missing: "Evidenza non disponibile",
+  archived: "Archivio storico",
 };
+
+export function sourceNeedsReview(status: SourceHealthStatus): boolean {
+  return status !== "ok" && status !== "archived";
+}
 
 export const SOURCE_TYPE_LABELS: Record<SourceHealthType, string> = {
   acquisition: "Acquisizione ufficiale",
@@ -215,9 +221,12 @@ function average(
   items: SourceHealthItem[],
   key: "traceabilityScore" | "freshnessScore",
 ) {
-  if (items.length === 0) return 0;
+  const values = items
+    .map((item) => item[key])
+    .filter((value): value is number => value !== null);
+  if (values.length === 0) return 0;
   return clampScore(
-    items.reduce((total, item) => total + item[key], 0) / items.length,
+    values.reduce((total, value) => total + value, 0) / values.length,
   );
 }
 
@@ -527,12 +536,6 @@ const openDataItems: SourceHealthItem[] = [
   }),
 ];
 
-const alboAssessment = assessSourceHealth({
-  value: alboLastChecked,
-  expectedDays: 1,
-  traceability: alboTraceability,
-  hasWarnings: ALBO_OPERATIONAL_STATUS.warnings.length > 0,
-});
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -546,12 +549,13 @@ const sources: SourceHealthItem[] = [
     name: "Albo Pretorio — acquisizione storica Tinnvision",
     sourceType: "acquisition",
     priority: "alta",
-    status: alboAssessment.status,
-    statusReason: alboAssessment.reason,
+    status: "archived",
+    statusReason:
+      "Archivio storico non soggetto a cadenza ricorrente; gli avvisi di acquisizione restano consultabili. La rilevazione corrente JCityGov è nel riquadro dedicato.",
     lastCheckedAt: alboLastChecked,
     lastUpdatedAt: ALBO_OPERATIONAL_STATUS.last_update,
     traceabilityScore: alboTraceability,
-    freshnessScore: freshnessScore(alboLastChecked, 1),
+    freshnessScore: null,
     metricLabel: `${ALBO_OPERATIONAL_STATUS.counts.acquired} acquisiti; ${ALBO_OPERATIONAL_STATUS.counts.publishable} pubblicabili`,
     evidenceLabel:
       "Ultima rilevazione storica in XML: conteggi, confronto e classificazione del periodo Tinnvision, non del portale comunale corrente.",
@@ -629,5 +633,5 @@ export const SOURCE_HEALTH: SourceHealthPayload = {
   sources,
   openDataCoverage,
   methodologyNote:
-    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. «Campi compilati» e «Controlli recenti» descrivono i dati tecnici disponibili nella piattaforma; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
+    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. «Campi compilati» include tutte le fonti censite; «Controlli recenti» considera soltanto quelle con cadenza di controllo; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
 };
