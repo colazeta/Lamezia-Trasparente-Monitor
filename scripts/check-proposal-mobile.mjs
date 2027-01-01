@@ -979,7 +979,9 @@ try {
   const pgtu='section[aria-labelledby="municipal-traffic-plan"]';
   await until("Municipal PGTU public consultation is distinct from regional approval",()=>run(`
     const card=document.querySelector(arguments[0]);
-    return Boolean(card && card.innerText.includes("oltre 450 questionari compilati") && card.innerText.includes("19 marzo 2026") && card.innerText.includes("Nessun atto di adozione o approvazione successiva verificato") && card.querySelectorAll('a').length===2);
+    const day = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    const current = day >= "2027-01-02" && day <= "2027-02-01";
+    return Boolean(card && card.innerText.includes("oltre 450 questionari compilati") && card.innerText.includes("19 marzo 2026") && card.innerText.includes(current ? "nessun atto di adozione o approvazione successiva verificato" : "il controllo datato va rinnovato") && card.querySelectorAll('a').length===2);
   `,[pgtu]));
   await checkLayout(pgtu+' a[href$="/1968862"]');
   await checkLayout(pgtu+' a[href$="/161099"]');

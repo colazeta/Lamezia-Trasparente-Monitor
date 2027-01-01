@@ -1,10 +1,30 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { MUNICIPAL_TRAFFIC_PLAN, REGIONAL_TRANSPORT_PLAN } from "@/data/regionalTransportPlan2026";
+import { DATED_CHECK_DAYS, daysAfter, isCurrent, nextRomeDayBoundary } from "@/lib/scadenze";
 
 const linkClass = "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
-export function RegionalTransportPlan() {
+export function RegionalTransportPlan({ now }: { now?: Date } = {}) {
+  const [clock, setClock] = useState(() => new Date());
+  useEffect(() => {
+    if (now) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function refresh() {
+      if (timer !== undefined) clearTimeout(timer);
+      const current = new Date();
+      setClock(current);
+      timer = setTimeout(refresh, nextRomeDayBoundary(current) - current.getTime());
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      if (timer !== undefined) clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, [now]);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const frame=window.requestAnimationFrame(()=>{
@@ -14,6 +34,7 @@ export function RegionalTransportPlan() {
   },[]);
   const plan=REGIONAL_TRANSPORT_PLAN;
   const municipal=MUNICIPAL_TRAFFIC_PLAN;
+  const municipalCheckCurrent = isCurrent({ from: municipal.verifiedOn, until: daysAfter(municipal.verifiedOn, DATED_CHECK_DAYS) }, now ?? clock);
   return <section aria-labelledby="opendata-regional-transport-plan" className="mb-6 border-t border-border py-4 sm:py-5">
     <p className="text-xs font-semibold text-primary">Programmazione regionale · atto approvato</p>
     <h2 id="opendata-regional-transport-plan" className="title-block mt-1 scroll-mt-24 text-foreground" tabIndex={-1} ref={heading}>Lamezia nel Piano regionale dei trasporti</h2>
@@ -38,7 +59,7 @@ export function RegionalTransportPlan() {
       <p className="text-xs font-semibold text-primary">Programmazione comunale · consultazione conclusa</p>
       <h3 id="municipal-traffic-plan" className="mt-1 text-base font-semibold text-foreground">Piano urbano del traffico di Lamezia (PGTU)</h3>
       <p className="mt-2 text-sm text-muted-foreground">Il Comune ha avviato l’aggiornamento del piano redatto nel {municipal.previousPlanYear}. La raccolta dei questionari si è chiusa il <time dateTime={municipal.consultationClosedOn}>19 marzo 2026</time>: oltre {municipal.responsesMoreThan} questionari compilati, secondo il comunicato comunale del <time dateTime={municipal.announcementOn}>20 marzo</time>.</p>
-      <p className="mt-2 text-sm font-medium text-foreground">La consultazione non equivale all’adozione del nuovo piano. Nessun atto di adozione o approvazione successiva verificato nelle fonti consultate; non risultano qui nuove regole di circolazione.</p>
+      <p className="mt-2 text-sm font-medium text-foreground">La consultazione non equivale all’adozione del nuovo piano. {municipalCheckCurrent ? "Al 2 gennaio 2027, nessun atto di adozione o approvazione successiva verificato nelle fonti consultate." : "Per lo stato successivo consulta le fonti comunali: il controllo datato va rinnovato."}</p>
       <div className="mt-1 flex flex-wrap gap-x-4">
         <a className={linkClass} href={municipal.consultationUrl}>Esito del questionario (Comune)<ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
         <a className={linkClass} href={municipal.informationUrl}>Pagina del PGTU (Comune)<ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
