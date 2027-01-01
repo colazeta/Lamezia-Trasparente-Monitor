@@ -158,6 +158,40 @@ describe("SOURCE_HEALTH", () => {
     }
   });
 
+  it("distinguishes integrity-only checks from source freshness", () => {
+    const value = new Date().toISOString();
+    expect(assessSourceHealth({
+      value, expectedDays: 45, traceability: 100, sourceIntegrityOnly: true,
+    })).toMatchObject({
+      status: "warning", reason: expect.stringMatching(/integrità.*copia.*fonte/i),
+    });
+    expect(assessSourceHealth({
+      value: "2020-01-01T00:00:00Z", expectedDays: 45, traceability: 100, sourceIntegrityOnly: true,
+    }).status).toBe("stale");
+    expect(assessSourceHealth({
+      value, expectedDays: 45, traceability: 100, sourceIntegrityOnly: true, sourceCheckFailed: true,
+    }).status).toBe("error");
+  });
+
+  it("never promotes the integrity-only airport snapshot to a source check", () => {
+    for (const series of LAMEZIA_OPEN_DATA_SERIES.filter(s => s.source_check_status === "integrity_only")) {
+      const row = SOURCE_HEALTH.sources.find(s => s.openDataDatasetId === series.id);
+      if (!row) continue;
+      expect(row.status).not.toBe("ok");
+      expect(row.checkKind).toBe("materialization");
+      expect(row.lastCheckedAt).toBe(series.materialised_at);
+      expect(row.summaryNote).toMatch(/integrità.*copia.*fonte/i);
+    }
+  });
+
+  it("uses saved-evidence dates for generated snapshots, not claimed check times", () => {
+    for (const id of ["atlante-istat-sezioni", "opendata-clima-giornaliero", "opendata-traffico-aeroportuale", "opendata-trend-demografico", "opendata-famiglie-figli", "opendata-residenti-stranieri"]) {
+      const row = SOURCE_HEALTH.sources.find(s => s.id === id);
+      expect(row?.checkKind).toBe("materialization");
+      expect(row?.statusReason).toMatch(/non.*ultimo tentativo/i);
+    }
+  });
+
   it("propagates the series check outcome without fabricating a new check date", () => {
     for (const series of LAMEZIA_OPEN_DATA_SERIES) {
       const row = SOURCE_HEALTH.sources.find(

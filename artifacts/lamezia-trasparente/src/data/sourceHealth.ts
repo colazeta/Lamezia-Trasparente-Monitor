@@ -130,17 +130,19 @@ export function assessSourceHealth({
   traceability,
   hasWarnings = false,
   sourceCheckFailed = false,
+  sourceIntegrityOnly = false,
 }: {
   value: string | null;
   expectedDays: number;
   traceability: number;
   hasWarnings?: boolean;
   sourceCheckFailed?: boolean;
+  sourceIntegrityOnly?: boolean;
 }): { status: SourceHealthStatus; reason: string } {
   if (sourceCheckFailed) {
     return {
       status: "error",
-      reason: "Controllo della fonte non riuscito; ultimo dato verificato conservato. Il manifest non indica l’orario del tentativo.",
+      reason: "Controllo della fonte non riuscito; ultimo dato verificato conservato. Il manifest non indica l’orario dell’ultimo tentativo.",
     };
   }
   if (!value || !Number.isFinite(new Date(value).getTime())) {
@@ -157,6 +159,12 @@ export function assessSourceHealth({
       status: "stale",
       reason:
         "L'ultima evidenza disponibile supera la soglia tecnica prevista dalla cadenza dichiarata.",
+    };
+  }
+  if (sourceIntegrityOnly) {
+    return {
+      status: "warning",
+      reason: "È attestata l’integrità della copia conservata, non il confronto con l’ultima edizione della fonte. Non si può confermare che sia la più recente.",
     };
   }
   if (hasWarnings) {
@@ -301,17 +309,26 @@ function buildOpenDataHealthItem({
   evidenceLabel?: string;
 }): SourceHealthItem {
   const traceability = evidenceCompleteness(evidenceValues);
+  const sourceCheck = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(datasetId)?.source_check_status;
+  const integrityOnly = sourceCheck === "integrity_only";
+  const evidenceKind = integrityOnly ? "materialization" : checkKind;
+  const integrityNote = integrityOnly
+    ? "Verifica d’integrità della copia; controllo diretto della fonte non attestato."
+    : undefined;
   const assessment = assessSourceHealth({
     value: checkedAt,
     expectedDays,
     traceability,
     hasWarnings: Boolean(coverageWarning),
-    sourceCheckFailed: LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(datasetId)?.source_check_status === "failed",
+    sourceCheckFailed: sourceCheck === "failed",
+    sourceIntegrityOnly: integrityOnly,
   });
 
   const reason =
     assessment.status === "warning" && coverageWarning
-      ? coverageWarning
+      ? integrityOnly
+        ? `${assessment.reason} ${coverageWarning}`
+        : coverageWarning
       : assessment.reason;
   return {
     id,
@@ -322,12 +339,12 @@ function buildOpenDataHealthItem({
     status: assessment.status,
     statusReason:
       reason +
-      (checkKind === "materialization"
+      (evidenceKind === "materialization" && sourceCheck !== "failed"
         ? " La data indica l’ultima evidenza salvata, non l’orario dell’ultimo tentativo."
         : ""),
     lastCheckedAt: checkedAt,
-    checkKind,
-    summaryNote,
+    checkKind: evidenceKind,
+    summaryNote: [summaryNote, integrityNote].filter(Boolean).join(" ") || undefined,
     lastUpdatedAt: updatedAt,
     traceabilityScore: traceability,
     freshnessScore: freshnessScore(checkedAt, expectedDays),
@@ -382,6 +399,7 @@ const openDataItems: SourceHealthItem[] = [
     datasetId: climateMetadata.dataset_id,
     name: "Open Data — anomalie climatiche giornaliere",
     checkedAt: climateMetadata.generated_at,
+    checkKind: "materialization",
     updatedAt: climateMetadata.generated_at,
     sourceUrl: climateMetadata.source_url,
     expectedRefresh: climateMetadata.update_policy,
@@ -404,6 +422,7 @@ const openDataItems: SourceHealthItem[] = [
     datasetId: airTrafficMetadata.dataset_id,
     name: "Open Data — traffico aeroportuale mensile",
     checkedAt: airTrafficMetadata.generated_at,
+    checkKind: "materialization",
     updatedAt: airTrafficMetadata.generated_at,
     sourceUrl: airTrafficMetadata.source_url,
     expectedRefresh: airTrafficMetadata.update_policy,
@@ -424,6 +443,7 @@ const openDataItems: SourceHealthItem[] = [
     datasetId: "lamezia-demographic-trend",
     name: "Open Data comunale — trend demografico",
     checkedAt: demographicTrend.metadata.generated_at,
+    checkKind: "materialization",
     updatedAt: demographicTrend.metadata.resource_last_modified,
     sourceUrl: demographicTrend.metadata.source_url,
     expectedRefresh: demographicTrend.metadata.update_policy,
@@ -470,6 +490,7 @@ const openDataItems: SourceHealthItem[] = [
     datasetId: "lamezia-families-children",
     name: "Open Data comunale — famiglie per numero di figli",
     checkedAt: familiesChildren.metadata.generated_at,
+    checkKind: "materialization",
     updatedAt: familiesChildren.metadata.resource_last_modified,
     sourceUrl: familiesChildren.metadata.source_url,
     expectedRefresh: familiesChildren.metadata.update_policy,
@@ -491,6 +512,7 @@ const openDataItems: SourceHealthItem[] = [
     datasetId: "lamezia-foreign-residents-age-sex",
     name: "Open Data comunale — residenti stranieri per età e sesso",
     checkedAt: foreignResidents.metadata.generated_at,
+    checkKind: "materialization",
     updatedAt: foreignResidents.metadata.resource_last_modified,
     sourceUrl: foreignResidents.metadata.source_url,
     expectedRefresh: foreignResidents.metadata.update_policy,
@@ -608,7 +630,8 @@ const sources: SourceHealthItem[] = [
     sourceType: "dataset",
     priority: "alta",
     status: atlanteAssessment.status,
-    statusReason: atlanteAssessment.reason,
+    statusReason: atlanteAssessment.reason + " La data indica l’ultima evidenza salvata, non l’orario dell’ultimo tentativo.",
+    checkKind: "materialization",
     lastCheckedAt: atlanteMetadata.processingDate,
     lastUpdatedAt: atlanteMetadata.processingDate,
     traceabilityScore: atlanteTraceability,
@@ -663,5 +686,5 @@ export const SOURCE_HEALTH: SourceHealthPayload = {
   sources,
   openDataCoverage,
   methodologyNote:
-    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. «Campi compilati» include tutte le fonti censite; «Controlli recenti» considera soltanto quelle con cadenza di controllo; le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
+    "Il registro deriva esclusivamente da manifesti e snapshot versionati nel repository. «Campi compilati» include tutte le fonti censite; «Indice di freschezza» è la media dei punteggi per età delle evidenze rispetto alla cadenza attesa (esclusi gli archivi storici), non la percentuale delle fonti consultate. Le coperture reali restano espresse nelle metriche proprie di ogni dataset. Nessuno di questi valori certifica la completezza assoluta delle fonti esterne o sostituisce la verifica sui documenti originali.",
 };
