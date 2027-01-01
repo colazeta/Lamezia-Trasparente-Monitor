@@ -8,11 +8,12 @@ import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
 import d7b from "@/data/generated/lameziaD7bSnapshot.json";
 import str from "@/data/generated/lameziaIstatStr2026.json";
 import idise from "@/data/generated/lameziaIstatIdise2023.json";
+import idiseContext from "@/data/generated/lameziaIstatIdiseContext2023.json";
 import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(15);
+    expect(SOURCE_HEALTH.sources).toHaveLength(16);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -104,6 +105,14 @@ describe("SOURCE_HEALTH", () => {
     expect(r?.metricLabel).toMatch(/15\/317.*altre non classificate/);
     expect(r?.summaryNote).toMatch(/2 aree, 15 sezioni/);
     expect(r?.openDataDatasetId).toBeUndefined();
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
+  });
+
+  it("keeps elementary indicator comparison separate from the regional IDISE areas", () => {
+    const r=SOURCE_HEALTH.sources.find(s=>s.id==="opendata-istat-idise-context");
+    expect(r).toMatchObject({lastCheckedAt:idiseContext.source.retrievedAt,lastUpdatedAt:"2026-12-09",sourceUrl:idiseContext.source.workbookUrl});
+    expect(r?.metricLabel).toMatch(/4 geografie.*9 indicatori/);
+    expect(r?.route).toMatch(/#idise-confronto$/);
     expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
   });
 

@@ -9,6 +9,7 @@ import demographicTrend from "./generated/lameziaDemographicTrend.json";
 import d7bEvidence from "./generated/lameziaD7bSnapshot.json";
 import strEvidence from "./generated/lameziaIstatStr2026.json";
 import idiseEvidence from "./generated/lameziaIstatIdise2023.json";
+import idiseContext from "./generated/lameziaIstatIdiseContext2023.json";
 import { d7bSnapshotLatestLabel, d7bSnapshotEdition } from "./monthlyD7bSnapshot";
 import familiesChildren from "./generated/lameziaFamiliesChildren.json";
 import foreignResidents from "./generated/lameziaForeignResidentsAgeSex.json";
@@ -678,6 +679,20 @@ const idiseHealth: SourceHealthItem = {
   history:evidenceHistory({checkedAt:idiseEvidence.source.retrievedAt,updatedAt:idiseEvidence.source.regionalEditionDate}),
 };
 
+const idiseContextTraceability = evidenceCompleteness([idiseContext.source.url,idiseContext.source.workbookUrl,idiseContext.source.workbookSha256,idiseContext.source.retrievedAt,idiseContext.geographies]);
+const idiseContextAssessment = assessSourceHealth({value:idiseContext.source.retrievedAt,expectedDays:idiseExpectedDays,traceability:idiseContextTraceability});
+const idiseContextHealth: SourceHealthItem = {
+  id:"opendata-istat-idise-context",name:"Open Data ISTAT — indicatori comunali, provinciali e regionali di disagio",sourceType:"dataset",priority:"media",
+  status:idiseContextAssessment.status,statusReason:idiseContextAssessment.reason,lastCheckedAt:idiseContext.source.retrievedAt,lastUpdatedAt:idiseContext.source.editionDate,
+  traceabilityScore:idiseContextTraceability,freshnessScore:freshnessScore(idiseContext.source.retrievedAt,idiseExpectedDays),
+  summaryNote:"2023: nove indicatori elementari per Lamezia, Catanzaro, Calabria e Italia; nessun confronto dell’indice composito.",
+  metricLabel:"4 geografie · 9 indicatori ufficiali · perimetro di studio esplicito",
+  evidenceLabel:"Quattro righe aggregate dal workbook 9 dicembre, Italia identica nei tre fogli.",
+  expectedRefresh:"Verifica alla nuova diffusione ISTAT; soglia tecnica annuale.",route:"/opendata?dataset=istat-census-sections-lamezia-2023#idise-confronto",sourceUrl:idiseContext.source.workbookUrl,
+  cautionNote:"Dati al 31 dicembre 2023; per ogni tasso diverso denominatore. Il perimetro di studio non equivale all’intera popolazione comunale.",
+  history:evidenceHistory({checkedAt:idiseContext.source.retrievedAt,updatedAt:idiseContext.source.editionDate}),
+};
+
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -743,6 +758,7 @@ const sources: SourceHealthItem[] = [
   d7bHealth,
   strHealth,
   idiseHealth,
+  idiseContextHealth,
 ];
 
 const publishedOpenDataDatasetIds = OPEN_DATA_THEME_LIBRARY.filter(
