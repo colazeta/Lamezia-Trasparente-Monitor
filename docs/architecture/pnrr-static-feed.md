@@ -205,3 +205,9 @@ questo secondo controllo, dopo aver verificato l’identità byte per byte del
 feed controllato con il feed conservato e il confronto con l’edizione pubblica.
 Ulteriori richieste al Comune hanno restituito HTTP 429 e non sono conteggiate
 come verifiche positive.
+
+### Formato monetario scientifico · 1 gennaio 2027
+
+Il testo indicizzato della [scheda OpenCUP C81B21003540001](https://www.opencup.gov.it/portale/web/opencup/home/progetto/-/cup/C81B21003540001), consultato il 1 gennaio, mostra costo e finanziamento pubblico previsto come `1.8618952E7 €`. Il parser precedente non riconosceva l'esponente e lasciava i valori nulli. Il nuovo test riproduce il formato della fonte (18.618.952 euro, senza dedurre i centesimi) e il parser accetta solo notazione scientifica completa, finita, non negativa e rappresentabile, senza interpretare separatori locali o valori malformati come numeri.
+
+La pagina indicizzata non costituisce una nuova acquisizione della scheda ufficiale: l'estratto pubblico conserva 30 corredi non aggiornati, 28 costi e 28 finanziamenti, l'ultimo dato comunale e le sue date. Non si presume che la stessa causa spieghi l'altro CUP con campi mancanti. Il normale flusso aggiornato potrà valorizzare i campi soltanto dopo una nuova lettura valida con i controlli previsti. Nessuna modifica manuale al feed, nessuna richiesta extra a OpenCUP e nessun confronto improprio tra costo previsto e importo finanziato del Comune.
