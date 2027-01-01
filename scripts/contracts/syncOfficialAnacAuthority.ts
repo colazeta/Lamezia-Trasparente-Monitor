@@ -29,7 +29,7 @@ import {
 import { AnacAuthorityCsvMatcher } from "./anacAuthorityCsv";
 import {
   buildRequestedYears,
-  currentAuthorityArchives,
+  archivesForSelectedAuthorityYear,
   mergeAuthorityDiscoveryAttempt,
   periodsToProcess,
   selectHistoricalYearsForRun,
@@ -116,9 +116,9 @@ async function main(): Promise<void> {
     if (!listed.length) catalogUnavailable = true;
     const listedPeriods = listed.map(item => item.period);
     catalogPeriodsByYear.set(year, listedPeriods);
-    const archives = year === currentYear
-      ? currentAuthorityArchives(referenceDate, listed, Math.max(1, refreshCurrentMonths))
-      : listed;
+    const archives = archivesForSelectedAuthorityYear(
+      referenceDate, year, listed, Math.max(1, refreshCurrentMonths),
+    );
     const selected = new Set(periodsToProcess({
       catalogPeriods: archives.map(item => item.period),
       completedPeriods: previous.completedPeriods,
