@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { territoryProfile } from "./memory";
 import { collectStreetSpatialEvidence } from "./street-spatial.mjs";
+import { createHash } from "node:crypto";
+import { readRecentStreetContext, recentContextMethod } from "./street-recent-context";
 import type { SpatialResult } from "./street-areas";
 import { strict as assert } from "node:assert";
 import test from "node:test";
@@ -158,6 +160,96 @@ test("the pinned spatial edition reconciles without changing administrative atte
     ],
     ["quartiere:bella"],
   );
+  // The newer AgID receipt is separate evidence, not a rewrite of the June edition.
+  const microText = read(
+    "artifacts/lamezia-trasparente/src/data/casa/micro.json",
+  );
+  const registerText = read(
+    "data/raw/geo/anncsu_lamezia_stradario_20260602.csv",
+  );
+  const geometryText = read(
+    "data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
+  );
+  const receipt = JSON.parse(
+    read("data/curated/territorio/anncsu-context-20261201.json"),
+  );
+  const sha = (text: string) => createHash("sha256").update(text).digest("hex");
+  const hashes = {
+    microSha256: sha(microText),
+    registerSha256: sha(registerText),
+    censusGeometrySha256: sha(geometryText),
+  };
+  const validate = (r: unknown, h = hashes) =>
+    readRecentStreetContext(
+      r,
+      JSON.parse(microText),
+      registerText,
+      JSON.parse(geometryText).features,
+      index,
+      h,
+    );
+  const recent = validate(receipt);
+  const updated = buildStreetAreaIndex(places, spatial, recent);
+  assert.equal(updated.coverage.linkedRoads, 988);
+  assert.equal(updated.coverage.unresolvedRoads, 90);
+  assert.equal(updated.coverage.sourceAssertions, 3252);
+  assert.equal(updated.coverage.uniquePairs, 3219);
+  assert.equal(updated.coverage.spatialRoads, 892);
+  assert.equal(updated.coverage.documentedRoads, c.documentedRoads);
+  assert.deepEqual(
+    updated.associations.filter((x) => x.method !== recentContextMethod),
+    index.associations,
+  );
+  assert.deepEqual(updated.spatial, index.spatial);
+  assert.equal(updated.recentSpatial?.roads, 17);
+  assert.equal(updated.recentSpatial?.associations, 28);
+  const musolino = streetAreaRelations(updated, "anncsu:1245050");
+  assert.deepEqual(musolino.map((x) => x.areaId).sort(), [
+    "loc:07916010008",
+    "sez:0791600000032",
+  ]);
+  assert.ok(
+    musolino.every(
+      (x) =>
+        x.source.date === "2026-12-01" &&
+        x.extent === "undetermined" &&
+        x.support === "3+",
+    ),
+  );
+  assert.equal(
+    updated.spatial?.dispositions.find((x) => x.odonymId === "anncsu:1245050")
+      ?.status,
+    "disconnected-positions",
+  );
+  assert.throws(
+    () => validate(receipt, { ...hashes, microSha256: "changed" }),
+    /input edition/,
+  );
+  const duplicate = structuredClone(receipt);
+  duplicate.entries[1] = duplicate.entries[0];
+  assert.throws(() => validate(duplicate), /identity or support/);
+  const wrongCount = structuredClone(receipt);
+  wrongCount.entries[0].sameAccessKeys--;
+  assert.throws(() => validate(wrongCount), /identity or support/);
+  const wrongArea = structuredClone(receipt);
+  wrongArea.entries[0].areas = ["sez:0791600000001"];
+  assert.throws(() => validate(wrongArea), /area scope/);
+  const later = structuredClone(index);
+  later.unresolvedIds = later.unresolvedIds.filter(
+    (id) => id !== "anncsu:1245050",
+  );
+  later.coverage.unresolvedRoads--;
+  const laterRecent = readRecentStreetContext(
+    receipt,
+    JSON.parse(microText),
+    registerText,
+    JSON.parse(geometryText).features,
+    later,
+    hashes,
+  );
+  assert.equal(laterRecent.rows.length, 26);
+  assert.ok(laterRecent.rows.every((x) => x.odonymId !== "anncsu:1245050"));
+
   const base = buildCivicIndex([], "street-area-test");
   base.places = places;
   const street = "anncsu:1245818";
@@ -183,7 +275,15 @@ test("the pinned spatial edition reconciles without changing administrative atte
     );
     assert.equal(profile.attention, id === street ? 1 : 0);
   }
-  const graph = civicGraph(enriched)["@graph"];
+  const newStreet="anncsu:1245050";
+  base.records.push({...base.records[0],id:"atto:2",href:"/atto2",placeIds:[newStreet],placeConfidence:{[newStreet]:"alta"}});
+  const revised={...base,streetAreas:updated};
+  for(const id of [newStreet,"loc:07916010008","sez:0791600000032"]){
+    const profile=territoryProfile(revised,new URLSearchParams(),id);
+    assert.deepEqual(profile,territoryProfile(base,new URLSearchParams(),id));
+    assert.equal(profile.attention,id===newStreet?1:0);
+  }
+  const graph = civicGraph(revised)["@graph"];
   const byId = new Map(graph.map((x) => [x["@id"], x]));
   assert.equal(graph.length, byId.size);
   for (const a of graph) {
