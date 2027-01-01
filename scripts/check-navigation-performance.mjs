@@ -318,18 +318,32 @@ try {
   await report("Spesa · ritorno dal fascicolo", recentReturn);
   assert.ok(recentReturn.focused && recentReturn.deltaPx <= 8, "Lost recent-contract context");
 
-  // Also traverse after the dossier really commits. The fast check above
-  // deliberately permits returning while the route chunk is still in flight.
+  // Also traverse after the detail route really commits (not a retained
+  // Spesa heading). The offline Vite preview does not run the Pages API
+  // worker; the mounted detail wrapper is the testable navigation boundary,
+  // regardless of whether its separate data request settles.
   const settledCoords = await point(recentTarget);
+  await until("Recent contract tappable", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return link?.contains(document.elementFromPoint(arguments[1], arguments[2]));
+  `, [recentTarget, ...settledCoords]));
   const settledTop = await run(`return document.querySelector(arguments[0]).getBoundingClientRect().top`, [recentTarget]);
   await touch(...settledCoords);
-  await until("Contract dossier rendered", () => run(`
-    const title = document.querySelector("main .contract-detail h1");
-    return (location.pathname === arguments[0] || location.pathname === arguments[0] + "/")
-      && title?.getClientRects().length > 0;
-  `, [recentHref]));
+  try {
+    await until("Contract route committed", () => run(`
+      const detail = document.querySelector("main .contract-detail");
+      return (location.pathname === arguments[0] || location.pathname === arguments[0] + "/")
+        && detail?.getClientRects().length > 0;
+    `, [recentHref]));
+  } catch (error) {
+    await report("Spesa · diagnostica apertura", await run(`
+      return { path: location.pathname, detail: !!document.querySelector("main .contract-detail"),
+        detailHeading: !!document.querySelector("main .contract-detail h1"), trace: window.spesaTrace };
+    `));
+    throw error;
+  }
   await request(session + "/back", "POST", {});
-  await until("Recent contract focus restored after dossier", () => run(`
+  await until("Recent contract focus restored after detail route", () => run(`
     const link = document.querySelector(arguments[0]);
     return link && document.activeElement === link && location.pathname + location.search === arguments[1];
   `, [recentTarget, recentOrigin.path]));
@@ -339,7 +353,7 @@ try {
     return { focused: document.activeElement === link,
       deltaPx: Math.round(Math.abs(link.getBoundingClientRect().top - arguments[1])) };
   `, [recentTarget, settledTop]);
-  await report("Spesa · ritorno dal fascicolo caricato", settledReturn);
+  await report("Spesa · ritorno dal percorso montato", settledReturn);
   assert.ok(settledReturn.focused && settledReturn.deltaPx <= 8, "Lost settled recent-contract context");
 
   await go("/atlante-territoriale/");
