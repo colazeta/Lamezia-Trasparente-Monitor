@@ -3356,6 +3356,31 @@
         "staticPaths": []
       },
       {
+        "id": "/atti-con-importo",
+        "label": "Atti con importo",
+        "domain": "procurement",
+        "concepts": [
+          "document",
+          "source",
+          "contract"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Appalti",
+        "routes": [
+          "/atti-con-importo"
+        ],
+        "tables": [],
+        "evidence": [
+          "data/curated/atti-con-importo/atti-con-importo.json",
+          "artifacts/lamezia-trasparente/src/data/attiConImporto.ts",
+          "artifacts/lamezia-trasparente/src/pages/AttiConImporto.tsx",
+          "docs/data-sources/atti-con-importo.md"
+        ],
+        "note": "Elenco parziale di atti letti sul PDF dell’Albo. Un importo autorizzato, impegnato o liquidato non è una spesa pagata.",
+        "staticPaths": []
+      },
+      {
         "id": "/pnrr",
         "label": "Progetti PNRR",
         "domain": "projects",
