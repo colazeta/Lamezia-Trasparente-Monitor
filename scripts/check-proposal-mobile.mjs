@@ -1844,6 +1844,18 @@ try {
   await tap('.cr-views [data-mode="Statistiche"]');
   await until("Monthly charts", () => has(".cr-month-grid button[data-month]"));
   assert.equal(await has(".cr-entry"), false, "The statistics view does not repeat the episodes");
+  // The latest editorial update can be in January while all episodes are historical.
+  // Choose an observed year before checking that the category ranking has rows.
+  const statisticsPeriod = '.cr-stat select[aria-label="Periodo delle statistiche"]';
+  assert.equal(await run(`
+    const select = document.querySelector(arguments[0]);
+    select.value = "2026";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    return select.value;
+  `, [statisticsPeriod]), "2026");
+  await until("Observed year selected", () => run(`
+    return document.querySelector(arguments[0])?.value === "2026";
+  `, [statisticsPeriod]));
   const categories = ".cr-stat-nav button:nth-child(2)";
   await checkLayout(categories);
   await tap(categories);
