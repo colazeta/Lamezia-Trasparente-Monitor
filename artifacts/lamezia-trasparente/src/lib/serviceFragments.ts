@@ -7,6 +7,7 @@ export const SERVICE_FRAGMENT_IDS = {
   market: "mercato-via-misiani-gennaio-2027",
   poverty: "buono-servizio-esiti-2026",
   welfare: "tavoli-tematici-welfare",
+  welfareTraining: "formazione-welfare-di-comunita",
   card: "civic-service-notice",
   voucher: "voucher-trasporto-scolastico",
   tax: "rottamazione-quinquies",
