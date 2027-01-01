@@ -124,7 +124,7 @@ function buildPreviews(): Record<string, DatasetPreview> {
     },
     "lamezia-foreign-residents-age-sex": {
       value: count(sum(ages)),
-      unit: "residenti stranieri",
+      unit: `residenti stranieri · Comune ${foreign.metadata.latest_year}`,
       axis: "Da 0 a 90+ anni",
       points: ageRows.map((row, i) => [row[1], ages[i]]),
     },
