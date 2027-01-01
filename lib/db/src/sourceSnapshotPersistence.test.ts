@@ -161,3 +161,32 @@ test("failed reconciliation rolls back data and leaves a failed attempt rather t
   assert.ok(statements[rollback + 1].includes("status='failed'"));
   assert.ok(!statements.some((s) => s.includes("status='succeeded'")));
 });
+
+test("JCityGov publication observation is not a source edition date", () => {
+  const sources = sourceSnapshotManifest.filter((s) => s.observationKind);
+  assert.equal(sources.length, 3);
+  for (const s of sources) {
+    const bytes = readFileSync(new URL(`../../../${s.path}`, import.meta.url));
+    const p = planSourceSnapshot(s, bytes, commit);
+    assert.equal(p.sourceTimestampRaw, null);
+    assert.equal(p.observation?.kind, s.observationKind);
+    const input = JSON.parse(bytes.toString());
+    assert.equal(
+      p.observation?.value,
+      s.observationKind === "dataset_observed_at"
+        ? input.observedAt
+        : input.records
+            .map((r: any) => r.observedOn)
+            .sort()
+            .at(-1),
+    );
+    if (s.observationKind === "dataset_observed_at")
+      input.observedAt = "2026-02-31T12:00:00.000Z";
+    else input.records[0].observedOn = "2026-02-31";
+    assert.throws(
+      () => planSourceSnapshot(s, Buffer.from(JSON.stringify(input)), commit),
+      /INVALID_.*_OBSERVATION/,
+    );
+  }
+  assert.equal(plan({ items: [], excluded: [] }).observation, null);
+});
