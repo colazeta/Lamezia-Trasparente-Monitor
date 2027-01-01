@@ -1156,6 +1156,54 @@ try {
   }
   console.log("Mobile Chrome 390px: voucher on the Avvisi page with deadline, exact ISEE bands, official notice and form, reachable 44px links and no overflow.");
 
+  const cieClock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: `if (/^\\/avvisi\\/?$/.test(location.pathname)) {
+      const RealDate = Date;
+      const fixed = "2027-01-01T12:00:00+01:00";
+      globalThis.Date = class extends RealDate {
+        constructor(...args) { super(...(args.length ? args : [fixed])); }
+        static now() { return RealDate.parse(fixed); }
+      };
+    }`,
+  });
+  const cie = "#carta-identita-cartacea-2027";
+  try {
+    await request(`${session}/url`, "POST", { url: app + "/" });
+    await request(`${session}/url`, "POST", { url: app + "/avvisi/" + cie });
+    await until("CIE update reached by shared URL below mobile header", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const heading = card?.querySelector("h2")?.getBoundingClientRect();
+      const header = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && header &&
+        heading.top >= header.bottom && heading.bottom < innerHeight / 2 && scrollY > 0 &&
+        card.querySelector("time")?.dateTime === "2027-12-31" &&
+        card.innerText.includes("Non valida per l’espatrio dal 3 agosto 2026") &&
+        card.innerText.includes("precedente termine del 31 gennaio 2027") &&
+        card.innerText.includes("deve ancora essere convertito in legge"));
+    `, [cie]));
+    const agendaCie = `.service-agenda a[href="${cie}"]`;
+    for (const selector of [agendaCie, cie + ' a[href*="26G00265"]',
+      cie + ' a[href*="26A04071"]', cie + ' a[href*="avviso-carte-di-identita-cartacee"]',
+      cie + ' a[href*="prenotazionicie.interno.gov.it"]', cie + ' a[href$="/it/book"]']) {
+      await checkLayout(selector);
+    }
+    assert.equal(await run(`return document.querySelector(arguments[0]).querySelector("time") === null`, [agendaCie]), true,
+      "The transitional cutoff must not be a dated appointment or application in the agenda");
+    await request(`${session}/url`, "POST", { url: app + "/" });
+    await request(`${session}/url`, "POST", { url: app + "/avvisi/" });
+    await until("CIE update in the agenda", () => has(agendaCie));
+    await tap(agendaCie);
+    await until("Tap opens the CIE update", () => run(`
+      const heading = document.querySelector(arguments[0] + " h2")?.getBoundingClientRect();
+      const header = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && header &&
+        heading.top >= header.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
+    `, [cie]));
+    console.log("Mobile Chrome 390px: CIE update, shared fragment and touch agenda, five reachable source links, no overflow and no fabricated deadline.");
+  } finally {
+    await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: cieClock.identifier });
+  }
+
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {
     const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
