@@ -10,6 +10,8 @@ Fonte primaria del Comune: articoli e allegati istituzionali, consultati tramite
 | Buono servizio 2026 | [Avviso 30 dicembre, aggiornato 31 dicembre](https://comune.lamezia-terme.cz.it/it/news/2102561) | Atto 2169 del 23 dicembre, due finestre e esclusi. Solo notizia generale; nessun elenco, nominativo, identificativo o dato di beneficiari acquisito o ripubblicato. L'avviso non apre domande. Finestra editoriale fino al 31 gennaio, non termine ufficiale. |
 | Tavoli welfare | [Avviso 24 dicembre, aggiornato 29 dicembre](https://comune.lamezia-terme.cz.it/it/news/2101326) | Determina 2168 del 23 dicembre; avvio disposto, elenco ETS disponibile. Nessun calendario/esito attestato. Finestra editoriale fino al 31 gennaio. |
 
+| Formazione welfare di comunità | [Scheda Comune, 23 dicembre](https://comune.lamezia-terme.cz.it/it/eventi/738868) | Iscrizioni entro 15 gennaio 2027, come indicato nei punti di contatto; il laboratorio inizia dal 29 gennaio. L'orario 19:00 nel riquadro di fine evento non è attribuito alla scadenza delle iscrizioni. Avviso gratuito, rivolto agli operatori secondo i requisiti descritti; nessuna affermazione sul calendario completo dei singoli incontri. Si rimanda alla fonte ufficiale per iscriversi, senza aprire o ripubblicare il modulo abbreviato. |
+
 ## Fondo affitto
 
 - [Avviso del 22 dicembre](https://comune.lamezia-terme.cz.it/it/news/sostegno-allaccesso-alle-abitazioni-in-locazione), [bando pp. 1–5](https://comune.lamezia-terme.cz.it/s3/3458/allegati/avvisopubblicopercontributoaffittoanno2026.pdf), [modulo A pp. 2 e 4](https://comune.lamezia-terme.cz.it/s3/3458/allegati/all-a-mod-domandaaffittoanno2026.pdf), [Corte costituzionale 166/2018](https://www.cortecostituzionale.it/scheda-pronuncia/2018/166).

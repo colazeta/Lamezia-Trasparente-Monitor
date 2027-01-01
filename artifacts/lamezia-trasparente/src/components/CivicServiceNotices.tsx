@@ -66,6 +66,10 @@ const POVERTY_UPDATE_DATE = "2026-12-30";
 const POVERTY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2102561";
 const WELFARE_UPDATE_DATE = "2026-12-24";
 const WELFARE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2101326";
+const WELFARE_TRAINING_NOTICE_DATE = "2026-12-23";
+const WELFARE_TRAINING_DEADLINE = "2027-01-15";
+const WELFARE_TRAINING_START = "2027-01-29";
+const WELFARE_TRAINING_NOTICE = "https://comune.lamezia-terme.cz.it/it/eventi/738868";
 // Termine di esposizione in questa pagina, non una scadenza del Comune.
 const SOCIAL_FEATURE_END = "2027-01-31";
 const sourceClass =
@@ -499,6 +503,30 @@ function WelfareTablesUpdate() {
   );
 }
 
+function WelfareTrainingNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.welfareTraining} aria-labelledby="welfare-training-title" className="service-notice">
+      <p className="eyebrow text-primary">Formazione professionale · avviso del Comune</p>
+      <h2 id="welfare-training-title" className="title-block mt-2 text-foreground">
+        Welfare di comunità: laboratorio gratuito
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Iscrizioni entro il <time dateTime={WELFARE_TRAINING_DEADLINE}>15 gennaio 2027</time>.</strong>{" "}
+        L’avviso non specifica l’orario di chiusura delle iscrizioni. Il laboratorio prende avvio il <time dateTime={WELFARE_TRAINING_START}>29 gennaio 2027</time>.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Per operatori del welfare e dell’animazione territoriale con preparazione in ambito sociale o esperienza sul campo, e almeno due anni di lavoro nelle reti territoriali.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Mediazione dei conflitti e negoziazione, in presenza presso Comunità Progetto Sud (via del Progresso 472) e online.
+      </p>
+      <a className={sourceClass} href={WELFARE_TRAINING_NOTICE}>
+        Avviso e iscrizioni sul sito del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
 const services = [
   {
     key: "tax",
@@ -614,6 +642,14 @@ const services = [
     title: "Buono servizio contro la povertà",
     action: "Esiti delle domande pubblicati",
     Content: PovertyServiceUpdate,
+  },
+  {
+    key: "welfareTraining",
+    start: WELFARE_TRAINING_NOTICE_DATE,
+    end: WELFARE_TRAINING_DEADLINE,
+    title: "Welfare di comunità: formazione",
+    action: "Termine per le iscrizioni al laboratorio",
+    Content: WelfareTrainingNotice,
   },
   {
     key: "welfare",
