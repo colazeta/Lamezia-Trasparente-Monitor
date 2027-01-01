@@ -3333,6 +3333,22 @@
       "end": "2027-04-02T23:00"
     },
     {
+      "id": "i-love-80s-grandinetti",
+      "title": "I Love 80's",
+      "category": "Musica",
+      "place": "grandinetti",
+      "start": "2027-04-03T20:15",
+      "cost": "paid",
+      "sources": [
+        "https://www.ticketone.it/event/i-love-80s-teatro-grandinetti-22414467/",
+        "https://www.ticketone.it/campaign/info-rimborsi"
+      ],
+      "booking": "https://www.ticketone.it/event/i-love-80s-teatro-grandinetti-22414467/",
+      "checked": "2027-01-01",
+      "status": "changed",
+      "note": "Nuova data dello spettacolo previsto il 20 dicembre 2026."
+    },
+    {
       "id": "8f35a103ec8690d9",
       "title": "Mumble Mumble",
       "category": "Teatro",
