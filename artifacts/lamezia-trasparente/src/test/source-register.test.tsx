@@ -86,6 +86,21 @@ describe("Registri delle fonti", () => {
       within(climate).getByRole("link", { name: "Apri nella piattaforma" }),
     ).toHaveAttribute("href", expect.stringContaining("dataset="));
   });
+  it("keeps the historic Albo accessible but out of recurring review needs", () => {
+    window.history.replaceState(null, "", "/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const filter = screen.getByRole("combobox", { name: "Stato della fonte" });
+    const historical = screen.getByRole("heading", { name: /acquisizione storica Tinnvision/ });
+    const row = historical.closest("article")!;
+    expect(within(row).getByText("Archivio storico")).toBeVisible();
+    expect(within(row).getByText("Rilevazione storica")).toBeVisible();
+    fireEvent.change(filter, { target: { value: "verifica" } });
+    expect(screen.queryByRole("heading", { name: /acquisizione storica Tinnvision/ })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Albo corrente" })).toBeVisible();
+    fireEvent.change(filter, { target: { value: "archived" } });
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("article")).toHaveTextContent("Tinnvision");
+  });
   for (const [path, Page] of [
     ["/fonti-dati", FontiDati],
     ["/stato-monitoraggio", StatoMonitoraggio],
