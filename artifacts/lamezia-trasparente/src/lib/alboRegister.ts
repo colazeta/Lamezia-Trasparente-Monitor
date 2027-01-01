@@ -183,9 +183,20 @@ export function registerCoverage(year: string, minimumGap = 100) {
 const OFFICIAL_RECORD =
   "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/";
 
-/** La scheda del Comune, finché il Comune la mostra. */
+/** Il sistema da cui proviene la riga, non la data della sua ultima lettura. */
+export function recordSourceLabel(record: AlboRecord) {
+  if (record.source === "tinnvision") return "Archivio precedente (Tinnvision)";
+  if (record.source === "jcitygov") return "Albo comunale (JCityGov)";
+  return undefined;
+}
+
+/** La scheda JCityGov del Comune, finché il Comune la mostra. */
 export function officialRecordHref(record: AlboRecord, now?: Date) {
-  return record.detail && isCurrent({ until: record.end }, now)
+  return record.source === "jcitygov" &&
+    typeof record.detail === "number" &&
+    Number.isSafeInteger(record.detail) &&
+    record.detail > 0 &&
+    isCurrent({ until: record.end }, now)
     ? OFFICIAL_RECORD + record.detail
     : null;
 }
