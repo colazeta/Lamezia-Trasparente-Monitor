@@ -34,6 +34,12 @@ const mese = new Intl.DateTimeFormat("it-IT", {
   year: "numeric",
   timeZone: "UTC",
 });
+const giorno = new Intl.DateTimeFormat("it-IT", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 /** Un bene riaperto: ogni finestra accesa è un uso di oggi. */
 export function SchedaRiuso({ bene }: { bene: DocumentedConfiscatedAsset }) {
@@ -97,6 +103,12 @@ export function SchedaRiuso({ bene }: { bene: DocumentedConfiscatedAsset }) {
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
               <small>{fonte.publisher}</small>
+              {fonte.consulted_at && (
+                <>
+                  <small>{fonte.supports.join(" · ")}</small>
+                  <small>Consultata il {giorno.format(new Date(fonte.consulted_at))}</small>
+                </>
+              )}
             </li>
           ))}
         </ul>
