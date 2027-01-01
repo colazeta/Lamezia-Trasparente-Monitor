@@ -340,13 +340,14 @@ describe("consultazione PIAO e aggiornamenti sociali", () => {
     const dates = [...agenda.querySelectorAll("time")].map(time => time.dateTime);
     expect(dates).toEqual(["2027-01-04", "2027-01-05", "2027-01-05", "2027-01-15", "2027-01-29", "2027-01-31"]);
     expect(within(agenda).getByRole("heading", { name: "Aggiornamenti e altri avvisi" })).toBeVisible();
-    const [poverty, welfare, rent, fees, housing] = within(agenda).getAllByRole("link").slice(-5);
+    const [cie, poverty, welfare, rent, fees, housing] = within(agenda).getAllByRole("link").slice(-6);
+    expect(cie).toHaveAttribute("href", "#carta-identita-cartacea-2027");
     expect(poverty).toHaveAttribute("href", "#buono-servizio-esiti-2026");
     expect(welfare).toHaveAttribute("href", "#tavoli-tematici-welfare");
     expect(rent).toHaveAttribute("href", "#contributo-affitto-2026");
     expect(fees).toHaveAttribute("href", "#diritti-segreteria-sue-suap");
     expect(housing).toHaveAttribute("href", "#una-casa-per-tutti");
-    for (const link of [poverty, welfare, rent, fees, housing]) expect(link.querySelector("time")).toBeNull();
+    for (const link of [cie, poverty, welfare, rent, fees, housing]) expect(link.querySelector("time")).toBeNull();
 
     const piao = within(screen.getByRole("region", { name: /PIAO 2027–2029: invia le osservazioni/i }));
     expect(piao.getByText("12:00 di martedì 5 gennaio 2027")).toHaveAttribute("datetime", "2027-01-05T12:00:00+01:00");
@@ -450,7 +451,7 @@ it("il collegamento Esplora conta gli avvisi senza chiamare aperte le domande co
   try {
     vi.setSystemTime(new Date("2027-01-01T10:00:00Z"));
     render(<CityNote of="/avvisi" />);
-    expect(screen.getByText("11 avvisi")).toBeVisible();
+    expect(screen.getByText("12 avvisi")).toBeVisible();
     vi.setSystemTime(new Date("2027-03-01T10:00:00Z"));
     act(() => window.dispatchEvent(new Event("pageshow")));
     expect(screen.getByText("1 avviso")).toBeVisible();
@@ -529,4 +530,34 @@ it("espone il tariffario SUE/SUAP come aggiornamento, non scadenza o importo def
   rerender(<Avvisi now={new Date("2027-01-31T23:00:00Z")} />);
   expect(screen.queryByRole("region", { name: /Diritti di segreteria: edilizia e attività produttive/i })).toBeNull();
   expect(screen.queryByRole("link", { name: /Diritti di segreteria.*tariffario/i })).toBeNull();
+});
+
+
+it("distingue la proroga della carta cartacea dalla scadenza del documento e dall’espatrio", () => {
+  const { rerender } = render(<Avvisi now={new Date("2026-12-31T22:59:59Z")} />);
+  expect(screen.queryByRole("region", { name: /Carta d’identità cartacea: proroga limitata/i })).toBeNull();
+  rerender(<Avvisi now={new Date("2026-12-31T23:00:00Z")} />);
+  expect(screen.getByText(/Avvisi selezionati dal sito del Comune e aggiornamenti normativi di interesse locale/)).toBeVisible();
+  const card = screen.getByRole("region", { name: /Carta d’identità cartacea: proroga limitata/i });
+  expect(card).toHaveAttribute("id", "carta-identita-cartacea-2027");
+  expect(within(card).getByText("31 dicembre 2027")).toHaveAttribute("datetime", "2027-12-31");
+  expect(card).toHaveTextContent(/244 del 31 dicembre 2026, art. 1 comma 24.*in vigore dal 1 gennaio 2027/);
+  expect(card).toHaveTextContent(/deve ancora essere convertito in legge/);
+  expect(card).toHaveTextContent(/avviso comunale.*precedente termine del 31 gennaio 2027/);
+  expect(card).toHaveTextContent(/non scaduta.*Non è una proroga generale della scadenza personale/);
+  expect(card).toHaveTextContent(/Non valida per l’espatrio dal 3 agosto 2026/);
+  expect(card).toHaveTextContent(/disciplina dei contratti già stipulati entro il 3 agosto 2026/);
+  expect(card).toHaveTextContent(/Non abbiamo verificato la disponibilità degli appuntamenti/);
+  const source = within(card).getByRole("link", { name: /Gazzetta Ufficiale.*DL 244/i });
+  expect(source).toHaveAttribute("href", "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26G00265&atto.dataPubblicazioneGazzetta=2026-12-31&atto.tipoProvvedimento=DECRETO-LEGGE");
+  expect(within(card).getByRole("link", { name: /Avviso comunale precedente/i })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/115171/avviso-carte-di-identita-cartacee");
+  expect(within(card).getByRole("link", { name: /Agenda CIE del Ministero/i })).toHaveAttribute("href", "https://www.prenotazionicie.interno.gov.it/cittadino/n/sc/wizardAppuntamentoCittadino/sceltaComune");
+  expect(within(card).getByRole("link", { name: /Prenotazione sul portale comunale/i })).toHaveAttribute("href", "https://www.comune.lamezia-terme.cz.it/it/book");
+  const link = screen.getByRole("link", { name: /Carta d’identità cartacea.*Proroga limitata/i });
+  expect(link).toHaveAttribute("href", "#carta-identita-cartacea-2027");
+  expect(link.querySelector("time")).toBeNull();
+  rerender(<Avvisi now={new Date("2027-01-31T22:59:59Z")} />);
+  expect(screen.getByRole("region", { name: /Carta d’identità cartacea: proroga limitata/i })).toBeVisible();
+  rerender(<Avvisi now={new Date("2027-01-31T23:00:00Z")} />);
+  expect(screen.queryByRole("region", { name: /Carta d’identità cartacea: proroga limitata/i })).toBeNull();
 });
