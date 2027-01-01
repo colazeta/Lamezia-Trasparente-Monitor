@@ -5,6 +5,7 @@ import { formatPublicTimeField } from "@/lib/time";
 import { Choice, count, decimal, Figures, Night, Source, Values } from "./sheet/parts";
 import { isRecord, number, text, useDistribution } from "./sheet/useDistribution";
 import { Waiting } from "./sheet/Waiting";
+import { IdiseAreaSection } from "./IdiseAreaSection";
 
 const measures = {
   residents: { label: "Residenti", unit: "residenti" },
@@ -55,7 +56,7 @@ function classes(values: number[]) {
 
 export function CensusSectionsDatasetCard() {
   const file = useDistribution("istat-census-sections-lamezia-2023", readSections);
-  return file.state === "ready" ? <Sections {...file.data} /> : <><Waiting state={file.state} /><Origin /></>;
+  return file.state === "ready" ? <Sections {...file.data} /> : <><Waiting state={file.state} /><IdiseAreaSection /><Origin /></>;
 }
 
 function Sections({ sections, processed }: NonNullable<ReturnType<typeof readSections>>) {
@@ -142,6 +143,7 @@ function Sections({ sections, processed }: NonNullable<ReturnType<typeof readSec
         )}
       </div>
 
+      <IdiseAreaSection map={map ? {width:WIDTH,height:map.height,sections:sections.map((s,i)=>({id:s.id,path:map.paths[i]!}))} : null}/>
       <Values
         title={`Le sezioni con più ${measures[measure].label.toLowerCase()}`}
         caption={`Prime dieci sezioni di censimento per ${measures[measure].label.toLowerCase()}, 2023`}

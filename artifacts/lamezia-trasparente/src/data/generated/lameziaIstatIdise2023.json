@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "geography": {
+    "code": "079160",
+    "label": "Lamezia Terme"
+  },
+  "source": {
+    "name": "ISTAT",
+    "dataset": "IDISE",
+    "referenceDate": "2023-12-31",
+    "geometryYear": 2021,
+    "base": 100,
+    "regionalEditionDate": "2026-10-28",
+    "pageUpdatedDate": "2026-12-09",
+    "retrievedAt": "2027-01-01T21:02:50.801328Z",
+    "url": "https://www.istat.it/comunicato-stampa/dati-disagio-socio-economico-livello-sub-comunale-idise/",
+    "regionalZipUrl": "https://www.istat.it/wp-content/uploads/2026/10/R18_Calabria_IDISE_2023.zip",
+    "regionalZipSha256": "4f7d1ed9dab5d548366c3d5ebda887f299874ad37c01b997e1bc759f667da403",
+    "workbookSha256": "0d3baf2af9cd3465b3f9e426610a4058702bf390eef56a5a74955186ea9003a6",
+    "recordLayoutSha256": "5dbf0e8b1b8b665163c01d4cb80519bb8aad6c9c9a9e7de85f923486b5604551",
+    "geometrySha256": "07d63c4fdbb31df58c26b649fc82d4d7d4f5f4bf706554c788c5301be6de7042",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "coverage": {
+    "officialAreas": 2,
+    "mappedSections": 15,
+    "atlasSections": 317,
+    "residents": 6281,
+    "residentsInFamilies": 6240,
+    "families": 2908,
+    "ascAvailable": false
+  },
+  "definitions": {
+    "DIS1": "Incidenza percentuale di individui di età pari o superiore a 70 anni  che vivono da soli e non possiedono una casa di proprietà",
+    "DIS2": "Incidenza percentuale di individui in famiglie in cui nessun membro è occupato o riceve una pensione da lavoro",
+    "DIS3": "Incidenza percentuale di individui in famiglie a basso reddito equivalente",
+    "DIS4": "Tasso di occupazione 25-64 anni",
+    "DIS5": "Incidenza percentuale di individui di età compresa tra 0 e 64 anni che vivono in famiglie con bassa intensità lavorativa",
+    "DIS6": "Incidenza percentuale di individui occupati di età compresa tra 25 e 64 anni con occupazione \"non stabile\" durante l’anno",
+    "DIS7": "Incidenza percentuale di individui che vivono in famiglia di 25-64 anni con basso livello di istruzione",
+    "DIS8": "Incidenza percentuale di individui che vivono in famiglia di età comnpresa tra 15 e 29 anni che non sono occupati e non sono iscritti ad alcun corso di studi",
+    "DIS9": "Incidenza percentuale di studenti che vivono in famiglia che abbandonano la scuola o ripetono l'anno"
+  },
+  "areas": [
+    {
+      "id": "079160A23001",
+      "index": 107.29,
+      "sectionsCount": 9,
+      "residents": 2986,
+      "residentsInFamilies": 2950,
+      "families": 1454,
+      "indicators": {
+        "DIS1": 17.28,
+        "DIS2": 26.17,
+        "DIS3": 48.78,
+        "DIS4": 54.22,
+        "DIS5": 31.19,
+        "DIS6": 29.23,
+        "DIS7": 43.54,
+        "DIS8": 29.42,
+        "DIS9": 4.27
+      },
+      "sections": [
+        "0791600000001",
+        "0791600000002",
+        "0791600000003",
+        "0791600000004",
+        "0791600000005",
+        "0791600000008",
+        "0791600000009",
+        "0791600000010",
+        "0791600000014"
+      ]
+    },
+    {
+      "id": "079160A23002",
+      "index": 107.88,
+      "sectionsCount": 6,
+      "residents": 3295,
+      "residentsInFamilies": 3290,
+      "families": 1454,
+      "indicators": {
+        "DIS1": 19.88,
+        "DIS2": 21.25,
+        "DIS3": 48.18,
+        "DIS4": 52.72,
+        "DIS5": 28.03,
+        "DIS6": 34.11,
+        "DIS7": 45.93,
+        "DIS8": 32.34,
+        "DIS9": 11.43
+      },
+      "sections": [
+        "0791600000148",
+        "0791600000149",
+        "0791600000150",
+        "0791600000152",
+        "0791600000375",
+        "0791600000465"
+      ]
+    }
+  ]
+}

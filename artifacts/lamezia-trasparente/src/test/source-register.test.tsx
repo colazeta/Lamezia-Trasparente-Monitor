@@ -128,6 +128,15 @@ describe("Registri delle fonti", () => {
     expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href","https://demo.istat.it/app/?a=2026&i=STR&l=it");
     expect(within(row).getByText("Ultimo aggiornamento").nextElementSibling).toHaveTextContent("Non ancora disponibile");
   });
+  it("shows the IDISE source with explicit regional edition and limited area coverage", () => {
+    window.history.replaceState(null,"","/stato-monitoraggio");render(<StatoMonitoraggio />);
+    const row=screen.getByRole("heading",{name:/aree di disagio socio-economico/}).closest("article")!;
+    expect(within(row).getByText(/2023: 2 aree, 15 sezioni/)).toBeVisible();
+    fireEvent.click(within(row).getByRole("heading"));
+    expect(within(row).getByText("Ultimo aggiornamento").nextElementSibling).toHaveTextContent(/^28 ott 2026$/);
+    expect(within(row).getByRole("link",{name:"Apri nella piattaforma"})).toHaveAttribute("href","/opendata?dataset=istat-census-sections-lamezia-2023#idise-2023");
+    expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href","https://www.istat.it/comunicato-stampa/dati-disagio-socio-economico-livello-sub-comunale-idise/");
+  });
   it("shows the OpenCUP acquisition balance before expanding its source row", () => {
     window.history.replaceState(null, "", "/stato-monitoraggio");
     render(<StatoMonitoraggio />);
