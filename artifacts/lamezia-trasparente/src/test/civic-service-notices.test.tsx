@@ -1,5 +1,5 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { CivicServiceAgenda, CivicServiceNotices } from "@/components/CivicServiceNotices";
 import { Avvisi } from "@/pages/Avvisi";
 
@@ -295,7 +295,7 @@ describe("agenda of service notices", () => {
     rerender(<CivicServiceAgenda now={new Date("2026-12-15T23:00:00Z")} />);
     expect(tax()).toBeNull();
     expect(screen.getByRole("link", { name: /primo acquisto/i })).toBeVisible();
-    rerender(<CivicServiceAgenda now={new Date("2027-01-31T23:00:00Z")} />);
+    rerender(<CivicServiceAgenda now={new Date("2027-03-31T22:00:00Z")} />);
     expect(screen.queryByRole("navigation")).toBeNull();
   });
 });
@@ -319,15 +319,125 @@ describe("/avvisi", () => {
     render(<Avvisi now={new Date("2026-12-27T12:00:00Z")} />);
     expect(screen.getByRole("heading", { level: 1, name: "Avvisi" })).toBeInTheDocument();
     const agenda = screen.getByRole("navigation", { name: "Date utili" });
-    expect(within(agenda).getAllByRole("link")).toHaveLength(4);
+    expect(within(agenda).getAllByRole("link")).toHaveLength(8);
     expect(screen.getByRole("link", { name: /Tutti gli avvisi sul sito del Comune/ })).toHaveAttribute(
       "href", "https://www.comune.lamezia-terme.cz.it/it/news",
     );
   });
 
   it("says so when none is open", () => {
-    render(<Avvisi now={new Date("2027-02-01T12:00:00Z")} />);
+    render(<Avvisi now={new Date("2027-04-01T12:00:00Z")} />);
     expect(screen.getByText("Nessun avviso in questo momento.")).toBeInTheDocument();
     expect(screen.queryByRole("navigation")).toBeNull();
+  });
+});
+
+describe("consultazione PIAO e aggiornamenti sociali", () => {
+  it("espone la scadenza PIAO e separa gli aggiornamenti senza termini inventati", () => {
+    render(<Avvisi now={new Date("2027-01-01T10:00:00Z")} />);
+    const agenda = screen.getByRole("navigation", { name: "Date utili" });
+    const dates = [...agenda.querySelectorAll("time")].map(time => time.dateTime);
+    expect(dates).toEqual(["2027-01-05", "2027-01-05", "2027-01-29", "2027-01-31"]);
+    expect(within(agenda).getByRole("heading", { name: "Aggiornamenti e altri avvisi" })).toBeVisible();
+    const [poverty, welfare, rent, housing] = within(agenda).getAllByRole("link").slice(-4);
+    expect(poverty).toHaveAttribute("href", "#buono-servizio-esiti-2026");
+    expect(welfare).toHaveAttribute("href", "#tavoli-tematici-welfare");
+    expect(rent).toHaveAttribute("href", "#contributo-affitto-2026");
+    expect(housing).toHaveAttribute("href", "#una-casa-per-tutti");
+    for (const link of [poverty, welfare, rent, housing]) expect(link.querySelector("time")).toBeNull();
+
+    const piao = within(screen.getByRole("region", { name: /PIAO 2027–2029: invia le osservazioni/i }));
+    expect(piao.getByText("12:00 di martedì 5 gennaio 2027")).toHaveAttribute("datetime", "2027-01-05T12:00:00+01:00");
+    expect(piao.getByText(/tramite PEC e con il modulo del Comune/)).toBeInTheDocument();
+    expect(piao.getByRole("link", { name: /avviso e modulo del Comune/i })).toHaveAttribute("href",
+      "https://www.comune.lamezia-terme.cz.it/it/news/avviso-pubblico-per-la-consultazione-sul-piao-2027-2029");
+    expect(piao.getByRole("link", { name: /avviso firmato/i })).toHaveAttribute("href",
+      "https://comune.lamezia-terme.cz.it/s3/3458/allegati/segreteria-generale/piao/avviso-piao-2027-2029-signed.pdf");
+
+    const esiti = screen.getByRole("region", { name: /buono servizio contro la povertà: esiti 2026/i });
+    expect(esiti).toHaveTextContent(/atto 2169 del 23 dicembre/);
+    expect(esiti).toHaveTextContent(/due finestre e gli esclusi.*Questo avviso non apre nuove domande/);
+    expect(within(esiti).getAllByRole("link")).toHaveLength(1);
+    expect(within(esiti).getByRole("link")).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2102561");
+    const tavoli = screen.getByRole("region", { name: /welfare locale: avvio dei tavoli/i });
+    expect(tavoli).toHaveTextContent(/determina 2168.*dispone l’avvio/);
+    expect(tavoli).toHaveTextContent(/non indica un calendario degli incontri/);
+    expect(within(tavoli).getAllByRole("link")).toHaveLength(1);
+    expect(within(tavoli).getByRole("link")).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2101326");
+  });
+
+  it("rimuove la consultazione a mezzogiorno italiano anche se la pagina resta aperta", () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date("2027-01-05T10:59:59Z"));
+      render(<Avvisi />);
+      expect(screen.getByRole("region", { name: /PIAO 2027–2029: invia le osservazioni/ })).toBeVisible();
+      act(() => vi.advanceTimersByTime(1000));
+      expect(screen.queryByRole("region", { name: /PIAO 2027–2029: invia le osservazioni/ })).toBeNull();
+      expect(screen.queryByRole("link", { name: /consultazione PIAO/i })).toBeNull();
+      expect(screen.getByRole("region", { name: /PIAO: inclusione e accessibilità/i })).toBeVisible();
+      expect(screen.getByRole("region", { name: /buono servizio contro la povertà: esiti 2026/i })).toBeVisible();
+    } finally {
+      cleanup();
+      vi.useRealTimers();
+    }
+  });
+
+  it("ritira l'ultimo avviso PIAO a mezzanotte anche senza ricaricare", () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date("2027-01-05T22:59:59Z"));
+      render(<Avvisi />);
+      expect(screen.getByRole("region", { name: /PIAO: inclusione e accessibilità/i })).toBeVisible();
+      act(() => vi.advanceTimersByTime(1000));
+      expect(screen.queryByRole("region", { name: /PIAO: inclusione e accessibilità/i })).toBeNull();
+      expect(screen.queryByRole("link", { name: /PIAO: inclusione e accessibilità/i })).toBeNull();
+    } finally {
+      cleanup();
+      vi.useRealTimers();
+    }
+  });
+
+  it("non annuncia gli esiti prima dell'avviso e li ritira dopo la finestra editoriale", () => {
+    const { rerender } = render(<Avvisi now={new Date("2026-12-29T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name: /buono servizio contro la povertà: esiti 2026/i })).toBeNull();
+    rerender(<Avvisi now={new Date("2026-12-29T23:00:00Z")} />);
+    expect(screen.getByRole("region", { name: /buono servizio contro la povertà: esiti 2026/i })).toBeVisible();
+    rerender(<Avvisi now={new Date("2027-01-31T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name: /buono servizio contro la povertà: esiti 2026/i })).toBeNull();
+    expect(screen.queryByRole("region", { name: /welfare locale: avvio dei tavoli/i })).toBeNull();
+  });
+});
+
+describe("Fondo affitto e consultazione inclusione", () => {
+  it("non scambia un termine relativo o l'integrazione ISE/ISEE per il termine della domanda", () => {
+    const { rerender } = render(<Avvisi now={new Date("2027-01-01T10:00:00Z")} />);
+    const card = screen.getByRole("region", { name: "Contributo affitto 2026" });
+    expect(card).toHaveTextContent(/Domanda entro 60 giorni dalla pubblicazione/);
+    expect(card).toHaveTextContent(/non riporta il giorno finale/);
+    expect(card).toHaveTextContent(/31 marzo 2027.*non proroga della domanda/);
+    expect(card).toHaveTextContent(/DSU 2027 è integrabile entro il termine del bando/);
+    expect(card).toHaveTextContent(/ISE\/ISEE 2027.*modulo A.*2026/);
+    expect(card).toHaveTextContent(/lunga residenza.*norma dichiarata incostituzionale/);
+    expect(within(card).getByRole("link", { name: "Sentenza 166/2018" })).toHaveAttribute("href", "https://www.cortecostituzionale.it/scheda-pronuncia/2018/166");
+    expect(within(card).getByRole("link", { name: /Modulo A/i })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/s3/3458/allegati/all-a-mod-domandaaffittoanno2026.pdf");
+    const link = screen.getByRole("link", { name: /Contributo affitto 2026/i });
+    expect(link.querySelector("time")).toBeNull();
+    rerender(<Avvisi now={new Date("2027-03-31T21:59:59Z")} />);
+    expect(screen.getByRole("navigation", { name: "Altri avvisi" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "Contributo affitto 2026" })).toBeVisible();
+    rerender(<Avvisi now={new Date("2027-03-31T22:00:00Z")} />);
+    expect(screen.queryByRole("region", { name: "Contributo affitto 2026" })).toBeNull();
+  });
+
+  it("distingue la consultazione performance e il suo termine dall'avviso generale", () => {
+    const { rerender } = render(<Avvisi now={new Date("2027-01-05T11:00:00Z")} />);
+    const card = screen.getByRole("region", { name: /PIAO: inclusione e accessibilità/i });
+    expect(card).toHaveTextContent(/solo alle associazioni rappresentative.*RUNTS.*Lamezia/);
+    expect(within(card).getByText("5 gennaio 2027")).toHaveAttribute("datetime", "2027-01-05");
+    expect(within(card).getByRole("link")).toHaveAttribute("href", "https://www.comune.lamezia-terme.cz.it/it/news/consultazione-pubblica-per-la-sezione-performance-e-inclusione-sociale-del-piao-2027-2029");
+    expect(screen.queryByRole("region", { name: /PIAO 2027–2029: invia le osservazioni/ })).toBeNull();
+    rerender(<Avvisi now={new Date("2027-01-05T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name: /PIAO: inclusione e accessibilità/i })).toBeNull();
   });
 });

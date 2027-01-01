@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { ArrowDown, ArrowUp, CalendarClock, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarClock, ExternalLink, Info } from "lucide-react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { isCurrent, romeDay } from "@/lib/scadenze";
+import { PIAO_CONSULTATION } from "@/lib/piao/consultazione";
 import { isServiceFragment, SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
 import "./civicServiceNotices.css";
 
@@ -48,6 +49,21 @@ const HOUSING_UPDATE_DATE = "2026-12-15";
 // Editorial visibility only: the Comune does not announce a deadline here.
 const HOUSING_FEATURE_END = "2027-01-31";
 const HOUSING_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/avviso-pubblico-una-casa-per-tutti-2097235?type=3";
+const INCLUSION_NOTICE_DATE = "2026-12-22";
+const INCLUSION_DEADLINE = "2027-01-05";
+const INCLUSION_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/consultazione-pubblica-per-la-sezione-performance-e-inclusione-sociale-del-piao-2027-2029";
+const RENT_NOTICE_DATE = "2026-12-22";
+const RENT_CERTIFICATE_END = "2027-03-31";
+const RENT_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/sostegno-allaccesso-alle-abitazioni-in-locazione";
+const RENT_BANDO = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avvisopubblicopercontributoaffittoanno2026.pdf";
+const RENT_FORM = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/all-a-mod-domandaaffittoanno2026.pdf";
+const RENT_COURT = "https://www.cortecostituzionale.it/scheda-pronuncia/2018/166";
+const POVERTY_UPDATE_DATE = "2026-12-30";
+const POVERTY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2102561";
+const WELFARE_UPDATE_DATE = "2026-12-24";
+const WELFARE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2101326";
+// Termine di esposizione in questa pagina, non una scadenza del Comune.
+const SOCIAL_FEATURE_END = "2027-01-31";
 const sourceClass =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
@@ -334,6 +350,133 @@ function HousingRentUpdate() {
   );
 }
 
+function PiaoConsultationNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.piao} aria-labelledby="piao-consultation-title" className="service-notice">
+      <p className="eyebrow text-primary">Consultazione · Comune</p>
+      <h2 id="piao-consultation-title" className="title-block mt-2 text-foreground">
+        PIAO 2027–2029: invia le osservazioni
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Entro le{" "}
+          <time dateTime={PIAO_CONSULTATION.validity.untilAt}>12:00 di martedì 5 gennaio 2027</time>
+        </strong> (ora italiana), tramite PEC e con il modulo del Comune.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Cittadini e associazioni possono proporre osservazioni motivate su valore pubblico, rischi corruttivi e trasparenza. È distinta dalla consultazione sull’accessibilità.
+      </p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={PIAO_CONSULTATION.sourceUrl}>
+          Avviso e modulo del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+        <a className={sourceClass} href={PIAO_CONSULTATION.signedNoticeUrl}>
+          Avviso firmato (PDF) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function PiaoInclusionNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.piaoInclusion} aria-labelledby="piao-inclusion-title" className="service-notice">
+      <p className="eyebrow text-primary">Consultazione · Comune</p>
+      <h2 id="piao-inclusion-title" className="title-block mt-2 text-foreground">
+        PIAO: inclusione e accessibilità
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Osservazioni entro il <time dateTime={INCLUSION_DEADLINE}>5 gennaio 2027</time>.</strong>{" "}
+        L’avviso è rivolto solo alle associazioni rappresentative delle persone con disabilità, iscritte al RUNTS e attive a Lamezia.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Le proposte riguardano accesso ai luoghi, ai servizi, anche digitali, e alla comunicazione. Usa il modulo e le modalità dell’avviso.
+      </p>
+      <a className={sourceClass} href={INCLUSION_NOTICE}>
+        Avviso e modulo del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
+function RentContributionNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.rent} aria-labelledby="rent-contribution-title" className="service-notice">
+      <p className="eyebrow text-primary">Fondo nazionale · avviso del 22 dicembre 2026</p>
+      <h2 id="rent-contribution-title" className="title-block mt-2 text-foreground">
+        Contributo affitto 2026
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Domanda entro 60 giorni dalla pubblicazione.</strong>{" "}
+        Il bando non riporta il giorno finale: confermalo con l’ufficio comunale, senza aspettare l’ultimo giorno.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Riguarda i canoni pagati nel 2026, fondo di competenza 2027. È distinto da Una Casa per Tutti; dipende dai trasferimenti regionali.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        La domanda firmata va al Protocollo, a mano, via e-mail o PEC, con i documenti richiesti. Per chi presenta prima del 15 gennaio,
+        la DSU 2027 è integrabile entro il termine del bando.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground"><time dateTime={RENT_CERTIFICATE_END}>31 marzo 2027</time></strong>: eventuale integrazione
+        dell’attestazione ISE/ISEE, non proroga della domanda.
+      </p>
+      <div className="mt-3 rounded-lg border border-border p-3 text-sm leading-6">
+        <p className="font-semibold">Da chiarire prima di compilare</p>
+        <ul className="mt-1 list-disc space-y-2 pl-5">
+          <li>Il bando (punto 6.5) indica ISE/ISEE 2027; il modulo A (allegati, punto 4) indica 2026. Chiedi quale attestazione consegnare.</li>
+          <li>Il modulo richiama il requisito di lunga residenza per i soli immigrati e una norma dichiarata incostituzionale dalla Corte nel 2018. L’applicazione concreta va chiarita con il Comune.</li>
+        </ul>
+        <a className={sourceClass} href={RENT_COURT}>Sentenza 166/2018 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+      </div>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={RENT_NOTICE}>Avviso e allegati del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+        <a className={sourceClass} href={RENT_BANDO}>Bando (PDF) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+        <a className={sourceClass} href={RENT_FORM}>Modulo A (PDF) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+      </div>
+    </section>
+  );
+}
+
+function PovertyServiceUpdate() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.poverty} aria-labelledby="poverty-service-title" className="service-notice">
+      <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={POVERTY_UPDATE_DATE}>30 dicembre 2026</time></p>
+      <h2 id="poverty-service-title" className="title-block mt-2 text-foreground">
+        Buono servizio contro la povertà: esiti 2026
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Il Comune comunica l’approvazione degli esiti (atto 2169 del 23 dicembre) per l’accesso ai servizi residenziali e semiresidenziali.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Gli ammessi delle due finestre e gli esclusi si consultano sul sito istituzionale. Questo avviso non apre nuove domande.
+      </p>
+      <a className={sourceClass} href={POVERTY_NOTICE}>
+        Consulta l’avviso ufficiale <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
+function WelfareTablesUpdate() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.welfare} aria-labelledby="welfare-tables-title" className="service-notice">
+      <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={WELFARE_UPDATE_DATE}>24 dicembre 2026</time></p>
+      <h2 id="welfare-tables-title" className="title-block mt-2 text-foreground">
+        Welfare locale: avvio dei tavoli tematici
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        La determina 2168 del 23 dicembre dispone l’avvio dei tavoli; il Comune pubblica gli enti del Terzo settore ammessi.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        L’avviso non indica un calendario degli incontri.
+      </p>
+      <a className={sourceClass} href={WELFARE_NOTICE}>
+        Consulta l’avviso ufficiale <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
 const services = [
   {
     key: "tax",
@@ -401,16 +544,62 @@ const services = [
   },
   {
     key: "housing",
+    withoutAgendaDate: true,
     start: HOUSING_UPDATE_DATE,
     end: HOUSING_FEATURE_END,
     title: "Una Casa per Tutti",
     action: "Contributo affitto: prime mensilità liquidate",
     Content: HousingRentUpdate,
   },
+  {
+    key: "piao",
+    start: PIAO_CONSULTATION.validity.from,
+    end: PIAO_CONSULTATION.validity.until,
+    title: "Consultazione PIAO 2027–2029",
+    action: "Osservazioni via PEC entro le 12:00",
+    Content: PiaoConsultationNotice,
+  },
+  {
+    key: "piaoInclusion",
+    start: INCLUSION_NOTICE_DATE,
+    end: INCLUSION_DEADLINE,
+    title: "PIAO: inclusione e accessibilità",
+    action: "Osservazioni delle associazioni RUNTS",
+    Content: PiaoInclusionNotice,
+  },
+  {
+    key: "rent",
+    withoutAgendaDate: true,
+    start: RENT_NOTICE_DATE,
+    end: RENT_CERTIFICATE_END,
+    title: "Contributo affitto 2026",
+    action: "Verifica il termine della domanda; ISE/ISEE entro il 31 marzo",
+    Content: RentContributionNotice,
+  },
+  {
+    key: "poverty",
+    withoutAgendaDate: true,
+    start: POVERTY_UPDATE_DATE,
+    end: SOCIAL_FEATURE_END,
+    title: "Buono servizio contro la povertà",
+    action: "Esiti delle domande pubblicati",
+    Content: PovertyServiceUpdate,
+  },
+  {
+    key: "welfare",
+    withoutAgendaDate: true,
+    start: WELFARE_UPDATE_DATE,
+    end: SOCIAL_FEATURE_END,
+    title: "Welfare locale",
+    action: "Avvio dei tavoli tematici",
+    Content: WelfareTablesUpdate,
+  },
 ] as const;
 
 export function visibleServices(now: Date) {
-  return services.filter(({ start, end }) => isCurrent({ from: start, until: end }, now));
+  return services.filter(({ key, start, end }) =>
+    key === "piao" ? isCurrent(PIAO_CONSULTATION.validity, now) : isCurrent({ from: start, until: end }, now)
+  );
 }
 
 export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
@@ -424,36 +613,48 @@ export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
           : `${OFFICE_MORNING}, pomeriggio chiuso`;
         return { ...service, agendaDate: nextOfficeDay.date, action: `${nextOfficeDay.day} dicembre · ${hours}` };
       }
-      // A housing update has no public deadline; the end date is editorial only.
-      return { ...service, agendaDate: service.key === "housing" ? null : service.end };
+      // No date stamp for editorial windows or the relative rental term.
+      return { ...service, agendaDate: "withoutAgendaDate" in service ? null : service.end };
     })
     .sort((a, b) => (a.agendaDate ?? "9999").localeCompare(b.agendaDate ?? "9999"));
   if (!visible.length) return null;
+  const dated = visible.filter(service => service.agendaDate !== null);
+  const updates = visible.filter(service => service.agendaDate === null)
+    .sort((a, b) => b.start.localeCompare(a.start));
+  const links = (entries: typeof visible) => (
+    <ul>
+      {entries.map(({ key, title, action, agendaDate }) => (
+        <li key={key}>
+          <a href={`#${SERVICE_FRAGMENT_IDS[key]}`}>
+            {agendaDate === null || key === "offices" || key === "salvatore" ? (
+              <span className="service-agenda-hours">
+                {agendaDate === null ? <Info aria-hidden="true" size={27} /> : <CalendarClock aria-hidden="true" size={27} />}
+              </span>
+            ) : (
+              <CivicDateStamp value={agendaDate} tone="brand" compact />
+            )}
+            <span>
+              <span className="service-agenda-name">{title}</span>
+              <span className="service-agenda-action">{action}</span>
+            </span>
+            <ArrowDown size={16} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <nav className="service-agenda" aria-labelledby="service-agenda-title">
       <h2 id="service-agenda-title" tabIndex={-1}>
-        Date utili
+        {dated.length ? "Date utili" : "Altri avvisi"}
       </h2>
-      <ul>
-        {visible.map(({ key, title, action, end }) => (
-          <li key={key}>
-            <a href={`#${SERVICE_FRAGMENT_IDS[key]}`}>
-              {key === "offices" || key === "salvatore" || key === "housing" ? (
-                <span className="service-agenda-hours">
-                  <CalendarClock aria-hidden="true" size={27} />
-                </span>
-              ) : (
-                <CivicDateStamp value={end} tone="brand" compact />
-              )}
-              <span>
-                <span className="service-agenda-name">{title}</span>
-                <span className="service-agenda-action">{action}</span>
-              </span>
-              <ArrowDown size={16} aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ul>
+      {dated.length > 0 && links(dated)}
+      {updates.length > 0 && (
+        <>
+          {dated.length > 0 && <h3 className="mt-4 text-sm font-semibold">Aggiornamenti e altri avvisi</h3>}
+          {links(updates)}
+        </>
+      )}
     </nav>
   );
 }
