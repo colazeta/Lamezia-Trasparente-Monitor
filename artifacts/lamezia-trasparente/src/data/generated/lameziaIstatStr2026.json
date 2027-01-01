@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "ISTAT",
+    "dataset": "STR",
+    "url": "https://demo.istat.it/app/?a=2026&i=STR&l=it",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d66963df7eb6ae10110957777a01ff34d5a637f7a7ec32147cc0516ac7989755",
+    "formSha256": "3c28ac3c4f90412be8d082840e3f27f46e90d266f45c536328f239cbad46248b",
+    "checkedAt": "2027-01-01T20:31:46.910015Z",
+    "referenceDate": "2026-01-01",
+    "editionDate": null,
+    "populationStatus": "not-stated",
+    "p03Check": 503
+  },
+  "geography": {
+    "code": "079160",
+    "name": "Lamezia Terme"
+  },
+  "sourceRows": 102,
+  "ageRows": 101,
+  "total": {
+    "male": 3378,
+    "female": 2374,
+    "total": 5752
+  },
+  "ageBands": [
+    {
+      "label": "0–14",
+      "male": 473,
+      "female": 416,
+      "total": 889
+    },
+    {
+      "label": "15–24",
+      "male": 528,
+      "female": 252,
+      "total": 780
+    },
+    {
+      "label": "25–44",
+      "male": 1574,
+      "female": 853,
+      "total": 2427
+    },
+    {
+      "label": "45–64",
+      "male": 676,
+      "female": 687,
+      "total": 1363
+    },
+    {
+      "label": "65+",
+      "male": 127,
+      "female": 166,
+      "total": 293
+    }
+  ]
+}
