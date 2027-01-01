@@ -252,6 +252,29 @@ try {
   // HomeContracts arrives asynchronously inside the Spesa collection. The
   // remembered row must receive focus when it becomes available, not only
   // when the collection's initial fallback commits.
+  // Local lab-only diagnostics identify who moves focus and whether history
+  // captured the source. Never retain query text, full history state or data.
+  await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
+    window.spesaTrace = [];
+    function trace(kind, target, recorded) {
+      if (!location.pathname.startsWith("/esplora/spesa") && !location.pathname.startsWith("/contratti/")) return;
+      if (spesaTrace.length >= 60) spesaTrace.shift();
+      spesaTrace.push({ kind, at: Math.round(performance.now()), path: location.pathname,
+        tag: target?.tagName, id: target?.id, href: target?.getAttribute?.("href"), recorded });
+    }
+    for (const kind of ["focusin", "pointerdown", "keydown", "wheel", "touchstart", "popstate"])
+      window.addEventListener(kind, e => trace(kind, e.target, !!history.state?.lumeraList), true);
+    const focus = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (...args) {
+      trace("focus-call", this, !!history.state?.lumeraList);
+      return focus.apply(this, args);
+    };
+    const replace = history.replaceState.bind(history);
+    history.replaceState = function (state, ...args) {
+      trace("replace-state", document.activeElement, !!state?.lumeraList);
+      return replace(state, ...args);
+    };
+  ` });
   await go("/esplora/spesa");
   const recent = 'main .spesa-recent li a[href^="/contratti/"]';
   await wait(recent);
@@ -281,8 +304,9 @@ try {
       return { path: location.pathname, found: !!link, activeTag: document.activeElement?.tagName,
         activeId: document.activeElement?.id, activeHref: document.activeElement?.getAttribute("href"),
         rememberedEntry: !!history.state?.lumeraList, scrollY,
-        top: link?.getBoundingClientRect().top };
-    `, [recentTarget]));
+        top: link?.getBoundingClientRect().top, originTop: arguments[1],
+        expectedPath: arguments[2], trace: window.spesaTrace };
+    `, [recentTarget, recentOrigin.top, recentOrigin.path]));
     throw error;
   }
   await sleep(350);
