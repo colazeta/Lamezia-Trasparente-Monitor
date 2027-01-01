@@ -77,6 +77,10 @@ const AirportTerminalWorks = lazy(async () => ({
   default: (await import("@/components/opendata/AirportTerminalWorks")).AirportTerminalWorks,
 }));
 
+const RegionalTransportPlan = lazy(async () => ({
+  default: (await import("@/components/opendata/RegionalTransportPlan")).RegionalTransportPlan,
+}));
+
 const RegionalRailSample = lazy(async () => ({
   default: (await import("@/components/opendata/RegionalRailSample")).RegionalRailSample,
 }));
@@ -254,7 +258,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if (["#ricerca", LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
+  if (["#ricerca", LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", "#opendata-regional-transport-plan", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -566,6 +570,7 @@ export function Opendata() {
                   {[
                     ["#opendata-travel-information", "Vai agli orari e avvisi di viaggio"],
                     ["#opendata-airport-terminal-works", "Vai alla scheda del nuovo terminal"],
+                    ["#opendata-regional-transport-plan", "Vai al Piano regionale dei trasporti"],
                   ].map(([href, label]) => (
                     <a key={href} className="min-h-11" href={href}>
                       <ArrowDown aria-hidden="true" size={16} />
@@ -597,6 +602,7 @@ export function Opendata() {
               <MobilityTravelInformation />
               <DomesticChargingGrantNotice />
               <AirportTerminalWorks />
+              <RegionalTransportPlan />
             </Suspense>
           )}
 
