@@ -274,6 +274,17 @@ async function main(): Promise<void> {
     console.log(
       `Using institutional roster source snapshot from ${snapshot.checkedAt}.`,
     );
+    for (const [label, source] of [
+      ["Politici", INSTITUTIONAL_POLITICI_SOURCE],
+      ["Consiglio", CURRENT_COUNCIL_SOURCE],
+      ["Giunta", CURRENT_GIUNTA_SOURCE],
+    ] as const) {
+      if (source.checkedAt !== snapshot.checkedAt) {
+        failures.push(
+          `Snapshot ${label} consultation date ${snapshot.checkedAt} does not match dataset source date ${source.checkedAt}.`,
+        );
+      }
+    }
     if (
       normalizeUrl(snapshot.sources.politici) !==
       normalizeUrl(INSTITUTIONAL_POLITICI_SOURCE.url)
