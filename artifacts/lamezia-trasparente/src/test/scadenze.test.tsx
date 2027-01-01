@@ -11,6 +11,7 @@ import {
   daysAfter,
   isClosedAlboAct,
   isCurrent,
+  nextRomeDayBoundary,
   romeDay,
 } from "@/lib/scadenze";
 import { MacchinaComunale } from "@/pages/MacchinaComunale";
@@ -36,6 +37,29 @@ describe("Scadenze", () => {
     expect(isCurrent(notice, lastMinute("2026-12-27"))).toBe(true);
     expect(isCurrent(notice, nextDay("2026-12-27"))).toBe(false);
     expect(daysAfter("2026-12-12", 30)).toBe("2027-01-11");
+  });
+
+  it("trova la mezzanotte italiana anche nel cambio dell’ora legale", () => {
+    for (const [at, next] of [
+      ["2027-01-05T22:59:59.999Z", "2027-01-05T23:00:00.000Z"],
+      ["2027-03-28T00:00:00Z", "2027-03-28T22:00:00.000Z"],
+      ["2027-10-31T00:00:00Z", "2027-10-31T23:00:00.000Z"],
+    ]) {
+      expect(nextRomeDayBoundary(new Date(at))).toBe(Date.parse(next));
+    }
+  });
+
+  it("rispetta una scadenza con orario esplicito nel giorno italiano", () => {
+    const notice = { from: "2026-12-22", until: "2027-01-05", untilAt: "2027-01-05T12:00:00+01:00" };
+    expect(isCurrent(notice, new Date("2026-12-21T22:59:59Z"))).toBe(false);
+    expect(isCurrent(notice, new Date("2027-01-05T10:59:59Z"))).toBe(true);
+    expect(isCurrent(notice, new Date("2027-01-05T11:00:00Z"))).toBe(false);
+    for (const untilAt of ["2027-01-05T12:00:00", "2027-01-06T12:00:00+01:00", "invalid"]) {
+      expect(isCurrent({ ...notice, untilAt }, new Date("2027-01-05T10:59:59Z"))).toBe(false);
+    }
+    const summer = { until: "2027-07-01", untilAt: "2027-07-01T12:00:00+02:00" };
+    expect(isCurrent(summer, new Date("2027-07-01T09:59:59Z"))).toBe(true);
+    expect(isCurrent(summer, new Date("2027-07-01T10:00:00Z"))).toBe(false);
   });
 
   it("conosce la fine di pubblicazione di ogni atto dell’Albo citato", () => {
