@@ -39,6 +39,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 /** Ciò che è online, dalla novità più recente. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    on: "2027-01-01",
+    branch: "spesa",
+    kind: "section",
+    title: "Atti con importo",
+    text: "Nella raccolta Spesa trovi atti letti sul PDF, con importi, fonte Albo e limiti.",
+    href: "/atti-con-importo",
+    ref: 2846,
+  },
+  {
     on: "2026-12-30",
     branch: "decisioni",
     kind: "addition",
