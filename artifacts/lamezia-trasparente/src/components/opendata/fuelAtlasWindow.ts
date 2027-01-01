@@ -56,3 +56,9 @@ export async function loadFuelAtlasDays<T>(
     priorUnavailable,
   };
 }
+
+export function fuelAtlasNote(priorUnavailable: boolean): string {
+  return priorUnavailable
+    ? "Benzina self alle 8. Ultimi 12 mesi dall’ultima rilevazione. Archivio precedente parzialmente indisponibile; visibili solo dati acquisiti."
+    : "Benzina self alle 8. Ultimi 12 mesi dall’ultima rilevazione. Altri prodotti e storico nella scheda.";
+}

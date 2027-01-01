@@ -8,7 +8,7 @@ import {
   LAMEZIA_FOREIGN_RESIDENTS_LATEST_YEAR as foreignYear,
 } from "@/data/lameziaForeignResidents";
 import type { DatasetPreview } from "./DatasetVisual";
-import { loadFuelAtlasDays } from "./fuelAtlasWindow";
+import { fuelAtlasNote, loadFuelAtlasDays } from "./fuelAtlasWindow";
 
 declare const __OPEN_DATA_PREVIEWS__: Record<string, DatasetPreview>;
 export const pop = "lamezia-demographic-trend",
@@ -142,8 +142,7 @@ export async function getSeries(id: string): Promise<Series> {
         "Mediana CZ €/l",
         "Mediana Calabria €/l",
       ],
-      note: "Benzina self alle 8. Dati degli ultimi 12 mesi rispetto all’ultima rilevazione; archivio storico, altri prodotti e mappa nella scheda." +
-        (priorUnavailable ? " Archivio dell’anno precedente parzialmente non disponibile: sono visibili solo i dati acquisiti." : ""),
+      note: fuelAtlasNote(priorUnavailable),
       rows: [...days.keys()].map((label) => {
         const g = days.get(label)?.["Benzina self"],
           r = g?.[2];

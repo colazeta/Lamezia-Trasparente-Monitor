@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fuelAtlasPlan, needsPreviousFuelAtlas, recentFuelAtlasDates, loadFuelAtlasDays } from "../components/opendata/fuelAtlasWindow";
+import { fuelAtlasPlan, needsPreviousFuelAtlas, recentFuelAtlasDates, loadFuelAtlasDays, fuelAtlasNote } from "../components/opendata/fuelAtlasWindow";
 import index from "../../public/fuel/index.json";
 
 describe("Fuel atlas rolling window", () => {
@@ -57,5 +57,16 @@ describe("Fuel atlas rolling window", () => {
     const loaded = await loadFuelAtlasDays(["2026_daily", "2026_0"], read);
     expect([...loaded.days]).toEqual([["2026-12-30",2]]);
     expect(loaded.priorUnavailable).toBe(false);
+  });
+  it("keeps both visible captions under the 20-word limit and preserves the partial warning", () => {
+    for (const partial of [false, true]) {
+      const note = fuelAtlasNote(partial);
+      expect(note.trim().split(/\s+/).length).toBeLessThanOrEqual(20);
+    }
+    expect(fuelAtlasNote(true)).toContain("Ultimi 12 mesi dall’ultima rilevazione");
+    expect(fuelAtlasNote(false)).toContain("Ultimi 12 mesi dall’ultima rilevazione");
+    expect(fuelAtlasNote(true)).toContain("Archivio precedente parzialmente indisponibile");
+    expect(fuelAtlasNote(true)).toContain("visibili solo dati acquisiti");
+    expect(fuelAtlasNote(false)).not.toContain("indisponibile");
   });
 });
