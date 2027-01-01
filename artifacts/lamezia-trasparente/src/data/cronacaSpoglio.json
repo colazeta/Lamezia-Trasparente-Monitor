@@ -1384,9 +1384,9 @@
     {
       "testata": "cityonelamezia.it",
       "mese": "2026-12",
-      "attese": 475,
+      "attese": 478,
       "pagine": 5,
-      "lette": 475,
+      "lette": 478,
       "selezionate": 27,
       "stato": "riscontro",
       "errori": [],
@@ -1444,11 +1444,11 @@
     {
       "testata": "cityonelamezia.it",
       "mese": "2027-01",
-      "attese": 0,
+      "attese": 3,
       "pagine": 1,
-      "lette": 0,
+      "lette": 3,
       "selezionate": 0,
-      "stato": "vuoto",
+      "stato": "riscontro",
       "errori": [],
       "temi": {
         "furti": 0,
@@ -1459,11 +1459,11 @@
     {
       "testata": "www.corrieredellacalabria.it",
       "mese": "2027-01",
-      "attese": 0,
+      "attese": 2,
       "pagine": 1,
-      "lette": 0,
+      "lette": 2,
       "selezionate": 0,
-      "stato": "vuoto",
+      "stato": "riscontro",
       "errori": [],
       "temi": {
         "furti": 0,
@@ -1474,11 +1474,11 @@
     {
       "testata": "www.corrieredilamezia.it",
       "mese": "2027-01",
-      "attese": 0,
+      "attese": 1,
       "pagine": 1,
-      "lette": 0,
+      "lette": 1,
       "selezionate": 0,
-      "stato": "vuoto",
+      "stato": "riscontro",
       "errori": [],
       "temi": {
         "furti": 0,
