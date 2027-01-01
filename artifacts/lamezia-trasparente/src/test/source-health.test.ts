@@ -7,11 +7,12 @@ import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
 import d7b from "@/data/generated/lameziaD7bSnapshot.json";
 import str from "@/data/generated/lameziaIstatStr2026.json";
+import idise from "@/data/generated/lameziaIstatIdise2023.json";
 import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(14);
+    expect(SOURCE_HEALTH.sources).toHaveLength(15);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -95,6 +96,15 @@ describe("SOURCE_HEALTH", () => {
     expect(row?.openDataDatasetId).toBeUndefined();
     expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
     expect(SOURCE_HEALTH.sources.find(s=>s.id==="opendata-residenti-stranieri")?.checkKind).toBe("materialization");
+  });
+
+  it("keeps IDISE source dates and official coverage separate from the census geometry", () => {
+    const r=SOURCE_HEALTH.sources.find(s=>s.id==="opendata-istat-idise");
+    expect(r).toMatchObject({lastCheckedAt:idise.source.retrievedAt,lastUpdatedAt:idise.source.regionalEditionDate,sourceUrl:idise.source.url});
+    expect(r?.metricLabel).toMatch(/15\/317.*altre non classificate/);
+    expect(r?.summaryNote).toMatch(/2 aree, 15 sezioni/);
+    expect(r?.openDataDatasetId).toBeUndefined();
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
   });
 
   it("keeps household verification separate from the ISTAT source update", () => {
