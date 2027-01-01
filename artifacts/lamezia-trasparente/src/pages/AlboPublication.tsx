@@ -22,6 +22,7 @@ import {
   publicationId,
   publicationLinks,
   publicationTitle,
+  recordSourceLabel,
   relatedPublications,
   sessionsOf,
   themeName,
@@ -135,6 +136,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
       </Link>,
     ],
     ["Numero all’Albo", record.number],
+    ["Provenienza", !isPersonal(record) && recordSourceLabel(record)],
     ["Fine pubblicazione", longDate(record.end)],
     ["Ufficio", officeName(record)],
     [

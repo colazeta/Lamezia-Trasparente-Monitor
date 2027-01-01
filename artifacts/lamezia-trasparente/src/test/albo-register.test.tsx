@@ -125,6 +125,16 @@ describe("the Albo register", () => {
     expect(officialRecordHref(item, new Date("2027-01-01T12:00:00Z"))).toBeNull();
   });
 
+  it("never builds a JCityGov detail URL from another provider or an invalid ID", () => {
+    const item = { ...record("2026/4294"), source: "jcitygov", detail: 1, end: "2026-12-31" };
+    const now = new Date("2026-12-31T12:00:00Z");
+    expect(officialRecordHref(item, now)).toMatch(/\/1$/);
+    for (const source of ["tinnvision", "unknown"])
+      expect(officialRecordHref({ ...item, source }, now)).toBeNull();
+    for (const detail of [0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1])
+      expect(officialRecordHref({ ...item, detail }, now)).toBeNull();
+  });
+
   it("shares the themes of the rest of the site", () => {
     expect(vocabulary.temi).toHaveLength(11);
   });
@@ -325,6 +335,21 @@ describe("/albo/:id", () => {
     expect(
       document.querySelectorAll(".acts-row"),
     ).toHaveLength(relatedPublications(item).length);
+  });
+
+  it("shows each public act's actual provider, without inheriting the previous source", () => {
+    const { rerender } = render(<AlboPublication record={record("2026/2840")} />);
+    expect(screen.getByText("Provenienza")).toBeInTheDocument();
+    expect(screen.getByText("Archivio precedente (Tinnvision)")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Leggi l’atto sul sito del Comune/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={record("2026/4320")} />);
+    expect(screen.getByText("Albo comunale (JCityGov)")).toBeInTheDocument();
+    expect(screen.queryByText("Archivio precedente (Tinnvision)")).not.toBeInTheDocument();
+    rerender(<AlboPublication record={{ ...record("2026/4320"), source: "unknown" }} />);
+    expect(screen.queryByText("Provenienza")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Leggi l’atto sul sito del Comune/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={ALBO_RECORDS.find(isPersonal)!} />);
+    expect(screen.queryByText("Provenienza")).not.toBeInTheDocument();
   });
 
   it("keeps the approved subject and the archived document", () => {
