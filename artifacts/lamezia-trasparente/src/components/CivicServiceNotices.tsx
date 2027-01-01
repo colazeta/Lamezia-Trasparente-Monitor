@@ -66,8 +66,18 @@ const POVERTY_UPDATE_DATE = "2026-12-30";
 const POVERTY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2102561";
 const WELFARE_UPDATE_DATE = "2026-12-24";
 const WELFARE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2101326";
+const WELFARE_TRAINING_NOTICE_DATE = "2026-12-23";
+const WELFARE_TRAINING_DEADLINE = "2027-01-15";
+const WELFARE_TRAINING_START = "2027-01-29";
+const WELFARE_TRAINING_NOTICE = "https://comune.lamezia-terme.cz.it/it/eventi/738868";
 // Termine di esposizione in questa pagina, non una scadenza del Comune.
 const SOCIAL_FEATURE_END = "2027-01-31";
+const FEES_NOTICE_DATE = "2026-12-22";
+// Editorial visibility only; the tariffs have no announced expiry.
+const FEES_FEATURE_END = "2027-01-31";
+const FEES_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2100240";
+const FEES_TABLE = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/adeguamento-diritti-di-segreteria_delibera-311_2026.pdf";
+const FEES_RESOLUTION = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/dlg_00311_21-12-2026.pdf";
 const sourceClass =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
@@ -499,6 +509,65 @@ function WelfareTablesUpdate() {
   );
 }
 
+function WelfareTrainingNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.welfareTraining} aria-labelledby="welfare-training-title" className="service-notice">
+      <p className="eyebrow text-primary">Formazione professionale · avviso del Comune</p>
+      <h2 id="welfare-training-title" className="title-block mt-2 text-foreground">
+        Welfare di comunità: laboratorio gratuito
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Iscrizioni entro il <time dateTime={WELFARE_TRAINING_DEADLINE}>15 gennaio 2027</time>.</strong>{" "}
+        L’avviso non specifica l’orario di chiusura delle iscrizioni. Il laboratorio prende avvio il <time dateTime={WELFARE_TRAINING_START}>29 gennaio 2027</time>.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Per operatori del welfare e dell’animazione territoriale con preparazione in ambito sociale o esperienza sul campo, e almeno due anni di lavoro nelle reti territoriali.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Mediazione dei conflitti e negoziazione, in presenza presso Comunità Progetto Sud (via del Progresso 472) e online.
+      </p>
+      <a className={sourceClass} href={WELFARE_TRAINING_NOTICE}>
+        Avviso e iscrizioni sul sito del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
+function UpdatedFeesNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.fees} aria-labelledby="updated-fees-title" className="service-notice">
+      <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={FEES_NOTICE_DATE}>22 dicembre 2026</time></p>
+      <h2 id="updated-fees-title" className="title-block mt-2 text-foreground">
+        Diritti di segreteria: edilizia e attività produttive
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        La delibera 311 del 21 dicembre aggiorna gli importi degli sportelli SUE e SUAP, senza effetto retroattivo. Pagamento via PagoPA alla presentazione dell’istanza.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm font-semibold text-foreground">Esempi di singole voci del tariffario</p>
+      <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6">
+        <li>Manutenzione straordinaria: leggera (CILA) <strong>100 €</strong>; pesante (SCIA) <strong>150 €</strong>.</li>
+        <li>Accesso ordinario a una pratica: archivio corrente <strong>25 €</strong>; archivio di deposito <strong>30 €</strong>.</li>
+        <li>Voce Bed and Breakfast: <strong>100 €</strong>.</li>
+      </ul>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Non è il costo complessivo della pratica: altre voci, esenzioni, bolli o conguagli possono incidere.
+      </p>
+      <div className="mt-3 rounded-lg border border-border p-3 text-sm leading-6">
+        <p className="font-semibold">Da chiarire con il Comune</p>
+        <ul className="mt-1 list-disc space-y-2 pl-5">
+          <li>La delibera indica la data di esecutività; l’articolo 2 dell’allegato indica il giorno successivo.</li>
+          <li>Per le barriere architettoniche l’articolo 2 indica l’esenzione, ma la voce 27 (interventi pesanti, CILA) riporta 100 €.</li>
+        </ul>
+      </div>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={FEES_NOTICE}>Avviso del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+        <a className={sourceClass} href={FEES_TABLE}>Tariffario ufficiale (PDF) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+        <a className={sourceClass} href={FEES_RESOLUTION}>Delibera 311 (PDF) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+      </div>
+    </section>
+  );
+}
+
 const services = [
   {
     key: "tax",
@@ -616,6 +685,14 @@ const services = [
     Content: PovertyServiceUpdate,
   },
   {
+    key: "welfareTraining",
+    start: WELFARE_TRAINING_NOTICE_DATE,
+    end: WELFARE_TRAINING_DEADLINE,
+    title: "Welfare di comunità: formazione",
+    action: "Termine per le iscrizioni al laboratorio",
+    Content: WelfareTrainingNotice,
+  },
+  {
     key: "welfare",
     withoutAgendaDate: true,
     start: WELFARE_UPDATE_DATE,
@@ -623,6 +700,15 @@ const services = [
     title: "Welfare locale",
     action: "Avvio dei tavoli tematici",
     Content: WelfareTablesUpdate,
+  },
+  {
+    key: "fees",
+    withoutAgendaDate: true,
+    start: FEES_NOTICE_DATE,
+    end: FEES_FEATURE_END,
+    title: "Diritti di segreteria SUE e SUAP",
+    action: "Nuovo tariffario del Comune",
+    Content: UpdatedFeesNotice,
   },
 ] as const;
 

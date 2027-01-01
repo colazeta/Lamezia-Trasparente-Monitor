@@ -33,6 +33,7 @@ import {
   type View,
 } from "@/lib/programmazione";
 import { isClosedAlboAct } from "@/lib/scadenze";
+import historicalPurchases from "../../../../data/curated/programmazione/acquisti-2024-2026-originale.json";
 import "./programmazione.css";
 
 const variationUrl =
@@ -174,9 +175,9 @@ const openings: Record<View, { lead: string; figure: string; text: string }> = {
     text: "Refezione scolastica ed energia elettrica, fino al 2028.",
   },
   fuori: {
-    lead: "Nel 2026, fuori dal programma,",
+    lead: "Nel 2026 non sono stati collegati",
     figure: "5,2\u00a0milioni",
-    text: "Gare e affidamenti senza una voce nel programma. Valore dei lotti, non spesa pagata.",
+    text: "Gare e affidamenti senza una voce collegata nei programmi letti. Valore dei lotti, non spesa pagata.",
   },
 };
 
@@ -568,12 +569,41 @@ function Method() {
         sia fermo.
       </p>
       <p>
-        «Fuori programma» confronta, per codice e per oggetto, le gare e gli
-        affidamenti del 2026 nei dati ANAC con i programmi dei lavori dal 2024 e
-        degli acquisti dal 2025. I dati non coprono tutti gli affidamenti del
-        Comune. Un affidamento piccolo può dipendere da una voce più grande senza
-        dichiararlo. Due incarichi restano esclusi: il loro collegamento è da
-        verificare.
+        «Fuori programma» confronta gare e affidamenti ANAC del 2026 con i
+        programmi dei lavori e degli acquisti dal 2024, per codice e oggetto.
+      </p>
+      <p>
+        <a href={historicalPurchases.source}>
+          Piano acquisti adottato nel 2024 (ZIP)
+        </a>
+        : {historicalPurchases.counts.rows} voci nella versione adottata.
+      </p>
+      <p>
+        Verifica del {day(historicalPurchases.verifiedAt.slice(0, 10), longDate)}:
+        nessun CUI o CUP comune alle{" "}
+        {historicalPurchases.reviewedAgainst.outsideProgramme} voci esaminate.
+      </p>
+      <p>
+        L’<a href="https://trasparenza.tinnvision.cloud/traspamm/sezioni/interactive/00301390795/213/?idperiodosezioni=2">
+          elenco delle delibere del Consiglio
+        </a>{" "}
+        registra il DUP approvato il 22 aprile 2024 (delibera 8). Il testo
+        consiliare finale e gli allegati degli acquisti non sono stati verificati.
+      </p>
+      <p>
+        Il{" "}<a href="https://trasparenza.tinnvision.cloud/traspamm/sezioni/00301390795/236/?idperiodosezioni=2&amp;idannopubblicazione=2024&amp;rows=10&amp;page=1">
+          repertorio delle opere pubbliche
+        </a>{" "}
+        indica una prima variazione approvata il 30 luglio 2024 e una seconda
+        adottata il 20 dicembre 2024. Gli allegati delle due variazioni non sono
+        stati verificati in questo confronto.
+      </p>
+      <p>
+        I dati ANAC non coprono tutti gli affidamenti del Comune. Un affidamento
+        piccolo può dipendere da una voce più grande senza dichiararlo.
+      </p>
+      <p>
+        Due incarichi restano esclusi: il loro collegamento è da verificare.
       </p>
       <p>
         I totali sommano gli importi delle voci: previsioni per il programma,
@@ -699,19 +729,19 @@ function OutsideSteps({ item }: { item: Item }) {
   return (
     <>
       <h2>
-        Perché è <em>fuori programma</em>
+        Perché non è <em>collegato</em>
       </h2>
       <ol className="pr-steps">
         <Step
           stage="assente"
-          when="Programma 2026-2028"
-          title="Non compare"
+          when="Programmi esaminati"
+          title="Nessun collegamento trovato"
         >
           <p>
             {item.note ??
               (works
-                ? "Non risulta fra i lavori previsti."
-                : "Non risulta fra gli acquisti previsti.")}
+                ? "Non è stato trovato un collegamento nei programmi dei lavori esaminati."
+                : "Non è stato trovato un collegamento nei programmi degli acquisti esaminati.")}
           </p>
         </Step>
         <Step

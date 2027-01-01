@@ -1,7 +1,14 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import programme from "../../../../data/curated/programmazione/programmazione-2026-2028.json";
 import comparison from "../../../../data/curated/programmazione/affidamenti-2026.json";
+import historicalPurchases from "../../../../data/curated/programmazione/acquisti-2024-2026-originale.json";
 import { spendingLabels } from "@/lib/contractSpending";
 import {
   findItem,
@@ -125,12 +132,43 @@ it("distingue ciò che è comprato da ciò che è eseguito", () => {
   expect(section(/^55 voci$/)).toBeTruthy();
 });
 
+it("distingue il confronto dai programmi non esaminati e cita la scheda storica", () => {
+  open("?vista=fuori");
+  expect(
+    screen.getByText(
+      /Gare e affidamenti senza una voce collegata nei programmi letti/,
+    ),
+  ).toBeTruthy();
+  fireEvent.click(screen.getByText("Fonti e metodo"));
+  expect(
+    screen.getByRole("link", { name: /piano acquisti adottato nel 2024/i }),
+  ).toHaveAttribute("href", historicalPurchases.source);
+  expect(screen.getByText(/21 voci nella versione adottata/)).toBeTruthy();
+  expect(
+    screen.getByText(/Verifica del 29 dicembre 2026: nessun CUI o CUP comune alle 65 voci esaminate/i),
+  ).toBeTruthy();
+  expect(screen.getByRole("link", { name: /elenco delle delibere del Consiglio/i })).toHaveAttribute(
+    "href", "https://trasparenza.tinnvision.cloud/traspamm/sezioni/interactive/00301390795/213/?idperiodosezioni=2",
+  );
+  expect(screen.getByText(/DUP approvato il 22 aprile 2024 [(]delibera 8[)]/)).toBeTruthy();
+  expect(screen.getByText(/testo consiliare finale e gli allegati degli acquisti non sono stati verificati/)).toBeTruthy();
+  expect(screen.getByRole("link", { name: /repertorio delle opere pubbliche/i })).toHaveAttribute(
+    "href", "https://trasparenza.tinnvision.cloud/traspamm/sezioni/00301390795/236/?idperiodosezioni=2&idannopubblicazione=2024&rows=10&page=1",
+  );
+  expect(screen.getByText(/prima variazione approvata il 30 luglio 2024 e una seconda adottata il 20 dicembre 2024/)).toBeTruthy();
+  expect(screen.getByText(/gli allegati delle due variazioni non sono stati verificati in questo confronto/i)).toBeTruthy();
+  expect(screen.queryByText(/degli acquisti dal 2025/)).toBeNull();
+});
 it("spiega perché una voce è fuori programma, senza accuse", () => {
   open("?voce=BBC3298D5D");
   expect(
     screen.getByRole("heading", { name: /Servizio integrato energia/ }),
   ).toBeTruthy();
   expect(screen.getByText(/non prova un’irregolarità/)).toBeTruthy();
+  expect(
+    screen.getByRole("heading", { name: "Nessun collegamento trovato" }),
+  ).toBeVisible();
+  expect(screen.getByText("Programmi esaminati")).toBeVisible();
   expect(
     screen.getByRole("link", { name: /Tutto il fuori programma/ }),
   ).toHaveAttribute("href", "/programmazione/?vista=fuori");

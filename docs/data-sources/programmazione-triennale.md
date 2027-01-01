@@ -108,7 +108,15 @@ vista «Fuori programma» di `/programmazione/`.
 - **Dati ANAC:** `data/public/contracts/anac-bdncp/latest.json`, letto fino al
   21 dicembre 2026. Non copre tutti gli affidamenti del Comune.
 - **Programmi letti:** lavori 2024-2026, 2025-2027 e 2026-2028; acquisti
-  2025-2027 e 2026-2028. Il piano acquisti 2024-2026 non è stato letto.
+  2024-2026 (versione iniziale adottata dalla Giunta 93 del 21/03/2024),
+  2025-2027 e 2026-2028. Per l’edizione adottata del 2024, si vedano la
+  [verifica documentale](fonti-affidamenti-2026.md) e le
+  [21 voci normalizzate](../../data/curated/programmazione/acquisti-2024-2026-originale.json).
+  L'elenco ufficiale delle deliberazioni attesta l'approvazione del DUP (Consiglio 8 del 22/04/2024), ma non l'identità delle schede acquisti con quelle adottate. Il repertorio lavori indica una prima variazione approvata il 30/07/2024 e una seconda adottata il 20/12/2024. [Fonti, riferimenti e limiti di questa verifica](fonti-affidamenti-2026.md#variazioni-del-programma-lavori-20242026): il testo consiliare finale, gli allegati degli acquisti e le schede delle variazioni lavori non sono stati verificati in questo confronto.
+  Non sono emersi CUI o CUP esatti comuni alle 65 voci fuori programma;
+  il confronto non dimostra l’assenza da tutte le edizioni. Il 1° gennaio 2027
+  la rilettura dell’allegato dalla pagina municipale ha confermato i tre
+  SHA-256 già documentati e tutte le 21 righe: nessuna nuova edizione.
 
 | Esito del confronto | CIG |
 | --- | ---: |

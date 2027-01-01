@@ -320,7 +320,7 @@ describe("/avvisi", () => {
     render(<Avvisi now={new Date("2026-12-27T12:00:00Z")} />);
     expect(screen.getByRole("heading", { level: 1, name: "Avvisi" })).toBeInTheDocument();
     const agenda = screen.getByRole("navigation", { name: "Date utili" });
-    expect(within(agenda).getAllByRole("link")).toHaveLength(8);
+    expect(within(agenda).getAllByRole("link")).toHaveLength(10);
     expect(screen.getByRole("link", { name: /Tutti gli avvisi sul sito del Comune/ })).toHaveAttribute(
       "href", "https://www.comune.lamezia-terme.cz.it/it/news",
     );
@@ -338,14 +338,15 @@ describe("consultazione PIAO e aggiornamenti sociali", () => {
     render(<Avvisi now={new Date("2027-01-01T10:00:00Z")} />);
     const agenda = screen.getByRole("navigation", { name: "Date utili" });
     const dates = [...agenda.querySelectorAll("time")].map(time => time.dateTime);
-    expect(dates).toEqual(["2027-01-04", "2027-01-05", "2027-01-05", "2027-01-29", "2027-01-31"]);
+    expect(dates).toEqual(["2027-01-04", "2027-01-05", "2027-01-05", "2027-01-15", "2027-01-29", "2027-01-31"]);
     expect(within(agenda).getByRole("heading", { name: "Aggiornamenti e altri avvisi" })).toBeVisible();
-    const [poverty, welfare, rent, housing] = within(agenda).getAllByRole("link").slice(-4);
+    const [poverty, welfare, rent, fees, housing] = within(agenda).getAllByRole("link").slice(-5);
     expect(poverty).toHaveAttribute("href", "#buono-servizio-esiti-2026");
     expect(welfare).toHaveAttribute("href", "#tavoli-tematici-welfare");
     expect(rent).toHaveAttribute("href", "#contributo-affitto-2026");
+    expect(fees).toHaveAttribute("href", "#diritti-segreteria-sue-suap");
     expect(housing).toHaveAttribute("href", "#una-casa-per-tutti");
-    for (const link of [poverty, welfare, rent, housing]) expect(link.querySelector("time")).toBeNull();
+    for (const link of [poverty, welfare, rent, fees, housing]) expect(link.querySelector("time")).toBeNull();
 
     const piao = within(screen.getByRole("region", { name: /PIAO 2027–2029: invia le osservazioni/i }));
     expect(piao.getByText("12:00 di martedì 5 gennaio 2027")).toHaveAttribute("datetime", "2027-01-05T12:00:00+01:00");
@@ -449,7 +450,7 @@ it("il collegamento Esplora conta gli avvisi senza chiamare aperte le domande co
   try {
     vi.setSystemTime(new Date("2027-01-01T10:00:00Z"));
     render(<CityNote of="/avvisi" />);
-    expect(screen.getByText("9 avvisi")).toBeVisible();
+    expect(screen.getByText("11 avvisi")).toBeVisible();
     vi.setSystemTime(new Date("2027-03-01T10:00:00Z"));
     act(() => window.dispatchEvent(new Event("pageshow")));
     expect(screen.getByText("1 avviso")).toBeVisible();
@@ -478,4 +479,54 @@ it("mostra l'anticipo del mercato senza mantenere una data passata tra le scaden
   expect(screen.getByRole("region", { name: /mercato di via misiani/i })).toBeVisible();
   rerender(<Avvisi now={new Date("2027-01-06T23:00:00Z")} />);
   expect(screen.queryByRole("region", { name: /mercato di via misiani/i })).toBeNull();
+});
+
+it("distingue la durata delle iscrizioni dall'avvio del laboratorio welfare e ritira l'avviso a termine", () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date("2027-01-15T22:59:59Z"));
+    render(<Avvisi />);
+    const card = screen.getByRole("region", { name: /Welfare di comunità: laboratorio gratuito/i });
+    expect(card).toHaveTextContent(/Iscrizioni entro il 15 gennaio 2027/);
+    expect(card).toHaveTextContent(/non specifica l’orario di chiusura delle iscrizioni/);
+    expect(card).toHaveTextContent(/avvio il 29 gennaio 2027/);
+    expect(card).toHaveTextContent(/almeno due anni di lavoro nelle reti territoriali/);
+    expect(within(card).getByRole("link", { name: /Avviso e iscrizioni/i })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/eventi/738868");
+    const link = screen.getByRole("link", { name: /Welfare di comunità: formazione/i });
+    expect(link).toHaveAttribute("href", "#formazione-welfare-di-comunita");
+    expect(link.querySelector("time")).toHaveAttribute("datetime", "2027-01-15");
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.queryByRole("region", { name: /Welfare di comunità: laboratorio gratuito/i })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Welfare di comunità: formazione/i })).toBeNull();
+  } finally {
+    cleanup();
+    vi.useRealTimers();
+  }
+});
+
+it("espone il tariffario SUE/SUAP come aggiornamento, non scadenza o importo definitivo", () => {
+  const { rerender } = render(<Avvisi now={new Date("2026-12-21T22:59:59Z")} />);
+  expect(screen.queryByRole("region", { name: /Diritti di segreteria: edilizia e attività produttive/i })).toBeNull();
+  rerender(<Avvisi now={new Date("2027-01-01T10:00:00Z")} />);
+  const card = screen.getByRole("region", { name: /Diritti di segreteria: edilizia e attività produttive/i });
+  expect(card).toHaveAttribute("id", "diritti-segreteria-sue-suap");
+  expect(card).toHaveTextContent(/delibera 311.*senza effetto retroattiv/i);
+  expect(card).toHaveTextContent(/PagoPA.*presentazione/i);
+  expect(card).toHaveTextContent(/CILA.*100 €.*SCIA.*150 €/);
+  expect(card).toHaveTextContent(/archivio corrente.*25 €.*archivio di deposito.*30 €/i);
+  expect(card).toHaveTextContent(/Bed and Breakfast.*100 €/i);
+  expect(card).toHaveTextContent(/non.*costo complessivo/i);
+  expect(card).toHaveTextContent(/esecutività.*giorno successivo/);
+  expect(card).toHaveTextContent(/barriere architettoniche.*esenzione.*100 €/i);
+  expect(within(card).getByRole("link", { name: /Tariffario ufficiale/i })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/adeguamento-diritti-di-segreteria_delibera-311_2026.pdf");
+  expect(within(card).getByRole("link", { name: /Delibera 311/i })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/dlg_00311_21-12-2026.pdf");
+  expect(within(card).getByRole("link", { name: /Avviso del Comune/i })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2100240");
+  const link = screen.getByRole("link", { name: /Diritti di segreteria.*tariffario/i });
+  expect(link).toHaveAttribute("href", "#diritti-segreteria-sue-suap");
+  expect(link.querySelector("time")).toBeNull();
+  rerender(<Avvisi now={new Date("2027-01-31T22:59:59Z")} />);
+  expect(screen.getByRole("region", { name: /Diritti di segreteria: edilizia e attività produttive/i })).toBeVisible();
+  rerender(<Avvisi now={new Date("2027-01-31T23:00:00Z")} />);
+  expect(screen.queryByRole("region", { name: /Diritti di segreteria: edilizia e attività produttive/i })).toBeNull();
+  expect(screen.queryByRole("link", { name: /Diritti di segreteria.*tariffario/i })).toBeNull();
 });
