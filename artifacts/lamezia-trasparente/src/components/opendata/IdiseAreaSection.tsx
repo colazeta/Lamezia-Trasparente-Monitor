@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import idise from "@/data/generated/lameziaIstatIdise2023.json";
 import idiseUrl from "@/data/generated/lameziaIstatIdise2023.json?url&no-inline";
 import { count, Values } from "./sheet/parts";
+import { IdiseContext } from "./IdiseContext";
 
 const two = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const colors = ["hsl(var(--chart-1))", "hsl(var(--chart-5))"];
@@ -24,8 +25,9 @@ export interface IdiseMapFrame { width: number; height: number; sections: Array<
 
 export function IdiseAreaSection({ map }: { map?: IdiseMapFrame | null }) {
   useEffect(() => {
-    if (window.location.hash !== "#idise-2023") return;
-    const frame = window.requestAnimationFrame(() => document.getElementById("idise-2023")?.scrollIntoView?.({block:"start"}));
+    const fragment = window.location.hash.slice(1);
+    if (!["idise-2023", "idise-confronto"].includes(fragment)) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById(fragment)?.scrollIntoView?.({block:"start"}));
     return () => window.cancelAnimationFrame(frame);
   }, []);
   const validMap = map && map.sections.length === idise.coverage.atlasSections &&
@@ -37,6 +39,7 @@ export function IdiseAreaSection({ map }: { map?: IdiseMapFrame | null }) {
       <p>ISTAT individua {idise.coverage.officialAreas} aree urbane nelle {idise.coverage.mappedSections} sezioni indicate, con {count(idise.coverage.residents)} residenti.</p>
       <p>Indice con media comunale 100. Non è una percentuale, né una misura dei singoli residenti.</p>
       <p>Dati al 31 dicembre 2023. File regionale sostituito il 28 ottobre 2026; verificato il 1 gennaio 2027.</p>
+      <a href="#idise-confronto" className={linkClass}>Confronta Lamezia con provincia, regione e Italia</a>
       {validMap ? (
         <div className="my-4 rounded-lg border border-border p-3">
           <svg className="mx-auto block w-full max-w-[28rem]" viewBox={`-2 -2 ${map.width+4} ${map.height+4}`} role="img" aria-label="Mappa delle due aree ufficiali IDISE 2023. Le altre sezioni non sono classificate in questa pubblicazione.">
@@ -85,6 +88,7 @@ export function IdiseAreaSection({ map }: { map?: IdiseMapFrame | null }) {
       <details className="mt-2 border-t border-border"><summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-primary">Perimetro e limiti</summary>
         <p>Le ADU sono aggregazioni di sezioni urbane contigue individuate da ISTAT. I dati elementari si riferiscono alla popolazione residente in famiglia al 31 dicembre 2023 nelle sezioni 2021 di centro abitato con edifici prevalentemente residenziali. Il valore medio comunale è fissato a 100; non va confrontato con altre città o anni. L'originale di Lamezia contiene solo le due ADU, non una ripartizione ASC né valori individuali di disagio. I confini mostrano appartenenza alle aree, non valori puntuali. Non si può dedurre disagio, reddito, condizioni individuali o sicurezza dal luogo. Abbiamo verificato le 15 appartenenze e le somme di popolazione e famiglie con il censimento comunale conservato.</p>
       </details>
+      <IdiseContext labels={indicatorLabels}/>
     </section>
   );
 }
