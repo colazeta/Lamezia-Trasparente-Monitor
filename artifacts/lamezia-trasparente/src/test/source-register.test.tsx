@@ -118,6 +118,16 @@ describe("Registri delle fonti", () => {
     expect(row.querySelector(".src-checked")).toHaveTextContent(/1 gen 2027, 20:34/);
     expect(within(row).getByRole("link", { name: "Apri nella piattaforma" })).toHaveAttribute("href", "/opendata?tema=population-society&dataset=lamezia-demographic-trend");
   });
+  it("shows ISTAT STR as a separate verified copy with its unresolved definitive status", () => {
+    window.history.replaceState(null,"","/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const row=screen.getByRole("heading",{name:/residenti stranieri per età e sesso \(STR\)/}).closest("article")!;
+    expect(within(row).getByText(/5\.752.*definitivo non attestato.*P03 non riuscito/)).toBeVisible();
+    expect(within(row).queryByText("Aggiornata")).toBeNull();
+    fireEvent.click(within(row).getByRole("heading"));
+    expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href","https://demo.istat.it/app/?a=2026&i=STR&l=it");
+    expect(within(row).getByText("Ultimo aggiornamento").nextElementSibling).toHaveTextContent("Non ancora disponibile");
+  });
   it("shows the OpenCUP acquisition balance before expanding its source row", () => {
     window.history.replaceState(null, "", "/stato-monitoraggio");
     render(<StatoMonitoraggio />);

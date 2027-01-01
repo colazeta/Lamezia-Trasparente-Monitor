@@ -1004,6 +1004,16 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Stranieri per sesso ed età" })).toBeInTheDocument();
     expect(screen.getByText("Tra 15 e 64 anni")).toBeInTheDocument();
     expect(screen.getByText("Età più numerosa")).toBeInTheDocument();
+    const newReference=screen.getByRole("region",{name:"Residenti stranieri · ISTAT"});
+    expect(within(newReference).getByText("5.752")).toBeVisible();
+    expect(within(newReference).getByText("3.378")).toBeVisible();
+    expect(within(newReference).getByText("2.374")).toBeVisible();
+    expect(within(newReference).getByText(/Al 1 gennaio 2026.*Stato definitivo non attestato/)).toBeVisible();
+    expect(within(newReference).getByText(/non possiamo calcolare una variazione/)).toBeVisible();
+    expect(within(newReference).getByRole("link",{name:"Fonte ISTAT · STR"})).toHaveAttribute("href","https://demo.istat.it/app/?a=2026&i=STR&l=it");
+    fireEvent.click(within(newReference).getByText("Cinque fasce d’età (ISTAT)"));
+    expect(within(newReference).getByRole("table")).toHaveTextContent(/25–44.*1\.574.*853.*2\.427/);
+    expect(screen.getByText(/File: Comune · 2025/)).toBeVisible();
     fireEvent.click(screen.getByText("Copertura e metodo"));
     expect(
       screen.getByText(/Distribuzione aggregata per sesso e classi d'eta/i),

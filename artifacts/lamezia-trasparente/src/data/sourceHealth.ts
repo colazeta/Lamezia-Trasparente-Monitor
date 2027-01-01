@@ -7,6 +7,7 @@ import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.js
 import climateMetadata from "./generated/lameziaClimateDaily.metadata.json";
 import demographicTrend from "./generated/lameziaDemographicTrend.json";
 import d7bEvidence from "./generated/lameziaD7bSnapshot.json";
+import strEvidence from "./generated/lameziaIstatStr2026.json";
 import { d7bSnapshotLatestLabel, d7bSnapshotEdition } from "./monthlyD7bSnapshot";
 import familiesChildren from "./generated/lameziaFamiliesChildren.json";
 import foreignResidents from "./generated/lameziaForeignResidentsAgeSex.json";
@@ -636,6 +637,27 @@ const d7bHealth: SourceHealthItem = {
   history: evidenceHistory({ checkedAt: d7bEvidence.retrievedAt, updatedAt: d7bEvidence.editionDate }),
 };
 
+const strTraceability = evidenceCompleteness([
+  strEvidence.source.url, strEvidence.source.sourceSha256, strEvidence.source.formSha256,
+  strEvidence.source.licence, strEvidence.source.referenceDate, strEvidence.source.checkedAt,
+  strEvidence.source.populationStatus, strEvidence.total, strEvidence.ageBands,
+]);
+const strExpectedDays = 365;
+const strAssessment = assessSourceHealth({value:strEvidence.source.checkedAt,expectedDays:strExpectedDays,traceability:strTraceability,hasWarnings:true});
+const strHealth: SourceHealthItem = {
+  id:"opendata-istat-str-annuale", name:"Open Data ISTAT — residenti stranieri per età e sesso (STR)", sourceType:"dataset", priority:"media",
+  status:strAssessment.status, statusReason:strAssessment.reason,
+  lastCheckedAt:strEvidence.source.checkedAt, lastUpdatedAt:strEvidence.source.editionDate,
+  traceabilityScore:strTraceability, freshnessScore:freshnessScore(strEvidence.source.checkedAt,strExpectedDays),
+  summaryNote:`Al 1° gennaio ${strEvidence.source.referenceDate.slice(0,4)}: ${strEvidence.total.total.toLocaleString("it-IT", { useGrouping: "always" })} residenti stranieri. Stato definitivo non attestato; riscontro P03 non riuscito.`,
+  metricLabel:`${strEvidence.ageBands.length} fasce d’età; totali riconciliati`,
+  evidenceLabel:"Risposta ISTAT per singolo Comune verificata e raggruppata in fasce, con impronte dell’originale.",
+  expectedRefresh:"Verifica alla nuova diffusione annuale ISTAT.",
+  sourceUrl:strEvidence.source.url, route:"/opendata?tema=population-society&dataset=lamezia-foreign-residents-age-sex",
+  cautionNote:"La copia ISTAT resta distinta dalla serie comunale. Stato di revisione e data di diffusione non attestati; riscontro del bilancio annuale P03 non riuscito. Non calcoliamo variazioni tra le due fonti.",
+  history:evidenceHistory({checkedAt:strEvidence.source.checkedAt,updatedAt:strEvidence.source.editionDate}),
+};
+
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -699,6 +721,7 @@ const sources: SourceHealthItem[] = [
   },
   ...openDataItems,
   d7bHealth,
+  strHealth,
 ];
 
 const publishedOpenDataDatasetIds = OPEN_DATA_THEME_LIBRARY.filter(

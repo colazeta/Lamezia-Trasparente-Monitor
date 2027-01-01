@@ -120,6 +120,11 @@ describe("Open Data discovery surface", () => {
       "datetime",
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-families-children")?.materialised_at,
     );
+    const foreign = scope.getByText("Stranieri per sesso ed eta - Lamezia Terme").parentElement as HTMLElement;
+    expect(within(foreign).getByText(/Fonte comunale: 2025/)).toBeVisible();
+    expect(within(foreign).getByText(/ISTAT: 1 gennaio 2026.*Verifica 1 gennaio 2027/)).toBeVisible();
+    expect(within(foreign).getByText(/Fonte separata; stato definitivo non attestato/)).toBeVisible();
+    expect(within(foreign).getByRole("link",{name:"Fonte ISTAT STR"})).toHaveAttribute("href","https://demo.istat.it/app/?a=2026&i=STR&l=it");
     const airport = scope.getByText(airTraffic!.label).parentElement as HTMLElement;
     expect(within(airport).queryByText(/ultima modifica della fonte/i)).not.toBeInTheDocument();
     expect(within(airport).getByText(/copia del portale documentata/i)).toBeInTheDocument();

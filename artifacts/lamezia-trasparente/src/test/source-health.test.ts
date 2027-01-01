@@ -6,11 +6,12 @@ import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
 import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
 import d7b from "@/data/generated/lameziaD7bSnapshot.json";
+import str from "@/data/generated/lameziaIstatStr2026.json";
 import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(13);
+    expect(SOURCE_HEALTH.sources).toHaveLength(14);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -84,6 +85,16 @@ describe("SOURCE_HEALTH", () => {
     expect(row?.openDataDatasetId).toBeUndefined();
     expect(municipal?.checkKind).toBe("materialization");
     expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
+  });
+
+  it("keeps the STR edition and its unresolved cross-check distinct from the municipal source", () => {
+    const row=SOURCE_HEALTH.sources.find(s=>s.id==="opendata-istat-str-annuale");
+    expect(row).toMatchObject({lastCheckedAt:str.source.checkedAt,lastUpdatedAt:null,sourceUrl:str.source.url});
+    expect(row?.status).not.toBe("ok");
+    expect(row?.summaryNote).toMatch(/5\.752.*definitivo non attestato.*P03 non riuscito/);
+    expect(row?.openDataDatasetId).toBeUndefined();
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
+    expect(SOURCE_HEALTH.sources.find(s=>s.id==="opendata-residenti-stranieri")?.checkKind).toBe("materialization");
   });
 
   it("keeps household verification separate from the ISTAT source update", () => {

@@ -164,6 +164,20 @@ try {
       cover.scrollWidth <= cover.clientWidth + 1;
   `));
   console.log("Mobile Chrome 390px: verified D7B September release, reconciled values and both 44px source links; visible annual-file scope.");
+  await request(`${session}/url`, "POST", { url: app + "/opendata?tema=population-society&dataset=lamezia-foreign-residents-age-sex" });
+  const strSection = 'section[aria-labelledby="str-istat-title"]';
+  await until("ISTAT STR and municipal file scope", () => run(`
+    const s = document.querySelector(arguments[0]);
+    if (!s) return false;
+    return [...s.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim()).join("|") === "5.752|3.378|2.374" &&
+      s.innerText.includes("Stato definitivo non attestato") && s.innerText.includes("non possiamo calcolare una variazione") &&
+      document.querySelector("#ds-download-scope")?.innerText.includes("Comune · 2025");
+  `, [strSection]));
+  await checkLayout(strSection + ' a[href="https://demo.istat.it/app/?a=2026&i=STR&l=it"]');
+  await checkLayout(strSection + ' a[download="lamezia-istat-str-2026-fasce.json"]');
+  await tap('#str-istat-age-bands > summary');
+  await until("ISTAT STR broad age bands", () => run(`return document.querySelector('#str-istat-age-bands').open && document.querySelectorAll('#str-istat-age-bands tbody tr').length === 5`));
+  console.log("Mobile Chrome 390px: verified separate ISTAT STR 2026 reference, five age bands and municipal download scope.");
 
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));
