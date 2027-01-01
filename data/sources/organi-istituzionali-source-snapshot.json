@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-07-04",
+  "checkedAt": "2027-01-01",
   "sources": {
     "politici": "https://www.comune.lamezia-terme.cz.it/it/page/politici",
     "consiglio": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/consiglio-comunale",
@@ -55,11 +55,6 @@
       "name": "Davide Mastroianni",
       "roleTitle": "Consigliere Comunale",
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/mastroianni-davide"
-    },
-    {
-      "name": "Donatella Amicarelli",
-      "roleTitle": "Assessore comunale",
-      "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/amicarelli-donatella"
     },
     {
       "name": "Doris Lo Moro",
@@ -145,6 +140,11 @@
       "name": "Oscar Branca",
       "roleTitle": "Consigliere comunale",
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/branca-oscar"
+    },
+    {
+      "name": "Rachele Vanessa Gatto",
+      "roleTitle": "Assessore comunale",
+      "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/gatto-rachele-vanessa"
     },
     {
       "name": "Salvatore Pirelli",
@@ -282,8 +282,8 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/spinelli-annalisa"
     },
     {
-      "name": "Donatella Amicarelli",
-      "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/amicarelli-donatella"
+      "name": "Rachele Vanessa Gatto",
+      "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/gatto-rachele-vanessa"
     },
     {
       "name": "Maria Nardo",
