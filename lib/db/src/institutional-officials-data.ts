@@ -108,19 +108,19 @@ export type Current2025ElectoralContext = {
 export const INSTITUTIONAL_POLITICI_SOURCE: InstitutionalSource = {
   label: "Comune di Lamezia Terme - Politici",
   url: `${COMUNE_BASE_URL}/it/page/politici`,
-  checkedAt: "2026-07-04",
+  checkedAt: "2027-01-01",
 };
 
 export const CURRENT_COUNCIL_SOURCE: InstitutionalSource = {
   label: "Comune di Lamezia Terme - Consiglio Comunale",
   url: `${COMUNE_BASE_URL}/it/unita_organizzative/consiglio-comunale`,
-  checkedAt: "2026-07-04",
+  checkedAt: "2027-01-01",
 };
 
 export const CURRENT_GIUNTA_SOURCE: InstitutionalSource = {
   label: "Comune di Lamezia Terme - Giunta Comunale",
   url: `${COMUNE_BASE_URL}/it/unita_organizzative/giunta-comunale`,
-  checkedAt: "2026-07-04",
+  checkedAt: "2027-01-01",
 };
 
 export const CURRENT_2025_ELECTORAL_CONTEXT_SOURCE: InstitutionalSource = {
