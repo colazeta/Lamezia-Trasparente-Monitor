@@ -173,7 +173,7 @@ function SourceRow({ source }: { source: SourceHealthItem }) {
             <span>
               {source.status === "archived"
                 ? "Rilevazione storica"
-                : source.status === "error"
+                : source.status === "error" || source.checkKind === "materialization"
                   ? "Ultima evidenza"
                   : "Ultimo controllo"}
             </span>
@@ -240,7 +240,8 @@ function SourceRow({ source }: { source: SourceHealthItem }) {
           </details>
         </div>
       </details>
-      {climate && <p className="src-climate">{source.cautionNote}</p>}
+      {climate && <p className="src-source-note">{source.cautionNote}</p>}
+      {source.summaryNote && <p className="src-source-note">{source.summaryNote}</p>}
     </article>
   );
 }
