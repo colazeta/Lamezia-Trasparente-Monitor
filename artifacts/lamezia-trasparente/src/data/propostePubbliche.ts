@@ -13,6 +13,7 @@ import { applyScoutingUpdates20260912 } from "./proposalScoutingUpdates20260912"
 import { applyScoutingUpdates20261027ProjectVita } from "./proposalScoutingUpdates20261027ProjectVita";
 import { applyScoutingUpdates20261101 } from "./proposalScoutingUpdates20261101";
 import { applyScoutingUpdates20261111Taverna } from "./proposalScoutingUpdates20261111Taverna";
+import { applyScoutingUpdates20270101Aeroporto } from "./proposalScoutingUpdates20270101Aeroporto";
 import { SCOUTED_PUBLIC_PROPOSALS } from "./propostePubblicheScouting";
 import { SCOUTED_PUBLIC_PROPOSALS_20260903 } from "./propostePubblicheScouting20260903";
 import { SCOUTED_PUBLIC_PROPOSALS_20260904 } from "./propostePubblicheScouting20260904";
@@ -230,6 +231,7 @@ export const PUBLIC_PROPOSALS = [
   )
     .map(applyScoutingUpdates20261101)
     .map(applyScoutingUpdates20261111Taverna)
+    .map(applyScoutingUpdates20270101Aeroporto)
     .map(applyScoutingUpdates20261113Branca)
     .map(applyScoutingUpdates20261119Masi),
   ...UPDATED_SCOUTED_PUBLIC_PROPOSALS_20260904_20260909,
