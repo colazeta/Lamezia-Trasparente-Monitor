@@ -370,6 +370,35 @@ describe("Contract detail by spending and process", () => {
     expect(screen.queryByText("Aggiudicazione")).toBeNull();
   });
 
+  it("opens the exact public Albo record for a matching municipal event and keeps the official listing", () => {
+    const event = {
+      source: "Albo 2026/4357",
+      date: "2026-12-30",
+      kinds: ["decision" as const],
+      url: JCITYGOV_ALBO_OFFICIAL_URL,
+    };
+    render(<ContractTrail cig="BE7B12EA6C" journey={{ ...journey, events: [event], acts: [{ number: "2026/4357", date: "2026-12-30", label: "Decisione di contrarre", provider: "jcitygov", published: "2026-12-30", expires: "2027-01-14" }] }} />);
+    expect(screen.getByRole("link", { name: "Albo 2026/4357" })).toHaveAttribute("href", "/albo/albo-2026-4357");
+    expect(screen.getByRole("link", { name: "Albo ufficiale · 2026/4357" })).toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
+  });
+
+  it.each([
+    ["different CIG", "B123456780", "2026-12-30", "Albo 2026/4357", false],
+    ["different date", "BE7B12EA6C", "2026-12-29", "Albo 2026/4357", false],
+    ["unlisted record", "BE7B12EA6C", "2026-12-30", "Albo 2026/999999", false],
+    ["investment context", "BE7B12EA6C", "2026-12-30", "Albo 2026/4357", true],
+    ["no matching publication reference", "BE7B12EA6C", "2026-12-30", "Albo 2026/4357", false],
+    ["different expiry", "BE7B12EA6C", "2026-12-30", "Albo 2026/4357", false],
+    ["duplicate reference", "BE7B12EA6C", "2026-12-30", "Albo 2026/4357", false],
+  ] as const)("keeps only the official listing for %s", (_reason, cig, date, source, context) => {
+    const reference = { number: "2026/4357", date: "2026-12-30", label: "Decisione di contrarre", provider: "jcitygov" as const, published: "2026-12-30", expires: _reason === "different expiry" ? "2027-01-15" : "2027-01-14" };
+    const acts = _reason === "no matching publication reference" ? [] : _reason === "duplicate reference" ? [reference, reference] : [reference];
+    render(<ContractTrail cig={cig} journey={{ ...journey, events: [{ source, date, context, kinds: ["decision"], url: JCITYGOV_ALBO_OFFICIAL_URL }], acts }} />);
+    const link = screen.getByRole("link", { name: source + " · elenco ufficiale" });
+    expect(link).toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
+    expect(screen.queryByRole("link", { name: source, exact: true })).toBeNull();
+  });
+
   it("shows every source for the selected phase and restores the entire chronology", () => {
     render(<ContractTrail journey={journey} cig="B123456780" />);
     const button = (name: RegExp) => screen.getByRole("button", { name });
@@ -393,4 +422,29 @@ describe("Contract detail by spending and process", () => {
     expect(button(/^Tutta la storia/)).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
   });
+});
+
+it("shows a regional grant as investment context, never a PNRR link or payment", () => {
+  render(
+    <ContractTrail
+      cig="BD80348ABC"
+      journey={{
+        id: 1, method: null, outcome: null, cup: "C82D26000140004",
+        events: [{
+          source: "Regione Calabria · DDG 21881/2026",
+          date: "2026-12-11",
+          label: "PAC 2007–2013 · Contratti locali di sicurezza",
+          note: "Finanziamento regionale 130.000 €; anticipazione autorizzata 117.000 €. Pagamento e conclusione dei lavori non attestati.",
+          context: true, kinds: ["programme"],
+          url: "https://www.regione.calabria.it/wp-content/uploads/2026/12/Decreto-21881_2026.pdf",
+        }],
+      }}
+    />,
+  );
+  expect(screen.getByText("Contesto dell’investimento")).toBeVisible();
+  expect(screen.getByText("Solo contesto")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Regione Calabria · DDG 21881/2026" })).toHaveAttribute(
+    "href", "https://www.regione.calabria.it/wp-content/uploads/2026/12/Decreto-21881_2026.pdf",
+  );
+  expect(screen.queryByRole("link", { name: /Progetto PNRR/ })).toBeNull();
 });

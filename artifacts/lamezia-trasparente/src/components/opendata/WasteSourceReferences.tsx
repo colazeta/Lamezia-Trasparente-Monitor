@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { useEffect } from "react";
 
 import { SourceLink } from "@/components/civic/SourceLink";
 import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
@@ -40,12 +41,38 @@ const WASTE_ZONE_CALENDARS = [
 const BENEFITS_VALIDITY = { until: "2027-12-31" };
 // Dal 2027 una nuova DSU riguarda l’ISEE 2027.
 const ISEE_2026_VALIDITY = { until: "2026-12-31" };
-const TARI_CHECKED_ON = "2026-12-12";
-const TARI_VALIDITY = { until: daysAfter(TARI_CHECKED_ON, DATED_CHECK_DAYS) };
+const TARI_CHECKED_ON = "2026-12-30";
+const TARI_VALIDITY = { from: TARI_CHECKED_ON, until: daysAfter(TARI_CHECKED_ON, DATED_CHECK_DAYS) };
+const TARI_PREVIOUS_VALIDITY = { from: "2026-12-12", until: "2026-12-29" };
+const TARI_COUNCIL_REPORT =
+  "https://www.lametino.it/ultime/consiglio-comunale-di-lamezia-conferma-aliquote-irpef-imu-e-tari-approvate-anche-alcune-variazioni-di-bilancio.html";
 const LINK_CLASS =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {}) {
+  const tariUpdated = isCurrent(TARI_VALIDITY, now);
+  useEffect(() => {
+    const id = "opendata-waste-calendars";
+    let frame = 0;
+    function reveal() {
+      if (window.location.hash !== `#${id}`) return;
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        if (window.location.hash === `#${id}`) {
+          document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+        }
+      });
+    }
+    // The lazy component may mount after fragment navigation. Wouter
+    // pushState also handles the shortcut from an already-open climate view.
+    // Native fragment links scroll by themselves; do not scroll twice.
+    reveal();
+    window.addEventListener("pushState", reveal);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pushState", reveal);
+    };
+  }, []);
   return (
     <section
       aria-labelledby="opendata-waste-sources"
@@ -140,16 +167,34 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
           </div>
         </div>
       </details>}
-      {isCurrent(TARI_VALIDITY, now) && <div id="rifiuti-tari-2027" className="mb-4 border-t border-border pt-3">
+      {(tariUpdated || isCurrent(TARI_PREVIOUS_VALIDITY, now)) && <div id="rifiuti-tari-2027" className="mb-4 border-t border-border pt-3">
         <h3 className="text-sm font-semibold">TARI 2027: tariffe definitive non confermate</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le
-          tariffe 2026. Al 12 dicembre sul portale del MEF non risultano delibere
-          TARI 2027 di Lamezia. Per
-          importo e scadenza vale l’avviso di pagamento del Comune.
-        </p>
+        {tariUpdated ? <>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Secondo il Lametino, il 28 dicembre il Consiglio ha confermato provvisoriamente le tariffe 2026
+            (14 favorevoli e 8 contrari).
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Al 30 dicembre sul portale del MEF non risultano delibere TARI 2027 di Lamezia.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Il testo definitivo non è stato verificato. Per importo e scadenza vale l’avviso
+            di pagamento del Comune.
+          </p>
+        </> : <>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le tariffe 2026.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Al 12 dicembre sul portale del MEF non risultano delibere TARI 2027 di Lamezia.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Per importo e scadenza vale l’avviso di pagamento del Comune.
+          </p>
+        </>}
         <div className="flex flex-wrap gap-x-4">
           <SourceLink className={LINK_CLASS} href={MUNICIPAL_TARI_PROPOSAL} now={now}>Proposta di Giunta n. 287</SourceLink>
+          {tariUpdated && <a className={LINK_CLASS} href={TARI_COUNCIL_REPORT}>Resoconto del Consiglio (il Lametino)</a>}
           <a className={LINK_CLASS} href={MEF_TARI_2027}>Verifica le delibere 2027 (MEF)</a>
         </div>
       </div>}

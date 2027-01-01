@@ -661,6 +661,33 @@ describe("OpenData climate territory card", () => {
       .not.toBeInTheDocument();
   });
 
+  it("reveals the waste section after a direct fragment navigation", async () => {
+    const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    const scroll = vi.fn(function (this: Element) { return this.id; });
+    Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scroll });
+    try {
+      window.history.replaceState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars");
+      render(<Opendata />);
+      await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "opendata-waste-calendars")).toBe(true));
+      scroll.mockClear();
+      act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory"));
+      act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars"));
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "opendata-waste-calendars")).toBe(true));
+      scroll.mockClear();
+      // A native fragment click already scrolls. A second queued scroll can
+      // pull the viewport away from the next mobile tap.
+      await act(async () => {
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+        await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+      });
+      expect(scroll).not.toHaveBeenCalled();
+    } finally {
+      if (descriptor) Object.defineProperty(Element.prototype, "scrollIntoView", descriptor);
+      else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    }
+  });
+
   it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
@@ -890,6 +917,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("opens the canonical demographic observatory from the OpenData archive", async () => {
+    // The verified annual and census copies stay accessible during a real service outage.
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503 }));
     render(<Opendata />);
 
     fireEvent.click(
@@ -913,8 +942,10 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Perché cambia" })).toHaveTextContent(/Dati provvisori ISTAT/);
-    // Quello che l’archivio non ha non viene annunciato.
-    expect(screen.queryByText(/non sono ancora disponibili|non disponibile/i)).not.toBeInTheDocument();
+    // The outage is explicit only alongside the actual verified copies; no placeholder.
+    expect(await screen.findByRole("table", { name: "Famiglie e residenti in famiglia per anno" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Composizione delle famiglie nel 2023" })).toBeInTheDocument();
+    expect(screen.getByText("Serie annuale non disponibile in questa sessione")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /API popolazione/i }),
     ).toHaveAttribute(

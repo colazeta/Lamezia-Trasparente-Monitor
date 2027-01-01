@@ -79,8 +79,8 @@ function buildPreviews(): Record<string, DatasetPreview> {
               signDisplay: "exceptZero",
               minimumFractionDigits: 1,
             }) + " °C",
-      unit: `scarto dalla media ${climate.metadata.baseline_period}`,
-      axis: `Ultimi ${days.length} giorni`,
+      unit: `scarto dell’ultimo giorno dalla media ${climate.metadata.baseline_period}`,
+      axis: `Grafico: ultimi ${days.length} giorni`,
       points: days.map((day) => [day.date, day.anomalyTMean]),
     },
     "lamezia-air-traffic-monthly": {

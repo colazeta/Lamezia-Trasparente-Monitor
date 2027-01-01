@@ -525,5 +525,36 @@
     ],
     "id": "b46d6ba2-7485-45c3-acbe-2dca6e9a270f",
     "verifica": "2026-12-27"
+  },
+  {
+    "giorno": "2026-03-18",
+    "titolo": "Scontro tra due auto in via dei Bizantini",
+    "testo": "Due auto si sono scontrate nel pomeriggio in via dei Bizantini, a Lamezia Terme. Quattro persone sono state soccorse, una delle quali estratta dall’abitacolo dai Vigili del Fuoco.",
+    "fonti": [
+      {
+        "url": "https://www.lametino.it/cronaca/lamezia-incidente-in-via-dei-bizantini-interviene-elisoccorso.html",
+        "pubblicata": "2026-03-18",
+        "id": "187132e0-ce0d-559b-bc0d-f9bcf522a351"
+      },
+      {
+        "url": "https://www.corrieredilamezia.it/cronaca/2026_03_18/lamezia-incidente-in-via-dei-bizantini-quattro-feriti-uno-estratto-dai-vigili-del-fuoco_60292/",
+        "pubblicata": "2026-03-18",
+        "id": "aa77f97e-48e1-5882-9a35-9fc7bb56709c"
+      },
+      {
+        "url": "https://cityonelamezia.it/2026/03/18/grave-incidente-stradale-in-via-dei-bizantini-quattro-feriti-uno-estratto-dalle-lamiere/",
+        "pubblicata": "2026-03-18",
+        "id": "5911f5f1-b4cf-5bd8-b0ff-7c4d1cee1b96"
+      },
+      {
+        "url": "https://www.lameziaterme.it/incidente-lamezia-quattro-feriti-una-persona-estratta-dalle-lamiere/",
+        "pubblicata": "2026-03-18",
+        "id": "3c28b1e2-cbdb-5ce1-9e4a-8f07ee0e1fc5"
+      }
+    ],
+    "codice": "CG01",
+    "id": "2e66a032-080a-563c-a4e9-b58b3d88e7d7",
+    "verifica": "2027-01-01",
+    "luogo": "bizantini"
   }
 ]

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { assessSourceHealth, SOURCE_HEALTH } from "@/data/sourceHealth";
 import { LAMEZIA_OPEN_DATA_SERIES } from "@/data/lameziaOpenDataSeriesStatus";
+import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
@@ -10,6 +11,23 @@ describe("SOURCE_HEALTH", () => {
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeLessThanOrEqual(100);
+  });
+
+  it("does not assign a recurring freshness score to the historic Albo", () => {
+    const historic = SOURCE_HEALTH.sources.find((source) => source.id === "albo-pretorio");
+    expect(historic).toMatchObject({ status: "archived", freshnessScore: null });
+    expect(historic?.statusReason).toMatch(/non soggetto.*cadenza/i);
+    const warning = ALBO_OPERATIONAL_STATUS.warnings[0];
+    if (warning) expect(historic?.cautionNote).toBe(warning);
+    expect(historic?.lastUpdatedAt).toBe(ALBO_OPERATIONAL_STATUS.last_update);
+    expect(historic?.sourceUrl).toBe(ALBO_OPERATIONAL_STATUS.source_url);
+    const activeScores = SOURCE_HEALTH.sources
+      .filter(source => source.id !== "albo-pretorio")
+      .map(source => source.freshnessScore);
+    expect(activeScores.every(score => score !== null)).toBe(true);
+    expect(SOURCE_HEALTH.freshnessScore).toBe(Math.round(
+      activeScores.reduce<number>((sum, score) => sum + (score ?? 0), 0) / activeScores.length,
+    ));
   });
 
   it("keeps every integrated source traceable", () => {
@@ -28,8 +46,12 @@ describe("SOURCE_HEALTH", () => {
       expect(source.lastCheckedAt).toBeTruthy();
       expect(source.traceabilityScore).toBeGreaterThanOrEqual(0);
       expect(source.traceabilityScore).toBeLessThanOrEqual(100);
-      expect(source.freshnessScore).toBeGreaterThanOrEqual(0);
-      expect(source.freshnessScore).toBeLessThanOrEqual(100);
+      if (source.status === "archived") {
+        expect(source.freshnessScore).toBeNull();
+      } else {
+        expect(source.freshnessScore).toBeGreaterThanOrEqual(0);
+        expect(source.freshnessScore).toBeLessThanOrEqual(100);
+      }
     }
   });
 

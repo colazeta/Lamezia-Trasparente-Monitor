@@ -373,6 +373,27 @@ describe("Contract observation register", () => {
     }
   });
 
+  it("offers the official CIG lookup without implying that an absent local dossier means an absent contract", () => {
+    list("q=BE70C00AE9");
+    expect(screen.getByText("Nessun fascicolo in questa selezione")).toBeVisible();
+    expect(screen.getByText(/Il registro è parziale: un risultato mancante non dimostra l’assenza del contratto/)).toBeVisible();
+    expect(screen.getByRole("link", { name: "Cerca il CIG in ANAC" })).toHaveAttribute(
+      "href", "https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=BE70C00AE9",
+    );
+  });
+
+  it("keeps the existing local dossier as the primary result when the CIG is present", () => {
+    list("q=B123456780");
+    expect(results()).toEqual(["Scuola"]);
+    expect(screen.queryByRole("link", { name: "Cerca il CIG in ANAC" })).not.toBeInTheDocument();
+  });
+
+  it("does not offer a guessed ANAC record for an invalid or free-text query", () => {
+    list("q=BE70C00AE");
+    expect(screen.getByText("Nessun contratto trovato")).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Cerca il CIG in ANAC" })).not.toBeInTheDocument();
+  });
+
   it("keeps shared links to the former signals view working", () => {
     list("vista=segnali");
     expect(
