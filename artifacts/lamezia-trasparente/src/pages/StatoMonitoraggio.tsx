@@ -33,12 +33,20 @@ const dates = new Intl.DateTimeFormat("it-IT", {
   timeStyle: "short",
   timeZone: "Europe/Rome",
 });
+const civilDates = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
 function formatDateTime(value: string | null) {
   if (!value) return "Non ancora disponibile";
   const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "Dato non leggibile"
-    : dates.format(date);
+  if (Number.isNaN(date.getTime())) return "Dato non leggibile";
+  // An official edition date does not attest a release time.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    if (date.toISOString().slice(0, 10) !== value) return "Dato non leggibile";
+    return civilDates.format(date);
+  }
+  return dates.format(date);
 }
 
 const statuses = Object.keys(SOURCE_STATUS_LABELS) as SourceHealthStatus[];
