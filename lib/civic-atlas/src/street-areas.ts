@@ -1,4 +1,8 @@
 import type { GeoMatch } from "./geography";
+import {
+  recentContextMethod,
+  type RecentStreetContext,
+} from "./street-recent-context";
 import { locations, odonyms, provenance } from "./geo-data.generated";
 import {
   extraStreetEvidence,
@@ -92,6 +96,14 @@ export type StreetAreaIndex = {
   associations: StreetAreaAssociation[];
   unresolvedIds: string[];
   spatial?: Omit<SpatialResult, "relations">;
+  recentSpatial?: {
+    date: string;
+    verifiedAt: string;
+    url: string;
+    sha256: string;
+    roads: number;
+    associations: number;
+  };
   ambiguousLabels: Record<string, string[]>;
   resolution: Record<
     string,
@@ -128,6 +140,7 @@ export type StreetAreaIndex = {
 export function buildStreetAreaIndex(
   places: Record<string, GeoMatch>,
   spatial?: SpatialResult,
+  recent?: RecentStreetContext,
 ): StreetAreaIndex {
   const registeredIds = Object.keys(odonyms)
     .map((code) => "anncsu:" + code)
@@ -348,6 +361,48 @@ export function buildStreetAreaIndex(
       referenceIds.add(row.odonymId);
     }
   }
+  const recentIds = new Set<string>();
+  if (recent) {
+    if (!spatial) throw Error("Missing prior spatial review");
+    const dispositions = new Map(
+      spatial.dispositions.map((row) => [row.odonymId, row.status]),
+    );
+    for (const row of recent.rows) {
+      if (
+        !register.has(row.odonymId) ||
+        documented.has(row.odonymId) ||
+        (spatialIds.has(row.odonymId) && !recentIds.has(row.odonymId)) ||
+        dispositions.get(row.odonymId) !== "disconnected-positions" ||
+        places[row.odonymId]?.kind !== "strada" ||
+        !(
+          (row.scope === "census-section-context" &&
+            row.areaId.startsWith("sez:")) ||
+          (row.scope === "statistical-locality-context" &&
+            row.areaId.startsWith("loc:"))
+        )
+      )
+        throw Error("Invalid recent spatial scope " + row.odonymId);
+      append(
+        {
+          ...row,
+          source: {
+            label: "ANNCSU · estratto AgID e basi territoriali ISTAT 2021",
+            url: provenance.istat.sourceUrl,
+            date: recent.date,
+          },
+          additionalSources: [recent.url],
+          method: recentContextMethod,
+          support: "3+",
+          confidence: "multiple-positions",
+          matchMethod: "unique-odonimo-and-complete-access-aggregate",
+          reportedLabel: places[row.odonymId].label,
+        },
+        "recent-" + recent.date,
+      );
+      recentIds.add(row.odonymId);
+      spatialIds.add(row.odonymId);
+    }
+  }
   const linked = new Set(associations.map((a) => a.odonymId));
   const resolution: StreetAreaIndex["resolution"] = Object.fromEntries(
     registeredIds.map((id) => [
@@ -372,7 +427,10 @@ export function buildStreetAreaIndex(
     ).size;
   const linkedRoads = roads.filter((id) => linked.has(id)).length;
   return {
-    edition: "ANNCSU 2026-06-02 · ISTAT BT 2021",
+    edition:
+      "ANNCSU 2026-06-02" +
+      (recent ? " · estratto AgID " + recent.date : "") +
+      " · ISTAT BT 2021",
     registeredIds,
     associations: associations.sort((a, b) => a.id.localeCompare(b.id)),
     unresolvedIds: registeredIds.filter((id) => !linked.has(id)),
@@ -382,6 +440,14 @@ export function buildStreetAreaIndex(
       audit: spatial.audit,
       dispositions: spatial.dispositions,
       references: spatial.references,
+    },
+    recentSpatial: recent && {
+      date: recent.date,
+      verifiedAt: recent.verifiedAt,
+      url: recent.url,
+      sha256: recent.sha256,
+      roads: recentIds.size,
+      associations: recent.rows.length,
     },
     resolution,
     coverage: {
