@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-07-05",
+  "checkedAt": "2027-01-01",
   "scope": "council-current-profile-sections",
   "coverageNote": "Sezioni Incarichi, Organizzazioni e ultimo aggiornamento estratte dalle schede personali istituzionali correnti dei componenti del Consiglio Comunale. La PEC generale dell'ente e il centralino presenti nelle pagine non vengono trattati come contatti personali.",
   "sources": {
@@ -13,7 +13,7 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/murone-mario",
       "incarichi": ["Sindaco"],
       "organizations": [],
-      "lastUpdated": "12 giugno 2026, 11:24"
+      "lastUpdated": "25 settembre 2026, 09:45"
     },
     {
       "slug": "alessandro-saullo",
