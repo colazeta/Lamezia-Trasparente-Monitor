@@ -193,6 +193,16 @@ try {
   await tap('#idise-indicators > summary');
   await until("Nine official indicator rows", () => run(`return document.querySelector('#idise-indicators').open && document.querySelectorAll('#idise-indicators tbody tr').length === 9`));
   console.log("Mobile Chrome 390px: verified ISTAT IDISE two area aggregates, 15 actual section memberships, nine indicators and source/download links.");
+  const context = '#idise-confronto';
+  await until("ISTAT elementary indicators comparison", () => run(`
+    const s = document.querySelector(arguments[0]);
+    return s && s.innerText.includes("57.098 dei 66.564") && s.innerText.includes("35,73%") && s.innerText.includes("21,26%") && s.innerText.includes("non l’indice composito");
+  `, [context]));
+  await checkLayout(context + ' a[download="lamezia-idise-confronti-2023.json"]');
+  await checkLayout('#idise-comparison');
+  await tap('#idise-context-indicators > summary');
+  await until("Nine comparison rows", () => run(`return document.querySelector('#idise-context-indicators').open && document.querySelectorAll('#idise-context-indicators tbody tr').length === 9`));
+  console.log("Mobile Chrome 390px: verified IDISE elementary comparison, nine rate rows, distinct coverage and touch links.");
 
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));
