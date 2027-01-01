@@ -113,6 +113,9 @@ describe("Registri delle fonti", () => {
     expect(row.querySelector("details")).not.toHaveAttribute("open");
     fireEvent.click(within(row).getByRole("heading"));
     expect(within(row).getByRole("link", { name: "Fonte" })).toHaveAttribute("href", "https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");
+    const edition = within(row).getByText("Ultimo aggiornamento").nextElementSibling;
+    expect(edition).toHaveTextContent(/^17 dic 2026$/);
+    expect(row.querySelector(".src-checked")).toHaveTextContent(/1 gen 2027, 20:34/);
     expect(within(row).getByRole("link", { name: "Apri nella piattaforma" })).toHaveAttribute("href", "/opendata?tema=population-society&dataset=lamezia-demographic-trend");
   });
   it("shows the OpenCUP acquisition balance before expanding its source row", () => {

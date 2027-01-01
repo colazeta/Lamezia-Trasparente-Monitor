@@ -169,6 +169,7 @@ export function OpenDataThemeLibrary({
                   </p>
                 )}
                 <p className="mt-1 text-xs text-muted-foreground">
+                  {series.id === "lamezia-demographic-trend" ? "Estratto annuale · " : ""}
                   {series.source_cadence_label} ·{" "}
                   {series.automation_status_label}
                 </p>

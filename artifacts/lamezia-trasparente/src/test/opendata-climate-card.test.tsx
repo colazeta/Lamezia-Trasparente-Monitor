@@ -218,6 +218,7 @@ describe("OpenData climate territory card", () => {
     fireEvent.change(search, { target: { value: "bilancio mensile settembre 2026" } });
     expect(screen.getByRole("button", { name: /Apri scheda dataset Osservatorio demografico/i })).toHaveTextContent("Bilancio mensile: settembre 2026 (provvisorio)");
     expect(screen.getAllByRole("button", { name: /^Apri scheda dataset /i })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Osservatorio demografico/i })).toHaveTextContent(/67\.020\s+residenti al 1° gennaio 2026/);
   });
 
   it("renders a simple thematic dataset archive before opening the climate detail", async () => {
