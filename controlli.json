@@ -1,0 +1,2047 @@
+{
+  "date": "2027-01-01",
+  "sources": {
+    "Comune di Lamezia Terme": {
+      "links": 26,
+      "parsed": 17,
+      "errors": 0
+    },
+    "AMA Calabria · teatro": {
+      "links": 8,
+      "parsed": 7,
+      "errors": 0
+    },
+    "AMA Calabria · musica": {
+      "links": 10,
+      "parsed": 9,
+      "errors": 0
+    },
+    "TIP Teatro · cinema": {
+      "links": 0,
+      "parsed": 0,
+      "errors": 0,
+      "archive_cards": 9
+    },
+    "TIP Teatro · RiCrii": {
+      "links": 11,
+      "parsed": 10,
+      "errors": 0
+    },
+    "Sistema Bibliotecario Lametino": {
+      "links": 1,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Scenari Visibili · altre iniziative": {
+      "links": 0,
+      "parsed": 0,
+      "errors": 0
+    },
+    "LameziaTerme.it": {
+      "links": 3,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Corriere di Lamezia": {
+      "links": 11,
+      "parsed": 0,
+      "errors": 0
+    },
+    "LameziaInforma": {
+      "links": 2,
+      "parsed": 0,
+      "errors": 0
+    },
+    "City One": {
+      "links": 1,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Il Lametino · eventi": {
+      "links": 20,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Viavia Calabria": {
+      "links": 0,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Ubik Lamezia Terme": {
+      "links": 0,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Trame Festival": {
+      "links": 4,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Cinema Teatro Franco Costabile": {
+      "links": 3,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Ministero della Cultura · Museo archeologico lametino": {
+      "links": 10,
+      "parsed": 0,
+      "errors": 0
+    },
+    "LameziaInforma · arte e cultura": {
+      "links": 18,
+      "parsed": 0,
+      "errors": 0
+    },
+    "LameziaInforma · musica e spettacolo": {
+      "links": 19,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Corriere di Lamezia · cultura": {
+      "links": 25,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Il Lametino · sport": {
+      "links": 20,
+      "parsed": 0,
+      "errors": 0
+    },
+    "Il Lametino · cultura": {
+      "links": 20,
+      "parsed": 0,
+      "errors": 0
+    }
+  },
+  "additions": [],
+  "review": [
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/capodanno-a-lamezia-terme",
+      "title": "Capodanno a Lamezia Terme",
+      "reason": "programma o intervallo da scomporre",
+      "known": true
+    },
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
+      "title": "Presepe Vivente – Venite Adoremus",
+      "reason": "programma o intervallo da scomporre",
+      "known": true
+    },
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/responsabile-dei-processi-di-welfare-di-comunita",
+      "title": "Responsabile dei processi di Welfare di Comunità",
+      "reason": "programma o intervallo da scomporre",
+      "known": false
+    },
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/il-presepe-luce-che-illumina-le-nostre-strade",
+      "title": "Il Presepe, luce che illumina le nostre strade",
+      "reason": "programma o intervallo da scomporre",
+      "known": true
+    },
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/programma-eventi-natalizi-insieme-per-savutano-736959-736961-736963-736964-736965-736966",
+      "title": "Eventi Natalizi – Insieme per Savutano",
+      "reason": "possibile variazione o altri orari nella descrizione",
+      "known": true
+    },
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-di-zangarona-seconda-edizione-737419",
+      "title": "Presepe Vivente di Zangarona – Seconda Edizione",
+      "reason": "verificare sede e indirizzo",
+      "known": true
+    },
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/poesia-e-musica",
+      "title": "Poesia e musica",
+      "reason": "verificare tipologia e apertura al pubblico",
+      "known": true
+    },
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/roma-mia",
+      "title": "Roma Mia",
+      "reason": "verificare tipologia e apertura al pubblico",
+      "known": true
+    },
+    {
+      "url": "https://comune.lamezia-terme.cz.it/it/eventi/cesare-pavese",
+      "title": "Cesare Pavese",
+      "reason": "verificare tipologia e apertura al pubblico",
+      "known": true
+    },
+    {
+      "url": "https://www.amaeventi.org/evento/bartali-allinferno_lt/",
+      "title": "Bartali all’inferno",
+      "reason": "possibile cambio di programma",
+      "known": true
+    },
+    {
+      "id": "mostra-viaggio-cuore-sirelli",
+      "url": "https://calabriastraordinaria.it/en/events/calabria-design-experience",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "frammenti-di-memoria-2026-12-23",
+      "url": "https://www.lametino.it/ultimora/lamezia-al-via-il-23-dicembre-la-mostra-frammenti-di-memoria-presso-arte-antichita-passato-prossimo.html",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "bagno-capodanno-lungomare-2027-01-01",
+      "url": "https://www.lametino.it/sport/lamezia-bagno-a-mare-il-primo-gennaio-per-i-podisti-sul-lungomare-falcone-borsellino.html",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-festa1",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-bosco1",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "zampognari-bella-2027-01-01",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/31/il-comitato-nativita-beata-vergine-maria-di-bella-annuncia-per-domani-la-visita-degli-zampognari-per-le-vie-del-quartiere/71166/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-festa2",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-bosco2",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "concerto-dicembre-3",
+      "url": "https://www.lametino.it/ultimora/lamezia-il-comune-annuncia-un-altro-concerto-appuntamento-il-3-gennaio-in-piazza-5-dicembre.html",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-riconnessione3",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "domenica-al-museo-2027-01-03",
+      "url": "https://musei.cultura.gov.it/notizie/notifiche/i-musei-italiani-augurano-buone-feste-3",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-festa3",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-gioacchino3",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-bosco3",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "presepe-sant-antonio-2027-01-03",
+      "url": "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-bosco4",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "trame-volontari-4",
+      "url": "https://www.tramefestival.it/w/-trame-%C3%A8-un-verbo-plurale-il-4-gennaio-torna-la-festa-delle-volontarie-e-dei-volontari",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-bosco5",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "presepe-sant-antonio-2027-01-05",
+      "url": "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "mulino-strina-2027-01-06",
+      "url": "https://cn24tv.it/news/a-decina-da-fhata-gersomina-allantico-mulino-torna-la-magia-del-natale/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "calcio-vigor-lamezia-nissa-2027-01-06",
+      "url": "https://calcio.it/serie-d-girone-i/partite/2027-01-06-vigor-lamezia-nissa",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "presepe-sant-antonio-2027-01-06",
+      "url": "https://www.lameziaterme.it/lamezia-successo-per-il-presepe-vivente-della-parrocchia-santa-maria-degli-angeli/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "presepe-raffaele-6",
+      "url": "https://www.lameziainforma.it/religione/2026/12/23/terza-edizione-del-presepe-vivente-nella-parrocchia-san-raffaele-arcangelo/71057/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "basket-effe-belvedere-2027-01-09",
+      "url": "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "basket-cestistica-sideco-2027-01-10",
+      "url": "https://www.lametino.it/sport/basket-la-sideco-lamezia-chiude-il-girone-dandata-con-una-sconfitta.html",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "calcio-sambiase-digiesse-praiatortora-2027-01-10",
+      "url": "https://lnd.it/wp-content/uploads/2026/08/Tabellone-Girone-I.pdf",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "lamezia-futsal-lady-mondragone-2027-01-10",
+      "url": "https://divisionecalcioa5.it/wp-content/uploads/2026/12/Comunicato-Ufficiale-380.pdf",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "icierre-lamezia-cus-palermo-2027-01-12",
+      "url": "https://divisionecalcioa5.it/wp-content/uploads/2026/12/Comunicato-Ufficiale-411.pdf#page=2",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "icierre-lamezia-reggio-calabria-2027-01-16",
+      "url": "https://divisionecalcioa5.it/partita/?match_id=14.6_IT.K.H.SB&pid=29417&season=2026-27",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "volley-fipav-12944622",
+      "url": "https://public.fipavonline.it/gironi/63886",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "volley-fipav-12944490",
+      "url": "https://public.fipavonline.it/gironi/63729",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "calcio-vigor-lamezia-ragusa-2027-01-17",
+      "url": "https://lnd.it/wp-content/uploads/2026/08/Tabellone-Girone-I.pdf",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "basket-sideco-myenergy-2027-01-17",
+      "url": "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "volley-fipav-12944496",
+      "url": "https://public.fipavonline.it/gironi/63729",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "volley-fipav-12944628",
+      "url": "https://public.fipavonline.it/gironi/63886",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "basket-cestistica-belvedere-2027-01-24",
+      "url": "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=5",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "calcio-sambiase-milazzo-2027-01-24",
+      "url": "https://lnd.it/wp-content/uploads/2026/08/Tabellone-Girone-I.pdf",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "volley-fipav-12944626",
+      "url": "https://public.fipavonline.it/gironi/63886",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "icierre-lamezia-gorgoglione-2027-01-30",
+      "url": "https://divisionecalcioa5.it/partita/?match_id=16.5_IT.K.H.SB&pid=29417&season=2026-27",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "volley-fipav-12944636",
+      "url": "https://public.fipavonline.it/gironi/63886",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "basket-effe-cestistica-2027-01-30",
+      "url": "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "calcio-vigor-lamezia-sambiase-2027-01-31",
+      "url": "https://www.sportjonico.it/joomsport_match/serie-d-girone-i-2026-27-vigor-lamezia-vs-sambiase-2023/",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "basket-sideco-vis-reggio-2027-01-31",
+      "url": "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "color-fest-15-2027-08-11",
+      "url": "https://colorfest.it/lineup-2027/concerti-11-agosto-2027",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "color-fest-15-2027-08-12",
+      "url": "https://colorfest.it/lineup-2027/concerti-12-agosto-2027",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    },
+    {
+      "id": "color-fest-15-2027-08-13",
+      "url": "https://colorfest.it/lineup-2027/concerti-13-agosto-2027",
+      "known": true,
+      "reason": "verificare fonte esterna o scheda non più in elenco"
+    }
+  ],
+  "leads": [
+    {
+      "source": "Sistema Bibliotecario Lametino",
+      "title": "Il Sistema Bibliotecario Lametino vince il Premio Olivetti per l’Accessibilità Culturale 2026 con il progetto “Campanella Diffusa”",
+      "url": "https://sblametino.it/il-sistema-bibliotecario-lametino-vince-il-premio-olivetti-per-laccessibilita-culturale-2026-con-il-progetto-campanella-diffusa/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaTerme.it",
+      "title": "Presentato a Lamezia il nuovo libro di Luigi De Magistris",
+      "url": "https://www.lameziaterme.it/presentato-lamezia-nuovo-libro-di-luigi-de-magistris/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaTerme.it",
+      "title": "Feroleto Antico. Successo per la seconda edizione del Presepe Vivente a Vaiola",
+      "url": "https://www.lameziaterme.it/feroleto-antico-successo-per-la-seconda-edizione-del-presepe-vivente-vaiola/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaTerme.it",
+      "title": "I bambini del Plesso di Fossato Serralta dell’IC Taverna in visita alla Mensa dei Poveri",
+      "url": "https://www.lameziaterme.it/bambini-del-plesso-di-fossato-serralta-ic-taverna-in-visita-alla-mensa-dei-poveri/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "Feroleto Antico, successo per la seconda edizione del Presepe Vivente a Vaiola: tra antichi mestieri e sapori della tradizione",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_31/feroleto-antico-successo-per-la-seconda-edizione-del-presepe-vivente-a-vaiola-tra-antichi-mestieri-e-sapori-della-tradizione_69716/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "Lamezia, presentato il nuovo libro di De Magistris “Un altro Sud. Viaggio nel Mezzogiorno orgoglioso e ribelle”",
+      "url": "https://www.corrieredilamezia.it/attualita/2026_12_31/lamezia-presentato-il-nuovo-libro-di-de-magistris-un-altro-sud-viaggio-nel-mezzogiorno-orgoglioso-e-ribelle_69712/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "«Un Natale da supereroi», la UIL e i Vigili del Fuoco in Pediatria a Crotone. Senese: «Per noi questo vuol dire sindacato»",
+      "url": "https://www.corrieredilamezia.it/attualita/2026_12_30/un-natale-da-supereroi-la-uil-e-i-vigili-del-fuoco-in-pediatria-a-crotone-senese-per-noi-questo-vuol-dire-sindacato_69708/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "Martirano Lombardo, la magia della musica saluta il 2026: Eugenio Aiello e Valeria Bastone in concerto nella Chiesa del Sacro Cuore di Gesù",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_30/martirano-lombardo-la-magia-della-musica-saluta-il-2026-eugenio-aiello-e-valeria-bastone-in-concerto-nella-chiesa-del-sacro-cuore-di-gesu_69706/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:30"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "“Costabile Futuro” chiude il 2026 con grande partecipazione, presentati i lavori delle scuole e consegnato alla Città l’itinerario dedicato al poeta",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_30/costabile-futuro-chiude-il-2026-con-grande-partecipazione-presentati-i-lavori-delle-scuole-e-consegnato-alla-citta-litinerario-dedicato-al-poeta_69689/",
+      "alert": false,
+      "days": [
+        "2027-05-15"
+      ],
+      "hours": [],
+      "places": [
+        "chiostro",
+        "colma",
+        "sambiase"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "LameziaEuropa, parte il nuovo corso di Angelo Ferraro: «Dalle potenzialità ai risultati»",
+      "url": "https://www.corrieredilamezia.it/attualita/2026_12_30/lameziaeuropa-parte-il-nuovo-corso-di-angelo-ferraro-dalle-potenzialita-ai-risultati_69688/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "Lamezia, «L’urtimi dua righi»: quando l’amicizia vince l’oblio e la poesia restituisce la presenza",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_30/lamezia-lurtimi-dua-righi-quando-lamicizia-vince-loblio-e-la-poesia-restituisce-la-presenza_69683/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "goretti"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "“Alè Giallorossi – Noi siamo il Sambiase”, presentato il nuovo libro di Mimmo Famularo",
+      "url": "https://www.corrieredilamezia.it/sport/2026_12_30/ale-giallorossi-noi-siamo-il-sambiase-presentato-il-nuovo-libro-di-mimmo-famularo_69680/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "dicembre"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "Spiritual Front a Lamezia Terme per l’ultimo grande evento dell’anno targato “Sound & Vision”",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_29/spiritual-front-a-lamezia-terme-per-lultimo-grande-evento-dellanno-targato-sound-vision_69671/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "santo-bevitore"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia",
+      "title": "«Il pescespada»: Francesco Porcaro restituisce alla Calabria il tesoro della sua memoria",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_29/il-pescespada-francesco-porcaro-restituisce-alla-calabria-il-tesoro-della-sua-memoria_69666/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma",
+      "title": "Fine anno di bilanci anche sportivi per Sambiase e Vigor Lamezia, con a fine gennaio il derby di ritorno",
+      "url": "https://www.lameziainforma.it/sport/2026/12/31/fine-anno-di-bilanci-anche-sportivi-per-sambiase-e-vigor-lamezia-con-a-fine-gennaio-il-derby-di-ritorno/71190/",
+      "alert": false,
+      "days": [
+        "2027-01-31"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma",
+      "title": "Seconda edizione del Presepe Vivente a Vaiola: tra antichi mestieri e sapori della tradizione",
+      "url": "https://www.lameziainforma.it/inprovincia/2026/12/31/seconda-edizione-del-presepe-vivente-a-vaiola-tra-antichi-mestieri-e-sapori-della-tradizione/71173/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "City One",
+      "title": "Successo a Feroleto Antico per la seconda edizione del Presepe Vivente a Vaiola: tra antichi mestieri e sapori della tradizione",
+      "url": "https://cityonelamezia.it/2026/12/31/successo-a-feroleto-antico-per-la-seconda-edizione-del-presepe-vivente-a-vaiola-tra-antichi-mestieri-e-sapori-della-tradizione/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "A Taverna “Calici d’Artista” tra cultura, tradizioni e musica con Rovazzi nel borgo di Mattia Preti",
+      "url": "https://www.lametino.it/eventi/a-taverna-calici-dartista-tra-cultura-tradizioni-e-musica-con-rovazzi-nel-borgo-di-mattia-preti.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Lamezia, presentazione del romanzo \"Amore e distruzione\" di Danilo Sirianni al Chiostro",
+      "url": "https://www.lametino.it/eventi/lamezia-presentazione-del-romanzo-amore-e-distruzione-di-danilo-sirianni-al-chiostro.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Lamezia, un viaggio nel tempo tra antichi mestieri e costumi tradizionali al Presepe Vivente di Sant’Antonio",
+      "url": "https://www.lametino.it/eventi/lameiza-un-viaggio-nel-tempo-tra-antichi-mestieri-e-costumi-tradizionali-al-presepe-vivente-di-santantonio.html",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "17:30"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Cinema e Luce, la Calabria tra Sila e i Borghi: il 29 dicembre su Rai 3",
+      "url": "https://www.lametino.it/eventi/cinema-e-luce-la-calabria-tra-sila-e-i-borghi-il-29-dicembre-su-rai-3.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Presepe Vivente di Platania: un viaggio emozionante nella Natività tra tradizione e fede",
+      "url": "https://www.lametino.it/eventi/presepe-vivente-di-platania-un-viaggio-emozionante-nella-nativita-tra-tradizione-e-fede.html",
+      "alert": false,
+      "days": [
+        "2027-01-05"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Lamezia, reading “Perdutamente-ovvero: Mamma, l’Alzheimer e il miracolo (o quasi) di San Gennaro” con Amalia Bruni il 29 dicembre",
+      "url": "https://www.lametino.it/eventi/lamezia-reading-perdutamente-ovvero-mamma-lalzheimer-e-il-miracolo-o-quasi-di-san-gennaro-con-amalia-bruni-il-29-dicembre.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Lamezia: \"L’urtimi dua righi\", il sogno di Ciccio Scalise diventa realtà",
+      "url": "https://www.lametino.it/eventi/lamezia-lurtimi-dua-righi-il-sogno-di-ciccio-scalise-diventa-realta.html",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:30"
+      ],
+      "places": [
+        "goretti"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Un Natale di condivisione a Motta Santa Lucia con i piccoli protagonisti della scuola",
+      "url": "https://www.lametino.it/eventi/un-natale-di-condivisione-a-motta-santa-lucia-con-i-piccoli-protagonisti-della-scuola.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "piccolo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "La Calabria protagonista al Festival del Cinema Italiano di Madrid",
+      "url": "https://www.lametino.it/eventi/la-calabria-protagonista-al-festival-del-cinema-italiano-di-madrid.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Serra San Bruno in festa con \"Cammini Divini\": gli appuntamenti fino al 30 dicembre",
+      "url": "https://www.lametino.it/eventi/serra-san-bruno-in-festa-con-cammini-divini-gli-appuntamenti-fino-al-30-dicembre.html",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "16:00",
+        "16:30",
+        "18:00",
+        "19:00"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Gli \"Zampognari del Reventino\" portano musica e speranza tra le corsie dell'ospedale di Lamezia",
+      "url": "https://www.lametino.it/eventi/gli-zampognari-del-reventino-portano-musica-e-speranza-tra-le-corsie-dellospedale-di-lamezia.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "A Tiriolo la terza edizione del “Christmas Candlenight”: storie e musiche in luce",
+      "url": "https://www.lametino.it/eventi/a-tiriolo-la-terza-edizione-del-christmas-candlenight-storie-e-musiche-in-luce.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "italia",
+        "piccolo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "“Natale in musica” a Bella: la Banda Francesco Cilea anima le vie del quartiere",
+      "url": "https://www.lametino.it/eventi/natale-in-musica-a-bella-la-banda-francesco-cilea-anima-le-vie-del-quartiere.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "piazza-roma-bella"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Maida si prepara al Presepe Vivente: rione Le Mure si trasforma in un viaggio tra storia, tradizioni e magia",
+      "url": "https://www.lametino.it/eventi/maida-si-prepara-al-presepe-vivente-rione-le-mure-si-trasforma-in-un-viaggio-tra-storia-tradizioni-e-magia.html",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:00",
+        "20:30"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "\"RADICANTI\": a Falerna una giornata tra memoria, territorio e sapori",
+      "url": "https://www.lametino.it/eventi/radicanti-a-falerna-una-giornata-tra-memoria-territorio-e-sapori.html",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "10:00",
+        "16:00",
+        "17:00",
+        "18:30",
+        "19:00",
+        "20:15"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · eventi",
+      "title": "Il 27 dicembre una giornata tra tradizione, musica e sapori ad Adami di Decollatura",
+      "url": "https://www.lametino.it/eventi/il-27-dicembre-una-giornata-tra-tradizione-musica-e-sapori-ad-adami-di-decollatura.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Trame Festival",
+      "title": "Imparare a raccontare la realtà: il giornalismo come strumento di partecipazione",
+      "url": "https://www.tramefestival.it/w/imparare-a-raccontare-la-realt%C3%A0-il-giornalismo-come-strumento-di-partecipazione",
+      "alert": false,
+      "days": [
+        "2027-01-04"
+      ],
+      "hours": [
+        "17:00"
+      ],
+      "places": [
+        "trame"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Trame Festival",
+      "title": "“Festival Letterari del Mezzogiorno. Cultura, territori, comunità: l'alfabeto del futuro”",
+      "url": "https://www.tramefestival.it/w/-festival-letterari-del-mezzogiorno.-cultura-territori-comunit%C3%A0-l-alfabeto-del-futuro-",
+      "alert": false,
+      "days": [
+        "2027-01-04"
+      ],
+      "hours": [
+        "17:00"
+      ],
+      "places": [
+        "trame"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Trame Festival",
+      "title": "Nuovi libri alla Biblioteca Giancarlo Siani di Civico Trame",
+      "url": "https://www.tramefestival.it/w/nuovi-libri-alla-biblioteca-giancarlo-siani-di-civico-trame",
+      "alert": false,
+      "days": [
+        "2027-01-04"
+      ],
+      "hours": [
+        "17:00"
+      ],
+      "places": [
+        "trame"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Cinema Teatro Franco Costabile",
+      "title": "Cinema",
+      "url": "https://www.cinemateatrocostabile.it/cinema/",
+      "alert": false,
+      "days": [
+        "2027-03-19"
+      ],
+      "hours": [
+        "17:30",
+        "20:30"
+      ],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Cinema Teatro Franco Costabile",
+      "title": "Teatro",
+      "url": "https://www.cinemateatrocostabile.it/teatro/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "20:30"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Cinema Teatro Franco Costabile",
+      "title": "Altri Eventi",
+      "url": "https://www.cinemateatrocostabile.it/altri-eventi/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "09:30"
+      ],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "Dai primitivi a Filippo Lippi. Il nuovo allestimento di Palazzo Barber...",
+      "url": "https://cultura.gov.it/evento/dai-primitivi-a-filippo-lippi-il-nuovo-allestimento-di-palazzo-barberini",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "\"Tiresia, il mito tra le tue mani\" e \"La Collezione Rizzon\"",
+      "url": "https://cultura.gov.it/evento/tiresia-il-mito-tra-le-tue-mani-e-la-collezione-rizzon",
+      "alert": false,
+      "days": [
+        "2027-01-06",
+        "2027-07-29"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "Virginia Woolf e Bloomsbury. Inventing Life",
+      "url": "https://cultura.gov.it/evento/virginia-woolf-e-bloomsbury-inventing-life",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "Bosch e un altro Rinascimento",
+      "url": "https://cultura.gov.it/evento/bosch-e-un-altro-rinascimento",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "ARTE LIBERATA 1937-1947. Capolavori salvati dalla guerra",
+      "url": "https://cultura.gov.it/evento/arte-liberata-1937-1947-capolavori-salvati-dalla-guerra",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "Lucus Feroniae chiuso il primo gennaio",
+      "url": "https://cultura.gov.it/evento/lucus-feroniae-chiuso-il-primo-gennaio",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "6 gennaio 2027 al Santuario di Ercole Vincitore",
+      "url": "https://cultura.gov.it/evento/6-gennaio-2027-al-santuario-di-ercole-vincitore",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [
+        "16:00"
+      ],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "6 gennaio 2027 a Villa d’Este",
+      "url": "https://cultura.gov.it/evento/6-gennaio-2027-a-villa-deste",
+      "alert": false,
+      "days": [
+        "2027-01-06",
+        "2027-04-04"
+      ],
+      "hours": [
+        "16:00"
+      ],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "6 Gennaio 2027 a Villa Adriana",
+      "url": "https://cultura.gov.it/evento/6-gennaio-2027-a-villa-adriana",
+      "alert": false,
+      "days": [
+        "2027-01-06",
+        "2027-04-11"
+      ],
+      "hours": [
+        "15:30"
+      ],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "Ministero della Cultura · Museo archeologico lametino",
+      "title": "Apertura Festiva Museo G.A. Sanna, 6 gennaio 2027",
+      "url": "https://cultura.gov.it/evento/apertura-festiva-museo-ga-sanna-6-gennaio-2027",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": false
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Si è chiusa la seconda edizione del Festival dell’Antico nel Complesso San Domenico",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/30/si-e-chiusa-la-seconda-edizione-del-festival-dellantico-nel-complesso-san-domenico/71163/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "La seconda giornata di “Costabile Futuro” ha fatto tappa nel centro storico di Sambiase",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/29/la-seconda-giornata-di-costabile-futuro-ha-fatto-tappa-nel-centro-storico-di-sambiase/71135/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "addolorata-sambiase",
+        "chiostro",
+        "colma",
+        "sambiase"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Il “pellegrinaggio” artistico dell’opera “Fiat Iustitia” fa tappa presso la polizia locale lametina",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/28/il-pellegrinaggio-artistico-dellopera-fiat-iustitia-fa-tappa-presso-la-polizia-locale-lametina/71129/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Al Museo Archeologico Lametino “Ritrovarsi al Museo”: visite accompagnate tra le feste",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/27/al-museo-archeologico-lametino-ritrovarsi-al-museo-visite-accompagnate-tra-le-feste/71096/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "11:00",
+        "17:30"
+      ],
+      "places": [
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Torna il Presepe Vivente nel centro storico di Sambiase con una doppia data",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/25/torna-il-presepe-vivente-nel-centro-storico-di-sambiase-con-una-doppia-data/70841/",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [
+        "colma",
+        "sambiase"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Organizzatori soddisfatti del Mercatino di Natale Nerd",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/24/organizzatori-soddisfatti-del-mercatino-di-natale-nerd/71074/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "La seconda edizione del Festival dell’Antico celebra Gerardo Sacco",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/la-seconda-edizione-del-festival-dellantico-celebra-gerardo-sacco/71056/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Palazzo Nicotera e Complesso Monumentale San Domenico indicati per “Calabria Community Hub”",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/22/palazzo-nicotera-e-complesso-monumentale-san-domenico-indicato-per-calabria-community-hub/71036/",
+      "alert": false,
+      "days": [
+        "2027-03-22"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "La mostra “Marginalia. Il luogo del possibile. La soglia del vivibile” da domani nei locali di Pramantha Arte",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/22/la-mostra-marginalia-il-luogo-del-possibile-la-soglia-del-vivibile-da-domani-nei-locali-di-pramantha-arte/70958/",
+      "alert": false,
+      "days": [
+        "2027-01-24"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Seconda edizione del Mercatino di Natale Nerd, promosso da Restart Festival all’Hub – Casa della Cultura",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/20/seconda-edizione-del-mercatino-di-natale-nerd-promosso-da-restart-festival-allhub-casa-della-cultura/70979/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "“Nascere Donna” di Saverio Miceli esposto al Museo Archeologico Lametino",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/19/nascere-donna-di-saverio-miceli-esposto-al-museo-archeologico-lametino/70961/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Amministrazione comunale soddisfatta da “Archaeological Community”",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/18/amministrazione-comunale-soddisfatta-da-archaeological-community/70956/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Presentata la seconda edizione del Festival dell’Antico che si terrà per tre giorni nel Chiostro di San Domenico",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/18/presentata-la-seconda-edizione-del-festival-dellantico-che-si-terra-per-tre-giorni-nel-chiostro-di-san-domenico/70955/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "19:30"
+      ],
+      "places": [
+        "chiostro",
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Nasce Ri-Party, scambio natalizio di vestiti, libri, accessori e altri oggetti in buono stato in Piazza Mazzini",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/18/nasce-ri-party-scambio-natalizio-di-vestiti-libri-accessori-e-altri-oggetti-in-buono-stato-in-piazza-mazzini/70905/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:00"
+      ],
+      "places": [
+        "pan-quotidiano"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · arte e cultura",
+      "title": "Torna a Lamezia Terme il Mercatino di Natale Nerd negli spazi di Hub – Casa della Cultura",
+      "url": "https://www.lameziainforma.it/arte-e-cultura/2026/12/18/torna-a-lamezia-terme-il-mercatino-di-natale-nerd-negli-spazi-di-hub-casa-della-cultura/70639/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "“Tutto il Capodanno minuto per minuto” dalle 23 alle 3 live su Calabriastraordinaria.it, Radio2, RaiPlay e in tv sul canale 202",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/31/tutto-il-capodanno-minuto-per-minuto-dalle-23-alle-3-live-su-calabriastraordinaria-it-radio2-raiplay-e-in-tv-sul-canale-202/71178/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "23:00"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Concerto di fine anno ieri sera nella Chiesa del Sacro Cuore di Gesù di Martirano Lombardo",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/31/concerto-di-fine-anno-ieri-sera-nella-chiesa-del-sacro-cuore-di-gesu-di-martirano-lombardo/71169/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Eugenio Aiello e Valeria Bastone in concerto nella Chiesa del Sacro Cuore di Gesù a Martirano Lombardo",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/30/eugenio-aiello-e-valeria-bastone-in-concerto-nella-chiesa-del-sacro-cuore-di-gesu-a-martirano-lombardo/71160/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Nella Biblioteca “Nuccio Ordine” il duo Coniglio-Chieffallo tra tango e suggestioni internazionali",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/29/nella-biblioteca-nuccio-ordine-il-duo-coniglio-chieffallo-tra-tango-e-suggestioni-internazionali/71147/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Impegnati € 89.385,60 per i concerti di Bresh e Samurai Jay",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/29/impegnati-e-89-38560-per-i-concerti-di-bresh-e-samurai-jay/71145/",
+      "alert": false,
+      "days": [
+        "2027-01-03"
+      ],
+      "hours": [],
+      "places": [
+        "numistrano"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "“Tutto il Capodanno minuto per minuto” on air e visual al canale 202 del digitale terrestre",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/29/tutto-il-capodanno-minuto-per-minuto-on-air-e-visual-al-canale-202-del-digitale-terrestre/71140/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Gli Zampognari del Reventino portano la magia del Natale negli ospedali di Catanzaro e Lamezia Terme",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/29/gli-zampognari-del-reventino-portano-la-magia-del-natale-negli-ospedali-di-catanzaro-e-lamezia-terme/71119/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Concerto di chitarra classica di Paolo Isabella nella Biblioteca comunale “Nuccio Ordine”",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/28/concerto-di-chitarra-classica-di-paolo-isabella-nella-biblioteca-comunale-nuccio-ordine/71122/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:00"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Concerto di Natale 2026, l’Orchestra Filarmonica della Calabria al Teatro Grandinetti",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/26/concerto-di-natale-2026-lorchestra-filarmonica-della-calabria-al-teatro-grandinetti/71097/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "grandinetti"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Il Teatro Grandinetti ospiterà “La notte del Gospel”",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/26/il-teatro-grandinetti-comunale-ospitera-la-notte-del-gospel/71094/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "grandinetti"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "“Io passìo winter edition”, domani Catanzaro si mette in cammino",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/25/io-passio-winter-edition-domani-catanzaro-si-mette-in-cammino/71090/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "16:30"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Affidati i servizi tecnici di produzione, allestimento e assistenza tecnica per le serate musicali di fine anno",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/23/affidati-i-servizi-tecnici-di-produzione-allestimento-e-assistenza-tecnica-per-le-serate-musicali-di-fine-anno/71051/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Capodanno lametino, i cachet previsti per le esibizioni di Tony Effe, Luigi Strangis e Anna Tatangelo",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/22/capodanno-lametino-i-cachet-previsti-per-le-esibizioni-di-tony-effe-luigi-strangis-e-anna-tatangelo/71031/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "numistrano"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "“Concerto di Natale 2026”, l’appuntamento musicale che unisce tradizione, cultura e impegno solidale",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/22/concerto-di-natale-2026-lappuntamento-musicale-che-unisce-tradizione-cultura-e-impegno-solidale/71027/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "grandinetti"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Luigi Gigliobianco con il suo spettacolo “Dolori di circostanza” ospite di Stand Up Lamezia",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/22/luigi-gigliobianco-con-il-suo-spettacolo-dolori-di-circostanza-ospite-di-stand-up-lamezia/71020/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "21:30"
+      ],
+      "places": [
+        "santo-bevitore"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "Domani alle 20.30 a Palazzo Nicotera serata di spettacolo, emozioni e storie",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/19/domani-alle-20-30-a-palazzo-nicotera-serata-di-spettacolo-emozioni-e-storie/70971/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "LameziaInforma · musica e spettacolo",
+      "title": "“We Live Before the Morning” sarà condivisa online anche dalla National Centre for Domestic Violence",
+      "url": "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/18/we-live-before-the-morning-sara-condivisa-online-anche-dalla-national-centre-for-domestic-violence/70957/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Costabile Futuro a Sambiase, grande partecipazione per la seconda giornata nei luoghi del poeta",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_29/costabile-futuro-a-sambiase-grande-partecipazione-per-la-seconda-giornata-nei-luoghi-del-poeta_69659/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "addolorata-sambiase",
+        "chiostro"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "La magia della chitarra classica di Paolo Isabella incanta la Biblioteca comunale “Nuccio Ordine” di San Mango d’Aquino tra applausi e un suggestivo bis natalizio",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_28/la-magia-della-chitarra-classica-di-paolo-isabella-incanta-la-biblioteca-comunale-nuccio-ordine-di-san-mango-daquino-tra-applausi-e-un-suggestivo-bis-natalizio_69642/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:00"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Lamezia, il 29 dicembre presentazione della raccolta poetica postuma «L’urtimi dua righi»: l’ultimo sogno di Ciccio Scalise diventa realtà",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_28/lamezia-il-29-dicembre-presentazione-della-raccolta-poetica-postuma-lurtimi-dua-righi-lultimo-sogno-di-ciccio-scalise-diventa-realta_69637/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:30"
+      ],
+      "places": [
+        "goretti"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Cacciatori di luce e simulatori di stelle,  Giovanni Aricò torna al Planetario Pythagoras di Reggio Calabria",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_28/cacciatori-di-luce-e-simulatori-di-stelle-giovanni-arico-torna-al-planetario-pythagoras-di-reggio-calabria_69633/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:30"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Chiaravalle Centrale, la musica sacra e la tradizione natalizia protagoniste con il Concerto della «Schola Cantorum Officium»",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_28/chiaravalle-centrale-la-musica-sacra-e-la-tradizione-natalizia-protagoniste-con-il-concerto-della-schola-cantorum-officium_69629/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "18:00"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Lamezia, la Corale San Francesco di Paola celebra il Natale tra musica, fede e tradizione nelle melodie di Francesco Fiorentino",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_28/lamezia-la-corale-san-francesco-di-paola-celebra-il-natale-tra-musica-fede-e-tradizione-nelle-melodie-di-francesco-fiorentino_69622/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Tropea, il mito di Ulisse chiude il 2026: la rivoluzione di Penelope e il ritorno della Compagnia BA17",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_27/tropea-il-mito-di-ulisse-chiude-il-2026-la-rivoluzione-di-penelope-e-il-ritorno-della-compagnia-ba17_69610/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "19:30"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Lamezia, il centro storico di Sambiase si anima con il Presepe Vivente",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_26/lamezia-il-centro-storico-di-sambiase-si-anima-con-il-presepe-vivente_69579/",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [
+        "addolorata-sambiase",
+        "colma",
+        "sambiase"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "A Santo Stefano “Io Passìo Winter Edition”, Catanzaro si mette in cammino",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_26/a-santo-stefano-io-passio-winter-edition-catanzaro-si-mette-in-cammino_69575/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "16:30"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Lamezia, a Santo Stefano il Presepe Vivente nel centro storico di Sambiase",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_25/lamezia-a-santo-stefano-il-presepe-vivente-nel-centro-storico-di-sambiase_69569/",
+      "alert": false,
+      "days": [
+        "2027-01-06"
+      ],
+      "hours": [],
+      "places": [
+        "colma",
+        "sambiase"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Mail Art for Peace, centinaia di cartoline all’Accademia di Belle Arti di Catanzaro nel segno di Toni Ferro",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_24/mail-art-for-peace-centinaia-di-cartoline-allaccademia-di-belle-arti-di-catanzaro-nel-segno-di-toni-ferro_69565/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Riva Christmas Season: a Natale le feste si accendono di musica, tradizione e voglia di stare insieme",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_24/riva-christmas-season-a-natale-le-feste-si-accendono-di-musica-tradizione-e-voglia-di-stare-insieme_69555/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Lamezia, musica e solidarietà con il “Concerto di Natale 2026” con l’Orchestra Filarmonica della Calabria",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_22/lamezia-musica-e-solidarieta-con-il-concerto-di-natale-2026-con-lorchestra-filarmonica-della-calabria_69492/",
+      "alert": false,
+      "days": [],
+      "hours": [
+        "21:00"
+      ],
+      "places": [
+        "grandinetti"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Panettieri si prepara al Presepe Vivente 2026: arrivano i rapaci dei “Falconieri del Re” e Gigi Miseferi",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_21/panettieri-si-prepara-al-presepe-vivente-2026-arrivano-i-rapaci-dei-falconieri-del-re-e-gigi-miseferi_69454/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "dicembre",
+        "piccolo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Natale Nerd a Lamezia, 35 stand e due giorni di eventi gratuiti: all’Hub arrivano SpiegaBro e Babbo Natale",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_20/natale-nerd-a-lamezia-35-stand-e-due-giorni-di-eventi-gratuiti-allhub-arrivano-spiegabro-e-babbo-natale_69413/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "“Note di Natale 2026”: l’Orchestra e il Coro del Liceo Musicale “Campanella Fiorentino” di Lamezia Terme incantano i Due Mari",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_20/note-di-natale-2026-lorchestra-e-il-coro-del-liceo-musicale-campanella-fiorentino-di-lamezia-terme-incantano-i-due-mari_69401/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Museo Archeologico Lametino: grande partecipazione per il musical “Le radici del tempo”, un percorso condiviso tra servizi educativi e comunità scolastica",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_19/museo-archeologico-lametino-grande-partecipazione-per-il-musical-le-radici-del-tempo-un-percorso-condiviso-tra-servizi-educativi-e-comunita-scolastica_69391/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Corriere di Lamezia · cultura",
+      "title": "Lamezia, Babbo Natale “arriva” nella parrocchia di San Francesco di Paola per incontrare i bambini del catechismo",
+      "url": "https://www.corrieredilamezia.it/cultura/2026_12_19/lamezia-babbo-natale-arriva-nella-parrocchia-di-san-francesco-di-paola-per-incontrare-i-bambini-del-catechismo_69387/",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Accademia Karate Lamezia, bilancio 2026 tra successi agonistici e impegno sociale",
+      "url": "https://www.lametino.it/sport/accademia-karate-lamezia-bilancio-2026-tra-successi-agonistici-e-impegno-sociale.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Calcio a 8 Over 35, tre squadre al comando: Magna Graecia Sport Village si prepara a una seconda parte di stagione ad alta intensità",
+      "url": "https://www.lametino.it/sport/calcio-a-8-over-35-tre-squadre-al-comando-magna-graecia-sport-village-si-prepara-a-una-seconda-parte-di-stagione-ad-alta-intensita.html",
+      "alert": false,
+      "days": [
+        "2027-01-11",
+        "2027-01-12",
+        "2027-01-13",
+        "2027-01-14",
+        "2027-01-15"
+      ],
+      "hours": [
+        "20:30",
+        "21:00"
+      ],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Calcio Amatori Asc Calabria over 35 c/11: il punto in tutti i gironi",
+      "url": "https://www.lametino.it/sport/calcio-amatori-asc-calabria-over-35-c-11-il-punto-in-tutti-i-gironi.html",
+      "alert": false,
+      "days": [
+        "2027-01-09",
+        "2027-01-13",
+        "2027-01-14",
+        "2027-01-16",
+        "2027-01-18"
+      ],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Sport e appartenenza, la Violettaclub Lamezia festeggia la chiusura della stagione agonistica",
+      "url": "https://www.lametino.it/sport/sport-e-appartenenza-la-violettaclub-lamezia-festeggia-la-chiusura-della-stagione-agonistica.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Kumite, Francesco Sgró della Sporting Center 1986 di Lamezia convocato al seminario nazionale fijlkam",
+      "url": "https://www.lametino.it/sport/kumite-francesco-sgro-della-sporting-center-1986-di-lamezia-convocato-al-seminario-nazionale-fijlkam.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Tropea in Corsa, Giuseppe Manti della Violettaclub Lamezia conquista il secondo posto nella categoria Allievi",
+      "url": "https://www.lametino.it/sport/tropea-in-corsa-giuseppe-manti-della-violettaclub-lamezia-conquista-il-secondo-posto-nella-categoria-allievi.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "La Cestistica Lamezia chiude il girone d’andata con una vittoria: 80-73 contro Geremia Lu.Ma.Ka. Basket",
+      "url": "https://www.lametino.it/sport/la-cestistica-lamezia-chiude-il-girone-dandata-con-una-vittoria-80-73-contro-geremia-lu-ma-ka-basket.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Lamezia, la Dance & Aerial Academy domina l’Aerial Christmas Festival: 29 medaglie su 33 esibizioni",
+      "url": "https://www.lametino.it/sport/lamezia-la-dance-aerial-academy-domina-laerial-christmas-festival-29-medaglie-su-33-esibizioni.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Pallavolo C maschile: Raffaele & Arpaia Lamezia, vittoria al tie-break contro l’Altaflex Catanzaro",
+      "url": "https://www.lametino.it/sport/raffaele-arpaia-lamezia-vittoria-al-tie-break-contro-laltaflex-catanzaro.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Lamezia, tiro a lunga distanza: Francesco Aiello conquista la terza edizione della “Sfida di Natale”",
+      "url": "https://www.lametino.it/sport/lamezia-tiro-a-lunga-distanza-francesco-aiello-conquista-la-terza-edizione-della-sfida-di-natale.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Il Sambiase si conferma vincente sul Siracusa e accorcia a -1 dalla seconda piazza",
+      "url": "https://www.lametino.it/sport/il-sambiase-si-conferma-vincente-sul-siracusa-e-accorcia-a-1-dalla-seconda-piazza.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Violettaclub Lamezia alla 13esima edizione de La Fatica di Ercole – \"Cinghiale di Erimanto\" a Policoro",
+      "url": "https://www.lametino.it/sport/violettaclub-lamezia-alla-13esima-edizione-de-la-fatica-di-ercole-cinghiale-di-erimanto-a-policoro.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Sport Karate Curinga, Pallaria convocato al Seminario nazionale di Ostia in vista degli Europei giovanili 2027",
+      "url": "https://www.lametino.it/sport/sport-karate-curinga-pallaria-convocato-al-seminario-nazionale-di-ostia-in-vista-degli-europei-giovanili-2027.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Prima Categoria: sconfitta quasi tennistica della Promosport contro la forte Stella Mileto",
+      "url": "https://www.lametino.it/sport/prima-categoria-sconfitta-quasi-tennistica-della-promosport-contro-la-forte-stella-mileto.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Promozione: seconda vittoria consecutiva dell'Atletico Maida che lascia la zona play-out",
+      "url": "https://www.lametino.it/sport/promozione-seconda-vittoria-consecutiva-dellatletico-maida-che-lascia-la-zona-play-out.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · sport",
+      "title": "Vigor Lamezia chiude l’anno con una vittoria, Morelli: \"Siamo al 70% della mentalità che voglio\"",
+      "url": "https://www.lametino.it/sport/vigor-lamezia-chiude-lanno-con-una-vittoria-morelli-siamo-al-70-della-mentalita-che-voglio.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "\"Costabile Futuro\" chiude 2026 con grande partecipazione, presentati lavori scuole e consegnato itinerario dedicato al poeta",
+      "url": "https://www.lametino.it/cultura/costabile-futuro-chiude-2026-con-grande-partecipazione-presentati-lavori-scuole-e-consegnato-itinerario-dedicato-al-poeta.html",
+      "alert": false,
+      "days": [
+        "2027-05-15"
+      ],
+      "hours": [],
+      "places": [
+        "chiostro",
+        "colma",
+        "sambiase"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, il musical “Tra i flutti della bassa marea” pubblicato sul sito del Ministero della Cultura",
+      "url": "https://www.lametino.it/cultura/lamezia-il-musical-tra-i-flutti-della-bassa-marea-pubblicato-sul-sito-del-ministero-della-cultura.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "“Corrado Alvaro, un calabrese nel mondo”: su RaiPlay Sound il podcast dedicato allo scrittore a 70 anni dalla scomparsa",
+      "url": "https://www.lametino.it/cultura/corrado-alvaro-un-calabrese-nel-mondo-su-raiplay-sound-il-podcast-dedicato-allo-scrittore-a-70-anni-dalla-scomparsa.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Roberto Vecchioni incanta Lamezia al Festival dell’Antico: \"Non c’è nulla di più greco del presente\"",
+      "url": "https://www.lametino.it/cultura/roberto-vecchioni-incanta-lamezia-al-festival-dellantico-non-ce-nulla-di-piu-greco-del-presente.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [
+        "museo"
+      ],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Fede e musica oltre la malattia: presentata a Catanzaro l'opera di don Pino Latelli",
+      "url": "https://www.lametino.it/cultura/fede-e-musica-oltre-la-malattia-presentata-a-catanzaro-lopera-di-don-pino-latelli.html",
+      "alert": false,
+      "days": [],
+      "hours": [],
+      "places": [],
+      "lamezia": true
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, la grecità antica e moderna nell’opera di Felice Mastroianni al centro di un incontro al Seminario vescovile",
+      "url": "https://www.lametino.it/cultura/lamezia-la-grecita-antica-e-moderna-nellopera-di-felice-mastroianni-al-centro-di-un-incontro-al-seminario-vescovile.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "La scuola che guarda al futuro: il Polo scolastico di Amantea incontra la Regione Calabria",
+      "url": "https://www.lametino.it/cultura/la-scuola-che-guarda-al-futuro-il-polo-scolastico-di-amantea-incontra-la-regione-calabria.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, Liceo Galilei in Finlandia con Erasmus+: formazione europea per docenti e personale ATA",
+      "url": "https://www.lametino.it/cultura/lamezia-liceo-galilei-in-finlandia-con-erasmus-formazione-europea-per-docenti-e-personale-ata.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, Premio Olivetti al Sistema Bibliotecario Lametino: il plauso di Murone e Spinelli",
+      "url": "https://www.lametino.it/cultura/lamezia-premio-olivetti-al-sistema-bibliotecario-lametino-il-plauso-di-murone-e-spinelli.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Vincenzo Villella racconta “Lamezia Terme e la Calabria nella storia del Mezzogiorno e del Mediterraneo” in una nuova opera",
+      "url": "https://www.lametino.it/cultura/vincenzo-villella-racconta-lamezia-terme-e-la-calabria-nella-storia-del-mezzogiorno-e-del-mediterraneo-in-una-nuova-opera.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, sogno e magia del Natale nel balletto “Lo Schiaccianoci” al Grandinetti per Vacantiandu Fest 2026",
+      "url": "https://www.lametino.it/cultura/lamezia-sogno-e-magia-del-natale-nel-balletto-lo-schiaccianoci-al-grandinetti-per-vacantiandu-fest-2026.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Cala il sipario sul festival “L’altra Visione” a Cosenza: proiettato “L’afide e la formica” del regista lametino Mario Vitale",
+      "url": "https://www.lametino.it/cultura/cala-il-sipario-sul-festival-laltra-visione-a-cosenza-proiettato-lafide-e-la-formica-del-regista-lametino-mario-vitale.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, Rita Tulelli conquista il primo posto al Premio Letterario “Adele Bruno” con il racconto “Il Melograno”",
+      "url": "https://www.lametino.it/cultura/lamezia-rita-tulelli-conquista-il-primo-posto-al-premio-letterario-adele-bruno-con-il-racconto-il-melograno.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Progetto Gedeone, plauso al lametino Luigi Pullia premiato a Roma all’evento internazionale “Il Mediterraneo incontra l’Atlantico”",
+      "url": "https://www.lametino.it/cultura/progetto-gedeone-plauso-al-lametino-luigi-pullia-premiato-a-roma-allevento-internazionale-il-mediterraneo-incontra-latlantico.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, amministrazione rende omaggio al talento della giovane poetessa Eva Cuccaro",
+      "url": "https://www.lametino.it/cultura/lamezia-amministrazione-rende-omaggio-al-talento-della-giovane-poetessa-eva-cuccaro.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, presentato “Dal Sud del Sud” di Filippo D’Andrea: un viaggio tra radici, identità e futuro del Mezzogiorno",
+      "url": "https://www.lametino.it/cultura/lamezia-presentato-dal-sud-del-sud-di-filippo-dandrea-un-viaggio-tra-radici-identita-e-futuro-del-mezzogiorno.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia, domani per MusicAMA il concerto-racconto \"Franciscu – Quando i cieli parlano\"",
+      "url": "https://www.lametino.it/cultura/lamezia-domani-per-musicama-il-concerto-racconto-franciscu-quando-i-cieli-parlano.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Lamezia: \"I’ve Loss Of Attention\" al tipteatro performance su attenzione e distrazione",
+      "url": "https://www.lametino.it/cultura/lamezia-ive-loss-of-attention-al-tipteatro-performance-su-attenzione-e-distrazione.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "Scelti i vincitori del premio giornalistico Spezzano Sila, domani la consegna",
+      "url": "https://www.lametino.it/cultura/scelti-i-vincitori-del-premio-giornalistico-spezzano-sila-domani-la-consegna.html",
+      "alert": false
+    },
+    {
+      "source": "Il Lametino · cultura",
+      "title": "L'esperienza del cardiologo lametino Giuseppe Colangelo al congresso scientifico di Roccella Ionica",
+      "url": "https://www.lametino.it/cultura/lesperienza-del-cardiologo-lametino-giuseppe-colangelo-al-congresso-scientifico-di-roccella-ionica.html",
+      "alert": false
+    }
+  ],
+  "positions": [
+    {
+      "place": "grandinetti",
+      "reason": "l'indirizzario colloca Via Colonnello Cassoli a 1855 m",
+      "registry": [
+        38.957864,
+        16.329009
+      ],
+      "area": "Nicastro"
+    },
+    {
+      "place": "foyer",
+      "reason": "l'indirizzario colloca Via Colonnello Cassoli a 1855 m",
+      "registry": [
+        38.957864,
+        16.329009
+      ],
+      "area": "Nicastro"
+    },
+    {
+      "place": "palazzo",
+      "reason": "l'indirizzario colloca Piazza Tommaso Campanella a 3777 m",
+      "registry": [
+        38.965491,
+        16.277349
+      ],
+      "area": "Sambiase"
+    },
+    {
+      "place": "biblioteca",
+      "reason": "l'indirizzario colloca Piazza Tommaso Campanella a 3782 m",
+      "registry": [
+        38.965491,
+        16.277349
+      ],
+      "area": "Sambiase"
+    },
+    {
+      "place": "tip",
+      "reason": "l'indirizzario colloca Via Aspromonte a 2776 m",
+      "registry": [
+        38.952686,
+        16.306196
+      ],
+      "area": null
+    },
+    {
+      "place": "bus",
+      "reason": "senza posizione"
+    },
+    {
+      "place": "stocco",
+      "reason": "l'indirizzario colloca Piazza Stocco 8/10 a 3970 m",
+      "registry": [
+        38.965469,
+        16.277135
+      ],
+      "area": "Sambiase"
+    },
+    {
+      "place": "raffaele",
+      "reason": "l'indirizzario colloca Via del Progresso a 319 m",
+      "registry": [
+        38.965989,
+        16.282402
+      ],
+      "area": "Sambiase"
+    },
+    {
+      "place": "trame",
+      "reason": "l'indirizzario colloca Via degli Oleandri 5 a 380 m",
+      "registry": [
+        38.959956,
+        16.320165
+      ],
+      "area": "Nicastro"
+    }
+  ]
+}
