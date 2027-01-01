@@ -4,6 +4,8 @@ export type SnapshotSource = {
   path: string;
   role: "public_projection" | "derived_dataset" | "source_snapshot";
   upstreamUrls: string[];
+  /** Optional, exact predecessor for a reviewed descriptor correction; never changes a release. */
+  previousDescriptor?: { title: string; upstreamUrls: string[] };
   collections: Record<string, string>;
   /** Typed producer observation semantics; distinct from source edition dates. */
   observationKind?: "dataset_observed_at" | "latest_row_observed_on";
@@ -58,12 +60,19 @@ export const sourceSnapshotManifest: SnapshotSource[] = [
 
   {
     key: "lamezia.albo.jcitygov.registry",
-    title: "Registro Albo JCityGov — proiezione pubblica",
+    title: "Registro Albo — storico Tinnvision e acquisizioni JCityGov",
     path: "data/public/albo/registro.json",
     role: "public_projection",
     upstreamUrls: [
+      "https://albo.tinnvision.cloud/?ente=00301390795",
       "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
     ],
+    previousDescriptor: {
+      title: "Registro Albo JCityGov — proiezione pubblica",
+      upstreamUrls: [
+        "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+      ],
+    },
     collections: { records: "number" },
     observationKind: "dataset_observed_at",
   },

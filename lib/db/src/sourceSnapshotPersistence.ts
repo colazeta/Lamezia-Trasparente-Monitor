@@ -234,6 +234,23 @@ export function snapshotDataStatements(p: SnapshotPlan): SnapshotStatement[] {
       ],
     },
   ];
+  // An explicitly reviewed descriptor correction can repair the exact previous
+  // source identity without altering an endpoint, artifact, release or record.
+  // Never overwrite an unexpected/manual value. Verify below in the same transaction.
+  const previous = p.source.previousDescriptor;
+  if (previous) {
+    statements.splice(1, 0, {
+      text: `UPDATE public.source_sources SET title=$2,upstream_urls=$3::jsonb
+      WHERE source_key=$1 AND kind='repository_snapshot' AND title=$4 AND upstream_urls=$5::jsonb`,
+      values: [
+        p.source.key,
+        p.source.title,
+        JSON.stringify(p.source.upstreamUrls),
+        previous.title,
+        JSON.stringify(previous.upstreamUrls),
+      ],
+    });
+  }
   for (let offset = 0; offset < p.records.length; offset += 50)
     statements.push({
       text: `WITH inserted AS (INSERT INTO public.source_records(id,release_id,collection_key,ordinal,native_key,record_hash,payload)
@@ -290,6 +307,21 @@ export function snapshotVerificationStatement(
   };
 }
 
+function sourceDescriptorVerificationStatement(
+  p: SnapshotPlan,
+): SnapshotStatement | null {
+  if (!p.source.previousDescriptor) return null;
+  return {
+    text: `SELECT COALESCE(bool_and(kind='repository_snapshot' AND title=$2
+      AND upstream_urls=$3::jsonb),false) AS verified FROM public.source_sources WHERE source_key=$1`,
+    values: [
+      p.source.key,
+      p.source.title,
+      JSON.stringify(p.source.upstreamUrls),
+    ],
+  };
+}
+
 export function snapshotCompleteStatement(
   p: SnapshotPlan,
   inserted: number,
@@ -339,6 +371,13 @@ export async function persistSourceSnapshot(
       (sum, rows) => sum + Number(rows[0]?.inserted ?? 0),
       0,
     );
+    const descriptor = sourceDescriptorVerificationStatement(p);
+    if (
+      descriptor &&
+      (await client.query(descriptor.text, descriptor.values)).rows[0]
+        ?.verified !== true
+    )
+      throw new Error("SNAPSHOT_SOURCE_DESCRIPTOR_CONFLICT");
     const verify = snapshotVerificationStatement(p);
     const verified = (await client.query(verify.text, verify.values)).rows[0];
     if (verified?.verified !== true || verified.records !== p.records.length)
