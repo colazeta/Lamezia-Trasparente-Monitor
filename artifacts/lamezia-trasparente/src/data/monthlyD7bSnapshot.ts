@@ -19,3 +19,7 @@ const last = monthlyD7bSnapshot.current.at(-1)!.period;
 export const d7bSnapshotPeriod = first.slice(0, 4) === last.slice(0, 4)
   ? `${monthLabel(first)}–${monthLabel(last)} ${last.slice(0, 4)}`
   : `${monthLabel(first)} ${first.slice(0, 4)}–${monthLabel(last)} ${last.slice(0, 4)}`;
+
+// The monthly copy is independent of the annual download and the live API.
+export const d7bSnapshotLatestLabel = `${monthLabel(last)} ${last.slice(0, 4)}`;
+export const d7bSnapshotPeriodLabel = `Bilancio mensile: ${d7bSnapshotLatestLabel} (provvisorio)`;
