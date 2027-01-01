@@ -976,6 +976,14 @@ try {
   `,[prt]));
   await checkLayout(prt + ' a[href*="deliberazione%20C.R."]');
   await checkLayout(prt + ' a[href$="#page=20"]');
+  const pgtu='section[aria-labelledby="municipal-traffic-plan"]';
+  await until("Municipal PGTU public consultation is distinct from regional approval",()=>run(`
+    const card=document.querySelector(arguments[0]);
+    return Boolean(card && card.innerText.includes("oltre 450 questionari compilati") && card.innerText.includes("19 marzo 2026") && card.innerText.includes("Nessun atto di adozione o approvazione successiva verificato") && card.querySelectorAll('a').length===2);
+  `,[pgtu]));
+  await checkLayout(pgtu+' a[href$="/1968862"]');
+  await checkLayout(pgtu+' a[href$="/161099"]');
+  console.log("Mobile Chrome 390px: verified separate local PGTU stage, closed consultation and two 44px official links.");
   await tap('#opendata-back-to-topics');
   await until("Leaving Mobility removes the plan fragment", () => run("return !location.hash && !new URLSearchParams(location.search).has('tema')"));
   console.log("Mobile Chrome 390px: regional plan source stages, seven rows, 44px links and direct/shortcut navigation verified.");

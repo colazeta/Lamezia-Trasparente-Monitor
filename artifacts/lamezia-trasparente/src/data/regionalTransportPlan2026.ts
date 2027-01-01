@@ -19,3 +19,15 @@ export const REGIONAL_TRANSPORT_PLAN = {
     ]},
   ],
 } as const;
+
+/** Municipal PGTU is a separate planning process, not part of the DCR 108 approval. */
+export const MUNICIPAL_TRAFFIC_PLAN = {
+  previousPlanYear: 2002,
+  consultationClosedOn: "2026-03-19",
+  announcementOn: "2026-03-20",
+  responsesMoreThan: 450,
+  informationPageUpdatedOn: "2026-06-18",
+  verifiedOn: "2027-01-02",
+  informationUrl: "https://www.comune.lamezia-terme.cz.it/it/page/161099",
+  consultationUrl: "https://www.comune.lamezia-terme.cz.it/it/news/1968862",
+} as const;
