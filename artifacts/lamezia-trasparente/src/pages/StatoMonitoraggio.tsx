@@ -292,13 +292,13 @@ export function StatoMonitoraggio() {
             <dd>{SOURCE_HEALTH.traceabilityScore}%</dd>
           </div>
           <div>
-            <dt>Controlli recenti</dt>
+            <dt>Indice di freschezza</dt>
             <dd>{SOURCE_HEALTH.freshnessScore}%</dd>
           </div>
         </dl>
         <div className="src-links src-latest">
           <p>
-            Ultimo aggiornamento ·{" "}
+            Evidenza più recente ·{" "}
             {formatDateTime(SOURCE_HEALTH.generatedAt)}
           </p>
           <a href={`#${JCITYGOV_ALBO_HEADING_ID}`}>
@@ -315,10 +315,10 @@ export function StatoMonitoraggio() {
           </summary>
           <p>
             «Campi compilati» misura quante informazioni minime ci sono, come
-            fonte, data, cadenza e limiti. «Controlli recenti» confronta la data
-            del controllo con la frequenza attesa. Una fonte è in ritardo quando
-            la supera. Gli archivi storici non entrano nella percentuale dei
-            controlli recenti; i filtri non cambiano le percentuali.
+            fonte, data, cadenza e limiti. «Indice di freschezza» è il punteggio
+            medio (0–100) calcolato dall’età delle evidenze e dalla cadenza attesa:
+            non è la percentuale delle fonti consultate. Gli archivi storici non
+            entrano nel calcolo; i filtri non cambiano gli indici.
           </p>
           <p>
             Tra le fonti da verificare rientrano i flussi attivi senza evidenza
