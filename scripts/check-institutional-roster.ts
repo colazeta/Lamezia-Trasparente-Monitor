@@ -8,12 +8,13 @@ import {
   CURRENT_INSTITUTIONAL_OFFICIALS,
   INSTITUTIONAL_POLITICI_SOURCE,
 } from "../lib/db/src/institutional-officials-data";
-
-type RemoteOfficial = {
-  name: string;
-  roleTitle: string;
-  profileUrl: string;
-};
+import {
+  normalizeText,
+  normalizeUrl,
+  parseOrganoMembers as parseOrganoMemberCards,
+  parsePolitici,
+  type RemoteOfficial,
+} from "./institutional-roster-parser";
 
 type RemoteOrganoMember = {
   name: string;
@@ -47,31 +48,8 @@ function argValue(name: string): string | null {
   return process.argv[index + 1] ?? null;
 }
 
-function normalizeText(value: string): string {
-  return decodeHtml(value).replace(/\s+/g, " ").trim();
-}
-
 function normalizeComparable(value: string): string {
   return normalizeText(value).toLocaleLowerCase("it-IT");
-}
-
-function normalizeUrl(value: string): string {
-  return value.replace(/\/+$/, "");
-}
-
-function decodeHtml(value: string): string {
-  return value
-    .replace(/&#(\d+);/g, (_, code: string) =>
-      String.fromCodePoint(Number(code)),
-    )
-    .replace(/&#x([0-9a-f]+);/gi, (_, code: string) =>
-      String.fromCodePoint(Number.parseInt(code, 16)),
-    )
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&apos;/g, "'");
 }
 
 async function fetchHtml(url: string): Promise<string> {
@@ -122,50 +100,11 @@ async function loadSnapshot(path: string): Promise<SourceSnapshot> {
   };
 }
 
-function parsePolitici(html: string): RemoteOfficial[] {
-  const cardPattern = new RegExp(
-    [
-      '<a\\s+href="([^"]+)"[^>]*class="[^"]*custom-link-reference[^"]*"',
-      '[\\s\\S]*?<p class="card-title[^"]*"[^>]*>\\s*([^<]+?)\\s*</p>',
-      '\\s*</a>[\\s\\S]*?<div class="card-text[^"]*"[^>]*>',
-      "\\s*<p>([^<]+)</p>",
-    ].join(""),
-    "gi",
-  );
-  return Array.from(html.matchAll(cardPattern), (match) => ({
-    profileUrl: normalizeUrl(decodeHtml(match[1] ?? "")),
-    name: normalizeText(match[2] ?? ""),
-    roleTitle: normalizeText(match[3] ?? ""),
-  }));
-}
-
 function parseOrganoMembers(html: string): RemoteOrganoMember[] {
-  const heading = /<h2[^>]*>\s*Persone che compongono la struttura\s*<\/h2>/i;
-  const headingMatch = heading.exec(html);
-  if (!headingMatch) {
-    throw new Error("Missing 'Persone che compongono la struttura' section");
-  }
-
-  const sectionStart = headingMatch.index + headingMatch[0].length;
-  const rest = html.slice(sectionStart);
-  const nextHeading = rest.search(/<h2[^>]*>/i);
-  const section = nextHeading >= 0 ? rest.slice(0, nextHeading) : rest;
-  const cardPattern = new RegExp(
-    [
-      '<a\\s+href="([^"]+)"[^>]*class="[^"]*custom-link-reference[^"]*"',
-      '[\\s\\S]*?<p class="card-title[^"]*"[^>]*>\\s*([^<]+?)\\s*</p>',
-    ].join(""),
-    "gi",
-  );
-
-  return Array.from(section.matchAll(cardPattern), (match) => {
-    const profileUrl = normalizeUrl(decodeHtml(match[1] ?? ""));
-    return {
-      profileUrl,
-      name: normalizeText(match[2] ?? ""),
-      slug: expectedSlugForProfileUrl(profileUrl),
-    };
-  });
+  return parseOrganoMemberCards(html).map((member) => ({
+    ...member,
+    slug: expectedSlugForProfileUrl(member.profileUrl),
+  }));
 }
 
 const expectedByProfileUrl = new Map(
@@ -335,6 +274,17 @@ async function main(): Promise<void> {
     console.log(
       `Using institutional roster source snapshot from ${snapshot.checkedAt}.`,
     );
+    for (const [label, source] of [
+      ["Politici", INSTITUTIONAL_POLITICI_SOURCE],
+      ["Consiglio", CURRENT_COUNCIL_SOURCE],
+      ["Giunta", CURRENT_GIUNTA_SOURCE],
+    ] as const) {
+      if (source.checkedAt !== snapshot.checkedAt) {
+        failures.push(
+          `Snapshot ${label} consultation date ${snapshot.checkedAt} does not match dataset source date ${source.checkedAt}.`,
+        );
+      }
+    }
     if (
       normalizeUrl(snapshot.sources.politici) !==
       normalizeUrl(INSTITUTIONAL_POLITICI_SOURCE.url)

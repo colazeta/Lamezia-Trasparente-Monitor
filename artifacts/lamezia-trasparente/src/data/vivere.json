@@ -485,6 +485,17 @@
       ],
       "precision": "strada",
       "geoSource": "https://www.openstreetmap.org/way/264308803"
+    },
+    "piazza-roma-bella": {
+      "name": "Piazza Roma",
+      "area": "Nicastro",
+      "address": "Piazza Roma, quartiere Bella",
+      "point": [
+        38.97356,
+        16.3063
+      ],
+      "precision": "piazza",
+      "geoSource": "https://www.openstreetmap.org/way/328398506"
     }
   },
   "events": [
@@ -2192,6 +2203,19 @@
       "reservation": "Prenotazione obbligatoria"
     },
     {
+      "id": "zampognari-bella-2027-01-01",
+      "title": "Zampognari per le vie di Bella",
+      "category": "Tradizioni",
+      "place": "piazza-roma-bella",
+      "start": "2027-01-01T15:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/31/il-comitato-nativita-beata-vergine-maria-di-bella-annuncia-per-domani-la-visita-degli-zampognari-per-le-vie-del-quartiere/71166/"
+      ],
+      "checked": "2027-01-01",
+      "note": "Ritrovo e partenza da piazza Roma, come annunciato dal comitato di quartiere."
+    },
+    {
       "id": "mulino-festa2",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -2238,21 +2262,6 @@
       "note": "Annunciato dal Comune nel programma di Natale."
     },
     {
-      "id": "domenica-al-museo-2027-01-03",
-      "title": "Domenica al Museo archeologico lametino",
-      "category": "Arte",
-      "place": "museo",
-      "start": "2027-01-03",
-      "cost": "free",
-      "sources": [
-        "https://musei.cultura.gov.it/notizie/notifiche/i-musei-italiani-augurano-buone-feste-3",
-        "https://cultura.gov.it/luogo/museo-archeologico-lametino",
-        "https://comune.lamezia-terme.cz.it/it/eventi/736992"
-      ],
-      "checked": "2026-12-30",
-      "note": "Ingresso gratuito ai luoghi della cultura statali per la prima domenica del mese."
-    },
-    {
       "id": "mulino-riconnessione3",
       "title": "Riconnessione: spazio, tempo, silenzio",
       "category": "Natura",
@@ -2267,6 +2276,21 @@
       "reservation": "Prenotazione consigliata",
       "note": "Dopo l’escursione delle 10. Per adulti e ragazzi dai 14 anni.",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "domenica-al-museo-2027-01-03",
+      "title": "Domenica al Museo archeologico lametino",
+      "category": "Arte",
+      "place": "museo",
+      "start": "2027-01-03T09:00",
+      "end": "2027-01-03T19:00",
+      "cost": "free",
+      "sources": [
+        "https://musei.cultura.gov.it/notizie/notifiche/i-musei-italiani-augurano-buone-feste-3",
+        "https://cultura.gov.it/luogo/museo-archeologico-lametino"
+      ],
+      "checked": "2027-01-01",
+      "note": "Ingresso gratuito ai luoghi della cultura statali per la prima domenica del mese."
     },
     {
       "id": "mulino-festa3",

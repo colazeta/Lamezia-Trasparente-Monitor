@@ -1,6 +1,12 @@
 /** Gli indirizzi degli avvisi di servizio: `/avvisi#voucher-trasporto-scolastico`. */
 export const SERVICE_FRAGMENT_IDS = {
   housing: "una-casa-per-tutti",
+  piao: "consultazione-piao-2027-2029",
+  piaoInclusion: "consultazione-piao-inclusione-2027",
+  rent: "contributo-affitto-2026",
+  market: "mercato-via-misiani-gennaio-2027",
+  poverty: "buono-servizio-esiti-2026",
+  welfare: "tavoli-tematici-welfare",
   card: "civic-service-notice",
   voucher: "voucher-trasporto-scolastico",
   tax: "rottamazione-quinquies",

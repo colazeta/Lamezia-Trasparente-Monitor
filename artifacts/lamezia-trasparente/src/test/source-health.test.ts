@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { assessSourceHealth, SOURCE_HEALTH } from "@/data/sourceHealth";
 import { LAMEZIA_OPEN_DATA_SERIES } from "@/data/lameziaOpenDataSeriesStatus";
+import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
+import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
+import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
+import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
@@ -10,6 +14,23 @@ describe("SOURCE_HEALTH", () => {
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeLessThanOrEqual(100);
+  });
+
+  it("does not assign a recurring freshness score to the historic Albo", () => {
+    const historic = SOURCE_HEALTH.sources.find((source) => source.id === "albo-pretorio");
+    expect(historic).toMatchObject({ status: "archived", freshnessScore: null });
+    expect(historic?.statusReason).toMatch(/non soggetto.*cadenza/i);
+    const warning = ALBO_OPERATIONAL_STATUS.warnings[0];
+    if (warning) expect(historic?.cautionNote).toBe(warning);
+    expect(historic?.lastUpdatedAt).toBe(ALBO_OPERATIONAL_STATUS.last_update);
+    expect(historic?.sourceUrl).toBe(ALBO_OPERATIONAL_STATUS.source_url);
+    const activeScores = SOURCE_HEALTH.sources
+      .filter(source => source.id !== "albo-pretorio")
+      .map(source => source.freshnessScore);
+    expect(activeScores.every(score => score !== null)).toBe(true);
+    expect(SOURCE_HEALTH.freshnessScore).toBe(Math.round(
+      activeScores.reduce<number>((sum, score) => sum + (score ?? 0), 0) / activeScores.length,
+    ));
   });
 
   it("keeps every integrated source traceable", () => {
@@ -28,8 +49,12 @@ describe("SOURCE_HEALTH", () => {
       expect(source.lastCheckedAt).toBeTruthy();
       expect(source.traceabilityScore).toBeGreaterThanOrEqual(0);
       expect(source.traceabilityScore).toBeLessThanOrEqual(100);
-      expect(source.freshnessScore).toBeGreaterThanOrEqual(0);
-      expect(source.freshnessScore).toBeLessThanOrEqual(100);
+      if (source.status === "archived") {
+        expect(source.freshnessScore).toBeNull();
+      } else {
+        expect(source.freshnessScore).toBeGreaterThanOrEqual(0);
+        expect(source.freshnessScore).toBeLessThanOrEqual(100);
+      }
     }
   });
 
@@ -78,6 +103,19 @@ describe("SOURCE_HEALTH", () => {
     expect(source?.cautionNote).toMatch(/non sostituiscono.*misurazioni certificate.*allerte/i);
   });
 
+  it("separates OpenCUP retained evidence, acquisition state and an exact verification receipt", () => {
+    const row = SOURCE_HEALTH.sources.find(source => source.id === "opendata-pnrr-progetti");
+    const { coverage, metadata } = pnrr;
+    const receipt = pnrrVerificationFor(pnrr);
+    expect(row?.summaryNote).toBe(`OpenCUP: ${coverage.projects_with_opencup_fresh} aggiornati · ${coverage.projects_with_opencup_stale} conservati non aggiornati · ${coverage.projects_pending_opencup} in attesa.`);
+    expect(row?.lastCheckedAt).toBe(receipt?.checkedAt ?? metadata.materialized_at);
+    expect(row?.checkKind).toBe(receipt ? undefined : "materialization");
+    if (!receipt) expect(row?.statusReason).toMatch(/non.*ultimo tentativo/i);
+    if (coverage.projects_with_opencup_fresh < coverage.projects_with_cup) {
+      expect(row?.status).not.toBe("ok");
+    }
+  });
+
   it("explains missing, stale and warning states without substantive claims", () => {
     expect(
       assessSourceHealth({ value: null, expectedDays: 1, traceability: 100 }),
@@ -121,6 +159,40 @@ describe("SOURCE_HEALTH", () => {
     }
   });
 
+  it("distinguishes integrity-only checks from source freshness", () => {
+    const value = new Date().toISOString();
+    expect(assessSourceHealth({
+      value, expectedDays: 45, traceability: 100, sourceIntegrityOnly: true,
+    })).toMatchObject({
+      status: "warning", reason: expect.stringMatching(/integrità.*copia.*fonte/i),
+    });
+    expect(assessSourceHealth({
+      value: "2020-01-01T00:00:00Z", expectedDays: 45, traceability: 100, sourceIntegrityOnly: true,
+    }).status).toBe("stale");
+    expect(assessSourceHealth({
+      value, expectedDays: 45, traceability: 100, sourceIntegrityOnly: true, sourceCheckFailed: true,
+    }).status).toBe("error");
+  });
+
+  it("never promotes the integrity-only airport snapshot to a source check", () => {
+    for (const series of LAMEZIA_OPEN_DATA_SERIES.filter(s => s.source_check_status === "integrity_only")) {
+      const row = SOURCE_HEALTH.sources.find(s => s.openDataDatasetId === series.id);
+      if (!row) continue;
+      expect(row.status).not.toBe("ok");
+      expect(row.checkKind).toBe("materialization");
+      expect(row.lastCheckedAt).toBe(series.materialised_at);
+      expect(row.summaryNote).toMatch(/integrità.*copia.*fonte/i);
+    }
+  });
+
+  it("uses saved-evidence dates for generated snapshots, not claimed check times", () => {
+    for (const id of ["atlante-istat-sezioni", "opendata-clima-giornaliero", "opendata-traffico-aeroportuale", "opendata-trend-demografico", "opendata-famiglie-figli", "opendata-residenti-stranieri"]) {
+      const row = SOURCE_HEALTH.sources.find(s => s.id === id);
+      expect(row?.checkKind).toBe("materialization");
+      expect(row?.statusReason).toMatch(/non.*ultimo tentativo/i);
+    }
+  });
+
   it("propagates the series check outcome without fabricating a new check date", () => {
     for (const series of LAMEZIA_OPEN_DATA_SERIES) {
       const row = SOURCE_HEALTH.sources.find(
@@ -132,6 +204,17 @@ describe("SOURCE_HEALTH", () => {
         expect(row.lastCheckedAt).toBe(series.materialised_at);
         expect(row.statusReason).toMatch(/non indica l’orario/);
       }
+    }
+  });
+
+  it("keeps later individual reuse-site source consultation separate from the registry verification", () => {
+    const row = SOURCE_HEALTH.sources.find(source => source.id === "opendata-beni-confiscati-documentati");
+    const registry = documentedConfiscatedAssetsRegistry;
+    const latest = registry.records.flatMap(record => record.sources.map(s => s.consulted_at ?? "")).sort().at(-1);
+    expect(latest).toBeTruthy();
+    expect(row?.lastCheckedAt).toBe(`${registry.last_verified_at}T00:00:00.000Z`);
+    if (latest && latest > registry.last_verified_at) {
+      expect(row?.summaryNote).toMatch(/fonte puntuale consultata il.*verifica complessiva/i);
     }
   });
 
