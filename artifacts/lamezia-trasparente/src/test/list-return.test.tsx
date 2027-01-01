@@ -136,3 +136,33 @@ it("cancels restoration when another control receives focus without a key event"
   await act(async () => view.rerender(<List />));
   expect(input).toHaveFocus();
 });
+
+it("restores a still-mounted list on a fast history traversal", async () => {
+  history.replaceState(null, "", "/list");
+  render(<List />);
+  const link = screen.getByRole("link");
+  fireEvent.click(link);
+  const state = history.state;
+  const shell = document.createElement("main");
+  shell.tabIndex = -1;
+  document.body.appendChild(shell);
+  try {
+    history.pushState(null, "", "/detail");
+    shell.focus();
+    history.replaceState(state, "", "/list");
+    await act(async () => window.dispatchEvent(new PopStateEvent("popstate", { state })));
+    await waitFor(() => expect(link).toHaveFocus());
+  } finally { shell.remove(); }
+});
+
+it("does not borrow a remembered point for another collection during traversal", async () => {
+  history.replaceState(null, "", "/list");
+  render(<List />);
+  fireEvent.click(screen.getByRole("link"));
+  const state = history.state;
+  history.replaceState(state, "", "/other-list");
+  const input = screen.getByRole("textbox");
+  input.focus();
+  await act(async () => window.dispatchEvent(new PopStateEvent("popstate", { state })));
+  expect(input).toHaveFocus();
+});

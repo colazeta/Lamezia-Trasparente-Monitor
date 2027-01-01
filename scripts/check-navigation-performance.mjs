@@ -289,7 +289,7 @@ try {
       path: location.pathname + location.search };
   `, [recentTarget]);
   await touch(...recentCoords);
-  await until("Contract dossier", () => run(`
+  await until("Contract navigation started", () => run(`
     return (location.pathname === arguments[0] || location.pathname === arguments[0] + "/") && !!document.querySelector("main h1");
   `, [recentHref]));
   await request(session + "/back", "POST", {});
@@ -317,6 +317,30 @@ try {
   `, [recentTarget, recentOrigin.top]);
   await report("Spesa · ritorno dal fascicolo", recentReturn);
   assert.ok(recentReturn.focused && recentReturn.deltaPx <= 8, "Lost recent-contract context");
+
+  // Also traverse after the dossier really commits. The fast check above
+  // deliberately permits returning while the route chunk is still in flight.
+  const settledCoords = await point(recentTarget);
+  const settledTop = await run(`return document.querySelector(arguments[0]).getBoundingClientRect().top`, [recentTarget]);
+  await touch(...settledCoords);
+  await until("Contract dossier rendered", () => run(`
+    const title = document.querySelector("main .contract-detail h1");
+    return (location.pathname === arguments[0] || location.pathname === arguments[0] + "/")
+      && title?.getClientRects().length > 0;
+  `, [recentHref]));
+  await request(session + "/back", "POST", {});
+  await until("Recent contract focus restored after dossier", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return link && document.activeElement === link && location.pathname + location.search === arguments[1];
+  `, [recentTarget, recentOrigin.path]));
+  await sleep(350);
+  const settledReturn = await run(`
+    const link = document.querySelector(arguments[0]);
+    return { focused: document.activeElement === link,
+      deltaPx: Math.round(Math.abs(link.getBoundingClientRect().top - arguments[1])) };
+  `, [recentTarget, settledTop]);
+  await report("Spesa · ritorno dal fascicolo caricato", settledReturn);
+  assert.ok(settledReturn.focused && settledReturn.deltaPx <= 8, "Lost settled recent-contract context");
 
   await go("/atlante-territoriale/");
   const map = "main .leaflet-container";
