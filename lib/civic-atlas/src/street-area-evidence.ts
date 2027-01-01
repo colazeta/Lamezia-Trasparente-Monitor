@@ -22,6 +22,14 @@ export const streetAreaSources = {
 } as const;
 export const streetAreaEvidence = [
   {
+    "sourceId": "municipal2025",
+    "areaId": "quartiere:nicastro",
+    "odonymId": "anncsu:1245727",
+    "odonym": "VIA PAPA MARCELLO SECONDO",
+    "reportedLabel": "Via Papa Marcello II",
+    "matchMethod": "explicit-name-reviewed"
+  },
+  {
     "sourceId": "plan2016",
     "areaId": "quartiere:bella",
     "odonymId": "anncsu:1244976",
@@ -1810,12 +1818,6 @@ export const streetAreaReview = [
     "sourceId": "municipal2025",
     "areaId": "quartiere:nicastro",
     "reportedLabel": "Via Generale Carlo Alberto Della Chiesa",
-    "candidateIds": []
-  },
-  {
-    "sourceId": "municipal2025",
-    "areaId": "quartiere:nicastro",
-    "reportedLabel": "Via Papa Marcello II",
     "candidateIds": []
   },
   {
