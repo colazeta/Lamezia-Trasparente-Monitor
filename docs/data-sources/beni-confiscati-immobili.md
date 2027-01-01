@@ -35,3 +35,18 @@ riuniti per tipo.
 La destinazione è quella decisa dallo Stato. Non prova l’uso di oggi: per questo
 i due siti riaperti stanno in un registro a parte, `beni_confiscati_lamezia_pilot.json`,
 con fonti proprie e senza un codice ANBSC attribuito.
+
+## Evidenze successive sul riuso documentato
+
+Il 1° gennaio 2027 sono state consultate due fonti relative alle schede già
+pubblicate, senza modificare il censimento ANBSC, i finanziamenti o la data
+complessiva di verifica del registro pilota (`last_verified_at`).
+
+- [Comunità Progetto Sud, Petali — ottobre 2026](https://comunitaprogettosud.it/petali-ottobre-2026-fare-comunita-nei-territori-occupati-dalle-mafie/): il gestore descrive il lavoro sociale nel sito Pensieri e Parole.
+- [Comune di Lamezia Terme, Voci di libertà](https://comune.lamezia-terme.cz.it/it/eventi/735024): annuncio di un incontro pubblico previsto al centro Mamas Lucky il 25 novembre 2026. Non attesta che l'incontro si sia svolto.
+
+Il giorno di pubblicazione delle due pagine non è attestato: `published_at`
+resta nullo. `consulted_at` data soltanto la consultazione della singola fonte,
+non l'aggiornamento dell'immobile o la verifica integrale del registro. Nessun
+nuovo indirizzo, punto cartografico, identificativo ANBSC o dato personale è
+aggiunto.
