@@ -78,9 +78,13 @@ confronto fra le due versioni.
 ## Limiti
 
 - Il programma indica una previsione. Non prova gara, contratto o spesa.
-- La variazione è adottata dalla Giunta. Non è stato verificato se il Consiglio
-  l'abbia approvata. L'aggiornamento 2025-2027 seguì entrambi i passaggi: Giunta
-  244 del 15/09/2025 e Consiglio 80 del 07/11/2025.
+- La variazione è adottata dalla Giunta. Al 1° gennaio 2027 la delibera
+  consiliare di approvazione non risulta pubblicata all'albo pretorio. Due
+  resoconti di stampa del 28 dicembre 2026 riferiscono l'approvazione della
+  proposta n. 2811 nella seduta del Consiglio dello stesso giorno, senza
+  indicarne il numero di delibera. Lo stato resta adottata. L'aggiornamento
+  2025-2027 seguì entrambi i passaggi: Giunta 244 del 15/09/2025 e Consiglio
+  80 del 07/11/2025.
 - Per San Teodoro, lotti 4 e 8, gli importi differiscono dalla pagina PNRR del
   Comune. La differenza è nel campo `note` e va verificata.
 - L'elenco può non comprendere tutti i lavori sotto 150.000 euro e gli acquisti
