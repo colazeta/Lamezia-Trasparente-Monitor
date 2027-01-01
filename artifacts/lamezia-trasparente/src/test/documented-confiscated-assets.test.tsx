@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -156,4 +156,30 @@ describe("immobili confiscati", () => {
     expect(finestra).toHaveTextContent(titoloLotto(attese[0]));
     expect(within(finestra).getAllByRole("row")).toHaveLength(attese[0].immobili.length + 1);
   });
+});
+
+
+it("mostra il bando regionale distinto dai beni già riaperti e lo ritira all’orario ufficiale", () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date("2027-01-18T11:59:59Z"));
+    render(<BeniConfiscati />);
+    const bando = screen.getByRole("region", { name: /Sostegno regionale al riuso sociale/i });
+    expect(bando).toHaveTextContent(/18 gennaio 2027, ore 13:00/);
+    expect(bando.querySelector("time")).toHaveAttribute("datetime", "2027-01-18T13:00:00+01:00");
+    expect(bando).toHaveTextContent(/1,5 milioni/);
+    expect(bando).toHaveTextContent(/150\.000 euro/);
+    expect(bando).toHaveTextContent(/stipulato da almeno 5 anni/);
+    expect(bando).toHaveTextContent(/non finanzia lavori edilizi/);
+    expect(bando).toHaveTextContent(/Non è verificata l’ammissibilità dei gestori lametini/);
+    expect(within(bando).getByRole("link", { name: /Bando e modulistica/i })).toHaveAttribute("href", "https://calabriaeuropa.regione.calabria.it/bando/sostegno-agli-enti-del-terzo-settore-per-la-prosecuzione-e-il-consolidamento-della-gestione-di-beni-immobili-confiscati-alla-criminalita-organizzata-destinati-a-finalita-sociali/");
+    expect(within(bando).getByRole("link", { name: /Avviso ufficiale/i })).toHaveAttribute("href", "https://calabriaeuropa.regione.calabria.it/wp-content/uploads/2026/12/Avviso-Pubblico.pdf");
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.queryByRole("region", { name: /Sostegno regionale al riuso sociale/i })).toBeNull();
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+  } finally {
+    cleanup();
+    vi.useRealTimers();
+  }
 });

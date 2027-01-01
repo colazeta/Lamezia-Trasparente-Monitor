@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2027-01-01",
+    branch: "legalita",
+    kind: "addition",
+    title: "Bando regionale per il riuso sociale",
+    text: "Nei beni confiscati compare l’avviso regionale, con requisiti e scadenza, finché aperto.",
+    href: "/beni-confiscati",
+    ref: 2853,
+  },
+  {
+    on: "2027-01-01",
     branch: "spesa",
     kind: "section",
     title: "Atti con importo",
