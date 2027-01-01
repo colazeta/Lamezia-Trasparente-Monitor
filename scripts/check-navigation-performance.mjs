@@ -356,6 +356,27 @@ try {
   await report("Spesa · ritorno dal percorso montato", settledReturn);
   assert.ok(settledReturn.focused && settledReturn.deltaPx <= 8, "Lost settled recent-contract context");
 
+  // The financial reading is a separate, partial reviewed registry. Follow
+  // the exact Albo identity to its fragment and back, not a search by title.
+  await go("/albo/albo-2026-4298");
+  const readingLink = 'main a[href="/atti-con-importo/#det-2183-2026"]';
+  await wait(readingLink);
+  await tap(readingLink);
+  await until("Verified amount reading", () => run(`
+    const card = document.querySelector("main #det-2183-2026");
+    return (location.pathname === "/atti-con-importo" || location.pathname === "/atti-con-importo/")
+      && location.hash === "#det-2183-2026" && card && document.activeElement === card
+      && card.getBoundingClientRect().top >= 0 && card.getBoundingClientRect().top < innerHeight * 0.75;
+  `));
+  const civicBack = 'main #det-2183-2026 a[href="/albo/albo-2026-4298"]';
+  await wait(civicBack);
+  await tap(civicBack);
+  await until("Exact civic Albo return", () => run(`
+    return (location.pathname === "/albo/albo-2026-4298" || location.pathname === "/albo/albo-2026-4298/")
+      && !!document.querySelector(arguments[0]);
+  `, [readingLink]));
+  await report("Albo · lettura importi", { exactFragment: true, focused: true, civicReturn: true });
+
   await go("/atlante-territoriale/");
   const map = "main .leaflet-container";
   await wait(map);
