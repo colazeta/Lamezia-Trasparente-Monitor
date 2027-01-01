@@ -358,6 +358,20 @@ function buildOpenDataHealthItem({
   };
 }
 
+const latestReuseSourceConsultation = latestTimestamp(
+  confiscatedAssets.records.flatMap(record => record.sources.map(source =>
+    "consulted_at" in source && typeof source.consulted_at === "string"
+      ? source.consulted_at
+      : null,
+  )),
+);
+const reuseConsultationSummary = latestReuseSourceConsultation &&
+  latestReuseSourceConsultation > confiscatedAssets.last_verified_at
+  ? `Ultima fonte puntuale consultata il ${new Intl.DateTimeFormat("it-IT", {
+      day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+    }).format(new Date(latestReuseSourceConsultation))}; la verifica complessiva resta precedente.`
+  : undefined;
+
 const openDataItems: SourceHealthItem[] = [
   buildOpenDataHealthItem({
     id: "opendata-ibmdr-2025",
@@ -568,6 +582,7 @@ const openDataItems: SourceHealthItem[] = [
     datasetId: "beni-confiscati-lamezia-documentati",
     name: "Open Data — beni confiscati documentati",
     checkedAt: `${confiscatedAssets.last_verified_at}T00:00:00.000Z`,
+    summaryNote: reuseConsultationSummary,
     updatedAt: `${confiscatedAssets.last_verified_at}T00:00:00.000Z`,
     sourceUrl: confiscatedAssets.methodology_sources[0].url,
     expectedRefresh:

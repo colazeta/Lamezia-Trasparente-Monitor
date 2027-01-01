@@ -5,6 +5,7 @@ import { LAMEZIA_OPEN_DATA_SERIES } from "@/data/lameziaOpenDataSeriesStatus";
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
 import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
+import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
@@ -203,6 +204,17 @@ describe("SOURCE_HEALTH", () => {
         expect(row.lastCheckedAt).toBe(series.materialised_at);
         expect(row.statusReason).toMatch(/non indica l’orario/);
       }
+    }
+  });
+
+  it("keeps later individual reuse-site source consultation separate from the registry verification", () => {
+    const row = SOURCE_HEALTH.sources.find(source => source.id === "opendata-beni-confiscati-documentati");
+    const registry = documentedConfiscatedAssetsRegistry;
+    const latest = registry.records.flatMap(record => record.sources.map(s => s.consulted_at ?? "")).sort().at(-1);
+    expect(latest).toBeTruthy();
+    expect(row?.lastCheckedAt).toBe(`${registry.last_verified_at}T00:00:00.000Z`);
+    if (latest && latest > registry.last_verified_at) {
+      expect(row?.summaryNote).toMatch(/fonte puntuale consultata il.*verifica complessiva/i);
     }
   });
 
