@@ -8,6 +8,7 @@ import climateMetadata from "./generated/lameziaClimateDaily.metadata.json";
 import demographicTrend from "./generated/lameziaDemographicTrend.json";
 import d7bEvidence from "./generated/lameziaD7bSnapshot.json";
 import strEvidence from "./generated/lameziaIstatStr2026.json";
+import idiseEvidence from "./generated/lameziaIstatIdise2023.json";
 import { d7bSnapshotLatestLabel, d7bSnapshotEdition } from "./monthlyD7bSnapshot";
 import familiesChildren from "./generated/lameziaFamiliesChildren.json";
 import foreignResidents from "./generated/lameziaForeignResidentsAgeSex.json";
@@ -658,6 +659,25 @@ const strHealth: SourceHealthItem = {
   history:evidenceHistory({checkedAt:strEvidence.source.checkedAt,updatedAt:strEvidence.source.editionDate}),
 };
 
+const idiseTraceability = evidenceCompleteness([
+  idiseEvidence.source.url,idiseEvidence.source.workbookSha256,idiseEvidence.source.recordLayoutSha256,
+  idiseEvidence.source.regionalZipSha256,idiseEvidence.source.geometrySha256,idiseEvidence.source.retrievedAt,
+  idiseEvidence.coverage,idiseEvidence.areas,
+]);
+const idiseExpectedDays = 365;
+const idiseAssessment = assessSourceHealth({value:idiseEvidence.source.retrievedAt,expectedDays:idiseExpectedDays,traceability:idiseTraceability});
+const idiseHealth: SourceHealthItem = {
+  id:"opendata-istat-idise",name:"Open Data ISTAT — aree di disagio socio-economico (IDISE)",sourceType:"dataset",priority:"media",
+  status:idiseAssessment.status,statusReason:idiseAssessment.reason,lastCheckedAt:idiseEvidence.source.retrievedAt,lastUpdatedAt:idiseEvidence.source.regionalEditionDate,
+  traceabilityScore:idiseTraceability,freshnessScore:freshnessScore(idiseEvidence.source.retrievedAt,idiseExpectedDays),
+  summaryNote:`2023: ${idiseEvidence.coverage.officialAreas} aree, ${idiseEvidence.coverage.mappedSections} sezioni. Indice relativo alla media comunale, non dati individuali.`,
+  metricLabel:`${idiseEvidence.coverage.mappedSections}/${idiseEvidence.coverage.atlasSections} sezioni associate alle ADU ufficiali (altre non classificate)`,
+  evidenceLabel:"Due aree ufficiali, appartenenze e definizioni dall’originale ISTAT, quadrate con il censimento conservato.",
+  expectedRefresh:"Verifica alla nuova diffusione ISTAT; soglia tecnica annuale.",route:"/opendata?dataset=istat-census-sections-lamezia-2023#idise-2023",sourceUrl:idiseEvidence.source.url,
+  cautionNote:"Dati al 31 dicembre 2023, file regionale sostituito il 28 ottobre 2026; non è il file comunale nazionale aggiornato il 9 dicembre. Indice per area, non per sezione o residente; niente confronti tra città o anni.",
+  history:evidenceHistory({checkedAt:idiseEvidence.source.retrievedAt,updatedAt:idiseEvidence.source.regionalEditionDate}),
+};
+
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -722,6 +742,7 @@ const sources: SourceHealthItem[] = [
   ...openDataItems,
   d7bHealth,
   strHealth,
+  idiseHealth,
 ];
 
 const publishedOpenDataDatasetIds = OPEN_DATA_THEME_LIBRARY.filter(

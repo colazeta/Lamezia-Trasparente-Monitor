@@ -178,6 +178,21 @@ try {
   await tap('#str-istat-age-bands > summary');
   await until("ISTAT STR broad age bands", () => run(`return document.querySelector('#str-istat-age-bands').open && document.querySelectorAll('#str-istat-age-bands tbody tr').length === 5`));
   console.log("Mobile Chrome 390px: verified separate ISTAT STR 2026 reference, five age bands and municipal download scope.");
+  await request(`${session}/url`, "POST", { url: app + "/opendata?dataset=istat-census-sections-lamezia-2023#idise-2023" });
+  const idise = '#idise-2023';
+  await until("ISTAT IDISE actual section membership and area figures", () => run(`
+    const s = document.querySelector(arguments[0]);
+    return s && s.innerText.includes("6.281 residenti") && s.innerText.includes("107,29") && s.innerText.includes("107,88") &&
+      s.innerText.includes("non significa assenza di disagio") &&
+      s.querySelectorAll('path[data-idise-area="079160A23001"]').length === 9 &&
+      s.querySelectorAll('path[data-idise-area="079160A23002"]').length === 6 &&
+      s.querySelectorAll('path[data-idise-value]').length === 0;
+  `, [idise]));
+  await checkLayout(idise + ' a[href="https://www.istat.it/comunicato-stampa/dati-disagio-socio-economico-livello-sub-comunale-idise/"]');
+  await checkLayout(idise + ' a[download="lamezia-idise-2023.json"]');
+  await tap('#idise-indicators > summary');
+  await until("Nine official indicator rows", () => run(`return document.querySelector('#idise-indicators').open && document.querySelectorAll('#idise-indicators tbody tr').length === 9`));
+  console.log("Mobile Chrome 390px: verified ISTAT IDISE two area aggregates, 15 actual section memberships, nine indicators and source/download links.");
 
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));

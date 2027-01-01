@@ -180,6 +180,7 @@ function searchArchive(items: OpenDataArchiveItem[], query: string) {
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id)?.latest_observation_label,
       dataset.id === "lamezia-demographic-trend" ? d7bSnapshotPeriodLabel : "",
       dataset.id === "lamezia-foreign-residents-age-sex" ? `residenti stranieri ISTAT ${strEvidence.source.referenceDate}` : "",
+      dataset.id === "istat-census-sections-lamezia-2023" ? "IDISE ADU disagio socio-economico aree urbane 2023" : "",
       ...files.map((file) => file.scope),
       files.some((file) => file.format === "ZIP") ? "ricerca pacchetto excel" : "",
     ].join(" "));
