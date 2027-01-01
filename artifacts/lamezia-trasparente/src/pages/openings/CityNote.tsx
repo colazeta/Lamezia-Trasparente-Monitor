@@ -8,7 +8,7 @@ export default function CityNote({ of }: { of: string }) {
   const now = useNow();
   if (of === "/avvisi") {
     const notices = visibleServices(now).length;
-    return notices ? `${notices} in corso` : "Nessuno in corso";
+    return notices === 1 ? "1 avviso" : notices ? `${notices} avvisi` : "Nessun avviso";
   }
   if (of === "/stagioni") {
     const { min, max } = weeks[weekIndexAt(now)];
