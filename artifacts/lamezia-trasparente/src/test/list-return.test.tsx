@@ -119,3 +119,20 @@ it("bounds the wait for a missing link", async () => {
     vi.useRealTimers();
   }
 });
+
+it("does not mistake the browser's page-shell focus on traversal for a new selection", async () => {
+  rememberRecord();
+  const view = render(<main id="contenuto-principale" tabIndex={-1}><List ready={false} /></main>);
+  screen.getByRole("main").focus();
+  view.rerender(<main id="contenuto-principale" tabIndex={-1}><List /></main>);
+  await waitFor(() => expect(screen.getByRole("link")).toHaveFocus());
+});
+
+it("cancels restoration when another control receives focus without a key event", async () => {
+  rememberRecord();
+  const view = render(<List ready={false} />);
+  const input = screen.getByRole("textbox");
+  input.focus();
+  await act(async () => view.rerender(<List />));
+  expect(input).toHaveFocus();
+});

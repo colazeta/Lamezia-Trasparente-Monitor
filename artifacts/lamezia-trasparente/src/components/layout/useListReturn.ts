@@ -77,7 +77,7 @@ export function useListReturn() {
     let frame = 0;
     let observer: MutationObserver | undefined;
     let timer: number | undefined;
-    const interactionEvents = ["pointerdown", "keydown", "wheel", "touchstart", "focusin"] as const;
+    const interactionEvents = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
     const align = () => {
       if (location.href !== point.source) return;
       const top = link?.isConnected
@@ -89,7 +89,18 @@ export function useListReturn() {
       observer?.disconnect();
       if (timer !== undefined) window.clearTimeout(timer);
       for (const event of interactionEvents) document.removeEventListener(event, stopWaiting, true);
+      document.removeEventListener("focusin", cancelIfReaderFocuses, true);
       cancelAnimationFrame(frame);
+    }
+    function cancelIfReaderFocuses(event: FocusEvent) {
+      const target = event.target;
+      // A browser history traversal can focus the page shell before the lazy
+      // row returns. That is not a new reader selection. Preserve any focus on
+      // the actual row, but stop if focus moves to another control.
+      if (!(target instanceof HTMLElement) || target === document.body ||
+          target === document.documentElement || target.id === "contenuto-principale" ||
+          (target instanceof HTMLAnchorElement && target.href === point.target)) return;
+      stopWaiting();
     }
     function alignAfterCommit() {
       cancelAnimationFrame(frame);
@@ -122,6 +133,7 @@ export function useListReturn() {
         });
         observer.observe(container, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
         for (const event of interactionEvents) document.addEventListener(event, stopWaiting, { capture: true, passive: true });
+        document.addEventListener("focusin", cancelIfReaderFocuses, true);
         timer = window.setTimeout(stopWaiting, 3000);
       }
     }

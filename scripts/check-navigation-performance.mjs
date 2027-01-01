@@ -270,10 +270,21 @@ try {
     return (location.pathname === arguments[0] || location.pathname === arguments[0] + "/") && !!document.querySelector("main h1");
   `, [recentHref]));
   await request(session + "/back", "POST", {});
-  await until("Recent contract focus restored", () => run(`
-    const link = document.querySelector(arguments[0]);
-    return link && document.activeElement === link && location.pathname + location.search === arguments[1];
-  `, [recentTarget, recentOrigin.path]));
+  try {
+    await until("Recent contract focus restored", () => run(`
+      const link = document.querySelector(arguments[0]);
+      return link && document.activeElement === link && location.pathname + location.search === arguments[1];
+    `, [recentTarget, recentOrigin.path]));
+  } catch (error) {
+    await report("Spesa · diagnostica ritorno", await run(`
+      const link = document.querySelector(arguments[0]);
+      return { path: location.pathname, found: !!link, activeTag: document.activeElement?.tagName,
+        activeId: document.activeElement?.id, activeHref: document.activeElement?.getAttribute("href"),
+        rememberedEntry: !!history.state?.lumeraList, scrollY,
+        top: link?.getBoundingClientRect().top };
+    `, [recentTarget]));
+    throw error;
+  }
   await sleep(350);
   const recentReturn = await run(`
     const link = document.querySelector(arguments[0]);
