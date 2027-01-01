@@ -155,7 +155,15 @@ try {
   `, [d7bBalance]));
   await checkLayout(d7bSource);
   await checkLayout(d7bRelease);
-  console.log("Mobile Chrome 390px: verified D7B September release, reconciled values and both 44px source links.");
+  assert.ok(await run(`
+    const cover = document.querySelector(".ds-cover");
+    const scope = document.querySelector("#ds-download-scope");
+    return cover?.innerText.includes("Bilancio mensile: settembre 2026 (provvisorio)") &&
+      scope?.innerText.includes("Residenti al 1° gennaio") && scope.innerText.includes("2019–2026") &&
+      [...cover.querySelectorAll(".ds-files a")].every(a => a.getAttribute("aria-describedby") === scope.id) &&
+      cover.scrollWidth <= cover.clientWidth + 1;
+  `));
+  console.log("Mobile Chrome 390px: verified D7B September release, reconciled values and both 44px source links; visible annual-file scope.");
 
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));

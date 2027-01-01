@@ -196,6 +196,10 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toContain(
       "dataset=lamezia-demographic-trend",
     );
+    expect(screen.getByText(/Bilancio mensile: settembre 2026 \(provvisorio\)/)).toBeVisible();
+    const scope = screen.getByText(/File: Residenti al 1° gennaio.*2019–2026/);
+    expect(scope).toBeVisible();
+    expect(screen.getByRole("link", { name: "Scarica JSON", exact: true })).toHaveAttribute("aria-describedby", scope.id);
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
 
@@ -206,6 +210,15 @@ describe("OpenData climate territory card", () => {
       screen.getByRole("button", { name: /Popolazione e societa/i }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(window.location.search).toBe("?tema=population-society");
+  });
+
+  it("finds the demographic sheet by the newly verified monthly period", () => {
+    render(<Opendata />);
+    const search = screen.getByRole("searchbox", { name: /Cerca/i });
+    fireEvent.change(search, { target: { value: "bilancio mensile settembre 2026" } });
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Osservatorio demografico/i })).toHaveTextContent("Bilancio mensile: settembre 2026 (provvisorio)");
+    expect(screen.getAllByRole("button", { name: /^Apri scheda dataset /i })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Osservatorio demografico/i })).toHaveTextContent(/67\.020\s+residenti al 1° gennaio 2026/);
   });
 
   it("renders a simple thematic dataset archive before opening the climate detail", async () => {

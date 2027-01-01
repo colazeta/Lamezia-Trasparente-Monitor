@@ -27,6 +27,8 @@ import {
   type OpenDataThemeCategory,
 } from "@/data/opendataThemeCategories";
 
+import { d7bSnapshotPeriodLabel, d7bSnapshotEdition, d7bSnapshotVerifiedAt, d7bSnapshotReleaseUrl } from "@/data/monthlyD7bSnapshot";
+
 const sourceDateFormatter = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "long",
   timeZone: "Europe/Rome",
@@ -134,8 +136,14 @@ export function OpenDataThemeLibrary({
                   {series.label}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Ultimo dato: {series.latest_observation_label}
+                  {series.id === "lamezia-demographic-trend" ? "Residenti al 1° gennaio: " : "Ultimo dato: "}{series.latest_observation_label}
                 </p>
+                {series.id === "lamezia-demographic-trend" && (
+                  <>
+                    <p className="mt-1 text-xs text-muted-foreground">{d7bSnapshotPeriodLabel}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Edizione {d7bSnapshotEdition}; copia verificata {d7bSnapshotVerifiedAt}. Non è il servizio corrente.</p>
+                  </>
+                )}
                 {series.id === "lamezia-air-traffic-monthly" && (
                   <p className="mt-1 text-xs text-muted-foreground">{series.source}</p>
                 )}
@@ -161,6 +169,7 @@ export function OpenDataThemeLibrary({
                   </p>
                 )}
                 <p className="mt-1 text-xs text-muted-foreground">
+                  {series.id === "lamezia-demographic-trend" ? "Estratto annuale · " : ""}
                   {series.source_cadence_label} ·{" "}
                   {series.automation_status_label}
                 </p>
@@ -177,6 +186,11 @@ export function OpenDataThemeLibrary({
                     >
                       Apri dataset
                     </button>
+                  )}
+                  {series.id === "lamezia-demographic-trend" && (
+                    <a className="inline-flex min-h-11 items-center gap-1 rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={d7bSnapshotReleaseUrl} rel="noreferrer" target="_blank">
+                      Diffusione bilancio mensile ISTAT <ExternalLink size={12} aria-hidden="true" />
+                    </a>
                   )}
                   {(series.source_links ?? [
                     { label: "Fonte ufficiale", url: series.source_url },
