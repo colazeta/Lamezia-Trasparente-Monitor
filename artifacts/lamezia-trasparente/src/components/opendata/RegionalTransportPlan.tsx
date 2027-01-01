@@ -26,11 +26,22 @@ export function RegionalTransportPlan({ now }: { now?: Date } = {}) {
     };
   }, [now]);
   const heading = useRef<HTMLHeadingElement>(null);
+  const municipalHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    const frame=window.requestAnimationFrame(()=>{
-      if (window.location.hash === "#opendata-regional-transport-plan") heading.current?.scrollIntoView?.({block:"start"});
-    });
-    return ()=>window.cancelAnimationFrame(frame);
+    let frame = 0;
+    function reveal() {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const hash = window.location.hash;
+        if (hash === "#opendata-regional-transport-plan") heading.current?.scrollIntoView?.({block:"start"});
+        if (hash === "#municipal-traffic-plan") municipalHeading.current?.scrollIntoView?.({block:"start"});
+      });
+    }
+    reveal();
+    // Cold shared links and client-router search navigation; native anchors
+    // scroll on their own and browser Back retains native restoration.
+    window.addEventListener("pushState", reveal);
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener("pushState", reveal); };
   },[]);
   const plan=REGIONAL_TRANSPORT_PLAN;
   const municipal=MUNICIPAL_TRAFFIC_PLAN;
@@ -57,7 +68,7 @@ export function RegionalTransportPlan({ now }: { now?: Date } = {}) {
     <p className="mt-2 max-w-prose text-sm text-muted-foreground">Per il contratto CIS Volare consulta la <a className={linkClass} href="#opendata-airport-terminal-works">scheda dell’aerostazione</a>.</p>
     <section aria-labelledby="municipal-traffic-plan" className="mt-4 rounded-lg border border-border p-3">
       <p className="text-xs font-semibold text-primary">Programmazione comunale · consultazione conclusa</p>
-      <h3 id="municipal-traffic-plan" className="mt-1 text-base font-semibold text-foreground">Piano urbano del traffico di Lamezia (PGTU)</h3>
+      <h3 id="municipal-traffic-plan" ref={municipalHeading} tabIndex={-1} className="mt-1 scroll-mt-24 text-base font-semibold text-foreground">Piano urbano del traffico di Lamezia (PGTU)</h3>
       <p className="mt-2 text-sm text-muted-foreground">Il Comune ha avviato l’aggiornamento del piano redatto nel {municipal.previousPlanYear}. La raccolta dei questionari si è chiusa il <time dateTime={municipal.consultationClosedOn}>19 marzo 2026</time>: oltre {municipal.responsesMoreThan} questionari compilati, secondo il comunicato comunale del <time dateTime={municipal.announcementOn}>20 marzo</time>.</p>
       <p className="mt-2 text-sm font-medium text-foreground">La consultazione non equivale all’adozione del nuovo piano. {municipalCheckCurrent ? "Al 2 gennaio 2027, nessun atto di adozione o approvazione successiva verificato nelle fonti consultate." : "Per lo stato successivo consulta le fonti comunali: il controllo datato va rinnovato."}</p>
       <div className="mt-1 flex flex-wrap gap-x-4">

@@ -196,6 +196,21 @@ describe("public navigation audit", () => {
     expect(findSections("TARI")?.related.map(({ href }) => href)).toContain("/regolamenti");
   });
 
+  it("opens specific transport references without hijacking general mobility or airport searches", () => {
+    const base = "/opendata?tema=mobility-connections";
+    for (const [fragment, queries] of [
+      ["#opendata-regional-transport-plan", ["PRT", "Piano regionale dei trasporti", "piano regionale trasporti"]],
+      ["#municipal-traffic-plan", ["PGTU", "Piano urbano del traffico", "piano generale del traffico urbano"]],
+      ["#opendata-airport-terminal-works", ["nuovo terminal", "aerostazione", "CIS Volare", "BA106C088B"]],
+    ] as const) for (const query of queries) {
+      expect(findSections(query)?.shortcut?.href, query).toBe(base + fragment);
+    }
+    for (const query of ["aeroporto", "mobilità", "trasporti", "piano", "lamezia"]) {
+      const matches = findSections(query);
+      expect([matches?.shortcut, ...(matches?.related ?? [])].some(item => item?.href.startsWith(base))).toBe(false);
+    }
+  });
+
   it("finds a single owner for each view and keeps hidden pages discoverable by name", () => {
     uniqueLinks(destinations.map(({ href }) => href));
     for (const { tab, href } of destinations)
