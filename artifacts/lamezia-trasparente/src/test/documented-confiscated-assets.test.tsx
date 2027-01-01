@@ -95,6 +95,31 @@ describe("documented confiscated-assets registry", () => {
     ).toHaveLength(2);
   });
 
+  it("keeps the two later source checks tied to their specific evidence", () => {
+    const [pensieri, lucky] = documentedConfiscatedAssetsRegistry.records;
+    const report = pensieri.sources.find(s => s.url === "https://comunitaprogettosud.it/petali-ottobre-2026-fare-comunita-nei-territori-occupati-dalle-mafie/");
+    const notice = lucky.sources.find(s => s.url === "https://comune.lamezia-terme.cz.it/it/eventi/735024");
+    expect(report).toMatchObject({ source_kind: "manager", published_at: null, consulted_at: "2027-01-01" });
+    expect(report?.supports).toContain("edizione ottobre 2026: attività sociali descritte dal gestore");
+    expect(notice).toMatchObject({ source_kind: "institutional", published_at: null, consulted_at: "2027-01-01" });
+    expect(notice?.supports).toContain("incontro annunciato per il 25 novembre 2026; svolgimento non verificato");
+    expect(documentedConfiscatedAssetsRegistry.records.every(r => r.location.coordinates === null && r.anbsc_match.record_ids.length === 0)).toBe(true);
+  });
+
+  it("shows source purpose and consultation date in the reopened-site details", () => {
+    render(<BeniConfiscati />);
+    const pensieri = screen.getByTestId("documented-asset-pensieri-e-parole-via-dei-bizantini");
+    const lucky = screen.getByTestId("documented-asset-mamas-lucky-friends-center-via-guzzi");
+    fireEvent.click(within(pensieri).getByText("Fonti e atti"));
+    fireEvent.click(within(lucky).getByText("Fonti e atti"));
+    expect(within(pensieri).getByRole("link", { name: /Petali. Ottobre 2026/ })).toHaveAttribute("href", "https://comunitaprogettosud.it/petali-ottobre-2026-fare-comunita-nei-territori-occupati-dalle-mafie/");
+    expect(within(lucky).getByRole("link", { name: /Voci di libertà/ })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/eventi/735024");
+    expect(within(pensieri).getByText(/edizione ottobre 2026: attività sociali descritte dal gestore/)).toBeVisible();
+    expect(within(lucky).getByText(/svolgimento non verificato/)).toBeVisible();
+    expect(within(pensieri).getByText(/Consultata il 1 gennaio 2027/)).toBeVisible();
+    expect(within(lucky).getByText(/Consultata il 1 gennaio 2027/)).toBeVisible();
+  });
+
   it("keeps the published path of the pilot registry", () => {
     expect(DOCUMENTED_CONFISCATED_ASSETS_DATA_PATH).toBe(
       "/data/curated/territorio/beni_confiscati_lamezia_pilot.json",
