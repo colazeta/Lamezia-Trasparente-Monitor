@@ -6,7 +6,7 @@ import { sourceSnapshotManifest } from "./sourceSnapshotManifest";
 import {
   planSourceSnapshot,
   persistSourceSnapshot,
-  SNAPSHOT_IMPORTER_VERSION,
+  type SnapshotObservation,
   snapshotHash,
 } from "./sourceSnapshotPersistence";
 import { pnrrCompatibilityRows } from "./sourceSnapshotPnrr";
@@ -23,8 +23,11 @@ type ImportFailure = {
   code: string;
 };
 
+/** Version of the reconciliation protocol, not of immutable stored releases. */
+export const SNAPSHOT_REPORT_VERSION = "source-snapshot-import.v2";
+
 export type SnapshotImportReport = {
-  schemaVersion: "lt-source-import-report.v1";
+  schemaVersion: "lt-source-import-report.v2";
   importerVersion: string;
   repositoryCommit: string;
   mode: "plan" | "execute";
@@ -39,6 +42,7 @@ export type SnapshotImportReport = {
     records: number;
     sourceStatus: string | null;
     sourceTimestampRaw: string | null;
+    observation: SnapshotObservation | null;
   }>;
   pnrrExpected: number;
   results: Array<ImportSuccess | ImportFailure>;
@@ -77,8 +81,8 @@ export async function prepareSourceSnapshotImport(root: string) {
     }),
   );
   const report: SnapshotImportReport = {
-    schemaVersion: "lt-source-import-report.v1",
-    importerVersion: SNAPSHOT_IMPORTER_VERSION,
+    schemaVersion: "lt-source-import-report.v2",
+    importerVersion: SNAPSHOT_REPORT_VERSION,
     repositoryCommit: commit,
     mode: "plan",
     generatedAt: new Date().toISOString(),
@@ -91,6 +95,7 @@ export async function prepareSourceSnapshotImport(root: string) {
       records: p.records.length,
       sourceStatus: p.sourceStatus,
       sourceTimestampRaw: p.sourceTimestampRaw,
+      observation: p.observation,
     })),
     pnrrExpected: pnrrCompatibilityRows(
       sources.find((p) => p.source.key === "lamezia.pnrr.municipal")!,
@@ -201,6 +206,9 @@ export function publicSnapshotImportReport(report: SnapshotImportReport) {
       records: s.records,
       sourceStatus: s.sourceStatus,
       sourceTimestampRaw: s.sourceTimestampRaw,
+      observation: s.observation
+        ? { kind: s.observation.kind, value: s.observation.value }
+        : null,
     })),
     pnrrExpected: report.pnrrExpected,
     results: report.results.map((r) =>
