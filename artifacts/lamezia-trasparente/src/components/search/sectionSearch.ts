@@ -65,6 +65,24 @@ const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
       statusLabel: undefined,
       href: "/opendata?tema=climate-territory#opendata-waste-calendars",
       keywords: "tari 2027 tari rifiuti raccolta differenziata calendario calendari compostiera bonus tariffe",
+    }, {
+      ...entry,
+      label: "Piano regionale dei trasporti",
+      statusLabel: undefined,
+      href: "/opendata?tema=mobility-connections#opendata-regional-transport-plan",
+      keywords: "prt calabria trasporti regionale piano della mobilità ferroviaria",
+    }, {
+      ...entry,
+      label: "Piano urbano del traffico",
+      statusLabel: undefined,
+      href: "/opendata?tema=mobility-connections#municipal-traffic-plan",
+      keywords: "pgtu piano generale del traffico urbano comune lamezia questionari consultazione",
+    }, {
+      ...entry,
+      label: "Nuovo terminal dell’aeroporto",
+      statusLabel: undefined,
+      href: "/opendata?tema=mobility-connections#opendata-airport-terminal-works",
+      keywords: "nuovo terminal aeroporto aerostazione cis volare lamezia lavori sacal ba106c088b",
     }];
     if (item.href !== atlases.territory.href) return [entry];
     return [
@@ -119,6 +137,12 @@ const fillerWords = new Set(
   ),
 );
 
+const mobilityFragments = new Map([
+  ["#opendata-regional-transport-plan", new Set(["prt"])],
+  ["#municipal-traffic-plan", new Set(["pgtu", "traffico"])],
+  ["#opendata-airport-terminal-works", new Set(["terminal", "aerostazione", "volare", "ba106c088b"])],
+]);
+
 const destinations = searchSections.map((item) => ({
   item,
   label: normalise(item.label),
@@ -132,11 +156,16 @@ export function findSections(input: string) {
   const terms = query.split(" ");
   if (terms.every((word) => word.length < 2 || fillerWords.has(word))) return;
   const renting = terms.some((term) => rentTerms.includes(term));
-  const matches = destinations.filter(
-    ({ item, words }) =>
-      (item.href !== rentalsHref || renting) &&
-      terms.every((term) => words.includes(term)),
-  );
+  const matches = destinations.filter(({ item, words }) => {
+    const fragment = "#" + (item.href.split("#")[1] ?? "");
+    const signals = mobilityFragments.get(fragment);
+    const specificPlanQuery = fragment === "#opendata-regional-transport-plan" && terms.includes("piano") &&
+      (terms.includes("regionale") || terms.includes("trasporti"));
+    // Broad queries (e.g. "aeroporto" or "mobilità") keep their existing
+    // dataset/section matches. Specific terms expose the actual destination.
+    return (!signals || specificPlanQuery || terms.some((term) => signals.has(term))) &&
+      (item.href !== rentalsHref || renting) && terms.every((term) => words.includes(term));
+  });
   if (!matches.length) return;
   // The home page calls the dedicated supplier view “Fornitori”.
   const direct =

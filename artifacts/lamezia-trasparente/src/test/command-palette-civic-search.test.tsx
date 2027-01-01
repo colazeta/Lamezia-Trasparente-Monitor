@@ -92,6 +92,27 @@ describe("CommandPalette civic search", () => {
     }
   });
 
+  it("opens the specific municipal plan from full search",()=>{
+    const previousUrl=window.location.href;
+    const key="lt-command-palette-recents";
+    const previousRecents=window.localStorage.getItem(key);
+    try {
+      render(<SearchHarness/>);
+      fireEvent.click(screen.getByRole("button",{name:"Cerca"}));
+      fireEvent.change(screen.getByRole("combobox"),{target:{value:"PGTU"}});
+      const result=screen.getByRole("option",{name:"Piano urbano del traffico"});
+      expect(result).toHaveAttribute("aria-selected","true");
+      fireEvent.click(result);
+      expect(window.location.pathname).toBe("/opendata");
+      expect(window.location.search).toBe("?tema=mobility-connections");
+      expect(window.location.hash).toBe("#municipal-traffic-plan");
+    } finally {
+      window.history.replaceState({},"",previousUrl);
+      if(previousRecents===null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key,previousRecents);
+    }
+  });
+
   it("focuses the destination instead of a persistent search launcher after navigation", async () => {
     const previousUrl = window.location.href;
     const key = "lt-command-palette-recents";
