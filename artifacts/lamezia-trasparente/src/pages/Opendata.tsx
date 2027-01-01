@@ -38,6 +38,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import airportTourismDesk from "@/data/lameziaAirportTourismDesk.json";
 import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "@/data/lameziaOpenDataSeriesStatus";
 import { d7bSnapshotPeriodLabel } from "@/data/monthlyD7bSnapshot";
+import strEvidence from "@/data/generated/lameziaIstatStr2026.json";
 import {
   getOpenDataDownloads,
   type OpenDataPrimaryDownload,
@@ -178,6 +179,7 @@ function searchArchive(items: OpenDataArchiveItem[], query: string) {
       dataset.temporalCoverage?.label,
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id)?.latest_observation_label,
       dataset.id === "lamezia-demographic-trend" ? d7bSnapshotPeriodLabel : "",
+      dataset.id === "lamezia-foreign-residents-age-sex" ? `residenti stranieri ISTAT ${strEvidence.source.referenceDate}` : "",
       ...files.map((file) => file.scope),
       files.some((file) => file.format === "ZIP") ? "ricerca pacchetto excel" : "",
     ].join(" "));
@@ -782,6 +784,11 @@ function CuratedDatasetList({
 
 function datasetPeriod(dataset: OpenDataThemeDataset) {
   if (dataset.id === "lamezia-demographic-trend") return d7bSnapshotPeriodLabel;
+  if (dataset.id === "lamezia-foreign-residents-age-sex") {
+    const date = formatPublicTimeField(strEvidence.source.referenceDate, "d MMM yyyy");
+    const municipal = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id)?.latest_observation_label;
+    return `ISTAT ${date} · Comune ${municipal ?? "—"}`;
+  }
   const status = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id);
   if (status?.latest_observation) return `Ultimo dato: ${status.latest_observation_label}`;
   if (status) return "Anno non indicato dalla fonte";
@@ -854,7 +861,7 @@ const COVERS: Record<string, { place?: string; when?: string; source?: string }>
   "istat-census-sections-lamezia-2023": { when: "2021 e 2023" },
   "beni-confiscati-lamezia-documentati": { when: "Registro in corso", source: "ANBSC e fonti pubbliche" },
   "lamezia-pnrr-projects": { when: "2021–2026", source: "Comune e OpenCUP" },
-  "lamezia-foreign-residents-age-sex": { source: "Comune, Open Data" },
+  "lamezia-foreign-residents-age-sex": { source: "Comune e ISTAT" },
   "lamezia-families-children": { source: "Comune, Open Data" },
 };
 const coverPeriod = (dataset: OpenDataThemeDataset) =>
@@ -909,11 +916,11 @@ function DatasetDetailView({
         id={dataset.id}
         title={datasetTitle(dataset.label)}
         place={cover?.place ?? "Lamezia Terme"}
-        facts={[coverPeriod(dataset), cover?.source ?? source?.label.replace(/^Fonte: /, "") ?? dataset.sourceLabel]}
+        facts={[coverPeriod(dataset), dataset.id !== "lamezia-foreign-residents-age-sex" && (cover?.source ?? source?.label.replace(/^Fonte: /, "") ?? dataset.sourceLabel)]}
         files={files}
         format={fileFormat}
         scope={files[0]?.scope}
-        showScope={dataset.id === "lamezia-demographic-trend"}
+        showScope={dataset.id === "lamezia-demographic-trend" || dataset.id === "lamezia-foreign-residents-age-sex"}
       />
       <div className="civic-wrap ds-body">
         <Suspense fallback={<ListSkeleton label="Caricamento dataset…" />}>

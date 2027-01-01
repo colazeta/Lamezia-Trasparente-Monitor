@@ -28,6 +28,7 @@ import {
 } from "@/data/opendataThemeCategories";
 
 import { d7bSnapshotPeriodLabel, d7bSnapshotEdition, d7bSnapshotVerifiedAt, d7bSnapshotReleaseUrl } from "@/data/monthlyD7bSnapshot";
+import strEvidence from "@/data/generated/lameziaIstatStr2026.json";
 
 const sourceDateFormatter = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "long",
@@ -136,12 +137,18 @@ export function OpenDataThemeLibrary({
                   {series.label}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {series.id === "lamezia-demographic-trend" ? "Residenti al 1° gennaio: " : "Ultimo dato: "}{series.latest_observation_label}
+                  {series.id === "lamezia-demographic-trend" ? "Residenti al 1° gennaio: " : series.id === "lamezia-foreign-residents-age-sex" ? "Fonte comunale: " : "Ultimo dato: "}{series.latest_observation_label}
                 </p>
                 {series.id === "lamezia-demographic-trend" && (
                   <>
                     <p className="mt-1 text-xs text-muted-foreground">{d7bSnapshotPeriodLabel}</p>
                     <p className="mt-1 text-xs text-muted-foreground">Edizione {d7bSnapshotEdition}; copia verificata {d7bSnapshotVerifiedAt}. Non è il servizio corrente.</p>
+                  </>
+                )}
+                {series.id === "lamezia-foreign-residents-age-sex" && (
+                  <>
+                    <p className="mt-1 text-xs text-muted-foreground">ISTAT: {sourceDateFormatter.format(new Date(strEvidence.source.referenceDate))}. Verifica {sourceDateFormatter.format(new Date(strEvidence.source.checkedAt))}.</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Fonte separata; stato definitivo non attestato. Nessuna variazione desunta.</p>
                   </>
                 )}
                 {series.id === "lamezia-air-traffic-monthly" && (
@@ -191,6 +198,9 @@ export function OpenDataThemeLibrary({
                     <a className="inline-flex min-h-11 items-center gap-1 rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={d7bSnapshotReleaseUrl} rel="noreferrer" target="_blank">
                       Diffusione bilancio mensile ISTAT <ExternalLink size={12} aria-hidden="true" />
                     </a>
+                  )}
+                  {series.id === "lamezia-foreign-residents-age-sex" && (
+                    <a className="inline-flex min-h-11 items-center gap-1 rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={strEvidence.source.url} rel="noreferrer" target="_blank">Fonte ISTAT STR <ExternalLink size={12} aria-hidden="true" /></a>
                   )}
                   {(series.source_links ?? [
                     { label: "Fonte ufficiale", url: series.source_url },
