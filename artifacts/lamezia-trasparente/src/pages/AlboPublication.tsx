@@ -12,6 +12,7 @@ import {
   ALBO_PUBLIC_RUN_ITEMS,
 } from "@/data/alboPublicRun";
 import { REVIEWED_DECISIONS } from "@/data/delibereRecenti";
+import { amountReadingForPublication } from "@/lib/attoImportoLink";
 import {
   familyOf,
   isPersonal,
@@ -100,7 +101,15 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
   const official = officialRecordHref(record);
   const related = isPersonal(record) ? [] : relatedPublications(record);
   const sessions = useSessions(record);
+  const amountReading = amountReadingForPublication(record);
   const links = [
+    ...(amountReading ? [{
+      href: `/atti-con-importo/#${amountReading.id}`,
+      label: amountReading.amounts.length ? "Importi documentati" : "Lettura verificata dell’atto",
+      detail: amountReading.amounts.length
+        ? "Dal PDF originale · gli importi non provano il pagamento"
+        : "Dal PDF originale · nessun importo indicato",
+    }] : []),
     ...sessions.map((session) => ({
       href: `/convocazioni/${session}`,
       label: "La seduta",

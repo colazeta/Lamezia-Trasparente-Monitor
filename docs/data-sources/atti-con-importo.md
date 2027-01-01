@@ -33,3 +33,7 @@ Fa fede il PDF dell’Albo.
   nominativo.
 - I beneficiari sono società. Gli artisti citati negli atti restano nelle voci
   di importo, non come destinatari del pagamento.
+
+### Collegamento al registro civico
+
+La scheda di lettura e l’Albo civico si collegano nei due sensi solo se il numero di pubblicazione, il dettaglio ufficiale JCityGov, il tipo, il numero e la data di registrazione dell’atto e la fine pubblicazione coincidono, la lettura è verificata e la voce non è riservata. Un collegamento incompleto o ambiguo non viene proposto. Il collegamento interno resta un riferimento al registro storico, non riapre il PDF ufficiale dopo la fine della pubblicazione e non cambia i dati o la qualificazione degli importi.
