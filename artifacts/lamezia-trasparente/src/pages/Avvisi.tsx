@@ -21,6 +21,7 @@ export function Avvisi({ now }: { now?: Date } = {}) {
     if (now) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     function refresh() {
+      if (timer !== undefined) clearTimeout(timer);
       const current = new Date();
       setClock(current);
       const nowMs = current.getTime();
@@ -29,7 +30,13 @@ export function Avvisi({ now }: { now?: Date } = {}) {
       timer = setTimeout(refresh, next - nowMs);
     }
     refresh();
-    return () => { if (timer !== undefined) clearTimeout(timer); };
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      if (timer !== undefined) clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
   }, [now]);
   const at = now ?? clock;
   return (

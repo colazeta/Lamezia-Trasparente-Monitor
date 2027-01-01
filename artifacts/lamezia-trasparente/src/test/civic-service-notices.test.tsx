@@ -2,6 +2,7 @@ import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CivicServiceAgenda, CivicServiceNotices } from "@/components/CivicServiceNotices";
 import { Avvisi } from "@/pages/Avvisi";
+import CityNote from "@/pages/openings/CityNote";
 
 afterEach(cleanup);
 
@@ -337,7 +338,7 @@ describe("consultazione PIAO e aggiornamenti sociali", () => {
     render(<Avvisi now={new Date("2027-01-01T10:00:00Z")} />);
     const agenda = screen.getByRole("navigation", { name: "Date utili" });
     const dates = [...agenda.querySelectorAll("time")].map(time => time.dateTime);
-    expect(dates).toEqual(["2027-01-05", "2027-01-05", "2027-01-29", "2027-01-31"]);
+    expect(dates).toEqual(["2027-01-04", "2027-01-05", "2027-01-05", "2027-01-29", "2027-01-31"]);
     expect(within(agenda).getByRole("heading", { name: "Aggiornamenti e altri avvisi" })).toBeVisible();
     const [poverty, welfare, rent, housing] = within(agenda).getAllByRole("link").slice(-4);
     expect(poverty).toHaveAttribute("href", "#buono-servizio-esiti-2026");
@@ -425,6 +426,7 @@ describe("Fondo affitto e consultazione inclusione", () => {
     expect(link.querySelector("time")).toBeNull();
     rerender(<Avvisi now={new Date("2027-03-31T21:59:59Z")} />);
     expect(screen.getByRole("navigation", { name: "Altri avvisi" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Torna all’elenco" })).toHaveAttribute("href", "#service-agenda-title");
     expect(screen.getByRole("region", { name: "Contributo affitto 2026" })).toBeVisible();
     rerender(<Avvisi now={new Date("2027-03-31T22:00:00Z")} />);
     expect(screen.queryByRole("region", { name: "Contributo affitto 2026" })).toBeNull();
@@ -440,4 +442,40 @@ describe("Fondo affitto e consultazione inclusione", () => {
     rerender(<Avvisi now={new Date("2027-01-05T23:00:00Z")} />);
     expect(screen.queryByRole("region", { name: /PIAO: inclusione e accessibilità/i })).toBeNull();
   });
+});
+
+it("il collegamento Esplora conta gli avvisi senza chiamare aperte le domande concluse", () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date("2027-01-01T10:00:00Z"));
+    render(<CityNote of="/avvisi" />);
+    expect(screen.getByText("9 avvisi")).toBeVisible();
+    vi.setSystemTime(new Date("2027-03-01T10:00:00Z"));
+    act(() => window.dispatchEvent(new Event("pageshow")));
+    expect(screen.getByText("1 avviso")).toBeVisible();
+  } finally {
+    cleanup();
+    vi.useRealTimers();
+  }
+});
+
+it("mostra l'anticipo del mercato senza mantenere una data passata tra le scadenze", () => {
+  const { rerender } = render(<Avvisi now={new Date("2027-01-01T10:00:00Z")} />);
+  const agenda = screen.getByRole("navigation", { name: "Date utili" });
+  const first = within(agenda).getAllByRole("link")[0];
+  expect(first).toHaveAttribute("href", "#mercato-via-misiani-gennaio-2027");
+  expect(first.querySelector("time")).toHaveAttribute("datetime", "2027-01-04");
+  const card = screen.getByRole("region", { name: /mercato di via misiani/i });
+  expect(card).toHaveTextContent(/lunedì 4 gennaio 2027.*invece di mercoledì 6 gennaio/);
+  expect(card).toHaveTextContent(/non specifica gli orari/);
+  expect(within(card).getByRole("link")).toHaveAttribute("href",
+    "https://comune.lamezia-terme.cz.it/it/news/mercato-del-mercoledi-via-misiani-anticipato-al-4-gennaio-2027");
+  rerender(<Avvisi now={new Date("2027-01-05T10:00:00Z")} />);
+  const updated = screen.getByRole("link", { name: /Mercato di via Misiani/ });
+  expect(updated.querySelector("time")).toBeNull();
+  expect(updated).toHaveTextContent("Sostituito il mercato del 6 gennaio");
+  rerender(<Avvisi now={new Date("2027-01-06T22:59:59Z")} />);
+  expect(screen.getByRole("region", { name: /mercato di via misiani/i })).toBeVisible();
+  rerender(<Avvisi now={new Date("2027-01-06T23:00:00Z")} />);
+  expect(screen.queryByRole("region", { name: /mercato di via misiani/i })).toBeNull();
 });

@@ -49,6 +49,10 @@ const HOUSING_UPDATE_DATE = "2026-12-15";
 // Editorial visibility only: the Comune does not announce a deadline here.
 const HOUSING_FEATURE_END = "2027-01-31";
 const HOUSING_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/avviso-pubblico-una-casa-per-tutti-2097235?type=3";
+const MARKET_NOTICE_DATE = "2026-12-31";
+const MARKET_DAY = "2027-01-04";
+const MARKET_REPLACED_DAY = "2027-01-06";
+const MARKET_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/mercato-del-mercoledi-via-misiani-anticipato-al-4-gennaio-2027";
 const INCLUSION_NOTICE_DATE = "2026-12-22";
 const INCLUSION_DEADLINE = "2027-01-05";
 const INCLUSION_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/consultazione-pubblica-per-la-sezione-performance-e-inclusione-sociale-del-piao-2027-2029";
@@ -350,6 +354,24 @@ function HousingRentUpdate() {
   );
 }
 
+function MarketScheduleNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.market} aria-labelledby="market-schedule-title" className="service-notice">
+      <p className="eyebrow text-primary">Ordinanza comunale n. 340 del 31 dicembre 2026</p>
+      <h2 id="market-schedule-title" className="title-block mt-2 text-foreground">
+        Mercato di via Misiani: anticipato al 4 gennaio
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        L’ordinanza sposta il mercato dell’area G. Lucchino a <strong className="text-foreground"><time dateTime={MARKET_DAY}>lunedì 4 gennaio 2027</time></strong>,
+        invece di mercoledì 6 gennaio. L’avviso non specifica gli orari.
+      </p>
+      <a className={sourceClass} href={MARKET_NOTICE}>
+        Avviso e ordinanza del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
 function PiaoConsultationNotice() {
   return (
     <section id={SERVICE_FRAGMENT_IDS.piao} aria-labelledby="piao-consultation-title" className="service-notice">
@@ -552,6 +574,14 @@ const services = [
     Content: HousingRentUpdate,
   },
   {
+    key: "market",
+    start: MARKET_NOTICE_DATE,
+    end: MARKET_REPLACED_DAY,
+    title: "Mercato di via Misiani",
+    action: "Anticipato al 4 gennaio",
+    Content: MarketScheduleNotice,
+  },
+  {
     key: "piao",
     start: PIAO_CONSULTATION.validity.from,
     end: PIAO_CONSULTATION.validity.until,
@@ -612,6 +642,13 @@ export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
           ? `${OFFICE_MORNING} e ${OFFICE_AFTERNOON}`
           : `${OFFICE_MORNING}, pomeriggio chiuso`;
         return { ...service, agendaDate: nextOfficeDay.date, action: `${nextOfficeDay.day} dicembre · ${hours}` };
+      }
+      if (service.key === "market") {
+        // Keep the change visible through the cancelled customary day, but
+        // never present the already-past replacement day as an upcoming date.
+        return today <= MARKET_DAY
+          ? { ...service, agendaDate: MARKET_DAY }
+          : { ...service, agendaDate: null, action: "Sostituito il mercato del 6 gennaio" };
       }
       // No date stamp for editorial windows or the relative rental term.
       return { ...service, agendaDate: "withoutAgendaDate" in service ? null : service.end };
@@ -681,7 +718,7 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
       <div className="service-nav">
         <p>Nel dettaglio</p>
         <a href="#service-agenda-title">
-          <ArrowUp size={16} aria-hidden="true" /> Torna alle date
+          <ArrowUp size={16} aria-hidden="true" /> Torna all’elenco
         </a>
       </div>
       <div className="service-list">
