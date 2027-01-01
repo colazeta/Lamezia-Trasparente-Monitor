@@ -990,6 +990,32 @@ try {
   await until("Leaving Mobility removes the plan fragment", () => run("return !location.hash && !new URLSearchParams(location.search).has('tema')"));
   console.log("Mobile Chrome 390px: regional plan source stages, seven rows, 44px links and direct/shortcut navigation verified.");
 
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const atMobilityFragment = fragment => run(`
+    const heading=document.getElementById(arguments[0])?.getBoundingClientRect();
+    const header=document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash==="#"+arguments[0] && new URLSearchParams(location.search).get("tema")==="mobility-connections" && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && scrollY>0);
+  `,[fragment]);
+  // Use the actually mounted global search (mobile bar). The first search
+  // starts on Home; the next two are hash-only changes on the same SPA route.
+  for(const [query,fragment] of [["PGTU","municipal-traffic-plan"],["CIS Volare","opendata-airport-terminal-works"],["PRT","opendata-regional-transport-plan"]]) {
+    await until("Search button ready for "+query,()=>run(`
+      const button=document.querySelector(arguments[0]);
+      const rect=button?.getBoundingClientRect();
+      const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+    `,[trigger]));
+    await checkLayout(trigger); await tap(trigger);
+    await until("Mobility global search field for "+query,()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+    const target=`[role="option"][data-value="section:/opendata?tema=mobility-connections#${fragment}"]`;
+    await until("Specific transport result "+query,()=>has(target)); await checkLayout(target); await tap(target);
+    await until("Search lands on "+fragment,async()=>await atMobilityFragment(fragment) && !(await has(input)));
+    console.log("Mobile transport search reached "+query+" / "+fragment);
+  }
+  console.log("Mobile Chrome 390px: global PGTU search from Home, same-page CIS Volare and PRT search links reveal exact distinct headings.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: 'if (location.pathname.startsWith("/esplora/decisioni")) Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
