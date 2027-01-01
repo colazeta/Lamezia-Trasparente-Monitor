@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import axe from "axe-core";
 import { DATA_SOURCES } from "@/data/dataSources";
 import { SOURCE_HEALTH, SOURCE_STATUS_LABELS } from "@/data/sourceHealth";
+import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "@/data/lameziaOpenDataSeriesStatus";
 import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
 import { FontiDati } from "@/pages/FontiDati";
@@ -112,6 +113,27 @@ describe("Registri delle fonti", () => {
     expect(within(row).getByText(`OpenCUP: ${coverage.projects_with_opencup_fresh} aggiornati · ${coverage.projects_with_opencup_stale} conservati non aggiornati · ${coverage.projects_pending_opencup} in attesa.`)).toBeVisible();
     if (!pnrrVerificationFor(pnrr)) expect(within(row).getByText("Ultima evidenza")).toBeVisible();
     expect(row.querySelector("details")).not.toHaveAttribute("open");
+  });
+  it("shows the airport integrity-only limitation before opening its row", () => {
+    window.history.replaceState(null, "", "/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const row = screen.getByRole("heading", { name: /traffico aeroportuale mensile/ }).closest("article")!;
+    const series = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-air-traffic-monthly");
+    if (series?.source_check_status === "integrity_only") {
+      expect(within(row).getByText("Verifica d’integrità della copia; controllo diretto della fonte non attestato.")).toBeVisible();
+      expect(within(row).queryByText("Aggiornata")).toBeNull();
+    }
+    expect(within(row).getByText("Ultima evidenza")).toBeVisible();
+    expect(row.querySelector("details")).not.toHaveAttribute("open");
+  });
+  it("labels the freshness index as an evidence score, not a count of recent checks", () => {
+    window.history.replaceState(null, "", "/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    expect(screen.getByText("Indice di freschezza")).toBeVisible();
+    expect(screen.queryByText("Controlli recenti")).toBeNull();
+    expect(screen.getByText(/Evidenza più recente/)).toBeVisible();
+    fireEvent.click(screen.getByText(/Come leggere gli stati e le percentuali/));
+    expect(screen.getByText(/non è la percentuale delle fonti consultate/i)).toBeVisible();
   });
   for (const [path, Page] of [
     ["/fonti-dati", FontiDati],
