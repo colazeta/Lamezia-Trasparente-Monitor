@@ -352,6 +352,26 @@ describe("/albo/:id", () => {
     expect(screen.queryByText("Provenienza")).not.toBeInTheDocument();
   });
 
+  it("links the exact PDF-reviewed act to the existing amounts sheet, never a lookalike", () => {
+    const item = record("2026/4298");
+    const { rerender } = render(<AlboPublication record={item} />);
+    expect(screen.getByRole("link", { name: /Importi documentati/ })).toHaveAttribute(
+      "href", "/atti-con-importo/#det-2183-2026",
+    );
+    rerender(<AlboPublication record={{ ...item, detail: 296685 }} />);
+    expect(screen.queryByRole("link", { name: /Importi documentati/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={{ ...item, source: "tinnvision" }} />);
+    expect(screen.queryByRole("link", { name: /Importi documentati/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={{ ...item, act: { ...item.act!, number: "2154" } }} />);
+    expect(screen.queryByRole("link", { name: /Importi documentati/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={ALBO_RECORDS.find(isPersonal)!} />);
+    expect(screen.queryByRole("link", { name: /Importi documentati/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={record("2026/4234")} />);
+    expect(screen.getByRole("link", { name: /Lettura verificata dell’atto/ })).toHaveAttribute(
+      "href", "/atti-con-importo/#dgc-320-2026",
+    );
+  });
+
   it("keeps the approved subject and the archived document", () => {
     render(<AlboPublication record={record("2026/2727")} />);
     expect(document.body).toHaveTextContent(/cartellone estivo/);

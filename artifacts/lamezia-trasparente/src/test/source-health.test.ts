@@ -5,11 +5,15 @@ import { LAMEZIA_OPEN_DATA_SERIES } from "@/data/lameziaOpenDataSeriesStatus";
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
 import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
+import d7b from "@/data/generated/lameziaD7bSnapshot.json";
+import str from "@/data/generated/lameziaIstatStr2026.json";
+import idise from "@/data/generated/lameziaIstatIdise2023.json";
+import idiseContext from "@/data/generated/lameziaIstatIdiseContext2023.json";
 import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(12);
+    expect(SOURCE_HEALTH.sources).toHaveLength(16);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -70,6 +74,46 @@ describe("SOURCE_HEALTH", () => {
       .map((source) => source.openDataDatasetId)
       .filter(Boolean);
     expect(new Set(datasetIds).size).toBe(11);
+  });
+
+  it("registers the independently retrieved D7B edition without inflating dataset coverage or claiming a current API check", () => {
+    const row = SOURCE_HEALTH.sources.find(s => s.id === "opendata-istat-d7b-mensile");
+    const municipal = SOURCE_HEALTH.sources.find(s => s.id === "opendata-trend-demografico");
+    expect(row).toMatchObject({ lastCheckedAt: d7b.retrievedAt, lastUpdatedAt: d7b.editionDate,
+      sourceUrl: d7b.releaseUrl, route: "/opendata?tema=population-society&dataset=lamezia-demographic-trend" });
+    expect(row?.lastCheckedAt).not.toBe(row?.lastUpdatedAt);
+    expect(row?.summaryNote).toMatch(/settembre 2026.*provvisorio.*17 dicembre 2026.*non servizio corrente/);
+    expect(row?.metricLabel).toMatch(/9 mesi riconciliati/);
+    expect(row?.openDataDatasetId).toBeUndefined();
+    expect(municipal?.checkKind).toBe("materialization");
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
+  });
+
+  it("keeps the STR edition and its unresolved cross-check distinct from the municipal source", () => {
+    const row=SOURCE_HEALTH.sources.find(s=>s.id==="opendata-istat-str-annuale");
+    expect(row).toMatchObject({lastCheckedAt:str.source.checkedAt,lastUpdatedAt:null,sourceUrl:str.source.url});
+    expect(row?.status).not.toBe("ok");
+    expect(row?.summaryNote).toMatch(/5\.752.*definitivo non attestato.*P03 non riuscito/);
+    expect(row?.openDataDatasetId).toBeUndefined();
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
+    expect(SOURCE_HEALTH.sources.find(s=>s.id==="opendata-residenti-stranieri")?.checkKind).toBe("materialization");
+  });
+
+  it("keeps IDISE source dates and official coverage separate from the census geometry", () => {
+    const r=SOURCE_HEALTH.sources.find(s=>s.id==="opendata-istat-idise");
+    expect(r).toMatchObject({lastCheckedAt:idise.source.retrievedAt,lastUpdatedAt:idise.source.regionalEditionDate,sourceUrl:idise.source.url});
+    expect(r?.metricLabel).toMatch(/15\/317.*altre non classificate/);
+    expect(r?.summaryNote).toMatch(/2 aree, 15 sezioni/);
+    expect(r?.openDataDatasetId).toBeUndefined();
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
+  });
+
+  it("keeps elementary indicator comparison separate from the regional IDISE areas", () => {
+    const r=SOURCE_HEALTH.sources.find(s=>s.id==="opendata-istat-idise-context");
+    expect(r).toMatchObject({lastCheckedAt:idiseContext.source.retrievedAt,lastUpdatedAt:"2026-12-09",sourceUrl:idiseContext.source.workbookUrl});
+    expect(r?.metricLabel).toMatch(/4 geografie.*9 indicatori/);
+    expect(r?.route).toMatch(/#idise-confronto$/);
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
   });
 
   it("keeps household verification separate from the ISTAT source update", () => {

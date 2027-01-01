@@ -6,6 +6,11 @@ import confiscatedAssets from "../../../../data/curated/territorio/beni_confisca
 import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
 import climateMetadata from "./generated/lameziaClimateDaily.metadata.json";
 import demographicTrend from "./generated/lameziaDemographicTrend.json";
+import d7bEvidence from "./generated/lameziaD7bSnapshot.json";
+import strEvidence from "./generated/lameziaIstatStr2026.json";
+import idiseEvidence from "./generated/lameziaIstatIdise2023.json";
+import idiseContext from "./generated/lameziaIstatIdiseContext2023.json";
+import { d7bSnapshotLatestLabel, d7bSnapshotEdition } from "./monthlyD7bSnapshot";
 import familiesChildren from "./generated/lameziaFamiliesChildren.json";
 import foreignResidents from "./generated/lameziaForeignResidentsAgeSex.json";
 import canonicalSnapshot from "../../../../data/public/canonical/civic-snapshot.json";
@@ -603,6 +608,91 @@ const openDataItems: SourceHealthItem[] = [
   }),
 ];
 
+const d7bTraceability = evidenceCompleteness([
+  d7bEvidence.releaseUrl, d7bEvidence.sourceSha256, d7bEvidence.licence,
+  d7bEvidence.editionDate, d7bEvidence.retrievedAt, d7bEvidence.referenceThrough,
+  d7bEvidence.response.geography.code, d7bEvidence.response.current,
+]);
+// A separate source row, not a new dataset or a status signal for the canonical API.
+const d7bExpectedDays = 30;
+const d7bAssessment = assessSourceHealth({
+  value: d7bEvidence.retrievedAt, expectedDays: d7bExpectedDays,
+  traceability: d7bTraceability,
+});
+const d7bHealth: SourceHealthItem = {
+  id: "opendata-istat-d7b-mensile",
+  name: "Open Data ISTAT — bilancio demografico mensile (D7B)",
+  sourceType: "dataset", priority: "alta",
+  status: d7bAssessment.status,
+  statusReason: d7bAssessment.reason,
+  lastCheckedAt: d7bEvidence.retrievedAt,
+  lastUpdatedAt: d7bEvidence.editionDate,
+  traceabilityScore: d7bTraceability,
+  freshnessScore: freshnessScore(d7bEvidence.retrievedAt, d7bExpectedDays),
+  summaryNote: `Fino a ${d7bSnapshotLatestLabel} (provvisorio) · edizione ${d7bSnapshotEdition}. Copia verificata, non servizio corrente.`,
+  metricLabel: `${d7bEvidence.response.current.length} mesi riconciliati; fino a ${d7bSnapshotLatestLabel}`,
+  evidenceLabel: "Originale ISTAT conservato con impronta e verifica di quadratura; edizione precedente archiviata.",
+  expectedRefresh: "Controllo alla nuova diffusione mensile ISTAT, soglia tecnica 30 giorni.",
+  route: "/opendata?tema=population-society&dataset=lamezia-demographic-trend",
+  sourceUrl: d7bEvidence.releaseUrl,
+  cautionNote: "La copia è distinta dall’estratto al 1° gennaio e dal servizio corrente. Base iniziale di gennaio definitiva; gli altri mesi sono provvisori.",
+  history: evidenceHistory({ checkedAt: d7bEvidence.retrievedAt, updatedAt: d7bEvidence.editionDate }),
+};
+
+const strTraceability = evidenceCompleteness([
+  strEvidence.source.url, strEvidence.source.sourceSha256, strEvidence.source.formSha256,
+  strEvidence.source.licence, strEvidence.source.referenceDate, strEvidence.source.checkedAt,
+  strEvidence.source.populationStatus, strEvidence.total, strEvidence.ageBands,
+]);
+const strExpectedDays = 365;
+const strAssessment = assessSourceHealth({value:strEvidence.source.checkedAt,expectedDays:strExpectedDays,traceability:strTraceability,hasWarnings:true});
+const strHealth: SourceHealthItem = {
+  id:"opendata-istat-str-annuale", name:"Open Data ISTAT — residenti stranieri per età e sesso (STR)", sourceType:"dataset", priority:"media",
+  status:strAssessment.status, statusReason:strAssessment.reason,
+  lastCheckedAt:strEvidence.source.checkedAt, lastUpdatedAt:strEvidence.source.editionDate,
+  traceabilityScore:strTraceability, freshnessScore:freshnessScore(strEvidence.source.checkedAt,strExpectedDays),
+  summaryNote:`Al 1° gennaio ${strEvidence.source.referenceDate.slice(0,4)}: ${strEvidence.total.total.toLocaleString("it-IT", { useGrouping: "always" })} residenti stranieri. Stato definitivo non attestato; riscontro P03 non riuscito.`,
+  metricLabel:`${strEvidence.ageBands.length} fasce d’età; totali riconciliati`,
+  evidenceLabel:"Risposta ISTAT per singolo Comune verificata e raggruppata in fasce, con impronte dell’originale.",
+  expectedRefresh:"Verifica alla nuova diffusione annuale ISTAT.",
+  sourceUrl:strEvidence.source.url, route:"/opendata?tema=population-society&dataset=lamezia-foreign-residents-age-sex",
+  cautionNote:"La copia ISTAT resta distinta dalla serie comunale. Stato di revisione e data di diffusione non attestati; riscontro del bilancio annuale P03 non riuscito. Non calcoliamo variazioni tra le due fonti.",
+  history:evidenceHistory({checkedAt:strEvidence.source.checkedAt,updatedAt:strEvidence.source.editionDate}),
+};
+
+const idiseTraceability = evidenceCompleteness([
+  idiseEvidence.source.url,idiseEvidence.source.workbookSha256,idiseEvidence.source.recordLayoutSha256,
+  idiseEvidence.source.regionalZipSha256,idiseEvidence.source.geometrySha256,idiseEvidence.source.retrievedAt,
+  idiseEvidence.coverage,idiseEvidence.areas,
+]);
+const idiseExpectedDays = 365;
+const idiseAssessment = assessSourceHealth({value:idiseEvidence.source.retrievedAt,expectedDays:idiseExpectedDays,traceability:idiseTraceability});
+const idiseHealth: SourceHealthItem = {
+  id:"opendata-istat-idise",name:"Open Data ISTAT — aree di disagio socio-economico (IDISE)",sourceType:"dataset",priority:"media",
+  status:idiseAssessment.status,statusReason:idiseAssessment.reason,lastCheckedAt:idiseEvidence.source.retrievedAt,lastUpdatedAt:idiseEvidence.source.regionalEditionDate,
+  traceabilityScore:idiseTraceability,freshnessScore:freshnessScore(idiseEvidence.source.retrievedAt,idiseExpectedDays),
+  summaryNote:`2023: ${idiseEvidence.coverage.officialAreas} aree, ${idiseEvidence.coverage.mappedSections} sezioni. Indice relativo alla media comunale, non dati individuali.`,
+  metricLabel:`${idiseEvidence.coverage.mappedSections}/${idiseEvidence.coverage.atlasSections} sezioni associate alle ADU ufficiali (altre non classificate)`,
+  evidenceLabel:"Due aree ufficiali, appartenenze e definizioni dall’originale ISTAT, quadrate con il censimento conservato.",
+  expectedRefresh:"Verifica alla nuova diffusione ISTAT; soglia tecnica annuale.",route:"/opendata?dataset=istat-census-sections-lamezia-2023#idise-2023",sourceUrl:idiseEvidence.source.url,
+  cautionNote:"Dati al 31 dicembre 2023, file regionale sostituito il 28 ottobre 2026; non è il file comunale nazionale aggiornato il 9 dicembre. Indice per area, non per sezione o residente; niente confronti tra città o anni.",
+  history:evidenceHistory({checkedAt:idiseEvidence.source.retrievedAt,updatedAt:idiseEvidence.source.regionalEditionDate}),
+};
+
+const idiseContextTraceability = evidenceCompleteness([idiseContext.source.url,idiseContext.source.workbookUrl,idiseContext.source.workbookSha256,idiseContext.source.retrievedAt,idiseContext.geographies]);
+const idiseContextAssessment = assessSourceHealth({value:idiseContext.source.retrievedAt,expectedDays:idiseExpectedDays,traceability:idiseContextTraceability});
+const idiseContextHealth: SourceHealthItem = {
+  id:"opendata-istat-idise-context",name:"Open Data ISTAT — indicatori comunali, provinciali e regionali di disagio",sourceType:"dataset",priority:"media",
+  status:idiseContextAssessment.status,statusReason:idiseContextAssessment.reason,lastCheckedAt:idiseContext.source.retrievedAt,lastUpdatedAt:idiseContext.source.editionDate,
+  traceabilityScore:idiseContextTraceability,freshnessScore:freshnessScore(idiseContext.source.retrievedAt,idiseExpectedDays),
+  summaryNote:"2023: nove indicatori elementari per Lamezia, Catanzaro, Calabria e Italia; nessun confronto dell’indice composito.",
+  metricLabel:"4 geografie · 9 indicatori ufficiali · perimetro di studio esplicito",
+  evidenceLabel:"Quattro righe aggregate dal workbook 9 dicembre, Italia identica nei tre fogli.",
+  expectedRefresh:"Verifica alla nuova diffusione ISTAT; soglia tecnica annuale.",route:"/opendata?dataset=istat-census-sections-lamezia-2023#idise-confronto",sourceUrl:idiseContext.source.workbookUrl,
+  cautionNote:"Dati al 31 dicembre 2023; per ogni tasso diverso denominatore. Il perimetro di studio non equivale all’intera popolazione comunale.",
+  history:evidenceHistory({checkedAt:idiseContext.source.retrievedAt,updatedAt:idiseContext.source.editionDate}),
+};
+
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -665,6 +755,10 @@ const sources: SourceHealthItem[] = [
     }),
   },
   ...openDataItems,
+  d7bHealth,
+  strHealth,
+  idiseHealth,
+  idiseContextHealth,
 ];
 
 const publishedOpenDataDatasetIds = OPEN_DATA_THEME_LIBRARY.filter(

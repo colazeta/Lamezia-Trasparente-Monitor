@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { useLocation } from "wouter";
 
 // Only an opaque key goes into history. Search text and geometry stay in
 // this tab's memory and are discarded on reload or eviction.
@@ -45,8 +46,8 @@ export function returnToList(event: MouseEvent<HTMLAnchorElement>) {
  */
 export function useListReturn() {
   const root = useRef<HTMLDivElement>(null);
-  const [saved] = useState(currentPoint);
-  const [value, setValue] = useState(saved?.value ?? "");
+  const [route] = useLocation();
+  const [value, setValue] = useState(() => currentPoint()?.value ?? "");
   const [id] = useState(() => session + "-" + ++sequence);
 
   function remember(event: MouseEvent<HTMLElement>) {
@@ -68,26 +69,97 @@ export function useListReturn() {
   }
 
   useLayoutEffect(() => {
-    if (!saved || saved.source !== location.href) return;
-    const link = Array.from(root.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [])
-      .find(a => a.href === saved.target);
-    if (link) {
-      const details = link.closest("details");
-      if (details) details.open = true;
-      link.focus({ preventScroll: true });
+    const container = root.current;
+    if (!container) return;
+    const ownerPath = location.pathname;
+    let stop = () => {};
+    function begin(point: Point) {
+      stop();
+      const findLink = () => Array.from(container?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [])
+        .find(a => a.href === point.target);
+      let link = findLink();
+      let frame = 0;
+      let observer: MutationObserver | undefined;
+      let timer: number | undefined;
+      const interactionEvents = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
+      const align = () => {
+        if (location.href !== point.source) return;
+        const top = link?.isConnected
+          ? window.scrollY + link.getBoundingClientRect().top - point.top
+          : point.y;
+        if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
+      };
+      function stopWaiting() {
+        observer?.disconnect();
+        if (timer !== undefined) window.clearTimeout(timer);
+        for (const event of interactionEvents) document.removeEventListener(event, stopWaiting, true);
+        document.removeEventListener("focusin", cancelIfReaderFocuses, true);
+        cancelAnimationFrame(frame);
+      }
+      function cancelIfReaderFocuses(event: FocusEvent) {
+        const target = event.target;
+        // A browser history traversal can focus the page shell before the lazy
+        // row returns. That is not a new reader selection. Preserve any focus on
+        // the actual row, but stop if focus moves to another control.
+        if (!(target instanceof HTMLElement) || target === document.body ||
+            target === document.documentElement || target.id === "contenuto-principale" ||
+            (target instanceof HTMLAnchorElement && target.href === point.target)) return;
+        stopWaiting();
+      }
+      function alignAfterCommit() {
+        cancelAnimationFrame(frame);
+        align();
+        // A traversal can reapply native scroll after React commits the list.
+        frame = requestAnimationFrame(align);
+      }
+      function restore() {
+        if (!link || location.href !== point.source) return;
+        stopWaiting();
+        const details = link.closest("details");
+        if (details) details.open = true;
+        link.focus({ preventScroll: true });
+        alignAfterCommit();
+      }
+      if (link) restore();
+      else {
+        alignAfterCommit();
+        if (container) {
+          // A lazy collection can initially commit its fallback before the saved
+          // row exists. Watch only this collection, stop after one restoration,
+          // and never take control back from the reader after they interact.
+          observer = new MutationObserver(() => {
+            if (location.href !== point.source || !container.isConnected) {
+              stopWaiting();
+              return;
+            }
+            link = findLink();
+            if (link) restore();
+          });
+          observer.observe(container, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+          for (const event of interactionEvents) document.addEventListener(event, stopWaiting, { capture: true, passive: true });
+          document.addEventListener("focusin", cancelIfReaderFocuses, true);
+          timer = window.setTimeout(stopWaiting, 3000);
+        }
+      }
+      stop = stopWaiting;
     }
-    const align = () => {
-      if (location.href !== saved.source) return;
-      const top = link?.isConnected
-        ? window.scrollY + link.getBoundingClientRect().top - saved.top
-        : saved.y;
-      if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
+    function restoreCurrent() {
+      // A quick Back can reveal the existing Suspense tree rather than mount
+      // a fresh list. Read the history entry on each activation/traversal, not
+      // only at the first state initializer. Never use another list's DOM.
+      if (location.pathname !== ownerPath || !container?.isConnected) return;
+      const point = currentPoint();
+      if (!point) { stop(); return; }
+      setValue(point.value);
+      begin(point);
+    }
+    restoreCurrent();
+    window.addEventListener("popstate", restoreCurrent);
+    return () => {
+      window.removeEventListener("popstate", restoreCurrent);
+      stop();
     };
-    align();
-    // A traversal can reapply native scroll after React commits the list.
-    const frame = requestAnimationFrame(align);
-    return () => cancelAnimationFrame(frame);
-  }, [saved]);
+  }, [route]);
 
   return { value, setValue, root, remember, id };
 }

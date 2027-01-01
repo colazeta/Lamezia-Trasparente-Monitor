@@ -196,6 +196,10 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toContain(
       "dataset=lamezia-demographic-trend",
     );
+    expect(screen.getByText(/Bilancio mensile: settembre 2026 \(provvisorio\)/)).toBeVisible();
+    const scope = screen.getByText(/File: Residenti al 1° gennaio.*2019–2026/);
+    expect(scope).toBeVisible();
+    expect(screen.getByRole("link", { name: "Scarica JSON", exact: true })).toHaveAttribute("aria-describedby", scope.id);
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
 
@@ -206,6 +210,15 @@ describe("OpenData climate territory card", () => {
       screen.getByRole("button", { name: /Popolazione e societa/i }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(window.location.search).toBe("?tema=population-society");
+  });
+
+  it("finds the demographic sheet by the newly verified monthly period", () => {
+    render(<Opendata />);
+    const search = screen.getByRole("searchbox", { name: /Cerca/i });
+    fireEvent.change(search, { target: { value: "bilancio mensile settembre 2026" } });
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Osservatorio demografico/i })).toHaveTextContent("Bilancio mensile: settembre 2026 (provvisorio)");
+    expect(screen.getAllByRole("button", { name: /^Apri scheda dataset /i })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Osservatorio demografico/i })).toHaveTextContent(/67\.020\s+residenti al 1° gennaio 2026/);
   });
 
   it("renders a simple thematic dataset archive before opening the climate detail", async () => {
@@ -941,7 +954,15 @@ describe("OpenData climate territory card", () => {
     ).toBeInTheDocument();
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Perché cambia" })).toHaveTextContent(/Dati provvisori ISTAT/);
+    const balance = screen.getByRole("region", { name: "Perché cambia" });
+    expect(balance).toHaveTextContent(/gennaio–settembre 2026.*Dati provvisori ISTAT del 17 dicembre 2026.*1 gennaio 2027/);
+    expect(balance).toHaveTextContent(/Base di gennaio definitiva/);
+    expect(balance.querySelector("p")!.textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(20);
+    expect(within(balance).getByText("+65")).toBeVisible();
+    expect(within(balance).getByText("−157")).toBeVisible();
+    expect(within(balance).getByText("−144")).toBeVisible();
+    expect(within(balance).getByText("+366")).toBeVisible();
+    expect(within(balance).getByRole("link", {name: "Diffusione ISTAT"})).toHaveAttribute("href", "https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");
     // The outage is explicit only alongside the actual verified copies; no placeholder.
     expect(await screen.findByRole("table", { name: "Famiglie e residenti in famiglia per anno" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Composizione delle famiglie nel 2023" })).toBeInTheDocument();
@@ -983,6 +1004,16 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Stranieri per sesso ed età" })).toBeInTheDocument();
     expect(screen.getByText("Tra 15 e 64 anni")).toBeInTheDocument();
     expect(screen.getByText("Età più numerosa")).toBeInTheDocument();
+    const newReference=screen.getByRole("region",{name:"Residenti stranieri · ISTAT"});
+    expect(within(newReference).getByText("5.752")).toBeVisible();
+    expect(within(newReference).getByText("3.378")).toBeVisible();
+    expect(within(newReference).getByText("2.374")).toBeVisible();
+    expect(within(newReference).getByText(/Al 1 gennaio 2026.*Stato definitivo non attestato/)).toBeVisible();
+    expect(within(newReference).getByText(/non possiamo calcolare una variazione/)).toBeVisible();
+    expect(within(newReference).getByRole("link",{name:"Fonte ISTAT · STR"})).toHaveAttribute("href","https://demo.istat.it/app/?a=2026&i=STR&l=it");
+    fireEvent.click(within(newReference).getByText("Cinque fasce d’età (ISTAT)"));
+    expect(within(newReference).getByRole("table")).toHaveTextContent(/25–44.*1\.574.*853.*2\.427/);
+    expect(screen.getByText(/File: Comune · 2025/)).toBeVisible();
     fireEvent.click(screen.getByText("Copertura e metodo"));
     expect(
       screen.getByText(/Distribuzione aggregata per sesso e classi d'eta/i),

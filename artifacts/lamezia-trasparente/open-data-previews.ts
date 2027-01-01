@@ -104,10 +104,7 @@ function buildPreviews(): Record<string, DatasetPreview> {
     "lamezia-demographic-trend": {
       kind: "line",
       value: count(residents.at(-1)?.residents ?? null),
-      unit:
-        residents.at(-1)?.observationStatus === "e"
-          ? "residenti stimati"
-          : "residenti",
+      unit: `residenti${residents.at(-1)?.observationStatus === "e" ? " stimati" : ""} al 1° gennaio ${residents.at(-1)?.year}`,
       axis: `${residents[0].year} – ${residents.at(-1)?.year}`,
       points: residents.map((row) => [String(row.year), row.residents]),
     },
@@ -127,7 +124,7 @@ function buildPreviews(): Record<string, DatasetPreview> {
     },
     "lamezia-foreign-residents-age-sex": {
       value: count(sum(ages)),
-      unit: "residenti stranieri",
+      unit: `residenti stranieri · Comune ${foreign.metadata.latest_year}`,
       axis: "Da 0 a 90+ anni",
       points: ageRows.map((row, i) => [row[1], ages[i]]),
     },

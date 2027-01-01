@@ -453,7 +453,12 @@ function StreetAreas({
       index.places[a].label.localeCompare(index.places[b].label, "it") ||
       a.localeCompare(b),
   );
-  const { ambiguousLabels, spatial } = index.streetAreas;
+  const { ambiguousLabels, spatial, recentSpatial } = index.streetAreas;
+  const newer =
+    isRegistered &&
+    entries.some(([, rows]) =>
+      rows.some((a) => a.method === "anncsu-recent-aggregate-context"),
+    );
   const homonyms = isRegistered
     ? ambiguousLabels?.[place.sourceLabel ?? place.label]
     : undefined;
@@ -525,7 +530,19 @@ function StreetAreas({
       {!groups.size && (
         <p>Nessuna associazione nello stradario per questa scheda.</p>
       )}
-      {disposition && reasons[disposition] && <p>{reasons[disposition]}</p>}
+      {disposition && reasons[disposition] && (
+        <p>
+          {newer ? "Nell’edizione del 2 giugno 2026: " : ""}
+          {reasons[disposition]}
+        </p>
+      )}
+      {newer && recentSpatial && (
+        <p>
+          Il successivo estratto ANNCSU diffuso da AgID del{" "}
+          {dateLabel(recentSpatial.date)} permette un contesto coerente per gli
+          accessi osservati. Le coordinate non sono state verificate sul campo.
+        </p>
+      )}
       {entries
         .slice(0, expanded ? entries.length : 20)
         .map(([id, evidence]) => (
@@ -557,7 +574,12 @@ function StreetAreas({
                 {a.additionalSources?.map((url) => (
                   <span key={url}>
                     {" "}
-                    e <a href={url}>ANNCSU</a>
+                    e{" "}
+                    <a href={url}>
+                      {a.method === "anncsu-recent-aggregate-context"
+                        ? "ANNCSU · AgID"
+                        : "ANNCSU"}
+                    </a>
                   </span>
                 ))}
                 {" · "}

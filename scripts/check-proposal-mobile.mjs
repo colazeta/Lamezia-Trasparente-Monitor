@@ -141,6 +141,68 @@ try {
       details.scrollWidth <= details.clientWidth + 1;
   `, [censusDetails]));
   console.log("Mobile Chrome 390px: definitive Istat series, touch disclosure and visible proof link.");
+  const d7bBalance = 'section[aria-labelledby="perche-cambia-titolo"]';
+  const d7bSource = d7bBalance + ' a[href="https://demo.istat.it/app/?a=2026&i=D7B&l=it"]';
+  const d7bRelease = d7bBalance + ' a[href="https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/"]';
+  await until("Verified September D7B balance and edition in the demographic sheet", () => run(`
+    const section = document.querySelector(arguments[0]);
+    if (!section) return false;
+    const values = [...section.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim());
+    return section.innerText.includes("gennaio–settembre 2026") &&
+      section.innerText.includes("17 dicembre 2026") && section.innerText.includes("1 gennaio 2027") &&
+      section.innerText.includes("Base di gennaio definitiva") &&
+      values.join("|") === "+65|−157|−144|+366";
+  `, [d7bBalance]));
+  await checkLayout(d7bSource);
+  await checkLayout(d7bRelease);
+  assert.ok(await run(`
+    const cover = document.querySelector(".ds-cover");
+    const scope = document.querySelector("#ds-download-scope");
+    return cover?.innerText.includes("Bilancio mensile: settembre 2026 (provvisorio)") &&
+      scope?.innerText.includes("Residenti al 1° gennaio") && scope.innerText.includes("2019–2026") &&
+      [...cover.querySelectorAll(".ds-files a")].every(a => a.getAttribute("aria-describedby") === scope.id) &&
+      cover.scrollWidth <= cover.clientWidth + 1;
+  `));
+  console.log("Mobile Chrome 390px: verified D7B September release, reconciled values and both 44px source links; visible annual-file scope.");
+  await request(`${session}/url`, "POST", { url: app + "/opendata?tema=population-society&dataset=lamezia-foreign-residents-age-sex" });
+  const strSection = 'section[aria-labelledby="str-istat-title"]';
+  await until("ISTAT STR and municipal file scope", () => run(`
+    const s = document.querySelector(arguments[0]);
+    if (!s) return false;
+    return [...s.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim()).join("|") === "5.752|3.378|2.374" &&
+      s.innerText.includes("Stato definitivo non attestato") && s.innerText.includes("non possiamo calcolare una variazione") &&
+      document.querySelector("#ds-download-scope")?.innerText.includes("Comune · 2025");
+  `, [strSection]));
+  await checkLayout(strSection + ' a[href="https://demo.istat.it/app/?a=2026&i=STR&l=it"]');
+  await checkLayout(strSection + ' a[download="lamezia-istat-str-2026-fasce.json"]');
+  await tap('#str-istat-age-bands > summary');
+  await until("ISTAT STR broad age bands", () => run(`return document.querySelector('#str-istat-age-bands').open && document.querySelectorAll('#str-istat-age-bands tbody tr').length === 5`));
+  console.log("Mobile Chrome 390px: verified separate ISTAT STR 2026 reference, five age bands and municipal download scope.");
+  await request(`${session}/url`, "POST", { url: app + "/opendata?dataset=istat-census-sections-lamezia-2023#idise-2023" });
+  const idise = '#idise-2023';
+  await until("ISTAT IDISE actual section membership and area figures", () => run(`
+    const s = document.querySelector(arguments[0]);
+    return s && s.innerText.includes("6.281 residenti") && s.innerText.includes("107,29") && s.innerText.includes("107,88") &&
+      s.innerText.includes("non significa assenza di disagio") &&
+      s.querySelectorAll('path[data-idise-area="079160A23001"]').length === 9 &&
+      s.querySelectorAll('path[data-idise-area="079160A23002"]').length === 6 &&
+      s.querySelectorAll('path[data-idise-value]').length === 0;
+  `, [idise]));
+  await checkLayout(idise + ' a[href="https://www.istat.it/comunicato-stampa/dati-disagio-socio-economico-livello-sub-comunale-idise/"]');
+  await checkLayout(idise + ' a[download="lamezia-idise-2023.json"]');
+  await tap('#idise-indicators > summary');
+  await until("Nine official indicator rows", () => run(`return document.querySelector('#idise-indicators').open && document.querySelectorAll('#idise-indicators tbody tr').length === 9`));
+  console.log("Mobile Chrome 390px: verified ISTAT IDISE two area aggregates, 15 actual section memberships, nine indicators and source/download links.");
+  const context = '#idise-confronto';
+  await until("ISTAT elementary indicators comparison", () => run(`
+    const s = document.querySelector(arguments[0]);
+    return s && s.innerText.includes("57.098 dei 66.564") && s.innerText.includes("35,73%") && s.innerText.includes("21,26%") && s.innerText.includes("non l’indice composito");
+  `, [context]));
+  await checkLayout(context + ' a[download="lamezia-idise-confronti-2023.json"]');
+  await checkLayout('#idise-comparison');
+  await tap('#idise-context-indicators > summary');
+  await until("Nine comparison rows", () => run(`return document.querySelector('#idise-context-indicators').open && document.querySelectorAll('#idise-context-indicators tbody tr').length === 9`));
+  console.log("Mobile Chrome 390px: verified IDISE elementary comparison, nine rate rows, distinct coverage and touch links.");
 
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));
@@ -894,6 +956,29 @@ try {
   await until("Leaving Mobility removes the terminal fragment", () => run(
     "return !location.hash && !new URLSearchParams(location.search).has('tema')"));
   console.log("Mobile Chrome 390px: terminal shortcut and shared URL land below the header; leaving Mobility clears the fragment.");
+  const prtJump='nav[aria-label="Scorciatoie Mobilità"] a[href="#opendata-regional-transport-plan"]';
+  const atPrtHeading = () => run(`
+    const heading=document.getElementById("opendata-regional-transport-plan")?.getBoundingClientRect();
+    const nav=document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash==="#opendata-regional-transport-plan" && heading && nav && heading.top>=nav.bottom && heading.bottom<innerHeight/2 && scrollY>0);
+  `);
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
+  await until("Mobility regional plan shortcut has rendered", () => has(prtJump));
+  await checkLayout(prtJump); await tap(prtJump);
+  await until("Regional plan shortcut reaches its heading", atPrtHeading);
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections#opendata-regional-transport-plan" });
+  await until("Cold shared regional plan link reaches heading", atPrtHeading);
+  const prt='section[aria-labelledby="opendata-regional-transport-plan"]';
+  await until("Approved plan distinctions and exact source rows", () => run(`
+    const item=document.querySelector(arguments[0]);
+    return item && item.querySelectorAll('[data-prt-id]').length===7 && item.innerText.includes("30 novembre 2026") && item.innerText.includes("Non attestano finanziamento") && item.innerText.includes("non nuovi orari o cantieri avviati");
+  `,[prt]));
+  await checkLayout(prt + ' a[href*="deliberazione%20C.R."]');
+  await checkLayout(prt + ' a[href$="#page=20"]');
+  await tap('#opendata-back-to-topics');
+  await until("Leaving Mobility removes the plan fragment", () => run("return !location.hash && !new URLSearchParams(location.search).has('tema')"));
+  console.log("Mobile Chrome 390px: regional plan source stages, seven rows, 44px links and direct/shortcut navigation verified.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
@@ -1155,6 +1240,54 @@ try {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
   }
   console.log("Mobile Chrome 390px: voucher on the Avvisi page with deadline, exact ISEE bands, official notice and form, reachable 44px links and no overflow.");
+
+  const cieClock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: `if (/^\\/avvisi\\/?$/.test(location.pathname)) {
+      const RealDate = Date;
+      const fixed = "2027-01-01T12:00:00+01:00";
+      globalThis.Date = class extends RealDate {
+        constructor(...args) { super(...(args.length ? args : [fixed])); }
+        static now() { return RealDate.parse(fixed); }
+      };
+    }`,
+  });
+  const cie = "#carta-identita-cartacea-2027";
+  try {
+    await request(`${session}/url`, "POST", { url: app + "/" });
+    await request(`${session}/url`, "POST", { url: app + "/avvisi/" + cie });
+    await until("CIE update reached by shared URL below mobile header", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const heading = card?.querySelector("h2")?.getBoundingClientRect();
+      const header = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && header &&
+        heading.top >= header.bottom && heading.bottom < innerHeight / 2 && scrollY > 0 &&
+        card.querySelector("time")?.dateTime === "2027-12-31" &&
+        card.innerText.includes("Non valida per l’espatrio dal 3 agosto 2026") &&
+        card.innerText.includes("precedente termine del 31 gennaio 2027") &&
+        card.innerText.includes("deve ancora essere convertito in legge"));
+    `, [cie]));
+    const agendaCie = `.service-agenda a[href="${cie}"]`;
+    for (const selector of [agendaCie, cie + ' a[href*="26G00265"]',
+      cie + ' a[href*="26A04071"]', cie + ' a[href*="avviso-carte-di-identita-cartacee"]',
+      cie + ' a[href*="prenotazionicie.interno.gov.it"]', cie + ' a[href$="/it/book"]']) {
+      await checkLayout(selector);
+    }
+    assert.equal(await run(`return document.querySelector(arguments[0]).querySelector("time") === null`, [agendaCie]), true,
+      "The transitional cutoff must not be a dated appointment or application in the agenda");
+    await request(`${session}/url`, "POST", { url: app + "/" });
+    await request(`${session}/url`, "POST", { url: app + "/avvisi/" });
+    await until("CIE update in the agenda", () => has(agendaCie));
+    await tap(agendaCie);
+    await until("Tap opens the CIE update", () => run(`
+      const heading = document.querySelector(arguments[0] + " h2")?.getBoundingClientRect();
+      const header = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && header &&
+        heading.top >= header.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
+    `, [cie]));
+    console.log("Mobile Chrome 390px: CIE update, shared fragment and touch agenda, five reachable source links, no overflow and no fabricated deadline.");
+  } finally {
+    await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: cieClock.identifier });
+  }
 
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {

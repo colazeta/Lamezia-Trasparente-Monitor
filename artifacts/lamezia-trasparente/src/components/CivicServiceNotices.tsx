@@ -78,6 +78,15 @@ const FEES_FEATURE_END = "2027-01-31";
 const FEES_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2100240";
 const FEES_TABLE = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/adeguamento-diritti-di-segreteria_delibera-311_2026.pdf";
 const FEES_RESOLUTION = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/dlg_00311_21-12-2026.pdf";
+const CIE_UPDATE_DATE = "2027-01-01";
+// Editorial visibility only: review the decree's conversion and municipal notice before extending.
+const CIE_FEATURE_END = "2027-01-31";
+const CIE_TRANSITION_END = "2027-12-31";
+const CIE_MUNICIPAL_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/115171/avviso-carte-di-identita-cartacee";
+const CIE_PROROGA = "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26G00265&atto.dataPubblicazioneGazzetta=2026-12-31&atto.tipoProvvedimento=DECRETO-LEGGE";
+const CIE_ART_11 = "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26A04071&art.dataPubblicazioneGazzetta=2026-08-07&art.flagTipoArticolo=0&art.idArticolo=11&art.idGruppo=4&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1";
+const CIE_BOOK = "https://www.prenotazionicie.interno.gov.it/cittadino/n/sc/wizardAppuntamentoCittadino/sceltaComune";
+const CIE_LOCAL_BOOK = "https://www.comune.lamezia-terme.cz.it/it/book";
 const sourceClass =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
@@ -568,6 +577,55 @@ function UpdatedFeesNotice() {
   );
 }
 
+function PaperIdentityNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.cie} aria-labelledby="paper-identity-title" className="service-notice">
+      <p className="eyebrow text-primary">Aggiornamento normativo · 1 gennaio 2027</p>
+      <h2 id="paper-identity-title" className="title-block mt-2 text-foreground">
+        Carta d’identità cartacea: proroga limitata
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Fino al <time dateTime={CIE_TRANSITION_END}>31 dicembre 2027</time>, solo per alcuni usi.</strong>{" "}
+        Il decreto-legge 244 del 31 dicembre 2026, art. 1 comma 24, è in vigore dal 1 gennaio
+        2027 e proroga il regime transitorio dell’art. 11 comma 2 del DL 108/2026.
+        Il decreto deve ancora essere convertito in legge. L’avviso comunale del 31 luglio 2026,
+        consultato il 1 gennaio, riporta ancora il precedente termine del 31 gennaio 2027.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Nelle more del rilascio della CIE, la carta cartacea <strong className="text-foreground">non scaduta</strong> può essere
+        utilizzata nei casi previsti dalla norma, come nei rapporti con la pubblica amministrazione,
+        per servizi essenziali, prestazioni sanitarie e previdenziali, consegna di posta e atti giudiziari,
+        prelievi e depositi presso banche e poste. Non è una proroga generale della scadenza personale
+        del documento né un nuovo termine per presentare la domanda di CIE.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Non valida per l’espatrio dal 3 agosto 2026.</strong>{" "}
+        Rimane distinta la disciplina dei contratti già stipulati entro il 3 agosto 2026,
+        nei quali la carta era usata per l’identificazione (comma 1).
+        Per il rinnovo, il Comune invita a programmare il rilascio della CIE tramite appuntamento.
+        Non abbiamo verificato la disponibilità degli appuntamenti.
+      </p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={CIE_PROROGA}>
+          Gazzetta Ufficiale · DL 244/2026, art. 1 c. 24 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+        <a className={sourceClass} href={CIE_ART_11}>
+          Disciplina originaria · art. 11 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+        <a className={sourceClass} href={CIE_MUNICIPAL_NOTICE}>
+          Avviso comunale precedente (31 luglio 2026) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+        <a className={sourceClass} href={CIE_BOOK}>
+          Agenda CIE del Ministero <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+        <a className={sourceClass} href={CIE_LOCAL_BOOK}>
+          Prenotazione sul portale comunale <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 const services = [
   {
     key: "tax",
@@ -709,6 +767,15 @@ const services = [
     title: "Diritti di segreteria SUE e SUAP",
     action: "Nuovo tariffario del Comune",
     Content: UpdatedFeesNotice,
+  },
+  {
+    key: "cie",
+    withoutAgendaDate: true,
+    start: CIE_UPDATE_DATE,
+    end: CIE_FEATURE_END,
+    title: "Carta d’identità cartacea",
+    action: "Proroga limitata per alcuni usi; prenota la CIE",
+    Content: PaperIdentityNotice,
   },
 ] as const;
 

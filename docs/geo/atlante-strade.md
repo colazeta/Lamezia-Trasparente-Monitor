@@ -25,3 +25,17 @@ python -B scripts/territorio/atlas_streets_test.py
 ```
 
 Per rigenerare il file su un ramo di lavoro, omettere `--check`. Lo script prepara il risultato in una directory temporanea e lo sostituisce atomicamente solo dopo i controlli. Impronte inattese o anomalie di coerenza bloccano la scrittura. Per aggiornare l’edizione conservare le fonti precedenti, estrarre nuovamente entrambe le tabelle dello stesso mese, ripetere il controllo delle coordinate, verificare la licenza e adeguare percorsi, impronte, identificativo, data e test prima della revisione. Confrontare anche le voci perse e acquisite prima del rilascio.
+
+## Contesti dall’estratto successivo: verifica del 1° gennaio 2027
+
+L’[estratto municipale ANNCSU diffuso da AgID](https://cruscotto-italia.dati.gov.it/data/anncsu_full/079160.json) del **1° dicembre 2026** (22.757 accessi, SHA-256 `38627ed4eebb1ea9b60995d6e3d853d9e1ac81919e5eb4f7cda8b3cf44f52e49`) è stato riletto e trovato identico alla fonte già usata nell’indice casa [MICRO](casa/MICRO.md). Il download regionale dell’Indirizzario da ANNCSU non era accessibile (HTTP 403); non è attestata una nuova edizione. Il rilievo giugno rimane separato e invariato.
+
+Per le sole strade tuttora prive di associazione e con coordinate del rilievo precedente disconnesse si richiedono: nome esatto univoco nello stradario, stessi identificativi di accesso per civico/esponente e conteggi tra giugno e dicembre, tutte le osservazioni presenti nell’aggregato MICRO, almeno tre posizioni distinte, ogni posizione all’interno di un’unica sezione ISTAT con margine di 5 m, concordanza delle sezioni con l’aggregato pubblicato. Si aggiunge il contesto di sezione solo quando tutte le posizioni ricadono nella stessa sezione, o quello di località statistica quando tutte le sezioni appartengono alla stessa località non sparsa. Nessuna assegnazione catastale, ponti fra strade o dato elettorale è inferito. Il risultato indica il contesto degli accessi osservati in quell’estratto, non l’estensione della strada né una verifica sul campo. I disaccordi di coordinate con giugno restano visibili nel metodo.
+
+Il controllo ha individuato 22 possibili strade; 5 sono state escluse al controllo delle geometrie/margini. Restano 17 strade e 28 relazioni, su 357 accessi riconciliati: confrontando i medesimi civici/esponenti, 246 posizioni differiscono per oltre 250 m tra i due estratti. È un riscontro di variazione tra fonti datate, non una conferma che la nuova posizione sia esatta sul campo. Solo l’identità della strada, i contesti e la fascia di supporto entrano nell’atlante. Il [riscontro aggregato](../../data/curated/territorio/anncsu-context-20261201.json) conserva impronte e conteggi di qualità senza numeri civici o coordinate individuali. L’emissione è verificata dal generatore con impronte dell’indice MICRO, del reticolo e dello stradario. In caso di modifica delle fonti si rigenera e rivede il riscontro prima di pubblicare. Offline, con la copia ufficiale dell’estratto e il JSON dell’atlante generato, eseguire:
+
+```sh
+node scripts/territorio/reconcile_anncsu_recent_context.mjs /percorso/anncsu.json /percorso/atlante-civico.json 2027-01-01
+```
+
+Fonte: Agenzia delle Entrate / ISTAT — ANNCSU, AgID, ISTAT Basi territoriali 2021, CC BY 4.0; elaborazione 'a Lumera.

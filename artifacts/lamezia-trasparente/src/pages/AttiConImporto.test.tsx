@@ -42,6 +42,21 @@ describe("Atti con importo", () => {
     ).toBeInTheDocument();
   });
 
+  it("opens the exact act fragment, restores focus, and links back to the civic register", () => {
+    window.history.replaceState({}, "", "/atti-con-importo/#det-2183-2026");
+    try {
+      render(<AttiConImporto />);
+      const card = document.getElementById("det-2183-2026")!;
+      expect(card).toHaveFocus();
+      expect(within(card).getByRole("link", { name: /Registro civico 2026\/4298/ })).toHaveAttribute(
+        "href", "/albo/albo-2026-4298",
+      );
+      expect(within(card).getByRole("link", { name: "Scheda Albo 2026/4298" })).toHaveAttribute(
+        "href", expect.stringContaining("/298977"),
+      );
+    } finally { window.history.replaceState({}, "", "/"); }
+  });
+
   it("toglie il collegamento quando la pubblicazione Albo è finita", () => {
     vi.setSystemTime(new Date("2027-01-03T12:00:00Z"));
     render(<AttiConImporto />);
@@ -52,5 +67,6 @@ describe("Atti con importo", () => {
       within(quadro).queryByRole("link", { name: "Scheda Albo 2026/4211" }),
     ).not.toBeInTheDocument();
     expect(within(quadro).getByText(/pubblicazione conclusa/)).toBeInTheDocument();
+    expect(within(quadro).getByRole("link", { name: /Registro civico 2026\/4211/ })).toHaveAttribute("href", "/albo/albo-2026-4211");
   });
 });

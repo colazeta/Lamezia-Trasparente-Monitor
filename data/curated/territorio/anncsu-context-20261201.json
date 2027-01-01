@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "anncsu-recent-context.v1",
+  "source": {
+    "url": "https://cruscotto-italia.dati.gov.it/data/anncsu_full/079160.json",
+    "edition": "2026-12-01",
+    "sha256": "38627ed4eebb1ea9b60995d6e3d853d9e1ac81919e5eb4f7cda8b3cf44f52e49",
+    "verifiedAt": "2027-01-01",
+    "licence": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "inputs": {
+    "microSha256": "e17e10892bf1994b21c90b0038168fcfa3abbc4f58911fbaf79ab16b6d7c88cc",
+    "censusGeometrySha256": "07d63c4fdbb31df58c26b649fc82d4d7d4f5f4bf706554c788c5301be6de7042",
+    "registerSha256": "90761af2032c1d1139517bb8f7f6f07da793a5d009c9d8ec2b0745509889d6e5"
+  },
+  "baseline": {
+    "unresolvedRoads": 107,
+    "registeredRoads": 1078,
+    "reviewedCandidates": 22,
+    "acceptedRoads": 17,
+    "acceptedAssociations": 28,
+    "rejections": {
+      "point-near-boundary-or-no-unique-polygon": 5,
+      "limited-addresses": 2,
+      "no-aggregate": 72,
+      "ambiguous-name": 2,
+      "nonmatching-edition-count": 7,
+      "multiple-localities": 2
+    }
+  },
+  "entries": [
+    {
+      "id": "anncsu:1244977",
+      "label": "VIA ANDREA CEFALY SENIOR",
+      "sourceAddresses": 12,
+      "distinctPositions": 12,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000081"
+      ],
+      "areas": [
+        "sez:0791600000081",
+        "loc:07916010011"
+      ],
+      "sameAccessKeys": 12
+    },
+    {
+      "id": "anncsu:1245050",
+      "label": "VIA BENEDETTO MUSOLINO",
+      "sourceAddresses": 20,
+      "distinctPositions": 20,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000032"
+      ],
+      "areas": [
+        "sez:0791600000032",
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 20
+    },
+    {
+      "id": "anncsu:1245081",
+      "label": "VIA CAFARONE",
+      "sourceAddresses": 45,
+      "distinctPositions": 45,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000087"
+      ],
+      "areas": [
+        "sez:0791600000087",
+        "loc:07916020008"
+      ],
+      "sameAccessKeys": 45
+    },
+    {
+      "id": "anncsu:1245156",
+      "label": "VIA CESARE PAVESE",
+      "sourceAddresses": 9,
+      "distinctPositions": 9,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000083"
+      ],
+      "areas": [
+        "sez:0791600000083",
+        "loc:07916010011"
+      ],
+      "sameAccessKeys": 9
+    },
+    {
+      "id": "anncsu:1245215",
+      "label": "VIA DEGLI EMIGRANTI",
+      "sourceAddresses": 20,
+      "distinctPositions": 20,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000350"
+      ],
+      "areas": [
+        "sez:0791600000350"
+      ],
+      "sameAccessKeys": 20
+    },
+    {
+      "id": "anncsu:1245275",
+      "label": "VIA DON LUIGI STURZO",
+      "sourceAddresses": 61,
+      "distinctPositions": 61,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000144",
+        "0791600000374"
+      ],
+      "areas": [
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 61
+    },
+    {
+      "id": "anncsu:1245352",
+      "label": "VIA FRANCESCO TURCO",
+      "sourceAddresses": 25,
+      "distinctPositions": 25,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000144"
+      ],
+      "areas": [
+        "sez:0791600000144",
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 25
+    },
+    {
+      "id": "anncsu:1245415",
+      "label": "VIA GIOVANNI GENTILE",
+      "sourceAddresses": 5,
+      "distinctPositions": 5,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000139",
+        "0791600000154"
+      ],
+      "areas": [
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 5
+    },
+    {
+      "id": "anncsu:1245450",
+      "label": "VIA GRAZIA DELEDDA",
+      "sourceAddresses": 39,
+      "distinctPositions": 39,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000142"
+      ],
+      "areas": [
+        "sez:0791600000142",
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 39
+    },
+    {
+      "id": "anncsu:1245503",
+      "label": "TRAVERSA SECONDA DI VIA ENRICO TOTI",
+      "sourceAddresses": 12,
+      "distinctPositions": 12,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000004",
+        "0791600000012"
+      ],
+      "areas": [
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 12
+    },
+    {
+      "id": "anncsu:1245523",
+      "label": "TRAVERSA TERZA DI VIA SAVERIO D'IPPOLITO",
+      "sourceAddresses": 6,
+      "distinctPositions": 6,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000128"
+      ],
+      "areas": [
+        "sez:0791600000128",
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 6
+    },
+    {
+      "id": "anncsu:1245541",
+      "label": "VIA INGEGNERE BUTERA",
+      "sourceAddresses": 11,
+      "distinctPositions": 11,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000154"
+      ],
+      "areas": [
+        "sez:0791600000154",
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 11
+    },
+    {
+      "id": "anncsu:1245582",
+      "label": "VIA LUIGI DI SARRO",
+      "sourceAddresses": 18,
+      "distinctPositions": 18,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000034"
+      ],
+      "areas": [
+        "sez:0791600000034",
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 18
+    },
+    {
+      "id": "anncsu:1245714",
+      "label": "VIA PADRE LUIGI ALLEVATO",
+      "sourceAddresses": 20,
+      "distinctPositions": 20,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000148"
+      ],
+      "areas": [
+        "sez:0791600000148",
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 20
+    },
+    {
+      "id": "anncsu:1245807",
+      "label": "VIA ABATE ROBERTO DI GRANDMESNIL",
+      "sourceAddresses": 28,
+      "distinctPositions": 28,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000136"
+      ],
+      "areas": [
+        "sez:0791600000136",
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 28
+    },
+    {
+      "id": "anncsu:1246042",
+      "label": "TRAVERSA OTTAVA DI VIA DEI BIZANTINI",
+      "sourceAddresses": 18,
+      "distinctPositions": 18,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000130",
+        "0791600000138"
+      ],
+      "areas": [
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 18
+    },
+    {
+      "id": "anncsu:1246062",
+      "label": "TRAVERSA UNDICESIMA DI VIA DEI BIZANTINI",
+      "sourceAddresses": 8,
+      "distinctPositions": 8,
+      "previousStatus": "disconnected-positions",
+      "aggregateSections": [
+        "0791600000130",
+        "0791600000138"
+      ],
+      "areas": [
+        "loc:07916010008"
+      ],
+      "sameAccessKeys": 8
+    }
+  ]
+}

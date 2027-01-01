@@ -43,12 +43,12 @@ export function Avvisi({ now }: { now?: Date } = {}) {
     <div className="civic-wrap civic-directory">
       <PageMeta
         title="Avvisi del Comune di Lamezia Terme"
-        description="Domande, contributi, orari e aggiornamenti del Comune di Lamezia Terme, con date e fonti."
+        description="Avvisi del Comune di Lamezia Terme e aggiornamenti normativi di interesse locale, con date e fonti."
         path="/avvisi"
       />
       <SectionCover section="oggi" title="Avvisi">
         <p>
-          Domande, contributi, orari e aggiornamenti selezionati dal sito del Comune.
+          Avvisi selezionati dal sito del Comune e aggiornamenti normativi di interesse locale, con date e fonti.
         </p>
       </SectionCover>
       {visibleServices(at).length > 0 ? (

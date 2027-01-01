@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import { Link } from "wouter";
+import { civicPublicationHrefForAmount } from "@/lib/attoImportoLink";
 import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { SourceLink } from "@/components/civic/SourceLink";
 import {
@@ -27,6 +30,19 @@ function formatDay(value: string) {
 
 export function AttiConImporto() {
   const { records, lastVerifiedAt, limits, source } = attiConImportoRegistry;
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    // The destination may be lazy-loaded after the fragment navigation.
+    function openReading() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target || target.parentElement !== list.current) return;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView?.({ block: "start" });
+    }
+    openReading();
+    window.addEventListener("hashchange", openReading);
+    return () => window.removeEventListener("hashchange", openReading);
+  }, []);
 
   return (
     <CivicDirectory
@@ -40,49 +56,59 @@ export function AttiConImporto() {
         Parziale · Albo · {formatDay(lastVerifiedAt)}
       </p>
       <p className="atti-importo-limite">{limits}</p>
-      <ol className="atti-importo-elenco">
-        {records.map((record) => (
-          <li key={record.id} id={record.id}>
-            <h2>{actTitle(record)}</h2>
-            <p>
-              <time dateTime={record.date}>{formatDay(record.date)}</time>
-              {" · "}
-              {record.organ}
-            </p>
-            <p>{record.subject}</p>
-            {record.amounts.length > 0 ? (
-              <ul className="atti-importo-cifre">
-                {record.amounts.map((amount) => (
-                  <li key={amount.kind + amount.valueEur + amount.covers}>
-                    <strong>{euro.format(amount.valueEur)}</strong>
-                    {" · "}
-                    {AMOUNT_KIND_LABELS[amount.kind]}
-                    <span>{amount.covers}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>L’atto non indica un importo.</p>
-            )}
-            {record.beneficiary ? (
-              <p>Beneficiario: {record.beneficiary.name}</p>
-            ) : null}
-            <p>
-              <SourceLink href={record.documentUrl}>
-                Scheda Albo {record.alboPublication}
-              </SourceLink>
-              {" · "}
-              pubblicazione fino al {formatDay(record.publicationEnd)}
-            </p>
-            {record.followUpNotes.length > 0 ? (
-              <ul className="atti-importo-note">
-                {record.followUpNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-            ) : null}
-          </li>
-        ))}
+      <ol ref={list} className="atti-importo-elenco">
+        {records.map((record) => {
+          const civicHref = civicPublicationHrefForAmount(record);
+          return (
+            <li key={record.id} id={record.id} tabIndex={-1}>
+              <h2>{actTitle(record)}</h2>
+              <p>
+                <time dateTime={record.date}>{formatDay(record.date)}</time>
+                {" · "}
+                {record.organ}
+              </p>
+              <p>{record.subject}</p>
+              {record.amounts.length > 0 ? (
+                <ul className="atti-importo-cifre">
+                  {record.amounts.map((amount) => (
+                    <li key={amount.kind + amount.valueEur + amount.covers}>
+                      <strong>{euro.format(amount.valueEur)}</strong>
+                      {" · "}
+                      {AMOUNT_KIND_LABELS[amount.kind]}
+                      <span>{amount.covers}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>L’atto non indica un importo.</p>
+              )}
+              {record.beneficiary ? (
+                <p>Beneficiario: {record.beneficiary.name}</p>
+              ) : null}
+              <p>
+                <SourceLink href={record.documentUrl}>
+                  Scheda Albo {record.alboPublication}
+                </SourceLink>
+                {" · "}
+                pubblicazione fino al {formatDay(record.publicationEnd)}
+              </p>
+              {civicHref ? (
+                <p className="atti-importo-civic-return">
+                  <Link className="atti-importo-civic-link" href={civicHref}>
+                    Registro civico {record.alboPublication}
+                  </Link>
+                </p>
+              ) : null}
+              {record.followUpNotes.length > 0 ? (
+                <ul className="atti-importo-note">
+                  {record.followUpNotes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </li>
+          );
+        })}
       </ol>
       <details className="atti-importo-metodo">
         <summary>Fonti e metodo</summary>

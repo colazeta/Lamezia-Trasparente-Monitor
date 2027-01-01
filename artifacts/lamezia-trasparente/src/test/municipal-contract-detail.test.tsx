@@ -50,6 +50,8 @@ let current = journey;
 let reference: Partial<ContractReference> = {};
 let supplier = "Non disponibile";
 let tender: number | null = 1800;
+let malformedStoryline: unknown = undefined;
+const refetchStoryline = vi.fn();
 
 vi.mock("@/lib/useContractIndex", () => ({
   useContractIndex: () => ({
@@ -67,7 +69,8 @@ vi.mock("@workspace/api-client-react", async (importOriginal) => ({
   useGetContractsFeedStatus: () => ({ data: { lastUpdatedAt: generatedAt } }),
   useListMonitoringReports: () => ({ data: [] }),
   useGetContractStoryline: () => ({
-    data: {
+    refetch: refetchStoryline,
+    data: malformedStoryline !== undefined ? malformedStoryline : {
       contract: {
         id: 1,
         cig: "B123456780",
@@ -87,11 +90,31 @@ afterEach(() => {
   supplier = "Non disponibile";
   tender = 1800;
   reference = {};
+  malformedStoryline = undefined;
+  refetchStoryline.mockClear();
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 
 describe("Contract detail by spending and process", () => {
+  it.each([
+    "<!DOCTYPE html><html>SPA fallback</html>",
+    { status: "ok" },
+    { contract: { id: 2, title: "wrong record", supplier: "Non disponibile", procedureType: "Altro", amount: 0 }, timeline: [], indicators: { status: "in_corso" } },
+    { contract: { id: 1, title: "Contract", supplier: "Non disponibile", procedureType: "Altro", amount: 0 }, timeline: {}, indicators: { status: "in_corso" } },
+    { contract: { id: 1, title: "Contract", supplier: "Non disponibile", procedureType: "Altro", amount: 0 }, timeline: [], indicators: { status: "unknown" } },
+    null,
+  ])("does not crash or claim absence when the endpoint returns a malformed dossier", (response) => {
+    window.history.replaceState(null, "", "/contratti/1");
+    malformedStoryline = response;
+    render(<ContractStoryline />);
+    expect(screen.getByRole("heading", { name: "Scheda non disponibile" })).toBeVisible();
+    expect(screen.getByText(/Non vuol dire che la scheda non esista/)).toBeVisible();
+    expect(screen.getByRole("link", { name: "Torna ai contratti" })).toHaveAttribute("href", "/contratti");
+    fireEvent.click(screen.getByRole("button", { name: "Riprova" }));
+    expect(refetchStoryline).toHaveBeenCalledOnce();
+  });
+
   it("shows the subject, spending and last documented step before the individual sources", () => {
     window.history.replaceState(null, "", "/contratti/1");
     render(<ContractStoryline />);

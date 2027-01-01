@@ -40,6 +40,33 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2027-01-01",
+    branch: "dati",
+    kind: "addition",
+    title: "Lamezia nel Piano regionale dei trasporti",
+    text: "Le opere riportate come finanziate e quelle da approfondire, con le pagine del Piano approvato.",
+    href: "/opendata?tema=mobility-connections#opendata-regional-transport-plan",
+    ref: 2872,
+  },
+  {
+    on: "2027-01-01",
+    branch: "dati",
+    kind: "addition",
+    title: "Lamezia a confronto con provincia, regione e Italia",
+    text: "Nove indicatori ISTAT 2023 con tassi ufficiali e perimetro di studio esplicito, senza confrontare l’indice delle aree.",
+    href: "/opendata?dataset=istat-census-sections-lamezia-2023#idise-confronto",
+    ref: 2871,
+  },
+  {
+    on: "2027-01-01",
+    branch: "dati",
+    kind: "addition",
+    title: "Due aree urbane nelle statistiche ISTAT",
+    text: "Nelle sezioni censuarie trovi due aree ufficiali IDISE 2023, con mappa, indicatori e limiti.",
+    href: "/opendata?dataset=istat-census-sections-lamezia-2023#idise-2023",
+    ref: 2870,
+  },
+  {
+    on: "2027-01-01",
     branch: "legalita",
     kind: "addition",
     title: "Bando regionale per il riuso sociale",

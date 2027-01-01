@@ -104,6 +104,48 @@ describe("Registri delle fonti", () => {
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(screen.getByRole("article")).toHaveTextContent("Tinnvision");
   });
+  it("exposes the monthly ISTAT edition and its verified status beside the separate annual data source", () => {
+    window.history.replaceState(null, "", "/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const row = screen.getByRole("heading", { name: /bilancio demografico mensile/ }).closest("article")!;
+    expect(within(row).getByText(/settembre 2026.*provvisorio.*17 dicembre 2026.*non servizio corrente/i)).toBeVisible();
+    expect(within(row).getByText("Ultimo controllo")).toBeVisible();
+    expect(row.querySelector("details")).not.toHaveAttribute("open");
+    fireEvent.click(within(row).getByRole("heading"));
+    expect(within(row).getByRole("link", { name: "Fonte" })).toHaveAttribute("href", "https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");
+    const edition = within(row).getByText("Ultimo aggiornamento").nextElementSibling;
+    expect(edition).toHaveTextContent(/^17 dic 2026$/);
+    expect(row.querySelector(".src-checked")).toHaveTextContent(/1 gen 2027, 20:34/);
+    expect(within(row).getByRole("link", { name: "Apri nella piattaforma" })).toHaveAttribute("href", "/opendata?tema=population-society&dataset=lamezia-demographic-trend");
+  });
+  it("shows ISTAT STR as a separate verified copy with its unresolved definitive status", () => {
+    window.history.replaceState(null,"","/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const row=screen.getByRole("heading",{name:/residenti stranieri per età e sesso \(STR\)/}).closest("article")!;
+    expect(within(row).getByText(/5\.752.*definitivo non attestato.*P03 non riuscito/)).toBeVisible();
+    expect(within(row).queryByText("Aggiornata")).toBeNull();
+    fireEvent.click(within(row).getByRole("heading"));
+    expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href","https://demo.istat.it/app/?a=2026&i=STR&l=it");
+    expect(within(row).getByText("Ultimo aggiornamento").nextElementSibling).toHaveTextContent("Non ancora disponibile");
+  });
+  it("shows the IDISE source with explicit regional edition and limited area coverage", () => {
+    window.history.replaceState(null,"","/stato-monitoraggio");render(<StatoMonitoraggio />);
+    const row=screen.getByRole("heading",{name:/aree di disagio socio-economico/}).closest("article")!;
+    expect(within(row).getByText(/2023: 2 aree, 15 sezioni/)).toBeVisible();
+    fireEvent.click(within(row).getByRole("heading"));
+    expect(within(row).getByText("Ultimo aggiornamento").nextElementSibling).toHaveTextContent(/^28 ott 2026$/);
+    expect(within(row).getByRole("link",{name:"Apri nella piattaforma"})).toHaveAttribute("href","/opendata?dataset=istat-census-sections-lamezia-2023#idise-2023");
+    expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href","https://www.istat.it/comunicato-stampa/dati-disagio-socio-economico-livello-sub-comunale-idise/");
+  });
+  it("shows the IDISE benchmark file date independently from the area release", () => {
+    window.history.replaceState(null,"","/stato-monitoraggio");render(<StatoMonitoraggio />);
+    const row=screen.getByRole("heading",{name:/indicatori comunali, provinciali e regionali di disagio/}).closest("article")!;
+    expect(within(row).getByText(/2023: nove indicatori elementari/)).toBeVisible();
+    fireEvent.click(within(row).getByRole("heading"));
+    expect(within(row).getByText("Ultimo aggiornamento").nextElementSibling).toHaveTextContent(/^9 dic 2026$/);
+    expect(within(row).getByRole("link",{name:"Apri nella piattaforma"})).toHaveAttribute("href","/opendata?dataset=istat-census-sections-lamezia-2023#idise-confronto");
+    expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href","https://www.istat.it/wp-content/uploads/2026/10/Indicatori_per_comune_2023_reg_prov-9dicembre2026.xlsx");
+  });
   it("shows the OpenCUP acquisition balance before expanding its source row", () => {
     window.history.replaceState(null, "", "/stato-monitoraggio");
     render(<StatoMonitoraggio />);
