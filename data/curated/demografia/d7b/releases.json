@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "source": "ISTAT Demo D7B",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "current": {
+    "editionDate": "2026-12-17",
+    "referenceThrough": "2026-09",
+    "retrievedAt": "2027-01-01T19:34:19.920513Z",
+    "releaseUrl": "https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/",
+    "sourceUrl": "https://demo.istat.it/app/?a=2026&i=D7B&l=it",
+    "queryUrl": "https://demo.istat.it/app/RPCCerca.php",
+    "query": {
+      "hid-i": "D7B",
+      "hid-a": "2026",
+      "hid-l": "it",
+      "hid-cat": "D7B",
+      "hid-dati": "dati-form-0",
+      "hid-tavola": "tavola-form-0",
+      "a": "2026",
+      "ripartizione": "4",
+      "regione": "18",
+      "provincia": "079",
+      "comune": "079160"
+    },
+    "rawPath": "data/raw/demografia/istat/d7b/079160-2026-09-20261217.json",
+    "rawSha256": "06ef7679cbdef87e04eff2ef13da9c17191990aba332ae28e52c4ff6ba58a9d4",
+    "expectedJanuaryStock": 67020,
+    "expectedJanuaryStockSource": "P02 definitivo 2025, Comune 079160; vedi annualP02Snapshot.ts"
+  },
+  "previous": [
+    {
+      "editionDate": "2026-11-19",
+      "referenceThrough": "2026-08",
+      "projectionPath": "data/curated/demografia/d7b/2026-08-20261119-projection.json",
+      "projectionSha256": "ec683908f24d0fdbd10bef1d48fec798f49dddfb873ee5c41a58e1678affb4a8"
+    }
+  ]
+}
