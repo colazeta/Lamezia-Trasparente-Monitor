@@ -956,6 +956,29 @@ try {
   await until("Leaving Mobility removes the terminal fragment", () => run(
     "return !location.hash && !new URLSearchParams(location.search).has('tema')"));
   console.log("Mobile Chrome 390px: terminal shortcut and shared URL land below the header; leaving Mobility clears the fragment.");
+  const prtJump='nav[aria-label="Scorciatoie Mobilità"] a[href="#opendata-regional-transport-plan"]';
+  const atPrtHeading = () => run(`
+    const heading=document.getElementById("opendata-regional-transport-plan")?.getBoundingClientRect();
+    const nav=document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash==="#opendata-regional-transport-plan" && heading && nav && heading.top>=nav.bottom && heading.bottom<innerHeight/2 && scrollY>0);
+  `);
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
+  await until("Mobility regional plan shortcut has rendered", () => has(prtJump));
+  await checkLayout(prtJump); await tap(prtJump);
+  await until("Regional plan shortcut reaches its heading", atPrtHeading);
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections#opendata-regional-transport-plan" });
+  await until("Cold shared regional plan link reaches heading", atPrtHeading);
+  const prt='section[aria-labelledby="opendata-regional-transport-plan"]';
+  await until("Approved plan distinctions and exact source rows", () => run(`
+    const item=document.querySelector(arguments[0]);
+    return item && item.querySelectorAll('[data-prt-id]').length===7 && item.innerText.includes("30 novembre 2026") && item.innerText.includes("Non attestano finanziamento") && item.innerText.includes("non nuovi orari o cantieri avviati");
+  `,[prt]));
+  await checkLayout(prt + ' a[href*="deliberazione%20C.R."]');
+  await checkLayout(prt + ' a[href$="#page=20"]');
+  await tap('#opendata-back-to-topics');
+  await until("Leaving Mobility removes the plan fragment", () => run("return !location.hash && !new URLSearchParams(location.search).has('tema')"));
+  console.log("Mobile Chrome 390px: regional plan source stages, seven rows, 44px links and direct/shortcut navigation verified.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
