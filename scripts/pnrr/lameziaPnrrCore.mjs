@@ -1461,11 +1461,22 @@ function extractOpenCupAmount(html, label) {
   const text = cleanHtmlText(html);
   if (!text) return null;
   const match = new RegExp(
-    `${escapeRegExp(label)}\\s+([0-9][0-9.,]*)\\s*(?:€|&euro;)`,
+    `${escapeRegExp(label)}\\s+([0-9][0-9.,]*(?:[eE][+-]?[0-9]+)?)\\s*(?:€|&euro;)`,
     "i",
   ).exec(text);
   if (!match) return null;
   const raw = match[1];
+  // The official page also renders large numeric values in machine notation
+  // (e.g. 1.8618952E7). Parse that complete token, not its mantissa, and
+  // preserve the displayed precision. Do not mix exponents with locale
+  // separators, overflow or a nonzero value rounded down to zero.
+  if (/[eE]/.test(raw)) {
+    if (!/^[0-9]+(?:\.[0-9]+)?[eE][+-]?[0-9]+$/.test(raw)) return null;
+    const amount = Number(raw);
+    const zeroMantissa = /^0+(?:\.0+)?[eE]/.test(raw);
+    return Number.isFinite(amount) && amount >= 0 && amount <= Number.MAX_SAFE_INTEGER &&
+      (amount !== 0 || zeroMantissa) ? amount : null;
+  }
   let normalized;
   if (raw.includes(",") && raw.includes(".")) {
     normalized = raw.replace(/\./g, "").replace(",", ".");

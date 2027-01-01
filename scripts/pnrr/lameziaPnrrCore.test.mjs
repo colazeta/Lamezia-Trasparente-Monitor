@@ -98,6 +98,39 @@ test("parseMunicipalPnrrProject extracts official fields, amount and attachments
   assert.match(project.source_record_hash, /^[a-f0-9]{64}$/);
 });
 
+test("parseOpenCupProject reads official scientific-notation euro values without inferring precision", () => {
+  const cup = "C81B21003540001";
+  const project = parseOpenCupProject({
+    cup,
+    sourceUrl: buildOpenCupProjectUrl(cup),
+    html: `<div id="resRicerca"><h2>PISTA CICLABILE</h2>
+      CUP: <strong>${cup}</strong>
+      <span>Totale costo previsto</span><br><span>1.8618952E7 &euro;</span>
+      <span>Totale Finanziamento pubblico previsto</span><br><span>1.8618952E7 &euro;</span></div>`,
+  });
+  assert.equal(project.total_cost_eur, 18_618_952);
+  assert.equal(project.public_funding_eur, 18_618_952);
+});
+
+test("parseOpenCupProject accepts finite scientific amounts and rejects malformed or unsafe ones", () => {
+  const cases = [
+    ["2.5e+4", 25_000], ["9.5e-1", 0.95], ["0E0", 0],
+    ["1.234.567,89", 1_234_567.89], ["8645133.0", 8_645_133],
+    ["1,2E7", null], ["1.2E", null], ["1E309", null], ["1E-999", null],
+    ["1E17", null], ["-1E7", null], ["1.2E7.0", null],
+  ];
+  for (const [raw, expected] of cases) {
+    const project = parseOpenCupProject({
+      cup: CUP, sourceUrl: buildOpenCupProjectUrl(CUP),
+      html: `<div id="resRicerca"><h2>Prova numerica</h2>CUP: <strong>${CUP}</strong>
+        <span>Totale costo previsto</span><span>${raw} &euro;</span>
+        <span>Totale Finanziamento pubblico previsto</span><span>${raw} &euro;</span></div>`,
+    });
+    assert.equal(project.total_cost_eur, expected, raw);
+    assert.equal(project.public_funding_eur, expected, raw);
+  }
+});
+
 test("parseOpenCupProject keeps official fields separate from municipal data", () => {
   const sourceUrl = buildOpenCupProjectUrl(CUP);
   const project = parseOpenCupProject({
