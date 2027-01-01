@@ -37,6 +37,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import airportTourismDesk from "@/data/lameziaAirportTourismDesk.json";
 import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "@/data/lameziaOpenDataSeriesStatus";
+import { d7bSnapshotPeriodLabel } from "@/data/monthlyD7bSnapshot";
 import {
   getOpenDataDownloads,
   type OpenDataPrimaryDownload,
@@ -176,6 +177,7 @@ function searchArchive(items: OpenDataArchiveItem[], query: string) {
       dataset.subtheme, dataset.description, dataset.geographicCoverage,
       dataset.temporalCoverage?.label,
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id)?.latest_observation_label,
+      dataset.id === "lamezia-demographic-trend" ? d7bSnapshotPeriodLabel : "",
       ...files.map((file) => file.scope),
       files.some((file) => file.format === "ZIP") ? "ricerca pacchetto excel" : "",
     ].join(" "));
@@ -779,6 +781,7 @@ function CuratedDatasetList({
 }
 
 function datasetPeriod(dataset: OpenDataThemeDataset) {
+  if (dataset.id === "lamezia-demographic-trend") return d7bSnapshotPeriodLabel;
   const status = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id);
   if (status?.latest_observation) return `Ultimo dato: ${status.latest_observation_label}`;
   if (status) return "Anno non indicato dalla fonte";
@@ -910,6 +913,7 @@ function DatasetDetailView({
         files={files}
         format={fileFormat}
         scope={files[0]?.scope}
+        showScope={dataset.id === "lamezia-demographic-trend"}
       />
       <div className="civic-wrap ds-body">
         <Suspense fallback={<ListSkeleton label="Caricamento dataset…" />}>

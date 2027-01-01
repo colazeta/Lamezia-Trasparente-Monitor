@@ -104,6 +104,17 @@ describe("Registri delle fonti", () => {
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(screen.getByRole("article")).toHaveTextContent("Tinnvision");
   });
+  it("exposes the monthly ISTAT edition and its verified status beside the separate annual data source", () => {
+    window.history.replaceState(null, "", "/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const row = screen.getByRole("heading", { name: /bilancio demografico mensile/ }).closest("article")!;
+    expect(within(row).getByText(/settembre 2026.*provvisorio.*17 dicembre 2026.*non servizio corrente/i)).toBeVisible();
+    expect(within(row).getByText("Ultimo controllo")).toBeVisible();
+    expect(row.querySelector("details")).not.toHaveAttribute("open");
+    fireEvent.click(within(row).getByRole("heading"));
+    expect(within(row).getByRole("link", { name: "Fonte" })).toHaveAttribute("href", "https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");
+    expect(within(row).getByRole("link", { name: "Apri nella piattaforma" })).toHaveAttribute("href", "/opendata?tema=population-society&dataset=lamezia-demographic-trend");
+  });
   it("shows the OpenCUP acquisition balance before expanding its source row", () => {
     window.history.replaceState(null, "", "/stato-monitoraggio");
     render(<StatoMonitoraggio />);

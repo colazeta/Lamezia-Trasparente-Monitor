@@ -6,6 +6,8 @@ import confiscatedAssets from "../../../../data/curated/territorio/beni_confisca
 import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
 import climateMetadata from "./generated/lameziaClimateDaily.metadata.json";
 import demographicTrend from "./generated/lameziaDemographicTrend.json";
+import d7bEvidence from "./generated/lameziaD7bSnapshot.json";
+import { d7bSnapshotLatestLabel, d7bSnapshotEdition } from "./monthlyD7bSnapshot";
 import familiesChildren from "./generated/lameziaFamiliesChildren.json";
 import foreignResidents from "./generated/lameziaForeignResidentsAgeSex.json";
 import canonicalSnapshot from "../../../../data/public/canonical/civic-snapshot.json";
@@ -603,6 +605,37 @@ const openDataItems: SourceHealthItem[] = [
   }),
 ];
 
+const d7bTraceability = evidenceCompleteness([
+  d7bEvidence.releaseUrl, d7bEvidence.sourceSha256, d7bEvidence.licence,
+  d7bEvidence.editionDate, d7bEvidence.retrievedAt, d7bEvidence.referenceThrough,
+  d7bEvidence.response.geography.code, d7bEvidence.response.current,
+]);
+// A separate source row, not a new dataset or a status signal for the canonical API.
+const d7bExpectedDays = 30;
+const d7bAssessment = assessSourceHealth({
+  value: d7bEvidence.retrievedAt, expectedDays: d7bExpectedDays,
+  traceability: d7bTraceability,
+});
+const d7bHealth: SourceHealthItem = {
+  id: "opendata-istat-d7b-mensile",
+  name: "Open Data ISTAT — bilancio demografico mensile (D7B)",
+  sourceType: "dataset", priority: "alta",
+  status: d7bAssessment.status,
+  statusReason: d7bAssessment.reason,
+  lastCheckedAt: d7bEvidence.retrievedAt,
+  lastUpdatedAt: d7bEvidence.editionDate,
+  traceabilityScore: d7bTraceability,
+  freshnessScore: freshnessScore(d7bEvidence.retrievedAt, d7bExpectedDays),
+  summaryNote: `Fino a ${d7bSnapshotLatestLabel} (provvisorio) · edizione ${d7bSnapshotEdition}. Copia verificata, non servizio corrente.`,
+  metricLabel: `${d7bEvidence.response.current.length} mesi riconciliati; fino a ${d7bSnapshotLatestLabel}`,
+  evidenceLabel: "Originale ISTAT conservato con impronta e verifica di quadratura; edizione precedente archiviata.",
+  expectedRefresh: "Controllo alla nuova diffusione mensile ISTAT, soglia tecnica 30 giorni.",
+  route: "/opendata?tema=population-society&dataset=lamezia-demographic-trend",
+  sourceUrl: d7bEvidence.releaseUrl,
+  cautionNote: "La copia è distinta dall’estratto al 1° gennaio e dal servizio corrente. Base iniziale di gennaio definitiva; gli altri mesi sono provvisori.",
+  history: evidenceHistory({ checkedAt: d7bEvidence.retrievedAt, updatedAt: d7bEvidence.editionDate }),
+};
+
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -665,6 +698,7 @@ const sources: SourceHealthItem[] = [
     }),
   },
   ...openDataItems,
+  d7bHealth,
 ];
 
 const publishedOpenDataDatasetIds = OPEN_DATA_THEME_LIBRARY.filter(
