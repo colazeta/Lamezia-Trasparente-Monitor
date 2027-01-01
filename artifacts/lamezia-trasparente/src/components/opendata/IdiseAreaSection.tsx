@@ -5,7 +5,7 @@ import idiseUrl from "@/data/generated/lameziaIstatIdise2023.json?url&no-inline"
 import { count, Values } from "./sheet/parts";
 
 const two = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const colors = ["#2f7ea9", "#e0ad49"];
+const colors = ["hsl(var(--chart-1))", "hsl(var(--chart-5))"];
 const membership = new Map(idise.areas.flatMap((area, index) => area.sections.map(section => [section, index] as const)));
 const linkClass = "inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary underline";
 const indicatorLabels: Record<string, string> = {
