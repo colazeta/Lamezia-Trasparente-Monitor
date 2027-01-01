@@ -15,6 +15,7 @@ import {
   type SpatialResult,
 } from "../../../lib/civic-atlas/src/street-areas";
 import { collectStreetSpatialEvidence } from "../../../lib/civic-atlas/src/street-spatial.mjs";
+import { readRecentStreetContext } from "../../../lib/civic-atlas/src/street-recent-context";
 import { createHash } from "node:crypto";
 import snapshot from "../../../data/public/canonical/civic-snapshot.json";
 import { assertCivicPublicSnapshot } from "@workspace/publication-standardisation/canonical-public";
@@ -132,7 +133,33 @@ const streetSpatial = collectStreetSpatialEvidence(
   verifiedInput("data/interim/geo/anncsu_electoral_street_crosswalk_2025.csv"),
 ) as SpatialResult;
 addCadastralContexts(index.places);
-index.streetAreas = buildStreetAreaIndex(index.places, streetSpatial);
+const streetBaseline = buildStreetAreaIndex(index.places, streetSpatial);
+const recentReceipt = JSON.parse(
+  verifiedInput("data/curated/territorio/anncsu-context-20261201.json"),
+);
+const microText = verifiedInput(
+  "artifacts/lamezia-trasparente/src/data/casa/micro.json",
+);
+const registerText = verifiedInput(
+  "data/raw/geo/anncsu_lamezia_stradario_20260602.csv",
+);
+const censusText = verifiedInput(
+  "data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
+);
+const sha = (text: string) => createHash("sha256").update(text).digest("hex");
+const recent = readRecentStreetContext(
+  recentReceipt,
+  JSON.parse(microText),
+  registerText,
+  censusGeometry.features,
+  streetBaseline,
+  {
+    microSha256: sha(microText),
+    registerSha256: sha(registerText),
+    censusGeometrySha256: sha(censusText),
+  },
+);
+index.streetAreas = buildStreetAreaIndex(index.places, streetSpatial, recent);
 console.log("Copertura stradario e quartieri", index.streetAreas.coverage);
 const ids = new Set<string>();
 for (const row of index.records) {
