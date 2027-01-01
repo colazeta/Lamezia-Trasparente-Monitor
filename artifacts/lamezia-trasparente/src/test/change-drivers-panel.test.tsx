@@ -189,8 +189,13 @@ it("pubblica la copia mensile di settembre, con la nuova base definitiva P02 e d
   render(<QueryClientProvider client={client}><ChangeDriversPanel /></QueryClientProvider>);
   fireEvent.click(await screen.findByRole("button", {name:"Mensile"}));
   const label = await screen.findByText(/Ultima edizione ISTAT disponibile sul portale:/i);
-  expect(label).toHaveTextContent(/gennaio–settembre 2026.*17 dicembre 2026.*copia verificata il 1 gennaio 2027/);
-  expect(label).toHaveTextContent(/popolazione iniziale di gennaio è definitiva.*Non è una risposta del servizio corrente/);
+  expect(label).toHaveTextContent(/gennaio–settembre 2026.*provvisoria.*17 dicembre 2026.*Copia, non servizio corrente/);
+  expect(label.textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(20);
+  const disclosure = screen.getByText("Fonti e metodo", {exact:true});
+  expect(disclosure.closest("details")).not.toHaveAttribute("open");
+  fireEvent.click(disclosure);
+  expect(disclosure.closest("details")).toHaveAttribute("open");
+  expect(disclosure.closest("details")).toHaveTextContent(/Copia verificata il 1 gennaio 2027.*popolazione iniziale di gennaio è definitiva.*mesi successivi sono provvisori/);
   expect(screen.getByText("2026-01–2026-09 · persone")).toBeInTheDocument();
   expect(screen.getByText("2026-09 · provvisorio")).toBeInTheDocument();
   expect(screen.getByRole("link",{name:"Diffusione ISTAT"})).toHaveAttribute("href","https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");

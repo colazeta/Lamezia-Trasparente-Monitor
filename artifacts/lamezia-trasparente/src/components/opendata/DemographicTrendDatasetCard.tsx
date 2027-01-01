@@ -28,8 +28,8 @@ function Balance() {
     <section className="ds-part" aria-labelledby="perche-cambia-titolo">
       <h2 id="perche-cambia-titolo">Perché cambia</h2>
       <p>
-        {d7bSnapshotPeriod}. Dati provvisori ISTAT del {d7bSnapshotEdition},
-        copia verificata il {d7bSnapshotVerifiedAt}. La popolazione iniziale di gennaio è definitiva.
+        {d7bSnapshotPeriod}. Dati provvisori ISTAT del {d7bSnapshotEdition}.
+        Verifica {d7bSnapshotVerifiedAt}. Base di gennaio definitiva.
       </p>
       <Figures items={[
         { label: "In tutto", value: delta(total), detail: total < 0 ? "Residenti in meno" : "Residenti in più" },
@@ -62,8 +62,7 @@ export function DemographicTrendDatasetCard() {
         also={API.map(([label, path]) => ({ label: `API ${label.toLowerCase()}`, url: apiUrl(path) }))}
       >
         <p>
-          Se ISTAT corregge un anno conserviamo anche il valore precedente. Il file comunale sui
-          figli resta a parte: non indica l’anno né le famiglie senza figli.
+          Conserviamo le revisioni ISTAT. Il file comunale sui figli resta a parte: non indica anno o famiglie senza figli.
         </p>
       </Source>
     </>

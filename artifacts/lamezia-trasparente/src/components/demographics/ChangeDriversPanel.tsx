@@ -287,13 +287,20 @@ export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) 
     <section id="perche-cambia" className="space-y-6">
       {header}
       {useSnapshot && granularity === "monthly" && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Ultima edizione ISTAT disponibile sul portale: {d7bSnapshotPeriod},
-          dati provvisori del {d7bSnapshotEdition}, copia verificata il {d7bSnapshotVerifiedAt}.
-          La popolazione iniziale di gennaio è definitiva; i mesi successivi sono provvisori. Non è una risposta del servizio corrente.{" "}
-          <a className="underline" href={monthlyD7bSnapshot.source.url}>Fonte ISTAT · CC BY 4.0</a>{" · "}
-          <a className="underline" href={d7bSnapshotReleaseUrl}>Diffusione ISTAT</a>
-        </p>
+        <div className="space-y-1 text-sm text-muted-foreground">
+          <p role="status">
+            Ultima edizione ISTAT disponibile sul portale: {d7bSnapshotPeriod}, provvisoria.
+            Edizione {d7bSnapshotEdition}. Copia, non servizio corrente.
+          </p>
+          <details>
+            <summary className="min-h-11 cursor-pointer py-3 font-medium text-primary">Fonti e metodo</summary>
+            <p>Copia verificata il {d7bSnapshotVerifiedAt}. La popolazione iniziale di gennaio è definitiva; i mesi successivi sono provvisori.</p>
+            <div className="flex flex-wrap gap-x-4">
+              <a className="inline-flex min-h-11 items-center underline" href={monthlyD7bSnapshot.source.url}>Fonte ISTAT · CC BY 4.0</a>
+              <a className="inline-flex min-h-11 items-center underline" href={d7bSnapshotReleaseUrl}>Diffusione ISTAT</a>
+            </div>
+          </details>
+        </div>
       )}
 
       {useSnapshot && granularity === "annual" && (

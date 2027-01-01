@@ -943,7 +943,8 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
     const balance = screen.getByRole("region", { name: "Perché cambia" });
     expect(balance).toHaveTextContent(/gennaio–settembre 2026.*Dati provvisori ISTAT del 17 dicembre 2026.*1 gennaio 2027/);
-    expect(balance).toHaveTextContent(/popolazione iniziale di gennaio è definitiva/);
+    expect(balance).toHaveTextContent(/Base di gennaio definitiva/);
+    expect(balance.querySelector("p")!.textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(20);
     expect(within(balance).getByText("+65")).toBeVisible();
     expect(within(balance).getByText("−157")).toBeVisible();
     expect(within(balance).getByText("−144")).toBeVisible();

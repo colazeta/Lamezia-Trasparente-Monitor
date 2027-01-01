@@ -150,7 +150,7 @@ try {
     const values = [...section.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim());
     return section.innerText.includes("gennaio–settembre 2026") &&
       section.innerText.includes("17 dicembre 2026") && section.innerText.includes("1 gennaio 2027") &&
-      section.innerText.includes("popolazione iniziale di gennaio è definitiva") &&
+      section.innerText.includes("Base di gennaio definitiva") &&
       values.join("|") === "+65|−157|−144|+366";
   `, [d7bBalance]));
   await checkLayout(d7bSource);
