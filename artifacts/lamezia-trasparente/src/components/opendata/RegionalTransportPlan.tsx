@@ -1,0 +1,49 @@
+import { useEffect, useRef } from "react";
+import { ExternalLink } from "lucide-react";
+import { REGIONAL_TRANSPORT_PLAN } from "@/data/regionalTransportPlan2026";
+
+const linkClass = "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+
+export function RegionalTransportPlan() {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const frame=window.requestAnimationFrame(()=>{
+      if (window.location.hash === "#opendata-regional-transport-plan") heading.current?.scrollIntoView?.({block:"start"});
+    });
+    return ()=>window.cancelAnimationFrame(frame);
+  },[]);
+  const plan=REGIONAL_TRANSPORT_PLAN;
+  return <section aria-labelledby="opendata-regional-transport-plan" className="mb-6 border-t border-border py-4 sm:py-5">
+    <p className="text-xs font-semibold text-primary">Programmazione regionale · atto approvato</p>
+    <h2 id="opendata-regional-transport-plan" className="title-block mt-1 scroll-mt-24 text-foreground" tabIndex={-1} ref={heading}>Lamezia nel Piano regionale dei trasporti</h2>
+    <p className="mt-2 max-w-prose text-sm text-muted-foreground">Aggiornamento approvato con deliberazione del Consiglio regionale n. 108 del <time dateTime={plan.approvedOn}>30 novembre 2026</time>.</p>
+    <p className="mt-1 max-w-prose text-sm font-medium text-foreground">Progetti e obiettivi al 2045, non nuovi orari o cantieri avviati.</p>
+    <div className="mt-3 grid gap-3 md:grid-cols-2" data-prt-local-groups="">
+      {plan.groups.map(group=><div key={group.id} className="min-w-0 rounded-lg border border-border p-3">
+        <h3 className="text-sm font-bold text-foreground">{group.title}</h3>
+        <p className="mt-1 text-xs text-muted-foreground">{group.caution}</p>
+        <ul className="mt-2 divide-y divide-border" aria-label={group.title}>
+          {group.items.map(item=><li key={item.id} className="py-2" data-prt-id={item.id}>
+            <h4 className="text-sm font-semibold text-foreground">{item.title}</h4>
+            <p className="mt-1 text-sm text-muted-foreground">{item.detail}</p>
+            <a href={`${plan.summaryUrl}#page=${item.page}`} className={linkClass}>Piano, p. {item.page}<ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
+          </li>)}
+        </ul>
+      </div>)}
+    </div>
+    <p className="mt-2 max-w-prose text-sm text-muted-foreground">Le voci possono sovrapporsi. Non sommiamo gli interventi, né attribuiamo importi, tempi di consegna o stato dei lavori.</p>
+    <p className="mt-2 max-w-prose text-sm text-muted-foreground">Per il contratto CIS Volare consulta la <a className={linkClass} href="#opendata-airport-terminal-works">scheda dell’aerostazione</a>.</p>
+    <details className="mt-3 border-t border-border">
+      <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-primary">Trasporto pubblico: la riforma è distinta dal Piano</summary>
+      <p className="text-sm text-muted-foreground">La legge regionale n. 39 del 2 dicembre 2026 prevede il passaggio da ART-CAL ad ARRICAL.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Il testo originario tutela la continuità di atti e contratti. Subentro effettivo e nuove tariffe non verificati.</p>
+      <a className={linkClass} href={plan.lawUrl}>Legge regionale 39/2026, artt. 21 e 24 (testo originario)<ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
+    </details>
+    <p className="mt-3 text-xs text-muted-foreground">Allegato di settembre 2026. Fonti ufficiali consultate il 1 gennaio 2027.</p>
+    <div className="flex flex-wrap gap-x-4">
+      <a href={plan.decisionUrl} className={linkClass}>Delibera n. 108 (PDF)<ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
+      <a href={plan.summaryUrl} className={linkClass}>Sintesi del Piano (PDF)<ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
+      <a href={plan.attachmentsUrl} className={linkClass}>Tutti gli allegati ufficiali<ExternalLink className="h-4 w-4" aria-hidden="true"/></a>
+    </div>
+  </section>;
+}
