@@ -22,7 +22,7 @@ describe("ISTAT IDISE official area projection",()=>{
     fireEvent.click(within(region).getByText("Le 9 sezioni dell’area 1"));
     expect(within(region).getByRole("link",{name:"Sezione 1",exact:true})).toHaveAttribute("href","/temi?luogo=sez%3A0791600000001");
     fireEvent.click(within(region).getByText("I nove indicatori delle due aree"));
-    const table=within(region).getByRole("table");expect(within(table).getAllByRole("row")).toHaveLength(10);
+    const table=within(region).getByRole("table",{name:/Indicatori ufficiali IDISE per area/});expect(within(table).getAllByRole("row")).toHaveLength(10);
     expect(within(table).getByText("48,78%")).toBeVisible();expect(within(table).getByText("48,18%")).toBeVisible();
     expect(within(region).getByRole("link",{name:"Fonte ISTAT e metodologia"})).toHaveAttribute("href",data.source.url);
     expect(within(region).getByRole("link",{name:"Dati delle aree (JSON)"})).toHaveAttribute("download","lamezia-idise-2023.json");

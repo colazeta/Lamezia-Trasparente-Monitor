@@ -1,0 +1,170 @@
+{
+  "source": {
+    "name": "ISTAT",
+    "url": "https://www.istat.it/comunicato-stampa/dati-disagio-socio-economico-livello-sub-comunale-idise/",
+    "workbookUrl": "https://www.istat.it/wp-content/uploads/2026/10/Indicatori_per_comune_2023_reg_prov-9dicembre2026.xlsx",
+    "workbookSha256": "86c8c814b1fc75d8b34e7760c33dfeb0039f157287352a24cc433b942cbba487",
+    "workbookBytes": 3344050,
+    "referenceDate": "2023-12-31",
+    "editionDate": "2026-12-09",
+    "retrievedAt": "2027-01-01T22:00:16.373578Z",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "rows": [
+    {
+      "id": "municipality",
+      "code": "079160",
+      "label": "Lamezia Terme",
+      "sheet": "Indicatori per comune",
+      "row": 6428,
+      "values": {
+        "DIS1": 12.139357648339685,
+        "DIS2": 14.462853339871799,
+        "DIS3": 35.73330064100319,
+        "DIS4": 59.79003985354632,
+        "DIS5": 21.07898672225495,
+        "DIS6": 24.277485852869848,
+        "DIS7": 33.21452872371448,
+        "DIS8": 23.571669098664273,
+        "DIS9": 5.676274944567628,
+        "POP_TOT": 67246,
+        "POP_FAM": 66564,
+        "FAM": 27597,
+        "POP_FAM_DIS": 57098,
+        "FAM_DIS": 24020
+      }
+    },
+    {
+      "id": "province",
+      "code": "079",
+      "label": "Catanzaro",
+      "sheet": "Indicatori per provincia",
+      "row": 82,
+      "values": {
+        "DIS1": 11.993513997092482,
+        "DIS2": 14.925510611369056,
+        "DIS3": 35.00950093644778,
+        "DIS4": 59.40420598370423,
+        "DIS5": 22.586626597916485,
+        "DIS6": 24.43121454487141,
+        "DIS7": 31.82828250297897,
+        "DIS8": 24.171835515736273,
+        "DIS9": 4.907420629254129,
+        "POP_TOT": 340659,
+        "POP_FAM": 338885,
+        "FAM": 151133,
+        "POP_FAM_DIS": 293129,
+        "FAM_DIS": 132223
+      }
+    },
+    {
+      "id": "region",
+      "code": "18",
+      "label": "Calabria",
+      "sheet": "Indicatori per regione",
+      "row": 21,
+      "values": {
+        "DIS1": 12.32854360942527,
+        "DIS2": 16.193168492383897,
+        "DIS3": 37.269023056260025,
+        "DIS4": 58.06382336004833,
+        "DIS5": 24.70209432956241,
+        "DIS6": 29.802879405542082,
+        "DIS7": 32.95196020125929,
+        "DIS8": 24.903834424429714,
+        "DIS9": 5.25029826597153,
+        "POP_TOT": 1838568,
+        "POP_FAM": 1831360,
+        "FAM": 818317,
+        "POP_FAM_DIS": 1598915,
+        "FAM_DIS": 718842
+      }
+    },
+    {
+      "id": "national",
+      "code": "IT",
+      "label": "Italia",
+      "sheet": "Indicatori per comune",
+      "row": 3,
+      "values": {
+        "DIS1": 8.94504292731673,
+        "DIS2": 9.71388300833073,
+        "DIS3": 21.2642088640008,
+        "DIS4": 70.2763761151049,
+        "DIS5": 14.0397379393691,
+        "DIS6": 18.2465438333259,
+        "DIS7": 31.877161335688,
+        "DIS8": 20.7192344502472,
+        "DIS9": 6.38096959887523,
+        "POP_TOT": 58971230,
+        "POP_FAM": 58585746,
+        "FAM": 26562568,
+        "POP_FAM_DIS": 52242301,
+        "FAM_DIS": 23782768
+      }
+    }
+  ],
+  "nationalCrosscheck": [
+    {
+      "sheet": "Indicatori per comune",
+      "row": 3,
+      "values": {
+        "DIS1": 8.94504292731673,
+        "DIS2": 9.71388300833073,
+        "DIS3": 21.2642088640008,
+        "DIS4": 70.2763761151049,
+        "DIS5": 14.0397379393691,
+        "DIS6": 18.2465438333259,
+        "DIS7": 31.877161335688,
+        "DIS8": 20.7192344502472,
+        "DIS9": 6.38096959887523,
+        "POP_TOT": 58971230,
+        "POP_FAM": 58585746,
+        "FAM": 26562568,
+        "POP_FAM_DIS": 52242301,
+        "FAM_DIS": 23782768
+      }
+    },
+    {
+      "sheet": "Indicatori per provincia",
+      "row": 3,
+      "values": {
+        "DIS1": 8.94504292731673,
+        "DIS2": 9.71388300833073,
+        "DIS3": 21.2642088640008,
+        "DIS4": 70.2763761151049,
+        "DIS5": 14.0397379393691,
+        "DIS6": 18.2465438333259,
+        "DIS7": 31.877161335688,
+        "DIS8": 20.7192344502472,
+        "DIS9": 6.38096959887523,
+        "POP_TOT": 58971230,
+        "POP_FAM": 58585746,
+        "FAM": 26562568,
+        "POP_FAM_DIS": 52242301,
+        "FAM_DIS": 23782768
+      }
+    },
+    {
+      "sheet": "Indicatori per regione",
+      "row": 3,
+      "values": {
+        "DIS1": 8.94504292731673,
+        "DIS2": 9.71388300833073,
+        "DIS3": 21.2642088640008,
+        "DIS4": 70.2763761151049,
+        "DIS5": 14.0397379393691,
+        "DIS6": 18.2465438333259,
+        "DIS7": 31.877161335688,
+        "DIS8": 20.7192344502472,
+        "DIS9": 6.38096959887523,
+        "POP_TOT": 58971230,
+        "POP_FAM": 58585746,
+        "FAM": 26562568,
+        "POP_FAM_DIS": 52242301,
+        "FAM_DIS": 23782768
+      }
+    }
+  ]
+}
