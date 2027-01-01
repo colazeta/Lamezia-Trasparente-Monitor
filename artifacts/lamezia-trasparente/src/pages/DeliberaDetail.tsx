@@ -18,11 +18,13 @@ import {
   findPublication,
   officeName,
   publicationHref,
+  recordSourceLabel,
 } from "@/lib/alboRegister";
 import {
   deliberaDay,
   deliberaHref,
   deliberaName,
+  isMunicipalAlboOrigin,
   NO_SUBJECT,
   type DeliberaListItem,
 } from "@/lib/delibereView";
@@ -114,7 +116,7 @@ function Delibera({
   const long = item.subject.length > LONG_SUBJECT;
   // Keep the whole approved subject unless an editorial split is unambiguous.
   const reviewed =
-    item.origin === "jcitygov" &&
+    isMunicipalAlboOrigin(item.origin) &&
     item.publicVisibility !== "metadata_only" &&
     known;
   const split = reviewed ? /^([^:]{4,48}):\s+(.+)$/.exec(item.subject) : null;
@@ -154,6 +156,7 @@ function Delibera({
       published && longDate(published),
     ],
     ["Numero all’Albo", item.publicationNumber],
+    ["Provenienza Albo", record && recordSourceLabel(record)],
     ["Ufficio", record && officeName(record)],
   ];
   const links = [

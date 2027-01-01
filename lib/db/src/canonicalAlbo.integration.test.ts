@@ -32,8 +32,9 @@ test("PostgreSQL migrations, real-source reconciliation, idempotence, provenance
       await db.exec(
         await readFile(new URL(`${e.tag}.sql`, migrations), "utf8"),
       );
-    const sources = sourceSnapshotManifest.filter((s) =>
-      s.key.startsWith("lamezia.albo."),
+    const sources = sourceSnapshotManifest.filter(
+      (s) =>
+        s.key === "lamezia.albo.current" || s.key === "lamezia.albo.delibere",
     );
     let sourceRecords = 0;
     for (const s of sources) {

@@ -8,7 +8,7 @@ import {
   themeName,
   topicOf,
 } from "../lib/alboRegister";
-import { NO_SUBJECT, type DeliberaListItem } from "../lib/delibereView";
+import { isMunicipalAlboOrigin, NO_SUBJECT, type DeliberaListItem } from "../lib/delibereView";
 
 export const ALBO_DELIBERE_URL = index.officialUrl;
 const bilancio = [
@@ -448,7 +448,7 @@ const fromAlbo = ALBO_RECORDS.flatMap((r): DeliberaListItem[] => {
   return [
     {
       ...base(id, organ, title, theme),
-      origin: "jcitygov",
+      origin: r.source === "jcitygov" || r.source === "tinnvision" ? r.source : "albo",
       actNumber: r.act.number,
       actDate: r.act.date,
       publicationNumber: r.number,
@@ -551,7 +551,7 @@ export const delibereRecenti: DeliberaListItem[] = [
 /** Le sintesi controllate, per la pagina dell’Albo: `albo-2026-4290` → titolo. */
 export const REVIEWED_DECISIONS: ReadonlyMap<string, string> = new Map(
   delibereRecenti.flatMap(({ origin, publicId, publicVisibility, subject }) =>
-    origin === "jcitygov" && publicVisibility !== "metadata_only"
+    isMunicipalAlboOrigin(origin) && publicVisibility !== "metadata_only"
       ? [[publicId, subject] as const]
       : [],
   ),

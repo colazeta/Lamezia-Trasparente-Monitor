@@ -20,6 +20,7 @@ import {
   DELIBERE_ARCHIVE_SUMMARY,
 } from "@/data/delibereArchive";
 import { delibereRecenti } from "@/data/delibereRecenti";
+import { findPublication } from "@/lib/alboRegister";
 import {
   deliberaDay,
   deliberaHref,
@@ -224,6 +225,16 @@ describe("/delibere/:id", () => {
       screen.getByRole("link", { name: item.themeLabel! }),
     ).toHaveAttribute("href", `/delibere?tema=${item.themeId}`);
     expect(cards().length).toBeGreaterThan(0);
+  });
+
+  it("distingue la provenienza della riga Albo nei dati della delibera", () => {
+    const historical = ALL.find((item) => findPublication(item.publicId)?.source === "tinnvision")!;
+    expect(historical).toBeDefined();
+    const page = open(historical);
+    expect(screen.getByText("Provenienza Albo").nextElementSibling).toHaveTextContent("Archivio precedente (Tinnvision)");
+    page.unmount();
+    open(by("albo-2026-4287"));
+    expect(screen.getByText("Provenienza Albo").nextElementSibling).toHaveTextContent("Albo comunale (JCityGov)");
   });
 
   it("toglie il collegamento quando il Comune toglie l’atto", () => {

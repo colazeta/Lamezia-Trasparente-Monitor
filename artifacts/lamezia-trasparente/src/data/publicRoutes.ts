@@ -252,6 +252,11 @@ export const PUBLIC_INDEXABLE_ROUTES = [
       "Programma triennale 2026-2028 e affidamenti del 2026 senza una voce nel programma. Previsioni e valori dei lotti, non spesa pagata.",
   },
   {
+    path: "/atti-con-importo",
+    rationale:
+      "Elenco parziale di atti letti sul PDF, con importi, fonte Albo e limiti di lettura.",
+  },
+  {
     path: "/pnrr",
     rationale: "Pagina pubblica di monitoraggio PNRR.",
   },

@@ -157,7 +157,7 @@ describe("pages of the collections", () => {
     const { container } = visit("/esplora");
     fireEvent.click(screen.getByRole("link", { name: "Spesa" }));
     const nav = screen.getByRole("navigation", { name: "Spesa pubblica" });
-    expect(hrefs(nav)).toEqual(["/programmazione", "/contratti", "/pnrr"]);
+    expect(hrefs(nav)).toEqual(["/programmazione", "/atti-con-importo", "/contratti", "/pnrr"]);
     expect(
       await screen.findByText("Contratti recenti non disponibili.", {}, { timeout: 5000 }),
     ).toBeVisible();
