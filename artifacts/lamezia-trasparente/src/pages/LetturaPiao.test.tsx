@@ -42,3 +42,10 @@ it("non annuncia un termine già scaduto all'apertura della pagina", () => {
   expect(screen.queryByRole("link", { name: "Avviso e modulo del Comune" })).toBeNull();
   expect(screen.getAllByRole("article")).toHaveLength(12);
 });
+
+it("non mostra la consultazione prima della pubblicazione del Comune", () => {
+  vi.setSystemTime(new Date("2026-12-21T22:59:59Z"));
+  render(<LetturaPiao />);
+  expect(screen.queryByText("Consultazione comunale PIAO 2027–2029")).toBeNull();
+  expect(screen.getByRole("heading", { name: "Analisi del piano 2026–2028" })).toBeTruthy();
+});

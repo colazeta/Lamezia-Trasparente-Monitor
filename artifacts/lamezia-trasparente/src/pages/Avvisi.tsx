@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { ExternalLink } from "lucide-react";
 
@@ -6,23 +7,48 @@ import {
   CivicServiceNotices,
   visibleServices,
 } from "@/components/CivicServiceNotices";
+import { nextRomeDayBoundary } from "@/lib/scadenze";
+import { PIAO_CONSULTATION_END } from "@/lib/piao/consultazione";
 import { PageMeta } from "@/components/seo/PageMeta";
 import "@/components/layout/civicDirectory.css";
 
 /** `/avvisi`: domande, contributi e orari degli uffici, finché valgono. */
 export function Avvisi({ now }: { now?: Date } = {}) {
-  const at = now ?? new Date();
+  const [clock, setClock] = useState(() => new Date());
+  // Refresh open notices exactly at the local day boundary or the PIAO cutoff.
+  // A supplied date keeps previews/tests deterministic.
+  useEffect(() => {
+    if (now) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function refresh() {
+      if (timer !== undefined) clearTimeout(timer);
+      const current = new Date();
+      setClock(current);
+      const nowMs = current.getTime();
+      const piaoCutoff = PIAO_CONSULTATION_END > nowMs ? PIAO_CONSULTATION_END : Infinity;
+      const next = Math.min(nextRomeDayBoundary(current), piaoCutoff);
+      timer = setTimeout(refresh, next - nowMs);
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      if (timer !== undefined) clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, [now]);
+  const at = now ?? clock;
   return (
     <div className="civic-wrap civic-directory">
       <PageMeta
         title="Avvisi del Comune di Lamezia Terme"
-        description="Domande, contributi e orari degli uffici comunali di Lamezia Terme, con le date e i moduli."
+        description="Domande, contributi, orari e aggiornamenti del Comune di Lamezia Terme, con date e fonti."
         path="/avvisi"
       />
       <SectionCover section="oggi" title="Avvisi">
         <p>
-          Domande, contributi e orari degli uffici comunali. Ne riportiamo
-          alcuni.
+          Domande, contributi, orari e aggiornamenti selezionati dal sito del Comune.
         </p>
       </SectionCover>
       {visibleServices(at).length > 0 ? (
