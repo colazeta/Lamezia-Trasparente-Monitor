@@ -2155,6 +2155,32 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
+  // Distinct official sources have distinct acquisition dates and links to the
+  // already-published municipal series and territorial comparison.
+  const ispraSourceCards = [
+    ["waste-collection-data", "Catasto dei rifiuti comunali", "16 dic 2026"],
+    ["waste-territorial-comparison", "Rapporto Rifiuti Urbani", "2 gen 2027"],
+  ];
+  for (const [fragment,title,date] of ispraSourceCards) {
+    const internalLink = 'a[href="/opendata?tema=climate-territory#'+fragment+'"]';
+    const sourceCard = "article:has("+internalLink+")";
+    const sourceSummary = sourceCard+" summary";
+    await until("ISPRA source row "+fragment,()=>run(`
+      const card=document.querySelector(arguments[0]);const heading=card?.querySelector("h3");
+      return Boolean(innerWidth===390 && heading?.textContent.includes(arguments[1]) &&
+        card.querySelector(".src-checked")?.textContent.includes(arguments[2]) &&
+        document.documentElement.scrollWidth<=innerWidth+1);
+    `,[sourceCard,title,date]));
+    await checkLayout(sourceSummary);await tap(sourceSummary);
+    await until("ISPRA source detail "+fragment,()=>run(`
+      const card=document.querySelector(arguments[0]);const details=card?.querySelector("details");
+      return Boolean(details?.open && card.innerText.includes("15 dic 2026") &&
+        card.querySelector('a[href^="https://"]'));
+    `,[sourceCard]));
+    await checkLayout(sourceCard+" "+internalLink);
+  }
+  console.log("Mobile Chrome 390px: ISPRA municipal and territorial source cards retain distinct evidence dates and exact platform links.");
+
   const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
