@@ -1982,6 +1982,21 @@ try {
       });
   `, [climateQuick]), true, "Climate values are readable before the chart and collapsed details at 390px");
   console.log("Mobile Chrome 390px: climate date, three values above chart, no horizontal overflow.");
+  // The actual latest year may have only a few days at January rollover.
+  const latestRainRegion='section[aria-labelledby="precipitation-series-title"]';
+  const latestRainPartial=await run(`
+    const d=document.querySelector(arguments[0]+" .ds-value span");
+    return d && (d.textContent.includes(" giorno su ") || d.textContent.includes(" giorni su "));
+  `, [latestRainRegion]);
+  if(latestRainPartial){
+    await tap(latestRainRegion+' .ds-choice button:nth-of-type(2)');
+    await until("Partial month rainfall is limited to observed days on mobile",()=>run(`
+      const span=document.querySelector(arguments[0]+" .ds-value span");
+      return span && /giorn[oi] con dato su/.test(span.textContent)&&!span.textContent.includes("in tutto il mese");
+    `,[latestRainRegion]));
+    await tap(latestRainRegion+' .ds-choice button:first-of-type');
+    console.log("Mobile Chrome 390px: daily rainfall does not describe an incomplete month as a full total.");
+  }
   const octoberClimate = 'section[aria-labelledby="clima-ottobre-2026"]';
   assert.equal(await run(`
     const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
