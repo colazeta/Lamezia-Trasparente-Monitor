@@ -2,13 +2,12 @@ import { ExternalLink } from "lucide-react";
 import { useEffect } from "react";
 
 import { SourceLink } from "@/components/civic/SourceLink";
-import { ispraWasteSnapshot as waste, ispraWasteTerritorialComparison as comparison } from "@/data/ispraWasteSnapshot";
+import { ispraWasteSnapshot as waste, ispraWasteTerritorialComparison as comparison, ispraWasteComparisonAvailable } from "@/data/ispraWasteSnapshot";
 import { DATED_CHECK_DAYS, daysAfter, isCurrent } from "@/lib/scadenze";
 
 const percent = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const comparisonPercent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const deltaPercent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
-const comparisonMatchesMunicipalYears = comparison.years.every((year, index) => Number(year) === [waste.previous.year, waste.current.year][index]);
 const tonnes = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const sourceDate = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" });
 const WASTE_OPERATOR_REPORT =
@@ -55,10 +54,11 @@ const LINK_CLASS =
 export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {}) {
   const tariUpdated = isCurrent(TARI_VALIDITY, now);
   useEffect(() => {
-    const id = "opendata-waste-calendars";
+    const ids = ["opendata-waste-calendars", "waste-collection-data", "waste-territorial-comparison"];
     let frame = 0;
     function reveal() {
-      if (window.location.hash !== `#${id}`) return;
+      const id = window.location.hash.slice(1);
+      if (!ids.includes(id)) return;
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
         if (window.location.hash === `#${id}`) {
@@ -201,7 +201,7 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
           <a className={LINK_CLASS} href={MEF_TARI_2027}>Verifica le delibere 2027 (MEF)</a>
         </div>
       </div>}
-      <h3 className="border-t border-border pt-3 text-sm font-semibold">Dati sulla raccolta</h3>
+      <h3 id="waste-collection-data" className="scroll-mt-24 border-t border-border pt-3 text-sm font-semibold">Dati sulla raccolta</h3>
       <p className="mt-2 text-sm text-foreground">
         <strong className="text-base">{percent.format(waste.current.percent)}% di raccolta differenziata nel {waste.current.year}</strong>
         {" "}secondo il Catasto ISPRA, contro il {percent.format(waste.previous.percent)}% nel {waste.previous.year}.
@@ -215,8 +215,8 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
       <p className="mt-1 text-xs text-muted-foreground">
         Verificato il <time dateTime={waste.retrievedOn}>{sourceDate.format(new Date(waste.retrievedOn))}</time>.
       </p>
-      {comparisonMatchesMunicipalYears && <div className="mt-3 rounded-lg border border-border p-3" aria-labelledby="waste-territorial-comparison">
-        <h4 id="waste-territorial-comparison" className="text-sm font-semibold">Confronto 2024–2025</h4>
+      {ispraWasteComparisonAvailable && <div className="mt-3 rounded-lg border border-border p-3" aria-labelledby="waste-territorial-comparison">
+        <h4 id="waste-territorial-comparison" className="scroll-mt-24 text-sm font-semibold">Confronto {comparison.years.join("–")}</h4>
         <p className="mt-1 text-sm text-muted-foreground">
           Quota della raccolta differenziata sul totale dei rifiuti urbani. Variazione di Lamezia: {deltaPercent.format(Math.round((waste.current.percent - waste.previous.percent) * 10) / 10)} punti percentuali.
         </p>

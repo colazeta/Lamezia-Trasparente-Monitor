@@ -1078,6 +1078,28 @@ try {
   }
   console.log("Mobile Chrome 390px: global demographic searches reach birthplace and citizenship exactly from Home and switch between the two without confusing them.");
 
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const wastePath="/opendata?tema=climate-territory";
+  for(const [query,fragment] of [["confronto raccolta differenziata","waste-territorial-comparison"],["catasto ISPRA","waste-collection-data"]]) {
+    await until("Waste global search ready for "+query,()=>run(`
+      const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
+      const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+    `,[trigger]));
+    await checkLayout(trigger);await tap(trigger);
+    await until("Waste search input",()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+    const target=`[role="option"][data-value="section:${wastePath}#${fragment}"]`;
+    await until("Exact waste search result "+query,()=>has(target));await checkLayout(target);await tap(target);
+    await until("Waste search lands on "+fragment,()=>run(`
+      const heading=document.getElementById(arguments[0])?.getBoundingClientRect();
+      const header=document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash==="#"+arguments[0] && new URLSearchParams(location.search).get("tema")==="climate-territory" && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && !document.querySelector('[role="dialog"]'));
+    `,[fragment]));
+  }
+  console.log("Mobile Chrome 390px: waste comparison and municipal statistics found from Home and same-page global search.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: 'if (location.pathname.startsWith("/esplora/decisioni")) Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
