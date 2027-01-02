@@ -2588,6 +2588,21 @@ try {
   }
   console.log("Mobile Chrome 390px: municipal coverage separates unresolved places, general scope and publication limits.");
 
+  // An independently documented digital service has municipal scope, not a physical site.
+  const cloudRef = "progetto:C81C22001090006";
+  const cloudAct = "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/digitale/attopubblicato_2023_3_1159.pdf#page=1";
+  const cloudProject = civicEdition.records.find(r => r.id === cloudRef);
+  assert.ok(cloudProject && cloudProject.geoScope === "comunale" && cloudProject.placeIds.length === 0);
+  await request(session + "/url", "POST", { url: app + "/temi?rif=" + encodeURIComponent(cloudRef) });
+  await until("Digital project with municipal evidence, no physical site assumed", () => run(`
+    const card = document.querySelector('.ct-entry[data-focused="true"]');
+    const evidence = card?.querySelector('details[open]');
+    const source = evidence && [...evidence.querySelectorAll('a')].find(a => a.getAttribute('href') === arguments[0]);
+    return source?.getClientRects().length > 0 && source.innerText.includes('1159') &&
+      evidence.innerText.includes('ambito cittadino') && document.documentElement.scrollWidth <= innerWidth+1;
+  `, [cloudAct]));
+  console.log("Mobile Chrome 390px: documented municipal cloud service, exact original act and no invented location.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
   const pnrrHeader = ".pnrr-heading";
   const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';

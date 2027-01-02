@@ -32,6 +32,16 @@ Le ambiguità degli altri archivi rimangono un conteggio separato. Per le
 servono fonti sul luogo dell’intervento, non la sede dell’operatore. Un
 documento di un singolo lotto non localizza l’intero progetto multisito.
 
+Per il CUP `C81C22001090006`, la scheda comunale 3226 mantiene il riferimento
+alla determina R.G. 1159 del 7 novembre 2023, [pagina 1](https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/digitale/attopubblicato_2023_3_1159.pdf#page=1).
+Originale verificato il 2 gennaio 2027, SHA-256
+`97bbe16da60b838781bf227ece5c0852c402d4f12477da0ba28d83c8f613003b`.
+La domanda documenta la migrazione di 18 servizi dell’amministrazione: ambito
+funzionale comunale, non posizione di un datacenter o sede di un operatore.
+Il rimando alla fonte resta valido soltanto per CUP, scheda, attuatore,
+titolo e allegato corrispondenti. Nessuna attestazione di completamento.
+La copia OpenCUP stale non viene usata né citata come nuova prova di ambito.
+
 
 Le fasi qualificano il singolo riferimento. Un progetto può avere più atti con fasi e date diverse. Una liquidazione, la risoluzione di una segnalazione o l’assenza di aggiornamenti non certificano la fine dei lavori.
 
