@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2027-01-02",
+    branch: "dati",
+    kind: "addition",
+    title: "Otto fonti in più nel catalogo",
+    text: "Albo corrente, ISTAT, Assaeroporti, ISPRA, MIMIT e Open-Meteo: fonte originale, limiti e accesso ai dati.",
+    href: "/fonti-dati",
+    ref: 2905,
+  },
+  {
+    on: "2027-01-02",
     branch: "spesa",
     kind: "addition",
     title: "Stato delle copie OpenCUP",
