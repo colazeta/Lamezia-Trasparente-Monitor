@@ -14,6 +14,7 @@ export const SERVICE_FRAGMENT_IDS = {
   card: "civic-service-notice",
   voucher: "voucher-trasporto-scolastico",
   schoolEnrollment: "iscrizioni-scuola-2027-2028",
+  schoolMeals: "mensa-scolastica-2026-2027",
   tax: "rottamazione-quinquies",
   imu: "saldo-imu-2026",
   salvatore: "viabilita-via-ss-salvatore",
