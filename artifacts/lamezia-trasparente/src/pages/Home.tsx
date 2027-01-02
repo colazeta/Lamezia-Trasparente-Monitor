@@ -49,7 +49,7 @@ export function Home() {
     <div className="civic-service-home" data-motion={moving || undefined}>
       <PageMeta
         title="a Lumera — che cosa succede a Lamezia Terme"
-        description="Eventi, sedute del Comune e contratti recenti. Da qui si aprono atti, spesa pubblica, amministratori, mappe e tradizioni di Lamezia Terme."
+        description="Osservatorio civico indipendente dal Comune: eventi, sedute e contratti recenti. Da qui si aprono atti, spesa pubblica, amministratori, mappe e tradizioni di Lamezia Terme."
         path="/"
       />
       {isChristmasSeason(now) ? (
@@ -64,6 +64,9 @@ export function Home() {
         </section>
       )}
 
+      <div className="home-origin">
+        <Link href="/chi-siamo">Progetto civico indipendente dal Comune · Chi siamo</Link>
+      </div>
       <div className="home-today">
         <section className="oggi-week" aria-labelledby="home-week">
           <div className="home-today-head"><h2 id="home-week">Questa settimana</h2><Link href="/vivere-lamezia">Agenda</Link></div>

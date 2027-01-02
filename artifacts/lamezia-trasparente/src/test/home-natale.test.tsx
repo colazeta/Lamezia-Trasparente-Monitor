@@ -53,5 +53,9 @@ it("apre la pagina iniziale e porta alla sezione Natale", () => {
       .getByRole("link", { name: "Natale lametino" })
       .getAttribute("href"),
   ).toBe("/natale");
+  const identity = screen.getByRole("link", { name: /Progetto civico indipendente dal Comune/ });
+  expect(identity).toBeVisible();
+  expect(identity).toHaveAttribute("href", "/chi-siamo");
+  expect(scene).not.toContainElement(identity);
   expect(document.querySelector(".civic-panorama")).toBeNull();
 });
