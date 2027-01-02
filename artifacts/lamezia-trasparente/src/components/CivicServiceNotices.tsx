@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, CalendarClock, ExternalLink, Info } from "lucide-re
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { isCurrent, romeDay } from "@/lib/scadenze";
 import { PIAO_CONSULTATION } from "@/lib/piao/consultazione";
+import { SCHOOL_ENROLLMENT, schoolOnlinePhase } from "@/lib/schoolEnrollment";
 import { isServiceFragment, SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
 import "./civicServiceNotices.css";
 
@@ -116,6 +117,30 @@ function CartaDedicataNotice() {
           Scadenza su INPS <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
       </div>
+    </section>
+  );
+}
+
+function SchoolEnrollmentNotice({ now = new Date() }: { now?: Date } = {}) {
+  const phase = schoolOnlinePhase(now);
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.schoolEnrollment} aria-labelledby="iscrizioni-scuola-title" className="service-notice">
+      <p className="eyebrow text-primary">Scuola · indicazioni nazionali del Ministero</p>
+      <h2 id="iscrizioni-scuola-title" className="title-block mt-2 text-foreground">Iscrizioni scolastiche 2027/2028</h2>
+      <p className="mt-2 text-sm font-semibold text-foreground" aria-live="polite">{phase === "before" ? "Iscrizioni online non ancora aperte." : phase === "open" ? "Finestra online in corso secondo il calendario ministeriale." : "Finestra online conclusa secondo il calendario ministeriale."}</p>
+      <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Classi prime di primaria e secondarie statali:</strong> su Unica dalle <time dateTime={SCHOOL_ENROLLMENT.onlineOpens}>8:00 del 12 gennaio 2027</time> alle <time dateTime={SCHOOL_ENROLLMENT.onlineCloses}>20:00 del 16 febbraio 2027</time> (ora italiana). Accesso con SPID, CIE, CNS o eIDAS. Per le paritarie la procedura online vale se la scuola aderisce.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Scuola dell’infanzia:</strong> domanda cartacea alla scuola prescelta, dal <time dateTime={SCHOOL_ENROLLMENT.start}>12 gennaio</time> al <time dateTime={SCHOOL_ENROLLMENT.end}>16 febbraio 2027</time>. Usa la scheda A allegata alla nota ministeriale; verifica gli orari con la segreteria. L’orario delle 20:00 riguarda soltanto la procedura online, non attesta un orario di chiusura degli uffici.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">È possibile indicare fino a due scuole alternative nella domanda online; le segreterie possono assistere chi non dispone degli strumenti digitali. Iscrizione non equivale ad ammissione; per i percorsi particolari valgono le indicazioni della circolare. Non si tratta delle iscrizioni ai nidi comunali.</p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={SCHOOL_ENROLLMENT.unica}>Piattaforma Unica: iscrizioni<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+        <a className={sourceClass} href={SCHOOL_ENROLLMENT.notice}>Ufficio scolastico regionale: nota e scheda A<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+        <a className={sourceClass} href={SCHOOL_ENROLLMENT.circular}>Circolare MIM 222952 del 22 dicembre (PDF)<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+      </div>
+      <p className="mt-1 text-xs text-muted-foreground">Calendario nazionale pubblicato il 23 dicembre 2026 dall’USR Calabria. Fonte consultata il 2 gennaio 2027; disponibilità dei singoli plessi non verificata.</p>
     </section>
   );
 }
@@ -668,6 +693,14 @@ const services = [
     Content: BusinessDamageContributionNotice,
   },
   {
+    key: "schoolEnrollment",
+    start: SCHOOL_ENROLLMENT.published,
+    end: SCHOOL_ENROLLMENT.end,
+    title: "Iscrizioni scolastiche 2027/2028",
+    action: "Termine di iscrizione",
+    Content: SchoolEnrollmentNotice,
+  },
+  {
     key: "voucher",
     start: VOUCHER_NOTICE_DATE,
     end: VOUCHER_DEADLINE_DATE,
@@ -803,6 +836,11 @@ export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
           ? { ...service, agendaDate: MARKET_DAY }
           : { ...service, agendaDate: null, action: "Sostituito il mercato del 6 gennaio" };
       }
+      if (service.key === "schoolEnrollment") {
+        const phase = schoolOnlinePhase(now);
+        const action = phase === "before" ? "Apertura il 12 gennaio; online dalle 8:00" : phase === "open" ? "Online entro le 20:00; infanzia in segreteria" : "Online concluse; infanzia: verifica gli orari della scuola";
+        return { ...service, agendaDate: service.end, action };
+      }
       // No date stamp for editorial windows or the relative rental term.
       return { ...service, agendaDate: "withoutAgendaDate" in service ? null : service.end };
     })
@@ -875,7 +913,7 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
         </a>
       </div>
       <div className="service-list">
-        {visible.map(({ key, Content }) => <Content key={key} />)}
+        {visible.map(({ key, Content }) => key === "schoolEnrollment" ? <SchoolEnrollmentNotice key={key} now={now} /> : <Content key={key} />)}
       </div>
     </div>
   );
