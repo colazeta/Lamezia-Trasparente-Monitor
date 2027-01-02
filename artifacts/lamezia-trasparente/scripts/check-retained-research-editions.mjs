@@ -16,7 +16,13 @@ test('Four exact seed editions, 28 distributions at stable URLs and no latest ch
  const first=retain(publicRoot,archive);assert.equal(first.length,4);assert.ok(first.every(x=>x.retained));
  assert.ok(retain(publicRoot,archive).every(x=>!x.retained));const entries=materialise(archive,publicRoot);
  assert.equal(entries.length,4);assert.deepEqual(readFileSync(join(publicRoot,'ricerca/manifest.json')),original);
- for(const row of entries){const current=manifest(publicRoot).datasets.find(x=>x.id===row.id);for(const field of Object.keys(row.distributions))assert.deepEqual(readFileSync(join(publicRoot,row.distributions[field])),readFileSync(join(publicRoot,current[field])));}
+ for(const row of entries){
+   const current=manifest(publicRoot).datasets.find(x=>x.id===row.id);
+   const receipt=JSON.parse(readFileSync(join(publicRoot,row.receipt)));
+   assert.deepEqual(receipt.immutableDistributions,row.distributions);
+   assert.equal(receipt.entry.csv,current.csv);
+   for(const field of Object.keys(row.distributions))assert.deepEqual(readFileSync(join(publicRoot,row.distributions[field])),readFileSync(join(publicRoot,current[field])));
+ }
  assert.deepEqual(materialise(archive,publicRoot),entries);
 });
 test('New edition retains old bytes under same immutable URL, latest changes',t=>{
@@ -60,4 +66,11 @@ test('Build refuses unlisted stale editions or an empty archive',t=>{
  assert.throws(()=>verifyBuildArchive(archive,publicRoot,dist),/Unexpected archive edition output/);
  rmSync(archive,{recursive:true});mkdirSync(archive);
  assert.throws(()=>materialise(archive,publicRoot),/No retained research editions/);
+});
+
+test('Receipt cannot substitute current or external URLs for immutable paths',t=>{
+ const {publicRoot,archive}=fixture(t);const first=retain(publicRoot,archive)[0];
+ const file=join(archive,first.id,first.digest,'edition.json');const receipt=JSON.parse(readFileSync(file));
+ receipt.immutableDistributions.csv=receipt.entry.csv;writeFileSync(file,JSON.stringify(receipt));
+ assert.throws(()=>materialise(archive,publicRoot),/Archive receipt links mismatch/);
 });

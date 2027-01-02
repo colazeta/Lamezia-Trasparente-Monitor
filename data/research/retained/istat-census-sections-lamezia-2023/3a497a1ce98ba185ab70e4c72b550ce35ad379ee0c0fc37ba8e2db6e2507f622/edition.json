@@ -66,5 +66,15 @@
     "xlsx": "/ricerca/istat-census-sections-lamezia-2023/istat-census-sections-lamezia-2023.xlsx",
     "zip": "/ricerca/istat-census-sections-lamezia-2023/istat-census-sections-lamezia-2023.zip"
   },
+  "immutableDistributions": {
+    "csv": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/istat-census-sections-lamezia-2023.csv",
+    "data": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/data.json",
+    "dictionary": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/dictionary.csv",
+    "metadata": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/metadata.json",
+    "quality": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/quality.json",
+    "xlsx": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/istat-census-sections-lamezia-2023.xlsx",
+    "zip": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/istat-census-sections-lamezia-2023.zip"
+  },
+  "note": "entry conserva il descrittore della copia corrente al momento della conservazione; per questa edizione usare immutableDistributions.",
   "schemaVersion": 1
 }

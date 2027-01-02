@@ -68,7 +68,7 @@ export function ResearchEditions() {
                     aria-label={`${format.toUpperCase()} · ${row.title} · copia ${row.bundleSha256.slice(0, 12)}`}>
                     <Download size={16} aria-hidden="true" />{format === "xlsx" ? "Excel" : format.toUpperCase()}
                   </a>)}
-                  <a href={pathFor(row, "edition.json")} download aria-label={`Ricevuta · ${row.title} · copia ${row.bundleSha256.slice(0, 12)}`}>Ricevuta</a>
+                  <a href={pathFor(row, "edition.json")} target="_blank" rel="noopener noreferrer" aria-label={`Ricevuta · ${row.title} · copia ${row.bundleSha256.slice(0, 12)}`}>Ricevuta</a>
                 </div>
               </li>)}
             </ul>}

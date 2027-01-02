@@ -11,6 +11,6 @@ node scripts/retain-research-editions.mjs retain public ../../data/research/reta
 pnpm run ricerca
 node --test scripts/check-retained-research-editions.mjs
 ```
-Confrontare i file e i metadati con la fonte e con la copia pubblica prima di proporre il nuovo commit. La build non crea automaticamente delle nuove edizioni: materializza solo quelle già approvate nel repository. La normale revisione e le verifiche di build rimangono obbligatorie. I link alla copia corrente non cambiano.
+Confrontare i file e i metadati con la fonte e con la copia pubblica prima di proporre il nuovo commit. La build non crea automaticamente delle nuove edizioni: materializza solo quelle già approvate nel repository. La normale revisione e le verifiche di build rimangono obbligatorie. I link alla copia corrente non cambiano. Nella ricevuta, `entry` conserva il descrittore originale di quella copia; `immutableDistributions` contiene i riferimenti stabili all’edizione conservata.
 
 Impronta del manifesto generato confrontato il 2 gennaio 2027: `b4c8574b05578aece373622e57002dc3c61153bd5429fa474a473f1365b16ae0`. Riscontro documentato in #2523.

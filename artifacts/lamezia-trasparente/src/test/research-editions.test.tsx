@@ -33,6 +33,9 @@ describe("Research editions", () => {
     const links = within(results).getAllByRole("link", { name: /^ZIP ·/ });
     expect(links[0]).toHaveAttribute("href", "/ricerca/edizioni/" + first.id + "/" + first.bundleSha256 + "/" + first.id + ".zip");
     expect(links[1]).toHaveAttribute("href", "/ricerca/edizioni/" + second.id + "/" + second.bundleSha256 + "/" + second.id + ".zip");
+    const receipt = within(results).getAllByRole("link", { name: /^Ricevuta ·/ })[0];
+    expect(receipt).toHaveAttribute("target", "_blank");
+    expect(receipt).not.toHaveAttribute("download");
     fireEvent.click(button);
     expect(results).not.toBeVisible();
   });

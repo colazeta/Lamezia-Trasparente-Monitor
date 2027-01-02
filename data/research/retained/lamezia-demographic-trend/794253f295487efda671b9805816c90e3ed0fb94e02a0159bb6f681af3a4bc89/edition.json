@@ -42,5 +42,15 @@
     "xlsx": "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.xlsx",
     "zip": "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.zip"
   },
+  "immutableDistributions": {
+    "csv": "/ricerca/edizioni/lamezia-demographic-trend/794253f295487efda671b9805816c90e3ed0fb94e02a0159bb6f681af3a4bc89/lamezia-demographic-trend.csv",
+    "data": "/ricerca/edizioni/lamezia-demographic-trend/794253f295487efda671b9805816c90e3ed0fb94e02a0159bb6f681af3a4bc89/data.json",
+    "dictionary": "/ricerca/edizioni/lamezia-demographic-trend/794253f295487efda671b9805816c90e3ed0fb94e02a0159bb6f681af3a4bc89/dictionary.csv",
+    "metadata": "/ricerca/edizioni/lamezia-demographic-trend/794253f295487efda671b9805816c90e3ed0fb94e02a0159bb6f681af3a4bc89/metadata.json",
+    "quality": "/ricerca/edizioni/lamezia-demographic-trend/794253f295487efda671b9805816c90e3ed0fb94e02a0159bb6f681af3a4bc89/quality.json",
+    "xlsx": "/ricerca/edizioni/lamezia-demographic-trend/794253f295487efda671b9805816c90e3ed0fb94e02a0159bb6f681af3a4bc89/lamezia-demographic-trend.xlsx",
+    "zip": "/ricerca/edizioni/lamezia-demographic-trend/794253f295487efda671b9805816c90e3ed0fb94e02a0159bb6f681af3a4bc89/lamezia-demographic-trend.zip"
+  },
+  "note": "entry conserva il descrittore della copia corrente al momento della conservazione; per questa edizione usare immutableDistributions.",
   "schemaVersion": 1
 }

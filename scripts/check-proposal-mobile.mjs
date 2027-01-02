@@ -1142,8 +1142,8 @@ try {
     const list=document.querySelector("#edizioni-ricerca-lista ul");
     const rows=[...(list?.children??[])];
     return rows.length>=4 && rows.every(row=> {
-      const links=[...row.querySelectorAll("a[download]")];
-      return links.length===4 && links.every(a=>
+      const links=[...row.querySelectorAll("a")];
+      return links.length===4 && row.querySelectorAll("a[download]").length===3 && links.every(a=>
         new RegExp("^/ricerca/edizioni/[a-z0-9-]+/[a-f0-9]{64}/").test(a.getAttribute("href")) &&
         a.getBoundingClientRect().height>=44 && a.getBoundingClientRect().right<=innerWidth+1);
     }) && document.documentElement.scrollWidth<=innerWidth+1;

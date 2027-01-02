@@ -41,5 +41,15 @@
     "xlsx": "/ricerca/lamezia-tourist-stays-2025/lamezia-tourist-stays-2025.xlsx",
     "zip": "/ricerca/lamezia-tourist-stays-2025/lamezia-tourist-stays-2025.zip"
   },
+  "immutableDistributions": {
+    "csv": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/lamezia-tourist-stays-2025.csv",
+    "data": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/data.json",
+    "dictionary": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/dictionary.csv",
+    "metadata": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/metadata.json",
+    "quality": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/quality.json",
+    "xlsx": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/lamezia-tourist-stays-2025.xlsx",
+    "zip": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/lamezia-tourist-stays-2025.zip"
+  },
+  "note": "entry conserva il descrittore della copia corrente al momento della conservazione; per questa edizione usare immutableDistributions.",
   "schemaVersion": 1
 }

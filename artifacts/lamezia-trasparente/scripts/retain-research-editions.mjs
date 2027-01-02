@@ -15,6 +15,15 @@ const canonical=value=>Array.isArray(value)?value.map(canonical):value!==null&&t
 const encode=value=>JSON.stringify(canonical(value),null,2)+'\n';
 const editionHash=entry=>hash(encode({schemaVersion:1,entry}));
 const names=id=>({csv:id+'.csv',zip:id+'.zip',data:'data.json',xlsx:id+'.xlsx',dictionary:'dictionary.csv',quality:'quality.json',metadata:'metadata.json'});
+function immutableLinks(id,digest){
+  const base='/ricerca/edizioni/'+id+'/'+digest+'/';
+  return Object.fromEntries(fields.map(f=>[f,base+names(id)[f]]));
+}
+function receiptFor(entry,digest){
+  return {schemaVersion:1,bundleSha256:digest,
+    note:'entry conserva il descrittore della copia corrente al momento della conservazione; per questa edizione usare immutableDistributions.',
+    immutableDistributions:immutableLinks(entry.id,digest),entry};
+}
 
 function checkEntry(entry){
   assert.ok(idPattern.test(entry.id)&&/^[a-f0-9]{12}$/.test(entry.version),'Invalid edition identifier');
@@ -41,6 +50,7 @@ function verifyEdition(folder,id,digest){
   const receipt=JSON.parse(safeFile(join(folder,'edition.json')));
   assert.equal(receipt.schemaVersion,1);assert.equal(receipt.bundleSha256,digest);
   assert.equal(receipt.entry.id,id);assert.equal(editionHash(receipt.entry),digest,'Archive descriptor mismatch');
+  assert.deepEqual(receipt,receiptFor(receipt.entry,digest),'Archive receipt links mismatch');
   const bytes=bytesFor(receipt.entry,folder);
   assert.deepEqual(readdirSync(folder).sort(),[...Object.keys(bytes),'edition.json'].sort(),'Unexpected archive files');
   return {receipt,bytes};
@@ -67,7 +77,7 @@ export function retain(publicRoot,archiveRoot){
     const stage=mkdtempSync(join(idRoot,'.retain-'));
     try{
       for(const [name,body] of Object.entries(bytes))writeFileSync(join(stage,name),body,{flag:'wx'});
-      writeFileSync(join(stage,'edition.json'),encode({schemaVersion:1,bundleSha256:digest,entry}),{flag:'wx'});
+      writeFileSync(join(stage,'edition.json'),encode(receiptFor(entry,digest)),{flag:'wx'});
       verifyEdition(stage,entry.id,digest);
       // Atomic same-filesystem move; never replace an existing edition.
       assert.ok(!existsSync(folder),'Edition already exists');renameSync(stage,folder);
@@ -107,7 +117,7 @@ export function materialise(archiveRoot,publicRoot){
     const base='/ricerca/edizioni/'+id+'/'+digest+'/';
     catalogue.push({id,version:receipt.entry.version,bundleSha256:digest,title:receipt.entry.title,period:receipt.entry.period,
       receipt:base+'edition.json',distributionSha256:receipt.entry.distributionSha256,
-      distributions:Object.fromEntries(fields.map(f=>[f,base+names(id)[f]]))});
+      distributions:receipt.immutableDistributions});
   }
   const body=encode({schemaVersion:1,editions:catalogue});const path=join(target,'manifest.json');
   if(existsSync(path))safeFile(path);
@@ -136,7 +146,7 @@ export function verifyBuildArchive(archiveRoot,publicRoot,distRoot){
       const entry=original.receipt.entry,base='/ricerca/edizioni/'+id+'/'+digest+'/';
       expected.push({id,version:entry.version,bundleSha256:digest,title:entry.title,period:entry.period,
         receipt:base+'edition.json',distributionSha256:entry.distributionSha256,
-        distributions:Object.fromEntries(fields.map(f=>[f,base+names(id)[f]]))});
+        distributions:original.receipt.immutableDistributions});
     }
   }
   assert.ok(expected.length>0,'No retained research editions');

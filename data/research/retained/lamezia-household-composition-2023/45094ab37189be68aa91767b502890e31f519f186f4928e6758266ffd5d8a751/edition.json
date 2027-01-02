@@ -49,5 +49,15 @@
     "xlsx": "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.xlsx",
     "zip": "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.zip"
   },
+  "immutableDistributions": {
+    "csv": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/lamezia-household-composition-2023.csv",
+    "data": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/data.json",
+    "dictionary": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/dictionary.csv",
+    "metadata": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/metadata.json",
+    "quality": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/quality.json",
+    "xlsx": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/lamezia-household-composition-2023.xlsx",
+    "zip": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/lamezia-household-composition-2023.zip"
+  },
+  "note": "entry conserva il descrittore della copia corrente al momento della conservazione; per questa edizione usare immutableDistributions.",
   "schemaVersion": 1
 }
