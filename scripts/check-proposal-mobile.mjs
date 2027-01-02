@@ -2603,6 +2603,21 @@ try {
   `, [cloudAct]));
   console.log("Mobile Chrome 390px: documented municipal cloud service, exact original act and no invented location.");
 
+  const wasteRef = "progetto:C81E23000070006";
+  const wasteAct = "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/miglioramento-raccolta-differenziata-citt-di-lamezia-terme-attraverso-strutture-intelligenti/copia_delibera_n_190_prop_2025_1657_1.pdf#page=2";
+  const wasteProject = civicEdition.records.find(r => r.id === wasteRef);
+  assert.ok(wasteProject && wasteProject.geoScope === "comunale" && wasteProject.placeIds.length === 0);
+  await request(session + "/url", "POST", { url: app + "/temi?rif=" + encodeURIComponent(wasteRef) });
+  await until("Waste network with municipal evidence, sites not asserted", () => run(`
+    const card = document.querySelector('.ct-entry[data-focused="true"]');
+    const evidence = card?.querySelector('details[open]');
+    const source = evidence && [...evidence.querySelectorAll('a')].find(a => a.getAttribute('href') === arguments[0]);
+    return source?.getClientRects().length > 0 && source.innerText.includes('190') &&
+      source.innerText.includes('siti puntuali non attestati') &&
+      evidence.innerText.includes('ambito cittadino') && document.documentElement.scrollWidth <= innerWidth+1;
+  `, [wasteAct]));
+  console.log("Mobile Chrome 390px: documented service network, no invented installation sites.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
   const pnrrHeader = ".pnrr-heading";
   const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';

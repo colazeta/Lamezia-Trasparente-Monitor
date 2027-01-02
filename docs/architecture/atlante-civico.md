@@ -42,6 +42,15 @@ Il rimando alla fonte resta valido soltanto per CUP, scheda, attuatore,
 titolo e allegato corrispondenti. Nessuna attestazione di completamento.
 La copia OpenCUP stale non viene usata né citata come nuova prova di ambito.
 
+Per il CUP `C81E23000070006`, la scheda comunale 3311 rimanda alla D.G.C. 190
+del 4 giugno 2025, [pagina 2](https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/miglioramento-raccolta-differenziata-citt-di-lamezia-terme-attraverso-strutture-intelligenti/copia_delibera_n_190_prop_2025_1657_1.pdf#page=2),
+con CUP e approvazione del progetto a pagina 4. Originale verificato il 2 gennaio
+2027, SHA-256 `bb5c4e298fc56600d156f0864da70bef3a59a1f9f84ed3f944a9abb52bfe1606`.
+L'atto descrive una rete di isole intelligenti, soprattutto nelle aree periferiche,
+e il miglioramento del servizio sul territorio comunale: non attesta siti di
+installazione puntuali, estensione a tutte le strade o avvenuta consegna.
+I criteri di corrispondenza e revoca del rimando sono gli stessi del cloud.
+
 
 Le fasi qualificano il singolo riferimento. Un progetto può avere più atti con fasi e date diverse. Una liquidazione, la risoluzione di una segnalazione o l’assenza di aggiornamenti non certificano la fine dei lavori.
 
