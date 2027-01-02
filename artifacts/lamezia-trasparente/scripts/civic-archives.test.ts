@@ -13,6 +13,7 @@ import { stops } from "../src/pages/busStops";
 import { codedReferences } from "../src/lib/civicCodes";
 import { filterAtlas, identity } from "../../../lib/civic-atlas/src/query";
 import awards from "../src/data/generated/incarichimetroAwards.json";
+import payments from "../src/data/generated/pnrrPagamenti.json";
 
 const raw = Object.fromEntries([...registeredPlaces()].map((p) => [p.id, p]));
 addCadastralContexts(raw);
@@ -131,4 +132,45 @@ test("coded place links open the exact reconciled procurement record, not a gene
     assert.equal(filterAtlas(fixture, target.searchParams)[0], chosen);
   }
   assert.equal(rows.some((r) => r.id === third), false);
+});
+
+
+test("coded archive diagnostics partition omissions without changing any places or exposing record-level reasons", () => {
+  const cigs = [...new Set(awards.records.map((r) => r.cig))].slice(0, 7);
+  const cups = payments.projects.slice(0, 3).map((r) => r.cup);
+  const source = { label: "Fonte di prova", url: "https://example.org/atto" };
+  const base = { title: "Riferimento di prova", href: "/contratti/fixture", sources: [source] };
+  const geoIds = ["quartiere:nicastro"];
+  const contract = (i: number) => ({ ...base, kind: "contratto" as const, id: "contratto:" + cigs[i] });
+  const project = (i: number) => ({ ...base, kind: "progetto" as const, id: "progetto:" + cups[i] });
+  const fixture = buildCivicIndex([
+    { ...contract(0), geoIds },
+    contract(1),
+    { ...contract(2), title: "Servizio di tesoreria" },
+    { ...contract(3), citywide: true },
+    { ...contract(4), noGeo: true },
+    { ...contract(5), kind: "delibera" },
+    { ...contract(6), geoIds },
+    { ...project(0), geoIds, funding: { cup: cups[0], funded: 1000, asOf: "2026-01-01", source } },
+    { ...project(1), geoIds },
+    { ...project(2), citywide: true, funding: { cup: cups[2], funded: 1000, asOf: "2026-01-01", source } },
+  ], "diagnostic");
+  // Simulate an unsafe link in a stale client edition; the builder rejects it.
+  fixture.records.find((r) => r.id === "contratto:" + cigs[6])!.href = "javascript:void(0)";
+  const before = JSON.stringify(fixture);
+  const { references, coverage } = codedReferences(fixture);
+  assert.equal(coverage.gare.linked, 1);
+  assert.deepEqual(coverage.gare.unlinked, {
+    da_verificare: 1, generale: 1, comunale: 1, limitato: 1, tipo_diverso: 1,
+    non_pubblicabile: 1, identita_assente: coverage.gare.examined - cigs.length,
+  });
+  assert.equal(coverage.pagamenti.linked, 1);
+  assert.deepEqual(coverage.pagamenti.unlinked, {
+    finanziamento: 1, comunale: 1, identita_assente: coverage.pagamenti.examined - cups.length,
+  });
+  for (const c of [coverage.gare, coverage.pagamenti])
+    assert.equal(Object.values(c.unlinked!).reduce((a, b) => a + b, 0) + c.linked, c.examined);
+  assert.deepEqual(references.map((r) => r.id), [cigs[0], cups[0]]);
+  assert.equal(JSON.stringify(fixture), before);
+  assert.doesNotMatch(JSON.stringify(coverage), /fixture|javascript|example.org/);
 });

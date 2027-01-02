@@ -2566,6 +2566,28 @@ try {
     `, [procurement.source]));
   console.log("Mobile Chrome 390px: precise procurement reference from the location, source retained and 44px touch targets.");
 
+  // Aggregate coverage distinguishes true source gaps from general scope and limits.
+  const coverageSummary = 'details.tm-relations:has(> ul > li[data-coverage="gare"]) > summary';
+  await request(session + "/url", "POST", { url: app + "/temi?luogo=comune%3A079160" });
+  await until("Municipal archive coverage disclosure", () => has(coverageSummary));
+  await checkLayout(coverageSummary); await tap(coverageSummary);
+  for (const key of ["gare", "pagamenti"]) {
+    const coverage = civicEdition.archiveIndex.coverage[key];
+    const reasonLabels = { da_verificare: "da localizzare", generale: "senza sede specifica",
+      comunale: "ambito comunale", limitato: "dati limitati", identita_assente: "identità assente",
+      tipo_diverso: "tipo non corrispondente", finanziamento: "finanziamento non riconciliato",
+      non_pubblicabile: "rimando non pubblicabile" };
+    assert.ok(coverage.unlinked);
+    assert.equal(Object.values(coverage.unlinked).reduce((a,b) => a+b, 0)+coverage.linked, coverage.examined);
+    const expected = Object.entries(coverage.unlinked).filter(([,n]) => n > 0).map(([reason,n]) => n + " " + reasonLabels[reason]);
+    await until("All disjoint coverage reasons visible for " + key, () => run(`
+      const row = document.querySelector('[data-coverage="' + arguments[0] + '"]');
+      return row?.getClientRects().length > 0 && row.innerText.includes(arguments[1]) &&
+        arguments[2].every(label => row.innerText.includes(label)) && document.documentElement.scrollWidth <= innerWidth+1;
+    `, [key, coverage.linked + " su " + coverage.examined, expected]));
+  }
+  console.log("Mobile Chrome 390px: municipal coverage separates unresolved places, general scope and publication limits.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
   const pnrrHeader = ".pnrr-heading";
   const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';
