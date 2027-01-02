@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2027-01-02",
+    branch: "spesa",
+    kind: "addition",
+    title: "Stato delle copie OpenCUP",
+    text: "Ogni progetto PNRR mostra subito se la scheda OpenCUP è acquisita, conservata o ancora da acquisire.",
+    href: "/pnrr",
+    ref: 2902,
+  },
+  {
+    on: "2027-01-02",
     branch: "dati",
     kind: "addition",
     title: "Copertura dell’archivio carburanti",
