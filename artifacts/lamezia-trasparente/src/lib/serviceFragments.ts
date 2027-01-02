@@ -9,6 +9,7 @@ export const SERVICE_FRAGMENT_IDS = {
   welfare: "tavoli-tematici-welfare",
   welfareTraining: "formazione-welfare-di-comunita",
   cie: "carta-identita-cartacea-2027",
+  levyRegister: "lista-leva-2010",
   fees: "diritti-segreteria-sue-suap",
   card: "civic-service-notice",
   voucher: "voucher-trasporto-scolastico",

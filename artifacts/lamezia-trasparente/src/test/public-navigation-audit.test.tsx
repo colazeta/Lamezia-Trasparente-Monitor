@@ -243,7 +243,7 @@ describe("public navigation audit", () => {
       housing:"una casa per tutti", market:"mercato Misiani", piao:"consultazione PIAO",
       piaoInclusion:"PIAO inclusione", rent:"contributo affitto", poverty:"esiti povertà",
       welfareTraining:"welfare formazione", welfare:"tavoli tematici",
-      fees:"tariffario SUAP", cie:"carta identità cartacea",
+      fees:"tariffario SUAP", cie:"carta identità cartacea", levyRegister:"lista di leva 2010",
     } as const;
     expect(SERVICE_NOTICE_META.map(n=>n.key).sort()).toEqual(Object.keys(SERVICE_FRAGMENT_IDS).sort());
     const allMatches = (query:string, now:Date) => {
@@ -262,7 +262,7 @@ describe("public navigation audit", () => {
       expect(allMatches(queries[notice.key],after),notice.key).not.toContain(href);
     }
     const now=new Date("2027-01-02T12:00:00+01:00");
-    for(const [query,key] of [["voucher trasporto scolastico","voucher"],["contributo affitto","rent"],["carta identità cartacea","cie"],["mercato Misiani","market"],["tariffario SUAP","fees"]] as const) {
+    for(const [query,key] of [["voucher trasporto scolastico","voucher"],["contributo affitto","rent"],["carta identità cartacea","cie"],["mercato Misiani","market"],["tariffario SUAP","fees"],["lista di leva 2010","levyRegister"]] as const) {
       expect(findSections(query,now)?.shortcut?.href,query).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS[key]);
     }
     for(const query of ["affitti","scuola","PIAO","natale insieme","orari uffici","via trento"]) {

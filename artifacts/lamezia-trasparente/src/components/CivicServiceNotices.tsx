@@ -7,7 +7,7 @@ import { SCHOOL_ENROLLMENT, schoolOnlinePhase } from "@/lib/schoolEnrollment";
 import { isServiceFragment, SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
 import {
   SERVICE_NOTICE_META, isServiceNoticeCurrent,
-  AEP_DEADLINE_DATE, DEADLINE_DATE, FEES_NOTICE_DATE, HOLIDAY_DEADLINE_DATE, HOUSING_UPDATE_DATE, IMU_DEADLINE_DATE, INCLUSION_DEADLINE, OFFICE_NOTICE_END, POVERTY_UPDATE_DATE, RENT_CERTIFICATE_END, ROTTAMAZIONE_DEADLINE_DATE, SALVATORE_END_DATE, VOUCHER_DEADLINE_DATE, WELFARE_TRAINING_DEADLINE, WELFARE_UPDATE_DATE,
+  AEP_DEADLINE_DATE, DEADLINE_DATE, FEES_NOTICE_DATE, HOLIDAY_DEADLINE_DATE, HOUSING_UPDATE_DATE, IMU_DEADLINE_DATE, INCLUSION_DEADLINE, LEVY_NOTICE_DATE, LEVY_CHECKED_DATE, OFFICE_NOTICE_END, POVERTY_UPDATE_DATE, RENT_CERTIFICATE_END, ROTTAMAZIONE_DEADLINE_DATE, SALVATORE_END_DATE, VOUCHER_DEADLINE_DATE, WELFARE_TRAINING_DEADLINE, WELFARE_UPDATE_DATE,
 } from "@/lib/serviceNoticeRegistry";
 import "./civicServiceNotices.css";
 
@@ -51,6 +51,7 @@ const WELFARE_TRAINING_NOTICE = "https://comune.lamezia-terme.cz.it/it/eventi/73
 const FEES_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2100240";
 const FEES_TABLE = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/adeguamento-diritti-di-segreteria_delibera-311_2026.pdf";
 const FEES_RESOLUTION = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/dlg_00311_21-12-2026.pdf";
+const LEVY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/formazione-della-lista-di-leva-giovani-nati-nel-2010";
 const CIE_TRANSITION_END = "2027-12-31";
 const CIE_MUNICIPAL_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/115171/avviso-carte-di-identita-cartacee";
 const CIE_PROROGA = "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26G00265&atto.dataPubblicazioneGazzetta=2026-12-31&atto.tipoProvvedimento=DECRETO-LEGGE";
@@ -646,6 +647,24 @@ function PaperIdentityNotice() {
   );
 }
 
+function LevyRegisterNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.levyRegister} aria-labelledby="lista-leva-title" className="service-notice">
+      <p className="eyebrow text-primary">Anagrafe · manifesto del Comune</p>
+      <h2 id="lista-leva-title" className="title-block mt-2 text-foreground">Lista di leva 2010</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Per i giovani di sesso maschile che compiono 17 anni nel 2027, il manifesto richiede l’iscrizione.
+      </p>
+      <p className="mt-2 text-sm font-semibold text-foreground">Non è una convocazione al servizio militare.</p>
+      <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">Vale il domicilio legale; genitori e tutori curano l’iscrizione. Il manifesto non indica un termine.</p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={LEVY_NOTICE}>Avviso e manifesto del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+      </div>
+      <p className="mt-1 text-xs text-muted-foreground">Per istruzioni: Ufficio comunale di leva. Manifesto del <time dateTime={LEVY_NOTICE_DATE}>22 dicembre 2026</time> · verificato il <time dateTime={LEVY_CHECKED_DATE}>2 gennaio 2027</time>.</p>
+    </section>
+  );
+}
+
 const serviceContent = {
   tax: RottamazioneNotice,
   imu: ImuBalanceNotice,
@@ -666,6 +685,7 @@ const serviceContent = {
   welfare: WelfareTablesUpdate,
   fees: UpdatedFeesNotice,
   cie: PaperIdentityNotice,
+  levyRegister: LevyRegisterNotice,
 } as const;
 
 export function visibleServices(now: Date) {
