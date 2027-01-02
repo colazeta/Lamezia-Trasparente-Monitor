@@ -107,3 +107,43 @@ build. L'indirizzo di un nodo è quello della sua pagina, `/albo/albo-2026-4294`
 L'argomento viene dalle parole dell'oggetto, non da una lettura dell'atto.
 Notifiche, stato civile e voci non riconosciute hanno solo numero, date e tipo.
 `scripts/semantic/validate.py` controlla il grafo con le forme SHACL del profilo.
+
+### Recupero della fotografia aggregata da una lettura attestata del registro
+
+I flussi registro e aggregato hanno code di revisione indipendenti. La
+lettura del registro passa comunque da `checkedExport` e la diagnostica
+`vocabularyGaps` conta i campi originali della griglia, non i tipi editoriali
+del registro. Quando il registro ha una nuova lettura completa ma la
+fotografia aggregata rimane indietro, il recupero **offline** non richiede una
+seconda interrogazione della fonte:
+
+1. Verificare che il run nativo su main sia riuscito e che il log del job e lo
+   ZIP dell'artefatto registro appartengano a quel run. Registrare gli ID
+   run/job/artefatto, il digest dello ZIP attestato nel log, il CRC, i byte
+   esatti del JSON di riepilogo nativo (senza prefissi temporali del log) e
+   del registro estratto. Non acquisire righe sorgente, oggetti o nomi.
+2. Preparare un manifest locale con gli identificativi numerici positivi,
+   `schemaVersion: 1`, `summarySha256`, `registerSha256` e l'istante
+   `observedAt` attestato dal run (non l'ora di recupero).
+3. Eseguire `node scripts/albo-registry-aggregate-recovery.mjs summary.json registro.json evidence.json receipt.json`.
+   Rifiuta artefatti rimasti alla lettura precedente (`changed: false`),
+   contatori incompatibili, categorie originali ambigue o non riconosciute,
+   digest non coincidenti e presenze attive non appartenenti al flusso
+   JCityGov. Emette esclusivamente il JSON aggregato conforme allo schema
+   corrente, con la stessa soglia minima 5 e data della lettura.
+4. Questa è una ricevuta candidata, non una pubblicazione. Verificare
+   `shouldReplaceSnapshot` contro la copia corrente, età inferiore a 24 ore,
+   assenza di una proposta più recente, revisione indipendente, controlli
+   previsti e riscontro sul sito. Se manca una prova, attendere il flusso
+   nativo aggregato. Nessuna nuova automazione o mutazione di produzione
+   è introdotta dal comando offline.
+
+Collaudo del 2 gennaio 2027: dal run 53221213442, job 164812043967,
+artefatto 18433384852, la lettura delle 01:12 italiane (184 attivi, 1.271
+registrati, zero aggiunte) riproduce byte per byte il blob aggregato
+`1dc96ddf1281ea45a2eb9513d123facc9b2accf1`, pubblicato tramite #2880
+dopo #2877. I 168 atti amministrativi e 16 pubblicazioni generali sono
+conteggi della fonte a quell'istante; non attestano nuovi atti, completezza
+assoluta o uno stato in tempo reale. I digest verificano integrità e
+coerenza, non autenticità da soli: l'associazione dei file al run nativo
+deve essere verificata separatamente.
