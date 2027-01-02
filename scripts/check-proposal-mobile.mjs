@@ -1325,6 +1325,27 @@ try {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: cieClock.identifier });
   }
 
+  const enrollment="#iscrizioni-scuola-2027-2028";
+  for(const [instant,phase,visible] of [["2027-01-02T12:00:00+01:00","Iscrizioni online non ancora aperte",true],["2027-01-12T08:00:00+01:00","Finestra online in corso",true],["2027-02-16T20:00:00+01:00","Finestra online conclusa",true],["2027-02-17T00:00:00+01:00","",false]]) {
+    const clock=await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`if (/^\\/avvisi\\/?$/.test(location.pathname)) {
+      const RealDate=Date; const fixed=${JSON.stringify(instant)};
+      globalThis.Date=class extends RealDate {constructor(...a){super(...(a.length?a:[fixed]));} static now(){return RealDate.parse(fixed);}};
+    }`});
+    try {
+      await request(`${session}/url`,"POST",{url:app+"/"});
+      await request(`${session}/url`,"POST",{url:app+"/avvisi/"+enrollment});
+      await until("School notices page loaded",()=>run(`return Boolean(document.querySelector('main h1')?.textContent.includes('Avvisi'))`));
+      if(!visible){assert.equal(await has(enrollment),false);assert.equal(await has('.service-agenda a[href="'+enrollment+'"]'),false);continue;}
+      await until("School enrollment state "+instant,()=>run(`
+        const card=document.querySelector(arguments[0]);
+        const h=card?.querySelector("h2")?.getBoundingClientRect();const masthead=document.querySelector("header")?.getBoundingClientRect();
+        return Boolean(card && card.innerText.includes(arguments[1]) && card.innerText.includes("domanda cartacea") && card.innerText.includes("L’orario delle 20:00 riguarda soltanto la procedura online") && card.querySelectorAll('a').length===3 && h && masthead && h.top>=masthead.bottom && h.bottom<innerHeight/2);
+      `,[enrollment,phase]));
+      for(const selector of [enrollment+' a[href*="unica.istruzione.gov.it"]',enrollment+' a[href$="0222952/"]',enrollment+' a[href$="0222952.pdf"]','.service-agenda a[href="'+enrollment+'"]']) await checkLayout(selector);
+    } finally {await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:clock.identifier});}
+  }
+  console.log("Mobile Chrome 390px: school enrollment exact online opening and cutoff, paper deadline distinctly retained, then card and agenda expire.");
+
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {
     const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
