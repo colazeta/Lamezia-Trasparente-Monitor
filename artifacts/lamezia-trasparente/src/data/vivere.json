@@ -2978,10 +2978,11 @@
       "start": "2027-01-30T18:30",
       "cost": "unknown",
       "sources": [
-        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6"
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6",
+        "https://public.fipavonline.it/gironi/63729"
       ],
-      "checked": "2026-12-30",
-      "note": "Divisione Regionale 1 maschile, gara FIP 72."
+      "checked": "2027-01-02",
+      "note": "Divisione Regionale 1 maschile, gara FIP 72. Verificare la sede: FIPAV indica un’altra partita nella stessa palestra alle 19:00."
     },
     {
       "id": "teatro-p3-5",
@@ -3079,6 +3080,32 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "volley-fipav-12944509",
+      "title": "Raffaele & Arpaia Lamezia – Delcom DAF VB1983",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-06T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C maschile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944641",
+      "title": "Raffaele & Arpaia Lamezia – Nuova Pallavolo Bisignano",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-06T19:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "f3e27b32b1dccec2",
       "title": "Ceci n’est pas Omar",
       "category": "Teatro",
@@ -3091,6 +3118,19 @@
       "booking": "https://www.diyticket.it/events/teatro/34421/ceci-nest-pas-omar",
       "checked": "2026-12-18",
       "series": "RiCrii"
+    },
+    {
+      "id": "basket-fip-rca-dr1-77",
+      "title": "Cestistica Lamezia – Bagnara Basket",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-07T11:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=6"
+      ],
+      "checked": "2027-01-02",
+      "note": "Divisione Regionale 1 maschile, gara FIP 77."
     },
     {
       "id": "d146b2637830c1e7",
@@ -3135,6 +3175,19 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "volley-fipav-12944647",
+      "title": "Pink Volo Lamezia – New Hospital Pallavolo Paola",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-13T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "e4bb5cf7c7a044d7",
       "title": "Guitarp Duo",
       "category": "Musica",
@@ -3161,6 +3214,32 @@
       "end": "2027-02-18T23:00",
       "series": "AMA Calabria",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "volley-fipav-12944519",
+      "title": "Raffaele & Arpaia Lamezia – Volley Pianopoli",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-20T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C maschile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944651",
+      "title": "Raffaele & Arpaia Lamezia – Ford D’Aquila Avolio Nova Volley",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-20T19:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
     },
     {
       "id": "d41f9678851f81ba",
@@ -3203,6 +3282,19 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "volley-fipav-12944660",
+      "title": "Pink Volo Lamezia – Unieuro Silan Volley",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-27T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "teatro-p3-9",
       "title": "Roma Mia",
       "category": "Teatro",
@@ -3214,6 +3306,19 @@
         "https://comune.lamezia-terme.cz.it/it/eventi/roma-mia"
       ],
       "end": "2027-02-27T22:00"
+    },
+    {
+      "id": "basket-fip-rca-dr1-94",
+      "title": "Cestistica Lamezia – Scuola Basket Viola",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-28T11:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=7"
+      ],
+      "checked": "2027-01-02",
+      "note": "Divisione Regionale 1 maschile, gara FIP 94."
     },
     {
       "id": "ea73785b015cf509",
@@ -3228,6 +3333,19 @@
       "end": "2027-02-28T19:30",
       "series": "AMA Calabria",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "volley-fipav-12944659",
+      "title": "Top Volley Lamezia – Raffaele & Arpaia Lamezia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-02-28T19:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
     },
     {
       "id": "18717406631c642b",
@@ -3258,6 +3376,32 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "volley-fipav-12944529",
+      "title": "Raffaele & Arpaia Lamezia – Birra Cala Spes Praia Volley",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-06T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C maschile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944661",
+      "title": "Raffaele & Arpaia Lamezia – Italgp Volley Rogliano",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-06T19:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "de8656ffc0b9f9e6",
       "title": "Premio Cerati",
       "category": "Teatro",
@@ -3270,6 +3414,19 @@
       "end": "2027-03-07T19:30",
       "checked": "2026-12-18",
       "note": "Spettacolo di danza contemporanea."
+    },
+    {
+      "id": "basket-fip-rca-dr1-97",
+      "title": "Sideco Basketball Lamezia – Basket Belvedere",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-07T19:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=7"
+      ],
+      "checked": "2027-01-02",
+      "note": "Divisione Regionale 1 maschile, gara FIP 97."
     },
     {
       "id": "198fa3ae2778ca97",
@@ -3312,6 +3469,32 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "volley-fipav-12944669",
+      "title": "Pink Volo Lamezia – Raffaele & Arpaia Lamezia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-13T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
+      "id": "basket-fip-rca-dr1-101",
+      "title": "Cestistica Lamezia – NBS Edil MC Costruzioni",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-14T11:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=8"
+      ],
+      "checked": "2027-01-02",
+      "note": "Divisione Regionale 1 maschile, gara FIP 101."
+    },
+    {
       "id": "08dd2ab4ea29c469",
       "title": "La mite",
       "category": "Teatro",
@@ -3326,6 +3509,19 @@
       "series": "RiCrii"
     },
     {
+      "id": "volley-fipav-12944672",
+      "title": "Top Volley Lamezia – Crotone",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-14T19:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "05cd42239132662f",
       "title": "Duo Elders – Sittig",
       "category": "Musica",
@@ -3338,6 +3534,32 @@
       "end": "2027-03-19T19:30",
       "series": "AMA Calabria",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "volley-fipav-12944676",
+      "title": "Pink Volo Lamezia – Top Volley Lamezia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-20T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944544",
+      "title": "Volo Virtus Lamezia – Don Russo Elio Group Cetraro",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-20T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C maschile · FIPAV Calabria"
     },
     {
       "id": "fe526fb4c849d7b7",
@@ -3367,6 +3589,45 @@
       "series": "RiCrii"
     },
     {
+      "id": "basket-fip-rca-dr1-109",
+      "title": "Sideco Basketball Lamezia – Bagnara Basket",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-21T19:00",
+      "cost": "unknown",
+      "sources": [
+        "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RCA#page=8"
+      ],
+      "checked": "2027-01-02",
+      "note": "Divisione Regionale 1 maschile, gara FIP 109."
+    },
+    {
+      "id": "volley-fipav-12944681",
+      "title": "Top Volley Lamezia – Sporting Magna Graecia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-23T20:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944679",
+      "title": "Raffaele & Arpaia Lamezia – New Hospital Pallavolo Paola",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-03-24T19:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "78940cff40451030",
       "title": "Finché giudice non ci separi",
       "category": "Teatro",
@@ -3392,6 +3653,19 @@
       ],
       "series": "AMA Calabria",
       "end": "2027-04-02T23:00"
+    },
+    {
+      "id": "volley-fipav-12944547",
+      "title": "Raffaele & Arpaia Lamezia – Altaflex Catanzaro",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-04-03T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2027-01-02",
+      "series": "Serie C maschile · FIPAV Calabria"
     },
     {
       "id": "i-love-80s-grandinetti",
