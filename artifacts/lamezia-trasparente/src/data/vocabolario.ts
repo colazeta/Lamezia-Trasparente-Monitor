@@ -1,7 +1,7 @@
 import { spoglio } from "./vocabolario-spoglio";
 
 // One entry per sense. The exact spelling and geographical scope belong to the citation.
-export const checked = "2026-12-27";
+export const checked = "2026-12-30";
 export const localities = {
   nicastro: { name: "Nicastro", atlas: "quartiere:nicastro" },
   sambiase: { name: "Sambiase", atlas: "quartiere:sambiase" },
@@ -406,6 +406,12 @@ export const sources = {
     publication:
       "Quaderni Lametini, n. 7, novembre 1986 · estratto su Sambiase.com",
     url: "https://www.sambiase.com/index.php?Itemid=155&catid=61%3Ale-note-a-latere&id=264%3Asanto-sesto&option=com_content&view=article",
+  },
+  sesto86: {
+    author: "Santo Sesto",
+    title: "I proverbi a Sambiase · estratto sul significato dei proverbi",
+    publication: "Quaderni Lametini, n. 7, novembre 1986 · trascrizione web dell’estratto",
+    url: "https://www.sambiase.com/index.php?Itemid=28&catid=61&id=264:santo-sesto&option=com_content&view=article",
   },
   scene: {
     author: "Santo Sesto",
@@ -1033,6 +1039,14 @@ export const entries: Entry[] = [
       {"spelling": "juri", "area": "nicastro", "source": "festa", "locator": "‘A prighiera d’u Sindicu a Sant’Antoni · p. 75 · riga 48 della trascrizione", "kind": "Testo", "readingId": "africano", "page": 75},
       {"spelling": "juri", "area": "nicastro", "source": "galli", "locator": "Il ricordo di una partenza · riga 23 della trascrizione", "kind": "Testo", "readingId": "partenza-galli"},
       {"spelling":"xiuri","area":"sambiase","source":"lumini1890","page":125,"locator":"Canto IX, p. 107, v. 25","kind":"Testo","readingId":"lumini-ix"},
+      {
+        "spelling": "jùri",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 217–221; spiegazione in prosa",
+        "kind": "Testo",
+        "readingId": "sesto86-vicina"
+      }
     ],
   },
   {
@@ -3215,6 +3229,14 @@ export const entries: Entry[] = [
         ),
         readingId: "soccorso",
       },
+      {
+        "spelling": "amàru",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 153–158",
+        "kind": "Testo",
+        "readingId": "sesto86-parentado"
+      }
     ],
   },
   {
@@ -14756,4 +14778,192 @@ export const readings: Reading[] = [
       "pilu-cane"
     ]
   },
+  {
+    "id": "sesto86-ospitalita",
+    "genre": "Proverbio",
+    "title": "Un posto in più a tavola",
+    "excerpt": "nduvi màngianu tri,\nmàngianu quattru,",
+    "saying": {
+      "topic": "A tavola",
+      "translation": "Dove mangiano tre persone, possono mangiare quattro.",
+      "example": "Esempio redazionale. Arriva un ospite inatteso e a tavola si aggiunge un piatto senza fare calcoli."
+    },
+    "meaning": "L’ospitalità si esprime contando sulla possibilità di condividere ciò che c’è.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 71–80",
+    "words": ["sesto86-nduvi","mangiari","tri","sesto86-quattru"]
+  },
+  {
+    "id": "sesto86-soli",
+    "genre": "Proverbio",
+    "title": "Meglio soli",
+    "excerpt": "mègliu sulu\nca mal'accumpagnàtu,",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Meglio soli che male accompagnati.",
+      "example": "Esempio redazionale. Un lavoro urgente si conclude da soli invece di affidarlo a chi non mantiene gli impegni."
+    },
+    "meaning": "La compagnia inaffidabile è presentata come peggiore della solitudine.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 125–141",
+    "words": ["sesto86-megliu","sesto86-sulu","sesto86-accumpagnatu"]
+  },
+  {
+    "id": "sesto86-parenti",
+    "genre": "Proverbio",
+    "title": "Lontano dai parenti",
+    "excerpt": "d' 'i tua,\narrassu cchjù chi pua,",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Dai tuoi, più lontano che puoi.",
+      "example": "Esempio redazionale. Prima di condividere un affare con un familiare si fissano ruoli e confini chiari."
+    },
+    "meaning": "Il detto, di tono pessimista, consiglia di tenere separati gli interessi e i rapporti di parentela.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 142–147",
+    "words": ["sesto86-parenti","sesto86-arrassu"]
+  },
+  {
+    "id": "sesto86-argento",
+    "genre": "Proverbio",
+    "title": "Dove c’è gente c’è argento",
+    "excerpt": "nduvi cc'è aggenti\ncc'è argìantu,",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Dove c’è gente c’è argento.",
+      "example": "Esempio redazionale. In una strada animata si trovano più facilmente aiuto, scambi e occasioni di lavoro."
+    },
+    "meaning": "La presenza di persone e relazioni è rappresentata come una forma di ricchezza.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 153–163",
+    "words": ["sesto86-nduvi","argiantu"]
+  },
+  {
+    "id": "sesto86-amico",
+    "genre": "Proverbio",
+    "title": "Un amico vale più del denaro",
+    "excerpt": "mègliu 'n'amìcu\nca cìantu ducàti,",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Meglio un amico che cento ducati.",
+      "example": "Esempio redazionale. Una persona affidabile risolve un problema pratico che il denaro non avrebbe evitato."
+    },
+    "meaning": "L’amicizia è presentata come un bene più prezioso della ricchezza.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 186–200",
+    "words": ["sesto86-megliu","sesto86-amicu","sesto86-ducati"]
+  },
+  {
+    "id": "sesto86-lascia",
+    "genre": "Modo di dire",
+    "title": "Riconosci l’amico e lascialo",
+    "excerpt": "canùsci 'amicu\ne ddàssalu",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Riconosci l’amico e lascialo stare.",
+      "example": "Esempio redazionale. Dopo aver capito che una collaborazione non funziona, si interrompe senza alimentare il litigio."
+    },
+    "meaning": "L’invito è a interrompere il rapporto con chi ha dimostrato di non meritare fiducia.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 201–210",
+    "words": ["sesto86-canusci","sesto86-ddassalu","sesto86-amicu"]
+  },
+  {
+    "id": "sesto86-vicina",
+    "genre": "Proverbio",
+    "title": "Il fiore della cucina alla vicina",
+    "excerpt": "alla mala vicina cci ha' cacciàri\n'u jùri d' 'a cucina,",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Alla vicina difficile devi offrire il fiore della cucina.",
+      "example": "Esempio redazionale. Per stemperare un contrasto si riserva la parte migliore del pranzo alla vicina più scontrosa."
+    },
+    "meaning": "La cortesia verso il vicino difficile è descritta come uno strumento per evitare tensioni.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 211–226",
+    "words": ["sesto86-vicina","juri"]
+  },
+  {
+    "id": "sesto86-pignata",
+    "genre": "Proverbio",
+    "title": "La pentola e il cucchiaio",
+    "excerpt": "i guài d' 'a pignàta\ni 'i sa' lla cucchjàra\nchi cci rota",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "I guai della pentola li conosce il cucchiaio che ci gira.",
+      "example": "Esempio redazionale. Chi vive ogni giorno un problema domestico è il più adatto a spiegarne le difficoltà."
+    },
+    "meaning": "Solo chi è direttamente coinvolto conosce davvero i problemi di una famiglia.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 248–253",
+    "words": ["pignata","cucchjara"]
+  },
+  {
+    "id": "sesto86-ballo",
+    "genre": "Proverbio",
+    "title": "Fuori dal ballo è facile",
+    "excerpt": "chini è f fora d' 'abballu\nabballa bbeni,",
+    "saying": {
+      "topic": "Battute",
+      "translation": "Chi è fuori dal ballo balla bene.",
+      "example": "Esempio redazionale. È facile criticare un progetto quando non si è dovuto affrontarne i problemi."
+    },
+    "meaning": "Il proverbio ironizza sulla facilità dei giudizi di chi non partecipa all’azione.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 254–258",
+    "words": ["sesto86-abballu","abballari"]
+  },
+  {
+    "id": "sesto86-lingua",
+    "genre": "Proverbio",
+    "title": "La lingua fa male",
+    "excerpt": "'a lingua 'unn'ha ùassu\ne rrumpi llu mastrùassu",
+    "saying": {
+      "topic": "Battute",
+      "translation": "La lingua non ha asso, ma spezza la spina dorsale.",
+      "example": "Esempio redazionale. Una parola diffamatoria provoca un conflitto più grave del gesto da cui era nata."
+    },
+    "meaning": "La parola può produrre danni profondi; Sesto collega il proverbio alla maldicenza.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 259–269",
+    "words": ["sesto86-lingua","sesto86-uassu","sesto86-mastruassu"]
+  },
+  {
+    "id": "sesto86-parentado",
+    "genre": "Proverbio",
+    "title": "Chi non ha parenti",
+    "excerpt": "amàru\nchini 'un dd'ha ddi sua,",
+    "saying": {
+      "topic": "Relazioni",
+      "translation": "Infelice chi non ha i suoi.",
+      "example": "Esempio redazionale. Chi affronta una difficoltà cerca prima il sostegno della propria famiglia."
+    },
+    "meaning": "Il proverbio compiange chi vive senza parenti cui rivolgersi nei momenti del bisogno.",
+    "source": "sesto86",
+    "area": "sambiase",
+    "byline": "Santo Sesto · Quaderni Lametini n. 7",
+    "locator": "Estratto HTML, righe 153–163",
+    "words": ["amaru","sesto86-parenti-sua"]
+  }
+
 ];

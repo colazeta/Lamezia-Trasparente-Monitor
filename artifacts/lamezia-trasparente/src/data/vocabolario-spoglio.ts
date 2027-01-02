@@ -7116,4 +7116,301 @@ export const spoglio: Entry[] = [
       { spelling: "difhiattu", area: "sambiase", source: "scene", locator: "Amicizia, p. 4, detto 5 contando dall’alto", page: 4, kind: "Testo", readingId: "amico-difetto" },
     ],
   },
+  {
+    "id": "sesto86-nduvi",
+    "lemma": "nduvi",
+    "category": "avverbio",
+    "italian": "dove",
+    "definition": "Introduce il luogo in cui si svolge l’ospitalità o si trova una comunità.",
+    "forms": [
+      {
+        "spelling": "nduvi",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, riga 73",
+        "kind": "Testo",
+        "readingId": "sesto86-ospitalita"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-quattru",
+    "lemma": "quattru",
+    "category": "numerale",
+    "italian": "quattro",
+    "definition": "Il numero della persona aggiunta alla tavola nel proverbio sull’ospitalità.",
+    "forms": [
+      {
+        "spelling": "quattru",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 73–78",
+        "kind": "Testo",
+        "readingId": "sesto86-ospitalita"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-megliu",
+    "lemma": "mègliu",
+    "category": "avverbio",
+    "italian": "meglio",
+    "definition": "Introduce il confronto di valore nei proverbi sulla solitudine e sull’amicizia.",
+    "forms": [
+      {
+        "spelling": "mègliu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 127–130",
+        "kind": "Testo",
+        "readingId": "sesto86-soli"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-accumpagnatu",
+    "lemma": "accumpagnàtu",
+    "category": "participio",
+    "italian": "accompagnato",
+    "definition": "Indica la compagnia giudicata poco affidabile.",
+    "forms": [
+      {
+        "spelling": "accumpagnàtu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 127–130",
+        "kind": "Testo",
+        "readingId": "sesto86-soli"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-arrassu",
+    "lemma": "arrassu",
+    "category": "avverbio",
+    "italian": "lontano",
+    "definition": "Esprime distanza, qui consigliata nei rapporti d’interesse con i parenti.",
+    "forms": [
+      {
+        "spelling": "arrassu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 143–147",
+        "kind": "Testo",
+        "readingId": "sesto86-parenti"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-parenti",
+    "lemma": "parìanti",
+    "category": "nome plurale",
+    "italian": "parenti",
+    "definition": "Indica i familiari dai quali il proverbio consiglia di tenere gli interessi separati.",
+    "forms": [
+      {
+        "spelling": "parìanti",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 143–152",
+        "kind": "Testo",
+        "readingId": "sesto86-parenti"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-ducati",
+    "lemma": "ducàti",
+    "category": "nome plurale",
+    "italian": "ducati",
+    "definition": "La somma usata come termine di confronto con il valore dell’amicizia.",
+    "forms": [
+      {
+        "spelling": "ducàti",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 189–193",
+        "kind": "Testo",
+        "readingId": "sesto86-amico"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-canusci",
+    "lemma": "canùsci",
+    "category": "verbo",
+    "italian": "conosci, riconosci",
+    "definition": "Imperativo con cui si invita a riconoscere la natura di un rapporto.",
+    "forms": [
+      {
+        "spelling": "canùsci",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 206–210",
+        "kind": "Testo",
+        "readingId": "sesto86-lascia"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-ddassalu",
+    "lemma": "ddàssalu",
+    "category": "locuzione verbale",
+    "italian": "lascialo stare",
+    "definition": "Forma con pronome finale, riferita all’amico di cui interrompere il rapporto.",
+    "forms": [
+      {
+        "spelling": "ddàssalu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 206–210",
+        "kind": "Testo",
+        "readingId": "sesto86-lascia"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-vicina",
+    "lemma": "vicina",
+    "category": "nome",
+    "italian": "vicina",
+    "definition": "La persona del vicinato cui il proverbio riserva un gesto di cortesia.",
+    "forms": [
+      {
+        "spelling": "vicina",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 217–221",
+        "kind": "Testo",
+        "readingId": "sesto86-vicina"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-lingua",
+    "lemma": "lingua",
+    "category": "nome",
+    "italian": "lingua",
+    "definition": "La parola umana, rappresentata come capace di provocare danni.",
+    "forms": [
+      {
+        "spelling": "lingua",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 259–263",
+        "kind": "Testo",
+        "readingId": "sesto86-lingua"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-uassu",
+    "lemma": "ùassu",
+    "category": "nome",
+    "italian": "asso",
+    "definition": "Il termine di paragone negato nel proverbio sulla forza della lingua.",
+    "forms": [
+      {
+        "spelling": "ùassu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 259–263",
+        "kind": "Testo",
+        "readingId": "sesto86-lingua"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-mastruassu",
+    "lemma": "mastrùassu",
+    "category": "nome",
+    "italian": "spina dorsale",
+    "definition": "La parte del corpo evocata per sottolineare l’effetto doloroso della maldicenza.",
+    "forms": [
+      {
+        "spelling": "mastrùassu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 259–263",
+        "kind": "Testo",
+        "readingId": "sesto86-lingua"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-parenti-sua",
+    "lemma": "sua",
+    "category": "pronome possessivo",
+    "italian": "i suoi, i propri familiari",
+    "definition": "Nel sintagma ddi sua indica i parenti della persona di cui si parla.",
+    "forms": [
+      {
+        "spelling": "sua",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 154–158",
+        "kind": "Testo",
+        "readingId": "sesto86-parentado"
+      }
+    ]
+  },  {
+    "id": "sesto86-sulu",
+    "lemma": "sulu",
+    "category": "aggettivo",
+    "italian": "solo",
+    "definition": "La condizione di chi è privo di una compagnia affidabile.",
+    "forms": [
+      {
+        "spelling": "sulu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 127–130",
+        "kind": "Testo",
+        "readingId": "sesto86-soli"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-amicu",
+    "lemma": "amicu",
+    "category": "nome",
+    "italian": "amico",
+    "definition": "La persona la cui fedeltà è messa a confronto con il denaro.",
+    "forms": [
+      {
+        "spelling": "'n'amìcu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 189–200",
+        "kind": "Testo",
+        "readingId": "sesto86-amico"
+      },
+      {
+        "spelling": "'amicu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 206–210",
+        "kind": "Testo",
+        "readingId": "sesto86-lascia"
+      }
+    ]
+  },
+  {
+    "id": "sesto86-abballu",
+    "lemma": "abballu",
+    "category": "nome",
+    "italian": "ballo",
+    "definition": "L’azione da cui il proverbio ricava la metafora del giudizio facile.",
+    "forms": [
+      {
+        "spelling": "abballu",
+        "area": "sambiase",
+        "source": "sesto86",
+        "locator": "Estratto HTML, righe 254–258",
+        "kind": "Testo",
+        "readingId": "sesto86-ballo"
+      }
+    ]
+  }
+
 ];
