@@ -1,0 +1,46 @@
+{
+  "bundleSha256": "794253f295487efda671b9805816c90e3ed0fb94e02a0159bb6f681af3a4bc89",
+  "entry": {
+    "caveat": "Solo totali annuali ISTAT dal 2019. Le ricostruzioni storiche precedenti sono escluse.",
+    "citationUrl": "https://lamezia-trasparente.pages.dev/opendata/?dataset=lamezia-demographic-trend",
+    "csv": "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.csv",
+    "data": "/ricerca/lamezia-demographic-trend/data.json",
+    "dictionary": "/ricerca/lamezia-demographic-trend/dictionary.csv",
+    "distributionSha256": {
+      "csv": "a6be67c2e580b892799b8ccc78471cc1a34b9d314fb99c7d75f76be013dcaa8f",
+      "data": "9674c4592615671660f07689fec6c3a2f9daf7401a5ce5c0dd6cd6ab6ef6408f",
+      "dictionary": "aaf80c5d380cdabcab66ec7ee91858aa0afb390e4cc431224b1339c6652d583d",
+      "metadata": "9490ac8298049814e190edfae594ff44a5c1f3af8b4631c23848d172af1851f8",
+      "quality": "00e0db0c26c2be9bdbb88acde68b740f1d0bfb508f9f5031432ba23f87b6637f",
+      "xlsx": "05eb0f21803dc3ed3017d237860cba823b793e62088e10847b057bcbb478e8ca",
+      "zip": "a98a75fd8db710d2b46d42cf9bedfa5d4633b592f5de967028d6b8537422a269"
+    },
+    "id": "lamezia-demographic-trend",
+    "inputPath": "src/data/generated/lameziaIstatResidentsReference.json",
+    "inputSha256LF": "bc5fbcd7aa8265085de66bf1f4a128a25ed938332dac3b9e7776cef85ed241c8",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata": "/ricerca/lamezia-demographic-trend/metadata.json",
+    "method": "Popolazione residente al 1° gennaio; tutte le età, entrambi i sessi, tutti gli stati civili. Selezione dei soli totali annuali, ordinati per anno; nessuna stima o revisione calcolata dal portale.",
+    "period": "2019–2026",
+    "primaryKey": [
+      "comune_istat",
+      "anno"
+    ],
+    "quality": "/ricerca/lamezia-demographic-trend/quality.json",
+    "retrievedAt": "2026-12-19T16:01:39.000Z",
+    "rows": 8,
+    "source": "ISTAT – IstatData",
+    "sourceUrl": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99",
+    "territory": {
+      "code": "079160",
+      "name": "Lamezia Terme"
+    },
+    "title": "Residenti al 1° gennaio",
+    "unit": "Comune per anno",
+    "version": "5aace006d02e",
+    "xlsx": "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.xlsx",
+    "zip": "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.zip"
+  },
+  "schemaVersion": 1
+}

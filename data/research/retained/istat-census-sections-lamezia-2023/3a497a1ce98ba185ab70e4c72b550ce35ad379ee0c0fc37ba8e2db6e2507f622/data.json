@@ -1,0 +1,3172 @@
+[
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000001",
+    "residenti_2021": 332,
+    "residenti_2023": 284,
+    "famiglie_2021": 153,
+    "famiglie_2023": 124,
+    "abitazioni_2021": 249,
+    "abitazioni_2023": 253
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000002",
+    "residenti_2021": 374,
+    "residenti_2023": 351,
+    "famiglie_2021": 164,
+    "famiglie_2023": 160,
+    "abitazioni_2021": 368,
+    "abitazioni_2023": 362
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000003",
+    "residenti_2021": 468,
+    "residenti_2023": 503,
+    "famiglie_2021": 228,
+    "famiglie_2023": 239,
+    "abitazioni_2021": 475,
+    "abitazioni_2023": 471
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000004",
+    "residenti_2021": 464,
+    "residenti_2023": 445,
+    "famiglie_2021": 231,
+    "famiglie_2023": 232,
+    "abitazioni_2021": 434,
+    "abitazioni_2023": 433
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000005",
+    "residenti_2021": 171,
+    "residenti_2023": 156,
+    "famiglie_2021": 85,
+    "famiglie_2023": 72,
+    "abitazioni_2021": 184,
+    "abitazioni_2023": 165
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000006",
+    "residenti_2021": 478,
+    "residenti_2023": 475,
+    "famiglie_2021": 216,
+    "famiglie_2023": 222,
+    "abitazioni_2021": 390,
+    "abitazioni_2023": 381
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000007",
+    "residenti_2021": 546,
+    "residenti_2023": 534,
+    "famiglie_2021": 272,
+    "famiglie_2023": 268,
+    "abitazioni_2021": 403,
+    "abitazioni_2023": 404
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000008",
+    "residenti_2021": 411,
+    "residenti_2023": 393,
+    "famiglie_2021": 232,
+    "famiglie_2023": 210,
+    "abitazioni_2021": 403,
+    "abitazioni_2023": 392
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000009",
+    "residenti_2021": 467,
+    "residenti_2023": 516,
+    "famiglie_2021": 236,
+    "famiglie_2023": 247,
+    "abitazioni_2021": 414,
+    "abitazioni_2023": 405
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000010",
+    "residenti_2021": 361,
+    "residenti_2023": 319,
+    "famiglie_2021": 163,
+    "famiglie_2023": 154,
+    "abitazioni_2021": 253,
+    "abitazioni_2023": 248
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000011",
+    "residenti_2021": 740,
+    "residenti_2023": 1020,
+    "famiglie_2021": 324,
+    "famiglie_2023": 449,
+    "abitazioni_2021": 424,
+    "abitazioni_2023": 444
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000012",
+    "residenti_2021": 616,
+    "residenti_2023": 622,
+    "famiglie_2021": 278,
+    "famiglie_2023": 289,
+    "abitazioni_2021": 467,
+    "abitazioni_2023": 462
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000013",
+    "residenti_2021": 443,
+    "residenti_2023": 443,
+    "famiglie_2021": 211,
+    "famiglie_2023": 204,
+    "abitazioni_2021": 321,
+    "abitazioni_2023": 317
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000014",
+    "residenti_2021": 18,
+    "residenti_2023": 19,
+    "famiglie_2021": 14,
+    "famiglie_2023": 16,
+    "abitazioni_2021": 19,
+    "abitazioni_2023": 17
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000015",
+    "residenti_2021": 656,
+    "residenti_2023": 654,
+    "famiglie_2021": 326,
+    "famiglie_2023": 317,
+    "abitazioni_2021": 455,
+    "abitazioni_2023": 458
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000016",
+    "residenti_2021": 628,
+    "residenti_2023": 607,
+    "famiglie_2021": 301,
+    "famiglie_2023": 286,
+    "abitazioni_2021": 473,
+    "abitazioni_2023": 470
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000017",
+    "residenti_2021": 547,
+    "residenti_2023": 529,
+    "famiglie_2021": 229,
+    "famiglie_2023": 236,
+    "abitazioni_2021": 319,
+    "abitazioni_2023": 309
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000018",
+    "residenti_2021": 558,
+    "residenti_2023": 575,
+    "famiglie_2021": 240,
+    "famiglie_2023": 249,
+    "abitazioni_2021": 271,
+    "abitazioni_2023": 310
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000019",
+    "residenti_2021": 616,
+    "residenti_2023": 660,
+    "famiglie_2021": 249,
+    "famiglie_2023": 241,
+    "abitazioni_2021": 399,
+    "abitazioni_2023": 398
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000020",
+    "residenti_2021": 389,
+    "residenti_2023": 378,
+    "famiglie_2021": 176,
+    "famiglie_2023": 174,
+    "abitazioni_2021": 217,
+    "abitazioni_2023": 221
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000021",
+    "residenti_2021": 543,
+    "residenti_2023": 528,
+    "famiglie_2021": 245,
+    "famiglie_2023": 248,
+    "abitazioni_2021": 322,
+    "abitazioni_2023": 318
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000022",
+    "residenti_2021": 566,
+    "residenti_2023": 531,
+    "famiglie_2021": 258,
+    "famiglie_2023": 255,
+    "abitazioni_2021": 333,
+    "abitazioni_2023": 341
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000023",
+    "residenti_2021": 963,
+    "residenti_2023": 1051,
+    "famiglie_2021": 465,
+    "famiglie_2023": 509,
+    "abitazioni_2021": 588,
+    "abitazioni_2023": 506
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000024",
+    "residenti_2021": 482,
+    "residenti_2023": 463,
+    "famiglie_2021": 242,
+    "famiglie_2023": 231,
+    "abitazioni_2021": 297,
+    "abitazioni_2023": 289
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000025",
+    "residenti_2021": 388,
+    "residenti_2023": 438,
+    "famiglie_2021": 188,
+    "famiglie_2023": 212,
+    "abitazioni_2021": 213,
+    "abitazioni_2023": 262
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000026",
+    "residenti_2021": 39,
+    "residenti_2023": 45,
+    "famiglie_2021": 20,
+    "famiglie_2023": 22,
+    "abitazioni_2021": 25,
+    "abitazioni_2023": 23
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000027",
+    "residenti_2021": 1011,
+    "residenti_2023": 953,
+    "famiglie_2021": 432,
+    "famiglie_2023": 413,
+    "abitazioni_2021": 446,
+    "abitazioni_2023": 449
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000028",
+    "residenti_2021": 667,
+    "residenti_2023": 607,
+    "famiglie_2021": 295,
+    "famiglie_2023": 276,
+    "abitazioni_2021": 381,
+    "abitazioni_2023": 362
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000029",
+    "residenti_2021": 751,
+    "residenti_2023": 961,
+    "famiglie_2021": 317,
+    "famiglie_2023": 410,
+    "abitazioni_2021": 345,
+    "abitazioni_2023": 428
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000030",
+    "residenti_2021": 275,
+    "residenti_2023": 287,
+    "famiglie_2021": 96,
+    "famiglie_2023": 109,
+    "abitazioni_2021": 113,
+    "abitazioni_2023": 120
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000031",
+    "residenti_2021": 687,
+    "residenti_2023": 731,
+    "famiglie_2021": 269,
+    "famiglie_2023": 292,
+    "abitazioni_2021": 324,
+    "abitazioni_2023": 389
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000032",
+    "residenti_2021": 913,
+    "residenti_2023": 923,
+    "famiglie_2021": 403,
+    "famiglie_2023": 404,
+    "abitazioni_2021": 507,
+    "abitazioni_2023": 491
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000033",
+    "residenti_2021": 880,
+    "residenti_2023": 832,
+    "famiglie_2021": 366,
+    "famiglie_2023": 354,
+    "abitazioni_2021": 467,
+    "abitazioni_2023": 471
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000034",
+    "residenti_2021": 652,
+    "residenti_2023": 674,
+    "famiglie_2021": 281,
+    "famiglie_2023": 288,
+    "abitazioni_2021": 320,
+    "abitazioni_2023": 318
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000035",
+    "residenti_2021": 475,
+    "residenti_2023": 432,
+    "famiglie_2021": 175,
+    "famiglie_2023": 168,
+    "abitazioni_2021": 179,
+    "abitazioni_2023": 209
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000036",
+    "residenti_2021": 631,
+    "residenti_2023": 623,
+    "famiglie_2021": 262,
+    "famiglie_2023": 258,
+    "abitazioni_2021": 437,
+    "abitazioni_2023": 436
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000037",
+    "residenti_2021": 730,
+    "residenti_2023": 626,
+    "famiglie_2021": 308,
+    "famiglie_2023": 275,
+    "abitazioni_2021": 417,
+    "abitazioni_2023": 417
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000038",
+    "residenti_2021": 419,
+    "residenti_2023": 335,
+    "famiglie_2021": 150,
+    "famiglie_2023": 129,
+    "abitazioni_2021": 151,
+    "abitazioni_2023": 158
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000039",
+    "residenti_2021": 894,
+    "residenti_2023": 796,
+    "famiglie_2021": 340,
+    "famiglie_2023": 305,
+    "abitazioni_2021": 380,
+    "abitazioni_2023": 392
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000041",
+    "residenti_2021": 92,
+    "residenti_2023": 99,
+    "famiglie_2021": 35,
+    "famiglie_2023": 39,
+    "abitazioni_2021": 62,
+    "abitazioni_2023": 63
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000042",
+    "residenti_2021": 18,
+    "residenti_2023": 9,
+    "famiglie_2021": 7,
+    "famiglie_2023": 4,
+    "abitazioni_2021": 15,
+    "abitazioni_2023": 18
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000043",
+    "residenti_2021": 28,
+    "residenti_2023": 16,
+    "famiglie_2021": 10,
+    "famiglie_2023": 7,
+    "abitazioni_2021": 12,
+    "abitazioni_2023": 12
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000045",
+    "residenti_2021": 15,
+    "residenti_2023": 13,
+    "famiglie_2021": 5,
+    "famiglie_2023": 6,
+    "abitazioni_2021": 17,
+    "abitazioni_2023": 19
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000047",
+    "residenti_2021": 20,
+    "residenti_2023": 15,
+    "famiglie_2021": 7,
+    "famiglie_2023": 5,
+    "abitazioni_2021": 25,
+    "abitazioni_2023": 19
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000052",
+    "residenti_2021": 536,
+    "residenti_2023": 475,
+    "famiglie_2021": 193,
+    "famiglie_2023": 180,
+    "abitazioni_2021": 241,
+    "abitazioni_2023": 240
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000053",
+    "residenti_2021": 801,
+    "residenti_2023": 757,
+    "famiglie_2021": 320,
+    "famiglie_2023": 301,
+    "abitazioni_2021": 513,
+    "abitazioni_2023": 502
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000056",
+    "residenti_2021": 40,
+    "residenti_2023": 36,
+    "famiglie_2021": 19,
+    "famiglie_2023": 15,
+    "abitazioni_2021": 24,
+    "abitazioni_2023": 23
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000057",
+    "residenti_2021": 438,
+    "residenti_2023": 393,
+    "famiglie_2021": 184,
+    "famiglie_2023": 161,
+    "abitazioni_2021": 281,
+    "abitazioni_2023": 276
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000059",
+    "residenti_2021": 36,
+    "residenti_2023": 37,
+    "famiglie_2021": 16,
+    "famiglie_2023": 16,
+    "abitazioni_2021": 17,
+    "abitazioni_2023": 17
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000060",
+    "residenti_2021": 107,
+    "residenti_2023": 93,
+    "famiglie_2021": 40,
+    "famiglie_2023": 34,
+    "abitazioni_2021": 43,
+    "abitazioni_2023": 47
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000061",
+    "residenti_2021": 50,
+    "residenti_2023": 37,
+    "famiglie_2021": 19,
+    "famiglie_2023": 12,
+    "abitazioni_2021": 20,
+    "abitazioni_2023": 19
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000062",
+    "residenti_2021": 45,
+    "residenti_2023": 37,
+    "famiglie_2021": 18,
+    "famiglie_2023": 15,
+    "abitazioni_2021": 22,
+    "abitazioni_2023": 21
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000069",
+    "residenti_2021": 138,
+    "residenti_2023": 167,
+    "famiglie_2021": 43,
+    "famiglie_2023": 51,
+    "abitazioni_2021": 55,
+    "abitazioni_2023": 60
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000072",
+    "residenti_2021": 244,
+    "residenti_2023": 179,
+    "famiglie_2021": 100,
+    "famiglie_2023": 76,
+    "abitazioni_2021": 132,
+    "abitazioni_2023": 135
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000076",
+    "residenti_2021": 46,
+    "residenti_2023": 36,
+    "famiglie_2021": 17,
+    "famiglie_2023": 13,
+    "abitazioni_2021": 18,
+    "abitazioni_2023": 19
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000078",
+    "residenti_2021": 119,
+    "residenti_2023": 222,
+    "famiglie_2021": 58,
+    "famiglie_2023": 126,
+    "abitazioni_2021": 176,
+    "abitazioni_2023": 174
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000079",
+    "residenti_2021": 66,
+    "residenti_2023": 172,
+    "famiglie_2021": 39,
+    "famiglie_2023": 90,
+    "abitazioni_2021": 394,
+    "abitazioni_2023": 403
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000080",
+    "residenti_2021": 0,
+    "residenti_2023": 1,
+    "famiglie_2021": 0,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 16,
+    "abitazioni_2023": 17
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000081",
+    "residenti_2021": 1001,
+    "residenti_2023": 1050,
+    "famiglie_2021": 421,
+    "famiglie_2023": 444,
+    "abitazioni_2021": 479,
+    "abitazioni_2023": 490
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000082",
+    "residenti_2021": 424,
+    "residenti_2023": 416,
+    "famiglie_2021": 192,
+    "famiglie_2023": 175,
+    "abitazioni_2021": 219,
+    "abitazioni_2023": 212
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000083",
+    "residenti_2021": 1490,
+    "residenti_2023": 1432,
+    "famiglie_2021": 576,
+    "famiglie_2023": 572,
+    "abitazioni_2021": 597,
+    "abitazioni_2023": 619
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000086",
+    "residenti_2021": 29,
+    "residenti_2023": 36,
+    "famiglie_2021": 12,
+    "famiglie_2023": 12,
+    "abitazioni_2021": 14,
+    "abitazioni_2023": 14
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000087",
+    "residenti_2021": 159,
+    "residenti_2023": 196,
+    "famiglie_2021": 69,
+    "famiglie_2023": 84,
+    "abitazioni_2021": 187,
+    "abitazioni_2023": 218
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000088",
+    "residenti_2021": 94,
+    "residenti_2023": 97,
+    "famiglie_2021": 38,
+    "famiglie_2023": 35,
+    "abitazioni_2021": 45,
+    "abitazioni_2023": 48
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000089",
+    "residenti_2021": 86,
+    "residenti_2023": 80,
+    "famiglie_2021": 36,
+    "famiglie_2023": 32,
+    "abitazioni_2021": 41,
+    "abitazioni_2023": 42
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000090",
+    "residenti_2021": 488,
+    "residenti_2023": 630,
+    "famiglie_2021": 269,
+    "famiglie_2023": 351,
+    "abitazioni_2021": 727,
+    "abitazioni_2023": 716
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000092",
+    "residenti_2021": 21,
+    "residenti_2023": 29,
+    "famiglie_2021": 7,
+    "famiglie_2023": 11,
+    "abitazioni_2021": 19,
+    "abitazioni_2023": 18
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000094",
+    "residenti_2021": 117,
+    "residenti_2023": 89,
+    "famiglie_2021": 51,
+    "famiglie_2023": 41,
+    "abitazioni_2021": 74,
+    "abitazioni_2023": 77
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000095",
+    "residenti_2021": 39,
+    "residenti_2023": 40,
+    "famiglie_2021": 12,
+    "famiglie_2023": 14,
+    "abitazioni_2021": 16,
+    "abitazioni_2023": 16
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000096",
+    "residenti_2021": 21,
+    "residenti_2023": 10,
+    "famiglie_2021": 9,
+    "famiglie_2023": 4,
+    "abitazioni_2021": 10,
+    "abitazioni_2023": 10
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000097",
+    "residenti_2021": 152,
+    "residenti_2023": 207,
+    "famiglie_2021": 54,
+    "famiglie_2023": 70,
+    "abitazioni_2021": 68,
+    "abitazioni_2023": 70
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000098",
+    "residenti_2021": 88,
+    "residenti_2023": 95,
+    "famiglie_2021": 40,
+    "famiglie_2023": 40,
+    "abitazioni_2021": 42,
+    "abitazioni_2023": 40
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000099",
+    "residenti_2021": 132,
+    "residenti_2023": 154,
+    "famiglie_2021": 55,
+    "famiglie_2023": 67,
+    "abitazioni_2021": 69,
+    "abitazioni_2023": 78
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000106",
+    "residenti_2021": 1778,
+    "residenti_2023": 1691,
+    "famiglie_2021": 656,
+    "famiglie_2023": 640,
+    "abitazioni_2021": 679,
+    "abitazioni_2023": 694
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000107",
+    "residenti_2021": 226,
+    "residenti_2023": 226,
+    "famiglie_2021": 76,
+    "famiglie_2023": 81,
+    "abitazioni_2021": 77,
+    "abitazioni_2023": 79
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000108",
+    "residenti_2021": 294,
+    "residenti_2023": 289,
+    "famiglie_2021": 100,
+    "famiglie_2023": 97,
+    "abitazioni_2021": 105,
+    "abitazioni_2023": 112
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000109",
+    "residenti_2021": 11,
+    "residenti_2023": 12,
+    "famiglie_2021": 5,
+    "famiglie_2023": 5,
+    "abitazioni_2021": 6,
+    "abitazioni_2023": 6
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000110",
+    "residenti_2021": 85,
+    "residenti_2023": 87,
+    "famiglie_2021": 31,
+    "famiglie_2023": 32,
+    "abitazioni_2021": 39,
+    "abitazioni_2023": 39
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000111",
+    "residenti_2021": 151,
+    "residenti_2023": 143,
+    "famiglie_2021": 53,
+    "famiglie_2023": 50,
+    "abitazioni_2021": 57,
+    "abitazioni_2023": 57
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000112",
+    "residenti_2021": 22,
+    "residenti_2023": 18,
+    "famiglie_2021": 7,
+    "famiglie_2023": 7,
+    "abitazioni_2021": 14,
+    "abitazioni_2023": 12
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000113",
+    "residenti_2021": 186,
+    "residenti_2023": 218,
+    "famiglie_2021": 67,
+    "famiglie_2023": 79,
+    "abitazioni_2021": 85,
+    "abitazioni_2023": 89
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000116",
+    "residenti_2021": 62,
+    "residenti_2023": 86,
+    "famiglie_2021": 26,
+    "famiglie_2023": 34,
+    "abitazioni_2021": 79,
+    "abitazioni_2023": 70
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000118",
+    "residenti_2021": 357,
+    "residenti_2023": 359,
+    "famiglie_2021": 122,
+    "famiglie_2023": 125,
+    "abitazioni_2021": 125,
+    "abitazioni_2023": 129
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000124",
+    "residenti_2021": 196,
+    "residenti_2023": 198,
+    "famiglie_2021": 69,
+    "famiglie_2023": 66,
+    "abitazioni_2021": 80,
+    "abitazioni_2023": 77
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000128",
+    "residenti_2021": 1391,
+    "residenti_2023": 988,
+    "famiglie_2021": 459,
+    "famiglie_2023": 376,
+    "abitazioni_2021": 365,
+    "abitazioni_2023": 372
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000129",
+    "residenti_2021": 601,
+    "residenti_2023": 648,
+    "famiglie_2021": 214,
+    "famiglie_2023": 246,
+    "abitazioni_2021": 233,
+    "abitazioni_2023": 242
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000130",
+    "residenti_2021": 1080,
+    "residenti_2023": 1064,
+    "famiglie_2021": 397,
+    "famiglie_2023": 409,
+    "abitazioni_2021": 396,
+    "abitazioni_2023": 419
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000131",
+    "residenti_2021": 2527,
+    "residenti_2023": 2490,
+    "famiglie_2021": 937,
+    "famiglie_2023": 941,
+    "abitazioni_2021": 1016,
+    "abitazioni_2023": 1017
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000132",
+    "residenti_2021": 999,
+    "residenti_2023": 1030,
+    "famiglie_2021": 355,
+    "famiglie_2023": 376,
+    "abitazioni_2021": 355,
+    "abitazioni_2023": 384
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000133",
+    "residenti_2021": 818,
+    "residenti_2023": 771,
+    "famiglie_2021": 298,
+    "famiglie_2023": 283,
+    "abitazioni_2021": 298,
+    "abitazioni_2023": 305
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000134",
+    "residenti_2021": 1759,
+    "residenti_2023": 1754,
+    "famiglie_2021": 616,
+    "famiglie_2023": 636,
+    "abitazioni_2021": 661,
+    "abitazioni_2023": 692
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000135",
+    "residenti_2021": 1072,
+    "residenti_2023": 1063,
+    "famiglie_2021": 397,
+    "famiglie_2023": 391,
+    "abitazioni_2021": 389,
+    "abitazioni_2023": 400
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000136",
+    "residenti_2021": 1271,
+    "residenti_2023": 1283,
+    "famiglie_2021": 464,
+    "famiglie_2023": 497,
+    "abitazioni_2021": 462,
+    "abitazioni_2023": 490
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000138",
+    "residenti_2021": 1037,
+    "residenti_2023": 970,
+    "famiglie_2021": 432,
+    "famiglie_2023": 419,
+    "abitazioni_2021": 512,
+    "abitazioni_2023": 470
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000139",
+    "residenti_2021": 1571,
+    "residenti_2023": 1603,
+    "famiglie_2021": 606,
+    "famiglie_2023": 624,
+    "abitazioni_2021": 621,
+    "abitazioni_2023": 659
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000140",
+    "residenti_2021": 2135,
+    "residenti_2023": 2149,
+    "famiglie_2021": 729,
+    "famiglie_2023": 736,
+    "abitazioni_2021": 821,
+    "abitazioni_2023": 830
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000141",
+    "residenti_2021": 380,
+    "residenti_2023": 354,
+    "famiglie_2021": 154,
+    "famiglie_2023": 141,
+    "abitazioni_2021": 181,
+    "abitazioni_2023": 186
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000142",
+    "residenti_2021": 1089,
+    "residenti_2023": 1025,
+    "famiglie_2021": 419,
+    "famiglie_2023": 398,
+    "abitazioni_2021": 478,
+    "abitazioni_2023": 480
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000143",
+    "residenti_2021": 70,
+    "residenti_2023": 74,
+    "famiglie_2021": 28,
+    "famiglie_2023": 30,
+    "abitazioni_2021": 34,
+    "abitazioni_2023": 34
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000144",
+    "residenti_2021": 817,
+    "residenti_2023": 740,
+    "famiglie_2021": 326,
+    "famiglie_2023": 312,
+    "abitazioni_2021": 364,
+    "abitazioni_2023": 367
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000145",
+    "residenti_2021": 499,
+    "residenti_2023": 440,
+    "famiglie_2021": 192,
+    "famiglie_2023": 173,
+    "abitazioni_2021": 213,
+    "abitazioni_2023": 215
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000146",
+    "residenti_2021": 874,
+    "residenti_2023": 832,
+    "famiglie_2021": 350,
+    "famiglie_2023": 341,
+    "abitazioni_2021": 377,
+    "abitazioni_2023": 385
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000147",
+    "residenti_2021": 327,
+    "residenti_2023": 285,
+    "famiglie_2021": 127,
+    "famiglie_2023": 121,
+    "abitazioni_2021": 148,
+    "abitazioni_2023": 145
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000148",
+    "residenti_2021": 886,
+    "residenti_2023": 882,
+    "famiglie_2021": 380,
+    "famiglie_2023": 371,
+    "abitazioni_2021": 483,
+    "abitazioni_2023": 513
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000149",
+    "residenti_2021": 469,
+    "residenti_2023": 432,
+    "famiglie_2021": 201,
+    "famiglie_2023": 197,
+    "abitazioni_2021": 282,
+    "abitazioni_2023": 283
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000150",
+    "residenti_2021": 550,
+    "residenti_2023": 557,
+    "famiglie_2021": 239,
+    "famiglie_2023": 236,
+    "abitazioni_2021": 471,
+    "abitazioni_2023": 465
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000152",
+    "residenti_2021": 537,
+    "residenti_2023": 510,
+    "famiglie_2021": 263,
+    "famiglie_2023": 262,
+    "abitazioni_2021": 508,
+    "abitazioni_2023": 488
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000153",
+    "residenti_2021": 752,
+    "residenti_2023": 718,
+    "famiglie_2021": 349,
+    "famiglie_2023": 341,
+    "abitazioni_2021": 599,
+    "abitazioni_2023": 603
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000154",
+    "residenti_2021": 919,
+    "residenti_2023": 920,
+    "famiglie_2021": 410,
+    "famiglie_2023": 414,
+    "abitazioni_2021": 509,
+    "abitazioni_2023": 518
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000155",
+    "residenti_2021": 964,
+    "residenti_2023": 974,
+    "famiglie_2021": 386,
+    "famiglie_2023": 415,
+    "abitazioni_2021": 417,
+    "abitazioni_2023": 406
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000156",
+    "residenti_2021": 22,
+    "residenti_2023": 28,
+    "famiglie_2021": 9,
+    "famiglie_2023": 7,
+    "abitazioni_2021": 14,
+    "abitazioni_2023": 17
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000157",
+    "residenti_2021": 185,
+    "residenti_2023": 178,
+    "famiglie_2021": 68,
+    "famiglie_2023": 64,
+    "abitazioni_2021": 75,
+    "abitazioni_2023": 79
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000158",
+    "residenti_2021": 24,
+    "residenti_2023": 23,
+    "famiglie_2021": 12,
+    "famiglie_2023": 12,
+    "abitazioni_2021": 21,
+    "abitazioni_2023": 18
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000159",
+    "residenti_2021": 66,
+    "residenti_2023": 63,
+    "famiglie_2021": 22,
+    "famiglie_2023": 23,
+    "abitazioni_2021": 23,
+    "abitazioni_2023": 23
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000160",
+    "residenti_2021": 43,
+    "residenti_2023": 39,
+    "famiglie_2021": 17,
+    "famiglie_2023": 13,
+    "abitazioni_2021": 21,
+    "abitazioni_2023": 21
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000161",
+    "residenti_2021": 237,
+    "residenti_2023": 242,
+    "famiglie_2021": 100,
+    "famiglie_2023": 101,
+    "abitazioni_2021": 118,
+    "abitazioni_2023": 119
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000162",
+    "residenti_2021": 85,
+    "residenti_2023": 117,
+    "famiglie_2021": 38,
+    "famiglie_2023": 46,
+    "abitazioni_2021": 44,
+    "abitazioni_2023": 46
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000163",
+    "residenti_2021": 274,
+    "residenti_2023": 246,
+    "famiglie_2021": 121,
+    "famiglie_2023": 108,
+    "abitazioni_2021": 228,
+    "abitazioni_2023": 230
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000166",
+    "residenti_2021": 63,
+    "residenti_2023": 69,
+    "famiglie_2021": 3,
+    "famiglie_2023": 6,
+    "abitazioni_2021": 41,
+    "abitazioni_2023": 48
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000167",
+    "residenti_2021": 66,
+    "residenti_2023": 49,
+    "famiglie_2021": 24,
+    "famiglie_2023": 16,
+    "abitazioni_2021": 25,
+    "abitazioni_2023": 26
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000168",
+    "residenti_2021": 28,
+    "residenti_2023": 30,
+    "famiglie_2021": 11,
+    "famiglie_2023": 14,
+    "abitazioni_2021": 18,
+    "abitazioni_2023": 21
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000169",
+    "residenti_2021": 55,
+    "residenti_2023": 48,
+    "famiglie_2021": 24,
+    "famiglie_2023": 20,
+    "abitazioni_2021": 25,
+    "abitazioni_2023": 25
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000170",
+    "residenti_2021": 21,
+    "residenti_2023": 20,
+    "famiglie_2021": 7,
+    "famiglie_2023": 7,
+    "abitazioni_2021": 13,
+    "abitazioni_2023": 16
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000171",
+    "residenti_2021": 54,
+    "residenti_2023": 33,
+    "famiglie_2021": 21,
+    "famiglie_2023": 12,
+    "abitazioni_2021": 30,
+    "abitazioni_2023": 31
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000172",
+    "residenti_2021": 83,
+    "residenti_2023": 79,
+    "famiglie_2021": 30,
+    "famiglie_2023": 30,
+    "abitazioni_2021": 31,
+    "abitazioni_2023": 36
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000174",
+    "residenti_2021": 231,
+    "residenti_2023": 224,
+    "famiglie_2021": 98,
+    "famiglie_2023": 95,
+    "abitazioni_2021": 101,
+    "abitazioni_2023": 112
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000175",
+    "residenti_2021": 20,
+    "residenti_2023": 11,
+    "famiglie_2021": 9,
+    "famiglie_2023": 4,
+    "abitazioni_2021": 15,
+    "abitazioni_2023": 14
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000176",
+    "residenti_2021": 17,
+    "residenti_2023": 7,
+    "famiglie_2021": 8,
+    "famiglie_2023": 3,
+    "abitazioni_2021": 9,
+    "abitazioni_2023": 10
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000177",
+    "residenti_2021": 30,
+    "residenti_2023": 12,
+    "famiglie_2021": 12,
+    "famiglie_2023": 3,
+    "abitazioni_2021": 20,
+    "abitazioni_2023": 16
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000178",
+    "residenti_2021": 13,
+    "residenti_2023": 9,
+    "famiglie_2021": 6,
+    "famiglie_2023": 4,
+    "abitazioni_2021": 7,
+    "abitazioni_2023": 4
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000182",
+    "residenti_2021": 35,
+    "residenti_2023": 45,
+    "famiglie_2021": 12,
+    "famiglie_2023": 18,
+    "abitazioni_2021": 13,
+    "abitazioni_2023": 20
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000184",
+    "residenti_2021": 39,
+    "residenti_2023": 32,
+    "famiglie_2021": 16,
+    "famiglie_2023": 14,
+    "abitazioni_2021": 17,
+    "abitazioni_2023": 21
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000185",
+    "residenti_2021": 38,
+    "residenti_2023": 40,
+    "famiglie_2021": 13,
+    "famiglie_2023": 15,
+    "abitazioni_2021": 19,
+    "abitazioni_2023": 19
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000186",
+    "residenti_2021": 33,
+    "residenti_2023": 26,
+    "famiglie_2021": 15,
+    "famiglie_2023": 11,
+    "abitazioni_2021": 16,
+    "abitazioni_2023": 16
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000187",
+    "residenti_2021": 133,
+    "residenti_2023": 132,
+    "famiglie_2021": 58,
+    "famiglie_2023": 58,
+    "abitazioni_2021": 75,
+    "abitazioni_2023": 79
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000189",
+    "residenti_2021": 339,
+    "residenti_2023": 290,
+    "famiglie_2021": 153,
+    "famiglie_2023": 135,
+    "abitazioni_2021": 291,
+    "abitazioni_2023": 292
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000191",
+    "residenti_2021": 42,
+    "residenti_2023": 35,
+    "famiglie_2021": 17,
+    "famiglie_2023": 14,
+    "abitazioni_2021": 16,
+    "abitazioni_2023": 18
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000192",
+    "residenti_2021": 18,
+    "residenti_2023": 17,
+    "famiglie_2021": 7,
+    "famiglie_2023": 6,
+    "abitazioni_2021": 11,
+    "abitazioni_2023": 10
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000193",
+    "residenti_2021": 7,
+    "residenti_2023": 2,
+    "famiglie_2021": 3,
+    "famiglie_2023": 2,
+    "abitazioni_2021": 5,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000194",
+    "residenti_2021": 15,
+    "residenti_2023": 16,
+    "famiglie_2021": 8,
+    "famiglie_2023": 9,
+    "abitazioni_2021": 47,
+    "abitazioni_2023": 49
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000195",
+    "residenti_2021": 36,
+    "residenti_2023": 35,
+    "famiglie_2021": 16,
+    "famiglie_2023": 15,
+    "abitazioni_2021": 42,
+    "abitazioni_2023": 42
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000197",
+    "residenti_2021": 40,
+    "residenti_2023": 37,
+    "famiglie_2021": 17,
+    "famiglie_2023": 17,
+    "abitazioni_2021": 43,
+    "abitazioni_2023": 39
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000198",
+    "residenti_2021": null,
+    "residenti_2023": 0,
+    "famiglie_2021": null,
+    "famiglie_2023": 0,
+    "abitazioni_2021": null,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000199",
+    "residenti_2021": 2,
+    "residenti_2023": 2,
+    "famiglie_2021": 1,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 7,
+    "abitazioni_2023": 6
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000202",
+    "residenti_2021": 30,
+    "residenti_2023": 18,
+    "famiglie_2021": 13,
+    "famiglie_2023": 6,
+    "abitazioni_2021": 31,
+    "abitazioni_2023": 23
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000203",
+    "residenti_2021": 25,
+    "residenti_2023": 4,
+    "famiglie_2021": 13,
+    "famiglie_2023": 2,
+    "abitazioni_2021": 22,
+    "abitazioni_2023": 22
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000204",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000205",
+    "residenti_2021": 1,
+    "residenti_2023": 1,
+    "famiglie_2021": 1,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 2,
+    "abitazioni_2023": 4
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000206",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 18,
+    "abitazioni_2023": 18
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000207",
+    "residenti_2021": 56,
+    "residenti_2023": 58,
+    "famiglie_2021": 23,
+    "famiglie_2023": 23,
+    "abitazioni_2021": 55,
+    "abitazioni_2023": 60
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000210",
+    "residenti_2021": 13,
+    "residenti_2023": 12,
+    "famiglie_2021": 4,
+    "famiglie_2023": 3,
+    "abitazioni_2021": 7,
+    "abitazioni_2023": 8
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000213",
+    "residenti_2021": 117,
+    "residenti_2023": 119,
+    "famiglie_2021": 47,
+    "famiglie_2023": 46,
+    "abitazioni_2021": 47,
+    "abitazioni_2023": 46
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000244",
+    "residenti_2021": 566,
+    "residenti_2023": 556,
+    "famiglie_2021": 208,
+    "famiglie_2023": 207,
+    "abitazioni_2021": 233,
+    "abitazioni_2023": 247
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000317",
+    "residenti_2021": 44,
+    "residenti_2023": 35,
+    "famiglie_2021": 18,
+    "famiglie_2023": 16,
+    "abitazioni_2021": 27,
+    "abitazioni_2023": 27
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000318",
+    "residenti_2021": 85,
+    "residenti_2023": 93,
+    "famiglie_2021": 36,
+    "famiglie_2023": 39,
+    "abitazioni_2021": 36,
+    "abitazioni_2023": 43
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000319",
+    "residenti_2021": 85,
+    "residenti_2023": 107,
+    "famiglie_2021": 33,
+    "famiglie_2023": 43,
+    "abitazioni_2021": 54,
+    "abitazioni_2023": 54
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000320",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000321",
+    "residenti_2021": 2,
+    "residenti_2023": null,
+    "famiglie_2021": 1,
+    "famiglie_2023": null,
+    "abitazioni_2021": 2,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000322",
+    "residenti_2021": 18,
+    "residenti_2023": 9,
+    "famiglie_2021": 8,
+    "famiglie_2023": 5,
+    "abitazioni_2021": 21,
+    "abitazioni_2023": 21
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000323",
+    "residenti_2021": 30,
+    "residenti_2023": 62,
+    "famiglie_2021": 9,
+    "famiglie_2023": 21,
+    "abitazioni_2021": 20,
+    "abitazioni_2023": 23
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000324",
+    "residenti_2021": 105,
+    "residenti_2023": 85,
+    "famiglie_2021": 36,
+    "famiglie_2023": 30,
+    "abitazioni_2021": 41,
+    "abitazioni_2023": 42
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000325",
+    "residenti_2021": 6,
+    "residenti_2023": 6,
+    "famiglie_2021": 2,
+    "famiglie_2023": 2,
+    "abitazioni_2021": 3,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000326",
+    "residenti_2021": 6,
+    "residenti_2023": 3,
+    "famiglie_2021": 6,
+    "famiglie_2023": 3,
+    "abitazioni_2021": 14,
+    "abitazioni_2023": 12
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000327",
+    "residenti_2021": 26,
+    "residenti_2023": 19,
+    "famiglie_2021": 10,
+    "famiglie_2023": 7,
+    "abitazioni_2021": 11,
+    "abitazioni_2023": 12
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000328",
+    "residenti_2021": 1,
+    "residenti_2023": 1,
+    "famiglie_2021": 1,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 10,
+    "abitazioni_2023": 10
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000329",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 2,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000330",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000331",
+    "residenti_2021": null,
+    "residenti_2023": 3,
+    "famiglie_2021": null,
+    "famiglie_2023": 2,
+    "abitazioni_2021": null,
+    "abitazioni_2023": 2
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000332",
+    "residenti_2021": 49,
+    "residenti_2023": 42,
+    "famiglie_2021": 20,
+    "famiglie_2023": 17,
+    "abitazioni_2021": 32,
+    "abitazioni_2023": 32
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000333",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000334",
+    "residenti_2021": 24,
+    "residenti_2023": 32,
+    "famiglie_2021": 10,
+    "famiglie_2023": 12,
+    "abitazioni_2021": 25,
+    "abitazioni_2023": 28
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000335",
+    "residenti_2021": 1,
+    "residenti_2023": 1,
+    "famiglie_2021": 1,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 2,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000336",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 3,
+    "abitazioni_2023": 2
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000337",
+    "residenti_2021": 44,
+    "residenti_2023": 40,
+    "famiglie_2021": 22,
+    "famiglie_2023": 22,
+    "abitazioni_2021": 57,
+    "abitazioni_2023": 63
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000338",
+    "residenti_2021": 14,
+    "residenti_2023": 28,
+    "famiglie_2021": 7,
+    "famiglie_2023": 13,
+    "abitazioni_2021": 53,
+    "abitazioni_2023": 70
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000339",
+    "residenti_2021": 94,
+    "residenti_2023": 152,
+    "famiglie_2021": 40,
+    "famiglie_2023": 63,
+    "abitazioni_2021": 75,
+    "abitazioni_2023": 80
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000340",
+    "residenti_2021": 108,
+    "residenti_2023": 109,
+    "famiglie_2021": 39,
+    "famiglie_2023": 39,
+    "abitazioni_2021": 61,
+    "abitazioni_2023": 64
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000341",
+    "residenti_2021": 13,
+    "residenti_2023": 24,
+    "famiglie_2021": 6,
+    "famiglie_2023": 11,
+    "abitazioni_2021": 13,
+    "abitazioni_2023": 11
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000342",
+    "residenti_2021": 360,
+    "residenti_2023": 419,
+    "famiglie_2021": 120,
+    "famiglie_2023": 151,
+    "abitazioni_2021": 189,
+    "abitazioni_2023": 232
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000343",
+    "residenti_2021": 44,
+    "residenti_2023": 53,
+    "famiglie_2021": 19,
+    "famiglie_2023": 25,
+    "abitazioni_2021": 36,
+    "abitazioni_2023": 43
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000344",
+    "residenti_2021": 167,
+    "residenti_2023": 181,
+    "famiglie_2021": 62,
+    "famiglie_2023": 68,
+    "abitazioni_2021": 110,
+    "abitazioni_2023": 132
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000346",
+    "residenti_2021": 407,
+    "residenti_2023": 412,
+    "famiglie_2021": 156,
+    "famiglie_2023": 154,
+    "abitazioni_2021": 201,
+    "abitazioni_2023": 212
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000348",
+    "residenti_2021": 158,
+    "residenti_2023": 146,
+    "famiglie_2021": 65,
+    "famiglie_2023": 66,
+    "abitazioni_2021": 97,
+    "abitazioni_2023": 100
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000349",
+    "residenti_2021": 106,
+    "residenti_2023": 96,
+    "famiglie_2021": 39,
+    "famiglie_2023": 36,
+    "abitazioni_2021": 51,
+    "abitazioni_2023": 60
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000350",
+    "residenti_2021": 771,
+    "residenti_2023": 862,
+    "famiglie_2021": 272,
+    "famiglie_2023": 303,
+    "abitazioni_2021": 329,
+    "abitazioni_2023": 378
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000351",
+    "residenti_2021": 117,
+    "residenti_2023": 131,
+    "famiglie_2021": 42,
+    "famiglie_2023": 51,
+    "abitazioni_2021": 58,
+    "abitazioni_2023": 60
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000352",
+    "residenti_2021": 561,
+    "residenti_2023": 673,
+    "famiglie_2021": 190,
+    "famiglie_2023": 228,
+    "abitazioni_2021": 306,
+    "abitazioni_2023": 319
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000353",
+    "residenti_2021": 193,
+    "residenti_2023": 196,
+    "famiglie_2021": 76,
+    "famiglie_2023": 68,
+    "abitazioni_2021": 116,
+    "abitazioni_2023": 128
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000354",
+    "residenti_2021": 533,
+    "residenti_2023": 536,
+    "famiglie_2021": 172,
+    "famiglie_2023": 175,
+    "abitazioni_2021": 207,
+    "abitazioni_2023": 221
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000355",
+    "residenti_2021": 214,
+    "residenti_2023": 194,
+    "famiglie_2021": 77,
+    "famiglie_2023": 74,
+    "abitazioni_2021": 88,
+    "abitazioni_2023": 88
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000356",
+    "residenti_2021": 7,
+    "residenti_2023": 7,
+    "famiglie_2021": 3,
+    "famiglie_2023": 3,
+    "abitazioni_2021": 10,
+    "abitazioni_2023": 12
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000358",
+    "residenti_2021": 175,
+    "residenti_2023": 195,
+    "famiglie_2021": 66,
+    "famiglie_2023": 80,
+    "abitazioni_2021": 92,
+    "abitazioni_2023": 97
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000359",
+    "residenti_2021": 20,
+    "residenti_2023": 20,
+    "famiglie_2021": 9,
+    "famiglie_2023": 9,
+    "abitazioni_2021": 15,
+    "abitazioni_2023": 14
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000360",
+    "residenti_2021": 23,
+    "residenti_2023": 24,
+    "famiglie_2021": 10,
+    "famiglie_2023": 10,
+    "abitazioni_2021": 18,
+    "abitazioni_2023": 15
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000361",
+    "residenti_2021": 57,
+    "residenti_2023": 14,
+    "famiglie_2021": 20,
+    "famiglie_2023": 6,
+    "abitazioni_2021": 21,
+    "abitazioni_2023": 17
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000362",
+    "residenti_2021": 56,
+    "residenti_2023": 61,
+    "famiglie_2021": 29,
+    "famiglie_2023": 26,
+    "abitazioni_2021": 30,
+    "abitazioni_2023": 36
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000363",
+    "residenti_2021": 74,
+    "residenti_2023": 65,
+    "famiglie_2021": 24,
+    "famiglie_2023": 23,
+    "abitazioni_2021": 35,
+    "abitazioni_2023": 41
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000365",
+    "residenti_2021": 0,
+    "residenti_2023": 4,
+    "famiglie_2021": 0,
+    "famiglie_2023": 2,
+    "abitazioni_2021": 10,
+    "abitazioni_2023": 9
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000366",
+    "residenti_2021": 25,
+    "residenti_2023": 19,
+    "famiglie_2021": 12,
+    "famiglie_2023": 9,
+    "abitazioni_2021": 23,
+    "abitazioni_2023": 25
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000367",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 4,
+    "abitazioni_2023": 5
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000370",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000371",
+    "residenti_2021": 32,
+    "residenti_2023": 35,
+    "famiglie_2021": 11,
+    "famiglie_2023": 14,
+    "abitazioni_2021": 22,
+    "abitazioni_2023": 27
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000372",
+    "residenti_2021": 0,
+    "residenti_2023": 2,
+    "famiglie_2021": 0,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 4,
+    "abitazioni_2023": 4
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000373",
+    "residenti_2021": 99,
+    "residenti_2023": 86,
+    "famiglie_2021": 39,
+    "famiglie_2023": 31,
+    "abitazioni_2021": 59,
+    "abitazioni_2023": 53
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000374",
+    "residenti_2021": 539,
+    "residenti_2023": 517,
+    "famiglie_2021": 256,
+    "famiglie_2023": 237,
+    "abitazioni_2021": 337,
+    "abitazioni_2023": 334
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000375",
+    "residenti_2021": 472,
+    "residenti_2023": 509,
+    "famiglie_2021": 226,
+    "famiglie_2023": 230,
+    "abitazioni_2021": 315,
+    "abitazioni_2023": 309
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000376",
+    "residenti_2021": 16,
+    "residenti_2023": 17,
+    "famiglie_2021": 6,
+    "famiglie_2023": 5,
+    "abitazioni_2021": 7,
+    "abitazioni_2023": 6
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000377",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000378",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000379",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 3,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000381",
+    "residenti_2021": 0,
+    "residenti_2023": null,
+    "famiglie_2021": 0,
+    "famiglie_2023": null,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000382",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000383",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 4,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000384",
+    "residenti_2021": 7,
+    "residenti_2023": 0,
+    "famiglie_2021": 3,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 4,
+    "abitazioni_2023": 4
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000385",
+    "residenti_2021": 41,
+    "residenti_2023": 35,
+    "famiglie_2021": 17,
+    "famiglie_2023": 15,
+    "abitazioni_2021": 18,
+    "abitazioni_2023": 17
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000386",
+    "residenti_2021": 62,
+    "residenti_2023": 44,
+    "famiglie_2021": 20,
+    "famiglie_2023": 17,
+    "abitazioni_2021": 27,
+    "abitazioni_2023": 35
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000387",
+    "residenti_2021": 63,
+    "residenti_2023": 58,
+    "famiglie_2021": 32,
+    "famiglie_2023": 23,
+    "abitazioni_2021": 40,
+    "abitazioni_2023": 26
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000388",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000389",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 4,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000390",
+    "residenti_2021": 13,
+    "residenti_2023": 7,
+    "famiglie_2021": 4,
+    "famiglie_2023": 3,
+    "abitazioni_2021": 9,
+    "abitazioni_2023": 7
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000391",
+    "residenti_2021": 5,
+    "residenti_2023": 5,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 0,
+    "abitazioni_2023": 0
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000392",
+    "residenti_2021": 0,
+    "residenti_2023": 6,
+    "famiglie_2021": 0,
+    "famiglie_2023": 4,
+    "abitazioni_2021": 5,
+    "abitazioni_2023": 4
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000393",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000394",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000395",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000396",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000397",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000398",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000399",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000400",
+    "residenti_2021": 14,
+    "residenti_2023": 9,
+    "famiglie_2021": 7,
+    "famiglie_2023": 6,
+    "abitazioni_2021": 17,
+    "abitazioni_2023": 17
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000401",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000402",
+    "residenti_2021": 17,
+    "residenti_2023": 23,
+    "famiglie_2021": 2,
+    "famiglie_2023": 2,
+    "abitazioni_2021": 3,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000403",
+    "residenti_2021": 0,
+    "residenti_2023": null,
+    "famiglie_2021": 0,
+    "famiglie_2023": null,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000404",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000405",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000406",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000407",
+    "residenti_2021": null,
+    "residenti_2023": 0,
+    "famiglie_2021": null,
+    "famiglie_2023": 0,
+    "abitazioni_2021": null,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000408",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000409",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000410",
+    "residenti_2021": 17,
+    "residenti_2023": 26,
+    "famiglie_2021": 7,
+    "famiglie_2023": 13,
+    "abitazioni_2021": 10,
+    "abitazioni_2023": 13
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000411",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000412",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000413",
+    "residenti_2021": 47,
+    "residenti_2023": 2,
+    "famiglie_2021": 14,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 26,
+    "abitazioni_2023": 27
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000414",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000415",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000416",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000417",
+    "residenti_2021": 17,
+    "residenti_2023": 12,
+    "famiglie_2021": 6,
+    "famiglie_2023": 5,
+    "abitazioni_2021": 21,
+    "abitazioni_2023": 12
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000418",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000419",
+    "residenti_2021": 7,
+    "residenti_2023": 4,
+    "famiglie_2021": 2,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 3,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000420",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000421",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000422",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000423",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000424",
+    "residenti_2021": 0,
+    "residenti_2023": 3,
+    "famiglie_2021": 0,
+    "famiglie_2023": 2,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 2
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000425",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000426",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000427",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000428",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000429",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000430",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000431",
+    "residenti_2021": 32,
+    "residenti_2023": 40,
+    "famiglie_2021": 10,
+    "famiglie_2023": 14,
+    "abitazioni_2021": 26,
+    "abitazioni_2023": 28
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000432",
+    "residenti_2021": 4,
+    "residenti_2023": 4,
+    "famiglie_2021": 1,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 4,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000433",
+    "residenti_2021": 3,
+    "residenti_2023": 3,
+    "famiglie_2021": 2,
+    "famiglie_2023": 2,
+    "abitazioni_2021": 3,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000434",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000435",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000436",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000437",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000438",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000439",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000440",
+    "residenti_2021": 0,
+    "residenti_2023": null,
+    "famiglie_2021": 0,
+    "famiglie_2023": null,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000441",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000442",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000443",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000444",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000445",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 2,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000446",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000447",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 2,
+    "abitazioni_2023": 2
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000448",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000449",
+    "residenti_2021": 12,
+    "residenti_2023": 6,
+    "famiglie_2021": 7,
+    "famiglie_2023": 3,
+    "abitazioni_2021": 8,
+    "abitazioni_2023": 8
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000450",
+    "residenti_2021": 54,
+    "residenti_2023": 66,
+    "famiglie_2021": 14,
+    "famiglie_2023": 18,
+    "abitazioni_2021": 20,
+    "abitazioni_2023": 26
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000451",
+    "residenti_2021": 63,
+    "residenti_2023": 57,
+    "famiglie_2021": 18,
+    "famiglie_2023": 20,
+    "abitazioni_2021": 20,
+    "abitazioni_2023": 21
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000452",
+    "residenti_2021": 29,
+    "residenti_2023": 25,
+    "famiglie_2021": 9,
+    "famiglie_2023": 8,
+    "abitazioni_2021": 14,
+    "abitazioni_2023": 14
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000453",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000454",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000455",
+    "residenti_2021": 11,
+    "residenti_2023": 1,
+    "famiglie_2021": 4,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 6,
+    "abitazioni_2023": 2
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000456",
+    "residenti_2021": 28,
+    "residenti_2023": 20,
+    "famiglie_2021": 2,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 4,
+    "abitazioni_2023": 0
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000457",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000458",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000459",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000460",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000461",
+    "residenti_2021": 11,
+    "residenti_2023": 6,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 0,
+    "abitazioni_2023": 0
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000462",
+    "residenti_2021": 17,
+    "residenti_2023": 17,
+    "famiglie_2021": 1,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 3,
+    "abitazioni_2023": 3
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000463",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000464",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000465",
+    "residenti_2021": 420,
+    "residenti_2023": 405,
+    "famiglie_2021": 177,
+    "famiglie_2023": 158,
+    "abitazioni_2021": 282,
+    "abitazioni_2023": 272
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000466",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000467",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000468",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000469",
+    "residenti_2021": 0,
+    "residenti_2023": null,
+    "famiglie_2021": 0,
+    "famiglie_2023": null,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000470",
+    "residenti_2021": null,
+    "residenti_2023": 404,
+    "famiglie_2021": null,
+    "famiglie_2023": 95,
+    "abitazioni_2021": null,
+    "abitazioni_2023": 0
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000471",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000472",
+    "residenti_2021": 0,
+    "residenti_2023": null,
+    "famiglie_2021": 0,
+    "famiglie_2023": null,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000474",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000475",
+    "residenti_2021": 40,
+    "residenti_2023": 65,
+    "famiglie_2021": 0,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000476",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 2,
+    "abitazioni_2023": 2
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000478",
+    "residenti_2021": 0,
+    "residenti_2023": 0,
+    "famiglie_2021": 0,
+    "famiglie_2023": 0,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000479",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000480",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000481",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000482",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000483",
+    "residenti_2021": 1,
+    "residenti_2023": 1,
+    "famiglie_2021": 1,
+    "famiglie_2023": 1,
+    "abitazioni_2021": 2,
+    "abitazioni_2023": 1
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000484",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000485",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000486",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000487",
+    "residenti_2021": 0,
+    "residenti_2023": null,
+    "famiglie_2021": 0,
+    "famiglie_2023": null,
+    "abitazioni_2021": 1,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000488",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  },
+  {
+    "comune_istat": "079160",
+    "sezione_censimento_id": "0791600000489",
+    "residenti_2021": null,
+    "residenti_2023": null,
+    "famiglie_2021": null,
+    "famiglie_2023": null,
+    "abitazioni_2021": null,
+    "abitazioni_2023": null
+  }
+]
