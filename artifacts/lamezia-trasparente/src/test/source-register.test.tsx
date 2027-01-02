@@ -146,6 +146,24 @@ describe("Registri delle fonti", () => {
     expect(within(row).getByRole("link",{name:"Apri nella piattaforma"})).toHaveAttribute("href","/opendata?dataset=istat-census-sections-lamezia-2023#idise-confronto");
     expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href","https://www.istat.it/wp-content/uploads/2026/10/Indicatori_per_comune_2023_reg_prov-9dicembre2026.xlsx");
   });
+  it("reveals two distinct ISPRA sources with their exact evidence and platform anchors", () => {
+    window.history.replaceState(null,"","/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const rows = [
+      { title: /Catasto dei rifiuti comunali/, date: /16 dic 2026/, edition: /^15 dic 2026$/, anchor: "#waste-collection-data" },
+      { title: /Rapporto Rifiuti Urbani/, date: /2 gen 2027/, edition: /^15 dic 2026$/, anchor: "#waste-territorial-comparison" },
+    ];
+    for (const item of rows) {
+      const row = screen.getByRole("heading", {name:item.title}).closest("article")!;
+      expect(row.querySelector(".src-checked")).toHaveTextContent(item.date);
+      fireEvent.click(within(row).getByRole("heading"));
+      expect(within(row).getByText("Ultimo aggiornamento").nextElementSibling).toHaveTextContent(item.edition);
+      expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href",expect.stringMatching(/^https:/));
+      expect(within(row).getByRole("link",{name:"Apri nella piattaforma"})).toHaveAttribute("href","/opendata?tema=climate-territory"+item.anchor);
+    }
+    fireEvent.change(screen.getByRole("searchbox"), {target:{value:"ISPRA"}});
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+  });
   it("shows the OpenCUP acquisition balance before expanding its source row", () => {
     window.history.replaceState(null, "", "/stato-monitoraggio");
     render(<StatoMonitoraggio />);
