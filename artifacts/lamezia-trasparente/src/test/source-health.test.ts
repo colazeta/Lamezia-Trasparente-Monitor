@@ -41,13 +41,15 @@ describe("SOURCE_HEALTH", () => {
     ));
   });
 
-  it("distinguishes the MIMIT saved evidence, edition and registered versus observed stations",()=>{
+  it("uses only the official MIMIT edition as evidence without inventing a check time, and distinguishes registered versus observed stations",()=>{
     const row=SOURCE_HEALTH.sources.find(s=>s.id==="mimit-prezzi-carburanti");
     const rows=Object.values(fuelDaily.groups).flatMap(group=>group.rows);
-    expect(row).toMatchObject({lastCheckedAt:fuelDaily.materializedAt,lastUpdatedAt:fuelDaily.date,
+    expect(row).toMatchObject({lastCheckedAt:fuelDaily.date,lastUpdatedAt:fuelDaily.date,
       checkKind:"materialization",route:"/opendata/carburanti"});
     expect(row?.metricLabel).toBe(`${rows.length} rilevazioni · ${new Set(rows.map(r=>r.id)).size} impianti osservati su ${fuelDaily.stations} registrati`);
     expect(row?.cautionNote).toMatch(/ciclo separato.*diversa/);
+    expect(row?.statusReason).toMatch(/data e ora.*non sono attestate/);
+    expect(row?.history).toEqual([{at:fuelDaily.date,kind:"source-update",label:"Edizione delle estrazioni MIMIT conservata, senza orario di controllo attestato"}]);
     expect(row?.openDataDatasetId).toBeUndefined();
     expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
   });

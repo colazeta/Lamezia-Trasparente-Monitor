@@ -3,7 +3,7 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
@@ -68,17 +68,7 @@ class DailyTest(unittest.TestCase):
                 build()
                 fixture(today)
                 build()
-                current = archive/"oggi.json"
-                payload = json.loads(current.read_text())
-                self.assertEqual(payload["date"], str(today))
-                self.assertTrue(payload["materializedAt"].endswith("Z"))
-                # A subsequent identical edition must not masquerade as a
-                # newer saved evidence or churn the published snapshot.
-                payload["materializedAt"] = datetime.combine(today, datetime.min.time(), tzinfo=ZoneInfo("Europe/Rome")).astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
-                current.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
-                before = current.read_bytes()
                 build()
-                self.assertEqual(current.read_bytes(), before)
                 hist = (archive/"storico.json").read_bytes()
                 self.assertEqual(len(json.loads(hist)), 2)
                 self.assertEqual(json.loads(hist)[str(today)]["Benzina self"], [1.7,1.8,1.9,21])

@@ -3,7 +3,7 @@ import csv
 import json
 import sys
 from pathlib import Path
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from statistics import median
 from urllib.request import urlopen
@@ -104,22 +104,9 @@ def build(archive=None):
     summary = {k:[g['rows'][0]['price'],g['local'],g['rows'][-1]['price'],len(g['rows'])] for k,g in result.items()}
     if archive is not None:
         return str(day), summary
-    previous = json.loads(current.read_text()) if current.exists() else {}
-    if previous.get('date', '') > str(day):
+    if current.exists() and json.loads(current.read_text())['date'] > str(day):
         raise ValueError('Regressione')
-    snapshot = dict(date=str(day),stations=len(local),groups=result)
-    now = datetime.now(timezone.utc)
-    prior_time = previous.get('materializedAt')
-    # Preserve the last saved evidence when the exact data is unchanged.
-    # This timestamp is not the edition date or proof of a later live check.
-    same = {k:previous.get(k) for k in snapshot} == snapshot
-    try:
-        prior_stamp = datetime.fromisoformat(prior_time.replace('Z','+00:00'))
-        valid_prior = prior_stamp.tzinfo is not None and prior_stamp <= now and prior_stamp.astimezone(ZoneInfo('Europe/Rome')).date() >= day
-    except (AttributeError, ValueError, TypeError):
-        valid_prior = False
-    materialized = prior_time if same and valid_prior else now.isoformat(timespec='seconds').replace('+00:00','Z')
-    payload = json.dumps(dict(date=str(day),materializedAt=materialized,stations=len(local),groups=result),ensure_ascii=False,indent=2)+'\n'
+    payload = json.dumps(dict(date=str(day),stations=len(local),groups=result),ensure_ascii=False,indent=2)+'\n'
     history = dest/'storico.json'
     series = json.loads(history.read_text()) if history.exists() else {}
     series[str(day)] = summary

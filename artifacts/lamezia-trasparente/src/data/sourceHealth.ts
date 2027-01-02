@@ -799,21 +799,17 @@ const fuelDailySource = "https://www.mimit.gov.it/it/open-data/elenco-dataset/ca
 const fuelDailyExpectedDays = 2;
 const fuelDailyRows = Object.values(fuelDaily.groups).flatMap(group => group.rows);
 const fuelDailyObservedStations = new Set(fuelDailyRows.map(row => row.id)).size;
-const fuelRomeDay = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"});
-const fuelStamp = new Date(fuelDaily.materializedAt);
-const fuelDailyMaterialized = Number.isFinite(fuelStamp.getTime()) && fuelStamp.getTime() <= Date.now() &&
-  fuelRomeDay.format(fuelStamp) >= fuelDaily.date ? fuelDaily.materializedAt : null;
-const fuelDailyTraceability = evidenceCompleteness([fuelDailySource,fuelDaily.date,fuelDailyMaterialized,fuelDailyRows,fuelDaily.stations]);
-const fuelCivilDay = fuelRomeDay.format(new Date());
+const fuelDailyTraceability = evidenceCompleteness([fuelDailySource,fuelDaily.date,fuelDailyRows,fuelDaily.stations]);
+const fuelCivilDay = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const fuelCivilAge = (Date.parse(fuelCivilDay+"T00:00:00Z")-Date.parse(fuelDaily.date+"T00:00:00Z"))/MS_PER_DAY;
 const fuelDailyAssessment = assessSourceHealth({
   value: fuelDaily.date, expectedDays:fuelDailyExpectedDays, traceability:fuelDailyTraceability,
-  hasWarnings: !fuelDailyMaterialized || !Number.isFinite(fuelCivilAge) || fuelCivilAge<0 || fuelCivilAge>=2,
+  hasWarnings: !Number.isFinite(fuelCivilAge) || fuelCivilAge<0 || fuelCivilAge>=2,
 });
 const fuelDailyHealth: SourceHealthItem = {
   id:"mimit-prezzi-carburanti",name:"MIMIT — prezzi giornalieri dei carburanti",sourceType:"acquisition",priority:"media",
-  status:fuelDailyAssessment.status,statusReason:(fuelCivilAge>=2 ? "L’estrazione risale ad almeno due giorni civili; copia da ricontrollare." : fuelDailyAssessment.reason) + " La data dell’evidenza è quella della copia salvata, non dell’ultimo tentativo.",
-  checkKind:"materialization",lastCheckedAt:fuelDailyMaterialized,lastUpdatedAt:fuelDaily.date,
+  status:fuelDailyAssessment.status,statusReason:(fuelCivilAge>=2 ? "L’estrazione risale ad almeno due giorni civili; copia da ricontrollare." : fuelDailyAssessment.reason) + " La data dell’evidenza coincide con l’edizione conservata; data e ora dell’ultimo tentativo non sono attestate dalla copia.",
+  checkKind:"materialization",lastCheckedAt:fuelDaily.date,lastUpdatedAt:fuelDaily.date,
   traceabilityScore:fuelDailyTraceability,freshnessScore:freshnessScore(fuelDaily.date,fuelDailyExpectedDays),
   summaryNote: "Prezzi comunicati fino a otto giorni prima; non sono prezzi garantiti in tempo reale.",
   metricLabel: `${fuelDailyRows.length} rilevazioni · ${fuelDailyObservedStations} impianti osservati su ${fuelDaily.stations} registrati`,
@@ -821,7 +817,7 @@ const fuelDailyHealth: SourceHealthItem = {
   expectedRefresh:"Verifica due volte al giorno; segnalazione da due giorni civili senza edizione recente.",
   route:"/opendata/carburanti",sourceUrl:fuelDailySource,
   cautionNote:"L’archivio consultabile segue un ciclo separato: può avere una data diversa. Nessun prezzo garantito alla pompa.",
-  history:evidenceHistory({checkedAt:fuelDailyMaterialized,updatedAt:fuelDaily.date}),
+  history:[{at:fuelDaily.date,kind:"source-update",label:"Edizione delle estrazioni MIMIT conservata, senza orario di controllo attestato"}],
 };
 
 const atlanteAssessment = assessSourceHealth({
