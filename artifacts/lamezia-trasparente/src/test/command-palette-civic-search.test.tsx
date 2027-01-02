@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -108,6 +109,35 @@ describe("CommandPalette civic search", () => {
       expect(window.location.hash).toBe("#municipal-traffic-plan");
     } finally {
       window.history.replaceState({},"",previousUrl);
+      if(previousRecents===null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key,previousRecents);
+    }
+  });
+
+  it("opens the school notice from search and removes it once expired", async () => {
+    const previousUrl=window.location.href;
+    const key="lt-command-palette-recents";
+    const previousRecents=window.localStorage.getItem(key);
+    vi.useFakeTimers({toFake:["Date","setTimeout","clearTimeout"]});
+    vi.setSystemTime(new Date("2027-02-16T23:59:59+01:00"));
+    try {
+      render(<SearchHarness/>);
+      fireEvent.click(screen.getByRole("button",{name:"Cerca"}));
+      fireEvent.change(screen.getByRole("combobox"),{target:{value:"iscrizioni scolastiche"}});
+      const result=screen.getByRole("option",{name:"Iscrizioni scolastiche 2027/2028"});
+      expect(result).toHaveAttribute("aria-selected","true");
+      fireEvent.click(result);
+      expect(window.location.pathname).toBe("/avvisi");
+      expect(window.location.hash).toBe("#iscrizioni-scuola-2027-2028");
+      fireEvent.click(screen.getByRole("button",{name:"Cerca"}));
+      expect(screen.getByRole("option",{name:"Iscrizioni scolastiche 2027/2028"})).toBeVisible();
+      act(()=>vi.advanceTimersByTime(1000));
+      expect(screen.queryByRole("option",{name:"Iscrizioni scolastiche 2027/2028"})).toBeNull();
+      fireEvent.change(screen.getByRole("combobox"),{target:{value:"iscrizioni scolastiche"}});
+      expect(screen.queryByRole("option",{name:"Iscrizioni scolastiche 2027/2028"})).toBeNull();
+    } finally {
+      vi.useRealTimers();
+      window.history.replaceState({}, "", previousUrl);
       if(previousRecents===null) window.localStorage.removeItem(key);
       else window.localStorage.setItem(key,previousRecents);
     }
