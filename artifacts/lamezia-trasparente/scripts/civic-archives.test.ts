@@ -10,6 +10,9 @@ import { civicArchives } from "./civic-archives";
 import { calendar } from "../src/lib/civicCalendar";
 import { events } from "../src/lib/vivere";
 import { stops } from "../src/pages/busStops";
+import { codedReferences } from "../src/lib/civicCodes";
+import { filterAtlas, identity } from "../../../lib/civic-atlas/src/query";
+import awards from "../src/data/generated/incarichimetroAwards.json";
 
 const raw = Object.fromEntries([...registeredPlaces()].map((p) => [p.id, p]));
 addCadastralContexts(raw);
@@ -90,4 +93,42 @@ test("projects only public collections and separates polling sites from electora
     graph.filter((v) => v["@type"] === "lt:ArchiveReference").length,
     references.length,
   );
+});
+
+test("coded place links open the exact reconciled procurement record, not a generic archive", () => {
+  const cig = awards.records[0].cig;
+  const other = awards.records.find((r) => r.cig !== cig)!.cig;
+  const third = awards.records.find((r) => r.cig !== cig && r.cig !== other)!.cig;
+  const key = "contratto:" + cig;
+  const location = "quartiere:nicastro";
+  const source = "/contratti/fixture";
+  const common = {
+    title: "Riferimento pubblico di prova",
+    href: source,
+    sources: [{ label: "Fonte di prova", url: "https://example.org/atto" }],
+    geoIds: [location],
+  };
+  const fixture = buildCivicIndex([
+    { ...common, kind: "contratto", id: key },
+    { ...common, kind: "contratto", id: "contratto:fixture", aliases: ["contratto:" + other] },
+    { ...common, kind: "delibera", id: "delibera:fixture", aliases: ["contratto:" + third] },
+  ], "codes");
+  const { references, coverage } = codedReferences(fixture);
+  assert.equal(coverage.gare.examined, new Set(awards.records.map((r) => r.cig)).size);
+  assert.equal(coverage.gare.linked, 2);
+  assert.equal(coverage.pagamenti.linked, 0);
+  const rows = references.filter((r) => r.archive === "gare");
+  assert.equal(rows.length, 2);
+  for (const id of [cig, other]) {
+    const chosen = fixture.records.find((r) => identity(r).includes("contratto:" + id));
+    assert.equal(chosen?.kind, "contratto");
+    const row = rows.find((r) => r.id === id)!;
+    const target = new URL(row.href, "https://lamezia-trasparente.pages.dev");
+    assert.equal(target.pathname, "/temi");
+    assert.equal(target.searchParams.get("rif"), chosen?.id);
+    assert.equal(row.source, source);
+    assert.deepEqual(row.links, [{ id: location, method: "contratto" }]);
+    assert.equal(filterAtlas(fixture, target.searchParams)[0], chosen);
+  }
+  assert.equal(rows.some((r) => r.id === third), false);
 });
