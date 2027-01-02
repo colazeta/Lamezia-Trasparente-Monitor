@@ -172,6 +172,9 @@ describe("Section shortcuts alongside civic records", () => {
     ["delibere", "Delibere e atti", "/delibere"],
     ["paese di nascita", "Paese di nascita", "/opendata?tema=population-society&dataset=lamezia-demographic-trend#paese-nascita"],
     ["cittadinanza straniera", "Cittadinanza dei residenti", "/opendata?tema=population-society&dataset=lamezia-demographic-trend#cittadinanza"],
+    ["chi gestisce il sito?", "Chi siamo", "/chi-siamo"],
+    ["quanto sono aggiornati i dati", "Stato delle fonti", "/stato-monitoraggio"],
+    ["cosa c’è di nuovo?", "Novità", "/novita"],
   ])(
     "offers a direct, keyboard-accessible link for %s",
     async (query, label, href) => {
