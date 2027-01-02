@@ -76,9 +76,22 @@ export function ResearchPreview({ id }: { id: string }) {
 export function ResearchDownloads() {
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (window.location.hash !== "#ricerca") return;
-    const frame = requestAnimationFrame(() => section.current?.scrollIntoView?.());
-    return () => cancelAnimationFrame(frame);
+    let frame = 0;
+    function reveal() {
+      if (window.location.hash !== "#ricerca") return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (window.location.hash === "#ricerca") section.current?.scrollIntoView?.({ block: "start" });
+      });
+    }
+    reveal();
+    // Global search may return to the same already-mounted archive.
+    // Native fragment links scroll by themselves, so do not listen to hashchange.
+    window.addEventListener("pushState", reveal);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pushState", reveal);
+    };
   }, []);
 
   return (
