@@ -184,6 +184,26 @@ try {
     return d.open && [...d.querySelectorAll('tbody tr')].map(r=>r.querySelector('td')?.textContent.trim()).join('|')==='1.676|632|573|489|272' && d.scrollWidth<=d.clientWidth+1;
   `));
   console.log("Mobile Chrome 390px: verified RCS 2026 total, distinct country-of-birth scope and five country totals; source and licence touch targets.");
+  const citizenshipSection = 'section[aria-labelledby="cittadinanza-riferimento-title"]';
+  await request(`${session}/url`, "POST", { url: "about:blank" });
+  await request(`${session}/url`, "POST", { url: app + censusPath + "#cittadinanza" });
+  await until("ISTAT RCS citizenship reference direct link", () => run(`
+    const s = document.querySelector(arguments[0]);
+    const headingTop=s?.querySelector("h2")?.getBoundingClientRect().top;
+    const headerHeight=document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    return s && headingTop>=headerHeight && headingTop<innerHeight/2 && s.innerText.includes("8,6% dei residenti") &&
+      s.innerText.includes("Stato definitivo non attestato") && s.innerText.includes("La cittadinanza non indica il paese di nascita") &&
+      [...s.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim()).join("|") === "5.752|61.268|67.020";
+  `, [citizenshipSection]));
+  await checkLayout(citizenshipSection + ' a[href="https://demo.istat.it/app/?i=RCS&l=it"]');
+  await checkLayout(citizenshipSection + ' a[href="https://creativecommons.org/licenses/by/4.0/"]');
+  await checkLayout('#rcs-istat-top-citizenships > summary');
+  await tap('#rcs-istat-top-citizenships > summary');
+  await until("Five citizenship totals after one tap", () => run(`
+    const d = document.querySelector('#rcs-istat-top-citizenships');
+    return d.open && [...d.querySelectorAll('tbody tr')].map(r=>r.querySelector('td')?.textContent.trim()).join('|')==='1.855|715|572|456|355' && d.scrollWidth<=d.clientWidth+1;
+  `));
+  console.log("Mobile Chrome 390px: verified direct RCS citizenship 2026 link, reconciled totals, five country totals and touch targets.");
   await request(`${session}/url`, "POST", { url: app + "/opendata?tema=population-society&dataset=lamezia-foreign-residents-age-sex" });
   const strSection = 'section[aria-labelledby="str-istat-title"]';
   await until("ISTAT STR and municipal file scope", () => run(`
