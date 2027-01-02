@@ -701,6 +701,30 @@ describe("OpenData climate territory card", () => {
     }
   });
 
+  it("reveals research packages from a filtered archive and again on the same page", async () => {
+    const descriptor=Object.getOwnPropertyDescriptor(HTMLElement.prototype,"scrollIntoView");
+    const scroll=vi.fn(function(this:HTMLElement){return this.id;});
+    Object.defineProperty(HTMLElement.prototype,"scrollIntoView",{configurable:true,value:scroll});
+    try {
+      render(<Opendata/>);
+      await screen.findByRole("region",{name:"Dati per la ricerca"});
+      const formats=screen.getByRole("group",{name:"Formato di download"});
+      fireEvent.click(within(formats).getByRole("button",{name:"CSV"}));
+      expect(screen.queryByRole("region",{name:"Dati per la ricerca"})).toBeNull();
+      act(()=>window.history.pushState({},"","/opendata#ricerca"));
+      await screen.findByRole("region",{name:"Dati per la ricerca"});
+      expect(within(formats).getByRole("button",{name:"Tutti i formati"})).toHaveAttribute("aria-pressed","true");
+      await waitFor(()=>expect(scroll.mock.contexts.some((node)=>(node as HTMLElement).id==="ricerca")).toBe(true));
+      scroll.mockClear();
+      act(()=>window.history.pushState({},"","/opendata"));
+      act(()=>window.history.pushState({},"","/opendata#ricerca"));
+      await waitFor(()=>expect(scroll.mock.contexts.some((node)=>(node as HTMLElement).id==="ricerca")).toBe(true));
+    } finally {
+      if(descriptor) Object.defineProperty(HTMLElement.prototype,"scrollIntoView",descriptor);
+      else Reflect.deleteProperty(HTMLElement.prototype,"scrollIntoView");
+    }
+  });
+
   it("reveals exact waste statistics fragments on initial and same-page navigation", async () => {
     const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
     const scroll = vi.fn(function (this: Element) { return this.id; });

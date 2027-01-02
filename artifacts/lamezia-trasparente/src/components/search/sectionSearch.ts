@@ -85,6 +85,10 @@ const serviceSearch = {
   cie: { keywords: "carta d identita cartacea cie proroga rinnovo appuntamento documento", signals: [["carta","cartacea"],["cie","proroga"],["cie","appuntamento"],["cie","rinnovo"]] },
 } satisfies Record<ServiceNoticeKey,{keywords:string; signals:string[][]}>;
 
+const researchHref = "/opendata#ricerca";
+const researchKeywords = "dati dataset pacchetto pacchetti di per la ricerca download scarica scaricare zip csv excel xlsx esportazione";
+const researchSignals = [["dati","ricerca"],["pacchetto","ricerca"],["pacchetti","ricerca"],["download","ricerca"],["zip","ricerca"],["csv","ricerca"],["excel","ricerca"],["xlsx","ricerca"],["esportazione","ricerca"]];
+
 const wasteHref = "/opendata?tema=climate-territory";
 const wasteSearch = [
   { fragment: "#waste-recycling-centre", label: "Isola ecologica di Rotoli", keywords: "isola ecologica ecocentro centro di raccolta rifiuti orari materiali conferimento rotoli contrada lamezia multiservizi", signals: [["isola","ecologica"],["ecocentro"],["centro","raccolta","rifiuti"],["rotoli","rifiuti"],["rotoli","orari"]] },
@@ -114,7 +118,7 @@ const demographicSections = new Map(demographicSearch.map(item => [demographyHre
 // Exclude expiring notices and specific data anchors from fuzzy fallback.
 // Exact matches are ranked by findSections; recents are independently date-filtered.
 export const isDatedSection = (href: string) => datedSections.has(href);
-export const isExplicitSearchSection = (href: string) => isDatedSection(href) || demographicSections.has(href) || wasteSections.has(href);
+export const isExplicitSearchSection = (href: string) => isDatedSection(href) || demographicSections.has(href) || wasteSections.has(href) || href === researchHref;
 const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
   group.items.flatMap((item) => {
     const entry = section(item, group.label);
@@ -126,6 +130,12 @@ const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
       keywords: serviceSearch[notice.key].keywords,
     }))];
     if (item.href === "/opendata") return [entry, {
+      ...entry,
+      label: "Dati per la ricerca",
+      statusLabel: undefined,
+      href: researchHref,
+      keywords: researchKeywords,
+    }, {
       ...entry,
       label: "TARI e rifiuti",
       statusLabel: undefined,
@@ -228,6 +238,7 @@ export function findSections(input: string, now = new Date()) {
   const renting = terms.some((term) => rentTerms.includes(term));
   const matches = destinations.filter(({ item, words }) => {
     if (!isSearchSectionAvailable(item.href, now)) return false;
+    if (item.href === researchHref && !researchSignals.some(group => group.every(term => terms.includes(term)))) return false;
     const notice = datedSections.get(item.href);
     const demographic = demographicSections.get(item.href);
     const waste = wasteSections.get(item.href);
@@ -260,7 +271,7 @@ export function findSections(input: string, now = new Date()) {
   const demographicMatches = matches.filter(({ item }) => demographicSections.has(item.href));
   const wasteMatches = matches.filter(({ item }) => wasteSections.has(item.href));
   const selected =
-    direct ?? (notices.length === 1 ? notices[0] : undefined) ??
+    direct ?? matches.find(({item}) => item.href === researchHref) ?? (notices.length === 1 ? notices[0] : undefined) ??
     (demographicMatches.length === 1 ? demographicMatches[0] : undefined) ??
     (wasteMatches.length === 1 ? wasteMatches[0] : undefined) ??
     (matches.length === 1

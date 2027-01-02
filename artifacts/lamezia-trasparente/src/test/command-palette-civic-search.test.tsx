@@ -140,6 +140,30 @@ describe("CommandPalette civic search", () => {
     }
   });
 
+  it("opens research packages from explicit searches without a download action", () => {
+    const previousUrl=window.location.href;
+    const key="lt-command-palette-recents";
+    const previousRecents=window.localStorage.getItem(key);
+    try {
+      render(<SearchHarness/>);
+      for(const query of ["pacchetti di ricerca","dati per la ricerca"]) {
+        fireEvent.click(screen.getByRole("button",{name:"Cerca"}));
+        fireEvent.change(screen.getByRole("combobox"),{target:{value:query}});
+        const result=screen.getByRole("option",{name:"Dati per la ricerca"});
+        expect(result).toHaveAttribute("aria-selected","true");
+        fireEvent.click(result);
+        expect(window.location.pathname).toBe("/opendata");
+        expect(window.location.search).toBe("");
+        expect(window.location.hash).toBe("#ricerca");
+        expect(screen.queryByRole("dialog")).toBeNull();
+      }
+    } finally {
+      window.history.replaceState({}, "", previousUrl);
+      if(previousRecents===null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key,previousRecents);
+    }
+  });
+
   it("opens waste data and territorial comparison from precise searches", () => {
     const previousUrl=window.location.href;
     const key="lt-command-palette-recents";
