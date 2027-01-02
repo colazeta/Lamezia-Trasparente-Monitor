@@ -170,6 +170,8 @@ describe("Section shortcuts alongside civic records", () => {
     ["PNRR", "PNRR", "/pnrr"],
     ["fornitori", "Fornitori e incarichi", "/incarichimetro"],
     ["delibere", "Delibere e atti", "/delibere"],
+    ["paese di nascita", "Paese di nascita", "/opendata?tema=population-society&dataset=lamezia-demographic-trend#paese-nascita"],
+    ["cittadinanza straniera", "Cittadinanza dei residenti", "/opendata?tema=population-society&dataset=lamezia-demographic-trend#cittadinanza"],
   ])(
     "offers a direct, keyboard-accessible link for %s",
     async (query, label, href) => {
