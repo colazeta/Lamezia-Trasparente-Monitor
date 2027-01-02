@@ -202,6 +202,22 @@ describe("public navigation audit", () => {
     expect(findSections("TARI")?.related.map(({ href }) => href)).toContain("/regolamenti");
   });
 
+  it("finds precise waste data and comparisons without replacing service searches", () => {
+    const base = "/opendata?tema=climate-territory";
+    for (const [fragment, queries] of [
+      ["#waste-collection-data", ["catasto ISPRA", "percentuale di raccolta differenziata", "dati sulla raccolta", "tonnellate rifiuti"]],
+      ["#waste-territorial-comparison", ["confronto raccolta differenziata", "rapporto rifiuti urbani", "raccolta differenziata Calabria", "rapporto ISPRA"]],
+    ] as const) {
+      expect(isExplicitSearchSection(base + fragment)).toBe(true);
+      expect(isSearchSectionAvailable(base + fragment)).toBe(true);
+      for (const term of queries) expect(findSections(term)?.shortcut?.href, term).toBe(base + fragment);
+    }
+    for (const term of ["rifiuti", "raccolta differenziata", "TARI", "calendario rifiuti", "compostiera", "ISPRA", "Calabria"]) {
+      const match = findSections(term);
+      expect([match?.shortcut, ...(match?.related ?? [])].some(item => item?.href.startsWith(base + "#waste-")), term).toBe(false);
+    }
+  });
+
   it("opens specific transport references without hijacking general mobility or airport searches", () => {
     const base = "/opendata?tema=mobility-connections";
     for (const [fragment, queries] of [

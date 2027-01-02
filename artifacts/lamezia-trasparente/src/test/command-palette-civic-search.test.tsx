@@ -140,6 +140,34 @@ describe("CommandPalette civic search", () => {
     }
   });
 
+  it("opens waste data and territorial comparison from precise searches", () => {
+    const previousUrl=window.location.href;
+    const key="lt-command-palette-recents";
+    const previousRecents=window.localStorage.getItem(key);
+    try {
+      render(<SearchHarness/>);
+      for (const [query,label,fragment] of [
+        ["catasto ISPRA", "Dati sulla raccolta differenziata", "#waste-collection-data"],
+        ["confronto raccolta differenziata", "Confronto della raccolta differenziata", "#waste-territorial-comparison"],
+        ["calendario rifiuti", "TARI e rifiuti", "#opendata-waste-calendars"],
+      ]) {
+        fireEvent.click(screen.getByRole("button",{name:"Cerca"}));
+        fireEvent.change(screen.getByRole("combobox"),{target:{value:query}});
+        const result=screen.getByRole("option",{name:label});
+        expect(result).toHaveAttribute("aria-selected","true");
+        fireEvent.click(result);
+        expect(window.location.pathname).toBe("/opendata");
+        expect(window.location.search).toBe("?tema=climate-territory");
+        expect(window.location.hash).toBe(fragment);
+        expect(screen.queryByRole("dialog")).toBeNull();
+      }
+    } finally {
+      window.history.replaceState({},"",previousUrl);
+      if(previousRecents===null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key,previousRecents);
+    }
+  });
+
   it("opens the school notice from search and removes it once expired", async () => {
     const previousUrl=window.location.href;
     const key="lt-command-palette-recents";

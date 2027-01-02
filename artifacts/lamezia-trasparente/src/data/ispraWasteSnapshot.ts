@@ -40,3 +40,8 @@ export const ispraWasteTerritorialComparison = {
     ] },
   ],
 } as const;
+
+// Use the same year guard in the visible panel and its search destination.
+export const ispraWasteComparisonAvailable = ispraWasteTerritorialComparison.years.every(
+  (year, index) => Number(year) === [ispraWasteSnapshot.previous.year, ispraWasteSnapshot.current.year][index],
+);

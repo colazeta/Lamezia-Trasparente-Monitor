@@ -701,6 +701,30 @@ describe("OpenData climate territory card", () => {
     }
   });
 
+  it("reveals exact waste statistics fragments on initial and same-page navigation", async () => {
+    const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    const scroll = vi.fn(function (this: Element) { return this.id; });
+    Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scroll });
+    try {
+      window.history.replaceState({}, "", "/opendata/?tema=climate-territory#waste-collection-data");
+      render(<Opendata />);
+      await screen.findByRole("heading", { name: "Dati sulla raccolta" });
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "waste-collection-data")).toBe(true));
+      scroll.mockClear();
+      act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory#waste-territorial-comparison"));
+      await screen.findByRole("heading", { name: /Confronto 2024/ });
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "waste-territorial-comparison")).toBe(true));
+      const themes = screen.getByRole("group", { name: "Filtri per tema Open Data" });
+      fireEvent.click(within(themes).getByRole("button", { name: /Turismo/i }));
+      expect(window.location.search).toBe("?tema=tourism-stays");
+      expect(window.location.hash).toBe("");
+      expect(screen.queryByRole("heading", { name: "Dati sulla raccolta" })).not.toBeInTheDocument();
+    } finally {
+      if (descriptor) Object.defineProperty(Element.prototype, "scrollIntoView", descriptor);
+      else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    }
+  });
+
   it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
