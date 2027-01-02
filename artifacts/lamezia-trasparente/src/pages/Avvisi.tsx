@@ -7,8 +7,7 @@ import {
   CivicServiceNotices,
   visibleServices,
 } from "@/components/CivicServiceNotices";
-import { nextRomeDayBoundary } from "@/lib/scadenze";
-import { PIAO_CONSULTATION_END } from "@/lib/piao/consultazione";
+import { nextServiceNoticeBoundary } from "@/lib/serviceNoticeRegistry";
 import { SCHOOL_ONLINE_BOUNDS } from "@/lib/schoolEnrollment";
 import { PageMeta } from "@/components/seo/PageMeta";
 import "@/components/layout/civicDirectory.css";
@@ -26,8 +25,8 @@ export function Avvisi({ now }: { now?: Date } = {}) {
       const current = new Date();
       setClock(current);
       const nowMs = current.getTime();
-      const futureBounds = [PIAO_CONSULTATION_END, ...SCHOOL_ONLINE_BOUNDS].filter(bound => bound > nowMs);
-      const next = Math.min(nextRomeDayBoundary(current), ...futureBounds);
+      const futureBounds = SCHOOL_ONLINE_BOUNDS.filter(bound => bound > nowMs);
+      const next = Math.min(nextServiceNoticeBoundary(current), ...futureBounds);
       timer = setTimeout(refresh, next - nowMs);
     }
     refresh();

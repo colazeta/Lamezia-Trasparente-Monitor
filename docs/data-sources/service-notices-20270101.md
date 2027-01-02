@@ -46,3 +46,7 @@ Per prime classi statali, Unica dal 12 gennaio 2027 alle 08:00 (UTC+01) al 16 fe
 
 The published school-enrollment notice is reachable from the global search with specific school-enrollment terms, including from the notices page itself. Its shortcut and recent search link use the same Roman civil-day validity as the existing card (published 23 December through 16 February inclusive); they are not shown after expiry. This is a navigation-only change: no new source observation, revised enrollment dates, school-level availability or local enrollment policy is asserted.
 Both full search and inline Home suggestions use the shared Rome-day clock and selection-time validity. The site map only substitutes the permanent housing shortcut, not temporary notice links.
+
+### Searchable service registry (2 January 2027)
+
+The existing 19 notice definitions now share a single editorial visibility registry for cards, agenda and exact service-search destinations. Explicit service queries open the same card, never a new or inferred source. Generic affitti, PIAO, school, holiday-event and street queries keep their ordinary destinations. The two PIAO consultations remain distinct: the general one disappears at 12:00 Rome on 5 January, without substituting the RUNTS inclusion consultation, which remains searchable by its specific scope for its existing civil-day window. Editorial end dates (rent certificate, CIE, housing, welfare, tariffs) are not newly announced application deadlines.

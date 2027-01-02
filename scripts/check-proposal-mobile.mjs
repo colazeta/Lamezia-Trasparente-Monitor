@@ -1381,6 +1381,54 @@ try {
   }
   console.log("Mobile Chrome 390px: school enrollment reached from Home and same-page search; exact online opening and cutoff, paper deadline distinctly retained, then card, agenda and search result expire.");
 
+  const serviceSearchTarget = fragment => `[role="option"][data-value="section:/avvisi#${fragment}"]`;
+  async function serviceSearchOpen(query) {
+    await until("Service global search is touchable",()=>run(`
+      const button=document.querySelector(arguments[0]);const r=button?.getBoundingClientRect();
+      const hit=r && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && hit && button.contains(hit));
+    `,[trigger]));
+    await tap(trigger);await until("Service search input",()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+  }
+  async function serviceSearchFollow(fragment) {
+    const target=serviceSearchTarget(fragment);
+    await until("Specific service result "+fragment,()=>has(target));await checkLayout(target);await tap(target);
+    await until("Service search lands on "+fragment,()=>run(`
+      const card=document.getElementById(arguments[0]);const heading=(card?.matches('h2')?card:card?.querySelector('h2'))?.getBoundingClientRect();
+      const header=document.querySelector('header')?.getBoundingClientRect();
+      return Boolean(location.hash==="#"+arguments[0] && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && scrollY>0 && !document.querySelector('[role="dialog"]'));
+    `,[fragment]));
+  }
+  for(const time of ["2027-01-02T12:00:00+01:00","2027-01-05T12:00:00+01:00"]) {
+    const clock=await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`if (location.pathname==="/" || /^\\/avvisi\\/?$/.test(location.pathname)) {
+      const RealDate=Date;const fixed=${JSON.stringify(time)};
+      globalThis.Date=class extends RealDate {constructor(...a){super(...(a.length?a:[fixed]));}static now(){return RealDate.parse(fixed);}};
+    }`});
+    try {
+      await request(`${session}/url`,"POST",{url:app+"/"});
+      if(time.startsWith("2027-01-02")) {
+        for(const [query,fragment] of [["consultazione PIAO","consultazione-piao-2027-2029"],["voucher trasporto scolastico","voucher-trasporto-scolastico"],["contributo affitto","contributo-affitto-2026"],["carta identità cartacea","carta-identita-cartacea-2027"]]) {
+          await serviceSearchOpen(query);
+          if(query==="consultazione PIAO") await until("Distinct inclusion consultation also listed",()=>has('[role="option"][data-value="related-section:/avvisi#consultazione-piao-inclusione-2027"]'));
+          await serviceSearchFollow(fragment);
+        }
+      } else {
+        await serviceSearchOpen("consultazione PIAO");
+        await until("General consultation query resolved",()=>run(`return Array.from(document.querySelectorAll('[aria-live="polite"]')).some(o=>/risultati nei dati pubblici|Ricerca nei dati pubblici non disponibile/.test(o.textContent))`));
+        assert.equal(await has(serviceSearchTarget("consultazione-piao-2027-2029")),false);
+        assert.equal(await has('[role="option"][data-value*="/avvisi#consultazione-piao-inclusione-2027"]'),false);
+        const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+        await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:"\uE009a\uE000PIAO inclusione"});
+        await serviceSearchFollow("consultazione-piao-inclusione-2027");
+        assert.equal(await has("#consultazione-piao-2027-2029"),false);
+      }
+    } finally {await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:clock.identifier});}
+  }
+  console.log("Mobile Chrome 390px: four service searches open their exact cards, PIAO noon cutoff never substitutes the distinct inclusion notice.");
+
+
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {
     const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
