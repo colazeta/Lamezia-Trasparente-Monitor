@@ -125,6 +125,19 @@ describe("PNRR page static feed", () => {
       LAMEZIA_PNRR_STATIC_DATA.coverage.projects_with_opencup,
     );
     expect(screen.getAllByText(/CUP · ID progetto/i).length).toBeGreaterThan(0);
+    for (const project of LAMEZIA_PNRR_STATIC_VIEW.projects) {
+      const expected=project.openCupAcquisition?.status === "stale" && project.openCup
+        ? "OpenCUP: copia da aggiornare"
+        : project.openCupAcquisition?.status === "fresh" && project.openCup
+        ? "OpenCUP: acquisito"
+        : !project.openCup && project.openCupAcquisition?.status === "pending" ? "OpenCUP: da acquisire" : null;
+      if(expected) {
+        const state=screen.getByTestId(`pnrr-opencup-state-${project.id}`);
+        expect(state).toBeVisible();
+        expect(state).toHaveTextContent(expected);
+        expect(state.closest("article")?.querySelector("details.pnrr-dossier")).not.toHaveAttribute("open");
+      }
+    }
     expect(screen.getAllByTestId(/^pnrr-declared-status-/)).toHaveLength(
       LAMEZIA_PNRR_STATIC_DATA.coverage.projects,
     );
@@ -764,10 +777,19 @@ describe("PNRR page static feed", () => {
       />,
     );
 
+    const closed=screen.getByTestId(`pnrr-opencup-${source.id}`);
+    expect(closed).not.toHaveAttribute("open");
+    expect(within(closed).getByTestId(`pnrr-opencup-summary-state-${source.id}`)).toHaveTextContent(/OpenCUP: copia da aggiornare · copia acquisita il 31 ago/i);
     expect(screen.getByText(/ultimo corredo valido/i)).toBeInTheDocument();
     expect(screen.getByText(/OpenCUP non verificato al/i)).toBeInTheDocument();
     expect(
       screen.getByText("Acquisizione del corredo OpenCUP"),
     ).toBeInTheDocument();
+    rerender(<OpenCupProjectDetails project={{...source,openCupAcquisition:{
+      status:"fresh",acquired_at:observedAt,status_observed_at:observedAt,fallback_used:false,
+    }}} expanded={false}/>);
+    expect(screen.getByTestId(`pnrr-opencup-summary-state-${source.id}`)).toHaveTextContent("OpenCUP: acquisito");
+    rerender(<OpenCupProjectDetails project={{...source,openCupAcquisition:undefined}} expanded={false}/>);
+    expect(screen.getByTestId(`pnrr-opencup-summary-state-${source.id}`)).toHaveTextContent("OpenCUP: verifica non datata");
   });
 });
