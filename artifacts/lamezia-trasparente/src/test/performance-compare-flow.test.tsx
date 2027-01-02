@@ -3,11 +3,13 @@ import {
   it,
   expect,
   vi,
+  afterEach,
   beforeAll,
   beforeEach,
 } from "vitest";
 import React from "react";
 import {
+  cleanup,
   render,
   screen,
   fireEvent,
@@ -133,6 +135,13 @@ beforeAll(() => {
 beforeEach(() => {
   // Each test starts from a clean URL (no ?ids / ?mode preselection).
   window.history.replaceState({}, "", "/");
+});
+
+afterEach(async () => {
+  // Radix restores focus in a zero-delay timer when the popover unmounts.
+  // Finish that work in the originating DOM, including after the last test.
+  cleanup();
+  await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
 });
 
 function renderCompare() {

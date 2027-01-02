@@ -7,6 +7,11 @@ on:
 permissions:
   contents: read
 
+# Only the latest revision of this PR needs the same check. A dispatch is independent.
+concurrency:
+  group: lumera-fallback-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   smoke-static-fallback:
     name: Build and smoke v0 static fallback
