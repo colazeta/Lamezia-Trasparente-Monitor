@@ -1,3 +1,8 @@
+import currentAlbo from "../../../../data/public/albo/jcitygov-current.json";
+import airTraffic from "./generated/lameziaAirTrafficMonthly.metadata.json";
+import climate from "./generated/lameziaClimateDaily.metadata.json";
+import d7b from "./generated/lameziaD7bSnapshot.json";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison } from "./ispraWasteSnapshot";
 import { DATA_SOURCE_BY_NAME, type DataSourceName } from "@/data/dataSources";
 import { LAMEZIA_PNRR_STATIC_DATA } from "@/data/lameziaPnrr";
 
@@ -25,9 +30,15 @@ export interface QualityLegendItem {
 
 const DATA_QUALITY_NOTES = [
   {
-    sourceName: "Albo Pretorio del Comune di Lamezia Terme",
+    sourceName: "Albo Pretorio corrente — JCityGov",
+    lastKnownUpdate: `Rilevazione conservata del ${currentAlbo.observedAt.slice(0, 10)} (UTC), non orario dell’ultimo tentativo.`,
+    identifierCoverage: "Numero di pubblicazione e date riconciliati nel registro. Il totale osservato non certifica l’intero Albo.",
+    attachmentAvailability: "I documenti e gli allegati ufficiali restano nelle singole schede dell’Albo; non tutti sono replicati.",
+  },
+  {
+    sourceName: "Albo Pretorio storico — Tinnvision",
     lastKnownUpdate:
-      "Documentato: monitoraggio automatico periodico; questa pagina non espone un timestamp di ultimo snapshot.",
+      "Archivio storico Tinnvision: non è la rilevazione corrente. Consulta la fonte JCityGov per gli atti in pubblicazione.",
     identifierCoverage:
       "Documentato/manuale: numero atto, tipo e date dipendono dalla pubblicazione ufficiale; copertura aggregata non calcolata qui.",
     attachmentAvailability:
@@ -77,6 +88,48 @@ const DATA_QUALITY_NOTES = [
       "Documentato/manuale: identificativi e campi chiave variano per dataset; copertura aggregata non confrontabile tra risorse eterogenee.",
     attachmentAvailability:
       "Documentato/manuale: risorse CSV, JSON o altri formati sono collegate nelle schede quando pubblicate; quota aggregata non calcolata qui.",
+  },
+  {
+    sourceName: "ISTAT — Demo demografia e popolazione residente",
+    lastKnownUpdate: "Le singole serie riportano data di riferimento e controllo. Non sono tutte simultanee o con stato definitivo attestato.",
+    identifierCoverage: "Codice ISTAT 079160; periodi e popolazioni di riferimento distinti. Non applicabile un conteggio di identificativi individuali.",
+    attachmentAvailability: "Tabelle aggregate dalle estrazioni originali ISTAT, non schede nominative.",
+  },
+  {
+    sourceName: "ISTAT — Bilancio demografico mensile (D7B)",
+    lastKnownUpdate: `Edizione ${d7b.editionDate}, fino a ${d7b.referenceThrough}; copia verificata, non servizio corrente.`,
+    identifierCoverage: `Codice ISTAT ${d7b.response.geography.code}; ${d7b.response.current.length} mesi riconciliati.`,
+    attachmentAvailability: "Originale ISTAT con impronta conservata e riferimento all’edizione; nessun record personale.",
+  },
+  {
+    sourceName: "Assaeroporti — Traffico aeroportuale mensile",
+    lastKnownUpdate: `Copia fino a ${airTraffic.latest_data_point}; materializzata il ${airTraffic.generated_at.slice(0, 10)}, non prova di un controllo dell’ultima edizione.`,
+    identifierCoverage: `Un aeroporto, ${airTraffic.record_count.toLocaleString("it-IT")} mesi conservati; non identificativi di persone o voli.`,
+    attachmentAvailability: "Tabelle aggregate mensili riutilizzate con attribuzione e autorizzazione, non registri individuali.",
+  },
+  {
+    sourceName: "ISPRA — Catasto dei rifiuti comunali",
+    lastKnownUpdate: `Edizione ${ispraWasteSnapshot.sourceUpdatedOn}; verifica ${ispraWasteSnapshot.retrievedOn}; annualità ${ispraWasteSnapshot.previous.year}–${ispraWasteSnapshot.current.year}.`,
+    identifierCoverage: `Codice comunale ISTAT ${ispraWasteSnapshot.municipalityCode}, due annualità; dati aggregati, non singoli conferimenti.`,
+    attachmentAvailability: "Tabella comunale e CSV originale con impronta; nessun allegato individuale.",
+  },
+  {
+    sourceName: "ISPRA — Rapporto Rifiuti Urbani (confronto territoriale)",
+    lastKnownUpdate: `Rapporto del ${ispraWasteTerritorialComparison.release}, verificato il ${ispraWasteTerritorialComparison.checkedOn}; distinto dal Catasto.`,
+    identifierCoverage: "Tre aggregati territoriali e due annualità; non medie dei comuni né singoli conferimenti.",
+    attachmentAvailability: `PDF originale e tabelle ${ispraWasteTerritorialComparison.regionalTable.number} e ${ispraWasteTerritorialComparison.territorialTable.number} con impronta conservata.`,
+  },
+  {
+    sourceName: "MIMIT — Prezzi carburanti e anagrafica impianti",
+    lastKnownUpdate: "Date distinte nelle due copie pubblicate, Oggi e archivio. La data dell’edizione non attesta l’orario dell’ultimo tentativo.",
+    identifierCoverage: "Identificativo impianto e data; copertura degli impianti osservati distinta da quella degli impianti registrati.",
+    attachmentAvailability: "Estratti e archivio MIMIT, non fascicoli con allegati locali.",
+  },
+  {
+    sourceName: "Open-Meteo — Serie climatica giornaliera (ERA5)",
+    lastKnownUpdate: `Copia fino al ${climate.latest_data_point}; materializzata il ${climate.generated_at.slice(0, 10)}.`,
+    identifierCoverage: `${climate.record_count.toLocaleString("it-IT")} giorni, punto su griglia meteorologica fisso; non stazioni certificate.`,
+    attachmentAvailability: "Serie tabellare locale e richiesta originale; non misure certificate di una stazione.",
   },
   {
     sourceName: "Comune di Lamezia Terme — Attuazione Misure PNRR",
