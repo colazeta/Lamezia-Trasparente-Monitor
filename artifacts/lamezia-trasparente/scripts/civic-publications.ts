@@ -2,7 +2,7 @@
  * Use only public presentation fields. Never recover a withheld title from
  * the subject, the search string, attachments or another copy of the act.
  */
-import type { CivicInput, GeoHint } from "../../../lib/civic-atlas/src/types";
+import type { CivicInput, CivicSource, GeoHint } from "../../../lib/civic-atlas/src/types";
 import {
   assertCivicPublicSnapshot,
   type CivicPublicSnapshot,
@@ -226,7 +226,7 @@ const cycleRoutes = [
 function projectGeography(
   project: LameziaPnrrStaticProject,
   cup: string,
-): Pick<CivicInput, "geoHints" | "citywide"> {
+): Pick<CivicInput, "geoHints" | "citywide"> & { scopeSource?: CivicSource } {
   if (project.verification_status !== "official_municipal_project_page")
     return {};
   const geoHints: GeoHint[] = [];
@@ -293,6 +293,26 @@ function projectGeography(
         /adesione allo stato civile digitale/i.test(project.title)))
   )
     return { geoHints, citywide: true };
+  // The municipal act describes the functional scope of 18 digital services.
+  // It is independent of the retained OpenCUP copy, which may be stale.
+  const cloudAct =
+    "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/digitale/attopubblicato_2023_3_1159.pdf";
+  if (
+    cup === "C81C22001090006" &&
+    project.attuatore === "Comune di Lamezia Terme" &&
+    project.source_url ===
+      "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr/3226" &&
+    /abilitazione al cloud per le PA locali/i.test(project.title) &&
+    project.attachments?.some((a) => a.url === cloudAct)
+  )
+    return {
+      geoHints,
+      citywide: true,
+      scopeSource: {
+        label: "Comune · determina R.G. 1159 del 07/11/2023 · migrazione cloud di 18 servizi, pag. 1",
+        url: cloudAct + "#page=1",
+      },
+    };
   const oc = project.opencup;
   if (
     !oc ||
@@ -313,10 +333,13 @@ function projectGeography(
     address === "TERRITORIO COMUNALE" ||
     (cup === "C81E23000070006" &&
       /raccolta differenziata città di lamezia terme/i.test(project.title));
+  const scopeSource = address === "TERRITORIO COMUNALE"
+    ? { label: "OpenCUP · " + cup + " · ambito comunale", url: oc.source_url }
+    : undefined;
   // A registered address for online services, training or a municipal
   // department is not proof of where an intervention takes place.
   if (oc.classification?.nature !== "LAVORI PUBBLICI")
-    return { geoHints, citywide };
+    return { geoHints, citywide, scopeSource };
   const link = (text: string, label: string) =>
     geoHints.push({
       text,
@@ -364,7 +387,7 @@ function projectGeography(
         "piazza antistante la Concattedrale · progetto su più siti",
       );
   }
-  return { geoHints, citywide };
+  return { geoHints, citywide, scopeSource };
 }
 
 // Only the PNRR shares belong in this projection. The national snapshot is
@@ -425,7 +448,7 @@ function projects(snapshot: CivicPublicSnapshot): CivicInput[] {
       /^[A-Z0-9]{15}$/.test(cup) &&
       data.filter((p) => clean(p.cup).toUpperCase() === cup).length === 1;
     const { name, topic } = describeProject(project);
-    const area = unique ? projectGeography(project, cup) : undefined;
+    const { scopeSource, ...area } = unique ? projectGeography(project, cup) : {};
     const funding = unique ? projectFunding(project) : undefined;
     return {
       id: unique ? "progetto:" + cup : "progetto:pnrr:" + project.source_id,
@@ -447,15 +470,7 @@ function projects(snapshot: CivicPublicSnapshot): CivicInput[] {
           label: "Scheda comunale PNRR · " + (cup || project.source_id),
           url: project.source_url,
         },
-        ...(area?.citywide &&
-        project.opencup?.reference_address === "TERRITORIO COMUNALE"
-          ? [
-              {
-                label: "OpenCUP · " + cup + " · ambito comunale",
-                url: project.opencup.source_url,
-              },
-            ]
-          : []),
+        ...(scopeSource ? [scopeSource] : []),
         ...(funding ? [funding.source] : []),
       ],
       // Neither a payment nor the funding of a project establishes delivery.
