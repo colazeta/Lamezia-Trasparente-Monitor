@@ -1,3 +1,4 @@
+import fuelDaily from "@/data/carburanti/oggi.json";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import axe from "axe-core";
@@ -163,6 +164,20 @@ describe("Registri delle fonti", () => {
     }
     fireEvent.change(screen.getByRole("searchbox"), {target:{value:"ISPRA"}});
     expect(screen.getAllByRole("article")).toHaveLength(2);
+  });
+  it("shows MIMIT edition separately from the evidence materialization and links the archive",()=>{
+    window.history.replaceState(null,"","/stato-monitoraggio");
+    render(<StatoMonitoraggio/>);
+    const heading=screen.getByRole("heading",{name:"MIMIT — prezzi giornalieri dei carburanti"});
+    const row=heading.closest("article")!;
+    expect(within(row).getByText("Ultima evidenza")).toBeVisible();
+    const evidenceDate=new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"}).format(new Date(fuelDaily.materializedAt));
+    expect(row.querySelector(".src-checked")).toHaveTextContent(evidenceDate);
+    fireEvent.click(heading);
+    const edition=new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(fuelDaily.date));
+    expect(within(row).getByText("Ultimo aggiornamento").nextElementSibling).toHaveTextContent(edition);
+    expect(within(row).getByRole("link",{name:"Apri nella piattaforma"})).toHaveAttribute("href","/opendata/carburanti");
+    expect(within(row).getByRole("link",{name:"Fonte"})).toHaveAttribute("href",expect.stringContaining("www.mimit.gov.it"));
   });
   it("shows the OpenCUP acquisition balance before expanding its source row", () => {
     window.history.replaceState(null, "", "/stato-monitoraggio");

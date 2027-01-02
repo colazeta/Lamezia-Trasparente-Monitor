@@ -1,4 +1,5 @@
 import donor from "./donazioneMidollo2025.json";
+import fuelDaily from "./carburanti/oggi.json";
 import touristStays from "./lameziaTouristStays2025.json";
 import { ALBO_OPERATIONAL_STATUS } from "./alboStatus";
 import atlanteMetadata from "../../../../data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json";
@@ -792,6 +793,37 @@ const wasteReportHealth: SourceHealthItem = {
   history: evidenceHistory({checkedAt: ispraWasteTerritorialComparison.checkedOn, updatedAt: ispraWasteTerritorialComparison.release}),
 };
 
+// The daily MIMIT projection is independently versioned from the archive.
+// It is a source record, not another dataset or a new Home card.
+const fuelDailySource = "https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti";
+const fuelDailyExpectedDays = 2;
+const fuelDailyRows = Object.values(fuelDaily.groups).flatMap(group => group.rows);
+const fuelDailyObservedStations = new Set(fuelDailyRows.map(row => row.id)).size;
+const fuelRomeDay = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"});
+const fuelStamp = new Date(fuelDaily.materializedAt);
+const fuelDailyMaterialized = Number.isFinite(fuelStamp.getTime()) && fuelStamp.getTime() <= Date.now() &&
+  fuelRomeDay.format(fuelStamp) >= fuelDaily.date ? fuelDaily.materializedAt : null;
+const fuelDailyTraceability = evidenceCompleteness([fuelDailySource,fuelDaily.date,fuelDailyMaterialized,fuelDailyRows,fuelDaily.stations]);
+const fuelCivilDay = fuelRomeDay.format(new Date());
+const fuelCivilAge = (Date.parse(fuelCivilDay+"T00:00:00Z")-Date.parse(fuelDaily.date+"T00:00:00Z"))/MS_PER_DAY;
+const fuelDailyAssessment = assessSourceHealth({
+  value: fuelDaily.date, expectedDays:fuelDailyExpectedDays, traceability:fuelDailyTraceability,
+  hasWarnings: !fuelDailyMaterialized || !Number.isFinite(fuelCivilAge) || fuelCivilAge<0 || fuelCivilAge>=2,
+});
+const fuelDailyHealth: SourceHealthItem = {
+  id:"mimit-prezzi-carburanti",name:"MIMIT — prezzi giornalieri dei carburanti",sourceType:"acquisition",priority:"media",
+  status:fuelDailyAssessment.status,statusReason:(fuelCivilAge>=2 ? "L’estrazione risale ad almeno due giorni civili; copia da ricontrollare." : fuelDailyAssessment.reason) + " La data dell’evidenza è quella della copia salvata, non dell’ultimo tentativo.",
+  checkKind:"materialization",lastCheckedAt:fuelDailyMaterialized,lastUpdatedAt:fuelDaily.date,
+  traceabilityScore:fuelDailyTraceability,freshnessScore:freshnessScore(fuelDaily.date,fuelDailyExpectedDays),
+  summaryNote: "Prezzi comunicati fino a otto giorni prima; non sono prezzi garantiti in tempo reale.",
+  metricLabel: `${fuelDailyRows.length} rilevazioni · ${fuelDailyObservedStations} impianti osservati su ${fuelDaily.stations} registrati`,
+  evidenceLabel:"Copia delle due estrazioni MIMIT delle 8:00, allineate per data e validate. Mediane dei valori disponibili, non ponderate.",
+  expectedRefresh:"Verifica due volte al giorno; segnalazione da due giorni civili senza edizione recente.",
+  route:"/opendata/carburanti",sourceUrl:fuelDailySource,
+  cautionNote:"L’archivio consultabile segue un ciclo separato: può avere una data diversa. Nessun prezzo garantito alla pompa.",
+  history:evidenceHistory({checkedAt:fuelDailyMaterialized,updatedAt:fuelDaily.date}),
+};
+
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -862,6 +894,7 @@ const sources: SourceHealthItem[] = [
   idiseContextHealth,
   wasteMunicipalHealth,
   wasteReportHealth,
+  fuelDailyHealth,
 ];
 
 const publishedOpenDataDatasetIds = OPEN_DATA_THEME_LIBRARY.filter(

@@ -1,5 +1,6 @@
 {
   "date": "2027-01-01",
+  "materializedAt": "2027-01-02T10:42:13Z",
   "stations": 43,
   "groups": {
     "Benzina self": {
