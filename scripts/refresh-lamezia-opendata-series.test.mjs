@@ -394,6 +394,34 @@ test("public copy transport retry is bounded per hop and never retries a refusal
       url: "https://www.opendata.maggioli.cloud" + new URL(m.source_csv_url).pathname }],
   } };
   const timeout = () => new DOMException("fixture timeout", "TimeoutError");
+  const wrongEdition = structuredClone(catalog);
+  wrongEdition.result.resources[0].hash = "0".repeat(32);
+  wrongEdition.result.resources[0].last_modified = "2001-01-01T00:00:00";
+  let requests = 0;
+  await assert.rejects(confirmMunicipalCopy(series, local, async (url) => {
+    requests += 1;
+    assert.equal(url, ckanUrl);
+    return Response.json(wrongEdition);
+  }), (error) => {
+    assert.match(error.message, /resource-checksum/);
+    assert.match(error.message, /resource-version/);
+    assert.doesNotMatch(error.message, /2001-01-01|0{32}/);
+    return true;
+  });
+  assert.equal(requests, 1);
+  for (const [invalid, reason] of [
+    [{ ...catalog, result: { ...catalog.result, private: true } }, /catalogue-state/],
+    [{ ...catalog, result: { ...catalog.result, license_id: "unknown" } }, /dataset-licence/],
+    [{ ...catalog, result: { ...catalog.result, resources: {} } }, /resource-binding/],
+  ]) {
+    let attempts = 0;
+    await assert.rejects(confirmMunicipalCopy(series, local, async (url) => {
+      attempts += 1;
+      assert.equal(url, ckanUrl);
+      return Response.json(invalid);
+    }), reason);
+    assert.equal(attempts, 1);
+  }
   const success = (url) => url === ckanUrl ? Response.json(catalog) :
     new Response(csv, {headers:{"content-type":"text/csv"}});
   async function check(hop, scenario, expectedCalls, expectedError) {
