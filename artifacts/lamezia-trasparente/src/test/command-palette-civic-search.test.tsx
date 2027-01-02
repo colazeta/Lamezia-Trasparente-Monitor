@@ -114,6 +114,32 @@ describe("CommandPalette civic search", () => {
     }
   });
 
+  it("opens both demographic fragments from a specific search and switches on the same page", () => {
+    const previousUrl=window.location.href;
+    const key="lt-command-palette-recents";
+    const previousRecents=window.localStorage.getItem(key);
+    try {
+      render(<SearchHarness/>);
+      for (const [query,label,fragment] of [
+        ["paese di nascita", "Paese di nascita", "#paese-nascita"],
+        ["cittadinanza straniera", "Cittadinanza dei residenti", "#cittadinanza"],
+      ]) {
+        fireEvent.click(screen.getByRole("button",{name:"Cerca"}));
+        fireEvent.change(screen.getByRole("combobox"),{target:{value:query}});
+        const result=screen.getByRole("option",{name:label});
+        expect(result).toHaveAttribute("aria-selected","true");
+        fireEvent.click(result);
+        expect(window.location.pathname).toBe("/opendata");
+        expect(window.location.search).toBe("?tema=population-society&dataset=lamezia-demographic-trend");
+        expect(window.location.hash).toBe(fragment);
+      }
+    } finally {
+      window.history.replaceState({},"",previousUrl);
+      if(previousRecents===null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key,previousRecents);
+    }
+  });
+
   it("opens the school notice from search and removes it once expired", async () => {
     const previousUrl=window.location.href;
     const key="lt-command-palette-recents";
