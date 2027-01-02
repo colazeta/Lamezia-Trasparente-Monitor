@@ -51,7 +51,10 @@ describe("precipitation series", () => {
     expect(within(section).getByText(/Totale parziale/)).toBeVisible();
     expect(within(section).getByText("2 giorni su 31")).toBeVisible();
     expect(within(section).getByText("2/31 · parziale")).toBeInTheDocument();
+    expect(within(section).getByRole("radio",{name:"Dicembre: 3,5 mm, 2 giorni con dato su 31"})).toBeChecked();
     fireEvent.click(within(section).getByRole("button", { name: "Giorni" }));
+    expect(within(section).getByText("3,5 mm · 2 giorni con dato su 31")).toBeVisible();
+    expect(within(section).queryByText(/in tutto il mese/)).not.toBeInTheDocument();
     expect(within(section).getByLabelText("Mese delle precipitazioni")).toHaveValue("12");
     const days = within(section).getByRole("group", { name: "Precipitazioni giornaliere del mese" });
     // Zero è un dato; un giorno senza misura non è una colonna a zero.
@@ -59,6 +62,27 @@ describe("precipitation series", () => {
     expect(within(days).getByRole("radio", { name: "1 dicembre: 0 mm" })).not.toBeChecked();
     expect(within(days).getByRole("radio", { name: "2 dicembre: 3,5 mm" })).toBeChecked();
     expect(days.querySelectorAll("[data-empty]")).toHaveLength(29);
+  });
+
+  it("keeps the first observed day of a new year distinct from a complete month", () => {
+    render(<PrecipitationSeries year={2027} records={[{date:"2027-01-01",precipitation:0}]} />);
+    const section=screen.getByRole("region",{name:"Precipitazioni · 2027"});
+    expect(within(section).getByRole("radio",{name:"Gennaio: 0 mm, 1 giorno con dato su 31"})).toBeChecked();
+    expect(within(section).getByText("1 giorno su 31")).toBeVisible();
+    expect(within(section).getByText(/0 mm · 1 giorno con dato su 365/)).toBeVisible();
+    fireEvent.click(within(section).getByRole("button",{name:"Giorni"}));
+    expect(within(section).getByText("0 mm · 1 giorno con dato su 31")).toBeVisible();
+    expect(within(section).queryByText(/in tutto il mese/)).not.toBeInTheDocument();
+    fireEvent.change(within(section).getByLabelText("Mese delle precipitazioni"),{target:{value:"2"}});
+    expect(within(section).queryByText(/in tutto il mese/)).not.toBeInTheDocument();
+    expect(within(section).queryByText("0 mm · 1 giorno con dato su 31")).not.toBeInTheDocument();
+  });
+
+  it("still describes a completed month as the full monthly total",()=>{
+    render(<PrecipitationSeries year={2026} records={monthRecords(2026,1,1)} />);
+    const section=screen.getByRole("region",{name:"Precipitazioni · 2026"});
+    fireEvent.click(within(section).getByRole("button",{name:"Giorni"}));
+    expect(within(section).getByText("31 mm in tutto il mese")).toBeVisible();
   });
 
   it("uses a single scale for observed and reference bars across months", () => {

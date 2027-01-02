@@ -29,6 +29,11 @@ export function PrecipitationSeries({ records, year }: {
   const calendar = summary.reduce((sum, item) => sum + item.days.length, 0);
   const total = summary.reduce((sum, item) => sum + (item.total ?? 0), 0);
   const partial = selected.observedDays > 0 && selected.observedDays < monthDays.length;
+  const coverage = (observedDays: number, days: number) =>
+    `${observedDays} ${observedDays === 1 ? "giorno" : "giorni"} con dato su ${days}`;
+  const dailyMonthTotal = selected.observedDays === 0 ? undefined : partial
+    ? `${mm(selected.total)} · ${coverage(selected.observedDays, monthDays.length)}`
+    : `${mm(selected.total)} in tutto il mese`;
   const daily = mode === "daily";
   const lower = months[month - 1]!.toLowerCase();
 
@@ -36,7 +41,7 @@ export function PrecipitationSeries({ records, year }: {
     <section className="ds-part" aria-labelledby="precipitation-series-title">
       <h2 id="precipitation-series-title">Precipitazioni · {year}</h2>
       <p>
-        {mm(observed ? total : null)} nei {observed} giorni con dato su {calendar}.
+        {mm(observed ? total : null)} · {coverage(observed, calendar)}.
         {observed < calendar ? " Totale parziale." : ""}
       </p>
       <div className="mt-3">
@@ -47,8 +52,8 @@ export function PrecipitationSeries({ records, year }: {
               options={[["monthly", "Mesi"], ["daily", "Giorni"]]} />
           }
           value={mm(daily ? picked.millimeters : selected.total)}
-          aside={daily ? `${mm(selected.total)} in tutto il mese`
-            : partial ? `${selected.observedDays} giorni su ${monthDays.length}`
+          aside={daily ? dailyMonthTotal
+            : partial ? `${selected.observedDays} ${selected.observedDays === 1 ? "giorno" : "giorni"} su ${monthDays.length}`
               : selected.normal !== null ? `Di solito ${mm(selected.normal)}` : undefined}
           legend={daily ? undefined : [
             { label: "Pioggia del mese", tone: TONES[0] },
@@ -85,6 +90,8 @@ export function PrecipitationSeries({ records, year }: {
                 key: String(item.month), short: months[item.month - 1]!.slice(0, 3),
                 parts: item.total === null ? null : [item.total], before: item.normal,
                 text: `${months[item.month - 1]}: ${mm(item.total)}` +
+                  (item.observedDays > 0 && item.observedDays < item.days.length
+                    ? `, ${coverage(item.observedDays, item.days.length)}` : "") +
                   (item.normal === null ? "" : `, di solito ${mm(item.normal)}`),
               }))}
             />
