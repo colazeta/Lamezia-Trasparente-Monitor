@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import climateMetadata from "../data/generated/lameziaClimateDaily.metadata.json";
 
 import {
   buildOpenDataCatalogStatistics,
@@ -97,11 +98,18 @@ describe("OpenData canonical dataset registry", () => {
     }
     expect(stats.documentedStatusDatasets).toBe(6);
     expect(stats.automatedDatasets).toBe(5);
+    // The rolling climate archive is the longest observed canonical series.
+    // Use its own published observation date, not the clock or a fixed year.
+    const latestClimateYear = climateMetadata.latest_data_point.slice(0, 4);
     expect(stats.temporalCoverage).toMatchObject({
       from: "1991",
-      to: "2026",
-      label: "1991–2026",
+      to: latestClimateYear,
+      label: `1991–${latestClimateYear}`,
     });
+    expect(
+      buildOpenDataCatalogStatistics(new Date("2099-01-01T00:00:00Z"))
+        .temporalCoverage,
+    ).toEqual(stats.temporalCoverage);
     expect(stats.recentlyUpdated.map(({ id }) => id)).toEqual([
       "lamezia-household-composition-2023",
     ]);
