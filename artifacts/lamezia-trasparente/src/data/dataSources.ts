@@ -1,3 +1,9 @@
+import currentAlbo from "../../../../data/public/albo/jcitygov-current.json";
+import airTraffic from "./generated/lameziaAirTrafficMonthly.metadata.json";
+import climate from "./generated/lameziaClimateDaily.metadata.json";
+import d7b from "./generated/lameziaD7bSnapshot.json";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison, ispraWasteComparisonAvailable } from "./ispraWasteSnapshot";
+
 export interface DataSource {
   name: string;
   description: string;
@@ -8,23 +14,36 @@ export interface DataSource {
   dataType: "Ufficiale" | "Estratto" | "Arricchito" | "Da verificare";
   updateFrequency: string;
   limitations: string;
+  portalHref?: `/${string}`;
 }
 
 export const DATA_SOURCES = [
   {
-    name: "Albo Pretorio del Comune di Lamezia Terme",
+    name: "Albo Pretorio corrente — JCityGov",
+    description: "Pubblicazioni in corso del Comune di Lamezia Terme, dal portale ufficiale corrente.",
+    href: currentAlbo.officialUrl,
+    linkLabel: "Apri l’Albo ufficiale corrente",
+    linkScope: "specifico",
+    linkNote: "Il collegamento apre gli atti in pubblicazione. Tinnvision resta una fonte storica distinta.",
+    dataType: "Ufficiale",
+    updateFrequency: "Letture periodiche; l’ultima rilevazione conservata è distinta dall’ultimo tentativo di controllo.",
+    limitations: "Le pubblicazioni hanno finestre limitate. Il conteggio osservato non certifica la completezza dell’Albo ufficiale né l’assenza di atti.",
+    portalHref: "/stato-monitoraggio#albo-comune-rilevazione",
+  },
+  {
+    name: "Albo Pretorio storico — Tinnvision",
     description:
-      "Pubblicazioni, determine, ordinanze, delibere e convocazioni rese disponibili dal portale ufficiale dell'Albo Pretorio comunale.",
+      "Documenti e pubblicazioni del precedente portale Tinnvision, conservati come fonte storica.",
     href: "https://albo.tinnvision.cloud/?ente=00301390795",
     linkLabel: "Apri l'Albo Pretorio comunale",
     linkScope: "specifico",
     linkNote:
-      "Collegamento alla sezione dell'Albo individuata per l'ente; i singoli atti restano da verificare nella relativa scheda/documento.",
+      "Collegamento storico all’ente; per gli atti in pubblicazione usa il portale corrente JCityGov.",
     dataType: "Ufficiale",
     updateFrequency:
-      "Monitoraggio automatico periodico; le nuove pubblicazioni dipendono dalla frequenza di aggiornamento del portale ufficiale.",
+      "Archivio storico: non è la rilevazione corrente dell’Albo.",
     limitations:
-      "L'Albo ufficiale conserva gli atti per finestre temporali limitate. I documenti precedenti all'avvio del monitoraggio continuativo potrebbero non essere recuperabili se non più pubblici.",
+      "La disponibilità dei documenti storici può essere incompleta; non attesta la presenza o l’assenza di atti correnti.",
   },
   {
     name: "Bandi di gara e contratti — feed Legge 190/2012",
@@ -100,6 +119,92 @@ export const DATA_SOURCES = [
       "Sincronizzazione periodica del catalogo e delle risorse tabellari; la frequenza effettiva dipende dagli aggiornamenti pubblicati dall'ente.",
     limitations:
       "I dataset possono avere granularità, completezza e periodicità diverse. Le trasformazioni tabellari e gli snapshot locali servono alla consultazione civica e vanno confrontati con la scheda ufficiale del dataset.",
+  },
+  {
+    name: "ISTAT — Demo demografia e popolazione residente",
+    description: "Serie annuali sulla popolazione residente, cittadinanza, paese di nascita ed età.",
+    href: "https://demo.istat.it/",
+    linkLabel: "Apri il portale Demo ISTAT",
+    linkScope: "consultazione",
+    linkNote: "Le schede conservano la fonte e il riferimento di ciascuna estrazione; la cittadinanza non coincide con il paese di nascita.",
+    dataType: "Ufficiale",
+    updateFrequency: "Controllo alla diffusione annuale ISTAT e in occasione delle revisioni documentate.",
+    limitations: "Le edizioni annuali hanno distinti periodi e stati di revisione, non sempre attestati. La serie comunale non è direttamente confrontabile con ISTAT.",
+    portalHref: "/opendata?tema=population-society&dataset=lamezia-demographic-trend",
+  },
+  {
+    name: "ISTAT — Bilancio demografico mensile (D7B)",
+    description: "Movimenti naturali e migratori mensili e consistenza della popolazione residente.",
+    href: d7b.releaseUrl,
+    linkLabel: "Apri l’edizione D7B conservata",
+    linkScope: "specifico",
+    linkNote: "Collegamento all’edizione documentata, distinta dal servizio corrente. Licenza CC BY 4.0.",
+    dataType: "Ufficiale",
+    updateFrequency: "Verifica alla nuova diffusione mensile ISTAT.",
+    limitations: "La base iniziale di gennaio è definitiva; i mesi successivi sono provvisori. Nessuna proiezione sui mesi mancanti.",
+    portalHref: "/opendata?tema=population-society&dataset=lamezia-demographic-trend",
+  },
+  {
+    name: "Assaeroporti — Traffico aeroportuale mensile",
+    description: "Passeggeri e movimenti complessivi dell’aeroporto di Lamezia Terme per mese.",
+    href: airTraffic.source_url,
+    linkLabel: "Apri Assaeroporti",
+    linkScope: "consultazione",
+    linkNote: airTraffic.source + ". " + airTraffic.licence_or_terms_note,
+    dataType: "Estratto",
+    updateFrequency: airTraffic.update_policy + " Il consenso non autorizza esplicitamente il prelievo automatizzato.",
+    limitations: airTraffic.caveat,
+    portalHref: "/opendata?tema=mobility-connections&dataset=lamezia-air-traffic-monthly",
+  },
+  {
+    name: "ISPRA — Catasto dei rifiuti comunali",
+    description: "Quantità di rifiuti urbani e raccolta differenziata a Lamezia Terme, per annualità disponibili.",
+    href: ispraWasteSnapshot.sourceUrl,
+    linkLabel: "Apri la tabella comunale del Catasto ISPRA",
+    linkScope: "specifico",
+    linkNote: "Tabelle ufficiali e CSV comunale confrontati; impronta dell’originale conservata.",
+    dataType: "Ufficiale",
+    updateFrequency: "Verifica alla nuova edizione annuale ISPRA.",
+    limitations: "Il controllo del Rapporto territoriale non aggiorna il Catasto. La quota differenziata non misura il riciclo effettivo.",
+    portalHref: "/opendata?tema=climate-territory#waste-collection-data",
+  },
+  {
+    name: "ISPRA — Rapporto Rifiuti Urbani (confronto territoriale)",
+    description: "Quantità e quote di raccolta differenziata per provincia, regione e Italia.",
+    href: ispraWasteTerritorialComparison.reportUrl + "#page=" + ispraWasteTerritorialComparison.territorialTable.pdfPage,
+    linkLabel: "Apri il Rapporto ISPRA e la tabella provinciale",
+    linkScope: "specifico",
+    linkNote: "Rapporto originale con impronta e riscontro delle tabelle provinciali e regionali. Edizione distinta dal Catasto.",
+    dataType: "Ufficiale",
+    updateFrequency: "Verifica alla nuova edizione annuale del Rapporto ISPRA.",
+    limitations: "Quote delle quantità territoriali complessive, non medie comunali. La provincia comprende Lamezia; non è una misura del riciclo.",
+    portalHref: ispraWasteComparisonAvailable
+      ? "/opendata?tema=climate-territory#waste-territorial-comparison"
+      : "/opendata?tema=climate-territory#waste-collection-data",
+  },
+  {
+    name: "MIMIT — Prezzi carburanti e anagrafica impianti",
+    description: "Estrazioni giornaliere e archivio storico dei prezzi comunicati dai distributori.",
+    href: "https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti",
+    linkLabel: "Apri gli open data carburanti MIMIT",
+    linkScope: "specifico",
+    linkNote: "Edizioni giornaliere delle 8:00 e archivio storico seguono acquisizioni separate; provenienza e copertura sono esplicite.",
+    dataType: "Ufficiale",
+    updateFrequency: "Controlli giornalieri distinti per la vista Oggi e l’archivio consultabile.",
+    limitations: "I prezzi possono essere comunicati fino a otto giorni prima; gli impianti osservati possono essere meno di quelli registrati. Nessun prezzo garantito alla pompa.",
+    portalHref: "/opendata/carburanti",
+  },
+  {
+    name: "Open-Meteo — Serie climatica giornaliera (ERA5)",
+    description: "Temperature e precipitazioni giornaliere su griglia per la serie climatica locale.",
+    href: climate.source_url,
+    linkLabel: "Apri la richiesta originale dell’archivio ERA5",
+    linkScope: "specifico",
+    linkNote: climate.licence_or_terms_note,
+    dataType: "Estratto",
+    updateFrequency: climate.update_policy,
+    limitations: climate.caveat + " I giorni più recenti possono essere provvisori, da Open-Meteo Forecast.",
+    portalHref: "/opendata?tema=climate-territory&dataset=lamezia-climate-daily",
   },
   {
     name: "Comune di Lamezia Terme — Attuazione Misure PNRR",
