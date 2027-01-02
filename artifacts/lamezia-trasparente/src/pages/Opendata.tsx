@@ -258,7 +258,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if (["#ricerca", LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", "#opendata-regional-transport-plan", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
+  if (["#ricerca", LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", "#opendata-regional-transport-plan", "#municipal-traffic-plan", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -571,6 +571,7 @@ export function Opendata() {
                     ["#opendata-travel-information", "Vai agli orari e avvisi di viaggio"],
                     ["#opendata-airport-terminal-works", "Vai alla scheda del nuovo terminal"],
                     ["#opendata-regional-transport-plan", "Vai al Piano regionale dei trasporti"],
+                    ["#municipal-traffic-plan", "Vai al Piano urbano del traffico"],
                   ].map(([href, label]) => (
                     <a key={href} className="min-h-11" href={href}>
                       <ArrowDown aria-hidden="true" size={16} />

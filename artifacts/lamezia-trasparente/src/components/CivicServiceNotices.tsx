@@ -1,36 +1,27 @@
 import { useEffect } from "react";
 import { ArrowDown, ArrowUp, CalendarClock, ExternalLink, Info } from "lucide-react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
-import { isCurrent, romeDay } from "@/lib/scadenze";
+import { romeDay } from "@/lib/scadenze";
 import { PIAO_CONSULTATION } from "@/lib/piao/consultazione";
+import { SCHOOL_ENROLLMENT, schoolOnlinePhase } from "@/lib/schoolEnrollment";
 import { isServiceFragment, SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
+import {
+  SERVICE_NOTICE_META, isServiceNoticeCurrent,
+  AEP_DEADLINE_DATE, DEADLINE_DATE, FEES_NOTICE_DATE, HOLIDAY_DEADLINE_DATE, HOUSING_UPDATE_DATE, IMU_DEADLINE_DATE, INCLUSION_DEADLINE, OFFICE_NOTICE_END, POVERTY_UPDATE_DATE, RENT_CERTIFICATE_END, ROTTAMAZIONE_DEADLINE_DATE, SALVATORE_END_DATE, VOUCHER_DEADLINE_DATE, WELFARE_TRAINING_DEADLINE, WELFARE_UPDATE_DATE,
+} from "@/lib/serviceNoticeRegistry";
 import "./civicServiceNotices.css";
 
-const CHECKED_DATE = "2026-12-06";
-const DEADLINE_DATE = "2026-12-16";
 const MUNICIPAL_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/115184/carta-dedicata-a-te-2026-2027";
 const INPS_NOTICE = "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.12.date-e-scadenze-per-adi-auu-e-carta-dedicata-a-te-a-dicembre-2026.html";
-const VOUCHER_NOTICE_DATE = "2026-12-07";
-const VOUCHER_DEADLINE_DATE = "2027-01-29";
 const VOUCHER_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2094924";
 const VOUCHER_FORM = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/servizi-sociali/allegato-a-modello-di-domanda.pdf";
-const IMU_CHECKED_DATE = "2026-12-13";
-const IMU_DEADLINE_DATE = "2026-12-16";
 const IMU_RATES = "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/tributi/id-prospetto-imu.pdf";
-const SALVATORE_CHECKED_DATE = "2026-12-13";
-const SALVATORE_END_DATE = "2026-12-16";
 const SALVATORE_NOTICE = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292588?p_p_state=pop_up";
 const TRENTO_NOTICE = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292573?p_p_state=pop_up";
-const ROTTAMAZIONE_CHECKED_DATE = "2026-12-09";
-const ROTTAMAZIONE_DEADLINE_DATE = "2026-12-15";
 const ROTTAMAZIONE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2053720";
 const ROTTAMAZIONE_ADER = "https://www.agenziaentrateriscossione.gov.it/link-esterni/Rottamazione-quinquies-enti-territoriali";
-const HOLIDAY_CHECKED_DATE = "2026-12-09";
-const HOLIDAY_DEADLINE_DATE = "2027-01-31";
 const HOLIDAY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2089337";
 const MUNICIPAL_EVENTS = "https://comune.lamezia-terme.cz.it/it/eventi";
-const OFFICE_NOTICE_DATE = "2026-12-10";
-const OFFICE_NOTICE_END = "2026-12-31";
 const OFFICE_MORNING = "07:30–13:30";
 const OFFICE_AFTERNOON = "14:00–17:00";
 const OFFICE_HOLIDAY_DAYS = [
@@ -40,47 +31,26 @@ const OFFICE_HOLIDAY_DAYS = [
   { date: OFFICE_NOTICE_END, day: 31, afternoon: false },
 ] as const;
 const OFFICE_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/modifica-temporanea-per-festivita-natalizie-orari-uffici-comunali?type=1";
-const AEP_CHECKED_DATE = "2026-12-11";
-const AEP_DEADLINE_DATE = "2026-12-25";
 const AEP_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/contributi-per-gli-eventi-occorsi-negli-anni-2023-e-2024-a-favore-delle-attivita-economiche-e-produttive";
 const AEP_FORMS = "https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip";
 const AEP_REGION = "https://www.regione.calabria.it/o-c-d-p-c-n-1219-del-18-settembre-2026-disposizioni-operative-a-definire-le-modalita-di-applicazione-delle-procedure-contenute-nellordinanza-del-capo-del-dipartimento-della-protez/";
-const HOUSING_UPDATE_DATE = "2026-12-15";
-// Editorial visibility only: the Comune does not announce a deadline here.
-const HOUSING_FEATURE_END = "2027-01-31";
 const HOUSING_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/avviso-pubblico-una-casa-per-tutti-2097235?type=3";
-const MARKET_NOTICE_DATE = "2026-12-31";
 const MARKET_DAY = "2027-01-04";
-const MARKET_REPLACED_DAY = "2027-01-06";
 const MARKET_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/mercato-del-mercoledi-via-misiani-anticipato-al-4-gennaio-2027";
-const INCLUSION_NOTICE_DATE = "2026-12-22";
-const INCLUSION_DEADLINE = "2027-01-05";
 const INCLUSION_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/consultazione-pubblica-per-la-sezione-performance-e-inclusione-sociale-del-piao-2027-2029";
-const RENT_NOTICE_DATE = "2026-12-22";
-const RENT_CERTIFICATE_END = "2027-03-31";
 const RENT_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/sostegno-allaccesso-alle-abitazioni-in-locazione";
 const RENT_BANDO = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avvisopubblicopercontributoaffittoanno2026.pdf";
 const RENT_FORM = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/all-a-mod-domandaaffittoanno2026.pdf";
 const RENT_COURT = "https://www.cortecostituzionale.it/scheda-pronuncia/2018/166";
-const POVERTY_UPDATE_DATE = "2026-12-30";
 const POVERTY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2102561";
-const WELFARE_UPDATE_DATE = "2026-12-24";
 const WELFARE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2101326";
-const WELFARE_TRAINING_NOTICE_DATE = "2026-12-23";
-const WELFARE_TRAINING_DEADLINE = "2027-01-15";
+const WELFARE_REPORT_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/la-persona-al-centro";
+const WELFARE_REPORT_CHECKED = "2027-01-02";
 const WELFARE_TRAINING_START = "2027-01-29";
 const WELFARE_TRAINING_NOTICE = "https://comune.lamezia-terme.cz.it/it/eventi/738868";
-// Termine di esposizione in questa pagina, non una scadenza del Comune.
-const SOCIAL_FEATURE_END = "2027-01-31";
-const FEES_NOTICE_DATE = "2026-12-22";
-// Editorial visibility only; the tariffs have no announced expiry.
-const FEES_FEATURE_END = "2027-01-31";
 const FEES_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2100240";
 const FEES_TABLE = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/adeguamento-diritti-di-segreteria_delibera-311_2026.pdf";
 const FEES_RESOLUTION = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/sue/dlg_00311_21-12-2026.pdf";
-const CIE_UPDATE_DATE = "2027-01-01";
-// Editorial visibility only: review the decree's conversion and municipal notice before extending.
-const CIE_FEATURE_END = "2027-01-31";
 const CIE_TRANSITION_END = "2027-12-31";
 const CIE_MUNICIPAL_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/115171/avviso-carte-di-identita-cartacee";
 const CIE_PROROGA = "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26G00265&atto.dataPubblicazioneGazzetta=2026-12-31&atto.tipoProvvedimento=DECRETO-LEGGE";
@@ -116,6 +86,30 @@ function CartaDedicataNotice() {
           Scadenza su INPS <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
       </div>
+    </section>
+  );
+}
+
+function SchoolEnrollmentNotice({ now = new Date() }: { now?: Date } = {}) {
+  const phase = schoolOnlinePhase(now);
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.schoolEnrollment} aria-labelledby="iscrizioni-scuola-title" className="service-notice">
+      <p className="eyebrow text-primary">Scuola · indicazioni nazionali del Ministero</p>
+      <h2 id="iscrizioni-scuola-title" className="title-block mt-2 text-foreground">Iscrizioni scolastiche 2027/2028</h2>
+      <p className="mt-2 text-sm font-semibold text-foreground" aria-live="polite">{phase === "before" ? "Iscrizioni online non ancora aperte." : phase === "open" ? "Finestra online in corso secondo il calendario ministeriale." : "Finestra online conclusa secondo il calendario ministeriale."}</p>
+      <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Classi prime di primaria e secondarie statali:</strong> su Unica dalle <time dateTime={SCHOOL_ENROLLMENT.onlineOpens}>8:00 del 12 gennaio 2027</time> alle <time dateTime={SCHOOL_ENROLLMENT.onlineCloses}>20:00 del 16 febbraio 2027</time> (ora italiana). Accesso con SPID, CIE, CNS o eIDAS. Per le paritarie la procedura online vale se la scuola aderisce.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Scuola dell’infanzia:</strong> domanda cartacea alla scuola prescelta, dal <time dateTime={SCHOOL_ENROLLMENT.start}>12 gennaio</time> al <time dateTime={SCHOOL_ENROLLMENT.end}>16 febbraio 2027</time>. Usa la scheda A allegata alla nota ministeriale; verifica gli orari con la segreteria. L’orario delle 20:00 riguarda soltanto la procedura online, non attesta un orario di chiusura degli uffici.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">È possibile indicare fino a due scuole alternative nella domanda online; le segreterie possono assistere chi non dispone degli strumenti digitali. Iscrizione non equivale ad ammissione; per i percorsi particolari valgono le indicazioni della circolare. Non si tratta delle iscrizioni ai nidi comunali.</p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={SCHOOL_ENROLLMENT.unica}>Piattaforma Unica: iscrizioni<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+        <a className={sourceClass} href={SCHOOL_ENROLLMENT.notice}>Ufficio scolastico regionale: nota e scheda A<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+        <a className={sourceClass} href={SCHOOL_ENROLLMENT.circular}>Circolare MIM 222952 del 22 dicembre (PDF)<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+      </div>
+      <p className="mt-1 text-xs text-muted-foreground">Calendario nazionale pubblicato il 23 dicembre 2026 dall’USR Calabria. Fonte consultata il 2 gennaio 2027; disponibilità dei singoli plessi non verificata.</p>
     </section>
   );
 }
@@ -350,7 +344,7 @@ function BusinessDamageContributionNotice() {
 
 // Both the short agenda and the full notices must use the same local validity
 // window. The end of an office-hours notice is not an application deadline.
-function HousingRentUpdate() {
+function HousingRentUpdate({ now = new Date() }: { now?: Date } = {}) {
   return (
     <section id={SERVICE_FRAGMENT_IDS.housing} aria-labelledby="housing-rent-title" className="service-notice">
       <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={HOUSING_UPDATE_DATE}>15 dicembre 2026</time></p>
@@ -369,6 +363,17 @@ function HousingRentUpdate() {
       <a className={sourceClass} href={HOUSING_NOTICE}>
         Leggi l’aggiornamento del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
       </a>
+      {romeDay(now) >= WELFARE_REPORT_CHECKED && <>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          <strong className="text-foreground">Due conteggi, non due aggiornamenti di pagamento.</strong>{" "}
+          Il comunicato sul Report welfare del <time dateTime="2026-12-29">29 dicembre</time> indica
+          168 nuclei nel programma e 12 mesi di copertura; l’avviso sulle liquidazioni del 15 dicembre
+          riguarda 166 nuclei. Il comunicato non chiarisce la differenza né attesta altri accrediti.
+        </p>
+        <a className={sourceClass} href={WELFARE_REPORT_NOTICE}>
+          Comunicato del 29 dicembre <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </>}
     </section>
   );
 }
@@ -498,7 +503,7 @@ function PovertyServiceUpdate() {
   );
 }
 
-function WelfareTablesUpdate() {
+function WelfareTablesUpdate({ now = new Date() }: { now?: Date } = {}) {
   return (
     <section id={SERVICE_FRAGMENT_IDS.welfare} aria-labelledby="welfare-tables-title" className="service-notice">
       <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={WELFARE_UPDATE_DATE}>24 dicembre 2026</time></p>
@@ -514,6 +519,21 @@ function WelfareTablesUpdate() {
       <a className={sourceClass} href={WELFARE_NOTICE}>
         Consulta l’avviso ufficiale <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
       </a>
+      {romeDay(now) >= WELFARE_REPORT_CHECKED && <>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Nel comunicato del <time dateTime="2026-12-29">29 dicembre</time> il Comune indica
+          <strong className="text-foreground"> 5 tavoli e 41 ammissioni</strong> ai lavori
+          (non necessariamente 41 enti distinti). Non sono riportate le prossime date.
+        </p>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Nello stesso comunicato: 311 alunni con assistenza specialistica (a.s. 2026/27);
+          520 famiglie e 1.433 persone interessate dall’Assegno di inclusione (gennaio–aprile 2026);
+          174 progetti di vita, 156 firmati. Indicatori con periodi diversi, non sommabili.
+        </p>
+        <a className={sourceClass} href={WELFARE_REPORT_NOTICE}>
+          Comunicato del 29 dicembre sui dati 2026 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </>}
     </section>
   );
 }
@@ -626,163 +646,30 @@ function PaperIdentityNotice() {
   );
 }
 
-const services = [
-  {
-    key: "tax",
-    start: ROTTAMAZIONE_CHECKED_DATE,
-    end: ROTTAMAZIONE_DEADLINE_DATE,
-    title: "Rottamazione quinquies",
-    action: "Termine per la domanda",
-    Content: RottamazioneNotice,
-  },
-  {
-    key: "imu",
-    start: IMU_CHECKED_DATE,
-    end: IMU_DEADLINE_DATE,
-    title: "Saldo IMU 2026",
-    action: "Versamento, se dovuto",
-    Content: ImuBalanceNotice,
-  },
-  {
-    key: "salvatore",
-    start: SALVATORE_CHECKED_DATE,
-    end: SALVATORE_END_DATE,
-    title: "Via SS. Salvatore e via Trento",
-    action: "Divieti il 15 e 16 dicembre",
-    Content: StreetTrafficNotice,
-  },
-  {
-    key: "card",
-    start: CHECKED_DATE,
-    end: DEADLINE_DATE,
-    title: "Carta Dedicata a te",
-    action: "Primo acquisto",
-    Content: CartaDedicataNotice,
-  },
-  {
-    key: "aep",
-    start: AEP_CHECKED_DATE,
-    end: AEP_DEADLINE_DATE,
-    title: "Danni alle attività economiche",
-    action: "Domanda per chi ha già inviato il C1",
-    Content: BusinessDamageContributionNotice,
-  },
-  {
-    key: "voucher",
-    start: VOUCHER_NOTICE_DATE,
-    end: VOUCHER_DEADLINE_DATE,
-    title: "Voucher trasporto scolastico",
-    action: "Termine per la domanda, salvo proroghe",
-    Content: SchoolTransportVoucherNotice,
-  },
-  {
-    key: "holiday",
-    start: HOLIDAY_CHECKED_DATE,
-    end: HOLIDAY_DEADLINE_DATE,
-    title: "Natale Insieme",
-    action: "Invio delle proposte via PEC",
-    Content: HolidayProposalsNotice,
-  },
-  {
-    key: "offices",
-    start: OFFICE_NOTICE_DATE,
-    end: OFFICE_NOTICE_END,
-    title: "Orari degli uffici comunali",
-    action: "23, 24, 30 e 31 dicembre 2026",
-    Content: HolidayOfficeHoursNotice,
-  },
-  {
-    key: "housing",
-    withoutAgendaDate: true,
-    start: HOUSING_UPDATE_DATE,
-    end: HOUSING_FEATURE_END,
-    title: "Una Casa per Tutti",
-    action: "Contributo affitto: prime mensilità liquidate",
-    Content: HousingRentUpdate,
-  },
-  {
-    key: "market",
-    start: MARKET_NOTICE_DATE,
-    end: MARKET_REPLACED_DAY,
-    title: "Mercato di via Misiani",
-    action: "Anticipato al 4 gennaio",
-    Content: MarketScheduleNotice,
-  },
-  {
-    key: "piao",
-    start: PIAO_CONSULTATION.validity.from,
-    end: PIAO_CONSULTATION.validity.until,
-    title: "Consultazione PIAO 2027–2029",
-    action: "Osservazioni via PEC entro le 12:00",
-    Content: PiaoConsultationNotice,
-  },
-  {
-    key: "piaoInclusion",
-    start: INCLUSION_NOTICE_DATE,
-    end: INCLUSION_DEADLINE,
-    title: "PIAO: inclusione e accessibilità",
-    action: "Osservazioni delle associazioni RUNTS",
-    Content: PiaoInclusionNotice,
-  },
-  {
-    key: "rent",
-    withoutAgendaDate: true,
-    start: RENT_NOTICE_DATE,
-    end: RENT_CERTIFICATE_END,
-    title: "Contributo affitto 2026",
-    action: "Verifica il termine della domanda; ISE/ISEE entro il 31 marzo",
-    Content: RentContributionNotice,
-  },
-  {
-    key: "poverty",
-    withoutAgendaDate: true,
-    start: POVERTY_UPDATE_DATE,
-    end: SOCIAL_FEATURE_END,
-    title: "Buono servizio contro la povertà",
-    action: "Esiti delle domande pubblicati",
-    Content: PovertyServiceUpdate,
-  },
-  {
-    key: "welfareTraining",
-    start: WELFARE_TRAINING_NOTICE_DATE,
-    end: WELFARE_TRAINING_DEADLINE,
-    title: "Welfare di comunità: formazione",
-    action: "Termine per le iscrizioni al laboratorio",
-    Content: WelfareTrainingNotice,
-  },
-  {
-    key: "welfare",
-    withoutAgendaDate: true,
-    start: WELFARE_UPDATE_DATE,
-    end: SOCIAL_FEATURE_END,
-    title: "Welfare locale",
-    action: "Avvio dei tavoli tematici",
-    Content: WelfareTablesUpdate,
-  },
-  {
-    key: "fees",
-    withoutAgendaDate: true,
-    start: FEES_NOTICE_DATE,
-    end: FEES_FEATURE_END,
-    title: "Diritti di segreteria SUE e SUAP",
-    action: "Nuovo tariffario del Comune",
-    Content: UpdatedFeesNotice,
-  },
-  {
-    key: "cie",
-    withoutAgendaDate: true,
-    start: CIE_UPDATE_DATE,
-    end: CIE_FEATURE_END,
-    title: "Carta d’identità cartacea",
-    action: "Proroga limitata per alcuni usi; prenota la CIE",
-    Content: PaperIdentityNotice,
-  },
-] as const;
+const serviceContent = {
+  tax: RottamazioneNotice,
+  imu: ImuBalanceNotice,
+  salvatore: StreetTrafficNotice,
+  card: CartaDedicataNotice,
+  aep: BusinessDamageContributionNotice,
+  schoolEnrollment: SchoolEnrollmentNotice,
+  voucher: SchoolTransportVoucherNotice,
+  holiday: HolidayProposalsNotice,
+  offices: HolidayOfficeHoursNotice,
+  housing: HousingRentUpdate,
+  market: MarketScheduleNotice,
+  piao: PiaoConsultationNotice,
+  piaoInclusion: PiaoInclusionNotice,
+  rent: RentContributionNotice,
+  poverty: PovertyServiceUpdate,
+  welfareTraining: WelfareTrainingNotice,
+  welfare: WelfareTablesUpdate,
+  fees: UpdatedFeesNotice,
+  cie: PaperIdentityNotice,
+} as const;
 
 export function visibleServices(now: Date) {
-  return services.filter(({ key, start, end }) =>
-    key === "piao" ? isCurrent(PIAO_CONSULTATION.validity, now) : isCurrent({ from: start, until: end }, now)
-  );
+  return SERVICE_NOTICE_META.filter(notice => isServiceNoticeCurrent(notice, now)).map(notice => ({ ...notice, Content: serviceContent[notice.key] }));
 }
 
 export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
@@ -802,6 +689,11 @@ export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
         return today <= MARKET_DAY
           ? { ...service, agendaDate: MARKET_DAY }
           : { ...service, agendaDate: null, action: "Sostituito il mercato del 6 gennaio" };
+      }
+      if (service.key === "schoolEnrollment") {
+        const phase = schoolOnlinePhase(now);
+        const action = phase === "before" ? "Apertura il 12 gennaio; online dalle 8:00" : phase === "open" ? "Online entro le 20:00; infanzia in segreteria" : "Online concluse; infanzia: verifica gli orari della scuola";
+        return { ...service, agendaDate: service.end, action };
       }
       // No date stamp for editorial windows or the relative rental term.
       return { ...service, agendaDate: "withoutAgendaDate" in service ? null : service.end };
@@ -853,16 +745,25 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
   const visible = visibleServices(now);
 
   useEffect(() => {
-    // A cold /avvisi link can resolve its fragment before this lazy route mounts.
-    // Only reapply service fragments whose dated card is actually present.
-    const id = window.location.hash.slice(1);
-    if (!isServiceFragment(id)) return;
-    const frame = window.requestAnimationFrame(() => {
-      if (window.location.hash === `#${id}`) {
-        document.getElementById(id)?.scrollIntoView({ block: "start" });
-      }
-    });
-    return () => window.cancelAnimationFrame(frame);
+    // Resolve cold shared links and same-page client-router search navigation.
+    // Native anchors and Back retain their own scroll restoration.
+    let frame = 0;
+    function reveal() {
+      window.cancelAnimationFrame(frame);
+      const id = window.location.hash.slice(1);
+      if (!isServiceFragment(id)) return;
+      frame = window.requestAnimationFrame(() => {
+        if (window.location.hash === `#${id}`) {
+          document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+        }
+      });
+    }
+    reveal();
+    window.addEventListener("pushState", reveal);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pushState", reveal);
+    };
   }, []);
 
   if (!visible.length) return null;
@@ -875,7 +776,7 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
         </a>
       </div>
       <div className="service-list">
-        {visible.map(({ key, Content }) => <Content key={key} />)}
+        {visible.map(({ key, Content }) => key === "schoolEnrollment" ? <SchoolEnrollmentNotice key={key} now={now} /> : key === "housing" ? <HousingRentUpdate key={key} now={now} /> : key === "welfare" ? <WelfareTablesUpdate key={key} now={now} /> : <Content key={key} />)}
       </div>
     </div>
   );

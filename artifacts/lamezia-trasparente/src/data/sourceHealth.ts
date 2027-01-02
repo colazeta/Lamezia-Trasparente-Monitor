@@ -8,6 +8,8 @@ import climateMetadata from "./generated/lameziaClimateDaily.metadata.json";
 import demographicTrend from "./generated/lameziaDemographicTrend.json";
 import d7bEvidence from "./generated/lameziaD7bSnapshot.json";
 import strEvidence from "./generated/lameziaIstatStr2026.json";
+import rcsEvidence from "./generated/lameziaIstatRcs2026.json";
+import rcsCitizenship from "./generated/lameziaIstatRcsCitizenship2026.json";
 import idiseEvidence from "./generated/lameziaIstatIdise2023.json";
 import idiseContext from "./generated/lameziaIstatIdiseContext2023.json";
 import { d7bSnapshotLatestLabel, d7bSnapshotEdition } from "./monthlyD7bSnapshot";
@@ -660,6 +662,47 @@ const strHealth: SourceHealthItem = {
   history:evidenceHistory({checkedAt:strEvidence.source.checkedAt,updatedAt:strEvidence.source.editionDate}),
 };
 
+const rcsTraceability = evidenceCompleteness([
+  rcsEvidence.source.url, rcsEvidence.source.sourceSha256, rcsEvidence.source.formSha256,
+  rcsEvidence.source.licence, rcsEvidence.source.checkedAt, rcsEvidence.source.referenceDate,
+  rcsEvidence.counts, rcsEvidence.independentReferencePopulation,
+]);
+const rcsExpectedDays = 365;
+const rcsAssessment = assessSourceHealth({value:rcsEvidence.source.checkedAt,expectedDays:rcsExpectedDays,traceability:rcsTraceability,hasWarnings:true});
+const rcsHealth: SourceHealthItem = {
+  id:"opendata-istat-rcs-nascita", name:"Open Data ISTAT — residenti per paese di nascita (RCS)", sourceType:"dataset", priority:"media",
+  status:rcsAssessment.status, statusReason:rcsAssessment.reason,
+  lastCheckedAt:rcsEvidence.source.checkedAt, lastUpdatedAt:rcsEvidence.source.editionDate,
+  traceabilityScore:rcsTraceability, freshnessScore:freshnessScore(rcsEvidence.source.checkedAt,rcsExpectedDays),
+  summaryNote:`Al 1° gennaio ${rcsEvidence.source.referenceDate.slice(0,4)}: ${rcsEvidence.counts.bornAbroad.toLocaleString("it-IT", { useGrouping: "always" })} residenti nati all’estero. Copia verificata; stato definitivo non attestato.`,
+  metricLabel:`${rcsEvidence.countryRows} righe per paese, totale riconciliato`,
+  evidenceLabel:"Risposta ISTAT per singolo Comune conservata con impronte; controllo del totale e riscontro POSAS.",
+  expectedRefresh:"Verifica alla nuova diffusione annuale ISTAT.",
+  sourceUrl:rcsEvidence.source.url, route:"/opendata?tema=population-society&dataset=lamezia-demographic-trend#paese-nascita",
+  cautionNote:"La copia è distinta dal servizio corrente. Stato di revisione e data di diffusione non attestati. Nascita e cittadinanza non coincidono.",
+  history:evidenceHistory({checkedAt:rcsEvidence.source.checkedAt,updatedAt:rcsEvidence.source.editionDate}),
+};
+
+const rcsCitTraceability = evidenceCompleteness([
+  rcsCitizenship.source.url, rcsCitizenship.source.sourceSha256, rcsCitizenship.source.formSha256,
+  rcsCitizenship.source.licence, rcsCitizenship.source.checkedAt, rcsCitizenship.source.referenceDate,
+  rcsCitizenship.counts, rcsCitizenship.independentReference,
+]);
+const rcsCitAssessment = assessSourceHealth({value:rcsCitizenship.source.checkedAt,expectedDays:rcsExpectedDays,traceability:rcsCitTraceability,hasWarnings:true});
+const rcsCitHealth: SourceHealthItem = {
+  id:"opendata-istat-rcs-cittadinanza", name:"Open Data ISTAT — residenti per cittadinanza (RCS)", sourceType:"dataset", priority:"media",
+  status:rcsCitAssessment.status, statusReason:rcsCitAssessment.reason,
+  lastCheckedAt:rcsCitizenship.source.checkedAt, lastUpdatedAt:rcsCitizenship.source.editionDate,
+  traceabilityScore:rcsCitTraceability, freshnessScore:freshnessScore(rcsCitizenship.source.checkedAt,rcsExpectedDays),
+  summaryNote:`Al 1° gennaio ${rcsCitizenship.source.referenceDate.slice(0,4)}: ${rcsCitizenship.counts.foreign.toLocaleString("it-IT", { useGrouping: "always" })} residenti con cittadinanza non italiana. Copia verificata; stato definitivo non attestato.`,
+  metricLabel:`${rcsCitizenship.countryRows} righe di cittadinanza, due totali riconciliati`,
+  evidenceLabel:"Risposta specifica RCS conservata con impronte; quadratura per sesso con POSAS e STR.",
+  expectedRefresh:"Verifica alla nuova diffusione annuale ISTAT.",
+  sourceUrl:rcsCitizenship.source.url, route:"/opendata?tema=population-society&dataset=lamezia-demographic-trend#cittadinanza",
+  cautionNote:"Copia distinta dalla fonte STR per età, dalla nascita e dal servizio corrente. Stato di revisione e data di diffusione non attestati.",
+  history:evidenceHistory({checkedAt:rcsCitizenship.source.checkedAt,updatedAt:rcsCitizenship.source.editionDate}),
+};
+
 const idiseTraceability = evidenceCompleteness([
   idiseEvidence.source.url,idiseEvidence.source.workbookSha256,idiseEvidence.source.recordLayoutSha256,
   idiseEvidence.source.regionalZipSha256,idiseEvidence.source.geometrySha256,idiseEvidence.source.retrievedAt,
@@ -757,6 +800,8 @@ const sources: SourceHealthItem[] = [
   ...openDataItems,
   d7bHealth,
   strHealth,
+  rcsHealth,
+  rcsCitHealth,
   idiseHealth,
   idiseContextHealth,
 ];

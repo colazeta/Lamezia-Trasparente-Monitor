@@ -1,10 +1,19 @@
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CivicServiceAgenda, CivicServiceNotices } from "@/components/CivicServiceNotices";
+import { CivicServiceAgenda, CivicServiceNotices, visibleServices } from "@/components/CivicServiceNotices";
 import { Avvisi } from "@/pages/Avvisi";
 import CityNote from "@/pages/openings/CityNote";
+import { SERVICE_NOTICE_META, isServiceNoticeCurrent } from "@/lib/serviceNoticeRegistry";
 
 afterEach(cleanup);
+
+it("uses the same registry for cards and agenda visibility at both civil and hourly cutoffs",()=>{
+  for(const time of ["2026-12-10T12:00:00+01:00","2027-01-02T12:00:00+01:00","2027-01-05T11:59:59+01:00","2027-01-05T12:00:00+01:00","2027-02-17T00:00:00+01:00","2027-04-01T00:00:00+02:00"]){
+    const now=new Date(time);
+    expect(visibleServices(now).map(notice=>notice.key)).toEqual(SERVICE_NOTICE_META.filter(notice=>isServiceNoticeCurrent(notice,now)).map(notice=>notice.key));
+  }
+});
+
 
 describe("Carta Dedicata a te civic notice", () => {
   it("distinguishes purchase from letter collection and links only public notices", () => {
@@ -320,7 +329,7 @@ describe("/avvisi", () => {
     render(<Avvisi now={new Date("2026-12-27T12:00:00Z")} />);
     expect(screen.getByRole("heading", { level: 1, name: "Avvisi" })).toBeInTheDocument();
     const agenda = screen.getByRole("navigation", { name: "Date utili" });
-    expect(within(agenda).getAllByRole("link")).toHaveLength(10);
+    expect(within(agenda).getAllByRole("link")).toHaveLength(11);
     expect(screen.getByRole("link", { name: /Tutti gli avvisi sul sito del Comune/ })).toHaveAttribute(
       "href", "https://www.comune.lamezia-terme.cz.it/it/news",
     );
@@ -338,7 +347,7 @@ describe("consultazione PIAO e aggiornamenti sociali", () => {
     render(<Avvisi now={new Date("2027-01-01T10:00:00Z")} />);
     const agenda = screen.getByRole("navigation", { name: "Date utili" });
     const dates = [...agenda.querySelectorAll("time")].map(time => time.dateTime);
-    expect(dates).toEqual(["2027-01-04", "2027-01-05", "2027-01-05", "2027-01-15", "2027-01-29", "2027-01-31"]);
+    expect(dates).toEqual(["2027-01-04", "2027-01-05", "2027-01-05", "2027-01-15", "2027-01-29", "2027-01-31", "2027-02-16"]);
     expect(within(agenda).getByRole("heading", { name: "Aggiornamenti e altri avvisi" })).toBeVisible();
     const [cie, poverty, welfare, rent, fees, housing] = within(agenda).getAllByRole("link").slice(-6);
     expect(cie).toHaveAttribute("href", "#carta-identita-cartacea-2027");
@@ -451,7 +460,7 @@ it("il collegamento Esplora conta gli avvisi senza chiamare aperte le domande co
   try {
     vi.setSystemTime(new Date("2027-01-01T10:00:00Z"));
     render(<CityNote of="/avvisi" />);
-    expect(screen.getByText("12 avvisi")).toBeVisible();
+    expect(screen.getByText("13 avvisi")).toBeVisible();
     vi.setSystemTime(new Date("2027-03-01T10:00:00Z"));
     act(() => window.dispatchEvent(new Event("pageshow")));
     expect(screen.getByText("1 avviso")).toBeVisible();
@@ -459,6 +468,17 @@ it("il collegamento Esplora conta gli avvisi senza chiamare aperte le domande co
     cleanup();
     vi.useRealTimers();
   }
+});
+
+it("aggiorna il conteggio degli avvisi esattamente a mezzogiorno per il PIAO generale",()=>{
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2027-01-05T11:59:59+01:00"));
+  const {unmount}=render(<CityNote of="/avvisi"/>);
+  try {
+    expect(screen.getByText("13 avvisi")).toBeVisible();
+    act(()=>vi.advanceTimersByTime(1000));
+    expect(screen.getByText("12 avvisi")).toBeVisible();
+  } finally {unmount();vi.useRealTimers();}
 });
 
 it("mostra l'anticipo del mercato senza mantenere una data passata tra le scadenze", () => {
@@ -560,4 +580,59 @@ it("distingue la proroga della carta cartacea dalla scadenza del documento e dal
   expect(screen.getByRole("region", { name: /Carta d’identità cartacea: proroga limitata/i })).toBeVisible();
   rerender(<Avvisi now={new Date("2027-01-31T23:00:00Z")} />);
   expect(screen.queryByRole("region", { name: /Carta d’identità cartacea: proroga limitata/i })).toBeNull();
+});
+
+
+describe("Iscrizioni scolastiche 2027/2028", () => {
+  it("separates the national online hours from the paper application", () => {
+    const {rerender}=render(<Avvisi now={new Date("2026-12-22T22:59:59Z")}/>);
+    const card=()=>screen.queryByRole("region",{name:"Iscrizioni scolastiche 2027/2028"});
+    expect(card()).toBeNull();
+    rerender(<Avvisi now={new Date("2027-01-12T06:59:59Z")}/>);
+    expect(card()).toHaveTextContent("Iscrizioni online non ancora aperte");
+    expect(within(card()!).getByText("8:00 del 12 gennaio 2027")).toHaveAttribute("datetime","2027-01-12T08:00:00+01:00");
+    expect(within(card()!).getByText("20:00 del 16 febbraio 2027")).toHaveAttribute("datetime","2027-02-16T20:00:00+01:00");
+    expect(card()).toHaveTextContent(/domanda cartacea.*L’orario delle 20:00 riguarda soltanto la procedura online/);
+    expect(within(card()!).getByRole("link",{name:"Piattaforma Unica: iscrizioni"})).toHaveAttribute("href","https://unica.istruzione.gov.it/it/orientamento/iscrizioni");
+    expect(within(card()!).getAllByRole("link")).toHaveLength(3);
+    rerender(<Avvisi now={new Date("2027-01-12T07:00:00Z")}/>);
+    expect(card()).toHaveTextContent("Finestra online in corso");
+    rerender(<Avvisi now={new Date("2027-02-16T18:59:59Z")}/>);
+    expect(card()).toHaveTextContent("Finestra online in corso");
+    rerender(<Avvisi now={new Date("2027-02-16T19:00:00Z")}/>);
+    expect(card()).toHaveTextContent("Finestra online conclusa");
+    expect(card()).toHaveTextContent("domanda cartacea");
+    expect(screen.getByRole("link",{name:/Iscrizioni scolastiche.*Online concluse/})).toBeVisible();
+    rerender(<Avvisi now={new Date("2027-02-16T23:00:00Z")}/>);
+    expect(card()).toBeNull();
+    expect(screen.queryByRole("link",{name:/Iscrizioni scolastiche/})).toBeNull();
+  });
+  it.each([["2027-01-12T06:59:59Z","Finestra online in corso"],["2027-02-16T18:59:59Z","Finestra online conclusa"]])("updates punctual state on an open page at %s",(instant,after)=>{
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date(instant)); render(<Avvisi/>);
+      act(()=>vi.advanceTimersByTime(1000));
+      expect(screen.getByRole("region",{name:"Iscrizioni scolastiche 2027/2028"})).toHaveTextContent(after);
+    } finally {cleanup();vi.useRealTimers();}
+  });
+});
+
+it("reports the two housing populations with their separate source dates and no inferred new payment", () => {
+  const {rerender} = render(<CivicServiceNotices now={new Date("2027-01-01T22:59:59Z")} />);
+  const region = () => within(screen.getByRole("region", {name:/una casa per tutti/i}));
+  expect(region().queryByText(/168 nuclei/)).not.toBeInTheDocument();
+  rerender(<CivicServiceNotices now={new Date("2027-01-01T23:00:00Z")} />);
+  expect(region().getByText(/166 nuclei beneficiari/)).toHaveTextContent(/5 mensilità.*primi 68/);
+  expect(region().getByText(/168 nuclei/)).toHaveTextContent(/166 nuclei.*non chiarisce la differenza né attesta altri accrediti/);
+  expect(region().getByRole("link",{name:/comunicato del 29 dicembre/i})).toHaveAttribute("href","https://comune.lamezia-terme.cz.it/it/news/la-persona-al-centro");
+});
+
+it("adds dated welfare report aggregates without treating admissions as distinct entities or adding mixed periods", () => {
+  const {rerender} = render(<CivicServiceNotices now={new Date("2027-01-01T22:59:59Z")} />);
+  const region = () => within(screen.getByRole("region", {name:/welfare locale: avvio dei tavoli tematici/i}));
+  expect(region().queryByText(/5 tavoli e 41 ammissioni/)).not.toBeInTheDocument();
+  rerender(<CivicServiceNotices now={new Date("2027-01-01T23:00:00Z")} />);
+  expect(region().getByText(/5 tavoli e 41 ammissioni/).parentElement).toHaveTextContent(/non necessariamente 41 enti distinti.*Non sono riportate le prossime date/);
+  expect(region().getByText(/311 alunni/)).toHaveTextContent(/2026\/27.*520 famiglie e 1.433 persone.*gennaio–aprile 2026.*174 progetti di vita, 156 firmati.*non sommabili/);
+  expect(region().getByRole("link",{name:/comunicato del 29 dicembre sui dati/i})).toHaveAttribute("href","https://comune.lamezia-terme.cz.it/it/news/la-persona-al-centro");
 });

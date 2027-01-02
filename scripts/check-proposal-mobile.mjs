@@ -164,6 +164,46 @@ try {
       cover.scrollWidth <= cover.clientWidth + 1;
   `));
   console.log("Mobile Chrome 390px: verified D7B September release, reconciled values and both 44px source links; visible annual-file scope.");
+  const rcsSection = 'section[aria-labelledby="paese-nascita-riferimento-title"]';
+  await request(`${session}/url`, "POST", { url: "about:blank" });
+  await request(`${session}/url`, "POST", { url: app + censusPath + "#paese-nascita" });
+  await until("ISTAT RCS reference independently shown", () => run(`
+    const s = document.querySelector(arguments[0]);
+    const headingTop=s?.querySelector("h2")?.getBoundingClientRect().top;
+    const headerHeight=document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    return s && headingTop>=headerHeight && headingTop<innerHeight/2 && s.innerText.includes("9,9% dei residenti") && s.innerText.includes("Stato definitivo non attestato") &&
+      s.innerText.includes("Il paese di nascita non indica la cittadinanza") &&
+      [...s.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim()).join("|") === "6.662|60.358|67.020";
+  `, [rcsSection]));
+  await checkLayout(rcsSection + ' a[href="https://demo.istat.it/app/?i=RCS&l=it"]');
+  await checkLayout(rcsSection + ' a[href="https://creativecommons.org/licenses/by/4.0/"]');
+  await checkLayout('#rcs-istat-top-countries > summary');
+  await tap('#rcs-istat-top-countries > summary');
+  await until("Five RCS country totals after one tap", () => run(`
+    const d = document.querySelector('#rcs-istat-top-countries');
+    return d.open && [...d.querySelectorAll('tbody tr')].map(r=>r.querySelector('td')?.textContent.trim()).join('|')==='1.676|632|573|489|272' && d.scrollWidth<=d.clientWidth+1;
+  `));
+  console.log("Mobile Chrome 390px: verified RCS 2026 total, distinct country-of-birth scope and five country totals; source and licence touch targets.");
+  const citizenshipSection = 'section[aria-labelledby="cittadinanza-riferimento-title"]';
+  await request(`${session}/url`, "POST", { url: "about:blank" });
+  await request(`${session}/url`, "POST", { url: app + censusPath + "#cittadinanza" });
+  await until("ISTAT RCS citizenship reference direct link", () => run(`
+    const s = document.querySelector(arguments[0]);
+    const headingTop=s?.querySelector("h2")?.getBoundingClientRect().top;
+    const headerHeight=document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    return s && headingTop>=headerHeight && headingTop<innerHeight/2 && s.innerText.includes("8,6% dei residenti") &&
+      s.innerText.includes("Stato definitivo non attestato") && s.innerText.includes("La cittadinanza non indica il paese di nascita") &&
+      [...s.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim()).join("|") === "5.752|61.268|67.020";
+  `, [citizenshipSection]));
+  await checkLayout(citizenshipSection + ' a[href="https://demo.istat.it/app/?i=RCS&l=it"]');
+  await checkLayout(citizenshipSection + ' a[href="https://creativecommons.org/licenses/by/4.0/"]');
+  await checkLayout('#rcs-istat-top-citizenships > summary');
+  await tap('#rcs-istat-top-citizenships > summary');
+  await until("Five citizenship totals after one tap", () => run(`
+    const d = document.querySelector('#rcs-istat-top-citizenships');
+    return d.open && [...d.querySelectorAll('tbody tr')].map(r=>r.querySelector('td')?.textContent.trim()).join('|')==='1.855|715|572|456|355' && d.scrollWidth<=d.clientWidth+1;
+  `));
+  console.log("Mobile Chrome 390px: verified direct RCS citizenship 2026 link, reconciled totals, five country totals and touch targets.");
   await request(`${session}/url`, "POST", { url: app + "/opendata?tema=population-society&dataset=lamezia-foreign-residents-age-sex" });
   const strSection = 'section[aria-labelledby="str-istat-title"]';
   await until("ISTAT STR and municipal file scope", () => run(`
@@ -976,9 +1016,45 @@ try {
   `,[prt]));
   await checkLayout(prt + ' a[href*="deliberazione%20C.R."]');
   await checkLayout(prt + ' a[href$="#page=20"]');
+  const pgtu='section[aria-labelledby="municipal-traffic-plan"]';
+  await until("Municipal PGTU public consultation is distinct from regional approval",()=>run(`
+    const card=document.querySelector(arguments[0]);
+    const day = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    const current = day >= "2027-01-02" && day <= "2027-02-01";
+    return Boolean(card && card.innerText.includes("oltre 450 questionari compilati") && card.innerText.includes("19 marzo 2026") && card.innerText.includes(current ? "nessun atto di adozione o approvazione successiva verificato" : "il controllo datato va rinnovato") && card.querySelectorAll('a').length===2);
+  `,[pgtu]));
+  await checkLayout(pgtu+' a[href$="/1968862"]');
+  await checkLayout(pgtu+' a[href$="/161099"]');
+  console.log("Mobile Chrome 390px: verified separate local PGTU stage, closed consultation and two 44px official links.");
   await tap('#opendata-back-to-topics');
   await until("Leaving Mobility removes the plan fragment", () => run("return !location.hash && !new URLSearchParams(location.search).has('tema')"));
   console.log("Mobile Chrome 390px: regional plan source stages, seven rows, 44px links and direct/shortcut navigation verified.");
+
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const atMobilityFragment = fragment => run(`
+    const heading=document.getElementById(arguments[0])?.getBoundingClientRect();
+    const header=document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash==="#"+arguments[0] && new URLSearchParams(location.search).get("tema")==="mobility-connections" && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && scrollY>0);
+  `,[fragment]);
+  // Use the actually mounted global search (mobile bar). The first search
+  // starts on Home; the next two are hash-only changes on the same SPA route.
+  for(const [query,fragment] of [["PGTU","municipal-traffic-plan"],["CIS Volare","opendata-airport-terminal-works"],["PRT","opendata-regional-transport-plan"]]) {
+    await until("Search button ready for "+query,()=>run(`
+      const button=document.querySelector(arguments[0]);
+      const rect=button?.getBoundingClientRect();
+      const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+    `,[trigger]));
+    await checkLayout(trigger); await tap(trigger);
+    await until("Mobility global search field for "+query,()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+    const target=`[role="option"][data-value="section:/opendata?tema=mobility-connections#${fragment}"]`;
+    await until("Specific transport result "+query,()=>has(target)); await checkLayout(target); await tap(target);
+    await until("Search lands on "+fragment,async()=>await atMobilityFragment(fragment) && !(await has(input)));
+    console.log("Mobile transport search reached "+query+" / "+fragment);
+  }
+  console.log("Mobile Chrome 390px: global PGTU search from Home, same-page CIS Volare and PRT search links reveal exact distinct headings.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
@@ -1288,6 +1364,110 @@ try {
   } finally {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: cieClock.identifier });
   }
+
+  const enrollment="#iscrizioni-scuola-2027-2028";
+  for(const [instant,phase,visible] of [["2027-01-02T12:00:00+01:00","Iscrizioni online non ancora aperte",true],["2027-01-12T08:00:00+01:00","Finestra online in corso",true],["2027-02-16T20:00:00+01:00","Finestra online conclusa",true],["2027-02-17T00:00:00+01:00","",false]]) {
+    const clock=await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`if (location.pathname==="/" || /^\\/avvisi\\/?$/.test(location.pathname)) {
+      const RealDate=Date; const fixed=${JSON.stringify(instant)};
+      globalThis.Date=class extends RealDate {constructor(...a){super(...(a.length?a:[fixed]));} static now(){return RealDate.parse(fixed);}};
+    }`});
+    try {
+      await request(`${session}/url`,"POST",{url:app+"/"});
+      if(instant==="2027-01-02T12:00:00+01:00" || !visible) {
+        await until("School global search is touchable",()=>run(`
+          const button=document.querySelector(arguments[0]);const r=button?.getBoundingClientRect();
+          const hit=r && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+          return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+        `,[trigger]));
+        await tap(trigger);await until("School search input",()=>has(input));
+        const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+        await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:"iscrizioni scolastiche"});
+        const result='[role="option"][data-value="section:/avvisi'+enrollment+'"]';
+        if(visible) {
+          await until("School notice exact global search",()=>has(result));await checkLayout(result);await tap(result);
+        } else {
+          await until("Expired school query resolves",()=>run(`return Array.from(document.querySelectorAll('[aria-live="polite"]')).some(o=>/risultati nei dati pubblici|Ricerca nei dati pubblici non disponibile/.test(o.textContent))`));
+          assert.equal(await has(result),false);
+          await request(`${session}/url`,"POST",{url:app+"/avvisi/"+enrollment});
+        }
+      } else await request(`${session}/url`,"POST",{url:app+"/avvisi/"+enrollment});
+      await until("School notices page loaded",()=>run(`return Boolean(document.querySelector('main h1')?.textContent.includes('Avvisi'))`));
+      if(!visible){assert.equal(await has(enrollment),false);assert.equal(await has('.service-agenda a[href="'+enrollment+'"]'),false);continue;}
+      await until("School enrollment state "+instant,()=>run(`
+        const card=document.querySelector(arguments[0]);
+        const h=card?.querySelector("h2")?.getBoundingClientRect();const masthead=document.querySelector("header")?.getBoundingClientRect();
+        return Boolean(card && card.innerText.includes(arguments[1]) && card.innerText.includes("domanda cartacea") && card.innerText.includes("L’orario delle 20:00 riguarda soltanto la procedura online") && card.querySelectorAll('a').length===3 && h && masthead && h.top>=masthead.bottom && h.bottom<innerHeight/2);
+      `,[enrollment,phase]));
+      for(const selector of [enrollment+' a[href*="unica.istruzione.gov.it"]',enrollment+' a[href$="0222952/"]',enrollment+' a[href$="0222952.pdf"]','.service-agenda a[href="'+enrollment+'"]']) await checkLayout(selector);
+      if(instant==="2027-01-02T12:00:00+01:00") {
+        await run(`history.replaceState(history.state,"",location.pathname);window.scrollTo(0,0);return true;`);
+        await until("Same-page school search button ready",()=>run(`
+          const button=document.querySelector(arguments[0]);const r=button?.getBoundingClientRect();
+          const hit=r && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+          return Boolean(!location.hash && scrollY<2 && button && !document.querySelector('[role="dialog"]') && hit && button.contains(hit));
+        `,[trigger]));
+        await tap(trigger);await until("Same-page school search field",()=>has(input));
+        const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+        await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:"iscrizione scuola"});
+        const result='[role="option"][data-value="section:/avvisi'+enrollment+'"]';
+        await until("Same-page school result",()=>has(result));await tap(result);
+        await until("Same-page school notice revealed",()=>run(`
+          const heading=document.querySelector(arguments[0]+" h2")?.getBoundingClientRect();
+          const header=document.querySelector("header")?.getBoundingClientRect();
+          return Boolean(location.hash===arguments[0] && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && scrollY>0);
+        `,[enrollment]));
+      }
+    } finally {await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:clock.identifier});}
+  }
+  console.log("Mobile Chrome 390px: school enrollment reached from Home and same-page search; exact online opening and cutoff, paper deadline distinctly retained, then card, agenda and search result expire.");
+
+  const serviceSearchTarget = fragment => `[role="option"][data-value="section:/avvisi#${fragment}"]`;
+  async function serviceSearchOpen(query) {
+    await until("Service global search is touchable",()=>run(`
+      const button=document.querySelector(arguments[0]);const r=button?.getBoundingClientRect();
+      const hit=r && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && hit && button.contains(hit));
+    `,[trigger]));
+    await tap(trigger);await until("Service search input",()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+  }
+  async function serviceSearchFollow(fragment) {
+    const target=serviceSearchTarget(fragment);
+    await until("Specific service result "+fragment,()=>has(target));await checkLayout(target);await tap(target);
+    await until("Service search lands on "+fragment,()=>run(`
+      const card=document.getElementById(arguments[0]);const heading=(card?.matches('h2')?card:card?.querySelector('h2'))?.getBoundingClientRect();
+      const header=document.querySelector('header')?.getBoundingClientRect();
+      return Boolean(location.hash==="#"+arguments[0] && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && scrollY>0 && !document.querySelector('[role="dialog"]'));
+    `,[fragment]));
+  }
+  for(const time of ["2027-01-02T12:00:00+01:00","2027-01-05T12:00:00+01:00"]) {
+    const clock=await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`if (location.pathname==="/" || /^\\/avvisi\\/?$/.test(location.pathname)) {
+      const RealDate=Date;const fixed=${JSON.stringify(time)};
+      globalThis.Date=class extends RealDate {constructor(...a){super(...(a.length?a:[fixed]));}static now(){return RealDate.parse(fixed);}};
+    }`});
+    try {
+      await request(`${session}/url`,"POST",{url:app+"/"});
+      if(time.startsWith("2027-01-02")) {
+        for(const [query,fragment] of [["consultazione PIAO","consultazione-piao-2027-2029"],["voucher trasporto scolastico","voucher-trasporto-scolastico"],["contributo affitto","contributo-affitto-2026"],["carta identità cartacea","carta-identita-cartacea-2027"]]) {
+          await serviceSearchOpen(query);
+          if(query==="consultazione PIAO") await until("Distinct inclusion consultation also listed",()=>has('[role="option"][data-value="related-section:/avvisi#consultazione-piao-inclusione-2027"]'));
+          await serviceSearchFollow(fragment);
+        }
+      } else {
+        await serviceSearchOpen("consultazione PIAO");
+        await until("General consultation query resolved",()=>run(`return Array.from(document.querySelectorAll('[aria-live="polite"]')).some(o=>/risultati nei dati pubblici|Ricerca nei dati pubblici non disponibile/.test(o.textContent))`));
+        assert.equal(await has(serviceSearchTarget("consultazione-piao-2027-2029")),false);
+        assert.equal(await has('[role="option"][data-value*="/avvisi#consultazione-piao-inclusione-2027"]'),false);
+        const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+        await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:"\uE009a\uE000PIAO inclusione"});
+        await serviceSearchFollow("consultazione-piao-inclusione-2027");
+        assert.equal(await has("#consultazione-piao-2027-2029"),false);
+      }
+    } finally {await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:clock.identifier});}
+  }
+  console.log("Mobile Chrome 390px: four service searches open their exact cards, PIAO noon cutoff never substitutes the distinct inclusion notice.");
+
 
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {

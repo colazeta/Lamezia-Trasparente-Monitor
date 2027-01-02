@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://demo.istat.it/app/?i=RCS&l=it",
+    "queryUrl": "https://demo.istat.it/app/RPCCerca.php",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "referenceDate": "2026-01-01",
+    "checkedAt": "2027-01-02T04:31:46.074Z",
+    "editionDate": null,
+    "revisionStatus": "unspecified",
+    "municipalityCode": "079160",
+    "sourceSha256": "169109e9d81a38a1e60d292bddc0eedc5253473b643222cb3d019eacb014cc5a",
+    "formSha256": "0b2138f9ddfdc17eb7fbd64375d27a4014be562454433b7003c21c6c8f9bf3cc"
+  },
+  "countryRows": 90,
+  "counts": {
+    "population": 67020,
+    "italian": 61268,
+    "foreign": 5752,
+    "foreignMale": 3378,
+    "foreignFemale": 2374
+  },
+  "independentReference": {
+    "population": 67020,
+    "foreign": 5752,
+    "populationDifference": 0,
+    "foreignDifference": 0
+  },
+  "topCountries": [
+    {
+      "name": "Marocco",
+      "total": 1855
+    },
+    {
+      "name": "Romania",
+      "total": 715
+    },
+    {
+      "name": "Bangladesh",
+      "total": 572
+    },
+    {
+      "name": "Ucraina",
+      "total": 456
+    },
+    {
+      "name": "Cina",
+      "total": 355
+    }
+  ]
+}

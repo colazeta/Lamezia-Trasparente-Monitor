@@ -1,5 +1,5 @@
 {
-  "al": "2027-01-01",
+  "al": "2027-01-02",
   "verifiche": [
     {
       "testata": "cityonelamezia.it",
@@ -1459,9 +1459,9 @@
     {
       "testata": "www.corrieredellacalabria.it",
       "mese": "2027-01",
-      "attese": 2,
+      "attese": 4,
       "pagine": 1,
-      "lette": 2,
+      "lette": 4,
       "selezionate": 0,
       "stato": "riscontro",
       "errori": [],
@@ -1474,9 +1474,9 @@
     {
       "testata": "www.corrieredilamezia.it",
       "mese": "2027-01",
-      "attese": 3,
+      "attese": 4,
       "pagine": 1,
-      "lette": 3,
+      "lette": 4,
       "selezionate": 0,
       "stato": "riscontro",
       "errori": [],
@@ -1489,9 +1489,9 @@
     {
       "testata": "www.lameziaterme.it",
       "mese": "2027-01",
-      "attese": 8,
+      "attese": 13,
       "pagine": 1,
-      "lette": 8,
+      "lette": 13,
       "selezionate": 0,
       "stato": "riscontro",
       "errori": [],
