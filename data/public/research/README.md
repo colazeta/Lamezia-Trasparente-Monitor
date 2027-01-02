@@ -1,13 +1,13 @@
 # Edizioni di ricerca conservate
 
-Il registro è append-only: ogni directory contiene una singola edizione con i sette file e una ricevuta, indirizzata dalla SHA-256 dell'intero descrittore. Non sostituire né eliminare un'edizione per aggiornare la copia corrente.
+Le copie verificate appartengono al layer esistente `data/public` (esportazioni pubbliche versionate); non introducono uno strato dati o una nuova fonte. Il registro è append-only: ogni directory contiene una singola edizione con i sette file e una ricevuta, indirizzata dalla SHA-256 dell'intero descrittore. Non sostituire né eliminare un'edizione per aggiornare la copia corrente.
 Le prime quattro edizioni sono state generate dagli input canonici e confrontate con i download pubblici effettivi il 2 gennaio 2027: 12 file esterni, 16 distribuzioni interne, tutte le 28 impronte concordi. La data indica il riscontro, non quella di pubblicazione ufficiale ISTAT. I periodi e le licenze restano nelle ricevute.
 Nessun dato personale aggiunto; si conservano soltanto i quattro estratti aggregati già ammessi alla pubblicazione.
 
 Per una nuova edizione già verificata, eseguire dalla directory dell'app:
 ```sh
 pnpm run ricerca
-node scripts/retain-research-editions.mjs retain public ../../data/research/retained
+node scripts/retain-research-editions.mjs retain public ../../data/public/research/retained
 pnpm run ricerca
 node --test scripts/check-retained-research-editions.mjs
 ```
