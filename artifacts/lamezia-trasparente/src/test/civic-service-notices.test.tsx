@@ -616,3 +616,23 @@ describe("Iscrizioni scolastiche 2027/2028", () => {
     } finally {cleanup();vi.useRealTimers();}
   });
 });
+
+it("reports the two housing populations with their separate source dates and no inferred new payment", () => {
+  const {rerender} = render(<CivicServiceNotices now={new Date("2027-01-01T22:59:59Z")} />);
+  const region = () => within(screen.getByRole("region", {name:/una casa per tutti/i}));
+  expect(region().queryByText(/168 nuclei/)).not.toBeInTheDocument();
+  rerender(<CivicServiceNotices now={new Date("2027-01-01T23:00:00Z")} />);
+  expect(region().getByText(/166 nuclei beneficiari/)).toHaveTextContent(/5 mensilità.*primi 68/);
+  expect(region().getByText(/168 nuclei/)).toHaveTextContent(/166 nuclei.*non chiarisce la differenza né attesta altri accrediti/);
+  expect(region().getByRole("link",{name:/comunicato del 29 dicembre/i})).toHaveAttribute("href","https://comune.lamezia-terme.cz.it/it/news/la-persona-al-centro");
+});
+
+it("adds dated welfare report aggregates without treating admissions as distinct entities or adding mixed periods", () => {
+  const {rerender} = render(<CivicServiceNotices now={new Date("2027-01-01T22:59:59Z")} />);
+  const region = () => within(screen.getByRole("region", {name:/welfare locale: avvio dei tavoli tematici/i}));
+  expect(region().queryByText(/5 tavoli e 41 ammissioni/)).not.toBeInTheDocument();
+  rerender(<CivicServiceNotices now={new Date("2027-01-01T23:00:00Z")} />);
+  expect(region().getByText(/5 tavoli e 41 ammissioni/).parentElement).toHaveTextContent(/non necessariamente 41 enti distinti.*Non sono riportate le prossime date/);
+  expect(region().getByText(/311 alunni/)).toHaveTextContent(/2026\/27.*520 famiglie e 1.433 persone.*gennaio–aprile 2026.*174 progetti di vita, 156 firmati.*non sommabili/);
+  expect(region().getByRole("link",{name:/comunicato del 29 dicembre sui dati/i})).toHaveAttribute("href","https://comune.lamezia-terme.cz.it/it/news/la-persona-al-centro");
+});
