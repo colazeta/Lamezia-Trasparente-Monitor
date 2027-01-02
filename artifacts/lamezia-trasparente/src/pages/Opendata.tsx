@@ -340,6 +340,24 @@ export function Opendata() {
   const [catalogSearch, setCatalogSearch] = useState("");
   const [debouncedCatalogSearch, setDebouncedCatalogSearch] = useState("");
 
+  // The global shortcut is an explicit request for the complete research
+  // catalogue. A local dataset filter may otherwise keep the target unmounted.
+  useEffect(() => {
+    function revealResearch() {
+      if (window.location.hash === "#ricerca" && !window.location.search) {
+        setQuery("");
+        setFileFormat("");
+      }
+    }
+    revealResearch();
+    window.addEventListener("pushState", revealResearch);
+    window.addEventListener("popstate", revealResearch);
+    return () => {
+      window.removeEventListener("pushState", revealResearch);
+      window.removeEventListener("popstate", revealResearch);
+    };
+  }, []);
+
   useEffect(() => {
     const timeout = window.setTimeout(
       () => setDebouncedCatalogSearch(catalogSearch.trim()),
