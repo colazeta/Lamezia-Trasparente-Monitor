@@ -1,0 +1,19 @@
+{
+  "rows": 317,
+  "uniqueKeys": 317,
+  "nulls": {
+    "comune_istat": 0,
+    "sezione_censimento_id": 0,
+    "residenti_2021": 68,
+    "residenti_2023": 71,
+    "famiglie_2021": 68,
+    "famiglie_2023": 71,
+    "abitazioni_2021": 68,
+    "abitazioni_2023": 71
+  },
+  "matched2021": 249,
+  "matched2023": 246,
+  "matchedBoth": 242,
+  "households2023": 27591,
+  "dataSha256": "28ab0662bbc536b4a4bb38a34ee8ab6a9bf90f8ba98c35307137c90c0eb912c0"
+}

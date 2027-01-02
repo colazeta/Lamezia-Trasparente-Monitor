@@ -1133,6 +1133,46 @@ try {
     }
   }
   console.log("Mobile Chrome 390px: research packages found from Home and restored from a filtered Open Data archive without automatic download.");
+  const archiveButton = "#edizioni-ricerca > button";
+  await until("Research editions disclosure",()=>has(archiveButton));
+  await checkLayout(archiveButton);
+  assert.equal(await run(`return document.querySelector(arguments[0]).getAttribute("aria-expanded")`,[archiveButton]),"false");
+  // The archive is far below the global-search anchor. Verify the actual hit
+  // target after scrolling; report the expanded state separately from link QA.
+  await run(`document.querySelector(arguments[0]).scrollIntoView({block:"center",behavior:"instant"})`,[archiveButton]);
+  await until("Research editions disclosure is unobstructed",()=>run(`
+    const control=document.querySelector(arguments[0]);
+    const r=control.getBoundingClientRect();
+    return control.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+  `,[archiveButton]));
+  await tap(archiveButton);
+  await until("Research editions disclosure opens after one tap",()=>run(`
+    return document.querySelector(arguments[0]).getAttribute("aria-expanded")==="true";
+  `,[archiveButton]));
+  await until("Retained research catalogue has loaded",()=>run(`
+    return (document.querySelector("#edizioni-ricerca-lista ul")?.children.length??0)>=4;
+  `));
+  const archiveLayout=await run(`
+    const rows=[...document.querySelector("#edizioni-ricerca-lista ul").children];
+    return {viewport:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,
+      rows:rows.map(row=>({downloads:row.querySelectorAll("a[download]").length,links:[...row.querySelectorAll("a")].map(a=>({
+        pathname:new URL(a.href).pathname,height:a.getBoundingClientRect().height,left:a.getBoundingClientRect().left,right:a.getBoundingClientRect().right
+      }))}))};
+  `);
+  assert.equal(archiveLayout.viewport,390);
+  assert.ok(archiveLayout.overflow<=1,JSON.stringify(archiveLayout));
+  for(const row of archiveLayout.rows){
+    assert.equal(row.downloads,3,JSON.stringify(row));
+    assert.equal(row.links.length,4,JSON.stringify(row));
+    for(const a of row.links) {
+      assert.match(a.pathname,new RegExp("^/ricerca/edizioni/[a-z0-9-]+/[a-f0-9]{64}/"),JSON.stringify(a));
+      assert.ok(a.height>=44 && a.left>=0 && a.right<=archiveLayout.viewport+1,JSON.stringify(a));
+    }
+  }
+  await tap(archiveButton);
+  await until("Research archive collapses after one tap",()=>run(`return document.querySelector(arguments[0]).getAttribute("aria-expanded")==="false" && document.querySelector("#edizioni-ricerca-lista").hidden`,[archiveButton]));
+  console.log("Mobile Chrome 390px: retained research editions, four links per edition, touch controls and no horizontal spill.");
+
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {

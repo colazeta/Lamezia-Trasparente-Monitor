@@ -1,0 +1,44 @@
+[
+  {
+    "comune_istat": "079160",
+    "componenti": "1",
+    "anno": 2023,
+    "famiglie": 8713,
+    "quota_percentuale": 31.6
+  },
+  {
+    "comune_istat": "079160",
+    "componenti": "2",
+    "anno": 2023,
+    "famiglie": 7197,
+    "quota_percentuale": 26.1
+  },
+  {
+    "comune_istat": "079160",
+    "componenti": "3",
+    "anno": 2023,
+    "famiglie": 5369,
+    "quota_percentuale": 19.5
+  },
+  {
+    "comune_istat": "079160",
+    "componenti": "4",
+    "anno": 2023,
+    "famiglie": 4709,
+    "quota_percentuale": 17.1
+  },
+  {
+    "comune_istat": "079160",
+    "componenti": "5",
+    "anno": 2023,
+    "famiglie": 1263,
+    "quota_percentuale": 4.6
+  },
+  {
+    "comune_istat": "079160",
+    "componenti": "6+",
+    "anno": 2023,
+    "famiglie": 340,
+    "quota_percentuale": 1.2
+  }
+]

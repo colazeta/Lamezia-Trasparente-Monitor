@@ -1,0 +1,5 @@
+variabile;tipo;descrizione
+comune_istat;testo;Codice ISTAT di Lamezia Terme. Conservare lo zero iniziale.
+mese;AAAA-MM;Mese di osservazione
+arrivi;intero;Arrivi registrati nelle strutture ricettive, anche ripetuti per la stessa persona.
+pernottamenti;intero;Notti trascorse nelle strutture ricettive.

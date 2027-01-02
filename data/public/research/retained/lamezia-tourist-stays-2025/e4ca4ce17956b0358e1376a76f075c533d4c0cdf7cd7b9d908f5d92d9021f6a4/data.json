@@ -1,0 +1,74 @@
+[
+  {
+    "comune_istat": "079160",
+    "mese": "2025-01",
+    "arrivi": 2398,
+    "pernottamenti": 4004
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-02",
+    "arrivi": 2454,
+    "pernottamenti": 4229
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-03",
+    "arrivi": 2626,
+    "pernottamenti": 4251
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-04",
+    "arrivi": 3585,
+    "pernottamenti": 5515
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-05",
+    "arrivi": 3928,
+    "pernottamenti": 6061
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-06",
+    "arrivi": 4645,
+    "pernottamenti": 7081
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-07",
+    "arrivi": 6142,
+    "pernottamenti": 10022
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-08",
+    "arrivi": 7089,
+    "pernottamenti": 13683
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-09",
+    "arrivi": 5435,
+    "pernottamenti": 8427
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-10",
+    "arrivi": 4365,
+    "pernottamenti": 6308
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-11",
+    "arrivi": 3063,
+    "pernottamenti": 4826
+  },
+  {
+    "comune_istat": "079160",
+    "mese": "2025-12",
+    "arrivi": 2339,
+    "pernottamenti": 3913
+  }
+]

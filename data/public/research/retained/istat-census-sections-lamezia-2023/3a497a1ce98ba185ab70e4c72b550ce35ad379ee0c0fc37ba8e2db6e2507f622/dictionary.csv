@@ -1,0 +1,9 @@
+variabile;tipo;descrizione
+comune_istat;testo;Codice ISTAT di Lamezia Terme. Conservare lo zero iniziale.
+sezione_censimento_id;testo;Identificativo ISTAT della sezione 2021. Conservare tutte le 13 cifre.
+residenti_2021;intero facoltativo;Popolazione residente ISTAT 2021, P1 (POP21).
+residenti_2023;intero facoltativo;Popolazione residente ISTAT 2023, P1.
+famiglie_2021;intero facoltativo;Famiglie ISTAT 2021, PF1 (FAM21).
+famiglie_2023;intero facoltativo;Famiglie ISTAT 2023, PF1.
+abitazioni_2021;intero facoltativo;Abitazioni ISTAT 2021, A8 (ABI21).
+abitazioni_2023;intero facoltativo;Abitazioni ISTAT 2023, A8.
