@@ -88,6 +88,7 @@ import { EVIDENCE_INTERVENTIONS_2026_11_21_MEDWAY_TAX } from "./evidenceInterven
 import { EVIDENCE_INTERVENTIONS_2026_11_22_MONTEVIDEO_BINS } from "./evidenceInterventions20261122MontevideoBins";
 import { EVIDENCE_INTERVENTIONS_2026_11_23_KORTRIJK_MISSION } from "./evidenceInterventions20261123KortrijkMission";
 import { EVIDENCE_INTERVENTIONS_2026_11_24_ITALY_JOINT_PROCUREMENT } from "./evidenceInterventions20261124ItalyJointProcurement";
+import { EVIDENCE_INTERVENTION_CORRECTIONS_2026_09_06 } from "./evidenceInterventionCorrections20260906";
 import { applyEvidenceInterventionUpdates20260914 } from "./evidenceInterventionUpdates20260914";
 import { applyEvidenceInterventionUpdates20260919 } from "./evidenceInterventionUpdates20260919";
 import { applyEvidenceInterventionUpdates20261109 } from "./evidenceInterventionUpdates20261109";
@@ -226,6 +227,15 @@ const DEDUPLICATED_EVIDENCE_INTERVENTIONS = deduplicateEvidenceInterventions(
 
 export const EVIDENCE_INTERVENTIONS: readonly EvidenceIntervention[] =
   DEDUPLICATED_EVIDENCE_INTERVENTIONS
+    .map((item): EvidenceIntervention => {
+      const correction = EVIDENCE_INTERVENTION_CORRECTIONS_2026_09_06.find(entry => entry.id === item.id);
+      if (!correction) return item;
+      return {
+        ...item,
+        ...correction.patch,
+        revisionHistory: [...item.revisionHistory, correction.revision],
+      } as EvidenceIntervention;
+    })
     .map(applyEvidenceInterventionUpdates20260914)
     .map(applyEvidenceInterventionUpdates20260919)
     .map(applyEvidenceInterventionUpdates20261109);
