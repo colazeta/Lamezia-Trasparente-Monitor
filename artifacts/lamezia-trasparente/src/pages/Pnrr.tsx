@@ -187,13 +187,21 @@ function sourceLabelForUrl(url: string | null | undefined, fallback: string) {
     : fallback;
 }
 
+/** Status of the acquired OpenCUP copy, never the state of the project. */
+function openCupCopyLabel(project: PnrrViewProject) {
+  const status = project.openCupAcquisition?.status;
+  if (project.openCup && status === "fresh") return "OpenCUP: acquisito";
+  if (project.openCup && status === "stale") return "OpenCUP: copia da aggiornare";
+  if (!project.openCup && status === "pending") return "OpenCUP: da acquisire";
+  if (project.openCup) return "OpenCUP: verifica non datata";
+  return null;
+}
+
 function dataStatus(project: PnrrViewProject) {
-  if (project.dataOrigin === "static-municipal")
-    return project.openCup
-      ? "ufficiale (Comune + OpenCUP)"
-      : project.openCupAcquisition?.status === "pending"
-        ? "ufficiale (Comune; OpenCUP in acquisizione)"
-        : "ufficiale (scheda Comune acquisita)";
+  if (project.dataOrigin === "static-municipal") {
+    const label = openCupCopyLabel(project);
+    return label ? `ufficiale (Comune; ${label})` : "ufficiale (scheda Comune acquisita)";
+  }
   if (project.aggiornamentoVecchio)
     return "da verificare sulla fonte ufficiale";
   if (
@@ -1452,7 +1460,14 @@ export function OpenCupProjectDetails({
             {openCup.decision_year != null
               ? ` · decisione ${openCup.decision_year}`
               : ""}
-            {openCup.cup_status ? ` · stato CUP ${openCup.cup_status}` : ""}
+            {openCup.cup_status ? ` · stato CUP riportato ${openCup.cup_status}` : ""}
+          </span>
+          <span
+            className="mt-1 block text-xs text-muted-foreground"
+            data-testid={`pnrr-opencup-summary-state-${project.id}`}
+          >
+            {openCupCopyLabel(project)}
+            {acquisition?.acquired_at && ` · copia acquisita il ${formatDate(acquisition.acquired_at)}`}
           </span>
         </span>
         <span className="shrink-0 text-xs font-semibold text-primary group-open:hidden">
@@ -1944,6 +1959,11 @@ const PnrrCard = memo(function PnrrCard({
       {project.freshnessAssessment === "stale" && (
         <span>Aggiornamento da verificare</span>
       )}
+      {openCupCopyLabel(project) && (
+        <span className="pnrr-opencup-state" data-testid={`pnrr-opencup-state-${project.id}`}>
+          {openCupCopyLabel(project)}
+        </span>
+      )}
     </div>
   );
   const name = (
@@ -2194,7 +2214,7 @@ const PnrrCard = memo(function PnrrCard({
                         acquisitionStatus === "fresh"
                           ? "OpenCUP acquisito"
                           : acquisitionStatus === "stale"
-                            ? "OpenCUP, ultimo dato valido"
+                            ? "OpenCUP, copia conservata non aggiornata"
                             : acquisitionStatus === "pending"
                               ? "OpenCUP in acquisizione"
                               : dataStatus(project)
