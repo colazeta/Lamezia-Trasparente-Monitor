@@ -164,6 +164,26 @@ try {
       cover.scrollWidth <= cover.clientWidth + 1;
   `));
   console.log("Mobile Chrome 390px: verified D7B September release, reconciled values and both 44px source links; visible annual-file scope.");
+  const rcsSection = 'section[aria-labelledby="paese-nascita-riferimento-title"]';
+  await request(`${session}/url`, "POST", { url: "about:blank" });
+  await request(`${session}/url`, "POST", { url: app + censusPath + "#paese-nascita" });
+  await until("ISTAT RCS reference independently shown", () => run(`
+    const s = document.querySelector(arguments[0]);
+    const headingTop=s?.querySelector("h2")?.getBoundingClientRect().top;
+    const headerHeight=document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    return s && headingTop>=headerHeight && headingTop<innerHeight/2 && s.innerText.includes("9,9% dei residenti") && s.innerText.includes("Stato definitivo non attestato") &&
+      s.innerText.includes("Il paese di nascita non indica la cittadinanza") &&
+      [...s.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim()).join("|") === "6.662|60.358|67.020";
+  `, [rcsSection]));
+  await checkLayout(rcsSection + ' a[href="https://demo.istat.it/app/?i=RCS&l=it"]');
+  await checkLayout(rcsSection + ' a[href="https://creativecommons.org/licenses/by/4.0/"]');
+  await checkLayout('#rcs-istat-top-countries > summary');
+  await tap('#rcs-istat-top-countries > summary');
+  await until("Five RCS country totals after one tap", () => run(`
+    const d = document.querySelector('#rcs-istat-top-countries');
+    return d.open && [...d.querySelectorAll('tbody tr')].map(r=>r.querySelector('td')?.textContent.trim()).join('|')==='1.676|632|573|489|272' && d.scrollWidth<=d.clientWidth+1;
+  `));
+  console.log("Mobile Chrome 390px: verified RCS 2026 total, distinct country-of-birth scope and five country totals; source and licence touch targets.");
   await request(`${session}/url`, "POST", { url: app + "/opendata?tema=population-society&dataset=lamezia-foreign-residents-age-sex" });
   const strSection = 'section[aria-labelledby="str-istat-title"]';
   await until("ISTAT STR and municipal file scope", () => run(`

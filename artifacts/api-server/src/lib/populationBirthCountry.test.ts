@@ -75,7 +75,7 @@ describe("populationBirthCountry source contract", () => {
       ),
     ).toMatchObject({
       value: 600,
-      sourceStatus: "final",
+      sourceStatus: "unknown",
     });
     expect(
       current.find(
@@ -96,6 +96,59 @@ describe("populationBirthCountry source contract", () => {
         row.qualityFlags.includes("source_reconstructed"),
       ),
     ).toBe(true);
+  });
+
+  function footerFixture() {
+    const result = JSON.parse(responseFixture(2025));
+    const rows = result.datatable.data.map((row: Record<string, unknown>) => ({
+      ordine: 1, gerarchia: 2, denominazionepaese: "Tutti i Paesi", ...row,
+    }));
+    const footer = { ordine: 2, gerarchia: 2, anno: 2025, denominazionepaese: null, territorio: null,
+      denominazione: "Totale", maschi: 470, femmine: 480, totale: 950 };
+    return { result, rows, footer };
+  }
+
+  it("accepts only the reconciled RCS grand-total footer without counting it as a country", () => {
+    const { result, rows, footer } = footerFixture();
+    result.datatable.data = [...rows, footer];
+    const observed = parseRcsBirthResponse(JSON.stringify(result), parseRcsBirthFormContract(formFixture()), 2025);
+    expect(observed.length).toBe(36);
+    expect(summarizeBirthCountry(observed, "2025", 950)).toMatchObject({
+      sourceStatus: "unknown", counts: { population: 950, bornInItaly: 600, bornAbroad: 350 },
+      quality: { coverageDifference: 0 },
+    });
+  });
+
+  it.each([
+    { anno: 2026 }, { territorio: "Altro Comune" }, { denominazionepaese: "Tutti i Paesi" }, { ordine: 1 },
+  ])("rejects a total lookalike outside the observed footer contract: %j", (change) => {
+    const { result, rows, footer } = footerFixture();
+    result.datatable.data = [...rows, { ...footer, ...change }];
+    expect(() => parseRcsBirthResponse(JSON.stringify(result), parseRcsBirthFormContract(formFixture()), 2025))
+      .toThrow(/unexpected or duplicate total footer/);
+  });
+
+  it("rejects duplicate, invalid and inconsistent total footers", () => {
+    const { result, rows, footer } = footerFixture();
+    for (const [tail, reason] of [
+      [[footer, footer], /duplicate total footer/],
+      [[{ ...footer, totale: 951 }], /invalid total footer/],
+      [[{ ...footer, maschi: 471, totale: 951 }], /country sum differs/],
+    ] as const) {
+      result.datatable.data = [...rows, ...tail];
+      expect(() => parseRcsBirthResponse(JSON.stringify(result), parseRcsBirthFormContract(formFixture()), 2025)).toThrow(reason);
+    }
+  });
+
+  it("does not certify a footer when one country's values or municipality do not match", () => {
+    const { result, rows, footer } = footerFixture();
+    result.datatable.data = [{ ...rows[0], territorio: "Altro Comune" }, ...rows.slice(1), footer];
+    expect(() => parseRcsBirthResponse(JSON.stringify(result), parseRcsBirthFormContract(formFixture()), 2025)).toThrow(/outside requested municipality/);
+    result.datatable.data = [{ ...rows[0], maschi: "300" }, ...rows.slice(1), footer];
+    expect(() => parseRcsBirthResponse(JSON.stringify(result), parseRcsBirthFormContract(formFixture()), 2025)).toThrow(/invalid country values/);
+    // Introduce two opposite discrepancies leaving the overall totals unchanged.
+    result.datatable.data = [{ ...rows[0], totale: 601 }, { ...rows[1], totale: 149 }, ...rows.slice(2), footer];
+    expect(() => parseRcsBirthResponse(JSON.stringify(result), parseRcsBirthFormContract(formFixture()), 2025)).toThrow(/country values do not reconcile/);
   });
 
   it("fails closed when the source returns a country label outside the declared domain", () => {

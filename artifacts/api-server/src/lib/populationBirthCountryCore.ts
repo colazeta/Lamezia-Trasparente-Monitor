@@ -265,18 +265,48 @@ export function parseRcsBirthResponse(
   );
   const out: ParsedBirthCountryObservation[] = [];
   const unknownLabels = new Set<string>();
+  // “Fonte censuaria” from 2019 is a methodology, not a revision-status claim.
   const sourceStatus: BirthCountrySourceStatus =
-    expectedYear <= 2018 ? "reconstructed" : "final";
+    expectedYear <= 2018 ? "reconstructed" : "unknown";
   const qualityFlags = expectedYear <= 2018 ? ["source_reconstructed"] : [];
+  let publishedTotal: Record<BirthCountrySex, number> | null = null;
+  let detailOutsideScope = false;
+  let detailInvalidValues = false;
 
   for (const item of data) {
-    if (!item || typeof item !== "object") continue;
+    if (!item || typeof item !== "object") { detailOutsideScope = true; continue; }
     const row = item as Record<string, unknown>;
     const rowYear = Number(row.anno ?? expectedYear);
-    if (rowYear !== expectedYear) continue;
     const label =
       typeof row.denominazione === "string" ? row.denominazione.trim() : "";
-    if (!label) continue;
+    if (!label) { detailOutsideScope = true; continue; }
+    if (normalizeLabel(label) === "totale") {
+      // Observed RCS form-1 footer: a distinct overall total, not a country.
+      // Never discard an arbitrary unmapped label or an inconsistent footer.
+      if (publishedTotal || row.anno == null || rowYear !== expectedYear ||
+          row.ordine !== 2 || row.gerarchia !== 2 ||
+          row.territorio !== null || row.denominazionepaese !== null) {
+        throw new Error("ISTAT RCS unexpected or duplicate total footer");
+      }
+      const male = numericRowValue(row, "maschi");
+      const female = numericRowValue(row, "femmine");
+      const total = numericRowValue(row, "totale");
+      if (![row.maschi, row.femmine, row.totale].every((value) => typeof value === "number") ||
+          male === null || female === null || total === null ||
+          ![male, female, total].every((value) => Number.isSafeInteger(value) && value >= 0) ||
+          male + female !== total) {
+        throw new Error("ISTAT RCS invalid total footer values");
+      }
+      publishedTotal = { male, female, total };
+      continue;
+    }
+    if (rowYear !== expectedYear) { detailOutsideScope = true; continue; }
+    if (row.anno == null || row.ordine !== 1 || row.territorio !== "Lamezia Terme" || row.denominazionepaese !== "Tutti i Paesi") {
+      detailOutsideScope = true;
+    }
+    if (![row.maschi, row.femmine, row.totale].every((value) => typeof value === "number" && Number.isSafeInteger(value) && value >= 0)) {
+      detailInvalidValues = true;
+    }
     const birthCountry = codeByLabel.get(normalizeLabel(label));
     if (!birthCountry) {
       unknownLabels.add(label);
@@ -311,6 +341,27 @@ export function parseRcsBirthResponse(
     );
   }
   validateBirthCountryObservations(out, String(expectedYear));
+  if (publishedTotal) {
+    if (detailOutsideScope) throw new Error("ISTAT RCS detail outside requested municipality/year");
+    if (detailInvalidValues) throw new Error("ISTAT RCS invalid country values in reconciled table");
+    const groups = new Map<string, Partial<Record<BirthCountrySex, number>>>();
+    for (const row of out) {
+      const values = groups.get(row.birthCountry) ?? {};
+      values[row.sex] = row.value;
+      groups.set(row.birthCountry, values);
+    }
+    for (const values of groups.values()) {
+      const { male, female, total } = values;
+      if (male === undefined || female === undefined || total === undefined ||
+          ![male, female, total].every((value) => Number.isSafeInteger(value) && value >= 0) || male + female !== total) {
+        throw new Error("ISTAT RCS country values do not reconcile");
+      }
+    }
+    for (const sex of ["male", "female", "total"] as const) {
+      const sum = out.filter((row) => row.sex === sex).reduce((total, row) => total + row.value, 0);
+      if (sum !== publishedTotal[sex]) throw new Error(`ISTAT RCS country sum differs from total footer (${sex})`);
+    }
+  }
   return out.sort(
     (left, right) =>
       left.birthCountry.localeCompare(right.birthCountry) ||
