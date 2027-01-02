@@ -160,22 +160,58 @@ export function PopulationBirthCountryPanel() {
   useEffect(() => {
     const id = "paese-nascita";
     let frame = 0;
-    function reveal() {
-      if (window.location.hash !== `#${id}`) return;
+    let timer: number | undefined;
+    let observer: ResizeObserver | undefined;
+    let active = false;
+    function stop() {
+      active = false;
+      window.cancelAnimationFrame(frame);
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+      observer?.disconnect();
+      observer = undefined;
+    }
+    function schedule() {
+      if (!active) return;
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
-        if (window.location.hash === `#${id}`) {
-          document.getElementById(id)?.scrollIntoView?.({ block: "start" });
-        }
+        if (!active || window.location.hash !== `#${id}`) return;
+        const target = document.getElementById(id);
+        if (!target) return;
+        const top = target.getBoundingClientRect().top;
+        const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+        if (top > header && top < window.innerHeight / 2) return;
+        target.scrollIntoView?.({ block: "start", behavior: "instant" });
       });
     }
-    // The Open Data sheet mounts lazily; cold shared links and client-router
-    // navigation need an explicit reveal after the target exists.
+    function reveal() {
+      stop();
+      if (window.location.hash !== `#${id}`) return;
+      active = true;
+      schedule();
+      // Earlier demographic charts are asynchronous and can shift this target
+      // after the first paint. Re-align only while that sheet settles, never
+      // after a user starts scrolling or interacting with it.
+      const sheet = document.getElementById(id)?.closest(".ds-body");
+      if (sheet && typeof ResizeObserver !== "undefined") {
+        observer = new ResizeObserver(schedule);
+        observer.observe(sheet);
+      }
+      timer = window.setTimeout(stop, 3000);
+    }
     reveal();
     window.addEventListener("pushState", reveal);
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("pointerdown", stop, { passive: true });
+    window.addEventListener("keydown", stop);
     return () => {
-      window.cancelAnimationFrame(frame);
+      stop();
       window.removeEventListener("pushState", reveal);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("pointerdown", stop);
+      window.removeEventListener("keydown", stop);
     };
   }, []);
 

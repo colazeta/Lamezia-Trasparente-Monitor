@@ -88,8 +88,39 @@ describe("PopulationBirthCountryPanel", () => {
     try {
       window.history.replaceState(null, "", "#paese-nascita");
       render(<PopulationBirthCountryPanel />);
-      await waitFor(() => expect(scroll).toHaveBeenCalledWith({block:"start"}));
+      await waitFor(() => expect(scroll).toHaveBeenCalledWith({block:"start",behavior:"instant"}));
       expect(scroll.mock.instances[0]).toBe(screen.getByRole("region", {name:/Paese di nascita · 1° gennaio 2026/}));
+    } finally {
+      window.history.replaceState(null, "", oldUrl);
+      if(original) Object.defineProperty(Element.prototype, "scrollIntoView", original);
+      else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    }
+  });
+
+  it("realigns late sheet layout once and stops as soon as the reader interacts", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503 }));
+    const oldUrl = window.location.href;
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    const scroll = vi.fn();
+    const disconnect = vi.fn();
+    let resize: () => void = () => {};
+    vi.stubGlobal("ResizeObserver", class {
+      constructor(callback: () => void) { resize = callback; }
+      observe() {}
+      disconnect() { disconnect(); }
+    });
+    Object.defineProperty(Element.prototype, "scrollIntoView", {configurable: true, value: scroll});
+    try {
+      window.history.replaceState(null, "", "#paese-nascita");
+      render(<div className="ds-body"><PopulationBirthCountryPanel /></div>);
+      await waitFor(() => expect(scroll).toHaveBeenCalledTimes(1));
+      resize();
+      await waitFor(() => expect(scroll).toHaveBeenCalledTimes(2));
+      window.dispatchEvent(new Event("wheel"));
+      expect(disconnect).toHaveBeenCalled();
+      resize();
+      await new Promise(resolve=>window.requestAnimationFrame(resolve));
+      expect(scroll).toHaveBeenCalledTimes(2);
     } finally {
       window.history.replaceState(null, "", oldUrl);
       if(original) Object.defineProperty(Element.prototype, "scrollIntoView", original);
