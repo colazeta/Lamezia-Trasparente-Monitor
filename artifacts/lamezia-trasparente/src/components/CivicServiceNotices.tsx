@@ -115,6 +115,34 @@ function SchoolEnrollmentNotice({ now = new Date() }: { now?: Date } = {}) {
   );
 }
 
+// The Comune's menu page retains its old 2024 slug; the actual title and
+// attachment both identify 2026/2027. Do not copy the clinical table here.
+const SCHOOL_MEALS_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2028689";
+const SCHOOL_MEALS_MENU = "https://www.comune.lamezia-terme.cz.it/it/public_documents/menu-refezione-scolastica-anno-2024";
+const SCHOOL_MEALS_PARENT_PORTAL = "https://www6.itcloudweb.com/lameziatermeportalegen";
+
+function SchoolMealsNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.schoolMeals} aria-labelledby="school-meals-title" className="service-notice">
+      <p className="eyebrow text-primary">Scuola · servizio comunale</p>
+      <h2 id="school-meals-title" className="title-block mt-2 text-foreground">Mensa scolastica 2026/2027</h2>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Nuovi utenti:</strong> iscrizione online durante l’anno scolastico. Per gli utenti già iscritti, riconferma automatica.</p>
+      <p className="mt-1 text-sm leading-6 text-muted-foreground">L’iscrizione a scuola non iscrive automaticamente alla mensa.</p>
+      <p className="mt-1 text-sm leading-6 text-muted-foreground">Non abbiamo verificato l’allegato tariffario 2027: per l’importo applicato, consulta il servizio comunale.</p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={SCHOOL_MEALS_PARENT_PORTAL}>Portale Genitori<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+        <a className={sourceClass} href={SCHOOL_MEALS_MENU}>Menù ufficiale 2026/2027<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+        <a className={sourceClass} href={SCHOOL_MEALS_NOTICE}>Avviso, tariffe e modulistica del Comune<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0"/></a>
+      </div>
+      <details className="mt-2 border-t border-border">
+        <summary className="min-h-11 cursor-pointer content-center text-sm font-medium text-primary">ISEE, diete speciali e pagamenti</summary>
+        <p className="text-sm leading-6 text-muted-foreground">Per le riduzioni occorre presentare la certificazione ISEE; per le diete speciali seguire le istruzioni e il modulo ufficiale. Le ricariche tramite PagoPA sono la modalità prioritaria prevista dall’avviso.</p>
+      </details>
+      <p className="mt-1 text-xs text-muted-foreground">Avviso del 4 agosto; menù aggiornato dal Comune il 3 novembre 2026. Fonti consultate il 2 gennaio 2027.</p>
+    </section>
+  );
+}
+
 function SchoolTransportVoucherNotice() {
   return (
     <section
@@ -672,6 +700,7 @@ const serviceContent = {
   card: CartaDedicataNotice,
   aep: BusinessDamageContributionNotice,
   schoolEnrollment: SchoolEnrollmentNotice,
+  schoolMeals: SchoolMealsNotice,
   voucher: SchoolTransportVoucherNotice,
   holiday: HolidayProposalsNotice,
   offices: HolidayOfficeHoursNotice,
