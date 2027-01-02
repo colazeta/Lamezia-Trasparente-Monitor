@@ -1080,7 +1080,7 @@ try {
 
   await request(`${session}/url`, "POST", { url: app + "/" });
   const wastePath="/opendata?tema=climate-territory";
-  for(const [query,fragment] of [["confronto raccolta differenziata","waste-territorial-comparison"],["catasto ISPRA","waste-collection-data"]]) {
+  for(const [query,fragment] of [["confronto raccolta differenziata","waste-territorial-comparison"],["catasto ISPRA","waste-collection-data"],["isola ecologica","waste-recycling-centre"]]) {
     await until("Waste global search ready for "+query,()=>run(`
       const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
       const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
@@ -1098,7 +1098,7 @@ try {
       return Boolean(location.hash==="#"+arguments[0] && new URLSearchParams(location.search).get("tema")==="climate-territory" && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && !document.querySelector('[role="dialog"]'));
     `,[fragment]));
   }
-  console.log("Mobile Chrome 390px: waste comparison and municipal statistics found from Home and same-page global search.");
+  console.log("Mobile Chrome 390px: waste comparison, municipal statistics and recycling centre found from Home and same-page global search.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {

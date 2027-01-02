@@ -15,6 +15,8 @@ const WASTE_OPERATOR_REPORT =
 
 const WASTE_OPERATOR_CALENDAR =
   "https://www.lameziamultiservizi.it/ambiente/raccolta-differenziata/";
+const WASTE_RECYCLING_CENTRE = "https://www.lameziamultiservizi.it/ambiente/isola-ecologica/";
+const MUNICIPAL_RECYCLING_CENTRE = "https://comune.lamezia-terme.cz.it/it/news/1645668";
 const NICASTRO_EVENING_WASTE_ORDER =
   "https://www.lameziamultiservizi.it/wp-content/uploads/Ordinanza_Sindacale_n_35_2026.pdf#page=2";
 const ARERA_WASTE_BONUS =
@@ -54,7 +56,7 @@ const LINK_CLASS =
 export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {}) {
   const tariUpdated = isCurrent(TARI_VALIDITY, now);
   useEffect(() => {
-    const ids = ["opendata-waste-calendars", "waste-collection-data", "waste-territorial-comparison"];
+    const ids = ["opendata-waste-calendars", "waste-collection-data", "waste-territorial-comparison", "waste-recycling-centre"];
     let frame = 0;
     function reveal() {
       const id = window.location.hash.slice(1);
@@ -131,6 +133,34 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
         </a>
         .
       </p>
+      <section aria-labelledby="waste-recycling-centre" className="mb-4 border-t border-border pt-3">
+        <h3 id="waste-recycling-centre" className="scroll-mt-24 text-sm font-semibold">Isola ecologica di Rotoli</h3>
+        <p className="mt-1 text-sm text-muted-foreground">Centro comunale di raccolta, in contrada Rotoli. Conferimento dei rifiuti domestici gratuito, nei limiti del servizio.</p>
+        <p id="waste-recycling-hours" className="mt-2 text-sm font-medium">Orari ordinari indicati dal gestore</p>
+        <table className="mt-1 w-full table-fixed text-sm" aria-labelledby="waste-recycling-hours">
+          <thead><tr className="border-b border-border text-left">
+            <th scope="col" className="w-2/5 py-2 pr-1">Giorni</th>
+            <th scope="col" className="py-2 text-center">Nov–apr</th>
+            <th scope="col" className="py-2 text-center">Mag–ott</th>
+          </tr></thead>
+          <tbody>{[
+            ["Lunedì","Chiuso","Chiuso"],
+            ["Mar–ven","12:00–17:00","13:00–18:00"],
+            ["Sabato","7:00–18:00","7:00–18:00"],
+            ["Domenica","8:00–13:00","8:00–13:00"],
+          ].map(([day,winter,summer])=><tr key={day} className="border-b border-border last:border-b-0">
+            <th scope="row" className="py-2 pr-1 text-left font-medium">{day}</th>
+            <td className="py-2 text-center tabular-nums">{winter}</td>
+            <td className="py-2 text-center tabular-nums">{summer}</td>
+          </tr>)}</tbody>
+        </table>
+        <p className="mt-1 text-sm text-muted-foreground">Non attestano l’apertura effettiva, soprattutto nei festivi. Verifica prima di partire.</p>
+        <div className="flex flex-wrap gap-x-4">
+          <a className={LINK_CLASS} href={WASTE_RECYCLING_CENTRE}>Orari e materiali (Multiservizi)<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+          <a className={LINK_CLASS} href={MUNICIPAL_RECYCLING_CENTRE}>Scheda del Comune<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" /></a>
+        </div>
+        <p className="text-xs text-muted-foreground">Copia indicizzata della pagina del gestore consultata il <time dateTime="2027-01-02">2 gennaio 2027</time>; l’accesso diretto non è riuscito.</p>
+      </section>
       {isCurrent(BENEFITS_VALIDITY, now) && <details className="mb-4 border-t border-border" id="rifiuti-tari-compostiera">
         <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           Bonus TARI e compostiera: due misure distinte

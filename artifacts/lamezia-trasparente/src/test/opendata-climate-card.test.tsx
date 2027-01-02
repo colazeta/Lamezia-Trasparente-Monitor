@@ -714,6 +714,17 @@ describe("OpenData climate territory card", () => {
       act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory#waste-territorial-comparison"));
       await screen.findByRole("heading", { name: /Confronto 2024/ });
       await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "waste-territorial-comparison")).toBe(true));
+      scroll.mockClear();
+      act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory#waste-recycling-centre"));
+      const centre = await screen.findByRole("region", {name:"Isola ecologica di Rotoli"});
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "waste-recycling-centre")).toBe(true));
+      const table = within(centre).getByRole("table", {name:"Orari ordinari indicati dal gestore"});
+      expect(within(table).getByRole("row",{name:/Mar–ven.*12:00–17:00.*13:00–18:00/})).toBeVisible();
+      expect(within(table).getByRole("row",{name:/Lunedì.*Chiuso.*Chiuso/})).toBeVisible();
+      expect(within(centre).getByText(/Non attestano l’apertura effettiva/)).toBeVisible();
+      expect(within(centre).getByText(/l’accesso diretto non è riuscito/)).toBeVisible();
+      expect(within(centre).getByRole("link",{name:/Orari e materiali/})).toHaveAttribute("href","https://www.lameziamultiservizi.it/ambiente/isola-ecologica/");
+      expect(within(centre).getByRole("link",{name:"Scheda del Comune"})).toHaveAttribute("href","https://comune.lamezia-terme.cz.it/it/news/1645668");
       const themes = screen.getByRole("group", { name: "Filtri per tema Open Data" });
       fireEvent.click(within(themes).getByRole("button", { name: /Turismo/i }));
       expect(window.location.search).toBe("?tema=tourism-stays");
@@ -780,7 +791,7 @@ describe("OpenData climate territory card", () => {
     expect(within(section).getByText(`${percent.format(current.percent)}% di raccolta differenziata nel ${current.year}`)).toBeVisible();
     expect(within(section).getByText((value) => value.includes(`contro il ${percent.format(previous.percent)}% nel ${previous.year}`))).toBeVisible();
     expect(within(section).getByText((value) => value.includes(`${tonnes.format(current.separatedTonnes)} t differenziate su ${tonnes.format(current.urbanTonnes)} t`))).toBeVisible();
-    expect(section.querySelector("time")).toHaveAttribute("datetime", retrievedOn);
+    expect(within(section).getByText(/Verificato il/).querySelector("time")).toHaveAttribute("datetime", retrievedOn);
     expect(report).toHaveAttribute(
       "href", "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12",
     );
