@@ -464,6 +464,11 @@
       "precision": "strada",
       "geoSource": "https://icperripitagoradonmilani.edu.it/indirizzo-di-studio/maggiore-perri/"
     },
+    "isola-pedonale-corso-nicotera": {
+      "name": "Isola pedonale di corso Giovanni Nicotera",
+      "area": "Nicastro",
+      "address": "Corso Giovanni Nicotera"
+    },
     "santuario-sant-antonio": {
       "name": "Santuario di Sant’Antonio di Padova",
       "area": "Nicastro",
@@ -2336,6 +2341,20 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "vertep-italo-ucraino-2027-01-03",
+      "title": "Vertep italo-ucraino",
+      "category": "Tradizioni",
+      "place": "isola-pedonale-corso-nicotera",
+      "start": "2027-01-03T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/eventi/lamezia-seconda-edizione-vertep-italo-ucraino-due-culture-unite-dalla-magia-del-natale.html",
+        "https://www.lameziaterme.it/vertep-italo-ucraino-due-culture-unite-dalla-magia-del-natale/"
+      ],
+      "checked": "2027-01-02",
+      "note": "Rappresentazione della Natività promossa da SVITANOK APS. In caso di maltempo, verificare gli aggiornamenti sulla sede."
     },
     {
       "id": "presepe-sant-antonio-2027-01-03",
