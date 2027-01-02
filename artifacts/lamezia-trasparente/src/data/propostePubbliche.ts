@@ -1,4 +1,5 @@
 import { SCOUTED_PUBLIC_PROPOSALS_20261130 } from "./propostePubblicheScouting20261130";
+import { applyScoutingUpdates20270101PoliziaLocale } from "./proposalScoutingUpdates20270101PoliziaLocale";
 import { SCOUTED_PUBLIC_PROPOSALS_20261128 } from "./propostePubblicheScouting20261128";
 import { SCOUTED_PUBLIC_PROPOSALS_20261126 } from "./propostePubblicheScouting20261126";
 import { SCOUTED_PUBLIC_PROPOSALS_20261125, applyScoutingUpdates20261125CorsiAcqua } from "./propostePubblicheScouting20261125";
@@ -279,7 +280,7 @@ export const PUBLIC_PROPOSALS = [
   ...SCOUTED_PUBLIC_PROPOSALS_20261125,
   ...SCOUTED_PUBLIC_PROPOSALS_20261126,
   ...SCOUTED_PUBLIC_PROPOSALS_20261128,
-  ...SCOUTED_PUBLIC_PROPOSALS_20261130,
+  ...SCOUTED_PUBLIC_PROPOSALS_20261130.map(applyScoutingUpdates20270101PoliziaLocale),
 ] as const satisfies readonly core.PublicProposal[];
 
 export function getProposalThemes(
