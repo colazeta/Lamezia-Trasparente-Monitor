@@ -12,6 +12,7 @@ import {
   type EvidenceStrength,
   type EvidenceThematicArea,
 } from "./evidenceInterventions";
+import { EVIDENCE_INTERVENTIONS_2027_01_02_ENGLAND_ALMO } from "./evidenceInterventions20270102EnglandAlmo";
 import { EVIDENCE_INTERVENTIONS_DAILY } from "./evidenceInterventionsDaily";
 import { EVIDENCE_INTERVENTIONS_2026_08_31 } from "./evidenceInterventions20260831";
 import { EVIDENCE_INTERVENTIONS_2026_09_01 } from "./evidenceInterventions20260901";
@@ -187,6 +188,7 @@ const EVIDENCE_INTERVENTIONS_BEFORE_2026_09_14_UPDATES: readonly EvidenceInterve
   ...EVIDENCE_INTERVENTIONS_2026_11_22_MONTEVIDEO_BINS,
   ...EVIDENCE_INTERVENTIONS_2026_11_23_KORTRIJK_MISSION,
   ...EVIDENCE_INTERVENTIONS_2026_11_24_ITALY_JOINT_PROCUREMENT,
+  ...EVIDENCE_INTERVENTIONS_2027_01_02_ENGLAND_ALMO,
 ];
 
 function deduplicateEvidenceInterventions(
