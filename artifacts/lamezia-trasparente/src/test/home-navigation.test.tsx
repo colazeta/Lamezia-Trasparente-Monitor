@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -193,6 +194,34 @@ describe("Section shortcuts alongside civic records", () => {
       expect(screen.queryByRole("link")).toBeNull();
     },
   );
+
+  it("expires the school shortcut at Rome midnight while suggestions stay open", () => {
+    vi.useFakeTimers({toFake:["Date","setTimeout","clearTimeout"]});
+    vi.setSystemTime(new Date("2027-02-16T23:59:59+01:00"));
+    const {unmount}=render(<HomeSearch/>);
+    try {
+      const field=screen.getByRole("searchbox");
+      fireEvent.change(field,{target:{value:"iscrizioni scolastiche"}});
+      expect(screen.getByRole("link",{name:/Iscrizioni scolastiche 2027\/2028/})).toHaveAttribute("href","/avvisi#iscrizioni-scuola-2027-2028");
+      act(()=>vi.advanceTimersByTime(1000));
+      expect(screen.queryByRole("link",{name:/Iscrizioni scolastiche/})).toBeNull();
+    } finally {unmount();vi.useRealTimers();}
+  });
+
+  it("blocks an expired home shortcut before a suspended timer has run", () => {
+    vi.useFakeTimers({toFake:["Date","setTimeout","clearTimeout"]});
+    vi.setSystemTime(new Date("2027-02-16T23:59:59+01:00"));
+    const {unmount}=render(<HomeSearch/>);
+    const previousUrl=window.location.href;
+    try {
+      fireEvent.change(screen.getByRole("searchbox"),{target:{value:"iscrizioni scolastiche"}});
+      const link=screen.getByRole("link",{name:/Iscrizioni scolastiche 2027\/2028/});
+      vi.setSystemTime(new Date("2027-02-17T00:00:00+01:00"));
+      expect(fireEvent.click(link)).toBe(false);
+      expect(window.location.href).toBe(previousUrl);
+      expect(screen.queryByRole("link",{name:/Iscrizioni scolastiche/})).toBeNull();
+    } finally {unmount();vi.useRealTimers();}
+  });
 
   it("does not leave an unrelated shortcut after editing or clearing a term", () => {
     render(<HomeSearch />);
