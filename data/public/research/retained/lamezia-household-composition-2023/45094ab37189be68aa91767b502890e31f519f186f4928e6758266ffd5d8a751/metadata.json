@@ -1,0 +1,38 @@
+{
+  "citationUrl": "https://lamezia-trasparente.pages.dev/opendata/?dataset=lamezia-household-composition-2023",
+  "id": "lamezia-household-composition-2023",
+  "title": "Famiglie per numero di componenti",
+  "source": "ISTAT – Censimento permanente della popolazione e delle abitazioni 2023",
+  "sourceUrl": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
+  "sourceDownloads": {
+    "variablesZipUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip"
+  },
+  "sourceHashes": {
+    "workbook2023": "40de6162994478f85773e71829dd7ec49badbef472e285ce4de855793eb1fa28"
+  },
+  "licenceNote": "CC BY 4.0 salvo diversa indicazione di ISTAT.",
+  "legalNotes": "https://www.istat.it/note-legali/",
+  "unit": "Comune per classe di componenti",
+  "period": "2023",
+  "method": "Somma dei campi PF3–PF8 su 246 sezioni ordinarie al 31 dicembre 2023. Totale verificato con PF1. Percentuali su 27591 famiglie, arrotondate a un decimale.",
+  "caveat": "La classe 6+ comprende sei o più componenti. Per arrotondamento le quote possono superare il 100%.",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "rows": 6,
+  "primaryKey": [
+    "comune_istat",
+    "componenti"
+  ],
+  "inputPath": "../api-server/src/data/lameziaHouseholdComposition2023.json",
+  "inputSha256LF": "11f915b891914b46e5e5a3ccb0fb1526137c50501ae16f8fecd19f23804983a2",
+  "territory": {
+    "code": "079160",
+    "name": "Lamezia Terme"
+  },
+  "version": "b33e128a1e35",
+  "csv": "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.csv",
+  "zip": "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.zip",
+  "dictionary": "/ricerca/lamezia-household-composition-2023/dictionary.csv",
+  "quality": "/ricerca/lamezia-household-composition-2023/quality.json",
+  "metadata": "/ricerca/lamezia-household-composition-2023/metadata.json"
+}

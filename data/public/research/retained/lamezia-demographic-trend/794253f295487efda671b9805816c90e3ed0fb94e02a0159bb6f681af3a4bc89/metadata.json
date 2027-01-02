@@ -1,0 +1,31 @@
+{
+  "citationUrl": "https://lamezia-trasparente.pages.dev/opendata/?dataset=lamezia-demographic-trend",
+  "id": "lamezia-demographic-trend",
+  "title": "Residenti al 1° gennaio",
+  "source": "ISTAT – IstatData",
+  "sourceUrl": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99",
+  "retrievedAt": "2026-12-19T16:01:39.000Z",
+  "unit": "Comune per anno",
+  "period": "2019–2026",
+  "method": "Popolazione residente al 1° gennaio; tutte le età, entrambi i sessi, tutti gli stati civili. Selezione dei soli totali annuali, ordinati per anno; nessuna stima o revisione calcolata dal portale.",
+  "caveat": "Solo totali annuali ISTAT dal 2019. Le ricostruzioni storiche precedenti sono escluse.",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "rows": 8,
+  "primaryKey": [
+    "comune_istat",
+    "anno"
+  ],
+  "inputPath": "src/data/generated/lameziaIstatResidentsReference.json",
+  "inputSha256LF": "bc5fbcd7aa8265085de66bf1f4a128a25ed938332dac3b9e7776cef85ed241c8",
+  "territory": {
+    "code": "079160",
+    "name": "Lamezia Terme"
+  },
+  "version": "5aace006d02e",
+  "csv": "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.csv",
+  "zip": "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.zip",
+  "dictionary": "/ricerca/lamezia-demographic-trend/dictionary.csv",
+  "quality": "/ricerca/lamezia-demographic-trend/quality.json",
+  "metadata": "/ricerca/lamezia-demographic-trend/metadata.json"
+}

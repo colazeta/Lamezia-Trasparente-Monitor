@@ -1,0 +1,55 @@
+{
+  "bundleSha256": "e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4",
+  "entry": {
+    "caveat": "Il 2025 include gli alloggi privati in affitto senza attività d’impresa. Confronti diretti con anni precedenti sconsigliati.",
+    "citationUrl": "https://lamezia-trasparente.pages.dev/opendata/?dataset=lamezia-tourist-stays-2025",
+    "csv": "/ricerca/lamezia-tourist-stays-2025/lamezia-tourist-stays-2025.csv",
+    "data": "/ricerca/lamezia-tourist-stays-2025/data.json",
+    "dictionary": "/ricerca/lamezia-tourist-stays-2025/dictionary.csv",
+    "distributionSha256": {
+      "csv": "35ff82a50dd8a04137aa98a93a2bdc8e78d16f4b9e3f6d63d30679bc831787ee",
+      "data": "66af26d7973ab0dc49dd44e3e27cd7328730d1ec849a3190dd389857ec0282de",
+      "dictionary": "560674f4d8ce17d4281605bc7e720fa4a3c583338d62fbde20c075f4628765d1",
+      "metadata": "826fa4d0918d6cd816d94e34f1230cb4f28b94eed50ff7426a7f41ad5b811e37",
+      "quality": "e892a554f8c274a7aa4a46b1e20d0833a2913e4aa01ffb9560763ed0d0af7067",
+      "xlsx": "4504eeb33fe3c38d244e2550f433a19c6fce80fdddae593e6e8ae21f75e50794",
+      "zip": "851c78402d3769b951179b33d8f5f82fd2bb68a8f7f9d6ab078a7c61f39d0e2c"
+    },
+    "id": "lamezia-tourist-stays-2025",
+    "inputPath": "src/data/lamezia-arrivi-pernottamenti-2025.csv",
+    "inputSha256LF": "abcb311205a6c2a68127c306ad88044ab072a9c726c238e846b4182e9910b5e8",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata": "/ricerca/lamezia-tourist-stays-2025/metadata.json",
+    "method": "Estratto ISTAT del 15 luglio 2026. Totali mensili comunali, con fonte e licenza nei metadati.",
+    "period": "2025",
+    "primaryKey": [
+      "comune_istat",
+      "mese"
+    ],
+    "quality": "/ricerca/lamezia-tourist-stays-2025/quality.json",
+    "rows": 12,
+    "source": "Istat – Movimento dei clienti negli esercizi ricettivi",
+    "sourceUrl": "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip",
+    "territory": {
+      "code": "079160",
+      "name": "Lamezia Terme"
+    },
+    "title": "Arrivi e pernottamenti",
+    "unit": "Comune per mese",
+    "version": "439e68ae646c",
+    "xlsx": "/ricerca/lamezia-tourist-stays-2025/lamezia-tourist-stays-2025.xlsx",
+    "zip": "/ricerca/lamezia-tourist-stays-2025/lamezia-tourist-stays-2025.zip"
+  },
+  "immutableDistributions": {
+    "csv": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/lamezia-tourist-stays-2025.csv",
+    "data": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/data.json",
+    "dictionary": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/dictionary.csv",
+    "metadata": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/metadata.json",
+    "quality": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/quality.json",
+    "xlsx": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/lamezia-tourist-stays-2025.xlsx",
+    "zip": "/ricerca/edizioni/lamezia-tourist-stays-2025/e4ca4ce17956b0358e1376a76f075c533d4c0cdf7cd7b9d908f5d92d9021f6a4/lamezia-tourist-stays-2025.zip"
+  },
+  "note": "entry conserva il descrittore della copia corrente al momento della conservazione; per questa edizione usare immutableDistributions.",
+  "schemaVersion": 1
+}
