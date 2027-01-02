@@ -11,6 +11,7 @@ import strEvidence from "./generated/lameziaIstatStr2026.json";
 import rcsEvidence from "./generated/lameziaIstatRcs2026.json";
 import rcsCitizenship from "./generated/lameziaIstatRcsCitizenship2026.json";
 import idiseEvidence from "./generated/lameziaIstatIdise2023.json";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison, ispraWasteComparisonAvailable } from "./ispraWasteSnapshot";
 import idiseContext from "./generated/lameziaIstatIdiseContext2023.json";
 import { d7bSnapshotLatestLabel, d7bSnapshotEdition } from "./monthlyD7bSnapshot";
 import familiesChildren from "./generated/lameziaFamiliesChildren.json";
@@ -736,6 +737,61 @@ const idiseContextHealth: SourceHealthItem = {
   history:evidenceHistory({checkedAt:idiseContext.source.retrievedAt,updatedAt:idiseContext.source.editionDate}),
 };
 
+// Two independently checked official ISPRA originals; do not turn either
+// check into a new dataset or a new edition of the other source.
+const wasteExpectedDays = 365;
+const wasteMunicipalTraceability = evidenceCompleteness([
+  ispraWasteSnapshot.sourceUrl, ispraWasteSnapshot.csvUrl, ispraWasteSnapshot.csvSha256,
+  ispraWasteSnapshot.sourceUpdatedOn, ispraWasteSnapshot.retrievedOn,
+  ispraWasteSnapshot.municipalityCode, ispraWasteSnapshot.current, ispraWasteSnapshot.previous,
+]);
+const wasteMunicipalAssessment = assessSourceHealth({
+  value: ispraWasteSnapshot.retrievedOn, expectedDays: wasteExpectedDays, traceability: wasteMunicipalTraceability,
+});
+const wasteMunicipalHealth: SourceHealthItem = {
+  id: "opendata-ispra-catasto-rifiuti", name: "Open Data ISPRA — Catasto dei rifiuti comunali",
+  sourceType: "dataset", priority: "media",
+  status: wasteMunicipalAssessment.status, statusReason: wasteMunicipalAssessment.reason,
+  lastCheckedAt: ispraWasteSnapshot.retrievedOn, lastUpdatedAt: ispraWasteSnapshot.sourceUpdatedOn,
+  traceabilityScore: wasteMunicipalTraceability, freshnessScore: freshnessScore(ispraWasteSnapshot.retrievedOn, wasteExpectedDays),
+  summaryNote: `Lamezia, ${ispraWasteSnapshot.previous.year}–${ispraWasteSnapshot.current.year}: quota sul totale dei rifiuti urbani. Copia verificata, non servizio corrente.`,
+  metricLabel: "2 annualità · quantità comunali e quota differenziata",
+  evidenceLabel: "Tabella comunale e CSV ISPRA confrontati; impronta del CSV conservata.",
+  expectedRefresh: "Verifica alla nuova edizione annuale ISPRA; soglia tecnica annuale.",
+  route: "/opendata?tema=climate-territory#waste-collection-data", sourceUrl: ispraWasteSnapshot.sourceUrl,
+  cautionNote: "Il controllo del Rapporto territoriale non aggiorna il Catasto. Non usare dati del gestore per prolungare la serie ISPRA senza criteri equivalenti documentati.",
+  history: evidenceHistory({checkedAt: ispraWasteSnapshot.retrievedOn, updatedAt: ispraWasteSnapshot.sourceUpdatedOn}),
+};
+const wasteReportTraceability = evidenceCompleteness([
+  ispraWasteTerritorialComparison.reportUrl, ispraWasteTerritorialComparison.reportSha256,
+  ispraWasteTerritorialComparison.release, ispraWasteTerritorialComparison.checkedOn,
+  ispraWasteTerritorialComparison.territorialTable, ispraWasteTerritorialComparison.regionalTable,
+  ispraWasteTerritorialComparison.areas, ispraWasteTerritorialComparison.years,
+]);
+const wasteReportAssessment = assessSourceHealth({
+  value: ispraWasteTerritorialComparison.checkedOn, expectedDays: wasteExpectedDays, traceability: wasteReportTraceability,
+  hasWarnings: !ispraWasteComparisonAvailable,
+});
+const wasteReportHealth: SourceHealthItem = {
+  id: "opendata-ispra-rapporto-rifiuti", name: "Open Data ISPRA — Rapporto Rifiuti Urbani (confronto territoriale)",
+  sourceType: "dataset", priority: "media",
+  status: wasteReportAssessment.status, statusReason: wasteReportAssessment.reason,
+  lastCheckedAt: ispraWasteTerritorialComparison.checkedOn, lastUpdatedAt: ispraWasteTerritorialComparison.release,
+  traceabilityScore: wasteReportTraceability, freshnessScore: freshnessScore(ispraWasteTerritorialComparison.checkedOn, wasteExpectedDays),
+  summaryNote: ispraWasteComparisonAvailable
+    ? `${ispraWasteTerritorialComparison.years.join("–")}: quote territoriali, non medie comunali. Rapporto conservato.`
+    : "Gli anni del Rapporto e del Catasto non coincidono: confronto sospeso.",
+  metricLabel: "3 aggregati territoriali · 2 annualità",
+  evidenceLabel: "Rapporto originale con impronta; quantità e quote delle tabelle 2.12 e 2.15 riconciliate.",
+  expectedRefresh: "Verifica alla nuova edizione annuale del Rapporto ISPRA; soglia tecnica annuale.",
+  route: ispraWasteComparisonAvailable
+    ? "/opendata?tema=climate-territory#waste-territorial-comparison"
+    : "/opendata?tema=climate-territory#waste-collection-data",
+  sourceUrl: ispraWasteTerritorialComparison.reportUrl + "#page=" + ispraWasteTerritorialComparison.territorialTable.pdfPage,
+  cautionNote: "La provincia comprende Lamezia. Quote di quantità complessive, non medie dei comuni; confronto arrotondato a un decimale. Non è una misura del riciclo.",
+  history: evidenceHistory({checkedAt: ispraWasteTerritorialComparison.checkedOn, updatedAt: ispraWasteTerritorialComparison.release}),
+};
+
 const atlanteAssessment = assessSourceHealth({
   value: atlanteMetadata.processingDate,
   expectedDays: 365,
@@ -804,6 +860,8 @@ const sources: SourceHealthItem[] = [
   rcsCitHealth,
   idiseHealth,
   idiseContextHealth,
+  wasteMunicipalHealth,
+  wasteReportHealth,
 ];
 
 const publishedOpenDataDatasetIds = OPEN_DATA_THEME_LIBRARY.filter(
