@@ -4,7 +4,7 @@ import {
   getCanonicalProposalPresentation as getPreviousCanonicalProposalPresentation,
   getCanonicalProposalPresentationIds as getPreviousCanonicalProposalPresentationIds,
   hasCanonicalProposalPresentation as hasPreviousCanonicalProposalPresentation,
-} from "./proposalCanonicalPresentationArchive20260915";
+} from "./proposalCanonicalPresentationArchive20260916";
 
 const SCOUTED_CANONICAL_20261013: Record<string, CanonicalProposalPresentation> = {
   "viabilita-manutenzione-vie-vescio-2026": {

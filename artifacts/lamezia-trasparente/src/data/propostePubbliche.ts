@@ -10,6 +10,8 @@ import { applyScoutingUpdates20260906 } from "./proposalScoutingUpdates20260906"
 import { applyScoutingUpdates20260907 } from "./proposalScoutingUpdates20260907";
 import { applyScoutingUpdates20260909 } from "./proposalScoutingUpdates20260909";
 import { applyScoutingUpdates20260912 } from "./proposalScoutingUpdates20260912";
+import { applyScoutingUpdates20260916 } from "./proposalScoutingUpdates20260916";
+import { applyScoutingUpdates20260917 } from "./proposalScoutingUpdates20260917";
 import { applyScoutingUpdates20261027ProjectVita } from "./proposalScoutingUpdates20261027ProjectVita";
 import { applyScoutingUpdates20261101 } from "./proposalScoutingUpdates20261101";
 import { applyScoutingUpdates20261111Taverna } from "./proposalScoutingUpdates20261111Taverna";
@@ -22,6 +24,7 @@ import { SCOUTED_PUBLIC_PROPOSALS_20260909 } from "./propostePubblicheScouting20
 import { SCOUTED_PUBLIC_PROPOSALS_20260911 } from "./propostePubblicheScouting20260911";
 import { SCOUTED_PUBLIC_PROPOSALS_20260913 } from "./propostePubblicheScouting20260913";
 import { SCOUTED_PUBLIC_PROPOSALS_20260915 } from "./propostePubblicheScouting20260915";
+import { SCOUTED_PUBLIC_PROPOSALS_20260916 } from "./propostePubblicheScouting20260916";
 import { SCOUTED_PUBLIC_PROPOSALS_20261013 } from "./propostePubblicheScouting20261013";
 import { SCOUTED_PUBLIC_PROPOSALS_20261023 } from "./propostePubblicheScouting20261023";
 import { SCOUTED_PUBLIC_PROPOSALS_20261026 } from "./propostePubblicheScouting20261026";
@@ -225,7 +228,7 @@ const UPDATED_EXISTING_PUBLIC_PROPOSALS_20260912 =
   UPDATED_EXISTING_PUBLIC_PROPOSALS_20260909.map(applyScoutingUpdates20260912);
 
 export const PUBLIC_PROPOSALS = [
-  ...UPDATED_EXISTING_PUBLIC_PROPOSALS_20260912.map(
+  ...UPDATED_EXISTING_PUBLIC_PROPOSALS_20260912.map(applyScoutingUpdates20260916).map(
     applyScoutingUpdates20261027ProjectVita,
   )
     .map(applyScoutingUpdates20261101)
@@ -233,12 +236,13 @@ export const PUBLIC_PROPOSALS = [
     .map(applyScoutingUpdates20261113Branca)
     .map(applyScoutingUpdates20261119Masi),
   ...UPDATED_SCOUTED_PUBLIC_PROPOSALS_20260904_20260909,
-  ...UPDATED_SCOUTED_PUBLIC_PROPOSALS_20260906_20260909,
+  ...UPDATED_SCOUTED_PUBLIC_PROPOSALS_20260906_20260909.map(applyScoutingUpdates20260917),
   ...UPDATED_SCOUTED_PUBLIC_PROPOSALS_20260908,
   ...SCOUTED_PUBLIC_PROPOSALS_20260909,
   ...SCOUTED_PUBLIC_PROPOSALS_20260911,
   ...SCOUTED_PUBLIC_PROPOSALS_20260913.map(applyScoutingUpdates20261111Scordovillo).map(applyScoutingUpdates20261120Scordovillo),
   ...SCOUTED_PUBLIC_PROPOSALS_20260915,
+  ...SCOUTED_PUBLIC_PROPOSALS_20260916,
   ...SCOUTED_PUBLIC_PROPOSALS_20261013,
   ...SCOUTED_PUBLIC_PROPOSALS_20261023,
   ...SCOUTED_PUBLIC_PROPOSALS_20261026,
