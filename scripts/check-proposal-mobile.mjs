@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { readdir, writeFile, readFile } from "node:fs/promises";
+import { gunzipSync } from "node:zlib";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -2234,6 +2235,58 @@ try {
   `,[fuelSource,editionDate]));
   await checkLayout(fuelSource+' a[href="/opendata/carburanti"]');
   console.log("Mobile Chrome 390px: MIMIT daily source edition as evidence, no invented check time, and observed versus registered stations.");
+
+  // Cross-check the annual coverage label against the actual archived
+  // partitions, preserving the default exclusion of optional API observations.
+  const fuelDir=new URL("../artifacts/lamezia-trasparente/public/fuel/",import.meta.url);
+  const fuelNames=JSON.parse(await readFile(new URL("index.json",fuelDir),"utf8"));
+  const fuelYear=fuelNames.at(-1).slice(0,4);
+  const fuelToday=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  async function expectedFuelYear(year,withApi=false) {
+    const dates=new Map();
+    for(const name of fuelNames.filter(name=>name.startsWith(year))) {
+      const partition=JSON.parse(gunzipSync(await readFile(new URL(name+".bin",fuelDir))).toString());
+      for(const date of Object.keys(partition)) if(date.startsWith(year)) dates.set(date,name);
+    }
+    const through=year===fuelToday.slice(0,4)?fuelToday:year+"-12-31";
+    const count=[...dates].filter(([date,name])=>date<=through&&(withApi||name!=="2026_0api")).length;
+    const days=(Date.parse(through)-Date.parse(year+"-01-01"))/86400000+1;
+    return year+" · "+count+"/"+days+" giorni in archivio"+(year===fuelToday.slice(0,4)?" al "+through.split("-").reverse().join("/"):"");
+  }
+  await request(session + "/url", "POST", {url:app+"/opendata/carburanti"});
+  const yearSelector='.fuel select[aria-label="Anno"]';
+  const coverageLabel=".fuel .year-coverage";
+  const latestFuelCoverage=await expectedFuelYear(fuelYear);
+  await until("MIMIT annual actual coverage",()=>run(`
+    const label=document.querySelector(arguments[0]),pump=document.querySelector(".fuel .pump");
+    return Boolean(label?.textContent.includes(arguments[1]) && innerWidth===390 &&
+      document.documentElement.scrollWidth<=innerWidth+1 &&
+      label.getBoundingClientRect().right<=pump.getBoundingClientRect().left+1);
+  `,[coverageLabel,latestFuelCoverage]));
+  await checkLayout(yearSelector);
+  const previousFuelYear=String(Number(fuelYear)-1);
+  if(fuelNames.some(name=>name.startsWith(previousFuelYear))) {
+    await run(`
+      const select=document.querySelector(arguments[0]);select.value=arguments[1];
+      select.dispatchEvent(new Event("change",{bubbles:true}));return select.value;
+    `,[yearSelector,previousFuelYear]);
+    const previousFuelCoverage=await expectedFuelYear(previousFuelYear);
+    await until("MIMIT past year calendar denominator",()=>run(`
+      const label=document.querySelector(arguments[0]),pump=document.querySelector(".fuel .pump");
+      return Boolean(label?.textContent.includes(arguments[1]) && document.documentElement.scrollWidth<=innerWidth+1 &&
+        label.getBoundingClientRect().right<=pump.getBoundingClientRect().left+1);
+    `,[coverageLabel,previousFuelCoverage]));
+    if(previousFuelYear==="2026"&&fuelNames.includes("2026_0api")) {
+      const toggle='.fuel input[type="checkbox"]';
+      await until("Optional API coverage toggle",()=>has(toggle));
+      await tap(toggle);
+      const integratedFuelCoverage=await expectedFuelYear(previousFuelYear,true);
+      await until("Optional observations change archive numerator, not denominator",()=>run(`
+        return document.querySelector(arguments[0])?.textContent.includes(arguments[1]);
+      `,[coverageLabel,integratedFuelCoverage]));
+    }
+  }
+  console.log("Mobile Chrome 390px: fuel archive coverage uses real dated partitions, current elapsed calendar and optional API switch.");
 
   const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
