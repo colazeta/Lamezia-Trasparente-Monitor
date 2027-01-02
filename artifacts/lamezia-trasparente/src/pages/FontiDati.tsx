@@ -215,6 +215,11 @@ export function FontiDati() {
                         <dd>{source.limitations}</dd>
                       </div>
                     </dl>
+                    {"portalHref" in source && (
+                      <Link href={source.portalHref}>
+                        Apri nella piattaforma <ArrowRight size={17} aria-hidden="true" />
+                      </Link>
+                    )}
                     {historical && (
                       <Link href="/stato-monitoraggio#albo-comune-rilevazione">
                         Consulta la rilevazione corrente dell’Albo{" "}

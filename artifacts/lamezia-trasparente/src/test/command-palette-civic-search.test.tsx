@@ -93,6 +93,32 @@ describe("CommandPalette civic search", () => {
     }
   });
 
+  it("opens identity, freshness and release answers directly from the global search", () => {
+    const previousUrl = window.location.href;
+    const storageKey = "lt-command-palette-recents";
+    const previousRecents = window.localStorage.getItem(storageKey);
+    try {
+      render(<SearchHarness />);
+      for (const [query, label, href] of [
+        ["chi gestisce il sito?", "Chi siamo", "/chi-siamo"],
+        ["quanto sono aggiornati i dati", "Stato delle fonti", "/stato-monitoraggio"],
+        ["cosa c’è di nuovo?", "Novità", "/novita"],
+      ]) {
+        fireEvent.click(screen.getByRole("button", { name: "Cerca" }));
+        fireEvent.change(screen.getByRole("combobox"), { target: { value: query } });
+        const result = screen.getByRole("option", { name: new RegExp("^" + label + "(?: In lavorazione)?$") });
+        expect(result).toHaveAttribute("aria-selected", "true");
+        fireEvent.click(result);
+        expect(window.location.pathname).toBe(href);
+        expect(screen.queryByRole("dialog")).toBeNull();
+      }
+    } finally {
+      window.history.replaceState({}, "", previousUrl);
+      if (previousRecents === null) window.localStorage.removeItem(storageKey);
+      else window.localStorage.setItem(storageKey, previousRecents);
+    }
+  });
+
   it("opens the specific municipal plan from full search",()=>{
     const previousUrl=window.location.href;
     const key="lt-command-palette-recents";

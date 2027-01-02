@@ -7,6 +7,7 @@ import population from "@/data/generated/lameziaIstatResidentsReference.json";
 import { researchFile } from "@/data/openDataPrimaryDownload";
 
 import type { ResearchKind } from "./ResearchPreview";
+import { ResearchEditions } from "./ResearchEditions";
 import census from "../../../../../data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json";
 import { LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA as families } from "@/data/lameziaHouseholdComposition2023";
 
@@ -142,6 +143,7 @@ export function ResearchDownloads() {
           </article>
         ))}
       </div>
+      <ResearchEditions />
     </section>
   );
 }

@@ -1,0 +1,5 @@
+variabile;tipo;descrizione
+comune_istat;testo;Codice ISTAT di Lamezia Terme. Conservare lo zero iniziale.
+anno;AAAA;Anno di riferimento al 1° gennaio
+residenti;intero;Persone residenti, tutte le età, entrambi i sessi e tutti gli stati civili.
+stato;testo facoltativo;Codice di stato ISTAT dell’osservazione. Vuoto se assente alla fonte.

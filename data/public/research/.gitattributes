@@ -1,0 +1,5 @@
+# Retained distributions must preserve exact original bytes, including CRLF.
+retained/**/*.csv -text whitespace=cr-at-eol
+retained/**/*.json -text
+retained/**/*.xlsx -text
+retained/**/*.zip -text

@@ -1,0 +1,63 @@
+{
+  "bundleSha256": "45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751",
+  "entry": {
+    "caveat": "La classe 6+ comprende sei o più componenti. Per arrotondamento le quote possono superare il 100%.",
+    "citationUrl": "https://lamezia-trasparente.pages.dev/opendata/?dataset=lamezia-household-composition-2023",
+    "csv": "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.csv",
+    "data": "/ricerca/lamezia-household-composition-2023/data.json",
+    "dictionary": "/ricerca/lamezia-household-composition-2023/dictionary.csv",
+    "distributionSha256": {
+      "csv": "8ecbcddc9423759efb61f53de0077a940555dfb1b8682fb58e94688cf927ffc3",
+      "data": "c48427c41fc04695fcf6c76492deecac8044a6f6087f3191889e0d0a19109cfd",
+      "dictionary": "d5484c5b21acdc4895be339f6a905ad83a08e08973b6d6453680057ddbcf39b2",
+      "metadata": "d2b2f5945d0b1f2a48042cec8d939811fbe0e63e58abf1785ff65c7a76b73917",
+      "quality": "05b035bcce5940ba1408341de70871ef7c4c900982d4032b93cb25acb347d25d",
+      "xlsx": "6c6f3aa867ee3a997afe2059a540bd0bdb1a7e13112474a8dea613464db0f45b",
+      "zip": "41dbbf93e76188d24ba2f13c9cb1c421c3082a1774752e24b8b3f9f135133d72"
+    },
+    "id": "lamezia-household-composition-2023",
+    "inputPath": "../api-server/src/data/lameziaHouseholdComposition2023.json",
+    "inputSha256LF": "11f915b891914b46e5e5a3ccb0fb1526137c50501ae16f8fecd19f23804983a2",
+    "legalNotes": "https://www.istat.it/note-legali/",
+    "licence": "CC BY 4.0",
+    "licenceNote": "CC BY 4.0 salvo diversa indicazione di ISTAT.",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata": "/ricerca/lamezia-household-composition-2023/metadata.json",
+    "method": "Somma dei campi PF3–PF8 su 246 sezioni ordinarie al 31 dicembre 2023. Totale verificato con PF1. Percentuali su 27591 famiglie, arrotondate a un decimale.",
+    "period": "2023",
+    "primaryKey": [
+      "comune_istat",
+      "componenti"
+    ],
+    "quality": "/ricerca/lamezia-household-composition-2023/quality.json",
+    "rows": 6,
+    "source": "ISTAT – Censimento permanente della popolazione e delle abitazioni 2023",
+    "sourceDownloads": {
+      "variablesZipUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip"
+    },
+    "sourceHashes": {
+      "workbook2023": "40de6162994478f85773e71829dd7ec49badbef472e285ce4de855793eb1fa28"
+    },
+    "sourceUrl": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
+    "territory": {
+      "code": "079160",
+      "name": "Lamezia Terme"
+    },
+    "title": "Famiglie per numero di componenti",
+    "unit": "Comune per classe di componenti",
+    "version": "b33e128a1e35",
+    "xlsx": "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.xlsx",
+    "zip": "/ricerca/lamezia-household-composition-2023/lamezia-household-composition-2023.zip"
+  },
+  "immutableDistributions": {
+    "csv": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/lamezia-household-composition-2023.csv",
+    "data": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/data.json",
+    "dictionary": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/dictionary.csv",
+    "metadata": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/metadata.json",
+    "quality": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/quality.json",
+    "xlsx": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/lamezia-household-composition-2023.xlsx",
+    "zip": "/ricerca/edizioni/lamezia-household-composition-2023/45094ab37189be68aa91767b502890e31f519f186f4928e6758266ffd5d8a751/lamezia-household-composition-2023.zip"
+  },
+  "note": "entry conserva il descrittore della copia corrente al momento della conservazione; per questa edizione usare immutableDistributions.",
+  "schemaVersion": 1
+}

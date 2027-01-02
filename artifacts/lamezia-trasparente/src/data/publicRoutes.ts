@@ -383,6 +383,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
  */
 export const PERSONAL_PATHS = ["/preferiti"] as const;
 
+// Concrete public details and verified page anchors that can be linked
+// directly, without widening the sitemap or allowing arbitrary paths.
+export const PUBLIC_LINKABLE_DETAIL_PATHS = ["/opendata/carburanti", "/opendata#ricerca"] as const;
+
 export const PUBLIC_INDEXABLE_PATHS = PUBLIC_INDEXABLE_ROUTES.map(
   (route) => route.path,
 );

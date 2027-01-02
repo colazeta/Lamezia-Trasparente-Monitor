@@ -1,0 +1,19 @@
+{
+  "rows": 6,
+  "uniqueKeys": 6,
+  "nulls": {
+    "comune_istat": 0,
+    "componenti": 0,
+    "anno": 0,
+    "famiglie": 0,
+    "quota_percentuale": 0
+  },
+  "includedRows": 246,
+  "skippedFictitiousRows": 1,
+  "incompleteRows": 0,
+  "componentSum": 27591,
+  "reconciliationDifference": 0,
+  "exactReconciliation": true,
+  "totalHouseholds": 27591,
+  "dataSha256": "8ecbcddc9423759efb61f53de0077a940555dfb1b8682fb58e94688cf927ffc3"
+}

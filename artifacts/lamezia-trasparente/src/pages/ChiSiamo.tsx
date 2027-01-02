@@ -66,6 +66,10 @@ export function ChiSiamo() {
             Indichiamo fonti e limiti delle verifiche. Il progetto non rappresenta il Comune di Lamezia Terme.
           </p>
           <p>
+            Lo <Link href="/stato-monitoraggio">stato delle fonti</Link> distingue i controlli dalle edizioni disponibili.
+            In <Link href="/novita">Novità</Link> trovi gli aggiornamenti pubblicati.
+          </p>
+          <p>
             Non sono ancora disponibili informazioni verificate sulla
             composizione della redazione e sull’organizzazione del progetto.
             Pubblicheremo nomi e recapiti dei referenti solo dopo le necessarie

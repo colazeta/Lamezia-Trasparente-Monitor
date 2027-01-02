@@ -1,7 +1,8 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readdir, writeFile } from "node:fs/promises";
+import { readdir, writeFile, readFile } from "node:fs/promises";
+import { gunzipSync } from "node:zlib";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -1103,6 +1104,23 @@ try {
   // The research shortcut must also restore a filtered archive where the
   // section is unmounted, without initiating a file download.
   await request(`${session}/url`, "POST", {url:app+"/"});
+  const homeIdentity = '.home-origin a[href="/chi-siamo"]';
+  await until("Independent project identity before the municipal cards",()=>has(homeIdentity));
+  await checkLayout(homeIdentity);
+  assert.equal(await run(`
+    const link=document.querySelector(arguments[0]);
+    const week=document.querySelector("#home-week");
+    const official=document.querySelector("#home-comune");
+    const r=link.getBoundingClientRect();
+    return link.textContent.includes("indipendente dal Comune") &&
+      Boolean(link.compareDocumentPosition(week)&Node.DOCUMENT_POSITION_FOLLOWING) &&
+      Boolean(link.compareDocumentPosition(official)&Node.DOCUMENT_POSITION_FOLLOWING) &&
+      r.top>=0 && r.bottom<=innerHeight;
+  `,[homeIdentity]),true,"Identity must be visible on entry before municipal information");
+  await tap(homeIdentity);
+  await until("Project identity opens directly",async()=>new URL(await request(session+"/url")).pathname.replace(/\/$/,"")==="/chi-siamo");
+  await request(`${session}/url`, "POST", {url:app+"/"});
+  console.log("Mobile Chrome 390px: independent identity visible on entry, before municipal information, direct one-tap link.");
   for(const [index,query] of ["pacchetti di ricerca","dati per la ricerca"].entries()) {
     await until("Research global search ready",()=>run(`
       const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
@@ -1132,6 +1150,46 @@ try {
     }
   }
   console.log("Mobile Chrome 390px: research packages found from Home and restored from a filtered Open Data archive without automatic download.");
+  const archiveButton = "#edizioni-ricerca > button";
+  await until("Research editions disclosure",()=>has(archiveButton));
+  await checkLayout(archiveButton);
+  assert.equal(await run(`return document.querySelector(arguments[0]).getAttribute("aria-expanded")`,[archiveButton]),"false");
+  // The archive is far below the global-search anchor. Verify the actual hit
+  // target after scrolling; report the expanded state separately from link QA.
+  await run(`document.querySelector(arguments[0]).scrollIntoView({block:"center",behavior:"instant"})`,[archiveButton]);
+  await until("Research editions disclosure is unobstructed",()=>run(`
+    const control=document.querySelector(arguments[0]);
+    const r=control.getBoundingClientRect();
+    return control.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+  `,[archiveButton]));
+  await tap(archiveButton);
+  await until("Research editions disclosure opens after one tap",()=>run(`
+    return document.querySelector(arguments[0]).getAttribute("aria-expanded")==="true";
+  `,[archiveButton]));
+  await until("Retained research catalogue has loaded",()=>run(`
+    return (document.querySelector("#edizioni-ricerca-lista ul")?.children.length??0)>=4;
+  `));
+  const archiveLayout=await run(`
+    const rows=[...document.querySelector("#edizioni-ricerca-lista ul").children];
+    return {viewport:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,
+      rows:rows.map(row=>({downloads:row.querySelectorAll("a[download]").length,links:[...row.querySelectorAll("a")].map(a=>({
+        pathname:new URL(a.href).pathname,height:a.getBoundingClientRect().height,left:a.getBoundingClientRect().left,right:a.getBoundingClientRect().right
+      }))}))};
+  `);
+  assert.equal(archiveLayout.viewport,390);
+  assert.ok(archiveLayout.overflow<=1,JSON.stringify(archiveLayout));
+  for(const row of archiveLayout.rows){
+    assert.equal(row.downloads,3,JSON.stringify(row));
+    assert.equal(row.links.length,4,JSON.stringify(row));
+    for(const a of row.links) {
+      assert.match(a.pathname,new RegExp("^/ricerca/edizioni/[a-z0-9-]+/[a-f0-9]{64}/"),JSON.stringify(a));
+      assert.ok(a.height>=44 && a.left>=0 && a.right<=archiveLayout.viewport+1,JSON.stringify(a));
+    }
+  }
+  await tap(archiveButton);
+  await until("Research archive collapses after one tap",()=>run(`return document.querySelector(arguments[0]).getAttribute("aria-expanded")==="false" && document.querySelector("#edizioni-ricerca-lista").hidden`,[archiveButton]));
+  console.log("Mobile Chrome 390px: retained research editions, four links per edition, touch controls and no horizontal spill.");
+
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
@@ -2214,6 +2272,79 @@ try {
   }
   console.log("Mobile Chrome 390px: ISPRA municipal and territorial source cards retain distinct evidence dates and exact platform links.");
 
+  const fuelEvidence=JSON.parse(await readFile(new URL("../artifacts/lamezia-trasparente/src/data/carburanti/oggi.json",import.meta.url),"utf8"));
+  const fuelSource='article:has(a[href="/opendata/carburanti"])';
+  const evidenceDate=new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(fuelEvidence.date));
+  const editionDate=new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(fuelEvidence.date));
+  await until("MIMIT daily source evidence date",()=>run(`
+    const card=document.querySelector(arguments[0]);
+    return Boolean(card?.querySelector("h3")?.textContent.includes("MIMIT") &&
+      card.querySelector(".src-checked")?.textContent.includes("Ultima evidenza") &&
+      card.querySelector(".src-checked")?.textContent.includes(arguments[1]) &&
+      document.documentElement.scrollWidth<=innerWidth+1);
+  `,[fuelSource,evidenceDate]));
+  await checkLayout(fuelSource+" summary");await tap(fuelSource+" summary");
+  await until("MIMIT edition and independent archive",()=>run(`
+    const card=document.querySelector(arguments[0]);
+    return Boolean(card?.querySelector("details")?.open && card.innerText.includes(arguments[1]) &&
+      card.innerText.includes("impianti osservati") && card.innerText.includes("ciclo separato") && card.innerText.includes("ultimo tentativo non sono attestate") &&
+      card.querySelector('a[href^="https://www.mimit.gov.it/"]'));
+  `,[fuelSource,editionDate]));
+  await checkLayout(fuelSource+' a[href="/opendata/carburanti"]');
+  console.log("Mobile Chrome 390px: MIMIT daily source edition as evidence, no invented check time, and observed versus registered stations.");
+
+  // Cross-check the annual coverage label against the actual archived
+  // partitions, preserving the default exclusion of optional API observations.
+  const fuelDir=new URL("../artifacts/lamezia-trasparente/public/fuel/",import.meta.url);
+  const fuelNames=JSON.parse(await readFile(new URL("index.json",fuelDir),"utf8"));
+  const fuelYear=fuelNames.at(-1).slice(0,4);
+  const fuelToday=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  async function expectedFuelYear(year,withApi=false) {
+    const dates=new Map();
+    for(const name of fuelNames.filter(name=>name.startsWith(year))) {
+      const partition=JSON.parse(gunzipSync(await readFile(new URL(name+".bin",fuelDir))).toString());
+      for(const date of Object.keys(partition)) if(date.startsWith(year)) dates.set(date,name);
+    }
+    const through=year===fuelToday.slice(0,4)?fuelToday:year+"-12-31";
+    const count=[...dates].filter(([date,name])=>date<=through&&(withApi||name!=="2026_0api")).length;
+    const days=(Date.parse(through)-Date.parse(year+"-01-01"))/86400000+1;
+    return year+" · "+count+"/"+days+" giorni in archivio"+(year===fuelToday.slice(0,4)?" al "+through.split("-").reverse().join("/"):"");
+  }
+  await request(session + "/url", "POST", {url:app+"/opendata/carburanti"});
+  const yearSelector='.fuel select[aria-label="Anno"]';
+  const coverageLabel=".fuel .year-coverage";
+  const latestFuelCoverage=await expectedFuelYear(fuelYear);
+  await until("MIMIT annual actual coverage",()=>run(`
+    const label=document.querySelector(arguments[0]),pump=document.querySelector(".fuel .pump");
+    return Boolean(label?.textContent.includes(arguments[1]) && innerWidth===390 &&
+      document.documentElement.scrollWidth<=innerWidth+1 &&
+      label.getBoundingClientRect().right<=pump.getBoundingClientRect().left+1);
+  `,[coverageLabel,latestFuelCoverage]));
+  await checkLayout(yearSelector);
+  const previousFuelYear=String(Number(fuelYear)-1);
+  if(fuelNames.some(name=>name.startsWith(previousFuelYear))) {
+    await run(`
+      const select=document.querySelector(arguments[0]);select.value=arguments[1];
+      select.dispatchEvent(new Event("change",{bubbles:true}));return select.value;
+    `,[yearSelector,previousFuelYear]);
+    const previousFuelCoverage=await expectedFuelYear(previousFuelYear);
+    await until("MIMIT past year calendar denominator",()=>run(`
+      const label=document.querySelector(arguments[0]),pump=document.querySelector(".fuel .pump");
+      return Boolean(label?.textContent.includes(arguments[1]) && document.documentElement.scrollWidth<=innerWidth+1 &&
+        label.getBoundingClientRect().right<=pump.getBoundingClientRect().left+1);
+    `,[coverageLabel,previousFuelCoverage]));
+    if(previousFuelYear==="2026"&&fuelNames.includes("2026_0api")) {
+      const toggle='.fuel input[type="checkbox"]';
+      await until("Optional API coverage toggle",()=>has(toggle));
+      await tap(toggle);
+      const integratedFuelCoverage=await expectedFuelYear(previousFuelYear,true);
+      await until("Optional observations change archive numerator, not denominator",()=>run(`
+        return document.querySelector(arguments[0])?.textContent.includes(arguments[1]);
+      `,[coverageLabel,integratedFuelCoverage]));
+    }
+  }
+  console.log("Mobile Chrome 390px: fuel archive coverage uses real dated partitions, current elapsed calendar and optional API switch.");
+
   const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
@@ -2405,6 +2536,36 @@ try {
   `, [contractCopy]));
   console.log("Mobile Chrome 390px: dated public contract snapshot, official source and exact CIG search with a touch target.");
 
+  // A location profile must open the precise record, not the generic supplier list.
+  const civicEdition = JSON.parse(await readFile(new URL("../artifacts/lamezia-trasparente/dist/public/data/atlante-civico.json", import.meta.url), "utf8"));
+  const procurement = civicEdition.archiveIndex.references.find(r => r.archive === "gare" && r.href.startsWith("/temi?rif=") && r.source?.startsWith("/contratti/"));
+  assert.ok(procurement, "Requires a real public procurement reference with a documented place");
+  const procurementPlace = procurement.links[0].id;
+  const procurementSection = 'details[data-archive="gare"]';
+  const procurementOuter = 'details.tm-relations:has(> ' + procurementSection + ') > summary';
+  const procurementSummary = procurementSection + ' > summary';
+  const procurementLink = procurementSection + ' a[href="' + procurement.href + '"]';
+  await request(session + "/url", "POST", { url: app + "/temi?luogo=" + encodeURIComponent(procurementPlace) });
+  await until("Procurement archive in the selected place", () => has(procurementOuter));
+  await checkLayout(procurementOuter); await tap(procurementOuter);
+  await checkLayout(procurementSummary); await tap(procurementSummary);
+  await until("Exact procurement link in the open archive", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return link?.getClientRects().length > 0 && link.closest("li")?.querySelector("small a")?.getAttribute("href") === arguments[1];
+  `, [procurementLink, procurement.source]));
+  await checkLayout(procurementLink);
+  const procurementSource = procurementSection + ' li:has(a[href="' + procurement.href + '"]) small a';
+  await checkLayout(procurementSource);
+  await tap(procurementLink);
+  await until("Focused procurement reference, original dossier and no overflow", async () =>
+    new URL(await request(session + "/url")).searchParams.get("rif") === new URL(procurement.href, app).searchParams.get("rif") &&
+    await run(`
+      const selected = document.querySelector('.ct-entry[data-focused="true"]');
+      return selected?.querySelector("h3 a")?.getAttribute("href") === arguments[0] &&
+        selected.querySelector("details")?.open && document.documentElement.scrollWidth <= innerWidth + 1;
+    `, [procurement.source]));
+  console.log("Mobile Chrome 390px: precise procurement reference from the location, source retained and 44px touch targets.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
   const pnrrHeader = ".pnrr-heading";
   const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';
@@ -2424,6 +2585,31 @@ try {
         link.parentElement.innerText.includes("non aggiorna le schede OpenCUP");
     `, [regisLink]), true, "Source link and limitation must be reachable from the first view");
     console.log("Mobile Chrome 390px: ReGiS source link in first view, separate from OpenCUP, without horizontal overflow.");
+  }
+
+  // Verify a real retained copy before opening any detailed source dossier.
+  const pnrrSnapshot=JSON.parse(await readFile(new URL("../data/public/canonical/civic-snapshot.json",import.meta.url),"utf8")).pnrr;
+  const staleCup=pnrrSnapshot.projects.find(p=>p.opencup&&p.opencup_acquisition?.status==="stale");
+  if(staleCup) {
+    const row='.pnrr-row[id="pnrr-project-'+staleCup.cup+'"]';
+    const badge=row+" .pnrr-opencup-state";
+    await until("Visible retained OpenCUP status before dossier",()=>run(`
+      const node=document.querySelector(arguments[0]),card=node?.closest("article");
+      return Boolean(node?.textContent.includes("OpenCUP: copia da aggiornare") &&
+        node.getBoundingClientRect().width>0 && !card?.querySelector(".pnrr-dossier")?.open &&
+        document.documentElement.scrollWidth<=innerWidth+1);
+    `,[badge]));
+    const toggle=row+" .pnrr-dossier > summary";
+    await checkLayout(toggle);await tap(toggle);
+    const summary=row+' details[data-testid^="pnrr-opencup-"] > summary';
+    await until("Retained OpenCUP edition visible in the closed source detail",()=>run(`
+      const header=document.querySelector(arguments[0]),details=header?.closest("details");
+      return Boolean(header?.innerText.includes("OpenCUP: copia da aggiornare") &&
+        header.innerText.includes("copia acquisita il") && !details?.open &&
+        document.documentElement.scrollWidth<=innerWidth+1);
+    `,[summary]));
+    await checkLayout(summary);
+    console.log("Mobile Chrome 390px: OpenCUP retained copy status is visible before dossier and source detail expansion.");
   }
 
   await request(session, "DELETE");

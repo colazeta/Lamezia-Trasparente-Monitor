@@ -1,0 +1,6 @@
+variabile;tipo;descrizione
+comune_istat;testo;Codice ISTAT di Lamezia Terme. Conservare lo zero iniziale.
+componenti;testo;Numero di componenti da 1 a 5 o classe aperta 6+ (sei o più).
+anno;AAAA;Anno di riferimento al 31 dicembre
+famiglie;intero;Famiglie nella classe. Campi ISTAT da PF3 a PF8 in ordine crescente.
+quota_percentuale;decimale;Famiglie della classe divise per il totale e moltiplicate per 100. Separatore decimale punto.

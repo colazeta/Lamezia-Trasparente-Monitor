@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { NEWS_BRANCHES, RELEASES, UPCOMING } from "@/data/novita";
-import { PERSONAL_PATHS, PUBLIC_INDEXABLE_PATHS } from "@/data/publicRoutes";
+import { PERSONAL_PATHS, PUBLIC_INDEXABLE_PATHS, PUBLIC_LINKABLE_DETAIL_PATHS } from "@/data/publicRoutes";
 import { newsLanes } from "@/lib/newsLanes";
 import { DATED_CHECK_DAYS, daysAfter } from "@/lib/scadenze";
 import { matches } from "@/pages/exploreIndex";
@@ -42,7 +42,7 @@ describe("l’elenco delle novità", () => {
   });
 
   it("apre solo pagine pubbliche", () => {
-    const paths = [...PUBLIC_INDEXABLE_PATHS, ...PERSONAL_PATHS].map((path) =>
+    const paths = [...PUBLIC_INDEXABLE_PATHS, ...PUBLIC_LINKABLE_DETAIL_PATHS, ...PERSONAL_PATHS].map((path) =>
       path.replace(/(.)\/$/, "$1"),
     );
     for (const { href, title } of RELEASES)

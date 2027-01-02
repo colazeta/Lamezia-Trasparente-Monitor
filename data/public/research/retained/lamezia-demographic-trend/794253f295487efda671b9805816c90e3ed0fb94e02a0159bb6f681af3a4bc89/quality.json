@@ -1,0 +1,12 @@
+{
+  "rows": 8,
+  "uniqueKeys": 8,
+  "nulls": {
+    "comune_istat": 0,
+    "anno": 0,
+    "residenti": 0,
+    "stato": 8
+  },
+  "periodsContiguous": true,
+  "dataSha256": "a6be67c2e580b892799b8ccc78471cc1a34b9d314fb99c7d75f76be013dcaa8f"
+}

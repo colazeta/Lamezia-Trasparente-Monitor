@@ -5,11 +5,13 @@ import { Themes } from "@/pages/Themes";
 import { buildCivicIndex } from "../../../../lib/civic-atlas/src";
 import { geoEntity } from "../../../../lib/civic-atlas/src/geography";
 import { liveInputs } from "@/lib/civicLive";
+import { codedReferences } from "@/lib/civicCodes";
+import awards from "@/data/generated/incarichimetroAwards.json";
 import type { Report } from "@workspace/api-client-react";
 
 vi.mock("@/lib/civicAtlas", async (original) => ({
   ...(await original<typeof import("@/lib/civicAtlas")>()),
-  useCivicAtlas: () => ({ data: index, refreshing: false }),
+  useCivicAtlas: () => ({ data: activeIndex, refreshing: false }),
 }));
 
 const sources = [{ url: "https://example.org/atto", label: "Atto comunale" }];
@@ -48,7 +50,11 @@ const index = buildCivicIndex(
 const quietStreet = geoEntity("anncsu:1245041")!;
 index.places[quietStreet.id] = quietStreet;
 
-afterEach(() => window.history.replaceState({}, "", "/"));
+let activeIndex = index;
+afterEach(() => {
+  activeIndex = index;
+  window.history.replaceState({}, "", "/");
+});
 describe("Atlante dei temi", () => {
   it("counts unique references, filters years and months, and keeps the selected place in the map", async () => {
     window.history.replaceState({}, "", "/temi");
@@ -143,6 +149,27 @@ describe("Atlante dei temi", () => {
     });
     expect(screen.queryAllByRole("article")).toHaveLength(0);
     expect(screen.getByText(/Nessun riferimento disponibile/)).toBeVisible();
+  });
+  it("opens the exact procurement reference from the location profile, with its source", () => {
+    const cig = awards.records[0].cig;
+    const id = "contratto:" + cig;
+    activeIndex = buildCivicIndex([
+      { id, kind: "contratto", title: "Gara di prova a Nicastro", href: "/contratti/fixture", sources },
+      { id: "atto:unrelated", kind: "atto", title: "Altro atto a Nicastro", href: "/albo", sources },
+    ], "codes");
+    activeIndex.archiveIndex = codedReferences(activeIndex);
+    window.history.replaceState({}, "", "/temi?luogo=quartiere%3Anicastro");
+    render(<Themes />);
+    fireEvent.click(screen.getByText(/^Altri archivi · 1 scheda$/));
+    fireEvent.click(screen.getByText(/^Incarichimetro · gare · 1$/));
+    const link = screen.getByRole("link", { name: "Gara " + cig });
+    expect(link).toHaveAttribute("href", "/temi?rif=" + encodeURIComponent(id));
+    expect(link.closest("li")).toHaveTextContent("Codice identificativo della gara");
+    expect(within(link.closest("li")!).getByRole("link", { name: "Fonte" })).toHaveAttribute("href", "/contratti/fixture");
+    fireEvent.click(link);
+    expect(window.location.search).toBe("?rif=" + encodeURIComponent(id));
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("article")).toHaveTextContent("Gara di prova a Nicastro");
   });
   it("keeps the localisation filter across the two atlases and explains unresolved references", () => {
     window.history.replaceState({}, "", "/temi");

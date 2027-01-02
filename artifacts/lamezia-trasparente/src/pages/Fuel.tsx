@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 import "./fuel.css";
+import { fuelYearCoverage } from "../lib/fuelYearCoverage";
 type Row = [
   string,
   string,
@@ -222,6 +223,7 @@ export function Fuel() {
       active = false;
     };
   }, [year, index, withApi]);
+  const coverage = fuelYearCoverage(year, Object.keys(data));
   const key = fuel + " " + mode,
     dates = Object.keys(data)
       .filter((d) => data[d]![key])
@@ -384,10 +386,14 @@ export function Fuel() {
         <div className="wrap">
           <div className="cap">Lamezia Terme</div>
           <h1>Carburanti</h1>
-          <small>
+          <small className="year-coverage">
             {year}
-            {Object.keys(data).length > 0 &&
-              ` · ${Object.keys(data).length} giorni rilevati`}
+            {coverage && coverage.observed > 0 && (
+              <>
+                {` · ${coverage.observed}/${coverage.elapsed} giorni in archivio`}
+                {coverage.current && ` al ${stamp(coverage.through)}`}
+              </>
+            )}
           </small>
           <svg className="pump" viewBox="0 0 130 145" aria-hidden="true">
             <circle cx="67" cy="82" r="60" fill="var(--fuel-sun)" />
@@ -730,7 +736,10 @@ export function Fuel() {
           </a>{" "}
           · IODL 2.0
           <details>
-            <summary>Copertura e metodo</summary>Prezzi in euro al litro
+            <summary>Copertura e metodo</summary>
+            Il conteggio annuale riguarda tutti i carburanti e le fonti selezionate.
+            Per l’anno corrente il denominatore è il numero di giorni civili trascorsi, non l’intero anno.
+            Prezzi in euro al litro
             comunicati fino a otto giorni prima. Una riga per codice MIMIT,
             giorno, prodotto e modalità. Esclusi i prodotti premium. Mediane
             senza pesi per volume. Provincia e regione includono Lamezia. La

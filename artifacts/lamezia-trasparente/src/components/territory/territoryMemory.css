@@ -426,3 +426,15 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+/* Direct procurement references need the full row as a touch target, even on narrow screens. */
+.tm-relations [data-archive="gare"] li > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.tm-relations [data-archive="gare"] small a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
