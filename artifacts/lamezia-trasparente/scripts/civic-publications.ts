@@ -293,24 +293,42 @@ function projectGeography(
         /adesione allo stato civile digitale/i.test(project.title)))
   )
     return { geoHints, citywide: true };
-  // The municipal act describes the functional scope of 18 digital services.
-  // It is independent of the retained OpenCUP copy, which may be stale.
-  const cloudAct =
-    "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/digitale/attopubblicato_2023_3_1159.pdf";
-  if (
-    cup === "C81C22001090006" &&
-    project.attuatore === "Comune di Lamezia Terme" &&
-    project.source_url ===
-      "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr/3226" &&
-    /abilitazione al cloud per le PA locali/i.test(project.title) &&
-    project.attachments?.some((a) => a.url === cloudAct)
-  )
+  // Reviewed municipal documents establish scope independently of retained
+  // OpenCUP copies. An entire network is not evidence of each installation.
+  const municipalScopes = [
+    {
+      cup: "C81C22001090006",
+      page: "3226",
+      title: /abilitazione al cloud per le PA locali/i,
+      act: "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/digitale/attopubblicato_2023_3_1159.pdf",
+      pdfPage: 1,
+      label: "Comune · determina R.G. 1159 del 07/11/2023 · migrazione cloud di 18 servizi, pag. 1",
+    },
+    {
+      cup: "C81E23000070006",
+      page: "3311",
+      title: /raccolta differenziata città di lamezia terme attraverso strutture intelligenti/i,
+      act: "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/miglioramento-raccolta-differenziata-citt-di-lamezia-terme-attraverso-strutture-intelligenti/copia_delibera_n_190_prop_2025_1657_1.pdf",
+      pdfPage: 2,
+      label: "Comune · D.G.C. 190 del 04/06/2025 · rete comunale, siti puntuali non attestati, pag. 2 (CUP a pag. 4)",
+    },
+  ] as const;
+  const municipalScope = municipalScopes.find(
+    (entry) =>
+      entry.cup === cup &&
+      project.attuatore === "Comune di Lamezia Terme" &&
+      project.source_url ===
+        "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr/" + entry.page &&
+      entry.title.test(project.title) &&
+      project.attachments?.some((a) => a.url === entry.act),
+  );
+  if (municipalScope)
     return {
       geoHints,
       citywide: true,
       scopeSource: {
-        label: "Comune · determina R.G. 1159 del 07/11/2023 · migrazione cloud di 18 servizi, pag. 1",
-        url: cloudAct + "#page=1",
+        label: municipalScope.label,
+        url: municipalScope.act + "#page=" + municipalScope.pdfPage,
       },
     };
   const oc = project.opencup;

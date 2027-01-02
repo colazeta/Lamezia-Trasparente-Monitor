@@ -133,6 +133,32 @@ test("the municipal cloud act establishes functional scope without reusing a sta
   assert.deepEqual(fresh.geoHints, []);
 });
 
+test("the approved waste-service network has documented municipal scope, not individual installation sites", () => {
+  const cup = "C81E23000070006";
+  const act = "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/miglioramento-raccolta-differenziata-citt-di-lamezia-terme-attraverso-strutture-intelligenti/copia_delibera_n_190_prop_2025_1657_1.pdf";
+  const fixture = structuredClone(snapshot);
+  const project = fixture.pnrr.projects.find((p) => p.cup === cup)!;
+  project.opencup_acquisition.status = "stale";
+  project.opencup_acquisition.fallback_used = true;
+  const row = read(fixture)(cup);
+  assert.equal(row.citywide, true);
+  assert.deepEqual(row.geoHints, []);
+  assert.ok(row.sources.some((s) => s.url === act + "#page=2" && s.label.includes("CUP a pag. 4") && s.label.includes("siti puntuali non attestati")));
+  assert.ok(!row.sources.some((s) => s.label.startsWith("OpenCUP")));
+  assert.deepEqual(row.funding, projectFunding(project));
+  const originalAttachments = project.attachments;
+  project.attachments = originalAttachments.filter((a) => a.url !== act);
+  assert.equal(read(fixture)(cup).citywide, undefined);
+  assert.ok(!read(fixture)(cup).sources.some((s) => s.url === act + "#page=2"));
+  project.attachments = originalAttachments;
+  const originalTitle = project.title;
+  project.title = "Fornitura non corrispondente";
+  assert.equal(read(fixture)(cup).citywide, undefined);
+  project.title = originalTitle;
+  project.attuatore = "Regione Calabria";
+  assert.equal(read(fixture)(cup).citywide, undefined);
+});
+
 test("only primary CUP records carry the PNRR shares and the dated Italia Domani source", () => {
   const rows = publications(snapshot);
   const funded = rows.filter((row) => row.funding);
