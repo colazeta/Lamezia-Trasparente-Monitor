@@ -125,6 +125,26 @@
   --oggi-divider: hsl(213 18% 38%);
   --oggi-axis: hsl(205.00 42.86% 89.02%);
 }
+/* Identify the independent project before the municipal cards, outside
+   both seasonal illustrations and the two-column daily grid. */
+.home-origin {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 5vw, 2rem);
+}
+.home-origin a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: hsl(var(--foreground));
+  font-size: var(--type-14);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.home-origin a:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+@media (min-width: 64rem) { .home-origin { padding-inline: 3.5rem; } }
 .home-today{display:grid;grid-template-columns:minmax(0,1fr);margin:auto;max-width:78rem;--ink:hsl(var(--primary))}
 .home-today section{min-width:0;padding:1.15rem clamp(1rem,5vw,2rem) .6rem}
 .home-today .home-today-head{min-height:44px;margin-bottom:.5rem}

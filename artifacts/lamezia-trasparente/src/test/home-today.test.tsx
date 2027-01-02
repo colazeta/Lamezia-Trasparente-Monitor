@@ -35,6 +35,11 @@ describe("the page of the day", () => {
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
     expect(screen.getByText("martedì 10 marzo")).toBeVisible();
+    const identity = screen.getByRole("link", { name: /Progetto civico indipendente dal Comune/ });
+    expect(identity).toBeVisible();
+    expect(identity).toHaveAttribute("href", "/chi-siamo");
+    const weekly = screen.getByRole("heading", { name: "Questa settimana" });
+    expect(identity.compareDocumentPosition(weekly) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(
       screen.getAllByRole("heading").map((heading) => heading.textContent),
     ).toEqual(["Oggi a Lamezia.", "Questa settimana", "Dal Comune"]);
