@@ -22,6 +22,16 @@ Si usano soltanto identità esplicitamente riconciliate del tipo contratto;
 il collegamento alla scheda di origine rimane disponibile. Un CIG assente dal
 repertorio o citato soltanto in un atto non acquisisce un nuovo luogo.
 Il conteggio degli atti e gli importi non cambiano.
+La copertura cittadina distingue per gare e pagamenti: luogo da localizzare,
+ambito comunale, assenza di sede specifica, localizzazione limitata,
+identità assente, tipo diverso, finanziamento non riconciliato o rimando
+non pubblicabile. I motivi sono disgiunti e si sommano esattamente agli
+identificativi esaminati senza collegamento; si pubblicano solo aggregati.
+Le ambiguità degli altri archivi rimangono un conteggio separato. Per le
+76 posizioni CIG e le 5 CUP da localizzare dell’edizione del 2 gennaio 2027
+servono fonti sul luogo dell’intervento, non la sede dell’operatore. Un
+documento di un singolo lotto non localizza l’intero progetto multisito.
+
 
 Le fasi qualificano il singolo riferimento. Un progetto può avere più atti con fasi e date diverse. Una liquidazione, la risoluzione di una segnalazione o l’assenza di aggiornamenti non certificano la fine dei lavori.
 
