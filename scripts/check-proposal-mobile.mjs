@@ -1056,6 +1056,28 @@ try {
   }
   console.log("Mobile Chrome 390px: global PGTU search from Home, same-page CIS Volare and PRT search links reveal exact distinct headings.");
 
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const demographicPath="/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+  for(const [query,fragment] of [["paese di nascita","paese-nascita"],["cittadinanza straniera","cittadinanza"],["nati all’estero","paese-nascita"]]) {
+    await until("Demographic global search ready for "+query,()=>run(`
+      const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
+      const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+    `,[trigger]));
+    await checkLayout(trigger);await tap(trigger);
+    await until("Demographic search input",()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+    const target=`[role="option"][data-value="section:${demographicPath}#${fragment}"]`;
+    await until("Exact demographic search result "+query,()=>has(target));await checkLayout(target);await tap(target);
+    await until("Demographic search lands on "+fragment,()=>run(`
+      const target=document.getElementById(arguments[0]);const heading=target?.querySelector("h2,h3")?.getBoundingClientRect();
+      const header=document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash==="#"+arguments[0] && new URLSearchParams(location.search).get("dataset")==="lamezia-demographic-trend" && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && !document.querySelector('[role="dialog"]'));
+    `,[fragment]));
+  }
+  console.log("Mobile Chrome 390px: global demographic searches reach birthplace and citizenship exactly from Home and switch between the two without confusing them.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: 'if (location.pathname.startsWith("/esplora/decisioni")) Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
