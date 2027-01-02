@@ -44,6 +44,8 @@ const RENT_FORM = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/all-a-mod
 const RENT_COURT = "https://www.cortecostituzionale.it/scheda-pronuncia/2018/166";
 const POVERTY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2102561";
 const WELFARE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2101326";
+const WELFARE_REPORT_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/la-persona-al-centro";
+const WELFARE_REPORT_CHECKED = "2027-01-02";
 const WELFARE_TRAINING_START = "2027-01-29";
 const WELFARE_TRAINING_NOTICE = "https://comune.lamezia-terme.cz.it/it/eventi/738868";
 const FEES_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2100240";
@@ -342,7 +344,7 @@ function BusinessDamageContributionNotice() {
 
 // Both the short agenda and the full notices must use the same local validity
 // window. The end of an office-hours notice is not an application deadline.
-function HousingRentUpdate() {
+function HousingRentUpdate({ now = new Date() }: { now?: Date } = {}) {
   return (
     <section id={SERVICE_FRAGMENT_IDS.housing} aria-labelledby="housing-rent-title" className="service-notice">
       <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={HOUSING_UPDATE_DATE}>15 dicembre 2026</time></p>
@@ -361,6 +363,17 @@ function HousingRentUpdate() {
       <a className={sourceClass} href={HOUSING_NOTICE}>
         Leggi l’aggiornamento del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
       </a>
+      {romeDay(now) >= WELFARE_REPORT_CHECKED && <>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          <strong className="text-foreground">Due conteggi, non due aggiornamenti di pagamento.</strong>{" "}
+          Il comunicato sul Report welfare del <time dateTime="2026-12-29">29 dicembre</time> indica
+          168 nuclei nel programma e 12 mesi di copertura; l’avviso sulle liquidazioni del 15 dicembre
+          riguarda 166 nuclei. Il comunicato non chiarisce la differenza né attesta altri accrediti.
+        </p>
+        <a className={sourceClass} href={WELFARE_REPORT_NOTICE}>
+          Comunicato del 29 dicembre <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </>}
     </section>
   );
 }
@@ -490,7 +503,7 @@ function PovertyServiceUpdate() {
   );
 }
 
-function WelfareTablesUpdate() {
+function WelfareTablesUpdate({ now = new Date() }: { now?: Date } = {}) {
   return (
     <section id={SERVICE_FRAGMENT_IDS.welfare} aria-labelledby="welfare-tables-title" className="service-notice">
       <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={WELFARE_UPDATE_DATE}>24 dicembre 2026</time></p>
@@ -506,6 +519,21 @@ function WelfareTablesUpdate() {
       <a className={sourceClass} href={WELFARE_NOTICE}>
         Consulta l’avviso ufficiale <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
       </a>
+      {romeDay(now) >= WELFARE_REPORT_CHECKED && <>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Nel comunicato del <time dateTime="2026-12-29">29 dicembre</time> il Comune indica
+          <strong className="text-foreground"> 5 tavoli e 41 ammissioni</strong> ai lavori
+          (non necessariamente 41 enti distinti). Non sono riportate le prossime date.
+        </p>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Nello stesso comunicato: 311 alunni con assistenza specialistica (a.s. 2026/27);
+          520 famiglie e 1.433 persone interessate dall’Assegno di inclusione (gennaio–aprile 2026);
+          174 progetti di vita, 156 firmati. Indicatori con periodi diversi, non sommabili.
+        </p>
+        <a className={sourceClass} href={WELFARE_REPORT_NOTICE}>
+          Comunicato del 29 dicembre sui dati 2026 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </>}
     </section>
   );
 }
@@ -748,7 +776,7 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
         </a>
       </div>
       <div className="service-list">
-        {visible.map(({ key, Content }) => key === "schoolEnrollment" ? <SchoolEnrollmentNotice key={key} now={now} /> : <Content key={key} />)}
+        {visible.map(({ key, Content }) => key === "schoolEnrollment" ? <SchoolEnrollmentNotice key={key} now={now} /> : key === "housing" ? <HousingRentUpdate key={key} now={now} /> : key === "welfare" ? <WelfareTablesUpdate key={key} now={now} /> : <Content key={key} />)}
       </div>
     </div>
   );
