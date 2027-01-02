@@ -344,7 +344,7 @@ function BusinessDamageContributionNotice() {
 
 // Both the short agenda and the full notices must use the same local validity
 // window. The end of an office-hours notice is not an application deadline.
-function HousingRentUpdate({ now }: { now: Date }) {
+function HousingRentUpdate({ now = new Date() }: { now?: Date } = {}) {
   return (
     <section id={SERVICE_FRAGMENT_IDS.housing} aria-labelledby="housing-rent-title" className="service-notice">
       <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={HOUSING_UPDATE_DATE}>15 dicembre 2026</time></p>
@@ -503,7 +503,7 @@ function PovertyServiceUpdate() {
   );
 }
 
-function WelfareTablesUpdate({ now }: { now: Date }) {
+function WelfareTablesUpdate({ now = new Date() }: { now?: Date } = {}) {
   return (
     <section id={SERVICE_FRAGMENT_IDS.welfare} aria-labelledby="welfare-tables-title" className="service-notice">
       <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={WELFARE_UPDATE_DATE}>24 dicembre 2026</time></p>
