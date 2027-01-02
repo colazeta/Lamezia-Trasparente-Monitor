@@ -1,3 +1,4 @@
+import { BandoRiuso } from "@/components/beni/BandoRiuso";
 import { BeniSullaMappa } from "@/components/beni/BeniSullaMappa";
 import { ImmobiliConfiscati } from "@/components/beni/ImmobiliConfiscati";
 import { SchedaRiuso } from "@/components/beni/SchedaRiuso";
@@ -19,6 +20,7 @@ export function BeniConfiscati() {
           ))}
         </div>
       </section>
+      <BandoRiuso />
       <ImmobiliConfiscati />
       <BeniSullaMappa />
       <CivicMonitorReturn percorso="riuso" />

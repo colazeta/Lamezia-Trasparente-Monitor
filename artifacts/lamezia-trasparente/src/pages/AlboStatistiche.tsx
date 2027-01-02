@@ -105,14 +105,14 @@ function Settimane({
               key={riga.lunedi}
               type="button"
               disabled={!riga.atti}
-              data-letta={riga.letta}
+              data-letta={riga.conAttiInArchivio}
               data-attiva={riga === scelta}
-              aria-label={`Settimana dal ${giornoMese.format(inizio)}: ${riga.letta ? atti(riga.atti) : "non letta"}`}
+              aria-label={`Settimana dal ${giornoMese.format(inizio)}: ${riga.conAttiInArchivio ? atti(riga.atti) : "assenza non verificata"}`}
               onMouseEnter={() => setAttiva(i)}
               onFocus={() => setAttiva(i)}
               onClick={() => apriMese(riga.lunedi.slice(0, 7))}
             >
-              <i style={{ height: `${riga.letta ? (100 * riga.atti) / massimo : 100}%` }} />
+              <i style={{ height: `${riga.conAttiInArchivio ? (100 * riga.atti) / massimo : 100}%` }} />
               <span aria-hidden="true">{nuovo ? mese.format(inizio) : ""}</span>
             </button>
           );
@@ -120,11 +120,11 @@ function Settimane({
       </div>
       <p aria-live="polite">
         <b>Dal {giornoMese.format(new Date(scelta.lunedi))}</b>{" "}
-        {scelta.letta ? atti(scelta.atti) : "settimana non letta"}
+        {scelta.conAttiInArchivio ? atti(scelta.atti) : "assenza non verificata"}
       </p>
-      {righe.some((r) => !r.letta) && (
+      {righe.some((r) => !r.conAttiInArchivio) && (
         <p className="albo-chiave">
-          <i data-letta="false" /> Settimane non lette: gli atti c’erano, a noi mancano.
+          <i data-letta="false" /> Settimane senza atti nell’archivio: non sappiamo se il Comune ne ha pubblicati.
         </p>
       )}
     </section>
@@ -206,11 +206,15 @@ function Lettura({ anno }: { anno: string }) {
   const ultimo = blocchi.at(-1)?.a ?? 0;
   return (
     <section className="albo-lettura">
-      <h2>Quanto registro abbiamo letto</h2>
-      <p>
-        <strong>{percento(letti, ultimo)}</strong> {numero.format(letti)} numeri su{" "}
-        {numero.format(ultimo)} del {anno}
-      </p>
+      <h2>Numeri presenti nell’archivio</h2>
+      {ultimo > 0 ? (
+        <p>
+          <strong>{percento(letti, ultimo)}</strong> {numero.format(letti)} numeri su{" "}
+          {numero.format(ultimo)} del {anno}
+        </p>
+      ) : <p>Nessun numero osservato per il {anno}.</p>}
+      <p>La quota riguarda tutta la copia annuale fino all’ultimo numero osservato, non dimostra la completezza dell’Albo.</p>
+      {ultimo > 0 && (<>
       <ol>
         {blocchi.map(({ da, a, letti: n }) => (
           <li
@@ -226,9 +230,10 @@ function Lettura({ anno }: { anno: string }) {
       </ol>
       <p className="albo-chiave">
         <span>n. 1</span>
-        <span>Ogni quadro vale cento numeri</span>
+        <span>Ogni quadro: fino a cento numeri</span>
         <span>n. {numero.format(ultimo)}</span>
       </p>
+      </>)}
     </section>
   );
 }
@@ -256,7 +261,7 @@ export function AlboStatistiche({
         <>
           <dl className="albo-cifre">
             <div>
-              <dt>al giorno, in media</dt>
+              <dt>per giorno con atti, in media</dt>
               <dd>{numero.format(Math.round(records.length / giorni.length))}</dd>
             </div>
             <div>
@@ -271,7 +276,7 @@ export function AlboStatistiche({
               <div>
                 <dt>
                   <button type="button" onClick={() => vai({ cig: "1", vista: "" })}>
-                    legati a un contratto
+                    con CIG riportato
                   </button>
                 </dt>
                 <dd>{numero.format(conCig)}</dd>

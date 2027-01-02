@@ -1,10 +1,14 @@
 import { ExternalLink } from "lucide-react";
+import { useEffect } from "react";
 
 import { SourceLink } from "@/components/civic/SourceLink";
-import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
+import { ispraWasteSnapshot as waste, ispraWasteTerritorialComparison as comparison } from "@/data/ispraWasteSnapshot";
 import { DATED_CHECK_DAYS, daysAfter, isCurrent } from "@/lib/scadenze";
 
 const percent = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const comparisonPercent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const deltaPercent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
+const comparisonMatchesMunicipalYears = comparison.years.every((year, index) => Number(year) === [waste.previous.year, waste.current.year][index]);
 const tonnes = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const sourceDate = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" });
 const WASTE_OPERATOR_REPORT =
@@ -40,12 +44,38 @@ const WASTE_ZONE_CALENDARS = [
 const BENEFITS_VALIDITY = { until: "2027-12-31" };
 // Dal 2027 una nuova DSU riguarda l’ISEE 2027.
 const ISEE_2026_VALIDITY = { until: "2026-12-31" };
-const TARI_CHECKED_ON = "2026-12-12";
-const TARI_VALIDITY = { until: daysAfter(TARI_CHECKED_ON, DATED_CHECK_DAYS) };
+const TARI_CHECKED_ON = "2026-12-30";
+const TARI_VALIDITY = { from: TARI_CHECKED_ON, until: daysAfter(TARI_CHECKED_ON, DATED_CHECK_DAYS) };
+const TARI_PREVIOUS_VALIDITY = { from: "2026-12-12", until: "2026-12-29" };
+const TARI_COUNCIL_REPORT =
+  "https://www.lametino.it/ultime/consiglio-comunale-di-lamezia-conferma-aliquote-irpef-imu-e-tari-approvate-anche-alcune-variazioni-di-bilancio.html";
 const LINK_CLASS =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {}) {
+  const tariUpdated = isCurrent(TARI_VALIDITY, now);
+  useEffect(() => {
+    const id = "opendata-waste-calendars";
+    let frame = 0;
+    function reveal() {
+      if (window.location.hash !== `#${id}`) return;
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        if (window.location.hash === `#${id}`) {
+          document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+        }
+      });
+    }
+    // The lazy component may mount after fragment navigation. Wouter
+    // pushState also handles the shortcut from an already-open climate view.
+    // Native fragment links scroll by themselves; do not scroll twice.
+    reveal();
+    window.addEventListener("pushState", reveal);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pushState", reveal);
+    };
+  }, []);
   return (
     <section
       aria-labelledby="opendata-waste-sources"
@@ -140,16 +170,34 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
           </div>
         </div>
       </details>}
-      {isCurrent(TARI_VALIDITY, now) && <div id="rifiuti-tari-2027" className="mb-4 border-t border-border pt-3">
+      {(tariUpdated || isCurrent(TARI_PREVIOUS_VALIDITY, now)) && <div id="rifiuti-tari-2027" className="mb-4 border-t border-border pt-3">
         <h3 className="text-sm font-semibold">TARI 2027: tariffe definitive non confermate</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le
-          tariffe 2026. Al 12 dicembre sul portale del MEF non risultano delibere
-          TARI 2027 di Lamezia. Per
-          importo e scadenza vale l’avviso di pagamento del Comune.
-        </p>
+        {tariUpdated ? <>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Secondo il Lametino, il 28 dicembre il Consiglio ha confermato provvisoriamente le tariffe 2026
+            (14 favorevoli e 8 contrari).
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Al 30 dicembre sul portale del MEF non risultano delibere TARI 2027 di Lamezia.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Il testo definitivo non è stato verificato. Per importo e scadenza vale l’avviso
+            di pagamento del Comune.
+          </p>
+        </> : <>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le tariffe 2026.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Al 12 dicembre sul portale del MEF non risultano delibere TARI 2027 di Lamezia.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Per importo e scadenza vale l’avviso di pagamento del Comune.
+          </p>
+        </>}
         <div className="flex flex-wrap gap-x-4">
           <SourceLink className={LINK_CLASS} href={MUNICIPAL_TARI_PROPOSAL} now={now}>Proposta di Giunta n. 287</SourceLink>
+          {tariUpdated && <a className={LINK_CLASS} href={TARI_COUNCIL_REPORT}>Resoconto del Consiglio (il Lametino)</a>}
           <a className={LINK_CLASS} href={MEF_TARI_2027}>Verifica le delibere 2027 (MEF)</a>
         </div>
       </div>}
@@ -167,6 +215,43 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
       <p className="mt-1 text-xs text-muted-foreground">
         Verificato il <time dateTime={waste.retrievedOn}>{sourceDate.format(new Date(waste.retrievedOn))}</time>.
       </p>
+      {comparisonMatchesMunicipalYears && <div className="mt-3 rounded-lg border border-border p-3" aria-labelledby="waste-territorial-comparison">
+        <h4 id="waste-territorial-comparison" className="text-sm font-semibold">Confronto 2024–2025</h4>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Quota della raccolta differenziata sul totale dei rifiuti urbani. Variazione di Lamezia: {deltaPercent.format(Math.round((waste.current.percent - waste.previous.percent) * 10) / 10)} punti percentuali.
+        </p>
+        <table className="mt-2 w-full table-fixed text-sm" aria-labelledby="waste-territorial-comparison">
+          <thead>
+            <tr className="border-b border-border text-left">
+              <th scope="col" className="w-1/2 py-2 pr-1">Territorio</th>
+              {comparison.years.map(year => <th scope="col" key={year} className="py-2 text-right tabular-nums">{year}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {[{ level: "municipality", name: "Lamezia Terme", values: [waste.previous, waste.current] }, ...comparison.areas].map(area => (
+              <tr key={area.level} className="border-b border-border last:border-b-0">
+                <th scope="row" className="py-2 pr-1 text-left font-medium">{area.name}</th>
+                {area.values.map(value => (
+                  <td key={value.year} className="py-2 text-right tabular-nums">{comparisonPercent.format(value.percent)}%</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Quote territoriali, non medie comunali. ISPRA 442/2026 · consultato il <time dateTime={comparison.checkedOn}>{sourceDate.format(new Date(comparison.checkedOn))}</time>.
+        </p>
+        <a className={LINK_CLASS} href={comparison.reportUrl + "#page=" + comparison.territorialTable.pdfPage}>
+          Rapporto ISPRA 2026 · tabella 2.15 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+        <details className="border-t border-border">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-primary">Fonti e metodo</summary>
+          <p className="text-sm text-muted-foreground">
+            Valori arrotondati a un decimale per il confronto. Le quote sono rapporti tra quantità complessive.
+            La provincia include Lamezia. Il Rapporto è stato presentato il 15 dicembre 2026.
+          </p>
+        </details>
+      </div>}
       <ul className="mt-2">
         <li>
           <a

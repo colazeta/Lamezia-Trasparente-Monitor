@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import type { DemographicHouseholdsResponse } from "@workspace/api-client-react";
 import { FileJson, Home, Info, UsersRound } from "lucide-react";
+import { HouseholdCompositionDatasetCard } from "@/components/opendata/HouseholdCompositionDatasetCard";
+import { LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA_URL } from "@/data/lameziaHouseholdComposition2023";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -9,7 +11,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { apiFetch } from "@/lib/apiBaseUrl";
+import { apiFetch, apiUrl } from "@/lib/apiBaseUrl";
+import {
+  annualHouseholdP02Copy,
+  annualHouseholdP02Source,
+  mayShowAnnualHouseholdCopy,
+} from "./annualHouseholdP02Copy";
 
 type SourceStatus = DemographicHouseholdsResponse["sourceStatus"];
 type HouseholdResponse = DemographicHouseholdsResponse;
@@ -64,28 +71,78 @@ function statusLabel(status: SourceStatus) {
   }
 }
 
-/** Compare solo quando l’archivio risponde: senza dati non annuncia l’assenza. */
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isHouseholdResponse(value: unknown): value is HouseholdResponse {
+  if (!isRecord(value) || !isRecord(value.geography) ||
+      value.geography.code !== "079160" || value.geography.level !== "municipality" ||
+      typeof value.period !== "string" ||
+      !Array.isArray(value.availablePeriods) ||
+      !value.availablePeriods.every((period) => typeof period === "string") ||
+      !value.availablePeriods.includes(value.period) ||
+      !Array.isArray(value.history) ||
+      !value.history.every((point) => isRecord(point) &&
+        typeof point.period === "string" && typeof point.households === "number" &&
+        Number.isFinite(point.households)) ||
+      !isRecord(value.counts) || !isRecord(value.changeFromFirst) ||
+      !isRecord(value.quality) || !isRecord(value.source) ||
+      !isRecord(value.methodology) || !isRecord(value.composition)) return false;
+  const composition = value.composition;
+  return composition.referenceYear === 2023 &&
+    Array.isArray(composition.byComponents) &&
+    composition.byComponents.every((item) => isRecord(item) &&
+      typeof item.key === "string" && typeof item.households === "number" &&
+      typeof item.share === "number") &&
+    isRecord(composition.indicators) && isRecord(composition.source) &&
+    typeof composition.source.sourceUpdateDate === "string" &&
+    Number.isFinite(Date.parse(composition.source.sourceUpdateDate));
+}
+
+/** Quiet while loading; preserve the separately verified public data if the API fails. */
 export function PopulationHouseholdsPanel() {
   const [selectedPeriod, setSelectedPeriod] = useState("latest");
   const [data, setData] = useState<HouseholdResponse | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+  const [allowAnnualCopy, setAllowAnnualCopy] = useState(false);
 
   useEffect(() => {
     let active = true;
     const load = async () => {
+      setIsLoading(true);
+      setIsError(false);
+      setAllowAnnualCopy(false);
+      let responseReceived = false;
+      let status: number | undefined;
       try {
         const query =
           selectedPeriod === "latest"
             ? ""
             : `?period=${encodeURIComponent(selectedPeriod)}`;
         const response = await apiFetch(`/api/demographics/households${query}`);
+        responseReceived = true;
+        status = response.status;
         if (!response.ok) {
           throw new Error(`Households API returned ${response.status}`);
         }
-        const payload = (await response.json()) as HouseholdResponse;
+        const payload: unknown = await response.json();
+        if (!isHouseholdResponse(payload) ||
+            (selectedPeriod !== "latest" && payload.period !== selectedPeriod)) {
+          throw new Error("Invalid households response");
+        }
         if (active) setData(payload);
-      } catch {
-        // Un anno che non si carica riporta all’ultimo disponibile.
-        if (active) setSelectedPeriod("latest");
+      } catch (error) {
+        if (active) {
+          setData(null);
+          setIsError(true);
+          setAllowAnnualCopy(
+            mayShowAnnualHouseholdCopy(responseReceived, status, error),
+          );
+        }
+      } finally {
+        if (active) setIsLoading(false);
       }
     };
     void load();
@@ -108,7 +165,14 @@ export function PopulationHouseholdsPanel() {
     [data],
   );
 
-  if (!data) return null;
+  if (isLoading && !data) return null;
+
+  if (isError || !data) {
+    return <StaticHouseholdCompositionFallback
+      showAnnualCopy={allowAnnualCopy}
+      onReturnLatest={selectedPeriod !== "latest" ? () => setSelectedPeriod("latest") : undefined}
+    />;
+  }
 
   return (
     <section
@@ -410,6 +474,139 @@ export function PopulationHouseholdsPanel() {
         </CardContent>
       </Card>
     </section>
+  );
+}
+
+function StaticHouseholdCompositionFallback({
+  showAnnualCopy,
+  onReturnLatest,
+}: {
+  showAnnualCopy: boolean;
+  onReturnLatest?: () => void;
+}) {
+  return (
+    <section
+      id="famiglie-lamezia"
+      className="space-y-6"
+      aria-labelledby="households-title"
+    >
+      <div>
+        <span className="eyebrow text-primary">
+          <UsersRound className="h-3.5 w-3.5" />
+          Famiglie
+        </span>
+        <h3
+          className="mt-2 text-xl md:text-2xl font-display font-bold tracking-tight"
+          id="households-title"
+        >
+          Come cambiano le famiglie
+        </h3>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Serie annuale e fotografia 2023 sono dati distinti. Se la prima non
+          risponde, la seconda resta disponibile.
+        </p>
+      </div>
+
+      <Card className="border-dashed" role="status">
+        <CardContent className="flex flex-col gap-3 p-5 text-sm leading-6 text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex gap-3">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <div>
+              <p className="font-medium text-foreground">
+                Serie annuale non disponibile in questa sessione
+              </p>
+              <p>
+                {showAnnualCopy
+                  ? "L’API non ha restituito la serie annuale. La copia verificata P02 qui sotto è separata dai dati in tempo reale."
+                  : "I conteggi annuali non sono disponibili ora. Qui sotto trovi la fotografia ISTAT 2023."}
+              </p>
+            </div>
+          </div>
+          <a
+            className="inline-flex shrink-0 items-center gap-1.5 font-medium text-primary hover:underline"
+            href={apiUrl("/api/demographics/households")}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <FileJson className="h-4 w-4" />
+            Verifica API annuale
+          </a>
+          {onReturnLatest && (
+            <button type="button" className="min-h-11 shrink-0 rounded-md border border-input px-3 text-primary"
+              onClick={onReturnLatest}>
+              Torna all’anno più recente
+            </button>
+          )}
+        </CardContent>
+      </Card>
+
+      {showAnnualCopy ? <AnnualHouseholdP02CopyCard /> : null}
+      <section aria-labelledby="households-census-copy">
+        <h4 id="households-census-copy" className="title-section mb-2">Composizione delle famiglie nel 2023</h4>
+        <p className="mb-3 text-sm text-muted-foreground">Fotografia delle sezioni censuarie reali, distinta dagli stock annuali P02.</p>
+        <HouseholdCompositionDatasetCard />
+        <a className="ds-link" href={LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA_URL}
+          download="lamezia-famiglie-componenti-2023.json">Scarica JSON</a>
+      </section>
+    </section>
+  );
+}
+
+function AnnualHouseholdP02CopyCard() {
+  const latest = annualHouseholdP02Copy[annualHouseholdP02Copy.length - 1]!;
+  return (
+    <Card aria-labelledby="annual-households-copy-title">
+      <CardHeader>
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="outline" className="shadow-none">Copia verificata · 29 dicembre 2026</Badge>
+          <Badge variant="outline" className="shadow-none">Definitivo · 2019–2025</Badge>
+        </div>
+        <CardTitle id="annual-households-copy-title">Famiglie: sette annualità ISTAT P02</CardTitle>
+        <CardDescription>
+          Lamezia Terme · stock al 31 dicembre. Non è una risposta dell’API corrente.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <MetricCard label="Famiglie al 31 dicembre 2025"
+            value={formatInteger(latest.households)} detail="Unità familiari anagrafiche" />
+          <MetricCard label="Componenti medi nel 2025"
+            value={formatDecimal(latest.averageHouseholdSize)}
+            detail="Residenti in famiglia / famiglie" />
+        </div>
+        <table className="w-full text-sm tabular-nums" aria-label="Famiglie e residenti in famiglia per anno">
+          <thead>
+            <tr className="border-b border-border text-left text-xs text-muted-foreground">
+              <th scope="col" className="py-2">Anno</th>
+              <th scope="col" className="py-2 text-right">Famiglie</th>
+              <th scope="col" className="py-2 text-right">Residenti in famiglia</th>
+              <th scope="col" className="py-2 text-right">Media</th>
+            </tr>
+          </thead>
+          <tbody>
+            {annualHouseholdP02Copy.map((row) => (
+              <tr key={row.period} className="border-b border-border last:border-b-0">
+                <th scope="row" className="py-2 text-left font-medium">{row.period}</th>
+                <td className="py-2 text-right">{formatInteger(row.households)}</td>
+                <td className="py-2 text-right">{formatInteger(row.householdPopulation)}</td>
+                <td className="py-2 text-right">{formatDecimal(row.averageHouseholdSize)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <details className="text-xs leading-5 text-muted-foreground">
+          <summary className="cursor-pointer font-medium text-foreground">Fonti e metodo</summary>
+          <p>Medie ricalcolate dagli stock; famiglie anagrafiche distinte dalle convivenze.</p>
+          <p>Il censimento 2023 esclude le sezioni fittizie e non si estende agli altri anni.</p>
+        </details>
+        <p className="text-xs text-muted-foreground">
+          Elaborazione su dati <a href={annualHouseholdP02Source.url}
+            className="font-medium text-primary hover:underline" target="_blank" rel="noreferrer">ISTAT P02</a>
+          {" · "}<a href={annualHouseholdP02Source.licenceUrl}
+            className="font-medium text-primary hover:underline" target="_blank" rel="noreferrer">CC BY 4.0</a>
+        </p>
+      </CardContent>
+    </Card>
   );
 }
 

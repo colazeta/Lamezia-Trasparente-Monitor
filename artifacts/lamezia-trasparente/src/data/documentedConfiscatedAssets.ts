@@ -23,6 +23,7 @@ const publicSourceSchema = z.object({
     .url()
     .refine((value) => value.startsWith("https://"), "source must use HTTPS"),
   published_at: isoDateSchema.nullable(),
+  consulted_at: isoDateSchema.optional(),
   supports: z.array(z.string().min(1)).min(1),
 });
 

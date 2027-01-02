@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://demo.istat.it/app/?i=RCS&l=it",
+    "queryUrl": "https://demo.istat.it/app/RPCCerca.php",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "referenceDate": "2026-01-01",
+    "checkedAt": "2027-01-02T04:02:57.627Z",
+    "editionDate": null,
+    "revisionStatus": "unspecified",
+    "municipalityCode": "079160",
+    "sourceSha256": "f2618f057af38271046443ab8c2e634d02fceae4fa068bff2160b231984cf79a",
+    "formSha256": "0b2138f9ddfdc17eb7fbd64375d27a4014be562454433b7003c21c6c8f9bf3cc",
+    "referencePopulationSource": "ISTAT Demo POSAS, 1° gennaio 2026"
+  },
+  "countryRows": 110,
+  "counts": {
+    "population": 67020,
+    "bornInItaly": 60358,
+    "bornAbroad": 6662,
+    "male": 33230,
+    "female": 33790
+  },
+  "independentReferencePopulation": 67020,
+  "coverageDifference": 0,
+  "topBirthCountries": [
+    {
+      "name": "Marocco",
+      "total": 1676
+    },
+    {
+      "name": "Romania",
+      "total": 632
+    },
+    {
+      "name": "Bangladesh",
+      "total": 573
+    },
+    {
+      "name": "Ucraina",
+      "total": 489
+    },
+    {
+      "name": "Svizzera",
+      "total": 272
+    }
+  ]
+}

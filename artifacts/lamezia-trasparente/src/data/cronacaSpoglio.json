@@ -1,5 +1,5 @@
 {
-  "al": "2026-12-31",
+  "al": "2027-01-02",
   "verifiche": [
     {
       "testata": "cityonelamezia.it",
@@ -1384,9 +1384,9 @@
     {
       "testata": "cityonelamezia.it",
       "mese": "2026-12",
-      "attese": 472,
+      "attese": 478,
       "pagine": 5,
-      "lette": 472,
+      "lette": 478,
       "selezionate": 27,
       "stato": "riscontro",
       "errori": [],
@@ -1399,9 +1399,9 @@
     {
       "testata": "www.corrieredellacalabria.it",
       "mese": "2026-12",
-      "attese": 165,
+      "attese": 171,
       "pagine": 2,
-      "lette": 165,
+      "lette": 171,
       "selezionate": 15,
       "stato": "riscontro",
       "errori": [],
@@ -1414,9 +1414,9 @@
     {
       "testata": "www.corrieredilamezia.it",
       "mese": "2026-12",
-      "attese": 373,
+      "attese": 377,
       "pagine": 4,
-      "lette": 373,
+      "lette": 377,
       "selezionate": 15,
       "stato": "riscontro",
       "errori": [],
@@ -1429,9 +1429,9 @@
     {
       "testata": "www.lameziaterme.it",
       "mese": "2026-12",
-      "attese": 915,
+      "attese": 928,
       "pagine": 10,
-      "lette": 915,
+      "lette": 928,
       "selezionate": 23,
       "stato": "riscontro",
       "errori": [],
@@ -1439,6 +1439,66 @@
         "furti": 5,
         "incendi": 0,
         "stupefacenti": 3
+      }
+    },
+    {
+      "testata": "cityonelamezia.it",
+      "mese": "2027-01",
+      "attese": 8,
+      "pagine": 1,
+      "lette": 8,
+      "selezionate": 0,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
+    },
+    {
+      "testata": "www.corrieredellacalabria.it",
+      "mese": "2027-01",
+      "attese": 4,
+      "pagine": 1,
+      "lette": 4,
+      "selezionate": 0,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
+    },
+    {
+      "testata": "www.corrieredilamezia.it",
+      "mese": "2027-01",
+      "attese": 4,
+      "pagine": 1,
+      "lette": 4,
+      "selezionate": 0,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2027-01",
+      "attese": 13,
+      "pagine": 1,
+      "lette": 13,
+      "selezionate": 0,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
       }
     }
   ]

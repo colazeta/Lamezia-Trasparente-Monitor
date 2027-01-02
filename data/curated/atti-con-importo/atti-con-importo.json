@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "atti-con-importo.v1",
+  "municipality": "Lamezia Terme",
+  "lastVerifiedAt": "2027-01-01",
+  "coverage": "partial",
+  "source": {
+    "albo": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+    "delibo": "https://www.delibo.it/lamezia-terme-079160/"
+  },
+  "limits": "Elenco parziale. L’importo non è una spesa già pagata.",
+  "records": [
+    {
+      "id": "det-2135-2026",
+      "actType": "determina",
+      "registroGenerale": "2135",
+      "settoreNumber": "528",
+      "date": "2026-12-18",
+      "organ": "Settore Gestione e Valorizzazione del Patrimonio e del Territorio Comunale",
+      "subject": "Approvato il progetto esecutivo del Capodanno con Radio 2. Il quadro delle feste di fine anno resta entro 414.000 euro.",
+      "amounts": [
+        {
+          "valueEur": 414000,
+          "covers": "Tetto del quadro economico delle manifestazioni, IVA e oneri compresi. L’atto non impegna ancora la spesa.",
+          "kind": "autorizzato"
+        }
+      ],
+      "beneficiary": null,
+      "documentUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/295717",
+      "alboDetailId": "295717",
+      "alboPublication": "2026/4211",
+      "publicationEnd": "2027-01-02",
+      "verificationLevel": "verificato-su-fonte",
+      "relatedActs": ["dgc-309-2026", "det-2154-2026", "det-2183-2026"],
+      "followUpNotes": [
+        "Manca il rendiconto complessivo rispetto al tetto di 414.000 euro."
+      ],
+      "verificationNote": "Verificato il 01/01/2027 sul PDF originale dell’Albo, dettaglio 295717."
+    },
+    {
+      "id": "det-2154-2026",
+      "actType": "determina",
+      "registroGenerale": "2154",
+      "settoreNumber": "532",
+      "date": "2026-12-22",
+      "organ": "Settore Gestione e Valorizzazione del Patrimonio e del Territorio Comunale",
+      "subject": "Affidato a D & G Entertainment il servizio per gli artisti del 31 dicembre. Impegnati 148.500 euro.",
+      "amounts": [
+        {
+          "valueEur": 148500,
+          "covers": "Impegno per Tony Effe, Anna Tatangelo e Luigi Strangis, IVA 10% inclusa.",
+          "kind": "impegnato"
+        },
+        {
+          "valueEur": 90000,
+          "covers": "Quota artistica di Tony Effe, oltre IVA, dentro l’impegno da 148.500 euro.",
+          "kind": "impegnato"
+        },
+        {
+          "valueEur": 193980,
+          "covers": "Contributo della Fondazione Calabria Film Commission, IVA compresa, pari al 60% del progetto da 323.300 euro.",
+          "kind": "contributo"
+        }
+      ],
+      "beneficiary": {
+        "name": "D & G ENTERTAINMENT S.R.L.S.",
+        "kind": "company"
+      },
+      "documentUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/296685",
+      "alboDetailId": "296685",
+      "alboPublication": "2026/4253",
+      "publicationEnd": "2027-01-06",
+      "verificationLevel": "verificato-su-fonte",
+      "relatedActs": ["det-2135-2026", "det-2183-2026", "dgc-309-2026"],
+      "followUpNotes": [
+        "Il contributo di 193.980 euro è scritto in questa determina. La delibera di Giunta 309 non è più in pubblicazione."
+      ],
+      "verificationNote": "Verificato il 01/01/2027 sul PDF originale dell’Albo, dettaglio 296685."
+    },
+    {
+      "id": "det-2183-2026",
+      "actType": "determina",
+      "registroGenerale": "2183",
+      "settoreNumber": "536",
+      "date": "2026-12-28",
+      "organ": "Settore Gestione e Valorizzazione del Patrimonio e del Territorio Comunale",
+      "subject": "Liquidati 148.500 euro a D & G Entertainment per i compensi artistici del Capodanno.",
+      "amounts": [
+        {
+          "valueEur": 148500,
+          "covers": "Liquidazione anticipata, IVA 10% inclusa, sulla fattura del 23/12/2026.",
+          "kind": "liquidato"
+        },
+        {
+          "valueEur": 90000,
+          "covers": "Quota artistica di Tony Effe, oltre IVA, già indicata nell’affidamento.",
+          "kind": "liquidato"
+        }
+      ],
+      "beneficiary": {
+        "name": "D & G ENTERTAINMENT S.R.L.S.",
+        "kind": "company"
+      },
+      "documentUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/298977",
+      "alboDetailId": "298977",
+      "alboPublication": "2026/4298",
+      "publicationEnd": "2027-01-12",
+      "verificationLevel": "verificato-su-fonte",
+      "relatedActs": ["det-2154-2026", "det-2135-2026"],
+      "followUpNotes": [
+        "Resta da leggere il rendiconto complessivo rispetto ai 414.000 euro autorizzati."
+      ],
+      "verificationNote": "Verificato il 01/01/2027 sul PDF originale dell’Albo, dettaglio 298977."
+    },
+    {
+      "id": "dgc-327-2026",
+      "actType": "delibera-giunta",
+      "registroGenerale": "327",
+      "settoreNumber": null,
+      "date": "2026-12-24",
+      "organ": "Giunta comunale",
+      "subject": "Scelta la gestione in house del canile comunale con Lamezia Multiservizi, dal 2027 al 2036.",
+      "amounts": [
+        {
+          "valueEur": 360000,
+          "covers": "Previsione di spesa 2027 approvata con il piano tecnico economico, IVA inclusa.",
+          "kind": "autorizzato"
+        }
+      ],
+      "beneficiary": {
+        "name": "Lamezia Multiservizi S.p.A.",
+        "kind": "company"
+      },
+      "documentUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/298157",
+      "alboDetailId": "298157",
+      "alboPublication": "2026/4287",
+      "publicationEnd": "2027-01-08",
+      "verificationLevel": "verificato-su-fonte",
+      "relatedActs": ["det-2233-2026"],
+      "followUpNotes": [
+        "I piani degli anni dopo il 2027 restano da approvare in Giunta."
+      ],
+      "verificationNote": "Verificato il 01/01/2027 sul PDF originale dell’Albo, dettaglio 298157."
+    },
+    {
+      "id": "det-2233-2026",
+      "actType": "determina",
+      "registroGenerale": "2233",
+      "settoreNumber": "228",
+      "date": "2026-12-31",
+      "organ": "Settore Tecnico",
+      "subject": "Affidato in house a Lamezia Multiservizi il canile comunale per il 2027-2036. Impegnati 360.000 euro per il 2027.",
+      "amounts": [
+        {
+          "valueEur": 360000,
+          "covers": "Impegno 2027: 295.081,97 euro imponibile e 64.918,03 euro di IVA al 22%.",
+          "kind": "impegnato"
+        }
+      ],
+      "beneficiary": {
+        "name": "Lamezia Multiservizi S.p.A.",
+        "kind": "company"
+      },
+      "documentUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/300759",
+      "alboDetailId": "300759",
+      "alboPublication": "2026/4375",
+      "publicationEnd": "2027-01-15",
+      "verificationLevel": "verificato-su-fonte",
+      "relatedActs": ["dgc-327-2026"],
+      "followUpNotes": [
+        "Gli impegni dopo il 2027 dipendono dai piani tecnici ancora da approvare."
+      ],
+      "verificationNote": "Verificato il 01/01/2027 sul PDF originale dell’Albo, dettaglio 300759."
+    },
+    {
+      "id": "dgc-320-2026",
+      "actType": "delibera-giunta",
+      "registroGenerale": "320",
+      "settoreNumber": null,
+      "date": "2026-12-21",
+      "organ": "Giunta comunale",
+      "subject": "Indirizzi per il Piano Operativo Temporale e i piani su costa, Terme di Caronte e sistema logistico.",
+      "amounts": [],
+      "beneficiary": null,
+      "documentUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/296254",
+      "alboDetailId": "296254",
+      "alboPublication": "2026/4234",
+      "publicationEnd": "2027-01-05",
+      "verificationLevel": "verificato-su-fonte",
+      "relatedActs": [],
+      "followUpNotes": [
+        "L’atto dà indirizzi. Non indica un importo."
+      ],
+      "verificationNote": "Verificato il 01/01/2027 sul PDF originale dell’Albo, dettaglio 296254."
+    },
+    {
+      "id": "det-2234-2026",
+      "actType": "determina",
+      "registroGenerale": "2234",
+      "settoreNumber": "318",
+      "date": "2026-12-31",
+      "organ": "Settore Economico Finanziario",
+      "subject": "Approvato l’elenco di 9.287 avvisi IMU 2022 per chi non ha aderito alla definizione agevolata.",
+      "amounts": [
+        {
+          "valueEur": 5349811,
+          "covers": "Totale degli avvisi tra imposta, sanzioni, interessi e spese, salvo notifiche e pagamenti.",
+          "kind": "accertato"
+        }
+      ],
+      "beneficiary": null,
+      "documentUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/300629",
+      "alboDetailId": "300629",
+      "alboPublication": "2026/4363",
+      "publicationEnd": "2027-01-15",
+      "verificationLevel": "verificato-su-fonte",
+      "relatedActs": [],
+      "followUpNotes": [
+        "L’elenco nominativo resta nell’atto. Qui compaiono solo i totali."
+      ],
+      "verificationNote": "Verificato il 01/01/2027 sul PDF originale dell’Albo, dettaglio 300629. Nessun nominativo è riportato."
+    }
+  ]
+}

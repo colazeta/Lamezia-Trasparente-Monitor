@@ -4,6 +4,7 @@ import {
   type ContractReferences,
 } from "@/lib/contractIndex";
 import { getJourney, type Journeys } from "@/lib/contractJourney";
+import { bdncpUrlForCig } from "@/lib/bdncp";
 import {
   awardTotals,
   type ContractProcess,
@@ -244,6 +245,7 @@ export function ContractsList({
   flags,
   signal,
   signalsByContractId,
+  searchQuery,
   loading,
   onOpen,
 }: {
@@ -255,6 +257,7 @@ export function ContractsList({
   flags?: Map<number, Flag[]>;
   signal?: string;
   signalsByContractId: Map<number, AttentionSignal[]>;
+  searchQuery?: string;
   loading: boolean;
   onOpen: (contract: Contract) => void;
 }) {
@@ -267,7 +270,11 @@ export function ContractsList({
       </div>
     );
 
-  if (!contracts.length)
+  if (!contracts.length) {
+    // The local view is partial; a formal CIG can be checked in the official registry.
+    // Restrict the direct link to a single exact search term, never a free-text query.
+    const query = searchQuery?.trim() ?? "";
+    const officialCig = /^[A-Za-z0-9]{10}$/.test(query) ? bdncpUrlForCig(query) : null;
     return (
       <div className="flex flex-col items-center border-t border-border py-12 text-center">
         <FileText
@@ -275,12 +282,22 @@ export function ContractsList({
           aria-hidden="true"
           className="text-muted-foreground"
         />
-        <h3 className="mt-3 font-semibold">Nessun contratto trovato</h3>
+        <h3 className="mt-3 font-semibold">
+          {officialCig ? "Nessun fascicolo in questa selezione" : "Nessun contratto trovato"}
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Modifica la ricerca oppure azzera i filtri.
+          {officialCig
+            ? "Il registro è parziale: un risultato mancante non dimostra l’assenza del contratto."
+            : "Modifica la ricerca oppure azzera i filtri."}
         </p>
+        {officialCig && (
+          <a className="mt-3 inline-flex min-h-11 items-center gap-1 text-primary underline" href={officialCig} target="_blank" rel="noopener noreferrer">
+            Cerca il CIG in ANAC <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        )}
       </div>
     );
+  }
 
   // The source may have no monetary coverage. Keep the explicit note in the
   // summary instead of drawing a whole column of identical empty amounts.

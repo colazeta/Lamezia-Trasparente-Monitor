@@ -4,7 +4,7 @@ Ogni contenuto a tempo dichiara fino a quando vale, e la data segue ciò che il 
 
 | Contenuto | Ultimo giorno | Poi |
 |---|---|---|
-| Domanda, bando, pagamento | Il termine indicato | L’avviso sparisce |
+| Domanda, bando, pagamento o consultazione | Il termine indicato, anche l’ora italiana se espressa | L’avviso sparisce |
 | Divieto, lavori, orari speciali | L’ultimo giorno previsto | L’avviso sparisce |
 | Link a un atto dell’Albo | La fine della pubblicazione, letta nella scheda | Resta il riferimento con «pubblicazione conclusa» |
 | Nota su un atto che si legge solo all’Albo | La fine della pubblicazione | La nota sparisce |
@@ -17,7 +17,7 @@ Non scadono atti, importi, serie storiche, sedute e proposte: portano la loro da
 
 ## Come si scrive
 
-- `isCurrent({ from, until })` in `src/lib/scadenze.ts`. L’ultimo giorno è compreso, con il calendario italiano.
-- La data sta accanto al contenuto, con una riga che dice da dove viene.
+- `isCurrent({ from, until })` in `src/lib/scadenze.ts`. L’ultimo giorno è compreso, con il calendario italiano. Con un orario esplicito usa anche `untilAt` in formato ISO con offset: il limite è puntuale e deve ricadere nel giorno italiano indicato.
+- La data sta accanto al contenuto, con una riga che dice da dove viene. Se il Comune non stabilisce un termine, l’eventuale finestra editoriale non è una scadenza e non appare fra le date utili.
 - Un nuovo atto dell’Albo si aggiunge a `ALBO_PUBLICATION_ENDS`. Il link passa da `SourceLink`.
 - `src/test/scadenze.test.tsx` ferma un atto senza data di fine e una pagina che scrive un termine senza scadenza.

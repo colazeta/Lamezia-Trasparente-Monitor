@@ -11,6 +11,7 @@ import { Redirect, useLocation, useSearch } from "wouter";
 
 import { PublicationRow } from "@/components/acts/PublicationRow";
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
+import { JCityGovAlboSnapshot } from "@/components/JCityGovAlboSnapshot";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { ALBO_PUBLIC_RUN_ITEMS } from "@/data/alboPublicRun";
@@ -227,6 +228,7 @@ export function Albo() {
         </p>
       </SectionCover>
 
+      <JCityGovAlboSnapshot compact />
       <div className="albo-window">
         <div className="civic-switch" role="group" aria-label="Finestra delle pubblicazioni">
           <button
@@ -240,13 +242,14 @@ export function Albo() {
           <button
             type="button"
             aria-pressed={activeOnly}
+            aria-describedby="albo-window-reading"
             onClick={() => update({ attivi: "1", giorno: "", vista: "" })}
           >
             In pubblicazione
             <strong>{count.format(activeAtReading.size)}</strong>
           </button>
         </div>
-        <p>Atti nella finestra indicata dal Comune all’ultima lettura dell’archivio.</p>
+        <p id="albo-window-reading">Registro: {observed}. Il filtro si riferisce a quella lettura.</p>
       </div>
       <div className="register-tools civic-views">
         {["Registro", "Calendario", "Statistiche"].map((name) => (

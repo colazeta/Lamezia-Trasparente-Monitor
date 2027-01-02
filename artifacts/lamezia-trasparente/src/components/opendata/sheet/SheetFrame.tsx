@@ -49,7 +49,7 @@ export function SheetBar({ onBack, shareUrl, backLabel = "Torna ai dataset" }: {
 
 const names: Record<string, string> = { XLSX: "Excel", ZIP: "ZIP ricerca" };
 
-export function SheetCover({ id, title, place, facts, files, format, scope }: {
+export function SheetCover({ id, title, place, facts, files, format, scope, showScope = false }: {
   id: string;
   title: string;
   place: string;
@@ -58,6 +58,7 @@ export function SheetCover({ id, title, place, facts, files, format, scope }: {
   /** Il formato scelto nel catalogo passa davanti. */
   format?: string;
   scope?: string;
+  showScope?: boolean;
 }) {
   const ordered = [...files].sort((a, b) => Number(b.format === format) - Number(a.format === format));
   return (
@@ -66,12 +67,16 @@ export function SheetCover({ id, title, place, facts, files, format, scope }: {
         <p className="ds-place">{place}</p>
         <h1 id="opendata-dataset-detail-title">{title}</h1>
         <p className="ds-when">{facts.filter(Boolean).join(" · ")}</p>
+        {showScope && ordered.length > 0 && scope && (
+          <p id="ds-download-scope" className="mt-1 text-sm text-muted-foreground">File: {scope}</p>
+        )}
         {ordered.length > 0 && (
           <ul className="ds-files" aria-label="Scarica i dati">
             {ordered.map((file) => (
               <li key={file.url}>
                 <a className="ds-file" href={file.url} download={file.downloadName}
-                  aria-label={`Scarica ${file.format}`} title={scope}>
+                  aria-label={`Scarica ${file.format}`} title={scope}
+                  aria-describedby={showScope && scope ? "ds-download-scope" : undefined}>
                   <Download size={15} aria-hidden="true" />{names[file.format] ?? file.format}
                 </a>
               </li>

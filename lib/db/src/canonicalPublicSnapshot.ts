@@ -267,7 +267,12 @@ export function projectCanonicalPublicSnapshot(bundle: CanonicalPublicBundle) {
   const releases = bundle.releases;
   if (
     releases.length !== 3 ||
-    new Set(releases.map((r) => r.source_key)).size !== 3
+    new Set(releases.map((r) => r.source_key)).size !== 3 ||
+    ![
+      "lamezia.albo.current",
+      "lamezia.albo.delibere",
+      "lamezia.pnrr.municipal",
+    ].every((key) => releases.some((release) => release.source_key === key))
   )
     throw new Error("PUBLIC_PROJECTION_SOURCE_SET");
   for (const release of releases) {
@@ -315,8 +320,10 @@ export function projectCanonicalPublicSnapshot(bundle: CanonicalPublicBundle) {
     )
       throw new Error("PUBLIC_PROJECTION_METADATA_DRIFT");
   }
-  const alboRecords = bundle.records.filter((r) =>
-    r.source_key.startsWith("lamezia.albo."),
+  const alboRecords = bundle.records.filter(
+    (r) =>
+      r.source_key === "lamezia.albo.current" ||
+      r.source_key === "lamezia.albo.delibere",
   );
   const existing: ExistingAlboIdentity[] = [
     ...bundle.publications.map((r) => ({

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -95,6 +95,31 @@ describe("documented confiscated-assets registry", () => {
     ).toHaveLength(2);
   });
 
+  it("keeps the two later source checks tied to their specific evidence", () => {
+    const [pensieri, lucky] = documentedConfiscatedAssetsRegistry.records;
+    const report = pensieri.sources.find(s => s.url === "https://comunitaprogettosud.it/petali-ottobre-2026-fare-comunita-nei-territori-occupati-dalle-mafie/");
+    const notice = lucky.sources.find(s => s.url === "https://comune.lamezia-terme.cz.it/it/eventi/735024");
+    expect(report).toMatchObject({ source_kind: "manager", published_at: null, consulted_at: "2027-01-01" });
+    expect(report?.supports).toContain("edizione ottobre 2026: attività sociali descritte dal gestore");
+    expect(notice).toMatchObject({ source_kind: "institutional", published_at: null, consulted_at: "2027-01-01" });
+    expect(notice?.supports).toContain("incontro annunciato per il 25 novembre 2026; svolgimento non verificato");
+    expect(documentedConfiscatedAssetsRegistry.records.every(r => r.location.coordinates === null && r.anbsc_match.record_ids.length === 0)).toBe(true);
+  });
+
+  it("shows source purpose and consultation date in the reopened-site details", () => {
+    render(<BeniConfiscati />);
+    const pensieri = screen.getByTestId("documented-asset-pensieri-e-parole-via-dei-bizantini");
+    const lucky = screen.getByTestId("documented-asset-mamas-lucky-friends-center-via-guzzi");
+    fireEvent.click(within(pensieri).getByText("Fonti e atti"));
+    fireEvent.click(within(lucky).getByText("Fonti e atti"));
+    expect(within(pensieri).getByRole("link", { name: /Petali. Ottobre 2026/ })).toHaveAttribute("href", "https://comunitaprogettosud.it/petali-ottobre-2026-fare-comunita-nei-territori-occupati-dalle-mafie/");
+    expect(within(lucky).getByRole("link", { name: /Voci di libertà/ })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/eventi/735024");
+    expect(within(pensieri).getByText(/edizione ottobre 2026: attività sociali descritte dal gestore/)).toBeVisible();
+    expect(within(lucky).getByText(/svolgimento non verificato/)).toBeVisible();
+    expect(within(pensieri).getByText(/Consultata il 1 gennaio 2027/)).toBeVisible();
+    expect(within(lucky).getByText(/Consultata il 1 gennaio 2027/)).toBeVisible();
+  });
+
   it("keeps the published path of the pilot registry", () => {
     expect(DOCUMENTED_CONFISCATED_ASSETS_DATA_PATH).toBe(
       "/data/curated/territorio/beni_confiscati_lamezia_pilot.json",
@@ -131,4 +156,30 @@ describe("immobili confiscati", () => {
     expect(finestra).toHaveTextContent(titoloLotto(attese[0]));
     expect(within(finestra).getAllByRole("row")).toHaveLength(attese[0].immobili.length + 1);
   });
+});
+
+
+it("mostra il bando regionale distinto dai beni già riaperti e lo ritira all’orario ufficiale", () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date("2027-01-18T11:59:59Z"));
+    render(<BeniConfiscati />);
+    const bando = screen.getByRole("region", { name: /Sostegno regionale al riuso sociale/i });
+    expect(bando).toHaveTextContent(/18 gennaio 2027, ore 13:00/);
+    expect(bando.querySelector("time")).toHaveAttribute("datetime", "2027-01-18T13:00:00+01:00");
+    expect(bando).toHaveTextContent(/1,5 milioni/);
+    expect(bando).toHaveTextContent(/150\.000 euro/);
+    expect(bando).toHaveTextContent(/stipulato da almeno 5 anni/);
+    expect(bando).toHaveTextContent(/non finanzia lavori edilizi/);
+    expect(bando).toHaveTextContent(/Non è verificata l’ammissibilità dei gestori lametini/);
+    expect(within(bando).getByRole("link", { name: /Bando e modulistica/i })).toHaveAttribute("href", "https://calabriaeuropa.regione.calabria.it/bando/sostegno-agli-enti-del-terzo-settore-per-la-prosecuzione-e-il-consolidamento-della-gestione-di-beni-immobili-confiscati-alla-criminalita-organizzata-destinati-a-finalita-sociali/");
+    expect(within(bando).getByRole("link", { name: /Avviso ufficiale/i })).toHaveAttribute("href", "https://calabriaeuropa.regione.calabria.it/wp-content/uploads/2026/12/Avviso-Pubblico.pdf");
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.queryByRole("region", { name: /Sostegno regionale al riuso sociale/i })).toBeNull();
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+  } finally {
+    cleanup();
+    vi.useRealTimers();
+  }
 });

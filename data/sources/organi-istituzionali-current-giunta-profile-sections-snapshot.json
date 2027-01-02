@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-07-05",
+  "checkedAt": "2027-01-01",
   "scope": "giunta-current-profile-sections",
   "coverageNote": "Sezioni Incarichi, Organizzazioni e ultimo aggiornamento estratte dalle schede personali istituzionali correnti di Sindaco e Giunta. La PEC generale dell'ente e il centralino presenti nelle pagine non vengono trattati come contatti personali.",
   "sources": {
@@ -13,7 +13,7 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/murone-mario",
       "incarichi": ["Sindaco"],
       "organizations": [],
-      "lastUpdated": "12 giugno 2026, 11:24"
+      "lastUpdated": "25 settembre 2026, 09:45"
     },
     {
       "slug": "michelangelo-cardamone",
@@ -21,7 +21,7 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/cardamone-michelangelo",
       "incarichi": ["Vice Sindaco"],
       "organizations": ["Giunta Comunale"],
-      "lastUpdated": "16 luglio 2025, 11:25"
+      "lastUpdated": "25 settembre 2026, 09:40"
     },
     {
       "slug": "tranquillo-paradiso",
@@ -29,7 +29,7 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/paradiso-tranquillo-56341",
       "incarichi": [],
       "organizations": ["Giunta Comunale"],
-      "lastUpdated": "18 novembre 2025, 08:30"
+      "lastUpdated": "25 settembre 2026, 09:41"
     },
     {
       "slug": "salvatore-pirelli",
@@ -37,7 +37,7 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/pirelli-salvatore",
       "incarichi": [],
       "organizations": ["Giunta Comunale"],
-      "lastUpdated": "16 luglio 2025, 11:34"
+      "lastUpdated": "25 settembre 2026, 09:41"
     },
     {
       "slug": "annalisa-spinelli",
@@ -45,15 +45,7 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/spinelli-annalisa",
       "incarichi": [],
       "organizations": ["Giunta Comunale"],
-      "lastUpdated": "16 luglio 2025, 11:37"
-    },
-    {
-      "slug": "donatella-amicarelli",
-      "name": "Donatella Amicarelli",
-      "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/amicarelli-donatella",
-      "incarichi": [],
-      "organizations": ["Giunta Comunale"],
-      "lastUpdated": "27 marzo 2026, 12:21"
+      "lastUpdated": "25 settembre 2026, 09:42"
     },
     {
       "slug": "maria-nardo",
@@ -61,7 +53,7 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/nardo-maria",
       "incarichi": [],
       "organizations": ["Giunta Comunale"],
-      "lastUpdated": "22 maggio 2026, 09:50"
+      "lastUpdated": "25 settembre 2026, 09:40"
     },
     {
       "slug": "gennaro-gianturco",
@@ -69,7 +61,15 @@
       "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/gianturco-gennaro",
       "incarichi": [],
       "organizations": ["Giunta Comunale"],
-      "lastUpdated": "1 giugno 2026, 14:41"
+      "lastUpdated": "25 settembre 2026, 09:43"
+    },
+    {
+      "slug": "rachele-vanessa-gatto",
+      "name": "Rachele Vanessa Gatto",
+      "profileUrl": "https://www.comune.lamezia-terme.cz.it/it/persone/gatto-rachele-vanessa",
+      "incarichi": [],
+      "organizations": ["Giunta Comunale"],
+      "lastUpdated": "25 settembre 2026, 09:46"
     }
   ]
 }

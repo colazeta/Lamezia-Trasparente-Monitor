@@ -108,26 +108,26 @@ export type Current2025ElectoralContext = {
 export const INSTITUTIONAL_POLITICI_SOURCE: InstitutionalSource = {
   label: "Comune di Lamezia Terme - Politici",
   url: `${COMUNE_BASE_URL}/it/page/politici`,
-  checkedAt: "2026-07-04",
+  checkedAt: "2027-01-01",
 };
 
 export const CURRENT_COUNCIL_SOURCE: InstitutionalSource = {
   label: "Comune di Lamezia Terme - Consiglio Comunale",
   url: `${COMUNE_BASE_URL}/it/unita_organizzative/consiglio-comunale`,
-  checkedAt: "2026-07-04",
+  checkedAt: "2027-01-01",
 };
 
 export const CURRENT_GIUNTA_SOURCE: InstitutionalSource = {
   label: "Comune di Lamezia Terme - Giunta Comunale",
   url: `${COMUNE_BASE_URL}/it/unita_organizzative/giunta-comunale`,
-  checkedAt: "2026-07-04",
+  checkedAt: "2027-01-01",
 };
 
 export const CURRENT_2025_ELECTORAL_CONTEXT_SOURCE: InstitutionalSource = {
   label:
     "Comune/Maggioli - Elezioni comunali Lamezia Terme 25-26 maggio 2025",
   url: `${COMUNE_BASE_URL}/it/page/elezioni-comunali-del-25-e-26-maggio-2025`,
-  checkedAt: "2026-07-06",
+  checkedAt: "2027-01-01",
 };
 
 export const COMMISSION_2025_SOURCE: InstitutionalSource = {
@@ -222,12 +222,6 @@ export const CURRENT_2025_ELECTORAL_CONTEXT = {
     candidateName: "MASTROIANNI DAVIDE",
     listName: "FORZA ITALIA",
     sourceDocId: "maggioli_2025_preferences_section_l12_xml",
-  },
-  "donatella-amicarelli": {
-    contextType: "candidato_consigliere",
-    candidateName: "AMICARELLI DONATELLA detta MICARELLI",
-    listName: "LEGA SALVINI CALABRIA",
-    sourceDocId: "maggioli_2025_preferences_section_l13_xml",
   },
   "doris-lo-moro": {
     contextType: "candidato_sindaco",
@@ -420,11 +414,11 @@ const currentOfficialRows: OfficialRow[] = [
     "mastroianni-davide",
   ],
   [
-    "Donatella Amicarelli",
-    "donatella-amicarelli",
+    "Rachele Vanessa Gatto",
+    "rachele-vanessa-gatto",
     "assessore",
     "Assessore comunale",
-    "amicarelli-donatella",
+    "gatto-rachele-vanessa",
   ],
   [
     "Doris Lo Moro",
@@ -565,40 +559,40 @@ const currentOfficialRows: OfficialRow[] = [
 export const CURRENT_PROFILE_DETAILS = {
   "mario-murone": {
     deleghe:
-      "Opere pubbliche, Servizi cimiteriali, Manutenzione straordinaria, Programmazione strategica e programmi complessi, Mobilita' urbana, Protezione Civile, Affari Legali, Partecipate e controllo analogo, Polizia municipale, Programmazione nazionale e comunitaria, Rapporti con enti sovraordinati.",
+      "Protezione Civile, Affari Legali, Partecipate, Decoro urbano, Patrimonio e beni confiscati",
     contactEmail: "m.murone@comune.lamezia-terme.cz.it",
     contactPhone: "09682071",
   },
   "michelangelo-cardamone": {
     deleghe:
-      "Cooperazione internazionale e Internazionalizzazione, Patrimonio, Urbanistica",
+      "Vicesindaco, Cooperazione internazionale e Internazionalizzazione, Ambiente e Sicurezza ambientale, Lavori pubblici, Polizia locale",
   },
   "tranquillo-paradiso": {
-    deleghe: "Rapporti con il Consiglio, Sistemi informativi e transizione al Digitale",
+    deleghe: "Rapporti con il Consiglio, Sistemi informativi e Transizione al digitale, Spettacolo, Politiche giovanili, Attività produttive, Agricoltura",
   },
   "salvatore-pirelli": {
-    deleghe: "Sport, Attivita' produttive",
+    deleghe: "Sport, Personale",
   },
   "annalisa-spinelli": {
     deleghe:
-      "Cultura, Turismo, Politiche giovanili, Pari opportunita', Pubblica istruzione, Spettacolo e promozione del territorio, Comunicazione istituzionale, Musei e Biblioteche",
+      "Cultura, Turismo, Promozione del territorio, Beni culturali, Musei e Biblioteche, Pari opportunità, Salute e benessere, Pubblica istruzione, Comunicazione istituzionale",
   },
-  "donatella-amicarelli": {
+  "rachele-vanessa-gatto": {
     deleghe:
-      "Verde pubblico e parchi, Ambiente e Sicurezza Ambientale, Agricoltura, Riqualificazione periferie, Manutenzione ordinaria, Randagismo",
+      "Urbanistica, mobilita' urbana, Programmazione strategica e programmi complessi",
   },
   "maria-nardo": {
-    deleghe: "Bilancio e Programmazione Finanziaria, Tributi e Personale",
+    deleghe: "Bilancio, Tributi, Programmazione finanziaria, Controllo analogo",
   },
   "gennaro-gianturco": {
-    deleghe: "Welfare e politiche sociali, Politiche abitative e social housing",
+    deleghe: "Welfare e Politiche Sociali, Politiche abitative e Social housing, Cimiteri, Benessere animale",
   },
 } as const;
 
 export const CURRENT_COUNCIL_PROFILE_SECTIONS = {
   "mario-murone": {
     profileIncarichi: ["Sindaco"],
-    profileLastUpdated: "12 giugno 2026, 11:24",
+    profileLastUpdated: "25 settembre 2026, 09:45",
   },
   "alessandro-saullo": {
     profileOrganizations: ["Consiglio Comunale"],
@@ -698,36 +692,36 @@ export const CURRENT_COUNCIL_PROFILE_SECTIONS = {
 export const CURRENT_GIUNTA_PROFILE_SECTIONS = {
   "mario-murone": {
     profileIncarichi: ["Sindaco"],
-    profileLastUpdated: "12 giugno 2026, 11:24",
+    profileLastUpdated: "25 settembre 2026, 09:45",
   },
   "michelangelo-cardamone": {
     profileIncarichi: ["Vice Sindaco"],
     profileOrganizations: ["Giunta Comunale"],
-    profileLastUpdated: "16 luglio 2025, 11:25",
+    profileLastUpdated: "25 settembre 2026, 09:40",
   },
   "tranquillo-paradiso": {
     profileOrganizations: ["Giunta Comunale"],
-    profileLastUpdated: "18 novembre 2025, 08:30",
+    profileLastUpdated: "25 settembre 2026, 09:41",
   },
   "salvatore-pirelli": {
     profileOrganizations: ["Giunta Comunale"],
-    profileLastUpdated: "16 luglio 2025, 11:34",
+    profileLastUpdated: "25 settembre 2026, 09:41",
   },
   "annalisa-spinelli": {
     profileOrganizations: ["Giunta Comunale"],
-    profileLastUpdated: "16 luglio 2025, 11:37",
+    profileLastUpdated: "25 settembre 2026, 09:42",
   },
-  "donatella-amicarelli": {
+  "rachele-vanessa-gatto": {
     profileOrganizations: ["Giunta Comunale"],
-    profileLastUpdated: "27 marzo 2026, 12:21",
+    profileLastUpdated: "25 settembre 2026, 09:46",
   },
   "maria-nardo": {
     profileOrganizations: ["Giunta Comunale"],
-    profileLastUpdated: "22 maggio 2026, 09:50",
+    profileLastUpdated: "25 settembre 2026, 09:40",
   },
   "gennaro-gianturco": {
     profileOrganizations: ["Giunta Comunale"],
-    profileLastUpdated: "1 giugno 2026, 14:41",
+    profileLastUpdated: "25 settembre 2026, 09:43",
   },
 } as const;
 
@@ -764,7 +758,7 @@ export const CURRENT_GIUNTA_MEMBER_SLUGS = [
   "tranquillo-paradiso",
   "salvatore-pirelli",
   "annalisa-spinelli",
-  "donatella-amicarelli",
+  "rachele-vanessa-gatto",
   "maria-nardo",
   "gennaro-gianturco",
 ] as const;
@@ -869,9 +863,24 @@ export const HISTORICAL_2025_COMMISSION_OFFICIALS: InstitutionalOfficialSeed[] =
     ].join(" "),
   }));
 
+const FORMER_CURRENT_TERM_GIUNTA_OFFICIALS: InstitutionalOfficialSeed[] = [
+  {
+    name: "Donatella Amicarelli",
+    slug: "donatella-amicarelli",
+    role: "assessore",
+    roleTitle: "Assessore comunale",
+    profileUrl: null,
+    status: "cessato",
+    source: INSTITUTIONAL_POLITICI_SOURCE,
+    biographyNote:
+      "Non risulta più tra i componenti correnti della Giunta né nell'elenco Politici del Comune al 1° gennaio 2027. La scheda personale https://www.comune.lamezia-terme.cz.it/it/persone/amicarelli-donatella risponde 404. Il contesto elettorale 2025 resta nei dati delle preferenze.",
+  },
+];
+
 export const HISTORICAL_INSTITUTIONAL_OFFICIALS: InstitutionalOfficialSeed[] = [
   ...HISTORICAL_2019_INSTITUTIONAL_OFFICIALS,
   ...HISTORICAL_2025_COMMISSION_OFFICIALS,
+  ...FORMER_CURRENT_TERM_GIUNTA_OFFICIALS,
 ];
 
 export const INSTITUTIONAL_OFFICIALS: InstitutionalOfficialSeed[] = [

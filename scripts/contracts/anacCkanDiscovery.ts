@@ -6,7 +6,45 @@ export const ANAC_CKAN_PACKAGE_SHOW_URL =
 /** A denial or an HTML landing page is not a dataset, even on HTTP 200.
  * Do not retry it within the job or put the returned document in CI logs.
  * Callers handle legitimate "not published" responses before this check. */
-export class AnacSourceRefusal extends Error {}
+export class AnacSourceRefusal extends Error {
+  readonly status?: number;
+  readonly retryAfter: boolean;
+  constructor(message: string, status?: number, retryAfter = false) {
+    super(message);
+    this.status = status;
+    this.retryAfter = retryAfter;
+  }
+}
+
+/** Per producer run, defer only the affected archive host. A missing resource,
+ * a malformed response or a transient error is not proof of systematic refusal.
+ * A later scheduled run starts with a new budget; no alternative route is attempted. */
+export class AnacArchiveAccessGuard {
+  private denied = new Map<string, number>();
+  private deferred = new Set<string>();
+
+  shouldDefer(url: string): boolean {
+    return this.deferred.has(new URL(url).hostname);
+  }
+
+  observe(url: string, error?: unknown): void {
+    const host = new URL(url).hostname;
+    if (this.deferred.has(host)) return;
+    if (error instanceof AnacSourceRefusal) {
+      if (error.status === 401 || error.status === 429 || error.retryAfter) {
+        this.deferred.add(host);
+        return;
+      }
+      if (error.status === 403) {
+        const count = (this.denied.get(host) ?? 0) + 1;
+        this.denied.set(host, count);
+        if (count >= 3) this.deferred.add(host);
+        return;
+      }
+    }
+    this.denied.delete(host);
+  }
+}
 
 export async function checkAnacDataResponse(response: Response): Promise<void> {
   const media = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
@@ -20,6 +58,8 @@ export async function checkAnacDataResponse(response: Response): Promise<void> {
     await response.body?.cancel().catch(() => undefined);
     throw new AnacSourceRefusal(
       response.ok ? "HTTP " + status + " con pagina HTML, dati non acquisiti" : "HTTP " + status,
+      status,
+      !response.ok && response.headers.has("retry-after"),
     );
   }
 }

@@ -182,6 +182,30 @@ export function currentAuthorityArchives(
     .map(item => available.get(item.period) ?? item);
 }
 
+/**
+ * Keep the same direct monthly locators available for the most recently
+ * closed year when it is already selected for historical discovery and the
+ * catalogue supplies no resources. Only the actual catalogue can certify a
+ * closed year; these candidates stay subject to the normal selection and
+ * archive-access budget.
+ */
+export function archivesForSelectedAuthorityYear(
+  referenceDate: Date,
+  selectedYear: number,
+  catalogue: AnacArchiveCandidate[],
+  refreshMonths = 2,
+): AnacArchiveCandidate[] {
+  const currentYear = referenceDate.getUTCFullYear();
+  if (selectedYear === currentYear) {
+    return currentAuthorityArchives(referenceDate, catalogue, refreshMonths);
+  }
+  if (selectedYear !== currentYear - 1 || catalogue.length > 0) return catalogue;
+  return buildAnacCigArchiveCandidates(
+    new Date(Date.UTC(selectedYear, 11, 1)),
+    12,
+  );
+}
+
 export function periodsToProcess(input: {
   catalogPeriods: string[];
   completedPeriods: string[];

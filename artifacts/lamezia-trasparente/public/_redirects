@@ -64,6 +64,8 @@
 /macchina-comunale/*    /index.html    200
 /programmazione    /programmazione/    301
 /programmazione/*    /index.html    200
+/atti-con-importo    /atti-con-importo/    301
+/atti-con-importo/*    /index.html    200
 /pnrr    /pnrr/    301
 /pnrr/*    /index.html    200
 /opendata    /opendata/    301

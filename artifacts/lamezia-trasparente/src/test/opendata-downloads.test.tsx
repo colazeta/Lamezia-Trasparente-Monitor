@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useListOpendataDatasets } from "@workspace/api-client-react";
+import { LAMEZIA_CLIMATE_DATA, getLatestLameziaClimateRecord } from "@/data/lameziaClimate";
 import { OPEN_DATA_DATASET_REGISTRY } from "@/data/openDataDatasetRegistry";
 import {
   getOpenDataDownloads,
@@ -46,6 +47,24 @@ describe("Open Data catalogue and files", () => {
     expect(screen.getByRole("button", { name: /Apri scheda dataset Beni/ }))
       .toHaveAccessibleDescription(/Solo il campione/);
     expect(fetchPreview).not.toHaveBeenCalled();
+  });
+
+  it("distinguishes the climate card's latest daily anomaly from the chart period", () => {
+    render(<Opendata />);
+    const card = screen.getByRole("button", { name: /Apri scheda dataset Anomalie climatiche/ });
+    const preview = document.getElementById("od-visual-lamezia-climate-daily")!;
+    expect(card).toHaveAccessibleDescription(/scarto dell’ultimo giorno dalla media 1991–2020/);
+    expect(card).toHaveAccessibleDescription(/Grafico: ultimi 30 giorni/);
+    const latest = getLatestLameziaClimateRecord().anomalyTMean;
+    expect(preview.querySelector("b")).toHaveTextContent(
+      latest == null ? "n.d." : latest.toLocaleString("it-IT", {
+        signDisplay: "exceptZero",
+        minimumFractionDigits: 1,
+      }) + " °C",
+    );
+    expect(preview.querySelectorAll("svg rect")).toHaveLength(
+      LAMEZIA_CLIMATE_DATA.daily.slice(-30).filter((day) => day.anomalyTMean != null).length,
+    );
   });
 
   it("keeps theme filters above the packages and provides a direct shortcut", async () => {
@@ -130,6 +149,14 @@ describe("Open Data catalogue and files", () => {
     expect(
       screen.getAllByRole("button", { name: /Apri scheda dataset/ }),
     ).toHaveLength(11);
+  });
+
+  it("finds the official IDISE area supplement in the census dataset", () => {
+    window.history.replaceState({}, "", "/opendata");
+    render(<Opendata />);
+    fireEvent.change(screen.getByRole("searchbox", {name:/Cerca/i}), {target:{value:"IDISE disagio"}});
+    expect(screen.getAllByRole("button", {name:/^Apri scheda dataset/})).toHaveLength(1);
+    expect(screen.getByRole("button", {name:/Apri scheda dataset Sezioni/})).toBeVisible();
   });
 
   it("keeps the geocoding caveat beside the preview on a direct link to the census", async () => {

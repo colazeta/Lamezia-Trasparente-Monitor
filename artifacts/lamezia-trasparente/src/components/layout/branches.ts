@@ -95,6 +95,7 @@ export const SHELF: readonly Branch[] = [
   ]),
   branch("spesa", "Spesa", [
     ["/programmazione", "Programmazione", "Lavori e acquisti previsti per il triennio 2026–2028"],
+    ["/atti-con-importo", "Atti con importo", "Atti letti sul PDF, con gli importi e la fonte"],
     ["/contratti", "Contratti", "Gare, affidamenti e importi"],
     ["/pnrr", "PNRR", "Progetti, finanziamenti e pagamenti"],
   ]),

@@ -15,7 +15,13 @@ test("planning validates committed inputs without requiring any database configu
   const prepared = await prepareSourceSnapshotImport(root);
   assert.equal(prepared.report.mode, "plan");
   assert.equal(prepared.report.status, "planned");
-  assert.equal(prepared.sources.length, 5);
+  assert.equal(prepared.sources.length, 8);
+  assert.equal(prepared.report.schemaVersion, "lt-source-import-report.v2");
+  assert.equal(prepared.report.importerVersion, "source-snapshot-import.v2");
+  assert.equal(
+    prepared.report.sources.filter((s) => s.observation !== null).length,
+    3,
+  );
   assert.deepEqual(prepared.report.results, []);
   assert.match(prepared.report.repositoryCommit, /^[a-f0-9]{40}$/);
 });
@@ -61,7 +67,7 @@ test("connection and missing-schema failures do not start source writes or expos
 test("public report omits original bytes, private paths, IDs and unexpected nested fields", () => {
   const privateMarker = "must-never-be-public";
   const report = {
-    schemaVersion: "lt-source-import-report.v1",
+    schemaVersion: "lt-source-import-report.v2",
     importerVersion: "test",
     repositoryCommit: "a".repeat(40),
     mode: "execute",
@@ -103,6 +109,11 @@ test("public report omits original bytes, private paths, IDs and unexpected nest
         records: 1,
         sourceStatus: null,
         sourceTimestampRaw: null,
+        observation: {
+          kind: "dataset_observed_at",
+          value: "2026-09-07T12:00:00.000Z",
+          unrecognised: privateMarker,
+        },
         content: privateMarker,
       },
     ],
@@ -124,6 +135,10 @@ test("public report omits original bytes, private paths, IDs and unexpected nest
   const projected = publicSnapshotImportReport(report);
   assert.ok(!JSON.stringify(projected).includes(privateMarker));
   assert.equal(projected.results[0].status, "succeeded");
+  assert.deepEqual(projected.sources[0].observation, {
+    kind: "dataset_observed_at",
+    value: "2026-09-07T12:00:00.000Z",
+  });
   assert.equal(projected.canonicalAlbo?.notApplicable, 1);
   assert.equal(projected.canonicalAlbo?.insufficientEvidence, 2);
 });

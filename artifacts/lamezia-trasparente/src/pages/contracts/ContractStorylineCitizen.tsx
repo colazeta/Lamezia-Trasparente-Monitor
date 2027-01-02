@@ -133,6 +133,24 @@ function ContractReturnLink() {
   );
 }
 
+// A successful HTTP response can still be an HTML app shell or an incomplete
+// dossier. Validate the response boundary before a data-dependent view renders.
+// This also rejects a valid-looking record returned for a different URL.
+function usableStoryline(value: unknown, id: number): boolean {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const { contract, timeline, indicators } = value as {
+    contract?: Partial<Contract>;
+    timeline?: unknown;
+    indicators?: Partial<StorylineIndicators>;
+  };
+  return !!contract && typeof contract === "object" && !Array.isArray(contract) &&
+    Number.isSafeInteger(id) && contract.id === id &&
+    typeof contract.title === "string" && typeof contract.supplier === "string" &&
+    typeof contract.procedureType === "string" && typeof contract.amount === "number" && Number.isFinite(contract.amount) &&
+    Array.isArray(timeline) && !!indicators && typeof indicators === "object" &&
+    typeof indicators.status === "string" && Object.hasOwn(STATUS_META, indicators.status);
+}
+
 export function ContractStoryline() {
   const [, params] = useRoute("/contratti/:id");
   const id = params?.id ? Number(params.id) : NaN;
@@ -143,6 +161,9 @@ export function ContractStoryline() {
     },
   });
 
+  const usable = usableStoryline(data, id);
+  // An invalid payload is a failure, never evidence that a contract is absent.
+  const failure = isError ? error : data !== undefined && !usable ? new Error("Invalid contract dossier response") : undefined;
   return (
     <div className="civic-wrap contract-detail">
       {isLoading && <ContractReturnLink key={params?.id} />}
@@ -156,9 +177,9 @@ export function ContractStoryline() {
           </div>
           <Skeleton className="h-96 w-full" />
         </div>
-      ) : isError || !data ? (
+      ) : isError || !data || !usable ? (
         <RecordUnavailable
-          error={error}
+          error={failure}
           back={<ContractReturnLink key={params?.id} />}
           missing="Contratto non trovato"
           onRetry={() => void refetch()}
@@ -368,6 +389,8 @@ function StorylineContent({
                 ? " Il titolo riprende la voce CPV del lotto."
                 : process?.titleSource === "albo"
                 ? " Il titolo riprende l’argomento dell’atto nel registro dell’Albo."
+                : process?.titleSource === "context"
+                ? " Il titolo identifica il progetto collegato, non l’oggetto del contratto."
                 : journey.tenderTitle
                 ? " Il titolo riassume l’oggetto del lotto indicato negli atti di gara."
                 : nationalTitle

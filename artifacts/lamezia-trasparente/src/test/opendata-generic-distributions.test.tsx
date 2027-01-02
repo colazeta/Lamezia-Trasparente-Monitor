@@ -106,6 +106,31 @@ describe("OpenData generic canonical distributions", () => {
     expect(screen.queryByRole("link", { name: "Vai alla scheda del nuovo terminal" })).not.toBeInTheDocument();
   });
 
+  it("opens the regional transport plan in the Mobility theme and clears its fragment", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections#opendata-regional-transport-plan");
+    render(<Opendata />);
+    expect(screen.getByRole("link",{name:"Vai al Piano regionale dei trasporti"})).toHaveAttribute("href","#opendata-regional-transport-plan");
+    const h=await screen.findByRole("heading",{name:"Lamezia nel Piano regionale dei trasporti"},{timeout:5000});
+    expect(h).toHaveAttribute("id","opendata-regional-transport-plan");
+    fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
+    expect(window.location.hash).toBe("");
+    expect(screen.queryByRole("link",{name:"Vai al Piano regionale dei trasporti"})).not.toBeInTheDocument();
+  });
+
+  it("opens and clears the separate municipal traffic plan fragment", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections#municipal-traffic-plan");
+    render(<Opendata />);
+    const link=screen.getByRole("link",{name:"Vai al Piano urbano del traffico"});
+    expect(link).toHaveAttribute("href","#municipal-traffic-plan");
+    expect(link).toHaveClass("min-h-11");
+    const heading=await screen.findByRole("heading",{name:"Piano urbano del traffico di Lamezia (PGTU)"},{timeout:5000});
+    expect(heading).toHaveAttribute("id","municipal-traffic-plan");
+    expect(heading).toHaveClass("scroll-mt-24");
+    fireEvent.click(screen.getByRole("button",{name:"Torna a tutti i temi"}));
+    expect(window.location.hash).toBe("");
+    expect(screen.queryByRole("link",{name:"Vai al Piano urbano del traffico"})).not.toBeInTheDocument();
+  });
+
   it("shows one source-linked terminal contract, not a payment, start or opening", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));

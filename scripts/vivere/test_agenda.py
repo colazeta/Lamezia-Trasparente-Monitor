@@ -79,6 +79,63 @@ class AgendaTests(TestCase):
         self.assertTrue(failed["sources"]["esempio"]["error"])
         self.assertEqual(len(data["events"]), 3)
 
+    def test_cinema_archive_only_is_a_confirmed_empty_program(self):
+        src = {"parser": "cinema", "name": "TIP Teatro", "url": "https://example.org/cinema/"}
+        card = """<article class="tip-riga is-passato"><span class="tip-riga-cat tip-cat-cinema">Cinema</span>
+        <span class="tip-riga-stato">Archivio</span><h2><a href="/past">Film passato</a></h2></article>"""
+        index = f'<h1>Cinema al TIP Teatro</h1><div id="lista" class="tip-blog-lista">{card}</div>'
+        future = event(URL, "Film già in agenda", "Cinema", "tip", "2027-02-07T18:00")
+        data = {"places": PLACES, "events": [future]}
+        fetched = []
+        def fetch(url):
+            fetched.append(url)
+            return html(index)
+        result = scan(data, fetch, "2027-01-01", [src])
+        stats = result["sources"][src["name"]]
+        self.assertEqual(stats["archive_cards"], 1)
+        self.assertNotIn("warning", stats)
+        self.assertEqual(fetched, [src["url"]])
+        self.assertFalse(result["additions"])
+        self.assertEqual(data["events"], [future])
+        self.assertTrue(any(x.get("id") == future["id"] for x in result["review"]))
+        body = summary(result, data)
+        self.assertIn("Fonti raggiunte: 1 su 1", body)
+        self.assertIn("Fonti con soli appuntamenti in archivio", body)
+        self.assertNotIn("Fonti da controllare", body)
+
+    def test_cinema_empty_program_stays_unknown_with_incomplete_or_mixed_markup(self):
+        src = {"parser": "cinema", "name": "TIP Teatro", "url": URL}
+        card = """<article class="tip-riga is-passato"><span class="tip-riga-cat tip-cat-cinema">Cinema</span>
+        <span class="tip-riga-stato">Archivio</span><h2><a href="/past">Film passato</a></h2></article>"""
+        def wrap(content):
+            return f'<h1>Cinema al TIP Teatro</h1><div id="lista" class="tip-blog-lista">{content}</div>'
+        for page in [wrap(""), wrap(card.replace("Archivio", "In programma")),
+                     wrap(card.replace("is-passato", "is-futuro")),
+                     wrap(card + card.replace("Archivio", "In programma")),
+                     wrap(card.replace("tip-cat-cinema", "tip-cat-ricrii")),
+                     wrap(card).replace("Cinema al TIP Teatro", "Altra pagina"),
+                     wrap(card) + '<div class="tip-cin-film">Programma incompleto</div>']:
+            with self.subTest(page=page):
+                result = scan({"places": PLACES, "events": []}, lambda _: html(page), "2027-01-01", [src])
+                stats = result["sources"][src["name"]]
+                self.assertIn("warning", stats)
+                self.assertNotIn("archive_cards", stats)
+                self.assertIn("Fonti da controllare", summary(result, {"places": PLACES, "events": []}))
+
+    def test_cinema_program_links_take_priority_over_archive_cards(self):
+        src = {"parser": "cinema", "name": "TIP Teatro", "url": "https://example.org/cinema/"}
+        listing = html("""<h1>Cinema al TIP Teatro</h1>
+        <div class="tip-cin-film"><a href="/a">Film futuro</a></div>
+        <div id="lista" class="tip-blog-lista"><article class="tip-riga is-passato">
+        <span class="tip-riga-cat tip-cat-cinema">Cinema</span><span class="tip-riga-stato">Archivio</span>
+        <h2><a href="/past">Film passato</a></h2></article></div>""")
+        result = scan({"places": PLACES, "events": []},
+                      lambda url: listing if url == src["url"] else html(SHOW),
+                      "2027-01-01", [src])
+        self.assertEqual(len(result["additions"]), 3)
+        self.assertNotIn("archive_cards", result["sources"][src["name"]])
+        self.assertNotIn("warning", result["sources"][src["name"]])
+
     def test_validation(self):
         e = event(URL, "Titolo", "Cinema", "tip", "2027-02-07T18:00", checked="2026-12-18")
         self.assertEqual(e["id"], key(URL))

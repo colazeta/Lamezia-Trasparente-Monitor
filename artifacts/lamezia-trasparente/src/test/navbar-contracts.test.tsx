@@ -165,7 +165,7 @@ describe("sections of the same collection", () => {
     );
     expect(
       strip.getAllByRole("link").map((link) => link.getAttribute("href")),
-    ).toEqual(["/esplora/spesa", "/programmazione", "/contratti", "/pnrr"]);
+    ).toEqual(["/esplora/spesa", "/programmazione", "/atti-con-importo", "/contratti", "/pnrr"]);
     expect(strip.getByRole("link", { current: "page" })).toHaveTextContent(
       "PNRR",
     );

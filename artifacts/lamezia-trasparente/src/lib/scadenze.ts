@@ -18,12 +18,33 @@ export function romeDay(now: Date = new Date()) {
   return italianDay.format(now);
 }
 
-export type Validity = { from?: string; until: string };
+/**
+ * Next civil-day boundary in Rome, in epoch milliseconds. The day can last
+ * 23 or 25 hours at a DST transition; do not assume UTC midnight or 24h.
+ */
+export function nextRomeDayBoundary(now = new Date()) {
+  const day = romeDay(now);
+  let lo = now.getTime();
+  let hi = lo + 27 * 60 * 60_000;
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (romeDay(new Date(mid)) === day) lo = mid;
+    else hi = mid;
+  }
+  return hi;
+}
 
-/** Vero dal primo all’ultimo giorno, compresi. */
-export function isCurrent({ from, until }: Validity, now?: Date) {
+export type Validity = { from?: string; until: string; untilAt?: string };
+
+/** Vero dal primo all’ultimo giorno, salvo un termine puntuale esplicito. */
+export function isCurrent({ from, until, untilAt }: Validity, now = new Date()) {
   const today = romeDay(now);
-  return (!from || from <= today) && today <= until;
+  if (!((!from || from <= today) && today <= until)) return false;
+  if (untilAt === undefined) return true;
+  // A punctual cutoff must have an explicit offset and match the Rome day.
+  if (!/T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(untilAt)) return false;
+  const cutoff = new Date(untilAt);
+  return Number.isFinite(cutoff.getTime()) && romeDay(cutoff) === until && now < cutoff;
 }
 
 /**
@@ -112,6 +133,13 @@ export const ALBO_PUBLICATION_ENDS: Readonly<Record<string, string>> = {
   "300148": "2027-01-14",
   "300178": "2027-01-14",
   "298504": "2027-01-10", // Albo 2026/4295, ordinanza 338
+  "295717": "2027-01-02",
+  "296254": "2027-01-05",
+  "296685": "2027-01-06",
+  "298157": "2027-01-08",
+  "298977": "2027-01-12",
+  "300629": "2027-01-15",
+  "300759": "2027-01-15",
 };
 
 const alboAct = /\/papca-ap\/-\/papca\/display\/(\d+)/;

@@ -5,6 +5,7 @@ import { LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH } from "./lameziaAirTrafficDownloadPa
 import climateDataUrl from "./generated/lameziaClimateDaily.json?url&no-inline";
 import familiesChildrenDataUrl from "./generated/lameziaFamiliesChildren.json?url&no-inline";
 import foreignResidentsDataUrl from "./generated/lameziaForeignResidentsAgeSex.json?url&no-inline";
+import foreignMunicipal from "./generated/lameziaForeignResidentsAgeSex.json";
 import householdCompositionDataUrl from "../../../api-server/src/data/lameziaHouseholdComposition2023.json?url&no-inline";
 import type {
   OpenDataDatasetFormat,
@@ -47,6 +48,7 @@ const SPECIALIST_DOWNLOADS: Record<string, OpenDataPrimaryDownload> = {
     url: foreignResidentsDataUrl,
     downloadName: "lamezia-stranieri-eta-sesso.json",
     format: "JSON",
+    scope: `Comune · ${foreignMunicipal.metadata.latest_year}`,
   },
   "lamezia-families-children": {
     url: familiesChildrenDataUrl,

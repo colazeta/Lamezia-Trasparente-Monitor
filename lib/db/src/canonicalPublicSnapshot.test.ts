@@ -39,7 +39,9 @@ test("canonical public snapshot: real PostgreSQL evidence, parity, read-only rep
       );
     for (const s of sourceSnapshotManifest.filter(
       (s) =>
-        s.key.startsWith("lamezia.albo.") || s.key === "lamezia.pnrr.municipal",
+        s.key === "lamezia.albo.current" ||
+        s.key === "lamezia.albo.delibere" ||
+        s.key === "lamezia.pnrr.municipal",
     ))
       await persistSourceSnapshot(
         client,
@@ -65,6 +67,46 @@ test("canonical public snapshot: real PostgreSQL evidence, parity, read-only rep
       (await db.query("SELECT count(*)::integer n FROM core_assertions")).rows,
       before,
     );
+    await t.test(
+      "JCityGov raw evidence does not silently expand the legacy canonical projection",
+      async () => {
+        const newSources = sourceSnapshotManifest.filter(
+          (s) => s.observationKind,
+        );
+        assert.equal(newSources.length, 3);
+        let expected = 0;
+        for (const src of newSources) {
+          const plan = planSourceSnapshot(
+            src,
+            await readFile(new URL(`../../../${src.path}`, import.meta.url)),
+            "a".repeat(40),
+          );
+          expected += plan.records.length;
+          const persisted = await persistSourceSnapshot(client, plan);
+          assert.equal(persisted.verified, plan.records.length);
+          const replay = await persistSourceSnapshot(
+            client,
+            planSourceSnapshot(
+              src,
+              await readFile(new URL(`../../../${src.path}`, import.meta.url)),
+              "a".repeat(40),
+            ),
+          );
+          assert.equal(replay.inserted, 0);
+        }
+        const raw = (
+          await db.query<{
+            n: number;
+          }>(`SELECT count(*)::int AS n FROM source_records r
+        JOIN source_releases l ON l.id=r.release_id JOIN source_endpoints e ON e.id=l.endpoint_id
+        JOIN source_sources s ON s.id=e.source_id WHERE s.source_key LIKE 'lamezia.albo.jcitygov.%'`)
+        ).rows[0].n;
+        assert.equal(raw, expected);
+        await reconcileCanonicalAlbo(pool);
+        await reconcileCanonicalPnrr(pool);
+        assert.deepEqual(await readCanonicalPublicSnapshot(pool), result);
+      },
+    );
     const original = (
       await db.query<{ bundle: CanonicalPublicBundle }>(
         canonicalPublicSnapshotSql,
@@ -88,6 +130,12 @@ test("canonical public snapshot: real PostgreSQL evidence, parity, read-only rep
       },
     );
     for (const [name, mutate] of [
+      [
+        "raw JCityGov source substituted in canonical scope",
+        (b: CanonicalPublicBundle) => {
+          b.releases[0].source_key = "lamezia.albo.jcitygov.registry";
+        },
+      ],
       [
         "typed title corruption",
         (b: CanonicalPublicBundle) => {

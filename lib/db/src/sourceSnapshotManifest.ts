@@ -4,7 +4,11 @@ export type SnapshotSource = {
   path: string;
   role: "public_projection" | "derived_dataset" | "source_snapshot";
   upstreamUrls: string[];
+  /** Optional, exact predecessor for a reviewed descriptor correction; never changes a release. */
+  previousDescriptor?: { title: string; upstreamUrls: string[] };
   collections: Record<string, string>;
+  /** Typed producer observation semantics; distinct from source edition dates. */
+  observationKind?: "dataset_observed_at" | "latest_row_observed_on";
 };
 
 /** Explicit scope: adding a file requires a reviewed source/collection mapping. */
@@ -52,5 +56,46 @@ export const sourceSnapshotManifest: SnapshotSource[] = [
     role: "source_snapshot",
     upstreamUrls: ["https://dati.anticorruzione.it/"],
     collections: { records: "cig" },
+  },
+
+  {
+    key: "lamezia.albo.jcitygov.registry",
+    title: "Registro Albo — storico Tinnvision e acquisizioni JCityGov",
+    path: "data/public/albo/registro.json",
+    role: "public_projection",
+    upstreamUrls: [
+      "https://albo.tinnvision.cloud/?ente=00301390795",
+      "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+    ],
+    previousDescriptor: {
+      title: "Registro Albo JCityGov — proiezione pubblica",
+      upstreamUrls: [
+        "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+      ],
+    },
+    collections: { records: "number" },
+    observationKind: "dataset_observed_at",
+  },
+  {
+    key: "lamezia.albo.jcitygov.aggregate",
+    title: "Albo JCityGov — conteggi attivi per categoria",
+    path: "data/public/albo/jcitygov-current.json",
+    role: "public_projection",
+    upstreamUrls: [
+      "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+    ],
+    collections: { categoryCounts: "category" },
+    observationKind: "dataset_observed_at",
+  },
+  {
+    key: "lamezia.albo.jcitygov.delibere",
+    title: "Delibere JCityGov — proiezione pubblica",
+    path: "data/public/albo/delibere-jcitygov.json",
+    role: "public_projection",
+    upstreamUrls: [
+      "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+    ],
+    collections: { records: "registration" },
+    observationKind: "latest_row_observed_on",
   },
 ];

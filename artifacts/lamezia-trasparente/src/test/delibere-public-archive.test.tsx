@@ -17,6 +17,7 @@ import {
   apiDeliberaNumber,
   deliberaThemeOptions,
   filterDelibere,
+  isMunicipalAlboOrigin,
   mergeDelibere,
   parseDeliberaReaderState,
   updateDeliberaReaderSearch,
@@ -607,6 +608,11 @@ describe("archivio pubblico delle delibere", () => {
       expect(known).toContain(
         [kind.slice(9), act!.number, act!.date.slice(0, 4)].join("/"),
       );
+    const historical = delibereRecenti.filter((item) =>
+      ALBO_RECORDS.some((r) => r.number === item.publicationNumber && r.source === "tinnvision"),
+    );
+    expect(historical.length).toBeGreaterThan(0);
+    expect(historical.every((item) => item.origin === "tinnvision" && item.lastObservedAt === null)).toBe(true);
     expect(all.find((r) => r.publicId === "albo-2026-4287")).toMatchObject({
       actNumber: "327",
       subject:
@@ -617,7 +623,7 @@ describe("archivio pubblico delle delibere", () => {
     // Senza una sintesi controllata resta l’argomento, mai l’oggetto ufficiale.
     const topics = new Set(vocabulary.argomenti.map(({ nome }) => nome));
     for (const r of delibereRecenti)
-      if (r.origin === "jcitygov" && r.publicVisibility === "metadata_only")
+      if (isMunicipalAlboOrigin(r.origin) && r.publicVisibility === "metadata_only")
         expect(r.subject === NO_SUBJECT || topics.has(r.subject)).toBe(true);
   });
 
@@ -633,4 +639,21 @@ it("distingue il visto regionale di Aglioca dall’originale comunale", () => {
     publicationNumber: null,
     sourceUrl: "https://www.regione.calabria.it/wp-content/uploads/2026/12/Atto_Numero_21101_del_04-12-2026-1.pdf",
   });
+});
+
+it("distinguishes the historical Albo provider while preserving the previous merge precedence", () => {
+  const historical = delibereRecenti.filter((item) => item.origin === "tinnvision");
+  expect(historical.length).toBeGreaterThan(0);
+  expect(historical.every((item) => item.lastObservedAt === null && item.sourceUrl === null)).toBe(true);
+  expect(historical.every((item) => ALBO_RECORDS.some((r) =>
+    r.source === "tinnvision" && r.number === item.publicationNumber &&
+    r.act?.number === item.actNumber && r.act?.date === item.actDate))).toBe(true);
+  const oldProvider = delibereRecenti.map((item) =>
+    item.origin === "tinnvision" ? {...item, origin: "jcitygov" as const} : item);
+  const samePrecedence = mergeDelibere(DELIBERE_ARCHIVE_ITEMS, [], delibereRecenti)
+    .map((item) => item.origin === "tinnvision" ? {...item, origin:"jcitygov" as const} : item);
+  expect(samePrecedence).toEqual(mergeDelibere(DELIBERE_ARCHIVE_ITEMS,[],oldProvider));
+  const historicalFirst = historical[0]!;
+  const newer = {...historicalFirst, origin:"jcitygov" as const, publicId:"newer-copy"};
+  expect(mergeDelibere([],[],[historicalFirst,newer])).toEqual([historicalFirst]);
 });

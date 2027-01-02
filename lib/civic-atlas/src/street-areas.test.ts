@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { territoryProfile } from "./memory";
 import { collectStreetSpatialEvidence } from "./street-spatial.mjs";
+import { createHash } from "node:crypto";
+import { readRecentStreetContext, recentContextMethod } from "./street-recent-context";
 import type { SpatialResult } from "./street-areas";
 import { strict as assert } from "node:assert";
 import test from "node:test";
@@ -25,9 +27,9 @@ test("complete registered inventory and traceable non-exclusive street-area asse
   assert.equal(index.coverage.roads, 1078);
   assert.equal(index.coverage.otherRoadProfiles, 17);
   assert.ok(!Object.hasOwn(index.resolution, "area:sp-73"));
-  assert.equal(index.coverage.linkedOdonyms, 335);
-  assert.equal(index.coverage.sourceAssertions, 383);
-  assert.equal(index.coverage.linkedRoads, 323);
+  assert.equal(index.coverage.linkedOdonyms, 339);
+  assert.equal(index.coverage.sourceAssertions, 387);
+  assert.equal(index.coverage.linkedRoads, 327);
   assert.equal(
     index.associations.filter((a) => a.method === "anncsu-locality").length,
     20,
@@ -95,7 +97,7 @@ test("homonyms, historical cadastral sources and multiple references stay distin
   assert.ok(links.every((a) => a.extent === "undetermined"));
   assert.equal(places["anncsu:1245818"].parentId, undefined);
   assert.ok(index.coverage.uniquePairs < index.coverage.sourceAssertions);
-  assert.equal(index.coverage.documentedLocalityRoads, 319);
+  assert.equal(index.coverage.documentedLocalityRoads, 323);
   assert.throws(
     () =>
       buildStreetAreaIndex({
@@ -135,13 +137,17 @@ test("the pinned spatial edition reconciles without changing administrative atte
       c.referenceOnlyRoads,
       c.noContextRoads,
     ],
-    [92, 231, 644, 63, 48],
+    [96, 231, 644, 60, 47],
   );
   assert.equal(c.linkedRoads, c.documentedRoads + c.spatialOnlyRoads);
   assert.equal(c.unresolvedRoads + c.linkedRoads, c.roads);
   assert.equal(c.spatialRoads, c.bothRoads + c.spatialOnlyRoads);
-  assert.equal(c.sourceAssertions, 3220);
-  assert.equal(c.uniquePairs, 3187);
+  assert.equal(c.sourceAssertions, 3224);
+  assert.equal(c.uniquePairs, 3191);
+  assert.equal(c.linkedRoads, 971);
+  assert.equal(c.unresolvedRoads, 107);
+  assert.equal(c.reviewLabels, 92);
+  assert.equal(c.spatialRoads, 875);
   assert.equal(index.spatial?.audit.excludedFlagged, 345);
   assert.equal(index.spatial?.audit.accesses, 22757);
   assert.ok(!("relations" in index.spatial!));
@@ -154,6 +160,96 @@ test("the pinned spatial edition reconciles without changing administrative atte
     ],
     ["quartiere:bella"],
   );
+  // The newer AgID receipt is separate evidence, not a rewrite of the June edition.
+  const microText = read(
+    "artifacts/lamezia-trasparente/src/data/casa/micro.json",
+  );
+  const registerText = read(
+    "data/raw/geo/anncsu_lamezia_stradario_20260602.csv",
+  );
+  const geometryText = read(
+    "data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
+  );
+  const receipt = JSON.parse(
+    read("data/curated/territorio/anncsu-context-20261201.json"),
+  );
+  const sha = (text: string) => createHash("sha256").update(text).digest("hex");
+  const hashes = {
+    microSha256: sha(microText),
+    registerSha256: sha(registerText),
+    censusGeometrySha256: sha(geometryText),
+  };
+  const validate = (r: unknown, h = hashes) =>
+    readRecentStreetContext(
+      r,
+      JSON.parse(microText),
+      registerText,
+      JSON.parse(geometryText).features,
+      index,
+      h,
+    );
+  const recent = validate(receipt);
+  const updated = buildStreetAreaIndex(places, spatial, recent);
+  assert.equal(updated.coverage.linkedRoads, 988);
+  assert.equal(updated.coverage.unresolvedRoads, 90);
+  assert.equal(updated.coverage.sourceAssertions, 3252);
+  assert.equal(updated.coverage.uniquePairs, 3219);
+  assert.equal(updated.coverage.spatialRoads, 892);
+  assert.equal(updated.coverage.documentedRoads, c.documentedRoads);
+  assert.deepEqual(
+    updated.associations.filter((x) => x.method !== recentContextMethod),
+    index.associations,
+  );
+  assert.deepEqual(updated.spatial, index.spatial);
+  assert.equal(updated.recentSpatial?.roads, 17);
+  assert.equal(updated.recentSpatial?.associations, 28);
+  const musolino = streetAreaRelations(updated, "anncsu:1245050");
+  assert.deepEqual(musolino.map((x) => x.areaId).sort(), [
+    "loc:07916010008",
+    "sez:0791600000032",
+  ]);
+  assert.ok(
+    musolino.every(
+      (x) =>
+        x.source.date === "2026-12-01" &&
+        x.extent === "undetermined" &&
+        x.support === "3+",
+    ),
+  );
+  assert.equal(
+    updated.spatial?.dispositions.find((x) => x.odonymId === "anncsu:1245050")
+      ?.status,
+    "disconnected-positions",
+  );
+  assert.throws(
+    () => validate(receipt, { ...hashes, microSha256: "changed" }),
+    /input edition/,
+  );
+  const duplicate = structuredClone(receipt);
+  duplicate.entries[1] = duplicate.entries[0];
+  assert.throws(() => validate(duplicate), /identity or support/);
+  const wrongCount = structuredClone(receipt);
+  wrongCount.entries[0].sameAccessKeys--;
+  assert.throws(() => validate(wrongCount), /identity or support/);
+  const wrongArea = structuredClone(receipt);
+  wrongArea.entries[0].areas = ["sez:0791600000001"];
+  assert.throws(() => validate(wrongArea), /area scope/);
+  const later = structuredClone(index);
+  later.unresolvedIds = later.unresolvedIds.filter(
+    (id) => id !== "anncsu:1245050",
+  );
+  later.coverage.unresolvedRoads--;
+  const laterRecent = readRecentStreetContext(
+    receipt,
+    JSON.parse(microText),
+    registerText,
+    JSON.parse(geometryText).features,
+    later,
+    hashes,
+  );
+  assert.equal(laterRecent.rows.length, 26);
+  assert.ok(laterRecent.rows.every((x) => x.odonymId !== "anncsu:1245050"));
+
   const base = buildCivicIndex([], "street-area-test");
   base.places = places;
   const street = "anncsu:1245818";
@@ -179,7 +275,15 @@ test("the pinned spatial edition reconciles without changing administrative atte
     );
     assert.equal(profile.attention, id === street ? 1 : 0);
   }
-  const graph = civicGraph(enriched)["@graph"];
+  const newStreet="anncsu:1245050";
+  base.records.push({...base.records[0],id:"atto:2",href:"/atto2",placeIds:[newStreet],placeConfidence:{[newStreet]:"alta"}});
+  const revised={...base,streetAreas:updated};
+  for(const id of [newStreet,"loc:07916010008","sez:0791600000032"]){
+    const profile=territoryProfile(revised,new URLSearchParams(),id);
+    assert.deepEqual(profile,territoryProfile(base,new URLSearchParams(),id));
+    assert.equal(profile.attention,id===newStreet?1:0);
+  }
+  const graph = civicGraph(revised)["@graph"];
   const byId = new Map(graph.map((x) => [x["@id"], x]));
   assert.equal(graph.length, byId.size);
   for (const a of graph) {
@@ -217,4 +321,32 @@ test("the pinned spatial edition reconciles without changing administrative atte
       }),
     /Incomplete street/,
   );
+});
+
+test("four individually verified service and institutional address contexts remain non-exclusive", () => {
+  const places = Object.fromEntries([...registeredPlaces()].map((p) => [p.id, p]));
+  addCadastralContexts(places);
+  const index = buildStreetAreaIndex(places);
+  const expected = [
+    ["anncsu:1244987", "loc:07916010011", "reported-document-context", "2025-11-18", "Via Aeroporto"],
+    ["anncsu:1245041", "quartiere:savutano", "reported-document-context", "2027-01-01", "Via Basilio Sposato"],
+    ["anncsu:1245624", "loc:07916010011", "historical-service-context", "2016-12-09", "Via Massimo Campigli"],
+    ["anncsu:1245727", "quartiere:nicastro", "municipal-service-context", "2025-07-28", "Via Papa Marcello II"],
+  ];
+  for (const [id, area, method, date, reported] of expected) {
+    const relation = index.associations.find((a) => a.odonymId === id && a.areaId === area);
+    assert.ok(relation, id);
+    assert.equal(relation.method, method);
+    assert.equal(relation.source.date, date);
+    assert.equal(relation.reportedLabel, reported);
+    assert.equal(relation.extent, "undetermined");
+    assert.equal(places[id].parentId, undefined);
+    assert.ok(streetAreaRelations(index, area).includes(relation));
+    assert.ok(streetAreaRelations(index, id).includes(relation));
+  }
+  assert.ok(!index.unmatchedSourceLabels.some((row) => row.sourceId === "municipal2025" && row.reportedLabel === "Via Papa Marcello II"));
+  assert.ok(index.unmatchedSourceLabels.some((row) => row.reportedLabel === "Via Cefaly"));
+  assert.ok(index.unmatchedSourceLabels.some((row) => row.reportedLabel === "Via Campigli"));
+  assert.ok(index.unmatchedSourceLabels.some((row) => row.reportedLabel === "Via Luigi De Sarro"));
+  assert.ok(!index.associations.some((row) => row.odonymId === "anncsu:1244977" || row.odonymId === "anncsu:1245582"));
 });

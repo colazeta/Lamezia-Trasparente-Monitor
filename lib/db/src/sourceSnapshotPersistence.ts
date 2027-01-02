@@ -12,6 +12,10 @@ export type SnapshotRecord = {
   record_hash: string;
   payload: JsonObject;
 };
+export type SnapshotObservation = {
+  kind: "dataset_observed_at" | "latest_row_observed_on";
+  value: string;
+};
 export type SnapshotPlan = {
   source: SnapshotSource;
   commit: string;
@@ -27,6 +31,7 @@ export type SnapshotPlan = {
   collections: Record<string, number>;
   sourceStatus: string | null;
   sourceTimestampRaw: string | null;
+  observation: SnapshotObservation | null;
   records: SnapshotRecord[];
 };
 export type SnapshotStatement = { text: string; values: unknown[] };
@@ -115,8 +120,38 @@ export function planSourceSnapshot(
   }
   const nested = object(input.metadata) ? input.metadata : {};
   const state = input.status ?? input.verification_status ?? nested.source_type;
-  const date =
-    input.generated_at ?? input.generatedAt ?? nested.materialized_at;
+  const date = source.observationKind
+    ? null
+    : (input.generated_at ?? input.generatedAt ?? nested.materialized_at);
+  let observation: SnapshotObservation | null = null;
+  if (source.observationKind === "dataset_observed_at") {
+    const value = input.observedAt;
+    if (
+      typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) ||
+      !Number.isFinite(Date.parse(value)) ||
+      new Date(value).toISOString() !== value
+    )
+      throw new Error("INVALID_DATASET_OBSERVATION");
+    observation = { kind: source.observationKind, value };
+  } else if (source.observationKind === "latest_row_observed_on") {
+    const days = records.map((record) => record.payload.observedOn);
+    if (
+      !days.length ||
+      !days.every(
+        (value) =>
+          typeof value === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+          Number.isFinite(Date.parse(value)) &&
+          new Date(value).toISOString().slice(0, 10) === value,
+      )
+    )
+      throw new Error("INVALID_ROW_OBSERVATION");
+    observation = {
+      kind: source.observationKind,
+      value: (days as string[]).sort().at(-1)!,
+    };
+  }
   return {
     source,
     commit,
@@ -133,6 +168,7 @@ export function planSourceSnapshot(
     records,
     sourceStatus: typeof state === "string" ? state : null,
     sourceTimestampRaw: typeof date === "string" ? date : null,
+    observation,
   };
 }
 
@@ -198,6 +234,23 @@ export function snapshotDataStatements(p: SnapshotPlan): SnapshotStatement[] {
       ],
     },
   ];
+  // An explicitly reviewed descriptor correction can repair the exact previous
+  // source identity without altering an endpoint, artifact, release or record.
+  // Never overwrite an unexpected/manual value. Verify below in the same transaction.
+  const previous = p.source.previousDescriptor;
+  if (previous) {
+    statements.splice(1, 0, {
+      text: `UPDATE public.source_sources SET title=$2,upstream_urls=$3::jsonb
+      WHERE source_key=$1 AND kind='repository_snapshot' AND title=$4 AND upstream_urls=$5::jsonb`,
+      values: [
+        p.source.key,
+        p.source.title,
+        JSON.stringify(p.source.upstreamUrls),
+        previous.title,
+        JSON.stringify(previous.upstreamUrls),
+      ],
+    });
+  }
   for (let offset = 0; offset < p.records.length; offset += 50)
     statements.push({
       text: `WITH inserted AS (INSERT INTO public.source_records(id,release_id,collection_key,ordinal,native_key,record_hash,payload)
@@ -254,6 +307,21 @@ export function snapshotVerificationStatement(
   };
 }
 
+function sourceDescriptorVerificationStatement(
+  p: SnapshotPlan,
+): SnapshotStatement | null {
+  if (!p.source.previousDescriptor) return null;
+  return {
+    text: `SELECT COALESCE(bool_and(kind='repository_snapshot' AND title=$2
+      AND upstream_urls=$3::jsonb),false) AS verified FROM public.source_sources WHERE source_key=$1`,
+    values: [
+      p.source.key,
+      p.source.title,
+      JSON.stringify(p.source.upstreamUrls),
+    ],
+  };
+}
+
 export function snapshotCompleteStatement(
   p: SnapshotPlan,
   inserted: number,
@@ -303,6 +371,13 @@ export async function persistSourceSnapshot(
       (sum, rows) => sum + Number(rows[0]?.inserted ?? 0),
       0,
     );
+    const descriptor = sourceDescriptorVerificationStatement(p);
+    if (
+      descriptor &&
+      (await client.query(descriptor.text, descriptor.values)).rows[0]
+        ?.verified !== true
+    )
+      throw new Error("SNAPSHOT_SOURCE_DESCRIPTOR_CONFLICT");
     const verify = snapshotVerificationStatement(p);
     const verified = (await client.query(verify.text, verify.values)).rows[0];
     if (verified?.verified !== true || verified.records !== p.records.length)

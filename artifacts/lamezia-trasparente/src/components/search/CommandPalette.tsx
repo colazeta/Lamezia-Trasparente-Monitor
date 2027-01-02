@@ -27,7 +27,8 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { findSections, searchSections } from "./sectionSearch";
+import { findSections, isExplicitSearchSection, isSearchSectionAvailable, searchSections } from "./sectionSearch";
+import { useSearchDate } from "./useSearchDate";
 import {
   Command,
   CommandEmpty,
@@ -219,6 +220,7 @@ export function CommandPalette({
   const [, navigate] = useLocation();
   const [recents, setRecents] = useState<RecentEntry[]>([]);
   const [query, setQuery] = useState(initialQuery);
+  const searchDate = useSearchDate(open);
   const normalizedQuery = query.trim();
   const currentSearch = useCivicMatches(
     open ? normalizedQuery : "",
@@ -240,20 +242,22 @@ export function CommandPalette({
 
   const runCommand = useCallback(
     (href: string) => {
-      recordRecent(href);
+      // Recheck at selection time in case the browser suspended the day timer.
+      const target = isSearchSectionAvailable(href) ? href : href.split("#")[0];
+      recordRecent(target);
       onOpenChange(false);
-      navigate(href);
+      navigate(target);
     },
     [navigate, onOpenChange],
   );
 
   const recentItems = recents
     .map((entry) => ALL_ITEMS.find((item) => item.href === entry.href))
-    .filter((item): item is PaletteItem => item != null);
+    .filter((item): item is PaletteItem => item != null && isSearchSectionAvailable(item.href, searchDate));
   const hasCivicQuery = query.trim().length >= MIN_CIVIC_QUERY_LENGTH;
-  const sections = hasCivicQuery ? findSections(normalizedQuery) : undefined;
+  const sections = hasCivicQuery ? findSections(normalizedQuery, searchDate) : undefined;
   const directSection = sections?.shortcut;
-  const navigation = sections?.related ?? ALL_ITEMS;
+  const navigation = sections?.related ?? ALL_ITEMS.filter(item => !isExplicitSearchSection(item.href));
   const sectionOnly =
     sections && civicSearchStatus === "ready" && civicResults.length === 0;
   const civicLiveMessage =

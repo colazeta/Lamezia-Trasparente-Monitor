@@ -61,7 +61,7 @@ describe("Scouting 26 novembre — gate congiunto", () => {
    const p=matches[0]!;
    expect(p.promoterId).toBe(row.promoter);
    const port = row.id === "approdo-turistico-leggero-gruppo-pd-2026";
-   expect(p.firstSeen).toBe(row.date); expect(p.lastUpdated).toBe(port ? "2026-12-23" : row.date);
+   expect(p.firstSeen).toBe(row.date); expect(p.lastUpdated).toBe(port ? "2026-12-30" : row.date);
    expect(p.sourceUrl).toMatch(/^https:\/\//);
    expect(getCanonicalProposalPresentationIds()).toContain(row.id);
    const c=getCanonicalProposalPresentation(p);
@@ -75,7 +75,7 @@ describe("Scouting 26 novembre — gate congiunto", () => {
    expect(competence.assessmentStatus).toBe(row.assessment); expect(competence.primaryAuthority).toBeUndefined();
    if(row.assessment==="partially_verified") expect(competence.involvedAuthorities[0]?.sourceUrl).toContain("comune.lamezia-terme.cz.it");
    else expect(competence.involvedAuthorities).toEqual([]);
-   expect(p.events.map(e=>e.type)).toEqual(port ? ["emersione", "deposito", "calendarizzazione"] : ["emersione"]); expect(p.events.map(e=>e.date)).toEqual(port ? [row.date, row.date, "2026-12-23"] : [row.date]); expect(p.linkedActs).toHaveLength(port ? 1 : 0);
+   expect(p.events.map(e=>e.type)).toEqual(port ? ["emersione", "deposito", "calendarizzazione", "discussione"] : ["emersione"]); expect(p.events.map(e=>e.date)).toEqual(port ? [row.date, row.date, "2026-12-23", "2026-12-30"] : [row.date]); expect(p.linkedActs).toHaveLength(port ? 1 : 0);
    const state=getProposalInstitutionalState(p);
    expect(state.hasFormalization).toBe(port); expect(state.hasInstitutionalFollowUp).toBe(port); expect(state.publicState).toBe(port ? "con_seguito" : "segnalata"); expect(state.implementation).toBe("none");
    expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(port);
@@ -89,14 +89,17 @@ describe("Scouting 26 novembre — gate congiunto", () => {
    expect(p.promoterId).not.toBe(q.promoterId);
    expect(p.threadId).toBe(q.threadId);
    expect(p.events.some(e=>e.sourceUrl?.includes("297640"))).toBe(false);
-   expect(q.status).toBe("presentata_formalmente");
+   expect(q.status).toBe("discussa");
    expect(q.events.filter(e=>e.evidenceLevel==="fonte_ufficiale")).toHaveLength(2);
    expect(q.events[1]?.title).toContain("91829");
    expect(q.events[2]?.sourceUrl).toContain("297640");
    expect(q.events[2]?.title).toContain("30 dicembre");
    expect(q.linkedActs[0]).toContain("99960");
-   expect(q.events.some(e=>e.type==="discussione" || e.type==="recepimento")).toBe(false);
-   expect(getProposalInstitutionalState(q).progressStage).toBe("calendarizzata");
+   expect(q.events.filter(e=>e.type==="discussione")).toHaveLength(1);
+   expect(q.events[3]).toMatchObject({date:"2026-12-30",evidenceLevel:"fonte_stampa"});
+   expect(q.events[3]?.summary).toContain("11 contrari, 9 favorevoli, 1 astenuto");
+   expect(q.events.some(e=>e.type==="recepimento")).toBe(false);
+   expect(getProposalInstitutionalState(q).progressStage).toBe("discussa");
    expect(getProposalInstitutionalState(q).implementation).toBe("none");
    expect(q.historicalContext?.sources.some(s=>s.url.startsWith("https://www.regione.calabria.it/"))).toBe(true);
    expect(getCanonicalProposalPresentation(q).measures[0]).toContain("confermato dalla Regione Calabria");

@@ -42,6 +42,8 @@ describe("PNRR page static feed", () => {
   it("shows the separately dated AgID edition without treating states as payments", () => {
     window.history.replaceState({}, "", "/pnrr");
     renderCivic(<Router><Pnrr /></Router>);
+    expect(screen.getByText(/OpenCUP: verifica incompleta/)).toBeInTheDocument();
+    expect(screen.queryByText(/l’ultimo controllo non ha trovato dati più recenti/i)).not.toBeInTheDocument();
     const edition = screen.getByRole("link", { name: "ReGiS (JSON)" });
     expect(edition).toHaveAttribute("href", "https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json");
     expect(edition.parentElement).toHaveTextContent(/16 nov\.? 2026/i);
@@ -52,6 +54,7 @@ describe("PNRR page static feed", () => {
     const method = screen.getByText("Fonti e metodo").closest("details")!;
     expect(method).not.toHaveAttribute("open");
     fireEvent.click(within(method).getByText("Fonti e metodo"));
+    expect(method).toHaveTextContent(/OpenCUP: .*schede conservate; .*da acquisire/);
     expect(method).toHaveTextContent("CC BY 4.0");
     expect(method).toHaveTextContent("Gli stati sono quelli dichiarati dalla fonte");
     expect(method).toHaveTextContent("non aggiorna le schede OpenCUP né i pagamenti ReGiS");
@@ -744,6 +747,8 @@ describe("PNRR page static feed", () => {
       screen.getByText("OpenCUP in acquisizione automatica"),
     ).toBeInTheDocument();
     expect(screen.getByText(/Riproviamo al prossimo controllo/i)).toBeInTheDocument();
+    expect(screen.getByText(/OpenCUP non verificato al/i)).toBeInTheDocument();
+    expect(screen.queryByText(/OpenCUP non lo mostrava/i)).not.toBeInTheDocument();
 
     rerender(
       <OpenCupProjectDetails
@@ -760,6 +765,7 @@ describe("PNRR page static feed", () => {
     );
 
     expect(screen.getByText(/ultimo corredo valido/i)).toBeInTheDocument();
+    expect(screen.getByText(/OpenCUP non verificato al/i)).toBeInTheDocument();
     expect(
       screen.getByText("Acquisizione del corredo OpenCUP"),
     ).toBeInTheDocument();

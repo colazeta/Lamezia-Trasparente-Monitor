@@ -245,7 +245,24 @@ class Fetch:
         raise ValueError("troppi redirect")
 
 
-def targets(source, fetch, today):
+def tip_cinema_archive_count(soup):
+    """Recognise the source's archive-only cinema listing, never a blank page."""
+    if (text(soup.select_one("h1")) != "Cinema al TIP Teatro"
+            or soup.select(".tip-cin-film")):
+        return 0
+    cards = soup.select("#lista.tip-blog-lista article.tip-riga")
+    badges = soup.select(".tip-riga-stato")
+    if not cards or len(badges) != len(cards):
+        return 0
+    if not all("is-passato" in card.get("class", [])
+               and text(card.select_one(".tip-riga-stato")) == "Archivio"
+               and text(card.select_one(".tip-riga-cat.tip-cat-cinema")) == "Cinema"
+               and card.select_one("h2 a[href]") for card in cards):
+        return 0
+    return len(cards)
+
+
+def targets(source, fetch, today, stats):
     url, kind = source["url"], source["parser"]
     soup = fetch(url)
     oldest = (date.fromisoformat(today) - timedelta(days=RECENT)).isoformat()
@@ -280,6 +297,8 @@ def targets(source, fetch, today):
                     yield urljoin(url, a["href"]), text(a.select_one(".event-title")), start
     else:
         selector = {"cinema": ".tip-cin-film a[href]", "ricrii": ".tip-ev-prog a.t[href]"}.get(kind, source.get("selector"))
+        if kind == "cinema" and (archive_count := tip_cinema_archive_count(soup)):
+            stats["archive_cards"] = archive_count
         for a in soup.select(selector):
             href = urljoin(url, a.get("href", "")).split("#")[0]
             if (a.get("href") and "#" not in a["href"] and text(a)
@@ -306,7 +325,7 @@ def scan(data, fetch, today, sources=SOURCES):
         stats = results[name] = dict(links=0, parsed=0, errors=0)
         try:
             seen = set()
-            for url, title, start in targets(src, fetch, today):
+            for url, title, start in targets(src, fetch, today, stats):
                 if url in seen or host_safe(url) != host(src["url"]):
                     continue
                 seen.add(url)
@@ -360,7 +379,7 @@ def scan(data, fetch, today, sources=SOURCES):
                 except Exception as err:
                     stats["errors"] += 1
                     review.append(dict(url=url, reason=type(err).__name__))
-            if not stats["links"] and kind not in ("rss", "links"):
+            if not stats["links"] and not stats.get("archive_cards") and kind not in ("rss", "links"):
                 stats["warning"] = "Fonte senza schede in programma o layout cambiato"
         except Exception as err:
             stats["error"] = type(err).__name__
@@ -420,6 +439,9 @@ def summary(result, data):
                 line(url, names[0] + (f" (+{len(names) - 1})" if len(names) > 1 else ""))
                 for url, names in {url: names for (url, _, known), names in again.items() if known}.items()]),
             ("Sedi senza posizione", ["- " + name for name in missing]),
+            ("Fonti con soli appuntamenti in archivio", [
+                f"- {name} · {s['archive_cards']} schede in archivio; nessuna in programma nella pagina"
+                for name, s in result["sources"].items() if s.get("archive_cards")]),
             ("Fonti da controllare", ["- " + name for name in down])):
         if rows:
             out += ["", "## " + title, ""] + rows

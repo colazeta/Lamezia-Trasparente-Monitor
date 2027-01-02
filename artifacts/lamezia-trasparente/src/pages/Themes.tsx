@@ -68,6 +68,102 @@ const label = (n: number) =>
   n === 1 ? "1 riferimento" : format(n) + " riferimenti";
 type Change = (key: string, value: string) => void;
 
+const placeSearchText = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+const placeKinds = {
+  comune: "Comune",
+  zona: "Zona",
+  quartiere: "Quartiere",
+  frazione: "Frazione",
+  localita: "Località",
+  strada: "Strada",
+  edificio: "Edificio",
+  microarea: "Area statistica o catastale",
+} as const;
+
+// Search the published directory, not the set of places with references.
+// A match opens the existing profile; it is not an additional civic record.
+function PlaceSuggestions({
+  index,
+  query,
+}: {
+  index: CivicIndex;
+  query: string;
+}) {
+  const matches = useMemo(() => {
+    const term = placeSearchText(query);
+    if (term.length < 3) return [];
+    const words = term.split(" ");
+    return Object.values(index.places)
+      .flatMap((place) => {
+        const name = placeSearchText(place.label);
+        const alias = placeSearchText(place.sourceLabel ?? "");
+        if (!words.every((word) => name.includes(word) || alias.includes(word)))
+          return [];
+        const rank =
+          name === term
+            ? 0
+            : name.startsWith(term)
+              ? 1
+              : name.includes(term)
+                ? 2
+                : 3;
+        return [{ place, rank }];
+      })
+      .sort(
+        (a, b) =>
+          a.rank - b.rank ||
+          a.place.label.localeCompare(b.place.label, "it", { numeric: true }) ||
+          a.place.id.localeCompare(b.place.id),
+      );
+  }, [index.places, query]);
+  if (!matches.length) return null;
+  return (
+    <section className="ct-place-suggestions" aria-label="Luoghi trovati">
+      <div className="ct-head">
+        <h2>Luoghi trovati</h2>
+        <span>
+          {matches.length > 6
+            ? `${format(matches.length)} luoghi · precisa la ricerca`
+            : "Apri la scheda completa"}
+        </span>
+      </div>
+      <ul>
+        {matches.slice(0, 6).map(({ place }) => {
+          const duplicate = matches.some(
+            ({ place: other }) =>
+              other.id !== place.id &&
+              other.label === place.label &&
+              other.kind === place.kind,
+          );
+          return (
+            <li key={place.id}>
+              <Link
+                href={profileUrl(new URLSearchParams(), place.id)}
+                state={{ ltAtlas: readJourney() }}
+              >
+                <span>
+                  {place.label}
+                  <small>
+                    {placeKinds[place.kind]}
+                    {duplicate ? ` · ${place.id}` : ""}
+                  </small>
+                </span>
+                <ArrowRight size={17} aria-hidden />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function Ranking({
   title,
   items,
@@ -496,7 +592,7 @@ function Explorer({
     <div className="ct">
       <div className="ct-filters">
         <label>
-          <span>Cerca nei riferimenti</span>
+          <span>Cerca riferimenti o luoghi</span>
           <span className="civic-search">
             <Search size={17} aria-hidden />
             <input
@@ -582,6 +678,7 @@ function Explorer({
           </select>
         </label>
       </div>
+      <PlaceSuggestions index={index} query={q} />
       {query.size > 0 && (
         <div className="ct-chips">
           {ref && (

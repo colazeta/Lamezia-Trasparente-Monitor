@@ -3,6 +3,7 @@ import { afterEach, describe, it, expect, vi } from "vitest";
 import axe from "axe-core";
 import { Themes } from "@/pages/Themes";
 import { buildCivicIndex } from "../../../../lib/civic-atlas/src";
+import { geoEntity } from "../../../../lib/civic-atlas/src/geography";
 import { liveInputs } from "@/lib/civicLive";
 import type { Report } from "@workspace/api-client-react";
 
@@ -43,6 +44,10 @@ const index = buildCivicIndex(
   "test",
 );
 
+// The production index also contains the permanent profiles without references.
+const quietStreet = geoEntity("anncsu:1245041")!;
+index.places[quietStreet.id] = quietStreet;
+
 afterEach(() => window.history.replaceState({}, "", "/"));
 describe("Atlante dei temi", () => {
   it("counts unique references, filters years and months, and keeps the selected place in the map", async () => {
@@ -78,6 +83,49 @@ describe("Atlante dei temi", () => {
     ).toEqual([]);
     fireEvent.click(screen.getByRole("link", { name: "Azzera filtri" }));
     expect(screen.getAllByRole("article")).toHaveLength(3);
+  });
+  it("finds a permanent street profile even when no references match", () => {
+    window.history.replaceState({}, "", "/temi?tipo=delibera");
+    render(<Themes />);
+    expect(
+      screen.queryByRole("option", { name: /^Via Basilio Sposato$/i }),
+    ).toBeNull();
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "Basilio Sposáto" } });
+    expect(screen.queryAllByRole("article")).toHaveLength(0);
+    const destination = screen.getByRole("link", {
+      name: /Via Basilio Sposato/i,
+    });
+    expect(destination).toHaveAttribute("href", "/temi?luogo=anncsu%3A1245041");
+    fireEvent.click(destination);
+    expect(screen.getByLabelText("Luogo")).toHaveValue(quietStreet.id);
+    expect(
+      screen.getByRole("heading", { name: /^Via Basilio Sposato$/i }),
+    ).toBeVisible();
+    expect(search).toHaveValue("");
+    expect(screen.getByLabelText("Tipo di riferimento")).toHaveValue("");
+    expect(screen.getByRole("status")).toHaveTextContent("0 riferimenti");
+  });
+  it("distinguishes place suggestions from the document filter and hides them for no match", async () => {
+    window.history.replaceState({}, "", "/temi");
+    const { container } = render(<Themes />);
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "Nicastro" } });
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    const suggestions = screen.getByRole("region", { name: "Luoghi trovati" });
+    expect(within(suggestions).getAllByRole("link").length).toBeLessThanOrEqual(
+      6,
+    );
+    expect(
+      (
+        await axe.run(container, {
+          rules: { "color-contrast": { enabled: false } },
+        })
+      ).violations,
+    ).toEqual([]);
+    fireEvent.change(search, { target: { value: "ZZ9988TEST" } });
+    expect(screen.queryByRole("region", { name: "Luoghi trovati" })).toBeNull();
+    expect(screen.queryAllByRole("article")).toHaveLength(0);
   });
   it("opens a reference before its linked project, with criteria and public evidence", () => {
     window.history.replaceState({}, "", "/temi?rif=delibera%3Aone");

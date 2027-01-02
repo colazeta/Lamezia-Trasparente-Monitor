@@ -8,24 +8,37 @@ L’edizione ANNCSU del 2 giugno 2026 contiene 1.320 voci. Le 1.078 strade e pia
 
 | Riscontro per strada | Strade |
 | --- | ---: |
-| Solo documentale | 92 |
+| Solo documentale | 96 |
 | Documentale e spaziale | 231 |
 | Solo spaziale | 644 |
-| Solo rinvio nominale o elettorale | 63 |
-| Nessuno dei precedenti | 48 |
+| Solo rinvio nominale o elettorale | 60 |
+| Nessuno dei precedenti | 47 |
 | **Totale** | **1.078** |
 
-Per 967 strade (89,7%) esiste almeno un’associazione. Delle 323 con fonti documentali, 319 hanno un riferimento a quartiere o località e quattro solo a una sezione catastale nei documenti. Le 875 con riscontri spaziali comprendono 766 strade con contesto catastale e 831 con località statistica, con sovrapposizioni. La copertura dei confini dei quartieri rimane indeterminata.
+Per 971 strade (90,1%) esiste almeno un’associazione. Delle 327 con fonti documentali, 323 hanno un riferimento a quartiere o località e quattro solo a una sezione catastale nei documenti. Le 875 con riscontri spaziali comprendono 766 strade con contesto catastale e 831 con località statistica, con sovrapposizioni. La copertura dei confini dei quartieri rimane indeterminata.
 
-Le 111 strade senza associazione comprendono 75 voci senza accessi nel registro, 34 con gruppi distanti senza riscontro comune e due senza poligono univoco. I rinvii aiutano la ricerca e non contano come associazioni. La coda di 93 denominazioni non riconciliate riguarda le liste di servizio originarie e può includere più fonti per lo stesso nome. Non va sommata alle 111 strade.
+Le 107 strade senza associazione comprendono 74 voci senza accessi nel registro, 31 con gruppi distanti senza riscontro comune e due senza poligono univoco. I rinvii aiutano la ricerca e non contano come associazioni. La coda di 92 denominazioni non riconciliate riguarda le liste di servizio originarie e può includere più fonti per lo stesso nome. Non va sommata alle 107 strade.
 
-Sull’intero registro risultano 3.220 attestazioni per 3.187 coppie distinte. Le 383 attestazioni documentali riguardano 335 voci. Di queste attestazioni, 20 provengono dal campo LOCALITA’ di ANNCSU, 303 da elenchi o avvisi di servizio e 60 da altri documenti. Le restanti 2.837 attestazioni derivano dagli accessi.
+Sull’intero registro risultano 3.224 attestazioni per 3.191 coppie distinte. Le 387 attestazioni documentali riguardano 339 voci. Di queste attestazioni, 20 provengono dal campo LOCALITA’ di ANNCSU, 305 da elenchi o avvisi di servizio e 62 da altri documenti. Le restanti 2.837 attestazioni derivano dagli accessi.
 
 ### Revisione [#2358](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2358)
 
 Le nuove 46 attestazioni riguardano 40 strade prima prive di associazioni. Lo [stradario del verde](https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf) collega le vie alle zone di servizio. Il documento non reca una data certa. Per Via Antonio De Medici indica tratti specifici. Le fonti sugli itinerari a Sambiase attestano il percorso locale e possono includere strade che raggiungono Caronte. Un’associazione è compatibile con altre e non assegna tutta la strada a un quartiere.
 
-Dieci vicoli e traverse restano fra le 111 strade da collegare. La fonte raggruppa i vicoli senza numero progressivo e non consente di identificare il singolo tratto. Per quattro vicoli si uniforma la forma di lettura, per esempio «Vico Terzo di via Fimiani». Il registro e la ricerca conservano anche la grafia originaria.
+Dieci vicoli e traverse restano fra le 107 strade da collegare. La fonte raggruppa i vicoli senza numero progressivo e non consente di identificare il singolo tratto. Per quattro vicoli si uniforma la forma di lettura, per esempio «Vico Terzo di via Fimiani». Il registro e la ricerca conservano anche la grafia originaria.
+
+### Quattro ulteriori contesti documentali · 1 gennaio 2027
+
+Sono state recuperate quattro strade su 111 residue nell'edizione pubblica verificata prima dell'intervento. Si conservano gli identificativi e la grafia ANNCSU; le fonti riguardano contesti puntuali, non interi tratti o delimitazioni.
+
+| Odonimo (ID ANNCSU) | Contesto | Fonte e limite |
+| --- | --- | --- |
+| Via Aeroporto (1244987) | Sant’Eufemia Lamezia | [Certificato Atitech, allegato delle sedi](https://www.atitech.it/wp-content/uploads/2026/01/Atitech-S.p.A.-UNI_PdR-125_2022-Certificate-IPDR-1024-17.pdf#page=2), ultima emissione 18 novembre 2025: indirizzo di una sede dichiarata, non attestazione del perimetro aeroportuale o dell'operatività attuale. |
+| Via Basilio Sposato (1245041) | Savutano | [Sede AISM](https://www.aism.it/struttura/sezione-provinciale-aism-catanzaro/dove-siamo), consultata il 1 gennaio 2027: indirizzo istituzionale dichiarato dall'associazione. Non si raccolgono nomi, numeri civici o dati degli utenti. |
+| Via Massimo Campigli (1245624) | Sant’Eufemia Lamezia | [Avviso Multiservizi riportato da Il Lametino, 9 dicembre 2016](https://www.lametino.it/ultimora/lamezia-lunedi-12-dicembre-sospesa-erogazione-acqua-potabile-a-sant-eufemia.html): elenco storico delle vie interessate da lavori annunciati, non situazione attuale o esecuzione dei lavori. |
+| Via Papa Marcello Secondo (1245727) | Nicastro | [Comune, 28 luglio 2025](https://www.comune.lamezia-terme.cz.it/it/news/115178/deblatizzazione-della-rete-fognaria), elenco Nicastro: grafia «Via Papa Marcello II», unico corrispondente tipizzato nel registro, stesso ordinale espresso in cifre romane e in lettere. Risolta una voce della coda originaria, senza cambiare il nome registrato. |
+
+Non si attribuisce il riferimento abbreviato «Via Cefaly» o «Via Campigli» della lista 2025, la variante «Via Luigi De Sarro» o ambienti commerciali privi di riferimento univoco. Per Andrea Cefaly l'avviso del 2016 omette il suffisso Senior: si conserva la pista senza pubblicare l'associazione. Per Campigli la lista 2025 riporta la forma abbreviata sotto Nicastro; non si uniscono i contesti né si assume una contraddizione geografica certa. Non si utilizzano elenchi di persone, numeri civici o coordinate individuali. L'esecuzione del generatore mantiene le 875 strade con riscontro spaziale e non propaga menzioni amministrative.
 
 ## Criteri di identificazione
 

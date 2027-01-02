@@ -98,6 +98,39 @@ test("parseMunicipalPnrrProject extracts official fields, amount and attachments
   assert.match(project.source_record_hash, /^[a-f0-9]{64}$/);
 });
 
+test("parseOpenCupProject reads official scientific-notation euro values without inferring precision", () => {
+  const cup = "C81B21003540001";
+  const project = parseOpenCupProject({
+    cup,
+    sourceUrl: buildOpenCupProjectUrl(cup),
+    html: `<div id="resRicerca"><h2>PISTA CICLABILE</h2>
+      CUP: <strong>${cup}</strong>
+      <span>Totale costo previsto</span><br><span>1.8618952E7 &euro;</span>
+      <span>Totale Finanziamento pubblico previsto</span><br><span>1.8618952E7 &euro;</span></div>`,
+  });
+  assert.equal(project.total_cost_eur, 18_618_952);
+  assert.equal(project.public_funding_eur, 18_618_952);
+});
+
+test("parseOpenCupProject accepts finite scientific amounts and rejects malformed or unsafe ones", () => {
+  const cases = [
+    ["2.5e+4", 25_000], ["9.5e-1", 0.95], ["0E0", 0],
+    ["1.234.567,89", 1_234_567.89], ["8645133.0", 8_645_133],
+    ["1,2E7", null], ["1.2E", null], ["1E309", null], ["1E-999", null],
+    ["1E17", null], ["-1E7", null], ["1.2E7.0", null],
+  ];
+  for (const [raw, expected] of cases) {
+    const project = parseOpenCupProject({
+      cup: CUP, sourceUrl: buildOpenCupProjectUrl(CUP),
+      html: `<div id="resRicerca"><h2>Prova numerica</h2>CUP: <strong>${CUP}</strong>
+        <span>Totale costo previsto</span><span>${raw} &euro;</span>
+        <span>Totale Finanziamento pubblico previsto</span><span>${raw} &euro;</span></div>`,
+    });
+    assert.equal(project.total_cost_eur, expected, raw);
+    assert.equal(project.public_funding_eur, expected, raw);
+  }
+});
+
 test("parseOpenCupProject keeps official fields separate from municipal data", () => {
   const sourceUrl = buildOpenCupProjectUrl(CUP);
   const project = parseOpenCupProject({
@@ -833,7 +866,7 @@ test("PNRR fetch only retries explicitly transient HTTP outcomes", () => {
 
 import { EventEmitter } from "node:events";
 import { Readable } from "node:stream";
-import { acquisitionSummary, readOpenCupAfterTimeout } from "./openCupRefresh.mjs";
+import { acquisitionSummary, readOpenCupAfterTimeout, openCupHttpFault, openCupTransportFault, openCupBatchStart, runOpenCupBatch } from "./openCupRefresh.mjs";
 
 test("OpenCUP: a retained copy is never a successful live acquisition", () => {
   const counts = { projects_with_cup: 30, projects_with_opencup_fresh: 0,
@@ -862,6 +895,91 @@ test("OpenCUP: bounded connection recovery accepts only complete HTML on the off
   assert.throws(() => readOpenCupAfterTimeout(url + "/other", fake(200)), /Invalid/);
 });
 
+test("OpenCUP: fixed recovery diagnostics retain the actual timeout and classify only known origin failures", async () => {
+  const url = buildOpenCupProjectUrl("C12A12345678901");
+  const connectionError = error => (_target, _options, _callback) => {
+    const req = new EventEmitter();
+    queueMicrotask(() => req.emit("error", error));
+    return req;
+  };
+  const hidden = Object.assign(new Error("private diagnostics"), {name: "AbortError"});
+  await assert.rejects(readOpenCupAfterTimeout(url, connectionError(hidden)), error => {
+    assert.equal(error.openCupOriginFault, "transport");
+    assert.match(error.message, /initial connection timeout .*recovery request aborted/);
+    assert.doesNotMatch(error.message, /private diagnostics/);
+    return true;
+  });
+  const expired = () => AbortSignal.abort(new DOMException("fixture", "TimeoutError"));
+  await assert.rejects(readOpenCupAfterTimeout(url, connectionError(hidden), expired), error => {
+    assert.equal(error.openCupOriginFault, "transport");
+    assert.match(error.message, /recovery deadline elapsed/);
+    return true;
+  });
+  assert.equal(openCupHttpFault(429), "rate-limit");
+  assert.equal(openCupHttpFault(403), "access-denied");
+  assert.equal(openCupHttpFault(503), "server-unavailable");
+  assert.equal(openCupHttpFault(404), null);
+  assert.equal(openCupTransportFault({cause: {code: "UND_ERR_CONNECT_TIMEOUT"}}), "transport");
+  assert.equal(openCupTransportFault(new Error("project parser mismatch")), null);
+});
+
+test("OpenCUP: a repeated transport outage admits three distinct projects and retains the remaining 27", async () => {
+  const rows = Array.from({length: 30}, (_, i) => ({cup: "C81B2100352" + String(i+1).padStart(4,"0")}));
+  const requests = [];
+  const result = await runOpenCupBatch([...rows, {cup: null}], 5, async item => {
+    requests.push(item.cup);
+    return {project: {...item, outcome: "attempted"}, originFault: "transport"};
+  }, item => ({...item, outcome: "retained"}));
+  assert.equal(result.attempted, 3);
+  assert.equal(result.deferred, 27);
+  assert.equal(result.stopReason, "transport");
+  assert.deepEqual(requests, rows.slice(0,3).map(p=>p.cup));
+  assert.deepEqual(result.projects.map(p=>p.cup), [...rows.map(p=>p.cup), null]);
+  assert.equal(result.projects.filter(p=>p.outcome === "attempted").length, 3);
+});
+
+test("OpenCUP: successful and resource-specific responses reset the failure budget; rate limits stop admissions", async () => {
+  const rows = Array.from({length: 10}, (_, i) => ({cup: "C81B2100352" + String(i+1).padStart(4,"0")}));
+  const faults = ["transport", "transport", null, "access-denied", "access-denied", null,
+                  "transport", "transport", "transport", null];
+  let calls = 0;
+  const mixed = await runOpenCupBatch(rows, 3, async item => ({project: item, originFault: faults[calls++]}), item=>item);
+  assert.equal(mixed.attempted, 9);
+  assert.equal(mixed.deferred, 1);
+  assert.equal(mixed.stopReason, "transport");
+  calls = 0;
+  const limited = await runOpenCupBatch(rows, 3, async item => ({project: item, originFault: calls++ === 0 ? "rate-limit" : null}), item=>item);
+  assert.equal(limited.attempted, 3); // already-started wave, never a new one
+  assert.equal(limited.deferred, 7);
+  assert.equal(limited.stopReason, "rate-limit");
+  const duplicate = await runOpenCupBatch([rows[0], rows[0], rows[0], rows[1], rows[2], rows[3]], 3,
+    async item=>({project:item, originFault:"access-denied"}), item=>item);
+  assert.equal(duplicate.attempted, 5);
+  assert.equal(duplicate.deferred, 1);
+});
+
+test("OpenCUP: initial samples rotate across six-hour slots and prioritize a new CUP without changing output order", async () => {
+  const rows = Array.from({length: 30}, (_, i) => ({cup: "C81B2100352" + String(i+1).padStart(4,"0")}));
+  const origin = Date.parse("2026-12-31T00:00:00Z");
+  const seen = new Set();
+  for (let slot = 0; slot < 10; slot++) {
+    const calls = [];
+    const start = openCupBatchStart(new Date(origin + slot * 6 * 3600000).toISOString());
+    const result = await runOpenCupBatch(rows, 3, async item => {
+      calls.push(item.cup); seen.add(item.cup);
+      return {project: item, originFault: "transport"};
+    }, item => item, {start});
+    assert.equal(calls.length, 3);
+    assert.deepEqual(result.projects, rows);
+  }
+  assert.equal(seen.size, 30);
+  const calls = [];
+  await runOpenCupBatch(rows, 3, async item => {
+    calls.push(item.cup); return {project: item, originFault: "transport"};
+  }, item=>item, {start: 3, priorityCups: [rows[20].cup, rows[21].cup]});
+  assert.deepEqual(calls, [rows[20].cup, rows[3].cup, rows[4].cup]);
+});
+
 test("live builder reports OpenCUP completeness even for unchanged payload, never for local repair", async () => {
   const { mkdtemp, mkdir, writeFile, readFile, copyFile, rm } = await import("node:fs/promises");
   const { tmpdir } = await import("node:os");
@@ -884,10 +1002,23 @@ test("live builder reports OpenCUP completeness even for unchanged payload, neve
     }
     const preload = path.join(dir, "fixture.mjs");
     await writeFile(preload, `
+      let fixtureOpenCupCalls = 0;
       globalThis.fetch = async input => {
         const url = String(input);
-        if (url === "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr")
+        if (url === "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr") {
+          if (process.env.FIXTURE_OPENCUP.startsWith("batch-"))
+            return new Response(Array.from({length: 5}, (_, i) => '<a href="/it/attuazione-misure-pnrr/328' + (i+1) + '">Synthetic</a>').join(''));
           return new Response('<a href="/it/attuazione-misure-pnrr/3281">Synthetic</a>');
+        }
+        if (process.env.FIXTURE_OPENCUP.startsWith("batch-")) {
+          const page = /\\/attuazione-misure-pnrr\\/328([1-5])$/.exec(url);
+          if (page) return new Response('<h1 data-element="attuator-title">Progetto sintetico ' + page[1] + '</h1><p><b>CUP:</b> C81B2100352000' + page[1] + '</p>');
+          if (url.includes("/cup/")) {
+            console.log("SYNTHETIC_OPENCUP_REQUEST");
+            const status=process.env.FIXTURE_OPENCUP === "batch-rate-limit" ? (fixtureOpenCupCalls++ === 0 ? 429 : 503) : 403;
+            return new Response("", {status});
+          }
+        }
         if (url.endsWith("/attuazione-misure-pnrr/3281"))
           return new Response('<h1 data-element="attuator-title">Progetto sintetico</h1><p><b>CUP:</b> C81B21003520001</p>');
         if (url.endsWith("/cup/C81B21003520001"))
@@ -907,7 +1038,7 @@ test("live builder reports OpenCUP completeness even for unchanged payload, neve
         cwd: dir, encoding: "utf8", timeout: 15000,
         env: { ...process.env, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary,
                FIXTURE_OPENCUP: mode, LAMEZIA_PNRR_MIN_PROJECTS: "1",
-               LAMEZIA_PNRR_FETCH_CONCURRENCY: "1", LAMEZIA_PNRR_OPENCUP_FETCH_CONCURRENCY: "1" },
+               LAMEZIA_PNRR_FETCH_CONCURRENCY: "1", LAMEZIA_PNRR_OPENCUP_FETCH_CONCURRENCY: mode === "batch-rate-limit" ? "3" : "1" },
       });
       assert.equal(result.status, 0, result.stderr + result.stdout);
       return { text: result.stdout, output: await readFile(output, "utf8"),
@@ -929,6 +1060,17 @@ test("live builder reports OpenCUP completeness even for unchanged payload, neve
     assert.equal(local.output, "");
     assert.equal(local.summary, "");
     assert.deepEqual(local.feed.projects, retained.feed.projects);
+    const unavailable = await run("batch-missing");
+    assert.equal((unavailable.text.match(/SYNTHETIC_OPENCUP_REQUEST/g) ?? []).length, 3);
+    assert.match(unavailable.text, /3 project acquisitions started, 2 deferred without a request/);
+    assert.equal(unavailable.output, "opencup_complete=false\n");
+    assert.match(unavailable.summary, /OpenCUP: 0\/5 aggiornate, 1 conservate, 4 in attesa/);
+    assert.deepEqual(unavailable.feed.projects.find(p => p.cup === CUP).opencup, fresh.feed.projects[0].opencup);
+    const rateLimited = await run("batch-rate-limit");
+    assert.equal((rateLimited.text.match(/SYNTHETIC_OPENCUP_REQUEST/g) ?? []).length, 3);
+    assert.match(rateLimited.text, /3 project acquisitions started, 2 deferred without a request; batch stopped \(rate-limit\)/);
+    assert.equal(rateLimited.output, "opencup_complete=false\n");
+    assert.deepEqual(rateLimited.feed.projects, unavailable.feed.projects);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

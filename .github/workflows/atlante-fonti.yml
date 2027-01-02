@@ -9,6 +9,9 @@ on:
       - "scripts/territorio/edifici_mim.py"
       - "scripts/territorio/fonti_atlante.py"
       - "scripts/territorio/suolo_snpa.py"
+      - "scripts/territorio/snpa_catalog_discovery.py"
+      - "scripts/territorio/snpa_catalog_discovery_test.py"
+      - "scripts/territorio/fixtures/snpa-catalog.html"
       - "scripts/territorio/atlante_fonti.py"
       - "scripts/territorio/proponi-atlante.sh"
   workflow_dispatch:
@@ -27,6 +30,8 @@ on:
       - "scripts/territorio/atlante_fonti*.py"
       - "scripts/territorio/fonti_atlante.py"
       - "scripts/territorio/suolo_snpa*.py"
+      - "scripts/territorio/snpa_catalog_discovery*.py"
+      - "scripts/territorio/fixtures/snpa-catalog.html"
       - "scripts/territorio/edifici_mim.py"
       - "scripts/territorio/proponi-atlante*.sh"
       - "artifacts/lamezia-trasparente/src/components/atlas/changes/**"
@@ -72,6 +77,7 @@ jobs:
       - run: |
           python -m unittest discover -s scripts/territorio -p 'atlante_fonti_test.py'
           python -m unittest discover -s scripts/territorio -p 'suolo_snpa_test.py'
+          python -m unittest discover -s scripts/territorio -p 'snpa_catalog_discovery_test.py'
           python -m unittest discover -s scripts/territorio -p 'atlante_fonti_gate_test.py'
           bash -n scripts/territorio/proponi-atlante.sh
           bash scripts/territorio/proponi-atlante.test.sh
@@ -108,10 +114,23 @@ jobs:
         id: extract
         run: |
           status=0
-          python scripts/territorio/atlante_fonti.py || status=1
-          python scripts/territorio/suolo_snpa.py --check || status=1
+          receipt="$RUNNER_TEMP/atlas-source-verification.jsonl"
+          : > "$receipt"
+          ATLAS_SOURCE_VERIFICATION_RECEIPT="$receipt" python scripts/territorio/atlante_fonti.py || status=1
+          ATLAS_SOURCE_VERIFICATION_RECEIPT="$receipt" python scripts/territorio/suolo_snpa.py --check || status=1
+          python scripts/territorio/snpa_catalog_discovery.py --receipt "$RUNNER_TEMP/snpa-edition-discovery.json" || status=1
           echo "failed=$status" >> "$GITHUB_OUTPUT"
           python -m unittest discover -s scripts/territorio -p 'atlante_fonti_test.py'
+      - name: Conserva esiti di integrità separati dalla ricerca delle edizioni
+        if: always() && steps.extract.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-source-verification-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/atlas-source-verification.jsonl
+            ${{ runner.temp }}/snpa-edition-discovery.json
+          if-no-files-found: warn
+          retention-days: 60
       - name: Aggiorna il plastico comunale la prima settimana del mese
         id: city
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

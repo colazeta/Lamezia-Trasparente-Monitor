@@ -150,6 +150,45 @@ class AtlasTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 downloads.verified("MIM", "a", "b", digest, csv=True)
 
+    def test_receipt_distinguishes_integrity_from_edition_discovery(self):
+        raw = b"abc\n"
+        digest = hashlib.sha256(raw).hexdigest()
+        with TemporaryDirectory() as folder:
+            receipt = Path(folder) / "observations.jsonl"
+            with patch.dict("os.environ", ATLAS_SOURCE_VERIFICATION_RECEIPT=str(receipt)):
+                with patch.object(downloads, "read", return_value=raw) as read:
+                    self.assertEqual(downloads.verified("SNPA", "a", "b", digest), (raw, "a"))
+                    read.assert_called_once_with("a")
+                with patch.object(downloads, "read", side_effect=[URLError("offline"), b"abc\r\n"]) as read:
+                    self.assertEqual(downloads.verified("MIM edifici", "a", "b", digest, csv=True), (b"abc\r\n", "b"))
+                    self.assertEqual(read.call_count, 2)
+                with patch.object(downloads, "read", return_value=b"not yet reviewed") as read:
+                    with self.assertRaises(ValueError):
+                        downloads.verified("MIM accesso", "a", "b", digest)
+                    read.assert_called_once_with("a")
+                with patch.object(downloads, "read", side_effect=[URLError("offline"), URLError("unavailable")]) as read:
+                    with self.assertRaises(URLError):
+                        downloads.verified("SNPA", "a", "b", digest)
+                    self.assertEqual(read.call_count, 2)
+            events = [json.loads(line) for line in receipt.read_text().splitlines()]
+            self.assertEqual(len(events), 4)
+            self.assertEqual([e["route"] for e in events], ["primary", "copy", "primary", "copy"])
+            self.assertEqual([e["integrity"] for e in events], ["verified_retained_edition", "verified_retained_edition", "unreviewed_content", "unverified"])
+            self.assertTrue(all(e["edition_discovery"] == "not_checked" for e in events))
+            self.assertTrue(all(e["expected_sha256"] == digest for e in events))
+            self.assertEqual([e["observed_sha256"] for e in events], [digest, digest, hashlib.sha256(b"not yet reviewed").hexdigest(), None])
+            for event in events:
+                self.assertEqual(set(event), {"schema", "checked_at", "source", "route", "integrity", "edition_discovery", "expected_sha256", "observed_sha256"})
+                self.assertEqual(event["schema"], 1)
+                self.assertRegex(event["checked_at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+    def test_receipt_is_opt_in(self):
+        with TemporaryDirectory() as folder:
+            receipt = Path(folder) / "observations.jsonl"
+            with patch.dict("os.environ", {}, clear=True), patch.object(downloads, "read", return_value=b"ok"):
+                self.assertEqual(downloads.verified("SNPA", "a", "b", hashlib.sha256(b"ok").hexdigest()), (b"ok", "a"))
+            self.assertFalse(receipt.exists())
+
     def test_failed_second_file_keeps_previous_aggregate(self):
         with TemporaryDirectory() as folder, patch.object(atlas, "OUT", Path(folder)):
             path = Path(folder) / "barriere.json"

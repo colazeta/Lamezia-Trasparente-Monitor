@@ -58,7 +58,8 @@ export function plainTitle(
   cpvDescription: string | null | undefined,
   type: PurchaseType,
   alboSubject?: string | null,
-): { title: string; source: "oggetto" | "anac" | "cpv" | "albo" | null } {
+  projectContextTitle?: string | null,
+): { title: string; source: "oggetto" | "anac" | "cpv" | "albo" | "context" | null } {
   if (!vague(title))
     return {
       title: withoutCup(title),
@@ -71,6 +72,10 @@ export function plainTitle(
     const lot = title.match(lotCode)?.[1];
     return { title: lot ? `${cpv} · lotto ${lot}` : cpv, source: "cpv" };
   }
+  // The regional decree identifies the investment, not the lot object.
+  // A coarse Albo topic must not override this exact contextual reference.
+  if (projectContextTitle)
+    return { title: "Atto collegato al progetto · " + projectContextTitle, source: "context" };
   if (alboSubject) return { title: alboSubject, source: "albo" };
   return {
     title:
@@ -221,7 +226,10 @@ export function contractProcess(
     if (lastDay && lastDay === ref?.publication) latest = "publication";
   }
   const stage = stageOf(journey, steps);
-  const heading = plainTitle(title, journey?.anacTitle, ref?.cpvDescription, type, ref?.subject);
+  const heading = plainTitle(
+    title, journey?.anacTitle, ref?.cpvDescription, type, ref?.subject,
+    journey?.regionalProject?.title,
+  );
   return {
     title: heading.title,
     titleSource: heading.source,

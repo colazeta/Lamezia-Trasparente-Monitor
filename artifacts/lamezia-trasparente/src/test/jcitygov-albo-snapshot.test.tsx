@@ -67,6 +67,25 @@ describe("Rilevazione Albo corrente JCityGov", () => {
     );
   });
 
+  it("keeps compact counts dated and hides stale or invalid totals", async () => {
+    installFetch(CURRENT);
+    const first = render(<JCityGovAlboSnapshot compact />);
+    const value = await screen.findByText(/15 pubblicazioni rilevate/);
+    expect(value.closest("p")).toHaveTextContent("Albo ufficiale");
+    expect(value.closest("p")?.querySelector("time")).toHaveAttribute("datetime", CURRENT.observedAt);
+    expect(screen.queryByText("Atti amministrativi")).not.toBeInTheDocument();
+    first.unmount();
+    installFetch({ ...CURRENT, observedAt: "2026-12-01T22:30:00.000Z" });
+    const second = render(<JCityGovAlboSnapshot compact />);
+    expect(await screen.findByText(/Conteggio non aggiornato/)).toBeVisible();
+    expect(screen.queryByText(/15 pubblicazioni rilevate/)).not.toBeInTheDocument();
+    second.unmount();
+    installFetch({ ...CURRENT, observedAt: "2026-12-03T22:36:00.000Z" });
+    render(<JCityGovAlboSnapshot compact />);
+    expect(await screen.findByText(/Rilevazione non disponibile/)).toBeVisible();
+    expect(screen.queryByText(/15 pubblicazioni rilevate/)).not.toBeInTheDocument();
+  });
+
   it("does not display yesterday's totals as current outside the freshness limit", async () => {
     installFetch({ ...CURRENT, observedAt: "2026-12-01T22:30:00.000Z" });
     render(<JCityGovAlboSnapshot />);

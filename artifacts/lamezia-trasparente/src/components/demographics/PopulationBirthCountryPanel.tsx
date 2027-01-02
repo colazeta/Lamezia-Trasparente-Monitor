@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { MapPinned, Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Figures, Values, count, percent } from "@/components/opendata/sheet/parts";
+import reference from "@/data/generated/lameziaIstatRcs2026.json";
+import { useSettledDemographicFragment } from "./useSettledDemographicFragment";
 import {
   Card,
   CardContent,
@@ -97,7 +100,35 @@ function statusLabel(status: SourceStatus) {
   }
 }
 
-/** Compare solo quando l’archivio risponde: senza dati non annuncia l’assenza. */
+/** Copia annuale verificata, distinta dall’API storica e dalla cittadinanza. */
+function BirthCountryReference() {
+  const { counts, source, topBirthCountries } = reference;
+  return (
+    <section id="paese-nascita" tabIndex={-1} className="ds-part" aria-labelledby="paese-nascita-riferimento-title">
+      <h2 id="paese-nascita-riferimento-title">Paese di nascita · 1° gennaio 2026</h2>
+      <p>Copia ISTAT verificata il 2 gennaio 2027. Stato definitivo non attestato.</p>
+      <Figures items={[
+        { label: "Nati fuori Italia", value: count(counts.bornAbroad), detail: percent(100 * counts.bornAbroad / counts.population) + " dei residenti" },
+        { label: "Nati in Italia", value: count(counts.bornInItaly) },
+        { label: "Residenti", value: count(counts.population) },
+      ]} />
+      <p>Il paese di nascita non indica la cittadinanza.</p>
+      <Values id="rcs-istat-top-countries" title="Principali paesi di nascita all’estero" caption="Cinque paesi con più residenti nati all’estero, 1° gennaio 2026"
+        head={["Paese", "Residenti"]} rows={topBirthCountries.map(({ name, total }) => [name, count(total)])} />
+      <div className="ds-links">
+        <a className="ds-link" href={source.url}>Fonte ISTAT · RCS</a>
+        <a className="ds-link" href={source.licenceUrl}>{source.licence}</a>
+      </div>
+      <details className="ds-table"><summary>Metodo e verifica</summary><p>
+        {reference.countryRows} righe per paese, escluso il totale, sommate e quadrate con il totale ISTAT
+        e la popolazione POSAS dello stesso giorno. Copia annuale, non servizio corrente.
+        Non vengono ricostruiti incroci tra nascita e cittadinanza.
+      </p></details>
+    </section>
+  );
+}
+
+/** La copia preserva l’informazione quando l’archivio non risponde. */
 export function PopulationBirthCountryPanel() {
   const [selectedPeriod, setSelectedPeriod] = useState("latest");
   const [data, setData] = useState<BirthCountryResponse | null>(null);
@@ -127,6 +158,8 @@ export function PopulationBirthCountryPanel() {
     };
   }, [selectedPeriod]);
 
+  useSettledDemographicFragment("paese-nascita");
+
   const maxHistoryShare = useMemo(
     () =>
       Math.max(
@@ -136,7 +169,8 @@ export function PopulationBirthCountryPanel() {
     [data],
   );
 
-  if (!data) return null;
+  if (!data) return <BirthCountryReference />;
+  const showReference = Number(data.period) < Number(reference.source.referenceDate.slice(0, 4));
 
   const firstHistory = data.history[0] ?? null;
   const selectedHistory =
@@ -152,9 +186,12 @@ export function PopulationBirthCountryPanel() {
       : null;
 
   return (
+    <>
+    {showReference && <BirthCountryReference />}
     <section
-      id="paese-nascita"
-      className="space-y-6"
+      id={showReference ? "paese-nascita-archivio" : "paese-nascita"}
+      tabIndex={-1}
+      className="scroll-mt-24 space-y-6"
       aria-labelledby="birth-country-title"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -328,6 +365,7 @@ export function PopulationBirthCountryPanel() {
         </CardContent>
       </Card>
     </section>
+    </>
   );
 }
 

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useGetOpendataFeedStatus, useListOpendataDatasets } from "@workspace/api-client-react";
-import { ispraWasteSnapshot } from "../data/ispraWasteSnapshot";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison } from "../data/ispraWasteSnapshot";
 import { Opendata } from "../pages/Opendata";
 import { LAMEZIA_CLIMATE_DATA, LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR } from "../data/lameziaAirTraffic";
@@ -196,6 +196,10 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toContain(
       "dataset=lamezia-demographic-trend",
     );
+    expect(screen.getByText(/Bilancio mensile: settembre 2026 \(provvisorio\)/)).toBeVisible();
+    const scope = screen.getByText(/File: Residenti al 1° gennaio.*2019–2026/);
+    expect(scope).toBeVisible();
+    expect(screen.getByRole("link", { name: "Scarica JSON", exact: true })).toHaveAttribute("aria-describedby", scope.id);
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
 
@@ -206,6 +210,15 @@ describe("OpenData climate territory card", () => {
       screen.getByRole("button", { name: /Popolazione e societa/i }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(window.location.search).toBe("?tema=population-society");
+  });
+
+  it("finds the demographic sheet by the newly verified monthly period", () => {
+    render(<Opendata />);
+    const search = screen.getByRole("searchbox", { name: /Cerca/i });
+    fireEvent.change(search, { target: { value: "bilancio mensile settembre 2026" } });
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Osservatorio demografico/i })).toHaveTextContent("Bilancio mensile: settembre 2026 (provvisorio)");
+    expect(screen.getAllByRole("button", { name: /^Apri scheda dataset /i })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Osservatorio demografico/i })).toHaveTextContent(/67\.020\s+residenti al 1° gennaio 2026/);
   });
 
   it("renders a simple thematic dataset archive before opening the climate detail", async () => {
@@ -661,6 +674,33 @@ describe("OpenData climate territory card", () => {
       .not.toBeInTheDocument();
   });
 
+  it("reveals the waste section after a direct fragment navigation", async () => {
+    const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    const scroll = vi.fn(function (this: Element) { return this.id; });
+    Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: scroll });
+    try {
+      window.history.replaceState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars");
+      render(<Opendata />);
+      await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "opendata-waste-calendars")).toBe(true));
+      scroll.mockClear();
+      act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory"));
+      act(() => window.history.pushState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars"));
+      await waitFor(() => expect(scroll.mock.contexts.some((node) => (node as Element).id === "opendata-waste-calendars")).toBe(true));
+      scroll.mockClear();
+      // A native fragment click already scrolls. A second queued scroll can
+      // pull the viewport away from the next mobile tap.
+      await act(async () => {
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+        await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+      });
+      expect(scroll).not.toHaveBeenCalled();
+    } finally {
+      if (descriptor) Object.defineProperty(Element.prototype, "scrollIntoView", descriptor);
+      else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    }
+  });
+
   it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
@@ -755,6 +795,38 @@ describe("OpenData climate territory card", () => {
     render(<Opendata />);
     expect(screen.queryByRole("region", { name: "Rifiuti e raccolta differenziata" }))
       .not.toBeInTheDocument();
+  });
+
+  it("compares the same ISPRA metric for 2024–2025 across municipality, province, region and country", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars");
+    render(<Opendata />);
+    const section = await screen.findByRole("region", {name: "Rifiuti e raccolta differenziata"});
+    const table = within(section).getByRole("table", {name:"Confronto 2024–2025"});
+    const rows = within(table).getAllByRole("row");
+    expect(rows).toHaveLength(5);
+    expect(within(rows[0]).getAllByRole("columnheader").map(cell=>cell.textContent)).toEqual(["Territorio", "2024","2025"]);
+    expect(rows.slice(1).map(row=>within(row).getByRole("rowheader").textContent)).toEqual(["Lamezia Terme","Provincia di Catanzaro","Calabria","Italia"]);
+    expect(rows.slice(1).map(row=>within(row).getAllByRole("cell").map(cell=>cell.textContent))).toEqual([
+      ["61,7%","60,4%"],["65,4%","65,6%"],["57,5%","59,7%"],["67,7%","68,5%"],
+    ]);
+    const benchmark = ispraWasteTerritorialComparison;
+    expect(benchmark.years).toEqual([ispraWasteSnapshot.previous.year,ispraWasteSnapshot.current.year]);
+    for (const area of benchmark.areas) {
+      expect(area.values.map(value=>value.year)).toEqual(benchmark.years);
+      for (const value of area.values) {
+        expect(value.separatedTonnes / value.urbanTonnes * 100).toBeCloseTo(value.percent, 1);
+      }
+    }
+    expect(benchmark.reportSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(benchmark.checkedOn >= benchmark.release).toBe(true);
+    expect(within(section).getByRole("link",{name:/rapporto ISPRA 2026.*tabella 2.15/i})).toHaveAttribute("href", benchmark.reportUrl+"#page=69");
+    expect(within(section).getByText(/Variazione di Lamezia:/)).toHaveTextContent(/-1,3 punti percentuali/);
+    expect(within(section).getByText(/non medie comunali/)).toBeVisible();
+    const method = within(section).getByText("Fonti e metodo", {selector:"summary"});
+    expect(method.closest("details")).not.toHaveAttribute("open");
+    fireEvent.click(method);
+    expect(method.closest("details")).toHaveAttribute("open");
+    expect(within(section).getByText(/La provincia include Lamezia/)).toBeVisible();
   });
 
   it("does not start municipal catalogue queries or move focus on a shared airport entry", async () => {
@@ -890,6 +962,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("opens the canonical demographic observatory from the OpenData archive", async () => {
+    // The verified annual and census copies stay accessible during a real service outage.
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503 }));
     render(<Opendata />);
 
     fireEvent.click(
@@ -912,9 +986,19 @@ describe("OpenData climate territory card", () => {
     ).toBeInTheDocument();
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Perché cambia" })).toHaveTextContent(/Dati provvisori ISTAT/);
-    // Quello che l’archivio non ha non viene annunciato.
-    expect(screen.queryByText(/non sono ancora disponibili|non disponibile/i)).not.toBeInTheDocument();
+    const balance = screen.getByRole("region", { name: "Perché cambia" });
+    expect(balance).toHaveTextContent(/gennaio–settembre 2026.*Dati provvisori ISTAT del 17 dicembre 2026.*1 gennaio 2027/);
+    expect(balance).toHaveTextContent(/Base di gennaio definitiva/);
+    expect(balance.querySelector("p")!.textContent!.trim().split(/\s+/).length).toBeLessThanOrEqual(20);
+    expect(within(balance).getByText("+65")).toBeVisible();
+    expect(within(balance).getByText("−157")).toBeVisible();
+    expect(within(balance).getByText("−144")).toBeVisible();
+    expect(within(balance).getByText("+366")).toBeVisible();
+    expect(within(balance).getByRole("link", {name: "Diffusione ISTAT"})).toHaveAttribute("href", "https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");
+    // The outage is explicit only alongside the actual verified copies; no placeholder.
+    expect(await screen.findByRole("table", { name: "Famiglie e residenti in famiglia per anno" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Composizione delle famiglie nel 2023" })).toBeInTheDocument();
+    expect(screen.getByText("Serie annuale non disponibile in questa sessione")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /API popolazione/i }),
     ).toHaveAttribute(
@@ -952,6 +1036,16 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Stranieri per sesso ed età" })).toBeInTheDocument();
     expect(screen.getByText("Tra 15 e 64 anni")).toBeInTheDocument();
     expect(screen.getByText("Età più numerosa")).toBeInTheDocument();
+    const newReference=screen.getByRole("region",{name:"Residenti stranieri · ISTAT"});
+    expect(within(newReference).getByText("5.752")).toBeVisible();
+    expect(within(newReference).getByText("3.378")).toBeVisible();
+    expect(within(newReference).getByText("2.374")).toBeVisible();
+    expect(within(newReference).getByText(/Al 1 gennaio 2026.*Stato definitivo non attestato/)).toBeVisible();
+    expect(within(newReference).getByText(/non possiamo calcolare una variazione/)).toBeVisible();
+    expect(within(newReference).getByRole("link",{name:"Fonte ISTAT · STR"})).toHaveAttribute("href","https://demo.istat.it/app/?a=2026&i=STR&l=it");
+    fireEvent.click(within(newReference).getByText("Cinque fasce d’età (ISTAT)"));
+    expect(within(newReference).getByRole("table")).toHaveTextContent(/25–44.*1\.574.*853.*2\.427/);
+    expect(screen.getByText(/File: Comune · 2025/)).toBeVisible();
     fireEvent.click(screen.getByText("Copertura e metodo"));
     expect(
       screen.getByText(/Distribuzione aggregata per sesso e classi d'eta/i),

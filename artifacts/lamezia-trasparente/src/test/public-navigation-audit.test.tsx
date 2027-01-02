@@ -19,6 +19,8 @@ import {
 } from "../components/layout/navState";
 import {
   findSections,
+  isSearchSectionAvailable,
+  isExplicitSearchSection,
   searchSections,
 } from "../components/search/sectionSearch";
 import {
@@ -29,6 +31,10 @@ import {
 import sessions from "../pages/Convocazioni.tsx?raw";
 import { Esplora, Raccolta } from "../pages/Esplora";
 import { SITE_SECTIONS } from "../pages/Guida";
+import { SERVICE_NOTICE_META, isServiceNoticeCurrent } from "@/lib/serviceNoticeRegistry";
+import { SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
+import birthReference from "@/data/generated/lameziaIstatRcs2026.json";
+import citizenshipReference from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
 import checks from "../pages/Monitoraggio.tsx?raw";
 
 // Start from the router, independently of the sitemap and menu registries.
@@ -185,6 +191,115 @@ describe("public navigation audit", () => {
       expect(resolve(sample), route.path).toBe(route);
       if (!route.redirect) expect(tabs, sample).toContain(currentTab(sample));
     }
+  });
+
+  it("opens the waste and TARI references from a direct search", () => {
+    const href = "/opendata?tema=climate-territory#opendata-waste-calendars";
+    for (const query of ["TARI", "TARI 2027", "calendario rifiuti", "compostiera"]) {
+      expect(findSections(query)?.shortcut?.href, query).toBe(href);
+      expect(findSections(query)?.shortcut?.statusLabel, query).toBeUndefined();
+    }
+    expect(findSections("TARI")?.related.map(({ href }) => href)).toContain("/regolamenti");
+  });
+
+  it("opens specific transport references without hijacking general mobility or airport searches", () => {
+    const base = "/opendata?tema=mobility-connections";
+    for (const [fragment, queries] of [
+      ["#opendata-regional-transport-plan", ["PRT", "Piano regionale dei trasporti", "piano regionale trasporti"]],
+      ["#municipal-traffic-plan", ["PGTU", "Piano urbano del traffico", "piano generale del traffico urbano"]],
+      ["#opendata-airport-terminal-works", ["nuovo terminal", "aerostazione", "CIS Volare", "BA106C088B"]],
+    ] as const) for (const query of queries) {
+      expect(findSections(query)?.shortcut?.href, query).toBe(base + fragment);
+    }
+    for (const query of ["aeroporto", "mobilità", "trasporti", "piano", "lamezia"]) {
+      const matches = findSections(query);
+      expect([matches?.shortcut, ...(matches?.related ?? [])].some(item => item?.href.startsWith(base))).toBe(false);
+    }
+  });
+
+  it("finds birthplace and citizenship separately without hijacking general demographic searches", () => {
+    const base = "/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+    for (const [fragment, queries] of [
+      ["#paese-nascita", ["paese di nascita", "paesi di nascita", "luogo di nascita", "nati in Italia", "nati all’estero", "residenti nati all'estero", `nate all’estero ${birthReference.source.referenceDate.slice(0, 4)}`, "istat paese di nascita"]],
+      ["#cittadinanza", ["cittadinanza", "cittadinanza straniera", "cittadinanza non italiana", "cittadinanza dei residenti", "residenti per cittadinanza", `cittadinanze ${citizenshipReference.source.referenceDate.slice(0, 4)}`, "istat cittadinanza"]],
+    ] as const) {
+      const href = base + fragment;
+      expect(isExplicitSearchSection(href)).toBe(true);
+      expect(isSearchSectionAvailable(href)).toBe(true);
+      for (const query of queries) {
+        const match = findSections(query);
+        expect(match?.shortcut?.href, query).toBe(href);
+        expect(match?.related.some(item => item.href === base + (fragment === "#paese-nascita" ? "#cittadinanza" : "#paese-nascita")), query).toBe(false);
+      }
+    }
+    for (const query of ["popolazione", "stranieri", "residenti", "nascita", "istat", "lamezia"]) {
+      const match = findSections(query);
+      expect([match?.shortcut, ...(match?.related ?? [])].some(item => item?.href.startsWith(base + "#")), query).toBe(false);
+    }
+  });
+
+  it("finds the school notice only for explicit queries and its actual editorial validity", () => {
+    const href = "/avvisi#iscrizioni-scuola-2027-2028";
+    const before = new Date("2026-12-22T23:59:59+01:00");
+    const start = new Date("2026-12-23T00:00:00+01:00");
+    const last = new Date("2027-02-16T23:59:59+01:00");
+    const expired = new Date("2027-02-17T00:00:00+01:00");
+    for (const date of [start,last]) for (const query of ["iscrizioni scolastiche", "iscrizione scuola", "iscrizioni primaria", "Unica", "iscrizioni scuola 2027"]) {
+      expect(findSections(query,date)?.shortcut?.href, query).toBe(href);
+    }
+    for (const date of [before,expired]) {
+      expect(isSearchSectionAvailable(href,date)).toBe(false);
+      const match = findSections("iscrizioni scolastiche",date);
+      expect([match?.shortcut,...(match?.related ?? [])].some(item => item?.href === href)).toBe(false);
+    }
+    for (const query of ["scuola", "iscrizioni", "avvisi", "iscrizioni agli aggiornamenti", "trasporto scolastico"]) {
+      const match = findSections(query,start);
+      expect([match?.shortcut,...(match?.related ?? [])].some(item => item?.href === href)).toBe(false);
+    }
+    expect(isSearchSectionAvailable("/avvisi",expired)).toBe(true);
+  });
+
+  it("shares every service-card validity and exposes only explicitly related notice destinations", () => {
+    const queries = {
+      tax:"rottamazione quinquies", imu:"saldo imu", salvatore:"divieti salvatore",
+      card:"carta dedicata", aep:"danni attività economiche", schoolEnrollment:"iscrizioni scolastiche",
+      voucher:"voucher trasporto scolastico", holiday:"proposte natale", offices:"orari uffici natale",
+      housing:"una casa per tutti", market:"mercato Misiani", piao:"consultazione PIAO",
+      piaoInclusion:"PIAO inclusione", rent:"contributo affitto", poverty:"esiti povertà",
+      welfareTraining:"welfare formazione", welfare:"tavoli tematici",
+      fees:"tariffario SUAP", cie:"carta identità cartacea", levyRegister:"lista di leva 2010",
+    } as const;
+    expect(SERVICE_NOTICE_META.map(n=>n.key).sort()).toEqual(Object.keys(SERVICE_FRAGMENT_IDS).sort());
+    const allMatches = (query:string, now:Date) => {
+      const match = findSections(query,now);
+      return [match?.shortcut,...(match?.related??[])].filter(Boolean).map(item=>item!.href);
+    };
+    for(const notice of SERVICE_NOTICE_META) {
+      const href = "/avvisi#" + SERVICE_FRAGMENT_IDS[notice.key];
+      const at = new Date(notice.start+"T12:00:00+01:00");
+      const before = new Date(Date.parse(notice.start+"T00:00:00+01:00")-1);
+      const after = new Date(Date.parse(notice.end+"T00:00:00+01:00")+86400000);
+      expect(isServiceNoticeCurrent(notice,at),notice.key).toBe(true);
+      expect(isSearchSectionAvailable(href,at),notice.key).toBe(true);
+      expect(allMatches(queries[notice.key],at),notice.key).toContain(href);
+      expect(allMatches(queries[notice.key],before),notice.key).not.toContain(href);
+      expect(allMatches(queries[notice.key],after),notice.key).not.toContain(href);
+    }
+    const now=new Date("2027-01-02T12:00:00+01:00");
+    for(const [query,key] of [["voucher trasporto scolastico","voucher"],["contributo affitto","rent"],["carta identità cartacea","cie"],["mercato Misiani","market"],["tariffario SUAP","fees"],["lista di leva 2010","levyRegister"]] as const) {
+      expect(findSections(query,now)?.shortcut?.href,query).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS[key]);
+    }
+    for(const query of ["affitti","scuola","PIAO","natale insieme","orari uffici","via trento"]) {
+      expect(allMatches(query,now).some(href=>href.startsWith("/avvisi#")),query).toBe(false);
+    }
+    expect(findSections("affitti",now)?.shortcut?.href).toBe("/atlante-territoriale?tema=casa&mercato=rent");
+    expect(findSections("PIAO",now)?.shortcut?.href).toBe("/piao");
+    const justBefore = new Date("2027-01-05T11:59:59+01:00");
+    const cutoff = new Date("2027-01-05T12:00:00+01:00");
+    expect(findSections("consultazione PIAO",justBefore)?.shortcut?.href).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS.piao);
+    expect(allMatches("consultazione PIAO",justBefore)).toContain("/avvisi#"+SERVICE_FRAGMENT_IDS.piaoInclusion);
+    expect(allMatches("consultazione PIAO",cutoff).some(href=>href.startsWith("/avvisi#"))).toBe(false);
+    expect(findSections("PIAO inclusione",cutoff)?.shortcut?.href).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS.piaoInclusion);
   });
 
   it("finds a single owner for each view and keeps hidden pages discoverable by name", () => {

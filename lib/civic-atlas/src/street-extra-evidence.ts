@@ -128,6 +128,39 @@ type EvidenceGroup = {
 };
 export const streetContextGroups: EvidenceGroup[] = [
   {
+    sourceId: "atitech-sedi-2025",
+    areaId: "loc:07916010011",
+    method: "reported-document-context",
+    source: {
+      label: "Atitech · Certificato IPDR-1024-17, allegato sedi (edizione 18 novembre 2025)",
+      url: "https://www.atitech.it/wp-content/uploads/2026/01/Atitech-S.p.A.-UNI_PdR-125_2022-Certificate-IPDR-1024-17.pdf#page=2",
+      date: "2025-11-18",
+    },
+    entries: [[1244987, "VIA AEROPORTO", "Via Aeroporto"]],
+  },
+  {
+    sourceId: "aism-savutano-20270101",
+    areaId: "quartiere:savutano",
+    method: "reported-document-context",
+    source: {
+      label: "AISM Catanzaro · sede dichiarata a Savutano (consultazione)",
+      url: "https://www.aism.it/struttura/sezione-provinciale-aism-catanzaro/dove-siamo",
+      date: "2027-01-01",
+    },
+    entries: [[1245041, "VIA BASILIO SPOSATO", "Via Basilio Sposato"]],
+  },
+  {
+    sourceId: "lms-sant-eufemia-2016-12-09",
+    areaId: "loc:07916010011",
+    method: "historical-service-context",
+    source: {
+      label: "Il Lametino · avviso Multiservizi sui lavori idrici a Sant’Eufemia (9 dicembre 2016)",
+      url: "https://www.lametino.it/ultimora/lamezia-lunedi-12-dicembre-sospesa-erogazione-acqua-potabile-a-sant-eufemia.html",
+      date: "2016-12-09",
+    },
+    entries: [[1245624, "VIA MASSIMO CAMPIGLI", "Via Massimo Campigli"]],
+  },
+  {
     sourceId: "bosco-amatello-2018",
     areaId: "loc:07916010011",
     method: "historical-service-context",

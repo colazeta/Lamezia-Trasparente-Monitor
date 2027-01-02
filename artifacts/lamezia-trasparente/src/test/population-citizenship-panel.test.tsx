@@ -1,6 +1,9 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PopulationCitizenshipPanel } from "@/components/demographics/PopulationCitizenshipPanel";
+import reference from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
+import str from "@/data/generated/lameziaIstatStr2026.json";
+import posas from "@/data/generated/lameziaIstatPopulationStructureReference.json";
 
 const payload = {
   geography: { code: "079160", name: "Lamezia Terme", level: "municipality" },
@@ -140,6 +143,35 @@ describe("PopulationCitizenshipPanel", () => {
       /non è inferito dalla cittadinanza/i,
     );
     expect(fetchMock).toHaveBeenCalledWith("/api/demographics/citizenship");
+  });
+
+  it("shows the distinct verified 2026 citizenship copy when the API fails", async () => {
+    const fetchMock=vi.fn().mockResolvedValue({ok:false,status:503});vi.stubGlobal("fetch",fetchMock);
+    render(<PopulationCitizenshipPanel />);
+    const copy=await screen.findByRole("region",{name:/Cittadinanza · 1° gennaio 2026/});
+    for(const text of ["5.752","61.268","67.020","8,6% dei residenti"]) expect(within(copy).getByText(text)).toBeInTheDocument();
+    expect(within(copy).getByText(/Stato definitivo non attestato/)).toBeInTheDocument();
+    expect(within(copy).getByText(/non indica il paese di nascita/)).toBeInTheDocument();
+    expect(within(copy).getByRole("link",{name:/Fonte ISTAT/})).toHaveAttribute("href",reference.source.url);
+    expect(within(copy).getByRole("link",{name:"CC BY 4.0"})).toHaveAttribute("href",reference.source.licenceUrl);
+    expect(screen.queryByLabelText("Anno dei dati di cittadinanza")).not.toBeInTheDocument();
+    await waitFor(()=>expect(fetchMock).toHaveBeenCalledTimes(1));
+  });
+
+  it("keeps the newer citizenship ranking distinct from an older historic API edition", async () => {
+    vi.stubGlobal("fetch",vi.fn().mockResolvedValue({ok:true,json:async()=>payload}));render(<PopulationCitizenshipPanel />);
+    await screen.findByRole("heading",{name:"Cittadinanza e presenza straniera"});
+    expect(screen.getByRole("region",{name:/Cittadinanza · 1° gennaio 2026/})).toHaveAttribute("id","cittadinanza");
+    expect(screen.getByRole("region",{name:"Cittadinanza e presenza straniera"})).toHaveAttribute("id","cittadinanza-archivio");
+  });
+
+  it("checks 2026 country coverage against distinct STR and POSAS source totals",()=>{
+    expect(reference.source.revisionStatus).toBe("unspecified");expect(reference.source.editionDate).toBeNull();
+    expect(reference.counts.population).toBe(posas.counts.total);expect(reference.counts.foreign).toBe(str.total.total);
+    expect(reference.counts.foreignMale).toBe(str.total.male);expect(reference.counts.foreignFemale).toBe(str.total.female);
+    expect(reference.counts.italian+reference.counts.foreign).toBe(reference.counts.population);
+    expect(reference.topCountries.map(x=>x.total)).toEqual([1855,715,572,456,355]);
+    expect(reference.topCountries.every(x=>x.total>=5)).toBe(true);
   });
 
   it("requests the selected historical year without conflating the latest alias", async () => {

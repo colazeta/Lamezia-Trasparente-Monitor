@@ -21,6 +21,7 @@ import {
   SOURCE_PRIORITY_LABELS,
   SOURCE_STATUS_LABELS,
   SOURCE_TYPE_LABELS,
+  sourceNeedsReview,
   type OpenDataHealthCoverage,
   type SourceHealthItem,
   type SourceHealthStatus,
@@ -32,12 +33,20 @@ const dates = new Intl.DateTimeFormat("it-IT", {
   timeStyle: "short",
   timeZone: "Europe/Rome",
 });
+const civilDates = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
 function formatDateTime(value: string | null) {
   if (!value) return "Non ancora disponibile";
   const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "Dato non leggibile"
-    : dates.format(date);
+  if (Number.isNaN(date.getTime())) return "Dato non leggibile";
+  // An official edition date does not attest a release time.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    if (date.toISOString().slice(0, 10) !== value) return "Dato non leggibile";
+    return civilDates.format(date);
+  }
+  return dates.format(date);
 }
 
 const statuses = Object.keys(SOURCE_STATUS_LABELS) as SourceHealthStatus[];
@@ -46,7 +55,9 @@ const counts = statuses.map((key) => ({
   key,
   count: sources.filter((source) => source.status === key).length,
 }));
-const needsReview = sources.filter((source) => source.status !== "ok").length;
+const needsReview = sources.filter((source) =>
+  sourceNeedsReview(source.status),
+).length;
 
 function OpenDataCoveragePanel({
   coverage,
@@ -167,7 +178,13 @@ function SourceRow({ source }: { source: SourceHealthItem }) {
             {SOURCE_STATUS_LABELS[source.status]}
           </span>
           <span className="src-checked">
-            <span>{source.status === "error" ? "Ultima evidenza" : "Ultimo controllo"}</span>
+            <span>
+              {source.status === "archived"
+                ? "Rilevazione storica"
+                : source.status === "error" || source.checkKind === "materialization"
+                  ? "Ultima evidenza"
+                  : "Ultimo controllo"}
+            </span>
             {formatDateTime(source.lastCheckedAt)}
           </span>
           <ChevronDown size={18} aria-hidden="true" />
@@ -231,7 +248,8 @@ function SourceRow({ source }: { source: SourceHealthItem }) {
           </details>
         </div>
       </details>
-      {climate && <p className="src-climate">{source.cautionNote}</p>}
+      {climate && <p className="src-source-note">{source.cautionNote}</p>}
+      {source.summaryNote && <p className="src-source-note">{source.summaryNote}</p>}
     </article>
   );
 }
@@ -242,7 +260,7 @@ export function StatoMonitoraggio() {
     (source) =>
       (!register.filter ||
         (register.filter === "verifica"
-          ? source.status !== "ok"
+          ? sourceNeedsReview(source.status)
           : source.status === register.filter)) &&
       register.matches(
         source.name,
@@ -270,7 +288,7 @@ export function StatoMonitoraggio() {
         </h2>
         <dl className="src-stats">
           <div>
-            <dt>Fonti seguite</dt>
+            <dt>Fonti censite</dt>
             <dd>{sources.length}</dd>
           </div>
           <div>
@@ -282,13 +300,13 @@ export function StatoMonitoraggio() {
             <dd>{SOURCE_HEALTH.traceabilityScore}%</dd>
           </div>
           <div>
-            <dt>Controlli recenti</dt>
+            <dt>Indice di freschezza</dt>
             <dd>{SOURCE_HEALTH.freshnessScore}%</dd>
           </div>
         </dl>
         <div className="src-links src-latest">
           <p>
-            Ultimo aggiornamento ·{" "}
+            Evidenza più recente ·{" "}
             {formatDateTime(SOURCE_HEALTH.generatedAt)}
           </p>
           <a href={`#${JCITYGOV_ALBO_HEADING_ID}`}>
@@ -305,14 +323,15 @@ export function StatoMonitoraggio() {
           </summary>
           <p>
             «Campi compilati» misura quante informazioni minime ci sono, come
-            fonte, data, cadenza e limiti. «Controlli recenti» confronta la data
-            del controllo con la frequenza attesa. Una fonte è in ritardo quando
-            la supera. Le percentuali riguardano tutte le fonti, anche quando si
-            filtra l’elenco.
+            fonte, data, cadenza e limiti. «Indice di freschezza» è il punteggio
+            medio (0–100) calcolato dall’età delle evidenze e dalla cadenza attesa:
+            non è la percentuale delle fonti consultate. Gli archivi storici non
+            entrano nel calcolo; i filtri non cambiano gli indici.
           </p>
           <p>
-            Tra le fonti da verificare rientrano tutti i flussi senza evidenza
-            aggiornata, inclusi quelli con avvisi o copertura parziale.
+            Tra le fonti da verificare rientrano i flussi attivi senza evidenza
+            aggiornata, inclusi quelli con avvisi o copertura parziale. Gli
+            avvisi storici restano nella scheda dell’archivio.
           </p>
           <ul>
             {counts.map(({ key, count }) => (

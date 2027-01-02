@@ -97,6 +97,7 @@ export type Journey = {
   deadline?: string;
   cup?: string;
   project?: { cup: string; title: string };
+  regionalProject?: { cup: string; title: string };
   events: JourneyEvent[];
 };
 export type Journeys = Record<string, Journey>;

@@ -464,6 +464,17 @@
       "precision": "strada",
       "geoSource": "https://icperripitagoradonmilani.edu.it/indirizzo-di-studio/maggiore-perri/"
     },
+    "isola-pedonale-corso-nicotera": {
+      "name": "Isola pedonale di corso Giovanni Nicotera",
+      "area": "Nicastro",
+      "address": "Corso Giovanni Nicotera",
+      "point": [
+        38.973114,
+        16.318506
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.calabriaturistica.it/posti/isola-pedonale-di-corso-giovanni-nicotera-lamezia-terme/"
+    },
     "santuario-sant-antonio": {
       "name": "Santuario di Sant’Antonio di Padova",
       "area": "Nicastro",
@@ -474,6 +485,28 @@
       ],
       "precision": "sede",
       "geoSource": "https://www.openstreetmap.org/way/1373611167"
+    },
+    "anfiteatro-emanuela-loi": {
+      "name": "Area davanti all’anfiteatro Emanuela Loi",
+      "area": "Marinella",
+      "address": "Lungomare Falcone e Borsellino",
+      "point": [
+        38.9180626,
+        16.2201195
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/264308803"
+    },
+    "piazza-roma-bella": {
+      "name": "Piazza Roma",
+      "area": "Nicastro",
+      "address": "Piazza Roma, quartiere Bella",
+      "point": [
+        38.97356,
+        16.3063
+      ],
+      "precision": "piazza",
+      "geoSource": "https://www.openstreetmap.org/way/328398506"
     }
   },
   "events": [
@@ -2137,6 +2170,19 @@
       "note": "Ospite Nicola Fasano. Ingresso da piazza Ardito. Diretta Rai Radio2 dalle 23. Chiusure in centro dalle 12 alle 24."
     },
     {
+      "id": "bagno-capodanno-lungomare-2027-01-01",
+      "title": "Corsa e bagno di Capodanno",
+      "category": "Sport",
+      "place": "anfiteatro-emanuela-loi",
+      "start": "2027-01-01T10:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/sport/lamezia-bagno-a-mare-il-primo-gennaio-per-i-podisti-sul-lungomare-falcone-borsellino.html"
+      ],
+      "checked": "2026-12-31",
+      "note": "Corsa di gruppo dal ritrovo. Tuffo previsto alle 11:30. Appuntamento aperto a tutti."
+    },
+    {
       "id": "mulino-festa1",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -2166,6 +2212,19 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "zampognari-bella-2027-01-01",
+      "title": "Zampognari per le vie di Bella",
+      "category": "Tradizioni",
+      "place": "piazza-roma-bella",
+      "start": "2027-01-01T15:30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/31/il-comitato-nativita-beata-vergine-maria-di-bella-annuncia-per-domani-la-visita-degli-zampognari-per-le-vie-del-quartiere/71166/"
+      ],
+      "checked": "2027-01-01",
+      "note": "Ritrovo e partenza da piazza Roma, come annunciato dal comitato di quartiere."
     },
     {
       "id": "mulino-festa2",
@@ -2214,21 +2273,6 @@
       "note": "Annunciato dal Comune nel programma di Natale."
     },
     {
-      "id": "domenica-al-museo-2027-01-03",
-      "title": "Domenica al Museo archeologico lametino",
-      "category": "Arte",
-      "place": "museo",
-      "start": "2027-01-03",
-      "cost": "free",
-      "sources": [
-        "https://musei.cultura.gov.it/notizie/notifiche/i-musei-italiani-augurano-buone-feste-3",
-        "https://cultura.gov.it/luogo/museo-archeologico-lametino",
-        "https://comune.lamezia-terme.cz.it/it/eventi/736992"
-      ],
-      "checked": "2026-12-30",
-      "note": "Ingresso gratuito ai luoghi della cultura statali per la prima domenica del mese."
-    },
-    {
       "id": "mulino-riconnessione3",
       "title": "Riconnessione: spazio, tempo, silenzio",
       "category": "Natura",
@@ -2243,6 +2287,21 @@
       "reservation": "Prenotazione consigliata",
       "note": "Dopo l’escursione delle 10. Per adulti e ragazzi dai 14 anni.",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "domenica-al-museo-2027-01-03",
+      "title": "Domenica al Museo archeologico lametino",
+      "category": "Arte",
+      "place": "museo",
+      "start": "2027-01-03T09:00",
+      "end": "2027-01-03T19:00",
+      "cost": "free",
+      "sources": [
+        "https://musei.cultura.gov.it/notizie/notifiche/i-musei-italiani-augurano-buone-feste-3",
+        "https://cultura.gov.it/luogo/museo-archeologico-lametino"
+      ],
+      "checked": "2027-01-01",
+      "note": "Ingresso gratuito ai luoghi della cultura statali per la prima domenica del mese."
     },
     {
       "id": "mulino-festa3",
@@ -2288,6 +2347,20 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "vertep-italo-ucraino-2027-01-03",
+      "title": "Vertep italo-ucraino",
+      "category": "Tradizioni",
+      "place": "isola-pedonale-corso-nicotera",
+      "start": "2027-01-03T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/eventi/lamezia-seconda-edizione-vertep-italo-ucraino-due-culture-unite-dalla-magia-del-natale.html",
+        "https://www.lameziaterme.it/vertep-italo-ucraino-due-culture-unite-dalla-magia-del-natale/"
+      ],
+      "checked": "2027-01-02",
+      "note": "Rappresentazione della Natività promossa da SVITANOK APS. In caso di maltempo, verificare gli aggiornamenti sulla sede."
     },
     {
       "id": "presepe-sant-antonio-2027-01-03",
@@ -2634,6 +2707,32 @@
       "note": "Serie B maschile di calcio a 5, girone H."
     },
     {
+      "id": "volley-fipav-12944622",
+      "title": "Pink Volo Lamezia – Ford D’Aquila Avolio Nova Volley",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-16T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944490",
+      "title": "Volo Virtus Lamezia – Volley Pianopoli",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-16T20:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C maschile · FIPAV Calabria"
+    },
+    {
       "id": "ff91865341e615a4",
       "title": "Les Virtuoses",
       "category": "Teatro",
@@ -2716,6 +2815,32 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "volley-fipav-12944496",
+      "title": "Raffaele & Arpaia Lamezia – Luck Volley Palmi",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-23T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63729"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C maschile · FIPAV Calabria"
+    },
+    {
+      "id": "volley-fipav-12944628",
+      "title": "Raffaele & Arpaia Lamezia – Sporting Magna Graecia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-23T19:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "9535c44adffccae7",
       "title": "Le cattive stelle",
       "category": "Teatro",
@@ -2757,6 +2882,19 @@
       "note": "21ª giornata di Serie D, girone I."
     },
     {
+      "id": "volley-fipav-12944626",
+      "title": "Top Volley Lamezia – Craticam Volley Academy",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-24T18:30",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C femminile · FIPAV Calabria"
+    },
+    {
       "id": "40634d2c1a5de290",
       "title": "Il modo tuo d'amare",
       "category": "Musica",
@@ -2782,6 +2920,19 @@
       ],
       "checked": "2026-12-30",
       "note": "Serie B maschile di calcio a 5, girone H."
+    },
+    {
+      "id": "volley-fipav-12944636",
+      "title": "Pink Volo Lamezia – Italgp Volley Rogliano",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-30T16:00",
+      "cost": "unknown",
+      "sources": [
+        "https://public.fipavonline.it/gironi/63886"
+      ],
+      "checked": "2026-12-31",
+      "series": "Serie C femminile · FIPAV Calabria"
     },
     {
       "id": "basket-effe-cestistica-2027-01-30",
@@ -3205,6 +3356,22 @@
       ],
       "series": "AMA Calabria",
       "end": "2027-04-02T23:00"
+    },
+    {
+      "id": "i-love-80s-grandinetti",
+      "title": "I Love 80's",
+      "category": "Musica",
+      "place": "grandinetti",
+      "start": "2027-04-03T20:15",
+      "cost": "paid",
+      "sources": [
+        "https://www.ticketone.it/event/i-love-80s-teatro-grandinetti-22414467/",
+        "https://www.ticketone.it/campaign/info-rimborsi"
+      ],
+      "booking": "https://www.ticketone.it/event/i-love-80s-teatro-grandinetti-22414467/",
+      "checked": "2027-01-01",
+      "status": "changed",
+      "note": "Nuova data dello spettacolo previsto il 20 dicembre 2026."
     },
     {
       "id": "8f35a103ec8690d9",

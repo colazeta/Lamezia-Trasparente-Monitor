@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   AnacSourceRefusal,
+  AnacArchiveAccessGuard,
   checkAnacDataResponse,
   buildAnacCigPackageIds,
   selectAnacCigArchiveCandidates,
@@ -241,5 +242,58 @@ describe("ANAC responses before JSON or ZIP parsing", () => {
       await checkAnacDataResponse(response);
       assert.equal(await response.text(), "payload");
     }
+  });
+});
+
+describe("ANAC per-host archive access budget", () => {
+  const first = "https://dati.anticorruzione.it/20261201-cig_csv.zip";
+  const second = "https://dati.anticorruzione.it/20261101-cig_csv.zip";
+  const third = "https://dati.anticorruzione.it/20261001-cig_csv.zip";
+  const other = "https://another.anticorruzione.it/20260901-cig_csv.zip";
+
+  async function refusal(status: number, retryAfter = false) {
+    const headers = retryAfter ? { "retry-after": "3600" } : {};
+    try {
+      await checkAnacDataResponse(new Response("not a dataset", { status, headers }));
+    } catch (error) {
+      return error;
+    }
+    throw new Error("expected refusal");
+  }
+
+  it("defers same-host archives after three successive 403 denials, not another host", async () => {
+    const guard = new AnacArchiveAccessGuard();
+    for (const url of [first, second, third]) {
+      assert.equal(guard.shouldDefer(url), false);
+      guard.observe(url, await refusal(403));
+    }
+    assert.equal(guard.shouldDefer(first), true);
+    assert.equal(guard.shouldDefer(other), false);
+  });
+
+  it("honours authentication, rate limiting and explicit retry-after immediately", async () => {
+    for (const error of [await refusal(401), await refusal(429), await refusal(503, true)]) {
+      const guard = new AnacArchiveAccessGuard();
+      guard.observe(first, error);
+      assert.equal(guard.shouldDefer(second), true);
+    }
+  });
+
+  it("keeps ordinary gaps and successful acquisitions separate from access denial", async () => {
+    const guard = new AnacArchiveAccessGuard();
+    for (const outcome of [await refusal(403), await refusal(403), undefined, await refusal(403), await refusal(404), await refusal(403), new Error("transient")]) {
+      assert.equal(guard.shouldDefer(first), false);
+      guard.observe(first, outcome);
+    }
+    assert.equal(guard.shouldDefer(second), false);
+  });
+
+  it("does not mistake a 200 HTML page for a host-wide 403", async () => {
+    const guard = new AnacArchiveAccessGuard();
+    const response = new Response("<html/>", { headers: { "content-type": "text/html" } });
+    let outcome: unknown;
+    try { await checkAnacDataResponse(response); } catch (error) { outcome = error; }
+    for (let i=0;i<4;i++) guard.observe(first, outcome);
+    assert.equal(guard.shouldDefer(second), false);
   });
 });

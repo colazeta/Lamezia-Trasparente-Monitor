@@ -29,7 +29,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { monthlyD7bSnapshot, d7bSnapshotEdition } from "@/data/monthlyD7bSnapshot";
+import { monthlyD7bSnapshot, d7bSnapshotEdition, d7bSnapshotPeriod, d7bSnapshotVerifiedAt, d7bSnapshotReleaseUrl } from "@/data/monthlyD7bSnapshot";
+import { annualP02Snapshot, p02SnapshotVerifiedAt } from "@/data/annualP02Snapshot";
 
 type Granularity = "annual" | "monthly";
 type SummaryWindow = "last5" | "last10" | "full";
@@ -153,8 +154,8 @@ function statusLabel(status: SourceStatus) {
 }
 
 function windowLabel(window: SummaryWindow, summary: Summary) {
-  if (window === "last5") return "ultimi 5 anni";
-  if (window === "last10") return "ultimi 10 anni";
+  if (window === "last5" && summary.periods === 5) return "ultimi 5 anni";
+  if (window === "last10" && summary.periods === 10) return "ultimi 10 anni";
   if (summary.from && summary.to) return `${summary.from}–${summary.to}`;
   return "intero periodo disponibile";
 }
@@ -169,7 +170,7 @@ function reconciliationMeta(status: ChangeDriverPoint["reconciliation"]) {
   return { label: "Quadratura parziale", Icon: CircleHelp, className: "text-muted-foreground" };
 }
 
-/** `quiet`: senza dati non occupa spazio e non annuncia l’assenza. */
+/** `quiet`: nasconde soltanto le sezioni prive di dati consultabili. */
 export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) {
   const [granularity, setGranularity] = useState<Granularity>("annual");
   const [summaryWindow, setSummaryWindow] = useState<SummaryWindow>("last5");
@@ -187,9 +188,11 @@ export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) 
     isPending && fetchStatus === "paused" &&
     (failureCount === 0 || failureReason instanceof DriversUnavailable);
   const useSnapshot =
-    granularity === "monthly" && !isLoading && !liveData?.current.length &&
+    !isLoading && !liveData?.current.length &&
     (pausedWithoutService || error instanceof DriversUnavailable || (!!liveData && !isError));
-  const data = useSnapshot ? monthlyD7bSnapshot : liveData;
+  const data = useSnapshot
+    ? (granularity === "annual" ? annualP02Snapshot : monthlyD7bSnapshot)
+    : liveData;
 
   const visiblePoints = useMemo(() => {
     const points = data?.current ?? [];
@@ -248,7 +251,7 @@ export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) 
       </div>
   );
 
-  if (quiet && !liveData?.current.length) return null;
+  if (quiet && !data?.current.length) return null;
   if (!data?.current.length) {
     return (
       <section id="perche-cambia" className="space-y-6">
@@ -283,11 +286,29 @@ export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) 
   return (
     <section id="perche-cambia" className="space-y-6">
       {header}
-      {useSnapshot && (
+      {useSnapshot && granularity === "monthly" && (
+        <div className="space-y-1 text-sm text-muted-foreground">
+          <p role="status">
+            Ultima edizione ISTAT disponibile sul portale: {d7bSnapshotPeriod}, provvisoria.
+            Edizione {d7bSnapshotEdition}. Copia, non servizio corrente.
+          </p>
+          <details>
+            <summary className="min-h-11 cursor-pointer py-3 font-medium text-primary">Fonti e metodo</summary>
+            <p>Copia verificata il {d7bSnapshotVerifiedAt}. La popolazione iniziale di gennaio è definitiva; i mesi successivi sono provvisori.</p>
+            <div className="flex flex-wrap gap-x-4">
+              <a className="inline-flex min-h-11 items-center underline" href={monthlyD7bSnapshot.source.url}>Fonte ISTAT · CC BY 4.0</a>
+              <a className="inline-flex min-h-11 items-center underline" href={d7bSnapshotReleaseUrl}>Diffusione ISTAT</a>
+            </div>
+          </details>
+        </div>
+      )}
+
+      {useSnapshot && granularity === "annual" && (
         <p role="status" className="text-sm text-muted-foreground">
-          Ultima edizione ISTAT disponibile sul portale: gennaio–agosto 2026,
-          dati provvisori del {d7bSnapshotEdition}.{" "}
-          <a className="underline" href={monthlyD7bSnapshot.source.url}>Fonte ISTAT · CC BY 4.0</a>
+          Copia ISTAT verificata il {p02SnapshotVerifiedAt}: P02 definitivo 2019–2025,
+          non dati del servizio corrente.{" "}
+          <a className="underline" href={annualP02Snapshot.source.url}>Fonte</a>{" · "}
+          <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
         </p>
       )}
 
@@ -297,7 +318,7 @@ export function ChangeDriversPanel({ quiet = false }: { quiet?: boolean } = {}) 
           {(
             [
               ["last5", "5 anni"],
-              ["last10", "10 anni"],
+              ["last10", data.summaries.last10.periods < 10 ? "Fino a 10 anni" : "10 anni"],
               ["full", "Tutto"],
             ] as const
           ).map(([value, label]) => (

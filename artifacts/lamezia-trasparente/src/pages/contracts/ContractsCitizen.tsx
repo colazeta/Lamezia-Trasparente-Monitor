@@ -1236,6 +1236,7 @@ export function Contracts() {
                 showLots={order === "lotto"}
                 journeys={journeys}
                 signalsByContractId={signalsByContractId}
+                searchQuery={search === debouncedSearch ? debouncedSearch : undefined}
                 flags={signals?.flags}
                 signal={signal}
                 loading={isLoading}

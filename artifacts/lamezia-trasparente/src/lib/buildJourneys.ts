@@ -12,6 +12,7 @@ import {
   sortEvents,
 } from "./contractJourney";
 import { contractProjectContext } from "./contractProjectContext";
+import { regionalProjectForContract, regionalProjectSource, regionalProjectSummary } from "./regionalContractProjects";
 import { contractActEvidence, contractActPdf } from "./contractActEvidence";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "./jcitygovAlboSnapshot";
 import type { MunicipalReference } from "./contractJourney";
@@ -255,6 +256,23 @@ export function buildJourneys(
           date: dated(notice.date),
           url: notice.url,
         });
+    }
+    const regional =
+      !row.withheld && !ref.discrepancies?.length
+        ? regionalProjectForContract(cig, cup, data.procurementEvents)
+        : undefined;
+    if (regional) {
+      row.regionalProject = { cup: regional.cup, title: regional.title };
+      const source = regionalProjectSource(regional);
+      events.push({
+        kinds: ["programme"],
+        date: dated(regional.date),
+        context: true,
+        label: regional.programme,
+        note: regionalProjectSummary(regional),
+        source: source.label,
+        url: source.url,
+      });
     }
     const acts: MunicipalReference[] = [];
     for (const act of contractActEvidence(cig)) {

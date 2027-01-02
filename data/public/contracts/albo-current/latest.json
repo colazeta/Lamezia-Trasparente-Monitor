@@ -1,8 +1,158 @@
 {
   "schemaVersion": "albo-current-contracts.v1",
-  "observedAt": "2026-12-28T19:36:11.325Z",
+  "observedAt": "2026-12-31T15:58:02.088Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {
+      "cig": "BE3D525038",
+      "publicationNumber": "2026/4384",
+      "actDate": "2026-12-31",
+      "publicationDate": "2026-12-31",
+      "expiresOn": "2027-01-15",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Fornitura"
+    },
+    {
+      "cig": "BE8D3372A5",
+      "publicationNumber": "2026/4371",
+      "actDate": "2026-12-31",
+      "publicationDate": "2026-12-31",
+      "expiresOn": "2027-01-15",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BD80348ABC",
+      "publicationNumber": "2026/4370",
+      "actDate": "2026-12-31",
+      "publicationDate": "2026-12-31",
+      "expiresOn": "2027-01-15",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE7B12EA6C",
+      "publicationNumber": "2026/4357",
+      "actDate": "2026-12-30",
+      "publicationDate": "2026-12-30",
+      "expiresOn": "2027-01-14",
+      "kind": "decision",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BE65CC3E70",
+      "publicationNumber": "2026/4344",
+      "actDate": "2026-12-30",
+      "publicationDate": "2026-12-30",
+      "expiresOn": "2027-01-14",
+      "kind": "other",
+      "direct": false,
+      "subject": "Fornitura"
+    },
+    {
+      "cig": "BE6A92CCB0",
+      "publicationNumber": "2026/4343",
+      "actDate": "2026-12-30",
+      "publicationDate": "2026-12-30",
+      "expiresOn": "2027-01-14",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BDE48B3FEE",
+      "publicationNumber": "2026/4341",
+      "actDate": "2026-12-30",
+      "publicationDate": "2026-12-30",
+      "expiresOn": "2027-01-14",
+      "kind": "other",
+      "direct": false,
+      "subject": "Lavori di adeguamento della piazza"
+    },
+    {
+      "cig": "B5E1FED7EA",
+      "publicationNumber": "2026/4340",
+      "actDate": "2026-12-30",
+      "publicationDate": "2026-12-30",
+      "expiresOn": "2027-01-14",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BB787D2810",
+      "publicationNumber": "2026/4339",
+      "actDate": "2026-12-30",
+      "publicationDate": "2026-12-30",
+      "expiresOn": "2027-01-14",
+      "kind": "other",
+      "direct": false,
+      "subject": "Videosorveglianza"
+    },
+    {
+      "cig": "B5E1FED7EA",
+      "publicationNumber": "2026/4337",
+      "actDate": "2026-12-30",
+      "publicationDate": "2026-12-30",
+      "expiresOn": "2027-01-14",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "B5E1FED7EA",
+      "publicationNumber": "2026/4334",
+      "actDate": "2026-12-30",
+      "publicationDate": "2026-12-30",
+      "expiresOn": "2027-01-14",
+      "kind": "other",
+      "direct": false,
+      "subject": "Lavori"
+    },
+    {
+      "cig": "BE4D6A2CA2",
+      "publicationNumber": "2026/4330",
+      "actDate": "2026-12-29",
+      "publicationDate": "2026-12-29",
+      "expiresOn": "2027-01-13",
+      "kind": "other",
+      "direct": false,
+      "subject": "Fornitura"
+    },
+    {
+      "cig": "BE83A731B4",
+      "publicationNumber": "2026/4324",
+      "actDate": "2026-12-29",
+      "publicationDate": "2026-12-29",
+      "expiresOn": "2027-01-13",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BE738D3862",
+      "publicationNumber": "2026/4321",
+      "actDate": "2026-12-29",
+      "publicationDate": "2026-12-29",
+      "expiresOn": "2027-01-13",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Fornitura"
+    },
+    {
+      "cig": "BE66D70158",
+      "publicationNumber": "2026/4316",
+      "actDate": "2026-12-28",
+      "publicationDate": "2026-12-29",
+      "expiresOn": "2027-01-13",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
     {
       "cig": "BE538DDC98",
       "publicationNumber": "2026/4315",

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { SourceLink } from "@/components/civic/SourceLink";
@@ -11,6 +11,7 @@ import {
   daysAfter,
   isClosedAlboAct,
   isCurrent,
+  nextRomeDayBoundary,
   romeDay,
 } from "@/lib/scadenze";
 import { MacchinaComunale } from "@/pages/MacchinaComunale";
@@ -36,6 +37,29 @@ describe("Scadenze", () => {
     expect(isCurrent(notice, lastMinute("2026-12-27"))).toBe(true);
     expect(isCurrent(notice, nextDay("2026-12-27"))).toBe(false);
     expect(daysAfter("2026-12-12", 30)).toBe("2027-01-11");
+  });
+
+  it("trova la mezzanotte italiana anche nel cambio dell’ora legale", () => {
+    for (const [at, next] of [
+      ["2027-01-05T22:59:59.999Z", "2027-01-05T23:00:00.000Z"],
+      ["2027-03-28T00:00:00Z", "2027-03-28T22:00:00.000Z"],
+      ["2027-10-31T00:00:00Z", "2027-10-31T23:00:00.000Z"],
+    ]) {
+      expect(nextRomeDayBoundary(new Date(at))).toBe(Date.parse(next));
+    }
+  });
+
+  it("rispetta una scadenza con orario esplicito nel giorno italiano", () => {
+    const notice = { from: "2026-12-22", until: "2027-01-05", untilAt: "2027-01-05T12:00:00+01:00" };
+    expect(isCurrent(notice, new Date("2026-12-21T22:59:59Z"))).toBe(false);
+    expect(isCurrent(notice, new Date("2027-01-05T10:59:59Z"))).toBe(true);
+    expect(isCurrent(notice, new Date("2027-01-05T11:00:00Z"))).toBe(false);
+    for (const untilAt of ["2027-01-05T12:00:00", "2027-01-06T12:00:00+01:00", "invalid"]) {
+      expect(isCurrent({ ...notice, untilAt }, new Date("2027-01-05T10:59:59Z"))).toBe(false);
+    }
+    const summer = { until: "2027-07-01", untilAt: "2027-07-01T12:00:00+02:00" };
+    expect(isCurrent(summer, new Date("2027-07-01T09:59:59Z"))).toBe(true);
+    expect(isCurrent(summer, new Date("2027-07-01T10:00:00Z"))).toBe(false);
   });
 
   it("conosce la fine di pubblicazione di ogni atto dell’Albo citato", () => {
@@ -116,12 +140,37 @@ describe("Contenuti a tempo", () => {
   it("chiude il controllo sulle tariffe TARI dopo trenta giorni", () => {
     const heading = "TARI 2027: tariffe definitive non confermate";
     const { rerender } = render(
-      <WasteSourceReferences now={lastMinute("2027-01-11")} />,
+      <WasteSourceReferences now={lastMinute("2027-01-29")} />,
     );
     expect(screen.getByRole("heading", { name: heading })).toBeVisible();
-    rerender(<WasteSourceReferences now={nextDay("2027-01-11")} />);
+    rerender(<WasteSourceReferences now={nextDay("2027-01-29")} />);
     expect(screen.queryByRole("heading", { name: heading })).not.toBeInTheDocument();
     expect(screen.getByText(/raccolta differenziata nel/)).toBeVisible();
+  });
+
+  it("distingue il resoconto del Consiglio dal controllo ufficiale MEF", () => {
+    const { rerender } = render(
+      <WasteSourceReferences now={lastMinute("2026-12-29")} />,
+    );
+    expect(screen.getByText(/la Giunta ha proposto al Consiglio/)).toBeVisible();
+    expect(screen.queryByText(/14 favorevoli e 8 contrari/)).not.toBeInTheDocument();
+    rerender(<WasteSourceReferences now={nextDay("2026-12-29")} />);
+    const section = screen.getByRole("heading", {
+      name: "TARI 2027: tariffe definitive non confermate",
+    }).parentElement!;
+    expect(within(section).getByText(/Secondo il Lametino/)).toHaveTextContent(
+      "14 favorevoli e 8 contrari",
+    );
+    expect(within(section).getByText(/Al 30 dicembre/)).toHaveTextContent(
+      "non risultano delibere TARI 2027 di Lamezia",
+    );
+    expect(within(section).getByText(/Il testo definitivo non è stato verificato/)).toBeVisible();
+    expect(within(section).getByRole("link", { name: "Resoconto del Consiglio (il Lametino)" }))
+      .toHaveAttribute("href", "https://www.lametino.it/ultime/consiglio-comunale-di-lamezia-conferma-aliquote-irpef-imu-e-tari-approvate-anche-alcune-variazioni-di-bilancio.html");
+    expect(within(section).getByRole("link", { name: /Verifica le delibere 2027/ })).toHaveAttribute(
+      "href", expect.stringContaining("annosel=2027"),
+    );
+    expect(within(section).queryByRole("link", { name: /Proposta di Giunta/ })).not.toBeInTheDocument();
   });
 
   it("tiene le misure sulla TARI 2027 e lascia il consiglio sull’ISEE al 2026", () => {

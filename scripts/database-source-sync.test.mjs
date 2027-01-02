@@ -1,24 +1,80 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { compareSnapshotCheckpoint } from "./lib/sourceSnapshotVerification.mjs";
+import {
+  compareSnapshotCheckpoint,
+  validateSnapshotPlan,
+} from "./lib/sourceSnapshotVerification.mjs";
 
 function fixture() {
+  const sources = [
+    [
+      "lamezia.albo.current",
+      "data/public/albo/latest.json",
+      { items: 1, excluded: 1 },
+      null,
+    ],
+    [
+      "lamezia.albo.delibere",
+      "data/public/albo/delibere-archive.json",
+      { items: 2 },
+      null,
+    ],
+    [
+      "lamezia.pnrr.municipal",
+      "artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json",
+      { projects: 2, albo_evidence: 0 },
+      null,
+    ],
+    [
+      "lamezia.anac.cig",
+      "data/public/contracts/anac-bdncp/latest.json",
+      { records: 2 },
+      null,
+    ],
+    [
+      "lamezia.anac.authority",
+      "data/public/contracts/anac-authority/latest.json",
+      { records: 2 },
+      null,
+    ],
+    [
+      "lamezia.albo.jcitygov.registry",
+      "data/public/albo/registro.json",
+      { records: 2 },
+      { kind: "dataset_observed_at", value: "2026-09-07T12:00:00.000Z" },
+    ],
+    [
+      "lamezia.albo.jcitygov.aggregate",
+      "data/public/albo/jcitygov-current.json",
+      { categoryCounts: 2 },
+      { kind: "dataset_observed_at", value: "2026-09-07T12:00:00.000Z" },
+    ],
+    [
+      "lamezia.albo.jcitygov.delibere",
+      "data/public/albo/delibere-jcitygov.json",
+      { records: 2 },
+      { kind: "latest_row_observed_on", value: "2026-09-07" },
+    ],
+  ].map(([source, path, collections, observation]) => ({
+    source,
+    path,
+    byteHash: "b".repeat(64),
+    bytes: 10,
+    records: 2,
+    collections,
+    sourceStatus: observation ? null : "degraded",
+    sourceTimestampRaw: observation ? null : "1970-01-01T00:00:00Z",
+    observation,
+  }));
   const plan = {
-    schemaVersion: "lt-source-import-report.v1",
-    importerVersion: "test.v1",
+    schemaVersion: "lt-source-import-report.v2",
+    importerVersion: "source-snapshot-import.v2",
     mode: "plan",
     status: "planned",
     repositoryCommit: "a".repeat(40),
+    generatedAt: "2026-09-07T12:00:00.000Z",
     pnrrExpected: 2,
-    sources: ["a", "b", "lamezia.pnrr.municipal", "d", "e"].map((source) => ({
-      source,
-      byteHash: "b".repeat(64),
-      bytes: 10,
-      records: 2,
-      collections: { items: 2 },
-      sourceStatus: "degraded",
-      sourceTimestampRaw: "1970-01-01T00:00:00Z",
-    })),
+    sources,
   };
   const checkpoint = {
     status: "verified",
@@ -27,8 +83,15 @@ function fixture() {
       ...structuredClone(plan),
       mode: "execute",
       status: "verified",
-      generatedAt: "2026-09-07T12:00:00Z",
-      completedAt: "2026-09-07T12:01:00Z",
+      generatedAt: "2026-09-07T12:00:00.000Z",
+      completedAt: "2026-09-07T12:01:00.000Z",
+      canonicalPnrr: {
+        status: "verified",
+        sourceRecords: 2,
+        projectRecords: 2,
+        projects: 2,
+      },
+      canonicalAlbo: { status: "verified", sourceRecords: 4, versions: 4 },
       results: plan.sources.map((source) => ({
         source: source.source,
         status: "succeeded",
@@ -119,4 +182,79 @@ test("malformed or incomplete checkpoints never become successful empty imports"
     () => compareSnapshotCheckpoint({ ...plan, sources: [] }, {}),
     /INVALID_LOCAL_PLAN/,
   );
+});
+
+test("v2 requires precise observation kinds and rejects legacy date substitution", () => {
+  for (const mutate of [
+    (p) => {
+      p.sources[5].observation.value = "2026-02-31T12:00:00.000Z";
+    },
+    (p) => {
+      p.sources[7].observation.value = "2026-09-07T12:00:00.000Z";
+    },
+    (p) => {
+      p.sources[5].sourceTimestampRaw = p.sources[5].observation.value;
+    },
+    (p) => {
+      p.sources[0].observation = {
+        kind: "dataset_observed_at",
+        value: "2026-09-07T12:00:00.000Z",
+      };
+    },
+    (p) => {
+      p.sources[7].source = "unknown.source";
+    },
+    (p) => {
+      p.sources[5].path = "data/public/albo/latest.json";
+    },
+    (p) => {
+      p.sources[6].collections = { records: 2 };
+    },
+    (p) => {
+      p.sources[2].collections = { projects: 1, albo_evidence: 1 };
+    },
+    (p) => {
+      p.sources.pop();
+    },
+  ]) {
+    const { plan } = fixture();
+    mutate(plan);
+    assert.throws(() => validateSnapshotPlan(plan), /INVALID_LOCAL_PLAN/);
+  }
+  for (const mutate of [
+    (c) => {
+      c.report.sources[5].observation.value = "2026-09-06T12:00:00.000Z";
+    },
+    (c) => {
+      delete c.report.sources[7].observation;
+    },
+    (c) => {
+      c.report.sources[7].observation.kind = "dataset_observed_at";
+    },
+    (c) => {
+      c.report.schemaVersion = "lt-source-import-report.v1";
+    },
+    (c) => {
+      delete c.report.canonicalPnrr;
+    },
+    (c) => {
+      c.report.canonicalPnrr.projectRecords = 1;
+    },
+    (c) => {
+      c.report.canonicalAlbo.sourceRecords = 10;
+    },
+    (c) => {
+      c.report.canonicalAlbo.versions = 3;
+    },
+  ]) {
+    const { plan, checkpoint } = fixture();
+    mutate(checkpoint);
+    assert.equal(compareSnapshotCheckpoint(plan, checkpoint).ok, false);
+  }
+});
+
+test("qualified canonical project identities may deduplicate source project records", () => {
+  const { plan, checkpoint } = fixture();
+  checkpoint.report.canonicalPnrr.projects = 1;
+  assert.equal(compareSnapshotCheckpoint(plan, checkpoint).ok, true);
 });

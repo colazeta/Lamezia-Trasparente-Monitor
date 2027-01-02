@@ -6,6 +6,7 @@ import { ALBO_PUBLIC_RUN_ITEMS } from "@/data/alboPublicRun";
 import {
   ALBO_FAMILIES,
   ALBO_RECORDS,
+  alboRegister,
   familyOf,
   findPublication,
   isPersonal,
@@ -28,6 +29,7 @@ import {
   perGiornoSettimana,
   perSettimana,
 } from "@/lib/alboStatistiche";
+import { isPublicationAtReading } from "@/lib/scadenze";
 import { Albo } from "@/pages/Albo";
 import { AlboPublication } from "@/pages/AlboPublication";
 import { renderPage } from "./pages-harness";
@@ -123,6 +125,16 @@ describe("the Albo register", () => {
     expect(officialRecordHref(item, new Date("2027-01-01T12:00:00Z"))).toBeNull();
   });
 
+  it("never builds a JCityGov detail URL from another provider or an invalid ID", () => {
+    const item = { ...record("2026/4294"), source: "jcitygov", detail: 1, end: "2026-12-31" };
+    const now = new Date("2026-12-31T12:00:00Z");
+    expect(officialRecordHref(item, now)).toMatch(/\/1$/);
+    for (const source of ["tinnvision", "unknown"])
+      expect(officialRecordHref({ ...item, source }, now)).toBeNull();
+    for (const detail of [0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1])
+      expect(officialRecordHref({ ...item, detail }, now)).toBeNull();
+  });
+
   it("shares the themes of the rest of the site", () => {
     expect(vocabulary.temi).toHaveLength(11);
   });
@@ -144,6 +156,36 @@ describe("/albo", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       `${ALBO_RECORDS.length.toLocaleString("it-IT", { useGrouping: "always" })} atti`,
     );
+  });
+
+  it("distinguishes the dated official aggregate from the archive filter", async () => {
+    const snapshot = {
+      schemaVersion: 1, provider: "jcitygov", observedAt: "2026-12-31T11:10:29.845Z",
+      officialUrl: alboRegister.officialUrl, total: 217,
+      categoryCounts: [{ category: "Atti amministrativi", count: 198 }, { category: "Pubblicazioni generali", count: 19 }],
+    };
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-31T11:30:00Z"));
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(snapshot), {
+      headers: { "content-type": "application/json" },
+    })));
+    try {
+      renderPage(Albo);
+      const official = await screen.findByText(/217 pubblicazioni rilevate/);
+      expect(official.closest("p")).toHaveTextContent("Albo ufficiale");
+      expect(official.closest("p")?.querySelector("time")).toHaveAttribute("datetime", snapshot.observedAt);
+      const filter = screen.getByRole("button", { name: /In pubblicazione/ });
+      const date = document.getElementById(filter.getAttribute("aria-describedby")!);
+      expect(date?.querySelector("time")).toHaveAttribute("datetime", alboRegister.observedAt);
+      expect(date).toHaveTextContent("Registro");
+      const active = ALBO_RECORDS.filter((record) => isPublicationAtReading(record, alboRegister.observedAt));
+      expect(filter).toHaveTextContent(active.length.toLocaleString("it-IT", { useGrouping: "always" }));
+      fireEvent.click(filter);
+      expect(window.location.search).toContain("attivi=1");
+      expect(screen.getByRole("status")).toHaveTextContent("In pubblicazione all’ultima lettura");
+    } finally {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    }
   });
 
   it("shows no deadline and no service notice", () => {
@@ -285,7 +327,7 @@ describe("/albo/:id", () => {
     expect(page).toHaveTextContent("2026/4282");
     expect(screen.getByRole("link", { name: /^Pubblicazioni del / }))
       .toHaveAttribute("href", `/albo/?giorno=${item.start}`);
-    expect(screen.getByRole("link", { name: /Il contratto/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Cerca CIG nel registro contratti/ })).toHaveAttribute(
       "href",
       `/contratti?q=${item.cig}`,
     );
@@ -293,6 +335,41 @@ describe("/albo/:id", () => {
     expect(
       document.querySelectorAll(".acts-row"),
     ).toHaveLength(relatedPublications(item).length);
+  });
+
+  it("shows each public act's actual provider, without inheriting the previous source", () => {
+    const { rerender } = render(<AlboPublication record={record("2026/2840")} />);
+    expect(screen.getByText("Provenienza")).toBeInTheDocument();
+    expect(screen.getByText("Archivio precedente (Tinnvision)")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Leggi l’atto sul sito del Comune/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={record("2026/4320")} />);
+    expect(screen.getByText("Albo comunale (JCityGov)")).toBeInTheDocument();
+    expect(screen.queryByText("Archivio precedente (Tinnvision)")).not.toBeInTheDocument();
+    rerender(<AlboPublication record={{ ...record("2026/4320"), source: "unknown" }} />);
+    expect(screen.queryByText("Provenienza")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Leggi l’atto sul sito del Comune/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={ALBO_RECORDS.find(isPersonal)!} />);
+    expect(screen.queryByText("Provenienza")).not.toBeInTheDocument();
+  });
+
+  it("links the exact PDF-reviewed act to the existing amounts sheet, never a lookalike", () => {
+    const item = record("2026/4298");
+    const { rerender } = render(<AlboPublication record={item} />);
+    expect(screen.getByRole("link", { name: /Importi documentati/ })).toHaveAttribute(
+      "href", "/atti-con-importo/#det-2183-2026",
+    );
+    rerender(<AlboPublication record={{ ...item, detail: 296685 }} />);
+    expect(screen.queryByRole("link", { name: /Importi documentati/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={{ ...item, source: "tinnvision" }} />);
+    expect(screen.queryByRole("link", { name: /Importi documentati/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={{ ...item, act: { ...item.act!, number: "2154" } }} />);
+    expect(screen.queryByRole("link", { name: /Importi documentati/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={ALBO_RECORDS.find(isPersonal)!} />);
+    expect(screen.queryByRole("link", { name: /Importi documentati/ })).not.toBeInTheDocument();
+    rerender(<AlboPublication record={record("2026/4234")} />);
+    expect(screen.getByRole("link", { name: /Lettura verificata dell’atto/ })).toHaveAttribute(
+      "href", "/atti-con-importo/#dgc-320-2026",
+    );
   });
 
   it("keeps the approved subject and the archived document", () => {
@@ -310,6 +387,31 @@ describe("/albo/:id", () => {
       "href",
       expect.stringMatching(/^\/convocazioni\/albo-2026-2840-/),
     );
+  });
+
+  it("never carries meeting links from the previous Albo publication", async () => {
+    const { container, rerender } = render(
+      <AlboPublication record={record("2026/2840")} />,
+    );
+    const firstMeetings = await screen.findAllByRole("link", { name: /La seduta/ });
+    expect(firstMeetings).toHaveLength(2);
+    for (const link of firstMeetings)
+      expect(link).toHaveAttribute("href", expect.stringContaining("albo-2026-2840-"));
+
+    // This determination is linked by topic only, not to the September meetings.
+    rerender(<AlboPublication record={record("2026/4320")} />);
+    expect(screen.queryAllByRole("link", { name: /La seduta/ })).toHaveLength(0);
+    const graph = container.querySelector('.act-dossier script[type="application/ld+json"]');
+    expect(graph).not.toBeNull();
+    expect(graph?.textContent).not.toContain("/convocazioni/albo-2026-2840-");
+
+    // On another convocation, show only its own resolved meetings.
+    rerender(<AlboPublication record={record("2026/2788")} />);
+    const nextMeetings = await screen.findAllByRole("link", { name: /La seduta/ });
+    for (const link of nextMeetings)
+      expect(link).toHaveAttribute("href", expect.stringContaining("albo-2026-2788-"));
+    expect(container.querySelector('.act-dossier script[type="application/ld+json"]')?.textContent)
+      .not.toContain("/convocazioni/albo-2026-2840-");
   });
 
   it("starts from the act and closes a title with one full stop", () => {
@@ -339,7 +441,7 @@ describe("/albo, statistiche", () => {
   it("conta ogni atto una volta sola in ogni grafico", () => {
     const settimane = perSettimana(ALBO_RECORDS);
     expect(settimane.reduce((n, r) => n + r.atti, 0)).toBe(ALBO_RECORDS.length);
-    expect(settimane.filter((r) => !r.letta).every((r) => r.atti === 0)).toBe(true);
+    expect(settimane.filter((r) => !r.conAttiInArchivio).every((r) => r.atti === 0)).toBe(true);
     expect(perGiornoSettimana(ALBO_RECORDS).reduce((a, b) => a + b, 0)).toBe(ALBO_RECORDS.length);
     for (const { classi, totale } of attesaPerTipo(ALBO_RECORDS))
       expect(classi.reduce((a, b) => a + b, 0)).toBe(totale);
@@ -362,11 +464,11 @@ describe("/albo, statistiche", () => {
     expect(attesaPerTipo(dopo.slice(1))).toEqual([]);
   });
 
-  it("dice quali settimane non abbiamo letto e porta agli atti", () => {
+  it("distingue le settimane senza atti osservati e porta agli atti", () => {
     apri();
     expect(document.querySelectorAll(".acts-row")).toHaveLength(0);
-    const mute = screen.getAllByRole("button", { name: /non letta$/ });
-    expect(mute.length).toBe(perSettimana(ALBO_RECORDS).filter((r) => !r.letta).length);
+    const mute = screen.getAllByRole("button", { name: /assenza non verificata$/ });
+    expect(mute.length).toBe(perSettimana(ALBO_RECORDS).filter((r) => !r.conAttiInArchivio).length);
     expect(mute[0]).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: /^Scuola, educazione/ }));
     const params = new URLSearchParams(window.location.search);

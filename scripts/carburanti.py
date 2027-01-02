@@ -23,13 +23,45 @@ def read(name, header, archive=None):
         raise ValueError(name)
     return day, rows
 
+def regional_registry(stations):
+    """Use the reliable right-hand location fields of the MIMIT station file.
+    Nonlocal malformed labels/addresses do not affect territorial medians;
+    local ambiguous details fail closed instead of silently shifting fields.
+    """
+    regions = ('CZ', 'CS', 'KR', 'RC', 'VV')
+    location = ['Comune', 'Provincia', 'Latitudine', 'Longitudine']
+    registry = {}
+    for station in stations:
+        if None in station:
+            names = stations.fieldnames or []
+            if names[:1] != ['idImpianto'] or names[-4:] != location:
+                raise ValueError('Anagrafica con delimitatori ambigui e schema sconosciuto')
+            values = [station.get(k) for k in names] + station[None]
+            tail = values[-4:]
+            if not all(isinstance(v, str) for v in tail):
+                raise ValueError('Anagrafica con campi geografici incompleti')
+            town, province, *_ = tail
+            province = province.strip().upper()
+            if province not in regions:
+                continue
+            if province == 'CZ' and town.strip().upper() == 'LAMEZIA TERME':
+                raise ValueError('Anagrafica locale con delimitatori ambigui')
+            station = {**station, 'Comune': town, 'Provincia': province}
+        else:
+            province = station['Provincia'].strip().upper()
+            if province not in regions:
+                continue
+            station = {**station, 'Provincia': province}
+        registry[station['idImpianto']] = station
+    return registry
+
 def build(archive=None):
     day, stations = read('anagrafica_impianti_attivi','idImpianto Comune Provincia Bandiera Indirizzo Latitudine Longitudine',archive)
     stamp, prices = read('prezzo_alle_8','idImpianto descCarburante prezzo isSelf dtComu',archive)
     age = (datetime.now(ZoneInfo('Europe/Rome')).date()-day).days
     if stamp != day or (archive is None and not 0 <= age <= 2):
         raise ValueError('Estrazioni discordanti o scadute')
-    registry = {s['idImpianto']:s for s in stations if s['Provincia'].strip() in ('CZ','CS','KR','RC','VV')}
+    registry = regional_registry(stations)
     local = {k:s for k,s in registry.items() if s['Comune'].strip().upper()=='LAMEZIA TERME' and s['Provincia'].strip()=='CZ'}
     groups = {}
     seen = set()

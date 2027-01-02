@@ -152,6 +152,7 @@ const sourceFamilies: Record<SectionSourceType, string> = {
 const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/": "a Lumera",
   "/programmazione": "Che cosa prevede il Comune",
+  "/atti-con-importo": "Atti con importo",
   "/pnrr": "PNRR",
   "/opendata": "Open data",
   "/fonti-dati": "Fonti dati",
@@ -741,7 +742,7 @@ function groupFor(path: PublicPath) {
     return GROUPS.decide;
   }
   if (/^\/(organi|amministratori)/.test(path)) return GROUPS.people;
-  if (/^\/(contratti|programmazione|incarichimetro)/.test(path)) return GROUPS.money;
+  if (/^\/(contratti|programmazione|incarichimetro|atti-con-importo)/.test(path)) return GROUPS.money;
   if (/^\/(pnrr|performance|macchina-comunale)/.test(path)) {
     return GROUPS.works;
   }
@@ -771,7 +772,7 @@ function groupFor(path: PublicPath) {
 }
 
 function sourceTypeFor(path: PublicPath): SectionSourceType {
-  if (/^\/(albo|atti-fondamentali|regolamenti|convocazioni|delibere|organi|amministratori|pareri)/.test(path)) {
+  if (/^\/(albo|atti-fondamentali|atti-con-importo|regolamenti|convocazioni|delibere|organi|amministratori|pareri)/.test(path)) {
     return "primary";
   }
   if (/^\/(opendata|feeds|sviluppatori|stato-monitoraggio|statistiche|iscrizioni|atlante-territoriale)/.test(path)) {
@@ -841,6 +842,7 @@ function relatedFor(path: PublicPath) {
     "/convocazioni": ["/delibere", "/organi", "/fonti-dati"],
     "/contratti": ["/programmazione", "/incarichimetro", "/pnrr", "/fonti-dati"],
     "/programmazione": ["/contratti", "/pnrr", "/fonti-dati"],
+    "/atti-con-importo": ["/albo/", "/contratti", "/programmazione"],
     "/beni-confiscati": ["/legalita", "/legalita/trame-festival", "/fonti-dati"],
     "/legalita/trame-festival": ["/legalita", "/beni-confiscati", "/fonti-dati"],
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],

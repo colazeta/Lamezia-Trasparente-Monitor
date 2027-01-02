@@ -55,11 +55,24 @@ jobs:
 
       - name: Validate the isolated current Albo reader
         if: steps.rome_window.outputs.should_run == 'true'
-        run: node --test scripts/albo-jcitygov-current.test.mjs scripts/albo-workflow-guard.test.ts
+        run: node --test scripts/albo-jcitygov-current.test.mjs scripts/albo-workflow-guard.test.ts scripts/albo-aggregate-receipt.test.mjs
 
       - name: Fetch current aggregate counts from the official Albo
         if: steps.rome_window.outputs.should_run == 'true'
-        run: node scripts/albo-jcitygov-current.mjs
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/albo-jcitygov-current.mjs | tee "$RUNNER_TEMP/albo-aggregate-log.json"
+          node scripts/albo-aggregate-receipt.mjs "$RUNNER_TEMP/albo-aggregate-log.json" "$RUNNER_TEMP/albo-aggregate-observation.json"
+
+      - name: Preserve the validated aggregate observation
+        if: steps.rome_window.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: albo-aggregate-observation
+          path: ${{ runner.temp }}/albo-aggregate-observation.json
+          if-no-files-found: error
+          retention-days: 60
 
       - name: Propose the public current Albo snapshot
         if: steps.rome_window.outputs.should_run == 'true'

@@ -8,6 +8,7 @@ import {
   LAMEZIA_FOREIGN_RESIDENTS_LATEST_YEAR as foreignYear,
 } from "@/data/lameziaForeignResidents";
 import type { DatasetPreview } from "./DatasetVisual";
+import { fuelAtlasNote, loadFuelAtlasDays } from "./fuelAtlasWindow";
 
 declare const __OPEN_DATA_PREVIEWS__: Record<string, DatasetPreview>;
 export const pop = "lamezia-demographic-trend",
@@ -130,11 +131,7 @@ export async function getSeries(id: string): Promise<Series> {
     const response = await fetch("/fuel/index.json", { cache: "no-cache" });
     if (!response.ok) throw Error("fuel");
     const files: string[] = await response.json();
-    const year = files.at(-1)!.slice(0, 4);
-    const parts = await Promise.all(
-      files.filter((f) => f.startsWith(year) && !f.endsWith("api")).map(read),
-    );
-    const days = new Map(parts.flatMap((p) => Object.entries(p)));
+    const { days, priorUnavailable } = await loadFuelAtlasDays(files, read);
     return {
       source: "MIMIT",
       fields: [
@@ -145,8 +142,8 @@ export async function getSeries(id: string): Promise<Series> {
         "Mediana CZ €/l",
         "Mediana Calabria €/l",
       ],
-      note: "Benzina self alle 8. Altri prodotti, mappa e serie per impianto nella scheda.",
-      rows: [...days.keys()].sort().map((label) => {
+      note: fuelAtlasNote(priorUnavailable),
+      rows: [...days.keys()].map((label) => {
         const g = days.get(label)?.["Benzina self"],
           r = g?.[2];
         return {

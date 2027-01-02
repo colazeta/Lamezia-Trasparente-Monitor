@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "ISTAT",
+    "url": "https://www.istat.it/comunicato-stampa/dati-disagio-socio-economico-livello-sub-comunale-idise/",
+    "workbookUrl": "https://www.istat.it/wp-content/uploads/2026/10/Indicatori_per_comune_2023_reg_prov-9dicembre2026.xlsx",
+    "workbookSha256": "86c8c814b1fc75d8b34e7760c33dfeb0039f157287352a24cc433b942cbba487",
+    "workbookBytes": 3344050,
+    "referenceDate": "2023-12-31",
+    "editionDate": "2026-12-09",
+    "retrievedAt": "2027-01-01T22:00:16.373578Z",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "geographies": [
+    {
+      "id": "municipality",
+      "code": "079160",
+      "label": "Lamezia Terme",
+      "indicators": {
+        "DIS1": 12.14,
+        "DIS2": 14.46,
+        "DIS3": 35.73,
+        "DIS4": 59.79,
+        "DIS5": 21.08,
+        "DIS6": 24.28,
+        "DIS7": 33.21,
+        "DIS8": 23.57,
+        "DIS9": 5.68
+      },
+      "populationInScope": 57098,
+      "populationInFamilies": 66564,
+      "familiesInScope": 24020,
+      "families": 27597
+    },
+    {
+      "id": "province",
+      "code": "079",
+      "label": "Catanzaro",
+      "indicators": {
+        "DIS1": 11.99,
+        "DIS2": 14.93,
+        "DIS3": 35.01,
+        "DIS4": 59.4,
+        "DIS5": 22.59,
+        "DIS6": 24.43,
+        "DIS7": 31.83,
+        "DIS8": 24.17,
+        "DIS9": 4.91
+      },
+      "populationInScope": 293129,
+      "populationInFamilies": 338885,
+      "familiesInScope": 132223,
+      "families": 151133
+    },
+    {
+      "id": "region",
+      "code": "18",
+      "label": "Calabria",
+      "indicators": {
+        "DIS1": 12.33,
+        "DIS2": 16.19,
+        "DIS3": 37.27,
+        "DIS4": 58.06,
+        "DIS5": 24.7,
+        "DIS6": 29.8,
+        "DIS7": 32.95,
+        "DIS8": 24.9,
+        "DIS9": 5.25
+      },
+      "populationInScope": 1598915,
+      "populationInFamilies": 1831360,
+      "familiesInScope": 718842,
+      "families": 818317
+    },
+    {
+      "id": "national",
+      "code": "IT",
+      "label": "Italia",
+      "indicators": {
+        "DIS1": 8.95,
+        "DIS2": 9.71,
+        "DIS3": 21.26,
+        "DIS4": 70.28,
+        "DIS5": 14.04,
+        "DIS6": 18.25,
+        "DIS7": 31.88,
+        "DIS8": 20.72,
+        "DIS9": 6.38
+      },
+      "populationInScope": 52242301,
+      "populationInFamilies": 58585746,
+      "familiesInScope": 23782768,
+      "families": 26562568
+    }
+  ]
+}

@@ -290,3 +290,17 @@ test("Studios remains an external regional project mapped to the area, not a PNR
   assert.ok(!record.sources.some(({ url }) => url.includes("B43A3A975A")));
   assert.ok(record.sources.some(({ url }) => url.endsWith("Atto_numero_21670_del_10-12-2026.pdf#page=10")));
 });
+
+test("the regional airport maintenance project is linked by the exact CUP and CIG, not counted as PNRR", () => {
+  const project = byKey.get("progetto:C82D26000140004");
+  const contract = byKey.get("contratto:BD80348ABC");
+  assert.ok(project && contract);
+  assert.equal(project.phase, "finanziato");
+  assert.match(project.phaseEvidence, /non PNRR/);
+  assert.equal(project.funding, undefined);
+  assert.equal(project.href, "https://www.regione.calabria.it/wp-content/uploads/2026/12/Decreto-21881_2026.pdf");
+  assert.ok(project.relations?.includes(contract.id));
+  assert.ok(contract.relations?.includes(project.id));
+  assert.notEqual(contract.phase, "realizzato");
+  assert.ok(contract.relations?.includes("albo:albo-2026-4370"));
+});

@@ -120,6 +120,11 @@ describe("Open Data discovery surface", () => {
       "datetime",
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-families-children")?.materialised_at,
     );
+    const foreign = scope.getByText("Stranieri per sesso ed eta - Lamezia Terme").parentElement as HTMLElement;
+    expect(within(foreign).getByText(/Fonte comunale: 2025/)).toBeVisible();
+    expect(within(foreign).getByText(/ISTAT: 1 gennaio 2026.*Verifica 1 gennaio 2027/)).toBeVisible();
+    expect(within(foreign).getByText(/Fonte separata; stato definitivo non attestato/)).toBeVisible();
+    expect(within(foreign).getByRole("link",{name:"Fonte ISTAT STR"})).toHaveAttribute("href","https://demo.istat.it/app/?a=2026&i=STR&l=it");
     const airport = scope.getByText(airTraffic!.label).parentElement as HTMLElement;
     expect(within(airport).queryByText(/ultima modifica della fonte/i)).not.toBeInTheDocument();
     expect(within(airport).getByText(/copia del portale documentata/i)).toBeInTheDocument();
@@ -130,6 +135,11 @@ describe("Open Data discovery surface", () => {
     expect(within(istat).getByRole("link", { name: "Estratto dei residenti · IstatData" }))
       .toHaveAttribute("href", "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99");
     expect(within(istat).queryByText(/copia del portale documentata/i)).not.toBeInTheDocument();
+    expect(within(istat).getByText(/Residenti al 1° gennaio:/)).toBeVisible();
+    expect(within(istat).getByText(/Estratto annuale · Rilascio ISTAT/)).toBeVisible();
+    expect(within(istat).getByText("Bilancio mensile: settembre 2026 (provvisorio)")).toBeVisible();
+    expect(within(istat).getByText(/Edizione 17 dicembre 2026; copia verificata 1 gennaio 2027.*Non è il servizio corrente/)).toBeVisible();
+    expect(within(istat).getByRole("link", { name: "Diffusione bilancio mensile ISTAT" })).toHaveAttribute("href", "https://www.istat.it/sistema-informativo-6/bilancio-demografico-mensile-settembre-2026/");
     expect(scope.getByText(/non alla disponibilità dell’API demografica canonica/i))
       .toBeInTheDocument();
     expect(

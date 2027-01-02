@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Globe2, Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Figures, Values, count, percent } from "@/components/opendata/sheet/parts";
+import reference from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
+import { useSettledDemographicFragment } from "./useSettledDemographicFragment";
 import {
   Card,
   CardContent,
@@ -103,7 +106,35 @@ function statusLabel(status: SourceStatus) {
   }
 }
 
-/** Compare solo quando l’archivio risponde: senza dati non annuncia l’assenza. */
+/** Copia ufficiale della cittadinanza, distinta da STR, nascita e archivio SDMX. */
+function CitizenshipReference() {
+  const { counts, source, topCountries } = reference;
+  return (
+    <section id="cittadinanza" tabIndex={-1} className="ds-part" aria-labelledby="cittadinanza-riferimento-title">
+      <h2 id="cittadinanza-riferimento-title">Cittadinanza · 1° gennaio 2026</h2>
+      <p>Copia ISTAT verificata il 2 gennaio 2027. Stato definitivo non attestato.</p>
+      <Figures items={[
+        { label: "Cittadinanza non italiana", value: count(counts.foreign), detail: percent(100 * counts.foreign / counts.population) + " dei residenti" },
+        { label: "Cittadinanza italiana", value: count(counts.italian) },
+        { label: "Residenti", value: count(counts.population) },
+      ]} />
+      <p>La cittadinanza non indica il paese di nascita.</p>
+      <Values id="rcs-istat-top-citizenships" title="Cinque cittadinanze principali, esclusa Italia" caption="Cinque cittadinanze non italiane con più residenti, 1° gennaio 2026"
+        head={["Cittadinanza", "Residenti"]} rows={topCountries.map(({ name, total }) => [name, count(total)])} />
+      <div className="ds-links">
+        <a className="ds-link" href={source.url}>Fonte ISTAT · RCS</a>
+        <a className="ds-link" href={source.licenceUrl}>{source.licence}</a>
+      </div>
+      <details className="ds-table"><summary>Metodo e verifica</summary><p>
+        {reference.countryRows} righe di cittadinanza, escluso il totale, sommate e quadrate con il totale ufficiale,
+        la popolazione POSAS e i residenti stranieri STR dello stesso giorno. Copia annuale, non servizio corrente.
+        Nessun incrocio con il paese di nascita.
+      </p></details>
+    </section>
+  );
+}
+
+/** La copia preserva l’informazione quando l’archivio non risponde. */
 export function PopulationCitizenshipPanel() {
   const [selectedPeriod, setSelectedPeriod] = useState("latest");
   const [data, setData] = useState<CitizenshipResponse | null>(null);
@@ -133,6 +164,8 @@ export function PopulationCitizenshipPanel() {
     };
   }, [selectedPeriod]);
 
+  useSettledDemographicFragment("cittadinanza");
+
   const historyMaxShare = useMemo(
     () =>
       Math.max(
@@ -142,7 +175,9 @@ export function PopulationCitizenshipPanel() {
     [data],
   );
 
-  if (!data) return null;
+  if (!data) return <CitizenshipReference />;
+  const referenceYear = Number(reference.source.referenceDate.slice(0, 4));
+  const showReference = Number(data.period) < referenceYear || Number(data.citizenshipDetail?.period ?? 0) < referenceYear || data.citizenshipDetail?.coverageDifference !== 0;
 
   const band = (key: CitizenshipResponse["foreignAgeBands"][number]["key"]) =>
     data.foreignAgeBands.find((item) => item.key === key)!;
@@ -160,9 +195,12 @@ export function PopulationCitizenshipPanel() {
       : null;
 
   return (
+    <>
+    {showReference && <CitizenshipReference />}
     <section
-      id="cittadinanza"
-      className="space-y-6"
+      id={showReference ? "cittadinanza-archivio" : "cittadinanza"}
+      tabIndex={-1}
+      className="scroll-mt-24 space-y-6"
       aria-labelledby="citizenship-title"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -374,6 +412,7 @@ export function PopulationCitizenshipPanel() {
         </CardContent>
       </Card>
     </section>
+    </>
   );
 }
 

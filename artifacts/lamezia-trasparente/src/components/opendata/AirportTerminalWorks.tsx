@@ -12,13 +12,19 @@ export function AirportTerminalWorks({ now = new Date() }: { now?: Date } = {}) 
 
   useEffect(() => {
     // The target may be absent when the browser first opens a shared fragment.
-    const frame = window.requestAnimationFrame(() => {
-      const target = heading.current;
-      if (target && window.location.hash === `#${target.id}`) {
-        target.scrollIntoView?.({ block: "start" });
-      }
-    });
-    return () => window.cancelAnimationFrame(frame);
+    let frame = 0;
+    function reveal() {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const target = heading.current;
+        if (target && window.location.hash === `#${target.id}`) {
+          target.scrollIntoView?.({ block: "start" });
+        }
+      });
+    }
+    reveal();
+    window.addEventListener("pushState", reveal);
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener("pushState", reveal); };
   }, []);
 
   return (
