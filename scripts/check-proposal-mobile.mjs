@@ -1493,7 +1493,7 @@ try {
     try {
       await request(`${session}/url`,"POST",{url:app+"/"});
       if(time.startsWith("2027-01-02")) {
-        for(const [query,fragment] of [["consultazione PIAO","consultazione-piao-2027-2029"],["voucher trasporto scolastico","voucher-trasporto-scolastico"],["contributo affitto","contributo-affitto-2026"],["carta identità cartacea","carta-identita-cartacea-2027"],["lista di leva 2010","lista-leva-2010"]]) {
+        for(const [query,fragment] of [["consultazione PIAO","consultazione-piao-2027-2029"],["voucher trasporto scolastico","voucher-trasporto-scolastico"],["contributo affitto","contributo-affitto-2026"],["carta identità cartacea","carta-identita-cartacea-2027"],["lista di leva 2010","lista-leva-2010"],["mensa scolastica","mensa-scolastica-2026-2027"]]) {
           await serviceSearchOpen(query);
           if(query==="consultazione PIAO") await until("Distinct inclusion consultation also listed",()=>has('[role="option"][data-value="related-section:/avvisi#consultazione-piao-inclusione-2027"]'));
           await serviceSearchFollow(fragment);
@@ -1510,7 +1510,7 @@ try {
       }
     } finally {await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:clock.identifier});}
   }
-  console.log("Mobile Chrome 390px: five service searches open their exact cards, PIAO noon cutoff never substitutes the distinct inclusion notice.");
+  console.log("Mobile Chrome 390px: six service searches open their exact cards, PIAO noon cutoff never substitutes the distinct inclusion notice.");
 
 
   const rottamazione = "#rottamazione-quinquies";
