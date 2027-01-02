@@ -160,12 +160,21 @@ function buildPreviews(): Record<string, DatasetPreview> {
   };
 }
 
+// Only the four aggregate fields enter the public source register bundle.
+export function buildFuelDailyEvidence() {
+  const snapshot = JSON.parse(readFileSync(path.resolve(import.meta.dirname,"src/data/carburanti/oggi.json"),"utf8")) as {
+    date: string; stations: number; groups: Record<string,{rows:{id:string}[]}>;
+  };
+  const rows = Object.values(snapshot.groups).flatMap(group=>group.rows);
+  return {date:snapshot.date,stations:snapshot.stations,observations:rows.length,observedStations:new Set(rows.map(row=>row.id)).size};
+}
+
 export function openDataPreviews() {
   return {
     name: "open-data-previews",
     config() {
       return {
-        define: { __OPEN_DATA_PREVIEWS__: JSON.stringify(buildPreviews()) },
+        define: { __OPEN_DATA_PREVIEWS__: JSON.stringify(buildPreviews()), __MIMIT_DAILY_EVIDENCE__: JSON.stringify(buildFuelDailyEvidence()) },
       };
     },
   };

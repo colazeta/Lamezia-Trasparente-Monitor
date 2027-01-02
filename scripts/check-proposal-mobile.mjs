@@ -1,7 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readdir, writeFile } from "node:fs/promises";
+import { readdir, writeFile, readFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -2213,6 +2213,27 @@ try {
     await checkLayout(sourceCard+" "+internalLink);
   }
   console.log("Mobile Chrome 390px: ISPRA municipal and territorial source cards retain distinct evidence dates and exact platform links.");
+
+  const fuelEvidence=JSON.parse(await readFile(new URL("../artifacts/lamezia-trasparente/src/data/carburanti/oggi.json",import.meta.url),"utf8"));
+  const fuelSource='article:has(a[href="/opendata/carburanti"])';
+  const evidenceDate=new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(fuelEvidence.date));
+  const editionDate=new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(fuelEvidence.date));
+  await until("MIMIT daily source evidence date",()=>run(`
+    const card=document.querySelector(arguments[0]);
+    return Boolean(card?.querySelector("h3")?.textContent.includes("MIMIT") &&
+      card.querySelector(".src-checked")?.textContent.includes("Ultima evidenza") &&
+      card.querySelector(".src-checked")?.textContent.includes(arguments[1]) &&
+      document.documentElement.scrollWidth<=innerWidth+1);
+  `,[fuelSource,evidenceDate]));
+  await checkLayout(fuelSource+" summary");await tap(fuelSource+" summary");
+  await until("MIMIT edition and independent archive",()=>run(`
+    const card=document.querySelector(arguments[0]);
+    return Boolean(card?.querySelector("details")?.open && card.innerText.includes(arguments[1]) &&
+      card.innerText.includes("impianti osservati") && card.innerText.includes("ciclo separato") && card.innerText.includes("ultimo tentativo non sono attestate") &&
+      card.querySelector('a[href^="https://www.mimit.gov.it/"]'));
+  `,[fuelSource,editionDate]));
+  await checkLayout(fuelSource+' a[href="/opendata/carburanti"]');
+  console.log("Mobile Chrome 390px: MIMIT daily source edition as evidence, no invented check time, and observed versus registered stations.");
 
   const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
