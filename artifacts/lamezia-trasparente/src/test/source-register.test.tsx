@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import axe from "axe-core";
 import { DATA_SOURCES } from "@/data/dataSources";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison } from "@/data/ispraWasteSnapshot";
 import { SOURCE_HEALTH, SOURCE_STATUS_LABELS } from "@/data/sourceHealth";
 import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "@/data/lameziaOpenDataSeriesStatus";
 import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
@@ -52,6 +53,39 @@ describe("Registri delle fonti", () => {
     expect(query).toHaveFocus();
     expect(window.location.search).toBe("?src=home");
     expect(rows()).toHaveLength(DATA_SOURCES.length);
+  });
+  it("lists current and historical Albo separately and links the eight documented source entries to the existing platform", () => {
+    window.history.replaceState(null, "", "/fonti-dati");
+    render(<FontiDati />);
+    const sourceLinks = DATA_SOURCES.filter(source => "portalHref" in source);
+    expect(sourceLinks.length).toBeGreaterThanOrEqual(8);
+    for (const source of sourceLinks) {
+      if (!("portalHref" in source)) throw new Error("Missing portal route");
+      const heading = screen.getByRole("heading", { name: source.name, exact: true });
+      const row = heading.closest("article")!;
+      expect(row.querySelector("details")).not.toHaveAttribute("open");
+      fireEvent.click(heading);
+      expect(within(row).getByRole("link", { name: "Apri nella piattaforma" })).toHaveAttribute("href", source.portalHref);
+      expect(within(row).getByRole("link", { name: /nuova scheda/ })).toHaveAttribute("href", source.href);
+    }
+    const current = screen.getByRole("heading", { name: "Albo Pretorio corrente — JCityGov" }).closest("article")!;
+    const historical = screen.getByRole("heading", { name: "Albo Pretorio storico — Tinnvision" }).closest("article")!;
+    expect(within(current).getByRole("link", { name: /Albo ufficiale corrente/ })).toHaveAttribute("href", expect.stringContaining("trasparenza-valutazione-merito.it"));
+    expect(within(historical).getByRole("link", { name: /Tinnvision · storico/ })).toHaveAttribute("href", expect.stringContaining("albo.tinnvision.cloud"));
+  });
+
+  it("compares distinct ISPRA editions without transferring the report’s check date to the Catasto", async () => {
+    window.history.replaceState(null, "", "/fonti-dati?q=ISPRA");
+    render(<FontiDati />);
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    fireEvent.change(screen.getByRole("combobox", { name: /Confronta le fonti/ }), { target: { value: "lastKnownUpdate" } });
+    const catasto = screen.getByRole("heading", { name: "ISPRA — Catasto dei rifiuti comunali" }).closest("article")!;
+    const report = screen.getByRole("heading", { name: /ISPRA — Rapporto Rifiuti Urbani/ }).closest("article")!;
+    expect(await within(catasto).findByText(new RegExp(`Edizione ${ispraWasteSnapshot.sourceUpdatedOn}; verifica ${ispraWasteSnapshot.retrievedOn}`))).toBeVisible();
+    expect(await within(report).findByText(new RegExp(`Rapporto del ${ispraWasteTerritorialComparison.release}, verificato il ${ispraWasteTerritorialComparison.checkedOn}`))).toBeVisible();
+    if (String(ispraWasteSnapshot.retrievedOn) !== String(ispraWasteTerritorialComparison.checkedOn)) {
+      expect(within(catasto).queryByText(new RegExp(`verifica ${ispraWasteTerritorialComparison.checkedOn}`))).toBeNull();
+    }
   });
   it("restores shared filters and ignores accents and word order", () => {
     window.history.replaceState(

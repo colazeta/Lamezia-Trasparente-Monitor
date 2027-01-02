@@ -7,6 +7,23 @@ import {
 } from "@/data/dataQuality";
 
 describe("data quality matrix coverage", () => {
+  it("keeps the registered statistical sources and their data-quality notes exhaustive", () => {
+    const names = DATA_SOURCES.map(source => source.name);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toEqual(expect.arrayContaining([
+      "Albo Pretorio corrente — JCityGov", "Albo Pretorio storico — Tinnvision",
+      "ISTAT — Demo demografia e popolazione residente", "ISTAT — Bilancio demografico mensile (D7B)",
+      "Assaeroporti — Traffico aeroportuale mensile", "ISPRA — Catasto dei rifiuti comunali",
+      "ISPRA — Rapporto Rifiuti Urbani (confronto territoriale)",
+      "MIMIT — Prezzi carburanti e anagrafica impianti", "Open-Meteo — Serie climatica giornaliera (ERA5)",
+    ]));
+    const airport = DATA_QUALITY_MATRIX.find(row => row.sourceName === "Assaeroporti — Traffico aeroportuale mensile")!;
+    expect(airport.lastKnownUpdate).toContain("non prova di un controllo dell’ultima edizione");
+    const mimit = DATA_QUALITY_MATRIX.find(row => row.sourceName === "MIMIT — Prezzi carburanti e anagrafica impianti")!;
+    expect(mimit.lastKnownUpdate).toContain("non attesta l’orario");
+    expect(DATA_QUALITY_MATRIX.find(row => row.sourceName === "Albo Pretorio storico — Tinnvision")?.lastKnownUpdate).toContain("non è la rilevazione corrente");
+  });
+
   it("covers every censused data source or documents an explicit exclusion", () => {
     const sourceNames = DATA_SOURCES.map((source) => source.name);
     const matrixNames = DATA_QUALITY_MATRIX.map((row) => row.sourceName);
