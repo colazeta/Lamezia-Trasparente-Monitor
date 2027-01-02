@@ -205,6 +205,7 @@ describe("public navigation audit", () => {
   it("finds precise waste data and comparisons without replacing service searches", () => {
     const base = "/opendata?tema=climate-territory";
     for (const [fragment, queries] of [
+      ["#waste-recycling-centre", ["isola ecologica", "orari isola ecologica", "ecocentro", "centro di raccolta rifiuti"]],
       ["#waste-collection-data", ["catasto ISPRA", "percentuale di raccolta differenziata", "dati sulla raccolta", "tonnellate rifiuti"]],
       ["#waste-territorial-comparison", ["confronto raccolta differenziata", "rapporto rifiuti urbani", "raccolta differenziata Calabria", "rapporto ISPRA"]],
     ] as const) {

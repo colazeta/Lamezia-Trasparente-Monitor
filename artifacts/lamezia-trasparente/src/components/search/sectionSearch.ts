@@ -87,6 +87,7 @@ const serviceSearch = {
 
 const wasteHref = "/opendata?tema=climate-territory";
 const wasteSearch = [
+  { fragment: "#waste-recycling-centre", label: "Isola ecologica di Rotoli", keywords: "isola ecologica ecocentro centro di raccolta rifiuti orari materiali conferimento rotoli contrada lamezia multiservizi", signals: [["isola","ecologica"],["ecocentro"],["centro","raccolta","rifiuti"],["rotoli","rifiuti"],["rotoli","orari"]] },
   { fragment: "#waste-collection-data", label: "Dati sulla raccolta differenziata", keywords: "dati percentuale quota raccolta differenziata catasto ispra rifiuti urbani comune lamezia tonnellate di sulla " + [ispraWasteSnapshot.previous.year, ispraWasteSnapshot.current.year].join(" "), signals: [["catasto","ispra"],["dati","raccolta"],["percentuale","raccolta"],["quota","raccolta"],["tonnellate","rifiuti"]] },
   { fragment: "#waste-territorial-comparison", label: "Confronto della raccolta differenziata", keywords: "confronto confronta territoriale raccolta differenziata rifiuti rapporto ispra urbani provincia catanzaro calabria italia lamezia " + ispraWasteTerritorialComparison.years.join(" ") + " " + ispraWasteTerritorialComparison.release.slice(0, 4), signals: [["confronto","raccolta"],["confronta","raccolta"],["confronto","rifiuti"],["rapporto","rifiuti"],["rapporto","ispra"],["raccolta","differenziata","calabria"],["raccolta","differenziata","italia"],["raccolta","differenziata","catanzaro"]] },
 ] as const;

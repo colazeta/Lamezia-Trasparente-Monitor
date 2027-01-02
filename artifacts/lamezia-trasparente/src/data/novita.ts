@@ -39,6 +39,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 /** Ciò che è online, dalla novità più recente. */
 export const RELEASES: readonly NewsItem[] = [
   {
+    on: "2027-01-02",
+    branch: "dati",
+    kind: "addition",
+    title: "Isola ecologica di Rotoli",
+    text: "Gli orari ordinari in inverno e in estate, con i collegamenti al gestore e al Comune e i limiti.",
+    href: "/opendata?tema=climate-territory#waste-recycling-centre",
+    ref: 2896,
+  },
+  {
     on: "2027-01-01",
     branch: "dati",
     kind: "addition",
