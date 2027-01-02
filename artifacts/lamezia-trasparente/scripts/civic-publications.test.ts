@@ -105,6 +105,34 @@ test("discard OpenCUP hints for a stale source, mismatched CUP, different munici
   assert.deepEqual(read(edited)(cup).geoHints, []);
 });
 
+test("the municipal cloud act establishes functional scope without reusing a stale OpenCUP address", () => {
+  const cup = "C81C22001090006";
+  const act = "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/digitale/attopubblicato_2023_3_1159.pdf";
+  const fixture = structuredClone(snapshot);
+  const project = fixture.pnrr.projects.find((p) => p.cup === cup)!;
+  project.opencup_acquisition.status = "stale";
+  project.opencup_acquisition.fallback_used = true;
+  const row = read(fixture)(cup);
+  assert.equal(row.citywide, true);
+  assert.deepEqual(row.geoHints, []);
+  assert.ok(row.sources.some((s) => s.url === act + "#page=1" && s.label.includes("1159")));
+  assert.ok(!row.sources.some((s) => s.label.startsWith("OpenCUP")));
+  assert.deepEqual(row.funding, projectFunding(project));
+  assert.equal(row.phase, "finanziato");
+  // With the independent act withdrawn, only the ordinary fresh source gate applies.
+  project.attachments = project.attachments.filter((a) => a.url !== act);
+  const missing = read(fixture)(cup);
+  assert.equal(missing.citywide, undefined);
+  assert.deepEqual(missing.geoHints, []);
+  assert.ok(!missing.sources.some((s) => s.url === act + "#page=1" || s.label.startsWith("OpenCUP")));
+  project.opencup_acquisition.status = "fresh";
+  project.opencup_acquisition.fallback_used = false;
+  const fresh = read(fixture)(cup);
+  assert.equal(fresh.citywide, true);
+  assert.ok(fresh.sources.some((s) => s.label.startsWith("OpenCUP")));
+  assert.deepEqual(fresh.geoHints, []);
+});
+
 test("only primary CUP records carry the PNRR shares and the dated Italia Domani source", () => {
   const rows = publications(snapshot);
   const funded = rows.filter((row) => row.funding);
