@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { assessSourceHealth, SOURCE_HEALTH } from "@/data/sourceHealth";
+import fuelDaily from "@/data/carburanti/oggi.json";
 import { LAMEZIA_OPEN_DATA_SERIES } from "@/data/lameziaOpenDataSeriesStatus";
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
 import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
@@ -16,7 +17,7 @@ import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscate
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(20);
+    expect(SOURCE_HEALTH.sources).toHaveLength(21);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -38,6 +39,19 @@ describe("SOURCE_HEALTH", () => {
     expect(SOURCE_HEALTH.freshnessScore).toBe(Math.round(
       activeScores.reduce<number>((sum, score) => sum + (score ?? 0), 0) / activeScores.length,
     ));
+  });
+
+  it("uses only the official MIMIT edition as evidence without inventing a check time, and distinguishes registered versus observed stations",()=>{
+    const row=SOURCE_HEALTH.sources.find(s=>s.id==="mimit-prezzi-carburanti");
+    const rows=Object.values(fuelDaily.groups).flatMap(group=>group.rows);
+    expect(row).toMatchObject({lastCheckedAt:fuelDaily.date,lastUpdatedAt:fuelDaily.date,
+      checkKind:"materialization",route:"/opendata/carburanti"});
+    expect(row?.metricLabel).toBe(`${rows.length} rilevazioni · ${new Set(rows.map(r=>r.id)).size} impianti osservati su ${fuelDaily.stations} registrati`);
+    expect(row?.cautionNote).toMatch(/ciclo separato.*diversa/);
+    expect(row?.statusReason).toMatch(/data e ora.*non sono attestate/);
+    expect(row?.history).toEqual([{at:fuelDaily.date,kind:"source-update",label:"Edizione delle estrazioni MIMIT conservata, senza orario di controllo attestato"}]);
+    expect(row?.openDataDatasetId).toBeUndefined();
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
   });
 
   it("keeps every integrated source traceable", () => {
