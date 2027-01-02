@@ -45,3 +45,4 @@ Per prime classi statali, Unica dal 12 gennaio 2027 alle 08:00 (UTC+01) al 16 fe
 ### Access from civic search (2 January 2027)
 
 The published school-enrollment notice is reachable from the global search with specific school-enrollment terms, including from the notices page itself. Its shortcut and recent search link use the same Roman civil-day validity as the existing card (published 23 December through 16 February inclusive); they are not shown after expiry. This is a navigation-only change: no new source observation, revised enrollment dates, school-level availability or local enrollment policy is asserted.
+Both full search and inline Home suggestions use the shared Rome-day clock and selection-time validity. The site map only substitutes the permanent housing shortcut, not temporary notice links.

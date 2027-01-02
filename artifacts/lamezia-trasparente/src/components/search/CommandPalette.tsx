@@ -28,7 +28,7 @@ import {
   X,
 } from "lucide-react";
 import { findSections, isDatedSection, isSearchSectionAvailable, searchSections } from "./sectionSearch";
-import { nextRomeDayBoundary } from "@/lib/scadenze";
+import { useSearchDate } from "./useSearchDate";
 import {
   Command,
   CommandEmpty,
@@ -220,25 +220,7 @@ export function CommandPalette({
   const [, navigate] = useLocation();
   const [recents, setRecents] = useState<RecentEntry[]>([]);
   const [query, setQuery] = useState(initialQuery);
-  const [searchDate, setSearchDate] = useState(() => new Date());
-  useEffect(() => {
-    if (!open) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    function refresh() {
-      if (timer !== undefined) clearTimeout(timer);
-      const now = new Date();
-      setSearchDate(now);
-      timer = setTimeout(refresh, nextRomeDayBoundary(now) - now.getTime());
-    }
-    refresh();
-    document.addEventListener("visibilitychange", refresh);
-    window.addEventListener("pageshow", refresh);
-    return () => {
-      if (timer !== undefined) clearTimeout(timer);
-      document.removeEventListener("visibilitychange", refresh);
-      window.removeEventListener("pageshow", refresh);
-    };
-  }, [open]);
+  const searchDate = useSearchDate(open);
   const normalizedQuery = query.trim();
   const currentSearch = useCivicMatches(
     open ? normalizedQuery : "",
