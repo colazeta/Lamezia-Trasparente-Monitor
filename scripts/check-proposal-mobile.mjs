@@ -2500,6 +2500,31 @@ try {
     console.log("Mobile Chrome 390px: ReGiS source link in first view, separate from OpenCUP, without horizontal overflow.");
   }
 
+  // Verify a real retained copy before opening any detailed source dossier.
+  const pnrrSnapshot=JSON.parse(await readFile(new URL("../data/public/canonical/civic-snapshot.json",import.meta.url),"utf8")).pnrr;
+  const staleCup=pnrrSnapshot.projects.find(p=>p.opencup&&p.opencup_acquisition?.status==="stale");
+  if(staleCup) {
+    const row='.pnrr-row[id="pnrr-project-'+staleCup.cup+'"]';
+    const badge=row+" .pnrr-opencup-state";
+    await until("Visible retained OpenCUP status before dossier",()=>run(`
+      const node=document.querySelector(arguments[0]),card=node?.closest("article");
+      return Boolean(node?.textContent.includes("OpenCUP: copia da aggiornare") &&
+        node.getBoundingClientRect().width>0 && !card?.querySelector(".pnrr-dossier")?.open &&
+        document.documentElement.scrollWidth<=innerWidth+1);
+    `,[badge]));
+    const toggle=row+" .pnrr-dossier > summary";
+    await checkLayout(toggle);await tap(toggle);
+    const summary=row+' details[data-testid^="pnrr-opencup-"] > summary';
+    await until("Retained OpenCUP edition visible in the closed source detail",()=>run(`
+      const header=document.querySelector(arguments[0]),details=header?.closest("details");
+      return Boolean(header?.innerText.includes("OpenCUP: copia da aggiornare") &&
+        header.innerText.includes("copia acquisita il") && !details?.open &&
+        document.documentElement.scrollWidth<=innerWidth+1);
+    `,[summary]));
+    await checkLayout(summary);
+    console.log("Mobile Chrome 390px: OpenCUP retained copy status is visible before dossier and source detail expansion.");
+  }
+
   await request(session, "DELETE");
   session = undefined;
   const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
