@@ -821,7 +821,12 @@ describe("OpenData climate territory card", () => {
     expect(benchmark.checkedOn >= benchmark.release).toBe(true);
     expect(within(section).getByRole("link",{name:/rapporto ISPRA 2026.*tabella 2.15/i})).toHaveAttribute("href", benchmark.reportUrl+"#page=69");
     expect(within(section).getByText(/Variazione di Lamezia:/)).toHaveTextContent(/-1,3 punti percentuali/);
-    expect(within(section).getByText(/non medie comunali/)).toHaveTextContent(/La provincia include Lamezia/);
+    expect(within(section).getByText(/non medie comunali/)).toBeVisible();
+    const method = within(section).getByText("Fonti e metodo", {selector:"summary"});
+    expect(method.closest("details")).not.toHaveAttribute("open");
+    fireEvent.click(method);
+    expect(method.closest("details")).toHaveAttribute("open");
+    expect(within(section).getByText(/La provincia include Lamezia/)).toBeVisible();
   });
 
   it("does not start municipal catalogue queries or move focus on a shared airport entry", async () => {

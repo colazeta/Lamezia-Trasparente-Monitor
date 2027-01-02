@@ -239,12 +239,18 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
           </tbody>
         </table>
         <p className="mt-2 text-xs text-muted-foreground">
-          Valori arrotondati a un decimale per il confronto; le percentuali territoriali sono rapporti tra quantità complessive, non medie comunali. La provincia include Lamezia.
-          Rapporto ISPRA 442/2026, presentato il 15 dicembre 2026; consultato il <time dateTime={comparison.checkedOn}>{sourceDate.format(new Date(comparison.checkedOn))}</time>.
+          Quote territoriali, non medie comunali. ISPRA 442/2026 · consultato il <time dateTime={comparison.checkedOn}>{sourceDate.format(new Date(comparison.checkedOn))}</time>.
         </p>
         <a className={LINK_CLASS} href={comparison.reportUrl + "#page=" + comparison.territorialTable.pdfPage}>
           Rapporto ISPRA 2026 · tabella 2.15 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
+        <details className="border-t border-border">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-primary">Fonti e metodo</summary>
+          <p className="text-sm text-muted-foreground">
+            Valori arrotondati a un decimale per il confronto. Le quote sono rapporti tra quantità complessive.
+            La provincia include Lamezia. Il Rapporto è stato presentato il 15 dicembre 2026.
+          </p>
+        </details>
       </div>}
       <ul className="mt-2">
         <li>
