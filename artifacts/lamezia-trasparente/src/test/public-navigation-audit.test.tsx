@@ -193,6 +193,22 @@ describe("public navigation audit", () => {
     }
   });
 
+  it("answers direct questions about project identity, source freshness and site updates", () => {
+    for (const [query, href] of [
+      ["Chi gestisce il sito?", "/chi-siamo"], ["chi gestisce ’a Lumera", "/chi-siamo"],
+      ["chi siete", "/chi-siamo"], ["progetto civico indipendente", "/chi-siamo"],
+      ["il sito è indipendente?", "/chi-siamo"],
+      ["quando sono stati aggiornati i dati", "/stato-monitoraggio"],
+      ["ultimo aggiornamento delle fonti", "/stato-monitoraggio"],
+      ["quanto sono aggiornati i dati", "/stato-monitoraggio"],
+      ["cosa c’è di nuovo?", "/novita"], ["novità del sito", "/novita"],
+      ["ultimi aggiornamenti del sito", "/novita"],
+    ]) expect(findSections(query)?.shortcut?.href, query).toBe(href);
+    for (const query of ["Comune", "chi gestisce il Comune", "sito ufficiale del Comune", "dati", "aggiornamento"]) {
+      expect(findSections(query)?.shortcut?.href, query).not.toBe("/chi-siamo");
+    }
+  });
+
   it("opens the existing research packages only for explicit research-data searches", () => {
     const href="/opendata#ricerca";
     expect(isExplicitSearchSection(href)).toBe(true);

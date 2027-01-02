@@ -14,6 +14,9 @@ describe("Footer", () => {
     );
     const footer = within(screen.getByRole("contentinfo"));
     expect(footer.getByText(/indipendente dal Comune/)).toBeVisible();
+    const identity = footer.getByRole("link", { name: /Chi siamo:.*indipendente dal Comune/ });
+    expect(identity).toBeVisible();
+    expect(identity).toHaveAttribute("href", "/chi-siamo");
     for (const [name, path] of [
       ["Mappa del sito", "/guida"],
       ["Note legali", "/note-legali"],
