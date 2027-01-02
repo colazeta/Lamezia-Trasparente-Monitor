@@ -42,6 +42,7 @@ Cron expressions use UTC. Check current workflow files for changes.
 - [lamezia-climate-data.yml](../../.github/workflows/lamezia-climate-data.yml) `15 5 * * *`
 - [lamezia-opendata-series.yml](../../.github/workflows/lamezia-opendata-series.yml) `10 6 * * *`
 - [lamezia-pnrr-static-data.yml](../../.github/workflows/lamezia-pnrr-static-data.yml) `17 */6 * * *`
+- [lumera-push-health.yml](../../.github/workflows/lumera-push-health.yml) `17 * * * *`
 - [osservatorio-ambiente.yml](../../.github/workflows/osservatorio-ambiente.yml) `7,17,27,37,47,57 * * * *`
 - [public-screenshots.yml](../../.github/workflows/public-screenshots.yml) `17 4 * * 1`
 - [source-health.yml](../../.github/workflows/source-health.yml) `20 */3 * * *`

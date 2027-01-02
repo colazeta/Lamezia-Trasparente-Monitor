@@ -379,9 +379,9 @@ export const PUBLIC_INDEXABLE_ROUTES = [
 
 /**
  * Pagine pubbliche con una voce nel menu ma fuori dai motori di ricerca:
- * mostrano solo ciò che chi legge ha nel suo browser.
+ * includono preferenze personali del dispositivo.
  */
-export const PERSONAL_PATHS = ["/preferiti"] as const;
+export const PERSONAL_PATHS = ["/preferiti", "/aggiornamenti"] as const;
 
 export const PUBLIC_INDEXABLE_PATHS = PUBLIC_INDEXABLE_ROUTES.map(
   (route) => route.path,

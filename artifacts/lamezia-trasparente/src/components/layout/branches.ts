@@ -65,6 +65,7 @@ export const DATA = branch("dati", "Dati", [
   ["/fonti-dati", "Fonti", "Da dove arrivano i dati"],
   ["/stato-monitoraggio", "Stato delle fonti", "Quanto sono aggiornate"],
   ["/metodologia", "Metodologia", "Come leggere i numeri"],
+  ["/aggiornamenti", "Notifiche", "Segui gli atti e i contratti che ti interessano"],
   ["/feeds", "Feed", "Per seguire gli aggiornamenti"],
   ["/sviluppatori", "API", "Per chi sviluppa"],
 ]);

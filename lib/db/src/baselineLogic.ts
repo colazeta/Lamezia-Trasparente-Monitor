@@ -83,26 +83,57 @@ export async function ensureReportsPublishedAtColumn(
   `);
 }
 
-function migrationCreatedTableNames(migrationsFolder: string): string[] {
+interface MigrationCreatedTable {
+  /** Name used in the compatibility error; public names stay backwards compatible. */
+  label: string;
+  /** Schema-qualified relation passed to to_regclass(). */
+  relation: string;
+}
+
+function migrationCreatedTables(
+  migrationsFolder: string,
+): MigrationCreatedTable[] {
   const journal = readJournal(migrationsFolder);
-  const tables = new Set<string>();
+  const tables = new Map<string, MigrationCreatedTable>();
+  const quote = (identifier: string) =>
+    /^[a-z_][a-z0-9_$]*$/u.test(identifier)
+      ? identifier
+      : `"${identifier.replace(/"/g, '""')}"`;
+
   for (const entry of journal.entries) {
     const sql = fs.readFileSync(
       path.join(migrationsFolder, `${entry.tag}.sql`),
       "utf-8",
     );
-    for (const match of sql.matchAll(/CREATE TABLE(?: IF NOT EXISTS)?\s+"([^"]+)"/giu)) {
-      if (match[1]) tables.add(match[1]);
+    const createTable =
+      /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?((?:"[^"]+"|[a-z_][\w$]*)(?:\s*\.\s*(?:"[^"]+"|[a-z_][\w$]*))?)/giu;
+    for (const match of sql.matchAll(createTable)) {
+      const identifiers = match[1]?.split(/\s*\.\s*/u);
+      if (!identifiers?.length) continue;
+      const [first, second] = identifiers.map((identifier) =>
+        identifier.startsWith('"')
+          ? identifier.slice(1, -1).replace(/""/g, '"')
+          : identifier.toLowerCase(),
+      );
+      const schema = second === undefined ? "public" : first!;
+      const name = second === undefined ? first! : second;
+      const label = schema === "public" ? name : `${schema}.${name}`;
+      tables.set(label, {
+        label,
+        relation: `${quote(schema)}.${quote(name)}`,
+      });
     }
   }
-  return [...tables].sort();
+  return [...tables.values()].sort((a, b) => a.label.localeCompare(b.label));
 }
 
 /**
  * A push-bootstrapped database must not be allowed to baseline the current
  * journal merely because one old sentinel table exists. Verify that every
  * application table created anywhere in the current migration chain is already
- * present before the journal is marked as applied. Known additive column repairs
+ * present before the journal is marked as applied. Schema-qualified relations,
+ * including private ones, are checked in their own schema rather than public.
+ * Known additive column repairs
  * are handled separately before this check.
  *
  * This intentionally fails closed for an older or partial push schema. It is a
@@ -114,12 +145,12 @@ export async function assertMigrationCreatedTablesPresent(
   migrationsFolder: string,
 ): Promise<void> {
   const missing: string[] = [];
-  for (const table of migrationCreatedTableNames(migrationsFolder)) {
+  for (const table of migrationCreatedTables(migrationsFolder)) {
     const result = await client.query(
       "SELECT to_regclass($1) IS NOT NULL AS present",
-      [`public.${table}`],
+      [table.relation],
     );
-    if (!result.rows[0]?.["present"]) missing.push(table);
+    if (!result.rows[0]?.["present"]) missing.push(table.label);
   }
   if (missing.length) {
     throw new Error(

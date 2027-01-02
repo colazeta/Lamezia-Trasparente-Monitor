@@ -4342,7 +4342,8 @@
         "routes": [
           "/fonti-dati",
           "/stato-monitoraggio",
-          "/feeds"
+          "/feeds",
+          "/aggiornamenti"
         ],
         "tables": [
           "feed_status",

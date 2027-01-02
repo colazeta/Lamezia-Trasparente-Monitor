@@ -10,6 +10,10 @@ function lazyNamed<
   return lazy(async () => ({ default: (await loader())[exportName] }));
 }
 
+const Aggiornamenti = lazyNamed(
+  () => import("./pages/Aggiornamenti"),
+  "Aggiornamenti",
+);
 const Home = lazyNamed(() => import("./pages/Home"), "Home");
 const Domande = lazyNamed(() => import("./pages/Domande"), "Domande");
 const Themes = lazyNamed(() => import("./pages/Themes"), "Themes");
@@ -222,6 +226,12 @@ export function Router() {
               />
               <Route path="/incarichimetro" component={Incarichimetro} />
               <Route path="/contratti/:id" component={ContractStoryline} />
+              <PublicRouteWithMeta
+                path="/aggiornamenti"
+                component={Aggiornamenti}
+                title="Aggiornamenti e notifiche"
+                description="Segui atti, delibere e contratti di Lamezia Terme per luogo e tema, con preferenze salvate su questo dispositivo."
+              />
               <Route path="/albo" component={Albo} />
               <Route path="/avvisi">
                 <Avvisi />

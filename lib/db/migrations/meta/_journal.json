@@ -183,6 +183,13 @@
       "when": 1791104365873,
       "tag": "0025_qualified_project_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798384446611,
+      "tag": "0026_lumera_web_push",
+      "breakpoints": true
     }
   ]
 }

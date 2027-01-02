@@ -257,6 +257,15 @@ export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-29",
     branch: "sito",
+    kind: "section",
+    title: "Aggiornamenti sul telefono",
+    text: "Segui Albo e contratti senza account. Scegli gli avvisi sul telefono o il riepilogo serale.",
+    href: "/aggiornamenti",
+    ref: 2600,
+  },
+  {
+    on: "2026-12-29",
+    branch: "sito",
     kind: "revision",
     title: "Cerca a portata di pollice",
     text: "Sul telefono la ricerca sta al centro della barra in basso, uguale in ogni pagina. Le segnalazioni sono in Partecipa.",

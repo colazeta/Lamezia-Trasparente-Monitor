@@ -628,7 +628,7 @@ test("metadata failures are isolated, private error text never reaches the regis
   }, async () => "—");
   assert.equal(result.alerts.length, 1);
   assert.doesNotMatch(result.markdown, /sensitive content/);
-  assert.match(result.markdown, /1 su 17/);
+  assert.match(result.markdown, new RegExp(`1 su ${feeds.length}`));
   assert.equal(result.unavailable, false);
 });
 

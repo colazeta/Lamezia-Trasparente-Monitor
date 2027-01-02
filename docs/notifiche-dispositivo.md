@@ -1,0 +1,20 @@
+# Aggiornamenti senza account · PR #2600
+
+La campanella apre `/aggiornamenti`. In **Seguiti** si possono modificare o togliere interessi. Per interrompere gli invii selezionare **Solo su ’a Lumera** per ogni voce o rimuoverle prima di cancellare i dati del browser.
+
+## Perimetro e fallback
+
+A ogni build pubblica Vite genera `data/aggiornamenti.json`. L’API legge solo l’asset pubblico di Pages. Contiene al massimo 500 atti e 500 contratti recenti, senza record classificati personali. Niente nomi o oggetti sulla schermata di blocco. Gli atti scaduti e le osservazioni fuori dagli ultimi sette giorni italiani sono esclusi dalla timeline. L’ID combina scheda e giorno. Luoghi e argomenti sono filtri lessicali sui titoli approvati per l’edizione pubblica e non attestano una localizzazione certa.
+
+All’apertura la pagina richiede in parallelo l’API e il feed statico e applica le medesime regole di freschezza, scadenza e filtro. Il messaggio distingue il feed consultabile da Web Push non disponibile: il fallback non invia notifiche, non simula una consegna e non chiede il consenso per la modalità **Solo su ’a Lumera**. Un successo del feed statico non prova che il dispatcher o il provider siano raggiungibili.
+
+Se l’iscrizione scade, **Seguiti → Riattiva gli avvisi** registra di nuovo il dispositivo con i soli interessi per il telefono. Per togliere un interesse o passare alla lettura locale non serve rinnovare il consenso. La prova distingue registrazione assente (404), limite di una richiesta al minuto (429) e accettazione del provider (202).
+
+## Operazioni
+
+- `GET /api/device-push` fornisce `topics`, `items` e chiave VAPID pubblica. `POST` sullo stesso percorso registra subscription, token casuale e preferenze. `POST /prefs` aggiorna sole le preferenze di un token esistente, senza richiedere una nuova subscription. `POST /test` richiede il token e consente una prova al minuto. `POST /remove` cancella la registrazione. Richieste JSON da origini abilitate, senza cookie di login. Nessuna chiave nei log.
+- Solo le scelte push vengono trasmesse. Il server conserva sottoscrizione, hash del token, interessi e ID elaborati in `lumera_private`. La prima iscrizione inizializza il baseline con le voci già presenti; gli aggiornamenti successivi preservano `seen`, così una modifica non rende di nuovo pendenti le notifiche già elaborate. Rimozione dopo 365 giorni dall’ultima modifica o errore 404/410 del provider. Conservare le chiavi VAPID nei backup riservati: la loro perdita comporta una nuova iscrizione.
+- La migrazione `0026_lumera_web_push` è personalizzata e lo schema privato resta fuori dallo schema Drizzle pubblico e dalle esportazioni pubbliche. Il baseline riconosce le relazioni qualificate e rifiuta di marcare la migrazione come applicata finché `lumera_private.devices` e `lumera_private.vapid` non esistono entrambi.
+- Invio ogni cinque minuti a processo attivo. Il riepilogo viene selezionato nella finestra 19:00–19:59 `Europe/Rome`; se il dispatcher non è attivo in quella finestra, slitta al giorno successivo. Lock PostgreSQL tra istanze. L’accettazione del provider aggiorna gli ID elaborati, ma non prova la visualizzazione. Il controllo orario GitHub al minuto 17 UTC verifica feed e chiave pubblica, è censito nel [registro #2289](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2289) con avviso dopo dodici ore senza avvii e non richiede segreti. Sospensioni o ritardi possono ritardare la consegna.
+- Dopo il deploy verificare risposte di manifest, service worker, asset, feed e API. Su Chrome Android e su iPhone con iOS 16.4+ aperto dalla Home attivare un interesse neutro e usare **Seguiti → Invia una notifica di prova**. Verificare arrivo a schermo bloccato, apertura, revoca e nuova iscrizione. Una risposta 202 certifica soltanto la presa in carico del provider, non la visualizzazione; senza questa prova fisica la consegna non va dichiarata verificata.
+- Per rollback ripristinare il codice precedente, fermare il dispatcher e conservare lo schema protetto. Non esporre lo schema privato nelle esportazioni pubbliche.

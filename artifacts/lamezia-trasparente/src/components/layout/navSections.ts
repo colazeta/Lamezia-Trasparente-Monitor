@@ -1,6 +1,7 @@
 import {
   Archive,
   BarChart3,
+  Bell,
   Beaker,
   Bike,
   BookA,
@@ -714,6 +715,17 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "search_only",
         hasUsefulPage: true,
         keywords: "api sviluppatori json endpoint",
+      },
+      {
+        href: "/aggiornamenti",
+        label: "Notifiche",
+        description:
+          "Segui gli aggiornamenti di Albo e contratti su questo dispositivo.",
+        icon: Bell,
+        state: "in_progress",
+        visibility: "search_only",
+        hasUsefulPage: true,
+        keywords: "avvisi push telefono seguiti aggiornamenti",
       },
       {
         href: "/feeds",

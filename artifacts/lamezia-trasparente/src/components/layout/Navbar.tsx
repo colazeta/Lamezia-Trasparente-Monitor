@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
-import { Search } from "lucide-react";
+import { Bell, Search } from "lucide-react";
 import { LogoMark, LogoName } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useCommandPalette } from "@/components/search/searchLauncher";
@@ -82,6 +82,16 @@ export function Navbar() {
                 Ctrl K
               </kbd>
             </button>
+            <Link
+              href="/aggiornamenti"
+              aria-label="Aggiornamenti e notifiche"
+              aria-current={
+                /^\/aggiornamenti\/?$/u.test(location) ? "page" : undefined
+              }
+              className="inline-flex items-center justify-center size-11"
+            >
+              <Bell size={19} aria-hidden="true" />
+            </Link>
             <Participation current={tab === "partecipa"} />
             <ThemeToggle />
           </div>

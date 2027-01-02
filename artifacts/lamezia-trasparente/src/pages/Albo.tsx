@@ -14,19 +14,19 @@ import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
 import { JCityGovAlboSnapshot } from "@/components/JCityGovAlboSnapshot";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
-import { ALBO_PUBLIC_RUN_ITEMS } from "@/data/alboPublicRun";
-import { REVIEWED_DECISIONS } from "@/data/delibereRecenti";
+import {
+  PUBLIC_PUBLICATION_TITLES,
+  publicPublicationTitle,
+} from "@/lib/alboPublicTitles";
 import {
   ALBO_FAMILIES,
   ALBO_RECORDS,
   ALBO_THEMES,
   alboRegister,
   officeName,
-  publicationTitle,
   familyOf,
   findPublication,
   publicationHref,
-  publicationId,
   registerCoverage,
   searchPublications,
   type AlboRecord,
@@ -63,13 +63,6 @@ const dayName = new Intl.DateTimeFormat("it-IT", {
   timeZone: "UTC",
 });
 
-/** Gli oggetti già autorizzati nell’edizione pubblica: servono alla ricerca. */
-const TITLES = new Map([
-  ...ALBO_PUBLIC_RUN_ITEMS.filter(
-    (item) => item.public_visibility === "publishable",
-  ).map((item) => [item.id, item.presentation.display_title] as const),
-  ...REVIEWED_DECISIONS,
-]);
 const families = new Set(ALBO_RECORDS.map(familyOf));
 const offices = [
   ...new Set(
@@ -145,7 +138,10 @@ export function Albo() {
   );
 
   const matches = useMemo(() => {
-    const records = searchPublications({ q, theme }, TITLES).filter(
+    const records = searchPublications(
+      { q, theme },
+      PUBLIC_PUBLICATION_TITLES,
+    ).filter(
       (r) =>
         (!cig || r.cig) &&
         (!office || officeName(r) === office) &&
@@ -496,10 +492,7 @@ export function Albo() {
                       returnSearch={search}
                       returnId={id}
                       register
-                      title={publicationTitle(
-                        record,
-                        TITLES.get(publicationId(record.number)),
-                      )}
+                      title={publicPublicationTitle(record)}
                     />
                   ))}
                 </ul>

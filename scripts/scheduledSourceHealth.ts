@@ -15,6 +15,7 @@ export const feeds = [
   ["anac-bdncp-sync", "Contratti ANAC", 36],
   ["lamezia-opendata-series", "Open Data e ISTAT", 48],
   ["lamezia-pnrr-static-data", "PNRR", 24],
+  ["lumera-push-health", "Notifiche Web Push", 12],
   ["lamezia-climate-data", "Clima", 48],
   ["database-source-sync", "Sincronizzazione Render", 48],
   ["albo-registro", "Registro Albo", 24],

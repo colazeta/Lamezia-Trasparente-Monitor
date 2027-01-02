@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { assertMigrationCreatedTablesPresent } from "./baselineLogic";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const migrations = path.resolve(here, "..", "migrations");
@@ -39,4 +40,45 @@ test("schema convergence migration remains tracked by the Drizzle journal", () =
       candidate.tag === "0017_conversations_messages_convergence",
   );
   assert.equal(duplicateEntries.length, 1);
+});
+
+test("baseline refuses to mark private Lumera tables as present until both exist", async () => {
+  const privateTables = new Set<string>();
+  const checked: string[] = [];
+  const client = {
+    async query(text: string, params?: unknown[]) {
+      assert.match(text, /to_regclass/u);
+      const relation = String(params?.[0]);
+      checked.push(relation);
+      const present = relation.startsWith("lumera_private.")
+        ? privateTables.has(relation)
+        : true;
+      return { rows: [{ present }] };
+    },
+  };
+
+  await assert.rejects(
+    () => assertMigrationCreatedTablesPresent(client, migrations),
+    (error: unknown) =>
+      error instanceof Error &&
+      error.message.includes("lumera_private.devices") &&
+      error.message.includes("lumera_private.vapid"),
+  );
+  assert.ok(checked.includes("public.categories"));
+  assert.ok(checked.includes("lumera_private.devices"));
+  assert.ok(checked.includes("lumera_private.vapid"));
+
+  privateTables.add("lumera_private.devices");
+  await assert.rejects(
+    () => assertMigrationCreatedTablesPresent(client, migrations),
+    (error: unknown) =>
+      error instanceof Error &&
+      !error.message.includes("lumera_private.devices") &&
+      error.message.includes("lumera_private.vapid"),
+  );
+
+  privateTables.add("lumera_private.vapid");
+  await assert.doesNotReject(() =>
+    assertMigrationCreatedTablesPresent(client, migrations),
+  );
 });

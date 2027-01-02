@@ -13,6 +13,8 @@ const databaseConfig = hasTestDatabaseConfig()
 // URL (for example the lightweight CI validation workflow), still run the
 // database-free unit tests instead of failing while loading the config.
 const databaseFreeTests = [
+  "src/lib/pushPolicy.test.ts",
+  "src/routes/devicePush.unit.test.ts",
   "src/lib/databaseBundle.test.ts",
   "src/routes/legacySedute.unit.test.ts",
   "src/lib/databaseAdmin.test.ts",

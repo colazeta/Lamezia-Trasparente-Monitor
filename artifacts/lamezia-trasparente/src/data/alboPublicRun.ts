@@ -11,7 +11,7 @@ import {
 import {
   ALBO_OPERATIONAL_STATUS,
   type AlboStatusCounts,
-} from "@/data/alboStatus";
+} from "./alboStatus";
 
 export type AlboPublicVisibility =
   | "publishable"

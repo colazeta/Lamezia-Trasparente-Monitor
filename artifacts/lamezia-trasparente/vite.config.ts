@@ -1,3 +1,4 @@
+import { notificationDigest } from "./src/lib/notificationDigest";
 import { gunzipSync } from "node:zlib";
 import { zoneContext } from "./scripts/zone-context";
 import { busPoints, nightPoints } from "./src/lib/spatial/atlasPoints";
@@ -55,6 +56,7 @@ if (Number.isNaN(port) || port <= 0) {
 }
 
 const signalsPath = "data/processed/contracts/segnali.json";
+const notificationFeedPath = "data/aggiornamenti.json";
 function monitorSignals({ register }: ReturnType<typeof readContractIndex>) {
   if (!register.observation) throw Error("Indice delle procedure mancante");
   return JSON.stringify(contractSignals(register.observation.journeys, register.refs, register.generatedAt));
@@ -176,11 +178,27 @@ function repoPublicDataPlugin(): Plugin {
           return;
         }
 
-        if (requestPath === `/${signalsPath}` || requestPath === `/${CONTRACT_INDEX_PATH}` || requestPath === `/${CONTRACT_NEWS_PATH}`) {
-          const index = readContractIndex(readStaticContractsDataset());
+        if (
+          requestPath === `/${signalsPath}` ||
+          requestPath === `/${CONTRACT_INDEX_PATH}` ||
+          requestPath === `/${CONTRACT_NEWS_PATH}` ||
+          requestPath === `/${notificationFeedPath}`
+        ) {
+          const contracts = readStaticContractsDataset();
+          const index = readContractIndex(contracts);
           response.statusCode = 200;
           response.setHeader("Content-Type", "application/json; charset=utf-8");
-          response.end(requestPath === `/${signalsPath}` ? monitorSignals(index) : JSON.stringify(requestPath === `/${CONTRACT_NEWS_PATH}` ? index.news : index.register));
+          response.end(
+            requestPath === `/${notificationFeedPath}`
+              ? JSON.stringify(notificationDigest(index, contracts))
+              : requestPath === `/${signalsPath}`
+                ? monitorSignals(index)
+                : JSON.stringify(
+                    requestPath === `/${CONTRACT_NEWS_PATH}`
+                      ? index.news
+                      : index.register,
+                  ),
+          );
           return;
         }
 
@@ -280,6 +298,11 @@ function repoPublicDataPlugin(): Plugin {
       this.emitFile({ type: "asset", fileName: signalsPath, source: monitorSignals(index) });
       this.emitFile({ type: "asset", fileName: CONTRACT_INDEX_PATH, source: JSON.stringify(index.register) });
       this.emitFile({ type: "asset", fileName: CONTRACT_NEWS_PATH, source: JSON.stringify(index.news) });
+      this.emitFile({
+        type: "asset",
+        fileName: notificationFeedPath,
+        source: `${JSON.stringify(notificationDigest(index, contracts))}\n`,
+      });
       this.emitFile({
         type: "asset",
         fileName: STATIC_CONTRACTS_DATA_PATH,
