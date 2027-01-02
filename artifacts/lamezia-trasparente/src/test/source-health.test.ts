@@ -8,13 +8,14 @@ import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
 import d7b from "@/data/generated/lameziaD7bSnapshot.json";
 import str from "@/data/generated/lameziaIstatStr2026.json";
 import rcs from "@/data/generated/lameziaIstatRcs2026.json";
+import rcsCit from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
 import idise from "@/data/generated/lameziaIstatIdise2023.json";
 import idiseContext from "@/data/generated/lameziaIstatIdiseContext2023.json";
 import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(17);
+    expect(SOURCE_HEALTH.sources).toHaveLength(18);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -109,6 +110,14 @@ describe("SOURCE_HEALTH", () => {
     expect(row?.route).toMatch(/#paese-nascita$/);
     expect(row?.openDataDatasetId).toBeUndefined();
     expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
+  });
+
+  it("registers the independently retrieved RCS citizenship, not the RCS birth or STR age table",()=>{
+    const row=SOURCE_HEALTH.sources.find(s=>s.id==="opendata-istat-rcs-cittadinanza");
+    expect(row).toMatchObject({lastCheckedAt:rcsCit.source.checkedAt,lastUpdatedAt:null,sourceUrl:rcsCit.source.url});
+    expect(row?.status).not.toBe("ok");expect(row?.metricLabel).toMatch(/90 righe di cittadinanza, due totali riconciliati/);
+    expect(row?.summaryNote).toMatch(/5\.752.*stato definitivo non attestato/);expect(row?.route).toMatch(/#cittadinanza$/);
+    expect(row?.openDataDatasetId).toBeUndefined();expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
   });
 
   it("keeps IDISE source dates and official coverage separate from the census geometry", () => {
