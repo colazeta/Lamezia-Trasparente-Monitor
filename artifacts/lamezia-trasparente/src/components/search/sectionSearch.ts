@@ -4,6 +4,7 @@ import { atlases } from "@/components/atlas/editions";
 import { SERVICE_NOTICE_META, isServiceNoticeCurrent, type ServiceNoticeKey } from "@/lib/serviceNoticeRegistry";
 import { SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
 import birthReference from "@/data/generated/lameziaIstatRcs2026.json";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison, ispraWasteComparisonAvailable } from "@/data/ispraWasteSnapshot";
 import citizenshipReference from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
 import {
   COMMAND_PALETTE_GROUPS,
@@ -83,11 +84,19 @@ const serviceSearch = {
   cie: { keywords: "carta d identita cartacea cie proroga rinnovo appuntamento documento", signals: [["carta","cartacea"],["cie","proroga"],["cie","appuntamento"],["cie","rinnovo"]] },
 } satisfies Record<ServiceNoticeKey,{keywords:string; signals:string[][]}>;
 
+const wasteHref = "/opendata?tema=climate-territory";
+const wasteSearch = [
+  { fragment: "#waste-collection-data", label: "Dati sulla raccolta differenziata", keywords: "dati percentuale quota raccolta differenziata catasto ispra rifiuti urbani comune lamezia tonnellate di sulla " + [ispraWasteSnapshot.previous.year, ispraWasteSnapshot.current.year].join(" "), signals: [["catasto","ispra"],["dati","raccolta"],["percentuale","raccolta"],["quota","raccolta"],["tonnellate","rifiuti"]] },
+  { fragment: "#waste-territorial-comparison", label: "Confronto della raccolta differenziata", keywords: "confronto confronta territoriale raccolta differenziata rifiuti rapporto ispra urbani provincia catanzaro calabria italia lamezia " + ispraWasteTerritorialComparison.years.join(" ") + " " + ispraWasteTerritorialComparison.release.slice(0, 4), signals: [["confronto","raccolta"],["confronta","raccolta"],["confronto","rifiuti"],["rapporto","rifiuti"],["rapporto","ispra"],["raccolta","differenziata","calabria"],["raccolta","differenziata","italia"],["raccolta","differenziata","catanzaro"]] },
+] as const;
+const wasteSections = new Map(wasteSearch.map(item => [wasteHref + item.fragment, item] as const));
+
 const noticeHref = (key: ServiceNoticeKey) => "/avvisi#" + SERVICE_FRAGMENT_IDS[key];
 const datedSections = new Map(SERVICE_NOTICE_META.map(notice => [noticeHref(notice.key),notice] as const));
 
 /** All date-bound destinations share the editorial validity of their cards. */
 export function isSearchSectionAvailable(href: string, now = new Date()) {
+  if (href === wasteHref + "#waste-territorial-comparison" && !ispraWasteComparisonAvailable) return false;
   const notice = datedSections.get(href);
   return !notice || isServiceNoticeCurrent(notice, now);
 }
@@ -100,10 +109,10 @@ const demographicSearch = [
 ] as const;
 const demographicSections = new Map(demographicSearch.map(item => [demographyHref + item.fragment,item] as const));
 
-// Exclude expiring notices and specific demographic anchors from fuzzy fallback.
+// Exclude expiring notices and specific data anchors from fuzzy fallback.
 // Exact matches are ranked by findSections; recents are independently date-filtered.
 export const isDatedSection = (href: string) => datedSections.has(href);
-export const isExplicitSearchSection = (href: string) => isDatedSection(href) || demographicSections.has(href);
+export const isExplicitSearchSection = (href: string) => isDatedSection(href) || demographicSections.has(href) || wasteSections.has(href);
 const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
   group.items.flatMap((item) => {
     const entry = section(item, group.label);
@@ -138,7 +147,9 @@ const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
       statusLabel: undefined,
       href: "/opendata?tema=mobility-connections#opendata-airport-terminal-works",
       keywords: "nuovo terminal aeroporto aerostazione cis volare lamezia lavori sacal ba106c088b",
-    }, ...demographicSearch.map(item => ({
+    }, ...wasteSearch.map(item => ({
+      ...entry, label: item.label, statusLabel: undefined, href: wasteHref + item.fragment, keywords: item.keywords,
+    })), ...demographicSearch.map(item => ({
       ...entry, label: item.label, statusLabel: undefined, href: demographyHref + item.fragment, keywords: item.keywords,
     }))];
     if (item.href !== atlases.territory.href) return [entry];
@@ -217,6 +228,8 @@ export function findSections(input: string, now = new Date()) {
     if (!isSearchSectionAvailable(item.href, now)) return false;
     const notice = datedSections.get(item.href);
     const demographic = demographicSections.get(item.href);
+    const waste = wasteSections.get(item.href);
+    if (waste && !waste.signals.some(group => group.every(term => terms.includes(term)))) return false;
     if (demographic && !demographic.signals.some(group => group.every(term => terms.includes(term)))) return false;
     if (notice && !serviceSearch[notice.key].signals.some(group => group.every(term => terms.includes(normalise(term))))) return false;
     // A generic PIAO consultation query can show both notices while both
@@ -243,9 +256,11 @@ export function findSections(input: string, now = new Date()) {
   const prefixes = matches.filter(({ label }) => label.startsWith(query + " "));
   const notices = matches.filter(({ item }) => isDatedSection(item.href));
   const demographicMatches = matches.filter(({ item }) => demographicSections.has(item.href));
+  const wasteMatches = matches.filter(({ item }) => wasteSections.has(item.href));
   const selected =
     direct ?? (notices.length === 1 ? notices[0] : undefined) ??
     (demographicMatches.length === 1 ? demographicMatches[0] : undefined) ??
+    (wasteMatches.length === 1 ? wasteMatches[0] : undefined) ??
     (matches.length === 1
       ? matches[0]
       : prefixes.length === 1
