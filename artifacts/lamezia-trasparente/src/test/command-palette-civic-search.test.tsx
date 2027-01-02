@@ -149,6 +149,7 @@ describe("CommandPalette civic search", () => {
       for (const [query,label,fragment] of [
         ["catasto ISPRA", "Dati sulla raccolta differenziata", "#waste-collection-data"],
         ["confronto raccolta differenziata", "Confronto della raccolta differenziata", "#waste-territorial-comparison"],
+        ["isola ecologica","Isola ecologica di Rotoli","#waste-recycling-centre"],
         ["calendario rifiuti", "TARI e rifiuti", "#opendata-waste-calendars"],
       ]) {
         fireEvent.click(screen.getByRole("button",{name:"Cerca"}));
