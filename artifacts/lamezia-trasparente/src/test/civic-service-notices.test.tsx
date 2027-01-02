@@ -475,9 +475,9 @@ it("aggiorna il conteggio degli avvisi esattamente a mezzogiorno per il PIAO gen
   vi.setSystemTime(new Date("2027-01-05T11:59:59+01:00"));
   const {unmount}=render(<CityNote of="/avvisi"/>);
   try {
-    expect(screen.getByText("14 avvisi")).toBeVisible();
+    expect(screen.getByText("15 avvisi")).toBeVisible();
     act(()=>vi.advanceTimersByTime(1000));
-    expect(screen.getByText("13 avvisi")).toBeVisible();
+    expect(screen.getByText("14 avvisi")).toBeVisible();
   } finally {unmount();vi.useRealTimers();}
 });
 
@@ -637,6 +637,27 @@ it("adds dated welfare report aggregates without treating admissions as distinct
   expect(region().getByRole("link",{name:/comunicato del 29 dicembre sui dati/i})).toHaveAttribute("href","https://comune.lamezia-terme.cz.it/it/news/la-persona-al-centro");
 });
 
+
+describe("Mensa scolastica 2026/2027", () => {
+  it("espone le informazioni operative e le fonti senza inventare scadenze o tariffe", () => {
+    const {rerender}=render(<Avvisi now={new Date("2027-01-01T22:59:59Z")}/>);
+    const card=()=>screen.queryByRole("region",{name:"Mensa scolastica 2026/2027"});
+    expect(card()).toBeNull();
+    rerender(<Avvisi now={new Date("2027-01-01T23:00:00Z")}/>);
+    expect(card()).toHaveTextContent(/Nuovi utenti: iscrizione online durante l’anno scolastico.*riconferma automatica/);
+    expect(card()).toHaveTextContent(/L’iscrizione a scuola non iscrive automaticamente alla mensa/);
+    expect(within(card()!).getByRole("link",{name:"Portale Genitori"})).toHaveAttribute("href","https://www6.itcloudweb.com/lameziatermeportalegen");
+    expect(within(card()!).getByRole("link",{name:"Menù ufficiale 2026/2027"})).toHaveAttribute("href","https://www.comune.lamezia-terme.cz.it/it/public_documents/menu-refezione-scolastica-anno-2024");
+    expect(within(card()!).getByRole("link",{name:/Avviso, tariffe e modulistica/})).toHaveAttribute("href","https://comune.lamezia-terme.cz.it/it/news/2028689");
+    expect(card()).toHaveTextContent(/Non abbiamo verificato l’allegato tariffario 2027/);
+    const agenda=screen.getByRole("link",{name:/Mensa scolastica 2026\/2027.*Iscrizioni, menù e tariffe/});
+    expect(agenda).toHaveAttribute("href","#mensa-scolastica-2026-2027");
+    expect(agenda.querySelector("time")).toBeNull();
+    rerender(<Avvisi now={new Date("2027-01-31T23:00:00Z")}/>);
+    expect(card()).toBeNull();
+    expect(screen.queryByRole("link",{name:/Mensa scolastica 2026\/2027/})).toBeNull();
+  });
+});
 
 describe("Manifesto lista di leva 2010", () => {
   it("separa l’iscrizione amministrativa dalla chiamata e non inventa un termine", () => {

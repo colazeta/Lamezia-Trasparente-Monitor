@@ -278,7 +278,7 @@ describe("public navigation audit", () => {
   it("shares every service-card validity and exposes only explicitly related notice destinations", () => {
     const queries = {
       tax:"rottamazione quinquies", imu:"saldo imu", salvatore:"divieti salvatore",
-      card:"carta dedicata", aep:"danni attività economiche", schoolEnrollment:"iscrizioni scolastiche",
+      card:"carta dedicata", aep:"danni attività economiche", schoolEnrollment:"iscrizioni scolastiche", schoolMeals:"mensa scolastica",
       voucher:"voucher trasporto scolastico", holiday:"proposte natale", offices:"orari uffici natale",
       housing:"una casa per tutti", market:"mercato Misiani", piao:"consultazione PIAO",
       piaoInclusion:"PIAO inclusione", rent:"contributo affitto", poverty:"esiti povertà",
@@ -302,7 +302,7 @@ describe("public navigation audit", () => {
       expect(allMatches(queries[notice.key],after),notice.key).not.toContain(href);
     }
     const now=new Date("2027-01-02T12:00:00+01:00");
-    for(const [query,key] of [["voucher trasporto scolastico","voucher"],["contributo affitto","rent"],["carta identità cartacea","cie"],["mercato Misiani","market"],["tariffario SUAP","fees"],["lista di leva 2010","levyRegister"]] as const) {
+    for(const [query,key] of [["voucher trasporto scolastico","voucher"],["contributo affitto","rent"],["carta identità cartacea","cie"],["mercato Misiani","market"],["tariffario SUAP","fees"],["lista di leva 2010","levyRegister"],["mensa scolastica","schoolMeals"],["menù mensa","schoolMeals"],["portale genitori","schoolMeals"]] as const) {
       expect(findSections(query,now)?.shortcut?.href,query).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS[key]);
     }
     for(const query of ["affitti","scuola","PIAO","natale insieme","orari uffici","via trento"]) {
