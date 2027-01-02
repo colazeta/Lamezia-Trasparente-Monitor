@@ -1133,6 +1133,25 @@ try {
     }
   }
   console.log("Mobile Chrome 390px: research packages found from Home and restored from a filtered Open Data archive without automatic download.");
+  const archiveButton = "#edizioni-ricerca > button";
+  await until("Research editions disclosure",()=>has(archiveButton));
+  await checkLayout(archiveButton);
+  assert.equal(await run(`return document.querySelector(arguments[0]).getAttribute("aria-expanded")`,[archiveButton]),"false");
+  await tap(archiveButton);
+  await until("Verified immutable research editions after one tap",()=>run(`
+    const list=document.querySelector("#edizioni-ricerca-lista ul");
+    const rows=[...(list?.children??[])];
+    return rows.length>=4 && rows.every(row=> {
+      const links=[...row.querySelectorAll("a[download]")];
+      return links.length===4 && links.every(a=>
+        new RegExp("^/ricerca/edizioni/[a-z0-9-]+/[a-f0-9]{64}/").test(a.getAttribute("href")) &&
+        a.getBoundingClientRect().height>=44 && a.getBoundingClientRect().right<=innerWidth+1);
+    }) && document.documentElement.scrollWidth<=innerWidth+1;
+  `));
+  await tap(archiveButton);
+  await until("Research archive collapses after one tap",()=>run(`return document.querySelector(arguments[0]).getAttribute("aria-expanded")==="false" && document.querySelector("#edizioni-ricerca-lista").hidden`,[archiveButton]));
+  console.log("Mobile Chrome 390px: retained research editions, four links per edition, touch controls and no horizontal spill.");
+
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
