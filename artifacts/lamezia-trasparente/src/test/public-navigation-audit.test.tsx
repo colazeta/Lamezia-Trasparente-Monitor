@@ -193,6 +193,19 @@ describe("public navigation audit", () => {
     }
   });
 
+  it("opens the existing research packages only for explicit research-data searches", () => {
+    const href="/opendata#ricerca";
+    expect(isExplicitSearchSection(href)).toBe(true);
+    for(const query of ["pacchetti di ricerca","dati per la ricerca","zip ricerca","CSV ricerca","Excel ricerca","download ricerca"]) {
+      expect(findSections(query)?.shortcut?.href,query).toBe(href);
+      expect(findSections(query)?.shortcut?.statusLabel,query).toBeUndefined();
+    }
+    for(const query of ["dati","ricerca","ISTAT","CSV","aeroporto","turismo"]) {
+      const match=findSections(query);
+      expect([match?.shortcut,...(match?.related??[])].some(item=>item?.href===href),query).toBe(false);
+    }
+  });
+
   it("opens the waste and TARI references from a direct search", () => {
     const href = "/opendata?tema=climate-territory#opendata-waste-calendars";
     for (const query of ["TARI", "TARI 2027", "calendario rifiuti", "compostiera"]) {

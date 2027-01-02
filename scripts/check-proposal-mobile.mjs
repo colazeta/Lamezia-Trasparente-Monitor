@@ -1100,6 +1100,39 @@ try {
   }
   console.log("Mobile Chrome 390px: waste comparison, municipal statistics and recycling centre found from Home and same-page global search.");
 
+  // The research shortcut must also restore a filtered archive where the
+  // section is unmounted, without initiating a file download.
+  await request(`${session}/url`, "POST", {url:app+"/"});
+  for(const [index,query] of ["pacchetti di ricerca","dati per la ricerca"].entries()) {
+    await until("Research global search ready",()=>run(`
+      const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
+      const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+    `,[trigger]));
+    await checkLayout(trigger);await tap(trigger);
+    await until("Research search input",()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+    const result='[role="option"][data-value="section:/opendata#ricerca"]';
+    await until("Exact research packages entry",()=>has(result));
+    await checkLayout(result);await tap(result);
+    await until("Research packages visible after global search",()=>run(`
+      const heading=document.getElementById("ricerca-title")?.getBoundingClientRect();
+      const header=document.querySelector("header")?.getBoundingClientRect();
+      const region=document.getElementById("ricerca");
+      return Boolean(location.hash==="#ricerca" && !location.search && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && region?.querySelectorAll('a[download]').length===12 && !document.querySelector('[role="dialog"]'));
+    `));
+    if(index===0){
+      const formatGroup='[aria-label="Formato di download"]';
+      const position=await run(`return [...document.querySelectorAll(arguments[0]+" button")].findIndex(x=>x.textContent.trim()==="CSV")+1`,[formatGroup]);
+      assert.ok(position>1);
+      const csvButton=formatGroup+` button:nth-of-type(${position})`;
+      await tap(csvButton);
+      await until("Research section hidden by local CSV filter",()=>run(`return !document.getElementById("ricerca") && document.querySelector(arguments[0])?.getAttribute("aria-pressed")==="true"`,[csvButton]));
+    }
+  }
+  console.log("Mobile Chrome 390px: research packages found from Home and restored from a filtered Open Data archive without automatic download.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: 'if (location.pathname.startsWith("/esplora/decisioni")) Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
