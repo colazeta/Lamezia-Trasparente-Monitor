@@ -1104,6 +1104,23 @@ try {
   // The research shortcut must also restore a filtered archive where the
   // section is unmounted, without initiating a file download.
   await request(`${session}/url`, "POST", {url:app+"/"});
+  const homeIdentity = '.home-origin a[href="/chi-siamo"]';
+  await until("Independent project identity before the municipal cards",()=>has(homeIdentity));
+  await checkLayout(homeIdentity);
+  assert.equal(await run(`
+    const link=document.querySelector(arguments[0]);
+    const week=document.querySelector("#home-week");
+    const official=document.querySelector("#home-comune");
+    const r=link.getBoundingClientRect();
+    return link.textContent.includes("indipendente dal Comune") &&
+      Boolean(link.compareDocumentPosition(week)&Node.DOCUMENT_POSITION_FOLLOWING) &&
+      Boolean(link.compareDocumentPosition(official)&Node.DOCUMENT_POSITION_FOLLOWING) &&
+      r.top>=0 && r.bottom<=innerHeight;
+  `,[homeIdentity]),true,"Identity must be visible on entry before municipal information");
+  await tap(homeIdentity);
+  await until("Project identity opens directly",async()=>new URL(await request(session+"/url")).pathname.replace(/\/$/,"")==="/chi-siamo");
+  await request(`${session}/url`, "POST", {url:app+"/"});
+  console.log("Mobile Chrome 390px: independent identity visible on entry, before municipal information, direct one-tap link.");
   for(const [index,query] of ["pacchetti di ricerca","dati per la ricerca"].entries()) {
     await until("Research global search ready",()=>run(`
       const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
