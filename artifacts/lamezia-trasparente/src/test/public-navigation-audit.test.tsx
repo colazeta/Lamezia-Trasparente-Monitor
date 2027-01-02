@@ -19,6 +19,7 @@ import {
 } from "../components/layout/navState";
 import {
   findSections,
+  isSearchSectionAvailable,
   searchSections,
 } from "../components/search/sectionSearch";
 import {
@@ -209,6 +210,27 @@ describe("public navigation audit", () => {
       const matches = findSections(query);
       expect([matches?.shortcut, ...(matches?.related ?? [])].some(item => item?.href.startsWith(base))).toBe(false);
     }
+  });
+
+  it("finds the school notice only for explicit queries and its actual editorial validity", () => {
+    const href = "/avvisi#iscrizioni-scuola-2027-2028";
+    const before = new Date("2026-12-22T23:59:59+01:00");
+    const start = new Date("2026-12-23T00:00:00+01:00");
+    const last = new Date("2027-02-16T23:59:59+01:00");
+    const expired = new Date("2027-02-17T00:00:00+01:00");
+    for (const date of [start,last]) for (const query of ["iscrizioni scolastiche", "iscrizione scuola", "iscrizioni primaria", "Unica", "iscrizioni scuola 2027"]) {
+      expect(findSections(query,date)?.shortcut?.href, query).toBe(href);
+    }
+    for (const date of [before,expired]) {
+      expect(isSearchSectionAvailable(href,date)).toBe(false);
+      const match = findSections("iscrizioni scolastiche",date);
+      expect([match?.shortcut,...(match?.related ?? [])].some(item => item?.href === href)).toBe(false);
+    }
+    for (const query of ["scuola", "iscrizioni", "avvisi", "iscrizioni agli aggiornamenti", "trasporto scolastico"]) {
+      const match = findSections(query,start);
+      expect([match?.shortcut,...(match?.related ?? [])].some(item => item?.href === href)).toBe(false);
+    }
+    expect(isSearchSectionAvailable("/avvisi",expired)).toBe(true);
   });
 
   it("finds a single owner for each view and keeps hidden pages discoverable by name", () => {

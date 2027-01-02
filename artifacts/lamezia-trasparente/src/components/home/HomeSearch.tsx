@@ -1,7 +1,8 @@
 import { ArrowRight, Search, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { Link } from "wouter";
-import { findSections } from "@/components/search/sectionSearch";
+import { findSections, isSearchSectionAvailable } from "@/components/search/sectionSearch";
+import { useSearchDate } from "@/components/search/useSearchDate";
 import { openCivicSearch } from "@/components/search/searchLauncher";
 import {
   CIVIC_RESULT_KIND_LABELS,
@@ -15,13 +16,22 @@ export function HomeSearch() {
   const [expanded, setExpanded] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const region = useRef<HTMLDivElement>(null);
-  const shortcut = expanded ? findSections(query)?.shortcut : undefined;
+  const searchDate = useSearchDate(expanded);
+  const shortcut = expanded ? findSections(query, searchDate)?.shortcut : undefined;
   const matches = useCivicMatches(expanded ? query : "", shortcut ? 2 : 3);
   const showResults = expanded && matches.status !== "idle";
 
   function change(term: string) {
     setQuery(term);
     setExpanded(true);
+  }
+
+  function guardExpiredShortcut(event: MouseEvent<HTMLAnchorElement>) {
+    if (shortcut && !isSearchSectionAvailable(shortcut.href)) {
+      event.preventDefault();
+      input.current?.focus({ preventScroll: true });
+      setExpanded(false);
+    }
   }
 
   function showAll() {
@@ -111,7 +121,8 @@ export function HomeSearch() {
       {showResults && (
         <div className="home-matches" id="home-matches">
           {shortcut && (
-            <Link href={shortcut.href} className="home-section-match">
+            <Link href={shortcut.href} className="home-section-match"
+              onClickCapture={guardExpiredShortcut} onAuxClickCapture={guardExpiredShortcut}>
               <shortcut.icon size={21} aria-hidden="true" />
               <span>
                 <strong>{shortcut.label}</strong>
