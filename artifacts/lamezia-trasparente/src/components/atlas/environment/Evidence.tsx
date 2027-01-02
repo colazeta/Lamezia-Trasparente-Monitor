@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Crosshair, Wind, X } from "lucide-react";
+import { airObservationAgeCount } from "./monitorStatus";
 import {
   at,
   day,
@@ -212,6 +213,7 @@ export function Details({
 
 export function Air({ feed }: { feed: Feed }) {
   const { wind } = feed;
+  const earlier = airObservationAgeCount(feed);
   return (
     <section className="oa-air">
       <article>
@@ -222,6 +224,12 @@ export function Air({ feed }: { feed: Feed }) {
         </p>
         {feed.airChecked && (
           <p>Ultimo controllo aria: {when(feed.airChecked)}.</p>
+        )}
+        {earlier !== null && earlier > 0 && (
+          <p className="oa-small" role="status">
+            Al controllo, {earlier} {earlier === 1 ? "misura" : "misure"} su {feed.air.length}
+            {" "} {earlier === 1 ? "risaliva" : "risalivano"} a oltre 24 ore prima.
+          </p>
         )}
         {!feed.air.length ? (
           <p role="status">Nessuna misura disponibile.</p>
