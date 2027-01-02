@@ -1,6 +1,9 @@
 import { Telescope } from "lucide-react";
 import { OBSERVATORY } from "@/components/layout/branches";
 import { atlases } from "@/components/atlas/editions";
+import { isCurrent } from "@/lib/scadenze";
+import { SCHOOL_ENROLLMENT } from "@/lib/schoolEnrollment";
+import { SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
 import {
   COMMAND_PALETTE_GROUPS,
   getNavItemStateLabel,
@@ -56,9 +59,31 @@ function section(item: NavItem, group: string) {
 // Housing is a view of the territorial atlas, not a separate public route.
 const housing = atlases.housing;
 const rentalsHref = housing.href + "&mercato=rent";
+const schoolHref = "/avvisi#" + SERVICE_FRAGMENT_IDS.schoolEnrollment;
+const datedSections = new Map([
+  [schoolHref, { from: SCHOOL_ENROLLMENT.published, until: SCHOOL_ENROLLMENT.end }],
+]);
+
+/** Date-bound destinations share the editorial validity of their notice. */
+export function isSearchSectionAvailable(href: string, now = new Date()) {
+  const validity = datedSections.get(href);
+  return !validity || isCurrent(validity, now);
+}
+
+// Exclude expiring notices from cmdk's fuzzy fallback: explicit matches are
+// ranked by findSections, and recent links are independently date-filtered.
+export const isDatedSection = (href: string) => datedSections.has(href);
+
 const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
   group.items.flatMap((item) => {
     const entry = section(item, group.label);
+    if (item.href === "/avvisi") return [entry, {
+      ...entry,
+      label: "Iscrizioni scolastiche 2027/2028",
+      statusLabel: undefined,
+      href: schoolHref,
+      keywords: "iscrizione iscrizioni scuola scuole scolastiche scolastica primaria secondaria infanzia unica online domanda domande di alla alle anno scolastico",
+    }];
     if (item.href === "/opendata") return [entry, {
       ...entry,
       label: "TARI e rifiuti",
@@ -151,12 +176,18 @@ const destinations = searchSections.map((item) => ({
 
 // Keep all matching destinations for the palette. Promote a single shortcut
 // only when the query identifies a page without relying on fuzzy matching.
-export function findSections(input: string) {
+export function findSections(input: string, now = new Date()) {
   const query = normalise(input);
   const terms = query.split(" ");
   if (terms.every((word) => word.length < 2 || fillerWords.has(word))) return;
   const renting = terms.some((term) => rentTerms.includes(term));
   const matches = destinations.filter(({ item, words }) => {
+    if (!isSearchSectionAvailable(item.href, now)) return false;
+    if (item.href === schoolHref) {
+      const enrolling = terms.includes("iscrizione") || terms.includes("iscrizioni");
+      const school = terms.some(term => ["scuola", "scuole", "scolastiche", "scolastica", "primaria", "secondaria", "infanzia"].includes(term));
+      if (!terms.includes("unica") && !(enrolling && school)) return false;
+    }
     const fragment = "#" + (item.href.split("#")[1] ?? "");
     const signals = mobilityFragments.get(fragment);
     const specificPlanQuery = fragment === "#opendata-regional-transport-plan" && terms.includes("piano") &&

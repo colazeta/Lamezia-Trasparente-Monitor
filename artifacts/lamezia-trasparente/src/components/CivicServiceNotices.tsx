@@ -891,16 +891,25 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
   const visible = visibleServices(now);
 
   useEffect(() => {
-    // A cold /avvisi link can resolve its fragment before this lazy route mounts.
-    // Only reapply service fragments whose dated card is actually present.
-    const id = window.location.hash.slice(1);
-    if (!isServiceFragment(id)) return;
-    const frame = window.requestAnimationFrame(() => {
-      if (window.location.hash === `#${id}`) {
-        document.getElementById(id)?.scrollIntoView({ block: "start" });
-      }
-    });
-    return () => window.cancelAnimationFrame(frame);
+    // Resolve cold shared links and same-page client-router search navigation.
+    // Native anchors and Back retain their own scroll restoration.
+    let frame = 0;
+    function reveal() {
+      window.cancelAnimationFrame(frame);
+      const id = window.location.hash.slice(1);
+      if (!isServiceFragment(id)) return;
+      frame = window.requestAnimationFrame(() => {
+        if (window.location.hash === `#${id}`) {
+          document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+        }
+      });
+    }
+    reveal();
+    window.addEventListener("pushState", reveal);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pushState", reveal);
+    };
   }, []);
 
   if (!visible.length) return null;
