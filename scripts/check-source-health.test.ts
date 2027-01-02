@@ -1,5 +1,5 @@
 import { productionStatus, queueStatus } from "./sourceOperations";
-import { alboCopyStatus, feeds, fuelSnapshot, snapshotAlert, inspect, openCupCoverage, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
+import { alboCopyStatus, feeds, fuelSnapshot, fuelArchiveSnapshot, snapshotAlert, inspect, openCupCoverage, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -780,6 +780,41 @@ test("MIMIT snapshot reports extraction day and flags stale or future copies in 
   assert.equal(snapshotAlert(fuelSnapshot("2026-12-31", localMidnight)), true);
 });
 
+test("MIMIT archive reads the actual newest year and flags stale, future or unreadable independent evidence", async () => {
+  const moment=Date.parse("2027-01-02T10:00:00Z");
+  const names=["2026_0","2026_daily","2027_daily"];
+  const groups=(day:string)=>({"Benzina self":[1.9,1.9,[["1","Test","Via",null,null,1.9,day+"T07:30:00"]]]});
+  const calls:string[]=[];
+  const read=async(name:string)=>{calls.push(name);return {"2027-01-01":groups("2027-01-01")};};
+  const current=await fuelArchiveSnapshot(names,names,read,moment);
+  assert.equal(current,"Archivio MIMIT · 2027-01-01");
+  assert.equal(snapshotAlert(current),false);
+  assert.deepEqual(calls,["2027_daily"]);
+  const stale=await fuelArchiveSnapshot(names.slice(0,2),names.slice(0,2),async n=>n==="2026_0"?{"2026-12-25":groups("2026-12-25")}:{"2026-12-30":groups("2026-12-30")},moment);
+  assert.equal(stale,"Archivio MIMIT · 2026-12-30 · estrazione non recente");
+  assert.equal(snapshotAlert(stale),true);
+  const future=await fuelArchiveSnapshot(names,names,async()=>({"2027-01-03":groups("2027-01-03")}),moment);
+  assert.equal(future,"Archivio MIMIT · 2027-01-03 · data futura da verificare");
+  assert.equal(snapshotAlert(future),true);
+  for (const invalid of [
+    await fuelArchiveSnapshot(names, names.slice(0,2),read,moment),
+    await fuelArchiveSnapshot([...names,"../outside"],[...names,"../outside"],read,moment),
+    await fuelArchiveSnapshot(names,names,async()=>({"2026-12-31":groups("2026-12-31")}),moment),
+    await fuelArchiveSnapshot(names,names,async()=>({"2027-01-01":{}}),moment),
+    await fuelArchiveSnapshot(names,names,async()=>({"2027-01-01":groups("2026-12-20")}),moment),
+    await fuelArchiveSnapshot(names,names,async()=>{throw Error("unavailable");},moment),
+  ]) { assert.equal(invalid,"Copia non leggibile"); assert.equal(snapshotAlert(invalid),true); }
+});
+
+test("scheduled monitor checks archive evidence independently of the daily workflow result", async () => {
+  const state = await report(moment, async()=>({workflow_runs:[success]}), async id =>
+    id==="open-data-carburanti" ? "Archivio MIMIT · 2026-12-30 · estrazione non recente" :
+    id==="carburanti" ? "Prezzi delle 8 · 2027-01-01" : "—");
+  assert.ok(state.alerts.some(row=>row.label==="Archivio carburanti" && row.state.includes("copia da verificare")));
+  assert.ok(!state.alerts.some(row=>row.label==="Prezzi carburanti"));
+  assert.match(state.markdown,/\| Archivio carburanti \| Ciclo riuscito · copia da verificare \|[^\n]*Archivio MIMIT · 2026-12-30/);
+});
+
 test("scheduled inventory includes every other cron workflow and real snapshot evidence", async () => {
   const { readdir, readFile } = await import("node:fs/promises");
   const workflows = new URL("../.github/workflows/", import.meta.url);
@@ -793,6 +828,7 @@ test("scheduled inventory includes every other cron workflow and real snapshot e
   const state = await report(moment, async () => ({ workflow_runs: [success] }));
   assert.match(state.markdown, /OpenCUP nella copia: \d+\/\d+ aggiornate/);
   assert.match(state.markdown, /Ultimo mese · \d{4}-\d{2}/);
+  assert.match(state.markdown,/\| Archivio carburanti \|[^\n]*Archivio MIMIT · \d{4}-\d{2}-\d{2}/);
   assert.doesNotMatch(state.markdown, /Copia non leggibile|Data assente/);
 });
 
