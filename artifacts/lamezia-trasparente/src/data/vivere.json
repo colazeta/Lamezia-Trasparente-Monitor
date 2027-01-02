@@ -467,7 +467,13 @@
     "isola-pedonale-corso-nicotera": {
       "name": "Isola pedonale di corso Giovanni Nicotera",
       "area": "Nicastro",
-      "address": "Corso Giovanni Nicotera"
+      "address": "Corso Giovanni Nicotera",
+      "point": [
+        38.973114,
+        16.318506
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.calabriaturistica.it/posti/isola-pedonale-di-corso-giovanni-nicotera-lamezia-terme/"
     },
     "santuario-sant-antonio": {
       "name": "Santuario di Sant’Antonio di Padova",
