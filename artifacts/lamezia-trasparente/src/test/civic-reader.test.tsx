@@ -59,6 +59,13 @@ describe("Reading civic documentation", () => {
     });
   }
 
+  it("links directly from the project identity to source status and published updates", () => {
+    render(<ChiSiamo />);
+    const identity = screen.getByRole("region", { name: "Natura e responsabilità del progetto" });
+    expect(within(identity).getByRole("link", { name: "stato delle fonti" })).toHaveAttribute("href", "/stato-monitoraggio");
+    expect(within(identity).getByRole("link", { name: "Novità" })).toHaveAttribute("href", "/novita");
+  });
+
   it("supports later fragments and closes the mobile index on Escape", () => {
     render(<Metodologia />);
     const toggle = screen.getByRole("button", { name: "Indice della pagina" });

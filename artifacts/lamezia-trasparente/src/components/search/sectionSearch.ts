@@ -229,10 +229,31 @@ const destinations = searchSections.map((item) => ({
   words: normalise(item.label + " " + item.keywords).split(" "),
 }));
 
+// Exact questions about the project, not broad keywords such as “Comune” or
+// “aggiornamento”: the latter must remain available for other civic searches.
+const projectQuestions = new Map<string, string>([
+  ["chi gestisce il sito", "/chi-siamo"],
+  ["chi gestisce a lumera", "/chi-siamo"],
+  ["chi siete", "/chi-siamo"],
+  ["progetto civico indipendente", "/chi-siamo"],
+  ["il sito e indipendente", "/chi-siamo"],
+  ["quando sono stati aggiornati i dati", "/stato-monitoraggio"],
+  ["ultimo aggiornamento delle fonti", "/stato-monitoraggio"],
+  ["quanto sono aggiornati i dati", "/stato-monitoraggio"],
+  ["cosa c e di nuovo", "/novita"],
+  ["novita del sito", "/novita"],
+  ["ultimi aggiornamenti del sito", "/novita"],
+]);
+
 // Keep all matching destinations for the palette. Promote a single shortcut
 // only when the query identifies a page without relying on fuzzy matching.
 export function findSections(input: string, now = new Date()) {
   const query = normalise(input);
+  const projectHref = projectQuestions.get(query);
+  if (projectHref) {
+    const shortcut = destinations.find(({ item }) => item.href === projectHref)?.item;
+    if (shortcut && isSearchSectionAvailable(shortcut.href, now)) return { shortcut, related: [] };
+  }
   const terms = query.split(" ");
   if (terms.every((word) => word.length < 2 || fillerWords.has(word))) return;
   const renting = terms.some((term) => rentTerms.includes(term));
