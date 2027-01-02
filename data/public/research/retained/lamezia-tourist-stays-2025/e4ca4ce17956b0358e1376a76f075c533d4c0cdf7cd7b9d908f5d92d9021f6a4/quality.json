@@ -1,0 +1,12 @@
+{
+  "rows": 12,
+  "uniqueKeys": 12,
+  "nulls": {
+    "comune_istat": 0,
+    "mese": 0,
+    "arrivi": 0,
+    "pernottamenti": 0
+  },
+  "periodsContiguous": true,
+  "dataSha256": "35ff82a50dd8a04137aa98a93a2bdc8e78d16f4b9e3f6d63d30679bc831787ee"
+}

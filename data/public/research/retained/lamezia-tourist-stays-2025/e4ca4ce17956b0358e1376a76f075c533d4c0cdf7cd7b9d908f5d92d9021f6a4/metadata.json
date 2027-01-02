@@ -1,0 +1,30 @@
+{
+  "citationUrl": "https://lamezia-trasparente.pages.dev/opendata/?dataset=lamezia-tourist-stays-2025",
+  "id": "lamezia-tourist-stays-2025",
+  "title": "Arrivi e pernottamenti",
+  "source": "Istat – Movimento dei clienti negli esercizi ricettivi",
+  "sourceUrl": "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip",
+  "unit": "Comune per mese",
+  "period": "2025",
+  "method": "Estratto ISTAT del 15 luglio 2026. Totali mensili comunali, con fonte e licenza nei metadati.",
+  "caveat": "Il 2025 include gli alloggi privati in affitto senza attività d’impresa. Confronti diretti con anni precedenti sconsigliati.",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "rows": 12,
+  "primaryKey": [
+    "comune_istat",
+    "mese"
+  ],
+  "inputPath": "src/data/lamezia-arrivi-pernottamenti-2025.csv",
+  "inputSha256LF": "abcb311205a6c2a68127c306ad88044ab072a9c726c238e846b4182e9910b5e8",
+  "territory": {
+    "code": "079160",
+    "name": "Lamezia Terme"
+  },
+  "version": "439e68ae646c",
+  "csv": "/ricerca/lamezia-tourist-stays-2025/lamezia-tourist-stays-2025.csv",
+  "zip": "/ricerca/lamezia-tourist-stays-2025/lamezia-tourist-stays-2025.zip",
+  "dictionary": "/ricerca/lamezia-tourist-stays-2025/dictionary.csv",
+  "quality": "/ricerca/lamezia-tourist-stays-2025/quality.json",
+  "metadata": "/ricerca/lamezia-tourist-stays-2025/metadata.json"
+}

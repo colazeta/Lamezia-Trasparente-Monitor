@@ -1,0 +1,80 @@
+{
+  "bundleSha256": "3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622",
+  "entry": {
+    "caveat": "Confrontare solo le 242 sezioni abbinate. La geocodifica è cambiata. Le celle vuote indicano dati mancanti, mai zero.",
+    "citationUrl": "https://lamezia-trasparente.pages.dev/opendata/?dataset=istat-census-sections-lamezia-2023",
+    "csv": "/ricerca/istat-census-sections-lamezia-2023/istat-census-sections-lamezia-2023.csv",
+    "data": "/ricerca/istat-census-sections-lamezia-2023/data.json",
+    "dictionary": "/ricerca/istat-census-sections-lamezia-2023/dictionary.csv",
+    "distributionSha256": {
+      "csv": "28ab0662bbc536b4a4bb38a34ee8ab6a9bf90f8ba98c35307137c90c0eb912c0",
+      "data": "222c7e35f0e0cb3c540553c7096a4ea48c51b7846b800d300ff5682aedeb568a",
+      "dictionary": "9311315760327cfc07936189eaf5284fe41edc34ef28ceb40001bd158ef3c17b",
+      "metadata": "13b997977dcac436d8d0deb9c3b3cb97fd13a396029375f744bc492474d4fb3f",
+      "quality": "570749b57e3270aa41f9c359d23b8b3b898145aec4fa5a4a59beab7deabecd5c",
+      "xlsx": "5e908c61d6cd5ca399e91ce7beddffbbc442eed02ad36c9ebb9ce9bdfbab7b7e",
+      "zip": "028d80c8634db7f6d4a48013478a6612495b921d18097b60689defd061b9f034"
+    },
+    "id": "istat-census-sections-lamezia-2023",
+    "inputPath": "../../data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
+    "inputSha256LF": "07d63c4fdbb31df58c26b649fc82d4d7d4f5f4bf706554c788c5301be6de7042",
+    "knownLimits": [
+      "Le sezioni fittizie ISTAT 888888x e 999999x sono escluse dall'output pubblico predefinito.",
+      "Il file ISTAT 2023 copre 246 sezioni su 317. Le restanti sezioni non hanno valori statistici per il 2023.",
+      "I campi geografici 2021 restano null in assenza della riga statistica, anche se il DBF riporta quattro zeri.",
+      "Confrontare solo sezioni abbinate nei due anni. Anche la geocodifica è cambiata fra il 2021 e il 2023.",
+      "Cartografia web da mosaico ISTAT, tolleranza 2 m. Per analisi spaziali usare la fonte originale.",
+      "La quota 0-14 anni non identifica i minori <18 perché ISTAT non isola la fascia 15-17.",
+      "Le percentuali restano null quando il denominatore è zero o mancante.",
+      "Per la densità si usa la superficie cartografica calcolata prima della semplificazione, senza valore catastale.",
+      "I rapporti per 100 residenti o per 100 famiglie sono indicatori divulgativi derivati dai campi ISTAT pubblicati e non introducono fonti esterne.",
+      "Le sezioni urbane catastali Zornade non sono sezioni censuarie e non sono usate come base di questa mappa."
+    ],
+    "legalNotes": "https://www.istat.it/note-legali/",
+    "licence": "CC BY 4.0",
+    "licenceNote": "CC BY 4.0 salvo diversa indicazione di ISTAT.",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata": "/ricerca/istat-census-sections-lamezia-2023/metadata.json",
+    "method": "Una riga per sezione ordinaria. Dati su 249 sezioni nel 2021 e 246 nel 2023. Importare sezione_censimento_id come testo per collegare il GeoJSON sui confini 2021.",
+    "period": "2021 e 2023",
+    "primaryKey": [
+      "comune_istat",
+      "sezione_censimento_id"
+    ],
+    "quality": "/ricerca/istat-census-sections-lamezia-2023/quality.json",
+    "rows": 317,
+    "source": "ISTAT – Basi territoriali 2021 e dati per sezioni di censimento",
+    "sourceDownloads": {
+      "geometryZipUrl": "https://www.istat.it/storage/cartografia/basi_territoriali/2021/R18_21.zip",
+      "variables2021ZipUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip",
+      "variablesZipUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip"
+    },
+    "sourceHashes": {
+      "geoJson": "07d63c4fdbb31df58c26b649fc82d4d7d4f5f4bf706554c788c5301be6de7042",
+      "geometryGeoJson": "67d436b30e6e05921dd59edf55a8396fae66f7e7cc2877b3773a1969d0fa524a",
+      "workbook2021": "5d001b25656ce9a284b76567171cf2cb37abe2936c4e4963751f8c3563574233",
+      "workbook2023": "40de6162994478f85773e71829dd7ec49badbef472e285ce4de855793eb1fa28"
+    },
+    "sourceUrl": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
+    "territory": {
+      "code": "079160",
+      "name": "Lamezia Terme"
+    },
+    "title": "Residenti, famiglie e abitazioni per sezione",
+    "unit": "Sezione di censimento sui confini 2021",
+    "version": "247886a9c489",
+    "xlsx": "/ricerca/istat-census-sections-lamezia-2023/istat-census-sections-lamezia-2023.xlsx",
+    "zip": "/ricerca/istat-census-sections-lamezia-2023/istat-census-sections-lamezia-2023.zip"
+  },
+  "immutableDistributions": {
+    "csv": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/istat-census-sections-lamezia-2023.csv",
+    "data": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/data.json",
+    "dictionary": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/dictionary.csv",
+    "metadata": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/metadata.json",
+    "quality": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/quality.json",
+    "xlsx": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/istat-census-sections-lamezia-2023.xlsx",
+    "zip": "/ricerca/edizioni/istat-census-sections-lamezia-2023/3a497a1ce98ba185ab70e4c72b550ce35ad379ee0c0fc37ba8e2db6e2507f622/istat-census-sections-lamezia-2023.zip"
+  },
+  "note": "entry conserva il descrittore della copia corrente al momento della conservazione; per questa edizione usare immutableDistributions.",
+  "schemaVersion": 1
+}
