@@ -1,10 +1,19 @@
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CivicServiceAgenda, CivicServiceNotices } from "@/components/CivicServiceNotices";
+import { CivicServiceAgenda, CivicServiceNotices, visibleServices } from "@/components/CivicServiceNotices";
 import { Avvisi } from "@/pages/Avvisi";
 import CityNote from "@/pages/openings/CityNote";
+import { SERVICE_NOTICE_META, isServiceNoticeCurrent } from "@/lib/serviceNoticeRegistry";
 
 afterEach(cleanup);
+
+it("uses the same registry for cards and agenda visibility at both civil and hourly cutoffs",()=>{
+  for(const time of ["2026-12-10T12:00:00+01:00","2027-01-02T12:00:00+01:00","2027-01-05T11:59:59+01:00","2027-01-05T12:00:00+01:00","2027-02-17T00:00:00+01:00","2027-04-01T00:00:00+02:00"]){
+    const now=new Date(time);
+    expect(visibleServices(now).map(notice=>notice.key)).toEqual(SERVICE_NOTICE_META.filter(notice=>isServiceNoticeCurrent(notice,now)).map(notice=>notice.key));
+  }
+});
+
 
 describe("Carta Dedicata a te civic notice", () => {
   it("distinguishes purchase from letter collection and links only public notices", () => {
@@ -459,6 +468,17 @@ it("il collegamento Esplora conta gli avvisi senza chiamare aperte le domande co
     cleanup();
     vi.useRealTimers();
   }
+});
+
+it("aggiorna il conteggio degli avvisi esattamente a mezzogiorno per il PIAO generale",()=>{
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2027-01-05T11:59:59+01:00"));
+  const {unmount}=render(<CityNote of="/avvisi"/>);
+  try {
+    expect(screen.getByText("13 avvisi")).toBeVisible();
+    act(()=>vi.advanceTimersByTime(1000));
+    expect(screen.getByText("12 avvisi")).toBeVisible();
+  } finally {unmount();vi.useRealTimers();}
 });
 
 it("mostra l'anticipo del mercato senza mantenere una data passata tra le scadenze", () => {
