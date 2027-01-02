@@ -3,6 +3,9 @@ import { OBSERVATORY } from "@/components/layout/branches";
 import { atlases } from "@/components/atlas/editions";
 import { SERVICE_NOTICE_META, isServiceNoticeCurrent, type ServiceNoticeKey } from "@/lib/serviceNoticeRegistry";
 import { SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
+import birthReference from "@/data/generated/lameziaIstatRcs2026.json";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison, ispraWasteComparisonAvailable } from "@/data/ispraWasteSnapshot";
+import citizenshipReference from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
 import {
   COMMAND_PALETTE_GROUPS,
   getNavItemStateLabel,
@@ -65,6 +68,7 @@ const serviceSearch = {
   card: { keywords: "carta dedicata a te primo acquisto 500 euro", signals: [["carta", "dedicata"], ["carta", "500"]] },
   aep: { keywords: "danni alle attivita economiche produttive contributo eventi 2023 2024 c1 aep", signals: [["danni", "attivita"], ["aep"]] },
   schoolEnrollment: { keywords: "iscrizione iscrizioni scuola scuole scolastiche scolastica primaria secondaria infanzia unica online domanda domande di alla alle anno scolastico", signals: [["unica"], ...["iscrizione","iscrizioni"].flatMap(word => ["scuola","scuole","scolastiche","scolastica","primaria","secondaria","infanzia"].map(school => [word,school]))] },
+  schoolMeals: { keywords: "mensa refezione ristorazione scolastica scolastico scuola menu menù tariffe tariffa isee iscrizioni iscrizione dieta diete speciali pasto pasti portale genitori 2026 2027", signals: [["mensa","scolastica"],["refezione"],["menu","mensa"],["menu","scolastico"],["tariffe","mensa"],["iscrizione","mensa"],["iscrizioni","mensa"],["portale","genitori"],["dieta","mensa"],["diete","mensa"]] },
   voucher: { keywords: "voucher trasporto scolastico alunni studenti disabilita disabili scuola 2026 2027 domanda contributo", signals: [["voucher", "trasporto"], ["trasporto", "disabilita"], ["trasporto", "disabili"]] },
   holiday: { keywords: "natale insieme proposte cartellone eventi manifestazione interesse organizzatori 2026 2027", signals: [["natale","proposte"],["cartellone","proposte"]] },
   offices: { keywords: "orari uffici comunali natale chiusura festivita dicembre 2026", signals: [["orari","uffici","natale"],["chiusura","uffici"],["orari","uffici","festivita"]] },
@@ -77,21 +81,44 @@ const serviceSearch = {
   welfareTraining: { keywords: "welfare di comunità formazione laboratorio mediazione conflitti iscrizioni", signals: [["welfare","formazione"],["welfare","laboratorio"],["mediazione","conflitti"]] },
   welfare: { keywords: "welfare locale avvio tavoli tematici terzo settore", signals: [["welfare","tavoli"],["tavoli","tematici"]] },
   fees: { keywords: "diritti di segreteria sue suap edilizia tariffario cila scia", signals: [["diritti","segreteria"],["tariffario","sue"],["tariffario","suap"]] },
+  levyRegister: { keywords: "lista liste leva 2010 2027 iscrizione manifesto anagrafe domicilio", signals: [["lista","leva"],["liste","leva"],["leva","2010"],["leva","manifesto"],["iscrizione","leva"]] },
   cie: { keywords: "carta d identita cartacea cie proroga rinnovo appuntamento documento", signals: [["carta","cartacea"],["cie","proroga"],["cie","appuntamento"],["cie","rinnovo"]] },
 } satisfies Record<ServiceNoticeKey,{keywords:string; signals:string[][]}>;
+
+const researchHref = "/opendata#ricerca";
+const researchKeywords = "dati dataset pacchetto pacchetti di per la ricerca download scarica scaricare zip csv excel xlsx esportazione";
+const researchSignals = [["dati","ricerca"],["pacchetto","ricerca"],["pacchetti","ricerca"],["download","ricerca"],["zip","ricerca"],["csv","ricerca"],["excel","ricerca"],["xlsx","ricerca"],["esportazione","ricerca"]];
+
+const wasteHref = "/opendata?tema=climate-territory";
+const wasteSearch = [
+  { fragment: "#waste-recycling-centre", label: "Isola ecologica di Rotoli", keywords: "isola ecologica ecocentro centro di raccolta rifiuti orari materiali conferimento rotoli contrada lamezia multiservizi", signals: [["isola","ecologica"],["ecocentro"],["centro","raccolta","rifiuti"],["rotoli","rifiuti"],["rotoli","orari"]] },
+  { fragment: "#waste-collection-data", label: "Dati sulla raccolta differenziata", keywords: "dati percentuale quota raccolta differenziata catasto ispra rifiuti urbani comune lamezia tonnellate di sulla " + [ispraWasteSnapshot.previous.year, ispraWasteSnapshot.current.year].join(" "), signals: [["catasto","ispra"],["dati","raccolta"],["percentuale","raccolta"],["quota","raccolta"],["tonnellate","rifiuti"]] },
+  { fragment: "#waste-territorial-comparison", label: "Confronto della raccolta differenziata", keywords: "confronto confronta territoriale raccolta differenziata rifiuti rapporto ispra urbani provincia catanzaro calabria italia lamezia " + ispraWasteTerritorialComparison.years.join(" ") + " " + ispraWasteTerritorialComparison.release.slice(0, 4), signals: [["confronto","raccolta"],["confronta","raccolta"],["confronto","rifiuti"],["rapporto","rifiuti"],["rapporto","ispra"],["raccolta","differenziata","calabria"],["raccolta","differenziata","italia"],["raccolta","differenziata","catanzaro"]] },
+] as const;
+const wasteSections = new Map(wasteSearch.map(item => [wasteHref + item.fragment, item] as const));
 
 const noticeHref = (key: ServiceNoticeKey) => "/avvisi#" + SERVICE_FRAGMENT_IDS[key];
 const datedSections = new Map(SERVICE_NOTICE_META.map(notice => [noticeHref(notice.key),notice] as const));
 
 /** All date-bound destinations share the editorial validity of their cards. */
 export function isSearchSectionAvailable(href: string, now = new Date()) {
+  if (href === wasteHref + "#waste-territorial-comparison" && !ispraWasteComparisonAvailable) return false;
   const notice = datedSections.get(href);
   return !notice || isServiceNoticeCurrent(notice, now);
 }
 
-// Exclude expiring notices from cmdk's fuzzy fallback: explicit matches are
-// ranked by findSections, and recent links are independently date-filtered.
+// These are distinct sections of the existing demographic sheet, not new datasets.
+const demographyHref = "/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+const demographicSearch = [
+  { fragment: "#paese-nascita", label: "Paese di nascita", keywords: "paese paesi luogo di nascita nati nate all estero residenti in italia lamezia istat " + birthReference.source.referenceDate.slice(0, 4), signals: [["paese","nascita"],["paesi","nascita"],["luogo","nascita"],["nati","estero"],["nate","estero"],["nati","italia"],["nate","italia"]] },
+  { fragment: "#cittadinanza", label: "Cittadinanza dei residenti", keywords: "cittadinanza cittadinanze italiana italiane non straniera straniere stranieri cittadini residenti dei per lamezia istat " + citizenshipReference.source.referenceDate.slice(0, 4), signals: [["cittadinanza"],["cittadinanze"]] },
+] as const;
+const demographicSections = new Map(demographicSearch.map(item => [demographyHref + item.fragment,item] as const));
+
+// Exclude expiring notices and specific data anchors from fuzzy fallback.
+// Exact matches are ranked by findSections; recents are independently date-filtered.
 export const isDatedSection = (href: string) => datedSections.has(href);
+export const isExplicitSearchSection = (href: string) => isDatedSection(href) || demographicSections.has(href) || wasteSections.has(href) || href === researchHref;
 const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
   group.items.flatMap((item) => {
     const entry = section(item, group.label);
@@ -103,6 +130,12 @@ const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
       keywords: serviceSearch[notice.key].keywords,
     }))];
     if (item.href === "/opendata") return [entry, {
+      ...entry,
+      label: "Dati per la ricerca",
+      statusLabel: undefined,
+      href: researchHref,
+      keywords: researchKeywords,
+    }, {
       ...entry,
       label: "TARI e rifiuti",
       statusLabel: undefined,
@@ -126,7 +159,11 @@ const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
       statusLabel: undefined,
       href: "/opendata?tema=mobility-connections#opendata-airport-terminal-works",
       keywords: "nuovo terminal aeroporto aerostazione cis volare lamezia lavori sacal ba106c088b",
-    }];
+    }, ...wasteSearch.map(item => ({
+      ...entry, label: item.label, statusLabel: undefined, href: wasteHref + item.fragment, keywords: item.keywords,
+    })), ...demographicSearch.map(item => ({
+      ...entry, label: item.label, statusLabel: undefined, href: demographyHref + item.fragment, keywords: item.keywords,
+    }))];
     if (item.href !== atlases.territory.href) return [entry];
     return [
       { ...entry, keywords: [item.label, item.keywords].join(" ") },
@@ -201,7 +238,12 @@ export function findSections(input: string, now = new Date()) {
   const renting = terms.some((term) => rentTerms.includes(term));
   const matches = destinations.filter(({ item, words }) => {
     if (!isSearchSectionAvailable(item.href, now)) return false;
+    if (item.href === researchHref && !researchSignals.some(group => group.every(term => terms.includes(term)))) return false;
     const notice = datedSections.get(item.href);
+    const demographic = demographicSections.get(item.href);
+    const waste = wasteSections.get(item.href);
+    if (waste && !waste.signals.some(group => group.every(term => terms.includes(term)))) return false;
+    if (demographic && !demographic.signals.some(group => group.every(term => terms.includes(term)))) return false;
     if (notice && !serviceSearch[notice.key].signals.some(group => group.every(term => terms.includes(normalise(term))))) return false;
     // A generic PIAO consultation query can show both notices while both
     // are current. At noon do not silently substitute the different RUNTS
@@ -226,8 +268,12 @@ export function findSections(input: string, now = new Date()) {
       : matches.find(({ label }) => label === query);
   const prefixes = matches.filter(({ label }) => label.startsWith(query + " "));
   const notices = matches.filter(({ item }) => isDatedSection(item.href));
+  const demographicMatches = matches.filter(({ item }) => demographicSections.has(item.href));
+  const wasteMatches = matches.filter(({ item }) => wasteSections.has(item.href));
   const selected =
-    direct ?? (notices.length === 1 ? notices[0] : undefined) ??
+    direct ?? matches.find(({item}) => item.href === researchHref) ?? (notices.length === 1 ? notices[0] : undefined) ??
+    (demographicMatches.length === 1 ? demographicMatches[0] : undefined) ??
+    (wasteMatches.length === 1 ? wasteMatches[0] : undefined) ??
     (matches.length === 1
       ? matches[0]
       : prefixes.length === 1

@@ -2,9 +2,16 @@ import { describe, expect, it, vi } from "vitest";
 import { fuelAtlasPlan, needsPreviousFuelAtlas, recentFuelAtlasDates, loadFuelAtlasDays, fuelAtlasNote } from "../components/opendata/fuelAtlasWindow";
 import index from "../../public/fuel/index.json";
 
+// These are scenario fixtures for the 2026→2027 boundary, not the current
+// archive index, which legitimately advances on every new calendar year.
+const decemberIndex = [
+  "2025_1","2025_2","2025_3","2025_4",
+  "2026_0","2026_0api","2026_1","2026_2","2026_3","2026_daily",
+];
+
 describe("Fuel atlas rolling window", () => {
   it("preserves the previous year when the first new daily edition is added", () => {
-    const plan = fuelAtlasPlan([...index, "2027_daily"]);
+    const plan = fuelAtlasPlan([...decemberIndex, "2027_daily"]);
     expect(plan).toEqual({ latest: ["2027_daily"], previous: ["2026_0", "2026_1", "2026_2", "2026_3", "2026_daily"] });
     expect(needsPreviousFuelAtlas(["2027-01-01"], plan.previous)).toBe(true);
     expect(recentFuelAtlasDates(["2025-12-31","2026-01-30","2026-02-01","2026-12-30","2027-01-01"]))
@@ -12,15 +19,25 @@ describe("Fuel atlas rolling window", () => {
   });
 
   it("uses only ordinary archives and does not advance the window for API-only data", () => {
-    expect(fuelAtlasPlan([...index, "2027_0api", "bad", "2026_daily"]))
+    expect(fuelAtlasPlan([...decemberIndex, "2027_0api", "bad", "2026_daily"]))
       .toEqual({ latest: ["2026_0","2026_1","2026_2","2026_3","2026_daily"], previous: ["2025_1","2025_2","2025_3","2025_4"] });
   });
 
   it("keeps an unchanged December window without loading the preceding year", () => {
-    const plan = fuelAtlasPlan(index);
+    const plan = fuelAtlasPlan(decemberIndex);
     expect(needsPreviousFuelAtlas(["2026-12-30"], plan.previous)).toBe(false);
     const dates = ["2025-11-30","2025-12-31","2026-01-01","2026-12-30","2026-12-30"];
     expect(recentFuelAtlasDates(dates)).toEqual(["2026-01-01","2026-12-30"]);
+  });
+
+  it("uses the highest ordinary calendar year in the real published index", () => {
+    const ordinary = index.filter(name => /^\d{4}_(?:[0-4]|daily)$/.test(name));
+    const years = [...new Set(ordinary.map(name => Number(name.slice(0,4))))].sort((a,b)=>b-a);
+    const plan = fuelAtlasPlan(index);
+    expect(years.length).toBeGreaterThan(1);
+    expect(plan.latest).toEqual(ordinary.filter(name=>Number(name.slice(0,4))===years[0]).sort());
+    expect(plan.previous).toEqual(ordinary.filter(name=>Number(name.slice(0,4))===years[1]).sort());
+    expect(new Set([...plan.latest,...plan.previous]).size).toBe(plan.latest.length+plan.previous.length);
   });
 
   it("does not invent a missing current month or a missing measurement", () => {

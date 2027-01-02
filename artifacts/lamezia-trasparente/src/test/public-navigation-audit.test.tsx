@@ -20,6 +20,7 @@ import {
 import {
   findSections,
   isSearchSectionAvailable,
+  isExplicitSearchSection,
   searchSections,
 } from "../components/search/sectionSearch";
 import {
@@ -32,6 +33,8 @@ import { Esplora, Raccolta } from "../pages/Esplora";
 import { SITE_SECTIONS } from "../pages/Guida";
 import { SERVICE_NOTICE_META, isServiceNoticeCurrent } from "@/lib/serviceNoticeRegistry";
 import { SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
+import birthReference from "@/data/generated/lameziaIstatRcs2026.json";
+import citizenshipReference from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
 import checks from "../pages/Monitoraggio.tsx?raw";
 
 // Start from the router, independently of the sitemap and menu registries.
@@ -190,6 +193,19 @@ describe("public navigation audit", () => {
     }
   });
 
+  it("opens the existing research packages only for explicit research-data searches", () => {
+    const href="/opendata#ricerca";
+    expect(isExplicitSearchSection(href)).toBe(true);
+    for(const query of ["pacchetti di ricerca","dati per la ricerca","zip ricerca","CSV ricerca","Excel ricerca","download ricerca"]) {
+      expect(findSections(query)?.shortcut?.href,query).toBe(href);
+      expect(findSections(query)?.shortcut?.statusLabel,query).toBeUndefined();
+    }
+    for(const query of ["dati","ricerca","ISTAT","CSV","aeroporto","turismo"]) {
+      const match=findSections(query);
+      expect([match?.shortcut,...(match?.related??[])].some(item=>item?.href===href),query).toBe(false);
+    }
+  });
+
   it("opens the waste and TARI references from a direct search", () => {
     const href = "/opendata?tema=climate-territory#opendata-waste-calendars";
     for (const query of ["TARI", "TARI 2027", "calendario rifiuti", "compostiera"]) {
@@ -197,6 +213,23 @@ describe("public navigation audit", () => {
       expect(findSections(query)?.shortcut?.statusLabel, query).toBeUndefined();
     }
     expect(findSections("TARI")?.related.map(({ href }) => href)).toContain("/regolamenti");
+  });
+
+  it("finds precise waste data and comparisons without replacing service searches", () => {
+    const base = "/opendata?tema=climate-territory";
+    for (const [fragment, queries] of [
+      ["#waste-recycling-centre", ["isola ecologica", "orari isola ecologica", "ecocentro", "centro di raccolta rifiuti"]],
+      ["#waste-collection-data", ["catasto ISPRA", "percentuale di raccolta differenziata", "dati sulla raccolta", "tonnellate rifiuti"]],
+      ["#waste-territorial-comparison", ["confronto raccolta differenziata", "rapporto rifiuti urbani", "raccolta differenziata Calabria", "rapporto ISPRA"]],
+    ] as const) {
+      expect(isExplicitSearchSection(base + fragment)).toBe(true);
+      expect(isSearchSectionAvailable(base + fragment)).toBe(true);
+      for (const term of queries) expect(findSections(term)?.shortcut?.href, term).toBe(base + fragment);
+    }
+    for (const term of ["rifiuti", "raccolta differenziata", "TARI", "calendario rifiuti", "compostiera", "ISPRA", "Calabria"]) {
+      const match = findSections(term);
+      expect([match?.shortcut, ...(match?.related ?? [])].some(item => item?.href.startsWith(base + "#waste-")), term).toBe(false);
+    }
   });
 
   it("opens specific transport references without hijacking general mobility or airport searches", () => {
@@ -211,6 +244,27 @@ describe("public navigation audit", () => {
     for (const query of ["aeroporto", "mobilità", "trasporti", "piano", "lamezia"]) {
       const matches = findSections(query);
       expect([matches?.shortcut, ...(matches?.related ?? [])].some(item => item?.href.startsWith(base))).toBe(false);
+    }
+  });
+
+  it("finds birthplace and citizenship separately without hijacking general demographic searches", () => {
+    const base = "/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+    for (const [fragment, queries] of [
+      ["#paese-nascita", ["paese di nascita", "paesi di nascita", "luogo di nascita", "nati in Italia", "nati all’estero", "residenti nati all'estero", `nate all’estero ${birthReference.source.referenceDate.slice(0, 4)}`, "istat paese di nascita"]],
+      ["#cittadinanza", ["cittadinanza", "cittadinanza straniera", "cittadinanza non italiana", "cittadinanza dei residenti", "residenti per cittadinanza", `cittadinanze ${citizenshipReference.source.referenceDate.slice(0, 4)}`, "istat cittadinanza"]],
+    ] as const) {
+      const href = base + fragment;
+      expect(isExplicitSearchSection(href)).toBe(true);
+      expect(isSearchSectionAvailable(href)).toBe(true);
+      for (const query of queries) {
+        const match = findSections(query);
+        expect(match?.shortcut?.href, query).toBe(href);
+        expect(match?.related.some(item => item.href === base + (fragment === "#paese-nascita" ? "#cittadinanza" : "#paese-nascita")), query).toBe(false);
+      }
+    }
+    for (const query of ["popolazione", "stranieri", "residenti", "nascita", "istat", "lamezia"]) {
+      const match = findSections(query);
+      expect([match?.shortcut, ...(match?.related ?? [])].some(item => item?.href.startsWith(base + "#")), query).toBe(false);
     }
   });
 
@@ -238,12 +292,12 @@ describe("public navigation audit", () => {
   it("shares every service-card validity and exposes only explicitly related notice destinations", () => {
     const queries = {
       tax:"rottamazione quinquies", imu:"saldo imu", salvatore:"divieti salvatore",
-      card:"carta dedicata", aep:"danni attività economiche", schoolEnrollment:"iscrizioni scolastiche",
+      card:"carta dedicata", aep:"danni attività economiche", schoolEnrollment:"iscrizioni scolastiche", schoolMeals:"mensa scolastica",
       voucher:"voucher trasporto scolastico", holiday:"proposte natale", offices:"orari uffici natale",
       housing:"una casa per tutti", market:"mercato Misiani", piao:"consultazione PIAO",
       piaoInclusion:"PIAO inclusione", rent:"contributo affitto", poverty:"esiti povertà",
       welfareTraining:"welfare formazione", welfare:"tavoli tematici",
-      fees:"tariffario SUAP", cie:"carta identità cartacea",
+      fees:"tariffario SUAP", cie:"carta identità cartacea", levyRegister:"lista di leva 2010",
     } as const;
     expect(SERVICE_NOTICE_META.map(n=>n.key).sort()).toEqual(Object.keys(SERVICE_FRAGMENT_IDS).sort());
     const allMatches = (query:string, now:Date) => {
@@ -262,7 +316,7 @@ describe("public navigation audit", () => {
       expect(allMatches(queries[notice.key],after),notice.key).not.toContain(href);
     }
     const now=new Date("2027-01-02T12:00:00+01:00");
-    for(const [query,key] of [["voucher trasporto scolastico","voucher"],["contributo affitto","rent"],["carta identità cartacea","cie"],["mercato Misiani","market"],["tariffario SUAP","fees"]] as const) {
+    for(const [query,key] of [["voucher trasporto scolastico","voucher"],["contributo affitto","rent"],["carta identità cartacea","cie"],["mercato Misiani","market"],["tariffario SUAP","fees"],["lista di leva 2010","levyRegister"],["mensa scolastica","schoolMeals"],["menù mensa","schoolMeals"],["portale genitori","schoolMeals"]] as const) {
       expect(findSections(query,now)?.shortcut?.href,query).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS[key]);
     }
     for(const query of ["affitti","scuola","PIAO","natale insieme","orari uffici","via trento"]) {

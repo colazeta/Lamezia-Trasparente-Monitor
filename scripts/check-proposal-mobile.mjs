@@ -1056,6 +1056,83 @@ try {
   }
   console.log("Mobile Chrome 390px: global PGTU search from Home, same-page CIS Volare and PRT search links reveal exact distinct headings.");
 
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const demographicPath="/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+  for(const [query,fragment] of [["paese di nascita","paese-nascita"],["cittadinanza straniera","cittadinanza"],["nati all’estero","paese-nascita"]]) {
+    await until("Demographic global search ready for "+query,()=>run(`
+      const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
+      const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+    `,[trigger]));
+    await checkLayout(trigger);await tap(trigger);
+    await until("Demographic search input",()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+    const target=`[role="option"][data-value="section:${demographicPath}#${fragment}"]`;
+    await until("Exact demographic search result "+query,()=>has(target));await checkLayout(target);await tap(target);
+    await until("Demographic search lands on "+fragment,()=>run(`
+      const target=document.getElementById(arguments[0]);const heading=target?.querySelector("h2,h3")?.getBoundingClientRect();
+      const header=document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash==="#"+arguments[0] && new URLSearchParams(location.search).get("dataset")==="lamezia-demographic-trend" && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && !document.querySelector('[role="dialog"]'));
+    `,[fragment]));
+  }
+  console.log("Mobile Chrome 390px: global demographic searches reach birthplace and citizenship exactly from Home and switch between the two without confusing them.");
+
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const wastePath="/opendata?tema=climate-territory";
+  for(const [query,fragment] of [["confronto raccolta differenziata","waste-territorial-comparison"],["catasto ISPRA","waste-collection-data"],["isola ecologica","waste-recycling-centre"]]) {
+    await until("Waste global search ready for "+query,()=>run(`
+      const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
+      const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+    `,[trigger]));
+    await checkLayout(trigger);await tap(trigger);
+    await until("Waste search input",()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+    const target=`[role="option"][data-value="section:${wastePath}#${fragment}"]`;
+    await until("Exact waste search result "+query,()=>has(target));await checkLayout(target);await tap(target);
+    await until("Waste search lands on "+fragment,()=>run(`
+      const heading=document.getElementById(arguments[0])?.getBoundingClientRect();
+      const header=document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash==="#"+arguments[0] && new URLSearchParams(location.search).get("tema")==="climate-territory" && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && !document.querySelector('[role="dialog"]'));
+    `,[fragment]));
+  }
+  console.log("Mobile Chrome 390px: waste comparison, municipal statistics and recycling centre found from Home and same-page global search.");
+
+  // The research shortcut must also restore a filtered archive where the
+  // section is unmounted, without initiating a file download.
+  await request(`${session}/url`, "POST", {url:app+"/"});
+  for(const [index,query] of ["pacchetti di ricerca","dati per la ricerca"].entries()) {
+    await until("Research global search ready",()=>run(`
+      const button=document.querySelector(arguments[0]);const rect=button?.getBoundingClientRect();
+      const hit=rect && document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return Boolean(button && document.querySelector("main h1") && !document.querySelector('[role="dialog"]') && !button.closest('[inert]') && hit && button.contains(hit));
+    `,[trigger]));
+    await checkLayout(trigger);await tap(trigger);
+    await until("Research search input",()=>has(input));
+    const field=await request(`${session}/element`,"POST",{using:"css selector",value:input});
+    await request(`${session}/element/${field["element-6066-11e4-a52e-4f735466cecf"]}/value`,"POST",{text:query});
+    const result='[role="option"][data-value="section:/opendata#ricerca"]';
+    await until("Exact research packages entry",()=>has(result));
+    await checkLayout(result);await tap(result);
+    await until("Research packages visible after global search",()=>run(`
+      const heading=document.getElementById("ricerca-title")?.getBoundingClientRect();
+      const header=document.querySelector("header")?.getBoundingClientRect();
+      const region=document.getElementById("ricerca");
+      return Boolean(location.hash==="#ricerca" && !location.search && heading && header && heading.top>=header.bottom && heading.bottom<innerHeight/2 && region?.querySelectorAll('a[download]').length===12 && !document.querySelector('[role="dialog"]'));
+    `));
+    if(index===0){
+      const formatGroup='[aria-label="Formato di download"]';
+      const position=await run(`return [...document.querySelectorAll(arguments[0]+" button")].findIndex(x=>x.textContent.trim()==="CSV")+1`,[formatGroup]);
+      assert.ok(position>1);
+      const csvButton=formatGroup+` button:nth-of-type(${position})`;
+      await tap(csvButton);
+      await until("Research section hidden by local CSV filter",()=>run(`return !document.getElementById("ricerca") && document.querySelector(arguments[0])?.getAttribute("aria-pressed")==="true"`,[csvButton]));
+    }
+  }
+  console.log("Mobile Chrome 390px: research packages found from Home and restored from a filtered Open Data archive without automatic download.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: 'if (location.pathname.startsWith("/esplora/decisioni")) Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
@@ -1449,7 +1526,7 @@ try {
     try {
       await request(`${session}/url`,"POST",{url:app+"/"});
       if(time.startsWith("2027-01-02")) {
-        for(const [query,fragment] of [["consultazione PIAO","consultazione-piao-2027-2029"],["voucher trasporto scolastico","voucher-trasporto-scolastico"],["contributo affitto","contributo-affitto-2026"],["carta identità cartacea","carta-identita-cartacea-2027"]]) {
+        for(const [query,fragment] of [["consultazione PIAO","consultazione-piao-2027-2029"],["voucher trasporto scolastico","voucher-trasporto-scolastico"],["contributo affitto","contributo-affitto-2026"],["carta identità cartacea","carta-identita-cartacea-2027"],["lista di leva 2010","lista-leva-2010"],["mensa scolastica","mensa-scolastica-2026-2027"]]) {
           await serviceSearchOpen(query);
           if(query==="consultazione PIAO") await until("Distinct inclusion consultation also listed",()=>has('[role="option"][data-value="related-section:/avvisi#consultazione-piao-inclusione-2027"]'));
           await serviceSearchFollow(fragment);
@@ -1466,7 +1543,7 @@ try {
       }
     } finally {await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:clock.identifier});}
   }
-  console.log("Mobile Chrome 390px: four service searches open their exact cards, PIAO noon cutoff never substitutes the distinct inclusion notice.");
+  console.log("Mobile Chrome 390px: six service searches open their exact cards, PIAO noon cutoff never substitutes the distinct inclusion notice.");
 
 
   const rottamazione = "#rottamazione-quinquies";
@@ -1982,6 +2059,21 @@ try {
       });
   `, [climateQuick]), true, "Climate values are readable before the chart and collapsed details at 390px");
   console.log("Mobile Chrome 390px: climate date, three values above chart, no horizontal overflow.");
+  // The actual latest year may have only a few days at January rollover.
+  const latestRainRegion='section[aria-labelledby="precipitation-series-title"]';
+  const latestRainPartial=await run(`
+    const d=document.querySelector(arguments[0]+" .ds-value span");
+    return d && (d.textContent.includes(" giorno su ") || d.textContent.includes(" giorni su "));
+  `, [latestRainRegion]);
+  if(latestRainPartial){
+    await tap(latestRainRegion+' .ds-choice button:nth-of-type(2)');
+    await until("Partial month rainfall is limited to observed days on mobile",()=>run(`
+      const span=document.querySelector(arguments[0]+" .ds-value span");
+      return span && /giorn[oi] con dato su/.test(span.textContent)&&!span.textContent.includes("in tutto il mese");
+    `,[latestRainRegion]));
+    await tap(latestRainRegion+' .ds-choice button:first-of-type');
+    console.log("Mobile Chrome 390px: daily rainfall does not describe an incomplete month as a full total.");
+  }
   const octoberClimate = 'section[aria-labelledby="clima-ottobre-2026"]';
   assert.equal(await run(`
     const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
@@ -2095,6 +2187,32 @@ try {
       card.innerText.includes("reanalisi ERA5") && card.innerText.includes("allerte meteo ufficiali");
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
+
+  // Distinct official sources have distinct acquisition dates and links to the
+  // already-published municipal series and territorial comparison.
+  const ispraSourceCards = [
+    ["waste-collection-data", "Catasto dei rifiuti comunali", "16 dic 2026"],
+    ["waste-territorial-comparison", "Rapporto Rifiuti Urbani", "2 gen 2027"],
+  ];
+  for (const [fragment,title,date] of ispraSourceCards) {
+    const internalLink = 'a[href="/opendata?tema=climate-territory#'+fragment+'"]';
+    const sourceCard = "article:has("+internalLink+")";
+    const sourceSummary = sourceCard+" summary";
+    await until("ISPRA source row "+fragment,()=>run(`
+      const card=document.querySelector(arguments[0]);const heading=card?.querySelector("h3");
+      return Boolean(innerWidth===390 && heading?.textContent.includes(arguments[1]) &&
+        card.querySelector(".src-checked")?.textContent.includes(arguments[2]) &&
+        document.documentElement.scrollWidth<=innerWidth+1);
+    `,[sourceCard,title,date]));
+    await checkLayout(sourceSummary);await tap(sourceSummary);
+    await until("ISPRA source detail "+fragment,()=>run(`
+      const card=document.querySelector(arguments[0]);const details=card?.querySelector("details");
+      return Boolean(details?.open && card.innerText.includes("15 dic 2026") &&
+        card.querySelector('a[href^="https://"]'));
+    `,[sourceCard]));
+    await checkLayout(sourceCard+" "+internalLink);
+  }
+  console.log("Mobile Chrome 390px: ISPRA municipal and territorial source cards retain distinct evidence dates and exact platform links.");
 
   const chronicle = ".cr-entry .cr-story .row-open";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });

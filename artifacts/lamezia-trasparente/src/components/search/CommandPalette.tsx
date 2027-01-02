@@ -27,7 +27,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { findSections, isDatedSection, isSearchSectionAvailable, searchSections } from "./sectionSearch";
+import { findSections, isExplicitSearchSection, isSearchSectionAvailable, searchSections } from "./sectionSearch";
 import { useSearchDate } from "./useSearchDate";
 import {
   Command,
@@ -257,7 +257,7 @@ export function CommandPalette({
   const hasCivicQuery = query.trim().length >= MIN_CIVIC_QUERY_LENGTH;
   const sections = hasCivicQuery ? findSections(normalizedQuery, searchDate) : undefined;
   const directSection = sections?.shortcut;
-  const navigation = sections?.related ?? ALL_ITEMS.filter(item => !isDatedSection(item.href));
+  const navigation = sections?.related ?? ALL_ITEMS.filter(item => !isExplicitSearchSection(item.href));
   const sectionOnly =
     sections && civicSearchStatus === "ready" && civicResults.length === 0;
   const civicLiveMessage =

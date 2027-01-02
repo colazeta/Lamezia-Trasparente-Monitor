@@ -10,12 +10,13 @@ import str from "@/data/generated/lameziaIstatStr2026.json";
 import rcs from "@/data/generated/lameziaIstatRcs2026.json";
 import rcsCit from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
 import idise from "@/data/generated/lameziaIstatIdise2023.json";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison } from "@/data/ispraWasteSnapshot";
 import idiseContext from "@/data/generated/lameziaIstatIdiseContext2023.json";
 import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(18);
+    expect(SOURCE_HEALTH.sources).toHaveLength(20);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -134,6 +135,26 @@ describe("SOURCE_HEALTH", () => {
     expect(r).toMatchObject({lastCheckedAt:idiseContext.source.retrievedAt,lastUpdatedAt:"2026-12-09",sourceUrl:idiseContext.source.workbookUrl});
     expect(r?.metricLabel).toMatch(/4 geografie.*9 indicatori/);
     expect(r?.route).toMatch(/#idise-confronto$/);
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
+  });
+
+  it("registers separate ISPRA municipal and report dates without inflating the dataset catalogue", () => {
+    const municipal = SOURCE_HEALTH.sources.find(s => s.id === "opendata-ispra-catasto-rifiuti");
+    const report = SOURCE_HEALTH.sources.find(s => s.id === "opendata-ispra-rapporto-rifiuti");
+    expect(municipal).toMatchObject({
+      lastCheckedAt: ispraWasteSnapshot.retrievedOn, lastUpdatedAt: ispraWasteSnapshot.sourceUpdatedOn,
+      sourceUrl: ispraWasteSnapshot.sourceUrl, route: "/opendata?tema=climate-territory#waste-collection-data",
+    });
+    expect(report).toMatchObject({
+      lastCheckedAt: ispraWasteTerritorialComparison.checkedOn, lastUpdatedAt: ispraWasteTerritorialComparison.release,
+      sourceUrl: ispraWasteTerritorialComparison.reportUrl + "#page=" + ispraWasteTerritorialComparison.territorialTable.pdfPage,
+      route: "/opendata?tema=climate-territory#waste-territorial-comparison",
+    });
+    expect(municipal?.lastCheckedAt).not.toBe(report?.lastCheckedAt);
+    expect(municipal?.summaryNote).toMatch(/non servizio corrente/);
+    expect(report?.summaryNote).toMatch(/quote territoriali, non medie comunali/);
+    expect(municipal?.openDataDatasetId).toBeUndefined();
+    expect(report?.openDataDatasetId).toBeUndefined();
     expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
   });
 

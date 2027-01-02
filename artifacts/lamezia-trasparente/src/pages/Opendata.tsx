@@ -258,7 +258,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if (["#ricerca", LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", "#opendata-regional-transport-plan", "#municipal-traffic-plan", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
+  if (["#ricerca", LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", "#opendata-regional-transport-plan", "#municipal-traffic-plan", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, "#waste-collection-data", "#waste-territorial-comparison", "#waste-recycling-centre", `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -339,6 +339,24 @@ export function Opendata() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [catalogSearch, setCatalogSearch] = useState("");
   const [debouncedCatalogSearch, setDebouncedCatalogSearch] = useState("");
+
+  // The global shortcut is an explicit request for the complete research
+  // catalogue. A local dataset filter may otherwise keep the target unmounted.
+  useEffect(() => {
+    function revealResearch() {
+      if (window.location.hash === "#ricerca" && !window.location.search) {
+        setQuery("");
+        setFileFormat("");
+      }
+    }
+    revealResearch();
+    window.addEventListener("pushState", revealResearch);
+    window.addEventListener("popstate", revealResearch);
+    return () => {
+      window.removeEventListener("pushState", revealResearch);
+      window.removeEventListener("popstate", revealResearch);
+    };
+  }, []);
 
   useEffect(() => {
     const timeout = window.setTimeout(
