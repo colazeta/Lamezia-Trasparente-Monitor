@@ -296,7 +296,7 @@ function ArchiveLinks({
             const items = rows.filter((r) => r.archive === key);
             if (!items.length) return null;
             return (
-              <details key={key}>
+              <details key={key} data-archive={key}>
                 <summary>
                   {c.label} · {items.length}
                 </summary>
