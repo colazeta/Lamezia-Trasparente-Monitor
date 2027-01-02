@@ -79,6 +79,24 @@ describe("PopulationBirthCountryPanel", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
   });
 
+  it("reveals the lazily mounted RCS section for its shared fragment", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503 }));
+    const oldUrl = window.location.href;
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    const scroll = vi.fn();
+    Object.defineProperty(Element.prototype, "scrollIntoView", {configurable: true, value: scroll});
+    try {
+      window.history.replaceState(null, "", "#paese-nascita");
+      render(<PopulationBirthCountryPanel />);
+      await waitFor(() => expect(scroll).toHaveBeenCalledWith({block:"start"}));
+      expect(scroll.mock.instances[0]).toBe(screen.getByRole("region", {name:/Paese di nascita · 1° gennaio 2026/}));
+    } finally {
+      window.history.replaceState(null, "", oldUrl);
+      if(original) Object.defineProperty(Element.prototype, "scrollIntoView", original);
+      else Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    }
+  });
+
   it("retains the newer verified copy next to an older available archive, not as the same period", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => payload }));
     render(<PopulationBirthCountryPanel />);

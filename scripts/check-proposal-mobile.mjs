@@ -165,9 +165,13 @@ try {
   `));
   console.log("Mobile Chrome 390px: verified D7B September release, reconciled values and both 44px source links; visible annual-file scope.");
   const rcsSection = 'section[aria-labelledby="paese-nascita-riferimento-title"]';
+  await request(`${session}/url`, "POST", { url: "about:blank" });
+  await request(`${session}/url`, "POST", { url: app + censusPath + "#paese-nascita" });
   await until("ISTAT RCS reference independently shown", () => run(`
     const s = document.querySelector(arguments[0]);
-    return s && s.innerText.includes("9,9% dei residenti") && s.innerText.includes("Stato definitivo non attestato") &&
+    const headingTop=s?.querySelector("h2")?.getBoundingClientRect().top;
+    const headerHeight=document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    return s && headingTop>=headerHeight && headingTop<innerHeight/2 && s.innerText.includes("9,9% dei residenti") && s.innerText.includes("Stato definitivo non attestato") &&
       s.innerText.includes("Il paese di nascita non indica la cittadinanza") &&
       [...s.querySelectorAll(".ds-figures > div")].map(row => row.querySelector("dd")?.textContent.trim()).join("|") === "6.662|60.358|67.020";
   `, [rcsSection]));

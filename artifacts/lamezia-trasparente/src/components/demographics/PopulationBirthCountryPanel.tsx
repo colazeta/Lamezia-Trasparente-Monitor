@@ -157,6 +157,28 @@ export function PopulationBirthCountryPanel() {
     };
   }, [selectedPeriod]);
 
+  useEffect(() => {
+    const id = "paese-nascita";
+    let frame = 0;
+    function reveal() {
+      if (window.location.hash !== `#${id}`) return;
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        if (window.location.hash === `#${id}`) {
+          document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+        }
+      });
+    }
+    // The Open Data sheet mounts lazily; cold shared links and client-router
+    // navigation need an explicit reveal after the target exists.
+    reveal();
+    window.addEventListener("pushState", reveal);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pushState", reveal);
+    };
+  }, []);
+
   const maxHistoryShare = useMemo(
     () =>
       Math.max(
@@ -187,7 +209,8 @@ export function PopulationBirthCountryPanel() {
     {showReference && <BirthCountryReference />}
     <section
       id={showReference ? "paese-nascita-archivio" : "paese-nascita"}
-      className="space-y-6"
+      tabIndex={-1}
+      className="scroll-mt-24 space-y-6"
       aria-labelledby="birth-country-title"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
