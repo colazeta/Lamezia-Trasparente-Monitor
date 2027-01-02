@@ -2,10 +2,13 @@ import { ExternalLink } from "lucide-react";
 import { useEffect } from "react";
 
 import { SourceLink } from "@/components/civic/SourceLink";
-import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
+import { ispraWasteSnapshot as waste, ispraWasteTerritorialComparison as comparison } from "@/data/ispraWasteSnapshot";
 import { DATED_CHECK_DAYS, daysAfter, isCurrent } from "@/lib/scadenze";
 
 const percent = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const comparisonPercent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const deltaPercent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
+const comparisonMatchesMunicipalYears = comparison.years.every((year, index) => Number(year) === [waste.previous.year, waste.current.year][index]);
 const tonnes = new Intl.NumberFormat("it-IT", { useGrouping: "always", minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const sourceDate = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" });
 const WASTE_OPERATOR_REPORT =
@@ -212,6 +215,37 @@ export function WasteSourceReferences({ now = new Date() }: { now?: Date } = {})
       <p className="mt-1 text-xs text-muted-foreground">
         Verificato il <time dateTime={waste.retrievedOn}>{sourceDate.format(new Date(waste.retrievedOn))}</time>.
       </p>
+      {comparisonMatchesMunicipalYears && <div className="mt-3 rounded-lg border border-border p-3" aria-labelledby="waste-territorial-comparison">
+        <h4 id="waste-territorial-comparison" className="text-sm font-semibold">Confronto 2024–2025</h4>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Quota della raccolta differenziata sul totale dei rifiuti urbani. Variazione di Lamezia: {deltaPercent.format(Math.round((waste.current.percent - waste.previous.percent) * 10) / 10)} punti percentuali.
+        </p>
+        <table className="mt-2 w-full table-fixed text-sm" aria-labelledby="waste-territorial-comparison">
+          <thead>
+            <tr className="border-b border-border text-left">
+              <th scope="col" className="w-1/2 py-2 pr-1">Territorio</th>
+              {comparison.years.map(year => <th scope="col" key={year} className="py-2 text-right tabular-nums">{year}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {[{ level: "municipality", name: "Lamezia Terme", values: [waste.previous, waste.current] }, ...comparison.areas].map(area => (
+              <tr key={area.level} className="border-b border-border last:border-b-0">
+                <th scope="row" className="py-2 pr-1 text-left font-medium">{area.name}</th>
+                {area.values.map(value => (
+                  <td key={value.year} className="py-2 text-right tabular-nums">{comparisonPercent.format(value.percent)}%</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Valori arrotondati a un decimale per il confronto; le percentuali territoriali sono rapporti tra quantità complessive, non medie comunali. La provincia include Lamezia.
+          Rapporto ISPRA 442/2026, presentato il 15 dicembre 2026; consultato il <time dateTime={comparison.checkedOn}>{sourceDate.format(new Date(comparison.checkedOn))}</time>.
+        </p>
+        <a className={LINK_CLASS} href={comparison.reportUrl + "#page=" + comparison.territorialTable.pdfPage}>
+          Rapporto ISPRA 2026 · tabella 2.15 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>}
       <ul className="mt-2">
         <li>
           <a

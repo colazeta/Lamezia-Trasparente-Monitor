@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useGetOpendataFeedStatus, useListOpendataDatasets } from "@workspace/api-client-react";
-import { ispraWasteSnapshot } from "../data/ispraWasteSnapshot";
+import { ispraWasteSnapshot, ispraWasteTerritorialComparison } from "../data/ispraWasteSnapshot";
 import { Opendata } from "../pages/Opendata";
 import { LAMEZIA_CLIMATE_DATA, LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR } from "../data/lameziaAirTraffic";
@@ -795,6 +795,33 @@ describe("OpenData climate territory card", () => {
     render(<Opendata />);
     expect(screen.queryByRole("region", { name: "Rifiuti e raccolta differenziata" }))
       .not.toBeInTheDocument();
+  });
+
+  it("compares the same ISPRA metric for 2024–2025 across municipality, province, region and country", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=climate-territory#opendata-waste-calendars");
+    render(<Opendata />);
+    const section = await screen.findByRole("region", {name: "Rifiuti e raccolta differenziata"});
+    const table = within(section).getByRole("table", {name:"Confronto 2024–2025"});
+    const rows = within(table).getAllByRole("row");
+    expect(rows).toHaveLength(5);
+    expect(within(rows[0]).getAllByRole("columnheader").map(cell=>cell.textContent)).toEqual(["Territorio", "2024","2025"]);
+    expect(rows.slice(1).map(row=>within(row).getByRole("rowheader").textContent)).toEqual(["Lamezia Terme","Provincia di Catanzaro","Calabria","Italia"]);
+    expect(rows.slice(1).map(row=>within(row).getAllByRole("cell").map(cell=>cell.textContent))).toEqual([
+      ["61,7%","60,4%"],["65,4%","65,6%"],["57,5%","59,7%"],["67,7%","68,5%"],
+    ]);
+    const benchmark = ispraWasteTerritorialComparison;
+    expect(benchmark.years).toEqual([ispraWasteSnapshot.previous.year,ispraWasteSnapshot.current.year]);
+    for (const area of benchmark.areas) {
+      expect(area.values.map(value=>value.year)).toEqual(benchmark.years);
+      for (const value of area.values) {
+        expect(value.separatedTonnes / value.urbanTonnes * 100).toBeCloseTo(value.percent, 1);
+      }
+    }
+    expect(benchmark.reportSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(benchmark.checkedOn >= benchmark.release).toBe(true);
+    expect(within(section).getByRole("link",{name:/rapporto ISPRA 2026.*tabella 2.15/i})).toHaveAttribute("href", benchmark.reportUrl+"#page=69");
+    expect(within(section).getByText(/Variazione di Lamezia:/)).toHaveTextContent(/-1,3 punti percentuali/);
+    expect(within(section).getByText(/non medie comunali/)).toHaveTextContent(/La provincia include Lamezia/);
   });
 
   it("does not start municipal catalogue queries or move focus on a shared airport entry", async () => {
