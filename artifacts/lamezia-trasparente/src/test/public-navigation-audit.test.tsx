@@ -20,6 +20,7 @@ import {
 import {
   findSections,
   isSearchSectionAvailable,
+  isExplicitSearchSection,
   searchSections,
 } from "../components/search/sectionSearch";
 import {
@@ -32,6 +33,8 @@ import { Esplora, Raccolta } from "../pages/Esplora";
 import { SITE_SECTIONS } from "../pages/Guida";
 import { SERVICE_NOTICE_META, isServiceNoticeCurrent } from "@/lib/serviceNoticeRegistry";
 import { SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
+import birthReference from "@/data/generated/lameziaIstatRcs2026.json";
+import citizenshipReference from "@/data/generated/lameziaIstatRcsCitizenship2026.json";
 import checks from "../pages/Monitoraggio.tsx?raw";
 
 // Start from the router, independently of the sitemap and menu registries.
@@ -211,6 +214,27 @@ describe("public navigation audit", () => {
     for (const query of ["aeroporto", "mobilità", "trasporti", "piano", "lamezia"]) {
       const matches = findSections(query);
       expect([matches?.shortcut, ...(matches?.related ?? [])].some(item => item?.href.startsWith(base))).toBe(false);
+    }
+  });
+
+  it("finds birthplace and citizenship separately without hijacking general demographic searches", () => {
+    const base = "/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+    for (const [fragment, queries] of [
+      ["#paese-nascita", ["paese di nascita", "paesi di nascita", "luogo di nascita", "nati in Italia", "nati all’estero", "residenti nati all'estero", `nate all’estero ${birthReference.source.referenceDate.slice(0, 4)}`, "istat paese di nascita"]],
+      ["#cittadinanza", ["cittadinanza", "cittadinanza straniera", "cittadinanza non italiana", "cittadinanza dei residenti", "residenti per cittadinanza", `cittadinanze ${citizenshipReference.source.referenceDate.slice(0, 4)}`, "istat cittadinanza"]],
+    ] as const) {
+      const href = base + fragment;
+      expect(isExplicitSearchSection(href)).toBe(true);
+      expect(isSearchSectionAvailable(href)).toBe(true);
+      for (const query of queries) {
+        const match = findSections(query);
+        expect(match?.shortcut?.href, query).toBe(href);
+        expect(match?.related.some(item => item.href === base + (fragment === "#paese-nascita" ? "#cittadinanza" : "#paese-nascita")), query).toBe(false);
+      }
+    }
+    for (const query of ["popolazione", "stranieri", "residenti", "nascita", "istat", "lamezia"]) {
+      const match = findSections(query);
+      expect([match?.shortcut, ...(match?.related ?? [])].some(item => item?.href.startsWith(base + "#")), query).toBe(false);
     }
   });
 
