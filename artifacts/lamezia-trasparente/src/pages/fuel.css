@@ -127,6 +127,10 @@
   .hero small {
     color: var(--fuel-caption);
   }
+  .hero .year-coverage {
+    display: block;
+    max-width: 70%;
+  }
   .pump {
     position: absolute;
     width: 118px;
