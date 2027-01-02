@@ -77,6 +77,7 @@ const serviceSearch = {
   welfareTraining: { keywords: "welfare di comunità formazione laboratorio mediazione conflitti iscrizioni", signals: [["welfare","formazione"],["welfare","laboratorio"],["mediazione","conflitti"]] },
   welfare: { keywords: "welfare locale avvio tavoli tematici terzo settore", signals: [["welfare","tavoli"],["tavoli","tematici"]] },
   fees: { keywords: "diritti di segreteria sue suap edilizia tariffario cila scia", signals: [["diritti","segreteria"],["tariffario","sue"],["tariffario","suap"]] },
+  levyRegister: { keywords: "lista liste leva 2010 2027 iscrizione manifesto anagrafe domicilio", signals: [["lista","leva"],["liste","leva"],["leva","2010"],["leva","manifesto"],["iscrizione","leva"]] },
   cie: { keywords: "carta d identita cartacea cie proroga rinnovo appuntamento documento", signals: [["carta","cartacea"],["cie","proroga"],["cie","appuntamento"],["cie","rinnovo"]] },
 } satisfies Record<ServiceNoticeKey,{keywords:string; signals:string[][]}>;
 

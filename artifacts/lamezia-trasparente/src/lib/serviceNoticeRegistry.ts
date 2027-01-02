@@ -41,6 +41,10 @@ export const FEES_FEATURE_END = "2027-01-31";
 export const CIE_UPDATE_DATE = "2027-01-01";
 // Editorial visibility only: review the decree's conversion and municipal notice before extending.
 export const CIE_FEATURE_END = "2027-01-31";
+export const LEVY_NOTICE_DATE = "2026-12-22";
+export const LEVY_CHECKED_DATE = "2027-01-02";
+// Editorial visibility only: the manifesto does not state a deadline.
+export const LEVY_FEATURE_END = "2027-01-31";
 
 export const SERVICE_NOTICE_META = [
   {
@@ -174,6 +178,14 @@ export const SERVICE_NOTICE_META = [
     end: FEES_FEATURE_END,
     title: "Diritti di segreteria SUE e SUAP",
     action: "Nuovo tariffario del Comune",
+  },
+  {
+    key: "levyRegister",
+    withoutAgendaDate: true,
+    start: LEVY_CHECKED_DATE,
+    end: LEVY_FEATURE_END,
+    title: "Lista di leva 2010",
+    action: "Manifesto comunale: iscrizione alla lista, non convocazione",
   },
   {
     key: "cie",
