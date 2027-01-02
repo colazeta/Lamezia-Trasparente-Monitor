@@ -1,4 +1,4 @@
-export const CANONICAL_TAXONOMY_VERSION = "lamezia-canonical-taxonomy.v1" as const;
+export const CANONICAL_TAXONOMY_VERSION = "lamezia-canonical-taxonomy.v1.1" as const;
 
 export type TaxonomyStatus =
   | "classified"
@@ -102,8 +102,13 @@ const STRONG_PROCUREMENT_SIGNALS = new Set([
 export function classifyAlboItem(
   item: TaxonomisableAlboItem,
 ): CanonicalAlboClassification {
-  const subject = clean(item.subject);
-  const displayTitle = clean(item.presentation?.display_title);
+  // A redaction notice is not evidence about the subject of the act.
+  const readable = (raw?: string | null) => {
+    const value = clean(raw);
+    return /^(?:metadato minimo;\s*)?oggetto non ripubblicato per prudenza privacy[.]?$/iu.test(value) ? "" : value;
+  };
+  const subject = readable(item.subject);
+  const displayTitle = readable(item.presentation?.display_title);
   const text = [subject, displayTitle].filter(Boolean).join(" — ");
   const upper = text.toUpperCase();
   const cigs = extractCigs(upper);
@@ -113,12 +118,20 @@ export function classifyAlboItem(
     .map(([signal]) => signal);
   const actions = deriveAdministrativeActions(upper);
   const documentType = deriveDocumentType(upper);
-  const procurementRelevance = deriveProcurementRelevance(
+  // Keep the original lexical hits for audit. Check whether an independent
+  // procurement cue remains after removing the ambiguous civic phrase.
+  const context = upper.replace(
+    /\b(?:AFFIDAMENT(?:O|I)\s+(?:FAMILIAR[EI]|FAMIGLIAR[EI])|GARA\s+(?:PODISTICA|SPORTIVA|CICLISTICA))\b/gu,
+    " ",
+  );
+  const ambiguous = context !== upper && !cigs.length &&
+    !PROCUREMENT_SIGNALS.some(([name, pattern]) => STRONG_PROCUREMENT_SIGNALS.has(name) && pattern.test(context));
+  const procurementRelevance = ambiguous ? "possible" : deriveProcurementRelevance(
     cigs,
     matchedSignals,
     actions,
   );
-  const procurementPhase = deriveProcurementPhase(actions, procurementRelevance);
+  const procurementPhase = ambiguous ? "unknown" : deriveProcurementPhase(actions, procurementRelevance);
   const taxonomyStatus = deriveTaxonomyStatus(
     text,
     procurementRelevance,

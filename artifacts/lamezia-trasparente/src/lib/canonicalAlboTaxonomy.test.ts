@@ -70,3 +70,36 @@ describe("canonical Albo taxonomy", () => {
     });
   });
 });
+
+describe("ambiguous civic terms and withheld fields", () => {
+  for (const subject of ["Affidamento familiare di minore", "Gara podistica cittadina"]) {
+    it("requires review for " + subject, () => {
+      expect(classifyAlboItem({subject, presentation: {display_title: subject}})).toMatchObject({
+        taxonomyStatus: "review_required", procurementRelevance: "possible",
+        procurementPhase: "unknown", identifiers: { cigs: [] },
+      });
+    });
+  }
+  it("preserves an independent procurement signal or CIG", () => {
+    for (const subject of [
+      "Gara podistica cittadina. Affidamento diretto del servizio di sicurezza",
+      "Servizi per affidamento familiare. C.I.G. B123456789",
+    ]) {
+      expect(classifyAlboItem({subject}).procurementRelevance).toBe("confirmed");
+    }
+  });
+  it("does not classify a redaction notice as a negative finding", () => {
+    expect(classifyAlboItem({
+      subject: "Metadato minimo; oggetto non ripubblicato per prudenza privacy.",
+      presentation: {display_title: "Oggetto non ripubblicato per prudenza privacy"},
+    })).toMatchObject({taxonomyStatus:"insufficient_evidence", evidence: {sourceFields:[]}});
+    expect(classifyAlboItem({
+      subject: "Oggetto non ripubblicato per prudenza privacy",
+      presentation: {display_title: "Determina a contrarre CIG B123456789"},
+    })).toMatchObject({procurementRelevance:"confirmed", evidence: {sourceFields:["display_title"]}});
+  });
+  it("does not infer a contract from an office label", () => {
+    const item = { subject:"Convocazione della commissione comunale", office:"Lavori pubblici e servizi" };
+    expect(classifyAlboItem(item).procurementRelevance).toBe("none");
+  });
+});
