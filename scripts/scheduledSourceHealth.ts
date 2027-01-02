@@ -1,5 +1,6 @@
 import { operations } from "./sourceOperations";
-import { appendFile, readFile } from "node:fs/promises";
+import { appendFile, readFile, readdir } from "node:fs/promises";
+import { gunzipSync } from "node:zlib";
 
 export const repository = "colazeta/Lamezia-Trasparente-Monitor";
 export const tracker = `/repos/${repository}/issues/2289`;
@@ -344,14 +345,72 @@ export function alboCopyStatus(aggregate: unknown, register: unknown, now = Date
 }
 
 
-// Day of the 8:00 MIMIT extraction, not the date of the successful workflow.
-export function fuelSnapshot(value: unknown, now = Date.now()) {
+// Day of the MIMIT evidence, not the date of the successful workflow.
+function fuelEvidenceDate(value: unknown, label: string, now: number) {
   if (!strictDay(value) || !Number.isFinite(now)) return "Data assente";
   const observed = Date.parse(value + "T00:00:00Z");
   const localDay = romeDay.format(now);
   const age = (Date.parse(localDay + "T00:00:00Z") - observed) / 86400000;
-  const label = "Prezzi delle 8 · " + value;
-  return label + (age < 0 ? " · data futura da verificare" : age >= 2 ? " · estrazione non recente" : "");
+  return label + " · " + value + (age < 0 ? " · data futura da verificare" : age >= 2 ? " · estrazione non recente" : "");
+}
+
+export function fuelSnapshot(value: unknown, now = Date.now()) {
+  return fuelEvidenceDate(value, "Prezzi delle 8", now);
+}
+
+// Inspect the actual dated archive partitions, not the daily price JSON or
+// the status of its separate workflow. Bound the read to the newest indexed
+// year; older partitions cannot contain a newer date under the archive format.
+export async function fuelArchiveSnapshot(
+  index: unknown, files: readonly string[], loadPart: (name:string)=>Promise<unknown>, now = Date.now(),
+) {
+  const validPart = /^20\d{2}_(?:[1-4]|daily)$/;
+  const validName = (n: unknown): n is string => typeof n === "string" &&
+    (validPart.test(n) || n === "2026_0" || n === "2026_0api");
+  if (!Array.isArray(index) || !index.length || !index.every(validName) ||
+      new Set(index).size !== index.length || files.length !== index.length ||
+      [...files].sort().join("\n") !== [...index].sort().join("\n")) return "Copia non leggibile";
+  const year = [...index].sort().at(-1)!.slice(0,4);
+  let latest = "";
+  try {
+    for (const name of index.filter(n=>n.startsWith(year+"_"))) {
+      const partition = asRecord(await loadPart(name));
+      if (!partition || !Object.keys(partition).length) return "Copia non leggibile";
+      for (const [day, raw] of Object.entries(partition)) {
+        const quarter = strictDay(day) ? Math.ceil(Number(day.slice(5,7))/3) : NaN;
+        const special = name === "2026_0" || name === "2026_0api";
+        if (!strictDay(day) || day.slice(0,4)!==year ||
+          (special ? day < "2026-10-01" || day > "2026-12-25" :
+             name!==year+"_daily" && name!==year+"_"+quarter)) return "Copia non leggibile";
+        if (special && (name === "2026_0api") !==
+            (day >= "2026-10-26" && day <= "2026-12-01" && day !== "2026-11-26")) return "Copia non leggibile";
+        const groups = asRecord(raw);
+        const price = (n:unknown): n is number => typeof n==="number"&&Number.isFinite(n)&&n>0.1&&n<5;
+        if (!groups || !Object.keys(groups).length) return "Copia non leggibile";
+        for (const [fuel, group] of Object.entries(groups)) {
+          if (!/^(Benzina|Gasolio|GPL) (self|servito)$/.test(fuel) || !Array.isArray(group) ||
+            group.length!==3 || !price(group[0]) || !price(group[1]) || !Array.isArray(group[2]) ||
+            !group[2].length) return "Copia non leggibile";
+          const ids = new Set<string>();
+          for (const row of group[2]) {
+            if (!Array.isArray(row) || row.length!==7 || typeof row[0]!=="string" ||
+              !/^\d+$/.test(row[0]) || ids.has(row[0]) || !price(row[5]) ||
+              typeof row[6]!=="string" || !strictDay(row[6].slice(0,10)) ||
+              !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(row[6]) ||
+              !Number.isFinite(Date.parse(row[6]+"Z")) ||
+              new Date(row[6]+"Z").toISOString().slice(0,19)!==row[6]) return "Copia non leggibile";
+            const elapsed = (Date.parse(day)-Date.parse(row[6].slice(0,10)))/86400000;
+            if (elapsed < 0 || elapsed > 8) return "Copia non leggibile";
+            ids.add(row[0]);
+          }
+        }
+        if (day > latest) latest = day;
+      }
+    }
+  } catch {
+    return "Copia non leggibile";
+  }
+  return fuelEvidenceDate(latest, "Archivio MIMIT", now);
 }
 
 async function snapshot(id: Feed[0], now = Date.now()) {
@@ -383,6 +442,12 @@ async function snapshot(id: Feed[0], now = Date.now()) {
         break;
       case "carburanti":
         return fuelSnapshot((await load("artifacts/lamezia-trasparente/src/data/carburanti/oggi.json")).date, now);
+      case "open-data-carburanti": {
+        const directory = new URL("../artifacts/lamezia-trasparente/public/fuel/",import.meta.url);
+        const index:unknown = JSON.parse(await readFile(new URL("index.json",directory),"utf8"));
+        const files = (await readdir(directory)).filter(name=>name.endsWith(".bin")).map(name=>name.slice(0,-4));
+        return fuelArchiveSnapshot(index,files,async name=>JSON.parse(gunzipSync(await readFile(new URL(name+".bin",directory)),{maxOutputLength:32*1024*1024}).toString("utf8")),now);
+      }
       case "lamezia-airport-monthly": {
         const month = (await load(generated + "lameziaAirTrafficMonthly.metadata.json")).latest_data_point;
         return typeof month === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? "Ultimo mese · " + month : "Data assente";
@@ -419,7 +484,7 @@ async function snapshot(id: Feed[0], now = Date.now()) {
 
 export function snapshotAlert(value: string) {
   if (value === "Copia non leggibile" || value === "Data assente" || value.includes("Albo: copia aggregata da riallineare") || value === "Albo: confronto non verificabile") return true;
-  if (value.startsWith("Prezzi delle 8 · ") &&
+  if ((value.startsWith("Prezzi delle 8 · ") || value.startsWith("Archivio MIMIT · ")) &&
       / · (estrazione non recente|data futura da verificare)$/.test(value)) return true;
   if (!value.includes("OpenCUP")) return false;
   const counts = value.match(/OpenCUP nella copia: (\d+)\/(\d+) aggiornate/);
