@@ -2536,6 +2536,36 @@ try {
   `, [contractCopy]));
   console.log("Mobile Chrome 390px: dated public contract snapshot, official source and exact CIG search with a touch target.");
 
+  // A location profile must open the precise record, not the generic supplier list.
+  const civicEdition = JSON.parse(await readFile(new URL("../artifacts/lamezia-trasparente/dist/public/data/atlante-civico.json", import.meta.url), "utf8"));
+  const procurement = civicEdition.archiveIndex.references.find(r => r.archive === "gare" && r.href.startsWith("/temi?rif=") && r.source?.startsWith("/contratti/"));
+  assert.ok(procurement, "Requires a real public procurement reference with a documented place");
+  const procurementPlace = procurement.links[0].id;
+  const procurementSection = 'details[data-archive="gare"]';
+  const procurementOuter = 'details.tm-relations:has(> ' + procurementSection + ') > summary';
+  const procurementSummary = procurementSection + ' > summary';
+  const procurementLink = procurementSection + ' a[href="' + procurement.href + '"]';
+  await request(session + "/url", "POST", { url: app + "/temi?luogo=" + encodeURIComponent(procurementPlace) });
+  await until("Procurement archive in the selected place", () => has(procurementOuter));
+  await checkLayout(procurementOuter); await tap(procurementOuter);
+  await checkLayout(procurementSummary); await tap(procurementSummary);
+  await until("Exact procurement link in the open archive", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return link?.getClientRects().length > 0 && link.closest("li")?.querySelector("small a")?.getAttribute("href") === arguments[1];
+  `, [procurementLink, procurement.source]));
+  await checkLayout(procurementLink);
+  const procurementSource = procurementSection + ' li:has(a[href="' + procurement.href + '"]) small a';
+  await checkLayout(procurementSource);
+  await tap(procurementLink);
+  await until("Focused procurement reference, original dossier and no overflow", async () =>
+    new URL(await request(session + "/url")).searchParams.get("rif") === new URL(procurement.href, app).searchParams.get("rif") &&
+    await run(`
+      const selected = document.querySelector('.ct-entry[data-focused="true"]');
+      return selected?.querySelector("h3 a")?.getAttribute("href") === arguments[0] &&
+        selected.querySelector("details")?.open && document.documentElement.scrollWidth <= innerWidth + 1;
+    `, [procurement.source]));
+  console.log("Mobile Chrome 390px: precise procurement reference from the location, source retained and 44px touch targets.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
   const pnrrHeader = ".pnrr-heading";
   const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';

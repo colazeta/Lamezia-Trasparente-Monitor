@@ -16,6 +16,13 @@ Ogni scheda espone il tipo di documento, la data disponibile, l’eventuale orga
 | Finanziato | Assegnazione esplicita o riscontro finanziario verificato per il progetto e il soggetto attuatore. |
 | Realizzato | Evidenza di ultimazione o regolare esecuzione per l’oggetto indicato. Il completamento di un lotto vale esclusivamente per quel CIG. |
 
+Nelle schede dei luoghi, i rimandi «Incarichimetro · gare» aprono il
+riferimento puntuale `/temi?rif=contratto:<CIG>`, non l’elenco generale.
+Si usano soltanto identità esplicitamente riconciliate del tipo contratto;
+il collegamento alla scheda di origine rimane disponibile. Un CIG assente dal
+repertorio o citato soltanto in un atto non acquisisce un nuovo luogo.
+Il conteggio degli atti e gli importi non cambiano.
+
 Le fasi qualificano il singolo riferimento. Un progetto può avere più atti con fasi e date diverse. Una liquidazione, la risoluzione di una segnalazione o l’assenza di aggiornamenti non certificano la fine dei lavori.
 
 ## Memoria amministrativa ed equità territoriale
