@@ -319,7 +319,26 @@ export function checkBuild(directory = app) {
   const dest = join(directory, "dist/public");
   const manifest = readFileSync(join(source, relative));
   assert.deepEqual(readFileSync(join(dest, relative)), manifest);
-  for (const dataset of JSON.parse(manifest).datasets) {
+  const catalogue = JSON.parse(manifest);
+  assert.equal(catalogue.schemaVersion, 1, "Versione del catalogo inattesa");
+  assert.deepEqual(catalogue.datasets.map(({ id }) => id), [
+    "lamezia-tourist-stays-2025", "lamezia-demographic-trend",
+    "istat-census-sections-lamezia-2023", "lamezia-household-composition-2023",
+  ], "Catalogo della ricerca incompleto o duplicato");
+  for (const dataset of catalogue.datasets) {
+    const prefix = "/ricerca/" + dataset.id + "/";
+    const paths = {
+      csv: dataset.id + ".csv", zip: dataset.id + ".zip", data: "data.json",
+      xlsx: dataset.id + ".xlsx", dictionary: "dictionary.csv",
+      quality: "quality.json", metadata: "metadata.json",
+    };
+    assert.match(dataset.version, /^[a-f0-9]{12}$/, "Versione dell’edizione non valida");
+    for (const name of distributionFields) {
+      assert.equal(dataset[name], prefix + paths[name], "Percorso della distribuzione non canonico: " + name);
+    }
+    const { data, xlsx, distributionSha256, ...edition } = dataset;
+    assert.deepEqual(JSON.parse(readFileSync(join(source, dataset.metadata), "utf8")), edition,
+      "Metadati dell’edizione non allineati al catalogo");
     assert.deepEqual(Object.keys(dataset.distributionSha256 ?? {}).sort(), [...distributionFields].sort(), "Impronte delle distribuzioni incomplete");
     for (const name of distributionFields) {
       const file = dataset[name];
