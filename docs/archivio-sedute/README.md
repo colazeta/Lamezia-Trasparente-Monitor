@@ -1,5 +1,7 @@
 # Archivio consiliare · Manuale operativo
 
+**Modello di riferimento.** Per ogni seduta usare il [contratto di output YouTube–ERM](contratto-erm.md). Modificare sempre quel contratto e registrarne la versione.
+
 **Versione 1.1 · 13 dicembre 2026 · [#2232](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2232)**
 
 Il sito può mostrare da subito gli avvisi già revisionati. Per i nuovi documenti il servizio è chiuso all’origine. Nessun originale, chiave, registro compilato o edizione è incluso nel repository. La pubblicazione richiede un’autorizzazione organizzativa distinta dal merge.
