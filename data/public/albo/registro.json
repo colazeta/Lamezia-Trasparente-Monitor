@@ -1,6 +1,6 @@
 {
   "schemaVersion": "albo-registro.v1",
-  "observedAt": "2026-12-31T23:54:21.061Z",
+  "observedAt": "2027-01-02T00:12:34.680Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
     {"number":"2026/4386","start":"2026-12-31","end":"2027-01-15","kind":"determina","office":"tecnico","act":{"number":"2253","date":"2026-12-31"},"topic":"edifici","detail":300781,"source":"jcitygov"},
