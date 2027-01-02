@@ -475,9 +475,9 @@ it("aggiorna il conteggio degli avvisi esattamente a mezzogiorno per il PIAO gen
   vi.setSystemTime(new Date("2027-01-05T11:59:59+01:00"));
   const {unmount}=render(<CityNote of="/avvisi"/>);
   try {
-    expect(screen.getByText("13 avvisi")).toBeVisible();
+    expect(screen.getByText("14 avvisi")).toBeVisible();
     act(()=>vi.advanceTimersByTime(1000));
-    expect(screen.getByText("12 avvisi")).toBeVisible();
+    expect(screen.getByText("13 avvisi")).toBeVisible();
   } finally {unmount();vi.useRealTimers();}
 });
 
@@ -635,4 +635,24 @@ it("adds dated welfare report aggregates without treating admissions as distinct
   expect(region().getByText(/5 tavoli e 41 ammissioni/).parentElement).toHaveTextContent(/non necessariamente 41 enti distinti.*Non sono riportate le prossime date/);
   expect(region().getByText(/311 alunni/)).toHaveTextContent(/2026\/27.*520 famiglie e 1.433 persone.*gennaio–aprile 2026.*174 progetti di vita, 156 firmati.*non sommabili/);
   expect(region().getByRole("link",{name:/comunicato del 29 dicembre sui dati/i})).toHaveAttribute("href","https://comune.lamezia-terme.cz.it/it/news/la-persona-al-centro");
+});
+
+
+describe("Manifesto lista di leva 2010", () => {
+  it("separa l’iscrizione amministrativa dalla chiamata e non inventa un termine", () => {
+    const { rerender } = render(<Avvisi now={new Date("2027-01-01T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name: "Lista di leva 2010" })).toBeNull();
+    rerender(<Avvisi now={new Date("2027-01-01T23:00:00Z")} />);
+    const card = within(screen.getByRole("region", { name: "Lista di leva 2010" }));
+    expect(card.getByText(/compiono 17 anni nel 2027/)).toBeVisible();
+    expect(card.getByText("Non è una convocazione al servizio militare.")).toBeVisible();
+    expect(card.getByText(/Il manifesto non indica un termine/)).toBeVisible();
+    expect(card.getByText("22 dicembre 2026")).toHaveAttribute("datetime", "2026-12-22");
+    expect(card.getByRole("link", { name: /avviso e manifesto/i })).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/formazione-della-lista-di-leva-giovani-nati-nel-2010");
+    const agenda = screen.getByRole("link", { name: /Lista di leva 2010/i });
+    expect(agenda).toHaveAttribute("href", "#lista-leva-2010");
+    expect(agenda.querySelector("time")).toBeNull();
+    rerender(<Avvisi now={new Date("2027-01-31T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name: "Lista di leva 2010" })).toBeNull();
+  });
 });
