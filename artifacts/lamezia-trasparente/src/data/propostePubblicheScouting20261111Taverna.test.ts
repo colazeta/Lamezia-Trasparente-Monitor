@@ -25,13 +25,13 @@ describe("Scouting 11 novembre — Taverna: stesso proposal ID, sviluppo aeropor
     expect(proposal.theme).toBe("Mobilità, aeroporto e sviluppo territoriale");
     expect(proposal.channel).toBe("comunicato");
     expect(proposal.firstSeen).toBe("2026-09-01");
-    expect(proposal.lastUpdated).toBe("2026-11-10");
+    expect(proposal.lastUpdated).toBe("2026-12-17");
     expect(proposal.sourceUrl).toContain("aeroporti-calabresi-taverna-pd-lamezia");
   });
 
   it("mantiene una timeline idempotente, fondata su due comunicati distinti", () => {
-    expect(proposal.events.map(e => e.date)).toEqual(["2026-09-01", "2026-11-10"]);
-    expect(proposal.events.map(e => e.type)).toEqual(["emersione", "aggiornamento"]);
+    expect(proposal.events.map(e => e.date)).toEqual(["2026-09-01", "2026-11-10", "2026-12-17"]);
+    expect(proposal.events.map(e => e.type)).toEqual(["emersione", "aggiornamento", "aggiornamento"]);
     expect(proposal.events[1]?.sourceUrl).toBe(SOURCE);
     expect(new Set(proposal.events.map(e => e.id)).size).toBe(proposal.events.length);
     expect(applyScoutingUpdates20261111Taverna(proposal)).toBe(proposal);
