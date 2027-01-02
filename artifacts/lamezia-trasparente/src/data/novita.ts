@@ -45,7 +45,7 @@ export const RELEASES: readonly NewsItem[] = [
     title: "Edizioni dei dati conservate",
     text: "Quattro pacchetti di ricerca con copie immutabili, download e ricevute verificabili anche dopo gli aggiornamenti.",
     href: "/opendata#ricerca",
-    ref: "ricerca-edizioni-20270102",
+    ref: 2908,
   },
   {
     on: "2027-01-02",
