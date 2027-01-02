@@ -171,6 +171,36 @@ describe("Atlante dei temi", () => {
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(screen.getByRole("article")).toHaveTextContent("Gara di prova a Nicastro");
   });
+  it("explains why coded archives have no place link without treating all omissions as missing", () => {
+    const cigs = [...new Set(awards.records.map((r) => r.cig))].slice(0, 5);
+    activeIndex = buildCivicIndex(cigs.map((cig, i) => ({
+      id: "contratto:" + cig,
+      kind: "contratto" as const,
+      title: i === 2 ? "Servizio di tesoreria" : "Riferimento di prova",
+      href: "/contratti/fixture",
+      sources,
+      ...(i === 0 && { geoIds: ["quartiere:nicastro"] }),
+      ...(i === 3 && { citywide: true }),
+      ...(i === 4 && { noGeo: true }),
+    })), "coverage");
+    activeIndex.places["comune:079160"] = {
+      id: "comune:079160", label: "Comune di Lamezia Terme", kind: "comune",
+      confidence: "alta", source: "Fonte di prova",
+    };
+    activeIndex.archiveIndex = codedReferences(activeIndex);
+    window.history.replaceState({}, "", "/temi?luogo=comune%3A079160");
+    const { container } = render(<Themes />);
+    fireEvent.click(screen.getByText("Copertura degli altri archivi"));
+    const row = container.querySelector('[data-coverage="gare"]')!;
+    expect(row).toHaveTextContent("1 su " + activeIndex.archiveIndex.coverage.gare.examined);
+    expect(row).toHaveTextContent("1 da localizzare");
+    expect(row).toHaveTextContent("1 senza sede specifica");
+    expect(row).toHaveTextContent("1 ambito comunale");
+    expect(row).toHaveTextContent("1 dati limitati");
+    expect(row).toHaveTextContent((activeIndex.archiveIndex.coverage.gare.examined - 5) + " identità assente");
+    expect(row).not.toHaveTextContent("0 finanziamento");
+    expect(row).not.toHaveTextContent(cigs[4]);
+  });
   it("keeps the localisation filter across the two atlases and explains unresolved references", () => {
     window.history.replaceState({}, "", "/temi");
     render(<Themes />);

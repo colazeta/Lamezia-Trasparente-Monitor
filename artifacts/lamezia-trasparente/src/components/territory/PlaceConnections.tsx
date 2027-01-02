@@ -1,4 +1,8 @@
-import { methods as methodLabels } from "../../../../../lib/civic-atlas/src/archive-places";
+import {
+  methods as methodLabels,
+  unlinkedLabels,
+  type UnlinkedReason,
+} from "../../../../../lib/civic-atlas/src/archive-places";
 import { useState } from "react";
 import { Link } from "wouter";
 import type { CivicIndex, GeoMatch } from "@/lib/civicAtlas";
@@ -273,11 +277,23 @@ function ArchiveLinks({
             può richiamare più luoghi. Un campo ambiguo resta escluso anche
             quando è nota la zona.
           </p>
+          <p>I rimandi mancanti non indicano imprese o progetti assenti.</p>
           <ul>
             {Object.entries(data.coverage).map(([key, c]) => (
-              <li key={key}>
+              <li key={key} data-coverage={key}>
                 {c.label} · {c.linked} su {c.examined}
                 {c.ambiguous > 0 ? " · con ambiguità " + c.ambiguous : ""}
+                {c.unlinked && c.examined > c.linked && (
+                  <small>
+                    {(Object.keys(unlinkedLabels) as UnlinkedReason[])
+                      .filter((reason) => (c.unlinked?.[reason] ?? 0) > 0)
+                      .map((reason) =>
+                        c.unlinked![reason] + " " +
+                        unlinkedLabels[reason].toLocaleLowerCase("it"),
+                      )
+                      .join(" · ")}
+                  </small>
+                )}
               </li>
             ))}
           </ul>
