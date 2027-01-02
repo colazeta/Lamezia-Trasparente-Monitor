@@ -1,9 +1,9 @@
 name: Trusted PR auto-merge
 
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled, closed]
-    branches: [main]
+  workflow_run:
+    workflows: ["PR routing signal"]
+    types: [completed]
   push:
     branches: [main]
 
@@ -13,20 +13,59 @@ permissions:
   pull-requests: write
 
 jobs:
+  route:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      arm: ${{ steps.live.outputs.arm }}
+      refresh: ${{ steps.live.outputs.refresh }}
+      number: ${{ steps.live.outputs.number }}
+      branch: ${{ steps.live.outputs.branch }}
+    steps:
+      - id: live
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.workflow_run.display_title }}
+          REV: ${{ github.event.workflow_run.head_sha }}
+          SOURCE: ${{ github.event.workflow_run.head_repository.full_name }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          RESULT: ${{ github.event.workflow_run.conclusion }}
+          SIGNAL: ${{ github.event.workflow_run.path }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            echo refresh=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$EVENT" == pull_request && "$SOURCE" == "$GITHUB_REPOSITORY" && "$RESULT" == success ]] || exit 0
+          [[ "$SIGNAL" == .github/workflows/pr-routing-signal.yml && "$TITLE" =~ ^route-([0-9]+)$ ]] || exit 0
+          n=${BASH_REMATCH[1]}
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n")
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg rev "$REV" '
+            .base.ref == "main" and .head.repo.full_name == $repo and .head.sha == $rev
+          ' <<<"$pr" >/dev/null || exit 0
+          if jq -e '.merged and .merged_by.login == "github-actions[bot]"' <<<"$pr" >/dev/null; then
+            echo refresh=true >> "$GITHUB_OUTPUT"
+          elif jq -e '.state == "open" and .draft == false' <<<"$pr" >/dev/null; then
+            echo "number=$n" >> "$GITHUB_OUTPUT"
+            echo "branch=$(jq -r .head.ref <<<"$pr")" >> "$GITHUB_OUTPUT"
+            echo arm=true >> "$GITHUB_OUTPUT"
+          fi
+
   arm-auto-merge:
-    if: >-
-      github.event_name == 'pull_request_target' &&
-      github.event.action != 'closed' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.draft == false
+    needs: route
+    if: needs.route.outputs.arm == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Classify and arm trusted PR
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_NUMBER: ${{ needs.route.outputs.number }}
+          REV: ${{ github.event.workflow_run.head_sha }}
+          HEAD_REF: ${{ needs.route.outputs.branch }}
         shell: bash
         run: |
           set -euo pipefail
@@ -81,32 +120,30 @@ jobs:
             exit 0
           fi
 
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --jq '.[] | (.filename, (.previous_filename // empty))')
+          [[ -n "$files" ]] || exit 1
           while IFS= read -r path; do
             if protected_path "$path"; then
               echo "Protected path '$path' requires manual merge."
               gh pr merge "$PR_NUMBER" --repo "$REPO" --disable-auto >/dev/null 2>&1 || true
               exit 0
             fi
-          done < <(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --jq '.[] | (.filename, (.previous_filename // empty))')
+          done <<<"$files"
 
           if [[ "$HEAD_REF" == data/refresh-atlante-* ]]; then
             echo "Atlas data PRs use the dedicated checks on main."
             exit 0
           fi
 
-          if gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash; then
+          if gh pr merge "$PR_NUMBER" --repo "$REPO" --match-head-commit "$REV" --auto --squash; then
             echo "Auto-merge armed for trusted PR #$PR_NUMBER ($HEAD_REF)."
           else
             echo "::warning::Could not arm auto-merge for PR #$PR_NUMBER; leaving the PR open."
           fi
 
   refresh-open-trusted-prs:
-    if: >-
-      github.event_name == 'push' ||
-      (github.event_name == 'pull_request_target' &&
-       github.event.action == 'closed' &&
-       github.event.pull_request.merged == true &&
-       github.event.pull_request.merged_by.login == 'github-actions[bot]')
+    needs: route
+    if: needs.route.outputs.refresh == 'true'
     runs-on: ubuntu-latest
     concurrency:
       group: trusted-auto-merge-main-refresh
