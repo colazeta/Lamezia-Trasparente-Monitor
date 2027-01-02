@@ -181,13 +181,13 @@ async function persistYear(options: {
           period: options.year,
           countrySelector: "9999",
           methodologyBreakAt: 2019,
-          sourceStatus: options.year <= 2018 ? "reconstructed" : "final",
+          sourceStatus: options.observations[0]?.sourceStatus ?? "unknown",
           bulkSource: RCS_BULK_URL,
           observationCount: options.observations.length,
           countryDomainSize: new Set(
             options.observations.map((row) => row.birthCountry),
           ).size,
-          parserVersion: 3,
+          parserVersion: 4,
         },
       })
       .returning({ id: demographicReleasesTable.id });

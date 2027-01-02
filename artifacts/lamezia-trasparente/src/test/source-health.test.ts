@@ -7,13 +7,14 @@ import { LAMEZIA_PNRR_STATIC_DATA as pnrr } from "@/data/lameziaPnrr";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
 import d7b from "@/data/generated/lameziaD7bSnapshot.json";
 import str from "@/data/generated/lameziaIstatStr2026.json";
+import rcs from "@/data/generated/lameziaIstatRcs2026.json";
 import idise from "@/data/generated/lameziaIstatIdise2023.json";
 import idiseContext from "@/data/generated/lameziaIstatIdiseContext2023.json";
 import { documentedConfiscatedAssetsRegistry } from "@/data/documentedConfiscatedAssets";
 
 describe("SOURCE_HEALTH", () => {
   it("derives the public register from versioned evidence", () => {
-    expect(SOURCE_HEALTH.sources).toHaveLength(16);
+    expect(SOURCE_HEALTH.sources).toHaveLength(17);
     expect(SOURCE_HEALTH.generatedAt).toBeTruthy();
     expect(SOURCE_HEALTH.traceabilityScore).toBeGreaterThan(0);
     expect(SOURCE_HEALTH.freshnessScore).toBeGreaterThanOrEqual(0);
@@ -97,6 +98,17 @@ describe("SOURCE_HEALTH", () => {
     expect(row?.openDataDatasetId).toBeUndefined();
     expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
     expect(SOURCE_HEALTH.sources.find(s=>s.id==="opendata-residenti-stranieri")?.checkKind).toBe("materialization");
+  });
+
+  it("registers the independently retrieved RCS year and not an API recovery or new dataset", () => {
+    const row=SOURCE_HEALTH.sources.find(s=>s.id==="opendata-istat-rcs-nascita");
+    expect(row).toMatchObject({lastCheckedAt:rcs.source.checkedAt,lastUpdatedAt:null,sourceUrl:rcs.source.url});
+    expect(row?.status).not.toBe("ok");
+    expect(row?.metricLabel).toMatch(/110 righe per paese, totale riconciliato/);
+    expect(row?.summaryNote).toMatch(/6\.662.*stato definitivo non attestato/);
+    expect(row?.route).toMatch(/#paese-nascita$/);
+    expect(row?.openDataDatasetId).toBeUndefined();
+    expect(SOURCE_HEALTH.openDataCoverage.published).toBe(11);
   });
 
   it("keeps IDISE source dates and official coverage separate from the census geometry", () => {

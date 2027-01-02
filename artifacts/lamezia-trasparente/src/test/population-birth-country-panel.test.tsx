@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PopulationBirthCountryPanel } from "@/components/demographics/PopulationBirthCountryPanel";
+import reference from "@/data/generated/lameziaIstatRcs2026.json";
+import population from "@/data/generated/lameziaIstatPopulationStructureReference.json";
 
 const payload = {
   geography: { code: "079160", name: "Lamezia Terme", level: "municipality" },
@@ -58,6 +60,44 @@ describe("PopulationBirthCountryPanel", () => {
     expect(screen.getByText("Albania")).toBeInTheDocument();
     expect(screen.getByText(/Nessun incrocio cittadinanza × paese di nascita/i)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith("/api/demographics/birthplace");
+  });
+
+  it("shows the independently reconciled 2026 RCS copy when the API fails", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 503 });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PopulationBirthCountryPanel />);
+    const copy = await screen.findByRole("region", { name: /Paese di nascita · 1° gennaio 2026/ });
+    expect(within(copy).getByText("6.662")).toBeInTheDocument();
+    expect(within(copy).getByText("60.358")).toBeInTheDocument();
+    expect(within(copy).getByText("67.020")).toBeInTheDocument();
+    expect(within(copy).getByText("9,9% dei residenti")).toBeInTheDocument();
+    expect(within(copy).getByText(/Stato definitivo non attestato/)).toBeInTheDocument();
+    expect(within(copy).getByText(/non indica la cittadinanza/)).toBeInTheDocument();
+    expect(within(copy).getByRole("link", { name: /Fonte ISTAT/ })).toHaveAttribute("href", reference.source.url);
+    expect(within(copy).getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", reference.source.licenceUrl);
+    expect(screen.queryByLabelText("Anno dei dati sul paese di nascita")).not.toBeInTheDocument();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  });
+
+  it("retains the newer verified copy next to an older available archive, not as the same period", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => payload }));
+    render(<PopulationBirthCountryPanel />);
+    await screen.findByRole("heading", { name: "Dove sono nati i residenti" });
+    expect(screen.getByRole("region", { name: /Paese di nascita · 1° gennaio 2026/ })).toHaveAttribute("id", "paese-nascita");
+    expect(screen.getByRole("region", { name: "Dove sono nati i residenti" })).toHaveAttribute("id", "paese-nascita-archivio");
+  });
+
+  it("keeps the fixed copy distinct from the sex-age data and reconciles the independent population", () => {
+    expect(reference.source.revisionStatus).toBe("unspecified");
+    expect(reference.source.editionDate).toBeNull();
+    expect(reference.source.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(reference.counts.population).toBe(population.counts.total);
+    expect(reference.counts.male).toBe(population.counts.male);
+    expect(reference.counts.female).toBe(population.counts.female);
+    expect(reference.counts.bornAbroad + reference.counts.bornInItaly).toBe(reference.counts.population);
+    expect(reference.coverageDifference).toBe(0);
+    expect(reference.topBirthCountries.every(row => row.total >= 5)).toBe(true);
+    expect(reference.topBirthCountries.map(row=>row.total)).toEqual([1676,632,573,489,272]);
   });
 
   it("requests a selected historical period", async () => {
