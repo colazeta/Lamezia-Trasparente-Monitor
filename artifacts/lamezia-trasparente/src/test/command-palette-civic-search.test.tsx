@@ -143,6 +143,23 @@ describe("CommandPalette civic search", () => {
     }
   });
 
+  it("removes the general PIAO consultation at noon without substituting the inclusion notice", () => {
+    vi.useFakeTimers({toFake:["Date","setTimeout","clearTimeout"]});
+    vi.setSystemTime(new Date("2027-01-05T11:59:59+01:00"));
+    const {unmount}=render(<SearchHarness/>);
+    try {
+      fireEvent.click(screen.getByRole("button",{name:"Cerca"}));
+      fireEvent.change(screen.getByRole("combobox"),{target:{value:"consultazione PIAO"}});
+      expect(screen.getByRole("option",{name:"Consultazione PIAO 2027–2029"})).toHaveAttribute("aria-selected","true");
+      expect(screen.getByRole("option",{name:"PIAO: inclusione e accessibilità"})).toBeVisible();
+      act(()=>vi.advanceTimersByTime(1000));
+      expect(screen.queryByRole("option",{name:"Consultazione PIAO 2027–2029"})).toBeNull();
+      expect(screen.queryByRole("option",{name:"PIAO: inclusione e accessibilità"})).toBeNull();
+      fireEvent.change(screen.getByRole("combobox"),{target:{value:"PIAO inclusione"}});
+      expect(screen.getByRole("option",{name:"PIAO: inclusione e accessibilità"})).toBeVisible();
+    } finally {unmount();vi.useRealTimers();}
+  });
+
   it("focuses the destination instead of a persistent search launcher after navigation", async () => {
     const previousUrl = window.location.href;
     const key = "lt-command-palette-recents";
