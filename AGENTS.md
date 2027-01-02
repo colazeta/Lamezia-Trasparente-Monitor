@@ -164,3 +164,11 @@ Use this handover in the PR and update it when the head changes:
 - After merge record the integrated SHA and main CI link. For public changes verify the deployed revision and the affected user journey separately. Mark missing evidence as unverified. For regressions use a reviewed revert PR and assess any persistent side effects separately.
 
 To rehearse a switch, give a second tool only the repository and issue in a clean workspace. Start read-only, reproduce a relevant test and compare the expected result before granting write access. Keep one active scheduler per job.
+
+## Decision continuity and delivery
+
+Reuse existing civic IDs, approved designs and coordination records. Verify the affected route after deployment when authorised.
+
+Use existing project records to check scope, validity and superseding decisions before asking again. Record material changes once, with their source and exceptions, in the appropriate existing record. Keep private evidence private. Coordinate ongoing work and reuse current evidence. A discretionary precaution does not create a standing requirement.
+
+Complete and verify the highest-value authorised work within the assigned role. Preserve mandatory checks, review independence and release limits. Distinguish preparation, validation and actual delivery. After two stalled cycles, change approach or advance independent work. Group unresolved decisions with evidence, impact and a recommendation. This guidance grants no additional permissions.
