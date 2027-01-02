@@ -30,6 +30,8 @@ import {
 import sessions from "../pages/Convocazioni.tsx?raw";
 import { Esplora, Raccolta } from "../pages/Esplora";
 import { SITE_SECTIONS } from "../pages/Guida";
+import { SERVICE_NOTICE_META, isServiceNoticeCurrent } from "@/lib/serviceNoticeRegistry";
+import { SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
 import checks from "../pages/Monitoraggio.tsx?raw";
 
 // Start from the router, independently of the sitemap and menu registries.
@@ -231,6 +233,49 @@ describe("public navigation audit", () => {
       expect([match?.shortcut,...(match?.related ?? [])].some(item => item?.href === href)).toBe(false);
     }
     expect(isSearchSectionAvailable("/avvisi",expired)).toBe(true);
+  });
+
+  it("shares every service-card validity and exposes only explicitly related notice destinations", () => {
+    const queries = {
+      tax:"rottamazione quinquies", imu:"saldo imu", salvatore:"divieti salvatore",
+      card:"carta dedicata", aep:"danni attività economiche", schoolEnrollment:"iscrizioni scolastiche",
+      voucher:"voucher trasporto scolastico", holiday:"proposte natale", offices:"orari uffici natale",
+      housing:"una casa per tutti", market:"mercato Misiani", piao:"consultazione PIAO",
+      piaoInclusion:"PIAO inclusione", rent:"contributo affitto", poverty:"esiti povertà",
+      welfareTraining:"welfare formazione", welfare:"tavoli tematici",
+      fees:"tariffario SUAP", cie:"carta identità cartacea",
+    } as const;
+    expect(SERVICE_NOTICE_META.map(n=>n.key).sort()).toEqual(Object.keys(SERVICE_FRAGMENT_IDS).sort());
+    const allMatches = (query:string, now:Date) => {
+      const match = findSections(query,now);
+      return [match?.shortcut,...(match?.related??[])].filter(Boolean).map(item=>item!.href);
+    };
+    for(const notice of SERVICE_NOTICE_META) {
+      const href = "/avvisi#" + SERVICE_FRAGMENT_IDS[notice.key];
+      const at = new Date(notice.start+"T12:00:00+01:00");
+      const before = new Date(Date.parse(notice.start+"T00:00:00+01:00")-1);
+      const after = new Date(Date.parse(notice.end+"T00:00:00+01:00")+86400000);
+      expect(isServiceNoticeCurrent(notice,at),notice.key).toBe(true);
+      expect(isSearchSectionAvailable(href,at),notice.key).toBe(true);
+      expect(allMatches(queries[notice.key],at),notice.key).toContain(href);
+      expect(allMatches(queries[notice.key],before),notice.key).not.toContain(href);
+      expect(allMatches(queries[notice.key],after),notice.key).not.toContain(href);
+    }
+    const now=new Date("2027-01-02T12:00:00+01:00");
+    for(const [query,key] of [["voucher trasporto scolastico","voucher"],["contributo affitto","rent"],["carta identità cartacea","cie"],["mercato Misiani","market"],["tariffario SUAP","fees"]] as const) {
+      expect(findSections(query,now)?.shortcut?.href,query).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS[key]);
+    }
+    for(const query of ["affitti","scuola","PIAO","natale insieme","orari uffici","via trento"]) {
+      expect(allMatches(query,now).some(href=>href.startsWith("/avvisi#")),query).toBe(false);
+    }
+    expect(findSections("affitti",now)?.shortcut?.href).toBe("/atlante-territoriale?tema=casa&mercato=rent");
+    expect(findSections("PIAO",now)?.shortcut?.href).toBe("/piao");
+    const justBefore = new Date("2027-01-05T11:59:59+01:00");
+    const cutoff = new Date("2027-01-05T12:00:00+01:00");
+    expect(findSections("consultazione PIAO",justBefore)?.shortcut?.href).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS.piao);
+    expect(allMatches("consultazione PIAO",justBefore)).toContain("/avvisi#"+SERVICE_FRAGMENT_IDS.piaoInclusion);
+    expect(allMatches("consultazione PIAO",cutoff).some(href=>href.startsWith("/avvisi#"))).toBe(false);
+    expect(findSections("PIAO inclusione",cutoff)?.shortcut?.href).toBe("/avvisi#"+SERVICE_FRAGMENT_IDS.piaoInclusion);
   });
 
   it("finds a single owner for each view and keeps hidden pages discoverable by name", () => {

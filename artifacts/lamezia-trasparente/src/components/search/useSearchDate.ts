@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { nextRomeDayBoundary } from "@/lib/scadenze";
+import { nextServiceNoticeBoundary } from "@/lib/serviceNoticeRegistry";
 
-/** Live Rome-day validity for all open search suggestions and recent links. */
+/** Live Rome-day and exact consultation validity for all open search suggestions and recent links. */
 export function useSearchDate(active: boolean) {
   const [searchDate, setSearchDate] = useState(() => new Date());
   useEffect(() => {
@@ -11,7 +11,7 @@ export function useSearchDate(active: boolean) {
       if (timer !== undefined) clearTimeout(timer);
       const now = new Date();
       setSearchDate(now);
-      timer = setTimeout(refresh, nextRomeDayBoundary(now) - now.getTime());
+      timer = setTimeout(refresh, nextServiceNoticeBoundary(now) - now.getTime());
     }
     refresh();
     document.addEventListener("visibilitychange", refresh);
