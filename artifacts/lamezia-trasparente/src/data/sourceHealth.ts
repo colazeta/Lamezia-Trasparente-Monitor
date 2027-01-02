@@ -1,5 +1,4 @@
 import donor from "./donazioneMidollo2025.json";
-import fuelDaily from "./carburanti/oggi.json";
 import touristStays from "./lameziaTouristStays2025.json";
 import { ALBO_OPERATIONAL_STATUS } from "./alboStatus";
 import atlanteMetadata from "../../../../data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json";
@@ -797,9 +796,9 @@ const wasteReportHealth: SourceHealthItem = {
 // It is a source record, not another dataset or a new Home card.
 const fuelDailySource = "https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti";
 const fuelDailyExpectedDays = 2;
-const fuelDailyRows = Object.values(fuelDaily.groups).flatMap(group => group.rows);
-const fuelDailyObservedStations = new Set(fuelDailyRows.map(row => row.id)).size;
-const fuelDailyTraceability = evidenceCompleteness([fuelDailySource,fuelDaily.date,fuelDailyRows,fuelDaily.stations]);
+declare const __MIMIT_DAILY_EVIDENCE__: {date:string;stations:number;observations:number;observedStations:number};
+const fuelDaily = __MIMIT_DAILY_EVIDENCE__;
+const fuelDailyTraceability = evidenceCompleteness([fuelDailySource,fuelDaily.date,fuelDaily.observations,fuelDaily.observedStations,fuelDaily.stations]);
 const fuelCivilDay = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const fuelCivilAge = (Date.parse(fuelCivilDay+"T00:00:00Z")-Date.parse(fuelDaily.date+"T00:00:00Z"))/MS_PER_DAY;
 const fuelDailyAssessment = assessSourceHealth({
@@ -812,7 +811,7 @@ const fuelDailyHealth: SourceHealthItem = {
   checkKind:"materialization",lastCheckedAt:fuelDaily.date,lastUpdatedAt:fuelDaily.date,
   traceabilityScore:fuelDailyTraceability,freshnessScore:freshnessScore(fuelDaily.date,fuelDailyExpectedDays),
   summaryNote: "Prezzi comunicati fino a otto giorni prima; non sono prezzi garantiti in tempo reale.",
-  metricLabel: `${fuelDailyRows.length} rilevazioni · ${fuelDailyObservedStations} impianti osservati su ${fuelDaily.stations} registrati`,
+  metricLabel: `${fuelDaily.observations} rilevazioni · ${fuelDaily.observedStations} impianti osservati su ${fuelDaily.stations} registrati`,
   evidenceLabel:"Copia delle due estrazioni MIMIT delle 8:00, allineate per data e validate. Mediane dei valori disponibili, non ponderate.",
   expectedRefresh:"Verifica due volte al giorno; segnalazione da due giorni civili senza edizione recente.",
   route:"/opendata/carburanti",sourceUrl:fuelDailySource,
