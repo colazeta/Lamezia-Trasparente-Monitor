@@ -20,7 +20,6 @@ const FOOTER_GROUPS = [
       ["Fonti dati", "/fonti-dati"],
       ["Stato delle fonti", "/stato-monitoraggio"],
       ["Metodologia", "/metodologia"],
-      ["Chi siamo", "/chi-siamo"],
     ],
   },
   {
@@ -49,7 +48,15 @@ export function Footer() {
                 <LogoMark />
                 <LogoName />
               </Link>
-              <p>Progetto civico indipendente dal Comune di Lamezia Terme.</p>
+              <p>
+                <Link
+                  href="/chi-siamo"
+                  className="inline-flex min-h-11 items-center underline decoration-muted-foreground/50 underline-offset-4 hover:text-primary"
+                >
+                  <span className="sr-only">Chi siamo: </span>
+                  Progetto civico indipendente dal Comune di Lamezia Terme.
+                </Link>
+              </p>
             </div>
             <nav
               aria-label="Informazioni sul sito"
