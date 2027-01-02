@@ -60,3 +60,20 @@ python3 -m pip install h5py==3.16.0 numpy==2.3.5
 python3 scripts/ambiente/replay_ex_sir.py
 pnpm --filter @workspace/lamezia-trasparente exec vitest run src/components/atlas/environment
 ```
+
+### Data di ricezione e anzianità delle misure
+
+L'ora dell'ultimo controllo EEA non coincide con quella dell'ultima misura.
+Il riepilogo delle misure che risalgono a oltre 24 ore prima del controllo
+considera il termine dell'ora per i gas e, prudenzialmente, la mezzanotte UTC
+successiva al giorno di riferimento per le polveri. Non è una soglia sanitaria,
+un conteggio di valori mancanti o un errore della fonte: la data effettiva di
+ciascuna misura resta nella sua riga. Se il timestamp del controllo o la
+forma dell'intervallo non sono coerenti, non si formula un riepilogo di
+anzianità né si altera la misura visualizzata.
+
+Il 2 gennaio 2027 alle 04:33 CET è stato ottenuto un nuovo controllo EEA,
+ma tutte le cinque misure sono rimaste identiche, con date di riferimento
+tra il 29 e il 31 dicembre 2026. La verifica Meteosat è rimasta parziale
+(HTTP 503); questi due fatti sono distinti. Nessun valore è stato simulato
+o presentato come misura del 2 gennaio.
